@@ -1,0 +1,32 @@
+# 2026-12-14T03:15:38Z python 3.12.7 duckdb 1.5.6
+$ python -m unittest discover -s tests -t . -v
+test_each_check_fails_on_its_own (tests.test_loop_gate.ExportGate.test_each_check_fails_on_its_own) ... ok
+test_fingerprint_is_canonical (tests.test_loop_gate.ExportGate.test_fingerprint_is_canonical) ... ok
+test_good_approval_passes (tests.test_loop_gate.ExportGate.test_good_approval_passes) ... ok
+test_apply_is_deterministic_and_changes_the_stated_rows (tests.test_loop_gate.Faults.test_apply_is_deterministic_and_changes_the_stated_rows) ... ok
+test_loop_never_sees_heldout_faults (tests.test_loop_gate.Faults.test_loop_never_sees_heldout_faults) ... ok
+test_budget_stops_the_loop (tests.test_loop_gate.LoopExits.test_budget_stops_the_loop) ... ok
+test_complete_when_every_dev_fault_is_caught (tests.test_loop_gate.LoopExits.test_complete_when_every_dev_fault_is_caught) ... ok
+test_empty_proposals_end_in_plateau_not_complete (tests.test_loop_gate.LoopExits.test_empty_proposals_end_in_plateau_not_complete) ... ok
+test_invalid_specs_are_rejected_and_too_many_end_in_error (tests.test_loop_gate.LoopExits.test_invalid_specs_are_rejected_and_too_many_end_in_error) ... ok
+test_noisy_test_is_rejected_and_logged (tests.test_loop_gate.LoopExits.test_noisy_test_is_rejected_and_logged) ... ok
+test_pause_file_stops_before_any_iteration (tests.test_loop_gate.LoopExits.test_pause_file_stops_before_any_iteration) ... ok
+test_proposer_context_never_contains_heldout (tests.test_loop_gate.LoopExits.test_proposer_context_never_contains_heldout) ... ok
+test_run_writes_trace_state_and_proposal_inputs (tests.test_loop_gate.LoopExits.test_run_writes_trace_state_and_proposal_inputs) ... ok
+test_garbage_raises (tests.test_loop_gate.ModelOutput.test_garbage_raises) ... ok
+test_parses_fenced_json (tests.test_loop_gate.ModelOutput.test_parses_fenced_json) ... ok
+test_loop_cannot_read_heldout (tests.test_spec_policy.PolicyTests.test_loop_cannot_read_heldout) ... ok
+test_loop_writes_only_out_and_state (tests.test_spec_policy.PolicyTests.test_loop_writes_only_out_and_state) ... ok
+test_only_export_writes_dbt_project_and_only_approve_writes_approvals (tests.test_spec_policy.PolicyTests.test_only_export_writes_dbt_project_and_only_approve_writes_approvals) ... ok
+test_symlink_out_of_out_is_blocked (tests.test_spec_policy.PolicyTests.test_symlink_out_of_out_is_blocked) ... ok
+test_counts_failing_rows (tests.test_spec_policy.Sandboxed.test_counts_failing_rows) ... ok
+test_external_access_is_off_after_load (tests.test_spec_policy.Sandboxed.test_external_access_is_off_after_load) ... ok
+test_compiled_sql_is_a_single_select (tests.test_spec_policy.Spec.test_compiled_sql_is_a_single_select) ... ok
+test_rejects_sql_smuggled_into_values_and_expr (tests.test_spec_policy.Spec.test_rejects_sql_smuggled_into_values_and_expr) ... ok
+test_rejects_unknown_column_type_and_bad_id (tests.test_spec_policy.Spec.test_rejects_unknown_column_type_and_bad_id) ... ok
+test_valid_specs_normalise_error_if (tests.test_spec_policy.Spec.test_valid_specs_normalise_error_if) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.533s
+
+OK

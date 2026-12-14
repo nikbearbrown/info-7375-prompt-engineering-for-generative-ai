@@ -1,0 +1,40 @@
+# 07 · Evidence
+
+*Drafted by Claude. Every command was run from `final-project/` with Python 3.12.7 and duckdb 1.5.6 (on this Mac, the venv at `~/Projects/seeded-faults-sandbox/.venv`). The outputs are saved where the table says. Kinds are kept apart, as the assignment asks.*
+
+## A. Code inspection (read, not run)
+
+| Claim | How checked | Where |
+| :--- | :--- | :--- |
+| No module in `sf/` makes an HTTP request or opens a socket; the only subprocess is the `claude` CLI | `grep -rn -E "urllib\|requests\|http\|socket" sf/` → no matches; `grep -rn subprocess sf/` → only `sf/proposers.py` | `out/evidence/inspection.txt` |
+| The model gets no tools | `sf/proposers.py` `ClaudeCLI` passes `--tools ""` | source |
+| Only `sf/export.py` writes `dbt_project/`; only `sf/approve.py` writes `approvals/` | `grep -rn "Policy(root, \"export\")\|Policy(root, \"approve\")" sf/` | `out/evidence/inspection.txt` |
+
+## B. Fixture and deterministic output (no model, no person)
+
+| Command | Observed | Saved |
+| :--- | :--- | :--- |
+| `python data/make_data.py <source>` (twice) | same 3 SHA-256 values both times | `data/DATA.md` |
+| `python -m unittest discover -s tests -t .` | 25 tests, OK | `out/evidence/tests.txt` |
+| `python -m sf.failcases` | 11 cases: 10 held, **1 broke** (FC09); exit 1 | `out/failcases/report.md` |
+| `python -m sf.loop --proposer heuristic` (v0, bug) | plateau, 2/8 dev faults | `out/run-20261213-heuristic-v0-truncated/` |
+| `python -m sf.loop --proposer heuristic --run-id run-20261213-heuristic` | plateau, 7/8 dev faults, 7 tests, 28 rejected `redundant` | `out/run-20261213-heuristic/report.json`, `trace.jsonl` |
+| `python -m sf.propose out/run-20261213-heuristic` | fingerprint `ce0862d51e8e…` | `proposal.json`, `proposal.md` |
+| `python -m sf.evaluate out/run-20261213-heuristic` | held-out faults on held-out data **1/8** (Wilson [0.022, 0.471]); dev faults on held-out data 4/8; 3 tests noisy on clean held-out | `out/run-20261213-heuristic/eval/report.md`, `result.json` |
+| `sf.export` + `dbt build` in a scratch copy, **fixture approval** | dev PASS=8; held-out ERROR=3 (the same 3 tests) | `out/evidence/dbt-crosscheck-heuristic.txt` |
+
+The heuristic is deterministic: the same data and the same code give the same suite. It is labelled as a heuristic everywhere and is never presented as model output.
+
+## C. Model output
+
+**None yet.** One attempt to call the `claude` CLI on 2026-12-13 returned `Failed to authenticate: OAuth session expired and could not be refreshed`. No reply was produced and none is shown anywhere. The reviewer's findings in [09 · Audit note](09-audit-note.md) are a Claude subagent's output, dated 2026-12-14. They are a review of the code, not output of the system.
+
+## D. Human observation
+
+*TODO-ATHARVA:*
+
+- Your approval session: what you read, how long it took, and whether you approved, rejected or deferred.
+- The recovery decision and the reserve result.
+- What the stranger did.
+
+None of these has happened yet.

@@ -1,0 +1,12 @@
+# Code inspection greps, 2026-12-14T03:14:25Z, commit 8957e8a (+ uncommitted docs)
+$ grep -rn -E "urllib|requests|http|socket" sf/
+(no matches)
+
+$ grep -rn -E "Policy\(root, \"(export|approve)\"\)" sf/
+sf/approve.py:79:        dest = guarded_append(Policy(root, "approve"), root / APPROVALS, json.dumps(row))
+sf/export.py:64:    pol = Policy(root, "export")
+
+$ grep -rn "subprocess" sf/
+sf/proposers.py:16:import subprocess
+sf/proposers.py:157:            cp = subprocess.run([self.cli, "-p", "--output-format", "json", "--tools", "", "--no-session-persistence",
+sf/proposers.py:160:        except (OSError, subprocess.TimeoutExpired) as e:

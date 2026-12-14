@@ -1,0 +1,112 @@
+# Seeded Faults: data-quality tests, tested
+
+**An agent writes data-quality tests for one table. It then measures them by planting known faults in copies of the data and counting what the tests catch. A person approves the suite before it is written into a dbt project.**
+
+Atharva C · INFO 7375 Final Project · Fall 2026 · Python 3.12 + DuckDB (dbt optional)
+
+## Where this came from, and what changed since October
+
+This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-project-film/PROJECT-BRIEF.md)), built. What changed:
+
+- **It is now an agent with a gate.** The pitch was "a Claude Code workflow that writes tests". The final project is a bounded loop with tools, a permission policy, a budget, designed exits and a human approval step bound to a fingerprint. The course's agentic requirements are why.
+- **dbt is the output, not the engine.** Tests run in a sandboxed in-memory DuckDB. dbt receives the approved suite as singular tests (`dbt_project/tests/sf_*.sql`), and `dbt build` runs it.
+- **The model is one of three proposers.** `heuristic` (rule-based, runs anywhere), `claude` (the `claude` CLI, model gets no tools), `replay` (saved model replies). On 2026-12-13 the CLI's sign-in had expired, so **every run in this folder so far uses the `heuristic` proposer. No Claude model output appears anywhere in the results yet.**
+- **Data:** the pitch's NYC TLC January 2024 file. It is cut into dev, held-out and reserve slices instead of one sample, so the evaluation can say no.
+- **I first started the final on my JS5 job-search agent,** then switched back to Seeded Faults on 2026-12-13. That attempt is on branch `final-project-js5-attempt` and is not part of this submission.
+
+## What the agent is, and where each piece lives
+
+| Requirement | Where |
+| :--- | :--- |
+| **Loop** that observes, decides, acts, records and stops | `sf/loop.py` `run()`. Events `observe → decide → act → record → exit` in `out/<run>/trace.jsonl` |
+| **Budget** and designed **exits** | `budget.json`. Exits: `complete`, `plateau`, `budget-exhausted`, `error`, `paused` ([CONTRACT.md](CONTRACT.md#the-loop-sfloopy)) |
+| **Stop condition** that is not "the model said done" | `complete` requires every dev fault caught with zero dev noise. An empty proposal only counts toward `plateau` (`tests/test_loop_gate.py::test_empty_proposals_end_in_plateau_not_complete`, failure case FC04) |
+| **Tools** | `sf/db.py` (profile, run tests: in-memory DuckDB with file access switched off after load), `sf/faults.py` (plant faults), `sf/proposers.py` (decide) |
+| **Permission policy, enforced in code** | `sf/policy.py`: per-role read and write rules. The loop cannot read held-out data or faults. Only `sf.approve` writes `approvals/`, only `sf.export` writes `dbt_project/` ([action-surface map](packet/03-action-surface-map.md)) |
+| **Memory / state** | `out/<run>/state.json`, written after every iteration. The proposal, approvals log and export log persist across runs ([packet/04-plan.md](packet/04-plan.md#state-and-memory)) |
+| **Human gate** bound to what the approver saw | `sf/approve.py` shows each test's SQL and counts, then asks for the first 12 characters of the fingerprint. `sf/export.py` refuses unless checks E1–E6 pass ([packet/05-gates.md](packet/05-gates.md)) |
+
+## Toolchain
+
+- Python 3.12.7 (macOS, Darwin 27.2)
+- `duckdb==1.5.6`, the only required package (`requirements.txt`)
+- Optional, to run the exported suite: `dbt-core==1.12.5`, `dbt-duckdb==1.11.0`
+- Optional, for `--proposer claude`: Claude Code CLI 2.1.283 (`claude`), signed in
+
+## Run it from a fresh clone
+
+From `fall-2026/atharva-c/final-project/`:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+1. **Tests:**
+   ```bash
+   python -m unittest discover -s tests -t .
+   ```
+2. **The loop**, offline with the heuristic proposer:
+   ```bash
+   python -m sf.loop --proposer heuristic --run-id my-run
+   ```
+3. **Build the proposal.** This writes `out/my-run/proposal.md`; read it.
+   ```bash
+   python -m sf.propose out/my-run
+   ```
+4. **The human gate**, run by a person:
+   ```bash
+   python -m sf.approve out/my-run --approver atharva
+   ```
+5. **Export to dbt.** This refuses unless an approval matches:
+   ```bash
+   python -m sf.export out/my-run
+   ```
+6. **Evaluate on held-out data.** Do this every time; it is the step that can say no.
+   ```bash
+   python -m sf.evaluate out/my-run
+   ```
+7. **The deliberate failure cases.** This exits 1, because one case is known to break the system.
+   ```bash
+   python -m sf.failcases
+   ```
+
+Optional:
+
+- `cd dbt_project && dbt build --profiles-dir .` runs the exported suite in dbt.
+- `python -m sf.loop --proposer claude --model sonnet` makes real model calls; you must be signed in to `claude`. Prompts and replies are saved to `out/<run>/model/`.
+- `python -m sf.loop --proposer replay --from out/<claude-run>` replays a saved Claude run offline.
+
+**Approvals.** `owners.json` lists who may approve (`atharva`). To try the gate yourself, add your name there in your own copy. **Do not use `--simulated` for a real approval**: export always refuses simulated rows.
+
+**Pause.** Create a file named `PAUSE` in this folder. The loop stops before its next iteration and export refuses.
+
+**The reserve slice** (`python -m sf.evaluate out/<run> --reserve`) can be read **once** per project (`out/reserve-ledger.jsonl`). Leave it alone unless you are doing the recovery step in [CONTROLLED_FAILURE.md](CONTROLLED_FAILURE.md).
+
+## What ran (UTC, 2026-12-13/14; all by Claude in this repository unless marked)
+
+| What | Result | Record |
+| :--- | :--- | :--- |
+| Data slices built twice from the Oct 9 source file | byte-identical | `data/DATA.md`, `1cb811f` |
+| Fault catalogue (8 dev, 8 held-out) committed before any suite | — | `faults/catalogue.json`, `1cb811f` |
+| Contract, premortem, tests, 11 failure-case predictions committed before `sf/` | tests fail on import | `ecef57f` |
+| Unit tests after implementation | 25/25 (after fixing 1 code bug and 2 test mistakes; FRICTIONAL) | `f8b6d76` |
+| Failure cases | **10 held, 1 broke** (FC09: fares shuffled between rows, invisible). FC10 prediction wrong | `out/failcases/report.md` |
+| Heuristic loop, v0 | plateau, 2/8 dev faults: proposals truncated by the budget, never re-offered (bug) | `out/run-20261213-heuristic-v0-truncated/` |
+| Heuristic loop, v1 | plateau, **7/8** dev faults (D03 uncaught), 7 tests, 28 rejected as redundant | `out/run-20261213-heuristic/` |
+| **Controlled-failure trigger:** evaluate the unapproved v1 suite | held-out faults on held-out data **1/8** [0.02, 0.47]; **3 tests noisy** on clean held-out | `out/run-20261213-heuristic/eval/report.md` |
+| dbt cross-check (scratch copy, **fixture** approval) | dev 8/8 pass; held-out: the same 3 tests fail | `out/evidence/dbt-crosscheck-heuristic.txt` |
+| Independent reviewer (Claude subagent, fresh context) | see `review/` | [AUDIT_NOTE.md](AUDIT_NOTE.md) |
+
+## What did not run, or is not done
+
+- **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
+- **No human approval and no real export.** `approvals/` is empty and `dbt_project/tests/` has no `sf_*.sql`. Both wait for Atharva.
+- **No recovery and no reserve evaluation yet** ([CONTROLLED_FAILURE.md §4](CONTROLLED_FAILURE.md#4-recovery-atharvas-decision-not-yet-done)).
+- **No stranger run yet** ([STRANGER-RUN.md](STRANGER-RUN.md)). **No demo recording yet** ([DEMO.md](DEMO.md)).
+- Not tested on a machine other than this Mac, or on another Python version.
+
+## The packet
+
+The ten documents are in [`packet/`](packet/README.md). The evidence chain also runs through [CONTRACT.md](CONTRACT.md), [PREMORTEM.md](PREMORTEM.md), [CONTROLLED_FAILURE.md](CONTROLLED_FAILURE.md), [AUDIT_NOTE.md](AUDIT_NOTE.md), [SIGNOFF.md](SIGNOFF.md), [DRIVERS_SEAT.md](DRIVERS_SEAT.md), [STRANGER-RUN.md](STRANGER-RUN.md), [DEMO.md](DEMO.md), [SOURCES.md](SOURCES.md) and [FRICTIONAL.md](FRICTIONAL.md).

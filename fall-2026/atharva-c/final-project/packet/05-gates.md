@@ -1,0 +1,37 @@
+# 05 · Gates
+
+*Drafted by Claude from `sf/approve.py`, `sf/gate.py`, `sf/export.py`.*
+
+## Gate 1: approve a suite for export (the human gate)
+
+**Who:** a name in [owners.json](../owners.json) (`atharva`).
+
+**What the approver sees** (`python -m sf.approve out/<run> --approver atharva`):
+
+1. The proposer, the loop's exit and reason, and which dev faults were and were **not** caught.
+2. For each test: its id, type, `error_if`, the rationale, **the exact SQL** that will run, and its failing-row counts on clean dev data and on each dev fault. The approver answers "reviewed? [y/N]" for each test.
+3. The fingerprint: SHA-256 over {suite, scorecard, data SHA, dev catalogue SHA}. The approver must type its first 12 characters. A mismatch records nothing.
+4. The choice: `approve`, `reject` or `defer`, plus an optional note.
+
+**How the yes is bound to what was seen.**
+
+- The approval row stores the fingerprint and the ids marked reviewed.
+- At export, E2 recomputes the fingerprint from `proposal.json`, so an edit after approval is refused (FC07).
+- E3 re-runs the suite and compares counts, so a data change after approval is refused (FC08).
+- E4 requires every test to have been marked reviewed.
+- E5 expires the approval after 7 days.
+- A later `reject` or `defer` for the same fingerprint revokes the yes, because the latest row wins.
+
+**What the approver does *not* see at this gate.** Held-out results. The evaluation runs after export. A person who wants them first can run `sf.evaluate` before approving, but then the held-out slice is spent for that suite ([CONTROLLED_FAILURE.md §4](../CONTROLLED_FAILURE.md#4-recovery-atharvas-decision-not-yet-done)).
+
+**Refusal, deferral.** `reject` and `defer` are recorded and never allow export. Export prints every failed check by code.
+
+**Status:** no human approval has been recorded yet. The only approvals so far are fixtures inside scratch copies (failure cases FC06–FC08 and the dbt cross-check), never in `approvals/`.
+
+## Gate 2: the recovery decision
+
+After an evaluation shows noise or misses, a person chooses what to drop, widen or keep, and records it with `sf.revise --by <name> --why "<reason>"`. The revised suite goes back through Gate 1. The decision is not automated, because it trades alert noise against catching faults on columns the dev catalogue never touched. That is a judgment about the team that will receive the alerts ([DRIVERS_SEAT.md](../DRIVERS_SEAT.md)).
+
+## Gate 3: changing the rules
+
+`budget.json`, `owners.json`, `faults/catalogue.json` and `data/` are writable by no code path (`PROTECTED` in `sf/policy.py`). Changing them takes a dated, committed edit by Atharva.
