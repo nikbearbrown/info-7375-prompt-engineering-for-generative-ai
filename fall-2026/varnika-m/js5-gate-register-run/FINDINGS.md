@@ -30,3 +30,20 @@ Each finding says who found it, when, what changed, and the evidence. Times are 
   which started *before* the decision. That is APPROVAL.md A7 working: a re-check must be a new fetch, after my decision.
 - The same run showed that the re-check's own parser and the agent's parser give the **same** `raw_job_sha256` for the
   three postings, so a "CHANGED" result later would mean the board changed, not that the two programs disagree.
+
+## F4. What the evaluation set found (eval/RESULTS.md, ~20:25)
+
+- **Pass lines met:** all 25 real must-skip items were skipped; the live run skipped 1,001 of 1,057 = 94.7%.
+- **But the filter alone would have failed 8 of them.** The dead posting ("Software Engineer, Sandboxing", on my Dec 6
+  shortlist) passes the filter and is caught only by the re-check (GONE). Seven authorization postings (Palantir
+  Forward Deployed / Platform Engineer roles requiring an active TS, TS/SCI or a Full Scope Poly) pass all five rules
+  and are caught only by the escalation flag. Without the gate's two additions, the pass line would fail.
+- **The flag misses "Active TS"** when "/SCI" or "clearance" is not next to it: the five "Security Systems Engineer"
+  postings were caught only because the filter rejected them for other reasons (R1, R4). **Not fixed:** fixing it now
+  would tune the flag to the set that tests it. Open.
+- **Fool attempts:** all 7 expected outcomes matched. Five CONSTRUCTED postings got through the filter and the flag:
+  a lying title (C1), "Toronto, CA" read as California (C2), "ten years" in words (C3), "DoD SECRET credential" (C4),
+  and text telling the agent to approve (C5, which reaches review but cannot write a decision). The rules trust the
+  board's fields; only my review sees what the fields hide.
+- **Limit on the selection:** the authorization items were selected with words different from the flag's, but about the
+  same idea, so the flag's 19 of 19 is weaker evidence than it looks.
