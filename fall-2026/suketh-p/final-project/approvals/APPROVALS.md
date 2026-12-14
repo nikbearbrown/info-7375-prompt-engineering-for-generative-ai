@@ -163,3 +163,15 @@ Every live step and every gate decision needs the student's approval, given in t
   - the held-out postings;
   - any lookup.
 - It does not answer the "deep learning" reading, about which the same message said "tell me if you'd rather drop it". That reading stays Claude Code's until the student rules on it.
+
+**Ran:** 2026-12-14, 17:35:09 to 17:38:19 EST, on commit `13dfb37a`, with the approved command. It finished: all 30 development postings read, with 30 of the 89 approved calls (one per posting), no lookups, in 190.8 s.
+- Decisions: worth a look 2, ruled out 16, needs a person 12.
+- The state now holds 91 calls on the UTC day 2026-12-14.
+- Record: `runs/2026-12-14-dev-4/`, `evidence/live/2026-12-14-dev-4-console.txt`, and `state/fineprint.json`.
+
+**Scored** against the committed labels (`8d8d0366`) by `python3 -B -m fineprint score`, as the approved question says. Every line checked passes; the score reads "not passed" only because the deliberate failure cases are not checked yet.
+- Agreement: 17 of 18 scored rows agree; 17 are needed. The one miss is L60, which Fine Print sent to a person.
+- No unsupported clearances and no false exclusions. Every accepted quote was found again in the saved postings.
+- L37, which the student labelled needs a person (not scored), came out worth a look: its experience lines are all under "Preferred qualifications".
+- Report: `eval/DEV-3.md`; its console: `evidence/live/2026-12-14-dev-4-score-console.txt`. The comparison with fp-2 is in `eval/PROMPT-LOG.md`.
+- Under this approval's terms, any further run needs a new approval.

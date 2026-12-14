@@ -6,7 +6,7 @@ Each change to the reader's prompt (`fineprint/prompt.py`) gets a new `PROMPT_VE
 |---|---|---|---|
 | fp-1 | `6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81` | The first version (plan Task 6) | Run `2026-12-14-dev-2`, D1's rerun (`eval/DEV-1.md`): **FAIL** by rule 10. Agreement 13 of 18, with 17 needed. Unsupported clearances 3 (L29, L36, L42). False exclusions 0 |
 | fp-2 | `01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631` | One line after the strengths (below), commit `428c76e9` | Run `2026-12-14-dev-3`, D2 (`eval/DEV-2.md`): **FAIL** by rule 10. Agreement 16 of 18, with 17 needed. Unsupported clearances 0. False exclusions 0 |
-| fp-3 | `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad` | Experience lines: a kind of experience without a number is recorded, and an amount without a number is abstained on (below), commit `948c7d9b` | Not run yet: D3 waits for the student's approval |
+| fp-3 | `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad` | Experience lines: a kind of experience without a number is recorded, and an amount without a number is abstained on (below), commit `948c7d9b` | Run `2026-12-14-dev-4`, D3 (`eval/DEV-3.md`): every line checked passes. Agreement 17 of 18, with 17 needed. Unsupported clearances 0. False exclusions 0. The deliberate failure cases are not checked yet |
 
 ## fp-2, 2026-12-14
 
@@ -80,4 +80,17 @@ Nothing else in the prompt changed.
 - The ten other lines without a number are read afresh. A line with an amount word ("strong", "significant", "deep") still goes to a person. A line naming a field Alex's background does not name goes to a person by answer 2c.
 - Claude reads every posting afresh on each run, so other rows can change too. L60 stays needs a person. D3 measures it.
 
-**After.** D3's result goes here once it has run.
+**After** (run `2026-12-14-dev-4`, D3, 17:35 to 17:38 EST, `eval/DEV-3.md`). Every line of rule 10 that was checked passes. The score reads "not passed" only because the deliberate failure cases are not checked yet: no deliberate run was given.
+- Agreement: 17 of 18 scored rows agree, with 17 needed. fp-2 had 16. The one miss is L60, as expected, and Fine Print sent it to a person.
+- Unsupported clearances: 0. False exclusions: 0. Every accepted quote was found again in the saved postings (57 rechecked).
+- Two decisions changed from D2:
+  - L06 went from needs a person to worth a look, as labelled. Claude recorded its experience line as required, with the field "building large-scale backend systems or infrastructure" and no years. Code found "infrastructure" in Alex's data infrastructure work, since "or" means any one part.
+  - L37 went from needs a person to worth a look. The student labelled it needs a person, so the row is not scored. Claude recorded its experience and education lines from the posting's "Preferred qualifications" list, which by rule 3 can never rule Alex out. The student's label rests on the hands-on test work under "You might thrive in this role if you", where no line uses the word "experience", and Claude recorded nothing from those lines for experience. In D2, Claude abstained on the preferred experience line, so L37 went to a person.
+- Experience records with a field and no years: 6. L05, L22, L41 and L50 went to a person by answer 2c. L06 and L37 came out worth a look.
+- Amount without a number: Claude abstained on each such line ("strong", "significant", "deep", "demonstrated track record": L14, L15, L34, L39, L47), so no record needed the code's flag.
+- Misreads: 6, against 4. The new ones are L37 experience (preferred, labelled required) and L38 experience (either_or, labelled required); neither changes a scored decision.
+- Abstentions where the label states a requirement: 8, against 15.
+
+**What it leaves.**
+- L60 still goes to a person: the posting gives "Dublin" and no country.
+- L37 shows a gap fp-3 opens. When a posting's only explicit experience lines are preferences, a posting the student would send to a person can now come out worth a look. On the held-out postings, a case like it that the student labelled ruled out would count as an unsupported clearance.
