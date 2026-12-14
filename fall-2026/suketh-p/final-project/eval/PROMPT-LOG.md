@@ -90,7 +90,7 @@ Nothing else in the prompt changed.
 - Amount without a number: no experience record came from a line that pairs an amount word with experience and gives no number, so the code's flag had nothing to catch.
   - Claude abstained on experience in L14, L15, L34, L39 and L47, whose experience lines ask for an amount ("strong", "significant", "deep", "demonstrated track record").
   - Seven other postings have such a line: L17, L24, L25, L30, L32, L36 and L56. In each, Claude took its experience record from another line.
-  - Corrected at 17:53 EST: the first wording of this line (commit `9fe4f9a3`) said Claude abstained on each such line. A scan of the saved replies, which printed no posting text, found the seven.
+  - Corrected at 17:50 EST: the first wording of this line (commit `9fe4f9a3`) said Claude abstained on each such line. A scan of the saved replies, which printed no posting text, found the seven.
 - Misreads: 6, against 4. The new ones are L37 experience (preferred, labelled required) and L38 experience (either_or, labelled required); neither changes a scored decision.
 - Abstentions where the label states a requirement: 8, against 15.
 
