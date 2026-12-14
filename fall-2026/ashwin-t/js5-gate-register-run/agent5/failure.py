@@ -158,8 +158,9 @@ ATTENTION_LABEL = ("PLANTED: copies of one real posting with new ids, marked liv
 
 def attention_demo(root: Path, run_id: str, copies: int = 8, board: str = "klaviyo", job_id: str = "8041054003",
                    now=None, scope_date: str = gate.SCOPE_DATE) -> int:
-    """APPROVAL.md A6 (attention budget of five) on a PLANTED long queue. Real runs never reach it: the liveness
-    budget (config/budgets.json) rechecks at most two kept postings, and the rest are deferred (F2). Here
+    """APPROVAL.md A6 (attention budget of five) on a PLANTED long queue. The real runs of 2026-12-13 never reached it:
+    the liveness budget (config/budgets.json) then rechecked at most two kept postings, and the rest were deferred
+    (F2). Ashwin raised it to five that evening (packet/gates.md). Here
     `copies` copies of one real kept posting are planted, all marked live, in a copy of the run; `gate show`
     runs in the copy. Exit 0 if exactly five were reviewed and the rest deferred for attention, 1 otherwise,
     2 refused to run."""

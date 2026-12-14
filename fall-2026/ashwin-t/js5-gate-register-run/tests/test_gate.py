@@ -260,25 +260,27 @@ class Gate(unittest.TestCase):
         k = [job(8000 + i, "Software Engineer", KEEP_CONTENT) for i in range(7)] + [job(100)]
         self.make("a-seeded", k)
         p, _ = gate.build_proposal(self.root, "a-seeded")
-        # liveness budget 2 (config/budgets.json): the two top-ranked kept postings are rechecked and reviewed;
-        # the other five are deferred, none silently approved (A6, ruling F2)
-        self.assertEqual([i["key"] for i in p["reviewed"]], ["greenhouse/klaviyo/8000", "greenhouse/klaviyo/8001"])
-        self.assertEqual(len(p["deferred"]), 5)
-        self.assertEqual(p["deferred_why"]["greenhouse/klaviyo/8002"], "availability not checked (F2)")
+        # liveness budget 5 (config/budgets.json, raised from 2 by Ashwin on 2026-12-13 to match A6): the five
+        # top-ranked kept postings are rechecked and reviewed; the other two are deferred, none silently approved
+        self.assertEqual([i["key"] for i in p["reviewed"]], [f"greenhouse/klaviyo/{8000 + i}" for i in range(5)])
+        self.assertEqual(p["deferred"], ["greenhouse/klaviyo/8005", "greenhouse/klaviyo/8006"])
+        self.assertEqual(p["deferred_why"]["greenhouse/klaviyo/8005"], "attention budget (A6)")
         self.assertEqual(gate.overall(p), "approvable")
 
-    def test_F2_three_kept_on_one_board_two_checked_one_deferred(self):
+    def test_F2_three_kept_on_one_board_all_checked_within_liveness_five(self):
+        # With liveness 2 (before 2026-12-13) the third klaviyo posting was deferred; with liveness 5 all four kept
+        # postings, on both boards, are rechecked, so nothing is deferred for an unchecked availability.
         k0, h = standard_jobs()
         k = k0 + [job(8001, "Software Engineer", KEEP_CONTENT), job(8002, "Software Engineer", KEEP_CONTENT)]
         self.make("a-seeded", k, h)
         live = json.loads((self.root / "runs/a-seeded/checks.json").read_text())["_liveness"]
-        self.assertEqual([(c["board"], c["id"]) for c in live], [("klaviyo", "8000"), ("klaviyo", "8001")])
+        self.assertEqual([(c["board"], c["id"]) for c in live],
+                         [("klaviyo", "8000"), ("klaviyo", "8001"), ("klaviyo", "8002"), ("hubspotjobs", "500")])
         p, _ = gate.build_proposal(self.root, "a-seeded")
-        self.assertEqual(len(p["reviewed"]), 2)
-        self.assertEqual(p["deferred"], ["greenhouse/klaviyo/8002"])
+        self.assertEqual(p["deferred"], [])
         self.assertEqual(gate.overall(p), "approvable")
         self.assertEqual(self.show("a-seeded"), 0)
-        self.assertIn("availability not checked (F2)", (self.root / "runs/a-seeded/gate-proposal.md").read_text())
+        self.assertNotIn("availability not checked (F2)", (self.root / "runs/a-seeded/gate-proposal.md").read_text())
 
     def test_changed_report_is_not_yet_and_other_date_is_escalated(self):
         self.make("a-seeded")

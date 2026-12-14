@@ -44,9 +44,21 @@
   [18:56](../evidence/skip-split-2026-12-13T18-56-41Z-live.md), [19:14](../evidence/skip-split-2026-12-13T19-14-09Z-live.md),
   [22:20](../evidence/skip-split-2026-12-13T22-20-40Z-live.md), [23:01](../evidence/skip-split-2026-12-13T23-01-39Z-live.md)).
   On real data every skip came from the filter.
-- **Attention budget (A6):** real runs never reach five: the liveness budget rechecks at most two kept postings,
-  and the rest are deferred (F2). A **PLANTED** queue of nine (eight copies of the real kept posting, marked live
+- **Attention budget (A6):** the four real runs of 2026-12-13 never reached five: the liveness budget then
+  rechecked at most two kept postings, and the rest were deferred (F2). Ashwin raised it to five on 2026-12-13
+  (below); no live run has kept more than one posting since. A **PLANTED** queue of nine (eight copies of the real kept posting, marked live
   without any request, in a copy of the recovery run): five reviewed, four deferred for attention
   ([attention-result.json](../evidence/attention-overflow-8-2026-12-13T22-16-23Z/attention-result.json)).
+- **Liveness budget decision (Ashwin's words, typed in chat on 2026-12-13, pasted verbatim by Claude Code).**
+  Asked whether to keep the liveness budget at two (shortly before 19:36 ET):
+  > I would raise the liveness budget from two to five to match my attention budget, while keeping the overall request and time limits. Anything that cannot be verified within those limits should be deferred.
+
+  Told by Claude Code that five would exceed the 12-attempt total, which the config refuses to load (before the
+  commit that applied it):
+  > I approve increasing the total request budget to 15 and the liveness budget to 5. Keep the existing 120-second time limit. Any posting that cannot be verified within these limits should be deferred.
+
+  Applied by Claude Code in [config/budgets.json](../config/budgets.json) (`max_attempts` 15, `liveness.initial` 5,
+  `wall_seconds` 120 unchanged). Two tests that encoded the old budget were updated, not removed
+  (`test_attention_budget_reviews_five_and_defers_the_rest`, `test_F2_three_kept_on_one_board_all_checked_within_liveness_five`).
 - **Earlier gates:** JS2's [GATE.md](../../js2-loop-tools-diff/GATE.md); JS4's S7 approval in
   [agent5/approve.py](../agent5/approve.py) (kept, not used in JS5).
