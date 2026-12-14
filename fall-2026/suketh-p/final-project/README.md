@@ -52,7 +52,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 
 ## Get it: this folder only
 
-The course repository holds every student's work and is about 4 GB. These commands download only this folder, about 6.4 MB:
+The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 6.4 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print
