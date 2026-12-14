@@ -20,6 +20,10 @@ Base rates: Run 3 found 91 new postings in the 7 days since Run 2 and kept 0. Ru
 - I'm wrong if: new postings land outside 80–90, or any posting is kept.
 Added 2026-12-14: this prediction is judged on the live run whose state is saved.
 
+## After: the next live run (2026-12-14)
+- Actual: the saved run (Run 1) found 97 new postings (Stripe 63, Notion 6, Duolingo 7, Robinhood 21) and kept 0.
+- Prediction held: no — kept 0 as expected, but 97 is outside the strict 80–90, and by the rule written before the run, outside is wrong. The range was set from Run 3's 7-day gap; this run came 8 days after Run 3.
+
 ## Before: tests after each build (2026-12-12)
 693 today, all passing.
 - Expected: more than 693 tests after the final's builds, all passing.
@@ -31,3 +35,7 @@ Both runs read state version 4; the second starts 2 seconds after the first. The
 - Expected: the first run saves state version 5. The second run is rejected as stale; its report records the rejection and the version it found (5). The rejected run writes no proposal and no notes.md entry. Its state is kept for inspection as evidence/state_rejected_<time>.json, not in state/.
 - Confidence: 80%
 - I'm wrong if: both runs save, the rejected run writes a proposal or a notes entry, or the rejected state lands anywhere other than evidence/. If the runs don't overlap and the second saves version 6, the demo is rerun, not reported (FINAL_CONTRACT.md §4) — that outcome voids this prediction rather than falsifying it.
+
+## After: two live writers (2026-12-14)
+- Actual: Run 1 (started 18:39:58 UTC) read state version 4 and saved version 5, finished with exit code 0 (the one board failure is the deliberately fake board, as designed), wrote proposals/proposal-v5.md empty — no postings kept — and added 214 notes.md entries. Run 2 (started 18:40:00 UTC) also read version 4 and was rejected as stale ("read version 4, file at version 5"), ended incomplete with exit code 3, wrote no proposal and no notes entry, and its state was kept as evidence/state_rejected_2026-12-14T184000Z.json, not in state/. Console files: review/two_writers_1_2026-12-14.txt and review/two_writers_2_2026-12-14.txt (renamed from A/B, which are JS4's notes watchers inside every run, not these two runs).
+- Prediction held: yes — every point: first run saved, second rejected with the version it found, no proposal or notes from the rejected run, rejected state in evidence/.
