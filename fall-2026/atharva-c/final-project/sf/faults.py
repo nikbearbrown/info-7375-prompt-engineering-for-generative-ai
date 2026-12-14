@@ -16,12 +16,23 @@ from sf.db import Sandbox
 from sf.policy import Policy
 
 CATALOGUE = "faults/catalogue.json"
+ORACLES = "faults/oracles.json"
 
 
 def catalogue(policy: Policy) -> list[dict]:
     data = json.loads(policy.check_read(CATALOGUE).read_text())
     faults = data["faults"]
     return faults if policy.sees_heldout() else [f for f in faults if f["split"] == "dev"]
+
+
+def oracles(policy: Policy) -> dict:
+    """{fault id: oracle spec}. Role 'loop' cannot read this file (sf.policy LOOP_READ)."""
+    return json.loads(policy.check_read(ORACLES).read_text())["oracles"]
+
+
+def reseeded(fault: dict, k: int) -> dict:
+    """Seed k of a fault for the multi-seed spread: k = 0 is the catalogue itself."""
+    return fault if k == 0 else {**fault, "seed": fault["seed"] + 7919 * k}
 
 
 def digest(faults: list[dict]) -> str:

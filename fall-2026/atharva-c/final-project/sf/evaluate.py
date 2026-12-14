@@ -1,10 +1,13 @@
 """The evaluation that can say no (CONTRACT.md > Evaluation). The only module that reads held-out data and faults.
 
-    python -m sf.evaluate out/<run>              # held-out slice (Jan 11-20) + all 16 faults
-    python -m sf.evaluate out/<run> --reserve    # reserve slice (Jan 21-31), ONCE per project (out/reserve-ledger.jsonl)
+    python -m sf.evaluate out/<run>                       # held-out slice (Jan 11-20) + all 16 faults
+    python -m sf.evaluate out/<run> --seeds 10            # + the spread over 10 seeds per fault (seed 0 = catalogue)
+    python -m sf.evaluate out/<run> --baseline suites/<file>.json   # + a person-written suite, fault by fault
+    python -m sf.evaluate out/<run> --reserve             # reserve slice (Jan 21-31), ONCE per project
 
-Writes out/<run>/eval/ (or eval-reserve/): result.json, report.md. Exit 0 always when it ran:
-the numbers are the result, not a pass/fail of this command.
+Before scoring, each fault's oracle (faults/oracles.json) must pass on the clean slice and fail on the
+faulted copy: a fault that is not shown detectable is reported, and the catch rate is given both over
+all faults and over detectable faults. Writes out/<run>/eval*/: result.json, report.md.
 """
 
 from __future__ import annotations
@@ -12,16 +15,21 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
 
 from sf import faults as F
+from sf import spec as SP
 from sf.db import Sandbox
 from sf.loop import caught_by, score_test, utc
 from sf.policy import Policy, guarded_append, guarded_write
 
 SLICES = {"dev": "data/dev_clean.parquet", "heldout": "data/heldout_clean.parquet", "reserve": "data/reserve_clean.parquet"}
 LEDGER = "out/reserve-ledger.jsonl"
+# The October pitch film's acceptance targets ("at least 15/18 faults", "no more than 5% clean false alarms",
+# "no worse than the authored suite"), applied here to the held-out cell.
+TARGET_CATCH, TARGET_FALSE_ALARM = 15 / 18, 0.05
 
 
 def wilson(k: int, n: int, z: float = 1.96):
@@ -34,35 +42,74 @@ def wilson(k: int, n: int, z: float = 1.96):
     return [round(mid - half, 3), round(mid + half, 3)]
 
 
-def cell(sb, suite, clean, faults, prefix):
+def detectable(sb, clean: str, fault: dict, oracle: dict, table: str) -> bool:
+    """The oracle passes on the clean slice and fails on the faulted copy (the fault is (re)applied into `table`)."""
+    F.apply(sb, clean, table, fault)
+    o = SP.validate(oracle, sb.columns(clean))
+    return sb.failing(o, clean) <= o["error_if"] < sb.failing(o, table)
+
+
+def cell(sb, suite, clean, faults, prefix, oracles):
     tables = {f["id"]: f"{prefix}__{f['id']}" for f in faults}
     for f in faults:
         F.apply(sb, clean, tables[f["id"]], f)
     rows = {t["id"]: score_test(sb, t, clean, tables) for t in suite}
     noisy = [{"id": t["id"], "clean_failing": rows[t["id"]]["clean"], "error_if": t["error_if"]}
              for t in suite if rows[t["id"]]["clean"] > t["error_if"]]
+    n_rows = sb.row_count(clean)
     per = {}
     for f in faults:
         fid = f["id"]
         by = [t["id"] for t in suite if fid in caught_by(t, rows[t["id"]])]
         lost = [t["id"] for t in suite if rows[t["id"]][fid] > t["error_if"] and rows[t["id"]]["clean"] > t["error_if"]
                 and rows[t["id"]][fid] > rows[t["id"]]["clean"]]
-        per[fid] = {"caught": bool(by), "by": by, "fires_but_noisy": lost, "kind": f["kind"], "column": f["column"]}
+        det = detectable(sb, clean, f, oracles[fid], tables[fid])
+        per[fid] = {"caught": bool(by), "by": by, "fires_but_noisy": lost, "kind": f["kind"], "column": f["column"],
+                    "detectable": det}
     k = sum(p["caught"] for p in per.values())
+    d = sum(p["detectable"] for p in per.values())
+    kd = sum(p["caught"] for p in per.values() if p["detectable"])
     return {"clean": clean, "faults": per, "caught": k, "n": len(faults), "rate_ci95": wilson(k, len(faults)),
-            "noisy": noisy, "counts": rows}
+            "detectable": d, "caught_of_detectable": kd, "noisy": noisy,
+            "false_alarm_rate": round(len(noisy) / len(suite), 4) if suite else None,
+            "clean_rows": n_rows, "counts": rows}
 
 
-def evaluate(root: Path, suite: list, other: str = "heldout") -> dict:
+def run_cells(sb, suite, other, cat, oracles, seed=0, tag=""):
+    dev_f = [F.reseeded(f, seed) for f in cat if f["split"] == "dev"]
+    ho_f = [F.reseeded(f, seed) for f in cat if f["split"] == "heldout"]
+    return {"dev_faults_on_dev": cell(sb, suite, "dev", dev_f, f"dd{tag}{seed}", oracles),
+            "heldout_faults_on_other": cell(sb, suite, other, ho_f, f"oh{tag}{seed}", oracles),
+            "dev_faults_on_other": cell(sb, suite, other, dev_f, f"od{tag}{seed}", oracles)}
+
+
+def evaluate(root: Path, suite: list, other: str = "heldout", seeds: int = 1, baseline: list | None = None) -> dict:
     pol = Policy(root, "evaluate")
     sb = Sandbox({"dev": root / SLICES["dev"], other: root / SLICES[other]}, pol)
-    cat = F.catalogue(pol)
-    dev_f = [f for f in cat if f["split"] == "dev"]
-    ho_f = [f for f in cat if f["split"] == "heldout"]
-    return {"suite_size": len(suite), "other_slice": other,
-            "dev_faults_on_dev": cell(sb, suite, "dev", dev_f, "dd"),
-            "heldout_faults_on_other": cell(sb, suite, other, ho_f, "oh"),
-            "dev_faults_on_other": cell(sb, suite, other, dev_f, "od")}
+    cat, oracles = F.catalogue(pol), F.oracles(pol)
+    res = {"suite_size": len(suite), "other_slice": other, "seeds": seeds,
+           **run_cells(sb, suite, other, cat, oracles, 0, "s")}
+    spread = {k: [res[k]["caught"]] for k in ("dev_faults_on_dev", "heldout_faults_on_other", "dev_faults_on_other")}
+    per_fault = {fid: int(p["caught"]) for k in spread for fid, p in res[k]["faults"].items() if k != "dev_faults_on_other"}
+    for s in range(1, seeds):
+        r = run_cells(sb, suite, other, cat, oracles, s, "s")
+        for k in spread:
+            spread[k].append(r[k]["caught"])
+        for k in ("dev_faults_on_dev", "heldout_faults_on_other"):
+            for fid, p in r[k]["faults"].items():
+                per_fault[fid] += int(p["caught"])
+    res["seed_spread"] = spread
+    res["per_fault_catch_count"] = per_fault
+    if baseline is not None:
+        cols = sb.columns("dev")
+        b = [SP.validate(t, cols) for t in baseline]
+        res["baseline"] = {"suite_size": len(b), **run_cells(sb, b, other, cat, oracles, 0, "b")}
+    return res
+
+
+def _cellrow(name, c):
+    return (f"| {name} | {c['caught']}/{c['n']} | {c['caught_of_detectable']}/{c['detectable']} | {c['rate_ci95']} | "
+            f"{len(c['noisy'])}/{len(c['counts']) or 0} |")
 
 
 def report(res: dict, run_id: str, status: str) -> str:
@@ -70,28 +117,62 @@ def report(res: dict, run_id: str, status: str) -> str:
     span = {"heldout": "Jan 11-20", "reserve": "Jan 21-31"}[o]
     a, b, c = res["dev_faults_on_dev"], res["heldout_faults_on_other"], res["dev_faults_on_other"]
     L = [f"# Evaluation of {run_id} ({status})", "",
-         f"Suite of {res['suite_size']} tests. A fault is caught when some test fails on the faulted copy **and** "
-         "passes on the same clean slice. A test that fails on clean rows gets no credit on that slice.", "",
-         "| cell | caught | 95% Wilson | noisy tests on its clean slice |", "| :--- | ---: | :--- | ---: |",
-         f"| dev faults on dev data (tuned on: **not evidence**) | {a['caught']}/{a['n']} | {a['rate_ci95']} | {len(a['noisy'])} |",
-         f"| dev faults on {o} data ({span}): data shift | {c['caught']}/{c['n']} | {c['rate_ci95']} | {len(c['noisy'])} |",
-         f"| **held-out faults on {o} data ({span}): the generalisation number** | **{b['caught']}/{b['n']}** | {b['rate_ci95']} | {len(b['noisy'])} |",
-         "", f"## Noisy on clean {o} data (fails on rows nobody faulted)", ""]
-    L += [f"- `{n['id']}`: {n['clean_failing']} failing rows (error_if {n['error_if']})" for n in b["noisy"]] or ["- none"]
-    L += ["", f"## Held-out faults on {o} data", "", "| fault | kind | column | caught | by | fires but noisy |",
-          "| :--- | :--- | :--- | :--- | :--- | :--- |"]
+         f"Suite of {res['suite_size']} tests. A fault is **caught** when some test fails on the faulted copy **and** "
+         "passes on the same clean slice; a test that fails on clean rows gets no credit on that slice. "
+         "Before scoring, each fault's oracle (`faults/oracles.json`) must pass on the clean slice and fail on the "
+         "faulted copy, or the fault is **not shown detectable**.", "",
+         "| cell | caught | caught of detectable | 95% Wilson (all) | false alarms: noisy tests / suite |",
+         "| :--- | ---: | ---: | :--- | ---: |",
+         _cellrow("dev faults on dev data (tuned on: **not evidence**)", a),
+         _cellrow(f"dev faults on {o} data ({span}): data shift", c),
+         _cellrow(f"**held-out faults on {o} data ({span}): the generalisation number**", b), "",
+         f"False-alarm denominator: the number of tests in the suite; a test is a false alarm on a slice when it fails "
+         f"on that slice's clean rows ({b['clean_rows']} rows here).", "",
+         "## Pitch targets (from the October film), held-out cell", "",
+         f"- Catch at least 15/18 of faults ({TARGET_CATCH:.0%}): **{b['caught']}/{b['n']} = {b['caught'] / b['n']:.0%}, "
+         f"{'met' if b['caught'] / b['n'] >= TARGET_CATCH else 'NOT met'}**.",
+         f"- At most 5% clean false alarms: **{b['false_alarm_rate']:.0%} ({len(b['noisy'])}/{res['suite_size']} tests), "
+         f"{'met' if (b['false_alarm_rate'] or 0) <= TARGET_FALSE_ALARM else 'NOT met'}**."]
+    if "baseline" in res:
+        bb = res["baseline"]["heldout_faults_on_other"]
+        L.append(f"- No worse than the person-written baseline: generated {b['caught']}/{b['n']} vs baseline "
+                 f"{bb['caught']}/{bb['n']}: **{'met' if b['caught'] >= bb['caught'] else 'NOT met'}**.")
+    else:
+        L.append("- No worse than the person-written suite: **not measured** (no `--baseline` given).")
+    sp = res["seed_spread"]
+    if res["seeds"] > 1:
+        L += ["", f"## Seed spread ({res['seeds']} seeds per fault; seed 0 = the catalogue)", "",
+              "| cell | caught per seed | min | median | max |", "| :--- | :--- | ---: | ---: | ---: |"]
+        for k, name in (("dev_faults_on_dev", "dev faults on dev"), ("dev_faults_on_other", f"dev faults on {o}"),
+                        ("heldout_faults_on_other", f"held-out faults on {o}")):
+            v = sp[k]
+            L.append(f"| {name} | {', '.join(map(str, v))} | {min(v)} | {statistics.median(v)} | {max(v)} |")
+        L += ["", "Per fault, how many seeds it was caught on: " +
+              ", ".join(f"{fid} {n}/{res['seeds']}" for fid, n in res["per_fault_catch_count"].items()) + "."]
+    L += ["", f"## Noisy on clean {o} data (fails on rows nobody faulted)", ""]
+    L += [f"- `{n['id']}`: {n['clean_failing']} failing rows of {b['clean_rows']} (error_if {n['error_if']})"
+          for n in b["noisy"]] or ["- none"]
+    L += ["", f"## Held-out faults on {o} data, fault by fault", "",
+          "| fault | kind | column | detectable | caught | by | fires but noisy |" +
+          (" baseline caught |" if "baseline" in res else ""),
+          "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |" + (" :--- |" if "baseline" in res else "")]
     for fid, p in b["faults"].items():
-        L.append(f"| {fid} | {p['kind']} | {p['column'] or '-'} | {'yes' if p['caught'] else '**no**'} | "
-                 f"{', '.join(p['by']) or '-'} | {', '.join(p['fires_but_noisy']) or '-'} |")
+        row = (f"| {fid} | {p['kind']} | {p['column'] or '-'} | {'yes' if p['detectable'] else '**no**'} | "
+               f"{'yes' if p['caught'] else '**no**'} | {', '.join(p['by']) or '-'} | {', '.join(p['fires_but_noisy']) or '-'} |")
+        if "baseline" in res:
+            bp = res["baseline"]["heldout_faults_on_other"]["faults"][fid]
+            row += f" {'yes (' + ', '.join(bp['by']) + ')' if bp['caught'] else 'no'} |"
+        L.append(row)
     lost = [fid for fid, p in b["faults"].items() if not p["caught"] and p["fires_but_noisy"]]
-    L += ["", f"Held-out faults lost **only** to noise (a test fires on the fault but also on clean rows): "
-              f"{', '.join(lost) or 'none'}.", "",
+    L += ["", f"Held-out faults lost **only** to noise: {', '.join(lost) or 'none'}. "
+              "For one clean row, its faulted row and the check that fails, run `python -m sf.explain out/<run>`.", "",
           "## What this can and cannot show", "",
-          "- One table (NYC TLC yellow taxi), one month (January 2024), 5,000-row samples, one seed per fault.",
-          "- 8 held-out faults: the interval above is wide; one fault moves the rate by 12.5 points.",
-          "- The faults are faults *we thought of*. Catching all 16 says nothing about faults nobody planted.",
-          "- The clean slices are real records with real quirks; 'noisy' means 'fires on unfaulted data', which in "
-          "production would be an alert someone has to read, not necessarily a wrong rule.",
+          "- One table (NYC TLC yellow taxi), one month (January 2024), 5,000-row samples.",
+          f"- {'One seed per fault' if res['seeds'] == 1 else str(res['seeds']) + ' seeds per fault (which rows are changed, not which faults)'}; "
+          "8 held-out faults, so one fault moves the rate by 12.5 points and the interval is wide.",
+          "- The faults are faults *we thought of*; the oracles only prove each one *can* be caught by a simple check.",
+          "- The clean slices are real records with real quirks: a 'false alarm' is a test firing on unfaulted data, which "
+          "in production is an alert someone must read, not necessarily a wrong rule.",
           "- Dev faults on dev data were visible to the loop while it built the suite: that row is not evidence."]
     return "\n".join(L) + "\n"
 
@@ -116,11 +197,19 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m sf.evaluate")
     ap.add_argument("run")
     ap.add_argument("--reserve", action="store_true")
+    ap.add_argument("--seeds", type=int, default=1, help="seeds per fault for the spread (1-50; seed 0 = catalogue)")
+    ap.add_argument("--baseline", help="a JSON file with a person-written suite: a list of specs, or {\"tests\": [...]}")
     a = ap.parse_args(argv)
+    if not 1 <= a.seeds <= 50:
+        ap.error("--seeds must be between 1 and 50")
     root, run = Path.cwd().resolve(), Path(a.run)
     pol = Policy(root, "evaluate")
     prop = json.loads((run / "proposal.json").read_text())
     status = export_status(root, prop)
+    baseline = None
+    if a.baseline:
+        data = json.loads(pol.check_read(a.baseline).read_text())
+        baseline = data["tests"] if isinstance(data, dict) else data
     other = "reserve" if a.reserve else "heldout"
     if a.reserve:
         led = root / LEDGER
@@ -129,9 +218,10 @@ def main(argv=None) -> int:
             print(led.read_text())
             return 3
         guarded_append(pol, led, json.dumps({"at": utc(), "run_id": prop["run_id"], "fingerprint": prop["fingerprint"],
-                                             "status": status}))
-    res = evaluate(root, prop["suite"], other)
-    res.update({"run_id": prop["run_id"], "fingerprint": prop["fingerprint"], "status": status, "at": utc()})
+                                             "status": status, "seeds": a.seeds, "baseline": a.baseline}))
+    res = evaluate(root, prop["suite"], other, seeds=a.seeds, baseline=baseline)
+    res.update({"run_id": prop["run_id"], "fingerprint": prop["fingerprint"], "status": status, "at": utc(),
+                "baseline_file": a.baseline})
     out = run / ("eval-reserve" if a.reserve else "eval")
     guarded_write(pol, out / "result.json", json.dumps(res, indent=2, default=str) + "\n")
     md = report(res, prop["run_id"], status)
