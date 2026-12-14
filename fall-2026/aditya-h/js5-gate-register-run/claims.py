@@ -5,7 +5,7 @@ import pathlib
 
 
 def _compute(expr, data):
-    return eval(expr, {"__builtins__": {"len": len, "sum": sum, "round": round, "all": all, "set": set}}, dict(data))  # noqa: S307 - expressions are ours, in claims.json
+    return eval(expr, {"__builtins__": {"len": len, "sum": sum, "round": round, "all": all, "set": set}, **dict(data)})  # noqa: S307 - expressions are ours, in claims.json
 
 
 def graph(claims):
@@ -19,6 +19,8 @@ def graph(claims):
         got = _compute(ev["compute"], data if isinstance(data, dict) else {"data": data})
         if isinstance(got, float):
             got = round(got, 1)
+        if isinstance(got, tuple):
+            got = list(got)
         ok = got == c["value"] or (isinstance(got, (int, float)) and isinstance(c["value"], (int, float))
                                    and abs(got - c["value"]) < 0.05)
         out.append({**c, "status": "supported" if ok else "contradicted", "recomputed": got})

@@ -1,0 +1,150 @@
+[
+ {
+  "id": "C1",
+  "text": "The run evaluated 253 postings new since Dec 6",
+  "value": 253,
+  "evidence": {
+   "file": "runs/20261214T002429Z/run-summary.json",
+   "compute": "evaluated"
+  },
+  "status": "supported",
+  "recomputed": 253
+ },
+ {
+  "id": "C2",
+  "text": "It skipped 97.6% of them",
+  "value": 97.6,
+  "evidence": {
+   "file": "runs/20261214T002429Z/run-summary.json",
+   "compute": "100*skipped/evaluated"
+  },
+  "status": "supported",
+  "recomputed": 97.6
+ },
+ {
+  "id": "C3",
+  "text": "It proposed 6 postings, 2 of them escalated",
+  "value": [
+   6,
+   2
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/run-summary.json",
+   "compute": "[proposed, escalated]"
+  },
+  "status": "supported",
+  "recomputed": [
+   6,
+   2
+  ]
+ },
+ {
+  "id": "C4",
+  "text": "The evaluation set of 23 postings was skipped 100%",
+  "value": [
+   23,
+   100.0
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/evalset.json",
+   "compute": "[evaluated, skip_rate_pct]"
+  },
+  "status": "supported",
+  "recomputed": [
+   23,
+   100.0
+  ]
+ },
+ {
+  "id": "C5",
+  "text": "Aditya approved 5 and deferred 1",
+  "value": [
+   5,
+   1
+  ],
+  "evidence": {
+   "file": "approvals/db4f1202f7a087603c9e2527bd51d9e45326cc89b3fdac838ea7aba16ae09283.json",
+   "compute": "[sum(1 for v in items.values() if v == 'approve'), sum(1 for v in items.values() if v == 'defer')]"
+  },
+  "status": "supported",
+  "recomputed": [
+   5,
+   1
+  ]
+ },
+ {
+  "id": "C6",
+  "text": "Every acted-on posting was live in a fresh listing at act time (0 dead)",
+  "value": 0,
+  "evidence": {
+   "file": "runs/20261214T002429Z/act-proposal-batch1.json",
+   "compute": "len(dead) if answer == 'approve' else -1"
+  },
+  "status": "supported",
+  "recomputed": 0
+ },
+ {
+  "id": "C7",
+  "text": "5 postings went to the local review list and nothing was sent anywhere",
+  "value": [
+   5,
+   false
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/acted.json",
+   "compute": "[len(local_review_list), sent_anywhere]"
+  },
+  "status": "supported",
+  "recomputed": [
+   5,
+   false
+  ]
+ },
+ {
+  "id": "C8",
+  "text": "The controlled failure caught 6 dead postings among 65 stale ones",
+  "value": [
+   65,
+   6
+  ],
+  "evidence": {
+   "file": "runs/controlled-failure-attempt2/result.json",
+   "compute": "[total_items, total_dead]"
+  },
+  "status": "supported",
+  "recomputed": [
+   65,
+   6
+  ]
+ },
+ {
+  "id": "C9",
+  "text": "Attempt 1 of the controlled failure found no dead posting (prediction not triggered)",
+  "value": 0,
+  "evidence": {
+   "file": "runs/controlled-failure-attempt1/result.json",
+   "compute": "len(dead)"
+  },
+  "status": "supported",
+  "recomputed": 0
+ },
+ {
+  "id": "C10",
+  "text": "Changing one posting voids the real approval",
+  "value": "refuse",
+  "evidence": {
+   "file": "runs/20261214T002429Z/gate-demo.json",
+   "compute": "cases[\"one posting's title changed\"]['answer']"
+  },
+  "status": "supported",
+  "recomputed": "refuse"
+ },
+ {
+  "id": "C11",
+  "text": "The agent is right about 95% of the time",
+  "value": 95,
+  "evidence": null,
+  "status": "unsupported",
+  "recomputed": null
+ }
+]
