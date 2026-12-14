@@ -1,0 +1,10 @@
+{"t": 0.071, "worker": "B", "step": "S1", "memory_version": 1, "remembered": 1566}
+{"t": 0.458, "worker": "B", "step": "S2", "event": "fetch", "url": "https://api.ashbyhq.com/posting-api/job-board/ramp", "status": 200, "bytes": 3134880, "retry": false}
+{"t": 0.528, "worker": "B", "step": "S2", "event": "saved", "url": "https://api.ashbyhq.com/posting-api/job-board/ramp", "bytes": 3134880, "sha256": "cc73ac18bba6cbc0703fb6dca85b04c7bf27e280ee035771d237b10da64d604a", "edge_S2_S3": true}
+{"t": 0.589, "worker": "B", "step": "S3", "board": "ashby/ramp", "parsed": 185, "raw_recount": 185, "meta_total": null, "ids_unique": true, "count_equals_raw_recount": true, "titles_nonempty": true, "greenhouse_meta_total": "not-available"}
+{"t": 0.739, "worker": "B", "step": "S4", "board": "ashby/ramp", "new": 42, "gone": 34, "still": 143, "possibly_reposted": 0}
+{"t": 2.844, "worker": "B", "step": "S2", "event": "fetch", "url": "https://api.lever.co/v0/postings/palantir?mode=json", "status": 200, "bytes": 5871691, "retry": false}
+{"t": 2.888, "worker": "B", "step": "S2", "event": "saved", "url": "https://api.lever.co/v0/postings/palantir?mode=json", "bytes": 5871691, "sha256": "003dc5dd1fa1db6664d2c4c20399e7e0f8c83677556ba0373958e034748de0f5", "edge_S2_S3": true}
+{"t": 2.987, "worker": "B", "step": "S3", "board": "lever/palantir", "parsed": 302, "raw_recount": 302, "meta_total": null, "ids_unique": true, "count_equals_raw_recount": true, "titles_nonempty": true, "greenhouse_meta_total": "not-available"}
+{"t": 3.153, "worker": "B", "step": "S4", "board": "lever/palantir", "new": 22, "gone": 24, "still": 280, "possibly_reposted": 0}
+{"t": 3.176, "worker": "B", "step": "S5", "event": "notes-written", "version": 5, "store_log": [{"store": "notes", "writer": "B", "event": "write", "base": 4, "new": 5}]}

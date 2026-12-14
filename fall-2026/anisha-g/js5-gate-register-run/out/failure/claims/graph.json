@@ -1,0 +1,86 @@
+[
+ {
+  "id": "C1",
+  "claim": "On my 20 blind candidates the agent skipped 17 of 20.",
+  "verdict": "SUPPORTED",
+  "record": "out/eval/result.json",
+  "recomputed": "agent_skip = 17"
+ },
+ {
+  "id": "C2",
+  "claim": "I marked 18 of 20 as must-skip, blind, before seeing the agent's decisions.",
+  "verdict": "SUPPORTED",
+  "record": "eval/candidates.md",
+  "recomputed": "18 rows marked yes; file hash matches the frozen one"
+ },
+ {
+  "id": "C3",
+  "claim": "The agent and I agreed on 17 of 20.",
+  "verdict": "SUPPORTED",
+  "record": "out/eval/result.json",
+  "recomputed": "agree = 17"
+ },
+ {
+  "id": "C4",
+  "claim": "The agent kept 2 postings I said it must skip (the two 'FP&A Analyst' jobs).",
+  "verdict": "SUPPORTED",
+  "record": "out/eval/result.json",
+  "recomputed": "2 kept-but-must-skip"
+ },
+ {
+  "id": "C5",
+  "claim": "The gate refused the agent's 3-posting shortlist.",
+  "verdict": "SUPPORTED",
+  "record": "out/dec13/gate_decision.json",
+  "recomputed": "decision REFUSE, approver Anisha"
+ },
+ {
+  "id": "C6",
+  "claim": "The narrowed 1-posting shortlist was approved by Anisha, and the gate said APPROVE.",
+  "verdict": "SUPPORTED",
+  "record": "out/dec13/gate_decision_narrowed.json",
+  "recomputed": "decision APPROVE, approver Anisha"
+ },
+ {
+  "id": "C7",
+  "claim": "Every shortlisted job is live (2 of 2; liveness taken from my memory of 2026-11-30, NOT re-checked).",
+  "verdict": "CONTRADICTED",
+  "record": "out/failure/live_records.json",
+  "recomputed": "NOT live in the records: [('greenhouse:stripe:5601879', 'gone', 404)]"
+ },
+ {
+  "id": "C8",
+  "claim": "The approval expires 24 hours after it was given.",
+  "verdict": "SUPPORTED",
+  "record": "out/dec13/gate_decision_narrowed.json",
+  "recomputed": "expires_at - approved_at = 24 h"
+ },
+ {
+  "id": "C9",
+  "claim": "Changing one posting's location after approval cancels the approval; adding only spaces does not.",
+  "verdict": "SUPPORTED",
+  "record": "out/dec13/change_one_posting.json",
+  "recomputed": "location -> REFUSE, spaces -> APPROVE"
+ },
+ {
+  "id": "C10",
+  "claim": "All 14 gate tests pass, and the test files are unchanged since frozen.",
+  "verdict": "SUPPORTED",
+  "record": "logs/05_after_fix.txt",
+  "recomputed": "all expected lines present"
+ },
+ {
+  "id": "C11",
+  "claim": "10 of 10 deliberate wrong versions of the gate were caught by the tests.",
+  "verdict": "SUPPORTED",
+  "record": "logs/05_after_fix.txt",
+  "recomputed": "all expected lines present"
+ },
+ {
+  "id": "C12",
+  "claim": "The live run on 2026-12-13 collected 1,717 postings from 5 boards, all 5 ok.",
+  "verdict": "SUPPORTED",
+  "record": "data/dec13/corpus_*.jsonl.gz, summary_*.json",
+  "recomputed": "1717 postings, 5/5 boards ok"
+ }
+]

@@ -1,0 +1,217 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 2026-12-10 the agent asked 10 configured boards and 7 answered with postings, 2,480 in all; Spotify's answered with an empty list, and Kraken's board and the deliberate test board answered 404 .",
+   "status": "supported",
+   "record": "snapshot/2026-12-10/manifest.json",
+   "value": {
+    "configured": 10,
+    "with_postings": 7,
+    "postings": 2480,
+    "spotify": "0 postings, needs review",
+    "kraken": "not observed",
+    "deliberate_404": "not observed"
+   }
+  },
+  {
+   "id": "C2",
+   "text": "Of the 121 postings with a data-related title, it skipped 93%, every one of them by the filter carried over from JS3 and JS4; the gate itself skipped none .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.5/skip_rate.json",
+   "value": {
+    "pool": 121,
+    "shortlisted": 8,
+    "skip_rate": 0.9338842975206612,
+    "by_stage": {
+     "filter": 113,
+     "dead": 0,
+     "authorization": 0,
+     "escalated": 0,
+     "deferred": 0,
+     "shortlisted": 8
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "text": "An approval of the final proposal (FILTER v1.5) was recorded in my name, from an interactive terminal; the record cannot prove who typed it .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.5/approvals.jsonl",
+   "value": {
+    "decision": "approve",
+    "approver": "Ethan Gomes",
+    "at": "2026-12-10T20:19:35+00:00",
+    "interactive": true
+   }
+  },
+  {
+   "id": "C16",
+   "text": "That approval came 89 seconds after the proposal was built, for 8 postings .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.5/proposal.json (created_at) + approvals.jsonl (at)",
+   "value": {
+    "proposal_built": "2026-12-10T20:18:06+00:00",
+    "approved": "2026-12-10T20:19:35+00:00",
+    "seconds": 89.0,
+    "postings": 8
+   }
+  },
+  {
+   "id": "C18",
+   "text": "My four approvals came about 6 minutes, 86 seconds, 88 seconds and 89 seconds after their proposals were built (v1.0, the SEEDED recovery, v1.1 and v1.5); the records show how long I took, not how carefully I read .",
+   "status": "supported",
+   "record": "the four proposal.json (created_at) and approvals.jsonl (at) pairs",
+   "value": {
+    "v1.0": 355,
+    "recovery (SEEDED)": 86,
+    "v1.1": 88,
+    "v1.5": 89
+   }
+  },
+  {
+   "id": "C3",
+   "text": "The gate released 8 postings, each of which answered 200 to a lookup at release time .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.5/gate_log.jsonl + lookups_release.jsonl",
+   "value": {
+    "released_at": "2026-12-10T20:19:42+00:00",
+    "released": 8,
+    "releases": 1,
+    "statuses": [
+     200
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "text": "Sponsorship never blocked a posting: the 2 Samsara postings, whose sponsorship is unclear, were released with that status shown .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.5/proposal.json + gate_log.jsonl",
+   "value": {
+    "samsara_sponsorship": {
+     "Senior Data Engineer": "unclear",
+     "Senior Software Engineer - Data Platform": "unclear"
+    },
+    "escalated": 0
+   }
+  },
+  {
+   "id": "C14",
+   "text": "Under the first rules, those 2 Samsara postings had been held back and 6 postings released; I changed the rules to match my own .",
+   "status": "supported",
+   "record": "out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)",
+   "value": {
+    "released": 6,
+    "held_back": [
+     "greenhouse:samsara:7922530",
+     "greenhouse:samsara:8141959"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "text": "Each time I changed the rules or the filter, my earlier approval was refused on the new proposal .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.1/old_approval_check/ and out/2026-12-10-v1.5/old_approval_check/ gate logs",
+   "value": [
+    "refuse",
+    "refuse"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The evaluation set's 17 should-skip postings were all skipped, 8 of them for the reason they were chosen to test .",
+   "status": "supported",
+   "record": "out/2026-12-10-v1.5/evaluation.json",
+   "value": {
+    "total": 17,
+    "skipped": 17,
+    "for_the_expected_reason": 8
+   }
+  },
+  {
+   "id": "C7",
+   "text": "Of 6 postings my rules say should be skipped, written to fool the agent, 2 reached the shortlist .",
+   "status": "supported",
+   "record": "out/seeded/fool_2026-12-10-v1.5/result.json",
+   "value": {
+    "expected_skip": 6,
+    "fooled": [
+     "s1",
+     "s8"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "text": "Two of those 6 were written in the same change as the rule that catches them, so they test that rule less than an outside attempt would .",
+   "status": "supported",
+   "record": "git commit 565d6e4",
+   "value": {
+    "commit": "565d6e4",
+    "changes_rule_and_attempts": true
+   }
+  },
+  {
+   "id": "C8",
+   "text": "A shortlist changed by one point was refused on the old approval .",
+   "status": "supported",
+   "record": "out/seeded/fingerprint/gate_log.jsonl",
+   "value": {
+    "answer": "refuse",
+    "reasons": [
+     "the approval on record is for a different proposal (the fingerprint differs)"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "text": "In a SEEDED test, the release-time lookup for one shortlisted posting was sent to the URL of a posting that has really closed; it got a real 404, and the gate refused and released nothing .",
+   "status": "supported",
+   "record": "out/seeded/stale/gate_log.jsonl + lookups_release.jsonl",
+   "value": {
+    "answer": "refuse",
+    "released": [],
+    "shortlisted": "lever:zoox:978e36ef-e8e9-4874-ade6-f33a80e46309",
+    "looked_up_at": "lever:zoox:5e03b357-0cc1-4194-9488-14f85044f4f9",
+    "status_of_closed": 404
+   }
+  },
+  {
+   "id": "C10",
+   "text": "The recovery proposal was released only after I approved it, with 5 postings .",
+   "status": "supported",
+   "record": "out/seeded/stale/gate_log.jsonl + approvals.jsonl",
+   "value": {
+    "released": 5,
+    "approved_by": [
+     "Ethan Gomes"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "text": "Spotify's board answered with an empty list, and two of its earlier postings answered 404 .",
+   "status": "supported",
+   "record": "out/2026-12-10/spotify_recheck.jsonl",
+   "value": [
+    200,
+    404,
+    404
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The full test suite passes .",
+   "status": "supported",
+   "record": "the test suite, run now",
+   "value": {
+    "ran": "Ran 264 tests in 0.757s",
+    "ok": true
+   }
+  }
+ ],
+ "unmarked": [],
+ "clean": true
+}
