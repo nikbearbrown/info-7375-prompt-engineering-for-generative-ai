@@ -1,0 +1,52 @@
+# Claim-to-evidence graph
+
+Produced by `python3 -m graph.check_claims`. For each claim the checker opens every file the claim names and looks for the exact string the claim says is there. A link is a claim, so nothing here is taken on the strength of a path existing.
+
+- claims: **19**
+- supported: **17**
+- **orphans: 2** — C8, C19
+- judgements that evidence cannot support (`stated-by-me`): **2** — C16, C17
+
+| id | kind | claim | evidence | status |
+|---|---|---|---|---|
+| C1 | `measured` | The four postings JS4 shortlisted all carry empty gate evidence, so the location gate cited nothing for any of them. | 2 file(s) | supported |
+| C2 | `measured` | Two of the four shortlisted postings are in Stockholm and London, which no phrase in the persona's locations_ok matches. | 4 file(s) | supported |
+| C3 | `measured` | The location gate is never reached for a posting whose job family fails G3, because the inherited rule short-circuits and JS3's amendment A1 overrides | 4 file(s) | supported |
+| C4 | `measured` | The evaluation set skipped 4 of 7 cases, a skip rate of 57%. | 2 file(s) | supported |
+| C5 | `measured` | A posting that states plainly it cannot provide visa sponsorship was scored and proposed, against my own prediction that it would be skipped. | 3 file(s) | supported |
+| C6 | `measured` | Two of three postings written to fool the filter got through, and one of them scored 10 with its Berlin location never examined. | 3 file(s) | supported |
+| C7 | `measured` | My prediction about F1 was wrong: the unlabelled senior role was stopped by the score threshold, not by any gate. | 2 file(s) | supported |
+| C8 | `measured` | The controlled failure was predicted before any gate code existed, and the prediction held: P4 passed, P5 failed, the gate refused with R-BYTES and fa | 3 file(s) | **ORPHAN** |
+| C9 | `measured` | The fingerprint's field list deliberately omits location at v1.0, and a test pins that gap so it cannot be closed without raising the version. | 2 file(s) | supported |
+| C10 | `measured` | A proposal field in neither the fingerprint's field list nor its not-fingerprinted list makes canonicalisation refuse, so a new field cannot silently  | 2 file(s) | supported |
+| C11 | `measured` | The gate has four distinct outcomes with four exit codes, and a deferral whose recheck_after has passed still does not become an approval. | 3 file(s) | supported |
+| C12 | `measured` | An approval is single-use: the same approval_id is refused with R-REPLAY the second time, and a refusal in the log does not spend it. | 2 file(s) | supported |
+| C13 | `measured` | The attention budget of ten items is enforced before a reviewer sees anything, and the check is exercised against an eleven-item proposal. | 3 file(s) | supported |
+| C14 | `measured` | The captured corpus contains exactly one genuine work-authorization restriction and one false positive, and both are gated on the title so neither bod | 2 file(s) | supported |
+| C15 | `measured` | 23 of the 163 postings live on 2026-10-31 were gone by 2026-11-11. | 2 file(s) | supported |
+| C16 | `stated-by-me` | The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it. | 2 file(s) | supported |
+| C17 | `stated-by-me` | Nothing in this folder can apply, email, message or log in, because no such code exists. | 1 file(s) | supported |
+| C19 | `measured` | Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer. | 2 file(s) | **ORPHAN** |
+| C18 | `measured` | JS4's run of the same pipeline produced 3,210 claims over 452 postings and 6 checks. | 1 file(s) | supported |
+
+## Orphans in detail
+
+### C8 — The controlled failure was predicted before any gate code existed, and the prediction held: P4 passed, P5 failed, the gate refused with R-BYTES and failed closed on the disagreement.
+
+- ok `failure/PREDICTION.md` — looking for `Predicted gate output: refusal with code `R-BYTES`` — found
+- ok `tests/test_gate.py` — looking for `test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5` — found
+- **FAILED** `reports/controlled-failure.md` — looking for `R-BYTES` — file does not exist
+
+### C19 — Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer.
+
+- **FAILED** `approval/gate.py` — looking for `locations_ok` — the file does not contain that string
+- **FAILED** `tests/test_gate.py` — looking for `location outside locations_ok is refused` — the file does not contain that string
+
+
+## The judgements, and why they are marked
+
+- **C16**: The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it.
+  - Marked stated-by-me on purpose. The code shows the check is a string comparison; that it is therefore not authentication is my reading of what the check means, and no test can establish it.
+- **C17**: Nothing in this folder can apply, email, message or log in, because no such code exists.
+  - The absence of code is not a control. Marked stated-by-me rather than measured because a grep that finds nothing proves nothing about what a future commit may add.
+
