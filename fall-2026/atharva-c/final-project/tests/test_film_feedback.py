@@ -46,7 +46,7 @@ class Seeds(unittest.TestCase):
         f = F.catalogue(Policy(ROOT, "evaluate"))[0]
         self.assertEqual(F.reseeded(f, 0), f)
         self.assertNotEqual(F.reseeded(f, 1)["seed"], f["seed"])
-        self.assertEqual(F.reseeded(f, 3), F.reseeded(f, 3))
+        self.assertNotEqual(F.reseeded(f, 1)["seed"], F.reseeded(f, 2)["seed"])   # round 2, finding 11: was a tautology
 
 
 class Evaluation(unittest.TestCase):
@@ -75,6 +75,9 @@ class Evaluation(unittest.TestCase):
         self.assertIn("Pitch targets", md)
         self.assertIn("Seed spread", md)
         self.assertIn("fault by fault", md)
+        self.assertRegex(md, r"Catch at least .*: \*\*.*(met|NOT met)\*\*\.")      # round 2, finding 11
+        self.assertRegex(md, r"At most 5% clean false alarms: \*\*.*(met|NOT met)\*\*\.")
+        self.assertIn("baseline caught", md)
 
 
 class Explain(unittest.TestCase):
