@@ -1,0 +1,16 @@
+$ python3 -m js4.memory record greenhouse:klaviyo:7792539003    # run 2026-11-28T17:51:48Z
+greenhouse:klaviyo:7792539003 in v4 (rev 2, written by coordinator-S9b in v4)
+  claims.pay                 {"currency": "USD", "max": 174000, "min": 116000, "period": "year", "quote": "$116,000 — $ <- model  observed 2026-11-28T17:01:59Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:model:3cc8fa39a860]
+                             verdict: verified (C5 numbers recomputed from the source, checks not recorded)
+  claims.sponsorship         {"quote": "", "value": "not_stated"}                         <- model  observed 2026-11-28T17:01:59Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:model:3cc8fa39a860]
+                             verdict: verified (C4 quote lookup + lexicon + polarity, checks not recorded)
+  employer_published         "2026-07-08T15:57:28Z"                                       <- board_list 200 observed 2026-11-28T17:01:15Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:board_list:3b1a27586fe6]
+  filter                     "keep"                                                       <- computed  observed 2026-11-28T17:01:15Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:computed:846338ec06e2]
+  first_observed             "2026-11-17T06:16:31Z"                                       <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:cb4b7d9d4886]
+  listed                     true                                                         <- board_list 200 observed 2026-11-28T17:01:15Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:board_list:3b1a27586fe6]
+  proposed_claims.location   {"cities": [], "quote": "This role is open to fully remote work from within The United Sta <- model  observed 2026-11-28T17:01:59Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:model:3cc8fa39a860]
+                             verdict: contradicted (C3 structured ATS fields, checks not recorded)
+  status                     "live"                                                       <- posting_lookup 200 observed 2026-11-28T17:01:24Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:posting_lookup:b90e8f7ec7c2]
+  title                      "Software Engineer II (Mobile Developer - Android/Kotlin) - Remote" <- board_list 200 observed 2026-11-28T17:01:15Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:board_list:3b1a27586fe6]
+  url                        "https://www.klaviyo.com/careers/jobs/7792539003?gh_jid=7792539003" <- board_list 200 observed 2026-11-28T17:01:15Z ingested 2026-11-28T17:01:59Z [obs:2026-11-28T17-01-10Z-day2-live:G:board_list:3b1a27586fe6]
+  as a report at 2026-11-28T17:51:48Z shows it: live

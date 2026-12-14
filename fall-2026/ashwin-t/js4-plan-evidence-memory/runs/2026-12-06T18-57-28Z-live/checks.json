@@ -1,0 +1,195 @@
+{
+ "_absence": [
+  {
+   "board": "klaviyo",
+   "category": "historical",
+   "checked_utc": "2026-12-06T18:57:30Z",
+   "http_status": 404,
+   "id": "7517734003",
+   "memory_label": "the historical memory",
+   "memory_status": "remembered-seen",
+   "outcome": "http",
+   "raw": "raw/job__greenhouse__klaviyo__7517734003__historical__attempt-1.json",
+   "response_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+   "result": "contradicted",
+   "retried": false,
+   "seen_utc": "2026-10-31T16:09:43Z",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7517734003",
+   "why": "HTTP 404: no longer listed at this endpoint"
+  },
+  {
+   "board": "klaviyo",
+   "category": "historical",
+   "checked_utc": "2026-12-06T18:57:30Z",
+   "http_status": 404,
+   "id": "7554273003",
+   "memory_label": "the historical memory",
+   "memory_status": "remembered-seen",
+   "outcome": "http",
+   "raw": "raw/job__greenhouse__klaviyo__7554273003__historical__attempt-1.json",
+   "response_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+   "result": "contradicted",
+   "retried": false,
+   "seen_utc": "2026-10-31T16:09:43Z",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7554273003",
+   "why": "HTTP 404: no longer listed at this endpoint"
+  }
+ ],
+ "_historical": {
+  "klaviyo_raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+  "missing": 67,
+  "rechecked": 2,
+  "remembered": 156,
+  "seen_utc": "2026-10-31T16:09:43Z"
+ },
+ "_liveness": [
+  {
+   "board": "klaviyo",
+   "category": "liveness",
+   "checked_utc": "2026-12-06T18:57:29Z",
+   "http_status": 200,
+   "id": "8041054003",
+   "outcome": "http",
+   "raw": "raw/job__greenhouse__klaviyo__8041054003__liveness__attempt-1.json",
+   "response_sha256": "16fce9bc58405aa682596416b9040697b7e6a7a0dba3e3d78201ba0c5ac017b7",
+   "result": "supported",
+   "retried": false,
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003",
+   "why": "listed by the source at this time"
+  },
+  {
+   "board": "hubspotjobs",
+   "category": "liveness",
+   "checked_utc": "2026-12-06T18:57:29Z",
+   "http_status": 200,
+   "id": "5986119",
+   "outcome": "http",
+   "raw": "raw/job__greenhouse__hubspotjobs__5986119__liveness__attempt-1.json",
+   "response_sha256": "7fac699a4db07e53ea9474c8c92c577c79385c1df71cc4a5f8109e1f7f421fe9",
+   "result": "supported",
+   "retried": false,
+   "url": "https://boards-api.greenhouse.io/v1/boards/hubspotjobs/jobs/5986119",
+   "why": "listed by the source at this time"
+  }
+ ],
+ "claims": {
+  "count-hubspotjobs": {
+   "catches": "a wrong count or set difference in the producer",
+   "claim_id": "count-hubspotjobs",
+   "evidence": {
+    "recomputed": {
+     "new": 63,
+     "not_observed": 0,
+     "observed": 63,
+     "still_listed": 0
+    }
+   },
+   "kind": "count",
+   "posting_key": null,
+   "residual": "both read the same list response",
+   "result": "supported"
+  },
+  "count-klaviyo": {
+   "catches": "a wrong count or set difference in the producer",
+   "claim_id": "count-klaviyo",
+   "evidence": {
+    "recomputed": {
+     "new": 131,
+     "not_observed": 0,
+     "observed": 131,
+     "still_listed": 0
+    }
+   },
+   "kind": "count",
+   "posting_key": null,
+   "residual": "both read the same list response",
+   "result": "supported"
+  },
+  "klaviyo-8041054003-listed": {
+   "catches": "a list response that still shows a posting the source no longer lists",
+   "claim_id": "klaviyo-8041054003-listed",
+   "evidence": {
+    "observed_in_list_utc": "2026-12-06T18:57:28Z"
+   },
+   "kind": "listed",
+   "liveness": {
+    "board": "klaviyo",
+    "category": "liveness",
+    "checked_utc": "2026-12-06T18:57:29Z",
+    "http_status": 200,
+    "id": "8041054003",
+    "outcome": "http",
+    "raw": "raw/job__greenhouse__klaviyo__8041054003__liveness__attempt-1.json",
+    "response_sha256": "16fce9bc58405aa682596416b9040697b7e6a7a0dba3e3d78201ba0c5ac017b7",
+    "result": "supported",
+    "retried": false,
+    "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003",
+    "why": "listed by the source at this time"
+   },
+   "posting_key": "greenhouse/klaviyo/8041054003",
+   "residual": "same provider; a 200 means listed, not that anyone is hiring",
+   "result": "supported"
+  },
+  "klaviyo-8041054003-location": {
+   "catches": "a normalizer that rewrites or drops the location",
+   "claim_id": "klaviyo-8041054003-location",
+   "evidence": {
+    "raw_location_name": "Boston, MA"
+   },
+   "kind": "location",
+   "posting_key": "greenhouse/klaviyo/8041054003",
+   "residual": "the employer's field itself may be wrong or incomplete (offices, description)",
+   "result": "supported"
+  },
+  "klaviyo-8041054003-new": {
+   "catches": "a diff computed against the wrong memory or with unqualified ids",
+   "claim_id": "klaviyo-8041054003-new",
+   "evidence": {
+    "baseline_revision": 0,
+    "in_baseline": false
+   },
+   "kind": "new",
+   "posting_key": "greenhouse/klaviyo/8041054003",
+   "residual": "'new to my memory' is not 'newly published'; a posting first seen today may be old",
+   "result": "supported"
+  },
+  "klaviyo-8041054003-pay": {
+   "catches": "a number misread, rounded or swapped by the producer",
+   "claim_id": "klaviyo-8041054003-pay",
+   "evidence": {
+    "claimed_not_in_source": [],
+    "source_comp_amounts": [
+     116000,
+     174000
+    ],
+    "unit_known": false
+   },
+   "kind": "pay",
+   "posting_key": "greenhouse/klaviyo/8041054003",
+   "residual": "the amounts exist in the text; which location or level each range is for is not checked",
+   "result": "supported"
+  },
+  "klaviyo-8041054003-remote": {
+   "catches": "a remote flag invented or lost by the producer",
+   "claim_id": "klaviyo-8041054003-remote",
+   "evidence": {
+    "raw_location_name": "Boston, MA"
+   },
+   "kind": "remote",
+   "posting_key": "greenhouse/klaviyo/8041054003",
+   "residual": "remote wording in the description is not checked",
+   "result": "supported"
+  },
+  "klaviyo-8041054003-sponsorship": {
+   "catches": "",
+   "claim_id": "klaviyo-8041054003-sponsorship",
+   "evidence": {
+    "checker_found_wording": false
+   },
+   "kind": "sponsorship",
+   "posting_key": "greenhouse/klaviyo/8041054003",
+   "residual": "no wording is unknown, not 'no sponsorship'",
+   "result": "insufficient"
+  }
+ }
+}

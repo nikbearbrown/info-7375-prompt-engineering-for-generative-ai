@@ -1,0 +1,4 @@
+C-TRACE | P1 summary total_new changed 411 -> 99 | caught: True
+C-QUOTE | P2 quote 'do sponsor' -> 'do not sponsor' | caught: True
+C-NEW | P3 'new' computed against v4 (written) instead of v2 (read) | caught: 411
+P1 mismatches: [{'field': 'total_new', 'summary': 99, 'recount': 411}] | control (unplanted): []

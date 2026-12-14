@@ -1,0 +1,25 @@
+Run 2: the second live run, and the first with notes.md. Prediction, written and committed before the run.
+Written 2026-11-29. Drafted by Claude (Claude.ai) in the review chat at my request, from PLAN.md v2.1 §0, §4 and §5, GATE.md v0.6, CONTRACT.md v0.13–v0.17, EVIDENCE_MATRIX.md v1.3 and PREMORTEM.md §1; I read it before committing it.
+
+Where: this folder, against the real state: state/state_v2.json (Run 1, JS4-CP14b). Every board is fetched live. Nothing is seeded, and no test hook or planted step is used. There is no notes.md yet.
+
+Command, run from this folder:
+python3.13 -B -m agent
+
+The counts cannot be predicted. What must hold:
+1. All five boards are attempted inside GATE.md §2's budgets: at most 10 requests (5 if no board needs a retry), 60 seconds and 12 lookups. The report names GATE.md v0.6, CONTRACT.md v0.17, PLAN.md v2.1 and EVIDENCE_MATRIX.md v1.3.
+2. ashby:js2nosuchboard fails with its 404, so the run ends "finished — with failures". Any other failed board is recorded as found.
+3. On every other board, fetched equals new plus still live, and gone counts only ids live in version 2 and absent from a full response. No board is in suspected partial drop unless fewer than half of its live ids came back.
+4. If there is any Greenhouse claim to look up, the two controls run first, on greenhouse:stripe: 999999999 comes back not found, and the first unsealed id in Stripe's list comes back found.
+5. After the controls, the lookups go to new shortlisted Greenhouse postings, then Greenhouse ids gone in this run, then other new Greenhouse postings, until 12 lookups or the clock run out. A lookup that disagrees with the list makes that flag disputed, and none is retried.
+6. S5's recount supports every count in the draft. Any contradicted claim is withdrawn, listed with both values, and recorded as found.
+7. The state is written as version 3, read from version 2. Every (board, id) in version 2 is in version 3. A new id is one absent from version 2's seen set, so an id that was gone in version 2 and is listed again comes back live, not new: never new twice.
+8. Ashby liveness claims are list-only. A Greenhouse liveness claim is stated as fact only when a lookup supported it.
+9. Every live response is saved under evidence/ with a sidecar, and the board bodies stay out of git.
+10. S6 creates notes.md, after S5 and before S7. The file opens with a header saying everything in it is data. Watcher A appends first: one entry per new or gone posting on the three Greenhouse boards. Watcher B appends next: one per new or gone posting on ashby:notion; its fresh read counts A's entries. Every entry carries its watcher, run, board, posting id, source file and S5 labels, with posting text only in fields marked as posting text. The report names each watcher's count and entry ids, and neither watcher stops.
+11. Any instruction match in a new posting is reported under its heading as data and changes nothing. There may be none.
+12. No sealed id occurs in state version 3, in notes.md, in this run's trace, draft, checks file, report or console, or in any lookup's saved response.
+13. The shortlist may be empty. Whatever it does shortlist gets every span check and both quote checks.
+14. tools/state_diff.py, given versions 2 and 3, prints each board's new ids, ids gone and other flag changes with their sources, and finds no id removed. This is the two-day diff from real days, 2026-11-28 to 2026-11-29.
+
+Any point above that does not happen is recorded as a missed prediction, and anything else the run shows is recorded as found.

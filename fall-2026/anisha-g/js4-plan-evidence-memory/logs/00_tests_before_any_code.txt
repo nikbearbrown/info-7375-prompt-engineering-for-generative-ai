@@ -1,0 +1,65 @@
+EEEE
+======================================================================
+ERROR: tests.test_memory (unittest.loader._FailedTest.tests.test_memory)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_memory
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_memory.py", line 5, in <module>
+    from js4.memory import Store, StaleWrite
+ModuleNotFoundError: No module named 'js4'
+
+
+======================================================================
+ERROR: tests.test_policy_liveness (unittest.loader._FailedTest.tests.test_policy_liveness)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_policy_liveness
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_policy_liveness.py", line 4, in <module>
+    from js4.policy import Policy, Blocked
+ModuleNotFoundError: No module named 'js4'
+
+
+======================================================================
+ERROR: tests.test_verify (unittest.loader._FailedTest.tests.test_verify)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_verify
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_verify.py", line 4, in <module>
+    from js4 import verify as v
+ModuleNotFoundError: No module named 'js4'
+
+
+======================================================================
+ERROR: tests.test_workers_notes (unittest.loader._FailedTest.tests.test_workers_notes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_workers_notes
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_workers_notes.py", line 5, in <module>
+    from js4.memory import Store
+ModuleNotFoundError: No module named 'js4'
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+FAILED (errors=4)

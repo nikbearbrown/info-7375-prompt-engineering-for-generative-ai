@@ -1,0 +1,24 @@
+# Clean-copy LIVE check, 2026-12-06T18:46:04Z: the README command `python -m job_agent.js4 --live --state-dir state/js4-scratch/replay-pair`, run in a git-archive copy of commit ae43b01 (temporary folder, not kept). Below: its request rows from trace.jsonl and its summary.md header, copied as they were.
+
+## request rows
+{"event": "request", "t": 0.834, "board": "stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true", "attempt": 1, "http": 200, "code": null, "seconds": 0.795, "bytes": 5897737, "requests_left": 9, "seconds_left": 119.166}
+{"event": "request", "t": 1.436, "board": "openai", "url": "https://api.ashbyhq.com/posting-api/job-board/openai", "attempt": 1, "http": 200, "code": null, "seconds": 0.577, "bytes": 14642764, "requests_left": 8, "seconds_left": 118.564}
+{"event": "request", "t": 1.909, "board": "stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601879", "attempt": 1, "http": 404, "code": "101", "seconds": 0.193, "bytes": 38, "requests_left": 7, "seconds_left": 118.091}
+{"event": "request", "t": 2.031, "board": "stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/6606581", "attempt": 1, "http": 404, "code": "101", "seconds": 0.122, "bytes": 38, "requests_left": 6, "seconds_left": 117.969}
+{"event": "request", "t": 2.137, "board": "stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/6717520", "attempt": 1, "http": 404, "code": "101", "seconds": 0.105, "bytes": 38, "requests_left": 5, "seconds_left": 117.863}
+{"event": "request", "t": 2.321, "board": "stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5416444", "attempt": 1, "http": 200, "code": null, "seconds": 0.183, "bytes": 5356, "requests_left": 4, "seconds_left": 117.679}
+{"event": "request", "t": 2.439, "board": "stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601881", "attempt": 1, "http": 200, "code": null, "seconds": 0.117, "bytes": 6222, "requests_left": 3, "seconds_left": 117.561}
+
+## summary.md (first 12 lines)
+# JS4 LIVE
+
+Run exit `finished`
+
+"all 2 boards ok"
+
+## Supported
+
+- "stripe" fetched: 750
+- "stripe" new: 198
+- "stripe" missing: 214
+- "stripe" kept: 1

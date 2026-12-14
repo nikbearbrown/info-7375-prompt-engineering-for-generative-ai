@@ -1,0 +1,35 @@
+FFF.
+======================================================================
+FAIL: test_bare_null_pay_parses (tests.test_regression_day2.TestDay2Regressions.test_bare_null_pay_parses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_regression_day2.py", line 13, in test_bare_null_pay_parses
+    self.assertIsNotNone(c)
+    ~~~~~~~~~~~~~~~~~~~~^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_currency_mismatch_is_contradicted (tests.test_regression_day2.TestDay2Regressions.test_currency_mismatch_is_contradicted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_regression_day2.py", line 22, in test_currency_mismatch_is_contradicted
+    self.assertEqual(r["verdict"], "contradicted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unsupported' != 'contradicted'
+- unsupported
++ contradicted
+
+
+======================================================================
+FAIL: test_european_thousands (tests.test_regression_day2.TestDay2Regressions.test_european_thousands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/tests/test_regression_day2.py", line 17, in test_european_thousands
+    self.assertIn(57500, v.numbers("€57.500—€57.500 EUR"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 57500 not found in {57.5}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=3)

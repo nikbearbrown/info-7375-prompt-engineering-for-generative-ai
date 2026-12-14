@@ -1,0 +1,68 @@
+A8 -- the race is not a property of the machine, and A7 said it was
+
+Written before the code and the measurement for this amendment. PLAN.md 15.
+
+recorded 2026-12-07T00:53:57Z
+
+WHY
+  A7 was written an hour ago. It said:
+
+    "A race is a property of a machine and a moment, and I had written an
+     edge condition that required one to happen."
+
+  and tabulated one run in each of two Linux environments: x86_64 tore a
+  record on the two-write unlocked append, aarch64 tore none.
+
+  The next run on the SAME aarch64 machine tore one. So the difference was
+  never between the two machines. A7 drew a conclusion about a machine from
+  one run on it, which is the error this whole series is about, and I made it
+  while writing an amendment about a non-reproducing race.
+
+  What is on record so far, all committed:
+    aarch64, run 1   0 torn  (tabulated in reports/a7-predicted-effect.txt)
+    aarch64, run 2   1 torn  (evidence/workers-unlocked.txt, current)
+    x86_64,  run 1   1 torn  (evidence/workers-unlocked-linux.txt)
+
+  Two observations on one machine, disagreeing, is already enough to say the
+  outcome is not determined by the machine. It is not enough to say anything
+  about how often.
+
+THE CHANGE
+  1. tools/repeat_unlocked.py runs W2's three attempts 12 times on whatever
+     machine it is invoked on and writes evidence/unlocked-repeats.txt: the
+     torn-line count per attempt per repeat, and the platform.
+  2. A7's claim is corrected where it appears -- README.md, FRICTIONAL.md
+     section 13b -- from "x86_64 tears and aarch64 does not" to what the
+     repeats show. A7's prediction file is left exactly as written, because
+     it was written before the second run and is the record of what I
+     believed then.
+  3. A7's *fix* is unchanged and is now better supported than it was: the
+     W2->R1 condition must not require the race, and the reason is stronger
+     if the race is unreliable everywhere than if it is reliable on one
+     machine and absent on another.
+
+PREDICTED EFFECT, exactly
+  1. Over 12 repeats on this machine, attempt 3 (two writes per record)
+     tears in at least 1 and at most 11 of them. Both outcomes observed,
+     so the count is strictly between 0 and 12.
+  2. Attempts 1 and 2 (one write per record) tear in 0 of 12.
+  3. When attempt 3 does tear, the torn-line count is small -- I will say
+     1 to 10 -- rather than hundreds. 295 records are written per attempt by
+     two processes; if the window were wide, most records would be affected.
+  4. The three artifacts above remain committed and unedited. No test
+     asserts that a particular run tore.
+
+HOW IT COULD BE WRONG
+  If attempt 3 tears in all 12 of 12, prediction 1 fails and the single
+  clean aarch64 run in reports/a7-predicted-effect.txt becomes the thing that
+  needs explaining -- it would mean the clean run was unusual rather than
+  the torn one, and I would have no account of why. If it tears in 0 of 12,
+  then this machine's two runs disagreeing was itself the anomaly.
+
+  Prediction 3 is the one I am least sure of. I have seen counts of 1, 5 and
+  6 in the x86_64 environment during development, all small, but those runs
+  were not kept and I am not going to cite them as if they were.
+
+PINNED BY
+  tests/test_workers.py::test_the_two_write_race_is_not_determined_by_the_machine
+  tests/test_workers.py::test_the_one_write_appends_never_tore_in_any_repeat

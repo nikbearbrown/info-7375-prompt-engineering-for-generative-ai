@@ -1,0 +1,290 @@
+[
+ {
+  "id": "L01",
+  "start": 0.0,
+  "speech_start": 0.6,
+  "speech_end": 4.547,
+  "end": 4.997,
+  "say": "Make-up Assignment 1, option 1. I'm Siddi Kommuri."
+ },
+ {
+  "id": "L02",
+  "start": 4.997,
+  "speech_start": 4.997,
+  "speech_end": 17.008,
+  "end": 17.958,
+  "say": "My topic is Chapter 8 of the course book, MCP from scratch. I compared it with the official MCP specification and a fresh Claude session, then ran the chapter's own server to check its claims."
+ },
+ {
+  "id": "L03",
+  "start": 17.958,
+  "speech_start": 17.958,
+  "speech_end": 25.552999999999997,
+  "end": 26.002999999999997,
+  "say": "The chapter builds a tiny MCP server in seventy-two lines of Python. It keeps two flags, initialized and ready."
+ },
+ {
+  "id": "L04",
+  "start": 26.002999999999997,
+  "speech_start": 26.002999999999997,
+  "speech_end": 33.918,
+  "end": 34.368,
+  "say": "A client sends initialize, gets a reply, then sends an initialized notification. Only then will the server list or call tools."
+ },
+ {
+  "id": "L05",
+  "start": 34.368,
+  "speech_start": 34.368,
+  "speech_end": 40.619,
+  "end": 41.069,
+  "say": "It separates two kinds of failure: a protocol error with a code, and a tool result marked is-error true."
+ },
+ {
+  "id": "L06",
+  "start": 41.069,
+  "speech_start": 41.069,
+  "speech_end": 47.426,
+  "end": 47.876000000000005,
+  "say": "The real lesson is the subtitle: a tool can introduce itself perfectly and still deserve no trust."
+ },
+ {
+  "id": "L07",
+  "start": 47.876000000000005,
+  "speech_start": 47.876000000000005,
+  "speech_end": 56.623000000000005,
+  "end": 57.07300000000001,
+  "say": "A clean handshake proves compatibility, not permission. So the chapter keeps four separate ledgers: protocol, capability, permission, and evidence."
+ },
+ {
+  "id": "L08",
+  "start": 57.07300000000001,
+  "speech_start": 57.07300000000001,
+  "speech_end": 64.518,
+  "end": 65.468,
+  "say": "One more fact from the repo: the chapter is labeled an AI draft, marked verified false, still waiting for human review."
+ },
+ {
+  "id": "L09",
+  "start": 65.468,
+  "speech_start": 65.468,
+  "speech_end": 75.025,
+  "end": 75.47500000000001,
+  "say": "My outside sources: the MCP specification, both the November twenty twenty-five version the chapter cites and the current July twenty twenty-six version."
+ },
+ {
+  "id": "L10",
+  "start": 75.47500000000001,
+  "speech_start": 75.47500000000001,
+  "speech_end": 81.10700000000001,
+  "end": 81.55700000000002,
+  "say": "A fresh Claude Sonnet session with no tools and two fixed prompts, shown here word for word."
+ },
+ {
+  "id": "L11",
+  "start": 81.55700000000002,
+  "speech_start": 81.55700000000002,
+  "speech_end": 86.42100000000002,
+  "end": 87.37100000000002,
+  "say": "And Invariant Labs' April twenty twenty-five report on tool poisoning."
+ },
+ {
+  "id": "L12",
+  "start": 87.37100000000002,
+  "speech_start": 87.37100000000002,
+  "speech_end": 94.36800000000002,
+  "end": 94.81800000000003,
+  "say": "The demo. I ran the chapter's server unmodified. Its table and text make thirteen predictions. All thirteen held."
+ },
+ {
+  "id": "L13",
+  "start": 94.81800000000003,
+  "speech_start": 94.81800000000003,
+  "speech_end": 103.45800000000003,
+  "end": 103.90800000000003,
+  "say": "Asking for tools too early gets error minus thirty-two thousand. After the handshake, looking up office returns five-oh-five A Dana Hall."
+ },
+ {
+  "id": "L14",
+  "start": 103.90800000000003,
+  "speech_start": 103.90800000000003,
+  "speech_end": 109.19900000000003,
+  "end": 109.64900000000003,
+  "say": "A missing key comes back as a normal result with is-error true, not a protocol error."
+ },
+ {
+  "id": "L15",
+  "start": 109.64900000000003,
+  "speech_start": 109.64900000000003,
+  "speech_end": 116.17700000000004,
+  "end": 116.62700000000004,
+  "say": "The chapter also admits its six tests are too weak: a server that skips the notification still passes."
+ },
+ {
+  "id": "L16",
+  "start": 116.62700000000004,
+  "speech_start": 116.62700000000004,
+  "speech_end": 122.75000000000004,
+  "end": 123.70000000000005,
+  "say": "I built that broken server. All six tests passed. The one extra test the chapter suggests caught it."
+ },
+ {
+  "id": "L17",
+  "start": 123.70000000000005,
+  "speech_start": 123.70000000000005,
+  "speech_end": 130.69700000000006,
+  "end": 131.14700000000005,
+  "say": "Where the sources agree. On the old start-up order, the chapter, the November spec, and Claude describe the same steps."
+ },
+ {
+  "id": "L18",
+  "start": 131.14700000000005,
+  "speech_start": 131.14700000000005,
+  "speech_end": 137.16300000000004,
+  "end": 137.61300000000003,
+  "say": "On errors, the spec draws the same two layers and even uses the same code for an unknown tool."
+ },
+ {
+  "id": "L19",
+  "start": 137.61300000000003,
+  "speech_start": 137.61300000000003,
+  "speech_end": 142.49800000000002,
+  "end": 142.948,
+  "say": "On trust, all three agree that a description is the server talking about itself."
+ },
+ {
+  "id": "L20",
+  "start": 142.948,
+  "speech_start": 142.948,
+  "speech_end": 150.735,
+  "end": 151.685,
+  "say": "The spec says annotations from untrusted servers must be treated as untrusted, and a human should be able to deny any tool call."
+ },
+ {
+  "id": "L21",
+  "start": 151.685,
+  "speech_start": 151.685,
+  "speech_end": 155.44,
+  "end": 155.89,
+  "say": "Where they differ. First, and biggest: the handshake is gone."
+ },
+ {
+  "id": "L22",
+  "start": 155.89,
+  "speech_start": 155.89,
+  "speech_end": 165.95899999999997,
+  "end": 166.40899999999996,
+  "say": "The current spec, released July twenty-eighth, made MCP stateless. It removed initialize and the initialized notification, and added a method called server discover."
+ },
+ {
+  "id": "L23",
+  "start": 166.40899999999996,
+  "speech_start": 166.40899999999996,
+  "speech_end": 173.00099999999998,
+  "end": 173.45099999999996,
+  "say": "The chapter was rewritten in October, after that release, but teaches the old version without calling it legacy."
+ },
+ {
+  "id": "L24",
+  "start": 173.45099999999996,
+  "speech_start": 173.45099999999996,
+  "speech_end": 178.22999999999996,
+  "end": 178.67999999999995,
+  "say": "Claude described the old version too, but warned its knowledge might be out of date."
+ },
+ {
+  "id": "L25",
+  "start": 178.67999999999995,
+  "speech_start": 178.67999999999995,
+  "speech_end": 183.90699999999995,
+  "end": 184.35699999999994,
+  "say": "So I tested it. I sent the new spec's exact discover probe to the chapter's server."
+ },
+ {
+  "id": "L26",
+  "start": 184.35699999999994,
+  "speech_start": 184.35699999999994,
+  "speech_end": 191.84499999999994,
+  "end": 192.29499999999993,
+  "say": "It returned an error, which under the new rules marks it as legacy, so the client falls back to the old handshake, and the lookup still works."
+ },
+ {
+  "id": "L27",
+  "start": 192.29499999999993,
+  "speech_start": 192.29499999999993,
+  "speech_end": 196.11399999999992,
+  "end": 196.5639999999999,
+  "say": "The chapter's strict readiness check is what makes that clean."
+ },
+ {
+  "id": "L28",
+  "start": 196.5639999999999,
+  "speech_start": 196.5639999999999,
+  "speech_end": 205.8649999999999,
+  "end": 206.31499999999988,
+  "say": "Second, scope. The chapter covers tools only. It never names read-only-hint, the spec's own flag for the read versus write question the chapter argues about."
+ },
+ {
+  "id": "L29",
+  "start": 206.31499999999988,
+  "speech_start": 206.31499999999988,
+  "speech_end": 214.1439999999999,
+  "end": 214.59399999999988,
+  "say": "Third, the word authorization. In the chapter it means a person's decision. In the spec it means OAuth for HTTP servers."
+ },
+ {
+  "id": "L30",
+  "start": 214.59399999999988,
+  "speech_start": 214.59399999999988,
+  "speech_end": 221.97499999999988,
+  "end": 222.42499999999987,
+  "say": "Fourth, Claude named attacks the chapter doesn't, like the rug pull, where a server changes a tool's description after you approve it."
+ },
+ {
+  "id": "L31",
+  "start": 222.42499999999987,
+  "speech_start": 222.42499999999987,
+  "speech_end": 226.62799999999987,
+  "end": 227.57799999999986,
+  "say": "Invariant Labs documented that in April twenty twenty-five."
+ },
+ {
+  "id": "L32",
+  "start": 227.57799999999986,
+  "speech_start": 227.57799999999986,
+  "speech_end": 237.36999999999986,
+  "end": 237.81999999999985,
+  "say": "Most accurate: The official MCP specification, because it is the authoritative, up-to-date source and covers the complete protocol, including the latest changes."
+ },
+ {
+  "id": "L33",
+  "start": 237.81999999999985,
+  "speech_start": 237.81999999999985,
+  "speech_end": 254.92899999999986,
+  "end": 255.37899999999985,
+  "say": "Most useful: Chapter 8, because its four-ledger approach (protocol, capability, permission, and evidence) provides a practical way to evaluate whether an MCP server deserves trust. It is especially useful for learning and security analysis, even though some of its technical information is outdated."
+ },
+ {
+  "id": "L34",
+  "start": 255.37899999999985,
+  "speech_start": 255.37899999999985,
+  "speech_end": 267.83799999999985,
+  "end": 268.78799999999984,
+  "say": "Tell a classmate: Chapter 8 is a useful introduction to MCP trust and security, but be careful because its handshake explanation is outdated and the chapter is still marked as an unverified AI draft."
+ },
+ {
+  "id": "L35",
+  "start": 268.78799999999984,
+  "speech_start": 268.78799999999984,
+  "speech_end": 272.58499999999987,
+  "end": 273.03499999999985,
+  "say": "Sources and AI use are on screen and in the README."
+ },
+ {
+  "id": "L36",
+  "start": 273.03499999999985,
+  "speech_start": 273.03499999999985,
+  "speech_end": 282.7839999999999,
+  "end": 284.3839999999999,
+  "say": "Claude helped me research, ran the demo, and drafted this script. I used ChatGPT to help evaluate the sources and prepare the video content. The voice is synthetic."
+ }
+]

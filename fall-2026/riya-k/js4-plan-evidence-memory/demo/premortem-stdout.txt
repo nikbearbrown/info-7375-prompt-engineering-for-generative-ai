@@ -1,0 +1,11 @@
+naive (DEMONSTRATION ONLY): final notes from ['GH', 'seed'] (2), AB lost: True
+   AB read notes with 1 note(s)
+   GH read notes with 1 note(s)
+   AB wrote notes with 3 note(s), no error
+   GH wrote notes with 2 note(s), no error
+real (PLAN.md §3a): final notes from ['AB', 'GH', 'seed'] (4), AB lost: False
+   GH read notes v0
+   AB read notes v0
+   {"t": 0.001, "worker": "AB", "kind": "notes_write", "version": 1, "parent_version": 0, "v_read": 0, "merged_onto": null}
+   {"t": 0.002, "worker": "GH", "kind": "notes_stale_write_rejected", "expected": 0, "found": 1, "attempt": 1}
+   {"t": 0.002, "worker": "GH", "kind": "notes_write", "version": 2, "parent_version": 1, "v_read": 0, "merged_onto": 1}

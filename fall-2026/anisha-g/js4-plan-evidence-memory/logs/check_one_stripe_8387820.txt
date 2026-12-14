@@ -1,0 +1,8 @@
+# 2026-11-30: the day-3 surprise, checked by direct GET (tools/check_one.py: the agent's policy, no-redirect fetcher, S5's classify)
+# day 2 (out/day2/live_checks.json):
+{"id": "greenhouse:stripe:8387820", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8387820", "http": 404, "result": "gone", "detail": "HTTP 404", "at": "2026-11-27T21:22:02-05:00"}
+# day 3, listed again in Stripe's board list (out/day3/diff.json: still_listed), so memory v3 has it live from the board-list. Then:
+$ python3 tools/check_one.py greenhouse:stripe:8387820
+{"id": "greenhouse:stripe:8387820", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8387820", "http": 200, "result": "live", "detail": "HTTP 200, same id", "at": "2026-11-30T15:22:05-05:00"}
+# A mistake: about 10 s later Claude Code ran the same command a second time by accident, with its output discarded (not saved, not used).
+# Liveness GETs on 2026-11-30: 35 in the run + 2 here = 37, within the 40 in budgets.json.

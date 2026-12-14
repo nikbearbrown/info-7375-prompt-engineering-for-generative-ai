@@ -1,0 +1,146 @@
+{
+  "status": "incomplete",
+  "exit_code": 1,
+  "reason": "1 board(s) did not succeed: greenhouse:pavan-js2-no-such-board",
+  "requests_used": 4,
+  "elapsed_seconds": 1.574,
+  "budgets": {
+    "max_boards": 4,
+    "max_requests": 10,
+    "max_seconds": 60,
+    "request_timeout": 10,
+    "retry_wait": 2
+  },
+  "boards_attempted": [
+    "greenhouse:gleanwork",
+    "lever:palantir",
+    "ashby:openai",
+    "greenhouse:pavan-js2-no-such-board"
+  ],
+  "boards_succeeded": [
+    "greenhouse:gleanwork",
+    "lever:palantir",
+    "ashby:openai"
+  ],
+  "boards_failed": [
+    "greenhouse:pavan-js2-no-such-board"
+  ],
+  "boards_repeat_blocked": [],
+  "boards_not_attempted": [],
+  "new_counts": {
+    "greenhouse:gleanwork": 1,
+    "lever:palantir": 0,
+    "ashby:openai": 43
+  },
+  "failures": {
+    "greenhouse:pavan-js2-no-such-board": {
+      "reason": "bad_board",
+      "detail": "HTTP 404"
+    }
+  },
+  "duplicate_entries": [],
+  "replayed": [],
+  "run_dir": "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/js5-gate-register-run/out/runs/2026-12-12T172524",
+  "trace": "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/js5-gate-register-run/out/runs/2026-12-12T172524/trace.jsonl",
+  "raw_dir": "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/js5-gate-register-run/out/runs/2026-12-12T172524/raw",
+  "boards": {
+    "greenhouse:gleanwork": {
+      "status": "ok",
+      "reason": "compared",
+      "postings": 108,
+      "new": [
+        "greenhouse:gleanwork:4549192005"
+      ],
+      "baseline": false,
+      "usable_ids": 108,
+      "unusable_ids": 0,
+      "unusable_examples": [],
+      "state_written": true,
+      "source": "live",
+      "http_status": 200,
+      "raw_file": "raw/greenhouse_gleanwork.json"
+    },
+    "lever:palantir": {
+      "status": "ok",
+      "reason": "compared",
+      "postings": 309,
+      "new": [],
+      "baseline": false,
+      "usable_ids": 309,
+      "unusable_ids": 0,
+      "unusable_examples": [],
+      "state_written": true,
+      "source": "live",
+      "http_status": 200,
+      "raw_file": "raw/lever_palantir.json"
+    },
+    "ashby:openai": {
+      "status": "ok",
+      "reason": "compared",
+      "postings": 905,
+      "new": [
+        "ashby:openai:2911d81b-c78a-4ba0-bab2-04bc78560c98",
+        "ashby:openai:2ff4d4f2-2794-487c-ae9e-2e8119229a99",
+        "ashby:openai:402b4466-0318-4e4e-ae0e-16c12dc4d982",
+        "ashby:openai:ffabb49d-c6cd-42c0-829f-d058ff314d47",
+        "ashby:openai:92427d56-1621-4662-b71e-c1166f51e5ed",
+        "ashby:openai:b8e2e1ba-90b6-4d59-a145-69a3f9f6808a",
+        "ashby:openai:537d8432-d351-4bc8-9243-d9c7a47e707c",
+        "ashby:openai:fd8dadd2-64c9-4465-8868-dc32cdc8271d",
+        "ashby:openai:72d52104-0c6c-4d2a-a2b3-4abbeb22e7fb",
+        "ashby:openai:b18fb9e0-a892-4ae5-a828-92daaaf12a3c",
+        "ashby:openai:090d599d-20cc-4bf8-a3a7-aa3841f6d2e4",
+        "ashby:openai:285e9354-964d-4fb0-b186-43c13fa5f47a",
+        "ashby:openai:722836d1-b1f6-429d-b11f-94138c9aba83",
+        "ashby:openai:a7c93962-2e9c-44ec-98b0-600a9ecff0da",
+        "ashby:openai:1ebb467e-f9f9-40fd-8093-ae6572cbfb5f",
+        "ashby:openai:a87671c9-0960-4be9-a9be-028e41bfb60e",
+        "ashby:openai:87ff0e5a-efd2-41a6-bf23-775c87730a6c",
+        "ashby:openai:ae81cdc5-29dc-4dce-ba23-6cd112fc2008",
+        "ashby:openai:d85faf51-0cdc-4538-8664-c0d215788b8c",
+        "ashby:openai:9b921356-80ea-4513-a6ff-0227fec5f5b3",
+        "ashby:openai:7200090e-a3fe-49f4-8e02-f2df58d46d1a",
+        "ashby:openai:da6cbe58-b388-4ea4-98e7-649b757fb5cd",
+        "ashby:openai:92762061-bc95-4569-b55e-8e019ec09018",
+        "ashby:openai:d2b97783-e212-4914-beda-5646c14581e1",
+        "ashby:openai:c7ac8c42-5718-492b-9e6e-bb6a05ee917a",
+        "ashby:openai:87e74756-24cf-44c7-b850-cebc6c6022ea",
+        "ashby:openai:dab4b0b9-4405-462a-950e-d125746198d6",
+        "ashby:openai:28b365a3-e350-4d19-a273-3a692ea01f2f",
+        "ashby:openai:cbda9e12-7087-4829-aa4a-41c8550e9564",
+        "ashby:openai:651b99ff-75d5-4a4b-b58a-335dca20f5e0",
+        "ashby:openai:07a194d1-c682-4159-90a7-d203caf0b9f1",
+        "ashby:openai:bf2f44ea-3ec6-4b16-9801-4d1dff922703",
+        "ashby:openai:e578b71c-63e8-4130-b8a6-d2240551f290",
+        "ashby:openai:4dbef746-0bbc-44b6-bf99-fca3cafb4bd7",
+        "ashby:openai:3ba1a42d-bad4-4809-979e-c7eb772f5998",
+        "ashby:openai:42adb9a6-d2c0-4cf6-b493-44adf04cbf73",
+        "ashby:openai:1d8af58f-db81-4d3b-966d-bb5a49282db0",
+        "ashby:openai:db1aa8c9-0d5a-4584-9b14-29532c5d39d1",
+        "ashby:openai:f6a06a20-116e-436c-b2e1-f479bad729c6",
+        "ashby:openai:5b9d3824-12a3-4574-9d85-932b690ad43f",
+        "ashby:openai:366523fa-d193-468d-8126-71c207694559",
+        "ashby:openai:e90ef6c6-f010-431b-85f4-398cc49459e2",
+        "ashby:openai:588ed38f-cdd8-49aa-9a1e-c4a44cf35285"
+      ],
+      "baseline": false,
+      "usable_ids": 905,
+      "unusable_ids": 0,
+      "unusable_examples": [],
+      "state_written": true,
+      "source": "live",
+      "http_status": 200,
+      "raw_file": "raw/ashby_openai.json"
+    },
+    "greenhouse:pavan-js2-no-such-board": {
+      "status": "failed",
+      "reason": "bad_board",
+      "postings": null,
+      "new": null,
+      "detail": "HTTP 404",
+      "source": "live",
+      "http_status": 404,
+      "raw_file": "raw/greenhouse_pavan-js2-no-such-board.json"
+    }
+  }
+}

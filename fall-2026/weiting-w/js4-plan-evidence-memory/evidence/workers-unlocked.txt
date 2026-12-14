@@ -1,0 +1,98 @@
+evidence/workers-unlocked.txt
+two workers, one notes file, NO lock. Premortem P3, triggered on purpose.
+
+the same two workers, no lock, three record shapes
+  platform: macOS-15.6.1-arm64-arm-64bit-Mach-O   python: 3.14.2
+
+attempt 1: short record, one write
+  record bytes        : about 200
+  write() per record  : 1
+  P3 predicted        : no tearing: one short write to O_APPEND is atomic
+  findings written    : 295
+  lines in the file   : 295
+  lines that parse    : 295
+  torn lines          : 0
+  records lost        : 0
+
+attempt 2: record padded past a page, one write
+  record bytes        : 8192
+  write() per record  : 1
+  P3 predicted        : tearing: 8192 bytes is past the size at which a single append stays atomic
+  findings written    : 60
+  lines in the file   : 60
+  lines that parse    : 60
+  torn lines          : 0
+  records lost        : 0
+
+attempt 3: short record, payload and newline as two writes
+  record bytes        : about 200
+  write() per record  : 2
+  P3 predicted        : tearing or interleaving: two write() calls per record give the other worker a window between them
+  findings written    : 295
+  lines in the file   : 295
+  lines that parse    : 295
+  torn lines          : 0
+  records lost        : 0
+
+VERDICT
+
+  NO TEARING OBSERVED.
+  None of the three attempts tore a line in this environment.
+  The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders here, and "two processes appending without a lock" is widely treated as obviously broken when at this record size it is not.
+  P3 was WRONG about attempt 2 (record padded past a page, one write), attempt 3 (short record, payload and newline as two writes): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either, so the boundary is not the page size I assumed.
+  The two-write record did not tear here either, and it did tear in the other environment on record -- see evidence/workers-unlocked-linux.txt, where attempt 3 lost a record.
+  So the race is real and is not reliable, which is why A7 stopped the W2->R1 condition requiring it.
+  PLAN.md 6.1: one attempt per shape, recorded either way, no looping until something tears.
+
+--- json ---
+{
+ "what": "the same two workers, no lock, three record shapes",
+ "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+ "python": "3.14.2",
+ "attempts": [
+  {
+   "attempt": 1,
+   "name": "short record, one write",
+   "notes": "notes/unlocked-1-short.jsonl",
+   "record_bytes": "about 200",
+   "writes_per_record": 1,
+   "p3_predicted": "no tearing: one short write to O_APPEND is atomic",
+   "findings_written": 295,
+   "lines_in_file": 295,
+   "parsed": 295,
+   "torn_lines": [],
+   "records_lost": 0,
+   "first_torn_excerpt": null
+  },
+  {
+   "attempt": 2,
+   "name": "record padded past a page, one write",
+   "notes": "notes/unlocked-2-padded.jsonl",
+   "record_bytes": 8192,
+   "writes_per_record": 1,
+   "p3_predicted": "tearing: 8192 bytes is past the size at which a single append stays atomic",
+   "findings_written": 60,
+   "lines_in_file": 60,
+   "parsed": 60,
+   "torn_lines": [],
+   "records_lost": 0,
+   "first_torn_excerpt": null
+  },
+  {
+   "attempt": 3,
+   "name": "short record, payload and newline as two writes",
+   "notes": "notes/unlocked-3-split.jsonl",
+   "record_bytes": "about 200",
+   "writes_per_record": 2,
+   "p3_predicted": "tearing or interleaving: two write() calls per record give the other worker a window between them",
+   "findings_written": 295,
+   "lines_in_file": 295,
+   "parsed": 295,
+   "torn_lines": [],
+   "records_lost": 0,
+   "first_torn_excerpt": null
+  }
+ ],
+ "p3_verdict": "NO TEARING OBSERVED. None of the three attempts tore a line in this environment. The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders here, and \"two processes appending without a lock\" is widely treated as obviously broken when at this record size it is not. P3 was WRONG about attempt 2 (record padded past a page, one write), attempt 3 (short record, payload and newline as two writes): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either, so the boundary is not the page size I assumed. The two-write record did not tear here either, and it did tear in the other environment on record -- see evidence/workers-unlocked-linux.txt, where attempt 3 lost a record. So the race is real and is not reliable, which is why A7 stopped the W2->R1 condition requiring it. PLAN.md 6.1: one attempt per shape, recorded either way, no looping until something tears.",
+ "engineered": false
+}

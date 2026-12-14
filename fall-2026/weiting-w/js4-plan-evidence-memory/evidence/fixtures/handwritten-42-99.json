@@ -1,0 +1,23 @@
+{
+ "_label": "HAND-WRITTEN FIXTURE. This is not a run and no server produced it.",
+ "_why": "The assignment's example of a trace that does not support its claim is 42 in the trace and 99 in the claim. JS3's scorer runs from -6 to 8, so no real posting can produce those numbers; the planted server's real mismatch is 4 in the trace against 9 in the claim (planted/server.py). This file exists so check K2 can be shown working at the assignment's literal numbers as well as at this scorer's scale.",
+ "_authored_at": "2026-12-07",
+ "_authored_by": "Weiting W., by hand, in this file",
+ "payload": {
+  "scorer_version": "S-v5",
+  "total": 99,
+  "threshold": 6,
+  "shortlisted": true,
+  "per_signal": {"S1_backend": 20, "S2_platform": 12, "S4_ml": 10},
+  "evidence": [
+   {"signal": "S1_backend", "word": "backend", "points": 20,
+    "sentence": "You will work on backend services."},
+   {"signal": "S2_platform", "word": "platform", "points": 12,
+    "sentence": "The platform team owns deployment."},
+   {"signal": "S4_ml", "word": "pytorch", "points": 10,
+    "sentence": "Some teams use pytorch."}
+  ]
+ },
+ "trace_sum": 42,
+ "claim": 99
+}

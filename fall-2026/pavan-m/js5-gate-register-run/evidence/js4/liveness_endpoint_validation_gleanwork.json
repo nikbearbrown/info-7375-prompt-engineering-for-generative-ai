@@ -1,0 +1,28 @@
+{
+  "board": "greenhouse:gleanwork",
+  "endpoint_template": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs/{id}",
+  "checked_at_utc": "2026-12-13T16:25:44+00:00",
+  "gone_id": "4732667005",
+  "live_id": "4006731005",
+  "requests_sent": 2,
+  "results": {
+    "gone": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs/4732667005",
+      "expected_status": 404,
+      "status": 404,
+      "redirects": 0,
+      "bytes": 38,
+      "body_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"
+    },
+    "live": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs/4006731005",
+      "expected_status": 200,
+      "status": 200,
+      "redirects": 0,
+      "bytes": 14912,
+      "body_sha256": "787b55dc9c6c43370cc4f1578875817058dc2e1d9d1357f4efe8cc8aae4efc95"
+    }
+  },
+  "usable": true,
+  "rule": "usable only if the known-gone id returns 404 and the listed id returns 200"
+}

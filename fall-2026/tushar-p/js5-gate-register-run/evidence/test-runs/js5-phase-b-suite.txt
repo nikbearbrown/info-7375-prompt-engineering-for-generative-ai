@@ -1,0 +1,70 @@
+# JS5 Phase B test run, 2026-12-09T04:10:48Z (UTC), offline
+# command: .venv/bin/python -m pytest -v -p no:cacheprovider
+# python: Python 3.12.10
+# local paths redacted to [LOCAL_PATH] (REGISTER.md)
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- [LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/.venv/bin/python
+rootdir: [LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+
+tests/test_claude_gate.py::test_claude_canonical_sorted_compact_utf8_no_newline PASSED [  1%]
+tests/test_claude_gate.py::test_claude_canonical_rejects_duplicates_and_non_finite[{"a":1,"a":2}] PASSED [  3%]
+tests/test_claude_gate.py::test_claude_canonical_rejects_duplicates_and_non_finite[{"a":NaN}] PASSED [  5%]
+tests/test_claude_gate.py::test_claude_canonical_rejects_duplicates_and_non_finite[{"a":Infinity}] PASSED [  7%]
+tests/test_claude_gate.py::test_claude_canonical_rejects_duplicates_and_non_finite[{"a":-Infinity}] PASSED [  9%]
+tests/test_claude_gate.py::test_claude_canonical_rejects_duplicates_and_non_finite[{"x":{"k":1,"k":1}}] PASSED [ 10%]
+tests/test_claude_gate.py::test_claude_canonical_dumps_rejects_non_json[value0] PASSED [ 12%]
+tests/test_claude_gate.py::test_claude_canonical_dumps_rejects_non_json[value1] PASSED [ 14%]
+tests/test_claude_gate.py::test_claude_canonical_dumps_rejects_non_json[value2] PASSED [ 16%]
+tests/test_claude_gate.py::test_claude_canonical_dumps_rejects_non_json[value3] PASSED [ 18%]
+tests/test_claude_gate.py::test_claude_canonical_dumps_rejects_non_json[value4] PASSED [ 20%]
+tests/test_claude_gate.py::test_claude_postings_sorted_by_provider_board_id_regardless_of_request_order PASSED [ 21%]
+tests/test_claude_gate.py::test_claude_one_posting_change_invalidates_whole_packet PASSED [ 23%]
+tests/test_claude_gate.py::test_claude_same_normalized_fields_new_bytes_still_invalidates PASSED [ 25%]
+tests/test_claude_gate.py::test_claude_newer_recorded_status_change_invalidates PASSED [ 27%]
+tests/test_claude_gate.py::test_claude_build_hash_follows_the_stated_algorithm PASSED [ 29%]
+tests/test_claude_gate.py::test_claude_build_hash_cases[changed] PASSED  [ 30%]
+tests/test_claude_gate.py::test_claude_build_hash_cases[added] PASSED    [ 32%]
+tests/test_claude_gate.py::test_claude_build_hash_cases[deleted] PASSED  [ 34%]
+tests/test_claude_gate.py::test_claude_build_hash_cases[build-inputs] PASSED [ 36%]
+tests/test_claude_gate.py::test_claude_build_change_after_yes_cancels_approval[changed] PASSED [ 38%]
+tests/test_claude_gate.py::test_claude_build_change_after_yes_cancels_approval[added] PASSED [ 40%]
+tests/test_claude_gate.py::test_claude_build_change_after_yes_cancels_approval[deleted] PASSED [ 41%]
+tests/test_claude_gate.py::test_claude_build_change_after_yes_cancels_approval[build-inputs] PASSED [ 43%]
+tests/test_claude_gate.py::test_claude_build_inputs_reject_symlink_missing_and_omitted PASSED [ 45%]
+tests/test_claude_gate.py::test_claude_build_hash_restarts_when_a_file_changes_mid_pass PASSED [ 47%]
+tests/test_claude_gate.py::test_claude_concurrent_use_of_one_approval_writes_once PASSED [ 49%]
+tests/test_claude_gate.py::test_claude_reuse_after_success_is_refused PASSED [ 50%]
+tests/test_claude_gate.py::test_claude_write_failure_after_claim_is_recorded_and_not_reused PASSED [ 52%]
+tests/test_claude_gate.py::test_claude_prompt_refuses_piped_input_and_auto_flags PASSED [ 54%]
+tests/test_claude_gate.py::test_claude_cli_review_refuses_piped_stdin PASSED [ 56%]
+tests/test_claude_gate.py::test_claude_prompt_accepts_only_the_exact_command_on_a_tty PASSED [ 58%]
+tests/test_claude_gate.py::test_claude_prompt_no_is_recorded_separately_and_refuses PASSED [ 60%]
+tests/test_claude_gate.py::test_claude_synthetic_record_cannot_authorize_live PASSED [ 61%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[out/synthetic-test/approved/../x.json] PASSED [ 63%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[/tmp/x.json] PASSED [ 65%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[out/synthetic-test/approved/sub/x.json] PASSED [ 67%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[out/approved/x.json] PASSED [ 69%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[out/synthetic-test/approved/x.txt] PASSED [ 70%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[out\\synthetic-test\\approved\\x.json] PASSED [ 72%]
+tests/test_claude_gate.py::test_claude_destination_escape_is_refused[out/synthetic-test/approved/./x.json] PASSED [ 74%]
+tests/test_claude_gate.py::test_claude_symlinked_approved_folder_is_refused PASSED [ 76%]
+tests/test_claude_gate.py::test_claude_write_once_never_overwrites PASSED [ 78%]
+tests/test_claude_gate.py::test_claude_precedence_refuse_escalate_defer PASSED [ 80%]
+tests/test_claude_gate.py::test_claude_expiry_boundary PASSED            [ 81%]
+tests/test_claude_gate.py::test_claude_tampered_record_and_revocation PASSED [ 83%]
+tests/test_claude_gate.py::test_claude_status_gone_unknown_and_observation_times PASSED [ 85%]
+tests/test_claude_gate.py::test_claude_location_conflict_escalates_and_silence_is_labeled PASSED [ 87%]
+tests/test_claude_gate.py::test_claude_sponsorship_reasons_from_independent_check PASSED [ 89%]
+tests/test_claude_gate.py::test_claude_never_list_action_board_and_personal_data PASSED [ 90%]
+tests/test_claude_gate.py::test_claude_packet_size_and_attention_budget PASSED [ 92%]
+tests/test_claude_gate.py::test_claude_sponsorship_check_does_not_use_g5 PASSED [ 94%]
+tests/test_claude_gate.py::test_claude_gate_imports_no_network_modules PASSED [ 96%]
+tests/test_claude_gate.py::test_claude_retention_report_and_logged_deletion PASSED [ 98%]
+tests/test_claude_gate.py::test_claude_no_local_paths_in_fingerprinted_body PASSED [100%]
+
+============================== 55 passed in 3.38s ==============================
+# exit: 0

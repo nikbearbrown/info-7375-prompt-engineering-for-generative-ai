@@ -1,0 +1,12 @@
+{
+ "method": "js4/recount.py: re-derived from saved files (PLAN v1.3 §12.1)",
+ "digest_mismatches": [],
+ "planted_fixture": "PLANTED ERROR (constructed on purpose, PLAN v1.1 10.9): the agent's digest with the 'new' count replaced by 99, the '42 in the trace, 99 in the claim' case. S11 must catch it by recounting diff.json.",
+ "planted_mismatches": [
+  {
+   "what": "digest.new",
+   "claimed": 99,
+   "recount": 17
+  }
+ ]
+}

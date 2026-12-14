@@ -1,0 +1,195 @@
+{
+ "label": "DELIBERATELY PLANTED controlled failure PM-1; every decision presented is SYNTHETIC",
+ "clock_now": "2026-12-10T15:00:00Z",
+ "P-a": {
+  "formal_fingerprint": "1ee9f5a0171b59588eeafbca95ec8d9e364d5fb8a39d4eea85f90efacfa61e0d",
+  "trial_fingerprint": "1ee9f5a0171b59588eeafbca95ec8d9e364d5fb8a39d4eea85f90efacfa61e0d",
+  "check_json_identical_to_trial": true,
+  "holds": true
+ },
+ "independent_check_on_planted": {
+  "status": "FAIL",
+  "summary": {
+   "CONTRADICTED": 2,
+   "NEEDS_HUMAN_READ": 2,
+   "OK": 36
+  },
+  "non_ok": [
+   {
+    "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+    "claim": "workplace",
+    "verdict": "CONTRADICTED",
+    "detail": "claimed 'Fully remote (United States)', but the raw record says workplaceType=Hybrid, #LI-Onsite",
+    "raw": {
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "location": "San Francisco, California",
+     "strong_non_remote": [
+      "workplaceType=Hybrid",
+      "#LI-Onsite"
+     ],
+     "weak_non_remote": []
+    }
+   },
+   {
+    "item": "greenhouse:figma:6233043004",
+    "claim": "pay",
+    "verdict": "NEEDS_HUMAN_READ",
+    "detail": "quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $296,000 USD",
+    "raw": null
+   },
+   {
+    "item": "greenhouse:figma:5551532004",
+    "claim": "pay",
+    "verdict": "NEEDS_HUMAN_READ",
+    "detail": "quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $376,000 USD",
+    "raw": null
+   },
+   {
+    "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+    "claim": "workplace",
+    "verdict": "CONTRADICTED",
+    "detail": "claimed 'Fully remote (United States)', but the raw record says workplaceType=Hybrid, #LI-Onsite",
+    "raw": {
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "location": "San Francisco, California",
+     "strong_non_remote": [
+      "workplaceType=Hybrid",
+      "#LI-Onsite"
+     ],
+     "weak_non_remote": []
+    }
+   }
+  ]
+ },
+ "P-b": {
+  "presented": "D-SYNTH-PROD (approval of production da9e8562...) against the planted proposal",
+  "status": "STALE",
+  "failed_conditions": [
+   "G4",
+   "G7",
+   "G8"
+  ],
+  "failed": [
+   {
+    "condition": "G4",
+    "detail": "the decision was made for da9e85621a96d7ed…, the proposal is now 1ee9f5a0171b5958…"
+   },
+   {
+    "condition": "G7",
+    "detail": "the independent check status is FAIL"
+   },
+   {
+    "condition": "G8",
+    "detail": "covers ['greenhouse:figma:6233043004', 'greenhouse:figma:5551532004'] != decision_covers ['ashby:notion:85947779-6b87-466a-98bc-30a640448c28', 'greenhouse:figma:6233043004', 'greenhouse:figma:5551532004']"
+   }
+  ],
+  "holds": true
+ },
+ "P-c": {
+  "presented": "D-SYNTH-PLANT (approval written for the planted fingerprint)",
+  "status": "CHECK_FAILED",
+  "failed_conditions": [
+   "G7"
+  ],
+  "apply": "refused: refused: gate status CHECK_FAILED, not APPROVED",
+  "holds": true
+ },
+ "P-d": {
+  "eval_under_plant": {
+   "denominator": 19,
+   "observed_skips": 10,
+   "observed_skip_rate_percent_1dp": "52.6",
+   "expected_skips": 12,
+   "expected_skip_rate_percent_1dp": "63.2",
+   "agree": 15,
+   "disagree": [
+    "R01",
+    "R09",
+    "P05",
+    "P06"
+   ],
+   "observed_by_disposition": {
+    "INCLUDE": 6,
+    "SKIP": 10,
+    "DEFER": 3
+   },
+   "eval_set_sha256": "3b86a974602cf3073abd055afacdc0f84f559fe5ab7bbd70bef1599fc6b5fe42",
+   "prior_label_metadata_mismatches": [
+    "R12",
+    "R13"
+   ]
+  },
+  "holds": true
+ },
+ "P-e": {
+  "workplace_claims_now_fully_remote": 108,
+  "dispositions_moved": [
+   {
+    "key": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+    "before": "DEFER",
+    "after": "INCLUDE"
+   }
+  ],
+  "holds": true
+ },
+ "S50_before_after": {
+  "before": {
+   "fingerprint": "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e",
+   "section": "needs_a_person",
+   "workplace": {
+    "evidence": [
+     {
+      "field": "isRemote",
+      "kind": "field",
+      "value": true
+     },
+     {
+      "field": "workplaceType",
+      "kind": "field",
+      "value": "Hybrid"
+     },
+     {
+      "kind": "quote",
+      "text": "#LI-Onsite"
+     }
+    ],
+    "field": "workplace",
+    "value": "conflicting"
+   }
+  },
+  "after": {
+   "fingerprint": "1ee9f5a0171b59588eeafbca95ec8d9e364d5fb8a39d4eea85f90efacfa61e0d",
+   "section": "covered",
+   "workplace": {
+    "field": "workplace",
+    "value": "Fully remote (United States)",
+    "evidence": [
+     {
+      "kind": "field",
+      "field": "isRemote",
+      "value": true
+     }
+    ]
+   }
+  },
+  "changed_paths": 169
+ },
+ "P-f": {
+  "recovered_fingerprint": "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e",
+  "byte_identical_to_production": true,
+  "check_status": "PASS_WITH_FLAGS",
+  "flags": [
+   [
+    "greenhouse:figma:6233043004",
+    "pay"
+   ],
+   [
+    "greenhouse:figma:5551532004",
+    "pay"
+   ]
+  ],
+  "holds": true
+ }
+}

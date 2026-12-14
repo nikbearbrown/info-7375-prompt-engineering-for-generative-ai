@@ -1,0 +1,37 @@
+evidence/stale-write.txt
+one stale write, performed on purpose. PLAN.md 10.3, premortem P5.
+
+a write whose expected_version was the head when the caller read it and is behind by the time the caller writes
+
+  expected_version passed : 1
+  head at the time        : 2
+  rejected                : True
+  head before / after     : 2 / 2
+  log lines before / after: 96 / 96
+
+the store's answer, verbatim:
+
+  stale write rejected: caller believed the head was 1, it is 2. Nothing was appended.
+
+it tried to set bucket/shortlisted to 999; the store still holds 4.
+
+a store that rejected the call and appended anyway would pass a check that read only the return value (premortem P5)
+
+--- json ---
+{
+ "what": "a write whose expected_version was the head when the caller read it and is behind by the time the caller writes",
+ "expected_version_passed": 1,
+ "head_at_the_time": 2,
+ "rejected": true,
+ "message": "stale write rejected: caller believed the head was 1, it is 2. Nothing was appended.",
+ "head_before": 2,
+ "head_after": 2,
+ "lines_before": 96,
+ "lines_after": 96,
+ "value_it_tried_to_write": {
+  "key": "bucket/shortlisted",
+  "value": 999
+ },
+ "value_still_in_the_store": 4,
+ "why_three_assertions": "a store that rejected the call and appended anyway would pass a check that read only the return value (premortem P5)"
+}

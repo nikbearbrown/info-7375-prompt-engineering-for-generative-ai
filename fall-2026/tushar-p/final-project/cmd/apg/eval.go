@@ -6,7 +6,8 @@ package main
 // results/eval-log.jsonl (and regenerate results/EVAL-LOG.md).
 //
 // The gate always defers in eval: it is set by eval mode (gate.Config.Batch),
-// never inferred from stdin, so nothing is exported unattended.
+// never inferred from stdin. Each run's diff is copied to
+// out/<run_id>/pending.patch for later review; nothing is applied (D34).
 
 import (
 	"bufio"

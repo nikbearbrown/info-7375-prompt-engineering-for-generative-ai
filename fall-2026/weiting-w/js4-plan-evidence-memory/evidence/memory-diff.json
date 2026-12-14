@@ -1,0 +1,1009 @@
+{
+ "step": "M3",
+ "day1_version": 1,
+ "day2_version": 2,
+ "capture_hashes_day1": {
+  "capture/20261111T001811Z-greenhouse-reddit.json/sha256": "f9e53e5f788db378e247d4ff7f0844b63c4cb070de21dd5b3ca2ba2abb607615",
+  "capture/20261111T001812Z-ashby-linear.json/sha256": "ac2e34215a8b41df85b357494c444e8df2505cc8d762cfd6951d7f9bd2e3d35a",
+  "capture/20261111T001812Z-ashby-ramp.json/sha256": "f35232d7d376223a043da726cb878931965773d6ed50f1097944b82d432ddcf5",
+  "capture/20261111T001812Z-lever-spotify.json/sha256": "8303a53fde8c3ec9f000464ea0b04326d0ac50bf7f9a4f687db95418f52035de",
+  "capture/js1-greenhouse-reddit-20261031.json/sha256": "8871e1bb5de49c071f3b661a7d59e5fc879b29c187dd0a90409521aa479b86d5"
+ },
+ "capture_hashes_day2": {
+  "capture/20261111T001811Z-greenhouse-reddit.json/sha256": "f9e53e5f788db378e247d4ff7f0844b63c4cb070de21dd5b3ca2ba2abb607615",
+  "capture/20261111T001812Z-ashby-linear.json/sha256": "ac2e34215a8b41df85b357494c444e8df2505cc8d762cfd6951d7f9bd2e3d35a",
+  "capture/20261111T001812Z-ashby-ramp.json/sha256": "f35232d7d376223a043da726cb878931965773d6ed50f1097944b82d432ddcf5",
+  "capture/20261111T001812Z-lever-spotify.json/sha256": "8303a53fde8c3ec9f000464ea0b04326d0ac50bf7f9a4f687db95418f52035de",
+  "capture/js1-greenhouse-reddit-20261031.json/sha256": "8871e1bb5de49c071f3b661a7d59e5fc879b29c187dd0a90409521aa479b86d5"
+ },
+ "bytes_moved": false,
+ "changes": [
+  {
+   "key": "bucket/below_threshold",
+   "day1": 0,
+   "day2": 20,
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  },
+  {
+   "key": "bucket/cannot_score",
+   "day1": 9,
+   "day2": 11,
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  },
+  {
+   "key": "bucket/gated",
+   "day1": 443,
+   "day2": 417,
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  },
+  {
+   "key": "bucket/shortlisted",
+   "day1": 0,
+   "day2": 4,
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  },
+  {
+   "key": "gate/G3_job_family",
+   "day1": 26,
+   "day2": null,
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived",
+   "retraction": true
+  },
+  {
+   "key": "rule/filter_version",
+   "day1": "F-v1",
+   "day2": "F-v2",
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  },
+  {
+   "key": "rule/scorer_version",
+   "day1": "S-v1",
+   "day2": "S-v5",
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  },
+  {
+   "key": "scored/count",
+   "day1": 0,
+   "day2": 24,
+   "day1_source": "replayed",
+   "day2_source": "derived",
+   "label": "rules-changed",
+   "why": "same bytes; the source label moved from replayed to derived"
+  }
+ ],
+ "added": [
+  {
+   "key": "board/ashby:linear/postings",
+   "value": 33,
+   "source": "measured"
+  },
+  {
+   "key": "board/ashby:linear/with_body",
+   "value": 33,
+   "source": "measured"
+  },
+  {
+   "key": "board/ashby:ramp/postings",
+   "value": 177,
+   "source": "measured"
+  },
+  {
+   "key": "board/ashby:ramp/with_body",
+   "value": 177,
+   "source": "measured"
+  },
+  {
+   "key": "board/greenhouse:reddit/postings",
+   "value": 157,
+   "source": "measured"
+  },
+  {
+   "key": "board/greenhouse:reddit/with_body",
+   "value": 0,
+   "source": "measured"
+  },
+  {
+   "key": "board/lever:spotify/postings",
+   "value": 85,
+   "source": "measured"
+  },
+  {
+   "key": "board/lever:spotify/with_body",
+   "value": 85,
+   "source": "measured"
+  },
+  {
+   "key": "posting/ashby:09360e92-fc95-4ba6-9611-dfefd60b13ce/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:09360e92-fc95-4ba6-9611-dfefd60b13ce/score",
+   "value": -6,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:198150d6-789a-4ef8-999f-93a49656d4f1/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:198150d6-789a-4ef8-999f-93a49656d4f1/score",
+   "value": 4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:2888b101-b1da-4e53-a02e-1bb9b1b5a951/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:2888b101-b1da-4e53-a02e-1bb9b1b5a951/score",
+   "value": 2,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:42527ca9-03b9-499e-a5c4-18e4245af138/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:42527ca9-03b9-499e-a5c4-18e4245af138/score",
+   "value": 0,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:428f41e2-48e8-409d-b5e3-8053f7fc7a27/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:428f41e2-48e8-409d-b5e3-8053f7fc7a27/score",
+   "value": -4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:47a75895-24af-49b7-9858-1be0ec0e7c71/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:47a75895-24af-49b7-9858-1be0ec0e7c71/score",
+   "value": 2,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/score",
+   "value": 3,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/bucket",
+   "value": "shortlisted",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/score",
+   "value": 6,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:6511d68f-b65d-4499-962f-7e2f75eabe3f/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:6511d68f-b65d-4499-962f-7e2f75eabe3f/score",
+   "value": -2,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:7bfa613e-151c-469b-9973-c89ee3d14838/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:7bfa613e-151c-469b-9973-c89ee3d14838/score",
+   "value": 2,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:7cd46077-05fe-4cd7-816f-5528638342f1/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:7cd46077-05fe-4cd7-816f-5528638342f1/score",
+   "value": -6,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:8fa367de-71ba-409e-befd-175a163acb1b/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:8fa367de-71ba-409e-befd-175a163acb1b/score",
+   "value": -2,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:939892e5-5273-4bfc-8c41-a6c51cabb228/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:939892e5-5273-4bfc-8c41-a6c51cabb228/score",
+   "value": 4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27/score",
+   "value": 4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:b7514711-8a29-4bd2-a97a-967be14e336f/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:b7514711-8a29-4bd2-a97a-967be14e336f/score",
+   "value": 4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:be496b52-cfbf-494e-b862-61fb4a188b24/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:be496b52-cfbf-494e-b862-61fb4a188b24/score",
+   "value": 4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:c0a71032-1efb-40dc-b1e8-aa0f30cd5961/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:c0a71032-1efb-40dc-b1e8-aa0f30cd5961/score",
+   "value": 2,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:d1183b00-6590-4fe4-a585-28d84e578fe3/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:d1183b00-6590-4fe4-a585-28d84e578fe3/score",
+   "value": 0,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:f564dcf9-9390-4a3f-896f-8047a5086040/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:f564dcf9-9390-4a3f-896f-8047a5086040/score",
+   "value": 3,
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:f5b60cf1-c0ec-42c1-89db-ece853e998ab/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/ashby:f5b60cf1-c0ec-42c1-89db-ece853e998ab/score",
+   "value": -6,
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:186b763a-2a61-4563-8813-ff6b40c9c8a7/bucket",
+   "value": "shortlisted",
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:186b763a-2a61-4563-8813-ff6b40c9c8a7/score",
+   "value": 6,
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:19c12e29-b6d4-4d97-9053-48238fb7c381/bucket",
+   "value": "shortlisted",
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:19c12e29-b6d4-4d97-9053-48238fb7c381/score",
+   "value": 6,
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:926149ab-6999-4058-b35d-41e302b70e05/bucket",
+   "value": "below_threshold",
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:926149ab-6999-4058-b35d-41e302b70e05/score",
+   "value": 4,
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:9899871a-4307-4367-9f74-039569d7a650/bucket",
+   "value": "shortlisted",
+   "source": "derived"
+  },
+  {
+   "key": "posting/lever:9899871a-4307-4367-9f74-039569d7a650/score",
+   "value": 8,
+   "source": "derived"
+  }
+ ],
+ "removed": [],
+ "unchanged": [
+  "capture/20261111T001811Z-greenhouse-reddit.json/sha256",
+  "capture/20261111T001812Z-ashby-linear.json/sha256",
+  "capture/20261111T001812Z-ashby-ramp.json/sha256",
+  "capture/20261111T001812Z-lever-spotify.json/sha256",
+  "capture/js1-greenhouse-reddit-20261031.json/sha256",
+  "corpus/total",
+  "corpus/with_body",
+  "corpus/without_body",
+  "gate/G1_title_block",
+  "gate/G2_discipline",
+  "gate/G4_location",
+  "rule/threshold"
+ ],
+ "retracted": [
+  {
+   "key": "gate/G3_job_family",
+   "day1": 26,
+   "day1_source": "replayed",
+   "label": "rules-changed",
+   "note": "retracted: F-v2 does not produce this key. Not a zero -- see PLAN.md 15, A6."
+  }
+ ],
+ "stale": [
+  {
+   "key": "board/ashby:linear/postings",
+   "value": 33,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/ashby:linear/with_body",
+   "value": 33,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/ashby:ramp/postings",
+   "value": 177,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/ashby:ramp/with_body",
+   "value": 177,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/greenhouse:reddit/postings",
+   "value": 157,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/greenhouse:reddit/with_body",
+   "value": 0,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/lever:spotify/postings",
+   "value": 85,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "board/lever:spotify/with_body",
+   "value": 85,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "bucket/below_threshold",
+   "value": 20,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "bucket/cannot_score",
+   "value": 11,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "bucket/gated",
+   "value": 417,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "bucket/shortlisted",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "corpus/total",
+   "value": 452,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "corpus/with_body",
+   "value": 295,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "corpus/without_body",
+   "value": 157,
+   "source": "measured",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "gate/G1_title_block",
+   "value": 302,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "gate/G2_discipline",
+   "value": 113,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "gate/G4_location",
+   "value": 2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:09360e92-fc95-4ba6-9611-dfefd60b13ce/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:09360e92-fc95-4ba6-9611-dfefd60b13ce/score",
+   "value": -6,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:198150d6-789a-4ef8-999f-93a49656d4f1/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:198150d6-789a-4ef8-999f-93a49656d4f1/score",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:2888b101-b1da-4e53-a02e-1bb9b1b5a951/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:2888b101-b1da-4e53-a02e-1bb9b1b5a951/score",
+   "value": 2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:42527ca9-03b9-499e-a5c4-18e4245af138/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:42527ca9-03b9-499e-a5c4-18e4245af138/score",
+   "value": 0,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:428f41e2-48e8-409d-b5e3-8053f7fc7a27/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:428f41e2-48e8-409d-b5e3-8053f7fc7a27/score",
+   "value": -4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:47a75895-24af-49b7-9858-1be0ec0e7c71/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:47a75895-24af-49b7-9858-1be0ec0e7c71/score",
+   "value": 2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/score",
+   "value": 3,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/bucket",
+   "value": "shortlisted",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/score",
+   "value": 6,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:6511d68f-b65d-4499-962f-7e2f75eabe3f/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:6511d68f-b65d-4499-962f-7e2f75eabe3f/score",
+   "value": -2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:7bfa613e-151c-469b-9973-c89ee3d14838/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:7bfa613e-151c-469b-9973-c89ee3d14838/score",
+   "value": 2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:7cd46077-05fe-4cd7-816f-5528638342f1/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:7cd46077-05fe-4cd7-816f-5528638342f1/score",
+   "value": -6,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:8fa367de-71ba-409e-befd-175a163acb1b/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:8fa367de-71ba-409e-befd-175a163acb1b/score",
+   "value": -2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:939892e5-5273-4bfc-8c41-a6c51cabb228/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:939892e5-5273-4bfc-8c41-a6c51cabb228/score",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27/score",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:b7514711-8a29-4bd2-a97a-967be14e336f/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:b7514711-8a29-4bd2-a97a-967be14e336f/score",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:be496b52-cfbf-494e-b862-61fb4a188b24/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:be496b52-cfbf-494e-b862-61fb4a188b24/score",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:c0a71032-1efb-40dc-b1e8-aa0f30cd5961/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:c0a71032-1efb-40dc-b1e8-aa0f30cd5961/score",
+   "value": 2,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:d1183b00-6590-4fe4-a585-28d84e578fe3/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:d1183b00-6590-4fe4-a585-28d84e578fe3/score",
+   "value": 0,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:f564dcf9-9390-4a3f-896f-8047a5086040/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:f564dcf9-9390-4a3f-896f-8047a5086040/score",
+   "value": 3,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:f5b60cf1-c0ec-42c1-89db-ece853e998ab/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/ashby:f5b60cf1-c0ec-42c1-89db-ece853e998ab/score",
+   "value": -6,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:186b763a-2a61-4563-8813-ff6b40c9c8a7/bucket",
+   "value": "shortlisted",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:186b763a-2a61-4563-8813-ff6b40c9c8a7/score",
+   "value": 6,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:19c12e29-b6d4-4d97-9053-48238fb7c381/bucket",
+   "value": "shortlisted",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:19c12e29-b6d4-4d97-9053-48238fb7c381/score",
+   "value": 6,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:926149ab-6999-4058-b35d-41e302b70e05/bucket",
+   "value": "below_threshold",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:926149ab-6999-4058-b35d-41e302b70e05/score",
+   "value": 4,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:9899871a-4307-4367-9f74-039569d7a650/bucket",
+   "value": "shortlisted",
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "posting/lever:9899871a-4307-4367-9f74-039569d7a650/score",
+   "value": 8,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  },
+  {
+   "key": "scored/count",
+   "value": 24,
+   "source": "derived",
+   "observed_at": "2026-11-11",
+   "written_at": "2026-12-07T04:22:15Z",
+   "age_days": 26,
+   "max_age_days": 7
+  }
+ ],
+ "as_of": "2026-12-07",
+ "as_of_note": "the ages below are computed from the UTC date at the moment the step ran. PLAN.md 10.4 says 25 days because that is what it was when I wrote it; the artifact says what it was when it ran.",
+ "premortem_p6": "with one capture in this repository the bytes cannot move, so every label is rules-changed by construction, not by discovery"
+}

@@ -1,0 +1,146 @@
+{
+ "run_id": "20261130T200933Z-day1-live",
+ "kind": "live",
+ "day_label": "Day 1 (live, 2026-11-30 ET)",
+ "exit": "incomplete",
+ "s0": {
+  "mem_v_read": 2,
+  "mem_sha256": "843f0c9f07d4a7abee8b16b2df8205a6a308f0fb0a6adc250a61a20a19c11b00",
+  "mem_head_repaired": false,
+  "notes_v_read": 2,
+  "notes_head_repaired": false
+ },
+ "workers": [
+  {
+   "worker": "GH",
+   "memory": {
+    "status": "written",
+    "v_read": 2,
+    "merged_onto": 3,
+    "written": 4,
+    "rejections": [
+     {
+      "expected": 2,
+      "found": 3
+     }
+    ],
+    "sha256": "a3112f358d2f5b0b4b7257aa104a14c694d4691b5eb2357e08c32f149fd863ad"
+   },
+   "notes": {
+    "status": "written",
+    "v_read": 2,
+    "merged_onto": 3,
+    "written": 4,
+    "rejections": [
+     {
+      "expected": 2,
+      "found": 3
+     }
+    ],
+    "sha256": "7eecd5a3b3dbb75513317e66cc1c457001fb57db8b969f99e18935f1379c626a"
+   },
+   "stopped": null
+  },
+  {
+   "worker": "AB",
+   "memory": {
+    "status": "written",
+    "v_read": 2,
+    "merged_onto": null,
+    "written": 3,
+    "rejections": [],
+    "sha256": "0afc163794f22e4ef0442f73bd093a62f596a5b8387db9efafa18fcfdaf50953"
+   },
+   "notes": {
+    "status": "written",
+    "v_read": 2,
+    "merged_onto": null,
+    "written": 3,
+    "rejections": [],
+    "sha256": "3fa50f04e494337cd897eac3ac17f5c287629069599e72ba004fae19dc8beead"
+   },
+   "stopped": null
+  }
+ ],
+ "budget_used": {
+  "GH": {
+   "lists": 2,
+   "retries": 0,
+   "lookups": 10,
+   "requests": 12
+  },
+  "AB": {
+   "lists": 3,
+   "retries": 0,
+   "lookups": 0,
+   "requests": 3
+  }
+ },
+ "seconds": 14.595,
+ "summary": {
+  "boards": {
+   "greenhouse:databricks": {
+    "status": "ok",
+    "postings": 887,
+    "new": 111,
+    "gone_confirmed": 5,
+    "missing_unverified": 133
+   },
+   "greenhouse:anthropic": {
+    "status": "ok",
+    "postings": 630,
+    "new": 80,
+    "gone_confirmed": 5,
+    "missing_unverified": 122
+   },
+   "ashby:openai": {
+    "status": "ok",
+    "postings": 873,
+    "new": 187,
+    "gone_confirmed": 0,
+    "missing_unverified": 144
+   },
+   "ashby:notion": {
+    "status": "ok",
+    "postings": 177,
+    "new": 33,
+    "gone_confirmed": 0,
+    "missing_unverified": 11
+   },
+   "ashby:notarealco-js4": {
+    "status": "failed",
+    "postings": null,
+    "new": 0,
+    "gone_confirmed": 0,
+    "missing_unverified": 0
+   }
+  },
+  "checks": {
+   "C-NEW:pass": 2567,
+   "C-LOC:pass": 2567,
+   "C-QUOTE:not run": 1849,
+   "C-PAY:not run": 848,
+   "C-QUOTE:pass": 718,
+   "C-PAY:pass": 1718,
+   "C-PAY:fail": 1,
+   "C-LIVE:not run": 2567,
+   "C-GONE:fail": 10,
+   "C-GONE:not run": 410
+  },
+  "total_postings": 2567,
+  "total_new": 411
+ },
+ "c_trace": {
+  "verdict": "pass",
+  "mismatches": []
+ },
+ "memory_notes_out_of_step": false,
+ "escalations": [
+  {
+   "board": "ashby:notarealco-js4",
+   "status": "failed",
+   "reason": "HTTP 404 (4xx: not retried)"
+  }
+ ],
+ "planted": false
+}

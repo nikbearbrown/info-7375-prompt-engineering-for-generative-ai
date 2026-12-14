@@ -1,0 +1,217 @@
+{
+ "cases": [
+  {
+   "all_failures": [
+    {
+     "line": 7,
+     "recomputed": [
+      131,
+      131,
+      0,
+      0
+     ],
+     "shown": [
+      99,
+      131,
+      0,
+      0
+     ],
+     "why": "displayed counts differ from the raw recount"
+    }
+   ],
+   "case": "count-131-shown-as-99",
+   "caught": true,
+   "changed_from": "greenhouse/klaviyo: 131 observed",
+   "changed_line": 7,
+   "changed_to": "greenhouse/klaviyo: 99 observed",
+   "checker": "S6 audit.run_audit",
+   "new_failures": [
+    {
+     "line": 7,
+     "recomputed": [
+      131,
+      131,
+      0,
+      0
+     ],
+     "shown": [
+      99,
+      131,
+      0,
+      0
+     ],
+     "why": "displayed counts differ from the raw recount"
+    }
+   ]
+  },
+  {
+   "all_failures": [
+    {
+     "line": 19,
+     "shown": [
+      184000
+     ],
+     "source_amounts": [
+      116000,
+      174000
+     ],
+     "why": "displayed pay amount not in the source's compensation text"
+    }
+   ],
+   "case": "pay-174000-shown-as-184000",
+   "caught": true,
+   "changed_from": "$174,000",
+   "changed_line": 19,
+   "changed_to": "$184,000",
+   "checker": "S6 audit.run_audit",
+   "new_failures": [
+    {
+     "line": 19,
+     "shown": [
+      184000
+     ],
+     "source_amounts": [
+      116000,
+      174000
+     ],
+     "why": "displayed pay amount not in the source's compensation text"
+    }
+   ]
+  },
+  {
+   "all_failures": [],
+   "case": "unit-invented-per-year",
+   "caught": false,
+   "changed_from": "USD, unit not stated",
+   "changed_line": 19,
+   "changed_to": "USD, per year",
+   "checker": "S6 audit.run_audit",
+   "new_failures": []
+  },
+  {
+   "all_failures": [
+    {
+     "line": 20,
+     "why": "qualifier 'supported' but S4 recorded 'insufficient'"
+    }
+   ],
+   "case": "sponsorship-insufficient-upgraded-to-supported",
+   "caught": true,
+   "changed_from": "none found (check: insufficient)",
+   "changed_line": 20,
+   "changed_to": "none found (check: supported)",
+   "checker": "S6 audit.run_audit",
+   "new_failures": [
+    {
+     "line": 20,
+     "why": "qualifier 'supported' but S4 recorded 'insufficient'"
+    }
+   ]
+  },
+  {
+   "all_failures": [
+    {
+     "line": 24,
+     "recomputed": [
+      7517734003,
+      2026,
+      10,
+      31,
+      16,
+      9,
+      43,
+      404
+     ],
+     "shown": [
+      7517734003,
+      2026,
+      10,
+      31,
+      16,
+      9,
+      43,
+      200
+     ],
+     "why": "absence line differs from memory/trace"
+    },
+    {
+     "line": 24,
+     "why": "qualifier 'supported' but recheck recorded 'contradicted'"
+    }
+   ],
+   "case": "absence-404-shown-as-200",
+   "caught": true,
+   "changed_from": "7517734003: in the historical memory as remembered-seen, seen 2026-10-31T16:09:43Z; individual recheck HTTP 404 (check: contradicted)",
+   "changed_line": 24,
+   "changed_to": "7517734003: in the historical memory as remembered-seen, seen 2026-10-31T16:09:43Z; individual recheck HTTP 200 (check: supported)",
+   "checker": "S6 audit.run_audit",
+   "new_failures": [
+    {
+     "line": 24,
+     "recomputed": [
+      7517734003,
+      2026,
+      10,
+      31,
+      16,
+      9,
+      43,
+      404
+     ],
+     "shown": [
+      7517734003,
+      2026,
+      10,
+      31,
+      16,
+      9,
+      43,
+      200
+     ],
+     "why": "absence line differs from memory/trace"
+    },
+    {
+     "line": 24,
+     "why": "qualifier 'supported' but recheck recorded 'contradicted'"
+    }
+   ]
+  },
+  {
+   "case": "producer-pay-claim-max-184000",
+   "caught": true,
+   "changed_from": {
+    "currency": "USD",
+    "max": 174000,
+    "min": 116000,
+    "unit": null
+   },
+   "changed_to": {
+    "currency": "USD",
+    "max": 184000,
+    "min": 116000,
+    "unit": null
+   },
+   "checker": "S4 checks.check_claim",
+   "control_result": "supported",
+   "evidence": {
+    "claimed_not_in_source": [
+     184000
+    ],
+    "source_comp_amounts": [
+     116000,
+     174000
+    ],
+    "unit_known": false
+   },
+   "result": "contradicted"
+  }
+ ],
+ "control": {
+  "failures": [],
+  "passed": true,
+  "what": "unmodified report.md"
+ },
+ "label": "PLANTED-ERROR demo: one fact changed per case, on copies; the run folder is not modified",
+ "run": "runs/2026-12-06T18-57-28Z-live",
+ "utc": "2026-12-07T00:36:36Z"
+}

@@ -1,0 +1,736 @@
+{
+  "mode": "LIVE",
+  "checks": [
+    {
+      "claim_id": "stripe/fetched",
+      "board": "stripe",
+      "kind": "fetched",
+      "key": null,
+      "value": 750,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 750,
+        "meta_total": 750,
+        "observed": 750
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "stripe/new",
+      "board": "stripe",
+      "kind": "new",
+      "key": null,
+      "value": 198,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 750,
+        "observed": 198
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "stripe/missing",
+      "board": "stripe",
+      "kind": "missing",
+      "key": null,
+      "value": 214,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 750,
+        "observed": 214
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "stripe/kept",
+      "board": "stripe",
+      "kind": "kept",
+      "key": null,
+      "value": 1,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 750,
+        "observed": 1
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "greenhouse:stripe:8421452/still_live",
+      "board": "stripe",
+      "kind": "still_live",
+      "key": "greenhouse:stripe:8421452",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "observed": true
+      },
+      "reason": "listed at fetched_at"
+    },
+    {
+      "claim_id": "greenhouse:stripe:8421452/new",
+      "board": "stripe",
+      "kind": "new",
+      "key": "greenhouse:stripe:8421452",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "observed": true
+      },
+      "reason": "saved pre-write seen version"
+    },
+    {
+      "claim_id": "greenhouse:stripe:8421452/location",
+      "board": "stripe",
+      "kind": "location",
+      "key": "greenhouse:stripe:8421452",
+      "value": "South San Francisco, CA; US-PERM",
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "fields": {
+          "location": {
+            "name": "South San Francisco, CA "
+          },
+          "offices": [
+            {
+              "id": 344486,
+              "name": "US-PERM",
+              "location": null,
+              "child_ids": [],
+              "parent_id": 65234
+            }
+          ]
+        },
+        "observed": "South San Francisco, CA; US-PERM"
+      },
+      "reason": "direct location field read"
+    },
+    {
+      "claim_id": "greenhouse:stripe:8421452/remote",
+      "board": "stripe",
+      "kind": "remote",
+      "key": "greenhouse:stripe:8421452",
+      "value": false,
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "fields": {
+          "location": {
+            "name": "South San Francisco, CA "
+          },
+          "offices": [
+            {
+              "id": 344486,
+              "name": "US-PERM",
+              "location": null,
+              "child_ids": [],
+              "parent_id": 65234
+            }
+          ]
+        }
+      },
+      "reason": "location and offices have no explicit remote wording"
+    },
+    {
+      "claim_id": "greenhouse:stripe:8421452/sponsorship",
+      "board": "stripe",
+      "kind": "sponsorship",
+      "key": "greenhouse:stripe:8421452",
+      "value": "no 'no sponsorship' phrase found in the posting text",
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json"
+      },
+      "reason": "silence does not establish sponsorship"
+    },
+    {
+      "claim_id": "greenhouse:stripe:8421452/pay",
+      "board": "stripe",
+      "kind": "pay",
+      "key": "greenhouse:stripe:8421452",
+      "value": [
+        193149,
+        285600
+      ],
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json"
+      },
+      "reason": "no dollar range in raw posting text"
+    },
+    {
+      "claim_id": "greenhouse:stripe:5601879/still_live",
+      "board": "stripe",
+      "kind": "still_live",
+      "key": "greenhouse:stripe:5601879",
+      "value": true,
+      "status": "contradicted",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "listed": false,
+        "prior_source": {
+          "run": "js4-2026-12-06T183647Z",
+          "mode": "SEEDED",
+          "fetched_at": "2026-11-08T234257Z",
+          "raw_file": "runs/js4-2026-12-06T183647Z/raw/stripe.seed.json",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true"
+        },
+        "detail": {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601879",
+          "status": 404,
+          "raw_file": "runs/js4-2026-12-06T183700Z/detail/stripe-5601879.json",
+          "returned_id": null
+        }
+      },
+      "reason": "absent from list and detail returned HTTP 404"
+    },
+    {
+      "claim_id": "greenhouse:stripe:6606581/still_live",
+      "board": "stripe",
+      "kind": "still_live",
+      "key": "greenhouse:stripe:6606581",
+      "value": true,
+      "status": "contradicted",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "listed": false,
+        "prior_source": {
+          "run": "js4-2026-12-06T183647Z",
+          "mode": "SEEDED",
+          "fetched_at": "2026-11-08T234257Z",
+          "raw_file": "runs/js4-2026-12-06T183647Z/raw/stripe.seed.json",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true"
+        },
+        "detail": {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/6606581",
+          "status": 404,
+          "raw_file": "runs/js4-2026-12-06T183700Z/detail/stripe-6606581.json",
+          "returned_id": null
+        }
+      },
+      "reason": "absent from list and detail returned HTTP 404"
+    },
+    {
+      "claim_id": "greenhouse:stripe:6717520/still_live",
+      "board": "stripe",
+      "kind": "still_live",
+      "key": "greenhouse:stripe:6717520",
+      "value": true,
+      "status": "contradicted",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "listed": false,
+        "prior_source": {
+          "run": "js4-2026-12-06T183647Z",
+          "mode": "SEEDED",
+          "fetched_at": "2026-11-08T234257Z",
+          "raw_file": "runs/js4-2026-12-06T183647Z/raw/stripe.seed.json",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true"
+        },
+        "detail": {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/6717520",
+          "status": 404,
+          "raw_file": "runs/js4-2026-12-06T183700Z/detail/stripe-6717520.json",
+          "returned_id": null
+        }
+      },
+      "reason": "absent from list and detail returned HTTP 404"
+    },
+    {
+      "claim_id": "greenhouse:stripe:5416444/still_live",
+      "board": "stripe",
+      "kind": "still_live",
+      "key": "greenhouse:stripe:5416444",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "listed": true,
+        "prior_source": {
+          "run": "js4-2026-12-06T183647Z",
+          "mode": "SEEDED",
+          "fetched_at": "2026-11-08T234257Z",
+          "raw_file": "runs/js4-2026-12-06T183647Z/raw/stripe.seed.json",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true"
+        },
+        "detail": {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5416444",
+          "status": 200,
+          "raw_file": "runs/js4-2026-12-06T183700Z/detail/stripe-5416444.json",
+          "returned_id": 5416444
+        }
+      },
+      "reason": "listed at fetched_at; control returned the same ID"
+    },
+    {
+      "claim_id": "greenhouse:stripe:5601881/still_live",
+      "board": "stripe",
+      "kind": "still_live",
+      "key": "greenhouse:stripe:5601881",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183700Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/stripe.json",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "listed": true,
+        "prior_source": null,
+        "detail": {
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601881",
+          "status": 200,
+          "raw_file": "runs/js4-2026-12-06T183700Z/detail/stripe-5601881.json",
+          "returned_id": 5601881
+        }
+      },
+      "reason": "listed at fetched_at; control returned the same ID"
+    },
+    {
+      "claim_id": "openai/fetched",
+      "board": "openai",
+      "kind": "fetched",
+      "key": null,
+      "value": 884,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 884,
+        "observed": 884
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "openai/new",
+      "board": "openai",
+      "kind": "new",
+      "key": null,
+      "value": 266,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 884,
+        "observed": 266
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "openai/missing",
+      "board": "openai",
+      "kind": "missing",
+      "key": null,
+      "value": 198,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 884,
+        "observed": 198
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "openai/kept",
+      "board": "openai",
+      "kind": "kept",
+      "key": null,
+      "value": 2,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "trace_fetched": 884,
+        "observed": 2
+      },
+      "reason": "raw recount and saved version or rule evidence"
+    },
+    {
+      "claim_id": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9/still_live",
+      "board": "openai",
+      "kind": "still_live",
+      "key": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "observed": true
+      },
+      "reason": "listed at fetched_at"
+    },
+    {
+      "claim_id": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9/new",
+      "board": "openai",
+      "kind": "new",
+      "key": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "observed": true
+      },
+      "reason": "saved pre-write seen version"
+    },
+    {
+      "claim_id": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9/location",
+      "board": "openai",
+      "kind": "location",
+      "key": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9",
+      "value": "San Francisco; United States",
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "fields": {
+          "location": "San Francisco",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "California",
+              "addressCountry": "United States",
+              "addressLocality": "San Francisco"
+            }
+          },
+          "secondaryLocations": []
+        },
+        "observed": "San Francisco; United States"
+      },
+      "reason": "direct location field read"
+    },
+    {
+      "claim_id": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9/remote",
+      "board": "openai",
+      "kind": "remote",
+      "key": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9",
+      "value": false,
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "fields": {
+          "location": "San Francisco",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "California",
+              "addressCountry": "United States",
+              "addressLocality": "San Francisco"
+            }
+          },
+          "secondaryLocations": []
+        },
+        "quote": {
+          "workplaceType": "Hybrid",
+          "isRemote": true
+        }
+      },
+      "reason": "workplaceType and isRemote disagree"
+    },
+    {
+      "claim_id": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9/sponsorship",
+      "board": "openai",
+      "kind": "sponsorship",
+      "key": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9",
+      "value": "no 'no sponsorship' phrase found in the posting text",
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json"
+      },
+      "reason": "silence does not establish sponsorship"
+    },
+    {
+      "claim_id": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9/pay",
+      "board": "openai",
+      "kind": "pay",
+      "key": "ashby:openai:26cfb873-f30a-4a13-b7b6-52833ea48ec9",
+      "value": null,
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json"
+      },
+      "reason": "no dollar range in raw posting text"
+    },
+    {
+      "claim_id": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b/still_live",
+      "board": "openai",
+      "kind": "still_live",
+      "key": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "observed": true
+      },
+      "reason": "listed at fetched_at"
+    },
+    {
+      "claim_id": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b/new",
+      "board": "openai",
+      "kind": "new",
+      "key": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+      "value": true,
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "observed": true
+      },
+      "reason": "saved pre-write seen version"
+    },
+    {
+      "claim_id": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b/location",
+      "board": "openai",
+      "kind": "location",
+      "key": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+      "value": "San Francisco; United States",
+      "status": "supported",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "fields": {
+          "location": "San Francisco",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "California",
+              "addressCountry": "United States",
+              "addressLocality": "San Francisco"
+            }
+          },
+          "secondaryLocations": []
+        },
+        "observed": "San Francisco; United States"
+      },
+      "reason": "direct location field read"
+    },
+    {
+      "claim_id": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b/remote",
+      "board": "openai",
+      "kind": "remote",
+      "key": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+      "value": false,
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json",
+        "fields": {
+          "location": "San Francisco",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "California",
+              "addressCountry": "United States",
+              "addressLocality": "San Francisco"
+            }
+          },
+          "secondaryLocations": []
+        },
+        "quote": {
+          "workplaceType": null,
+          "isRemote": null
+        }
+      },
+      "reason": "workplaceType has no recognized value"
+    },
+    {
+      "claim_id": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b/sponsorship",
+      "board": "openai",
+      "kind": "sponsorship",
+      "key": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+      "value": "no 'no sponsorship' phrase found in the posting text",
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json"
+      },
+      "reason": "silence does not establish sponsorship"
+    },
+    {
+      "claim_id": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b/pay",
+      "board": "openai",
+      "kind": "pay",
+      "key": "ashby:openai:1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+      "value": null,
+      "status": "insufficient",
+      "evidence": {
+        "run": "js4-2026-12-06T183700Z",
+        "mode": "LIVE",
+        "fetched_at": "2026-12-06T183701Z",
+        "raw_file": "runs/js4-2026-12-06T183700Z/raw/openai.json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+        "pre_seen_version": 2,
+        "pre_seen_file": "versions/seen.v2.json"
+      },
+      "reason": "no dollar range in raw posting text"
+    }
+  ]
+}

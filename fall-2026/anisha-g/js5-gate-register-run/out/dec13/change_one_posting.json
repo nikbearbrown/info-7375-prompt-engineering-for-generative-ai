@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-14T03:12:13+05:30",
+ "approval": {
+  "approver": "Anisha",
+  "approved_at": "2026-12-14T03:11:16+05:30",
+  "expires_at": "2026-12-15T03:11:16+05:30",
+  "fingerprint": "4e4dc23039b80d24289dd95b74e2eb9b0c8447c7a365f00b1f6a47b5fe6a1f53",
+  "run": "dec13",
+  "proposal_file": "out/dec13/proposal_narrowed.json"
+ },
+ "cases": [
+  {
+   "case": "unchanged",
+   "fingerprint": "4e4dc23039b80d24",
+   "approved_fingerprint": "4e4dc23039b80d24",
+   "decision": "APPROVE",
+   "reasons": {
+    "refuse": [],
+    "escalate": [],
+    "defer": []
+   }
+  },
+  {
+   "case": "location changed to 'Remote' (constructed)",
+   "fingerprint": "a87452ba792ca708",
+   "approved_fingerprint": "4e4dc23039b80d24",
+   "decision": "REFUSE",
+   "reasons": {
+    "refuse": [
+     "the shortlist changed: fingerprint does not match the approved one"
+    ],
+    "escalate": [],
+    "defer": []
+   }
+  },
+  {
+   "case": "a requirement added to the text: 'Requires 3+ years of experience.' (constructed)",
+   "fingerprint": "e56efbe891c98521",
+   "approved_fingerprint": "4e4dc23039b80d24",
+   "decision": "REFUSE",
+   "reasons": {
+    "refuse": [
+     "the shortlist changed: fingerprint does not match the approved one"
+    ],
+    "escalate": [],
+    "defer": []
+   }
+  },
+  {
+   "case": "only extra spaces and line breaks added (constructed)",
+   "fingerprint": "4e4dc23039b80d24",
+   "approved_fingerprint": "4e4dc23039b80d24",
+   "decision": "APPROVE",
+   "reasons": {
+    "refuse": [],
+    "escalate": [],
+    "defer": []
+   }
+  }
+ ]
+}

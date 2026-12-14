@@ -1,0 +1,6 @@
+{"t": 0.001, "kind": "request", "target": "https://api.ashbyhq.com/posting-api/job-board/notion?includeCompensation=true", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 0.001, "worker": "AB", "kind": "request", "url": "https://api.ashbyhq.com/posting-api/job-board/notion?includeCompensation=true", "budget_kind": "lists", "timeout": 20.0}
+{"t": 0.006, "worker": "AB", "kind": "response", "url": "https://api.ashbyhq.com/posting-api/job-board/notion?includeCompensation=true", "status": 200, "bytes": 3352407, "sha256": "7a5c0971eeed476ad9174f3c45fcd69881c4553b9c2460f5e899a54ed505d2f7"}
+{"t": 0.028, "worker": "AB", "kind": "board_result", "board": "ashby:notion", "url": "https://api.ashbyhq.com/posting-api/job-board/notion?includeCompensation=true", "status": "ok", "http_status": 200, "postings": 177, "attempts": 1, "reason": null, "raw": "js4-plan-evidence-memory/demo/injection/fixtures-control/ashby-notion.json.gz", "raw_sha256": "7a5c0971eeed476ad9174f3c45fcd69881c4553b9c2460f5e899a54ed505d2f7", "fetched_at": "2026-11-30T20:11:47+00:00", "source": "replay"}
+{"t": 0.73, "worker": "AB", "kind": "memory_write", "version": 1, "parent_version": 0, "v_read": 0, "merged_onto": null}
+{"t": 0.731, "worker": "AB", "kind": "notes_write", "version": 1, "parent_version": 0, "v_read": 0, "merged_onto": null}

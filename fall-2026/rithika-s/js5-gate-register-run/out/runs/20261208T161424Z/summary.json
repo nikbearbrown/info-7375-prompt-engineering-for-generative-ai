@@ -1,0 +1,51 @@
+{
+  "run_id": "20261208T161424Z",
+  "mode": "LIVE",
+  "exit": "finished",
+  "exit_code": 0,
+  "note": "This is the agent's own report, not an independent check.",
+  "budget_limit_hit": null,
+  "budgets": {
+    "max_boards": 4,
+    "max_requests": 8,
+    "max_run_seconds": 90,
+    "max_request_seconds": 20,
+    "max_claude_calls": 0
+  },
+  "usage": {
+    "requests": 1,
+    "boards_started": 1,
+    "elapsed_seconds": 0.545,
+    "claude_calls": 0
+  },
+  "boards_file": "config/boards_openai.json",
+  "state_dir": "out/state",
+  "replay_dir": null,
+  "boards_succeeded": [
+    "openai"
+  ],
+  "boards_failed": [],
+  "boards_not_tried": [],
+  "boards": [
+    {
+      "name": "openai",
+      "ats": "ashby",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+      "status": "ok",
+      "http_status": 200,
+      "reason": null,
+      "attempts": 1,
+      "postings_seen": 886,
+      "duplicates": [],
+      "new": 0,
+      "new_ids": [],
+      "new_postings": [],
+      "baseline": true,
+      "previously_seen": 0,
+      "raw_files": [
+        "out/raw/20261208T161424Z_openai_a1.json"
+      ],
+      "state_updated": true
+    }
+  ]
+}

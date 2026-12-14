@@ -1,0 +1,24 @@
+Run 1: the first live run. Result, point by point against review/run_1_prediction.txt (committed in JS4-CP14a, 4ef8a6e7, before the run).
+Run at 2026-11-28T19:21:41Z in this folder against state/state_v1.json, with "python3.13 -B -m agent"; exit code 0. Report: output/run_report_2026-11-28T192141Z.json. Console: output/run_1_console.txt.
+
+1. Held, with one part shown only by tests. Boards 5 of 5, requests 5 of 10 (no retry), seconds 6.0 of 60, lookups 12 of 12. The report names GATE.md v0.6, CONTRACT.md v0.16, PLAN.md v2.1 and EVIDENCE_MATRIX.md v1.3. The sidecars do not record the User-Agent: the tool layer sets it, and tests/test_user_agent.py pins it; this run's files do not show it.
+2. Held. "finished — with failures: ashby:js2nosuchboard"; no other board failed.
+3. Held. Fetched equals new plus still live on every board: greenhouse:stripe 759 = 87 + 672; ashby:notion 174 = 15 + 159; greenhouse:duolingo 54 = 3 + 51; greenhouse:robinhood 158 = 22 + 136. Gone is version 1's live ids minus still live: 779 − 672 = 107, 164 − 159 = 5, 59 − 51 = 8, 163 − 136 = 27. The lowest share of live ids returned was Stripe's, 672 of 779, so no board was near a partial drop.
+4. Held. Both controls ran at 19:21:45, on greenhouse:stripe, before every other lookup (19:21:46–47). 999999999 came back 404, not found. 8172510, the first unsealed id in Stripe's list (checked against the saved body), came back 200 with the same id, found.
+5. Held. The shortlist was empty, so after the controls the ten lookups went to Greenhouse ids gone in this run, all on greenhouse:stripe, the first Greenhouse board. Each came back 404, agreeing with the list, so each "Gone from greenhouse:stripe's list." claim is supported. The lookup budget ran out at 12, so no new posting was looked up. No lookup disagreed with the list, none was retried, and no flag is disputed.
+6. Held. 143 recount results, all supported: 16 board counts and 127 "New" claims. Nothing was contradicted or withdrawn.
+7. Held. State version 2, read from version 1, nothing rejected. Every id in version 1 is in version 2, with 0 removed on every board. Added: 87 on Stripe, 15 on Notion, 3 on Duolingo and 22 on Robinhood, each equal to that board's new count. Flags in version 2: Stripe 759 live and 107 gone; Notion 174 and 5; Duolingo 54 and 8; Robinhood 158 and 27.
+8. Held. The 20 Notion liveness claims (15 new, 5 gone) are list-only. Of the 254 Greenhouse liveness claims (112 new, 142 gone), 10 are supported by lookups and 244 are unchecked, and the console states none of the unchecked ones as fact.
+9. Held. The five board bodies are saved under evidence/ and kept out of git (git check-ignore lists all five); their sidecars carry status, bytes, url, attempt and SHA-256. Each of the 12 lookups is saved with a sidecar carrying its answer, status and SHA-256.
+10. Held. No sealed id occurs in state version 2, in this run's trace, draft, checks file, report or console, or in any lookup's saved response: 30 files checked.
+11. The shortlist was empty: none of the 127 new postings passed FILTER v2.1. So no shortlist-line check and no quote check ran in this run.
+
+Fresh is not true (PLAN.md v2.1 §0), found in Run 1, a day before Run 2, where the plan expected it.
+The ten Stripe ids 6606581, 7337544, 7557899, 7663023, 7747640, 7805386, 7882492, 7913700, 7950828 and 7955056 were live in state version 1, observed 2026-11-17T19:53:39Z. That observation was as fresh as the state held, since Run 0 was the latest run to write it. Run 1's list no longer held them, and a lookup of each at 19:21:46–47 returned 404. Version 2 holds each as gone, labeled supported. A fresh flag was not a true one, and the lookup, not the list alone, is what confirmed it.
+
+Also found:
+- With the shortlist empty, the lookup order (CONTRACT.md v0.16 item 2) spent the whole budget on ids gone in this run, so the liveness claims of all 112 new Greenhouse postings are unchecked. The order worked as written.
+- In 11 days, 107 of Stripe's 779 live postings went, about 14 percent, and 87 new ones appeared.
+- Title, URL and location were checked on all 127 new postings: 127 title, 112 absolute_url, 15 jobUrl and 127 location results, all supported.
+
+Drafted by Claude (Claude.ai) in the review chat at my request, from the run's files; I checked each point against them.

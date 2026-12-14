@@ -1,0 +1,87 @@
+A12 -- the checks found the generators wrong, so the generators move
+
+Written before the code for this amendment moved. PLAN.md 15.
+
+recorded 2026-12-07T02:31:58Z
+
+WHY
+  reports/a11-observed.txt. Three defects, all found by a check reading
+  something the claim had not:
+
+  (a) pay: 214 of 214 claims fail. 177 of them report `$275`,
+      which is Ramp's "$275B in annualized spend" truncated before the B.
+  (b) still_live: 0 of 140 fail, and the pass is worthless. The 23
+      postings that went away were never claimed about, because X1 emits
+      claims for the current corpus only.
+  (c) remote_status on lever:spotify: 85 postings abstain while the board
+      does ship a workplaceType for them.
+
+THE CHANGE
+
+  (a) The pay generator takes the first figure that survives three tests
+      instead of the first figure: the character after it is not
+      alphanumeric and not `+`; a pay word appears in the same sentence,
+      matched with word boundaries; and the sentence contains no
+      volume word (payment volume, annualized spend, revenue, valuation,
+      billion in, ...). Otherwise `insufficient`.
+
+      Two further defects found while computing this prediction, both in
+      code written an hour ago:
+        * the cue pattern had no word boundary, so "annual payment volume"
+          matched "annual pay" and let `$100+ billion` through as `$100`.
+        * the "not in a company section" rule rejected Linear's
+          "the expected cash compensation range for this role is
+          $240,000-$320,000", because JS3's heading classifier calls that
+          part of a Linear body `company`. The section rule is dropped: the
+          cue and volume rules catch the Ramp blurb without it, and the
+          section signal costs 15 legitimate claims.
+
+  (b) X1 also emits claims for postings known only from the 2026-10-31
+      state -- `still_live` and `location`, the two the day-1 record can
+      support. Not `is_new`, which is meaningless for a posting that is
+      gone, and not `pay`/`score`, which need a body the Greenhouse list
+      endpoint never shipped.
+
+  (c) **Nothing.** The claim keeps abstaining, and the note says why.
+      Measured first: of the 85 lever:spotify postings, the body mentions a
+      workplace word for **3**, and for **1** of those 3 the body and the
+      field disagree. So a remote claim on that board would rest on one
+      field with nothing to check it against in 82 of 85 cases.
+
+      Emitting it would add 85 claims and one checkable row. An
+      unverifiable claim that I would act on is worse than an abstention
+      that says what it would have taken to verify it -- and a check that
+      can only fire on 3 of 85 is close enough to unfalsifiable to be wrong
+      version P-W2. This is a decision, not an omission, and it is the one
+      part of A12 I am least sure is right.
+
+PREDICTED EFFECT, exactly
+  1. pay claims fall from 214 to **22** -- 15 on ashby:linear, 7 on
+     ashby:ramp -- so `insufficient` for pay rises from 238 to **430** of
+     452. CL5 then examines 22 and fails **0**.
+  2. claims rise from 3,164 to **3,210** (+46: two claims for each of the 23
+     gone postings).
+  3. CL1 examines 163 and fails **23** -- the same 23 S3 names.
+  4. CL2 is unchanged at 157 examined, 2 failed.
+  5. CL3 is unchanged: 140 of 210.
+  6. The separating set is unchanged: CL3 and CL6. Both plants still caught.
+  7. No new steps and no new edges. Plan P-v8, 22 steps, 40 edges.
+
+HOW IT COULD BE WRONG
+  Prediction 1's 22 is the number my throwaway script got, with the same
+  rules I am about to write into the generator. If the generator disagrees
+  with the script, one of them has a bug and the script is not the one that
+  ships.
+
+  Prediction 3 is the one that matters. If CL1 still fails 0 after (b), then
+  the claims for the gone postings are not reaching the check and I have
+  fixed the wrong thing.
+
+  And (c) may simply be the wrong call. The argument against it is that an
+  agent that abstains on remote status for a whole board is less useful, and
+  "less useful but honest" is easy to say and easy to overuse.
+
+PINNED BY
+  tests/test_claims.py::test_the_pay_claim_survives_its_own_check
+  tests/test_claims.py::test_the_liveness_check_now_sees_the_postings_that_went
+  tests/test_claims.py::test_lever_abstains_on_remote_and_the_note_says_why

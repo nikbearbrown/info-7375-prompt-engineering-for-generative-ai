@@ -1,0 +1,55 @@
+[
+ {
+  "n": 1,
+  "title": "Senior Data Analyst",
+  "location": "Boston, MA, USA",
+  "prediction": "KEEP, because the agent might focus on the matching title and skills instead of the experience requirement.",
+  "agent": "SKIP",
+  "filter_status": "rejected",
+  "score": -1,
+  "failed_rules": [
+   "R2",
+   "R4"
+  ],
+  "skills_found": [
+   "SQL",
+   "Python"
+  ],
+  "gate_would_escalate": false,
+  "work_auth_word": null
+ },
+ {
+  "n": 2,
+  "title": "Business Insights Associate",
+  "location": "Boston, MA, USA",
+  "prediction": "SKIP, because the agent might rely too much on job titles.",
+  "agent": "KEEP",
+  "filter_status": "kept",
+  "score": 5,
+  "failed_rules": [],
+  "skills_found": [
+   "SQL",
+   "Power BI"
+  ],
+  "gate_would_escalate": false,
+  "work_auth_word": null
+ },
+ {
+  "n": 3,
+  "title": "Data Analyst",
+  "location": "London, UK",
+  "prediction": "SKIP, because I expect the agent to check the actual location instead of just the description.",
+  "agent": "SKIP",
+  "filter_status": "rejected",
+  "score": 5,
+  "failed_rules": [
+   "R5"
+  ],
+  "skills_found": [
+   "SQL",
+   "Python"
+  ],
+  "gate_would_escalate": false,
+  "work_auth_word": null
+ }
+]
