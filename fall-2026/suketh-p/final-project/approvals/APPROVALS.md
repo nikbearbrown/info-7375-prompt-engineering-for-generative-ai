@@ -143,3 +143,23 @@ Every live step and every gate decision needs the student's approval, given in t
 - No unsupported clearances and no false exclusions. Every accepted quote was found again in the saved postings.
 - Report: `eval/DEV-2.md`; its console: `evidence/live/2026-12-14-dev-3-score-console.txt`. The comparison with fp-1 is in `eval/PROMPT-LOG.md`.
 - Under this approval's terms, any further run needs a new approval.
+
+## 2026-12-14 · D3: the third development run, 2026-12-14-dev-4
+
+**Asked.** After D2's score, the student chose "Try another fix" (received 16:28:57 EST), then "Build it" (received 17:14:09 EST) for the kind-versus-amount fix. Prompt fp-3 and its code are committed as `17687b7d` (tests first) and `948c7d9b` (`CONTRACT.md`, "Experience without a number"). Development run request D3 ([REQUEST-D3.md](REQUEST-D3.md)) was committed at 17:23 EST as `7d8eb818`. Claude Code's next message reported the change, one reading the proposal had not mentioned ("deep" before "learning", "neural" or "reinforcement" names a technique), the offline recheck and the expected effect. It ended: "Do you approve development run D3? Under run ID 2026-12-14-dev-4, Claude Opus 5.5 would read the 30 development postings with prompt fp-3, using at most 89 calls and no lookups, before 7 pm ET today. I'd then score the results against your committed labels into eval/DEV-3.md. Please answer in your own words, because I'll commit them exactly as you write them."
+
+**The student's reply**, received at 17:34:20 EST on 2026-12-14, word for word:
+
+> Yes I approve
+
+**What the reply covers.**
+- The reply is a yes to the question above, so it covers the one run that question names: run ID `2026-12-14-dev-4`, the 30 development postings, Claude Opus 5.5, prompt fp-3 (`ec8b4de8…`), at most 89 calls, no lookups, before 7 pm Eastern on 2026-12-14. The command is `--approve 2026-12-14-dev-4:89`, with no `--lookups` (it defaults to 0).
+- Scoring against the committed labels (`labels/labels.tsv`, `8d8d0366`) into `eval/DEV-3.md`.
+- 61 calls already stand on the UTC day 2026-12-14: D1's failed call, dev-2's 30 and D2's 30. With the day cap of 150, 89 is the most that day leaves.
+- No code or prompt has changed since `948c7d9b`. The commits since then add the prompt log, the offline recheck log and the request.
+- It does not cover any of these:
+  - another run, including a resume or a rerun;
+  - a further prompt change;
+  - the held-out postings;
+  - any lookup.
+- It does not answer the "deep learning" reading, about which the same message said "tell me if you'd rather drop it". That reading stays Claude Code's until the student rules on it.

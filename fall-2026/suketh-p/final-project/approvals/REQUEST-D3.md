@@ -55,4 +55,6 @@ The run uses the student's Claude Code login, which shares its usage limit with 
 
 ## The student's approval
 
-Not yet given.
+Received at 17:34:20 EST on 2026-12-14, word for word. [APPROVALS.md](APPROVALS.md) also has it, with the question it answers:
+
+> Yes I approve
