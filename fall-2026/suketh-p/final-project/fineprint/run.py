@@ -15,8 +15,10 @@ Before any posting is read, a run is refused (exit error, nothing written) unles
 
 A live run reads the split's postings in label-ID order with loop.read_posting: one `claude -p`
 call per turn (transport.ClaudeCode), each reply saved before it is parsed. A posting this split
-has read already, in this run or an earlier one, is not read again: its result is carried and
-stands (DESIGN 5.9). The run stops on:
+has read already, in an earlier run, is not read again: its result is carried and stands (DESIGN
+5.9). On the development split that holds only while the prompt is the one that read it: tuning
+happens there (DESIGN 5.4), so a development posting read with another prompt (version or SHA-256)
+is read again, and the state then points to the new result. The run stops on:
 - the approval's call limit, the day cap (150 calls per UTC day, counted in the state before each
   call is made) or 60 postings read: budget-exhausted;
 - 60 minutes: incomplete;
@@ -468,8 +470,9 @@ def _postings(run, sample, capture_dir, items):
 
 
 def _carried(run, state, items, postings):
-    """{label_id: the earlier entry} for the postings this split has read already."""
-    carried = {}
+    """({label_id: the earlier entry} for the postings whose result stands, {label_id: the run that read
+    it} for development postings read with another prompt, which are read again)."""
+    carried, again = {}, {}
     for item in items:
         earlier = state.result_for(item["board"], item["key"], run.split)
         if earlier is None:
@@ -486,10 +489,13 @@ def _carried(run, state, items, postings):
         if document["posting"].get("text_sha256") != text_sha256(postings[label_id]):
             raise _Refused(f"{label_id} was read in {earlier.get('run_id')} from a different text (its SHA-256 "
                            f"differs); a posting is read once")
+        if run.split == "development" and document.get("prompt") != run.result["prompt"]:
+            again[label_id] = earlier.get("run_id")          # tuning: read again with the prompt as it is now
+            continue
         entry = {key: document.get(key) for key in ENTRY_KEYS}
         entry.update(label_id=label_id, stratum=item.get("stratum"), status="carried")
         carried[label_id] = entry
-    return carried
+    return carried, again
 
 
 def _original(run, replay_from, items):
@@ -545,13 +551,13 @@ def run_split(run_id, split, root, *, sample, capture_dir, labels_path, backgrou
         run.result["labels"] = _check_labels(run, labels_path, items)
         _check_frozen_prompt(run)
         postings = _postings(run, sample, capture_dir, items)
-        state = carried = original = None
+        state = carried = again = original = None
         if mode == "live":
             try:
                 state = State.load(root / STATE_PATH)
             except StateError as error:
                 raise _Refused(run.said(error)) from None
-            carried = _carried(run, state, items, postings)
+            carried, again = _carried(run, state, items, postings)
         else:
             original = _original(run, replay_from, items)
     except PolicyDenied as denied:
@@ -576,6 +582,7 @@ def run_split(run_id, split, root, *, sample, capture_dir, labels_path, backgrou
                    "budget": run.result["budget"], "prompt": run.result["prompt"], "labels": run.result["labels"],
                    "capture": run.result["capture"], "postings": [item["label_id"] for item in items],
                    "carried": {label_id: entry["read_in"] for label_id, entry in (carried or {}).items()},
+                   "read_again": again or {},
                    "replay_from": original[0] if original else None})
         if mode == "live":
             stop = _read_live(run, items, postings, carried, state, entries, background, field_rules, transport,
