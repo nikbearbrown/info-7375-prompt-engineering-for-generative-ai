@@ -41,7 +41,7 @@ created = dt.datetime(2026, 12, 7, 3, 31, 2, tzinfo=dt.timezone.utc) if "--as-of
 # attempt 2 (--full): the FULL Dec 6 shortlist (no baseline), every batch of 10, nothing cherry-picked
 paths, summary = agent5.propose(out, label="REPLAYED-STALE", memory=None if ATTEMPT == 2 else out / "baseline-dec1.json",
                                 created=created)
-fresh = agent5.collect()
+fresh = agent5.collect(keep_raw=False)
 live = {i for x in json.loads((fresh / "listing.json").read_text())["boards"].values() if x.get("ok") for i in x["ids"]}
 batches_out = []
 for path in paths:
@@ -69,7 +69,7 @@ test_approval = {"fingerprint": p["fingerprint"], "approver": "Aditya Hasija", "
                  "verbatim": "TEST APPROVAL written by controlled_failure.py - NOT a human decision",
                  "items": {it["id"]: "approve" for it in p["items"]}}
 (out / "TEST-approval.json").write_text(json.dumps(test_approval, indent=1))
-fresh = agent5.collect()
+fresh = agent5.collect(keep_raw=False)
 live = {i for x in json.loads((fresh / "listing.json").read_text())["boards"].values() if x.get("ok") for i in x["ids"]}
 r = gate.verify(p, test_approval, now=dt.datetime.now(dt.timezone.utc), live_ids=live, allowed_boards=set(agent5.BOARDS))
 # the liveness check in isolation (independent of the approval's other faults), item by item

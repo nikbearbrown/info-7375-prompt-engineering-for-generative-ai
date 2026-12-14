@@ -28,7 +28,7 @@ def now():
     return dt.datetime.now(dt.timezone.utc)
 
 
-def collect(out_root=HERE / "runs"):
+def collect(out_root=HERE / "runs", keep_raw=True):
     gate.check_pause()
     policy = Policy(HERE)
     stamp = now().strftime("%Y%m%dT%H%M%SZ")
@@ -56,6 +56,11 @@ def collect(out_root=HERE / "runs"):
         listing["boards"][b] = {"ok": True, "raw": str(f.relative_to(run)), "sha256": hashlib.sha256(body).hexdigest(),
                                 "count": len(ids), "ids": ids}
     (run / "listing.json").write_text(json.dumps(listing, indent=1))
+    if not keep_raw:  # a liveness-only fetch: ids + sha256 are kept in listing.json, the ~38 MB of raw is not
+        import shutil
+        shutil.rmtree(run / "raw")
+        (run / "README.md").write_text("Fresh listing fetched live only for a liveness check; raw deleted after "
+                                       "the check, listing.json keeps every id and each raw sha256.\n")
     return run
 
 
@@ -186,7 +191,7 @@ def act(proposal_path, fresh_run=None):
     fp = gate.fingerprint(p["scope"], p["items"])
     apath = HERE / "approvals" / f"{fp}.json"
     a = json.loads(apath.read_text()) if apath.exists() else None
-    fresh = fresh_run or collect()
+    fresh = fresh_run or collect(keep_raw=False)
     listing = json.loads((pathlib.Path(fresh) / "listing.json").read_text())
     live = {i for x in listing["boards"].values() if x.get("ok") for i in x["ids"]}
     r = gate.verify(p, a, now=now(), live_ids=live, allowed_boards=set(BOARDS), approvals_dir=HERE / "approvals")
