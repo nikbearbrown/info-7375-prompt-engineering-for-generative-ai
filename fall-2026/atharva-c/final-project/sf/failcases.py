@@ -108,7 +108,7 @@ def _fault_vs_suite(fault: dict) -> str:
     sb = Sandbox({"dev": ROOT / "data" / "dev_clean.parquet"}, pol)
     cols = sb.columns("dev")
     suite = [SP.validate(t, cols) for t in REFERENCE]
-    for t in P.Heuristic().propose({"iteration": 1, "profile": sb.profile("dev")}):
+    for t in P.Heuristic().all_tests(sb.profile("dev")):
         try:
             suite.append(SP.validate(t, cols))
         except SP.SpecError:

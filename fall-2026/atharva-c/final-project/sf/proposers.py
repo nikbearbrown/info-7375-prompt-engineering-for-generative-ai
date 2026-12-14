@@ -63,13 +63,22 @@ def _ts(v: str) -> str:
 
 class Heuristic:
     """Copies what the dev profile shows: no nulls -> not_null; few values -> accepted_values (observed);
-    otherwise range (observed min..max); plus unique_rows and row_count +-10%. Proposes once."""
+    otherwise range (observed min..max); plus unique_rows and row_count +-10%.
+    Builds the whole list once and hands it over max_new at a time (v1: v0 returned everything at
+    iteration 1, the loop kept the first 12 and the rest were never tried)."""
     name, uses_model = "heuristic", False
 
+    def __init__(self, max_new: int = 12):
+        self.max_new, self.queue = max_new, None
+
     def propose(self, ctx: dict) -> list:
-        if ctx["iteration"] > 1:
-            return []
-        prof, out = ctx["profile"], []
+        if self.queue is None:
+            self.queue = self.all_tests(ctx["profile"])
+        batch, self.queue = self.queue[:self.max_new], self.queue[self.max_new:]
+        return batch
+
+    def all_tests(self, prof: dict) -> list:
+        out = []
         for c, p in prof["columns"].items():
             typ, slug = p["type"], re.sub(r"[^a-z0-9_]", "_", c.lower())[:30]
             numeric = any(typ.upper().startswith(n) for n in SP.NUMERIC)

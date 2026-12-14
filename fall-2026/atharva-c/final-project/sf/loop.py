@@ -200,7 +200,7 @@ def main(argv=None) -> int:
     budget = json.loads(Policy(root, "loop").check_read("budget.json").read_text())
     run_id = a.run_id or f"run-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%SZ')}-{a.proposer}"
     if a.proposer == "heuristic":
-        prop = P.Heuristic()
+        prop = P.Heuristic(max_new=budget["max_new_tests"])
     elif a.proposer == "replay":
         if not a.src:
             ap.error("--proposer replay needs --from out/<claude-run>")
