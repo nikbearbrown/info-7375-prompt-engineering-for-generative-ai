@@ -65,7 +65,7 @@ The labels follow the course privacy rule: personal data stays local; GitHub get
 7. approve its own proposal, or treat silence or a timeout as approval;
 8. contact OGS, a TA or an employer on anyone's behalf. It only marks "escalated: <who>".
 
-Items 1, 3, 7 and 8 are enforced in code: there is no send or contact code; the allow-list is checked; the predicate refuses any approver who is not Mayank. Items 4 and 6 are structural: there is no code for them. Items 2 and 5 are rules for people.
+Items 1, 3, 7 and 8 are enforced in code: there is no send or contact code; the allow-list is checked; the predicate refuses any approver name other than "Mayank Bhadrasen". The code checks the name, not the person: Mayank typed both approve commands himself ([notes/f1-chat-2026-12-10.txt](notes/f1-chat-2026-12-10.txt)), and nothing in the code can confirm who typed them. Items 4 and 6 are structural: there is no code for them. Items 2 and 5 are rules for people.
 
 ## 5. People: who touches this, consent, contest (R4)
 

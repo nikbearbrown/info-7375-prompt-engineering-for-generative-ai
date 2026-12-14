@@ -7,7 +7,7 @@
 **What this is.** The job-search agent from JS1–JS4, with a human approval gate in front of the one thing it writes: a shortlist file.
 
 1. **The gate** ([APPROVAL.md](APPROVAL.md), written before the code).
-   - A yes is bound to the SHA-256 fingerprint of the exact proposal. It expires after 24 h, counts once, and only "Mayank Bhadrasen" can give it.
+   - A yes is bound to the SHA-256 fingerprint of the exact proposal. It expires after 24 h, counts once, and the approver field must read exactly "Mayank Bhadrasen". The code checks the name, not the person: Mayank typed both approve commands himself ([notes/f1-chat-2026-12-10.txt](notes/f1-chat-2026-12-10.txt)), and nothing in the code can confirm who typed them.
    - At the moment of writing, separate code re-fetches every listed posting and recomputes the fingerprint.
    - Tests catch all three of Ch13's wrong versions.
 2. **The register** ([REGISTER.md](REGISTER.md)): data labels, owners, the never-list, people and consent, a deferral case.

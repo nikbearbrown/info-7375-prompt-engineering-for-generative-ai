@@ -17,7 +17,7 @@ python3 -I scripts/wrong_versions.py                   # WV1-WV3 caught
 python3 -I scripts/recompute_claims.py                 # every number in claims/REPORT.md
 python3 -I js5.py eval --label my-eval                 # locked evaluation set, ~10 live GETs
 python3 -I js5.py propose --mode live --label my-run   # a new proposal; postings will differ from 2026-12-10
-# a decision counts only with --approver "Mayank Bhadrasen"; anyone else's is refused by design
+# a decision counts only if --approver reads exactly "Mayank Bhadrasen" (the code checks the name, not the person)
 ```
 
 A fresh `propose` will not reproduce the same postings. The boards change daily, and that is what F1 showed. The saved runs reproduce the 2026-12-10 numbers exactly, through `recompute_claims.py`.

@@ -9,7 +9,7 @@ Packet document 5 of 10 (Ch15 L122). [plan.md](plan.md) invokes this gate at P3/
 | Proposal | the exact 10 postings + 61 queued + 1 held, scope, six action fields | `proposals/<id>.json`; the person sees `<id>.review.md` |
 | Content binding | SHA-256 of the canonical JSON of the **whole** proposal; the timestamp is not bound (§12 change 2) | `src/js5/canon.py` |
 | Fresh fingerprint at the effect boundary | re-derived from live per-posting requests by separate code | `src/js5/fresh.py`, `src/js5/execute.py` |
-| Approver | exactly "Mayank Bhadrasen"; typed confirm = first 12 hex of the fingerprint | `gate.predicate` conditions 2–3 |
+| Approver | the approver field must read exactly "Mayank Bhadrasen" (the code checks the name, not the person; Mayank typed both approve commands himself, [f1-chat](../notes/f1-chat-2026-12-10.txt)); typed confirm = first 12 hex of the fingerprint | `gate.predicate` conditions 2–3 |
 | Expiry | 24 h after the decision, UTC; the check is given `now` | condition 5 |
 | Revocation | `decisions/<id>.revoked.json` | condition 6 |
 | Single use | O_CREAT\|O_EXCL marker before the write | condition 7, `gate.consume` |
