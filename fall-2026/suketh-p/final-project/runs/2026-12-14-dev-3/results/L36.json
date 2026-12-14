@@ -1,0 +1,219 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-3",
+  "prompt": {
+    "version": "fp-2",
+    "sha256": "01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631"
+  },
+  "label_id": "L36",
+  "board": "ashby/openai",
+  "key": "https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145",
+  "split": "development",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-dev-3",
+  "posting": {
+    "board": "ashby/openai",
+    "key": "https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145",
+    "title": "Software Engineer, API Safety",
+    "location": "San Francisco",
+    "captured_at": "2026-12-13T18:37:55Z",
+    "text_sha256": "f0b8438415dc08e437b7e90a9ef61502c46299a2951f76f1c0d19b770773d004"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-3",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 7 years (84 months); Alex has 36 months even with the 12-month co-op (quote: \"7+ years of professional experience, excluding internships, in backend, infrastructure, platform, or product engineering roles.\")",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"San Francisco\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for 7 or more years of professional experience, excluding internships, in backend, infrastructure, platform, or product engineering roles.",
+      "quote": "7+ years of professional experience, excluding internships, in backend, infrastructure, platform, or product engineering roles.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 7,
+        "basis": "full-time",
+        "field": "backend, infrastructure, platform, or product engineering roles"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is in San Francisco, US, and the posting does not say whether it is on-site, hybrid or remote.",
+      "quote": "San Francisco",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": null
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "a5665c1dc2b7f11f3ecda9516941a42f7ddd5d3ff1103d71996697eb54a2ff5d",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for 7 or more years of professional experience, excluding internships, in backend, infrastructure, platform, or product engineering roles.",
+          "quote": "7+ years of professional experience, excluding internships, in backend, infrastructure, platform, or product engineering roles.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 7,
+            "basis": "full-time",
+            "field": "backend, infrastructure, platform, or product engineering roles"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is in San Francisco, US, and the posting does not say whether it is on-site, hybrid or remote.",
+          "quote": "San Francisco",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": null
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}
