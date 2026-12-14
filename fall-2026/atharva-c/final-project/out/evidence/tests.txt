@@ -1,4 +1,14 @@
-# 2026-12-14T03:19:25Z
+# 2026-12-14T03:30:55Z
+test_baseline_compared_fault_by_fault (tests.test_film_feedback.Evaluation.test_baseline_compared_fault_by_fault) ... ok
+test_cells_report_detectability_and_false_alarm_rate (tests.test_film_feedback.Evaluation.test_cells_report_detectability_and_false_alarm_rate) ... ok
+test_report_states_pitch_targets (tests.test_film_feedback.Evaluation.test_report_states_pitch_targets) ... ok
+test_seed_spread_has_one_entry_per_seed_and_seed0_matches (tests.test_film_feedback.Evaluation.test_seed_spread_has_one_entry_per_seed_and_seed0_matches) ... ok
+test_changed_value_shown_with_the_check_that_fails (tests.test_film_feedback.Explain.test_changed_value_shown_with_the_check_that_fails) ... ok
+test_row_level_faults_are_described (tests.test_film_feedback.Explain.test_row_level_faults_are_described) ... ok
+test_every_fault_is_detectable_on_dev (tests.test_film_feedback.Oracles.test_every_fault_is_detectable_on_dev) ... ok
+test_loop_cannot_read_oracles (tests.test_film_feedback.Oracles.test_loop_cannot_read_oracles) ... ok
+test_one_valid_oracle_per_fault (tests.test_film_feedback.Oracles.test_one_valid_oracle_per_fault) ... ok
+test_seed_zero_is_the_catalogue_and_others_differ (tests.test_film_feedback.Seeds.test_seed_zero_is_the_catalogue_and_others_differ) ... ok
 test_each_check_fails_on_its_own (tests.test_loop_gate.ExportGate.test_each_check_fails_on_its_own) ... ok
 test_fingerprint_is_canonical (tests.test_loop_gate.ExportGate.test_fingerprint_is_canonical) ... ok
 test_good_approval_passes (tests.test_loop_gate.ExportGate.test_good_approval_passes) ... ok
@@ -35,6 +45,6 @@ test_rejects_unknown_column_type_and_bad_id (tests.test_spec_policy.Spec.test_re
 test_valid_specs_normalise_error_if (tests.test_spec_policy.Spec.test_valid_specs_normalise_error_if) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 0.559s
+Ran 44 tests in 1.687s
 
 OK

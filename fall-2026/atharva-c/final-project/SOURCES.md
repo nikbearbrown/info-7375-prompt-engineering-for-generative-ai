@@ -18,6 +18,8 @@
 | Project idea, target role, alternatives check, first planted fault | — | October 2026 ([pitch](../final-project-film/PROJECT-BRIEF.md)) |
 | `sf/` code, `tests/`, `data/make_data.py`, `faults/catalogue.json`, `evalset/failcases/` | wrote all of it | *TODO-ATHARVA: what you reviewed or changed* |
 | CONTRACT, PREMORTEM, packet, CONTROLLED_FAILURE, SIGNOFF and DRIVERS_SEAT structure, DEMO script, this file | drafted, with `TODO-ATHARVA` marking what is yours to confirm or write | *TODO-ATHARVA* |
+| `faults/oracles.json` (one detectability oracle per fault), `sf/explain.py`, `--seeds`, `--baseline` | wrote all of it, after the film feedback; tests first (`29efd5a`) | *TODO-ATHARVA: check each oracle against its fault* |
+| Person-written baseline suite (`suites/atharva.json`) | nothing; it must be yours | *TODO-ATHARVA* |
 | Audit predictions | Claude's set in `review/PREDICTIONS.md` | *TODO-ATHARVA: yours* |
 | Review findings | a separate Claude subagent with fresh context (`review/findings.md`) | rulings: *TODO-ATHARVA* |
 | Approval, recovery, decision, stranger run, recording | — | *TODO-ATHARVA* |

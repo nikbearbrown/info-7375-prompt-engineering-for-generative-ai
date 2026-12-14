@@ -124,6 +124,14 @@ SQL is produced **only** by the compiler, from templates. A spec never carries S
 
 It also reports **noise on clean held-out data**: tests that fail on unfaulted held-out rows.
 
+- **Detectability first** (added 2026-12-14, after the film feedback): each fault has one oracle in `faults/oracles.json`. Before scoring, the oracle must pass on the clean slice and fail on the faulted copy. Otherwise the fault is reported as "not shown detectable", and the rate is given over all faults and over detectable faults. Role `loop` cannot read the oracles.
+- **False-alarm rate:** noisy tests divided by suite size, per slice.
+- **Pitch targets** from the October film, reported as met or NOT met on the held-out cell:
+  - at least 15/18 caught (83%);
+  - at most 5% false alarms;
+  - no worse than a person-written suite, if one is given with `--baseline`.
+- `--seeds N` re-runs every cell with N seeds per fault (seed 0 = the catalogue) and reports the spread.
+- `sf.explain` shows, for each fault, one clean row, the faulted row, the oracle's counts and the suite tests that catch it.
 - A fault is **caught** when at least one test fails on the faulted copy **and** passes on the same clean slice.
 - A test that fails on the clean slice gets no credit for that slice.
 - The report states its own limits: one table, one month, 16 faults, one seed per fault, and a catch rate over 8 held-out faults with its Wilson interval.

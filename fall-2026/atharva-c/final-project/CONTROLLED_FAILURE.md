@@ -59,6 +59,16 @@ Noisy on clean held-out rows:
 
 **What the prediction missed.** The loop's own selection rule did most of the damage. It keeps a test only if it catches a *new dev* fault, so it threw away the heuristic's tests for `VendorID`, `store_and_fwd_flag`, `passenger_count`, `mta_tax`, `DOLocationID` and `row_count` (28 rejected as `redundant`, `out/run-20261213-heuristic/trace.jsonl`). Those are the columns the held-out faults hit. The overfitting is in the loop's design, not only in the thresholds.
 
+### Added 2026-12-14: detectability, seed spread and the pitch targets
+
+On `out/run-20261214-heuristic-v2/` with `--seeds 10`:
+
+- All 16 faults are detectable by their oracles, so the misses are the suite's, not impossible faults.
+- The result is the same on all 10 seeds: 7/8, 4/8, 1/8. Which rows a fault touches does not matter for these column rules; whether a test exists on the column does.
+- **Disclosure:** this re-read the held-out slice and held-out faults for the same, unchanged v2 suite. Nothing was tuned between the two reads, and the suite proposal is byte-identical (fingerprint `91c1a3372056`). The held-out set is now seen more often, which is why the reserve slice stays unread for the recovery.
+- The film's targets are **not met**: 1/8 = 12% against at least 83%, and false alarms 3/7 = 43% against at most 5%.
+- `out/run-20261214-heuristic-v2/explain.md` shows each fault as a clean row against a faulted row.
+
 ## 4. Recovery (Atharva's decision; not yet done)
 
 **Start from `out/run-20261214-heuristic-v2/`, not the trigger run.** After the review fixes (fingerprint v2 covers every proposal field), the trigger run's proposal fingerprint `ce0862d51e8e` is stale. A fresh heuristic run on the fixed code gave the **identical** suite and scorecard (fingerprint `91c1a3372056`) and the same evaluation: 7/8, 4/8, **1/8**, with 3 noisy tests (`out/run-20261214-heuristic-v2/eval/report.md`).

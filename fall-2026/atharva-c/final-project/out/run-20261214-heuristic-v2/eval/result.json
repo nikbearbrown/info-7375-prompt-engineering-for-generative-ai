@@ -1,6 +1,7 @@
 {
   "suite_size": 7,
   "other_slice": "heldout",
+  "seeds": 10,
   "dev_faults_on_dev": {
     "clean": "dev",
     "faults": {
@@ -11,7 +12,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "null_burst",
-        "column": "fare_amount"
+        "column": "fare_amount",
+        "detectable": true
       },
       "D02": {
         "caught": true,
@@ -20,14 +22,16 @@
         ],
         "fires_but_noisy": [],
         "kind": "duplicate_rows",
-        "column": null
+        "column": null,
+        "detectable": true
       },
       "D03": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "swap_columns",
-        "column": "tpep_pickup_datetime"
+        "column": "tpep_pickup_datetime",
+        "detectable": true
       },
       "D04": {
         "caught": true,
@@ -36,7 +40,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "payment_type"
+        "column": "payment_type",
+        "detectable": true
       },
       "D05": {
         "caught": true,
@@ -45,7 +50,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "PULocationID"
+        "column": "PULocationID",
+        "detectable": true
       },
       "D06": {
         "caught": true,
@@ -54,7 +60,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "shift_time",
-        "column": "tpep_pickup_datetime"
+        "column": "tpep_pickup_datetime",
+        "detectable": true
       },
       "D07": {
         "caught": true,
@@ -63,7 +70,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "negate",
-        "column": "trip_distance"
+        "column": "trip_distance",
+        "detectable": true
       },
       "D08": {
         "caught": true,
@@ -72,7 +80,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "scale",
-        "column": "fare_amount"
+        "column": "fare_amount",
+        "detectable": true
       }
     },
     "caught": 7,
@@ -81,7 +90,11 @@
       0.529,
       0.978
     ],
+    "detectable": 8,
+    "caught_of_detectable": 7,
     "noisy": [],
+    "false_alarm_rate": 0.0,
+    "clean_rows": 5000,
     "counts": {
       "tpep_pickup_datetime_range": {
         "clean": 0,
@@ -170,14 +183,16 @@
         "by": [],
         "fires_but_noisy": [],
         "kind": "null_burst",
-        "column": "DOLocationID"
+        "column": "DOLocationID",
+        "detectable": true
       },
       "H02": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "VendorID"
+        "column": "VendorID",
+        "detectable": true
       },
       "H03": {
         "caught": true,
@@ -186,42 +201,48 @@
         ],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "trip_distance"
+        "column": "trip_distance",
+        "detectable": true
       },
       "H04": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "store_and_fwd_flag"
+        "column": "store_and_fwd_flag",
+        "detectable": true
       },
       "H05": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "shift_time",
-        "column": "tpep_pickup_datetime"
+        "column": "tpep_pickup_datetime",
+        "detectable": true
       },
       "H06": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "passenger_count"
+        "column": "passenger_count",
+        "detectable": true
       },
       "H07": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "drop_rows",
-        "column": null
+        "column": null,
+        "detectable": true
       },
       "H08": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "mta_tax"
+        "column": "mta_tax",
+        "detectable": true
       }
     },
     "caught": 1,
@@ -230,6 +251,8 @@
       0.022,
       0.471
     ],
+    "detectable": 8,
+    "caught_of_detectable": 1,
     "noisy": [
       {
         "id": "tpep_pickup_datetime_range",
@@ -247,6 +270,8 @@
         "error_if": 0
       }
     ],
+    "false_alarm_rate": 0.4286,
+    "clean_rows": 5000,
     "counts": {
       "tpep_pickup_datetime_range": {
         "clean": 5000,
@@ -337,7 +362,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "null_burst",
-        "column": "fare_amount"
+        "column": "fare_amount",
+        "detectable": true
       },
       "D02": {
         "caught": true,
@@ -348,14 +374,16 @@
           "tpep_pickup_datetime_range"
         ],
         "kind": "duplicate_rows",
-        "column": null
+        "column": null,
+        "detectable": true
       },
       "D03": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "swap_columns",
-        "column": "tpep_pickup_datetime"
+        "column": "tpep_pickup_datetime",
+        "detectable": true
       },
       "D04": {
         "caught": true,
@@ -364,7 +392,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "set_value",
-        "column": "payment_type"
+        "column": "payment_type",
+        "detectable": true
       },
       "D05": {
         "caught": false,
@@ -373,14 +402,16 @@
           "pulocationid_range"
         ],
         "kind": "set_value",
-        "column": "PULocationID"
+        "column": "PULocationID",
+        "detectable": true
       },
       "D06": {
         "caught": false,
         "by": [],
         "fires_but_noisy": [],
         "kind": "shift_time",
-        "column": "tpep_pickup_datetime"
+        "column": "tpep_pickup_datetime",
+        "detectable": true
       },
       "D07": {
         "caught": true,
@@ -389,7 +420,8 @@
         ],
         "fires_but_noisy": [],
         "kind": "negate",
-        "column": "trip_distance"
+        "column": "trip_distance",
+        "detectable": true
       },
       "D08": {
         "caught": false,
@@ -398,7 +430,8 @@
           "fare_amount_range"
         ],
         "kind": "scale",
-        "column": "fare_amount"
+        "column": "fare_amount",
+        "detectable": true
       }
     },
     "caught": 4,
@@ -407,6 +440,8 @@
       0.215,
       0.785
     ],
+    "detectable": 8,
+    "caught_of_detectable": 4,
     "noisy": [
       {
         "id": "tpep_pickup_datetime_range",
@@ -424,6 +459,8 @@
         "error_if": 0
       }
     ],
+    "false_alarm_rate": 0.4286,
+    "clean_rows": 5000,
     "counts": {
       "tpep_pickup_datetime_range": {
         "clean": 5000,
@@ -504,8 +541,65 @@
       }
     }
   },
+  "seed_spread": {
+    "dev_faults_on_dev": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "heldout_faults_on_other": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "dev_faults_on_other": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "per_fault_catch_count": {
+    "D01": 10,
+    "D02": 10,
+    "D03": 0,
+    "D04": 10,
+    "D05": 10,
+    "D06": 10,
+    "D07": 10,
+    "D08": 10,
+    "H01": 0,
+    "H02": 0,
+    "H03": 10,
+    "H04": 0,
+    "H05": 0,
+    "H06": 0,
+    "H07": 0,
+    "H08": 0
+  },
   "run_id": "run-20261214-heuristic-v2",
   "fingerprint": "91c1a337205648d63ad9f039c9b0771b5bccbe908113fe1dd13fb3029adfde07",
   "status": "UNAPPROVED: not the suite in dbt_project/",
-  "at": "2026-12-14T03:19:22Z"
+  "at": "2026-12-14T03:30:14Z",
+  "baseline_file": null
 }

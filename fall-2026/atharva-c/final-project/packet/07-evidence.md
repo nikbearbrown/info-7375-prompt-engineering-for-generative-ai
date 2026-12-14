@@ -22,7 +22,9 @@
 | `python -m sf.propose out/run-20261213-heuristic` | fingerprint `ce0862d51e8e…` | `proposal.json`, `proposal.md` |
 | `python -m sf.evaluate out/run-20261213-heuristic` | held-out faults on held-out data **1/8** (Wilson [0.022, 0.471]); dev faults on held-out data 4/8; 3 tests noisy on clean held-out | `out/run-20261213-heuristic/eval/report.md`, `result.json` |
 | after the review fixes: `python -m sf.loop --proposer heuristic --run-id run-20261214-heuristic-v2`, then propose and evaluate | identical suite and scorecard; fingerprint v2 `91c1a3372056`; evaluation identical (1/8) | `out/run-20261214-heuristic-v2/` |
-| `python -m unittest discover -s tests -t .` after the fixes | 34 tests, OK | `out/evidence/tests.txt` |
+| `python -m unittest discover -s tests -t .` after the review fixes and the film additions | 44 tests, OK | `out/evidence/tests.txt` |
+| `python -m sf.evaluate out/run-20261214-heuristic-v2 --seeds 10` | 16/16 faults detectable; held-out 1/8 on every seed; pitch targets NOT met (12% against ≥ 83%; false alarms 43% against ≤ 5%) | `out/run-20261214-heuristic-v2/eval/report.md` |
+| `python -m sf.explain out/run-20261214-heuristic-v2` | clean row and faulted row for each of 16 faults, with oracle counts | `out/run-20261214-heuristic-v2/explain.md` |
 | `sf.export` + `dbt build` in a scratch copy, **fixture approval** | dev PASS=8; held-out ERROR=3 (the same 3 tests) | `out/evidence/dbt-crosscheck-heuristic.txt` |
 
 The heuristic is deterministic: the same data and the same code give the same suite. It is labelled as a heuristic everywhere and is never presented as model output.
