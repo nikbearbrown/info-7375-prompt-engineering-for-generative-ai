@@ -28,8 +28,7 @@ DECISIONS_FILE = os.path.join("approvals", "decisions.jsonl")
 
 
 def load_cfg(base=store.BASE):
-    with open(os.path.join(base, "config", "gate.json"), encoding="utf-8") as f:
-        return json.load(f)
+    return json.loads(Path(base, "config", "gate.json").read_text(encoding="utf-8"))
 
 
 def is_approver(name, cfg):
@@ -50,8 +49,7 @@ def _one_posting(src_ats, body):
 def recheck(prop, cfg, get=transport.get):
     """Fresh observation of every item, NOT reading the proposal's own liveness or clock.
     greenhouse/lever: GET the per-posting endpoint (a different endpoint from the board list that made the
-    shortlist). ashby: no per-posting endpoint on the allow-list -> a fresh board list, membership only (weaker).
-    -> {key: {"status": live|changed|gone|unknown, "http_status", "observed_utc", "content_sha256", "method", "why"}}"""
+    shortlist). ashby: no per-posting endpoint on the allow-list -> a fresh board list, membership only (weaker). v2: also the recheck text's closed_text. -> {key: {"status": live|changed|gone|unknown, "http_status", "observed_utc", "content_sha256", "method", "why"}}"""
     rc = cfg["recheck"]
     used = 0
     boards_cache, out = {}, {}
@@ -75,7 +73,7 @@ def recheck(prop, cfg, get=transport.get):
                     else:
                         h = P.content_sha256(post)
                         row.update(content_sha256=h, status="live" if h == it["content_sha256"] else "changed",
-                                   why="same content" if h == it["content_sha256"] else "content differs from the proposal")
+                                   why="same content" if h == it["content_sha256"] else "content differs from the proposal", closed_text=P.closed_text(P.textutil.clean(post.get("content"))))
                 elif resp is not None and resp.status == 404:
                     row.update(status="gone", why="HTTP 404 from the per-posting endpoint")
                 else:
@@ -96,7 +94,7 @@ def recheck(prop, cfg, get=transport.get):
                 else:
                     h = P.content_sha256(posts[pid])
                     row.update(content_sha256=h, status="live" if h == it["content_sha256"] else "changed",
-                               why="listed, same content" if h == it["content_sha256"] else "listed, content differs")
+                               why="listed, same content" if h == it["content_sha256"] else "listed, content differs", closed_text=P.closed_text(P.textutil.clean(posts[pid].get("content"))))
             else:
                 row.update(status="unknown", method="none", why=f"unknown ATS {src_ats}")
         except policy.PolicyDenied as e:
@@ -167,6 +165,9 @@ def evaluate(prop, decisions, cfg, now, recheck_result=None, rederive=None, allo
                                                f"proposal {it['content_sha256'][:16]}); rebuild and ask again")
             elif r["status"] != "live":
                 fire("A7-recheck", "DEFERRED", f"{it['key']}: recheck {r['status']}: {r.get('why')}")
+            if r.get("closed_text"):  # v2 (2026-12-13, Omkar's APPROVAL §10 item 5, case S6): the RECHECK text too
+                fire("R-closed-text", "REFUSED", f"{it['key']}: at recheck the employer's own text says it is closed: "
+                                                 f"{r['closed_text']!r}")
 
     nowt = P.parse_utc(now)
     if nowt >= P.parse_utc(prop["expires_utc"]):

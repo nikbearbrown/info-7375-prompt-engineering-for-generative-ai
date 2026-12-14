@@ -38,7 +38,7 @@ cd fall-2026/omkar-s/js5-gate-register-run
 
 **Offline: tests and planted wrong versions**
 ```bash
-python3 -m unittest discover -s tests -v     # 47 tests, under 1 s, no network, no Claude
+python3 -m unittest discover -s tests -v     # 48 tests, under 1 s, no network, no Claude
 python3 tests/run_mutants.py                 # 10 planted wrong versions; a control must pass, each mutant must be KILLED (a few seconds)
 ```
 
@@ -123,6 +123,8 @@ On 2026-12-12 by Claude Code, then on 2026-12-13 by Omkar (UTC), in this order. 
 | 2026-12-13 22:42 | End-to-end test by Claude Code on a clean copy, then a TA-style review by a Claude subagent | fixes listed in FRICTIONAL Part 2 row 19 | `evidence/test-runs/*-22-42-34Z.txt`, `evidence/outputs/ta-review-subagent-*.md` |
 | 2026-12-13 22:47:59 | A **second** `js5.review` call, run by Claude Code by mistake in a temp copy (one paid Claude call, $0.284); not Omkar's review, not judged by him | 8 findings; prompted packet wording fixes | `evidence/outputs/review-second-run-claude-*.md` |
 | 2026-12-13 22:50:05 | Second end-to-end pass by Claude Code after the fixes | 47 tests OK, 10/10 mutants, claims, packet, register | `evidence/test-runs/*-22-50-05Z.txt` |
+| 2026-12-14 ~01:30 | **Omkar** ran the 47 unit tests and 10 mutants at his terminal | 47 OK, 10/10 killed | `evidence/test-runs/omkar-*-2026-12-14T01-30Z.txt` |
+| 2026-12-14 02:20 | v2 of the gate at Omkar's request (`R-closed-text` also reads the recheck text, his S6), by Claude Code; S6 rerun on a copy | 48 tests OK, 10/10 mutants; S6 now REFUSED (10 of 10) | `APPROVAL.md` §8, `evidence/test-runs/*-2026-12-14T02-21-41Z.txt`, `evidence/outputs/scenarios-rerun-after-v2-claude-*.txt` |
 
 **Omkar's own test run:** on the evening of 2026-12-13 ET (about 2026-12-14T01:30Z) Omkar ran the 47 unit tests (OK) and the 10 mutants (10/10 killed) at his own terminal (`evidence/test-runs/omkar-*-2026-12-14T01-30Z.txt`).
 
@@ -154,7 +156,7 @@ Each sentence below is a claim. `python3 -m js5.claims check` recomputes it from
 **[Omkar] — written by Omkar in his own words, 2026-12-13** (the block below). The facts and the candidate gaps just below were drafted by Claude Code from the record; they are not his sign-off.
 
 *Facts Omkar can check himself (drafted by Claude Code, 2026-12-12):*
-- **Tests:** 47 tests pass (one is skipped inside the mutant copies, which hold no README); 10 of 10 planted wrong versions are killed (`evidence/test-runs/`). Run them yourself; Claude Code's run does not count as yours.
+- **Tests:** 48 tests pass (47 before the v2 closed-text change of 2026-12-13; one is skipped inside the mutant copies, which hold no README); 10 of 10 planted wrong versions are killed (`evidence/test-runs/`). Run them yourself; Claude Code's run does not count as yours.
 - **Gate:** `python3 -m js5.gate check proposals/…-4aae4cb3bfe7fccc.json` now says DEFERRED (exit 11) for A4 (expired at 2026-12-13T10:02:03Z) and A7 (no recheck offline); A1 is satisfied by Omkar's `approve` at 07:44:32Z. The release at 07:45:17Z passed while the proposal was unexpired; a later DEFERRED does not undo it. *(Rewritten by Claude Code 2026-12-13T22:47Z; the earlier text described the state before his decision.)*
 - **The controlled failure:** open one of the three 404 URLs in `evidence/outputs/cf-2-check-planted.txt` in a browser yourself.
 - **Claims:** `python3 -m js5.claims check`. K14 is supported: `approvals/decisions.jsonl` has Omkar's `approve` at 2026-12-13T07:44:32Z, via tty.
@@ -179,6 +181,8 @@ Not checked:  1. Whether recruiter or hiring-manager names appear inside the sav
 Not claiming: That `"live"` (HTTP 200 or board-list membership) means an employer is actively hiring, that the 5 postings are right for Aarav or for me without my own full check, that the 99.4% JS3 filter skip rate (`849 of 854`) measures JS5 gate accuracy, or that this agent is ready to run unsupervised on my real résumé.
 Signed or withheld: Signed (with narrow scope: read-only, liveness-checked feed on the fictional persona while I judge fit by hand, and subject to my `APPROVAL.md` §10 notes on `config/gate.json`) — Omkar Salian, 2026-12-13.
 ```
+
+*Note by Claude Code, 2026-12-13 ET (2026-12-14T02:20Z), added after this sign-off:* at Omkar's request, `R-closed-text` now also reads the text fetched at recheck (v2, `APPROVAL.md` §8), as his §10 item 5 asked. One test was added (48 in all). His own test run above was of the 47 tests before v2. A rerun of his S6 by Claude Code now gives REFUSED (`evidence/outputs/scenarios-rerun-after-v2-claude-2026-12-14T02-20-57Z.txt`). The sign-off text above is his and unchanged.
 
 ## Driver's seat
 

@@ -33,7 +33,7 @@ A label is not chosen by what passes the validator: `personal` deliberately rout
 | The Claude Code session transcripts that built this | `~/.claude/` on Omkar's Mac, **not in this folder** | **personal** | Omkar's account | his choice | his choice |
 | The reviewer's findings | `review/` | **synthetic** if the reviewer is Claude. If a classmate or TA reviews, their name and words are **personal** and need their OK before they are committed | the review run | with the folder | with the folder |
 
-**Checked by a person?** Partly: on 2026-12-13 Omkar checked the persona, owners and raw-responses rows against the files (§7); the other rows are unchecked by a person. Claude Code scanned the 66 saved raw files on 2026-12-12 for email addresses and phone numbers (`evidence/outputs/personal-data-scan.txt`):
+**Checked by a person?** Partly: on 2026-12-13 Omkar checked the persona, owners, raw-responses, evaluation-set and proposals rows against the files (§7); the other rows are unchecked by a person. Claude Code scanned the 66 saved raw files on 2026-12-12 for email addresses and phone numbers (`evidence/outputs/personal-data-scan.txt`):
 - three addresses: two role inboxes (`candidateaccommodations@toasttab.com`, `security@linear.app`) and `hr@example.com`, which is synthetic: it comes from a CONSTRUCTED JS4 pre-mortem fixture, not an employer's board (corrected 2026-12-13, review R-8; `packet/data-boundary.md`);
 - no phone numbers.
 
@@ -109,5 +109,6 @@ Items 1–3 are **absent capabilities**: there is no code for them. Items 4, 7, 
   - Pause role: **Yes**, I accept the pause role where a `PAUSED` file blocks all releases (`R-paused`) and only I remove it, while instructors/TAs can also pause by telling me or removing the folder.
   - Employers' row: Left **empty / not accepted on their behalf** because employers were never asked and publishing a public job board API isn't consent to how our agent labels or reports on their postings (like calling a board wipeout "gone").
 - **What I'm not sure about:** Whether any recruiter or hiring-manager names appear inside the saved posting text (`People named inside postings`), since the regex scan only checked emails and phone numbers and didn't scan for people's names.
+- **[Omkar] Added later on 2026-12-13:** I also opened `evalset/` items, saved `proposals/` JSONs, and raw board snapshots listed in `REGISTER.md` §1, and confirmed their `synthetic` and `public` labels match what is actually inside those files.
 
 *Added by Claude Code on 2026-12-13, at Omkar's request (review finding R-5, his response "add a dated note under §7"):* §7 above was written before `register/register.json` was filled, so its sentence that `accepted_by` and `accepted_date` "are still empty" was true when written. After §7 was added, Omkar asked Claude Code to fill them ("edit it for me"): owner and pause now read `Omkar Salian`, `2026-12-13`; the employers' row stays empty (TIMELINE row 14). §7 is left as he wrote it.

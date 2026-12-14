@@ -199,6 +199,18 @@ class GateTests(unittest.TestCase):
         finally:
             fx.close()
 
+    def test_closed_text_that_appears_only_at_recheck_refuses(self):
+        # Omkar's S6 (APPROVAL §10 item 5): the posting was open when the run saved it, then the employer
+        # added a closing line. v1 only read the run's saved text, so this was DEFERRED (content changed).
+        jobs = copy.deepcopy(self.fx.jobs)
+        jobs[0]["content"] += "<p>This position has been filled.</p>"
+        res = self.ev([self.decide("approve")], get=fake_get({str(j["id"]): j for j in jobs}), rederive=False)
+        self.assertEqual(res["verdict"], "REFUSED")
+        self.assertTrue(any(f["rule"] == "R-closed-text" and "at recheck" in f["why"] for f in res["fired"]))
+        jobs[0]["content"] = self.fx.jobs[0]["content"] + "<p>Applications are reviewed on a rolling basis.</p>"
+        res = self.ev([self.decide("approve")], get=fake_get({str(j["id"]): j for j in jobs}), rederive=False)
+        self.assertNotIn("R-closed-text", self.rules(res))
+
     # --- attention budget (APPROVAL §6)
     def test_queue_over_budget_is_capped_and_the_rest_waits_outside_the_yes(self):
         fx = Fixture(n=11)

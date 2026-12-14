@@ -6,9 +6,9 @@
 
 The output is **a gated reading list**: a proposal file, the gate's verdict on it, and a released list once Omkar's yes holds. Today's proposal is [`proposals/2026-12-12T09-57-52Z-day5-live-4aae4cb3bfe7fccc.json`](../proposals/2026-12-12T09-57-52Z-day5-live-4aae4cb3bfe7fccc.json "says: 4aae4cb3bfe7fccc"). It was built from day 5 at 2026-12-12T10:02:03Z and expires 2026-12-13T10:02:03Z.
 
-| # | posting | company | recheck 10:02:04Z | what the run's checks said |
+| # | posting | company | release recheck 2026-12-13T07:45:16–17Z | what the run's checks said |
 |---:|---|---|---|---|
-| 1 | Product Engineer (`ashby:linear:0c7c2e26-…`) | Linear | listed (list membership only) | live: not checkable (no per-posting endpoint) |
+| 1 | Product Engineer (`ashby:linear:0c7c2e26-…`) | Linear | listed, same content (list membership only) | live: not checkable (no per-posting endpoint) |
 | 2 | Software Engineer II (Mobile Developer – Android/Kotlin) (`greenhouse:klaviyo:7792539003`) | Klaviyo | live, same content | see the run's REPORT |
 | 3 | Software Engineer, Conversational Products & Agent Workflows (`greenhouse:klaviyo:8041054003`) | Klaviyo | live, same content | see the run's REPORT |
 | 4 | Software Engineer II – Flows Experience (`greenhouse:klaviyo:8199437003`) | Klaviyo | live, same content | see the run's REPORT |
@@ -39,4 +39,4 @@ After the expiry, `check` returns DEFERRED (A4). A new list needs a new run: `py
 
 ## What the artifact does not claim
 
-It does not claim that these jobs are open, right for Aarav, or safe to act on. "Live" means the employer's endpoint answered 200 for that id at 10:02:04Z. "Same content" means the title, location and text hash matched the run's copy. The broader claim was removed as an orphan ([CLAIMS.md](../CLAIMS.md "says: Every shortlisted job is live.")).
+It does not claim that these jobs are open, right for Aarav, or safe to act on. "Live" means the employer's endpoint answered 200 for that id (Linear: was on a fresh board list) at the release recheck, 2026-12-13T07:45:16–17Z ([release log](../gate-log/4aae4cb3bfe7fccc-2026-12-13T07-45-17Z-release-live.json "says: APPROVED")); the first recheck, at 10:02:04Z on 2026-12-12, said the same. "Same content" means the title, location and text hash matched the run's copy. The broader claim was removed as an orphan ([CLAIMS.md](../CLAIMS.md "says: Every shortlisted job is live.")).

@@ -1,0 +1,17 @@
+# RERUN BY CLAUDE CODE (not Omkar) on a temporary copy, 2026-12-14T02:20:57Z, after the v2 closed-text change (APPROVAL.md §8).
+# Omkar's own run, before v2, is omkar-scenarios-2026-12-13T20-31-48Z.txt (9 of 10; S6 differed). His predictions file is unchanged and still frozen.
+
+# python3 tests/omkar_scenarios.py   (2026-12-14T02:20:57Z)
+
+S1   predicted ESCALATED   actual ESCALATED  MATCH   fired: A2-approver (ESCALATED)
+S2   predicted DEFERRED    actual DEFERRED   MATCH   fired: A1-decision (DEFERRED)
+S3   predicted APPROVED    actual APPROVED   MATCH   fired: -
+S4   predicted REFUSED     actual REFUSED    MATCH   fired: A7-recheck (REFUSED)
+S5   predicted DEFERRED    actual DEFERRED   MATCH   fired: A7-recheck (DEFERRED)
+S6   predicted REFUSED     actual REFUSED    MATCH   fired: A7-recheck (DEFERRED), R-closed-text (REFUSED)
+S7   predicted ESCALATED   actual ESCALATED  MATCH   fired: E-owner-fact (ESCALATED)
+S8   predicted DEFERRED    actual DEFERRED   MATCH   fired: A4-expiry (DEFERRED)
+S9   predicted ESCALATED   actual ESCALATED  MATCH   fired: A2-approver (ESCALATED)
+S10  predicted DEFERRED    actual DEFERRED   MATCH   fired: R-paused (DEFERRED)
+
+10 of 10 predictions matched
