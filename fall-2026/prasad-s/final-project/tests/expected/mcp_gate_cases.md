@@ -9,12 +9,14 @@ tools/list returns exactly four tools: score_posting, check_approval, list_propo
 
 ## M2 — status through MCP matches the command line
 For an approved, a refused, a deferred and a pending proposal, check_approval gives the same answer tools/approve.py check gives. A name with no proposal returns not_found. If one letter of an approved proposal changes, check_approval no longer reports it approved — the fingerprint, not the filename, is what was approved.
+Added 2026-12-14: for a proposal with no approved line, check_approval reports the last decision recorded by approve or refuse, or pending if there is none. Where an approved line exists, it gives check's word exactly, including escalated. Found in Claude Code's Build 2 plan. Decided in chat before Build 2 started; written and committed after the build ran, before the build's commit.
 
 ## M3 — MCP writes nothing to the gate's records
 After every MCP call, the hash and line count of approvals.tsv and the file list of proposals/approved/ are unchanged. This is the test FINAL_CONTRACT.md §2 promises: asking for status never writes, and asking for a shortlist writes only its request file.
 
 ## M4 — list_proposals names and statuses, nothing more
 list_proposals returns each proposal's file name and its status — approved, refused, deferred or pending. It returns no proposal bodies and no evidence text. It writes nothing.
+Added 2026-12-14: the status list gains escalated, matching §2 — approved, refused, deferred, pending or escalated. Decided in chat before Build 2 started; written and committed after the build ran, before the build's commit.
 
 ## M5 — sealed postings stay sealed through MCP
 A proposal carrying a sealed id is withheld from list_proposals and check_approval without printing the id, and score_posting still refuses sealed postings. The MCP server is not the evaluation command, so the seal stays in force here even after the labels' hash is committed.
