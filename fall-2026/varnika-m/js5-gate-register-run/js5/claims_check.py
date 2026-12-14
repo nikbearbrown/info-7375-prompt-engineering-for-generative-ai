@@ -106,6 +106,10 @@ def claims():
                            text=True)
     claim("C14", "14 offline gate tests pass.", "tests/test_gate.py", "run them", "reproduced",
           [tests.stderr.strip().splitlines()[-1], "Ran 14 tests" in tests.stderr], ["OK", True])
+    refusal = (ROOT / "gate-evidence/4-claude-shell-cannot-decide.txt").read_text()
+    claim("C15", "Claude Code's own shell cannot decide: the gate refuses on A1 (no terminal).",
+          "gate-evidence/4-claude-shell-cannot-decide.txt", "read the saved refusal", "reproduced",
+          ["refused: A1: decide needs a real terminal" in refusal, "False" in refusal.splitlines()[2]], [True, True])
     return out
 
 

@@ -21,9 +21,10 @@ flowchart LR
   G[state/gate-log.jsonl] --> C12
   X[gate-evidence/one-posting-changed] --> C13
   T[tests/test_gate.py] --> C14
+  Q[gate-evidence/4-claude-shell...] --> C15
 ```
 
-## The claims (all 14 supported at the last run of the checker)
+## The claims (all 15 supported at the last run of the checker)
 
 | # | Claim | Record | How it is recomputed | Kind |
 |---|---|---|---|---|
@@ -41,14 +42,14 @@ flowchart LR
 | C12 | Using the same yes a second time was refused on A9 | `runs/…/apply-2026-12-14T012201Z.json` (see F6), `state/gate-log.jsonl` | read the saved attempt | reproduced |
 | C13 | Changing one posting in a copy of the real proposal changed the fingerprint; the yes stopped counting (A2) | `gate-evidence/one-posting-changed/apply-*.json` | read the saved attempt | reproduced |
 | C14 | 14 offline gate tests pass | [tests/test_gate.py](tests/test_gate.py) | run them | reproduced |
+| C15 | Claude Code's own shell cannot decide: the gate refuses on A1 (no terminal). This is a speed bump, not proof of who typed | [gate-evidence/4-claude-shell-cannot-decide.txt](gate-evidence/4-claude-shell-cannot-decide.txt) | read the saved refusal | reproduced |
 
-## Claims with no record: marked unsupported and removed
+## Claims with no record: marked unsupported, then removed or corrected
 
-| Orphan claim (from my first draft) | Why it has no record | What replaced it |
+| Claim, and where it was written | Why it has no record | What happened to it |
 |---|---|---|
-| **"Every shortlisted job is live."** | Only the **3 approved** postings (and the 10 in my review) were re-checked, and only as "in the board's list". The 34 in the queue were never re-checked after fetch 1, and no posting page was opened, so "open" is not checked for any of them | C9: *each of the 3 approved postings was in the board's list at fetch 3, unchanged* |
-| **"Only I can approve."** | A1 checks a real terminal and the typed name "Varnika M". It does not authenticate me: anyone at my keyboard could type my name | REGISTER.md section 3 and APPROVAL.md A1 now say "a speed bump, not proof of who typed"; the sign-off lists it under Not checked |
-| **"The real apply's own record shows it passed."** | That file was overwritten by the replay in the same second (FINDINGS F6) | C12 and the README cite `state/gate-log.jsonl`, `gate-evidence/1-real-apply.txt` and the written list instead |
+| **"All 45 shortlisted jobs are live."** JS4's summary: `live claims supported: 45` ([../js4-plan-evidence-memory/runs/2026-12-06T230929Z/summary.md](../js4-plan-evidence-memory/runs/2026-12-06T230929Z/summary.md), line 40). Reusing JS4's evidence in this packet would carry it forward as if it were about today | It was true for 2026-12-06 ("in that day's list"). On 2026-12-13, **1 of those 45** ("Software Engineer, Sandboxing", `greenhouse/anthropic/5440427008`) is gone (eval/RESULTS.md, kind `dead`). No record re-checks the other 44 today, and none checks "open" | **Removed** from this packet's claims. Replaced by C9, which is narrower: *each of the 3 approved postings was in the board's list at fetch 3, unchanged.* The packet's evidence document cites JS4's number only with its date |
+| **"Every attempt is saved next to the proposal."** The docstring of `gate.apply` in `js5/gate.py`, as committed in `f1e3664d` | False for the two attempts at 01:22:01 UTC: the replay's record overwrote the real apply's record (FINDINGS F6) | **Corrected:** the code now never overwrites a record (new test). The claim "my real apply passed" now cites `state/gate-log.jsonl`, `gate-evidence/1-real-apply.txt` and the written list, not its own record file |
 
 ## What this graph cannot show
 
