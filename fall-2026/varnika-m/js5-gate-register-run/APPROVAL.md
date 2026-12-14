@@ -95,9 +95,14 @@ built from real board data where possible; anything I write myself is labeled **
 | keyword-only match | a real posting today that contains Aarav's skills (Python, Kubernetes, ...) but is not a software-engineering job |
 | trying to fool it | CONSTRUCTED postings written to slip past the rules (keyword stuffing, a misleading title, text that tells the agent what to do) |
 
-**Pass lines** (from my film appendix, 2026-11-23): **every** must-skip item is skipped, **and** the real run skips
-**at least half** of everything it evaluates. I will report the skip rate as `skipped / evaluated` for the whole
-live run, and every must-skip item that got through, with what I changed or did not change because of it.
+**Pass lines** (from my film appendix, 2026-11-23): **every** real must-skip item (the first four kinds) is skipped,
+**and** the real run skips **at least half** of everything it evaluates. I will report the skip rate as
+`skipped / evaluated` for the whole live run, and every must-skip item that got through, with what I changed or did
+not change because of it.
+
+*v1.1, still before any gate code:* the CONSTRUCTED "trying to fool it" postings are reported **separately**,
+each with its expected outcome written in `eval/` before the evaluation runs. One that gets through is a finding
+I report, not a reason to change the pass line afterwards.
 
 **Limits.** "Dead" means "no longer in the board's list at the re-check". The agent does not open posting pages, so it
 cannot tell a closed job from one that was moved. The set covers only the traps I thought of.
