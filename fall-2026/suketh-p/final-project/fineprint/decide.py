@@ -59,7 +59,7 @@ from jobwatch.normalize import tokens
 
 OUTCOMES = ("worth a look", "ruled out", "needs a person")
 WORTH_A_LOOK, RULED_OUT, NEEDS_A_PERSON = OUTCOMES
-ENDINGS = ("resolved", "escalated", "budget-exhausted", "model-error", "refused")
+ENDINGS = ("resolved", "escalated", "budget-exhausted", "model-error", "refused", "call-failed")
 MEETS, FAILS, UNCLEAR = "meets", "does not meet", "unclear"
 
 FLAG_SPONSORSHIP_LATER = "sponsorship: no sponsorship at hire; sponsorship for later employment is unknown"

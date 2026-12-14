@@ -18,9 +18,13 @@ Each turn:
        finish    passes only when nothing is unresolved
      An action on a category already resolved is refused ("already resolved").
   4. Record: the turn's prompt hash, actions, checks, refusals, lookups and budget go to the trace.
-  5. Stop? Every category resolved -> resolved; two replies in a row that could not be read (not
-     the JSON, or a TransportError) -> model-error; two turns in a row in which nothing was
-     accepted -> refused; the calls used up -> budget-exhausted. Otherwise the next turn starts.
+  5. Stop? A call that failed (transport.TransportError: no reply came back, the claude command
+     exited with an error, or its output was not a reply envelope, as when it reports a usage
+     limit) -> call-failed, at once: it is not the model's answer, so it is not refused, and its
+     words never reach a prompt (review fix 8, 2026-12-13). Every category resolved -> resolved;
+     two replies in a row that could not be read (not the JSON) -> model-error; two turns in a row
+     in which nothing was accepted -> refused; the calls used up -> budget-exhausted. Otherwise the
+     next turn starts.
 
 The loop never stops on a reply's own say-so, and nothing in a reply is an outcome: the decision
 is decide.decide's, on what the loop ended with (rule 12). A ReplayError from send propagates: a
@@ -46,7 +50,7 @@ from jobwatch.normalize import contains_phrase, tokens
 from jobwatch.screen import TITLE_TOPICS
 
 DEFAULT_BUDGET = {"calls": 4, "actions_per_call": 20, "lookups": 1}
-EXITS = ("resolved", "escalated", "budget-exhausted", "model-error", "refused")
+EXITS = ("resolved", "escalated", "budget-exhausted", "model-error", "refused", "call-failed")
 BAD_REPLIES_IN_A_ROW = 2
 REFUSED_TURNS_IN_A_ROW = 2
 GONE = "gone"
@@ -206,7 +210,7 @@ def read_posting(posting, background, send, *, approval=None, budget=None, looku
     system = system_prompt()
     feedback = None
     bad_in_a_row = refused_in_a_row = turns = 0
-    exit_ = reason = None
+    exit_ = reason = failed = None
     last_error = ""
     while exit_ is None:
         turns += 1
@@ -216,7 +220,11 @@ def read_posting(posting, background, send, *, approval=None, budget=None, looku
         event = {"turn": turns, "prompt_sha256": prompt_sha256(system, user)}
         try:
             actions = parse_reply(send(system, user))         # a ReplayError propagates
-        except (ReplyError, TransportError) as error:
+        except TransportError as error:                       # not the model's answer: the loop ends
+            event.update(reply="none: the call failed", call_failed=_short(error), actions=[], checks=[],
+                         refusals=[], lookups=[], resolved=[], not_run=[])
+            failed = f"turn {turns}: the call to Claude failed: {_short(error)}"
+        except ReplyError as error:
             refusal = {"turn": turns, "action": None, "kind": None, "category": None, "rule": "reply",
                        "reasons": [_short(error)]}
             loop.refusals.append(refusal)
@@ -240,7 +248,9 @@ def read_posting(posting, background, send, *, approval=None, budget=None, looku
         event["budget_left"] = {"calls": budget["calls"] - turns, "lookups": loop.lookups_left()}
         loop.trace.append(event)
 
-        if loop.ended:
+        if failed is not None:
+            exit_, reason = "call-failed", failed
+        elif loop.ended:
             exit_, reason = loop.ended
         elif not loop.unresolved:
             exit_, reason = "resolved", "every category resolved"

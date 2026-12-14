@@ -24,12 +24,18 @@ is read again, and the state then points to the new result. The run stops on:
 - the approval's call limit, the day cap (150 calls per UTC day, counted in the state before each
   call is made) or 60 postings read: budget-exhausted;
 - 60 minutes: incomplete;
-- two postings in a row ending with model-error: error.
-A posting stopped part-way has no result and is read again by a resumed run.
+- two postings in a row ending with model-error: error;
+- a call to Claude that failed (the posting's loop ended call-failed: no reply came back, the
+  claude command exited with an error, or its output was not a reply envelope, as when it reports
+  a usage limit): error, at once. A failed call is not the model's answer, so the posting is
+  stopped, not read (review fix 8, 2026-12-13).
+A posting stopped part-way has no result and is read again by a resumed run. A stopped posting
+keeps how its loop ended and its trace in results.json, never a decision.
 
 A replay reads the postings the original run had results for from the saved replies and lookups of
 the runs that read them, with no model call and no request, and says whether every decision
-equals the original's. It never reads or writes the state, and a replay that cannot answer
+equals the original's. A posting the original run stopped on a failed call is replayed too: its
+saved reply (no return code) fails the same way, and the replay stops there. It never reads or writes the state, and a replay that cannot answer
 (transport.ReplayError) stops it with error, never as a model error.
 
 Files, written only inside runs/<ID>/ (NetworkPolicy.check_write) and the state file:
@@ -342,6 +348,12 @@ class _Run:
         return self.result
 
 
+def _failed_call(outcome):
+    """What a stopped posting keeps of a loop that ended call-failed: how it ended, its refusals and
+    its trace, never a decision or a record (the failure is not the model's answer)."""
+    return {**outcome, "decision": None, "resolved": None, "unresolved": None}
+
+
 def _entry(item, posting, *, status, read_in=None, approval=None, budget=None, calls=0, outcome=None):
     entry = {"label_id": item["label_id"], "board": item["board"], "key": item["key"], "split": item["split"],
              "stratum": item.get("stratum"), "status": status, "read_in": read_in,
@@ -511,7 +523,7 @@ def _original(run, replay_from, items):
         raise _Refused(f"{replay_rel} read the {original.get('split')} split, not {run.split}")
     entries = {}
     for entry in original.get("results") or []:
-        if isinstance(entry, dict) and isinstance(entry.get("decision"), dict):
+        if isinstance(entry, dict) and (isinstance(entry.get("decision"), dict) or entry.get("exit") == "call-failed"):
             entries[entry.get("label_id")] = entry
     for item in items:
         entry = entries.get(item["label_id"])
@@ -662,6 +674,13 @@ def _read_live(run, items, postings, carried, state, entries, background, field_
             return (stop.exit, stop.reason)
         except (OSError, PolicyDenied) as error:
             raise WriteFailed(f"a required write failed while reading {label_id}: {error}") from None
+        if outcome["exit"] == "call-failed":
+            entries[label_id] = _entry(item, posting, status="stopped", read_in=run.run_id, approval=left,
+                                       budget=budget, calls=run.posting_calls, outcome=_failed_call(outcome))
+            run.event({"event": "posting", "label_id": label_id, "status": "stopped", "exit": outcome["exit"],
+                       "turns": outcome["turns"], "calls": run.posting_calls, "reason": run.said(outcome["reason"])})
+            return ("error", f"{label_id}: {run.said(outcome['reason'])}; a failed call is not the model's answer, so "
+                             f"the run stops, and a resumed run reads {label_id} again")
         entry = _entry(item, posting, status="read", read_in=run.run_id, approval=left, budget=budget,
                        calls=run.posting_calls, outcome=outcome)
         result_path = f"{run.rel}/results/{label_id}.json"
@@ -714,15 +733,28 @@ def _replay(run, items, postings, original, entries, background, field_rules):
                                        approval=approval, budget=budget, calls=run.posting_calls)
             run.result["replay"] = {"from": replay_rel, "same_decisions": None, "differences": differences}
             return ("error", f"{label_id}: the replay could not answer: {type(error).__name__}: {run.said(error)}")
+        if outcome["exit"] == "call-failed":
+            entries[label_id] = _entry(item, posting, status="stopped", read_in=earlier["read_in"], approval=approval,
+                                       budget=budget, calls=run.posting_calls, outcome=_failed_call(outcome))
+            same = earlier.get("exit") == "call-failed"
+            if not same:
+                differences.append({"label_id": label_id, "original": (earlier.get("decision") or {}).get("outcome"),
+                                    "replay": None})
+            run.result["replay"] = {"from": replay_rel, "same_decisions": not differences, "replayed": replayed,
+                                    "differences": differences}
+            run.event({"event": "posting", "label_id": label_id, "status": "stopped", "exit": outcome["exit"],
+                       "turns": outcome["turns"], "same_decision": same})
+            return ("error", f"{label_id}: {run.said(outcome['reason'])}; the replay stops here"
+                             + (", as the original run did" if same else ", where the original run read it"))
         entry = _entry(item, posting, status="replayed", read_in=earlier["read_in"], approval=approval,
                        budget=budget, calls=run.posting_calls, outcome=outcome)
         _write_file(run.policy, f"{run.rel}/results/{label_id}.json",
                     _json({"schema": RESULT_SCHEMA, "run_id": run.run_id, "prompt": run.result["prompt"], **entry}))
         entries[label_id] = entry
         replayed += 1
-        same = outcome["decision"] == earlier["decision"]
+        same = outcome["decision"] == earlier.get("decision")
         if not same:
-            differences.append({"label_id": label_id, "original": earlier["decision"].get("outcome"),
+            differences.append({"label_id": label_id, "original": (earlier.get("decision") or {}).get("outcome"),
                                 "replay": outcome["decision"].get("outcome")})
         run.event({"event": "posting", "label_id": label_id, "status": "replayed", "exit": outcome["exit"],
                    "turns": outcome["turns"], "same_decision": same})
