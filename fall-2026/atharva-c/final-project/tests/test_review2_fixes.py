@@ -83,6 +83,10 @@ class Finding2And3BaselineChecks(unittest.TestCase):
         with self.assertRaises(EV.BaselineError):
             EV.load_baseline(Policy(ROOT, "evaluate"), "out/run-20261214-heuristic-v2/proposal.json", dev_cols())
 
+    def test_missing_baseline_file_is_a_clean_refusal(self):
+        with self.assertRaises(EV.BaselineError):
+            EV.load_baseline(Policy(ROOT, "evaluate"), "suites/does_not_exist.json", dev_cols())
+
     def test_3_baseline_file_hash_recorded(self):
         tmp = temp_root_without_reserve()
         self.addCleanup(shutil.rmtree, tmp, True)
