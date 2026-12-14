@@ -66,7 +66,7 @@ class Sandboxed(unittest.TestCase):
         cols = self.sb.columns("dev")
         self.assertIn("fare_amount", cols)
         self.assertNotIn("_rid", cols)
-        s = SP.validate({"id": "x", "type": "range", "column": "fare_amount", "max": -1e9}, cols)
+        s = SP.validate({"id": "x", "type": "range", "column": "fare_amount", "min": -1e9}, cols)
         self.assertEqual(self.sb.failing(s, "dev"), 0)
         s = SP.validate({"id": "y", "type": "row_count", "min": 5000, "max": 5000}, cols)
         self.assertEqual(self.sb.failing(s, "dev"), 0)

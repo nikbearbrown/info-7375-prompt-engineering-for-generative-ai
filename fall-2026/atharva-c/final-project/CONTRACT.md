@@ -66,7 +66,7 @@ A test is JSON with these fields:
 - Numbers must be finite.
 - Timestamps must be `YYYY-MM-DD HH:MM:SS`.
 - String values must match `[A-Za-z0-9 _.-]{0,32}`.
-- `expr` may contain only column names, numbers, `+ - * / ( ) < > <= >= = <> !=`, `and or not is null`, and the functions `abs`, `coalesce`, `date_diff`, `epoch`. Anything else (quotes, `;`, `--`, other words) is rejected.
+- `expr` may contain only column names, numbers, `+ - * / ( ) < > <= >= = <> !=`, `and or not is null`, and the functions `abs`, `coalesce`, `epoch` (`epoch(ts)` gives seconds, so durations are `epoch(a) - epoch(b)`). Anything else (quotes, `;`, `--`, other words) is rejected.
 
 SQL is produced **only** by the compiler, from templates. A spec never carries SQL that is passed through.
 

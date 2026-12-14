@@ -85,8 +85,10 @@ class LoopExits(unittest.TestCase):
     def test_complete_when_every_dev_fault_is_caught(self):
         r = L.run(make_root(), Scripted([GOOD]), budget(), run_id="t-complete")
         self.assertEqual(r["exit"], "complete", r.get("reason"))
-        self.assertEqual(len(r["suite"]), 8)
         self.assertEqual(r["uncaught"], [])
+        # D06 (future pickup) is already caught by dropoff_after_pickup, so the range test adds nothing
+        self.assertEqual(len(r["suite"]), 7)
+        self.assertIn(("pickup_not_future", "redundant"), [(x["id"], x["why"]) for x in r["rejected"]])
 
     def test_empty_proposals_end_in_plateau_not_complete(self):
         # the proposer "says it is done" by proposing nothing; dev faults are still uncaught
