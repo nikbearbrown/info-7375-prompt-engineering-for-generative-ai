@@ -101,22 +101,87 @@ commit is named.
 
 ## 6. Gap Account
 
-**Status: drafted by Claude Code from Shreyash's own record.** Each row names its source. Shreyash has
-not yet confirmed which rows he stands behind (see the README).
+**Status:** drafted by Claude Code from Shreyash's record, and shown to him in full at about 20:21 EST
+on 2026-12-13. He set four conditions for confirming it: the tests, the approval bypass, his decision
+and every unresolved gap. Part 6a states each one. **His confirmation: PENDING.**
 
-The question for each gap is whether a better prompt, a second run, a different reviewer or more
+### 6a. Where things stand at the close of the review
+
+- **Tests.** The whole suite ran after the review fixes. Result: 362 tests, OK. Of those, 361 passed
+  and 1 is an expected failure inherited from JS3
+  ([`tests-final`](../evidence/js5/tests-final-2026-12-13.txt)).
+  - One of the 362 is the R6 test: two copies race with the ledger read switched off.
+  - Separately, outside the suite, that race was repeated 15 times on fixture data. The atomic create
+    alone let exactly one copy write in **15 of 15**
+    ([`race-noread-count`](../evidence/js5/race-noread-count-2026-12-13.txt)).
+  - With the read on, the read stopped the second copy in **15 of 15**
+    ([`race-branch-count`](../evidence/js5/race-branch-count-2026-12-13.txt)).
+  - These are fixture runs. On the real records the race ran once (8 of 8), and the read decided it.
+- **The approval bypass remains a limitation. The code was not fixed.** Only `python3 -m js5 decide`
+  checks for a terminal. A direct call to `State.append_decision` (for example from `python3 -c`)
+  needs none, and the gate cannot tell such a record from Shreyash's (finding R1). The documents now
+  say so. The code does not prevent it.
+- **Shreyash's decision is narrow, not full deployment.** The agent finds, filters and prepares
+  proposals for his review. Tracker writes stay off until the bypass is addressed and the atomic
+  create is tested separately. Applying, emailing and contacting recruiters stay outside the agent.
+  His sign-off is **withheld for full operation**, and he approves only the narrowed use. Nothing in
+  the code switches tracker writes off: his refusal to give a new yes is the control.
+- **Every unresolved gap** is listed in part 6c, with where each is documented.
+
+### 6b. What the review did not reach
+
+For each gap, the question is whether a better prompt, a second run, a different reviewer or more
 evidence would close it. If so, it is a *contingent miss*. If it turns on what this reviewer is, a model
 that reads only the packet, it is a *structural gap for this review*.
 
 | What the review did not reach | Kind | What could close it, and who decides now |
 |---|---|---|
 | The reviewer had no shell: it ran no test, no `git log` and no race count. R10 needed git to settle; R6 needed the count | **contingent** | A reviewer with a shell. Claude Code ran the count after the review, and it made R6 worse than reported |
-| Shreyash's predictions 2 (sponsorship evidence) and 3 (maintainer, contest route) were not raised | **contingent** | A prompt that asked about them. Both were already written down as gaps (claim G10; REGISTER.md section 3), so the review missed known gaps, not hidden defects |
+| Shreyash's predictions 2 (sponsorship evidence) and 3 (maintainer, contest route) were not raised | **contingent** | A prompt that asked about them. Both were already written down as gaps (part 6c, items 9 and 5), so the review missed known gaps, not hidden defects |
 | Whether the two Klaviyo jobs suit Alex. His yes says *"Both jobs look suitable for Alex"* ([decision record](../gate/decisions.jsonl)). The packet holds the postings, not his reading of them | **structural**: a judgment from his own reading and stake | Shreyash. That is why orphan claim G12 was removed rather than supported |
-| Whether a work-authorization sentence that is not clearly yes or no excludes Alex (E5) | **structural**: immigration knowledge the packet never states | an immigration advisor. Nobody holds that role yet (REGISTER.md section 4) |
+| Whether a work-authorization sentence that is not clearly yes or no excludes Alex (E5) | **structural**: immigration knowledge the packet never states | an immigration advisor. Nobody holds that role yet |
 | What the course expects about real names. Shreyash asked at 19:39 EST whether the professor had asked students not to use them; the reviewer saw only the written brief | **structural**: a relationship he answers to | Shreyash, and the course staff |
 | Asymmetry of stakes: a wrong posting he applied to would cost him, not the reviewer | **structural** | Shreyash |
 | The reviewer is the same model as the builder (`claude-opus-5-5`), so it shares the builder's blind spots. A second pass by the same kind of reviewer would not remove them | **structural for this review** | a reviewer of another kind: the course staff, or a person |
+
+### 6c. Every unresolved gap, in one place
+
+1. **Approval bypass:** a direct `State.append_decision` call needs no terminal (R1). Code not fixed.
+   [REGISTER.md section 2](../REGISTER.md#2-who-decides-who-can-pause-and-what-the-agent-may-never-do), claims G1, G8.
+2. **Names are typed, not authenticated.** A tool given a pseudo-terminal could type them into
+   `decide`. Claim G1.
+3. **The gate trusts the proposal's own `checks` and `claims`.** An item with no `checks` passes, and
+   S1–S5 are not re-run at the boundary (R4). Code not changed. [APPROVAL.md section 10](../APPROVAL.md#corrections-after-the-read-only-review).
+4. **Retention is not enforced everywhere** (R7, E1). [REGISTER.md section 1](../REGISTER.md#1-every-source-and-file-labelled-by-the-real-policy), claim G7.
+   - Undated folders (`runs/memory/` and others) are never deleted.
+   - `gate/proposals/`, `gate/review/` and the decision and run logs are never deleted by the script,
+     because nothing creates `gate/archive/`.
+   - `evidence/` is not covered, including `w3-copy/`, which holds copies of the personal logs.
+   - `review/` and `data/` are not covered.
+   - No retention was decided for the tracker or for `inputs/`.
+   - Pushed files stay in git history.
+5. **No contest route, no maintainer, no escalation contact.** All three are `null` in
+   `register.json`. An employer cannot reach Shreyash to contest a result.
+   [REGISTER.md sections 3–4](../REGISTER.md#3-people-consent-and-how-to-contest-a-result).
+6. **JS4's claim checks were never run on the evaluation set** (NOT RUN, R5). Whether the whole JS4
+   agent was fooled is unknown. Claim G6.
+7. **On the real records, the race was decided by the read.** The atomic create alone was tested only
+   on fixture data (R6). [CONTROLLED-FAILURE.md part 6](../CONTROLLED-FAILURE.md#6-the-gap-between-what-was-reported-and-what-happened), claim G3.
+8. **One of the 8 single-use checks cannot detect a double use** (R9), and the checker reads records
+   the gate wrote. Its author is also the gate's author. Claim G9.
+9. **"Sponsorship verified" means no sentence in the posting mentions it**, not that the employer
+   sponsors. This was Shreyash's prediction 2. Claim G10.
+10. **The 15-minute review budget was never measured.** Claim G11, marked unsupported.
+11. **Anyone with folder access can edit the tracker by hand,** and `verify` does not notice (R8).
+    [Action-surface map](action-surface-map.md).
+12. **The ledger is per folder.** A second clone could use the same yes again. Network file systems
+    were not tested. [CONTROLLED-FAILURE.md part 8](../CONTROLLED-FAILURE.md#8-what-remains-uncertain).
+13. **The narrowed use is kept by Shreyash's decision, not by a code switch.** [Transfer reflection](transfer-reflection.md).
+14. **The stage rules were written while looking at the same postings they are tested on.** Passing
+    the evaluation set is weak evidence about new postings. Claim G6.
+15. **The Linear posting's queue reason is incomplete.** The frozen queue gives only "S4 hold" for the
+    Linear posting, although its location claim also failed.
+    [FRICTIONAL.md, part 2](../FRICTIONAL.md#part-2--claude-codes-log).
 
 ## 7. The sign-off
 
