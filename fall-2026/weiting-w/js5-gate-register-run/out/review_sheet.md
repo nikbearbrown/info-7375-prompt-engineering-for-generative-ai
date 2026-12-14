@@ -102,11 +102,13 @@ What the agent does **not** know about this posting:
 ## How to answer
 
 ```
-python3 -m tools.approve --decision approve  --reason "..."
-python3 -m tools.approve --decision refuse   --reason "..."
-python3 -m tools.approve --decision defer    --reason "..." --recheck-after 2026-12-14T12:00:00Z
-python3 -m tools.approve --decision escalate --reason "..." --escalate-to "..."
+python3 -m tools.approve --approver "<your name>" --decision approve  --reason "..."
+python3 -m tools.approve --approver "<your name>" --decision refuse   --reason "..."
+python3 -m tools.approve --approver "<your name>" --decision defer    --reason "..." --recheck-after 2026-12-14T12:00:00Z
+python3 -m tools.approve --approver "<your name>" --decision escalate --reason "..." --escalate-to "..."
 ```
 
-Writing a decision does not make it take effect. `approval/gate.py` still has to evaluate P1–P8 against it.
+`--approver` has no default. It had one until 2026-12-13, when a review (finding 6) pointed out that defaulting it to the single name on the allow-list meant P2 passed with nobody typing a name at all. These four lines then printed without it for a few hours, so copying them from this sheet would have failed — a help text left behind by its own fix.
+
+Writing a decision does not make it take effect. `approval/gate.py` still has to evaluate P1–P8 against it. The order matters at the end: `--check` consumes nothing, `--run` spends the approval, and `tools.controlled_failure` needs a live one — so approve, `--check`, the demonstration, then `--run`.
 

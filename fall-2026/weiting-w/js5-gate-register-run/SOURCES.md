@@ -92,6 +92,6 @@ that as the honest answer about which parts I can defend from first principles.
 
 ## Tools
 
-Python 3.13.18 (cloud container, x86_64) and 3.10.12 (Linux VM on my Mac, aarch64);
-pytest 9.1.1; git. Nothing else. `reports/environments.txt` is the captured record
-rather than this paragraph.
+Python 3.13.18 (cloud container, x86_64), 3.10.12 (Linux VM on my Mac, aarch64) and
+3.14 (macOS, arm64, my own Terminal); pytest 9.1.1 and 9.2.0; git. Nothing else.
+`reports/environments.txt` is the captured record rather than this paragraph.

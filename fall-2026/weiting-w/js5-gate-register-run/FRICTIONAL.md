@@ -109,6 +109,18 @@ change — said New York to Stockholm. The two sections of the same report contr
 each other, because one was computed and one was written from memory of an earlier
 rehearsal. Both are computed now.
 
+## 4c. A help text left behind by its own fix
+
+Making `--approver` required (review finding 6) left the four example commands printed
+at the bottom of every review sheet still showing the old form without it. The approver
+read the sheet, and anything copied from it would have failed on paste. Caught because
+she pasted the sheet back to me and I read the bottom of it, not because a test noticed
+— nothing tests printed help text against the parser it describes.
+
+Fixed, with the reason printed next to the commands, and the end-of-sequence ordering
+from §4b printed there too so the correct order travels with the instructions rather
+than living only in README.
+
 ## 5. I committed in two repositories and a reviewer read the wrong one
 
 `git am` could not apply my patches on my Mac: another student's file in the repository

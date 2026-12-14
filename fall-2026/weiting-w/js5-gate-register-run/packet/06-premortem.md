@@ -101,10 +101,11 @@ macOS Python, carried over from memory into a sentence about JS5.
 
 [`../reports/environments.txt`](../reports/environments.txt) now holds captured output
 rather than remembered numbers, and the sign-off's "Checked" table rests on that file.
-The environments are two Linuxes on two architectures: x86_64 / Python 3.13.18 in the
-cloud container, and aarch64 / Python 3.10.12 in the Linux VM on my Mac. A run in
-macOS's own Python is a third environment and the one the "Checked" table should
-ideally rest on; the VM lives on a Mac and is not macOS.
+The environments are now three, and the third is the one that matters for the word
+"macOS": x86_64 / Python 3.13.18 in the cloud container, aarch64 / Python 3.10.12 in
+the Linux VM on my Mac, and arm64 / Python 3.14 in macOS's own Terminal, which I ran
+myself. The VM lives on a Mac and is not macOS, and the first version of this entry
+would have let that pass.
 
 This is the entry I wrote to be careful about exactly this, and it is the entry that got
 it wrong. The pattern is the one in P3: stating a limit is not the same as believing it.

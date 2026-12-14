@@ -7,7 +7,7 @@ Numbers that come from SEEDED inputs say so.
 
 | run | command | output | what it establishes |
 |---|---|---|---|
-| tests | `python3 -m pytest -q` | 63 tests; the environments they ran in are captured in [`../reports/environments.txt`](../reports/environments.txt) | that each check behaves on something it should pass and something it should fail |
+| tests | `python3 -m pytest -q` | 63 tests, passing in all three environments captured in [`../reports/environments.txt`](../reports/environments.txt) | that each check behaves on something it should pass and something it should fail |
 | proposal | `python3 -m proposal.build` | `proposal/proposal.json`, 4 items, fingerprint `4ad61340` (v1.1) | what is being proposed, and a digest that binds it |
 | narrowed proposal | `python3 -m proposal.build --narrow-to-locations-ok` | 2 items, fingerprint `2012eec1` (v1.1), 2 dropped | that narrowing is a different proposal, not an edit |
 | evaluation set | `python3 -m eval.run_evalset` | [`../reports/evalset.md`](../reports/evalset.md), [`../reports/evalset.json`](../reports/evalset.json) | 7 cases, 4 skipped, skip rate 57%; `G4_location` never evaluated for any of the 7 |

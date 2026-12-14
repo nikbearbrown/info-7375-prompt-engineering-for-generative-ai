@@ -15,7 +15,7 @@ support cannot be earned; withholding is an honest result.
 | 6 | 2 of 3 postings written to fool the filter got through; one scored 10 with Berlin never examined | by recomputation, after committing the predictions first | `eval/fool_attempts.md`, `reports/fool.md` |
 | 7 | Every claim in the report names a record, and every named record contains the string it is cited for | with Claude's help — Claude wrote the checker; I read the two citations it rejected and both were my errors | `graph/graph.md` |
 | 8 | Every link in the ten-document packet resolves, and every "contains" citation's target really contains it | by recomputation | `reports/linkcheck.md` |
-| 9 | 63 tests pass in two environments, and what those environments actually are | by recomputation — captured output rather than remembered version numbers, after a reviewer found my remembered numbers were wrong | `reports/environments.txt`, `reports/pytest.txt` |
+| 9 | 63 tests pass in **three** environments — x86_64 Linux / Python 3.13.18, aarch64 Linux / 3.10.12, and arm64 **macOS** / 3.14 — and what those environments actually are | by recomputation for the first two; the third is a run I did myself in Terminal and pasted, which is the only reason this row can say macOS | `reports/environments.txt`, `reports/pytest.txt` |
 | 10 | I read the review sheet for all four postings before deciding | by hand. This is the one row nothing can check | `out/review_sheet.md` |
 
 ## How
