@@ -2,15 +2,49 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 9 of 10.
 
-Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His parts are still to come: three predicted findings before the review (section 1), his verdict on each of the review's findings (section 2), the Gap Account items only he knows (section 7), and the sign-off (section 8).
+Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His three predictions are in section 1 (2026-12-13). His parts still to come: his verdict on each of the review's findings (section 2), the Gap Account items only he knows (section 7), and the sign-off (section 8).
 
 The review has not run. It will run after his predictions, so nothing here speaks of its findings. Sections 3 to 6 are drafted from the record. Each result carries a label of kind, as [evidence.md](evidence.md), section 1, defines them: [code], [fixture], [model], [human], [live]. Times are UTC. The dates still to come are the plan's ([STATUS.md](klaxon/docs/STATUS.md#L1246), lines 1246 to 1248).
 
 ## 1. His predictions, before the review
 
-To come, from Aravind, before the review runs (Dec 14 to 15). He will write three predicted findings here.
-
 The chapter asks for "three specific findings with artifact locations and reasons", each marked as one he expects to be genuine or a false positive, with "the displayed model label and date". "A prediction has to forbid something." Its prediction-lock applies: "write what you expect, dated, before you observe, and never edit it afterward."
+
+### Prediction 1 (written Dec 13, by 9:30 PM ET)
+
+Finding: The approval gate may overstate how securely it verifies human approval. Requiring a terminal before accepting an approval does not prove that the person at the terminal is actually me. Another process running under the same account could potentially fake the terminal or write the decision file.
+
+Where: [Brief](brief.md) (Document 1 of 10), Section 2, “Owner and authority”; [gates.md](gates.md), Section 4, “Limits.”
+
+Why I expect it: The brief says only I can approve an action, but the security limitations also acknowledge that the gate cannot distinguish a person from a process that fakes a terminal.
+
+I expect it to be: genuine.
+
+It would be wrong if: The reviewer finds that the gate actually authenticates the human independently of the terminal or account permissions.
+
+### Prediction 2 (written Dec 13, by 9:30 PM ET)
+
+Finding: The privacy fix may have removed the exposed Mac username from the current file without removing the original exposure from the public Git history.
+
+Where: [docs/DECISIONS.md, line 12](klaxon/docs/DECISIONS.md#L12); privacy remediation record in the project packet.
+
+Why I expect it: The privacy scan found that the path had been publicly available since October 11. A normal fix commit removes the current copy but does not automatically remove earlier commits.
+
+I expect it to be: genuine.
+
+It would be wrong if: The repository history was rewritten and the old commit containing the username is no longer publicly accessible.
+
+### Prediction 3 (written Dec 13, by 9:30 PM ET)
+
+Finding: The stranger-run verification may be criticized for not proving that the project installs correctly on a completely clean machine with fresh dependency downloads.
+
+Where: [STRANGER-RUN.md](STRANGER-RUN.md), Section 2, “Before the stranger run”; [artifact.md](artifact.md), Section 5.
+
+Why I expect it: The tests passed, and the demo replayed successfully, but the virtual environment used packages from the existing Mac's pip cache.
+
+I expect it to be: a false positive as an alleged documentation gap.
+
+It would be wrong if: The reviewer identifies a claim that the project passed a genuinely clean-machine installation test or that fresh dependency downloads were verified. The existing notes already disclose this limitation.
 
 ## 2. The review
 
@@ -233,7 +267,7 @@ It will follow the chapter's template: what was checked and how, what was not ch
 ---
 
 **Draft notes (removed before the freeze):**
-- His parts are still to come: sections 1 and 7, the verdicts in section 2, and section 8.
+- His parts still to come: section 7, the verdicts in section 2, and section 8. Section 1 holds his three predictions as he sent them on 2026-12-13 at 9:30 PM ET, word for word, except: the date lines, set to the time he sent them, at his word ("Fix the timing yourself."); and three changes he chose before the lock: P1's second location (it named a report outside this packet), P2's date (October 9 to October 11, the first push) and P3's section name. Links added. The reviewer's displayed model label and date go with the review, in section 2.
 - The README's claims and evidence.md's recount of 2026-12-10 were added after the first draft: section 3's pointer to week 8's regrouping, and rows 21 to 25.
 - Contradiction: artifact.md, section 3, says `make eval-cases` prints "the eight cases". It printed 14 on 2026-12-10 (`KLAXON_NO_LIVE_MODEL=1 PYTHONPATH=src make eval-cases`, offline, exit 0), as evidence.md, section 2, row 8, says. Not this file's to fix.
 - Row 19: narrowed at his call (2026-12-12), the second of the chapter's three choices for a claim with no evidence.
