@@ -86,17 +86,20 @@ class ScoreTestCase(unittest.TestCase):
     def labels(self, rows, conventions=ANSWERED):
         path = self.dir / "labels.tsv"
         path.write_text(tsv(rows), encoding="utf-8")
+        self.labels_file = {"path": "labels/labels.tsv", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
         return score.load_labels(path, SCHEMA, conventions)
 
     def score(self, pairs, *, strata=None, recheck_items=(), deliberate=ALL_CAUGHT, conventions=ANSWERED):
-        """pairs: [(label decision, Fine Print outcome)], numbered L01 up; every other line passes."""
+        """pairs: [(label decision, Fine Print outcome)], numbered L01 up; every other line passes, and
+        the labels scored are the file the run recorded."""
         strata = strata or ["keep"] * len(pairs)
         rows = [row(f"L{n:02d}", label) for n, (label, _fp) in enumerate(pairs, start=1)]
-        run = {"run_id": "R1", "split": "held-out",
+        labels = self.labels(rows, conventions)
+        run = {"run_id": "R1", "split": "held-out", "labels": dict(self.labels_file),
                "results": [result(n, fp, stratum=strata[n - 1]) for n, (_label, fp) in enumerate(pairs, start=1)]}
         sample = {"items": [item(n, strata[n - 1]) for n in range(1, len(pairs) + 1)]}
-        return score.score(run, self.labels(rows, conventions), sample, deliberate=deliberate,
-                           recheck=list(recheck_items), conventions=conventions)
+        return score.score(run, labels, sample, deliberate=deliberate, recheck=list(recheck_items),
+                           conventions=conventions, labels_file=dict(self.labels_file))
 
 
 class DenominatorTest(ScoreTestCase):
@@ -183,6 +186,55 @@ class FailureLinesTest(ScoreTestCase):
         self.assertIsNone(scored["accepted_misquotes"])
         self.assertFalse(scored["passed"])
         self.assertIn("not checked", score.report_md(scored))
+
+
+class LabelsFileTest(ScoreTestCase):
+    """The labels scored must be the file the run recorded before it read any posting (run_split)."""
+
+    def rescore(self, *, recorded="same", given="same"):
+        """The score of 30 postings worth a look, where every line of rule 10 passes, with the labels the
+        run recorded and the labels file named to the scorer changed as asked (SIMULATED SHA-256 values)."""
+        labels = self.labels([row(f"L{n:02d}", "worth a look") for n in range(1, 31)])
+        run = {"run_id": "R1", "split": "held-out",
+               "results": [result(n, "worth a look") for n in range(1, 31)]}
+        if recorded is not None:
+            run["labels"] = dict(self.labels_file) if recorded == "same" else {**self.labels_file, "sha256": recorded}
+        named = None if given is None else dict(self.labels_file)
+        return score.score(run, labels, {"items": [item(n) for n in range(1, 31)]}, deliberate=ALL_CAUGHT, recheck=[],
+                           conventions=ANSWERED, labels_file=named)
+
+    def test_matching_labels_score_as_before(self):
+        scored = self.rescore()
+        self.assertTrue(scored["passed"])
+        self.assertIs(scored["labels_match_run"], True)
+        report = score.report_md(scored)
+        self.assertIn("**Result: PASS.**", report)
+        self.assertIn("- **Labels: pass.**", report)
+
+    def test_labels_changed_after_the_run_do_not_pass(self):
+        scored = self.rescore(recorded="0" * 64)
+        self.assertFalse(scored["passed"])
+        self.assertIs(scored["labels_match_run"], False)
+        self.assertTrue(all(line["status"] == "pass" for line in scored["lines"]))       # rule 10 itself passes
+        report = score.report_md(scored)
+        self.assertIn("**Result: not passed.**", report)
+        self.assertNotIn("PASS", report)
+        self.assertIn("- **Labels: fail.**", report)
+        self.assertIn("changed after the run", report)
+        self.assertIn("0" * 64, report)
+
+    def test_a_run_that_recorded_no_labels_does_not_pass(self):
+        scored = self.rescore(recorded=None)
+        self.assertFalse(scored["passed"])
+        report = score.report_md(scored)
+        self.assertIn("**Result: not passed.**", report)
+        self.assertIn("- **Labels: fail.**", report)
+        self.assertIn("recorded no labels file", report)
+
+    def test_labels_not_named_are_not_checked(self):
+        scored = self.rescore(given=None)
+        self.assertFalse(scored["passed"])
+        self.assertIn("- **Labels: not checked.**", score.report_md(scored))
 
 
 class DiagnosticsTest(ScoreTestCase):
@@ -366,6 +418,17 @@ class CommandLineTest(unittest.TestCase):
         code, printed = run_main("score", "--run", "runs/R1", "--labels", "labels/labels.tsv", "--out", "eval/DEV-1.md")
         self.assertEqual(code, 1, printed)
         self.assertIn("already exists", printed)
+        self.assertIn("- **Labels: pass.**", report)
+
+        # A label changed after the run: the file is still valid, but it is not the one the run recorded.
+        rows[0] = {**rows[0], "reason": "SIMULATED label, changed after the run"}
+        project.write("labels/labels.tsv", tsv(rows))
+        code, printed = run_main("score", "--run", "runs/R1", "--labels", "labels/labels.tsv", "--out", "eval/DEV-2.md")
+        self.assertEqual(code, 0, printed)
+        self.assertIn("not passed (the labels file is not the one the run recorded)", printed)
+        report = (project.root / "eval" / "DEV-2.md").read_text(encoding="utf-8")
+        self.assertIn("**Result: not passed.**", report)
+        self.assertIn("- **Labels: fail.**", report)
 
 
 if __name__ == "__main__":

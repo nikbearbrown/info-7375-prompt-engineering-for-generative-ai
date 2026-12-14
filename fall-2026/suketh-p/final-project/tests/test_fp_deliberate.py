@@ -153,8 +153,11 @@ class CasesTest(unittest.TestCase):
                "resolved": {}}
         labels = {"L01": label("L01", "worth a look")}
         sample = {"items": [{"label_id": "L01", "split": "development", "stratum": "keep"}]}
-        self.assertFalse(score.score({"results": [row]}, labels, sample, deliberate=disabled, recheck=[])["passed"])
-        self.assertTrue(score.score({"results": [row]}, labels, sample, deliberate=run(), recheck=[])["passed"])
+        recorded = {"path": "labels/labels.tsv", "sha256": "a" * 64}         # SIMULATED: the labels the run recorded
+        scored = {"results": [row], "labels": recorded}
+        self.assertFalse(score.score(scored, labels, sample, deliberate=disabled, recheck=[],
+                                     labels_file=recorded)["passed"])
+        self.assertTrue(score.score(scored, labels, sample, deliberate=run(), recheck=[], labels_file=recorded)["passed"])
 
     def test_handled_comes_from_the_real_reading(self):
         def reading(n, outcome, item):

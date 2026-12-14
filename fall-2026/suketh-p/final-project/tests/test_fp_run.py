@@ -120,7 +120,8 @@ class RunProject:
     def __init__(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name).resolve() / "project"
-        for rel in ("persona/alex_background.json", "contract/field-rules.json", "labels/schema.json"):
+        for rel in ("persona/alex_background.json", "contract/field-rules.json", "labels/schema.json",
+                    "labels/conventions.json"):
             (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, self.root / rel)
         self.clock = FakeClock()
@@ -159,11 +160,17 @@ class RunProject:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
 
-    def write_labels(self, decisions, rel="labels/labels.tsv"):
+    def write_labels(self, decisions, rel="labels/labels.tsv", changes=None):
+        """SIMULATED label rows: each decision given, every category not stated as the student's
+        conventions write it (labels/conventions.json); `changes` maps a label ID to cells written instead."""
         names = columns(SCHEMA)
         rows = ["\t".join(names)]
         for label_id in sorted(decisions):
             cells = {"label_id": label_id, "decision": decisions[label_id], "reason": "SIMULATED label"}
+            for category in CATEGORIES:
+                cells[f"{category}_strength"] = "not_stated"
+                cells[f"{category}_alex_meets"] = "can't tell" if category == "sponsorship" else ""
+            cells.update((changes or {}).get(label_id, {}))
             rows.append("\t".join(cells.get(name, "") for name in names))
         self.write(rel, "\n".join(rows) + "\n")
 
@@ -231,6 +238,27 @@ class BeforeReadingTest(RunTestCase):
         # Only the split's rows must have a decision.
         self.project.write_labels({**LABELS, "L02": ""})
         self.assertEqual(self.project.run("R1", transport=claude)["exit"], "finished")
+
+    def test_labels_must_be_complete_and_valid_before_reading(self):
+        # Every row of the split is checked as the scorer checks it (labels/schema.json and the
+        # student's conventions), so a label cannot be finished after the run's output is seen.
+        for n, (changes, words) in enumerate((
+                ({"L03": {"experience_strength": ""}}, ("L03", "experience_strength", "empty")),
+                ({"L04": {"citizenship_strength": "required"}}, ("L04", "citizenship_alex_meets")),
+                ({"L06": {"education_alex_meets": "yes"}}, ("L06", "education_alex_meets")),
+                ({"L01": {"location_strength": "must"}}, ("L01", "location_strength", "must"))), start=1):
+            with self.subTest(changes=changes):
+                claude = FakeClaude()
+                self.project.write_labels(LABELS, changes=changes)
+                result = self.project.run(f"R{n}", transport=claude)
+                self.assertEqual(result["exit"], "error")
+                for word in words:
+                    self.assertIn(word, result["reason"])
+                self.assertEqual(claude.titles, [])
+                self.assertFalse((self.root / "runs" / f"R{n}").exists())
+        # Rows outside the split are the held-out run's to check.
+        self.project.write_labels(LABELS, changes={"L02": {"experience_strength": ""}})
+        self.assertEqual(self.project.run("R9", transport=FakeClaude())["exit"], "finished")
 
     def test_held_out_needs_the_frozen_prompt(self):
         claude = FakeClaude()
