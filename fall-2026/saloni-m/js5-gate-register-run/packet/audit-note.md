@@ -89,7 +89,7 @@ review record, or in any decision record was edited.
 refuse records, at 00:43:12 and 00:43:42 UTC. Same proposal, fingerprint, decision, approver and
 items; only the reason text differs (wording in [evidence](evidence.md)). Both were kept on purpose: deleting one
 would rewrite the trail. In code neither is authoritative: `js5/gate.py` reads revoke records (A5) but never
-consults earlier refuse records. Why the second was recorded: SALONI-WRITES one sentence.
+consults earlier refuse records. Why the second was recorded (Saloni): I recorded the refusal again because the revised wording more accurately identifies Priya's job-search criteria, describes my review as an assessment rather than a verification, and avoids overstating the fit of the retained roles; the second refusal is the version I stand by.
 
 **New finding while checking P3 (fixed after, on my instruction, APPROVAL §10 G7):** APPROVAL §5 says a refused proposal "cannot be
 approved later". The code does not enforce it. In memory (nothing written), `gate.make_decision(...,
