@@ -9,19 +9,29 @@ the project folder, or a path that lands outside the project is refused, even wh
 up inside the run folder. Every refusal raises jobwatch.errors.PolicyDenied naming the rule that
 fired, so a refusal can be explained.
 
-Only the network policy is here. The action policy of the agent loop waits for the student's
-contract and tests (Phase 2)."""
+The action policy of the agent loop (Phase 2 plan, Task 5; INTERFACE.md, check_action) is here
+too. Every action Claude picks passes check_action before it runs: a kind off the menu is
+refused, finish is refused while anything is unresolved, and a lookup needs an approval with
+lookups left, this posting's own Greenhouse address (own_address) and no earlier lookup for this
+posting. An Ashby posting has no own address, so its lookups are all refused. The policy only
+answers; it never sends a request."""
 
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from fineprint.boards import GREENHOUSE, Board
+from fineprint.tools import ACTIONS
 from jobwatch.errors import PolicyDenied
 
 ALLOWED_HOSTS = frozenset({"boards-api.greenhouse.io", "api.ashbyhq.com"})
 RUN_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 _LIMIT = re.compile(r"[0-9]+")
+# The only address a lookup may fetch (plan, Global Constraints): one Greenhouse posting by key.
+OWN_ADDRESS = "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{key}"
+_GREENHOUSE_KEY = re.compile(r"[0-9]+")
+LOOKUPS_PER_POSTING = 1
 
 
 @dataclass(frozen=True)
@@ -132,3 +142,62 @@ class NetworkPolicy:
         if valid_run and _inside(resolved, self.root / "runs" / self.run_id):
             return resolved
         raise PolicyDenied("not-writable", f"{path} is not inside this run's folder (runs/{self.run_id}/)")
+
+
+# The action policy (Phase 2) ------------------------------------------------------------------
+
+def own_address(posting):
+    """This posting's own Greenhouse address, or None when it has none: an Ashby or synthetic
+    posting, a board that is not 'greenhouse/<slug>' with a valid lowercase slug, or a key that
+    is not a string of digits."""
+    if not isinstance(posting, dict):
+        return None
+    board, key = posting.get("board"), posting.get("key")
+    if not isinstance(board, str) or not isinstance(key, str) or not _GREENHOUSE_KEY.fullmatch(key):
+        return None
+    ats, _, slug = board.partition("/")
+    if ats != GREENHOUSE:
+        return None
+    try:
+        Board(ats, slug)
+    except ValueError:
+        return None
+    return OWN_ADDRESS.format(slug=slug, key=key)
+
+
+def check_action(action, state, approval=None):
+    """None when the action may run; otherwise PolicyDenied naming INTERFACE.md's rule.
+
+    state is the loop's dict (posting, resolved, unresolved, lookups_used); approval is None or
+    {"run_id": ..., "lookups": N}, N being the lookups the run has left."""
+    kind = action.get("kind") if isinstance(action, dict) else None
+    if not isinstance(kind, str) or kind not in ACTIONS:
+        given = f"kind {kind!r}" if isinstance(action, dict) else f"{type(action).__name__} {action!r}"
+        raise PolicyDenied("unknown-action", f"{given} is not on the menu ({', '.join(ACTIONS)})")
+    if kind == "finish":
+        unresolved = [str(category) for category in state["unresolved"]]
+        if unresolved:
+            raise PolicyDenied("finish-unresolved", f"finish while unresolved: {', '.join(unresolved)}")
+    elif kind == "lookup":
+        _check_lookup(action, state, approval)
+
+
+def _check_lookup(action, state, approval):
+    lookups = approval.get("lookups") if isinstance(approval, dict) else None
+    if type(lookups) is not int or lookups < 1:
+        if approval is None:
+            detail = "no approval allows a lookup in this run"
+        else:
+            detail = f"the approval allows no lookup (lookups: {lookups!r})"
+        raise PolicyDenied("lookup-not-approved", detail)
+    url = action.get("url")
+    own = own_address(state["posting"])
+    if own is None:
+        raise PolicyDenied("lookup-address", f"{url!r}: this posting has no own address to look up "
+                                             f"(only a Greenhouse posting with a numeric key has one)")
+    if url != own:
+        raise PolicyDenied("lookup-address", f"{url!r} is not this posting's own address, {own}")
+    used = state["lookups_used"]
+    if type(used) is not int or used >= LOOKUPS_PER_POSTING:
+        raise PolicyDenied("lookup-limit", f"this posting has had {used!r} lookup(s); "
+                                           f"{LOOKUPS_PER_POSTING} is allowed per posting")
