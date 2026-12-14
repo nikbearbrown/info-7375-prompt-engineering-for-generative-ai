@@ -4,9 +4,11 @@
 
 JS5 puts a human approval gate between my JS1–JS4 job-search agent's **proposal** and anything counting as **approved**. It adds a register of rules about data and people, one supervised live run with my own review, a 53-case evaluation set, and a controlled failure that I predicted, triggered on copies and recovered from. The persona is fictional: **Priya Nair**. No real résumé is used.
 
-**Status (2026-12-13):**
-- **Done:** the gate, the run, my review, the evaluation and the controlled failure.
-- **Not yet done:** the independent review and audit note, my decision and transfer reflection, and my sign-off.
+**Status (2026-12-13, evening):**
+- **Done:** the gate, the run, my review, the evaluation, the controlled failure, and the independent review with a factual check of each of its 14 findings.
+- **Confirmed by me on 2026-12-13** (drafted by Claude Code): my verdicts and Gap Account, my decision (**NARROW**), the transfer reflection, my FRICTIONAL entries.
+- **Signed:** SIGNED — NARROW, by me, on 2026-12-13 ([SIGNOFF.md](SIGNOFF.md)).
+- **Known defects, disclosed and not fixed:** see [Known limits](#known-limits-unresolved).
 
 ## Language and toolchain
 
@@ -51,6 +53,7 @@ python3 gate.py apply --proposal prop-js5-live-2026-12-12 --live                
 python3 pm1_demo.py trigger                                                           # SYNTHETIC, on copies; runs once
 python3 approve.py --root demo/controlled-failure/mutated ...                         # my decision in the copy
 python3 pm1_demo.py recover                                                           # SYNTHETIC, on the copy
+python3 review/run_review.py --copy-dir <new folder> [--launch]                       # dry run; --launch sends the copy to Anthropic (ran once)
 python3 pause.py pause|resume --by "Yash Saraf" --reason "<why>"                      # mine only
 ```
 
@@ -65,25 +68,41 @@ python3 pause.py pause|resume --by "Yash Saraf" --reason "<why>"                
   - A real stale memory write was rejected [C09].
 - **The proposal:** 1,622 postings evaluated, 44 proposed (all `review`), 10 reviewed, 34 deferred [C10]. Fingerprint `f39a3a95d419…`, with 24-hour expiry [C11].
 - **My review:** 2 approve, 8 refuse [C13]. The gate added the 2, using 2 allow-listed GETs [C14] [C15], and both were live when added [C16]. They stay `review`, not eligible [C17].
-- **The evaluation:** 33 of 53 skipped (**62.3%**), 3 escalated, 53 of 53 agreement [C20] [C21]. That is **weak evidence of correctness**, explained in [evidence.md §5](packet/evidence.md#5-the-evaluation-set-live-historical-and-synthetic) [C22] [C23] [C38: unsupported].
+- **The evaluation:** 33 of 53 cases recorded as skips (**62.3%**), 16 of them by the liveness rule rather than the agent; 3 escalated; 53 of 53 agreement [C20] [C21]. In the live run the agent itself skipped 97.2% [C39]. That is **weak evidence of correctness**, explained in [evidence.md §5](packet/evidence.md#5-the-evaluation-set-live-historical-and-synthetic) [C22] [C23] [C38: unsupported].
 - **The controlled failure, PM1 (SYNTHETIC):**
   - One changed location in a copy made the gate refuse the stale approval under P2 [C26] [C27]. The unchanged control was accepted [C28].
   - The independent checker agreed [C29].
   - My fresh refusal was the recovery [C30] [C31]. Nothing genuine changed [C32].
 - **Tests and wrong versions:** [C33].
+- **The independent review:** one fresh Claude session, read-only, with my predictions withheld [C42].
+  - It made 14 findings ([verbatim](review/independent-review-2026-12-13.response.md)), each checked in [review/REVIEW-CHECK.md](review/REVIEW-CHECK.md).
+  - My verdicts and Gap Account are in [packet/audit-note.md](packet/audit-note.md).
+  - It led to dated corrections in APPROVAL.md §8, REGISTER.md, the pre-mortem, the action-surface map and gates.md, made without rewriting the originals.
+- **My decision:** **NARROW**: supervised collection and proposals for my manual review only ([transfer-reflection](packet/transfer-reflection.md)).
+
+## Known limits (unresolved)
+
+- **The shortlist is not maintained** after an item is added. A later refusal or removal does not take it off, and a revocation applies only at the next apply [C41].
+- **The authorization rules miss common phrasings,** such as "not able to sponsor" and "eligible for a security clearance". Such postings reach my review as "unknown" [C40].
+- **P7 keeps no raw evidence** of the listings it checked (review F8).
+- **A hand-deleted pause** resumes without a record (review F10).
+- **The contest route is incomplete** ([REGISTER.md](REGISTER.md)).
+- **Not claimed:** Priya's eligibility for any role [C37: unsupported], or that the evaluation proves the agent right [C38: unsupported].
 
 ## Where things are
 
 | | |
 |---|---|
 | Policy | [APPROVAL.md](APPROVAL.md) (the gate), [REGISTER.md](REGISTER.md) (data, owners, the never-list, people, deferral) |
-| The packet (Chapter 15) | [brief](packet/brief.md) · [data-boundary](packet/data-boundary.md) · [action-surface map](packet/action-surface-map.md) · [plan](packet/plan.md) · [gates](packet/gates.md) · [pre-mortem](packet/pre-mortem.md) (with the controlled-failure prediction and Results) · [evidence](packet/evidence.md) · [artifact](packet/artifact.md) · [audit-note](packet/audit-note.md) · transfer-reflection (to come) |
+| The packet (Chapter 15) | [brief](packet/brief.md) · [data-boundary](packet/data-boundary.md) · [action-surface map](packet/action-surface-map.md) · [plan](packet/plan.md) · [gates](packet/gates.md) · [pre-mortem](packet/pre-mortem.md) (with the controlled-failure prediction and Results) · [evidence](packet/evidence.md) · [artifact](packet/artifact.md) · [audit-note](packet/audit-note.md) · [transfer-reflection](packet/transfer-reflection.md) |
 | Claim-to-evidence graph | [claims/CLAIM-GRAPH.md](claims/CLAIM-GRAPH.md), [claims/claim-graph.json](claims/claim-graph.json), and the orphan claim I removed: [claims/orphan-removed.md](claims/orphan-removed.md) |
 | Records | `runs/`, `memory/`, `proposals/`, `approvals/`, `shortlist/`, `evaluation/`, `demo/controlled-failure/` |
 | Check outputs | [`checks/`](checks/), one dated folder per check |
 | My log | [FRICTIONAL.md](FRICTIONAL.md) |
 | Sources and Claude's contributions | [SOURCES.md](SOURCES.md) |
 | Notes where the build had to be more specific than APPROVAL.md | [review/IMPLEMENTATION-NOTES.md](review/IMPLEMENTATION-NOTES.md) |
+| The independent review | [prompt](review/independent-review-prompt.md), [verbatim response](review/independent-review-2026-12-13.response.md), [metadata](review/independent-review-2026-12-13.meta.json), [factual check](review/REVIEW-CHECK.md) |
+| Decision and sign-off | [transfer-reflection](packet/transfer-reflection.md), [SIGNOFF.md](SIGNOFF.md) (signed, NARROW, 2026-12-13) |
 
 ## Boundaries
 

@@ -61,4 +61,6 @@ Python 3, standard library only.
 - **OpenAI removals:** it cannot confirm that an OpenAI posting was removed [C36: unsupported].
 - **Eligibility:** no part of it decides whether Priya is eligible for a role [C37: unsupported].
 - **The evaluation:** its result is consistency with my labels on a stratified set, not proof of correct judgment [C38: unsupported].
-- **More:** the full list is in [evidence.md §8](evidence.md#8-what-this-evidence-does-not-show).
+- **The shortlist is not maintained (unresolved):** once added, an item stays despite a later refusal or a later removal. A revocation takes effect only at the next apply [C41]. Treat the shortlist as a dated record of what I approved, not as a current list.
+- **Authorization phrasings (unresolved):** four tested phrasings that should skip or escalate match nothing. Such a posting reaches my review as "unknown" [C40].
+- **More:** the full list is in [evidence.md §8](evidence.md#8-what-this-evidence-does-not-show). My decision for my own use is in the [transfer reflection](transfer-reflection.md).

@@ -48,16 +48,24 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-10 to 2026-12-1
 - **Drafts of the documents:** APPROVAL.md from my decisions 1–11, REGISTER.md and the packet documents. Each says in its header that Claude drafted it.
 - **The claim-to-evidence graph** and the orphan claim's before-and-after record.
 - **The evaluation cases.** Claude built them but labeled none.
-- **The draft of the pre-mortem's Results,** labeled as Claude's.
+- **The draft of the pre-mortem's Results,** labeled as Claude's, and its dated correction (2026-12-13).
+- **After the independent review:**
+  - the review's prompt, its isolated runner (`review/run_review.py`) and the factual check of its findings (`review/REVIEW-CHECK.md`, with read-only probes);
+  - the dated corrections in APPROVAL.md §8, REGISTER.md, the action-surface map and gates.md;
+  - the verdict table, filled in from my verdicts;
+  - **drafts that I reviewed, corrected and confirmed on 2026-12-13:** the Gap Account, the transfer reflection with my NARROW decision, my after-the-run FRICTIONAL entries, and SIGNOFF.md, which I then signed.
 - **Reviews in the session that are not saved here:**
   - the batch-1 review comparing each posting's full text with Priya's fictional résumé, before my decisions (it recommended the same 2 approvals I made);
   - the read-only checks around each step.
 - **Running things:**
-  - Claude ran the gate's live apply, the PM1 trigger and recovery, and the evaluation scoring, each after my explicit approval.
+  - Claude ran the gate's live apply, the PM1 trigger and recovery, the evaluation scoring and the independent review, each after my explicit approval.
   - I ran the live run myself.
   - Claude ran no git command that changes the repository; I made every commit.
 
-**No Claude response is shown in this folder yet.** The independent review will be the first. It will be committed verbatim with its date, model and cost ([audit-note.md](packet/audit-note.md)). **The agent itself calls no model.**
+**The one Claude response shown in this folder** is the independent review: a fresh session of `claude-opus-5-5` (Claude Code 2.1.346), run once on 2026-12-13 from 17:23 to 17:30 ET at a cost of $3.26.
+- **What is committed:** its response, verbatim ([`review/independent-review-2026-12-13.response.md`](review/independent-review-2026-12-13.response.md)), with its [metadata](review/independent-review-2026-12-13.meta.json).
+- **What stays local:** the raw session log, in git-ignored `review/local-only/`.
+- **The agent itself calls no model.**
 
 ## What is mine
 
@@ -74,7 +82,13 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-10 to 2026-12-1
 - **My predictions:**
   - FRICTIONAL (`66c5656b`);
   - the controlled-failure scenario and prediction (`ca35be66`);
-  - my audit predictions, still to come.
+  - my audit predictions (`61627881`), committed before the review.
 - **All 53 evaluation labels and reasons** (`035431a8`, `1b8a5ecd`), and the choice of the LIVE selection rule (option B, plus the dead stratum).
 - **My batch-1 decisions** (approval 1, `63f58ebe`) and **my recovery decision** in the PM1 copy.
-- **Still to come, and mine:** the verdict on each review finding, the Gap Account, the decision (ship, narrow, defer or stop), the transfer reflection and the sign-off.
+- **The review method I approved,** including which files the reviewer would not see (`3c7725f8`).
+- **My verdict on each of the 14 review findings** (2026-12-13), and **my decision: NARROW.**
+- **My choice to disclose rather than fix** the shortlist defect (F4) and the authorization-pattern gaps.
+- **Confirmed or written by me on 2026-12-13:**
+  - the Gap Account and the transfer reflection's two tasks;
+  - my FRICTIONAL entries, including my statement that my batch-1 reasons were not recorded and cannot be reliably reconstructed;
+  - **my sign-off: SIGNED — NARROW**.

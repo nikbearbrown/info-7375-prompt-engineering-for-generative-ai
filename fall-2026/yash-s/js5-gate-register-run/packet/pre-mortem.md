@@ -135,3 +135,15 @@ None yet. **No failure has been triggered as of December 12, 2026, at 7:15 PM ET
 - `demo/controlled-failure/result.json` (the trigger) and `demo/controlled-failure/recovery.json` (the recovery); the copies themselves, `demo/controlled-failure/control/` and `demo/controlled-failure/mutated/`.
 - `checks/pm1-trigger-2026-12-13/`: the console, 24 post-trigger checks, and the JS1–JS4 digests (committed in `9b2cfac3`).
 - `checks/pm1-recovery-2026-12-13/`: the console, the independent check, 17 post-recovery checks, the JS1–JS4 digests, and the regression test runs.
+
+#### Correction, December 13, 2026, after the independent review
+
+*Added after review finding F7 ([review/REVIEW-CHECK.md](../review/REVIEW-CHECK.md)). Drafted by Claude Code and confirmed by me on 2026-12-13. The prediction and the Results above are left exactly as committed.*
+
+**What needs correcting.** The Results say the failure was "caught by two detectors that share no code". That is true of imports: `independent_check.py` imports none of this project's modules, and a test checks that. But it **re-implements the canonical form with the identical line** that `fingerprint.py` uses. So a misreading of APPROVAL.md §2 would have been shared by both. This is the risk I named above, under "What they still share".
+
+**What was checked afterwards.** A hand-written canonical serializer that does not use `json.dumps` reproduced both recorded fingerprints (`f39a3a95…` and `7028a424…`), so for these two files the shared line hid no misreading. It is still the same author and the same language.
+
+**The checker is narrow.** It passes only when exactly one `quoted_untrusted.location` differs, against approval 1. It validates this demonstration's setup; it is not a general detector of stale approvals. The operative control is the gate's P2, which is covered by its own tests and planted wrong versions.
+
+**The corrected sentence:** the failure was caught by the gate's P2 and by an independent checker that imports no project code but re-implements the same canonical form.

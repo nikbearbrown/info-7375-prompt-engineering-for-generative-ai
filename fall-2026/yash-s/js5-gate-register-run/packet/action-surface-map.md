@@ -26,13 +26,14 @@
 | **Escalate for qualified human advice** | Write a record only | Never contacts anyone. Asking an advisor is **my** act, outside the system | The agent or me; any contact is mine | Only if I choose to ask someone | Yes |
 | **Commit and push to GitHub** | git | **Only me**, by commands I run. Claude Code gives the commands and does not run them | **Me** | **Yes: public** | **No:** pushed history and its clones cannot be recalled (data-boundary D1) |
 | **Send content to a model** | Claude Code sessions; the final review | Development with my oversight, plus **one** review session for the audit. No model is called during a run | Me, through Claude Code | **Yes:** Anthropic processes it (data-boundary D9, D11) | **No:** provider-side copies are *listed*, not verified |
-| **Pause and resume** | The file `config/PAUSED`, **fail-closed**: while it exists, or if the pause state cannot be read, supervised runs, approval processing and shortlist changes refuse to run. Each pause and resume is logged in `config/pause-log.jsonl` | Only the sole owner ([REGISTER.md](../REGISTER.md), Owners) | **Me** | No | Yes, but **only with my recorded authorization to resume** |
+| **Pause and resume** | The file `config/PAUSED`, **fail-closed**: while it exists, or if the pause state cannot be read, supervised runs, approval processing and shortlist changes refuse to run. Each pause and resume is logged in `config/pause-log.jsonl` | Only the sole owner ([REGISTER.md](../REGISTER.md), Owners) | **Me** | No | Yes, but **only with my recorded authorization to resume**. *Correction (2026-12-13, review F10): not enforced by the code; deleting `config/PAUSED` by hand resumes without a log entry ([REVIEW-CHECK](../review/REVIEW-CHECK.md))* |
 
 ## Irreversible or external effects, and what limits them
 
 1. **Requests to the job boards.**
    - Limited by: the allow-list, GET only, at most 14 per run, at most 14 more for the P7 liveness check, and no login.
    - Evidence: every request in `trace.jsonl`.
+   - *Correction (2026-12-13, review F8): that is true for the supervised run's requests, not for the gate's P7 requests. `gate.py` writes no trace and saves no P7 response. For the one live apply, the two P7 requests were recorded only by a separate observer ([`requests.jsonl`](../checks/gate-apply-prop-js5-live-2026-12-12/requests.jsonl)), which records requests, not responses ([REVIEW-CHECK](../review/REVIEW-CHECK.md)).*
 2. **Publishing to the public repository.**
    - Limited by: only I push. The final audit searches for personal data first ([REGISTER.md](../REGISTER.md)).
    - What remains: once pushed, copies are out of my control.

@@ -164,3 +164,22 @@ Tests will be written for each of these, and planted wrong versions must be caug
 ## 8. Changes to this file
 
 Changes after this file's first commit are made only by me, as dated entries below. The original text stays in git history.
+
+*The two entries below were drafted by Claude Code on 2026-12-13, after the independent review, and confirmed by me on 2026-12-13. They change none of the text above.*
+
+### 2026-12-13 — §6: the export-control row applies to roles JS3 keeps
+
+The evaluation table's row "Authorization uncertain → escalate — HISTORICAL: JS4's 3 OpenAI export-control postings" applies only to roles JS3 v1.2 keeps.
+- **Why the three are skipped:** JS3 runs first, so a non-target role with export-control wording is **skipped on relevance** before the authorization screen reads it ([review/IMPLEMENTATION-NOTES.md](review/IMPLEMENTATION-NOTES.md), note 1). That is what happened to JS4's three postings, evaluation cases H13–H15. I labeled them `skip`.
+- **The real example of this outcome** is L06, `openai:4f2d9849-ad00-48d5-a22f-0cb943723999` ("EDA Cloud & Developer Infrastructure Engineer"). The live run escalated it for export-control wording and unclear sponsorship; nobody was contacted and no advice has been recorded.
+- **Prompted by:** the independent review, finding F5 ([review/REVIEW-CHECK.md](review/REVIEW-CHECK.md)).
+
+### 2026-12-13 — Known gaps between §3 and the code (disclosed, not fixed)
+
+The independent review (F4) and its factual check found four places where the code does less than §3 says. They are **unresolved**. They are disclosed here, in the evidence and in my sign-off, and the code is not changed.
+1. **A later refusal or deferral does not remove an added item.** Only a revocation removes it. P5 ("the latest decision counts") is applied when an item is **added**, not afterwards.
+2. **An item already on the shortlist is never re-checked.** P7 runs only at the moment of adding, so a posting confirmed removed later stays on the shortlist. "Confirmed removed (P7)" ends an approval only at the moment of adding.
+3. **A revocation takes effect at the next `gate.py apply`.** It does not take effect when `approve.py --revoke` writes the record. The new shortlist version is written then.
+4. **"A newer proposal supersedes it" is not implemented.** Only one proposal exists, so it was never exercised.
+
+Evidence: [review/review-check-probes.txt](review/review-check-probes.txt), probe 2, run on the real code against a SYNTHETIC temporary project. **None of these situations occurred in the real records**: there is one proposal and one approval, with no later refusal and no revocation.

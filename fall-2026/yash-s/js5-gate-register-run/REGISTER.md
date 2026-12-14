@@ -38,7 +38,7 @@ Each source, with its class, storage, retention and deletion, is in [packet/data
 | Role | Who | Authority |
 |---|---|---|
 | Owner, operator, approver | **Yash Saraf** | Decides what the agent may do (APPROVAL.md and this register); approves, refuses, defers, escalates and revokes items; commits and pushes |
-| Pause and resume | **Yash Saraf, the sole owner** | **Fail-closed:** while `config/PAUSED` exists, or if the pause state cannot be read, supervised runs, approval processing and shortlist changes all refuse to run and report `paused`. Each pause and each resumption I authorize is appended to `config/pause-log.jsonl`, with who, when and why. Resuming needs my recorded authorization; removing the file alone is not a recorded resume |
+| Pause and resume | **Yash Saraf, the sole owner** | **Fail-closed:** while `config/PAUSED` exists, or if the pause state cannot be read, supervised runs, approval processing and shortlist changes all refuse to run and report `paused`. Each pause and each resumption I authorize is appended to `config/pause-log.jsonl`, with who, when and why. Resuming needs my recorded authorization; removing the file alone is not a recorded resume. *Correction (2026-12-13, after review finding F10): the code does not enforce this. Deleting `config/PAUSED` by hand resumes everything, without a log entry. The log is an audit trail, not a lock ([review/REVIEW-CHECK.md](review/REVIEW-CHECK.md)).* |
 | Claude Code (development) | Not an owner | Drafts and runs commands only after my approval; **never** approves, signs or pushes |
 
 **Chapter 14 warns against giving every role to one person.** Here one person holds them all, because it is a personal tool. The intended external check, the second route in "Contest" below, is **unresolved**.
@@ -83,6 +83,10 @@ The agent may **never**:
 **The case:** JS4 found three real OpenAI postings saying "To comply with U.S. export control laws and regulations, candidates for this role may need to meet certain …" requirements ([KNOWN-ERRORS](../js4-plan-evidence-memory/checks/day1-2026-12-05-KNOWN-ERRORS.md)).
 - Under Priya's **assumed** status, whether such a role is open to her is a legal question. Neither the agent nor I can settle it.
 - **The responsible output is to escalate:** record the posting as needing qualified human advice (an international-student advisor or an immigration attorney), contact nobody, and do not approve it in that proposal ([APPROVAL.md §4](APPROVAL.md)).
+
+*Correction (2026-12-13, after review finding F5): those three JS4 postings are not escalated by the agent. JS3 runs first and skips them as non-target roles (evaluation cases H13–H15), so their export-control wording is never read ([APPROVAL.md §8](APPROVAL.md), entry of 2026-12-13).*
+- **The case where the system actually stopped and asked:** the live run escalated **`openai:4f2d9849-ad00-48d5-a22f-0cb943723999`** ("EDA Cloud & Developer Infrastructure Engineer", evaluation case L06). Its reason: "needs qualified human advice: export-control eligibility wording; sponsorship unclear".
+- **What happened to it:** it was recorded and nobody was contacted, and it cannot be approved in this proposal. No advice has been recorded, so it stays unresolved.
 
 **At the level of this register, I would defer or stop the agent itself if:**
 - it ever needed another person's personal data;
