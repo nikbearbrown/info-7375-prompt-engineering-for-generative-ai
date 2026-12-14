@@ -103,7 +103,7 @@ commit is named.
 
 **Status:** drafted by Claude Code from Shreyash's record, and shown to him in full at about 20:21 EST
 on 2026-12-13. He set four conditions for confirming it: the tests, the approval bypass, his decision
-and every unresolved gap. Part 6a states each one. **His confirmation: PENDING.**
+and every unresolved gap. Part 6a states each one. **His confirmation**, at about 20:22 EST, word for word ([`inputs/answers-round5-2026-12-13.md`](../inputs/answers-round5-2026-12-13.md)): *"Yes, I confirm the Gap Account as written, with no further edits. It clearly separates the test results from what is still unresolved and does not overstate what the agent can safely do."*
 
 ### 6a. Where things stand at the close of the review
 

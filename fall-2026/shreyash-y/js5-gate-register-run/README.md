@@ -158,7 +158,9 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 19:56–20:01 | **the read-only review**: 10 findings | `28f7070` |
 | 20:00–20:03 | the pre-push scan met his condition, and he approved the push; the evidence for each finding located; the race-branch count (the read decided 15 of 15) | `28f7070` |
 | 20:13 | **Shreyash's judgments** (9 genuine, 1 false positive), his W3 recovery review, **decision: narrow**, the transfer reflection, **sign-off: withheld for full operation** | `703203a` |
-| 20:14–20:2x | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | the commit after `703203a` |
+| 20:14–20:17 | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | `353e8aa` |
+| 20:18 | pushed; PR opened ([nikbearbrown/info-7375-prompt-engineering-for-generative-ai#81](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/pull/81)) | `d4b490b` |
+| 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, this commit |
 
 ## What Shreyash decided at the end
 
@@ -174,6 +176,10 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 > I would allow the agent to find, filter and prepare job proposals for my review. I would keep tracker writes disabled until the approval bypass is addressed and the atomic create is tested separately.
 >
 > The real run passed 8 out of 8 checks, but the review showed that some of our claims were stronger than the actual evidence. Applying, emailing and contacting recruiters will always stay outside the agent.
+
+**At the end** (20:22 EST, [`inputs/answers-round5-2026-12-13.md`](inputs/answers-round5-2026-12-13.md)), after he confirmed the [Gap Account](packet/audit-note.md#6-gap-account):
+
+> My final decision remains narrow. I approve submitting the assignment, but not enabling tracker writes until the approval bypass is fixed. The 362 test results and the 15/15 race results are good evidence, but they do not prove that the entire system is safe.
 
 ## Sign-off — Job-Search Agent 5
 
