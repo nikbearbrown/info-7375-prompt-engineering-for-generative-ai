@@ -95,3 +95,9 @@ My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted ver
 > The final interactive approval took 125.8 seconds after the prompt. A reviewer can verify the recorded duration but cannot establish how much of that time I spent reading, what I understood or whether I considered every risk. A terminal record demonstrates an interaction, not the quality of human judgment.
 
 Record: the `approved` event at 23:05:41Z in [approvals/gate-log.jsonl](../approvals/gate-log.jsonl) (`seconds_from_prompt_to_APPROVE`).
+
+### Second addition, after Claude Code asked whether any ruling should now be downgraded
+
+My own words, typed in chat on 2026-12-13 shortly before 19:36 ET and pasted verbatim by Claude Code.
+
+> I would keep my original rulings because they identified genuine weaknesses at the reviewed commit. One remaining gap is that the reviewer can verify recorded approval timestamps and terminal interactions but cannot establish whether I understood every posting before approving it. Execution evidence and understanding are different things.

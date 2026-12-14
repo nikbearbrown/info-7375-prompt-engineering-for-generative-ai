@@ -4,7 +4,27 @@
 before 14:07 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
 the file list Claude Code gave me to classify, are Claude Code's. Written before the supervised run.
 
-## Version 3: storage, retention, deletion, and pause (latest)
+## Version 4: corrected labels, who controls deletion, and the policy I follow (latest)
+
+My own words, typed in chat on 2026-12-13 shortly before 19:36 ET and pasted verbatim by Claude Code, after Claude Code pointed out three labels in version 3 that conflicted with their contents
+and asked who controls deletion in the course repository. Where this differs from version 3, this is the later;
+version 3 is kept below unchanged.
+
+### Corrected classifications
+
+* `eval/RESULT*` — Personal for my evaluation judgments, Public for original posting data and Synthetic for planted cases.
+* `packet/` — Classify individual files according to their contents rather than assigning one label to the entire folder.
+* `CONTROLLED-FAILURE.md` — Personal for my prediction and review, Synthetic for the simulated failure evidence.
+
+### Who controls deletion
+
+I control deletion of my local copies, but the course repository is controlled by its maintainers. I can request removal but cannot guarantee deletion from Git history.
+
+### The policy I follow
+
+I am following the INFO7375 AI policy and the JS5 Privacy and Boundaries section, which require private résumés, contacts, trackers and conversation transcripts to remain local and a fictional persona to be used publicly.
+
+## Version 3: storage, retention, deletion, and pause
 
 My own words, typed in chat on 2026-12-13 shortly before 18:35 ET and pasted verbatim by Claude Code. Earlier versions
 are kept below, unchanged. R3 (never), R4 (people, consent and contest) and R5 (deferral) stand as written in

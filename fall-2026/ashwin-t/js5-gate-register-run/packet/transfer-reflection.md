@@ -19,6 +19,12 @@ My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted ver
 Record: the skip split of the latest run, [2026-12-13T23-01-39Z-live](../evidence/skip-split-2026-12-13T23-01-39Z-live.md)
 (written after this text was typed; the three earlier Dec 13 runs give the same counts).
 
+## Second update: the gate in a different workflow
+
+My own words, typed in chat on 2026-12-13 shortly before 19:36 ET and pasted verbatim by Claude Code, after Claude Code asked where the gate would fail outside job search. The decision above is unchanged.
+
+> If I transferred this gate to a software deployment workflow, checking only the artifact fingerprint would not be enough because dependencies, configuration and production conditions could change after approval. I would first bind approval to the exact deployment artifact, environment and test results, then require fresh verification before deployment. The approval should become invalid if any of these change.
+
 ## The evidence the decision rests on
 
 Pointers added by Claude Code: the controlled failure and recovery ([CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md));

@@ -60,3 +60,10 @@ APPROVAL.md A6 (five); the PLANTED attention demo `evidence/attention-overflow-8
 Evidence: my F12 ruling and its correction `d7c858ae` (`packet/audit-note.md` §3); the approvals at 19:13:11Z and
 19:20:56Z (commands run by Claude Code) and 23:05:41Z (typed by me) in `approvals/gate-log.jsonl`; the "Who acted"
 column in `packet/plan.md`.
+
+## 2026-12-13, a change I rejected (my own words, typed in chat on 2026-12-13 shortly before 19:36 ET and pasted verbatim by Claude Code)
+
+> I decided against changing the P4 salary rule simply to make the evaluation pass. Fixing the rule around an already known answer would not demonstrate how well it handles unseen cases. I preferred keeping the limitation visible and reflecting it in my Narrow decision.
+
+Evidence: P4 is still kept in [eval/RESULT-v3.md](eval/RESULT-v3.md); the P4 salary rule is unchanged in
+`config/filter.json`; the decision in [packet/transfer-reflection.md](packet/transfer-reflection.md).
