@@ -6,23 +6,31 @@
   python3 -B -m fineprint sample --capture runs/ID --seen eval/seen-keys.json --seed SEED \\
                                  --fallback role-level|none [--out-dir eval]
   python3 -B -m fineprint label-page --sample eval/sample.json [--schema labels/schema.json] [--out-dir labels]
+  python3 -B -m fineprint run --split development|held-out --run-id ID --approve ID:MAX_CALLS [--lookups N] \\
+                              [--labels labels/labels.tsv] [--sample eval/sample.json]
+  python3 -B -m fineprint run --split development|held-out --run-id ID --replay runs/OLD [--labels ...]
+  python3 -B -m fineprint freeze-prompt --out eval/frozen-prompt.json
 
-collect is the only command that touches the network, and only inside the approval it is given.
-Exit codes: collect 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); the other
-commands 0 done, 1 refused; 2 is a usage error. Files are written only inside the project folder,
-and an existing output is never replaced."""
+collect touches the network, and run calls Claude (and, with --lookups, a posting's own address),
+each only inside the approval it is given; a replay calls nothing. Exit codes: collect and run
+0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); the other commands 0 done,
+1 refused; 2 is a usage error. Files are written only inside the project folder, and an existing
+output is never replaced."""
 
 import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from fineprint import collect, exposure, labelpage, sample
+from fineprint import collect, decide, exposure, labelpage, prompt, sample
+from fineprint import run as run_module
 from fineprint.boards import CAPTURE_BOARDS
 from fineprint.policy import NetworkApproval
+from fineprint.transport import ClaudeCode
 from jobwatch import corpus, net, variants
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +54,12 @@ def _approval(text):
         return NetworkApproval.parse(text)
     except ValueError as error:
         raise argparse.ArgumentTypeError(str(error)) from None
+
+
+def _whole(text):
+    if not re.fullmatch(r"[0-9]+", str(text)):
+        raise argparse.ArgumentTypeError(f"a whole number from 0, not {text!r}")
+    return int(text)
 
 
 def _labelled(text):
@@ -115,7 +129,7 @@ def _json_bytes(data):
 
 # Commands ------------------------------------------------------------------------------------
 
-def _collect(args, *, root, get, clock, sleep, wall):
+def _collect(args, *, root, get, clock, sleep, wall, **_):
     clock = clock or time.monotonic
     if get is None:
         def get(url, deadline):
@@ -228,9 +242,73 @@ def _label_page(args, *, root, **_):
     return 0
 
 
+def _cli_version():
+    """`claude --version`, recorded with every reply of a live run (DESIGN 5.4)."""
+    try:
+        done = subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as error:
+        return f"unknown (claude --version failed: {error})"
+    return (done.stdout or done.stderr).strip() or f"unknown (claude --version exited with {done.returncode})"
+
+
+def _run(args, *, root, get, clock, wall, transport, cli_version, **_):
+    if args.replay is not None and args.lookups:
+        raise Refused("--lookups goes with --approve; a replay makes no request", 2)
+    _sample_rel, sample_path = _existing_file(root, args.sample, "--sample")
+    _labels_rel, labels_path = _inside(root, args.labels, "--labels")
+    try:
+        drawn = json.loads(sample_path.read_bytes())
+        capture_folder = drawn["inputs"]["capture"]["folder"]
+        background = json.loads((Path(root) / "persona" / "alex_background.json").read_bytes())["background"]
+        field_rules = decide.load_field_rules(Path(root) / "contract" / "field-rules.json")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"an input could not be read: {error}") from None
+    _capture_rel, capture_dir = _capture(root, capture_folder)
+    replay_from = None
+    if args.replay is not None:
+        _replay_rel, replay_from = _inside(root, args.replay, "--replay")
+    clock = clock or time.monotonic
+    if get is None:
+        def get(url, deadline):
+            return net.https_get(url, deadline, clock=clock)
+    if args.approve is not None:                      # only a live run asks Claude Code anything
+        transport = transport or ClaudeCode()
+        cli_version = cli_version or _cli_version()
+    result = run_module.run_split(args.run_id, args.split, root, sample=drawn, capture_dir=capture_dir,
+                                  labels_path=labels_path, background=background, field_rules=field_rules,
+                                  approval=args.approve, replay_from=replay_from, lookups=args.lookups,
+                                  transport=transport, get=get, clock=clock, wall=wall or collect.utc_now,
+                                  cli_version=cli_version)
+    print(f"run {result['run_id']} ({result['split']}, {result['mode']}): {result['exit']}: {result['reason']}")
+    if result["folder"]:
+        counts, used, folder = result["counts"], result["used"], result["folder"]
+        status = ", ".join(f"{counts['status'][name]} {name}" for name in run_module.STATUSES
+                           if counts["status"].get(name))
+        print(f"  postings: {counts['postings']} in the split: {status}")
+        print("  decisions: " + ", ".join(f"{name} {n}" for name, n in counts["decision"].items()))
+        if result["mode"] == "live":
+            print(f"  used {used['calls']} of {result['budget']['calls']} approved model calls, {used['lookups']} of "
+                  f"{result['lookups_approved']} lookups, {used['seconds']:g} s")
+        replay = result["replay"]
+        if replay is not None:
+            same = {True: "yes", False: "no", None: "not known (the replay stopped)"}[replay["same_decisions"]]
+            differ = ", ".join(d["label_id"] for d in replay["differences"])
+            print(f"  replay of {replay['from']}: same decisions: {same}" + (f" ({differ} differ)" if differ else ""))
+        print(f"  evidence: {folder}/RESULTS.md, {folder}/results.json, {folder}/trace.jsonl")
+    return EXIT_CODES[result["exit"]]
+
+
+def _freeze_prompt(args, *, root, **_):
+    out_rel, out_path = _new_output(root, args.out)
+    document = {"version": prompt.PROMPT_VERSION, "sha256": prompt.version_sha256()}
+    _write_new(out_path, _json_bytes(document))
+    print(f"freeze-prompt: prompt {document['version']}, SHA-256 {document['sha256']}; wrote {out_rel}")
+    return 0
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
-                                     description="Fine Print: capture, sampling and labelling tools.")
+                                     description="Fine Print: capture, sampling, labelling and the agent's runs.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     run = commands.add_parser("collect", help="one approved capture of the capture boards (the network)")
@@ -264,17 +342,36 @@ def _parser():
     page.add_argument("--schema", default="labels/schema.json", help="the label columns")
     page.add_argument("--out-dir", default="labels", help=f"where {labelpage.PAGE} and {labelpage.TEMPLATE} go")
     page.set_defaults(handler=_label_page)
+
+    go = commands.add_parser("run", help="read one split of the sample with the agent: live within an approval, "
+                                         "or replayed from a run's saved replies")
+    go.add_argument("--split", required=True, choices=sample.SPLITS)
+    go.add_argument("--run-id", required=True, help="a new name for this run's folder under runs/")
+    mode = go.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--approve", type=_approval, metavar="RUN_ID:MAX_CALLS",
+                      help="the student's approval: this run's ID and the most model calls it may make (150 at most)")
+    mode.add_argument("--replay", metavar="runs/OLD", help="replay that run from its saved replies; no model call")
+    go.add_argument("--lookups", type=_whole, default=0, metavar="N",
+                    help="with --approve: the most lookups of a posting's own address the run may make (default 0)")
+    go.add_argument("--labels", default="labels/labels.tsv", help="the student's committed labels")
+    go.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
+    go.set_defaults(handler=_run)
+
+    freeze = commands.add_parser("freeze-prompt", help="record the prompt's version and SHA-256 before the held-out run")
+    freeze.add_argument("--out", default=run_module.FROZEN_PROMPT, help="where to write it (a new file)")
+    freeze.set_defaults(handler=_freeze_prompt)
     return parser
 
 
-def main(argv=None, *, root=None, get=None, clock=None, sleep=None, wall=None):
+def main(argv=None, *, root=None, get=None, clock=None, sleep=None, wall=None, transport=None, cli_version=None):
     try:
         args = _parser().parse_args(argv)
     except SystemExit as stop:              # a usage error (2) or --help (0); argparse printed why
         return stop.code if isinstance(stop.code, int) else 2
     root = Path(root) if root is not None else PROJECT_ROOT
     try:
-        return args.handler(args, root=root, get=get, clock=clock, sleep=sleep, wall=wall)
+        return args.handler(args, root=root, get=get, clock=clock, sleep=sleep, wall=wall, transport=transport,
+                            cli_version=cli_version)
     except Refused as refusal:
         print(f"{args.command}: {refusal}", file=sys.stderr)
         return refusal.code
