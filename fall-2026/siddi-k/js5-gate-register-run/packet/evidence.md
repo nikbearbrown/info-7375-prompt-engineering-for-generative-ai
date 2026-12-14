@@ -27,9 +27,10 @@ rather than being refused, and nothing yet brings a deferred posting back for a 
 - **C10** After the fix, the gate refuses to release the changed proposal.
 - **C11** After the check fix, the real proposal passes the independent check (no false alarm).
 
-What the failure stood for and what the fix does not cover: the seeded change edited a file. A posting that closes on
-the real board after approval would still be released, because liveness is not looked up again at release
-(reviewer finding 1; open, APPROVAL.md "Changes since this was written").
+What the failure stood for: the seeded change edited a file. Until 21:36 ET a posting that closed on the real board
+after approval would still have been released; since then `release` looks at the board again and refuses unless every
+shortlisted posting is live (reviewer finding 1, Siddi's decision). Its first real use, at 02:36Z on 2026-12-14,
+found both postings live.
 
 **The evaluation set and the filter**
 - **C12** The evaluation set skipped 5 of 5 postings.
@@ -42,7 +43,7 @@ should keep and no work-authorization case, so a filter that rejected everything
 REPORT.md; reviewer finding 9).
 
 **Tests and boundaries**
-- **C16** The latest saved test run ran 33 tests, **C16b** and all of them passed.
+- **C16** The latest saved test run ran 37 tests, **C16b** and all of them passed.
 - **C17** Job-board requests go through js4/policy.py, which refuses any host outside the three allow-listed job-board APIs; Claude judgments go separately to Anthropic through the Claude CLI.
 
 **The records behind them, for a reader who wants to look.**

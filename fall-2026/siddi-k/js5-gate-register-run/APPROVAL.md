@@ -108,8 +108,8 @@ and seeded approvals are handled" (`packet/audit-note.md` §5). What the gate do
 - **§2c boards in scope:** enforced on `check` and `release` since 10:12 ET, against `config/sources.json`. Before that
   it ran only in a unit test (reviewer finding 4).
 - **Not enforced (open, from the reviewer's findings):**
-  1. Liveness is not looked up again at release. An approval is bound to the saved evidence as checked at
-     `liveness_checked_at`, not to the live board: a posting that closes after approval would still be released
-     (finding 1).
+  1. ~~Liveness is not looked up again at release~~ **Fixed at 21:36 ET (Siddi's decision):** `release` now
+     re-checks every shortlisted posting (board list and lookup) immediately before writing, and refuses unless all
+     are live; a refreshed proposal and a new approval are then needed (finding 1, `js5/recheck.py`).
   2. A deferred or escalated posting has no decision path of its own: `decide` covers the whole shortlist (finding 2).
   3. "Siddi only" is a name check on `--by`; the records do not show who ran a command (finding 3).

@@ -1,4 +1,4 @@
-2026-12-13 10:13:42 EST
+2026-12-13 21:37:27 EST
 test_1_original_real_proposal_passes (test_fingerprint_check.Scenario.test_1_original_real_proposal_passes)
 Siddi: 'The original real proposal passes.' (with the later seeded approval in the same run's log) ... ok
 test_2_rebuilt_revenue_only_seeded_proposal_passes (test_fingerprint_check.Scenario.test_2_rebuilt_revenue_only_seeded_proposal_passes)
@@ -46,6 +46,11 @@ test_revoke_and_scope_change (test_gate.Predicate.test_revoke_and_scope_change)
 test_valid_approval_counts (test_gate.Predicate.test_valid_approval_counts)
 §2a: right approver, right run, matching fingerprint, within 24 hours. ... ok
 test_second_write_to_the_same_release_file_is_refused (test_gate.ReleaseNeverOverwrites.test_second_write_to_the_same_release_file_is_refused) ... ok
+test_all_live_releases (test_release_recheck.Blockers.test_all_live_releases) ... ok
+test_gone_unknown_or_conflicting_blocks (test_release_recheck.Blockers.test_gone_unknown_or_conflicting_blocks)
+Siddi: 'If a posting is gone, its liveness cannot be confirmed ... I would block the release'. ... ok
+test_a_failed_board_list_means_on_list_is_unknown (test_release_recheck.Wiring.test_a_failed_board_list_means_on_list_is_unknown) ... ok
+test_only_shortlisted_postings_are_rechecked_against_the_current_list (test_release_recheck.Wiring.test_only_shortlisted_postings_are_rechecked_against_the_current_list) ... ok
 test_or_more_about_the_company_is_ignored (test_years_gate.OrMoreYears.test_or_more_about_the_company_is_ignored) ... ok
 test_or_more_before_years_is_recognized_in_v1_2_only (test_years_gate.OrMoreYears.test_or_more_before_years_is_recognized_in_v1_2_only) ... ok
 test_each_phrasing_is_recognized (test_years_gate.RequirementsWithoutTheWordExperience.test_each_phrasing_is_recognized) ... ok
@@ -61,6 +66,6 @@ Unchanged from v1.1: years tied to a graduate degree do not count. ... ok
 test_company_age_is_not_a_requirement (test_years_gate.UnrelatedNumbers.test_company_age_is_not_a_requirement) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.269s
+Ran 37 tests in 0.065s
 
 OK

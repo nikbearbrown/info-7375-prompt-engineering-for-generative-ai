@@ -24,8 +24,24 @@ findings: [reviewer-findings.md](../evidence/audit/reviewer-findings.md "expects
 
 ## 3. Siddi's judgment of each finding
 
-Pending. At 10:10 ET Siddi wrote: "I need to see the actual 11 findings before classifying them as genuine or false
-positives."
+At 10:10 ET Siddi wrote: "I need to see the actual 11 findings before classifying them as genuine or false
+positives." At about 21:35 ET Siddi judged findings 1 and 2 (pasted, verbatim):
+
+> 1 — Genuine. The gate does not recheck liveness at release. A posting could close after approval but before release, even within the 24-hour approval period.
+>
+> 2 — Genuine. Deferred postings have no implemented path back into the shortlist. A posting could become verifiable or have its disagreement resolved and still remain excluded.
+
+Findings 3 to 11: not yet judged by Siddi.
+
+Siddi's decisions on findings 1 and 2 (pasted, ~21:35 ET, verbatim):
+
+> Finding 1 — Fix today.
+>
+> I would recheck liveness immediately before release. If a posting is gone, its liveness cannot be confirmed, or the approved evidence has changed, I would block the release and require a refreshed proposal and approval. The 24-hour expiry alone isn't enough to guarantee that a posting remains available.
+>
+> Finding 2 — Leave open for now.
+>
+> I would document this as a limitation. Deferred postings should eventually have a way back into consideration after new evidence or human review resolves the original issue. However, I don't want to introduce another approval workflow without properly testing it. For now, I would reconsider those postings in a fresh run.
 
 ## 4. Gap Account (Siddi, 10:10 ET, verbatim)
 
@@ -47,31 +63,28 @@ positives."
 >
 > I would prioritize problems affecting approval integrity and evidence accuracy.
 
-## 6. Sign-off (Siddi, 10:10 ET; working version)
+## 6. Sign-off (Siddi's corrected version, ~21:35 ET; the 10:10 working version is in commit 4bbe13ac)
 
-The first three lines were pasted; the last line was typed directly. Verbatim:
+Checked, How and Cleared by were pasted; the last line was typed directly. Verbatim:
 
 ```text
 Sign-off — Job-Search Agent 5
-Checked:      I reviewed the supplied comparisons for Radar and Revenue, the reported baseline results, the
-              controlled-failure outcome, the recovery results, the evaluation set and the filter v1.2 impact
-              report. The recorded automated results include 24 gate-related tests, 32 filter tests, five
-              evaluation cases and 69 packet-link checks.
-How:          I used the supplied evidence comparisons and AI-assisted analysis. Claude performed code changes,
-              test execution and fingerprint recomputation. ChatGPT assisted with interpreting results and
-              drafting recommendations. I am not claiming that I independently executed every test.
-Cleared by:   The approval records identify Siddi Kommuri as the approver for the original proposal and the
-              rebuilt seeded proposal. The recorded approval reasoning was AI-assisted. Claude and ChatGPT were
-              not authorized human approvers.
+Checked:      The supplied eight posting-field comparisons, the reported controlled-failure results, recovery
+              results and evaluation outcomes. The latest automated report records 33 passing tests: 18 gate
+              tests, six independent-check tests and nine years-gate tests. It also records 21 passing claim
+              checks and 70 passing link checks.
+How:          Through supplied evidence comparisons, automated tests, fingerprint recomputation and assistance
+              from Claude and ChatGPT.
+Cleared by:   Siddi Kommuri is the named approver in the original and seeded approval records. The approval
+              reasoning was AI-assisted, and the --by parameter checks the supplied name rather than
+              independently authenticating the approver.
 Not checked:  (pending: Siddi)
 Not claiming: (pending: Siddi)
-Signed or withheld: Withheld pending my final personal review and confirmation — Siddi Kommuri, December 13, 2026.
+Signed or withheld: Withheld pending final personal review — Siddi Kommuri, December 13, 2026.
 ```
 
-*Claude's note (10:12 ET), for Siddi to correct in Siddi's own words:* the test counts differ from the record. At
-10:10 ET there were 32 tests in total (`evidence/tests-latest.txt`): 18 in `tests/test_gate.py`, 6 in
-`tests/test_fingerprint_check.py`, 8 in `tests/test_years_gate.py`. "24" was the total at 09:06, before the years
-tests existed.
+*Claude's note (21:40 ET):* after the finding-1 fix at 21:36 ET there are 37 tests (4 more in
+`tests/test_release_recheck.py`), all passing (`evidence/tests-latest.txt`); the 33 above was the count when Siddi wrote it.
 
 ## 7. What changed after the review (Claude, 10:16 ET)
 
@@ -80,8 +93,8 @@ Siddi has not yet judged the findings (§3); this records what was changed, not 
 
 | Finding | What happened |
 |---|---|
-| 1. Liveness not looked up again at release | **Open.** Documented in APPROVAL.md ("Changes since this was written") and evidence.md. A change to what the gate does; waits for Siddi. |
-| 2. Deferred postings have no way back; escalation routes nowhere | **Open**, documented. Claude's wrong claim that SYN-04 takes a review slot was corrected (REPORT.md, 10:03 ET). |
+| 1. Liveness not looked up again at release | **Fixed at 21:36 ET, Siddi's decision (§3):** `release` re-checks every shortlisted posting against the board list and its lookup and refuses unless all are live (`js5/recheck.py`, 4 tests). Real release at 02:36Z: both live, released (`evidence/controlled-failure/12-release-recheck-console.txt`). |
+| 2. Deferred postings have no way back; escalation routes nowhere | **Open, Siddi's decision (§3):** reconsidered in a fresh run. Claude's wrong claim that SYN-04 takes a review slot was corrected (REPORT.md, 10:03 ET). |
 | 3. "Siddi only" is a name check | Documented as such in README.md, action-surface-map.md and APPROVAL.md. Not changed in code. |
 | 4. Boards-in-scope check never ran | **Fixed:** `check` and `release` pass the configured boards (`evidence/controlled-failure/11-boards-scope-console.txt`). |
 | 5. Filter v1.2 vs the v1.1 run | artifact.md and README.md now say the run used v1.1 and how to reproduce it (commit e598313b). |

@@ -9,8 +9,13 @@
 >
 > The controlled failure showed that an approval gate can fail even when the existing tests pass. The independent check also produced a false alarm during recovery. Both problems were addressed, but they showed me why I shouldn't trust the system without ongoing supervision.
 
-## One task to hand to an agent more readily, one to keep practicing
+Siddi, ~21:35 ET (typed directly): "My overall recommendation remains NARROW. I would keep the agent as a supervised
+tool, not an autonomous decision-maker."
 
-Pending (Siddi).
+## One task to hand to an agent more readily, one to keep practicing (Siddi, ~21:35 ET, typed directly, verbatim)
+
+> Task I would delegate more readily: I would let an agent collect job postings, compare records and organize supporting evidence. These are repetitive tasks with outputs that can be checked systematically.
+
+Task to keep practicing: pending (Siddi).
 
 The audit it follows: [audit-note.md](audit-note.md "expects: # Audit note").

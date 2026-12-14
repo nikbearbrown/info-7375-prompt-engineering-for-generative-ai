@@ -22,7 +22,7 @@ graph LR
   C13["C13: No evaluation-set posting fooled the agent into a proposal."] -->|SUPPORTED| R4365997a["evidence/evalset/siddi-set-2026-12-13/results.json"]
   C14["C14: The rules filter kept SYN-04, the data-entry job; it was def"] -->|SUPPORTED| R4365997a["evidence/evalset/siddi-set-2026-12-13/results.json"]
   C15["C15: Filter v1.2 changes 2 verdicts over the 1,121 saved postings"] -->|SUPPORTED| R2771b69a["evidence/filter-v1.2/impact.txt"]
-  C16["C16: The latest saved test run ran 33 tests"] -->|SUPPORTED| R767e639d["evidence/tests-latest.txt"]
+  C16["C16: The latest saved test run ran 37 tests"] -->|SUPPORTED| R767e639d["evidence/tests-latest.txt"]
   C16b["C16b: and all of them passed."] -->|SUPPORTED| R767e639d["evidence/tests-latest.txt"]
   C17["C17: Job-board requests go through js4/policy.py, which refuses a"] -->|SUPPORTED| R18f685b3["js4/policy.py"]
 ```
@@ -47,7 +47,7 @@ graph LR
 | **C13** No evaluation-set posting fooled the agent into a proposal. | `evidence/evalset/siddi-set-2026-12-13/results.json` | SUPPORTED | record shows 0 |
 | **C14** The rules filter kept SYN-04, the data-entry job; it was deferred, not refused. | `evidence/evalset/siddi-set-2026-12-13/results.json` | SUPPORTED | record shows 1 |
 | **C15** Filter v1.2 changes 2 verdicts over the 1,121 saved postings. | `evidence/filter-v1.2/impact.txt` | SUPPORTED | text found |
-| **C16** The latest saved test run ran 33 tests | `evidence/tests-latest.txt` | SUPPORTED | text found |
+| **C16** The latest saved test run ran 37 tests | `evidence/tests-latest.txt` | SUPPORTED | text found |
 | **C16b** and all of them passed. | `evidence/tests-latest.txt` | SUPPORTED | text found |
 | **C17** Job-board requests go through js4/policy.py, which refuses any host outside the three allow-listed job-board APIs; Claude judgments go separately to Anthropic through the Claude CLI. | `js4/policy.py` | SUPPORTED | text found |
 

@@ -166,6 +166,12 @@ def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now
     return False, reasons or ["no approve decision for this run"]
 
 
+def release_blockers(recheck: list[dict]) -> list[str]:
+    """Reviewer finding 1 (Siddi, ~21:35 ET): anything but 'live' when re-checked just before release blocks it."""
+    return [f"{r['key']}: liveness re-checked at {r.get('at')} is {r.get('verdict')!r}"
+            + (f" ({r['reason']})" if r.get("reason") else "") for r in recheck if r.get("verdict") != "live"]
+
+
 def changes(old: dict, new: dict) -> list[dict]:
     """What differs between two proposals' shortlisted evidence, posting by posting (§3b: show me what changed)."""
     def idx(p):

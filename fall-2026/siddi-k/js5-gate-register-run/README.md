@@ -24,14 +24,14 @@ is a name check).
 ## Commands
 
 ```bash
-python -m unittest discover -s tests -v                      # 33 tests, offline
+python -m unittest discover -s tests -v                      # 37 tests, offline
 python -m js4 run                                            # one supervised watch run (network + Claude)
 python -m js5 propose <run_id>                               # build runs/<run_id>/js5/proposal.json
 python -m js5 show <run_id>                                  # the shortlist and its evidence
 python tools/review_sheet.py <run_id>                        # proposal values beside the raw records, for checking by hand
 python -m js5 decide <run_id> approve --by "Siddi Kommuri" --note "..."   # Siddi only; also refuse|defer|escalate|revoke
 python -m js5 check <run_id> [--proposal PATH]               # does an approval count for this exact evidence?
-python -m js5 release <run_id> [--proposal PATH]             # writes a release file only if it does; never overwrites
+python -m js5 release <run_id> [--proposal PATH]             # only if it does AND every posting is live right now; never overwrites
 python -m js5 rebuild <run_id> --proposal PATH --out PATH    # classify again from current evidence; new fingerprint
 python check/fingerprint_check.py runs/<run_id>/js5/proposal.json   # the independent check
 python -m js5 evalset <name>                                 # the evaluation set in config/evalset.json
@@ -64,6 +64,7 @@ All times ET on 2026-12-13; commits on branch `siddi-k/js5-gate-register-run`.
 | 09:53 | Claim-to-evidence graph; orphan C18 removed | 851b4721 |
 | 09:57–10:01 | Independent review by a fresh Claude session: 11 findings | 69deb1fd |
 | 10:10–10:20 | Siddi's Gap Account, fix/leave decisions, NARROW, working sign-off (withheld); fixes for the review's findings | da8ffefe and later |
+| 21:35–21:45 | Siddi judged findings 1–2; finding 1 fixed (liveness re-checked at release; real release at 02:36Z, both live); FRICTIONAL corrected at Siddi's direction; Windows account name redacted | later commits |
 
 Simulated and seeded runs are labelled SEEDED or SYNTHETIC in their files. Every Claude judgment shown is one the CLI
 returned on 2026-12-13; raw outputs are saved under `runs/` and `evidence/evalset/`.

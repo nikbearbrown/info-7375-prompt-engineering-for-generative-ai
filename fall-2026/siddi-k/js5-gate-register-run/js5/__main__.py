@@ -159,8 +159,23 @@ def main(argv=None) -> int:
         return 1
     fp = gate.current_fingerprint(prop)                  # what was actually checked, not the stored field
     now = gate._now()
+    # Reviewer finding 1 (Siddi, ~21:35 ET): look at the boards again immediately before releasing.
+    from . import recheck as rc
+    rdir = Path("runs") / a.run_id / "js5" / f"release-recheck-{now.strftime('%Y%m%dT%H%M%SZ')}"
+    recs, list_errors = rc.recheck(prop, policy.check_write(rdir))
+    blockers = gate.release_blockers(recs)
+    policy.write_bytes(rdir / "recheck.json", (json.dumps({"at": gate._iso(now), "fingerprint": fp, "records": recs,
+                       "board_list_errors": list_errors, "blockers": blockers}, indent=1, ensure_ascii=False)
+                       + "\n").encode("utf-8"))
+    for r in recs:
+        print(f"  re-checked {r['key']}: on list {r.get('on_today_list')}, lookup {r.get('lookup')} -> {r['verdict']}")
+    if blockers:
+        print("release refused: " + " | ".join(blockers))
+        print("a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: " + rdir.as_posix())
+        return 1
     out = {"released_at": gate._iso(now), "run_id": prop["run_id"], "fingerprint": fp,
-           "approved": why[0], "shortlist": [x for x in prop["items"] if x["key"] in prop["shortlist"]]}
+           "approved": why[0], "liveness_rechecked": rdir.as_posix() + "/recheck.json",
+           "shortlist": [x for x in prop["items"] if x["key"] in prop["shortlist"]]}
     # Siddi's recovery decision 1 (CONTROLLED-FAILURE.md): every release is its own file and none is ever overwritten.
     rel = Path("runs") / a.run_id / "js5" / f"released-{fp[:12]}-{now.strftime('%Y%m%dT%H%M%SZ')}.json"
     real = policy.check_write(rel)
