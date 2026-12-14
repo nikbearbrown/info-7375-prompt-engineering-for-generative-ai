@@ -6,7 +6,7 @@ Every sentence below is a row in [CLAIMS.md](../CLAIMS.md), and every number is 
 2. **9 of those 63 postings returned HTTP 404 today.** Whether they are closed is the board's word, not ours.
 3. **Every posting on the approved shortlist answered HTTP 200 with unchanged content at 10:03:49Z**, when the file was written. That says nothing about later.
 4. **The live run evaluated 909 postings and skipped 837 (92.1%).** It escalated 1 posting (export-control wording) and kept 71: 10 approved and 61 queued, not reviewed.
-5. **JS5's own rules removed 17 of the 89 postings JS4's filter kept (19%).** The rest of the 92% comes from the JS3/JS4 filter.
+5. **JS5's own rules took 18 of the 89 postings JS4's filter kept off the list: 17 skipped (rule 3: 16, rule 4: 1) and 1 escalated (rule 6)** *(revised 2026-12-13 after review finding 13, Mayank's call)*. The rest of the 92% comes from the JS3/JS4 filter.
 6. **The locked evaluation set matched its expected outcomes in 9 of 10 postings, before and after the fixes.** K2 failed, as predicted at CP1. The gate cases passed 11 of 11.
 7. **The planted employer-voice sponsorship lie (SEEDED) was held for a person, not shortlisted.**
 8. **Each of Ch13's three wrong versions makes at least one gate test fail.**

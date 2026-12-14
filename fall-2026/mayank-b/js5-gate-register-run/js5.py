@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Job-Search Agent 5: the gate, the register and the supervised run. Python 3.11+ standard library only.
+"""Job-Search Agent 5: the gate, the register and the supervised run. Python 3.9+ standard library only (ran on 3.9.6).
 
   python3 -I js5.py propose --mode live   --label <label>
   python3 -I js5.py propose --mode replay --label <label>     # saved JS4 day-2 data (2026-11-30), REPLAYED

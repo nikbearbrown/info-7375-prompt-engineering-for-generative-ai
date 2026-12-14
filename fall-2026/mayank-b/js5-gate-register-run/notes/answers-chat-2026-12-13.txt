@@ -48,3 +48,25 @@ b. You opened 5161402008 in a browser and it was gone. What did that tell you th
 d. Where did working with Claude Code slow you down or feel wrong this week? - Claude was doing most of my work, which I think now has pushed me to be an approver rather than decider, due to the time constraint I have been asking claude for recommendations and been aprroving its star points but I also read them and they sounded right just they were not mine so its the one thing that bothers me
 e. What would you NOT let this agent do in your own job search, and why? - I would not let this agent email the recruiters automatically or decide on sponsoring questions, im gonna do that myself, drafting email by the agent is fine, I wouldnt let it judge whether a job fits me or not, anything that's out my understanding i'll contact OGS myself
 f. One thing you'll do differently for the final project. - TA's feedback "choosing from options is not deciding" im gonna work on this habit, its better to undersatnd whats going on, get a full understanding and then writing the log or answer
+
+=== Message 5 (recorded before 2026-12-14T04:09:47Z) ===
+The gate checks a name string, not the person; the confirm code doesn't prove you looked; a test approval would work for real. - real alarm, acknowledge
+"Mayank read the review sheet" appears in 4 places, but your recorded words were only "I ran the approve command". - i did review the sheets but not all the times, revise
+The test set is too easy: 4 of the 10 cases passed for the wrong reason, rules 6 and 7 are untested, and a skip-everything agent would score 7/10. - more tests should be implemented for correct reponses, acknowledge
+After you dropped the timestamp, F1's refusal rests only on queued postings changing, and it was never re-run. - it should have been run again, acknowledge
+The re-check isn't independent for the 3 Notion postings: same endpoint, shared parser. - an idependent check would be implemented on it, acknowledge
+The data rules say "personal stays local", but your chat answers and decisions go to GitHub. - chat answers are in a form to be checked by the TA, with the purpose of being on github and not any personal data not to be shared, Defend
+Deferral is called "exercised", but it only fired on the planted test posting. - checks would be implemented for that to be fired in real postings, acknowledge
+Missing files and pending parts. Mostly this comes from the reviewer's copy, but revoke never ran on a real decision and the JS1 never-list link overstates the overlap. - it should be implemented and listed as known gap so i can implement and check it, acknowledge
+APPROVAL says "8 gate cases", but the set has 11; the race test is 8 processes, not 2. - all 11 should be listed and not just 8 and run, revise
+CONTROLLED-FAILURE says the used-approval marker is gitignored, but it's committed. - it might be added to the gitignore later and thats why its commited, it should be removed from commits, revise
+A second approval on the same day burns the approval and crashes without a record. - its a code bug and requires code fix, acknowledge
+Expiry trusts an editable date, so a future date would extend it. - its a code bug and requires code fix, acknowledge
+"17 of 89 removed" should be 18. - typo error it should be 18, revise
+The Python version mismatch (3.9 vs 3.11) and the approximate chapter line numbers. - revise to the python version used in the project, revise
+
+gap: 3, 4, 8, 11, 12 could have been caught with more care, I didnt predict these errors could arise
+
+Decision: Defer, there are few errors to be fixed, I'd only use this agent once these are fixed and the figures are trustable, currently I'd only use this agent for getting me job listing and i'd be specific for the agent to not send auto-emails, not make sponsorship decisions, and no fit judgments.
+
+Sign: Mayank Bhadrasen Dec 13. 2026, There are a few gaps and I've listed those, im gonna ifx those before i ship it or start using it for my own job search

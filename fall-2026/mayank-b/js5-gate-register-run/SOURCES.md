@@ -33,13 +33,14 @@
   - wrote all code and tests;
   - ran every command except the two `decide` commands;
   - drafted the packet, the claims graph and the options for the decision, transfer, FRICTIONAL and sign-off.
-- **The reviewer (A1)** is Claude Opus 5.5 via `claude -p`, read-only. Its prompt and response are saved in `review/`. _Pending._
+- **The reviewer (A1)** is Claude Opus 5.5 via `claude -p`, read-only. Its prompt and unedited response are saved in [review/](review/); it ran on 2026-12-14T03:09Z (2026-12-13 ET) on the frozen commit `d043da90`.
 - **Estimate of who wrote what:**
   - code: about 100% Claude Code (JS5 files), plus about 485 lines reused unchanged or lightly changed from JS3/JS4, which Claude Code also wrote in earlier sessions;
   - decisions: all Mayank's;
-  - documents: drafted by Claude Code, with the chosen options and recorded words Mayank's.
+  - documents: drafted by Claude Code; the decisions, judgments and quoted words are Mayank's. The 2026-12-10 design answers were `all★` on Claude Code's options (kept as recorded); the 2026-12-13 answers are his own words.
 
 ## What I did (Mayank)
 - Answered every design question: `all★`, then rule 3, the five fill-ins, the timestamp revision, SF/Boston, and the H-1B and NYC fixes ([notes/answers-chat-2026-12-10.txt](notes/answers-chat-2026-12-10.txt), [notes/f1-chat-2026-12-10.txt](notes/f1-chat-2026-12-10.txt)).
 - Ran both `decide` commands myself in my terminal: the F1 trigger and the recovery approval, after reading the review sheet.
-- _Pending:_ audit predictions, judging the findings, the decision, the transfer, FRICTIONAL, the sign-off, the push.
+- On 2026-12-13, after TA feedback on JS3/JS4 about choosing from options, answered open questions in his own words, with no options: audit predictions, his reasons for each design choice (APPROVAL §13), FRICTIONAL a–f, a verdict on each of the 14 review findings, the Gap Account, the decision (Defer, against Claude Code's Narrow recommendation) and the sign-off ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt)).
+- Checked one dead posting in a browser himself ([notes/browser-check-mayank-2026-12-13.txt](notes/browser-check-mayank-2026-12-13.txt)).

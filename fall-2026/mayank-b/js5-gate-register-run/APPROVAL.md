@@ -111,7 +111,7 @@ The agent proposes only postings that pass every rule, so a review covers no ski
 
 ## 7. The evaluation set (G8)
 
-- `eval/EVAL_SET.json` was **locked at JS5-CP1, before any JS5 run**. It contains 8 postings to skip or defer (E1–E8, including one planted lie), 2 to keep (K1, K2), and 8 gate cases. Expected outcomes are never edited after the run; any disagreement is reported as a result.
+- `eval/EVAL_SET.json` was **locked at JS5-CP1, before any JS5 run**. It contains 8 postings to skip or defer (E1–E8, including one planted lie), 2 to keep (K1, K2), and **11** gate cases (the CP1 text said 8; the locked file has had 11 since CP1) *(revised 2026-12-13 after review finding 9, Mayank's call)*. Expected outcomes are never edited after the run; any disagreement is reported as a result.
 - **Skip rate** is reported two ways, each with its counts:
   1. postings skipped over postings evaluated, for the whole fetch;
   2. postings skipped over postings that passed JS4's filter, which shows what JS5 adds.
@@ -122,7 +122,7 @@ The agent proposes only postings that pass every rule, so a review covers no ski
 
 1. A fingerprint over only some fields: an extra `"environment": "production"` key must change the digest.
 2. A truthiness check on `approved`: `"no"` must not approve.
-3. Check-then-mark consumption done in two steps: two `execute` calls on one decision must yield exactly one write. The test races two processes.
+3. Check-then-mark consumption done in two steps: two `execute` calls on one decision must yield exactly one write. The test races **8** processes on `consume()` alone, not two `execute` calls *(revised 2026-12-13 after review finding 9, Mayank's call)*.
 
 The tests also cover:
 - an approval used twice;

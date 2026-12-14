@@ -18,12 +18,13 @@
 4. **The claim-to-evidence graph** ([CLAIMS.md](CLAIMS.md)): 12 claims, each recomputed from the records by a script that imports no agent code. One orphan claim was removed and three were narrowed.
 5. **The ten-document packet** ([packet/](packet/)), linked to JS1–JS4.
    - Audit note and Gap Account: [packet/audit-note.md](packet/audit-note.md).
-   - The decision: [packet/transfer-reflection.md](packet/transfer-reflection.md).
+   - The decision, **Defer** (Mayank, 2026-12-13): [packet/transfer-reflection.md](packet/transfer-reflection.md).
+   - Reviewer (read-only, on frozen commit `d043da90`): 14 findings, each judged by Mayank: 5 revised, 8 acknowledged, 1 defended ([review/claude-review.md](review/claude-review.md)).
    - Sign-off: [SIGNOFF.md](SIGNOFF.md).
 
 **Results (2026-12-10, LIVE).**
 - 909 postings evaluated, 837 skipped (92.1%), 1 escalated (export control), 71 kept: 10 approved, 61 queued and not reviewed.
-- JS5's own rules removed 17 of the 89 postings JS4's filter kept.
+- JS5's own rules took 18 of the 89 postings JS4's filter kept off the list: 17 skipped, 1 escalated (corrected after review finding 13).
 - Locked evaluation set: 9/10 as expected (K2 failed, as predicted before running); gate cases 11/11.
 
 **Started from:**
@@ -36,7 +37,7 @@
 ## Language, toolchain, commands
 
 - **Language and toolchain:** Python 3.9+ standard library only (it ran on `/usr/bin/python3` 3.9.6, macOS). No packages, no API key, no Claude call inside the agent.
-- **What ran:** every command below ran on 2026-12-10. The outputs are in `runs/`, `claims/` and `notes/`.
+- **What ran:** every command below ran on 2026-12-10 except `revoke`, which ran only in tests (review finding 8). The outputs are in `runs/`, `claims/` and `notes/`.
 
 ```bash
 cd fall-2026/mayank-b/js5-gate-register-run

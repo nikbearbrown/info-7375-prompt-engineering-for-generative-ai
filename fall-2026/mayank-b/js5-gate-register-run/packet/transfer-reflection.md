@@ -2,7 +2,7 @@
 
 Packet document 10 of 10 (Ch15 L126, L280-316). It holds the final decision about Mayank's own use of the agent, and what transfers.
 
-- Claude Code drafted the comparison. **The weights, the choice and the reflection are Mayank's**, marked _pending_ until he gives them.
+- Claude Code drafted the comparison. **The choice and the reflection are Mayank's**, quoted verbatim below.
 - The controlled recovery it cites is in [CONTROLLED-FAILURE.md §7–§9](../CONTROLLED-FAILURE.md).
 
 ## The question
@@ -31,15 +31,19 @@ Would Mayank rely on this agent for his own search tomorrow? His real profile wo
 - The backlog doubles: the queue grows and approval still covers only 10.
 
 ## Decision (Mayank)
-- **Chosen:** _pending_. Claude Code's recommendation, which he may reject: **Narrow**. Use the approved list as a daily reading list for these 3 boards only. Read every posting before acting. Never treat a sponsorship reading as an answer; ask the employer or OGS.
-- **Rejected alternatives and why:** _pending_.
-- **Conditions, owner, review date, change triggers:** _pending_. Suggested: owner Mayank; review date 2026-12-20, the Final Project date; re-check the rules if a week's false keeps exceed 2 of 10.
-- **One sentence of epistemic restraint:** _pending_.
+- **Chosen: Defer.** Mayank's words, verbatim ([notes/answers-chat-2026-12-13.txt](../notes/answers-chat-2026-12-13.txt) message 5):
+  > "Decision: Defer, there are few errors to be fixed, I'd only use this agent once these are fixed and the figures are trustable, currently I'd only use this agent for getting me job listing and i'd be specific for the agent to not send auto-emails, not make sponsorship decisions, and no fit judgments."
+- Claude Code had recommended **Narrow** in the draft; Mayank chose differently.
+- **Rejected alternatives and why:** not stated separately by Mayank beyond the sentence above.
+- **Conditions and owner:** owner Mayank. The condition, in his words, is "once these are fixed and the figures are trustable": the acknowledged findings in [audit-note.md](audit-note.md#findings-judged-by-mayank), including the two code bugs (11, 12). No review date was set.
+- **Epistemic restraint:** his sign-off line in [SIGNOFF.md](../SIGNOFF.md).
 
 ## Transfer (Mayank, each pointing to project evidence)
 
 | | Mayank's answer | Evidence it points to |
 |---|---|---|
-| One task I will hand to an agent more readily | _pending_ | |
-| One capability I will keep practising myself | _pending_ | |
-| One decision that stays mine | _pending_ | |
+| One task I will hand to an agent more readily | "currently I'd only use this agent for getting me job listing"; "drafting email by the agent is fine" | the 909 → 10 proposal; [FRICTIONAL e](../FRICTIONAL.md) |
+| One capability I will keep practising myself | "its better to undersatnd whats going on, get a full understanding and then writing the log or answer" | [FRICTIONAL d, f](../FRICTIONAL.md); TA feedback on JS3/JS4 |
+| One decision that stays mine | "I would not let this agent email the recruiters automatically or decide on sponsoring questions, im gonna do that myself ... I wouldnt let it judge whether a job fits me or not, anything that's out my understanding i'll contact OGS myself" | rules 5–6, [REGISTER.md](../REGISTER.md) never-list |
+
+*The transfer rows quote Mayank's answers to FRICTIONAL d–f and his decision (2026-12-13); Claude Code placed each quote in a row.*
