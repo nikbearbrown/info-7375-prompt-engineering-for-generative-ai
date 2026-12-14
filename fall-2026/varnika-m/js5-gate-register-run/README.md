@@ -96,14 +96,52 @@ Left out: caches, credentials (there are none), my real résumé, and my Claude 
 
 ## Sign-off — Job-Search Agent 5
 
-*(Drafted by Claude Code from the record. Varnika edits it, then signs or withholds below.)*
+*Drafted by Claude Code from the record. Varnika read it; her decision to sign or withhold is on the last line.*
 
 ```text
 Sign-off — Job-Search Agent 5
-Checked:      (to be completed with Varnika after the review)
+
+Checked:
+  - A yes is bound to the exact proposal: test_one_changed_posting_changes_the_fingerprint_and_key_order_does_not,
+    test_a_posting_changed_after_my_yes_makes_the_old_yes_stop_counting; gate-evidence/3 (A2 on a copy of the real proposal).
+  - Expiry and scope: test_expiry_boundary_one_second_before_counts_and_at_expiry_does_not; A4 on every apply.
+  - A closed posting stops an old yes: the controlled failure (SEEDED), predicted by me first; test_a_posting_gone_at_the_recheck_is_refused...
+  - A changed posting on the board stops it: test_a_posting_changed_on_the_board_after_my_yes_is_refused (added after review).
+  - The re-check must come after my decision: test_a_recheck_from_before_my_decision_does_not_count.
+  - No replay: test_a_full_approval_writes_the_list_once_and_a_replay_is_refused; gate-evidence/2 (A9).
+  - No approve on a flagged item; no more than 10; pause: test_a_flagged_item_..., test_more_than_ten_items_..., test_paused_...
+  - A SEEDED proposal never reaches approved/: test_a_seeded_proposal_never_reaches_the_real_list; gate-evidence/5.
+  - Skip rate 94.7%, 25 of 25 real must-skip skipped, and every other number in the report: js5.claims_check (17 of 17).
+
 How:
+  - By recomputation: js5.claims_check rebuilds every claim from the saved records; recheck.py reads the raw bodies itself.
+  - With Claude's help: Claude Code wrote all the code and tests, ran the fetches, the evaluation and every apply after my
+    OK, drafted the documents, and ran the review.
+  - By me: the choices, the controlled-failure prediction, both decisions at my terminal, the review predictions, the
+    judgments, the Gap Account's structural gaps, the decision, and this signature.
+  - Not "by a test I wrote before reading Claude's code": I wrote no tests.
+
 Cleared by:
+  - Each of the three live fetches: Varnika M, in chat, before it ran.
+  - The shortlist gate (proposal f7fa1cc0): Varnika M, at her terminal, 20:12:37 (3 approve, 7 escalate).
+  - The recovery gate (proposal dcf10c20, SEEDED): Varnika M, at her terminal, 20:21:30.
+  - The review findings: Varnika M (1-4 chosen; 5-10 accepted from Claude Code's checked suggestion).
+  - The 7 escalated postings: nobody. They need the candidate, who is fictional.
+
 Not checked:
+  1. Whether any approved job is actually open: "present" means only "in the board's list at 20:21:58".
+  2. Whether my three approvals were good judgments for Aarav. I spent about a minute on each, and most of my reasons
+     follow wording Claude Code suggested.
+  3. The 34 queued postings: never reviewed by me, and never re-checked after fetch 1.
+  4. Postings that lie in their fields: 5 constructed ones got through; real ones were not looked for.
+  5. The fixes made after the review (c4ca1304 on) were not reviewed again.
+  6. Who typed a decision: A1 is a terminal check at decide only; apply trusts the decision file.
+  7. The employers' terms of use: not read.
+
 Not claiming:
+  - That the agent finds good jobs, or works for a real candidate, another board or another day.
+  - That an empty queue of findings means a sound agent.
+  - That deleting files removes the data: Git history keeps it.
+
 Signed or withheld: ____________ (name, date)
 ```
