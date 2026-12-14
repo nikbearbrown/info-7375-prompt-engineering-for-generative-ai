@@ -1,0 +1,41 @@
+{
+ "stale_proposal": "runs/controlled-failure/proposal-batch1.json",
+ "proposal_items": 7,
+ "fresh_listing": "runs/20261214T002519Z",
+ "gate": {
+  "answer": "refuse",
+  "reasons": [
+   "channel 'test' is not a human channel: a record made by code is not an approval"
+  ],
+  "approved_items": [],
+  "per_item": {
+   "greenhouse/stripe:8422270": "approve",
+   "greenhouse/stripe:8435342": "approve",
+   "greenhouse/anthropic:5497327008": "approve",
+   "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1": "approve",
+   "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b": "approve",
+   "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4": "approve",
+   "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c": "approve"
+  },
+  "dead": []
+ },
+ "liveness_by_item": {
+  "greenhouse/stripe:8422270": "live",
+  "greenhouse/stripe:8435342": "live",
+  "greenhouse/anthropic:5497327008": "live",
+  "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1": "live",
+  "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b": "live",
+  "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4": "live",
+  "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c": "live"
+ },
+ "dead": [],
+ "titles": {
+  "greenhouse/stripe:8422270": "Staff Product Manager, Experimental Projects",
+  "greenhouse/stripe:8435342": "Product Operations Manager",
+  "greenhouse/anthropic:5497327008": "Product Manager, GTM Agents",
+  "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1": "Product Manager, Agent Safety",
+  "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b": "Product Manager, Healthcare",
+  "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4": "Product Manager, Ads Format",
+  "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c": "Product Manager, ChatGPT Sites"
+ }
+}

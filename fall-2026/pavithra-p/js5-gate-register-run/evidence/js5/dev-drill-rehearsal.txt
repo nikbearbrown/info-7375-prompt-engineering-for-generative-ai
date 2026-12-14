@@ -1,0 +1,28 @@
+REHEARSAL of drill stage 2 on a scratch copy of this folder, 2026-12-12 18:18 UTC (13:18 ET; the run line below), before the gate code was committed. (Time corrected 2026-12-13: it first said ~19:00Z.)
+No network: the watchers replayed the Nov 25 lists (--no-claude, no lookups in replay). Nothing here is the drill itself.
+
+$ python3 -m agent5 drill --id t1 --stamp now
+$ python3 -m agent5 run --replay drills/t1/replay --no-claude --memory memory/drill-t1 --run-id 20261212T190000Z-drill-t1
+Started 2026-12-12T18:18:53Z, finished 2026-12-12T18:18:54Z. Status: finished, 1 expected failure.
+REPLAY: the board lists were read from the saved run <scratch copy>/drills/t1/replay, not the network.
+| Watcher | Boards | Status | Read v | Wrote v | Stale writes rejected | Lookups | Claude calls | Seconds |
+$ python3 -m agent5 propose runs/20261212T190000Z-drill-t1 --memory memory/drill-t1
+parent f79948dc9120  6 for review, 2 left out by triage  expires 2026-12-14T18:18:53Z  ->  DEFERRED: over my attention budget, split into 2 batches
+  triage ESCALATE ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27  (travel)
+  triage ESCALATE greenhouse:pinterest:7838591  (office)
+batch 1  5b5a3a708bb7ebd503359ec862ad431849d1fdb1e800125eb8b0732702cf18b5  4 postings  -> review with:
+    python3 -m agent5 review proposals/5b5a3a708bb7ebd503359ec862ad431849d1fdb1e800125eb8b0732702cf18b5.json
+batch 2  8a15035cc0f3c9bfe030359c7e8dcaaab6d1ba7b9c85d18723721dab3c33114d  2 postings  -> review with:
+    python3 -m agent5 review proposals/8a15035cc0f3c9bfe030359c7e8dcaaab6d1ba7b9c85d18723721dab3c33114d.json
+
+batch 1:
+  ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f  C1 supported  Software Engineer, iOS
+  ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040  C1 supported  Software Engineer, Android
+  greenhouse:figma:5691911004  C1 supported  Software Engineer - Full Stack
+  lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c  C1 supported  Backend Engineer - Data Infrastructure
+batch 2:
+  greenhouse:figma:5552530004  C1 supported  Software Engineer - C++
+  greenhouse:figma:5802956004  C1 supported  Support Engineer, AI Infrastructure & Tooling
+left out by triage:
+  ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27  escalate (travel): ...planations, handoff docs, and clearly explain tradeoffs. Willingness to travel up to ~50%, flexible based on project a...
+  greenhouse:pinterest:7838591  escalate (office): ...brid model (commutable distance to one of our offices, with in-person collaboration approximately 1–2 times per week), and some will work fully rem...

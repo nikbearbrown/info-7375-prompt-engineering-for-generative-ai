@@ -1,0 +1,32 @@
+{
+ "what": "Aditya's v1 approval (db4f1202) re-checked with gate v2, offline, as of 1 minute after it was given",
+ "v2_verify_on_v1_proposal": {
+  "answer": "approve",
+  "approved_items": [
+   "greenhouse/anthropic:5503755008",
+   "greenhouse/anthropic:5413576008",
+   "greenhouse/anthropic:5504571008",
+   "greenhouse/anthropic:5504455008"
+  ],
+  "per_item": {
+   "greenhouse/anthropic:5503755008": "approve",
+   "greenhouse/stripe:8404120": "defer",
+   "greenhouse/anthropic:5413576008": "approve",
+   "greenhouse/anthropic:5504571008": "approve",
+   "greenhouse/anthropic:5504455008": "approve",
+   "ashby/openai:cbda9e12-7087-4829-aa4a-41c8550e9564": "escalate"
+  },
+  "notes": [
+   "ashby/openai:cbda9e12-7087-4829-aa4a-41c8550e9564: approval blocked, item is escalated (sponsorship not stated: ask the employer's recruiter / an immigration advisor be)"
+  ]
+ },
+ "v2_triage_of_the_same_postings": {
+  "greenhouse/anthropic:5503755008": "escalate",
+  "greenhouse/stripe:8404120": "escalate",
+  "greenhouse/anthropic:5413576008": "escalate",
+  "greenhouse/anthropic:5504571008": "escalate",
+  "greenhouse/anthropic:5504455008": "escalate",
+  "ashby/openai:cbda9e12-7087-4829-aa4a-41c8550e9564": "escalate"
+ },
+ "conclusion": "v2 blocks #6 (escalated); the v1 proposal also carries v1 triage ('propose') for 4 items that v2 triage now escalates, so the v1 proposal is no longer what the agent would propose -> re-proposed under v2 (runs/20261214T003751Z)."
+}

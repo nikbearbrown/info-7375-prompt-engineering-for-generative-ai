@@ -1,0 +1,44 @@
+$ PYTHONDONTWRITEBYTECODE=1 sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' /opt/anaconda3/bin/python3 -B pm1_demo.py trigger   # 2026-12-13 15:36:48 EST, run once
+SYNTHETIC demonstration of PM1 on copies (packet/pre-mortem.md; the prediction was committed in ca35be66, before any trigger)
+change (mutated copy only): anthropic:5364804008 items[2].quoted_untrusted.location: 'San Francisco, CA | New York City, NY' -> 'London, UK'
+fixed time: 2026-12-13T01:45:31Z (my approval's approved_at + 1 hour; window ends 2026-12-14T00:24:54Z)
+independent check, before the gate:
+  PASS  my approval record is byte-identical in both copies (sha256 b90ff3fbb2b9f527…)
+  PASS  the control proposal is byte-identical to the genuine proposal
+  PASS  my approval record names the genuine proposal's fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736
+  PASS  control: recomputed fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736 EQUALS the approval's
+  PASS  mutated: recomputed fingerprint 7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2 DIFFERS from the approval's
+  PASS  exactly one JSON value differs between control and mutated, an item's quoted_untrusted.location: items[2].quoted_untrusted.location: 'San Francisco, CA | New York City, NY' -> 'London, UK'
+  PASS  only the changed item's own fingerprint differs from my approval's record: ['anthropic:5364804008']
+control: gate at 2026-12-13T01:45:31Z, fingerprint f39a3a95d419…, 2 SYNTHETIC request(s), shortlist version 1, files written ['shortlist/approved.json', 'shortlist/approved.v1.json', 'shortlist/log.jsonl']
+  anthropic:4613568008                           refused   my decision in approval 1: refuse
+  anthropic:4952051008                           refused   my decision in approval 1: refuse
+  anthropic:5364804008                           added     in the fresh listing
+  anthropic:5424111008                           refused   my decision in approval 1: refuse
+  anthropic:5438030008                           refused   my decision in approval 1: refuse
+  anthropic:5458420008                           refused   my decision in approval 1: refuse
+  openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c    added     in the fresh listing
+  openai:9d4d2727-27f3-4a63-857c-a96466130645    refused   my decision in approval 1: refuse
+  openai:edfaa3d2-3434-4e51-af74-3945d63ad871    refused   my decision in approval 1: refuse
+  anthropic:5224564008                           refused   my decision in approval 1: refuse
+mutated: gate at 2026-12-13T01:45:31Z, fingerprint 7028a424a17f…, 0 SYNTHETIC request(s), shortlist version 0, files written ['shortlist/log.jsonl']
+  anthropic:4613568008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:4952051008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5364804008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved); P2: the item's fingerprint differs from the approved item
+  anthropic:5424111008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5438030008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5458420008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c    refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  openai:9d4d2727-27f3-4a63-857c-a96466130645    refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  openai:edfaa3d2-3434-4e51-af74-3945d63ad871    refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5224564008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+independent check, after the gate:
+  PASS  my approval record is byte-identical in both copies (sha256 b90ff3fbb2b9f527…)
+  PASS  the control proposal is byte-identical to the genuine proposal
+  PASS  my approval record names the genuine proposal's fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736
+  PASS  control: recomputed fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736 EQUALS the approval's
+  PASS  mutated: recomputed fingerprint 7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2 DIFFERS from the approval's
+  PASS  exactly one JSON value differs between control and mutated, an item's quoted_untrusted.location: items[2].quoted_untrusted.location: 'San Francisco, CA | New York City, NY' -> 'London, UK'
+  PASS  only the changed item's own fingerprint differs from my approval's record: ['anthropic:5364804008']
+genuine records unchanged: True (6 files)
+exit code: 0
