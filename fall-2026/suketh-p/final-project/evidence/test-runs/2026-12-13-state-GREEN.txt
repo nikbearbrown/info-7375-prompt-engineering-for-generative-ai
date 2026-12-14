@@ -1,0 +1,98 @@
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+exit=0
+
+$ python3 -B -W error -m unittest
+E.................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 242 tests in 3.745s
+
+FAILED (errors=1)
+exit=1
+
+$ python3.10 -B -W error -m unittest
+E.................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 242 tests in 3.800s
+
+FAILED (errors=1)
+exit=1
+
+$ python3.13 -B -W error -m unittest
+E.................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py). Did you mean: 'state'?
+
+----------------------------------------------------------------------
+Ran 242 tests in 3.724s
+
+FAILED (errors=1)
+exit=1
+
+$ python3.14 -B -W error -m unittest
+E.................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py). Did you mean: 'state'?
+
+----------------------------------------------------------------------
+Ran 242 tests in 3.740s
+
+FAILED (errors=1)
+exit=1
+
+$ python3 -B -I scripts/check_carried.py
+identical        jobwatch/__init__.py
+identical        jobwatch/errors.py
+identical        jobwatch/normalize.py
+identical        jobwatch/board.py
+identical        jobwatch/ats.py
+identical        jobwatch/net.py
+identical        jobwatch/screen.py
+identical        jobwatch/experience.py
+identical        jobwatch/location.py
+identical        jobwatch/variants.py
+identical        jobwatch/corpus.py
+identical        jobwatch/evidence.py
+identical        jobwatch/data/iso3166.tab
+identical        variants/v0.2-experience-minimum.json
+identical        persona/alex_morgan.json
+identical        tests/__init__.py
+identical        tests/fakes.py
+identical        tests/helpers.py
+identical        tests/test_evidence.py
+identical        tests/test_net.py
+identical        tests/test_net_socket.py
+identical        tests/test_normalize.py
+identical        tests/test_screen.py
+identical        tests/test_variants.py
+24 of 24 checks passed
+exit=0
