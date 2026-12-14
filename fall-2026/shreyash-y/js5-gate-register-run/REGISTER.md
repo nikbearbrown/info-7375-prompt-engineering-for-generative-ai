@@ -42,8 +42,8 @@ not remove them from its history."*
 | Proposals: `gate/proposals/`, `gate/review/` | public (built from public postings) | this folder; fork if pushed | 90 days, as approval records | **not enforced:** the cleanup deletes only `gate/archive/<date>/`, and nothing moves files there, so the script never deletes these (review finding R7) |
 | **Decision records:** `gate/decisions.jsonl`, with Shreyash's name, his typed reason and the times | **personal** | this folder; pushing is section 5's question | 90 days (E1) | **not enforced by the script:** it lists a live log for a person once its oldest record is 90 days old. **A pushed copy cannot be deleted from git history.** |
 | The run log, ledger and pause file: `gate/audit.jsonl`, `gate/ledger/`, `gate/heads.json` | personal (they name Shreyash as approver) | this folder; fork if pushed | 90 days | as above |
-| Alex's tracker: `tracker/alex-morgan.jsonl` (2 rows since 19:44 EST) | synthetic person, public postings | this folder; fork | **not decided:** E1 does not cover it | by hand; each row names its decision. *Unresolved: Shreyash has not set a retention for the tracker.* |
-| Shreyash's answers: `inputs/*.md` | personal (his words) | this folder; fork | not covered by E1 | they are the evidence for his decisions; deleting them would remove that evidence. *Unresolved.* |
+| Alex's tracker: `tracker/alex-morgan.jsonl` (2 rows since 19:44 EST) | synthetic person, public postings | this folder; fork | **30 days** (Shreyash, 22:02 EST) | by hand, then the local copy is deleted: the cleanup script does not cover it. Pushed copies stay in git history |
+| Shreyash's answers: `inputs/*.md` | personal (his words) | this folder; fork | **90 days** (Shreyash, 22:02 EST) | by hand, then the local copy is deleted. Pushed copies stay in git history |
 | Claude transcripts of this work | personal | his Mac only (`~/.claude/projects/…`), **never in this folder** | 90 days (E1) | by hand. `python3 -m js5 cleanup --transcripts <dir>` lists files older than 90 days and never deletes them |
 | His real résumé, contacts and real job tracker | personal | **not in this folder or the fork**: they stay on his machine (the brief) | n/a | n/a |
 | Code, tests, `register.json`, the Markdown documents | public (they name Shreyash as owner) | this folder; fork | while the project exists | by hand |
@@ -51,6 +51,10 @@ not remove them from its history."*
 | **The W3 scratch copy:** `evidence/js5/controlled-failure/w3-copy/`. Its `gate/` holds **copies of the decision log and run log**, naming Shreyash | personal | **inside this folder**; pushed | not decided | **not covered by the cleanup**, which never scans `evidence/` (review finding R7) |
 | Other evidence: `evidence/`, `review/` | public; personal where it quotes Shreyash's typed words | this folder; pushed | not decided | not covered by the cleanup |
 | JS3's posting corpus: `data/corpus.jsonl` | public | this folder; pushed | not decided | not covered by the cleanup |
+
+**Shreyash's retention decision for the tracker and `inputs/`** (22:02 EST, [`inputs/answers-round7-2026-12-13.md`](inputs/answers-round7-2026-12-13.md)):
+
+> There is still no contest route or assigned maintainer. Keep the tracker for 30 days and the inputs for 90 days, then delete the local copies. Files already pushed to GitHub will remain in its history.
 
 **Deletion, tested like any other behaviour** (Chapter 14).
 

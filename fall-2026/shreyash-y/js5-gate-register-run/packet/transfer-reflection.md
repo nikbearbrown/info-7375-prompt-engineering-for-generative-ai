@@ -67,6 +67,10 @@ The evidence behind each reason:
 
 > I approve using the agent to find, filter and prepare job postings. Tracker writes should remain disabled until the approval bypass is fixed. Applying and contacting recruiters stay with me.
 
+**His final decision** (22:02 EST, [`inputs/answers-round7-2026-12-13.md`](../inputs/answers-round7-2026-12-13.md)):
+
+> My decision remains narrow. I approve the final commit, GitHub push and assignment submission after the final checks and privacy scan. I do not approve full operation of the agent.
+
 **How the narrowed use is enforced today.** Nothing in the code switches tracker writes off.
 
 - No proposal is pending, so no tracker write can happen without a new proposal and a new yes typed by

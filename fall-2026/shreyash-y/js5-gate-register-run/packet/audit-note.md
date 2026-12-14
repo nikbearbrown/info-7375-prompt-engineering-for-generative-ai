@@ -18,8 +18,10 @@ Shreyash's three predicted reviewer findings were pasted at 19:56 EST on 2026-12
 **How it was run.** A separate Claude session, `claude -p` (Claude Code CLI 2.1.340), model label
 `claude-opus-5-5`, from 00:56:48 to 01:01:12 UTC on 2026-12-14 (19:56–20:01 EST on 12-13).
 
-- **Read-only:** its tools were limited to Read, Grep and Glob. Edit, Write, Bash and the web tools
-  were blocked, and it made no denied attempt.
+- **Read-only:** Read, Grep and Glob were pre-approved. Edit, Write, Bash, NotebookEdit, WebFetch and
+  WebSearch were disallowed ([`review/command.txt`](../review/command.txt)). Other tools were loaded but
+  not pre-approved, and the JSON records no denied attempt (`permission_denials: []`). Corrected after
+  the second grading run: this line had said its tools were "limited to" the three.
 - **What it was given:** the prompt in [`review/prompt.md`](../review/prompt.md), written before the
   review and committed with Shreyash's predictions (`643f9d8`). It did not see this conversation.
 - **Its output, unchanged:** [`review/claude-review-2026-12-13.json`](../review/claude-review-2026-12-13.json),
@@ -136,6 +138,12 @@ bypass, his decision and every unresolved gap. Part 6a states each one. **His co
 
 ### 6b. What the review did not reach
 
+**Shreyash's Gap Account, in his own words** (22:02 EST, [`inputs/answers-round7-2026-12-13.md`](../inputs/answers-round7-2026-12-13.md)):
+
+> The reviewer was read-only and used the same model as the builder, so both could miss the same problems. It cannot decide whether a job is right for Alex or know what the instructor said in class. Those decisions stay with me, while unclear visa requirements need an immigration advisor.
+
+The table below is Claude Code's draft, which he confirmed as written at 20:22 EST.
+
 For each gap, the question is whether a better prompt, a second run, a different reviewer or more
 evidence would close it. If so, it is a *contingent miss*. If it turns on what this reviewer is, a model
 that reads only the packet, it is a *structural gap for this review*.
@@ -164,10 +172,11 @@ that reads only the packet, it is a *structural gap for this review*.
      because nothing creates `gate/archive/`.
    - `evidence/` is not covered, including `w3-copy/`, which holds copies of the personal logs.
    - `review/` and `data/` are not covered.
-   - No retention was decided for the tracker or for `inputs/`.
+   - Retention for the tracker and `inputs/` was decided at 22:02 EST: *"Keep the tracker for 30 days and the inputs for
+     90 days, then delete the local copies."* The cleanup script does not do it; the copies are deleted by hand.
    - Pushed files stay in git history.
 5. **No contest route, no maintainer, no escalation contact.** All three are `null` in
-   `register.json`. An employer cannot reach Shreyash to contest a result.
+   `register.json`. Shreyash, 22:02 EST: *"There is still no contest route or assigned maintainer."* An employer cannot reach Shreyash to contest a result.
    [REGISTER.md sections 3–4](../REGISTER.md#3-people-consent-and-how-to-contest-a-result).
 6. **JS4's claim checks were never run on the evaluation set** (NOT RUN, R5). Whether the whole JS4
    agent was fooled is unknown. Claim G6.

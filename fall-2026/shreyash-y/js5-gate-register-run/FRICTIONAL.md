@@ -38,6 +38,12 @@ himself. Pasted under his heading "Final Frictional entry and sign-off"
 - the checks he ran: [`commands-run-by-shreyash`](evidence/js5/commands-run-by-shreyash-2026-12-13.md);
 - his earlier mix-up of the 8/8 and 6/8 results: R3 in the audit note, and `703203a`.
 
+**Entry 4, 2026-12-13, about 22:02 EST** ([`inputs/answers-round7-2026-12-13.md`](inputs/answers-round7-2026-12-13.md), "3. Frictional"), unchanged:
+
+> My first two approval attempts failed, so I checked the instructions and entered the correct proposal fingerprint before completing the approval.
+
+*Claude Code's link, not his words:* the attempts are in [`evidence/js5/decide-attempts-2026-12-13.md`](evidence/js5/decide-attempts-2026-12-13.md).
+
 ## Part 2 — Claude Code's log
 
 Dated observations, not Shreyash's words.
@@ -55,6 +61,6 @@ Dated observations, not Shreyash's words.
 | 19:44 | under W3 the ledger held 1 entry, although the yes was used twice | the independent check | recorded: a ledger-only check would miss it | `26ee276` |
 | 20:01 | the read-only review found 10 problems; none of Shreyash's three predictions held as stated | located the evidence for each | his judgments: 9 genuine, 1 false positive | `28f7070`, `703203a` |
 | 20:02 | counting which step stopped the losing copy: the gate's read, in 15 of 15 fixture races. CONTROLLED-FAILURE.md had said test b11 covered the atomic create | the reasons each losing copy gave | **changed:** the sentence is corrected, and a test with the read off was added at Shreyash's request (atomic create: 15 of 15) | `tests/test_js5_review_fixes.py` |
+| 20:15 | Shreyash's "not checked" list names the atomic-create question, which the new test answers on fixture data | his sign-off, his decision | **not changed:** his words stand. A labelled note sits beside the sign-off | README |
 | 20:56 | **a grading run found that some of Shreyash's words were misquoted.** REGISTER.md (E1, E3, E4, E5, A1, the round-1b list) and CONTROLLED-FAILURE.md (D) had paraphrases from Claude Code's working notes inside quotation marks | every italic quotation and blockquote in the JS5 documents, compared with `inputs/` by a script | **changed:** each one replaced with his exact words. A second pass found no paraphrase left among the passages quoted as his | [grade estimate](evidence/grade-estimate-2026-12-13.md); the commit after `d356a39` |
 | between 20:58 and 21:25 | Claude Code's command for Shreyash's own test run ended in `tail -3`, and it hid the result: an old JS2 test's printout comes after the result lines when output is piped. The same mistake happened in JS4 (`3d82ae2`) | his terminal tab | **changed:** a command that prints only the result lines. He ran it: 362 tests, OK | [commands run by Shreyash](evidence/js5/commands-run-by-shreyash-2026-12-13.md) |
-| 20:15 | Shreyash's "not checked" list names the atomic-create question, which the new test answers on fixture data | his sign-off, his decision | **not changed:** his words stand. A labelled note sits beside the sign-off | README |

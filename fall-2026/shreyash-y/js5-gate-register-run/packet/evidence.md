@@ -35,7 +35,10 @@ orphan claim is recorded with its reason.
   - it reads `consume` and `act` records that the gate itself wrote.
 - The race counts after the review:
   - [read on](../evidence/js5/race-branch-count-2026-12-13.txt): the read decided 15 of 15;
-  - [read off](../evidence/js5/race-noread-count-2026-12-13.txt): the atomic create decided 15 of 15 (R6).
+  - [read off](../evidence/js5/race-noread-count-2026-12-13.txt): the atomic create decided 15 of 15 (R6);
+  - both repeated later with `tools/count_race_branches.py`, giving the same counts
+    ([rerun](../evidence/js5/race-counts-rerun-2026-12-13.txt)), and Shreyash ran the read-off count himself
+    ([his runs](../evidence/js5/commands-run-by-shreyash-2026-12-13.md)).
 - JS4's [`js4/check_report.py`](../js4/check_report.py) recounts the report from the saved bytes.
 - The evaluation set runs the rules on real bytes and on planted copies with one change each.
 

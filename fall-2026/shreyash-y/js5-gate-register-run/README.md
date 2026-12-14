@@ -166,10 +166,12 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 20:13 | **Shreyash's judgments** (9 genuine, 1 false positive), his W3 recovery review, **decision: narrow**, the transfer reflection, **sign-off: withheld for full operation** | `703203a` |
 | 20:14–20:17 | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | `353e8aa` |
 | 20:18 | pushed; PR opened ([nikbearbrown/info-7375-prompt-engineering-for-generative-ai#81](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/pull/81)) | `d4b490b` |
+| 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, `581809a` |
 | 20:40–20:50 | a grading run by a helper agent on copies of `d356a39`: an estimated 92/100, with fixes ranked ([grade estimate](evidence/grade-estimate-2026-12-13.md)) | n/a |
 | 20:56–20:58 | misquotes of Shreyash's words fixed (REGISTER.md E1, E3, E4, E5, A1, the round-1b list; CONTROLLED-FAILURE.md D); his four conditions saved; the race-count script; the review's exact command | the commit after `d356a39` |
 | 21:00–21:41 | **Shreyash ran three checks himself** (362 OK, 8 of 8, 15 of 15) and sent his final words: what he checked, what is still missing, decision narrow, transfer reflection, Frictional entry 3 and **his signature on the submission, not on full operation** | `9bd0c97`, the final commit |
-| 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, `581809a` |
+| 21:45–21:55 | the same helper agent re-graded `41f45ce`: an estimated 95/100 ([second grade estimate](evidence/grade-estimate-2-2026-12-13.md)) | n/a |
+| 22:02–22:1x | Shreyash's last words: remove his past grade from the final version, his "How", his Gap Account, a Frictional line, his claim-edge judgment, tracker and inputs retention, and **his approval of the final commit, push and submission, not full operation**; then the final privacy scan and checks | the final commit |
 
 ## What Shreyash decided at the end
 
@@ -193,6 +195,10 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 **His decision, restated at the end** (21:41 EST, [`inputs/answers-round6-2026-12-13.md`](inputs/answers-round6-2026-12-13.md), "3. Final decision — Narrow"):
 
 > I approve using the agent to find, filter and prepare job postings. Tracker writes should remain disabled until the approval bypass is fixed. Applying and contacting recruiters stay with me.
+
+**His final decision** (22:02 EST, [`inputs/answers-round7-2026-12-13.md`](inputs/answers-round7-2026-12-13.md)):
+
+> My decision remains narrow. I approve the final commit, GitHub push and assignment submission after the final checks and privacy scan. I do not approve full operation of the agent.
 
 ## Sign-off — Job-Search Agent 5
 
@@ -247,15 +253,17 @@ I expected the reviewer to confirm my predictions, but it found problems I had m
 Signed: Shreyash Yadav  
 Date: December 13, 2026
 
+**How** (added at 22:02 EST, [`inputs/answers-round7-2026-12-13.md`](inputs/answers-round7-2026-12-13.md)):
+
+I made the predictions and approval decisions before the code was written. Claude Code wrote the code, tests and documents. I ran the three final checks myself and reviewed the reported results and limitations before making my final decision.
+
 *Claude Code's notes, not his words:*
 
 - His round-4 sign-off above says *"the original two-posting proposal"*. The record shows his yes is
   for proposal `4c91d50b32ba`, rebuilt at 19:41 EST after the first proposal, `f2b7cfd74a94`, expired
   unanswered. He did not change those words.
-- The grading run asked for the sign-off's "How" to say which parts were done with Claude's help. His
-  final words do not say. The record does: Claude Code wrote the code, the tests and the documents;
-  he gave the decisions, the predictions, the judgments and these words, and he ran the three checks
-  himself.
+- The grading run asked for the sign-off's "How" to say which parts were done with Claude's help. He
+  added it at 22:02 EST, above.
 
 ## Earlier work
 

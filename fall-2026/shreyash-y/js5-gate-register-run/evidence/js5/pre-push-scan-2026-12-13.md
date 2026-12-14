@@ -12,3 +12,15 @@ Scope: every file git tracks in this folder (642 files), searched with git grep.
 - Real résumé, contacts, real tracker: none (no such files; the only persona is Alex Morgan, fictional)
 
 **Result:** nothing sensitive, no credentials, no private data beyond Shreyash's name, his typed decision reason and his answers, which he chose to keep (19:39 EST) and approved pushing (19:56 EST, `inputs/answers-round2-2026-12-13.md`).
+
+## Second scan, 2026-12-13 22:04 EST, before the final commit (Shreyash's condition: "after the final checks and privacy scan")
+
+Scope: the staged final tree (git grep --cached).
+
+- Shreyash's past grade or the TA's deduction: **none left** (searched: 98.5, "took 0.5 off", "JS2 TA", "0.5 off for"). Both
+  grade reports now carry redaction notes. The unredacted text is still in git history (`d3c13b9`), and he chose not to have
+  the history rewritten.
+- Real email or school domain: none.
+- Credential patterns outside the tests, `data/` and `runs/`: none.
+- Absolute local paths in files changed since `d356a39`: none.
+- Phone numbers other than the fictional 555 number: none.
