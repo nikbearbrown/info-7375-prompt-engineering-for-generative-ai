@@ -36,3 +36,18 @@ For the rules arm and the full system: fits missed out of all fits, and non-fits
 
 ## E11 — recomputing
 One command rebuilds the report from the committed files — rules output, judge replies, revealed labels — and the result is byte-identical. Anyone can recompute the numbers; nobody has to trust them.
+
+## Amendment — 2026-12-14, before Build 3 starts
+Decided from Claude Code's Build 3 plan, which named eight points the cases above didn't cover. Committed before the build, not after.
+
+- E3 gains a group: postings where the rules cannot tell because a field is missing go to the judge with the kept postings. They were not rejected, so they never enter the random draw.
+- E3, risky cases: "exactly one condition" counts failed conditions only; a missing field is not a failure. More than 5 risky cases: the 5 lowest by the seeded rank.
+- E4 and E9, "committed" is checked through git — tracked and unchanged — not mere existence. prep_chat additionally refuses unless eval/final/rules.tsv, eval/final/judge_set.tsv and eval/judge_prompt_v2.txt are committed and unchanged, so git history proves the judge set and prompt were fixed before the first chat.
+- E10: an unclear verdict counts as not kept — a fit marked unclear counts as missed, a non-fit marked unclear does not count as kept, only "worth" is kept. The report prints per arm "fits marked unclear: n", separating missed-because-rejected from missed-because-unsure.
+- E9: revealed labels go to vault/final_labels.tsv, the name the committed hash file already carries, so shasum -a 256 -c final_labels.sha256 inside vault/ verifies without me.
+- E4: a missing field in the judge's block shows (missing), as label_view showed me. The judge sees what I saw.
+- E11 changes: Plain rebuild works from the final folder alone, reading only files inside the final folder, saved checker results and revealed labels, checking the report byte for byte. rebuild --from-corpus additionally recomputes the rules and re-checks every reply when the sibling corpus folders exist. Each mode prints which mode ran. Trade-off accepted: plain mode trusts the checker results saved with each reply, so a stranger holding only the zip can still recompute.
+- E7: save_reply records the abstention itself when the retry fails; no separate command.
+- E5: save_reply takes a required --chat argument, saved as my own statement of how the chat was run. The tool does not stamp "fresh Incognito chat" by itself; it cannot know, and the record should not claim what the code can't back up.
+- The committed eval/judge_prompt_v2.txt is the prompt to use. Its SKILLS line was tightened on purpose before FINAL-CP12, after checking against FILTER.md §5.
+- Tests: the full suite passes outside a git repo; git-check tests make their own temporary repo and skip with a stated reason if git is missing. Every E test checks one case that works and one that must refuse or catch a problem.
