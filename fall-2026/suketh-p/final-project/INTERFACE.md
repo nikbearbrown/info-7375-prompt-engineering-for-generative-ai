@@ -114,6 +114,10 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
   - Each refusal is `{"turn", "action", "kind", "category", "rule", "reasons"}`. `action` is the action's place in the reply, from 1, or `None` for a reply that could not be read. The rules are the action policy's five, and `malformed` (the menu's shape), `record-check` (the record check's reasons), `already resolved` (an action on a category that already has its record or abstention), `actions-per-call` (an action past the limit for one reply), `lookup-limit` (a lookup past this posting's budget), `lookup-unavailable`, and `reply` (a reply that is not the JSON, or a transport error).
   - A stored record carries the record check's `flags`. A sponsorship abstention `not stated` is stored with rule 5's sentence; code supplies the words.
   - A turn in which nothing was accepted, an empty `actions` list included, counts toward `refused`. Actions after an `escalate`, or after a `gone` lookup, in the same reply are not run.
+- **Changed 2026-12-13, 22:51 EST (review fix 5):** what code says about a reply goes into the next prompt, and a replay must send the same prompts on every Python.
+  - A reply that is not valid JSON is refused (rule `reply`) with the one fixed reason `the reply is not valid JSON`, never the parser's words, which differ between Python versions. The trace event for that turn has one more key, `reply_detail`, with the parser's words, for a person; it never reaches a prompt.
+  - A reply holding a lone surrogate (for example `"\ud800"`), which Python's parser accepts but no UTF-8 prompt or file can hold, is not valid JSON either.
+  - Refusal reasons quote a reply's words as JSON (`unknown category "salary"`), never with Python's `repr()` (`'salary'`), whose escapes follow each Python's Unicode version.
 
 **`gate.new_proposal(proposal_id, results, *, issued_at)`** returns the proposal as a dict. `results` is a list of `read_posting` outcomes, each with its posting under `"posting"`, at most 8 per proposal.
 

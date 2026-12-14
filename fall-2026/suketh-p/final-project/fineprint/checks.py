@@ -30,7 +30,7 @@ The check never decides anything about Alex: that is decide's work, by the stude
 import re
 
 from fineprint.text import blocks, find_block, heading_above, sentence_of, spanned_text
-from fineprint.tools import shape_problems
+from fineprint.tools import quoted, shape_problems
 from jobwatch.evidence import plain, quote_found
 from jobwatch.location import US_STATES
 
@@ -93,7 +93,7 @@ def check_record(record, posting):
     """{"ok": bool, "reasons": [...], "flags": [...]} for one proposed record."""
     problems = shape_problems(record)
     if not problems and record.get("kind") != "record":
-        problems = [f"malformed: check_record checks records, not a {record.get('kind')!r} action"]
+        problems = [f"malformed: check_record checks records, not a {quoted(record.get('kind'))} action"]
     if problems:
         return {"ok": False, "reasons": problems, "flags": []}
     field = record["source_field"]

@@ -219,6 +219,8 @@ def read_posting(posting, background, send, *, approval=None, budget=None, looku
             loop.refusals.append(refusal)
             event.update(reply=f"could not be read: {_short(error)}", actions=[], checks=[], refusals=[refusal],
                          lookups=[], resolved=[], not_run=[])
+            if getattr(error, "detail", None):
+                event["reply_detail"] = _short(error.detail)         # the parser's words: the trace only
             bad_in_a_row, refused_in_a_row = bad_in_a_row + 1, 0
             feedback = [refusal]
             last_error = _short(error)

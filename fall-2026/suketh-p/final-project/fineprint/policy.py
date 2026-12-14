@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fineprint.boards import GREENHOUSE, Board
-from fineprint.tools import ACTIONS
+from fineprint.tools import ACTIONS, quoted
 from jobwatch.errors import PolicyDenied
 
 ALLOWED_HOSTS = frozenset({"boards-api.greenhouse.io", "api.ashbyhq.com"})
@@ -172,7 +172,7 @@ def check_action(action, state, approval=None):
     {"run_id": ..., "lookups": N}, N being the lookups the run has left."""
     kind = action.get("kind") if isinstance(action, dict) else None
     if not isinstance(kind, str) or kind not in ACTIONS:
-        given = f"kind {kind!r}" if isinstance(action, dict) else f"{type(action).__name__} {action!r}"
+        given = f"kind {quoted(kind)}" if isinstance(action, dict) else f"{type(action).__name__} {quoted(action)}"
         raise PolicyDenied("unknown-action", f"{given} is not on the menu ({', '.join(ACTIONS)})")
     if kind == "finish":
         unresolved = [str(category) for category in state["unresolved"]]
@@ -193,10 +193,10 @@ def _check_lookup(action, state, approval):
     url = action.get("url")
     own = own_address(state["posting"])
     if own is None:
-        raise PolicyDenied("lookup-address", f"{url!r}: this posting has no own address to look up "
+        raise PolicyDenied("lookup-address", f"{quoted(url)}: this posting has no own address to look up "
                                              f"(only a Greenhouse posting with a numeric key has one)")
     if url != own:
-        raise PolicyDenied("lookup-address", f"{url!r} is not this posting's own address, {own}")
+        raise PolicyDenied("lookup-address", f"{quoted(url)} is not this posting's own address, {own}")
     used = state["lookups_used"]
     if type(used) is not int or used >= LOOKUPS_PER_POSTING:
         raise PolicyDenied("lookup-limit", f"this posting has had {used!r} lookup(s); "

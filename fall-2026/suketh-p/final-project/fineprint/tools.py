@@ -10,6 +10,13 @@ record, abstain, lookup, escalate or finish. The shapes are INTERFACE.md's ("The
   each starting "malformed:". It never raises, whatever the action holds. A kind outside the menu
   is not a shape problem: the action policy refuses it (fineprint/policy.py, rule unknown-action).
 
+What these say goes into the next prompt, and a replay must send the same prompts on every Python
+(review fix 5, 2026-12-13). So a reply that is not valid JSON gets one fixed text, NOT_JSON, never
+the parser's words, which differ between Python versions (ReplyError.detail keeps them for the
+trace); a reply holding a lone surrogate, which no UTF-8 prompt or file can hold, is not valid JSON
+either; and a reply's words are quoted back as JSON (quoted), never by repr(), whose escapes follow
+the Unicode version each Python ships with.
+
 Nothing here checks a quote against the posting (fineprint/checks.py) or compares anything with
 Alex's background (fineprint/decide.py). Every value Claude may give is listed in VALUE_KEYS; a
 key the menu does not have (for example "meets" or "outcome") is malformed, so nothing in a reply
@@ -85,8 +92,22 @@ _MONTH = re.compile(r"[0-9]{4}-(0[1-9]|1[0-2])")
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
+NOT_JSON = "the reply is not valid JSON"
+
+
 class ReplyError(ValueError):
-    """A reply that is not the JSON object {"actions": [...]}."""
+    """A reply that is not the JSON object {"actions": [...]}. Its text is fixed words, the same on
+    every Python; `detail` keeps the parser's own words, for the trace only."""
+
+    def __init__(self, message, detail=None):
+        super().__init__(message)
+        self.detail = detail
+
+
+def quoted(value, limit=60):
+    """A reply's value as code quotes it back: JSON, cut to `limit` characters (None: whole)."""
+    text = json.dumps(value, ensure_ascii=False, default=str)
+    return text if limit is None or len(text) <= limit else text[:limit - 3] + "..."
 
 
 def _refuse_constant(name):
@@ -100,7 +121,11 @@ def parse_reply(text):
     try:
         data = json.loads(text, parse_constant=_refuse_constant)
     except (ValueError, RecursionError) as error:
-        raise ReplyError(f"the reply is not JSON ({error})") from None
+        raise ReplyError(NOT_JSON, detail=f"{type(error).__name__}: {error}") from None
+    try:
+        json.dumps(data, ensure_ascii=False).encode("utf-8")
+    except (UnicodeEncodeError, RecursionError, ValueError):
+        raise ReplyError(NOT_JSON, detail="a string in it holds a lone surrogate, which is not Unicode text") from None
     if not isinstance(data, dict):
         raise ReplyError('the reply is JSON but not an object of the form {"actions": [...]}')
     actions = data.get("actions")
@@ -153,22 +178,17 @@ def _allowed(spec, value):
 
 def _spec_words(spec):
     if isinstance(spec, tuple):
-        return " or ".join("null" if v is None else repr(v) for v in spec)
+        return " or ".join(quoted(v) for v in spec)
     return spec
-
-
-def _shown(value):
-    text = json.dumps(value, ensure_ascii=False, default=str)
-    return text if len(text) <= 60 else text[:57] + "..."
 
 
 def _value_problems(where, keys, value):
     problems = []
     for key, given in value.items():
         if key not in keys:
-            problems.append(f"malformed: {where} has no key {key!r}; its keys are {', '.join(keys)}")
+            problems.append(f"malformed: {where} has no key {quoted(key)}; its keys are {', '.join(keys)}")
         elif not _allowed(keys[key], given):
-            problems.append(f"malformed: {where} {key!r} must be {_spec_words(keys[key])}, not {_shown(given)}")
+            problems.append(f"malformed: {where} {quoted(key)} must be {_spec_words(keys[key])}, not {quoted(given)}")
     return problems
 
 
@@ -177,15 +197,16 @@ def _record_problems(action):
     category = action.get("category")
     known_category = isinstance(category, str) and category in CATEGORIES
     if "category" in action and not known_category:
-        problems.append(f"malformed: unknown category {category!r}; the categories are {', '.join(CATEGORIES)}")
+        problems.append(f"malformed: unknown category {quoted(category)}; the categories are {', '.join(CATEGORIES)}")
     for key in ("claim", "quote"):
         if key in action and not _is_text(action[key]):
             problems.append(f"malformed: {key} must be non-empty text, not {_type(action[key])}")
     if "source_field" in action and action["source_field"] not in SOURCE_FIELDS:
-        problems.append(f"malformed: source_field {action['source_field']!r} is not one of {', '.join(SOURCE_FIELDS)}")
+        problems.append(f"malformed: source_field {quoted(action['source_field'])} is not one of "
+                        f"{', '.join(SOURCE_FIELDS)}")
     strength = action.get("strength")
     if "strength" in action and not (isinstance(strength, str) and strength in STRENGTHS):
-        problems.append(f"malformed: strength {strength!r} is not one of {', '.join(STRENGTHS)}")
+        problems.append(f"malformed: strength {quoted(strength)} is not one of {', '.join(STRENGTHS)}")
     either_or = strength == "either_or"
 
     if "alternatives" in action:
@@ -219,7 +240,7 @@ def _record_problems(action):
                 needed = ()
             for key in needed:
                 if key not in value:
-                    problems.append(f"malformed: the {category} value needs {key!r}")
+                    problems.append(f"malformed: the {category} value needs {quoted(key)}")
     return problems
 
 
@@ -231,15 +252,16 @@ def shape_problems(action):
     if not isinstance(kind, str) or kind not in ACTIONS:
         return []                              # outside the menu: the action policy refuses it
     allowed = ACTION_KEYS[kind]
-    problems = [f"malformed: a {kind} action has no key {key!r}; its keys are {', '.join(allowed)}"
+    problems = [f"malformed: a {kind} action has no key {quoted(key)}; its keys are {', '.join(allowed)}"
                 for key in action if key not in allowed]
-    problems += [f"malformed: a {kind} action needs {key!r}" for key in allowed if key not in action]
+    problems += [f"malformed: a {kind} action needs {quoted(key)}" for key in allowed if key not in action]
     if kind == "record":
         problems += _record_problems(action)
     elif kind == "abstain":
         category = action.get("category")
         if "category" in action and not (isinstance(category, str) and category in CATEGORIES):
-            problems.append(f"malformed: unknown category {category!r}; the categories are {', '.join(CATEGORIES)}")
+            problems.append(f"malformed: unknown category {quoted(category)}; the categories are "
+                            f"{', '.join(CATEGORIES)}")
         if "reason" in action and not _is_text(action["reason"]):
             problems.append(f"malformed: reason must be non-empty text, not {_type(action['reason'])}")
     elif kind == "lookup":
