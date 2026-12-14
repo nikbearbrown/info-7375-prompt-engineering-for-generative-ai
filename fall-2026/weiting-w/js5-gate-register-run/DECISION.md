@@ -14,7 +14,7 @@ what each would have meant.
 | a posting stating plainly that it cannot sponsor a visa was **proposed**, against my own prediction | `reports/evalset.md` E6 | a second attribute the agent does not read at all |
 | the corpus contains exactly one real authorization restriction, on a posting gated at the title, so that path has never run on real data | `tests/test_findings.py` | the abstentions in JS4 were right for a reason worse than I thought |
 | 14 of 14 review findings judged genuine | `packet/09-audit-note.md` §2 | the documents claimed more than the code did, repeatedly |
-| the gate itself does what it says: P1–P8, four outcomes, single use, and it refused the controlled failure | `tests/`, `reports/controlled-failure.md` | the approval machinery is not the problem |
+| the gate itself does what it says: P1–P8, four outcomes, single use, and it refuses the controlled failure | `tests/`; and `reports/controlled-failure.md` once the supervised run has written it | the approval machinery is not the problem |
 
 Two things are true at once. The gate works. The thing it gates is defective.
 

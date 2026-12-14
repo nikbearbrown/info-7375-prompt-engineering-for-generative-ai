@@ -56,7 +56,7 @@ intended postings got through and not what else came with them.
 | tests | **63**, in two environments — see [`reports/environments.txt`](reports/environments.txt) |
 | evaluation set | 7 cases, 4 skipped, **skip rate 57%**; `G4_location` evaluated for **none** of them; **2 of my 7 predictions wrong** |
 | fool the agent | 3 SEEDED postings, **2 got through**; F3 scored 10 with Berlin never examined; 1 prediction wrong |
-| controlled failure | predicted, triggered, P4 passed while P5 failed, refused `R-BYTES`, restored and re-checked |
+| controlled failure | predicted before any gate code existed; the predicted behaviour is pinned by a test. **Whether the supervised run has been performed is decided by whether `reports/controlled-failure.md` exists** — this row does not assert it |
 | claim graph | 18 claims, 1 orphan, **1 claim removed** |
 | link check | every packet link resolved and every "contains" citation opened |
 | review | 14 findings, **14 judged genuine**, by a read-only Claude session |
@@ -101,7 +101,7 @@ No network, in either phase. Everything reads committed captures from 2026-10-31
 
 ## The honest summary
 
-The gate works: eight predicates, four outcomes, single use, and it refused the
+The gate works: eight predicates, four outcomes, single use, and it refuses the
 controlled failure exactly as predicted. The thing it gates was defective, and the
 documents around it claimed more than the code did — fourteen times, by a reviewer's
 count, all fourteen of which I judged genuine. The decision is **narrow**, not ship.
