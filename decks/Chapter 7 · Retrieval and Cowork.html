@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 7: Retrieval and Cowork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 7: Retrieval and Cowork">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Retrieval and Cowork" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · What reaches Claude</p>
+  <h1 class="t-open e1">Retrieval and Cowork</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">The nearest passage may still fail to answer the question.</p>
+  <aside class="notes"><p>Chapter 6 reviewed a proposed change against its diff and tests. Here we move earlier in the pipeline: which source material reached the system that proposed the change or report? A clean review packet can't recover a passage that was never in the corpus or was ranked out of context. Debugging generation alone won't repair a missing source.</p><p>The Python retriever runs offline. A later Claude Cowork task can use the selected passages, but this chapter doesn't claim to reproduce Cowork internals.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="One query finds its passage; one finds nothing" aria-label="Introduction">
+  <p class="eyebrow e1">Two constructed queries</p>
+  <p class="t-intro e1">“office hours” finds “Office hours by appointment.” “tuition refund” finds nothing, though the only relevant document says “fee reimbursement.”</p>
+  <p class="p-intro e2">Put Claude downstream of either one. It writes a fluent answer from whatever reached it, and nothing it received says what was left out.</p>
+  <aside class="notes"><p>In the first case every step worked, and a human still has to ask whether “by appointment” says when to show up. In the second, a step quietly dropped the only source that mattered, and nothing in the output says so. The sentence reads the same whether the evidence was complete or not.</p></aside>
+</section>
+
+<!-- 3 · Two queries -->
+<section class="slide k-chart" data-title="A match that's on topic, and a miss that's silent" aria-label="Animated chart: two queries scored">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · The two cases</p>
+  <h2 class="t-fig e1">The retriever reports what it found. It never reports what it missed.</h2>
+  <svg class="chart" data-viz="twoqueries" viewBox="0 0 1480 600" role="img" aria-labelledby="v3t v3d">
+    <title id="v3t">Cosine scores for two queries against their documents</title>
+    <desc id="v3d">The query office hours scores 0.8165, two over the square root of six, against office hours appointment, and that document is returned. The query tuition refund scores zero against fee reimbursement, because the two share no token, so the result list is empty. A human sees the relationship; the representation sees none, and the empty list carries no explanation.</desc>
+  </svg>
+  <p class="caption e3">Constructed fixtures from research/worked-examples.json (chapters.07), scored in the browser by a port of the reference; Python 3.12.3 gives the same values.</p>
+  <aside class="notes"><p>These are results of the displayed count-vector implementation, not measurements of Claude Cowork, neural embeddings, or human semantic understanding.</p><p class="why"><strong>Why this moves:</strong> the first query's score bar grows and its document is selected; the second query's bar never leaves zero and its result box stays empty. Watching the second panel produce nothing, with no message, is the silent omission the chapter is about.</p></aside>
+</section>
+
+<!-- 4 · Three jobs -->
+<section class="slide k-text" data-title="Retrieval makes the most decisions and leaves the fewest traces" aria-label="Three jobs at retrieval">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 7 · Where the three jobs bite hardest</p><h2 class="t-text">Retrieval makes the most decisions and leaves the fewest traces</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Conduct:</strong> you decide what reaches Claude's context before the task runs: what counts as similar, what's eligible, how many results.</li>
+    <li class="e2"><strong>Check:</strong> relevance is not entailment, and ranking turns scores into omissions.</li>
+    <li class="e3"><strong>Drive:</strong> Claude ranks and quotes. What a source means in the world is your reading.</li>
+  </ul>
+  <aside class="notes"><p>Ranking passages by similarity is pattern and association, the work Irreducibly Human places in its first tier, where the machine wins in bounded, well-specified settings. A ten-line scoring function does it faster than you will. What stays with you is the specification and the audit: what the ranking left out, and whether the winning passage says what the answer claims.</p></aside>
+</section>
+
+<!-- 5 · Seven stages -->
+<section class="slide k-diagram" data-title="Seven narrowing stages, five silent" aria-label="Diagram: the chain of omissions">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · What reaches Claude is the end of a chain of omissions</p>
+  <h2 class="t-fig e1">Seven decisions shape the answer. Five leave nothing in the prose.</h2>
+  <svg class="dg" viewBox="0 0 1400 600" role="img" aria-labelledby="c5t c5d" data-reveal>
+    <title id="c5t">Seven narrowing stages from a stack of documents to a sentence in a report</title>
+    <desc id="c5d">Eligibility, which sources may be used, decided by you. Ingestion, whether an eligible file became text. Representation, which differences can matter. Scoring and cutoff, which candidates rank, score zero or fall below k. Selection into context, what Claude is shown. Each of these five shows nothing in the final prose. Use, which shown passages the answer relies on, decided by Claude while generating, shows a citation if you required one. Claim, what the report says it established, shows in the verbs.</desc>
+    <g data-at="0"><text class="lbl-s" x="0" y="26">STAGE</text><text class="lbl-s" x="300" y="26">WHAT IT DECIDES</text><text class="lbl-s" x="760" y="26">WHO DECIDES IT HERE</text><text class="lbl-s" x="1140" y="26">WHAT THE PROSE SHOWS</text>
+      <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/></g>
+    <g data-at="300"><text class="cap27" x="0" y="96">Eligibility</text><text class="body-s" x="300" y="96">Which sources may be used at all</text><text class="body-s" x="760" y="96">You, by permission and scope</text><text class="body redtext" style="font-weight:700" x="1140" y="96">Nothing</text><line class="hair" x1="0" y1="122" x2="1400" y2="122"/></g>
+    <g data-at="600"><text class="cap27" x="0" y="172">Ingestion</text><text class="body-s"><tspan x="300" y="164">Whether an eligible file became</tspan><tspan x="300" y="190">text in the corpus</tspan></text><text class="body-s"><tspan x="760" y="164">The loading step, or you if</tspan><tspan x="760" y="190">you inspect it</tspan></text><text class="body redtext" style="font-weight:700" x="1140" y="172">Nothing</text><line class="hair" x1="0" y1="212" x2="1400" y2="212"/></g>
+    <g data-at="900"><text class="cap27" x="0" y="256">Representation</text><text class="body-s" x="300" y="256">Which differences between texts can matter</text><text class="body-s" x="760" y="256">The vectorizer you chose</text><text class="body redtext" style="font-weight:700" x="1140" y="256">Nothing</text><line class="hair" x1="0" y1="282" x2="1400" y2="282"/></g>
+    <g data-at="1200"><text class="cap27" x="0" y="332">Scoring, cutoff</text><text class="body-s"><tspan x="300" y="324">Which candidates rank, which score</tspan><tspan x="300" y="350">zero, which fall below k</tspan></text><text class="body-s" x="760" y="332">The scoring rule and k</text><text class="body redtext" style="font-weight:700" x="1140" y="332">Nothing</text><line class="hair" x1="0" y1="372" x2="1400" y2="372"/></g>
+    <g data-at="1500"><text class="cap27" x="0" y="416">Into context</text><text class="body-s"><tspan x="300" y="408">What Claude is shown, after any</tspan><tspan x="300" y="434">further filter or manual choice</tspan></text><text class="body-s" x="760" y="416">You, or the tool you used</text><text class="body redtext" style="font-weight:700" x="1140" y="416">Nothing</text><line class="hair" x1="0" y1="456" x2="1400" y2="456"/></g>
+    <g data-at="1800"><text class="cap27" x="0" y="500">Use</text><text class="body-s" x="300" y="500">Which shown passages the answer relies on</text><text class="body-s" x="760" y="500">Claude, while generating</text><text class="body-s"><tspan x="1140" y="492">A citation, if you</tspan><tspan x="1140" y="518">required one</tspan></text><line class="hair" x1="0" y1="540" x2="1400" y2="540"/></g>
+    <g data-at="2100"><text class="cap27" x="0" y="580">Claim</text><text class="body-s" x="300" y="580">What the report says it established</text><text class="body-s" x="760" y="580">Whoever signs it</text><text class="body-s" x="1140" y="580">The verbs</text></g>
+  </svg>
+  <p class="caption e3">A reviewer who starts by judging the answer starts where all seven decisions have already happened and none is visible.</p>
+  <aside class="notes"><p>A citation asserts a relationship rather than showing it. Computational Skepticism makes the same point about datasets: you can't compute the missingness of rows that never existed. Ingestion is our join, and a score table is our histogram: precise about what arrived, silent about what didn't.</p><p class="why"><strong>Why this moves:</strong> the stages arrive in pipeline order and the red “Nothing” keeps repeating down the last column, so the audience feels how much has happened before the first visible trace.</p></aside>
+</section>
+
+<!-- 6 · Section -->
+<section class="slide k-section" data-title="A representation decides what can match" aria-label="Section: representation">
+  <p class="eyebrow e1">Representation</p>
+  <h2 class="t-section e1">A representation decides what can match</h2>
+  <p class="sub-section e2">Everything it drops is invisible to every later stage.</p>
+  <aside class="notes"><p>Before any ranking, someone chooses which features of a text survive into the thing being compared. The right question isn't whether the representation is intelligent. It's whether its retained features are adequate for the evidence-selection task, and whether its misses are visible to the workflow.</p></aside>
+</section>
+
+<!-- 7 · Tokenize -->
+<section class="slide k-chart" data-title="From text to a count vector" aria-label="Animated chart: tokenization and counting">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · vector(text)</p>
+  <h2 class="t-fig e1">Lowercase, extract word tokens, count. Order and case are gone.</h2>
+  <svg class="chart" data-viz="tokenize" viewBox="0 0 1480 600" role="img" aria-labelledby="v7t v7d">
+    <title id="v7t">Four strings tokenized and counted by the reference vector function</title>
+    <desc id="v7d">Office office hours lowercases to three tokens and counts office two, hours one. Hours office gives the same counts as office hours: word order is discarded. Don't stop splits into don, t and stop at the apostrophe. Fee-reimbursement splits into fee and reimbursement at the hyphen. Snake_case stays one token, because the underscore counts as a word character.</desc>
+  </svg>
+  <p class="caption e3">The pattern \b\w+\b, run in the browser. JavaScript's \w is ASCII-only and Python's is Unicode, so they agree only on ASCII fixtures like these.</p>
+  <aside class="notes"><p>The test vector("Hi HI")["hi"] == 2 checks lowercasing and counting for one case. It doesn't prove capitalization is irrelevant to meaning. If a task depends on proper nouns, acronyms or case-sensitive identifiers, revisit the decision; the person best placed to is the one who knows which differences matter.</p><p class="why"><strong>Why this moves:</strong> each string is transformed in place, from text to tokens to counts, so the audience watches order and case disappear at a specific step, and sees the apostrophe and hyphen split before the counts are taken.</p></aside>
+</section>
+
+<!-- 8 · Cosine -->
+<section class="slide k-chart" data-title="Cosine from first principles: 2 / √6" aria-label="Animated chart: the cosine hand calculation">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Figure 7.1</p>
+  <h2 class="t-fig e1">Compute one score by hand. It's the number people quote and nobody rechecks.</h2>
+  <svg class="chart" data-viz="cosine" viewBox="0 0 1480 600" role="img" aria-labelledby="v8t v8d">
+    <title id="v8t">The cosine similarity between office hours and office hours appointment, step by step</title>
+    <desc id="v8d">Over the vocabulary office, hours, appointment, the query vector is one, one, zero and the document vector is one, one, one. Matching products are one, one and zero, so the dot product is two. The query length is the square root of two and the document length the square root of three. Cosine is two over the square root of six, 0.8164965809. This measures lexical overlap under one representation; whether the document supports a claim is a separate check.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser; the research run records the same decimal. Normalized dot product per the Stanford IR text, used here as a small lexical example.</p>
+  <aside class="notes"><p>The dot product multiplies matching coordinates and sums them; tokens absent from one side contribute zero. It grows when vectors grow, so the implementation normalizes by both lengths. An empty side returns 0.0, a convention that avoids division by zero, not a finding that an empty query is meaningful.</p><p>Have students write this calculation in their workspace before running anything. If any implementation, theirs or Claude's, returns a different number for this pair, they know which one to distrust.</p><p class="why"><strong>Why this moves:</strong> each intermediate quantity appears in the order it's computed, products, sum, lengths, ratio, so the final decimal arrives as the end of a visible derivation rather than an authority.</p></aside>
+</section>
+
+<!-- 9 · Section -->
+<section class="slide k-section" data-title="Ranking turns scores into omissions" aria-label="Section: ranking">
+  <p class="eyebrow e1">Ranking</p>
+  <h2 class="t-section e1">Ranking turns scores into omissions</h2>
+  <p class="sub-section e2">Claude receives what retrieve returns and nothing else. Read the function as a policy about what to leave out.</p>
+  <aside class="notes"><p>The function scores every declared document, removes nonpositive scores, sorts best-first with the document key as tie-breaker, and takes at most k rows. It rejects a k that isn't exactly an int of at least one, so True is refused.</p></aside>
+</section>
+<!-- 10 · Audit view -->
+<section class="slide k-chart" data-title="The audit view: every document and its fate" aria-label="Animated chart: the audit view">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · The audit view</p>
+  <h2 class="t-fig e1">A list of winners hides the omissions. The audit view shows every document's fate.</h2>
+  <svg class="chart" data-viz="audit" viewBox="0 0 1480 600" role="img" aria-labelledby="v10t v10d">
+    <title id="v10t">Five documents scored against office hours with k equal to two</title>
+    <desc id="v10d">Office hours by appointment scores 0.707 and is selected. Office hours are held in room 210 scores 0.535 and is selected. The registrar's office closes at five and Hours of the library vary by term both score 0.267; they tie, the key breaks the tie, and both fall below the cutoff. Fee reimbursement requests take ten days scores zero and is dropped before the cutoff. retrieve returns only the two selected rows.</desc>
+  </svg>
+  <p class="caption e3">Constructed corpus, scored in the browser by the reference port and checked in Python 3.12.3. The audit view is the extension the gate asks for; the reference returns only winners.</p>
+  <aside class="notes"><p>Top-k introduces an exclusion even among positive matches. A zero score means no counted token overlap under this representation: the relevant source might be absent, present but phrased differently, or present with text the tokenizer represents poorly. Those are different failure locations with different repairs. Conversely, a high score doesn't prove adequacy.</p><p>Note “registrar's” tokenizes as registrar and s.</p><p class="why"><strong>Why this moves:</strong> every document is scored first, then the zero is filtered, then the list is sorted and the cutoff line drops in. Each fate is assigned at the step that causes it, which is exactly the information the returned list throws away.</p></aside>
+</section>
+
+<!-- 11 · Synonym -->
+<section class="slide k-chart" data-title="The synonym miss and a dangerous repair" aria-label="Animated chart: a synonym map">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Who gets to say two words mean the same thing?</p>
+  <h2 class="t-fig e1">A synonym map recovers the miss, and retrieves a travel reimbursement too</h2>
+  <svg class="chart" data-viz="synonym" viewBox="0 0 1480 600" role="img" aria-labelledby="v11t v11d">
+    <title id="v11t">Scores for tuition refund with and without a query-side synonym map</title>
+    <desc id="v11d">Without a map, tuition refund scores zero against both a refund-policy document that says fee reimbursement and a document about fee reimbursement for conference travel. With the map tuition to fee and refund to reimbursement applied to the query, the refund-policy document scores 0.471, and the travel document, which answers a different question, scores higher, 0.5. Recall rose; so did the distractors.</desc>
+  </svg>
+  <p class="caption e3">Constructed counterexample, not a real university rule. The map is applied to the query only, an asymmetry that is itself a design choice. Scores computed in the browser.</p>
+  <aside class="notes"><p>Claude can propose a map in seconds, and some proposals will be good. Proposing is Claude's work. Deciding is yours, because whether two words are interchangeable is a fact about the policy and population the words describe. Record the exact map, whether it applies to queries, documents or both, and who proposed each pair.</p><p class="why"><strong>Why this moves:</strong> the query's tokens are rewritten by the map in front of the audience, and both scores rise together. The useful match and the distractor arrive in the same motion, which is the tradeoff.</p></aside>
+</section>
+
+<!-- 12 · Section -->
+<section class="slide k-section" data-title="Relevance and entailment are separate checks" aria-label="Section: relevance and entailment">
+  <p class="eyebrow e1">Support</p>
+  <h2 class="t-section e1">Relevance and entailment are separate checks</h2>
+  <p class="sub-section e2">Retrieval asks what to inspect first. Evidence review asks whether a passage supports a specific claim.</p>
+  <aside class="notes"><p>The second question can't be collapsed into the first merely because the score is precise to ten decimal places.</p></aside>
+</section>
+
+<!-- 13 · Evidence table -->
+<section class="slide k-diagram" data-title="An evidence table that can say no" aria-label="Diagram: claim-to-source table">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Claim by claim</p>
+  <h2 class="t-fig e1">The passage is relevant to office hours. It doesn't say when they are.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 590" role="img" aria-labelledby="c13t c13d">
+    <title id="c13t">A claim-to-source table with four judgment labels</title>
+    <desc id="c13d">The selected passage is Office hours by appointment. The claim appointments are mentioned is supported. The claim office hours occur every Tuesday at two, highlighted, is insufficient: the passage is on topic but names no time. Below, the four labels defined in advance: supported, where a quoted passage states the claim within its scope, date and population; contradicted; insufficient, where the row names what is missing; and not reviewed. Only the person who read the original may mark a row supported.</desc>
+    <rect class="panel-q" x="0" y="0" width="1400" height="80"/>
+    <text class="lbl-s" x="28" y="32">SELECTED PASSAGE</text><text class="body" x="28" y="64">“Office hours by appointment.”</text><text class="body-s grey" x="760" y="64">score 0.707 for “office hours”: relevant, by this rule</text>
+    <text class="lbl-s" x="0" y="124">CLAIM IN THE ANSWER</text><text class="lbl-s" x="620" y="124">JUDGMENT</text><text class="lbl-s" x="860" y="124">NOTE</text>
+    <line class="ink-line" x1="0" y1="140" x2="1400" y2="140" style="stroke-width:1.5"/>
+    <text class="body" x="0" y="188">“Appointments are mentioned.”</text><text class="fn" x="620" y="188">supported</text><text class="body-s" x="860" y="188">The sentence states it</text>
+    <line class="hair" x1="0" y1="214" x2="1400" y2="214"/>
+    <rect class="hot" x="0" y="220" width="1400" height="84"/>
+    <text class="body" x="20" y="270">“Office hours are every Tuesday at two.”</text><text class="fn redtext" x="620" y="270">insufficient</text><text class="body-s"><tspan x="860" y="258">On topic; names no day or time.</tspan><tspan x="860" y="286">Narrow the claim, retrieve more, or abstain.</tspan></text>
+    <text class="lbl-s" x="0" y="360">LABELS, DEFINED BEFORE ANY REPORT ARRIVES</text>
+    <line class="ink-line" x1="0" y1="376" x2="1400" y2="376" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="420">supported</text><text x="230" y="420">A quoted passage states the claim, within its scope, date, and population</text>
+      <text class="fn" style="font-size:21px" x="0" y="462">contradicted</text><text x="230" y="462">A quoted passage states the opposite</text>
+      <text class="fn" style="font-size:21px" x="0" y="504">insufficient</text><text x="230" y="504">The nearest passage is on topic but doesn't resolve the claim; the row names what's missing</text>
+      <text class="fn" style="font-size:21px" x="0" y="546">not reviewed</text><text x="230" y="546">Nobody has compared this claim with a passage yet</text>
+    </g>
+    <text class="body-s grey" x="0" y="586">Only the person who read the original authorized source may mark a row supported.</text>
+  </svg>
+  <p class="caption e3">A document-level citation doesn't support every sentence in a paragraph. If the table can't represent a gap, it pressures the reviewer to hide one.</p>
+  <aside class="notes"><p>The format contract from Chapter 2 can require source identifiers. “Has a source identifier” is a different obligation from “is supported by that source.” When the selected context is insufficient, the correct result may be an abstention or a request for another source; a task packet should specify how insufficiency is represented so the system isn't pushed toward a fabricated completion.</p></aside>
+</section>
+
+<!-- 14 · Who labels -->
+<section class="slide k-text" data-title="Who runs the support check" aria-label="Who runs the support check">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 7 · The first opinion, run twice</p><h2 class="t-text">If the process that wrote the sentence vouches for its citation, nothing was checked</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">Claude can quote the passage, propose a label, and hunt for the sentence that would change it. That saves you the search.</li>
+    <li class="e2">The label in the table is the one you gave after reading the original. When you disagree with Claude's, write down the sentence that decides it.</li>
+    <li class="e3">“I read it differently” is not a check. <strong>“This sentence names the term but not the date”</strong> is.</li>
+  </ul>
+  <aside class="notes"><p>Irreducibly Human draws a line worth borrowing: a human correction adds signal when it names what the machine misses in this kind of case, and adds noise when it's a wordless hunch. The book draws it for validated imaging systems and statistical forecasts, not source labeling, so take it as a discipline for writing an override, not as evidence about Claude.</p><p>More context isn't automatically better: it can include the missing evidence, but also contradictions, irrelevant material, and more than a bounded task should expose. The goal is sufficient, authorized evidence with an inspectable selection path.</p></aside>
+</section>
+
+<!-- 15 · Section -->
+<section class="slide k-section" data-title="The gate: write the source list and the evidence rules first" aria-label="Section: the gate">
+  <p class="eyebrow e1">The gate</p>
+  <h2 class="t-section e1">Write the source list and the evidence rules first</h2>
+  <p class="sub-section e2">Two halves: a contract for the retriever, and a packet for the task. Both before anything runs.</p>
+  <aside class="notes"><p>The values in the gate are the author's choices for the constructed fixture; no model produced them, and none is special. Design first isn't design frozen: if ingestion turns up a source you didn't list, or a listed source is absent, that finding reopens the gate. Keep the original list, dated, and add the revision with its reason.</p></aside>
+</section>
+
+<!-- 16 · Gate half one -->
+<section class="slide k-diagram" data-title="Gate, half one: the retriever" aria-label="Diagram: the retriever contract">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · The gate, half one</p>
+  <h2 class="t-fig e1">The retriever's contract, and six wrong versions it must fail</h2>
+  <svg class="dg e2" viewBox="0 0 1400 590" role="img" aria-labelledby="c16t c16d">
+    <title id="c16t">The retriever's design, contract, wrong versions and permitted claim</title>
+    <desc id="c16d">Design: count vectors over lowercase word tokens, cosine score, zero scores dropped before the cutoff, ties by document key, default k of two. Contract: cosine is never negative; identical direction scores one; an empty side scores zero by convention; retrieve returns only positive scores, best first, ties in key order, at most k rows; it refuses a k that is not a positive integer, Booleans included; an audit view returns every document with its score and fate. Wrong versions, highlighted: worst-first sorting, insertion-order ties, an isinstance check that lets True through, ignoring k, no normalization, no zero filter. May claim: a ranking of overlap under one representation.</desc>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="40">Design</text><text><tspan x="230" y="32">Count vectors over lowercase \b\w+\b tokens; cosine as the score; zero scores dropped</tspan><tspan x="230" y="58">before the cutoff; ties broken by document key; default k of two</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="128">Contract</text><text><tspan x="230" y="104">Cosine is never negative; identical direction scores 1; an empty side scores 0.0 (a convention).</tspan><tspan x="230" y="130">retrieve returns only positive scores, best first, ties in key order, at most k rows; it refuses a</tspan><tspan x="230" y="156">k that isn't a positive int, and True isn't one. The audit view lists every document: selected,</tspan><tspan x="230" y="182">below the cutoff, or zero overlap.</tspan></text>
+    </g>
+    <line class="hair" x1="0" y1="82" x2="1400" y2="82"/><line class="hair" x1="0" y1="206" x2="1400" y2="206"/>
+    <rect class="hot" x="0" y="220" width="1400" height="170"/>
+    <text class="fn" style="font-size:21px" x="20" y="262">Wrong versions</text>
+    <g class="mono"><text class="mono" style="font-size:19px" x="250" y="262">1  sort worst-first</text><text class="mono" style="font-size:19px" x="250" y="298">2  break ties by insertion order</text><text class="mono" style="font-size:19px" x="250" y="334">3  check k with isinstance (True slips)</text>
+      <text class="mono" style="font-size:19px" x="820" y="262">4  ignore k beyond a fixed size</text><text class="mono" style="font-size:19px" x="820" y="298">5  drop the normalization</text><text class="mono" style="font-size:19px" x="820" y="334">6  drop the zero filter</text></g>
+    <text class="body-s" x="250" y="372">Each must fail at least one of your tests. If one survives, the gate isn't finished.</text>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="440">Failure</text><text x="230" y="440">One dated sentence: what you'd see if the retriever were wrong the way you most fear.</text>
+      <text class="fn" style="font-size:21px" x="0" y="504">May claim</text><text x="230" y="504">A ranking of overlap under one representation. Not relevant as a reader means it, not supported, not complete.</text>
+    </g>
+    <line class="hair" x1="0" y1="470" x2="1400" y2="470"/>
+    <text class="body-s grey" x="0" y="566">Next: run all six against the lesson's six tests, and against the tests this gate adds.</text>
+  </svg>
+  <p class="caption e3">Write these down so they're decisions on your record, not defaults you inherited.</p>
+  <aside class="notes"><p>The chapter's reading of the lesson's six tests: the relevance test has a single positive-scoring document, so best-first and worst-first return the same thing; no test has two equal scores; the invalid-k test uses zero, which isinstance also rejects; no test makes k smaller than the number of positive matches. Confirm by mutating a copy of the reference. Next slide does exactly that.</p></aside>
+</section>
+
+<!-- 17 · Mutants -->
+<section class="slide k-chart" data-title="Four of six wrong retrievers pass all six lesson tests" aria-label="Chart: wrong retrievers against the tests">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Confirm it by mutation</p>
+  <h2 class="t-fig e1">Four of the six wrong retrievers pass every lesson test</h2>
+  <svg class="chart" data-viz="mutants" viewBox="0 0 1480 600" role="img" aria-labelledby="v17t v17d">
+    <title id="v17t">Six lesson tests and four targeted tests against the reference and six wrong retrievers</title>
+    <desc id="v17d">Columns: the reference, worst-first sorting, insertion-order ties, an isinstance check on k, a fixed-size cutoff that ignores k, no normalization, and no zero filter. No normalization fails the identical-direction test, and no zero filter fails the relevance and zero-overlap tests. The other four pass all six lesson tests. Four targeted tests each catch one: equal scores returned in key order, k equal to True refused, k smaller than the number of positive matches, and best-first order with two positive documents.</desc>
+  </svg>
+  <p class="caption e3">JavaScript ports tested live in the browser; the same results in Python 3.12.3. The six lesson tests are reconstructed from the chapter's description.</p>
+  <aside class="notes"><p>The chapter's analysis holds exactly: the four survivors are the four gaps it names. The two that fail are caught for the reasons you'd expect: dropping normalization breaks the identical-direction test (a b versus a b a b scores 2, not 1), and dropping the zero filter returns zero-overlap rows.</p><p class="why"><strong>Why this moves:</strong> the lesson rows fill first and four columns stay green, so the reassurance comes before the outline names it. The targeted rows then land, each catching one survivor.</p></aside>
+</section>
+
+<!-- 18 · Gate half two -->
+<section class="slide k-diagram" data-title="Gate, half two: the task packet" aria-label="Diagram: the task-packet gate">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · The gate, half two</p>
+  <h2 class="t-fig e1">Write the list of sources you expect before you ingest anything</h2>
+  <svg class="dg e2" viewBox="0 0 1400 590" role="img" aria-labelledby="c18t c18d">
+    <title id="c18t">The task-packet half of the gate</title>
+    <desc id="c18d">Expected sources, highlighted: title or identifier, owner, version or date, why each is authorized, and how many items the corpus should hold, dated before ingestion and written from your knowledge of the task, not from Claude's. Claims: one sentence per question, each small enough for one passage to support or not. Evidence rules: the four labels and who may mark a row supported. Abstention rule and its counterexample. May claim: under this corpus and these rules, these claims were supported by these passages.</desc>
+    <rect class="hot" x="0" y="0" width="1400" height="190"/>
+    <text class="fn" style="font-size:21px" x="20" y="40">Expected sources</text>
+    <text class="body-s"><tspan x="260" y="40">Title or identifier, owner, version or date, why it's authorized, and the number of items</tspan><tspan x="260" y="68">you expect. Dated, before ingestion, written from your knowledge of the task.</tspan></text>
+    <text class="body-s"><tspan x="260" y="112">Don't ask Claude what the corpus should contain first: its answer is built from the task</tspan><tspan x="260" y="140">description you gave it. Then ask of each: easiest to gather, or needed? Current version?</tspan><tspan x="260" y="168">An original, or a summary someone, or some model, wrote about it?</tspan></text>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="238">Claims</text><text x="260" y="238">One sentence per question, small enough for one passage to support or not. Split any “and.”</text>
+      <text class="fn" style="font-size:21px" x="0" y="300">Evidence rules</text><text><tspan x="260" y="292">Supported, contradicted, insufficient, not reviewed, defined before any report. Only the reader</tspan><tspan x="260" y="318">of the original may mark supported. When the sources don't say, the report says so.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="386">Abstention rule</text><text><tspan x="260" y="378">“Refuse when nothing scores above zero,” plus the positive-scoring case it wrongly lets through,</tspan><tspan x="260" y="404">the case a stricter threshold wrongly refuses, and what review remains.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="466">May claim</text><text x="260" y="466">“Under this corpus and these rules, these claims were supported by these passages.”</text>
+    </g>
+    <g><line class="hair" x1="0" y1="264" x2="1400" y2="264"/><line class="hair" x1="0" y1="344" x2="1400" y2="344"/><line class="hair" x1="0" y1="430" x2="1400" y2="430"/><line class="hair" x1="0" y1="494" x2="1400" y2="494"/></g>
+    <text class="body" x="0" y="550">The gap between the list you dated and the inventory you found is the most informative thing the exercise produces.</text>
+  </svg>
+  <p class="caption e3">Not “comprehensive” unless your inventory justifies the word.</p>
+  <aside class="notes"><p>This borrows two moves from Computational Skepticism: lock your prediction of what a dataset you didn't build contains before you look, and ask the row-count question of documents. Its warning applies directly: a fluent AI-generated frame contains no information, because the AI started from the same documentation you did.</p><p>Claude can sharpen this gate: a claim that isn't small enough, a rule with no case that would fail it, an insufficiency the table has no row for. It can't write the expected-source list without defeating it.</p></aside>
+</section>
+<!-- 19 · Abstention -->
+<section class="slide k-chart" data-title="No threshold separates insufficient from supported" aria-label="Animated chart: an abstention threshold sweep">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · The abstention rule and its counterexample</p>
+  <h2 class="t-fig e1">Raise the threshold and the useful passage goes before the insufficient one does</h2>
+  <svg class="chart" data-viz="abstain" viewBox="0 0 1480 600" role="img" aria-labelledby="v19t v19d">
+    <title id="v19t">Three retrieval cases as an abstention threshold rises from zero</title>
+    <desc id="v19d">Case A, tuition refund against fee reimbursement, scores zero and is refused at any positive threshold, correctly. Case B, office hours against Office hours by appointment, scores 0.707 but can't say when office hours are: insufficient. Case C, refund deadline against The refund deadline is May 1 for all students, scores 0.471 and supports the answer. As the threshold rises, case C is refused before case B, so no threshold refuses the insufficient passage while keeping the supporting one.</desc>
+  </svg>
+  <p class="caption e3">Constructed cases; scores computed in the browser. The support labels are the reviewer's, assigned by reading each passage against its question.</p>
+  <aside class="notes"><p>“Refuse when no document scores above zero” avoids answering from an empty selection in the synonym fixture, but positive overlap can still be insufficient, so the rule establishes no support. Raise the threshold and useful short passages are excluded. In these three cases the insufficient passage outscores the supporting one, so the threshold can't do the support review's job at any value.</p><p class="why"><strong>Why this moves:</strong> the threshold line sweeps upward and each case's fate flips the moment the line passes its score. The audience watches C flip to refused while B is still accepted, which is the whole argument.</p></aside>
+</section>
+
+<!-- 20 · Funnel -->
+<section class="slide k-chart" data-title="A selection record names each narrowing" aria-label="Animated chart: the narrowing record">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Debug in the order information moves</p>
+  <h2 class="t-fig e1">Twenty in the corpus, two retrieved, one shown. Record every narrowing.</h2>
+  <svg class="chart" data-viz="funnel" viewBox="0 0 1480 600" role="img" aria-labelledby="v20t v20d">
+    <title id="v20t">The narrowing from expected sources to the passages an answer used</title>
+    <desc id="v20d">An illustrative record. The dated expected-source list names eight sources. The corpus inventory holds seven of them, in twenty passages: one expected source was never ingested. The retriever returns two passages. Claude is shown one, after a manual choice. The answer uses that one. Each narrowing has a cause and an owner, and without the record a reviewer may blame the generator for information the workflow never supplied.</desc>
+  </svg>
+  <p class="caption e3">Illustrative counts; the corpus-of-twenty, two-returned, one-shown sequence is the chapter's example.</p>
+  <aside class="notes"><p>Start upstream when a claim is unsupported. Eligibility: was an appropriate source allowed in? Ingestion: did the eligible file become a document value? (The reference starts from a constructed dictionary and never demonstrates this step.) Representation: do query and document share any coordinate? Scoring and cutoff: did it score positive and still fall below k? Selection: is what Claude saw what the retriever returned? Only at “use” does rewriting the answer help.</p><p>Preserve the query that actually produced the selection. A revised query may retrieve better evidence, but its success can't be attributed to the original run.</p><p class="why"><strong>Why this moves:</strong> each bar narrows from the one before and its cause label lands with it, including the gap between the dated list and the inventory. The motion is the record a selection log should keep.</p></aside>
+</section>
+
+<!-- 21 · Chunks -->
+<section class="slide k-diagram" data-title="Chunk boundaries create another representation" aria-label="Diagram: a qualification split across chunks">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Chunking is a decision, and it's yours</p>
+  <h2 class="t-fig e1">Split the rule from its exception, and the fragment overstates it</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c21t c21d">
+    <title id="c21t">A policy and its exception, kept together and split across chunks</title>
+    <desc id="c21d">A constructed source has two adjacent sentences: refunds are issued within 30 days, and an exception that summer-session refunds take 60 days. Kept in one chunk, a retrieved passage carries the exception with the rule. Split into two chunks, a query about refund days can retrieve only the first, and an answer of 30 days omits the qualification; this is highlighted. A note: give chunks identifiers that preserve source identity and location, and keep enough surrounding text for a reviewer to see a cut qualification.</desc>
+    <rect class="panel" x="0" y="0" width="660" height="330"/><rect class="hot" x="740" y="0" width="660" height="330"/>
+    <text class="lbl" x="32" y="46">KEPT TOGETHER</text>
+    <rect x="32" y="74" width="596" height="140" fill="#F6F6F6" stroke="#2A1A0E" stroke-width="1.5"/>
+    <text class="mono" style="font-size:17px" x="48" y="102">refund-policy.md · passage 1</text>
+    <text class="body-s"><tspan x="48" y="140">Refunds are issued within 30 days.</tspan><tspan x="48" y="170">Exception: summer-session refunds take 60 days.</tspan></text>
+    <text class="body-s"><tspan x="32" y="260">The rule travels with its exception. A reviewer</tspan><tspan x="32" y="288">reading the passage sees both.</tspan></text>
+    <text class="lbl redtext" x="772" y="46">SPLIT</text>
+    <rect x="772" y="74" width="596" height="70" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="2.5"/>
+    <text class="mono" style="font-size:17px" x="788" y="100">chunk-7 · retrieved</text><text class="body-s" x="788" y="128">Refunds are issued within 30 days.</text>
+    <rect x="772" y="154" width="596" height="70" fill="none" stroke="#909090" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text class="mono" style="font-size:17px;fill:#787878" x="788" y="180">chunk-8 · not retrieved</text><text class="body-s grey" x="788" y="208">Exception: summer-session refunds take 60 days.</text>
+    <text class="body-s"><tspan x="772" y="260">An answer of “30 days” cites a real passage and</tspan><tspan x="772" y="288">omits the qualification that changes it.</tspan></text>
+    <text class="body" x="0" y="386">A large chunk can instead dilute overlap with unrelated terms and lower its score. Overlap reduces some</text>
+    <text class="body" x="0" y="420">boundary misses, but duplicates tokens and candidates. Record the choice; it isn't free completeness.</text>
+    <text class="body-s grey" x="0" y="470">A citation to chunk-7 is hard to audit unless the packet connects it to a document and a location.</text>
+    <text class="body-s grey" x="0" y="502">The reference treats each dictionary value as a whole document: it doesn't chunk at all.</text>
+  </svg>
+  <p class="caption e3">Constructed example. These are hypotheses to test on declared text, not grounds for asserting one chunk size is correct.</p>
+  <aside class="notes"><p>The lesson's transparent dictionary postpones these complications on purpose: learn the count-vector and ranking mechanics first, so that when you add chunking you can attribute each new behavior to the new layer.</p></aside>
+</section>
+
+<!-- 22 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off for a source-grounded packet" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · Ship it</p>
+  <h2 class="t-fig e1">Retrieved, quoted, and supported are three different verbs</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c22t c22d">
+    <title id="c22t">The source-grounded task-packet sign-off and its verbs</title>
+    <desc id="c22d">Checked: which claims against which exact passages, and the expected-source list against the inventory. How: reading the original authorized source, recomputing one cosine by hand, tests written before reading the reference, Claude's help on named parts. Not checked, highlighted: sources not in the corpus, ingestion beyond the files opened, other tokenizations or languages, whether any source is itself correct or current, passages below the cutoff not opened. Not claiming: that the report is comprehensive, that this retriever is what Cowork does, that a retrieved passage is a supporting one. Verbs: retrieved, what the rule returned; quoted, what you copied; supported, a claim and passage you compared; verified and comprehensive, only with the work behind them.</desc>
+    <g class="body-s">
+      <text class="fn" x="0" y="44">Checked</text><text><tspan x="290" y="34">Which claims, against which exact passages (the rows); the expected-source</tspan><tspan x="290" y="62">list against the corpus inventory</tspan></text>
+      <text class="fn" x="0" y="128">How</text><text><tspan x="290" y="118">Reading the original source myself; one cosine recomputed by hand; tests</tspan><tspan x="290" y="146">written before reading the reference; Claude's help (which parts)</tspan></text>
+    </g>
+    <line class="hair" x1="0" y1="84" x2="1400" y2="84"/>
+    <rect class="hot" x="0" y="170" width="1400" height="112"/>
+    <text class="fn" x="24" y="232">Not checked</text>
+    <text class="body-s"><tspan x="290" y="212">Sources not in the corpus; ingestion beyond the files I opened; other tokenizations</tspan><tspan x="290" y="240">or languages; whether any source is correct or current; below-cutoff passages I didn't open</tspan></text>
+    <g class="body-s">
+      <text class="fn" x="0" y="336">Not claiming</text><text><tspan x="290" y="326">That the report is comprehensive; that this retriever is what Cowork does;</tspan><tspan x="290" y="354">that a retrieved passage is a supporting one</tspan></text>
+      <text class="fn" x="0" y="420">Signed or withheld</text><text x="290" y="420">Name and date. If the evidence doesn't support signing, withhold.</text>
+    </g>
+    <line class="hair" x1="0" y1="378" x2="1400" y2="378"/>
+    <line class="ink-line" x1="0" y1="466" x2="1400" y2="466" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="500">THE VERBS THIS RECORD EARNS</text>
+    <g transform="translate(0,520)"><text class="fn" x="0" y="34">retrieved</text><text class="body-s grey" x="0" y="70">what the selection rule returned</text></g>
+    <g transform="translate(350,520)"><text class="fn" x="0" y="34">quoted</text><text class="body-s grey" x="0" y="70">what you copied, with its location</text></g>
+    <g transform="translate(700,520)"><text class="fn" x="0" y="34">supported</text><text class="body-s grey" x="0" y="70">a claim and passage, compared</text></g>
+    <g transform="translate(1050,520)"><text class="fn" x="0" y="34" style="fill:#C8102E">comprehensive</text><text class="body-s grey" x="0" y="70">only if the inventory justifies it</text></g>
+  </svg>
+  <p class="caption e3">An AI-written sign-off leaves out “Not checked”: it has no record of the sources you never opened or the file that failed to load.</p>
+  <aside class="notes"><p>The packet's parts, related explicitly: the corpus inventory shows what was eligible; the retrieval record what the algorithm selected; the task packet what Claude was permitted and asked to use; the report the resulting claims; the evidence table connects claims to passages and records gaps. The dated expected-source list sits in front of all of them. Include at least one omitted or insufficient case, and say whether it was absent from the corpus, scored zero, or fell below k.</p></aside>
+</section>
+
+<!-- 23 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat: who decides what reaches Claude" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 7 · The driver's seat</p>
+  <h2 class="t-fig e1">Hand over the ranking. Keep the list of what should exist.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c23t c23d">
+    <title id="c23t">Six retrieval tasks split between Claude and you</title>
+    <desc id="c23d">Scoring and ranking every document: Claude does it fast and shows every score; you read the full audit view. Writing the expected-source list, highlighted: Claude proposes missing-source questions after you write it; you write it first. First implementation: Claude implements it and the audit view; you build your baseline and run your tests. Synonym maps, chunk sizes, a larger k: Claude proposes; you decide and record provenance. Labeling claims: Claude quotes, proposes a label and the sentence that would flip it; you label first and own the final label. Which sources may be used, and whether to narrow or abstain: Claude flags restricted material and insufficient rows; you decide.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="380" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="720" y="30">YOU SHOULD</text><text class="lbl-s" x="1060" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="0" y="90">Scoring and ranking</tspan><tspan x="0" y="118">every document</tspan></text>
+      <text><tspan x="380" y="90">Do it fast, and show</tspan><tspan x="380" y="118">every score</tspan></text>
+      <text><tspan x="720" y="90">Read the full audit view,</tspan><tspan x="720" y="118">not only the winners</tspan></text>
+      <text><tspan x="1060" y="90">Omissions are invisible in</tspan><tspan x="1060" y="118">a list of winners</tspan></text>
+    </g>
+    <rect class="hot" x="0" y="146" width="1400" height="96"/>
+    <g class="body-s">
+      <text><tspan x="20" y="184">Writing the expected-</tspan><tspan x="20" y="212">source list</tspan></text>
+      <text><tspan x="380" y="184">After you write it, propose</tspan><tspan x="380" y="212">missing-source questions</tspan></text>
+      <text><tspan x="720" y="184">Write it first,</tspan><tspan x="720" y="212">from the task</tspan></text>
+      <text><tspan x="1060" y="184">A frame Claude rebuilds starts</tspan><tspan x="1060" y="212">from the documents you gave it</tspan></text>
+      <text><tspan x="0" y="284">First implementation</tspan><tspan x="0" y="312">of the retriever</tspan></text>
+      <text><tspan x="380" y="284">Implement it and the</tspan><tspan x="380" y="312">audit view</tspan></text>
+      <text><tspan x="720" y="284">Build your baseline; run</tspan><tspan x="720" y="312">your tests on its version</tspan></text>
+      <text><tspan x="1060" y="284">You can't audit a ranking</tspan><tspan x="1060" y="312">you never computed</tspan></text>
+      <text><tspan x="0" y="376">Synonym map, chunk</tspan><tspan x="0" y="404">size, a larger k</tspan></text>
+      <text><tspan x="380" y="376">Propose, with cases</tspan><tspan x="380" y="404">that might break it</tspan></text>
+      <text><tspan x="720" y="376">Decide, and record</tspan><tspan x="720" y="404">where each came from</tspan></text>
+      <text><tspan x="1060" y="376">Interchangeable terms are a fact</tspan><tspan x="1060" y="404">about the policy, not the words</tspan></text>
+      <text><tspan x="0" y="468">Labeling a claim</tspan></text>
+      <text><tspan x="380" y="468">Quote it; propose a label</tspan><tspan x="380" y="496">and the sentence that flips it</tspan></text>
+      <text><tspan x="720" y="468">Label first, from the</tspan><tspan x="720" y="496">original; own the label</tspan></text>
+      <text><tspan x="1060" y="468">What the source means in the</tspan><tspan x="1060" y="496">world is your reading</tspan></text>
+      <text><tspan x="0" y="560">Which sources; narrow</tspan><tspan x="0" y="588">or abstain</tspan></text>
+      <text><tspan x="380" y="560">Flag restricted material</tspan><tspan x="380" y="588">and insufficient rows</tspan></text>
+      <text><tspan x="720" y="560">Authorize, narrow, ask for</tspan><tspan x="720" y="588">another source, or stop</tspan></text>
+      <text><tspan x="1060" y="560">The cost of a missing answer</tspan><tspan x="1060" y="588">is the task owner's to price</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="340" x2="1400" y2="340"/><line class="hair" x1="0" y1="432" x2="1400" y2="432"/><line class="hair" x1="0" y1="524" x2="1400" y2="524"/><line class="hair" x1="0" y1="616" x2="1400" y2="616"/></g>
+  </svg>
+  <p class="caption e3">Evidence of the split: the Claude Code transcript, the dated expected-source list against the inventory, and the rows where your label differed from Claude's.</p>
+  <aside class="notes"><p>Use it: give Claude Code the contract, the test list and the audit-view specification, not your implementation; run your tests on what it returns; compare with your baseline; ask for a deliberately wrong version that passes your tests. Then build the packet from material you're authorized to use; the Chapter 5 data boundary still holds. If you run the task through Cowork, preserve actual interface details; if not, mark the generation portion not run.</p></aside>
+</section>
+
+<!-- 24 · CS -->
+<section class="slide k-text" data-title="Two more questions for the packet" aria-label="Computational skepticism: access boundary and row trace">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 7 · Computational Skepticism</p><h2 class="t-text">Does a passage lean on a document you don't have?</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>The access boundary:</strong> a source's effective reach is its text plus whatever it quotes, links, or defers to. Sharpest for email-like material, weak for a sensor table.</li>
+    <li class="e2">If a passage defers to a document not on your list, it can't be read as complete. The dependency goes in the packet as unresolved.</li>
+    <li class="e3"><strong>The row trace:</strong> follow one answer passage back to its original. Record which of “not retrieved,” “not in the corpus,” and “not true” you could establish.</li>
+  </ul>
+  <aside class="notes"><p>From the companion's data-validation chapter (Data and retrieval). Where the original is unreachable, the instruction is to document the opacity, which the chapter counts as a finding, not a failure of the procedure. These are two questions for the packet, not a measurement of this retriever or corpus.</p></aside>
+</section>
+
+<!-- 25 · Synthesis -->
+<section class="slide k-text" data-title="What you can now trace" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 7 · What you can now trace</p><h2 class="t-text">The score and the support review have different jobs</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can turn text into a count vector, reproduce 2 / √6, and say which information the representation kept and which it threw away.</li>
+    <li class="e2">You can explain how filtering, sorting, tie-breaking and k produce a returned set, and read the documents it left out.</li>
+    <li class="e3">A zero-overlap document may be related, and a high-overlap one insufficient. <strong>That isn't a contradiction; it's two checks.</strong></li>
+  </ul>
+  <aside class="notes"><p>Reflection: which exclusion changed your view? A source absent from the corpus, a synonym with zero overlap, a positive match below k, or a relevant passage that didn't entail the claim? Naming the failure location turns generic distrust into an engineering decision. Then audit two words in the packet: relevant should refer to a scoring or topical judgment you can describe; supported to a claim-evidence relationship you inspected.</p><p>Practice: the lesson's knowledge check, then Assessments 1–11. Anthropic's “Effective context engineering for AI agents” (checked 2026-09-06) is the comparison reading; don't imply lexical counts are embeddings or Cowork internals.</p></aside>
+</section>
+
+<!-- 26 · Closing -->
+<section class="slide k-close" data-title="A compatible message is not an authorized one" aria-label="Closing">
+  <p class="t-close e1">As a high score is not support, a compatible message is not an authorized one.</p>
+  <p class="p-close e2">Next, Chapter 8: a minimal Model Context Protocol server, traced through initialization, tool discovery, request IDs and error results.</p>
+  <aside class="notes"><p>Retrieval selects information for a task. The next challenge is connecting a host to a tool that advertises and executes a capability through messages. A well-formed connection can still expose an unsafe or misleading action. The question to carry forward is the one answered here about context: who decided what reaches Claude, and where is that written down?</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 26</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+function tokens(text){return text.toLowerCase().match(/\b\w+\b/g)||[];}
+function vector(text){var c={};tokens(text).forEach(function(t){c[t]=(c[t]||0)+1;});return c;}
+function makeCos(norm){return function(l,r){var dot=0,t,a=0,b=0;for(t in l)dot+=l[t]*(r[t]||0);if(!norm)return dot;for(t in l)a+=l[t]*l[t];for(t in r)b+=r[t]*r[t];var n=Math.sqrt(a*b);return n?dot/n:0;};}
+var cosine=makeCos(true);
+function makeRetrieve(kind){var cos=makeCos(kind!=='nonorm');return function(query,docs,k){
+  if(k===undefined)k=2;
+  if(kind==='isinst'){if(!((typeof k==='number'&&Number.isInteger(k))||typeof k==='boolean')||k<1)throw new RangeError('k');}
+  else if(typeof k!=='number'||!Number.isInteger(k)||k<1)throw new RangeError('k must be positive');
+  var q=vector(query),rows=Object.keys(docs).map(function(key){return [key,cos(q,vector(docs[key]))];});
+  if(kind!=='nofilter')rows=rows.filter(function(r){return r[1]>0;});
+  if(kind==='worst')rows.sort(function(a,b){return a[1]-b[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0);});
+  else if(kind==='insertion')rows.sort(function(a,b){return b[1]-a[1];});
+  else rows.sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0);});
+  return kind==='fixed'?rows.slice(0,2):rows.slice(0,Number(k));};}
+var retrieve=makeRetrieve(null);
+function chipRow(g,x,y,toks,shared,o){o=o||{};var cx=x;toks.forEach(function(t){var w=24+t.length*12.6,on=shared&&shared[t];
+  g.append('rect').attr('x',cx).attr('y',y).attr('width',w).attr('height',38).attr('fill',on?C.ink:C.white).attr('stroke',on?C.ink:C.n2).attr('stroke-width',1.5);
+  g.append('text').attr('class','mono').style('font-size','20px').style('fill',on?C.white:(o.grey?C.n4:C.ink)).attr('x',cx+12).attr('y',y+26).text(t);cx+=w+10;});return cx;}
+
+/* ---------- 3 · two queries ---------- */
+VIZ.twoqueries=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var P=[{x:0,q:'office hours',d:'office hours appointment',lbl:'QUERY 1'},{x:780,q:'tuition refund',d:'fee reimbursement',lbl:'QUERY 2'}];
+  g.append('line').attr('x1',740).attr('x2',740).attr('y1',0).attr('y2',590).attr('stroke',C.n1).attr('stroke-width',1.5);
+  P.forEach(function(p,i){
+    var qv=vector(p.q),dv=vector(p.d),s=cosine(qv,dv),res=retrieve(p.q,{doc:p.d});var shared={};Object.keys(qv).forEach(function(t){if(dv[t])shared[t]=1;});
+    var a=g.append('g');
+    a.append('text').attr('class','lbl-s').attr('x',p.x).attr('y',30).text(p.lbl);
+    a.append('text').attr('class','mono').style('font-size','28px').style('font-weight',700).attr('x',p.x).attr('y',72).text('\u201c'+p.q+'\u201d');
+    a.append('text').attr('class','lbl-s').attr('x',p.x).attr('y',122).text('THE DOCUMENT');
+    a.append('text').attr('class','mono').style('font-size','22px').attr('x',p.x).attr('y',158).text('\u201c'+p.d+'\u201d');
+    a.append('text').attr('class','lbl-s').attr('x',p.x).attr('y',212).text('TOKENS (SHARED IN INK)');
+    fadeIn(a,ctx,0,300);
+    var ch=g.append('g');var e=chipRow(ch,p.x,228,tokens(p.q),shared);chipRow(ch,p.x,276,tokens(p.d),shared,{grey:true});fadeIn(ch,ctx,500,400);
+    g.append('text').attr('class','lbl-s').attr('x',p.x).attr('y',360).text('COSINE');
+    g.append('rect').attr('x',p.x).attr('y',372).attr('width',520).attr('height',30).attr('fill',C.sub).attr('stroke',C.n1);
+    var bar=g.append('rect').attr('x',p.x).attr('y',372).attr('height',30).attr('fill',C.ink);
+    if(ctx.anim)bar.attr('width',0).transition().delay(1200).duration(700).ease(d3.easeCubicOut).attr('width',520*s);else bar.attr('width',520*s);
+    var v=g.append('text').attr('class','val').attr('x',p.x+540).attr('y',398).text(s.toFixed(4));fadeIn(v,ctx,1900,300);
+    var r=g.append('g');r.append('rect').attr('class',res.length?'panel':'panel-q').attr('x',p.x).attr('y',430).attr('width',680).attr('height',70);
+    r.append('text').attr('class','lbl-s').attr('x',p.x+20).attr('y',458).text('RETURNED');
+    r.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',p.x+20).attr('y',488).text(res.length?'[("doc", '+res[0][1].toFixed(4)+')]':'[]');
+    fadeIn(r,ctx,2200,300);
+    var n=i===0?txt(g,p.x,548,['On topic. Does \u201cby appointment\u201d','say when to show up?'],{size:21,lh:28}):txt(g,p.x,548,[[['An empty list, and no message.',1,C.red]],'A reader sees the link; the vectors share no token.'],{size:21,lh:28});
+    fadeIn(n,ctx,2700,400);
+  });
+};
+
+/* ---------- 7 · tokenize ---------- */
+VIZ.tokenize=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var S=['Office office hours','Hours office','Don\u2019t stop','Fee-reimbursement','snake_case'];
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',30).text('TEXT');g.append('text').attr('class','lbl-s').attr('x',420).attr('y',30).text('TOKENS, AFTER .lower() AND \\b\\w+\\b');g.append('text').attr('class','lbl-s').attr('x',1080).attr('y',30).text('Counter');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',46).attr('y2',46).attr('stroke',C.ink).attr('stroke-width',1.5);
+  S.forEach(function(s,i){var y=74+i*96,base=300+i*650;
+    var t=g.append('text').attr('class','mono').style('font-size','24px').attr('x',0).attr('y',y+28).text('\u201c'+s.replace('\u2019',"'")+'\u201d');fadeIn(t,ctx,base,300);
+    var src=s.replace('\u2019',"'"),toks=tokens(src),ch=g.append('g');chipRow(ch,420,y,toks,null);fadeIn(ch,ctx,base+250,300);
+    var v=vector(src),str='{'+Object.keys(v).map(function(k){return k+': '+v[k];}).join(', ')+'}';
+    var c=g.append('text').attr('class','mono').style('font-size','21px').style('font-weight',700).attr('x',1080).attr('y',y+27).text(str);fadeIn(c,ctx,base+500,300);
+    if(i<S.length-1)g.append('line').attr('x1',0).attr('x2',1480).attr('y1',y+64).attr('y2',y+64).attr('stroke',C.n1).attr('stroke-width',1.2);
+  });
+  var same=JSON.stringify(vector('office hours'))===JSON.stringify(vector('hours office'))||(vector('office hours').office===vector('hours office').office&&vector('office hours').hours===vector('hours office').hours);
+  var n=txt(g,0,580,[[['\u201cHours office\u201d and \u201coffice hours\u201d',1],[same?' get the same vector: word order is gone.':' differ.']]],{size:22});fadeIn(n,ctx,300+5*650,400);
+};
+
+/* ---------- 8 · cosine ---------- */
+VIZ.cosine=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var q=vector('office hours'),d=vector('office hours appointment'),V=['office','hours','appointment'];
+  var cx=V.map(function(v,j){return 380+j*150;});
+  V.forEach(function(v,j){g.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',cx[j]).attr('y',40).attr('text-anchor','middle').text(v);});
+  g.append('line').attr('x1',0).attr('x2',840).attr('y1',58).attr('y2',58).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var rows=[['query','\u201coffice hours\u201d',function(t){return q[t]||0;}],['document','\u201coffice hours appointment\u201d',function(t){return d[t]||0;}],['product','q\u209c \u00d7 d\u209c',function(t){return (q[t]||0)*(d[t]||0);}]];
+  rows.forEach(function(r,i){var y=112+i*90,rg=g.append('g');
+    rg.append('text').attr('class','cat').style('font-size','22px').attr('x',0).attr('y',y).text(r[0]);
+    rg.append('text').attr('class','mono').style('font-size','16px').style('fill',C.n5).attr('x',0).attr('y',y+26).text(r[1]);
+    if(i===2)rg.append('line').attr('x1',0).attr('x2',840).attr('y1',y-42).attr('y2',y-42).attr('stroke',C.n2).attr('stroke-width',1.5);
+    fadeIn(rg,ctx,300+i*450,300);
+    V.forEach(function(v,j){var c=g.append('g');c.append('rect').attr('x',cx[j]-48).attr('y',y-34).attr('width',96).attr('height',50).attr('fill',i===2&&r[2](v)?C.sub:C.white).attr('stroke',C.n2);
+      c.append('text').attr('class','mono').style('font-size','26px').style('font-weight',700).attr('x',cx[j]).attr('y',y).attr('text-anchor','middle').text(r[2](v));fadeIn(c,ctx,300+i*450+(i===2?j*180:0)+150,250);});
+  });
+  var dot=0,a=0,b=0;V.forEach(function(v){dot+=(q[v]||0)*(d[v]||0);a+=(q[v]||0)*(q[v]||0);b+=(d[v]||0)*(d[v]||0);});
+  var c=cosine(q,d),steps=[
+    ['dot',[['q \u00b7 d = 1 + 1 + 0 = ',0],[String(dot),1]]],
+    ['len q',[['\u2016q\u2016 = \u221a(1\u00b2 + 1\u00b2) = \u221a'+a,0]]],
+    ['len d',[['\u2016d\u2016 = \u221a(1\u00b2 + 1\u00b2 + 1\u00b2) = \u221a'+b,0]]],
+    ['cos',[['cosine = '+dot+' / (\u221a'+a+' \u00b7 \u221a'+b+') = '+dot+' / \u221a'+(a*b),0]]]];
+  steps.forEach(function(s,i){var t=txt(g,900,90+i*62,[s[1].map(function(x){return [x[0],x[1]];})],{cls:'mono',size:21});fadeIn(t,ctx,2000+i*450,300);});
+  var big=g.append('text').attr('class','mono').style('font-size','44px').style('font-weight',700).attr('x',900).attr('y',388).text('\u2248 '+c.toFixed(10));fadeIn(big,ctx,3900,400);
+  var note=g.append('g');note.append('rect').attr('class','hot').attr('x',0).attr('y',450).attr('width',1480).attr('height',110);
+  note.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',28).attr('y',488).text('WHAT THE NUMBER MEASURES');
+  txt(note,28,526,['Lexical overlap under one representation. Whether the document supports a claim is a separate check.'],{cls:'body'});
+  fadeIn(note,ctx,4400,500);
+};
+
+/* ---------- 10 · audit view ---------- */
+VIZ.audit=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var docs={d1:'Office hours by appointment.',d2:'Office hours are held in room 210.',d3:'The registrar\u2019s office closes at five.',d4:'Fee reimbursement requests take ten days.',d5:'Hours of the library vary by term.'};
+  var K=2,query='office hours',qv=vector(query);
+  var rows=Object.keys(docs).map(function(k){return {k:k,t:docs[k],s:cosine(qv,vector(docs[k].replace('\u2019',"'")))};});
+  var sel=retrieve(query,(function(){var o={};Object.keys(docs).forEach(function(k){o[k]=docs[k].replace('\u2019',"'");});return o;})(),K);
+  var order=rows.filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s||(a.k<b.k?-1:1);}).concat(rows.filter(function(r){return r.s<=0;}));
+  order.forEach(function(r,i){r.rank=i;r.fate=r.s<=0?'zero':(i<K?'sel':'below');});
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',28).text('QUERY');g.append('text').attr('class','mono').style('font-size','22px').style('font-weight',700).attr('x',90).attr('y',28).text('\u201c'+query+'\u201d   k = '+K);
+  g.append('text').attr('class','lbl-s').attr('x',620).attr('y',28).text('COSINE');g.append('text').attr('class','lbl-s').attr('x',1130).attr('y',28).text('FATE');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',44).attr('y2',44).attr('stroke',C.ink).attr('stroke-width',1.5);
+  function ry(i){return 92+i*82;}
+  var T0=500,TS=2300,TC=3300,TF=3600;
+  rows.forEach(function(r,i){r.g=g.append('g').attr('transform','translate(0,'+ry(ctx.anim?i:r.rank)+')');
+    r.g.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',0).attr('y',0).text(r.k);
+    r.g.append('text').attr('class','body-s').attr('x',50).attr('y',0).text(r.t);
+    r.g.append('rect').attr('x',620).attr('y',-22).attr('width',400).attr('height',28).attr('fill',C.sub).attr('stroke',C.n1);
+    var bar=r.g.append('rect').attr('x',620).attr('y',-22).attr('height',28).attr('fill',C.ink);
+    if(ctx.anim)bar.attr('width',0).transition().delay(T0+i*120).duration(600).ease(d3.easeCubicOut).attr('width',400*r.s);else bar.attr('width',400*r.s);
+    var v=r.g.append('text').attr('class','mono').style('font-size','20px').attr('x',1032).attr('y',0).text(r.s.toFixed(3));fadeIn(v,ctx,T0+i*120+600,200);
+    var f=r.g.append('text').attr('class','lbl-s').attr('x',1130).attr('y',0).style('fill',r.fate==='sel'?C.ink:C.red).text(r.fate==='sel'?'SELECTED':(r.fate==='zero'?'OMITTED: ZERO OVERLAP':'OMITTED: BELOW THE CUTOFF'));
+    fadeIn(f,ctx,r.fate==='zero'?1600:TF,300);
+    if(ctx.anim){r.g.transition().delay(TS).duration(800).ease(d3.easeCubicInOut).attr('transform','translate(0,'+ry(r.rank)+')');}
+    if(r.fate==='zero')T(r.g,ctx,1600,300).style('opacity',0.55);
+  });
+  var cut=g.append('g');var cy=(ry(K-1)+ry(K))/2-10;
+  cut.append('line').attr('x1',0).attr('x2',1480).attr('y1',cy).attr('y2',cy).attr('stroke',C.ink).attr('stroke-width',2).attr('stroke-dasharray','8 6');
+  cut.append('text').attr('class','lbl-s').attr('x',1480).attr('y',cy-8).attr('text-anchor','end').text('CUTOFF: k = '+K);
+  fadeIn(cut,ctx,TC,300);
+  var tie=order.filter(function(r){return r.fate==='below';});
+  var tn=txt(g,620,ry(order.length-1)+60,[[['Tie at '+(tie.length?tie[0].s.toFixed(3):'')+': ',1],['the key breaks it ('+tie.map(function(r){return r.k;}).join(' before ')+')',0]]],{size:19,fill:C.n5});fadeIn(tn,ctx,TF,300);
+  var ret=txt(g,0,580,[[['retrieve returns ',0],['['+sel.map(function(r){return '("'+r[0]+'", '+r[1].toFixed(3)+')';}).join(', ')+']',1],['. Nothing else reaches Claude.',0]]],{cls:'mono',size:20});fadeIn(ret,ctx,4200,400);
+};
+
+/* ---------- 11 · synonym map ---------- */
+VIZ.synonym=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var MAP={tuition:'fee',refund:'reimbursement'},query='tuition refund',mapped=tokens(query).map(function(t){return MAP[t]||t;}).join(' ');
+  var D=[{k:'refund-policy',t:'Fee reimbursement is issued within 30 days of withdrawal.',note:'Answers the refund question',bad:false},{k:'travel',t:'Fee reimbursement for conference travel is processed monthly.',note:'A different question, ranked higher',bad:true}];
+  D.forEach(function(d){d.s0=cosine(vector(query),vector(d.t));d.s1=cosine(vector(mapped),vector(d.t));});
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',30).text('QUERY');
+  g.append('text').attr('class','mono').style('font-size','28px').style('font-weight',700).attr('x',0).attr('y',76).text('\u201c'+query+'\u201d');
+  var m=g.append('g');
+  m.append('rect').attr('class','panel-q').attr('x',420).attr('y',20).attr('width',420).attr('height',110);
+  m.append('text').attr('class','lbl-s').attr('x',440).attr('y',50).text('QUERY-SIDE MAP: A HUMAN DECISION');
+  m.append('text').attr('class','mono').style('font-size','20px').attr('x',440).attr('y',84).text('tuition \u2192 fee');
+  m.append('text').attr('class','mono').style('font-size','20px').attr('x',440).attr('y',114).text('refund  \u2192 reimbursement');
+  m.append('path').attr('class','arrow-ink').attr('d','M840 70 H900');m.append('path').attr('class','head-ink').attr('d',headR(910,70));
+  m.append('text').attr('class','mono').style('font-size','28px').style('font-weight',700).attr('x',920).attr('y',80).text('\u201c'+mapped+'\u201d');
+  fadeIn(m,ctx,1800,500);
+  g.append('text').attr('class','lbl-s').attr('x',760).attr('y',190).text('NO MAP');g.append('text').attr('class','lbl-s').attr('x',1080).attr('y',190).text('WITH THE MAP');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',206).attr('y2',206).attr('stroke',C.ink).attr('stroke-width',1.5);
+  D.forEach(function(d,i){var y=262+i*150;
+    g.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',0).attr('y',y-6).text(d.k);
+    txt(g,0,y+24,[d.t],{cls:'body-s'});
+    [[760,d.s0,600],[1080,d.s1,2600]].forEach(function(c){g.append('rect').attr('x',c[0]).attr('y',y-26).attr('width',260).attr('height',30).attr('fill',C.sub).attr('stroke',C.n1);
+      var b=g.append('rect').attr('x',c[0]).attr('y',y-26).attr('height',30).attr('fill',d.bad&&c[0]===1080?C.red:C.ink);
+      if(ctx.anim)b.attr('width',0).transition().delay(c[2]).duration(700).ease(d3.easeCubicOut).attr('width',260*c[1]);else b.attr('width',260*c[1]);
+      var v=g.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',c[0]).attr('y',y+30).text(c[1].toFixed(3));fadeIn(v,ctx,c[2]+700,300);});
+    var n=g.append('text').attr('class','body-s').style('font-weight',700).style('fill',d.bad?C.red:C.ink).attr('x',0).attr('y',y+60).text(d.note);fadeIn(n,ctx,3600,400);
+  });
+  var fin=txt(g,0,566,[[['Recall rose. So did the distractors.',1],[' Evaluate a map on the misleading match, not only the one you wanted.']]],{size:21});fadeIn(fin,ctx,4100,400);
+};
+
+/* ---------- 17 · mutants ---------- */
+VIZ.mutants=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var cols=[['Reference','',null],['Worst','first','worst'],['Insertion','ties','insertion'],['isinstance','k','isinst'],['Fixed','size','fixed'],['No','norm','nonorm'],['No zero','filter','nofilter']];
+  function raises(f){try{f();return false;}catch(e){return e instanceof RangeError;}}
+  var T=[['\u201cHi HI\u201d \u2192 hi counted twice',function(r,c){return vector('Hi HI').hi===2;}],
+    ['An empty side scores 0.0',function(r,c){return c({},vector('a'))===0;}],
+    ['Identical direction scores 1',function(r,c){return Math.abs(c(vector('a b'),vector('a b a b'))-1)<1e-12;}],
+    ['The relevant document is returned',function(r,c){return JSON.stringify(r('office hours',{a:'office hours appointment',b:'parking permits'}).map(function(x){return x[0];}))==='["a"]';}],
+    ['Zero overlap is excluded',function(r,c){return r('zebra',{a:'office hours'}).length===0;}],
+    ['k = 0 is refused',function(r,c){return raises(function(){r('x',{a:'x'},0);});}],
+    ['Equal scores return in key order',function(r,c){return JSON.stringify(r('a',{z:'a b',m:'a b'}).map(function(x){return x[0];}))==='["m","z"]';}],
+    ['k = True is refused',function(r,c){return raises(function(){r('x',{a:'x'},true);});}],
+    ['k smaller than the positive matches',function(r,c){return r('a',{p:'a',q:'a b',s:'a b c'},1).length===1;}],
+    ['Best first, with two positive matches',function(r,c){return JSON.stringify(r('a b',{p:'a b',q:'a c d e'}).map(function(x){return x[0];}))==='["p","q"]';}]];
+  var R=T.map(function(t){return cols.map(function(c){try{return !!t[1](makeRetrieve(c[2]),makeCos(c[2]!=='nonorm'));}catch(e){return false;}});});
+  var cx=cols.map(function(c,j){return 600+j*130;});
+  cols.forEach(function(c,j){g.append('text').attr('class','cat').style('font-size','18px').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(c[0]);g.append('text').attr('class','cat').style('font-size','18px').attr('x',cx[j]).attr('y',52).attr('text-anchor','middle').text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',68).attr('y2',68).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',96).text('THE SIX LESSON TESTS');
+  function rowY(i){return i<6?128+i*38:426+(i-6)*38;}
+  T.forEach(function(t,i){var y=rowY(i),base=i<6?300+i*330:3600+(i-6)*420,rg=g.append('g');
+    rg.append('text').attr('class','body-s').style('font-size','20px').attr('x',0).attr('y',y+7).text(t[0]);fadeIn(rg,ctx,base,250);
+    R[i].forEach(function(ok,j){var c=g.append('g');if(ok)tick(c,cx[j],y,C.ink,0.85);else cross(c,cx[j],y,C.red);fadeIn(c,ctx,base+120+j*50,200);});});
+  var idx=cols.map(function(c,j){return j>0&&R.slice(0,6).every(function(r){return r[j];})?j:-1;}).filter(function(j){return j>=0;});
+  var out=g.append('g');idx.forEach(function(j){out.append('rect').attr('x',cx[j]-58).attr('y',108).attr('width',116).attr('height',226).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');});
+  if(idx.length)out.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',(cx[idx[0]]+cx[idx[idx.length-1]])/2).attr('y',358).attr('text-anchor','middle').text((['NO','ONE','TWO','THREE','FOUR','FIVE','SIX'][idx.length])+' WRONG RETRIEVERS, ALL GREEN');
+  fadeIn(out,ctx,300+6*330+200,500);
+  var grp=g.append('g');grp.append('line').attr('x1',0).attr('x2',1480).attr('y1',378).attr('y2',378).attr('stroke',C.n1).attr('stroke-width',1.5);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',400).text('TARGETED TESTS FROM THE GATE');fadeIn(grp,ctx,3400,400);
+  var fin=txt(g,0,590,[[['If a wrong version survives your tests, the gate is not finished.',1]]],{size:21});fadeIn(fin,ctx,3600+4*420+300,500);
+};
+
+/* ---------- 19 · abstention sweep ---------- */
+VIZ.abstain=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var Cs=[{n:'A',q:'tuition refund',d:'Fee reimbursement requests take ten days.',right:'refuse',why:'Nothing relevant retrieved'},
+    {n:'B',q:'office hours',d:'Office hours by appointment.',right:'refuse',why:'Insufficient: names no time'},
+    {n:'C',q:'refund deadline',d:'The refund deadline is May 1 for all students.',right:'accept',why:'Supports the answer'}];
+  Cs.forEach(function(c){c.s=cosine(vector(c.q),vector(c.d));});
+  var x=d3.scaleLinear().domain([0,1]).range([420,1160]);
+  [0,0.25,0.5,0.75,1].forEach(function(t){g.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',60).attr('y2',540).attr('stroke',C.n1);g.append('text').attr('class','mono').style('font-size','16px').style('fill',C.n5).attr('x',x(t)).attr('y',372).attr('text-anchor','middle').text(t.toFixed(2));});
+  g.append('text').attr('class','axis-label').attr('x',420).attr('y',36).text('Cosine score of the best passage');
+  g.append('text').attr('class','lbl-s').attr('x',1190).attr('y',36).text('THRESHOLD DECIDES');
+  var rows=Cs.map(function(c,i){var y=100+i*92;
+    g.append('text').attr('class','cat').style('font-size','20px').attr('x',0).attr('y',y-6).text('Case '+c.n+': \u201c'+c.q+'\u201d');
+    g.append('text').attr('class','body-s').style('font-size','17px').style('fill',C.n5).attr('x',0).attr('y',y+18).text(c.why);
+    g.append('line').attr('x1',420).attr('x2',1160).attr('y1',y).attr('y2',y).attr('stroke',C.n2).attr('stroke-width',1.5);
+    g.append('circle').attr('cx',x(c.s)).attr('cy',y).attr('r',10).attr('fill',C.ink);
+    g.append('text').attr('class','mono').style('font-size','16px').attr('x',x(c.s)).attr('y',y-18).attr('text-anchor','middle').text(c.s.toFixed(3));
+    var f=g.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',1190).attr('y',y+6);
+    var mk=g.append('g');return {c:c,f:f,mk:mk,y:y};});
+  g.append('line').attr('x1',420).attr('x2',1160).attr('y1',350).attr('y2',350).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','axis-label').attr('x',420).attr('y',412).text('Decisions that match the reviewer\u2019s label, by threshold');
+  var y2=d3.scaleLinear().domain([0,3]).range([540,430]);
+  [1,2,3].forEach(function(v){g.append('text').attr('class','mono').style('font-size','16px').style('fill',C.n5).attr('x',405).attr('y',y2(v)+5).attr('text-anchor','end').text(v);});
+  g.append('line').attr('x1',420).attr('x2',1160).attr('y1',y2(3)).attr('y2',y2(3)).attr('stroke',C.red).attr('stroke-width',2).attr('stroke-dasharray','6 6');
+  g.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',1170).attr('y',y2(3)+6).text('ALL THREE: NO THRESHOLD');
+  var ts=d3.range(0,1.0001,0.005);function correct(t){return Cs.filter(function(c){var acc=c.s>t;return (acc?'accept':'refuse')===c.right;}).length;}
+  var step=g.append('path').attr('fill','none').attr('stroke',C.ink).attr('stroke-width',3).attr('d',d3.line().curve(d3.curveStepAfter).x(function(t){return x(t);}).y(function(t){return y2(correct(t));})(ts));
+  drawPath(step,ctx,300,1200);
+  var th=g.append('line').attr('y1',60).attr('y2',545).attr('stroke',C.red).attr('stroke-width',2.5);
+  var thl=g.append('text').attr('class','mono').style('font-size','17px').style('font-weight',700).style('fill',C.red).attr('y',56).attr('text-anchor','middle');
+  function frame(ms){var t=ms<1600?0.001:(ms<4600?0.001+0.749*d3.easeCubicInOut(seg(ms,1600,4600)):0.75-0.15*d3.easeCubicInOut(seg(ms,4600,5400)));
+    th.attr('x1',x(t)).attr('x2',x(t));thl.attr('x',x(t)).text('t = '+t.toFixed(2));
+    rows.forEach(function(r){var acc=r.c.s>t,ok=(acc?'accept':'refuse')===r.c.right;r.f.text(acc?'accepted':'refused').style('fill',ok?C.ink:C.red);r.mk.selectAll('*').remove();if(ok)tick(r.mk,1340,r.y-2,C.ink,0.9);else cross(r.mk,1340,r.y,C.red);});}
+  clock(g,ctx,5600,frame);
+};
+
+/* ---------- 20 · funnel ---------- */
+VIZ.funnel=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var S=[{n:'Expected sources',sub:'your dated list',k:8,unit:'sources',cause:'written before ingestion'},
+    {n:'Corpus inventory',sub:'20 passages',k:7,unit:'sources',missing:1,cause:'one expected source was never ingested'},
+    {n:'Retrieved',sub:'cosine, zero filter, k = 2',k:2,unit:'passages',cause:'two passages scored highest'},
+    {n:'Shown to Claude',sub:'after a manual choice',k:1,unit:'passage',cause:'one more narrowing, by a person'},
+    {n:'Used in the answer',sub:'cited',k:1,unit:'passage',cause:'the claim rests on this one'}];
+  S.forEach(function(s,i){var y=40+i*104,rg=g.append('g');
+    rg.append('text').attr('class','cat').style('font-size','22px').attr('x',0).attr('y',y+26).text(s.n);
+    rg.append('text').attr('class','body-s').style('font-size','18px').style('fill',C.n5).attr('x',0).attr('y',y+52).text(s.sub);
+    for(var j=0;j<s.k+(s.missing||0);j++){var miss=j>=s.k;rg.append('rect').attr('x',360+j*52).attr('y',y).attr('width',40).attr('height',40).attr('fill',miss?'none':(i>=2?C.ink:C.n3)).attr('stroke',miss?C.red:'none').attr('stroke-width',2.5).attr('stroke-dasharray',miss?'5 4':null);}
+    rg.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',360+(s.k+(s.missing||0))*52+10).attr('y',y+28).text(s.k+' '+s.unit);
+    rg.append('text').attr('class','body-s').style('font-size','19px').style('fill',s.missing?C.red:C.ink).style('font-weight',s.missing?700:400).attr('x',1000).attr('y',y+28).text(s.cause);
+    if(i<S.length-1)rg.append('line').attr('x1',0).attr('x2',1480).attr('y1',y+76).attr('y2',y+76).attr('stroke',C.n1).attr('stroke-width',1.2);
+    fadeIn(rg,ctx,300+i*700,400);});
+  var fin=txt(g,0,580,[[['Without this record,',1],[' a reviewer may blame the generator for information the workflow never supplied.']]],{size:21});fadeIn(fin,ctx,300+5*700,400);
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('rcw-ch7-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('rcw-ch7-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

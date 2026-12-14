@@ -1,0 +1,343 @@
+{
+ "note": "One row per claim in the final report (PLAN.md section 12). independent/check_claims.py recomputes each one from the records.",
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "The JS4 agent ran unchanged: all 158 files copied from JS4 match it byte for byte.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "MANIFEST.sha256, made against git show f7b22a6",
+   "evidence": "MANIFEST.sha256",
+   "owner": "me",
+   "residual_gap": "the same files can still behave differently on another Python or when a board changes",
+   "status": "supported"
+  },
+  {
+   "id": "C02",
+   "claim": "The evaluation set's expected results were committed before the set ran.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "git commit 33030649, then python3 -m agent5 eval",
+   "evidence": "git log; evalset/results.json ran_at",
+   "owner": "me",
+   "residual_gap": "the cases were chosen after I had seen the JS4 data; the agent5 code that ran was committed only on Dec 13 (afc0c93a), so the run is not tied to a commit",
+   "status": "supported"
+  },
+  {
+   "id": "C03",
+   "claim": "The agent matched 16 of 20 evaluation cases: 9 of 13 real and 7 of 7 planted. It skipped 9 of the 20 (45%).",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "agent5/evalset.py through filter v1.1 and triage",
+   "evidence": "evalset/results.json",
+   "owner": "me",
+   "residual_gap": "20 cases is a small set; the planted ones are easy pairs; Claude Code drafted the expected results and its own predictions matched all 20, so the set could not surprise it; P07 tests the rule-based filter, not the Claude step (audit finding 6)",
+   "status": "supported"
+  },
+  {
+   "id": "C04",
+   "claim": "On L1 the filter kept 11 of 462 listed postings (skipped 451) before the cap of 4 per watcher.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "the JS4 filter, S4 of each watcher",
+   "evidence": "evidence/raw/20261213T181649Z-*-a1.json; runs/20261213T181649Z/trace-*.jsonl",
+   "owner": "me",
+   "residual_gap": "the 11 comes from the agent's own trace, not recomputed; Spotify contributed 0 because its board was empty",
+   "status": "narrowed"
+  },
+  {
+   "id": "C05",
+   "claim": "Triage held back 1 of the 8 shortlisted postings for the candidate (travel up to ~50%) and offered 7 for review.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "agent5/triage.py at propose",
+   "evidence": "proposals/<parent>.json; proposals/index.jsonl",
+   "owner": "me",
+   "residual_gap": "the escalate rules were written after seeing the Day 2 data",
+   "status": "supported"
+  },
+  {
+   "id": "C06",
+   "claim": "Of the 7 L1 postings I reviewed, I approved 2 and refused 5.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "python3 -m agent5 review, at my own Terminal",
+   "evidence": "approvals/decisions.jsonl",
+   "owner": "me",
+   "residual_gap": "Rohan is simulated, so nobody can say whether the 2 were the right 2; I spent 68.2 and 34.6 seconds on the two batches, about 17 and 12 seconds a posting, against my budget of about 3 minutes, and the refusals carry no written reason",
+   "status": "supported"
+  },
+  {
+   "id": "C07",
+   "claim": "Every decision was entered at a terminal by a person listed with the right to approve.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "agent5/review.py reads /dev/tty; config/approvers.json",
+   "evidence": "approvals/decisions.jsonl; config/approvers.json",
+   "owner": "me",
+   "residual_gap": "it cannot prove a person typed it, and Claude Code can write both files (APPROVAL.md section 11); entered_via is written by the review code itself, and a program can be given a terminal, so the check only shows the review path was used (audit finding 1)",
+   "status": "narrowed"
+  },
+  {
+   "id": "C08",
+   "claim": "Both approved L1 postings were open at release: the posting URL and a fresh board list agreed.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "independent/recheck_live.py, LIVE FETCH",
+   "evidence": "approvals/checks/d-bd94ed3e8b5d-*.json; approvals/checks/d-2b0e20741448-*.json",
+   "owner": "me",
+   "residual_gap": "a moment in time; both postings are Greenhouse, so no Ashby posting was released; the check compares the title and location the agent supplied, and its answer is saved by agent code (audit finding 8)",
+   "status": "supported"
+  },
+  {
+   "id": "C09",
+   "claim": "A changed copy of an approved batch (PLANTED) was refused as STALE, naming the changed field.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "agent5/release.py and gate.stale_paths",
+   "evidence": "approvals/releases.jsonl; evidence/js5/p7b-planted-change.md",
+   "owner": "me",
+   "residual_gap": "one planted change, one field",
+   "status": "supported"
+  },
+  {
+   "id": "C10",
+   "claim": "An approval works once: releasing the same batch again was refused.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "exclusive create of approvals/used/<decision id>",
+   "evidence": "approvals/releases.jsonl",
+   "owner": "me",
+   "residual_gap": "seen once, on L1 batch 1; the one-use marker is a file in approvals/used/, which Claude Code could delete",
+   "status": "supported"
+  },
+  {
+   "id": "C11",
+   "claim": "Drill stage 1 (replayed Nov 25 data) was EXPIRED before any review, and no batch was offered.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "agent5 propose expiry check",
+   "evidence": "proposals/index.jsonl",
+   "owner": "me",
+   "residual_gap": "only one expired proposal was seen, and it came from a replay; a live proposal has never expired",
+   "status": "supported"
+  },
+  {
+   "id": "C12",
+   "claim": "In drill stage 2 the Spotify posting, no longer on its board, reached a batch with C1 supported, I approved it on purpose, and release was BLOCKED with nothing written.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "the drill (TRIGGERED ON PURPOSE) and independent/recheck_live.py",
+   "evidence": "proposals/f01fb6f1bb24...json; approvals/decisions.jsonl; approvals/releases.jsonl; FAILURE.md",
+   "owner": "me",
+   "residual_gap": "the catch was not blind (its URL answered 404 the day before); the records cannot tell a closed job from Spotify leaving Lever, because the whole board was empty that day (FAILURE.md section 5)",
+   "status": "supported"
+  },
+  {
+   "id": "C13",
+   "claim": "The recovery released only the open posting, after my fresh review and a new check.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "python3 -m agent5 recover, review, release",
+   "evidence": "approvals/releases.jsonl; approvals/checks/d-d74687ffc99d-*.json",
+   "owner": "me",
+   "residual_gap": "the recover command was written during the drill, 15 seconds before it was used, and was not committed or reviewed by me when it ran",
+   "status": "supported"
+  },
+  {
+   "id": "C14",
+   "claim": "The drill did not touch the live memory files.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "drills/<id>/drill.json digests",
+   "evidence": "drills/s1/drill.json; drills/s2/drill.json; memory/state.v*.json",
+   "owner": "me",
+   "residual_gap": "covers the live memory files only; the drill wrote its own runs/, drills/ and memory/drill-*/ folders, as planned",
+   "status": "supported"
+  },
+  {
+   "id": "C15",
+   "claim": "Just before release, an independent check confirms that each posting is still open.",
+   "where_stated": [
+    "review/PLAN-v1.0-as-reviewed.md (line 11)"
+   ],
+   "mechanism": "none: nothing could support it",
+   "evidence": "",
+   "owner": "me",
+   "residual_gap": "false for Ashby, where the check is list-only and a listed but closed posting passes; replaced by C08's narrower claim",
+   "status": "removed"
+  },
+  {
+   "id": "C16",
+   "claim": "On L1 Spotify's board answered 200 with an empty list, and no step warned about it.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "the JS4 watcher, S2",
+   "evidence": "evidence/raw/20261213T181649Z-B-lever-spotify-a1.json; runs/20261213T181649Z/trace-B.jsonl; evidence/js5/spotify-empty-board.md",
+   "owner": "me",
+   "residual_gap": "found by reading the records, not by any check",
+   "status": "supported"
+  },
+  {
+   "id": "C17",
+   "claim": "The blocked release wrote nothing: out/ held the same two files before and after.",
+   "where_stated": [
+    "FAILURE.md"
+   ],
+   "mechanism": "none: stated without a saved record",
+   "evidence": "none",
+   "owner": "me",
+   "residual_gap": "approvals/releases.jsonl records BLOCKED with no output file, but no listing of out/ was saved before and after",
+   "status": "unsupported"
+  },
+  {
+   "id": "C18",
+   "claim": "A curl outside the agent at 19:38:26 UTC found Spotify's board still empty.",
+   "where_stated": [
+    "evidence/js5/spotify-empty-board.md"
+   ],
+   "mechanism": "none: stated without a saved record",
+   "evidence": "none",
+   "owner": "me",
+   "residual_gap": "the curl output was seen in the session but not saved",
+   "status": "unsupported"
+  },
+  {
+   "id": "C19",
+   "claim": "A fresh check found 25 of the 40 accepted review points fully in plan v1.1 and 15 only partly.",
+   "where_stated": [
+    "FRICTIONAL.md"
+   ],
+   "mechanism": "none: stated without a saved record",
+   "evidence": "none",
+   "owner": "me",
+   "residual_gap": "the checking agent's report was not saved; PLAN.md amendment A4 states the same numbers",
+   "status": "unsupported"
+  },
+  {
+   "id": "C20",
+   "claim": "My first real review was refused because the terminal could not be opened for reading and writing.",
+   "where_stated": [
+    "FRICTIONAL.md"
+   ],
+   "mechanism": "none: stated without a saved record",
+   "evidence": "none",
+   "owner": "me",
+   "residual_gap": "the refusal was seen on my screen and not saved; test_open_tty_reads_and_writes_a_real_terminal shows the fixed code works on a real terminal",
+   "status": "unsupported"
+  },
+  {
+   "id": "C21",
+   "claim": "I approved every commit before it was made.",
+   "where_stated": [
+    "SOURCES.md",
+    "FRICTIONAL.md"
+   ],
+   "mechanism": "none: stated without a saved record",
+   "evidence": "none",
+   "owner": "me",
+   "residual_gap": "the approvals were given in chat with Claude Code; no record of them is in this folder",
+   "status": "unsupported"
+  },
+  {
+   "id": "C22",
+   "claim": "After I revoked the unused drill approval, releasing the drill batch again was refused before any live check, and its release record names no output file.",
+   "where_stated": [
+    "FAILURE.md",
+    "packet/evidence.md"
+   ],
+   "mechanism": "agent5 revoke (typed by me), then agent5 release",
+   "evidence": "approvals/revocations.jsonl; approvals/releases.jsonl; approvals/checks/",
+   "owner": "me",
+   "residual_gap": "the revoke needs no terminal, so the record cannot show who typed it (audit finding 1)",
+   "status": "supported"
+  },
+  {
+   "id": "C23",
+   "claim": "The test for two releases at once failed once, before each writer got its own temporary file name.",
+   "where_stated": [
+    "FRICTIONAL.md"
+   ],
+   "mechanism": "none: stated without a saved record",
+   "evidence": "none",
+   "owner": "me",
+   "residual_gap": "the failing test run was not saved; the passing test is test_wrong_version_check_then_use_race",
+   "status": "unsupported"
+  },
+  {
+   "id": "C24",
+   "claim": "L2, the second live run, started 11 seconds after my L2 Expected line was committed alone, and brought back the same 7 postings for review in the same two batches as L1.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "git; python3 -m agent5 run and propose, LIVE FETCH",
+   "evidence": "git show d5c4a66e; runs/20261213T221116Z/report.json; proposals/index.jsonl",
+   "owner": "me",
+   "residual_gap": "same boards, same candidate and the same day as L1, so it is a repeat, not a new situation; the watchers asked Claude nothing new because the postings' claims were already in memory; the code it ran was not committed until the final commit (its file hashes are in evidence/js5/l2-code-before-run.txt)",
+   "status": "supported"
+  },
+  {
+   "id": "C25",
+   "claim": "On L2 I approved 1 of 7 postings and refused 6, with 432.1 and 135.4 seconds on screen for the two batches.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "python3 -m agent5 review, at my own Terminal",
+   "evidence": "approvals/decisions.jsonl",
+   "owner": "me",
+   "residual_gap": "about 81 seconds a posting, still under my budget of about 3 minutes; while I reviewed, Claude Code quoted each posting's requirements from L2's saved copies into our chat, and the notes in both decisions are its sample wording, which I used as given; Rohan is simulated, so nobody can say the choices were right",
+   "status": "supported"
+  },
+  {
+   "id": "C26",
+   "claim": "L2's one approved posting was released only after the scope recheck found no change and the independent check found it open on both routes; batch 2, with nothing approved, was refused.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "python3 -m agent5 release (scope_drift, then independent/recheck_live.py)",
+   "evidence": "approvals/releases.jsonl; approvals/checks/d-9f30b814c20f-*.json; proposals/9f30b814c20f*.json; evidence/js5/l2-release.md",
+   "owner": "me",
+   "residual_gap": "the release record does not log the scope result: that it ran follows from the order in agent5/release.py (the check file is written only after scope_drift finds no change), and this checker recomputes the hashes now, not at 22:35:59; no change was planted, so L2 shows the recheck passing, not refusing",
+   "status": "narrowed"
+  },
+  {
+   "id": "C27",
+   "claim": "The exact gate code L2 ran is kept in evidence/js5/l2-code/: all 12 files hash to the values recorded just before L2.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "git blob hashes, recorded before L2 and recomputed by independent/check_claims.py without git",
+   "evidence": "evidence/js5/l2-code-before-run.txt; evidence/js5/l2-code/",
+   "owner": "me",
+   "residual_gap": "the hashes were recorded by Claude Code 5 seconds before L2 and the files were not committed then, so the record shows what was on disk, not what a commit fixed",
+   "status": "supported"
+  },
+  {
+   "id": "C28",
+   "claim": "After L2, four gate fixes (PLAN.md A8: country check, required scope hashes, a last look after the live check, one proposal snapshot) pass five offline tests; no run or release used them.",
+   "where_stated": [
+    "packet/evidence.md"
+   ],
+   "mechanism": "tests/test_js5_gate.py AfterL2 and tests/test_js5_parts.py test_a8_a_country_change_with_the_same_cities_is_changed",
+   "evidence": "evidence/js5/a8-tests.txt; approvals/releases.jsonl (every release is before A8)",
+   "owner": "me",
+   "residual_gap": "offline tests on constructed proposals only; never used live; the edited-record gap is not fixed",
+   "status": "narrowed"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # 03 Action-surface map
 

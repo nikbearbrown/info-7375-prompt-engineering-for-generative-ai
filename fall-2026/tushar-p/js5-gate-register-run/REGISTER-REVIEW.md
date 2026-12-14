@@ -1,8 +1,8 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # REGISTER-REVIEW.md: gaps in REGISTER.md
 
-Claude Code reviewed [REGISTER.md](REGISTER.md) (commit `b3da3ac6`, unchanged since then) on 2026-12-09 against two things: the assignment's Step 2 list (Data, Owners, Never, People, Deferral) and the facts found in the repository on 2026-12-09. **Applied 2026-12-09.** Tushar approved all eight items, and they were added to REGISTER.md with three changes: G1 states the labels are Tushar's own classification; G3 leaves the 28 tracked files unedited because JS2–JS4 are already submitted; G8 reports a post-freeze gate run ([evidence/register-deferral/](evidence/register-deferral/RESULT.md)). The text below is the review as drafted, before those decisions. Each gap below has proposed text you can add, change or reject. Commands used: `git grep -l "$HOME"`, `grep`, `shasum -a 256`.
+Claude Code reviewed [REGISTER.md](REGISTER.md) (commit `b3da3ac6` as reviewed; REGISTER.md was later changed in `5259c166` and `bf8ea78d`) on 2026-12-09 against two things: the assignment's Step 2 list (Data, Owners, Never, People, Deferral) and the facts found in the repository on 2026-12-09. **Applied 2026-12-09.** Tushar states he approved all eight items (2026-12-09, in chat; no record), and they were added to REGISTER.md with three changes: G1 states the labels are Tushar's own classification; G3 leaves the 28 tracked files unedited because JS2–JS4 are already submitted; G8 reports a post-freeze gate run ([evidence/register-deferral/](evidence/register-deferral/RESULT.md)). The text below is the review as drafted, before those decisions. Each gap below has proposed text you can add, change or reject. Commands used: `git grep -l "$HOME"`, `grep`, `shasum -a 256`.
 
 ## Summary
 

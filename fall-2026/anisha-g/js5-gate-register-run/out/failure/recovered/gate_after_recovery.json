@@ -1,0 +1,56 @@
+{
+ "at": "2026-12-14T03:43:13+05:30",
+ "approval": {
+  "approver": "Anisha",
+  "approved_at": "2026-12-14T03:11:16+05:30",
+  "expires_at": "2026-12-15T03:11:16+05:30",
+  "fingerprint": "4e4dc23039b80d24289dd95b74e2eb9b0c8447c7a365f00b1f6a47b5fe6a1f53",
+  "run": "dec13",
+  "proposal_file": "out/dec13/proposal_narrowed.json"
+ },
+ "decisions": {
+  "constructed shortlist (with the closed job)": {
+   "decision": "REFUSE",
+   "reasons": {
+    "refuse": [
+     "the shortlist changed: fingerprint does not match the approved one",
+     "greenhouse:stripe:5601879: closed (HTTP 404 at 2026-12-14T02:24:57+05:30)"
+    ],
+    "escalate": [],
+    "defer": []
+   },
+   "escalate_to": null,
+   "reviewed": [
+    "greenhouse:stripe:8194291",
+    "greenhouse:stripe:5601879"
+   ],
+   "pending": [],
+   "status": {
+    "greenhouse:stripe:8194291": "REFUSE",
+    "greenhouse:stripe:5601879": "REFUSE"
+   },
+   "fingerprint_now": "044dc1b754f9b5ce68d1087331384b6f31b3e934ec3c2ec2e9a3e7a80796b88e",
+   "fingerprint_approved": "4e4dc23039b80d24289dd95b74e2eb9b0c8447c7a365f00b1f6a47b5fe6a1f53",
+   "at": "2026-12-14T03:43:13+05:30"
+  },
+  "recovered shortlist": {
+   "decision": "APPROVE",
+   "reasons": {
+    "refuse": [],
+    "escalate": [],
+    "defer": []
+   },
+   "escalate_to": null,
+   "reviewed": [
+    "greenhouse:stripe:8194291"
+   ],
+   "pending": [],
+   "status": {
+    "greenhouse:stripe:8194291": "APPROVE"
+   },
+   "fingerprint_now": "4e4dc23039b80d24289dd95b74e2eb9b0c8447c7a365f00b1f6a47b5fe6a1f53",
+   "fingerprint_approved": "4e4dc23039b80d24289dd95b74e2eb9b0c8447c7a365f00b1f6a47b5fe6a1f53",
+   "at": "2026-12-14T03:43:13+05:30"
+  }
+ }
+}

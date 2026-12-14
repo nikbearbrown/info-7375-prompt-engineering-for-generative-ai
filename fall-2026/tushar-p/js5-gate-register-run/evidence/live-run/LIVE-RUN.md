@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # JS5 live review run, 2026-12-09
 
@@ -60,6 +60,6 @@ Only one review session record exists: `review-2026-12-09`. No second session wa
 
 ## Outcome
 
-**Live approval not completed; the gate refused APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER.** No second attempt was made (Tushar's decision, 2026-12-09).
+**Live approval not completed; the gate did not accept APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER.** No second attempt was made (Tushar's decision, 2026-12-09).
 
 The live run produced a valid, machine-allowed packet and one human review. Nothing was approved, executed or written. See [DECISION.md](../../DECISION.md).

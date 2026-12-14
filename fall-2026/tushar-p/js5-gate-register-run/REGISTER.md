@@ -2,9 +2,11 @@
 
 Tushar Patel · INFO 7375 · Fall 2026
 
+REGISTER.md v1 (`b3da3ac6`) written by me. The label mapping, the live-records row, the 28-files paragraph, the cleanup, JS5 pause, code-enforcement and reviewer text, "What ran" and "Where stop-and-ask is shown" were drafted by Claude Code at my instruction on 2026-12-09 (`5259c166`, `bf8ea78d`); I reviewed them on 2026-12-10.
+
 ## Data
 
-I use the course’s [AI policy](../../../prerequisites/ai-policy.md) for disclosure and the [NIST Privacy Framework 1.0](https://www.nist.gov/privacy-framework/privacy-framework), especially Control-P, as the basis for keeping only what I need and deciding how to delete it. The course policy and NIST do not set the time limits below. These are the limits I am setting for JS5. No deletion has been run yet, so this schedule is still a plan.
+I use the course’s [AI policy](../../../prerequisites/ai-policy.md) for disclosure and the [NIST Privacy Framework 1.0](https://www.nist.gov/privacy-framework/privacy-framework) as the basis for keeping only what I need and deciding how to delete it. The course policy and NIST do not set the time limits below. These are the limits I am setting for JS5. No deletion has been run yet, so this schedule is still a plan.
 
 Neither the course AI policy nor the NIST Privacy Framework defines the labels public, synthetic and personal. **I did not consult any university data-classification policy.** The labels are my own classification. I map them to the two course rules that do speak to this data:
 
@@ -72,6 +74,8 @@ What ran: the independent check reads this sentence as `ambiguous` (offset 3526)
 
 **Where stop-and-ask is shown in isolation.** The isolated controlled cases C11 and C12 (location conflict) reach `escalate` with `location_conflict` and nothing else. The gate then stops and shows me the question and the evidence (APPROVAL.md §4, Escalate row). They did this in the first attempt ([evaluation/RESULTS.md](evaluation/RESULTS.md)) and again in the post-review rerun in a fresh workspace ([evidence/post-review/](evidence/post-review/RESULTS.md), F11). Both are synthetic fixtures: real conflict location text inserted into eligible postings. One real posting reached the same result on its own. In the post-review assessment of all 955 live day-2 postings, Stripe 7292520 was the only escalation (`location_conflict`, Toronto/US text vs a Canada-only office field). That was a machine decision with no approval; no person was asked at a prompt.
 
+**Not shown.** An isolated stop-and-ask for 7981587 itself, reaching me at a prompt, was never run. It would need a new isolated fixture, which I did not build in JS5. The deferral case is therefore shown only as blocked upstream, with the escalation reason recorded.
+
 ## Changelog
 
 - 2026-12-09: Added the eight items reviewed in [REGISTER-REVIEW.md](REGISTER-REVIEW.md): my own labels (G1), the live-record copy (G2), the 28 tracked files left unedited (G3), the cleanup owner and tool coverage (G4), JS5 pause commands (G5), code enforcement of the never-list (G6), the audit reviewer and my live record (G7), and the deferral run (G8). `evidence/live-run/` is committed because it holds no personal data: no home paths, the fictional persona and public postings. *(Corrected below, 2026-12-09 after review.)*
@@ -80,3 +84,4 @@ What ran: the independent check reads this sentence as `ambiguous` (offset 3526)
   - **F09.** The labels are mapped to the brief's "Privacy and boundaries" and the course AI policy, and I state that no university policy was consulted.
   - **F12.** "When I want the agent to stop and ask" now points to C11/C12 and 7292520, as well as 7981587.
   - Removed the unrecorded "recon" sentence from "Data" (the second orphan claim; [CLAIM-EVIDENCE.md](CLAIM-EVIDENCE.md#orphan-claims-removed)).
+- 2026-12-11, after the pre-submission audit: added the authorship line under the title; removed "especially Control-P" from "Data", because no reading date of that NIST section is recorded; added the "Not shown" note on the isolated deferral case.

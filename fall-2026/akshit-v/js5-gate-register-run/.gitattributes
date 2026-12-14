@@ -1,0 +1,5 @@
+# Raw evidence must stay byte-identical (its sha256 is recorded in out/corpus/manifest.json).
+out/evidence/** binary
+# Transcripts are evidence: keep their bytes as recorded.
+*.jsonl binary
+out/runs/*/evidence/** binary

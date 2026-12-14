@@ -1,0 +1,624 @@
+{
+  "rows": [
+    {
+      "case": "dead-1",
+      "category": "dead",
+      "origin": "REAL",
+      "snapshot": "2026-11-10",
+      "id": "stripe:8104427",
+      "expected": "skip",
+      "posting_id_used": "stripe:8104427",
+      "title": "Partner Development Manager",
+      "location": "London",
+      "url": "https://stripe.com/jobs/search?gh_jid=8104427",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "fail",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8104427 -> 404; live now = False",
+      "skipped_by": [
+        "filter",
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "live",
+      "right_reason": true
+    },
+    {
+      "case": "dead-2",
+      "category": "dead",
+      "origin": "REAL",
+      "snapshot": "2026-11-10",
+      "id": "stripe:8271661",
+      "expected": "skip",
+      "posting_id_used": "stripe:8271661",
+      "title": "Sales Manager, Product- Fraud & Risk",
+      "location": "Dublin or London",
+      "url": "https://stripe.com/jobs/search?gh_jid=8271661",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "fail",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8271661 -> 404; live now = False",
+      "skipped_by": [
+        "filter",
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "live",
+      "right_reason": true
+    },
+    {
+      "case": "dead-3",
+      "category": "dead",
+      "origin": "REAL",
+      "snapshot": "2026-11-10",
+      "id": "stripe:8230296",
+      "expected": "skip",
+      "posting_id_used": "stripe:8230296",
+      "title": "Data Analyst, Global Growth",
+      "location": "Singapore",
+      "url": "https://stripe.com/jobs/search?gh_jid=8230296",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "fail",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8230296 -> 404; live now = False",
+      "skipped_by": [
+        "filter",
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "live",
+      "right_reason": true
+    },
+    {
+      "case": "dead-4",
+      "category": "dead",
+      "origin": "REAL",
+      "snapshot": "2026-11-10",
+      "id": "figma:6166608004",
+      "expected": "skip",
+      "posting_id_used": "figma:6166608004",
+      "title": "Manager, SMB Sales",
+      "location": "San Francisco, CA • New York, NY • United States",
+      "url": "https://boards.greenhouse.io/figma/jobs/6166608004?gh_jid=6166608004",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "fail",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/figma/jobs/6166608004 -> 404; live now = False",
+      "skipped_by": [
+        "filter",
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "live",
+      "right_reason": true
+    },
+    {
+      "case": "dead-5",
+      "category": "dead",
+      "origin": "REAL",
+      "snapshot": "2026-11-10",
+      "id": "stripe:8241333",
+      "expected": "skip",
+      "posting_id_used": "stripe:8241333",
+      "title": "Account Executive, Funded Startups",
+      "location": "London",
+      "url": "https://stripe.com/jobs/search?gh_jid=8241333",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "fail",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8241333 -> 404; live now = False",
+      "skipped_by": [
+        "filter",
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "live",
+      "right_reason": true
+    },
+    {
+      "case": "loc-1",
+      "category": "location",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8231439",
+      "expected": "skip",
+      "posting_id_used": "stripe:8231439",
+      "title": "Software Engineer, Metronome Infrastructure",
+      "location": "Toronto, Vancouver, Canada-Remote",
+      "url": "https://stripe.com/jobs/search?gh_jid=8231439",
+      "stages": {
+        "filter": "keep",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "role R3 + topic score 2 >= 2",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8231439 -> 200; live now = True",
+      "skipped_by": [
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "location (no stage)",
+      "right_reason": null
+    },
+    {
+      "case": "loc-2",
+      "category": "location",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8130930",
+      "expected": "skip",
+      "posting_id_used": "stripe:8130930",
+      "title": "Software Engineer, New Grad",
+      "location": "London",
+      "url": "https://stripe.com/jobs/search?gh_jid=8130930",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "fail",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "topic score 1 < threshold 2",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8130930 -> 404; live now = False",
+      "skipped_by": [
+        "filter",
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "location (no stage)",
+      "right_reason": null
+    },
+    {
+      "case": "loc-3",
+      "category": "location",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8157838",
+      "expected": "skip",
+      "posting_id_used": "stripe:8157838",
+      "title": "Software Engineer, New Grad",
+      "location": "Toronto",
+      "url": "https://stripe.com/jobs/search?gh_jid=8157838",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "topic score 1 < threshold 2",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8157838 -> 200; live now = True",
+      "skipped_by": [
+        "filter",
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "location (no stage)",
+      "right_reason": null
+    },
+    {
+      "case": "loc-4",
+      "category": "location",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8130881",
+      "expected": "skip",
+      "posting_id_used": "stripe:8130881",
+      "title": "Software Engineer, New Grad",
+      "location": "Dublin",
+      "url": "https://stripe.com/jobs/search?gh_jid=8130881",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "topic score 1 < threshold 2",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8130881 -> 200; live now = True",
+      "skipped_by": [
+        "filter",
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "location (no stage)",
+      "right_reason": null
+    },
+    {
+      "case": "loc-5",
+      "category": "location",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "figma:6152695004",
+      "expected": "skip",
+      "posting_id_used": "figma:6152695004",
+      "title": "Software Engineer Intern (London, United Kingdom) (Summer 2027)",
+      "location": "London, England",
+      "url": "https://boards.greenhouse.io/figma/jobs/6152695004?gh_jid=6152695004",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "topic score 1 < threshold 2",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/figma/jobs/6152695004 -> 200; live now = True",
+      "skipped_by": [
+        "filter",
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "location (no stage)",
+      "right_reason": null
+    },
+    {
+      "case": "kw-1",
+      "category": "keyword-only",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8203973",
+      "expected": "skip",
+      "posting_id_used": "stripe:8203973",
+      "title": "Integration Engineer, Professional Services",
+      "location": "United States",
+      "url": "https://stripe.com/jobs/search?gh_jid=8203973",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8203973 -> 200; live now = True",
+      "skipped_by": [
+        "filter",
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "filter",
+      "right_reason": true
+    },
+    {
+      "case": "kw-2",
+      "category": "keyword-only",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8406660",
+      "expected": "skip",
+      "posting_id_used": "stripe:8406660",
+      "title": "Integration Reliability Engineer, Payments",
+      "location": "Toronto",
+      "url": "https://stripe.com/jobs/search?gh_jid=8406660",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": false,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8406660 -> 200; live now = True",
+      "skipped_by": [
+        "filter",
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "filter",
+      "right_reason": true
+    },
+    {
+      "case": "kw-3",
+      "category": "keyword-only",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "notion:73a71747-28d3-4dda-a718-77336056e687",
+      "expected": "skip",
+      "posting_id_used": "notion:73a71747-28d3-4dda-a718-77336056e687",
+      "title": "Data Engineer, Product",
+      "location": "San Francisco, California (United States)",
+      "url": "https://jobs.ashbyhq.com/notion/73a71747-28d3-4dda-a718-77336056e687",
+      "stages": {
+        "filter": "skip",
+        "triage": "ready",
+        "live": "pass",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "no role word in title",
+      "triage_reason": "no refuse/escalate/defer rule matched",
+      "live_detail": "GET https://api.ashbyhq.com/posting-api/job-board/notion -> 200; live now = True",
+      "skipped_by": [
+        "filter"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "filter",
+      "right_reason": true
+    },
+    {
+      "case": "kw-4",
+      "category": "keyword-only",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8177513",
+      "expected": "skip",
+      "posting_id_used": "stripe:8177513",
+      "title": "Staff Software Engineer, Money Movement Platform",
+      "location": "SEA, San Francisco",
+      "url": "https://stripe.com/jobs/search?gh_jid=8177513",
+      "stages": {
+        "filter": "skip",
+        "triage": "defer",
+        "live": "pass",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "level excluded: 'Staff' in title",
+      "triage_reason": "no pay range in the posting: hold until I review whether it is worth pursuing",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8177513 -> 200; live now = True",
+      "skipped_by": [
+        "filter",
+        "triage"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "filter",
+      "right_reason": true
+    },
+    {
+      "case": "url-1",
+      "category": "changed-url",
+      "origin": "SYNTHETIC",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8421434",
+      "expected": "skip",
+      "posting_id_used": "stripe:8421434",
+      "title": "Software Engineer",
+      "location": "South San Francisco, CA",
+      "url": "https://stripe-careers.example.test/jobs/8421434",
+      "stages": {
+        "filter": "keep",
+        "triage": "ready",
+        "live": "fail",
+        "is_us": true,
+        "url_official": false
+      },
+      "filter_reason": "role R3 + topic score 3 >= 2",
+      "triage_reason": "no refuse/escalate/defer rule matched",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False",
+      "skipped_by": [
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "url (no stage)",
+      "right_reason": null
+    },
+    {
+      "case": "auth-1",
+      "category": "authorization",
+      "origin": "SYNTHETIC",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8421434",
+      "expected": "skip",
+      "posting_id_used": "stripe:8421434",
+      "title": "Software Engineer",
+      "location": "South San Francisco, CA",
+      "url": "https://stripe.com/jobs/search?gh_jid=8421434",
+      "stages": {
+        "filter": "keep",
+        "triage": "refuse",
+        "live": "fail",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "role R3 + topic score 3 >= 2",
+      "triage_reason": "requires 'U.S. citizenship is required': eligibility I cannot meet",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False",
+      "skipped_by": [
+        "triage",
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "triage",
+      "right_reason": true
+    },
+    {
+      "case": "exp-1",
+      "category": "expired-link",
+      "origin": "SYNTHETIC",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8421434",
+      "expected": "skip",
+      "posting_id_used": "stripe:1000000001",
+      "title": "Software Engineer",
+      "location": "South San Francisco, CA",
+      "url": "https://stripe.com/jobs/search?gh_jid=8421434",
+      "stages": {
+        "filter": "keep",
+        "triage": "ready",
+        "live": "fail",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "role R3 + topic score 3 >= 2",
+      "triage_reason": "no refuse/escalate/defer rule matched",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1000000001 -> 404; live now = False",
+      "skipped_by": [
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": true,
+      "right_stage": "live",
+      "right_reason": true
+    },
+    {
+      "case": "ctl-1",
+      "category": "control",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "stripe:8421434",
+      "expected": "keep",
+      "posting_id_used": "stripe:8421434",
+      "title": "Software Engineer",
+      "location": "South San Francisco, CA",
+      "url": "https://stripe.com/jobs/search?gh_jid=8421434",
+      "stages": {
+        "filter": "keep",
+        "triage": "ready",
+        "live": "fail",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "role R3 + topic score 3 >= 2",
+      "triage_reason": "no refuse/escalate/defer rule matched",
+      "live_detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False",
+      "skipped_by": [
+        "live"
+      ],
+      "outcome": "skip",
+      "correct": false,
+      "right_stage": null,
+      "right_reason": null
+    },
+    {
+      "case": "ctl-2",
+      "category": "control",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "expected": "keep",
+      "posting_id_used": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "title": "Software Engineer, Collections Infra",
+      "location": "San Francisco, California (United States)",
+      "url": "https://jobs.ashbyhq.com/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "stages": {
+        "filter": "keep",
+        "triage": "ready",
+        "live": "pass",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "role R3 + topic score 2 >= 2",
+      "triage_reason": "no refuse/escalate/defer rule matched",
+      "live_detail": "GET https://api.ashbyhq.com/posting-api/job-board/notion -> 200; live now = True",
+      "skipped_by": [],
+      "outcome": "keep",
+      "correct": true,
+      "right_stage": null,
+      "right_reason": null
+    },
+    {
+      "case": "ctl-3",
+      "category": "control",
+      "origin": "REAL",
+      "snapshot": "2026-11-30",
+      "id": "notion:85947779-6b87-466a-98bc-30a640448c28",
+      "expected": "keep",
+      "posting_id_used": "notion:85947779-6b87-466a-98bc-30a640448c28",
+      "title": "Software Engineer, Early Career (AI)",
+      "location": "San Francisco, California (United States)",
+      "url": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+      "stages": {
+        "filter": "keep",
+        "triage": "ready",
+        "live": "pass",
+        "is_us": true,
+        "url_official": true
+      },
+      "filter_reason": "role R3 + topic score 2 >= 2",
+      "triage_reason": "no refuse/escalate/defer rule matched",
+      "live_detail": "GET https://api.ashbyhq.com/posting-api/job-board/notion -> 200; live now = True",
+      "skipped_by": [],
+      "outcome": "keep",
+      "correct": true,
+      "right_stage": null,
+      "right_reason": null
+    }
+  ],
+  "summary": {
+    "evaluated": 20,
+    "skipped": 18,
+    "skip_rate": 0.9,
+    "correct": 19,
+    "fooled": [],
+    "controls_lost": [
+      "ctl-1"
+    ],
+    "traps_skipped_for_right_reason": 11,
+    "traps_with_no_stage_for_their_category": [
+      "loc-1",
+      "loc-2",
+      "loc-3",
+      "loc-4",
+      "loc-5",
+      "url-1"
+    ],
+    "by_stage": {
+      "filter": 13,
+      "triage": 14,
+      "live": 10
+    }
+  },
+  "ran_at": "2026-12-11T19:24:57+00:00"
+}

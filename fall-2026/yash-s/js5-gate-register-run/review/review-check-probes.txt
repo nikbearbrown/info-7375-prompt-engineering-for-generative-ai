@@ -1,0 +1,31 @@
+$ sandbox-exec -p '<deny all outbound network>' /opt/anaconda3/bin/python3 -B review/review_check_probes.py   # 2026-12-13 18:15:31 EST
+PROBE 1 (F2): proposal.py's authorization patterns on paraphrases (in memory)
+  expected skip                skip      'must be a U.S. citizen or permanent resident'
+  expected skip                skip      'This position is open to U.S. citizens only'
+  expected skip                skip      'Must be a US Citizen'
+  expected escalate            escalate  'we do not sponsor H-1B'
+  expected escalate            escalate  'Applicants must be authorized to work in the United States without sponsorship'
+  expected escalate            no match  'We are not able to sponsor work visas for this position'
+  expected escalate            no match  'Sponsorship is not available for this role'
+  expected skip or escalate    no match  'Candidates must be eligible for a security clearance'
+  expected skip or escalate    no match  'requires the ability to obtain a U.S. government security clearance'
+  expected no match (negation) no match  'citizenship is not required'
+  live proposal: explicit-authorization skips 0, escalations 1
+  the 44 proposed postings: 0 carry authorization wording beyond Anthropic's standard Logistics text
+
+PROBE 2 (F4): the real gate.py and approve.py on a SYNTHETIC project in a temporary folder
+  A. later 'refuse': state ('refused', 'my decision in approval 2: refuse'); still on the shortlist: True
+  B. posting gone (404) after adding: state ('already on the shortlist', 'approval 1'); requests 0; still on the shortlist: True
+  C. revocation: on the shortlist right after revoke(): True; after the next apply(): False (version 2, requests 0)
+  D. 'supersede' in any top-level .py file: none
+
+PROBE 3 (F7): the fingerprints recomputed with a hand-written canonical serializer (no json.dumps)
+  proposals/prop-js5-live-2026-12-12.json: f39a3a95d419c9ec…  equals the recorded fingerprint: True
+  demo/controlled-failure/mutated/proposals/prop-js5-live-2026-12-12.json: 7028a424a17f695a…  equals the recorded fingerprint: True
+
+PROBE 4 (F14): email addresses and phone-like numbers in the JS5 live listings
+  anthropic: 718 postings; distinct email addresses 0; phone-like numbers 0
+  openai: 904 postings; distinct email addresses 0; phone-like numbers 0
+  not checked: personal names inside free text
+
+exit code: 0

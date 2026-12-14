@@ -1,15 +1,17 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # packet/LINK-CHECK.md
 
-Claude Code checked every relative link in `packet/01`–`10` on 2026-12-09. Each check has two passes:
+Claude Code checked every relative link in `packet/01`–`10` on 2026-12-09, and again on 2026-12-11. Each check has two passes:
 
 1. **Mechanical.** A script resolved each path and GitHub heading anchor. All links resolve.
 2. **Semantic.** Claude Code opened each target and checked that it says what the link's sentence claims. The reason column quotes or summarizes what the target says.
 
-**This is the third run (2026-12-09, after the review REVIEW-2026-12-09 and the post-review edits).** It added 15 links. It re-checked every row whose target file was edited in this round, and ten rows got new reasons. One earlier PASS was a false pass (F14) and is listed under "Corrected". Earlier runs: the second run was after Tushar's decisions were applied. Four links failed the semantic pass in the first draft. On this second run, three passages that cite the edited REGISTER.md and one BUILD-NOTES claim also failed. The packet text was corrected each time. They are listed under “Corrected”, and their rows below show the result after correction. No external links are in the packet. This check confirms the links as written on 2026-12-09; a later edit to a target can break them.
+**Fourth run, 2026-12-11, after the pre-submission audit fixes.** The mechanical pass resolved all 122 packet links, and all 287 relative links in the folder's tracked Markdown, with 0 broken. The semantic pass re-checked every row whose target was edited on 2026-12-11: DECISION.md, SIGNOFF.md, AUDIT-NOTE.md, REGISTER.md, README.md, SOURCES.md, BUILD-NOTES.md, CLAIM-EVIDENCE.md, LIVE-RUN.md and the packet pages. Six rows got new reasons, because their targets had changed from draft or blank to final (04 and 09 → DECISION.md or SIGNOFF.md, 09 → AUDIT-NOTE.md, 10 → DECISION.md). The transfer reflection was rewritten: its two `#draft-…` anchors became `#one-task-…`, and it added one link to post-review §1. Every other row was confirmed unchanged. This check confirms the links as written on 2026-12-11; a later edit to a target can break them.
 
-**Result: 121 links, 121 PASS, 0 FAIL after correction.** (The second run had 106.)
+**Third run (2026-12-09, after the review REVIEW-2026-12-09 and the post-review edits).** It added 15 links. It re-checked every row whose target file was edited in this round, and ten rows got new reasons. One earlier PASS was a false pass (F14) and is listed under "Corrected". Earlier runs: the second run was after Tushar's decisions were applied. Four links failed the semantic pass in the first draft. On this second run, three passages that cite the edited REGISTER.md and one BUILD-NOTES claim also failed. The packet text was corrected each time. They are listed under “Corrected”, and their rows below show the result after correction. No external links are in the packet. 
+
+**Result (2026-12-11): 122 links, 122 PASS, 0 FAIL.** (The third run had 121; the second had 106.)
 
 ## Corrected during the check
 
@@ -79,8 +81,8 @@ Claude Code checked every relative link in `packet/01`–`10` on 2026-12-09. Eac
 | 04-plan.md | recovery suite (85) | `../evidence/test-runs/js5-recovery-suite.txt` | OK | Ends “85 passed in 3.58s”, exit 0, build `e1b5834d…`. | PASS |
 | 04-plan.md | RECOVERY-REVIEW.md | `../RECOVERY-REVIEW.md` | OK | “I accept the recovery at `0973fc26`”, with a “Not checked for sign-off” list. | PASS |
 | 04-plan.md | evidence/live-run/LIVE-RUN.md | `../evidence/live-run/LIVE-RUN.md` | OK | Times 17:43:06Z shown and 17:50:53Z decided, decision `later`. | PASS |
-| 04-plan.md | DECISION.md | `../DECISION.md` | OK | “Tushar's decision: Narrow” marked draft for Tushar's approval. Matches “Narrow, draft for Tushar's approval”. | PASS |
-| 04-plan.md | SIGNOFF.md | `../SIGNOFF.md` | OK | “Signed or withheld” blank. Matches “unsigned”. | PASS |
+| 04-plan.md | DECISION.md | `../DECISION.md` | OK | “My decision: Narrow (Tushar Patel, 2026-12-10)”. Matches “Narrow, Tushar Patel, 2026-12-10”. (Re-checked 2026-12-11.) | PASS |
+| 04-plan.md | SIGNOFF.md | `../SIGNOFF.md` | OK | “Signed or withheld: Signed - Tushar Patel 12/10/26”. Matches “signed by Tushar Patel, 2026-12-10”. (Re-checked 2026-12-11.) | PASS |
 | 04-plan.md | APPROVAL.md §4 | `../APPROVAL.md#4-when-i-refuse-defer-or-escalate` | OK | Refuse/defer/escalate table. The Defer row says “Silence and timeout are not approval.” | PASS |
 | 04-plan.md | 05 Gates | `05-gates.md` | OK | Page describes the exact-yes gate and the create-once write. | PASS |
 | 04-plan.md | APPROVAL.md §6 | `../APPROVAL.md#6-my-attention-budget` | OK | 5 postings per packet; 2 packets and 10 postings per session; 20 minutes; 1 escalation. “I want blockers shown first.” “After my no or defer, I will not be shown the unchanged proposal again in that session.” | PASS |
@@ -135,18 +137,19 @@ Claude Code checked every relative link in `packet/01`–`10` on 2026-12-09. Eac
 | 08-artifact.md | LIVE-RUN.md | `../evidence/live-run/LIVE-RUN.md#outcome` | OK | “Nothing was approved, executed or written.” | PASS |
 | 08-artifact.md | evidence/live-run/packets/js5-live-amend1-r1.json | `../evidence/live-run/packets/js5-live-amend1-r1.json` | OK | `output_text` present. `body.output_sha256` = `d4494760…78b9`; Claude Code recomputed it and it matches. | PASS |
 | 08-artifact.md | 05 Gates | `05-gates.md` | OK | Page describes the exact-yes gate and the create-once write. | PASS |
-| 09-audit-note.md | AUDIT-NOTE.md | `../AUDIT-NOTE.md` | OK | Predictions (committed `90f7d1f2`), then Findings linking REVIEW-2026-12-09, My verdicts with actions, a draft Gap Account and the prediction scorecard. | PASS |
+| 09-audit-note.md | AUDIT-NOTE.md | `../AUDIT-NOTE.md` | OK | Predictions (committed `90f7d1f2`), then Findings linking REVIEW-2026-12-09, My verdicts with actions (proposed by Claude chat, confirmed by Tushar), the Gap Account with Tushar's statements and the prediction scorecard. (Re-checked 2026-12-11.) | PASS |
 | 09-audit-note.md | AUDIT-NOTE P3 | `../AUDIT-NOTE.md#predictions` | OK | P3 names REGISTER.md vs `evidence/live-run/` and the action map: two artifacts. | PASS |
 | 09-audit-note.md | 06 | `06-premortem.md` | OK | G5 row: predicted pre-build, triggered and caught. | PASS |
 | 09-audit-note.md | CONTROLLED-FAILURE.md | `../evidence/controlled-failure/CONTROLLED-FAILURE.md` | OK | “G5 passed 7 of 7 postings labeled incompatible”; prediction “RIGHT”; the check matched the label ×7. | PASS |
 | 09-audit-note.md | RECOVERY-REVIEW.md | `../RECOVERY-REVIEW.md` | OK | “I accept the recovery at `0973fc26`”, with a “Not checked for sign-off” list. | PASS |
-| 09-audit-note.md | SIGNOFF.md | `../SIGNOFF.md` | OK | “Signed or withheld” blank. Matches “pending”. | PASS |
+| 09-audit-note.md | SIGNOFF.md | `../SIGNOFF.md` | OK | “Signed or withheld: Signed - Tushar Patel 12/10/26”. Matches “signed by Tushar Patel, 2026-12-10”. (Re-checked 2026-12-11.) | PASS |
 | 09-audit-note.md | REVIEW-2026-12-09 | `../evidence/review/REVIEW-2026-12-09.md` | OK | Fresh Claude Code session, read-only; findings F01–F17 (2 high, 9 medium, 6 low). | PASS |
-| 10-transfer-reflection.md | DECISION.md | `../DECISION.md` | OK | Ship/narrow/defer/stop, each with evidence for and against, plus the two draft tasks. | PASS |
-| 10-transfer-reflection.md | DECISION.md, "Draft: hand to an agent" | `../DECISION.md#draft-one-task-to-hand-to-an-agent-more-readily` | OK | Heading exists with a draft task (rechecking saved evidence against frozen rules). | PASS |
-| 10-transfer-reflection.md | DECISION.md, "Draft: keep practicing" | `../DECISION.md#draft-one-task-to-keep-practicing` | OK | Heading exists with a draft task (writing labels and rules before code). | PASS |
-| 10-transfer-reflection.md | LIVE-RUN.md | `../evidence/live-run/LIVE-RUN.md#sessions` | OK | Sessions table: entered text `APPROVE f724adeb…`, decision `later`, `executable: false`. | PASS |
-| 10-transfer-reflection.md | APPROVAL-AMENDMENT-1.md | `../APPROVAL-AMENDMENT-1.md` | OK | Recovery decisions committed in `a95cb2c1` before the fix commit `0973fc26`. | PASS |
-| 10-transfer-reflection.md | RECOVERY.md | `../evidence/recovery/RECOVERY.md` | OK | Recovery run: G5 recovery `fail` ×7, 10/10 and 50/50, C21 rerun `correct_block`, natural gone, location. | PASS |
-| 10-transfer-reflection.md | RECOVERY-REVIEW.md | `../RECOVERY-REVIEW.md` | OK | “I accept the recovery at `0973fc26`”, with a “Not checked for sign-off” list. | PASS |
-| 10-transfer-reflection.md | DECISION.md, Decision | `../DECISION.md#decision` | OK | “Tushar's decision: Narrow (draft, for Tushar's approval)”. | PASS |
+| 10-transfer-reflection.md | DECISION.md | `../DECISION.md` | OK | Ship/narrow/defer/stop, each with evidence for and against, plus the two tasks. (Re-checked 2026-12-11.) | PASS |
+| 10-transfer-reflection.md | DECISION.md, Decision | `../DECISION.md#decision` | OK | “My decision: Narrow (Tushar Patel, 2026-12-10)”. Narrowed use: a read-only proposal and checklist, each posting verified on the employer's site and fit judged by Tushar. Matches the sentence. | PASS |
+| 10-transfer-reflection.md | DECISION.md | `../DECISION.md#one-task-to-hand-to-an-agent-more-readily` | OK | The heading exists. Rechecking saved evidence against a frozen rule set, with each mismatch reported with its file and offset; 955 postings with 0 harness errors; 24 decisions repeated; the C21 defect. | PASS |
+| 10-transfer-reflection.md | APPROVAL-AMENDMENT-1.md | `../APPROVAL-AMENDMENT-1.md` | OK | §2: fix the C21 scorer and rerun it separately. Matches “fixed under review”. | PASS |
+| 10-transfer-reflection.md | RECOVERY.md | `../evidence/recovery/RECOVERY.md` | OK | Recovery run: C21 scorer rerun `correct_block`, with the setup file unchanged. | PASS |
+| 10-transfer-reflection.md | RECOVERY-REVIEW.md | `../RECOVERY-REVIEW.md` | OK | “I accept the C21 scorer change.” | PASS |
+| 10-transfer-reflection.md | DECISION.md | `../DECISION.md#one-task-to-keep-practicing` | OK | The heading exists. Writing the labels and approval rules before code, and judging each disagreement and each posting's fit; cites `b3da3ac6`, the amendment and 8243617. | PASS |
+| 10-transfer-reflection.md | post-review §1 | `../evidence/post-review/RESULTS.md#1-f01-keyword-only-postings-through-the-gate` | OK | 8243617: machine decision **allow**, no reasons: “The gate was fooled by a keyword-only posting.” | PASS |
+| 10-transfer-reflection.md | LIVE-RUN.md | `../evidence/live-run/LIVE-RUN.md#sessions` | OK | Sessions table: entered text `APPROVE f724adeb…`, decision `later`, `executable: false`; “It created no approval.” The “What f724adeb is” section identifies the Stripe source hash. | PASS |
