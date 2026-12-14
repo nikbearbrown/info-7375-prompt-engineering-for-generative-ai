@@ -12,14 +12,16 @@ A record Claude proposes counts only when it passes all of these, checked by cod
 A record that passes may still carry flags, for decide (fineprint/decide.py) to read:
 
 - Rule 3, the student's: "A preference can never rule Alex out. That applies when the word
-  "preferred" appears in the sentence or in the heading above it." A required or either_or record
-  gets FLAG_PREFERRED when a word of RULE3_WORDS (whole words, case ignored) is in its quote's
-  sentence or in the nearest heading above its quote (fineprint/text.py, is_heading); rule 3 names
-  the wording, not the strength Claude chose, so an either_or record there is a preference too
-  (review fix 4, 2026-12-13). The flag's words stay as INTERFACE.md gives them. The sentence is read
-  within the quote's block, so a "preferred" in one bullet never reaches the next. RULE3_WORDS is
-  rule 3's one word, as the student wrote it: this is the "Nice to have" version of Task 3, so a
-  "Nice to have" heading slips past it, as the student's premortem predicts.
+  "preferred" or the words "nice to have" (also written "nice-to-have", "nice to haves" or
+  "nice-to-haves") appear in the sentence or in the heading above it." A required or either_or
+  record gets FLAG_PREFERRED when a word or phrase of RULE3_WORDS (whole words, case ignored) is in
+  its quote's sentence or in the nearest heading above its quote (fineprint/text.py, is_heading);
+  rule 3 names the wording, not the strength Claude chose, so an either_or record there is a
+  preference too (review fix 4, 2026-12-13). The flag's words stay as INTERFACE.md gives them. The
+  sentence is read within the quote's block, so a "preferred" in one bullet never reaches the next.
+  Until Task 14's recovery (2026-12-14), RULE3_WORDS was "preferred" alone, so a "Nice to have"
+  heading slipped past it, as the student's premortem predicted (runs/2026-12-14-cf-1). The other
+  words are the student's, added after that failure was recorded (CONTRACT.md, "Rule 3's words").
 - A non-US location record gets FLAG_US_LISTED when the posting's location field names a US place
   (the main session's review of the plan, focus 6): INTERFACE.md's country is one value, so a
   reply could quote the London half of "San Francisco, CA; London, UK". A false alarm only sends
@@ -36,7 +38,7 @@ from jobwatch.location import US_STATES
 
 FLAG_PREFERRED = "preferred wording recorded as a requirement"
 FLAG_US_LISTED = "location: recorded non-US, but the location field names a US place"
-RULE3_WORDS = ("preferred",)
+RULE3_WORDS = ("preferred", "nice to have", "nice-to-have", "nice to haves", "nice-to-haves")   # since 2026-12-14
 
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
                 "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,

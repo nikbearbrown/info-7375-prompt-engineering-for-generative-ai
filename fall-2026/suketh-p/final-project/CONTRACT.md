@@ -1,6 +1,6 @@
 # Fine Print · the student's contract
 
-The student's twelve rules (section 5, "My rules for Fine Print") and five contract test cases (section 7), from their message received on 2026-12-13 at 13:21:43 EST. The words are the student's, curly quotes and spellings included, except for two changes the student approved (below). Claude Code added only this header, the note and the headings, and laid the test cases out as a table. The last section, added later the same day, puts Claude Code's questions in italics beside the student's answers.
+The student's twelve rules (section 5, "My rules for Fine Print") and five contract test cases (section 7), from their message received on 2026-12-13 at 13:21:43 EST. The words are the student's, curly quotes and spellings included, except for the changes the student approved (below). Claude Code added only this header, the note and the headings, and laid the test cases out as a table. The last section, added later the same day, puts Claude Code's questions in italics beside the student's answers.
 
 **Alex's numbers (Claude Code, 2026-12-13).** The student wrote these for the background they first gave, which came from their résumé. They then chose a made-up background (`persona/alex_background.json`, 14:03 EST): 24 months full time and a 12-month co-op, 36 months in all. The student approved the changes that follow ("Yes, change them", received by 14:06 EST):
 - rule 2: "those six months" became "those twelve months";
@@ -8,11 +8,17 @@ The student's twelve rules (section 5, "My rules for Fine Print") and five contr
 
 Rule 2 as first written is in commit `bdaab510`.
 
+**Rule 3's words (Claude Code, 2026-12-14).** The student's premortem (`packet/pre-mortem.md`) set this change in advance: "Once we record the failure, add “nice to have” to rule 3 and rerun the same case." The failure was recorded in `runs/2026-12-14-cf-1` (commit `2cbaf6ce`): the line under “Nice to have” was recorded as required, and Alex was ruled out. Claude Code then asked, in the app's reply box with two buttons, "Yes, cover them" and "No, only my words": *Should rule 3 also cover “nice-to-have”, “nice to haves” and “nice-to-haves”?* The student answered "Yes, cover them" (received by 10:11 EST). Rule 3's last sentence:
+- before: That applies when the word “preferred” appears in the sentence or in the heading above it.
+- after: That applies when the word “preferred” or the words “nice to have” (also written “nice-to-have”, “nice to haves” or “nice-to-haves”) appear in the sentence or in the heading above it.
+
+Rule 3 as first written is in commit `bdaab510`.
+
 ## My rules for Fine Print
 
 1. What can rule Alex out. Use explicit requirements for relevant experience, degree or field of study, graduation window, work authorisation, citizenship, clearance, sponsorship, location and start date.
 2. When to rule Alex out. Show the exact wording, including any heading or qualifier that changes its meaning, and identify the documented conflict. Three years of full-time ML experience rules Alex out. If the posting allows co-ops and both roles fit the experience it asks for, Alex has 36 months of relevant experience. If the wording leaves co-op eligibility unclear and those twelve months decide the outcome, send it to me.
-3. Preferred qualifications. A preference can never rule Alex out. That applies when the word “preferred” appears in the sentence or in the heading above it.
+3. Preferred qualifications. A preference can never rule Alex out. That applies when the word “preferred” or the words “nice to have” (also written “nice-to-have”, “nice to haves” or “nice-to-haves”) appear in the sentence or in the heading above it.
 4. Either/or requirements. One complete path is enough. Alex meets “MS in Information Systems plus two years of relevant experience, or PhD” if the posting accepts December 2026 graduates. Rule Alex out only when every path clearly fails. Send an unclear path to me if it could change the outcome.
 5. Silent sponsorship. If the rest of the posting fits, mark it worth a look and show “I cannot tell whether this role offers sponsorship.” I must acknowledge that uncertainty before publication.
 6. “Must be authorised to work in the US.” Alex meets this for a start during the documented OPT window. If there is no fixed date, assess it against Alex’s stated availability from 15 January 2027 and flag the date for confirmation. A fixed start before then rules Alex out. A start after the documented window needs review.

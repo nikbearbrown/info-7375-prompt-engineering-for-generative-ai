@@ -250,13 +250,15 @@ class ControlledFailureTest(unittest.TestCase):
                 self.assertFalse((self.root / "runs" / RUN).exists())
 
     def test_unlabelled_reports_the_decision_not_scored(self):
+        # The "Nice to have" posting's decision is worth a look since Task 14's recovery (2026-12-14); this
+        # test is about --unlabelled, not rule 3.
         code, printed = self.run_main(*self.command(label=("--unlabelled",)))
         self.assertEqual(code, 0, printed)
         result = self.result()
-        self.assertEqual(result["decision"]["outcome"], "ruled out")
+        self.assertEqual(result["decision"]["outcome"], "worth a look")
         self.assertEqual((result["scored"], result["inputs"]["label"], result["label"], result["score"],
                           result["findings"]), (False, None, None, None, None))
-        self.assertIn("Decision: ruled out", printed)
+        self.assertIn("Decision: worth a look", printed)
         self.assertIn("not scored", printed)
         self.assertNotIn("false exclusion", printed)
         self.assertEqual(printed, (self.root / "runs" / RUN / "SUMMARY.md").read_text(encoding="utf-8"))
@@ -279,7 +281,7 @@ class ControlledFailureTest(unittest.TestCase):
             code, printed = self.run_main(*self.command())
         self.assertEqual(code, 0, printed)
         self.assertEqual({name: guard.call_count for name, guard in used.items()}, dict.fromkeys(guards, 0))
-        self.assertEqual(self.result()["decision"]["outcome"], "ruled out")
+        self.assertEqual(self.result()["decision"]["outcome"], "worth a look")     # since Task 14's recovery
 
 
 if __name__ == "__main__":
