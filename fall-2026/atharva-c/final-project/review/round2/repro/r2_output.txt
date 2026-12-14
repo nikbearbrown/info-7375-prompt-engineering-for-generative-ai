@@ -1,0 +1,27 @@
+== A. duplicate ids in --baseline
+first test alone: H03 caught = True caught 1
+both (same id):   H03 caught = False caught 0 | suite_size 2 counts keys ['x'] fa_rate 0.0
+['- No worse than the person-written baseline: generated 1/8 vs baseline 0/8: **met**.', '| H03 | set_value | trip_distance | yes | yes | trip_distance_range | - | no |']
+== B. empty --baseline accepted, target 'met'
+baseline suite_size 0 fa_rate None
+['- No worse than the person-written baseline: generated 1/8 vs baseline 0/8: **met**.']
+== C. invalid baseline spec is only rejected after all main cells are scored
+raised SpecError column 'nope' is not a column of the table after 0.60s (main + 2 extra seeds already scored)
+== D. false-alarm display rounding vs verdict
+['- At most 5% clean false alarms: **5% (1/19 tests), NOT met**.']
+== E. suite-size denominator is diluted by adding never-failing tests
+7 real + 53 trivial tests: caught 1 fa_rate 0.05
+['- At most 5% clean false alarms: **5% (3/60 tests), met**.']
+== F. test_report_states_pitch_targets substring 'fault by fault' present WITHOUT baseline
+'fault by fault' in report without baseline: True | 'baseline caught' in it: False
+== G. explain example row for D08 under another seed: is the shown row one the oracle flags?
+ seed 0 row 218 10.7 -> 1070.0 flagged by oracle: True
+ seed 1 row 34 47.5 -> 4750.0 flagged by oracle: True
+ seed 2 row 361 8.6 -> 860.0 flagged by oracle: False
+ seed 3 row 250 47.8 -> 4780.0 flagged by oracle: True
+ seed 4 row 96 19.8 -> 1980.0 flagged by oracle: True
+ seed 5 row 33 14.9 -> 1490.0 flagged by oracle: True
+ seed 6 row 20 70.0 -> 7000.0 flagged by oracle: True
+ seed 7 row 45 8.6 -> 860.0 flagged by oracle: False
+ seed 8 row 238 7.9 -> 790.0 flagged by oracle: False
+ seed 9 row 193 11.4 -> 1140.0 flagged by oracle: True
