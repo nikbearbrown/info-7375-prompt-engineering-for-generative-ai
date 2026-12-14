@@ -105,6 +105,7 @@ Optional:
 | dbt cross-check (scratch copy, **fixture** approval) | dev 8/8 pass; held-out: the same 3 tests fail | `out/evidence/dbt-crosscheck-heuristic.txt` |
 | Independent reviewer (Claude subagent, fresh context, reviewed `8957e8a`) | 8 findings (1 high, 4 medium, 3 low), most reproduced | `review/findings.md`, [AUDIT_NOTE.md](AUDIT_NOTE.md) |
 | Regression tests for findings 1–6, committed failing, then fixes | 9 new tests failed on `c7a14d2`; all 34 pass after the fixes; the reviewer's repro scripts now refused | `tests/test_review_fixes.py`, `out/evidence/tests.txt` |
+| Recovery, option (c), by Atharva: v2 **rejected** at the gate; loop re-run with `keep_redundant`; 13-change revision; 29-test suite **approved** and exported; reserve evaluated **once** (no prediction was committed first) | reserve: **5/8** held-out faults, 3/29 noisy; pitch targets still NOT met | [CONTROLLED_FAILURE.md §4](CONTROLLED_FAILURE.md#4-recovery-atharvas-decision), `7e1fba3` → `9059e83` |
 | Atharva's baseline suite (`suites/atharva.json`, 8 tests, committed `2aeb77b` before the comparison; fare-sum tolerance set on dev data) against the generated v2 suite, `--seeds 10` | baseline **4/8** held-out faults, **0** false alarms on clean held-out data; generated 1/8, 3 noisy; target "no worse than the person-written suite" **NOT met** | `out/run-20261214-heuristic-v2/eval/`, `c041d3c` |
 | Audit round 2 on the film-feedback code: Atharva's predictions first (`865d432`), fresh reviewer, 11 findings (1 high), failing tests then fixes | 64/64 tests; same evaluation numbers after the fixes | `review/round2/`, `551fa70` → `87f3d85` → `259a51a` |
 | Film-feedback additions: detectability oracles, false-alarm rate, pitch targets, `--seeds`, `--baseline`, `sf.explain`; tests committed first | 44/44 tests; a bug the new tests found was fixed (`detectable()` reused an existing table) | `29efd5a` → `7e84694` |
@@ -116,7 +117,6 @@ Optional:
 
 - **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
 - **No human approval and no real export.** `approvals/` is empty and `dbt_project/tests/` has no `sf_*.sql`. Both wait for Atharva. The proposal to review is `out/run-20261214-heuristic-v2/`.
-- **No recovery and no reserve evaluation yet** ([CONTROLLED_FAILURE.md §4](CONTROLLED_FAILURE.md#4-recovery-atharvas-decision-not-yet-done)).
 - **No stranger run yet** ([STRANGER-RUN.md](STRANGER-RUN.md)). **No demo recording yet** ([DEMO.md](DEMO.md)).
 - Not tested on a machine other than this Mac, or on another Python version.
 

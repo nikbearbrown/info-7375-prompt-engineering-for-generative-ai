@@ -25,6 +25,7 @@
 | `python -m unittest discover -s tests -t .` after the round-2 fixes | 64 tests, OK | `out/evidence/tests.txt` |
 | `python -m sf.evaluate out/run-20261214-heuristic-v2 --seeds 10` | 16/16 faults detectable; held-out 1/8 on every seed; pitch targets NOT met (12.5% against ≥ 83.3%; false alarms 42.9% against ≤ 5%); re-run after the round-2 fixes with the same numbers | `out/run-20261214-heuristic-v2/eval/report.md` |
 | `python -m sf.evaluate out/run-20261214-heuristic-v2 --seeds 10 --baseline suites/atharva.json` (run by Atharva) | baseline 4/8 held-out faults, 0 noisy; generated 1/8, 3 noisy; "no worse than baseline" NOT met | `out/run-20261214-heuristic-v2/eval/report.md`, `result.json` |
+| `python -m sf.evaluate out/run-20261214-recovery-keep-r1 --reserve` (run once, by Atharva) | 5/8 held-out faults, 3/29 noisy, targets NOT met | `out/run-20261214-recovery-keep-r1/eval-reserve/report.md`, `out/reserve-ledger.jsonl` |
 | `python -m sf.explain out/run-20261214-heuristic-v2` | clean row and faulted row for each of 16 faults, with oracle counts | `out/run-20261214-heuristic-v2/explain.md` |
 | `sf.export` + `dbt build` in a scratch copy, **fixture approval** | dev PASS=8; held-out ERROR=3 (the same 3 tests) | `out/evidence/dbt-crosscheck-heuristic.txt` |
 
@@ -42,4 +43,4 @@ The heuristic is deterministic: the same data and the same code give the same su
 - The recovery decision and the reserve result.
 - What the stranger did.
 
-None of these has happened yet.
+The approval sessions and the reserve run happened (`7e1fba3` rejected v2; `3d5dc91` approved the revision; `9059e83` reserve). Their description here is Atharva's to write. The stranger run has not happened.

@@ -69,7 +69,7 @@ On `out/run-20261214-heuristic-v2/` with `--seeds 10`:
 - The film's targets are **not met**: 1/8 = 12.5% against at least 83.3% (at least 7/8), and false alarms 3/7 = 42.9% against at most 5%.
 - `out/run-20261214-heuristic-v2/explain.md` shows each fault as a clean row against a faulted row.
 
-## 4. Recovery (Atharva's decision; not yet done)
+## 4. Recovery (Atharva's decision)
 
 **Start from `out/run-20261214-heuristic-v2/`, not the trigger run.** After the review fixes (fingerprint v2 covers every proposal field), the trigger run's proposal fingerprint `ce0862d51e8e` is stale. A fresh heuristic run on the fixed code gave the **identical** suite and scorecard (fingerprint `91c1a3372056`) and the same evaluation: 7/8, 4/8, **1/8**, with 3 noisy tests (`out/run-20261214-heuristic-v2/eval/report.md`).
 
@@ -94,4 +94,31 @@ python -m sf.evaluate out/<new-run> --reserve             # ONCE: the held-out s
 
 **The held-out slice is spent.** Any choice made after reading section 3 is tuned on held-out results. The number to report for the recovered suite is the reserve number (Jan 21–31), read once.
 
-*TODO-ATHARVA: after you run it, write here what you changed and why, the reserve result, and whether you sign.*
+### What was run (the record; Claude wrote this from the commits)
+
+| Step | Who | What | Commit |
+| :--- | :--- | :--- | :--- |
+| Gate on v2 | Atharva | **rejected** `91c1a3372056`, 7/7 reviewed: "pickup datetime range is pinned to Jan 1-10 dev dates, and held-out evaluation shows 3 noisy tests with only 1/8 faults caught"; export then refused (E1) | `7e1fba3`, `abec652` |
+| Option (c), part 1 | Atharva | `budget.json`: `keep_redundant` false → true | `abec652` |
+| Loop re-run | Atharva ran it | `run-20261214-recovery-keep`: plateau, 35 tests, dev 7/8 (D03 missed) | `afb18b5` |
+| Option (c), part 2 | Atharva | `sf.revise`, 13 changes with reasons in `revision.json`: dropped both datetime ranges and the extra / tip / tolls / total ranges; PULocationID 1–265; fare −100 to 1000; passengers 0–9; VendorID 1, 2, 6, 7; full TLC RatecodeID and payment_type lists. Dev: 29 tests, **6/8** (D06 lost with the pickup range), 0 noisy | `772d2ef` |
+| Gate on the revision | Atharva | **approved** `c9f2b0532e8a`, 29/29 reviewed; exported 29 tests to `dbt_project/` | `3d5dc91` |
+| Reserve (once) | Atharva ran it | Jan 21–31, ledger 2026-12-14T04:34:25Z | `9059e83` |
+
+**No prediction was committed before the reserve run.** It ran before one was written.
+
+**Reserve result** (`out/run-20261214-recovery-keep-r1/eval-reserve/report.md`):
+
+| cell | v2, held-out slice (before) | recovered r1, reserve slice (after) |
+| :--- | ---: | ---: |
+| held-out faults caught | 1/8 | **5/8** [0.31, 0.86] (H01, H04, H06, H07, H08) |
+| dev faults on the other slice | 4/8 | 4/8 |
+| noisy tests on clean rows | 3 of 7 | 3 of 29 (`trip_distance_range` 2 rows, `fare_amount_range` 2, `improvement_surcharge_values` 2) |
+| pitch targets | NOT met | NOT met (62.5% against ≥ 7/8; 10.3% against ≤ 5%) |
+
+- **H02** missed: the revised suite allows VendorID 7, which Atharva found is a valid 2024 code (Helix), so H02 seeds a valid value.
+- **H05** missed: no pickup date test remained after both datetime ranges were dropped.
+- **H03** lost only to noise: `trip_distance_range` kept its dev-derived maximum of 57.2 (not in the revision) and fired on 2 clean reserve rows.
+- Before and after are on **different slices** (held-out, then reserve) and the recovery choices were made after the held-out slice was read, so the before/after difference is not a controlled comparison; the reserve number is the only unseen one.
+
+*TODO-ATHARVA: in your own words, what you changed and why, what you make of 5/8 and the three misses, the missing prediction, and whether you sign.*

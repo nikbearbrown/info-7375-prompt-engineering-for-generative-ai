@@ -24,7 +24,7 @@
 - `sf.evaluate` labels a result "APPROVED and exported" only if the dbt files match the approved suite byte for byte (review finding 8).
 - A later `reject` or `defer` for the same fingerprint revokes the yes, because the latest row wins.
 
-**What the approver does *not* see at this gate.** Held-out results. The evaluation runs after export. A person who wants them first can run `sf.evaluate` before approving, but then the held-out slice is spent for that suite ([CONTROLLED_FAILURE.md §4](../CONTROLLED_FAILURE.md#4-recovery-atharvas-decision-not-yet-done)).
+**What the approver does *not* see at this gate.** Held-out results. The evaluation runs after export. A person who wants them first can run `sf.evaluate` before approving, but then the held-out slice is spent for that suite ([CONTROLLED_FAILURE.md §4](../CONTROLLED_FAILURE.md#4-recovery-atharvas-decision)).
 
 **Refusal, deferral.** `reject` and `defer` are recorded and never allow export. Export prints every failed check by code.
 

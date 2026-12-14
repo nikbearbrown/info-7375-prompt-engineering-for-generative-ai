@@ -64,6 +64,8 @@ The regression tests were committed failing (`c7a14d2`, 9 failing) before the fi
 - **FC09 breaks the system.** Fares shuffled between rows are invisible to every per-column test the heuristic or the reference suite writes. A cross-column rule (fare plus components ≈ total) might catch it. Not tried.
 - **D03 is uncaught by the heuristic suite.** Pickup and dropoff are swapped; it needs a cross-column rule.
 - **Held-out faults on held-out data: 1/8.** H01, H02, H04, H05, H06, H07 and H08 were missed. Six had no test on their column, because the loop pruned those tests as redundant. H05 had a test, but it was noisy.
+- **Recovered suite on the reserve slice: 5/8.** H02 (seeds VendorID 7, a valid code by Atharva's reading of the TLC dictionary), H05 (no date test left after the pinned ranges were dropped), H03 (lost to noise from the unrevised `trip_distance_range` max 57.2).
+- **No prediction before the reserve run.** The once-only run happened before a prediction was committed.
 - **Wrong predictions:** FC10 (predicted missed, caught); premortem part 1 (predicted 8/8, got 7/8); premortem part 3 (the mechanism).
 
 ## 4. Gap Account: what a reviewer of this kind could never reach
