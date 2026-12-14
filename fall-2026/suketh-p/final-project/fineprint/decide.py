@@ -48,14 +48,21 @@ Alex's window is unclear. A degree field is read in this order (review fix 3, 20
      FIELD_FILLER and DEGREE_LEVEL_WORDS dropped;
   6. anything else ("a technical field", "STEM", "Computer Science or relevant experience",
      "Computer Science or Information Technology") -> unclear: the student's answers do not cover
-     the wording, so a person reads it (rule 9)."""
+     the wording, so a person reads it (rule 9).
+
+Since fp-3 (2026-12-14, the student's "Build it"), an experience record may give a field and no
+years: a kind of experience with no amount is compared on its field alone. A record carrying
+FLAG_UNSTATED_AMOUNT ("deep experience", no number) is unclear whatever its field, since the amount
+is the missing fact (rule 9). Claude Code's reading, from the same message: an experience field with
+the word "or" in it offers alternatives, split there and at commas (field_alternatives), and any one
+that Alex's background names is enough."""
 
 import calendar
 import json
 import re
 from pathlib import Path
 
-from fineprint.checks import FLAG_PREFERRED, FLAG_UNWORDED_PREFERENCE, FLAG_US_LISTED
+from fineprint.checks import FLAG_PREFERRED, FLAG_UNSTATED_AMOUNT, FLAG_UNWORDED_PREFERENCE, FLAG_US_LISTED
 from fineprint.tools import CATEGORIES, NOT_STATED
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP
 from jobwatch.normalize import tokens
@@ -207,13 +214,32 @@ def _experience(value, background, field_rules):
                                    f"co-op decides it (rule 2)"))
     field = value.get("field")
     if field:
-        wanted = _words(field)
-        if any(_contains(wanted, _words(own)) or _contains(_words(own), wanted) for own in mine["fields"]):
+        def alex_s(text):
+            wanted = _words(text)
+            return any(_contains(wanted, _words(own)) or _contains(_words(own), wanted) for own in mine["fields"])
+        offered = next((part for part in field_alternatives(field) if alex_s(part)), None)
+        if alex_s(field):
             parts.append((MEETS, f"the field {field!r} is Alex's ({', '.join(mine['fields'])})"))
+        elif offered is not None:
+            parts.append((MEETS, f"the field {field!r} offers {offered!r}, which is Alex's "
+                                 f"({', '.join(mine['fields'])}); \"or\" means any one is enough"))
         else:
             status, words = _rule(field_rules, "experience", "unnamed_field")
             parts.append((status, f"the field {field!r} is not one Alex's background names: {words}"))
     return _worst(parts)
+
+
+_OR = re.compile(r"(?<![A-Za-z])or(?![A-Za-z])", re.I)
+
+
+def field_alternatives(field):
+    """The fields an experience field offers: with a standalone "or" in it, the parts between "or",
+    commas and semicolons; otherwise the field itself (Claude Code's reading, 2026-12-14, fp-3)."""
+    field = str(field or "")
+    if not _OR.search(field):
+        return [field]
+    parts = [part.strip(" ,;/") for part in re.split(r"(?<![A-Za-z])or(?![A-Za-z])|[,;]", field, flags=re.I)]
+    return [part for part in parts if _words(part)] or [field]
 
 
 def _allows_related(words):
@@ -445,6 +471,9 @@ def decide(resolved, background, *, unresolved=(), ended_by="resolved", field_ru
             continue
         flags += [flag for flag in item.get("flags") or () if isinstance(flag, str)]
         status, words, extra = _compare(category, item, background, resolved, field_rules, ml_or_data_role)
+        if FLAG_UNSTATED_AMOUNT in (item.get("flags") or ()):
+            status, words = UNCLEAR, (f"{FLAG_UNSTATED_AMOUNT}, so the amount is the missing fact (rule 9); code's "
+                                      f"comparison alone says {status}: {words}")
         if _is_preference(item):
             if FLAG_UNWORDED_PREFERENCE in (item.get("flags") or ()) and status != MEETS:
                 flags += extra

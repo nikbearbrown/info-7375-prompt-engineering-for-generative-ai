@@ -63,10 +63,11 @@ VALUE_KEYS = {
     "start_date": {"date": DATE_OR_MONTH, "fixed": BOOLEAN},
 }
 
-# Keys a record's value must have (the plan, Task 1). Experience needs years only when it is
-# required or preferred; location's and the graduation window's keys may be null but not missing.
+# Keys a record's value must have (the plan, Task 1); location's and the graduation window's keys
+# may be null but not missing. A required or preferred experience record needs years or a field:
+# until fp-3 (2026-12-14, the student's "Build it") it needed years, so a line asking for a kind of
+# experience with no number could only be abstained on (eval/DEV-2.md, L06).
 REQUIRED_VALUE_KEYS = {
-    "experience": ("years",),
     "work_authorization": ("requires",),
     "citizenship": ("requires",),
     "clearance": ("requires",),
@@ -75,7 +76,8 @@ REQUIRED_VALUE_KEYS = {
     "graduation_window": ("earliest", "latest"),
     "start_date": ("date", "fixed"),
 }
-YEARS_NEEDED_FOR = ("required", "preferred")
+YEARS_NEEDED_FOR = ("required", "preferred")         # the strengths whose experience value needs one of:
+EXPERIENCE_NEEDS_ONE_OF = ("years", "field")
 
 # An either_or path may hold any of these (INTERFACE.md).
 PATH_KEYS = {"degree": DEGREES, "field": TEXT, "years": NUMBER, "basis": BASES}
@@ -236,8 +238,10 @@ def _record_problems(action):
         elif known_category:
             problems += _value_problems(f"the {category} value", VALUE_KEYS[category], value)
             needed = REQUIRED_VALUE_KEYS.get(category, ())
-            if category == "experience" and strength not in YEARS_NEEDED_FOR:
-                needed = ()
+            if (category == "experience" and strength in YEARS_NEEDED_FOR
+                    and not any(key in value for key in EXPERIENCE_NEEDS_ONE_OF)):
+                problems.append(f"malformed: the experience value needs "
+                                f"{' or '.join(quoted(key) for key in EXPERIENCE_NEEDS_ONE_OF)}")
             for key in needed:
                 if key not in value:
                     problems.append(f"malformed: the {category} value needs {quoted(key)}")

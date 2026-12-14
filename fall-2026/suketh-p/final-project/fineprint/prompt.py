@@ -28,18 +28,25 @@ fp-2 (2026-12-14) adds one line after the strengths: a heading that describes th
 hopes for is not a preference. The development run on fp-1 (eval/DEV-1.md) read the lines under such
 headings as preferences; the student chose this line on 2026-12-14 ("Yes, make both").
 
+fp-3 (2026-12-14) changes experience's lines: years may be left out when the posting asks for a kind
+of experience without a number, a required or preferred experience record needs years or a field,
+and an amount without a number ("deep", "significant", "strong", "extensive", "proven": checks.py's
+AMOUNT_WORDS) is abstained on. D2 on fp-2 (eval/DEV-2.md) abstained on every experience line without a
+number, L06's included; the student chose this change on 2026-12-14 ("Build it").
+
 version_sha256() is the SHA-256 of system_prompt(), USER_TEMPLATE and one SIMULATED example
 rendered by user_prompt() with every kind of feedback line. The example is Claude Code's addition
 to the plan, so that a change to how feedback is written changes the hash too."""
 
 import hashlib
 
+from fineprint.checks import AMOUNT_WORDS
 from fineprint.policy import own_address
 from fineprint.text import blocks
 from fineprint.tools import CATEGORIES, NOT_STATED, REQUIRED_VALUE_KEYS, STRENGTHS, VALUE_KEYS
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP, plain
 
-PROMPT_VERSION = "fp-2"
+PROMPT_VERSION = "fp-3"
 START, END = "<<<POSTING", "POSTING>>>"
 _BROKEN = {START: "<<< POSTING", END: "POSTING >>>"}
 
@@ -59,7 +66,8 @@ CATEGORY_MEANINGS = {
 # What each value key means, after INTERFACE.md's value table.
 VALUE_NOTES = {
     "experience": {
-        "years": "the number of years asked for",
+        "years": ("the number of years asked for. Leave it out when the posting asks for a kind of experience "
+                  "without a number"),
         "basis": ('"full-time" when the posting asks for full-time experience or says co-ops and internships do '
                   'not count; "any" when it says they count; "unclear" when it does not say'),
         "field": "the kind of experience, in the posting's words",
@@ -112,7 +120,10 @@ def _value_lines():
             lines.append(f"    - {key} ({_allowed(spec)}): {VALUE_NOTES[category][key]}.")
         needed = REQUIRED_VALUE_KEYS.get(category, ())
         if category == "experience":
-            lines.append("    A required or preferred experience record needs years.")
+            amounts = ", ".join(f'"{word}"' for word in AMOUNT_WORDS[:-1]) + f' or "{AMOUNT_WORDS[-1]}"'
+            lines.append("    A required or preferred experience record needs years or a field.")
+            lines.append(f"    When the posting asks for an amount of experience without a number, such as {amounts} "
+                         f"experience, abstain: the amount is unclear.")
         elif needed:
             lines.append(f"    A record needs {' and '.join(needed)}"
                          + (", each may be null." if category in ("location", "graduation_window") else "."))

@@ -32,6 +32,15 @@ A record that passes may still carry flags, for decide (fineprint/decide.py) to 
   (the main session's review of the plan, focus 6): INTERFACE.md's country is one value, so a
   reply could quote the London half of "San Francisco, CA; London, UK". A false alarm only sends
   the posting to a person.
+- An experience record compared on a field with no number of years (its value has no years, or an
+  either_or path has neither years nor a degree) gets FLAG_UNSTATED_AMOUNT when its quote has a word
+  of AMOUNT_WORDS (whole words, case ignored; "deep" before "learning", "neural" or
+  "reinforcement" names a technique, not an amount). D2 (runs/2026-12-14-dev-3, eval/DEV-2.md)
+  showed why such records exist: fp-2 let an experience record stand only with years, so a line
+  asking for a kind of experience with no number went to a person. The student chose fp-3 on
+  2026-12-14 ("Build it"): a kind of experience with no amount is compared on its field, and an
+  amount without a number ("deep experience") is the missing fact of rule 9, so decide sends it to
+  a person whatever Claude records. A false alarm only sends the posting to a person.
 
 The check never decides anything about Alex: that is decide's work, by the student's rules."""
 
@@ -46,6 +55,9 @@ FLAG_PREFERRED = "preferred wording recorded as a requirement"
 FLAG_US_LISTED = "location: recorded non-US, but the location field names a US place"
 FLAG_UNWORDED_PREFERENCE = "recorded as preferred without rule 3's wording"      # since 2026-12-14
 RULE3_WORDS = ("preferred", "nice to have", "nice-to-have", "nice to haves", "nice-to-haves")   # since 2026-12-14
+FLAG_UNSTATED_AMOUNT = "asks for an amount of experience without a number"       # since 2026-12-14, fp-3
+AMOUNT_WORDS = ("deep", "significant", "strong", "extensive", "proven")          # since 2026-12-14, fp-3
+DEEP_TECHNIQUES = ("learning", "neural", "reinforcement")       # "deep learning" is a technique, not an amount
 
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
                 "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
@@ -92,6 +104,26 @@ def rule3_wording(markup, quote):
     return heading is not None and has_rule3_word(heading)
 
 
+def has_amount_word(text):
+    """True when a word of AMOUNT_WORDS is in the text as a whole word, case ignored; "deep" does not
+    count before a word of DEEP_TECHNIQUES."""
+    words = re.findall(r"[a-z]+", str(text or "").lower())
+    for i, word in enumerate(words):
+        if word in AMOUNT_WORDS and not (word == "deep" and words[i + 1:i + 2] and words[i + 1] in DEEP_TECHNIQUES):
+            return True
+    return False
+
+
+def _field_only_experience(record):
+    """True when decide would compare an experience record, or one of its either_or paths, on a field
+    with no number of years."""
+    if record["category"] != "experience":
+        return False
+    if record["strength"] == "either_or":
+        return any("years" not in path and "degree" not in path for path in record["alternatives"])
+    return "years" not in record["value"]
+
+
 def _years(record):
     if record["strength"] == "either_or":
         return [path["years"] for path in record["alternatives"] if "years" in path]
@@ -122,6 +154,9 @@ def check_record(record, posting):
         flags.append(FLAG_PREFERRED)
     if record["strength"] == "preferred" and not rule3_wording(markup, record["quote"]):
         flags.append(FLAG_UNWORDED_PREFERENCE)
+    if (record["strength"] in ("required", "either_or", "preferred") and _field_only_experience(record)
+            and has_amount_word(record["quote"])):
+        flags.append(FLAG_UNSTATED_AMOUNT)
     if (record["category"] == "location" and record["value"].get("country") == "non-US"
             and us_place_in(posting.get("location"))):
         flags.append(FLAG_US_LISTED)
