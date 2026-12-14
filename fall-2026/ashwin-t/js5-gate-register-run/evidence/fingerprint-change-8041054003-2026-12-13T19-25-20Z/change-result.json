@@ -1,0 +1,38 @@
+{
+ "a3_fields_changed": [
+  "pay",
+  "description_sha256"
+ ],
+ "approve_with_old_yes_exit": 2,
+ "approved_fingerprint": "fc3984e45cb191e895adcb1c5ac1a7ece23e547f8957fe7e35adcc4683f28d8a",
+ "change": {
+  "field": "content (pay text)",
+  "new": "$126,000",
+  "old": "$116,000"
+ },
+ "copy_gate_events": [
+  {
+   "approver": "Ashwin Thankachan",
+   "event": "approve-refused",
+   "fingerprint": "fc3984e45cb191e895adcb1c5ac1a7ece23e547f8957fe7e35adcc4683f28d8a",
+   "run_id": "2026-12-13T19-14-09Z-live",
+   "utc": "2026-12-13T19:25:20Z",
+   "why": "A3: fingerprint fc3984e45cb1 is not the current proposal 7e2d51a05782; a new proposal needs a new yes"
+  },
+  {
+   "event": "release-refused",
+   "fingerprint": "7e2d51a057824425012c09cda2a362d218cf00f9e93ed6a7056fb6c52d0b4b1f",
+   "run_id": "2026-12-13T19-14-09Z-live",
+   "utc": "2026-12-13T19:25:20Z",
+   "why": "no unexpired approval for this exact proposal"
+  }
+ ],
+ "fingerprint_after": "7e2d51a057824425012c09cda2a362d218cf00f9e93ed6a7056fb6c52d0b4b1f",
+ "fingerprint_before": "fc3984e45cb191e895adcb1c5ac1a7ece23e547f8957fe7e35adcc4683f28d8a",
+ "label": "PLANTED (not a live observation): one posting's pay text changed in a copy of a real run's list response",
+ "old_yes_refused": true,
+ "posting": "greenhouse/klaviyo/8041054003",
+ "real_gate_log_unchanged": true,
+ "release_exit": 2,
+ "run_id": "2026-12-13T19-14-09Z-live"
+}

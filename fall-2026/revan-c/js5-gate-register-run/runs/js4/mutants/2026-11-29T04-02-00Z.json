@@ -1,0 +1,116 @@
+{
+ "ran_at": "2026-11-29T04-02-00Z",
+ "tests": [
+  "tests/test_js4_after_impl.py",
+  "tests/test_js4_claims.py",
+  "tests/test_js4_memory.py",
+  "tests/test_js4_plan.py",
+  "tests/test_js4_run.py"
+ ],
+ "results": [
+  {
+   "id": "M1",
+   "label": "no version check",
+   "file": "jsmemory/memory.py",
+   "applied": true,
+   "caught": true,
+   "tail": "5 failed, 92 passed in 9.25s"
+  },
+  {
+   "id": "M2",
+   "label": "no J0 board barrier",
+   "file": "jsmemory/run.py",
+   "applied": true,
+   "caught": true,
+   "tail": "3 failed, 94 passed in 8.93s"
+  },
+  {
+   "id": "M3",
+   "label": "notes written with ensure_ascii=False",
+   "file": "jsmemory/notes.py",
+   "applied": true,
+   "caught": true,
+   "tail": "4 failed, 93 passed in 8.88s"
+  },
+  {
+   "id": "M4",
+   "label": "notes reader uses splitlines",
+   "file": "jsmemory/notes.py",
+   "applied": true,
+   "caught": true,
+   "tail": "20 failed, 67 passed, 10 errors in 5.96s"
+  },
+  {
+   "id": "M5",
+   "label": "summary check trusts the trace count",
+   "file": "jsmemory/summary.py",
+   "applied": true,
+   "caught": true,
+   "tail": "4 failed, 93 passed in 8.62s"
+  },
+  {
+   "id": "M6",
+   "label": "negated sponsorship rule removed",
+   "file": "jsmemory/claims.py",
+   "applied": true,
+   "caught": true,
+   "tail": "1 failed, 96 passed in 8.81s"
+  },
+  {
+   "id": "M7a",
+   "label": "requirement pattern US spelling only",
+   "file": "jsmemory/claims.py",
+   "applied": true,
+   "caught": true,
+   "tail": "1 failed, 96 passed in 8.93s"
+  },
+  {
+   "id": "M7b",
+   "label": "probe pattern US spelling only",
+   "file": "jsmemory/claims.py",
+   "applied": true,
+   "caught": true,
+   "tail": "1 failed, 96 passed in 8.83s"
+  },
+  {
+   "id": "M8",
+   "label": "no S6\u2032/S7\u2032 recovery",
+   "file": "jsmemory/memory.py",
+   "applied": true,
+   "caught": true,
+   "tail": "5 failed, 82 passed, 10 errors in 5.48s"
+  },
+  {
+   "id": "M9",
+   "label": "contradicted claims ignored at J0",
+   "file": "jsmemory/run.py",
+   "applied": true,
+   "caught": true,
+   "tail": "1 failed, 96 passed in 9.05s"
+  },
+  {
+   "id": "M10",
+   "label": "no watcher scope check",
+   "file": "jsmemory/memory.py",
+   "applied": true,
+   "caught": true,
+   "tail": "1 failed, 96 passed in 8.96s"
+  },
+  {
+   "id": "M11",
+   "label": "day 2 overwrites first_seen",
+   "file": "jsmemory/run.py",
+   "applied": true,
+   "caught": true,
+   "tail": "1 failed, 96 passed in 8.89s"
+  },
+  {
+   "id": "M12",
+   "label": "authorization check reads Lever HTML instead of *Plain",
+   "file": "jsmemory/claims.py",
+   "applied": true,
+   "caught": false,
+   "tail": "97 passed in 8.87s"
+  }
+ ]
+}

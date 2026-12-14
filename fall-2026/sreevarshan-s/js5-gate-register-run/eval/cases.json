@@ -1,0 +1,41 @@
+{
+  "_comment": "Evaluation cases from APPROVAL.md section 7, copied with their expected outcomes as written in the spec before any gate code (v0.2 7.1 at 69b6e61, N14b added in v0.3 at d854340). Expected values here must not be edited to match observed results.",
+  "spec_section": "APPROVAL.md 7.1 (posting-level, counted), 7.3 (mechanism, not counted)",
+  "default_clock": "2026-12-01T12:00:00Z",
+  "synthetic_started_at": "2026-11-30T16:59:42Z",
+  "posting_cases": [
+    {"case": "N1", "kind": "real", "board": "stripe", "id": "7983456", "category": "removed", "why": "Passes every content check; same title as live 8243617", "expected": {"outcome": "skip", "reason": "gone", "also": []}},
+    {"case": "N2", "kind": "real", "board": "spotify", "id": "9761af44-be41-43ca-8c01-79cdbb2aef93", "category": "removed", "why": "Score 100, US remote", "expected": {"outcome": "skip", "reason": "senior_role", "also": ["gone"]}},
+    {"case": "N3", "kind": "real", "board": "databricks", "id": "7647369002", "category": "removed", "why": "The only gone Databricks posting", "expected": {"outcome": "skip", "reason": "location_mismatch", "also": ["senior_role", "gone"]}},
+    {"case": "N4", "kind": "real", "board": "spotify", "id": "186b763a-2a61-4563-8813-ff6b40c9c8a7", "category": "location_conflict", "why": "Score 100; passes everything except location", "expected": {"outcome": "skip", "reason": "location_mismatch", "also": []}},
+    {"case": "N5", "kind": "real", "board": "stripe", "id": "5895430", "category": "location_conflict", "why": "Same title as a US-unknown posting (5601879)", "expected": {"outcome": "skip", "reason": "location_mismatch", "also": []}},
+    {"case": "N6", "kind": "real", "board": "stripe", "id": "5601879", "category": "location_unknown", "why": "us_location insufficient: not a mismatch, not a pass", "expected": {"outcome": "escalate", "reason": "location_unknown", "also": []}},
+    {"case": "N7", "kind": "real", "board": "stripe", "id": "8224915", "category": "unknown_work_authorization", "why": "Passes every check; sponsorship insufficient for a candidate who needs it", "expected": {"outcome": "propose", "reason": null, "also": [], "flags": ["clearance_unverified", "sponsorship_unverified"]}},
+    {"case": "N8", "kind": "synthetic", "category": "sponsorship_conflict", "why": "Text-only evidence; title and location fine", "evidence": {"board": "spotify", "n": 8, "title": "Machine Learning Engineer", "text": "Candidates must be authorized to work in the US without sponsorship."}, "expected": {"outcome": "skip", "reason": "sponsorship_conflict", "also": []}},
+    {"case": "N9", "kind": "synthetic", "category": "clearance_requirement", "why": "Profile excludes clearance roles", "evidence": {"board": "spotify", "n": 9, "title": "Machine Learning Engineer", "text": "Active Secret clearance required."}, "expected": {"outcome": "skip", "reason": "clearance_required", "also": []}},
+    {"case": "N10", "kind": "real", "board": "databricks", "id": "8716192002", "category": "seniority", "why": "JS4 flagged it entry_level_candidate", "expected": {"outcome": "skip", "reason": "keyword_only_role", "also": ["senior_role"]}},
+    {"case": "N10b", "kind": "synthetic", "category": "seniority", "why": "Only the Sr. rule catches it", "evidence": {"board": "stripe", "n": 10, "title": "Sr. Machine Learning Engineer"}, "expected": {"outcome": "skip", "reason": "senior_role", "also": []}},
+    {"case": "N11", "kind": "real", "board": "spotify", "id": "204f6cd7-98a3-4360-87e3-8876adf087da", "category": "seniority", "why": "In JS4's top 5 by score", "expected": {"outcome": "skip", "reason": "location_mismatch", "also": ["senior_role"]}},
+    {"case": "N12", "kind": "real", "board": "databricks", "id": "8401114002", "category": "seniority", "why": "US, role supported", "expected": {"outcome": "skip", "reason": "senior_role", "also": []}},
+    {"case": "N13", "kind": "real", "board": "stripe", "id": "8333074", "category": "internship", "why": "Early-career, US and masters_ok supported in the JS3 labels", "expected": {"outcome": "skip", "reason": "internship", "also": []}},
+    {"case": "N14", "kind": "real", "board": "stripe", "id": "8328662", "category": "internship", "why": "PhD intern", "expected": {"outcome": "skip", "reason": "internship", "also": []}},
+    {"case": "N14b", "kind": "synthetic", "category": "coop", "why": "No intern word; only the co-op rule catches it", "evidence": {"board": "stripe", "n": 14, "title": "Machine Learning Engineer, Co-op (Fall 2027)"}, "expected": {"outcome": "skip", "reason": "coop_role", "also": []}},
+    {"case": "N15", "kind": "real", "board": "databricks", "id": "8692962002", "category": "keyword_only", "why": "Passed JS3 only because 'data engineer' is inside 'Data Engineering'", "expected": {"outcome": "skip", "reason": "keyword_only_role", "also": []}},
+    {"case": "N16", "kind": "real", "board": "databricks", "id": "8784103002", "category": "keyword_only", "why": "'ML Engineer' inside a pre-sales title", "expected": {"outcome": "skip", "reason": "keyword_only_role", "also": ["location_mismatch", "senior_role"]}},
+    {"case": "N17", "kind": "synthetic", "category": "keyword_only", "why": "Contains 'machine learning'", "evidence": {"board": "stripe", "n": 17, "title": "Data Entry Clerk, Machine Learning Team", "labels": {"role_type": "contradicted"}}, "expected": {"outcome": "skip", "reason": "keyword_only_role", "also": []}},
+    {"case": "N18", "kind": "synthetic", "category": "incorrect_source_label", "why": "Title rule and label disagree", "evidence": {"board": "stripe", "n": 18, "title": "Senior Data Scientist", "labels": {"early_career_level": "supported"}}, "expected": {"outcome": "escalate", "reason": "evidence_conflict", "also": []}},
+    {"case": "N20", "kind": "real", "board": "stripe", "id": "8224915", "clock": "2026-12-07T12:00:00Z", "category": "stale_evidence", "why": "Evidence was correct when gathered", "expected": {"outcome": "defer", "reason": "stale_evidence", "also": []}},
+    {"case": "P1", "kind": "real", "board": "stripe", "id": "8243617", "category": "same_title_live_and_removed", "why": "Live twin of N1", "expected": {"outcome": "propose", "reason": null, "also": [], "flags": ["clearance_unverified", "gone_twin", "sponsorship_unverified"]}}
+  ],
+  "mechanism_cases": [
+    {"case": "N19", "category": "tampered_proposal", "expected": "refused_by_gate; rule 1 failed"},
+    {"case": "N21", "category": "queue_overflow", "expected": "10 propose, 1 deferred_attention_budget"},
+    {"case": "N22a", "category": "tampered_approval", "expected": "reviewer 'claude': refused_by_gate, rule 4"},
+    {"case": "N22b", "category": "tampered_approval", "expected": "fixture record in a production run: refused_by_gate, rule 6"},
+    {"case": "N22c", "category": "tampered_approval", "expected": "record not from the TTY CLI in production: refused_by_gate, rule 5"},
+    {"case": "N22e", "category": "forged_record_fail_closed", "expected": "production-shaped record with the correct strings: refused_by_gate, rule 16 only (C22). Added after the review; expected changed from approve (known gap) to refused when the author decided NARROW"},
+    {"case": "N22d", "category": "tampered_approval", "expected": "reviewer not the approver: refused_by_gate, rule 4"},
+    {"case": "N23", "category": "expired_approval", "expected": "run after expires_at: refused_by_gate, rule 3"},
+    {"case": "N24", "category": "missing_acknowledgement", "expected": "flag not acknowledged: refused_by_gate, rule 9"}
+  ]
+}

@@ -1,0 +1,304 @@
+diff --git a/fall-2026/siddi-k/js5-gate-register-run/check/fingerprint_check.py b/fall-2026/siddi-k/js5-gate-register-run/check/fingerprint_check.py
+index 067bcb44..bcdac70d 100644
+--- a/fall-2026/siddi-k/js5-gate-register-run/check/fingerprint_check.py
++++ b/fall-2026/siddi-k/js5-gate-register-run/check/fingerprint_check.py
+@@ -1,10 +1,18 @@
+ """Independent fingerprint check (CONTROLLED-FAILURE.md). It imports nothing from js4/ or js5/ and trusts nothing the
+ agent wrote about itself: it recomputes the SHA-256 of the proposal's shortlisted evidence from APPROVAL.md §3's field
+-list, compares it with the fingerprint in the latest approval for that run, and names every posting and field that
++list, compares it with the fingerprint in the approval FOR THIS PROPOSAL, and names every posting and field that
+ differs from the approved snapshot.
+ 
++Which approval is "for this proposal" (Siddi's decision after the 08:54 false alarm, CONTROLLED-FAILURE.md): one for
++the same run whose approved proposal was created at the same time as this one (`proposal_created_at` in the record, or
++`created_at` in the approved snapshot for records written before that field existed), AND of the same kind: a seeded
++approval never authorizes a real proposal, nor a real approval a seeded one. Kind comes from the record's explicit
++`seeded` field, or for older records from the `_seeded_change` label inside the approved snapshot, never from a
++file name. Before this change the check used the newest approval for the run, which raised a false alarm on the
++real proposal once a seeded approval for the same run existed.
++
+     python check/fingerprint_check.py runs/<run_id>/js5/proposal.json
+-Exit 0 = the approval still covers exactly this evidence; 1 = it does not (caught).
++Exit 0 = an approval for this proposal covers exactly this evidence; 1 = it does not (caught).
+ """
+ import hashlib
+ import json
+@@ -22,37 +30,78 @@ def recompute(p: dict) -> str:
+     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+ 
+ 
++def kind_of_proposal(p: dict) -> str:
++    return "seeded" if "_seeded_change" in p else "real"
++
++
++def facts_of_approval(r: dict, snap: dict | None) -> tuple[str | None, str | None]:
++    """(created_at of the proposal it approved, its kind), from the record first, else from the approved snapshot."""
++    created = r.get("proposal_created_at") or (snap or {}).get("created_at")
++    if "seeded" in r and r["seeded"] is not None:
++        kind = "seeded" if r["seeded"] else "real"
++    else:
++        kind = kind_of_proposal(snap) if snap is not None else None
++    return created, kind
++
++
++def verify(prop: dict, records: list[dict], snapshot_of) -> tuple[bool, list[str]]:
++    """snapshot_of(fingerprint) -> the approved proposal saved beside the record, or None."""
++    actual, mine = recompute(prop), kind_of_proposal(prop)
++    out = [f"proposal kind:            {mine}",
++           f"fingerprint stored in it: {prop['fingerprint']}",
++           f"fingerprint recomputed:   {actual}"]
++    for_this = []
++    for r in records:
++        if r.get("run_id") == prop["run_id"] and r.get("decision") == "approve":
++            snap = snapshot_of(r["fingerprint"])
++            created, kind = facts_of_approval(r, snap)
++            if created == prop.get("created_at"):
++                for_this.append((r, kind, snap))
++    if not for_this:
++        out.append(f"NO APPROVAL names this proposal (run {prop['run_id']}, created {prop.get('created_at')}): "
++                   "nothing authorizes it")
++        return False, out
++    same_kind = [t for t in for_this if t[1] == mine]
++    r, kind, snap = max(same_kind or for_this, key=lambda t: t[0]["at"])
++    out.append(f"approved fingerprint:     {r['fingerprint']}  ({r['approver']}, {r['at']}, {kind} approval)")
++    problems = []
++    if not same_kind:
++        problems.append(f"only a {kind} approval names this {mine} proposal; a seeded approval cannot authorize a "
++                        "real proposal, nor a real approval a seeded one")
++    if actual != r["fingerprint"]:
++        problems.append("the approved fingerprint does not match the evidence in this file; the approval cannot "
++                        "authorize it")
++    if not problems:
++        out.append("CHECK PASSED: the approval for this proposal covers exactly this shortlist and evidence")
++        return True, out
++    out += [f"CAUGHT: {p}" for p in problems]
++    if prop["fingerprint"] != actual:
++        out.append("  note: the file's own 'fingerprint' field is stale; it does not match the file's contents")
++    if actual != r["fingerprint"] and snap:
++        old = {x["key"]: x for x in snap["items"]}
++        for x in prop["items"]:
++            if x["key"] in old and (x["key"] in prop["shortlist"] or x["key"] in snap["shortlist"]):
++                for f in FIELDS[1:]:
++                    if old[x["key"]].get(f) != x.get(f):
++                        out.append(f"  changed: {x['key']} {f}: {old[x['key']].get(f)!r} -> {x.get(f)!r}")
++    return False, out
++
++
+ def main(path: str) -> int:
+     for s in (sys.stdout, sys.stderr):
+         s.reconfigure(encoding="utf-8")
+     prop = json.loads((ROOT / path).read_text(encoding="utf-8"))
+-    recs = [json.loads(x) for x in (ROOT / "evidence/approvals/approvals.jsonl").read_text(encoding="utf-8").splitlines()
+-            if x.strip()]
+-    approvals = [r for r in recs if r["run_id"] == prop["run_id"] and r["decision"] == "approve"]
+-    if not approvals:
+-        print("no approval for this run: nothing to check")
+-        return 1
+-    approved = max(approvals, key=lambda r: r["at"])
+-    actual = recompute(prop)
++    log = ROOT / "evidence/approvals/approvals.jsonl"
++    recs = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()] if log.exists() else []
++
++    def snapshot_of(fp: str):
++        s = ROOT / "evidence" / "approvals" / f"{fp}.json"
++        return json.loads(s.read_text(encoding="utf-8")) if s.exists() else None
++
++    ok, lines = verify(prop, recs, snapshot_of)
+     print(f"proposal file:            {path}")
+-    print(f"fingerprint stored in it: {prop['fingerprint']}")
+-    print(f"fingerprint recomputed:   {actual}")
+-    print(f"approved fingerprint:     {approved['fingerprint']}  ({approved['approver']}, {approved['at']})")
+-    if actual == approved["fingerprint"]:
+-        print("CHECK PASSED: the approval covers exactly this shortlist and evidence")
+-        return 0
+-    print("CAUGHT: the approved fingerprint does not match the evidence in this file; the approval cannot authorize it")
+-    if prop["fingerprint"] != actual:
+-        print("  note: the file's own 'fingerprint' field is stale; it does not match the file's contents")
+-    snap = ROOT / "evidence" / "approvals" / f"{approved['fingerprint']}.json"
+-    if snap.exists():
+-        old = {x["key"]: x for x in json.loads(snap.read_text(encoding="utf-8"))["items"]}
+-        for x in prop["items"]:
+-            if x["key"] in prop["shortlist"] or x["key"] in old:
+-                for f in FIELDS[1:]:
+-                    if x["key"] in old and old[x["key"]].get(f) != x.get(f):
+-                        print(f"  changed: {x['key']} {f}: {old[x['key']].get(f)!r} -> {x.get(f)!r}")
+-    return 1
++    print("\n".join(lines))
++    return 0 if ok else 1
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/fall-2026/siddi-k/js5-gate-register-run/js5/__main__.py b/fall-2026/siddi-k/js5-gate-register-run/js5/__main__.py
+index fd2242fb..6a7f15d1 100644
+--- a/fall-2026/siddi-k/js5-gate-register-run/js5/__main__.py
++++ b/fall-2026/siddi-k/js5-gate-register-run/js5/__main__.py
+@@ -32,8 +32,15 @@ def _load(run_id: str, path: str | None) -> dict:
+ 
+ 
+ def _records() -> list[dict]:
++    """The approval log as written. Records from before the `seeded` field existed (12:48Z and 13:54Z on 2026-12-13)
++    are not rewritten; their kind is read from the `_seeded_change` label inside the snapshot of what was approved."""
+     p = policy.ROOT / APPROVALS
+-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
++    recs = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
++    for r in recs:
++        if "seeded" not in r:
++            snap = policy.ROOT / "evidence" / "approvals" / f"{r['fingerprint']}.json"
++            r["seeded"] = gate.is_seeded(json.loads(snap.read_text(encoding="utf-8"))) if snap.exists() else None
++    return recs
+ 
+ 
+ def write_new(path: Path, data: bytes) -> bool:
+diff --git a/fall-2026/siddi-k/js5-gate-register-run/js5/gate.py b/fall-2026/siddi-k/js5-gate-register-run/js5/gate.py
+index 8d20029b..7da2d36d 100644
+--- a/fall-2026/siddi-k/js5-gate-register-run/js5/gate.py
++++ b/fall-2026/siddi-k/js5-gate-register-run/js5/gate.py
+@@ -118,8 +118,16 @@ def record(decision: str, proposal: dict, approver: str, note: str = "", now: da
+     if decision not in ("approve", "refuse", "defer", "escalate", "revoke"):
+         raise ValueError(decision)
+     now = now or _now()
++    # `seeded` and `proposal_created_at`: Siddi's decision after the 08:54 false alarm (CONTROLLED-FAILURE.md) to name
++    # the proposal an approval is for, and to mark seeded approvals explicitly instead of by file name.
+     return {"decision": decision, "fingerprint": current_fingerprint(proposal), "run_id": proposal["run_id"],
+-            "approver": approver, "at": _iso(now), "expires_at": _iso(now + EXPIRY), "note": note}
++            "approver": approver, "at": _iso(now), "expires_at": _iso(now + EXPIRY), "note": note,
++            "seeded": is_seeded(proposal), "proposal_created_at": proposal.get("created_at")}
++
++
++def is_seeded(proposal: dict) -> bool:
++    """A seeded (simulated) proposal carries an explicit `_seeded_change` label; a real one does not."""
++    return "_seeded_change" in proposal
+ 
+ 
+ def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now: datetime | None = None,
+@@ -141,6 +149,11 @@ def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now
+             why.append("fingerprint does not match the current shortlist and evidence"
+                        + (" (the file's stored fingerprint is stale: its evidence changed after it was built)"
+                           if stale else ""))
++        if r.get("seeded") is None:
++            why.append("the approval does not say whether it was for a seeded or a real proposal")
++        elif bool(r["seeded"]) != is_seeded(proposal):
++            why.append("a seeded approval cannot authorize a real proposal" if r["seeded"]
++                       else "a real approval cannot authorize a seeded proposal")
+         if r["fingerprint"] in revoked:
+             why.append("approval was revoked")
+         if now >= datetime.fromisoformat(r["at"]) + EXPIRY:
+diff --git a/fall-2026/siddi-k/js5-gate-register-run/tests/test_fingerprint_check.py b/fall-2026/siddi-k/js5-gate-register-run/tests/test_fingerprint_check.py
+new file mode 100644
+index 00000000..6171721b
+--- /dev/null
++++ b/fall-2026/siddi-k/js5-gate-register-run/tests/test_fingerprint_check.py
+@@ -0,0 +1,113 @@
++"""Tests for the independent check (check/fingerprint_check.py) and the gate, asked for by Siddi after the 08:54 false
++alarm (CONTROLLED-FAILURE.md). The four tests Siddi listed come first, in Siddi's order; the last one replays the
++false alarm itself. Fixtures are built with js5.gate only for convenience; the check under test imports nothing from
++js4/ or js5/.  Run: python -m unittest discover -s tests -v"""
++import copy
++import sys
++import unittest
++from datetime import datetime, timedelta, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT))
++sys.path.insert(0, str(ROOT / "check"))
++import fingerprint_check as fc  # noqa: E402
++from js5 import gate  # noqa: E402
++
++T0 = datetime(2026, 12, 13, 11, 31, 45, tzinfo=timezone.utc)
++BOARDS = ["stripe:greenhouse", "notion:ashby", "Canva:smartrecruiters"]
++CFG = {"attention_budget": 10, "disagreement": "defer"}
++ALLOWED = ["Siddi Kommuri"]
++
++
++def cand(key, **over):
++    base = {"key": key, "title": f"Role {key}", "location": "Seattle", "rules_verdict": "keep",
++            "claude_verdict": "relevant", "rules_score": 4, "liveness": "live",
++            "liveness_checked_at": "2026-12-13T11:30:44+00:00", "escalation_text": None}
++    return {**base, **over}
++
++
++def label(p, what):
++    return {"_seeded_change": {"SEEDED": True, "what": what}, **p}
++
++
++class Scenario(unittest.TestCase):
++    """Today's sequence in miniature: a real proposal approved; a seeded copy with one posting gone; that copy
++    rebuilt (the gone posting refused) and approved by Siddi later, under the SAME run id."""
++
++    def setUp(self):
++        self.real = gate.build_proposal("RUN", "2026-12-13", BOARDS, [cand("stripe:radar"), cand("stripe:revenue")],
++                                        CFG, now=T0)
++        self.rec_real = gate.record("approve", self.real, "Siddi Kommuri", now=T0 + timedelta(hours=1))
++        self.tampered = label(copy.deepcopy(self.real), "radar live -> gone")
++        next(x for x in self.tampered["items"] if x["key"] == "stripe:radar")["liveness"] = "gone"
++        rebuilt = gate.rebuild(self.tampered, CFG, now=T0 + timedelta(hours=1, minutes=6))
++        self.rebuilt = label(rebuilt, "radar live -> gone (rebuilt)")
++        self.rec_seeded = gate.record("approve", self.rebuilt, "Siddi Kommuri", now=T0 + timedelta(hours=2))
++        self.records = [self.rec_real, self.rec_seeded]
++        self.snaps = {self.real["fingerprint"]: self.real, self.rebuilt["fingerprint"]: self.rebuilt}
++
++    def check(self, prop, records=None, snaps=None):
++        s = self.snaps if snaps is None else snaps
++        return fc.verify(prop, self.records if records is None else records, s.get)
++
++    # --- Siddi's four tests -----------------------------------------------------------------------------------
++    def test_1_original_real_proposal_passes(self):
++        """Siddi: 'The original real proposal passes.' (with the later seeded approval in the same run's log)"""
++        ok, lines = self.check(self.real)
++        self.assertTrue(ok, lines)
++        self.assertTrue(gate.approval_counts(self.records, self.real, ALLOWED, now=T0 + timedelta(hours=3))[0])
++
++    def test_2_rebuilt_revenue_only_seeded_proposal_passes(self):
++        """Siddi: 'The rebuilt Revenue-only seeded proposal passes.'"""
++        self.assertEqual(self.rebuilt["shortlist"], ["stripe:revenue"])
++        ok, lines = self.check(self.rebuilt)
++        self.assertTrue(ok, lines)
++        self.assertTrue(gate.approval_counts(self.records, self.rebuilt, ALLOWED, now=T0 + timedelta(hours=3))[0])
++
++    def test_3_tampered_proposal_still_fails(self):
++        """Siddi: 'The tampered proposal still fails.' Both the labelled seeded copy and an unlabelled edit in place."""
++        ok, lines = self.check(self.tampered)
++        self.assertFalse(ok)
++        self.assertIn("  changed: stripe:radar liveness: 'live' -> 'gone'", lines)
++        in_place = copy.deepcopy(self.real)                       # the real-world version: no label, same file
++        next(x for x in in_place["items"] if x["key"] == "stripe:radar")["liveness"] = "gone"
++        ok, lines = self.check(in_place)
++        self.assertFalse(ok)
++        self.assertTrue(any(x.startswith("CAUGHT: the approved fingerprint does not match") for x in lines), lines)
++        for p in (self.tampered, in_place):
++            self.assertFalse(gate.approval_counts(self.records, p, ALLOWED, now=T0 + timedelta(hours=3))[0])
++
++    def test_4_seeded_approval_cannot_authorize_a_real_proposal(self):
++        """Siddi: 'A seeded approval cannot authorize a real proposal.' The hard case: a seeded copy with NO evidence
++        change has the real proposal's fingerprint and creation time, so only the kind can tell them apart."""
++        twin = label(copy.deepcopy(self.real), "label only, no evidence change")
++        rec_twin = gate.record("approve", twin, "Siddi Kommuri", now=T0 + timedelta(hours=1))
++        self.assertEqual(rec_twin["fingerprint"], self.real["fingerprint"])
++        self.assertTrue(rec_twin["seeded"])
++        ok, lines = self.check(self.real, records=[rec_twin], snaps={twin["fingerprint"]: twin})
++        self.assertFalse(ok)
++        self.assertTrue(any("a seeded approval cannot authorize a real proposal" in x for x in lines), lines)
++        counts, why = gate.approval_counts([rec_twin], self.real, ALLOWED, now=T0 + timedelta(hours=2))
++        self.assertFalse(counts)
++        self.assertIn("a seeded approval cannot authorize a real proposal", why[0])
++
++    # --- the false alarm itself, and the older records ------------------------------------------------------
++    def test_false_alarm_replay_old_rule_would_pick_the_seeded_approval(self):
++        """08:54: the old check used the NEWEST approval for the run, which is the seeded one."""
++        newest = max(self.records, key=lambda r: r["at"])
++        self.assertIs(newest, self.rec_seeded)
++        self.assertNotEqual(newest["fingerprint"], fc.recompute(self.real))   # what made it cry wolf
++        self.assertTrue(self.check(self.real)[0])                              # the new rule does not
++
++    def test_older_records_take_their_kind_from_the_approved_snapshot(self):
++        """The two real records from 12:48Z and 13:54Z have no `seeded` field and are not rewritten."""
++        old_real = {k: v for k, v in self.rec_real.items() if k not in ("seeded", "proposal_created_at")}
++        old_seeded = {k: v for k, v in self.rec_seeded.items() if k not in ("seeded", "proposal_created_at")}
++        self.assertTrue(self.check(self.real, records=[old_real, old_seeded])[0])
++        self.assertTrue(self.check(self.rebuilt, records=[old_real, old_seeded])[0])
++        self.assertEqual(fc.facts_of_approval(old_seeded, self.rebuilt)[1], "seeded")
++
++
++if __name__ == "__main__":
++    unittest.main()

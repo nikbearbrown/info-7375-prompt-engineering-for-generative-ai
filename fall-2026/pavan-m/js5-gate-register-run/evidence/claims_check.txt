@@ -1,0 +1,12 @@
+C1   file=yes value=found | Run skip rate was 98.3% (1300/1322) | evidence/gate/eval_2026-12-12T172524.md
+C2   file=yes value=found | Removing S04+S09 changed the fingerprint (22 vs 20) | evidence/gate/fingerprints_2026-12-12T172524.json
+C3   file=yes value=found | Gate verdict on the Dec 12 proposal was NOT_YET | evidence/gate/gate_2026-12-12T172524_2026-12-12T233451.json
+C4   file=yes value=found | Embarrassment set: 13/15 skipped, 2 for the right reason | evidence/gate/eval_2026-12-12T172524.md
+C5   file=yes value=found | S04 and S09 fooled the agent (false KEEP) | evidence/gate/eval_2026-12-12T172524.md
+C6   file=yes value=found | Controlled failure caught: 5 KEEPs, 0 liveness requests | evidence/controlled_failure/trigger_check.json
+C7   file=yes value=found | Recovery: liveness sent 2 requests, both supported | evidence/controlled_failure/recovery_check.json
+C8   file=yes value=found | Endpoints re-validated live Dec 13 (404/200, usable) | evidence/js4/liveness_endpoint_validation_gleanwork.json
+C9   file=yes value=found | Prediction was committed before the trigger | evidence/controlled_failure/RESULT.md
+C10  file=NO  value=NOT FOUND | All 100 tests pass | evidence/test_run.txt
+C11  file=yes value=found | Every shortlisted job is live | evidence/controlled_failure/recovery_check.json
+C12  file=yes value=found | No posting was approved | evidence/gate/gate_2026-12-12T172524_2026-12-12T233451.json

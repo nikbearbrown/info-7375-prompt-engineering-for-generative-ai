@@ -1,0 +1,9 @@
+PLANTED ERROR: js4.demo_premortem output, not a real run.
+Generated 2026-12-06T21:28:47+00:00. 42 synthetic postings; the summary output was
+written by a SCRIPTED FAKE RUNNER (written by demo_premortem.py; NOT Claude).
+
+Trace counts: {"event": "counts", "gone": 0, "new": 42, "reappeared": 0, "still_listed": 0, "t": "2026-12-06T21:28:47+00:00"}
+Planted summary claims: [{"posting_id": null, "type": "count", "value": {"of": "new", "n": 99}, "text": "99 new postings appeared on Scale AI's board."}]
+Evidence:
+  {"check": "C6", "detail": "claim says 99, trace new = 42", "index": 0, "posting_id": null, "result": "fail", "text": "99 new postings appeared on Scale AI's board.", "type": "count", "value": {"n": 99, "of": "new"}}
+Result (d): AS PREDICTED. Expected C6 fail: claim says 99, trace new = 42.

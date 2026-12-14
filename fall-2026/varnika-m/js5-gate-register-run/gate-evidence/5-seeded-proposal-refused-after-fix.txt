@@ -1,0 +1,12 @@
+# After the fix for review finding 1: the real SEEDED recovery proposal, applied WITHOUT --seeded against live fetch 3
+$ python3 -m js5.gate apply recovery --proposal controlled-failure/recovery/proposal.json --recheck 2026-12-14T012158Z
+PASS A2  decision bound to dcf10c20d9b4eadc; proposal now dcf10c20d9b4eadc; stored dcf10c20d9b4eadc
+PASS A3  now 2026-12-14T01:46:47+00:00, expires 2026-12-15T01:14:27+00:00
+FAIL A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged; SEEDED proposal: needs --seeded, never approved/
+PASS A5  9 items, 9 decided, by Varnika M, terminal True
+PASS A6  approved items with an escalation flag: none
+PASS A7  re-check run 2026-12-14T012158Z (live, started 2026-12-14T01:21:58+00:00; decided 2026-12-14T01:21:30+00:00): ab7e3425 ok, fb2d3222 ok
+PASS A8  state/PAUSED absent
+FAIL A9  used before: True; revoked: False; list already written: True
+apply: REFUSED, nothing written
+exit 1

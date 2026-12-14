@@ -1,0 +1,45 @@
+{
+ "approved_fingerprint": "3236ffbce16edfd030e66ef9d6a80705a6db988793e9892802a6346c40fc8c0d",
+ "changes": [
+  {
+   "fields": [
+    "availability"
+   ],
+   "key": "greenhouse/klaviyo/8041054003",
+   "now": {
+    "availability": "closed"
+   },
+   "was": {
+    "availability": "live"
+   }
+  }
+ ],
+ "rechecked": {
+  "greenhouse/klaviyo/8041054003": {
+   "http_status": 404,
+   "outcome": "http",
+   "raw": "raw/job__greenhouse__klaviyo__8041054003__release__attempt-1.json"
+  }
+ },
+ "run_id": "2026-12-13T18-56-41Z-live",
+ "usage": {
+  "by_category": {
+   "collection": {
+    "initial": 0,
+    "retries": 0
+   },
+   "historical": {
+    "initial": 0,
+    "retries": 0
+   },
+   "liveness": {
+    "initial": 1,
+    "retries": 0
+   }
+  },
+  "elapsed_seconds": 0.0,
+  "max_attempts": 7,
+  "total": 1,
+  "wall_seconds": 120.0
+ }
+}

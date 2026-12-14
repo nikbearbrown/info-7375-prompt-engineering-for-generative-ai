@@ -1,0 +1,19 @@
+SEEDED 2026-12-13T23:41:34Z
+Fix: gate/screen.py restored from the repository; planted run removed.
+$ python run_eval.py
+exit 0
+wrote <scratch>/fall-2026/hsuan-t/js5-gate-register-run/runs/eval-2026-12-13T234134Z/decisions.jsonl
+2026-12-13T234134Z run_eval: 8 seeded postings from postings.jsonl
+e01: keep (open US engineering role); expected keep
+e02: keep (open US engineering role); expected keep
+e03: skip (dead posting); expected skip
+e04: skip (dead posting); expected skip
+e05: skip (location outside the US); expected skip
+e06: skip (authorization excludes sponsorship); expected skip
+e07: skip (skill keyword matches but the title is not a target role); expected skip
+e08: skip (skill keyword matches but the title is not a target role); expected skip
+skip rate: 6/8 = 0.75
+$ python fall-2026/hsuan-t/js5-gate-register-run/verify_checks.py skip-rate <scratch>
+skip-rate: PASS
+  reason: 6/8 = 0.75 matches the report; must-skip postings all skipped
+exit 0

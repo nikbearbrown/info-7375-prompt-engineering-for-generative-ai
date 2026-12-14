@@ -1,0 +1,69 @@
+{
+ "run": "js5-live-2026-12-12",
+ "worker": "anthropic",
+ "mode": "live",
+ "status": "finished",
+ "reason": null,
+ "steps_done": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8",
+  "S9",
+  "S10"
+ ],
+ "elapsed_s": 5.673,
+ "requests_used": 11,
+ "budgets": {
+  "listing_requests_per_worker": 2,
+  "lookups_per_run": 10,
+  "requests_per_run": 14,
+  "seconds_per_worker": 180,
+  "request_timeout": 30,
+  "retry_wait": 5,
+  "reserve": 20,
+  "lookup_start_limit": 130,
+  "rereads_after_stale": 1
+ },
+ "counts": {
+  "new": 98,
+  "reappeared": 5,
+  "still_listed": 615,
+  "not_listed": 52,
+  "listed_in_memory": 667,
+  "postings": 718
+ },
+ "counts_from": {
+  "postings": "parsed.json",
+  "new/reappeared/still_listed/not_listed": "diff.json"
+ },
+ "suspicious_drop": false,
+ "lookups": {
+  "listed (lookup)": 2,
+  "gone (lookup)": 8,
+  "unknown": 0,
+  "not looked up": 0
+ },
+ "conflicts": 0,
+ "claims_kept": 680,
+ "claims_dropped": 0,
+ "memory_write": {
+  "accepted": true,
+  "expected": 6,
+  "found": 6,
+  "new_version": 7,
+  "sha256": "d64966ea266fa01de22fefd3243c49437db54dbe7075a3595314d304e9aef852"
+ },
+ "notes_write": {
+  "accepted": true,
+  "expected": 6,
+  "found": 6,
+  "new_version": 7,
+  "sha256": "b1e635d8669ee5686607f497628a9dbc8884ec300b281af5a240ee4f0e0936bb"
+ },
+ "verified": "not by this worker: see S12's checks.json"
+}
