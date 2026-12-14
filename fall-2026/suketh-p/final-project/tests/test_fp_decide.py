@@ -161,6 +161,58 @@ class EducationTest(DecideTestCase):
         self.assertOutcome({"experience": record}, "needs a person")
 
 
+class DegreeFieldWordingTest(DecideTestCase):
+    """How a degree field's wording maps onto the student's answers 2a, 2b and 2d (review fix 3). The
+    rules are contract/field-rules.json; the title is an ML role unless a case says otherwise; each case
+    is checked on the field and through decide.decide. Every field is CONSTRUCTED."""
+
+    STUDENT = decide.load_field_rules(ROOT / "contract" / "field-rules.json")
+
+    def assertField(self, field, status, outcome, *, or_equivalent=None, ml_or_data_role=True, words=()):
+        found, said = decide._degree_field(field, ALEX, self.STUDENT, ml_or_data_role)
+        if or_equivalent is None:
+            self.assertEqual(found, status, said)
+        for word in words:
+            self.assertIn(word, said)
+        result = self.assertOutcome({"education": education("MS", field, or_equivalent)}, outcome,
+                                    field_rules=self.STUDENT, ml_or_data_role=ml_or_data_role)
+        return found, result
+
+    def test_listed_fields_without_alex_s_do_not_meet(self):
+        for field in ("Computer Science or Statistics", "a degree in Computer Science, Mathematics, or Physics",
+                      "B.S./M.S. in CS or Statistics"):
+            with self.subTest(field=field):
+                self.assertField(field, "does not meet", "ruled out", words=("the student's answer 2b",))
+
+    def test_a_related_field_allowed_meets_for_an_ml_role(self):
+        for field in ("Computer Science, Engineering, or a related field", "a relevant field",
+                      "Statistics or a similar discipline"):
+            with self.subTest(field=field):
+                self.assertField(field, "meets", "worth a look", words=("the student's answer 2a",))
+        self.assertField("a relevant field", "unclear", "needs a person", ml_or_data_role=False,
+                         words=("covers ML and data roles",))
+
+    def test_wording_the_answers_do_not_cover_goes_to_a_person(self):
+        for field in ("a technical field", "a quantitative field", "a STEM field", "Computer Science or relevant "
+                      "experience", "Computer Science or Information Technology", "Computer Science or a relevant "
+                      "technical discipline"):
+            with self.subTest(field=field):
+                _found, result = self.assertField(field, "unclear", "needs a person",
+                                                  words=(decide.NO_RULE, "do not cover this wording"))
+                self.assertNotEqual(result["outcome"], "ruled out")
+
+    def test_equivalent_in_the_field_is_answer_2d(self):
+        self.assertField("Computer Science or equivalent practical experience", "unclear", "needs a person",
+                         words=("the student's answer 2d",))
+        self.assertField("Computer Science or equivalent practical experience", "unclear", "needs a person",
+                         or_equivalent=True)
+
+    def test_relevant_experience_with_the_equivalent_flag_goes_to_a_person(self):
+        _found, result = self.assertField("Computer Science or relevant experience", "unclear", "needs a person",
+                                          or_equivalent=True)
+        self.assertTrue(any("the student's answer 2d" in reason for reason in result["reasons"]), result)
+
+
 class GraduationTest(DecideTestCase):
     def test_graduation_window_outside_rules_out(self):
         self.assertOutcome({"graduation_window": rec("graduation_window", {"earliest": None, "latest": "2026-06"})},
