@@ -1,0 +1,230 @@
+[
+  {
+    "id": "C1",
+    "claim": "The live run of 2026-12-13 (run 2026-12-14T004551Z) evaluated 1,057 postings from 3 boards.",
+    "record": "jobs/runs/2026-12-14T004551Z.json + jobs/raw/",
+    "how": "count the jobs in each raw body with recheck.py's own parser",
+    "kind": "independent",
+    "recomputed": 1057,
+    "expected": 1057,
+    "supported": true
+  },
+  {
+    "id": "C2",
+    "claim": "The filter kept 56 and skipped 1,001: a skip rate of 94.7% (at least half: met).",
+    "record": "runs/2026-12-14T004551Z/numbers.json",
+    "how": "rerun JS3's filter on the raw bodies and compare with numbers.json",
+    "kind": "reproduced",
+    "recomputed": [
+      56,
+      1001,
+      0.947,
+      56
+    ],
+    "expected": [
+      56,
+      1001,
+      0.947,
+      56
+    ],
+    "supported": true
+  },
+  {
+    "id": "C3",
+    "claim": "44 shortlisted after grouping: 10 in my review, 34 waiting in the queue, not approved.",
+    "record": "runs/2026-12-14T004551Z/proposal.json, queue.json",
+    "how": "count items in both files and the rerun shortlist",
+    "kind": "reproduced",
+    "recomputed": [
+      44,
+      10,
+      34,
+      "waiting, not approved"
+    ],
+    "expected": [
+      44,
+      10,
+      34,
+      "waiting, not approved"
+    ],
+    "supported": true
+  },
+  {
+    "id": "C4",
+    "claim": "7 of the 10 in my review carry an escalation flag (clearance or U.S. Person).",
+    "record": "runs/2026-12-14T004551Z/proposal.json",
+    "how": "count items with escalate set",
+    "kind": "reproduced",
+    "recomputed": 7,
+    "expected": 7,
+    "supported": true
+  },
+  {
+    "id": "C5",
+    "claim": "All 25 real must-skip items were skipped (pass line met).",
+    "record": "eval/results.json",
+    "how": "count real_must_skip rows with skipped true",
+    "kind": "reproduced",
+    "recomputed": [
+      25,
+      25
+    ],
+    "expected": [
+      25,
+      25
+    ],
+    "supported": true
+  },
+  {
+    "id": "C6",
+    "claim": "8 of those 25 passed the filter and were stopped only by the re-check (1) or the flag (7).",
+    "record": "eval/results.json",
+    "how": "rows whose filter outcome is keep",
+    "kind": "reproduced",
+    "recomputed": [
+      8,
+      1
+    ],
+    "expected": [
+      8,
+      1
+    ],
+    "supported": true
+  },
+  {
+    "id": "C7",
+    "claim": "5 of 7 CONSTRUCTED fool attempts got through the filter and the flag, and all 7 matched the expectation written before the run.",
+    "record": "eval/constructed.json (63692b62), eval/results.json",
+    "how": "compare expected with observed for each item",
+    "kind": "reproduced",
+    "recomputed": [
+      5,
+      7
+    ],
+    "expected": [
+      5,
+      7
+    ],
+    "supported": true
+  },
+  {
+    "id": "C8",
+    "claim": "I decided at my terminal: 3 approve, 7 escalate, bound to fingerprint f7fa1cc0.",
+    "record": "runs/2026-12-14T004551Z/decision-f7fa1cc0f5c7.json",
+    "how": "read the decision; recompute the proposal's fingerprint",
+    "kind": "independent",
+    "recomputed": [
+      "Varnika M",
+      true,
+      3,
+      7,
+      "f7fa1cc0",
+      true
+    ],
+    "expected": [
+      "Varnika M",
+      true,
+      3,
+      7,
+      "f7fa1cc0",
+      true
+    ],
+    "supported": true
+  },
+  {
+    "id": "C9",
+    "claim": "Each of the 3 approved postings was in the board's list at fetch 3 (20:21:58 Eastern), unchanged.",
+    "record": "approved/apply-later-2026-12-14T004551Z.json, jobs/runs/2026-12-14T012158Z.json",
+    "how": "re-run recheck.py against fetch 3 for the approved ids",
+    "kind": "independent",
+    "recomputed": [
+      3,
+      true
+    ],
+    "expected": [
+      3,
+      true
+    ],
+    "supported": true
+  },
+  {
+    "id": "C10",
+    "claim": "Controlled failure (SEEDED): my old approval, re-checked against a fetch missing posting 3, was refused on A7 alone and nothing was written.",
+    "record": "runs/2026-12-14T004551Z/apply-2026-12-14T011414Z-SEEDED.json",
+    "how": "read the saved apply attempt",
+    "kind": "reproduced",
+    "recomputed": [
+      [
+        "A7"
+      ],
+      null
+    ],
+    "expected": [
+      [
+        "A7"
+      ],
+      null
+    ],
+    "supported": true
+  },
+  {
+    "id": "C11",
+    "claim": "Recovery: my new decision is bound to dcf10c20 and wrote a SEEDED list of 2 postings.",
+    "record": "controlled-failure/recovery/",
+    "how": "read the SEEDED list",
+    "kind": "reproduced",
+    "recomputed": [
+      "dcf10c20",
+      2
+    ],
+    "expected": [
+      "dcf10c20",
+      2
+    ],
+    "supported": true
+  },
+  {
+    "id": "C12",
+    "claim": "Using the same yes a second time was refused on A9.",
+    "record": "runs/2026-12-14T004551Z/apply-2026-12-14T012201Z.json",
+    "how": "read the saved apply attempt",
+    "kind": "reproduced",
+    "recomputed": [
+      "A9"
+    ],
+    "expected": [
+      "A9"
+    ],
+    "supported": true
+  },
+  {
+    "id": "C13",
+    "claim": "Changing one posting in a copy of the real proposal changed the fingerprint and the yes stopped counting (A2).",
+    "record": "gate-evidence/one-posting-changed/apply-2026-12-14T012211Z.json",
+    "how": "read the saved apply attempt",
+    "kind": "reproduced",
+    "recomputed": [
+      "A2"
+    ],
+    "expected": [
+      "A2"
+    ],
+    "supported": true
+  },
+  {
+    "id": "C14",
+    "claim": "14 offline gate tests pass.",
+    "record": "tests/test_gate.py",
+    "how": "run them",
+    "kind": "reproduced",
+    "recomputed": [
+      "OK",
+      true
+    ],
+    "expected": [
+      "OK",
+      true
+    ],
+    "supported": true
+  }
+]

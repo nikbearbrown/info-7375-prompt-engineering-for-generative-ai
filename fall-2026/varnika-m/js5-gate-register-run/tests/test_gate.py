@@ -100,6 +100,16 @@ class GateTests(unittest.TestCase):
         self.assertEqual(failed(replay), ["A9"])
         self.assertIsNone(replay["written"])
 
+    def test_two_attempts_in_the_same_second_keep_both_records(self):
+        w = World()
+        w.decide("a", "a")
+        record = w.run_record("2026-12-14T011000Z", T0 + timedelta(minutes=10), JOBS)
+        w.apply(record)
+        w.apply(record)  # same clock: the replay must not overwrite the first attempt's record
+        saved = sorted(p.name for p in w.path.parent.glob("apply-*.json"))
+        self.assertEqual(len(saved), 2, saved)
+        self.assertEqual(sorted(json.loads((w.path.parent / n).read_text())["passed"] for n in saved), [False, True])
+
     def test_a_posting_changed_after_my_yes_makes_the_old_yes_stop_counting(self):
         w = World()
         w.decide("a", "a")

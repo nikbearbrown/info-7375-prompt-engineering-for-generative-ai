@@ -54,3 +54,13 @@ Each finding says who found it, when, what changed, and the evidence. Times are 
 - I stopped with Ctrl+C. Nothing was saved: the decision file is written only after the last item.
 - **Change:** `gate.py` loads Python's `readline` module so arrow keys and backspace work. No gate condition changed;
   the proposal and its fingerprint are untouched. I then ran `decide` again from the start.
+
+## F6. Two apply attempts in the same second: the second record overwrote the first (found about 20:24 by Claude Code, while building the claim checker)
+
+- My real apply (passed, list written) and the replay (refused on A9) both ran at 01:22:01 UTC. Both saved their record
+  as `runs/2026-12-14T004551Z/apply-2026-12-14T012201Z.json`, so the **replay's record replaced the real apply's record**.
+- **What survived:** `state/gate-log.jsonl` has both lines (passed, then A9), the real apply's terminal output was saved in
+  `gate-evidence/1-real-apply.txt`, and `approved/apply-later-2026-12-14T004551Z.json` exists. The lost file is not recoverable.
+- **Change:** `gate.py` never overwrites an apply record (it adds `-2`, `-3`...). New test:
+  `test_two_attempts_in_the_same_second_keep_both_records` (14 tests, OK).
+- **What it says about my claims:** "evidence is written once" was true for JS2's files, but not for my new gate until this fix.

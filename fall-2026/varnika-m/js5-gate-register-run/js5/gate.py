@@ -206,7 +206,11 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print)
         result["written"] = None
         result["note"] = "nothing approved, so nothing to write"
     stamp = iso(at).replace(":", "").replace("+0000", "Z")
-    write_json(path.parent / ("apply-%s%s.json" % (stamp, "-SEEDED" if seeded else "")), result)
+    record_path, n = path.parent / ("apply-%s%s.json" % (stamp, "-SEEDED" if seeded else "")), 1
+    while record_path.exists():  # F6: two attempts in one second overwrote the first record; evidence is written once
+        n += 1
+        record_path = path.parent / ("apply-%s-%d%s.json" % (stamp, n, "-SEEDED" if seeded else ""))
+    write_json(record_path, result)
     append_log(root, {"event": "apply", "at": iso(at), "fingerprint": fp, "passed": passed, "seeded": seeded,
                       "written": result["written"], "failed": [c["condition"] for c in checks if not c["passed"]]})
     for c in checks:
