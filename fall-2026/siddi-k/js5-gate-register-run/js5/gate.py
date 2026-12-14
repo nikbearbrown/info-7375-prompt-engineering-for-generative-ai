@@ -1,0 +1,185 @@
+"""The approval gate (APPROVAL.md). Section numbers below point at Siddi's answers there.
+
+A proposal is the shortlist WITH its evidence (§1, option B). Its fingerprint covers the run id, date, boards and, for
+every shortlisted posting, id, title, location, both verdicts, liveness and when liveness was checked (§3). An approval
+counts only if it names that fingerprint and run, comes from an allowed approver, is under 24 hours old, and was not
+revoked (§2). Postings the gate will not put in front of Siddi are refused, deferred or escalated, each with a reason (§4).
+At most `attention_budget` postings go into one review; the rest wait for the next one (§6).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from datetime import datetime, timedelta, timezone
+
+STATUSES = ("propose", "refuse", "defer", "escalate")
+FINGERPRINT_FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at")
+EXPIRY = timedelta(hours=24)                                     # §1 expiry
+AGENT_IDENTITIES = frozenset({"agent", "claude", "js4", "js5"})  # §2: the agent never approves itself
+
+# §4c: questions of legal eligibility or work authorization go to someone else. Jordan is a US citizen (§5), so a plain
+# "no sponsorship" is no mismatch; a clearance or a non-US work right is a question for a person with that authority.
+ESCALATE_RE = re.compile(r"security clearance|clearance required|active (?:secret|top secret|ts/sci)|"
+                         r"must be (?:a )?(?:canadian|uk|irish|australian|eu) (?:citizen|resident)|"
+                         r"(?:right|authori[sz]ed|eligible) to work in (?:canada|the uk|ireland|australia|singapore|"
+                         r"germany|japan|india|the eu)", re.I)
+
+
+class GateConfigError(Exception):
+    pass
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _iso(t: datetime) -> str:
+    return t.isoformat(timespec="seconds")
+
+
+def classify(item: dict, cfg: dict) -> tuple[str, str]:
+    """One candidate -> (status, reason). Order: missing fields, dead, both judges no, authorization, unknown
+    liveness, a missing verdict, then agreement or Siddi's rule for a split verdict."""
+    if not item.get("title") or not item.get("location"):
+        return "refuse", "missing required field (title or location)"                       # §4a
+    if item.get("liveness") == "gone":
+        return "refuse", "confirmed dead: no longer an available opportunity"                 # §4a, §5 dead
+    rules, claude = item.get("rules_verdict"), item.get("claude_verdict")
+    if rules is not None and claude is not None and rules != "keep" and claude != "relevant":
+        return "refuse", "both judges say it does not fit Jordan"                             # §4a
+    if item.get("escalation_text"):
+        return "escalate", f"work-authorization/legal wording: {item['escalation_text']!r}"   # §4c
+    if item.get("liveness") != "live":
+        return "defer", f"liveness is {item.get('liveness') or 'missing'}, not independently confirmed"  # §4b, Notion
+    if rules is None or claude is None:
+        return "defer", "a verdict is missing"                                                # §4b
+    if rules == "keep" and claude == "relevant":
+        return "propose", "both judges agree, live, fields present"
+    policy = cfg.get("disagreement")
+    if policy not in STATUSES:
+        raise GateConfigError("config/gate.json 'disagreement' is not set: Siddi has not decided what a split "
+                              "verdict does (REGISTER answer 6)")
+    return policy, f"judges disagree (rules: {rules}, Claude: {claude}); handled as {policy} by Siddi's rule"
+
+
+def escalation_text(text: str) -> str | None:
+    m = ESCALATE_RE.search(text or "")
+    return m.group(0) if m else None
+
+
+def fingerprint(run_id: str, date: str, boards: list[str], shortlisted: list[dict]) -> str:
+    """sha256 of the canonical JSON of exactly what Siddi is asked to approve (§3)."""
+    body = {"run_id": run_id, "date": date, "boards": sorted(boards),
+            "postings": sorted(({k: p.get(k) for k in FINGERPRINT_FIELDS} for p in shortlisted), key=lambda p: p["key"])}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def current_fingerprint(proposal: dict) -> str:
+    """The fingerprint of the evidence AS IT STANDS in this proposal, recomputed every time. The stored "fingerprint"
+    field is only what it was when the proposal was built; trusting it let an edited file ride on an old approval
+    (CONTROLLED-FAILURE.md, run 2026-12-13T11-29-30Z)."""
+    short = [x for x in proposal["items"] if x["key"] in proposal["shortlist"]]
+    return fingerprint(proposal["run_id"], proposal["date"], proposal["boards"], short)
+
+
+def build_proposal(run_id: str, date: str, boards: list[str], candidates: list[dict], cfg: dict,
+                   now: datetime | None = None) -> dict:
+    now = now or _now()
+    budget = int(cfg["attention_budget"])
+    items = []
+    for c in candidates:
+        status, reason = classify(c, cfg)
+        items.append({**c, "gate_status": status, "gate_reason": reason})
+    proposed = [x for x in items if x["gate_status"] == "propose"]
+    # §6: strongest first (both judges agree before a split verdict), then by the rules score; the rest wait.
+    proposed.sort(key=lambda x: (x["rules_verdict"] != "keep" or x["claude_verdict"] != "relevant",
+                                 -(x.get("rules_score") or 0), x["key"]))
+    in_review, waiting = proposed[:budget], proposed[budget:]
+    for x in waiting:
+        x["gate_status"], x["gate_reason"] = "defer", f"over the attention budget of {budget}: next review"
+    fp = fingerprint(run_id, date, boards, in_review)
+    return {"run_id": run_id, "date": date, "boards": sorted(boards), "created_at": _iso(now),
+            "expires_at": _iso(now + EXPIRY), "attention_budget": budget, "fingerprint": fp,
+            "shortlist": [x["key"] for x in in_review], "items": items,
+            "counts": {s: sum(1 for x in items if x["gate_status"] == s) for s in STATUSES},
+            "evaluated": len(items)}
+
+
+def rebuild(proposal: dict, cfg: dict, now: datetime | None = None) -> dict:
+    """A fresh proposal from the evidence as it stands now: every item classified again (a posting now gone is
+    refused, §4a), a new fingerprint and a new 24-hour window. Any earlier approval does not carry over."""
+    cands = [{k: v for k, v in x.items() if k not in ("gate_status", "gate_reason")} for x in proposal["items"]]
+    return build_proposal(proposal["run_id"], proposal["date"], proposal["boards"], cands, cfg, now=now)
+
+
+def record(decision: str, proposal: dict, approver: str, note: str = "", now: datetime | None = None) -> dict:
+    """An entry for approvals.jsonl. decision: approve | refuse | defer | escalate | revoke."""
+    if decision not in ("approve", "refuse", "defer", "escalate", "revoke"):
+        raise ValueError(decision)
+    now = now or _now()
+    # `seeded` and `proposal_created_at`: Siddi's decision after the 08:54 false alarm (CONTROLLED-FAILURE.md) to name
+    # the proposal an approval is for, and to mark seeded approvals explicitly instead of by file name.
+    return {"decision": decision, "fingerprint": current_fingerprint(proposal), "run_id": proposal["run_id"],
+            "approver": approver, "at": _iso(now), "expires_at": _iso(now + EXPIRY), "note": note,
+            "seeded": is_seeded(proposal), "proposal_created_at": proposal.get("created_at")}
+
+
+def is_seeded(proposal: dict) -> bool:
+    """A seeded (simulated) proposal carries an explicit `_seeded_change` label; a real one does not."""
+    return "_seeded_change" in proposal
+
+
+def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now: datetime | None = None,
+                    boards_in_scope: list[str] | None = None) -> tuple[bool, list[str]]:
+    """§2: does any approval count for THIS proposal right now? Returns (counts, reasons it does or does not)."""
+    now = now or _now()
+    reasons = []
+    fp_now = current_fingerprint(proposal)          # recomputed from the evidence; the stored field is not trusted
+    stale = fp_now != proposal.get("fingerprint")
+    mine = [r for r in records if r.get("run_id") == proposal["run_id"]]
+    if not mine:
+        return False, ["no approval record names this run"]
+    revoked = {r["fingerprint"] for r in mine if r["decision"] == "revoke"}
+    for r in sorted((r for r in mine if r["decision"] == "approve"), key=lambda r: r["at"], reverse=True):
+        why = []
+        if r.get("approver") not in allowed or str(r.get("approver", "")).lower() in AGENT_IDENTITIES:
+            why.append(f"approver {r.get('approver')!r} is not allowed")
+        if r.get("fingerprint") != fp_now:
+            why.append("fingerprint does not match the current shortlist and evidence"
+                       + (" (the file's stored fingerprint is stale: its evidence changed after it was built)"
+                          if stale else ""))
+        if r.get("seeded") is None:
+            why.append("the approval does not say whether it was for a seeded or a real proposal")
+        elif bool(r["seeded"]) != is_seeded(proposal):
+            why.append("a seeded approval cannot authorize a real proposal" if r["seeded"]
+                       else "a real approval cannot authorize a seeded proposal")
+        if r["fingerprint"] in revoked:
+            why.append("approval was revoked")
+        if now >= datetime.fromisoformat(r["at"]) + EXPIRY:
+            why.append("approval is older than 24 hours")
+        if boards_in_scope is not None and sorted(boards_in_scope) != proposal["boards"]:
+            why.append("boards in scope changed")
+        if not why:
+            return True, [f"approved by {r['approver']} at {r['at']} for fingerprint {r['fingerprint'][:12]}"]
+        reasons.append(f"approval at {r['at']}: " + "; ".join(why))
+    return False, reasons or ["no approve decision for this run"]
+
+
+def release_blockers(recheck: list[dict]) -> list[str]:
+    """Reviewer finding 1 (Siddi, ~21:35 ET): anything but 'live' when re-checked just before release blocks it."""
+    return [f"{r['key']}: liveness re-checked at {r.get('at')} is {r.get('verdict')!r}"
+            + (f" ({r['reason']})" if r.get("reason") else "") for r in recheck if r.get("verdict") != "live"]
+
+
+def changes(old: dict, new: dict) -> list[dict]:
+    """What differs between two proposals' shortlisted evidence, posting by posting (§3b: show me what changed)."""
+    def idx(p):
+        return {x["key"]: x for x in p["items"] if x["key"] in p["shortlist"] or x["key"] in old["shortlist"]}
+    a, b = idx(old), idx(new)
+    out = []
+    for k in sorted(set(a) | set(b)):
+        for f in FINGERPRINT_FIELDS[1:]:
+            if (a.get(k) or {}).get(f) != (b.get(k) or {}).get(f):
+                out.append({"key": k, "field": f, "before": (a.get(k) or {}).get(f), "after": (b.get(k) or {}).get(f)})
+    return out

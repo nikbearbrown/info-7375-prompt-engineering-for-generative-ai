@@ -1,0 +1,1796 @@
+{
+ "base_version": 6,
+ "boards": [
+  {
+   "attempts": 1,
+   "count": 131,
+   "health": "ok",
+   "health_why": "count 131 vs last 124 (106%); still listed 120 (97%)",
+   "http_status": 200,
+   "observed_utc": "2026-12-06T08:07:24Z",
+   "prev_complete": {
+    "count": 124,
+    "observed_utc": "2026-11-28T18:34:36Z",
+    "run": "2026-11-28T18-34-29Z-day3-live",
+    "seeded": false,
+    "sha256": "66e6f898ef7f80b3865b1b97f6cf5f96a8540fcb26c973c6a0a53b353174e6e2"
+   },
+   "raw_path": "runs/2026-12-06T08-07-19Z-day4-live/G/raw/greenhouse-klaviyo.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "16e85b9a7b63d315654bfc8d976ba63650b901d1f8ab6c5314ce53fc8866ec12",
+   "source": "greenhouse:klaviyo",
+   "status": "ok",
+   "still_listed": 120
+  },
+  {
+   "attempts": 1,
+   "count": 65,
+   "health": "suspect",
+   "health_why": "count 65 vs last 141 (46%); still listed 57 (40%); thresholds {'min_count_ratio': 0.5, 'min_still_listed_ratio': 0.5}",
+   "http_status": 200,
+   "observed_utc": "2026-12-06T08:07:24Z",
+   "prev_complete": {
+    "count": 141,
+    "observed_utc": "2026-11-28T18:34:37Z",
+    "run": "2026-11-28T18-34-29Z-day3-live",
+    "seeded": false,
+    "sha256": "60b76258c613a3da2c891feafa5436aa04b69be5d0e4640df8b36c8c1be5eacf"
+   },
+   "raw_path": "runs/2026-12-06T08-07-19Z-day4-live/G/raw/greenhouse-hubspotjobs.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "ecda0305bd82adce0bc5f89b72b67867af909fe2266cc95f5b9414294f9bab78",
+   "source": "greenhouse:hubspotjobs",
+   "status": "ok",
+   "still_listed": 57
+  },
+  {
+   "attempts": 1,
+   "count": 294,
+   "health": "ok",
+   "health_why": "count 294 vs last 298 (99%); still listed 241 (81%)",
+   "http_status": 200,
+   "observed_utc": "2026-12-06T08:07:25Z",
+   "prev_complete": {
+    "count": 298,
+    "observed_utc": "2026-11-28T18:34:37Z",
+    "run": "2026-11-28T18-34-29Z-day3-live",
+    "seeded": false,
+    "sha256": "18f065f9bdcd4d86c584ee0f9ddcf06d29cdb87bec27882accacde1143f0ec60"
+   },
+   "raw_path": "runs/2026-12-06T08-07-19Z-day4-live/G/raw/greenhouse-toast.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "57886908a68750cd42b75f72321b33aae83753aaa83741547b7a493a312fc8ab",
+   "source": "greenhouse:toast",
+   "status": "ok",
+   "still_listed": 241
+  },
+  {
+   "attempts": 1,
+   "count": 392,
+   "health": "ok",
+   "health_why": "count 392 vs last 392 (100%); still listed 360 (92%)",
+   "http_status": 200,
+   "observed_utc": "2026-12-06T08:07:25Z",
+   "prev_complete": {
+    "count": 392,
+    "observed_utc": "2026-11-28T18:34:38Z",
+    "run": "2026-11-28T18-34-29Z-day3-live",
+    "seeded": false,
+    "sha256": "f0ac6eec73df13a3332e5f0674dd2a959696ac5ff05054833a6e45ad45cd8aef"
+   },
+   "raw_path": "runs/2026-12-06T08-07-19Z-day4-live/G/raw/greenhouse-datadog.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "03a2f32a68ba8f4b1bafe62767c2ce36a4afcf7bb68295f564d13248344b3d8f",
+   "source": "greenhouse:datadog",
+   "status": "ok",
+   "still_listed": 360
+  },
+  {
+   "attempts": 1,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+   "http_status": 200,
+   "observed_utc": "2026-12-06T08:07:26Z",
+   "prev_complete": null,
+   "raw_path": "runs/2026-12-06T08-07-19Z-day4-live/G/raw/greenhouse-webflow.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": false,
+   "sha256": "09aefc0c2d96e9c065aab057f04eaa352d63f19114f01783cfa12c890427f7f8",
+   "source": "greenhouse:webflow",
+   "status": "empty",
+   "still_listed": 0
+  }
+ ],
+ "budget": {
+  "limits": {
+   "max_claude_calls": 10,
+   "max_claude_usd": 0.6,
+   "max_lookups_per_board": 12,
+   "max_requests": 70,
+   "max_response_bytes": 10000000,
+   "max_retries_per_source": 1,
+   "max_seconds": 300,
+   "request_timeout_seconds": 30
+  },
+  "used": {
+   "claude_calls": 5,
+   "claude_usd": 0.113743,
+   "requests": 41,
+   "seconds": 35.29
+  },
+  "watcher": "G"
+ },
+ "diff": {
+  "greenhouse:datadog": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 30,
+   "not_listed": 32,
+   "relisted": 2,
+   "still_listed": 360
+  },
+  "greenhouse:klaviyo": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 11,
+   "not_listed": 4,
+   "relisted": 0,
+   "still_listed": 120
+  },
+  "greenhouse:toast": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 49,
+   "not_listed": 57,
+   "relisted": 4,
+   "still_listed": 241
+  }
+ },
+ "exit": "stale",
+ "finished_utc": "2026-12-06T08:07:59Z",
+ "incomplete": [
+  "greenhouse:hubspotjobs suspect: count 65 vs last 141 (46%); still listed 57 (40%); thresholds {'min_count_ratio': 0.5, 'min_still_listed_ratio': 0.5}",
+  "greenhouse:webflow suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+  "greenhouse:klaviyo: 19 lookups over the cap: not_checked",
+  "greenhouse:toast: 141 lookups over the cap: not_checked",
+  "greenhouse:datadog: 43 lookups over the cap: not_checked"
+ ],
+ "kept": [
+  "greenhouse:klaviyo:8041054003",
+  "greenhouse:klaviyo:8199437003",
+  "greenhouse:klaviyo:7792539003",
+  "greenhouse:toast:8386144",
+  "greenhouse:toast:8167216"
+ ],
+ "liveness": {
+  "greenhouse:datadog:6185452": {
+   "id": "6185452",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:6522865": {
+   "id": "6522865",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7439152": {
+   "id": "7439152",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7439573": {
+   "id": "7439573",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7496237": {
+   "id": "7496237",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7582679": {
+   "id": "7582679",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7584250": {
+   "id": "7584250",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7645709": {
+   "id": "7645709",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7683226": {
+   "id": "7683226",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7785319": {
+   "id": "7785319",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7939294": {
+   "id": "7939294",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7976683": {
+   "id": "7976683",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7982644": {
+   "id": "7982644",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7984983": {
+   "id": "7984983",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7989348": {
+   "id": "7989348",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:7996907": {
+   "id": "7996907",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8002771": {
+   "id": "8002771",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8047666": {
+   "id": "8047666",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8048106": {
+   "id": "8048106",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8080601": {
+   "id": "8080601",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8094179": {
+   "id": "8094179",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8096400": {
+   "id": "8096400",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8113116": {
+   "id": "8113116",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8129799": {
+   "id": "8129799",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8136510": {
+   "id": "8136510",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8148092": {
+   "id": "8148092",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8163359": {
+   "id": "8163359",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8167729": {
+   "id": "8167729",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8173964": {
+   "id": "8173964",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8180459": {
+   "id": "8180459",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8186363": {
+   "id": "8186363",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8188800": {
+   "id": "8188800",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8196977": {
+   "id": "8196977",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8204629": {
+   "id": "8204629",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8222279": {
+   "id": "8222279",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8226275": {
+   "id": "8226275",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8226522": {
+   "id": "8226522",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8230270": {
+   "id": "8230270",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8231877": {
+   "id": "8231877",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8233540": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8233540",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:34Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8233540?pay_transparency=true"
+  },
+  "greenhouse:datadog:8236080": {
+   "id": "8236080",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8237240": {
+   "id": "8237240",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8238655": {
+   "id": "8238655",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8239749": {
+   "id": "8239749",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:datadog:8247250": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8247250",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8247250?pay_transparency=true"
+  },
+  "greenhouse:datadog:8257217": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8257217",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8257217?pay_transparency=true"
+  },
+  "greenhouse:datadog:8281450": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8281450",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8281450?pay_transparency=true"
+  },
+  "greenhouse:datadog:8282552": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8282552",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8282552?pay_transparency=true"
+  },
+  "greenhouse:datadog:8284998": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8284998",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8284998?pay_transparency=true"
+  },
+  "greenhouse:datadog:8289964": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8289964",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8289964?pay_transparency=true"
+  },
+  "greenhouse:datadog:8300636": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8300636",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8300636?pay_transparency=true"
+  },
+  "greenhouse:datadog:8301039": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8301039",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:33Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8301039?pay_transparency=true"
+  },
+  "greenhouse:datadog:8324702": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8324702",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8324702?pay_transparency=true"
+  },
+  "greenhouse:datadog:8326311": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8326311",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8326311?pay_transparency=true"
+  },
+  "greenhouse:datadog:8335262": {
+   "attempts": 1,
+   "board": "greenhouse:datadog",
+   "http_status": 404,
+   "id": "8335262",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8335262?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:7517734003": {
+   "id": "7517734003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7636105003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "7636105003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7636105003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:7708059003": {
+   "id": "7708059003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7727703003": {
+   "id": "7727703003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7728815003": {
+   "id": "7728815003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7776017003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "7776017003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7776017003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:7792539003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 200,
+   "id": "7792539003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "sha256": "8f0f67c07119f800d7a2a6c2ec4e74733aeae98c11cc2cba5bea08d245126427",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7792539003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:7798572003": {
+   "id": "7798572003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7807681003": {
+   "id": "7807681003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7820703003": {
+   "id": "7820703003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7829675003": {
+   "id": "7829675003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7859379003": {
+   "id": "7859379003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7979927003": {
+   "id": "7979927003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7985568003": {
+   "id": "7985568003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7986742003": {
+   "id": "7986742003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7986841003": {
+   "id": "7986841003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7989325003": {
+   "id": "7989325003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7990473003": {
+   "id": "7990473003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7991733003": {
+   "id": "7991733003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:7997133003": {
+   "id": "7997133003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:8000325003": {
+   "id": "8000325003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:8004963003": {
+   "id": "8004963003",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:klaviyo:8005686003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8005686003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8005686003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8005687003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8005687003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8005687003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8011054003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8011054003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8011054003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8030698003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8030698003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8030698003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8035337003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8035337003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8035337003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8035339003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8035339003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8035339003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8041054003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 200,
+   "id": "8041054003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:29Z",
+   "sha256": "4a41136c5f269029e8f569cce00903bc1d67bf0f17608f166b2d837c428b05f8",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8177509003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 404,
+   "id": "8177509003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:30Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8177509003?pay_transparency=true"
+  },
+  "greenhouse:klaviyo:8199437003": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 200,
+   "id": "8199437003",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:29Z",
+   "sha256": "2e7dc3245242987297e2e32ecd9ec3c016f6afce14ee6c0e24982b1e0f966324",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8199437003?pay_transparency=true"
+  },
+  "greenhouse:toast:7519051": {
+   "id": "7519051",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7519865": {
+   "id": "7519865",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7536201": {
+   "id": "7536201",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7576807": {
+   "id": "7576807",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7815811": {
+   "id": "7815811",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7819344": {
+   "id": "7819344",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7822496": {
+   "id": "7822496",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7826529": {
+   "id": "7826529",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7826532": {
+   "id": "7826532",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7826544": {
+   "id": "7826544",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7826547": {
+   "id": "7826547",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7838947": {
+   "id": "7838947",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7861725": {
+   "id": "7861725",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7931136": {
+   "id": "7931136",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7931143": {
+   "id": "7931143",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7931146": {
+   "id": "7931146",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7950971": {
+   "id": "7950971",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:7982315": {
+   "id": "7982315",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8026391": {
+   "id": "8026391",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8031032": {
+   "id": "8031032",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8036894": {
+   "id": "8036894",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8036903": {
+   "id": "8036903",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8036907": {
+   "id": "8036907",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8045807": {
+   "id": "8045807",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8049756": {
+   "id": "8049756",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8049760": {
+   "id": "8049760",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8052229": {
+   "id": "8052229",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8077927": {
+   "id": "8077927",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8077952": {
+   "id": "8077952",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8080096": {
+   "id": "8080096",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8096160": {
+   "id": "8096160",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8096841": {
+   "id": "8096841",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8106365": {
+   "id": "8106365",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8106808": {
+   "id": "8106808",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8109795": {
+   "id": "8109795",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8118757": {
+   "id": "8118757",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8130801": {
+   "id": "8130801",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8134382": {
+   "id": "8134382",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8138814": {
+   "id": "8138814",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8142566": {
+   "id": "8142566",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8147296": {
+   "id": "8147296",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8152954": {
+   "id": "8152954",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8154719": {
+   "id": "8154719",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8161701": {
+   "id": "8161701",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8164283": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8164283",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8164283?pay_transparency=true"
+  },
+  "greenhouse:toast:8164781": {
+   "id": "8164781",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8167216": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 200,
+   "id": "8167216",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "sha256": "fc2cb05d252e3af3a8bbc8306272c2d2632daefa46f8568d47bae7b810b2b67f",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8167216?pay_transparency=true"
+  },
+  "greenhouse:toast:8170915": {
+   "id": "8170915",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8172579": {
+   "id": "8172579",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8179685": {
+   "id": "8179685",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8180264": {
+   "id": "8180264",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8191597": {
+   "id": "8191597",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8191657": {
+   "id": "8191657",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8192379": {
+   "id": "8192379",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8192383": {
+   "id": "8192383",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8192385": {
+   "id": "8192385",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8192388": {
+   "id": "8192388",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8193294": {
+   "id": "8193294",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8201051": {
+   "id": "8201051",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8208177": {
+   "id": "8208177",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8222676": {
+   "id": "8222676",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8226897": {
+   "id": "8226897",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8227426": {
+   "id": "8227426",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8230535": {
+   "id": "8230535",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8230746": {
+   "id": "8230746",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8230767": {
+   "id": "8230767",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8233307": {
+   "id": "8233307",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8233329": {
+   "id": "8233329",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8240423": {
+   "id": "8240423",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8249029": {
+   "id": "8249029",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8249036": {
+   "id": "8249036",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8249586": {
+   "id": "8249586",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8256629": {
+   "id": "8256629",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8258549": {
+   "id": "8258549",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8258664": {
+   "id": "8258664",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8259169": {
+   "id": "8259169",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8259238": {
+   "id": "8259238",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8259734": {
+   "id": "8259734",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8261417": {
+   "id": "8261417",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8265429": {
+   "id": "8265429",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8278877": {
+   "id": "8278877",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8281153": {
+   "id": "8281153",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8281759": {
+   "id": "8281759",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8282364": {
+   "id": "8282364",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8286584": {
+   "id": "8286584",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8287295": {
+   "id": "8287295",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8289082": {
+   "id": "8289082",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8289167": {
+   "id": "8289167",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8289426": {
+   "id": "8289426",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8301665": {
+   "id": "8301665",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8305980": {
+   "id": "8305980",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8306069": {
+   "id": "8306069",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8306681": {
+   "id": "8306681",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8306745": {
+   "id": "8306745",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8310766": {
+   "id": "8310766",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8311088": {
+   "id": "8311088",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8311872": {
+   "id": "8311872",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8312691": {
+   "id": "8312691",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8312700": {
+   "id": "8312700",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8312702": {
+   "id": "8312702",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8314955": {
+   "id": "8314955",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8316725": {
+   "id": "8316725",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8316726": {
+   "id": "8316726",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8316727": {
+   "id": "8316727",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8316730": {
+   "id": "8316730",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8316733": {
+   "id": "8316733",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8326864": {
+   "id": "8326864",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8333439": {
+   "id": "8333439",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8333523": {
+   "id": "8333523",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8335133": {
+   "id": "8335133",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8335141": {
+   "id": "8335141",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8335142": {
+   "id": "8335142",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8335189": {
+   "id": "8335189",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8349001": {
+   "id": "8349001",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8350002": {
+   "id": "8350002",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8350113": {
+   "id": "8350113",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8350138": {
+   "id": "8350138",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8351217": {
+   "id": "8351217",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8351237": {
+   "id": "8351237",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8351241": {
+   "id": "8351241",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8352523": {
+   "id": "8352523",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8353200": {
+   "id": "8353200",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8353990": {
+   "id": "8353990",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8354020": {
+   "id": "8354020",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8354173": {
+   "id": "8354173",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8359255": {
+   "id": "8359255",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8365546": {
+   "id": "8365546",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8372717": {
+   "id": "8372717",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8374485": {
+   "id": "8374485",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8378653": {
+   "id": "8378653",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8379157": {
+   "id": "8379157",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8380388": {
+   "id": "8380388",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8380389": {
+   "id": "8380389",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8380390": {
+   "id": "8380390",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8380391": {
+   "id": "8380391",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8380392": {
+   "id": "8380392",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8380395": {
+   "id": "8380395",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8381036": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8381036",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8381036?pay_transparency=true"
+  },
+  "greenhouse:toast:8385632": {
+   "id": "8385632",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8386043": {
+   "id": "8386043",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8386053": {
+   "id": "8386053",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8386055": {
+   "id": "8386055",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8386144": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 200,
+   "id": "8386144",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "sha256": "9868256a1b57794e3f4e350181a59c496d5468c1988533833e8f86485d4d7e6a",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8386144?pay_transparency=true"
+  },
+  "greenhouse:toast:8393113": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8393113",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8393113?pay_transparency=true"
+  },
+  "greenhouse:toast:8394627": {
+   "id": "8394627",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8394632": {
+   "id": "8394632",
+   "method": "lookup",
+   "reason": "over the per-board cap of 12",
+   "status": "not_checked"
+  },
+  "greenhouse:toast:8397477": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8397477",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8397477?pay_transparency=true"
+  },
+  "greenhouse:toast:8400859": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8400859",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8400859?pay_transparency=true"
+  },
+  "greenhouse:toast:8400866": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8400866",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:32Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8400866?pay_transparency=true"
+  },
+  "greenhouse:toast:8411825": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8411825",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8411825?pay_transparency=true"
+  },
+  "greenhouse:toast:8412205": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8412205",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8412205?pay_transparency=true"
+  },
+  "greenhouse:toast:8414675": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8414675",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8414675?pay_transparency=true"
+  },
+  "greenhouse:toast:8414679": {
+   "attempts": 1,
+   "board": "greenhouse:toast",
+   "http_status": 404,
+   "id": "8414679",
+   "method": "lookup",
+   "observed_utc": "2026-12-06T08:07:31Z",
+   "reason": "HTTP 404 from the per-posting endpoint",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8414679?pay_transparency=true"
+  }
+ },
+ "mode": "live",
+ "run": "2026-12-06T08-07-19Z-day4-live",
+ "started_utc": "2026-12-06T08:07:24Z",
+ "watcher": "G",
+ "write": {
+  "base": 6,
+  "current": 7,
+  "proposal": "p-2026-12-06T080759Z-watcher-G-b6-60474",
+  "result": "rejected_stale"
+ }
+}

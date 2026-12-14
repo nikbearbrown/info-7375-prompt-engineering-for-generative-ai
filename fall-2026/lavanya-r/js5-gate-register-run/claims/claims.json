@@ -1,0 +1,449 @@
+[
+ {
+  "id": "C1",
+  "text": "The live run of 2026-12-13 finished with all 6 boards ok and found 259 new postings.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "exit finished; memory v2 -> v3"
+    },
+    "supports": "run exit finished"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "ashby/notion             ok"
+    },
+    "supports": "notion ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "ashby/openai             ok"
+    },
+    "supports": "openai ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "greenhouse/anthropic     ok"
+    },
+    "supports": "anthropic ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "greenhouse/databricks    ok"
+    },
+    "supports": "databricks ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "lever/palantir           ok"
+    },
+    "supports": "palantir ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "lever/zoox               ok"
+    },
+    "supports": "zoox ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "worker A on 259 new postings"
+    },
+    "supports": "259 new postings"
+   }
+  ]
+ },
+ {
+  "id": "C2",
+  "text": "Worker A (FILTER rules) kept 4 of the 259 new postings.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "{'reject': 255, 'keep': 4}"
+    },
+    "supports": "255 rejected, 4 kept"
+   }
+  ]
+ },
+ {
+  "id": "C3",
+  "text": "Worker B (Claude) judged 14 postings and said yes to 1.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "Worker B judged 14 and said yes to 1"
+    },
+    "supports": "summary line"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "worker B verdicts: {'no': 12, 'cannot_tell': 1, 'yes': 1}"
+    },
+    "supports": "verdict counts"
+   }
+  ]
+ },
+ {
+  "id": "C4",
+  "text": "Today's proposal shortlists the OpenAI posting ashby/openai/5b9d3824-…; before the review the gate said escalate (ask someone else); after the review fixes it refuses it on location (Mountain View; San Francisco is outside Boston and not remote within the US).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/proposal/2026-12-13.json",
+    "locator": {
+     "type": "json_key",
+     "value": "shortlist.0.key",
+     "equals": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f"
+    },
+    "supports": "the shortlisted posting"
+   },
+   {
+    "path": "out/proposal/2026-12-13.check-before-review.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "escalate"
+    },
+    "supports": "decision before the review fixes (from commit 85251709)"
+   },
+   {
+    "path": "out/proposal/2026-12-13.check.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "refuse"
+    },
+    "supports": "decision after the review fixes"
+   },
+   {
+    "path": "out/proposal/2026-12-13.check.json",
+    "locator": {
+     "type": "line_contains",
+     "value": "is outside Boston and not remote within the US"
+    },
+    "supports": "the reason is location"
+   }
+  ]
+ },
+ {
+  "id": "C5",
+  "text": "On the 10-posting evaluation set the filter alone skipped 30%; with the approval gate as a second layer 50% were skipped, and the one false keep was seed-01 (the closed posting).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/eval/results.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.skip_rate",
+     "equals": 0.3
+    },
+    "supports": "filter alone"
+   },
+   {
+    "path": "out/eval/results.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.with_gate.skip_rate",
+     "equals": 0.5
+    },
+    "supports": "filter + gate"
+   },
+   {
+    "path": "out/eval/results.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.with_gate.false_keeps.0",
+     "equals": "seed-01"
+    },
+    "supports": "false keep"
+   }
+  ]
+ },
+ {
+  "id": "C6",
+  "text": "The independent checks withdrew two of the agent's own summary counts (OpenAI new 75 vs recount 76; Databricks new 44 vs 46).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/summary-checked.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "summary says 75, raw recount 76"
+    },
+    "supports": "openai withdrawn"
+   },
+   {
+    "path": "out/summary-checked.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "summary says 44, raw recount 46"
+    },
+    "supports": "databricks withdrawn"
+   }
+  ]
+ },
+ {
+  "id": "C7",
+  "text": "In the controlled failure (seeded stale copy), the agent read the posting as live and the gate's sponsorship rules passed it.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/controlled-failure/trigger.json",
+    "locator": {
+     "type": "json_key",
+     "value": "SEEDED",
+     "equals": true
+    },
+    "supports": "labelled seeded"
+   },
+   {
+    "path": "out/controlled-failure/trigger.json",
+    "locator": {
+     "type": "json_key",
+     "value": "agent_view.liveness",
+     "equals": "live"
+    },
+    "supports": "liveness said live"
+   },
+   {
+    "path": "out/controlled-failure/trigger.json",
+    "locator": {
+     "type": "json_key",
+     "value": "agent_view.gate_item_findings",
+     "equals": "none: sponsorship reads as a clear yes"
+    },
+    "supports": "gate passed"
+   }
+  ]
+ },
+ {
+  "id": "C8",
+  "text": "Lavanya's hand check of the live page caught the difference and found the posting is hybrid.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "CONTROLLED-FAILURE.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "identifies it as hybrid"
+    },
+    "supports": "her section 3"
+   },
+   {
+    "path": "CONTROLLED-FAILURE.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "so my decision is not yet"
+    },
+    "supports": "her decision"
+   }
+  ]
+ },
+ {
+  "id": "C9",
+  "text": "After recovery the refreshed posting's fingerprint equals today's proposal fingerprint, and the gate escalates it.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/controlled-failure/recover.json",
+    "locator": {
+     "type": "json_key",
+     "value": "current_fingerprint",
+     "equals": "dee98f98a28b379af764d178302925e718a989eb36bfa7817674462c5a7fd1aa"
+    },
+    "supports": "refreshed fingerprint"
+   },
+   {
+    "path": "out/proposal/2026-12-13.json",
+    "locator": {
+     "type": "json_key",
+     "value": "fingerprint",
+     "equals": "dee98f98a28b379af764d178302925e718a989eb36bfa7817674462c5a7fd1aa"
+    },
+    "supports": "today's proposal fingerprint"
+   },
+   {
+    "path": "out/controlled-failure/recover.json",
+    "locator": {
+     "type": "json_key",
+     "value": "gate_item_findings_now.0.0",
+     "equals": "escalate"
+    },
+    "supports": "gate escalates"
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "text": "The full test suite passes (311 tests, offline).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-02-tests.txt",
+    "locator": {
+     "type": "line_contains",
+     "value": "Ran 311 tests"
+    },
+    "supports": "count"
+   },
+   {
+    "path": "logs/js5-02-tests.txt",
+    "locator": {
+     "type": "line_contains",
+     "value": "OK"
+    },
+    "supports": "pass (the line after the count)"
+   }
+  ]
+ },
+ {
+  "id": "C12",
+  "text": "Claude's claims were checked on all 4 postings worker A kept, not only the shortlisted one: 16 claims, 14 checked, 1 withdrawn, 1 unchecked.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/claims-wide/checked.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.postings",
+     "equals": 4
+    },
+    "supports": "4 postings"
+   },
+   {
+    "path": "out/claims-wide/checked.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.claims",
+     "equals": 16
+    },
+    "supports": "16 claims"
+   },
+   {
+    "path": "out/claims-wide/checked.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.checked",
+     "equals": 14
+    },
+    "supports": "14 checked"
+   },
+   {
+    "path": "out/claims-wide/checked.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.withdrawn",
+     "equals": 1
+    },
+    "supports": "1 withdrawn"
+   },
+   {
+    "path": "out/claims-wide/checked.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.unchecked",
+     "equals": 1
+    },
+    "supports": "1 unchecked"
+   }
+  ]
+ },
+ {
+  "id": "C13",
+  "text": "Claude's claim that the shortlisted OpenAI posting does not state remote/hybrid was withdrawn: Ashby's structured workplaceType says Hybrid.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/claims-wide/checked.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "claim says not stated, but Ashby workplaceType = Hybrid"
+    },
+    "supports": "the withdrawal"
+   },
+   {
+    "path": "out/proposal/2026-12-13.json",
+    "locator": {
+     "type": "line_contains",
+     "value": "\"workplace_type\": \"Hybrid\""
+    },
+    "supports": "the structured field carried into the proposal"
+   }
+  ]
+ },
+ {
+  "id": "C14",
+  "text": "With a real approval on record, changing one word in one posting made the gate say \"not yet\" and name the changed posting and field.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/fingerprint-demo/approvals/ecf924e1c513.json",
+    "locator": {
+     "type": "json_key",
+     "value": "approver",
+     "equals": "Lavanya R"
+    },
+    "supports": "approval recorded by Lavanya R"
+   },
+   {
+    "path": "out/fingerprint-demo/check-unchanged.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "approve"
+    },
+    "supports": "unchanged proposal approved"
+   },
+   {
+    "path": "out/fingerprint-demo/check-changed.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "defer"
+    },
+    "supports": "changed proposal: not yet"
+   },
+   {
+    "path": "out/fingerprint-demo/check-changed.json",
+    "locator": {
+     "type": "json_key",
+     "value": "changed.0.fields.0",
+     "equals": "description"
+    },
+    "supports": "changed field named"
+   }
+  ]
+ },
+ {
+  "id": "C11",
+  "text": "Every shortlisted job was confirmed live by a direct page check.",
+  "status": "removed",
+  "evidence": [],
+  "removed_reason": "Orphan claim: the only shortlisted posting (ashby/openai/5b9d3824-…) is on Ashby, and the C1b direct GETs in out/liveness/_index.json cover Greenhouse and Lever only, so it was checked only against the listing (C1a). No record supports 'direct page check'."
+ }
+]

@@ -1,0 +1,39 @@
+reports/a13-observed.txt -- A13's predictions against the run
+recorded 2026-12-07T02:38:30Z
+
+  1. 302 findings (177 ramp + 85 spotify + 20 x 2 control), 0 torn
+       OBSERVED 302 written, 302 parsed, torn []   held
+  2. same scheme: 20 of 20 agree, 20 of 20 right
+       OBSERVED 20 of 20 agree, 20 right   held
+  3. two schemes: 14 of 20 agree, 6 disagree
+       OBSERVED 14 of 20 agree   held
+  4. planted: 20 of 20 agree, 0 of 20 right
+       OBSERVED 20 agree, 0 right   held
+  5. every note parses; 0 delimiters inside a note
+       OBSERVED 282 notes carry posting text, 0 delimiters   held
+  6. subprocesses 12 -> 14, and the budget binds exactly
+       OBSERVED 14 of 14, binding True   held
+  7. no new steps or edges
+       OBSERVED none added   held
+
+Seven for seven.
+
+THE THREE ROWS, TOGETHER
+    two copies of one scheme     20 of 20 agree, 20 right
+    two different schemes        14 of 20 agree, 14 right
+    two copies of a planted one  20 of 20 agree,  0 right
+
+  Read down the first column and agreement goes 20, 14, 20. Read down the
+  second and correctness goes 20, 14, 0. Agreement and correctness move
+  independently, and the only row where agreement carried any information is
+  the middle one -- where the two workers were not copies.
+
+  The 6 disagreements are all postings where undoing JS3's section weighting
+  raises the total, and in every one of the 6 the unweighted worker is the
+  one that is wrong by S-v5's definition. So two opinions did not split the
+  difference; one of them was right and the disagreement is what told me
+  there was something to look at. That is the entire practical value of two
+  workers in this folder, and it is 6 rows out of 302.
+
+  282 of the 302 notes carry a sentence from a posting. 20 do not,
+  because those postings produced no scoring hit to quote.

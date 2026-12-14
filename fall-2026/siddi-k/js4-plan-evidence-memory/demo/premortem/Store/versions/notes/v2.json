@@ -1,0 +1,1273 @@
+{
+ "base_version": 1,
+ "notes": [
+  {
+   "base_version": 0,
+   "key": "stripe:8441541",
+   "reason": "Title and content describe an enterprise sales role (Account Executive, China) requiring 5+ years of software sales and Mandarin fluency, versus a 2-year data/ML candidate. Location Singapore is not a preferred city and the role is not remote; no skills overlap.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8201690",
+   "reason": "Posting is a DACH sales role (Account Executive) requiring 7+ years sales and fluent German; candidate has 2 years experience, data/ML skills and title targets, and locations (Dublin/Germany) don't match preferred cities.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8107136",
+   "reason": "Posting is an enterprise sales role (Account Executive) requiring 11+ years of sales experience; candidate has 2 years in data/ML engineering, and no title keywords or skills (python, spark, etc.) match. Location in San Francisco is fine but irrelevant.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8420599",
+   "reason": "Posting is an enterprise sales role (Account Executive) in Dublin requiring 7+ years of sales experience. Candidate targets ML/data engineering titles, has 2 years of experience, prefers US cities, and the role is on-site in Ireland, not remote.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8421102",
+   "reason": "Posting is an outbound sales Account Executive role in Milan requiring fluent Italian and closing-sales experience. It doesn't match the candidate's ML/data engineering title keywords or skills, and Milan isn't a preferred city; remote is not offered.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8330808",
+   "reason": "Posting is a sales role (Account Executive, SMB Hunter) requiring solution sales experience in Australia, in Sydney/Melbourne. It matches none of the candidate's data/ML title keywords or technical skills, and the location is outside preferred cities with no remote option.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8435332",
+   "reason": "Administrative Coordinator role (calendar, travel, expense support) doesn't match target_title_keywords in ML/data engineering, and none of the candidate's technical skills are required. Location Mexico City is not a preferred city and the role appears onsite.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8442867",
+   "reason": "Posting is an administrative coordinator role (calendar, travel, expense support) in Dublin, IE. It doesn't match any target_title_keywords (ML/data engineering), none of the candidate's technical skills, and the location isn't in preferred_cities.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8404118",
+   "reason": "Posting requires 5+ years experience (2+ in program management) versus candidate's 2 years and bachelors; title is a finance program manager role, not ML/data engineering. SQL overlaps, but seniority and role type mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8332884",
+   "reason": "Posting is a B2B field marketing role requiring 7+ years of marketing experience; candidate has 2 years and targets ML/data engineering roles with technical skills (python, spark, etc.) that don't match. Remote location fits but doesn't offset the mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8430938",
+   "reason": "Requires 5+ years in analytics engineering/analyst roles vs candidate's 2 years; title is Analytics Engineer, not a target ML/data engineer title. Location (NY/SF) and skills (SQL, dbt, Tableau) fit, but the experience gap is large.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8421413",
+   "reason": "Posting is a customer support/business operations role (title) requiring 2 years in technical support, blockchain explorers, KYC/IDV, and card auth flows (content). It doesn't match the ML/data engineering target titles or the Spark/Airflow/Kafka skills; only SQL overlaps. Location in SF is fine.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8387826",
+   "reason": "Posting is a channel sales role requiring 5+ years in partner/direct sales and AWS co-selling; candidate has 2 years and a data/ML engineering skill set (python, spark, etc.). Title and content match no target_title_keywords. Location fit alone is insufficient.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8420283",
+   "reason": "Posting is a Tier 2 consumer support operations role in Bengaluru with weekend shifts and in-office requirement. It doesn't match the candidate's ML/data engineering title keywords or technical skills, and the location is outside preferred cities with no remote option.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8404140",
+   "reason": "Title is Customer Success Advisor, matching none of the target_title_keywords. Content requires 4+ years client-facing GTM/account management; candidate has 2 years and a data engineering skill set. Dublin is not a preferred city and the posting isn't remote.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8293770",
+   "reason": "Title and content describe customer success enablement (training, program management), not ML or data engineering. It requires 5+ years of CS/enablement experience versus the candidate's 2, and none of the candidate's technical skills apply, despite the location fit.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8113100",
+   "reason": "Posting requires BS with 4-8 years of experience plus fraud/risk background; candidate has a bachelors and 2 years. Location is Toronto, not a preferred city, and remote isn't indicated in the posting. Title matches data scientist, but the experience gap is decisive.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8346778",
+   "reason": "Requires 8+ years (BS) in quant finance/FX risk at a bank or hedge fund; candidate has 2 years and a bachelors. Location is Toronto, not a preferred city, and the posting doesn't indicate remote. Python/SQL overlap is insufficient given the seniority gap.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8346831",
+   "reason": "Posting requires a BS with 4-8 years of experience (candidate has 2, bachelors), plus hands-on FX/market risk experience at a bank or trading firm that the candidate's skills don't show. It is a senior lead role, so the fit is poor despite NYC and Python/SQL.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8387820",
+   "reason": "Posting is a finance/pricing role (title 'Deal Pricing') requiring 5+ years of financial modeling; candidate has 2 years and targets ML/data engineering roles. Content is Google Sheets/Excel modeling and UAT, not Spark/Airflow/Kafka pipelines. Remote fits but doesn't offset.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8317310",
+   "reason": "Senior Engineering Manager role requiring 4+ years managing teams and 8+ years of software development; candidate has only 2 years of experience and no management background. Title does not match target keywords despite remote location being acceptable.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8430966",
+   "reason": "Posting is an Executive Briefing Manager role (title) in Dublin, requiring 6+ years of briefing/consulting/account management experience and no technical content. Candidate targets ML/data engineering roles, has 2 years of experience, and prefers US cities.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8076652",
+   "reason": "Fraud operations role requiring Mandarin fluency and fraud investigation experience, located in Bengaluru (not a preferred city, not remote). Does not match ML/data engineering title keywords or skills like Spark, Airflow, Kafka.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8353949",
+   "reason": "Title and content describe a frontend engineering role (HTML/CSS/TypeScript/React), which doesn't match the candidate's ML/data engineering target titles or their skills (Python, SQL, Spark, Airflow, etc.). Only the 2+ years experience fits.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8289422",
+   "reason": "Posting is a Frontend Engineer role (HTML/CSS/TypeScript/React); title matches none of the candidate's ML/data/AI target keywords, and the candidate's data skills (Spark, Airflow, dbt, BigQuery) don't overlap with the requirements.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8429801",
+   "reason": "Toronto is not in preferred_cities and the posting doesn't state remote, so remote_ok doesn't help. Title/content describe technical operations in Ruby/Java and fraud ops, not ML or data engineering targets. Only SQL and 2 years' experience overlap.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8364864",
+   "reason": "Title and content describe an accounting/controllership role requiring CA/ACCA qualification and 3+ years of accounting experience, unrelated to target_title_keywords (ML/data) and skills. Location Bangalore is not in preferred_cities and the role is not remote; bachelors degree lacks the required accountancy qualification.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8293768",
+   "reason": "Posting is a people-management professional services role requiring 10+ years and Spanish fluency, in Mexico City (not a preferred city). Candidate has 2 years, targets ML/data engineering titles, and skills don't match.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8329719",
+   "reason": "Posting is a marketing strategy/operations business partner role, not ML/data engineering (title mismatch with target_title_keywords). Requires 10 years of experience vs candidate's 2. Candidate's skills barely match; SQL is only a preferred bonus. Location fits but doesn't offset.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8407673",
+   "reason": "Title and content describe a corporate network engineer role (BGP, routers, firewalls, wireless, 24/7 on-call), which doesn't match the candidate's ML/data engineering target titles or skills. Only Python overlaps; the San Francisco location fits but isn't enough.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8053011",
+   "reason": "Posting is an operations people-manager role in Bengaluru requiring 8+ years leading support teams; candidate has 2 years, targets ML/data engineering titles, and none of their skills apply. Location is in-office and not a preferred city.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8415849",
+   "reason": "Posting is a business development/partnerships role requiring 12+ years and 3+ years in payments; candidate has 2 years_experience and targets ML/data engineering titles. Skills (python, spark, etc.) don't match the content, though remote location fits.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8407184",
+   "reason": "Title is Partner Events Manager, an event marketing role that matches none of the target_title_keywords. Content requires 7+ years of event experience versus the candidate's 2 years, and none of the candidate's data skills apply. SF location is fine but doesn't offset this.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8386606",
+   "reason": "Posting is a payments partnerships/business role needing 8+ years in payments and 5+ with advisory firms; candidate has 2 years and a data engineering/ML profile (Python, Spark, etc.). Title and content don't match target keywords or skills despite good locations.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8329721",
+   "reason": "Role is a fraud operations investigator, not ML/data engineering; title matches none of target_title_keywords. Content stresses case investigation, policy application, not Spark/Kafka/dbt skills (SQL only preferred). Dublin is not a preferred city and no remote option stated.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8439340",
+   "reason": "HR People Consultant role in Dublin requiring 4-8 years of HR experience and US employment law knowledge; it doesn't match the candidate's data/ML title keywords, technical skills, or 2 years of experience, and the location isn't preferred.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8386608",
+   "reason": "Posting is a people-operations process optimization role requiring 8+ years in lean six sigma; candidate has 2 years and ML/data engineering skills (python, spark, airflow) and targets data/ML titles. Remote location fits but title and content mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8173467",
+   "reason": "Posting is an HR change-management project manager role requiring 7+ years of experience and HR team experience; candidate has 2 years in data/ML with none of these skills. Remote location fits, but title and content don't match target titles or skills.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8404125",
+   "reason": "Posting is a partner marketing role requiring 7+ years of B2B marketing; candidate has 2 years and a data/ML skill set (python, sql, spark) and targets data/ML titles. Remote location fits, but title and content don't match.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8447249",
+   "reason": "Senior product management role requiring 10+ years of PM experience and 3+ years managing PMs; candidate has 2 years experience and a data engineering/ML profile, not product management. Location and remote fit don't offset the mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8435342",
+   "reason": "Title and content describe product operations/program management (launches, GTM, Google Suite), not ML/data engineering. Requires 3-5 years in product ops/TPM vs. candidate's 2 years. SQL is only a preferred bonus; locations match but role doesn't.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8421263",
+   "reason": "Title and content describe a product strategy/operations role for crypto, not ML or data engineering. It requires 5 years of experience plus a business-related degree, against the candidate's 2 years and bachelors; skills like Excel, Jira and Figma don't match either.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8432344",
+   "reason": "Title and content describe a sales/renewals role, not ML or data engineering. It requires 7-10 years of experience versus the candidate's 2, and none of the candidate's skills (Python, Spark, etc.) are sought. Location is Singapore, not a preferred city.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8414067",
+   "reason": "Posting is a Sales Development Representative role requiring Dutch fluency in Dublin; it matches none of the candidate's target_title_keywords (ML/data engineering) or skills, and location is not in preferred_cities and not remote.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8419418",
+   "reason": "Posting is a sales development role requiring Swedish fluency, located in Dublin (not a preferred city, not remote). It doesn't match any target_title_keywords or the candidate's data/ML skills in content.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:7368924",
+   "reason": "Posting is a sales management role requiring 8+ years and 2+ years people management; candidate has 2 years experience and targets ML/data engineering roles with technical skills unrelated to sales. Location SF is preferred but doesn't offset the mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8421107",
+   "reason": "Posting is a Sales Manager role requiring 8+ years of sales and management experience; candidate has 2 years and targets ML/data engineering titles and skills. Location Dublin is not a preferred city. No overlap in title or content.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8176728",
+   "reason": "Posting is a sales management role requiring 8+ years of sales experience, while the candidate has 2 years and targets ML/data engineering roles. Title and content show no overlap with the candidate's skills or target titles; Dublin is not a preferred city.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8440260",
+   "reason": "Posting is a sales management role requiring 8+ years of sales experience and team leadership; candidate has 2 years and targets ML/data engineering roles. Location is Sydney/Melbourne, not a preferred city. Skills don't match.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8411219",
+   "reason": "Posting is a Sales Manager (Tax) role, matching none of the target_title_keywords (ML/data/AI). It requires 10+ years sales and 5+ years people leadership versus 2 years_experience, and none of the candidate's technical skills apply. London is outside preferred_cities.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8421452",
+   "reason": "Generic infrastructure Software Engineer title matches no target_title_keywords. Content requires 4+ years of software development and 3 years each in Go/Java/C++, distributed systems, AWS, Terraform and Postgres; candidate has 2 years and a data-oriented skill set. Location is South San Francisco.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8130876",
+   "reason": "Posting is a generic new-grad Software Engineer role in Bangalore, not in any preferred city, and the content is not data/ML/AI focused (Java/Ruby/JS/Go stack). Title matches none of target_title_keywords; remote isn't offered.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8417067",
+   "reason": "Customer-facing Solutions Architect sales-engineering role, not ML/data engineering (title). Requires 5+ years total and 2+ years in customer-facing fintech roles vs. candidate's 2 years; located in Dublin, outside preferred cities.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8331459",
+   "reason": "Pre-sales tax solutions architect role requiring 7+ years customer-facing experience and 3+ years indirect tax expertise; candidate has 2 years and a data engineering/ML skill set, with no tax or sales background. Title matches none of the target keywords.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:7939868",
+   "reason": "Staff-level role requiring 10+ years of experience and multi-team technical leadership; candidate has 2 years and a bachelors. Title and cities match (ML platform, SF/Seattle/NYC), but the seniority gap is too large to be a realistic fit.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8422270",
+   "reason": "Staff Product Manager role requiring 10+ years of PM experience; candidate has 2 years and targets ML/data engineering titles. Location fits (SF/NY/Seattle/remote) but the title and seniority mismatch is decisive.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8223113",
+   "reason": "Title is Technical Program Manager, not ML/data engineering/data science, so it misses target_title_keywords. Content requires 3+ years vs candidate's 2, and emphasizes program management; SQL is only a minor preferred skill. Location and remote fit are fine.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8431441",
+   "reason": "Role is a Technical Program Manager for security, not ML/data engineering. The candidate's title keywords and skills (python, spark, airflow, dbt) don't match the content, which asks for security program leadership experience beyond 2 years. NYC location fits but doesn't offset the mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "stripe:8415328",
+   "reason": "Title and content describe a third party risk/compliance program manager role, not ML or data engineering. It requires 5+ years in risk and compliance versus the candidate's 2 years, and none of the candidate's technical skills apply.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:1c58623e-73f8-43c7-a342-1475c2eab7af",
+   "reason": "Title is a Customer Success Program Manager role, not ML/data engineering. Posting requires 5-7+ years in CS/lifecycle marketing/ops, while candidate has 2 years and a technical skillset (spark, kafka, dbt) that the content doesn't use. SF location fits, but role and seniority don't.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:2598a1ed-5164-40fd-be3a-28aa5e72f083",
+   "reason": "Posting is a Business Development Manager (sales team leadership) in Tokyo, requiring 3+ years managing BDR teams in Japan. Candidate targets ML/data engineering titles, has 2 years experience, and skills (python, spark, etc.) don't match; Tokyo is not a preferred city and onsite anchor days.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:a0d54166-33c2-48aa-ba2e-06a18bb212ad",
+   "reason": "Posting is an on-site Workplace/facilities operations leadership role, unrelated to the candidate's ML/data engineering target_title_keywords and skills. It requires multi-site people leadership beyond 2 years_experience; only the San Francisco location matches.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:81706c75-51b2-462b-ac20-910e9c322d44",
+   "reason": "Posting is a sales management role (Manager, Commercial Solutions Consultant) requiring direct sales leadership and quota track record; title matches none of the target keywords, and the candidate's 2 years of data/ML skills and bachelors degree don't fit, despite the NYC location.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:3173dcda-294d-4174-a740-fd3a19f83e1f",
+   "reason": "Posting is a sales management role (Manager, Mid-Market Solutions Consultants) requiring 3+ years as a direct sales leader. Candidate's data/ML title keywords, technical skills, and 2 years of experience don't match; SF location alone doesn't compensate.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:7d6d4e82-2b5f-4501-aeb4-e208e76a9ffd",
+   "reason": "Posting is a sales leadership role (Manager, Solutions Consultants) requiring 3+ years managing sales teams; candidate has 2 years in data/ML skills (python, sql, spark) and targets ML/data engineering titles. No overlap in title or skills.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:6652bc71-72fc-4ad0-80d2-b3391ea98072",
+   "reason": "Title and content describe a sales/field enablement manager role requiring 5+ years in enablement and prior seller experience; candidate has 2 years and a data/ML engineering profile (python, spark, etc.) with no overlap. Location SF fits but doesn't offset.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:c2492e50-496c-41b1-8b41-77100f826c26",
+   "reason": "Posting is a sales management role (Manager, Commercial Solutions Consultants) requiring direct sales leadership and quota attainment; title matches none of the target keywords, skills (python, spark, etc.) don't apply, and 2 years' experience is far below the leadership requirement.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:91f1c46f-c6f3-4b3d-877a-16067ac0487f",
+   "reason": "Posting is a Head of Field Strategy & Operations role needing 10+ years in sales/revenue ops and 5+ years managing teams; candidate has 2 years and a data engineering/ML profile. Title and content don't match target_title_keywords or skills.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:17338911-9313-4146-90f5-abd9fa5a17b0",
+   "reason": "Title and content are trust & safety software engineering (fraud/abuse detection, React/TypeScript/Node stack), not the candidate's ML/data engineering targets. It requires 3+ years of experience versus the candidate's 2, and the candidate's skills (Spark, Airflow, dbt, BigQuery) barely overlap. SF location fits, though.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:1bee97c0-721a-43a0-8e76-5b6a28b4ab90",
+   "reason": "Posting is an equity administration role (title, content: Carta/Shareworks, ASC 718, CEP, 5+ years equity admin) that doesn't match target_title_keywords or skills (Python, Spark, etc.). Candidate has 2 years_experience in data, not equity. SF location fits but doesn't offset the mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "notion:0421eae1-7c22-4cd0-a040-53bb021d89b6",
+   "reason": "Security detection/response role in Tokyo, onsite (#li-onsite), not in a preferred city and not remote; title matches none of the target ML/data keywords; requires 4+ years vs candidate's 2 and security experience.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001610355",
+   "reason": "Posting is an enterprise sales role (Account Executive) in Paris requiring 8+ years of sales experience and fluent French, Italian/Spanish. Candidate targets ML/data engineering roles, has 2 years experience, and prefers US cities; no skills overlap.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001610602",
+   "reason": "Sales role (Strategic Account Executive) doesn't match any target_title_keywords (ML/data engineering/AI) or skills; requires 8+ years of sales experience vs candidate's 2, fluent French, and is located in Paris, not a preferred city.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001610681",
+   "reason": "Posting is a Strategic Account Executive sales role requiring 8+ years of selling and Italian/Spanish fluency, in London. Candidate targets ML/data engineering roles with 2 years experience and none of the sales skills; title and content mismatch.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001627429",
+   "reason": "Sales role (Strategic Account Executive) doesn't match ML/data engineering target titles or skills. Requires 8+ years selling and fluent Dutch vs candidate's 2 years experience; located in Paris, not a preferred city, and not remote.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001627451",
+   "reason": "Sales role (Strategic Account Executive) doesn't match ML/data engineering target_title_keywords or skills; requires 8+ years sales vs 2 years_experience, fluent Dutch, and is London-based, not a preferred city.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001628321",
+   "reason": "Posting is a sales role (Strategic Account Executive) in Singapore requiring 8+ years of enterprise selling; candidate targets ML/data engineering roles, has 2 years experience, and prefers US cities. No skills or title overlap.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001628439",
+   "reason": "Posting is a sales role (Account Executive) requiring B2B sales experience, unrelated to the candidate's ML/data engineering title keywords and technical skills. Location is Singapore, not a preferred city, and the role requires being based there.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 0,
+   "key": "Canva:6000000001630601",
+   "reason": "Posting is a London-based enterprise sales role (Account Executive, 5+ years sales, gov/healthcare); candidate targets ML/data engineering with 2 years experience, and location is outside preferred_cities. No skills or title overlap.",
+   "run": "premortem",
+   "verdict": "not_relevant",
+   "worker": "claude"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8441541",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8201690",
+   "reason": "G1_title_exclusion; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8107136",
+   "reason": "G1_title_exclusion; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8420599",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8421102",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8330808",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8435332",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8442867",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8404118",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8332884",
+   "reason": "G1_title_exclusion; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8430938",
+   "reason": "score 4",
+   "run": "premortem",
+   "verdict": "keep",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8421413",
+   "reason": "below_threshold",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8387826",
+   "reason": "G1_title_exclusion; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8420283",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8404140",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8293770",
+   "reason": "G1_title_exclusion; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8113100",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8346778",
+   "reason": "G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8346831",
+   "reason": "score 8",
+   "run": "premortem",
+   "verdict": "keep",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8387820",
+   "reason": "G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8317310",
+   "reason": "G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8430966",
+   "reason": "G2_seniority; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8076652",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8353949",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8289422",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8429801",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8364864",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8293768",
+   "reason": "G2_seniority; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8329719",
+   "reason": "G1_title_exclusion; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8407673",
+   "reason": "below_threshold",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8053011",
+   "reason": "G2_seniority; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8415849",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8407184",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8386606",
+   "reason": "G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8329721",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8439340",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8386608",
+   "reason": "G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8173467",
+   "reason": "G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8404125",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8447249",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8435342",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8421263",
+   "reason": "G1_title_exclusion",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8432344",
+   "reason": "G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8414067",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8419418",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:7368924",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8421107",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8176728",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8440260",
+   "reason": "G1_title_exclusion; G2_seniority; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8411219",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8421452",
+   "reason": "below_threshold",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8130876",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8417067",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8331459",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:7939868",
+   "reason": "G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8422270",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8223113",
+   "reason": "G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8431441",
+   "reason": "G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "stripe:8415328",
+   "reason": "G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:1c58623e-73f8-43c7-a342-1475c2eab7af",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:2598a1ed-5164-40fd-be3a-28aa5e72f083",
+   "reason": "G2_seniority; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:a0d54166-33c2-48aa-ba2e-06a18bb212ad",
+   "reason": "G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:81706c75-51b2-462b-ac20-910e9c322d44",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:3173dcda-294d-4174-a740-fd3a19f83e1f",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:7d6d4e82-2b5f-4501-aeb4-e208e76a9ffd",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:6652bc71-72fc-4ad0-80d2-b3391ea98072",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:c2492e50-496c-41b1-8b41-77100f826c26",
+   "reason": "G1_title_exclusion; G2_seniority",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:91f1c46f-c6f3-4b3d-877a-16067ac0487f",
+   "reason": "G1_title_exclusion; G2_seniority; G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:17338911-9313-4146-90f5-abd9fa5a17b0",
+   "reason": "below_threshold",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:1bee97c0-721a-43a0-8e76-5b6a28b4ab90",
+   "reason": "G3_years",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "notion:0421eae1-7c22-4cd0-a040-53bb021d89b6",
+   "reason": "G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001610355",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001610602",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001610681",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001627429",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001627451",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001628321",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001628439",
+   "reason": "G1_title_exclusion; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  },
+  {
+   "base_version": 1,
+   "key": "Canva:6000000001630601",
+   "reason": "G1_title_exclusion; G3_years; G4_location",
+   "run": "premortem",
+   "verdict": "reject",
+   "worker": "rules"
+  }
+ ],
+ "schema": "js4-notes-v1",
+ "version": 2,
+ "written_at": "2026-12-07T01:42:54.143+00:00",
+ "written_by": "rules@premortem"
+}

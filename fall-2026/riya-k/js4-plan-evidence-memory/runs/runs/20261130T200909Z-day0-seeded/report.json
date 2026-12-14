@@ -1,0 +1,144 @@
+{
+ "run_id": "20261130T200909Z-day0-seeded",
+ "kind": "seeded",
+ "day_label": "Day 0 (SEEDED replay of JS2 2026-11-10 19:45 UTC)",
+ "exit": "incomplete",
+ "s0": {
+  "mem_v_read": 0,
+  "mem_sha256": "4f887cbe6d32118bfe06924b45a2e1313af32aa86a34a01e6981239198af94e4",
+  "mem_head_repaired": false,
+  "notes_v_read": 0,
+  "notes_head_repaired": false
+ },
+ "workers": [
+  {
+   "worker": "GH",
+   "memory": {
+    "status": "written",
+    "v_read": 0,
+    "merged_onto": 1,
+    "written": 2,
+    "rejections": [
+     {
+      "expected": 0,
+      "found": 1
+     }
+    ],
+    "sha256": "843f0c9f07d4a7abee8b16b2df8205a6a308f0fb0a6adc250a61a20a19c11b00"
+   },
+   "notes": {
+    "status": "written",
+    "v_read": 0,
+    "merged_onto": 1,
+    "written": 2,
+    "rejections": [
+     {
+      "expected": 0,
+      "found": 1
+     }
+    ],
+    "sha256": "38b1750afd2e68696e43ff03f46c437109ab949beee56646178751bbadd534b8"
+   },
+   "stopped": null
+  },
+  {
+   "worker": "AB",
+   "memory": {
+    "status": "written",
+    "v_read": 0,
+    "merged_onto": null,
+    "written": 1,
+    "rejections": [],
+    "sha256": "238e22af721df9a0cbade3fd057e22fea8cd03da30ed7a0c8974df7a91376d6d"
+   },
+   "notes": {
+    "status": "written",
+    "v_read": 0,
+    "merged_onto": null,
+    "written": 1,
+    "rejections": [],
+    "sha256": "0b239cc7b6088a9c59502b10195644b6fd77abee304e34f2d2cb43fbceac6a21"
+   },
+   "stopped": null
+  }
+ ],
+ "budget_used": {
+  "GH": {
+   "lists": 2,
+   "retries": 0,
+   "lookups": 0,
+   "requests": 2
+  },
+  "AB": {
+   "lists": 3,
+   "retries": 1,
+   "lookups": 0,
+   "requests": 4
+  }
+ },
+ "seconds": 10.334,
+ "summary": {
+  "boards": {
+   "greenhouse:databricks": {
+    "status": "ok",
+    "postings": 914,
+    "new": 0,
+    "gone_confirmed": 0,
+    "missing_unverified": 0
+   },
+   "greenhouse:anthropic": {
+    "status": "ok",
+    "postings": 677,
+    "new": 0,
+    "gone_confirmed": 0,
+    "missing_unverified": 0
+   },
+   "ashby:openai": {
+    "status": "ok",
+    "postings": 830,
+    "new": 0,
+    "gone_confirmed": 0,
+    "missing_unverified": 0
+   },
+   "ashby:notion": {
+    "status": "ok",
+    "postings": 155,
+    "new": 0,
+    "gone_confirmed": 0,
+    "missing_unverified": 0
+   },
+   "ashby:notarealco-js4": {
+    "status": "failed",
+    "postings": null,
+    "new": 0,
+    "gone_confirmed": 0,
+    "missing_unverified": 0
+   }
+  },
+  "checks": {
+   "C-NEW:pass": 2576,
+   "C-LOC:pass": 2576,
+   "C-QUOTE:not run": 1845,
+   "C-PAY:not run": 1498,
+   "C-QUOTE:pass": 731,
+   "C-PAY:pass": 1077,
+   "C-PAY:fail": 1,
+   "C-LIVE:not run": 2576
+  },
+  "total_postings": 2576,
+  "total_new": 0
+ },
+ "c_trace": {
+  "verdict": "pass",
+  "mismatches": []
+ },
+ "memory_notes_out_of_step": false,
+ "escalations": [
+  {
+   "board": "ashby:notarealco-js4",
+   "status": "failed",
+   "reason": "transient: no saved response for https://api.ashbyhq.com/posting-api/job-board/notarealco-js4?includeCompensation=true (seeded run)"
+  }
+ ],
+ "planted": false
+}

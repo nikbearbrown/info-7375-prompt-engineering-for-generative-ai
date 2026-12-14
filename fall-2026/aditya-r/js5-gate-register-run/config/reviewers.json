@@ -1,0 +1,12 @@
+{
+ "_note": "The production reviewer registry (APPROVAL.md section 6). Only Aditya may change it. The gate reads it and never writes it. Tests pass their own registry with clearly synthetic reviewers. This file never lists one.",
+ "reviewers": {
+  "aditya-r": {
+   "name": "Aditya Raj",
+   "kind": "human",
+   "role": "owner of the rules and the only reviewer of Priya's shortlist (fictional persona; he operates the agent for her)",
+   "may": ["approve", "refuse", "defer", "escalate", "revoke"]
+  }
+ },
+ "never_reviewers": ["claude-code", "js5-agent", "priya-nair"]
+}

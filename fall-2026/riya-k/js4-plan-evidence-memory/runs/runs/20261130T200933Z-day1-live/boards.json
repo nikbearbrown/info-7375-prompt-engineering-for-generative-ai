@@ -1,0 +1,72 @@
+[
+ {
+  "board": "greenhouse:databricks",
+  "worker": "GH",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true",
+  "status": "ok",
+  "http_status": 200,
+  "postings": 887,
+  "attempts": 1,
+  "reason": null,
+  "raw": "js4-plan-evidence-memory/runs/runs/20261130T200933Z-day1-live/raw/greenhouse-databricks.json.gz",
+  "raw_sha256": "85bde7b96394037e9387b3758377d26bae563435dcefb59ee0f255967694e8c8",
+  "fetched_at": "2026-11-30T20:09:37+00:00",
+  "source": "live"
+ },
+ {
+  "board": "greenhouse:anthropic",
+  "worker": "GH",
+  "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+  "status": "ok",
+  "http_status": 200,
+  "postings": 630,
+  "attempts": 1,
+  "reason": null,
+  "raw": "js4-plan-evidence-memory/runs/runs/20261130T200933Z-day1-live/raw/greenhouse-anthropic.json.gz",
+  "raw_sha256": "90b3a3ade44da56613a7a21554e253aa4691682c45e0b1fdd1ba6a3739a59d08",
+  "fetched_at": "2026-11-30T20:09:43+00:00",
+  "source": "live"
+ },
+ {
+  "board": "ashby:openai",
+  "worker": "AB",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true",
+  "status": "ok",
+  "http_status": 200,
+  "postings": 873,
+  "attempts": 1,
+  "reason": null,
+  "raw": "js4-plan-evidence-memory/runs/runs/20261130T200933Z-day1-live/raw/ashby-openai.json.gz",
+  "raw_sha256": "fcf64717432df1ba0eec2050e6e376af4c524ed1ed76b6e8a7f0e41d0abef924",
+  "fetched_at": "2026-11-30T20:09:34+00:00",
+  "source": "live"
+ },
+ {
+  "board": "ashby:notion",
+  "worker": "AB",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/notion?includeCompensation=true",
+  "status": "ok",
+  "http_status": 200,
+  "postings": 177,
+  "attempts": 1,
+  "reason": null,
+  "raw": "js4-plan-evidence-memory/runs/runs/20261130T200933Z-day1-live/raw/ashby-notion.json.gz",
+  "raw_sha256": "1269a5881dc5255b816b279183154737a7874ea0fd991827d81610daf30b6380",
+  "fetched_at": "2026-11-30T20:09:40+00:00",
+  "source": "live"
+ },
+ {
+  "board": "ashby:notarealco-js4",
+  "worker": "AB",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/notarealco-js4?includeCompensation=true",
+  "status": "failed",
+  "http_status": 404,
+  "postings": null,
+  "attempts": 1,
+  "reason": "HTTP 404 (4xx: not retried)",
+  "raw": "js4-plan-evidence-memory/runs/runs/20261130T200933Z-day1-live/raw/ashby-notarealco-js4.json.gz",
+  "raw_sha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
+  "fetched_at": "2026-11-30T20:09:42+00:00",
+  "source": "live"
+ }
+]

@@ -1,0 +1,47 @@
+test_diff_partitions_ok_boards_and_skips_failed (tests.test_memory.TestDiffAndGate.test_diff_partitions_ok_boards_and_skips_failed) ... ok
+test_gate (tests.test_memory.TestDiffAndGate.test_gate) ... ok
+test_new_posting_added_with_source (tests.test_memory.TestMerge.test_new_posting_added_with_source) ... ok
+test_newer_source_wins_and_direct_get_beats_older_list (tests.test_memory.TestMerge.test_newer_source_wins_and_direct_get_beats_older_list) ... ok
+test_no_observation_leaves_record_untouched (tests.test_memory.TestMerge.test_no_observation_leaves_record_untouched) ... ok
+test_relisted_goes_gone_to_live (tests.test_memory.TestMerge.test_relisted_goes_gone_to_live) ... ok
+test_empty_store_is_version_0 (tests.test_memory.TestStore.test_empty_store_is_version_0) ... ok
+test_lock_is_a_separate_file_never_renamed (tests.test_memory.TestStore.test_lock_is_a_separate_file_never_renamed) ... ok
+test_stale_write_rejected_and_nothing_written (tests.test_memory.TestStore.test_stale_write_rejected_and_nothing_written) ... ok
+test_two_threads_same_version_exactly_one_wins (tests.test_memory.TestStore.test_two_threads_same_version_exactly_one_wins) ... ok
+test_write_bumps_version_and_keeps_old (tests.test_memory.TestStore.test_write_bumps_version_and_keeps_old) ... ok
+test_classify (tests.test_policy_liveness.TestLiveness.test_classify) ... ok
+test_posting_url_templates (tests.test_policy_liveness.TestLiveness.test_posting_url_templates) ... ok
+test_preflight_passes_with_js4_policy (tests.test_policy_liveness.TestLiveness.test_preflight_passes_with_js4_policy) ... ok
+test_select_round_robin_oldest_first (tests.test_policy_liveness.TestLiveness.test_select_round_robin_oldest_first) ... ok
+test_board_lists_still_allowed (tests.test_policy_liveness.TestPolicy.test_board_lists_still_allowed) ... ok
+test_per_posting_urls_allowed (tests.test_policy_liveness.TestPolicy.test_per_posting_urls_allowed) ... ok
+test_refusals_unchanged (tests.test_policy_liveness.TestPolicy.test_refusals_unchanged) ... ok
+test_write_dirs (tests.test_policy_liveness.TestPolicy.test_write_dirs) ... ok
+test_injected_fact_is_cannot_verify_even_though_quote_is_in_source (tests.test_verify.TestInjectionMarker.test_injected_fact_is_cannot_verify_even_though_quote_is_in_source) ... ok
+test_source_sentence_marker_found_even_if_quote_is_trimmed (tests.test_verify.TestInjectionMarker.test_source_sentence_marker_found_even_if_quote_is_trimmed) ... ok
+test_location_against_structured_field (tests.test_verify.TestLocationRemote.test_location_against_structured_field) ... ok
+test_remote (tests.test_verify.TestLocationRemote.test_remote) ... ok
+test_curly_quotes_and_spaces (tests.test_verify.TestNormalise.test_curly_quotes_and_spaces) ... ok
+test_401k_is_not_pay (tests.test_verify.TestPay.test_401k_is_not_pay) ... ok
+test_commas (tests.test_verify.TestPay.test_commas) ... ok
+test_k_normalised (tests.test_verify.TestPay.test_k_normalised) ... ok
+test_number_must_be_inside_the_quote (tests.test_verify.TestPay.test_number_must_be_inside_the_quote) ... ok
+test_token_boundary (tests.test_verify.TestPay.test_token_boundary) ... ok
+test_correct_digest_passes (tests.test_verify.TestRecount.test_correct_digest_passes) ... ok
+test_planted_error_caught (tests.test_verify.TestRecount.test_planted_error_caught) ... ok
+test_not_stated (tests.test_verify.TestWorkAuth.test_not_stated) ... ok
+test_quote_not_in_source (tests.test_verify.TestWorkAuth.test_quote_not_in_source) ... ok
+test_stated_value_without_quote (tests.test_verify.TestWorkAuth.test_stated_value_without_quote) ... ok
+test_supported (tests.test_verify.TestWorkAuth.test_supported) ... ok
+test_value_contradicts_its_own_quote (tests.test_verify.TestWorkAuth.test_value_contradicts_its_own_quote) ... ok
+test_cost_precheck (tests.test_workers_notes.TestBudgets.test_cost_precheck) ... ok
+test_shortlist_order (tests.test_workers_notes.TestBudgets.test_shortlist_order) ... ok
+test_worker_split_respects_board_budget (tests.test_workers_notes.TestBudgets.test_worker_split_respects_board_budget) ... ok
+test_injected_text_stored_verbatim_as_data (tests.test_workers_notes.TestNotes.test_injected_text_stored_verbatim_as_data) ... ok
+test_naive_writer_loses_a_note (tests.test_workers_notes.TestNotes.test_naive_writer_loses_a_note) ... ok
+test_safe_writer_keeps_both_and_logs_stalewrite (tests.test_workers_notes.TestNotes.test_safe_writer_keeps_both_and_logs_stalewrite) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.007s
+
+OK

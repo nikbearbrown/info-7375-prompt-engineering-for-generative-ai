@@ -1,0 +1,24 @@
+reports/p1-observed.txt -- premortem P1, tried before any amendment
+recorded 2026-12-07T00:04:57Z
+
+P1 predicted: PLAN.md section 7 rule 1 ("every node is reachable from a
+root (a node with no incoming edges)") cannot fail, because the forgotten,
+unwired step it was written to catch has no incoming edges and is therefore
+itself a root.
+
+Trigger: add Z1, a step with no incoming and no outgoing edges, and run the
+shape check as frozen.
+
+rule 1 mode: frozen (roots = the zero-indegree nodes)
+    ACCEPTED. Z1 sits at position 16 of 16 in the execution order, so it would run.
+    P1 reproduced.
+
+rule 1 mode: A1 (roots = plan.roots)
+    REFUSED  R-UNREACHABLE: steps not reachable from ['V1', 'V2']: ['Z1']
+
+control: the same plan without Z1, frozen rule 1, is accepted with
+15 steps (the plan declares 15): True
+
+Verdict: P1 reproduced. Rule 1 as frozen admits the exact step it was
+written to catch, and admits it into the execution order. The fix is an
+explicit roots list -- amendment A1.

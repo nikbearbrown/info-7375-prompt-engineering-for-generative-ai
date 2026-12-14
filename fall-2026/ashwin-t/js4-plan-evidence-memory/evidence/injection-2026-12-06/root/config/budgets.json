@@ -1,0 +1,15 @@
+{
+ "schema_version": 1,
+ "max_attempts": 12,
+ "collection": {"initial": 2, "retries": 2},
+ "liveness": {"initial": 2, "retries": 2},
+ "historical": {"initial": 2, "retries": 2},
+ "retry_delay_seconds": 1.0,
+ "request_timeout_seconds": 10.0,
+ "wall_seconds": 120.0,
+ "commit_seconds": 10.0,
+ "runtime_model_calls": 0,
+ "worker_rebases": 1,
+ "anomaly_drop_fraction": 0.2,
+ "changed_by": "Ashwin Thankachan (PLAN.md v2 section 6, accepted 2026-11-30)"
+}

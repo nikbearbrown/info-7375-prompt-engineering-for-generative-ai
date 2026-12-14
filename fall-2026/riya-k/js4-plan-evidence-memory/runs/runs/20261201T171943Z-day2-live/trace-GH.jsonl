@@ -1,0 +1,46 @@
+{"t": 0.072, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 0.072, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "budget_kind": "lists", "timeout": 20.0}
+{"t": 2.983, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "status": 200, "bytes": 9687507, "sha256": "4abda7f4052cd6fe22abc92f3d8f266ddf1e0d83f72eb7c582789957ceafa134"}
+{"t": 3.405, "kind": "write", "target": "js4-plan-evidence-memory/runs/runs/20261201T171943Z-day2-live/raw/greenhouse-databricks.json.gz", "decision": "allow", "reason": "inside output folder"}
+{"t": 3.494, "kind": "write", "target": "js4-plan-evidence-memory/runs/runs/20261201T171943Z-day2-live/raw/greenhouse-databricks.json.gz", "decision": "allow", "reason": "inside output folder"}
+{"t": 3.712, "worker": "GH", "kind": "board_result", "board": "greenhouse:databricks", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "status": "ok", "http_status": 200, "postings": 882, "attempts": 1, "reason": null, "raw": "js4-plan-evidence-memory/runs/runs/20261201T171943Z-day2-live/raw/greenhouse-databricks.json.gz", "raw_sha256": "4abda7f4052cd6fe22abc92f3d8f266ddf1e0d83f72eb7c582789957ceafa134", "fetched_at": "2026-12-01T17:19:45+00:00", "source": "live"}
+{"t": 7.428, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/5507088002", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 7.428, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/5507088002", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 7.567, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/5507088002", "status": 404, "bytes": 38, "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"}
+{"t": 7.567, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/5634684002", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 7.567, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/5634684002", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 7.718, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/5634684002", "status": 404, "bytes": 38, "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"}
+{"t": 7.718, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6866549002", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 7.718, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6866549002", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 7.869, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6866549002", "status": 404, "bytes": 38, "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"}
+{"t": 7.869, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8514430002", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 7.869, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8514430002", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 8.03, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8514430002", "status": 200, "bytes": 7633, "sha256": "3df52df7aab141cf4e17a6e383c4dc55dc9ef64507de20ec7355ef8abc21a6a3"}
+{"t": 8.03, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8644002002", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 8.03, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8644002002", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 8.175, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8644002002", "status": 200, "bytes": 14373, "sha256": "5cd00b229ed756c3c04d179d581bd6c70bb2ccd26a7f9e549f1b3c58e2f72800"}
+{"t": 8.181, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 8.181, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "budget_kind": "lists", "timeout": 20.0}
+{"t": 8.772, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "status": 200, "bytes": 9630374, "sha256": "9365c507dd78d6868f24cafe9f97f40cd5e31816fcfbc0754d79a4b2be36b3af"}
+{"t": 9.044, "kind": "write", "target": "js4-plan-evidence-memory/runs/runs/20261201T171943Z-day2-live/raw/greenhouse-anthropic.json.gz", "decision": "allow", "reason": "inside output folder"}
+{"t": 9.044, "kind": "write", "target": "js4-plan-evidence-memory/runs/runs/20261201T171943Z-day2-live/raw/greenhouse-anthropic.json.gz", "decision": "allow", "reason": "inside output folder"}
+{"t": 9.125, "worker": "GH", "kind": "board_result", "board": "greenhouse:anthropic", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "status": "ok", "http_status": 200, "postings": 638, "attempts": 1, "reason": null, "raw": "js4-plan-evidence-memory/runs/runs/20261201T171943Z-day2-live/raw/greenhouse-anthropic.json.gz", "raw_sha256": "9365c507dd78d6868f24cafe9f97f40cd5e31816fcfbc0754d79a4b2be36b3af", "fetched_at": "2026-12-01T17:19:51+00:00", "source": "live"}
+{"t": 11.787, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5098092008", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 11.787, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5098092008", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 11.869, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5098092008", "status": 404, "bytes": 38, "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"}
+{"t": 11.87, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5104756008", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 11.87, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5104756008", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 11.952, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5104756008", "status": 404, "bytes": 38, "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"}
+{"t": 11.952, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5108111008", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 11.952, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5108111008", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 12.037, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5108111008", "status": 404, "bytes": 38, "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"}
+{"t": 12.037, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5443897008", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 12.037, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5443897008", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 12.128, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5443897008", "status": 200, "bytes": 15453, "sha256": "d9d6e7b074848362578f9007b419a2f35b6ba113a06db89ffd68084f5891e92d"}
+{"t": 12.128, "kind": "request", "target": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5445989008", "decision": "allow", "reason": "allow-listed host, https, GET"}
+{"t": 12.128, "worker": "GH", "kind": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5445989008", "budget_kind": "lookups", "timeout": 20.0}
+{"t": 12.257, "worker": "GH", "kind": "response", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5445989008", "status": 200, "bytes": 15443, "sha256": "c9ad80b3fbeaf9b85f99740dde2423e77e5599bce9a263aca43611c0fe19427d"}
+{"t": 12.327, "worker": "GH", "kind": "memory_stale_write_rejected", "expected": 4, "found": 5, "attempt": 1}
+{"t": 12.399, "worker": "GH", "kind": "memory_write", "version": 6, "parent_version": 5, "v_read": 4, "merged_onto": 5}
+{"t": 12.403, "worker": "GH", "kind": "notes_stale_write_rejected", "expected": 4, "found": 5, "attempt": 1}
+{"t": 12.408, "worker": "GH", "kind": "notes_write", "version": 6, "parent_version": 5, "v_read": 4, "merged_onto": 5}

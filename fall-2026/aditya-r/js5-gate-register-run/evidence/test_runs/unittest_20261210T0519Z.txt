@@ -1,0 +1,82 @@
+2026-12-10T05:19:10Z
+Python 3.12.8
+commit before this log: d68a44e7 + the revised PM-2 recovery (final packet)
+test_full_run_and_eval_with_network_disabled (tests.test_boundaries.TestNoNetwork.test_full_run_and_eval_with_network_disabled) ... ok
+test_js5_imports_no_network_module (tests.test_boundaries.TestNoNetwork.test_js5_imports_no_network_module) ... ok
+test_no_email_or_phone_in_the_proposal (tests.test_boundaries.TestOutputsHoldNoContactDetails.test_no_email_or_phone_in_the_proposal) ... ok
+test_cli_refuses_while_paused (tests.test_boundaries.TestPause.test_cli_refuses_while_paused) ... ok
+test_injected_approval_text_is_not_included (tests.test_boundaries.TestPostingTextCannotDecide.test_injected_approval_text_is_not_included) ... ok
+test_cli_has_no_switch_to_disable_provenance (tests.test_boundaries.TestProvenance.test_cli_has_no_switch_to_disable_provenance) ... ok
+test_consistent_tamper_is_refused_by_run_and_gate (tests.test_boundaries.TestProvenance.test_consistent_tamper_is_refused_by_run_and_gate) ... ok
+test_t1_dot_slash_path_is_refused (tests.test_boundaries.TestProvenanceAfterReview.test_t1_dot_slash_path_is_refused) ... ok
+test_t1_tampered_capture_moved_outside_raw_is_refused (tests.test_boundaries.TestProvenanceAfterReview.test_t1_tampered_capture_moved_outside_raw_is_refused) ... ok
+test_t2_listed_inputs_outside_raw_are_enforced (tests.test_boundaries.TestProvenanceAfterReview.test_t2_listed_inputs_outside_raw_are_enforced) ... ok
+test_t8_cli_run_refuses_unknown_options (tests.test_boundaries.TestProvenanceAfterReview.test_t8_cli_run_refuses_unknown_options) ... ok
+test_t8_gate_rechecks_per_job_captures (tests.test_boundaries.TestProvenanceAfterReview.test_t8_gate_rechecks_per_job_captures) ... ok
+test_any_leaf_change_changes_it (tests.test_canon.TestFingerprint.test_any_leaf_change_changes_it) ... ok
+test_bool_and_int_differ (tests.test_canon.TestFingerprint.test_bool_and_int_differ) ... ok
+test_compact_sorted_utf8 (tests.test_canon.TestFingerprint.test_compact_sorted_utf8) ... ok
+test_floats_refused (tests.test_canon.TestFingerprint.test_floats_refused) ... ok
+test_key_order_does_not_matter (tests.test_canon.TestFingerprint.test_key_order_does_not_matter) ... ok
+test_list_order_matters (tests.test_canon.TestFingerprint.test_list_order_matters) ... ok
+test_nfc_normalized (tests.test_canon.TestFingerprint.test_nfc_normalized) ... ok
+test_checker_imports_only_the_standard_library (tests.test_checker.TestIndependence.test_checker_imports_only_the_standard_library) ... ok
+test_checker_never_reads_label_or_plant (tests.test_checker.TestIndependence.test_checker_never_reads_label_or_plant) ... ok
+test_own_fingerprint_agrees_with_generator (tests.test_checker.TestIndependence.test_own_fingerprint_agrees_with_generator) ... ok
+test_dropped_posting_breaks_the_partition (tests.test_checker.TestVerdicts.test_dropped_posting_breaks_the_partition) ... ok
+test_edited_quote_fails (tests.test_checker.TestVerdicts.test_edited_quote_fails) ... ok
+test_edited_title_fails (tests.test_checker.TestVerdicts.test_edited_title_fails) ... ok
+test_label_does_not_change_the_verdict (tests.test_checker.TestVerdicts.test_label_does_not_change_the_verdict) ... ok
+test_planted_fully_remote_is_contradicted (tests.test_checker.TestVerdicts.test_planted_fully_remote_is_contradicted) ... ok
+test_production_passes_with_only_the_two_pay_whitespace_flags (tests.test_checker.TestVerdicts.test_production_passes_with_only_the_two_pay_whitespace_flags) ... ok
+test_apply_is_create_only_and_only_after_approval (tests.test_gate.TestGate.test_apply_is_create_only_and_only_after_approval)
+Uses a TEST-ONLY registry whose stand-in has kind 'human' (never in config/reviewers.json), so the ... ok
+test_authorized_unexpired_approval_of_unchanged_proposal (tests.test_gate.TestGate.test_authorized_unexpired_approval_of_unchanged_proposal) ... ok
+test_blank_template_is_not_a_decision (tests.test_gate.TestGate.test_blank_template_is_not_a_decision) ... ok
+test_board_outside_allow_list_is_scope_invalid (tests.test_gate.TestGate.test_board_outside_allow_list_is_scope_invalid) ... ok
+test_change_of_scope_makes_old_approval_stale (tests.test_gate.TestGate.test_change_of_scope_makes_old_approval_stale) ... ok
+test_change_to_one_posting_makes_old_approval_stale (tests.test_gate.TestGate.test_change_to_one_posting_makes_old_approval_stale) ... ok
+test_coverage_must_match_exactly (tests.test_gate.TestGate.test_coverage_must_match_exactly) ... ok
+test_decision_dated_in_the_future_is_invalid (tests.test_gate.TestGate.test_decision_dated_in_the_future_is_invalid) ... ok
+test_expiry_boundary_with_controlled_clock (tests.test_gate.TestGate.test_expiry_boundary_with_controlled_clock) ... ok
+test_expiry_is_seven_days_after_first_observation (tests.test_gate.TestGate.test_expiry_is_seven_days_after_first_observation) ... ok
+test_no_decision_never_approves (tests.test_gate.TestGate.test_no_decision_never_approves) ... ok
+test_paused_agent_approves_nothing (tests.test_gate.TestGate.test_paused_agent_approves_nothing) ... ok
+test_production_registry_refuses_synthetic_decisions (tests.test_gate.TestGate.test_production_registry_refuses_synthetic_decisions) ... ok
+test_real_check_report_required_and_bound (tests.test_gate.TestGate.test_real_check_report_required_and_bound) ... ok
+test_refusal_deferral_escalation_are_recorded_outcomes_without_effect (tests.test_gate.TestGate.test_refusal_deferral_escalation_are_recorded_outcomes_without_effect) ... ok
+test_revocation (tests.test_gate.TestGate.test_revocation) ... ok
+test_truthy_strings_do_not_approve (tests.test_gate.TestGate.test_truthy_strings_do_not_approve) ... ok
+test_unauthorized_reviewers (tests.test_gate.TestGate.test_unauthorized_reviewers) ... ok
+test_an_overflow_item_cannot_ride_on_the_decision (tests.test_gate.TestOverflow.test_an_overflow_item_cannot_ride_on_the_decision) ... ok
+test_budget_caps_coverage_and_overflow_is_listed (tests.test_gate.TestOverflow.test_budget_caps_coverage_and_overflow_is_listed) ... ok
+test_next_batch_is_a_different_proposal (tests.test_gate.TestOverflow.test_next_batch_is_a_different_proposal) ... ok
+test_rf1_cli_has_no_registry_switch_and_reads_decisions_only_from_decisions (tests.test_gate.TestReviewFindings.test_rf1_cli_has_no_registry_switch_and_reads_decisions_only_from_decisions) ... ok
+test_rf1_synthetic_approval_can_never_be_applied (tests.test_gate.TestReviewFindings.test_rf1_synthetic_approval_can_never_be_applied) ... ok
+test_rf2_an_earlier_refusal_blocks_a_later_approval (tests.test_gate.TestReviewFindings.test_rf2_an_earlier_refusal_blocks_a_later_approval) ... ok
+test_defer_on_original_stale_on_corrected (tests.test_proposal.TestAdityasDecision.test_defer_on_original_stale_on_corrected) ... ok
+test_s1_1_quotes_are_exact_substrings_of_the_source_rendering (tests.test_proposal.TestCorrectedRules.test_s1_1_quotes_are_exact_substrings_of_the_source_rendering) ... ok
+test_s1_is_still_the_reviewed_proposal (tests.test_proposal.TestCorrectedRules.test_s1_is_still_the_reviewed_proposal) ... ok
+test_covers_section_first_and_not_covered_sections_labeled (tests.test_proposal.TestProposal.test_covers_section_first_and_not_covered_sections_labeled) ... ok
+test_deterministic (tests.test_proposal.TestProposal.test_deterministic) ... ok
+test_observation_is_never_a_liveness_claim (tests.test_proposal.TestProposal.test_observation_is_never_a_liveness_claim) ... ok
+test_s50_needs_a_person_with_question_to_priya (tests.test_proposal.TestProposal.test_s50_needs_a_person_with_question_to_priya) ... ok
+test_view_embeds_exact_object (tests.test_proposal.TestProposal.test_view_embeds_exact_object)
+Every fingerprinted value is visible: the view ends with the exact object, and its header names its fingerprint. ... ok
+test_authorization_explicit_versus_silence_versus_negation (tests.test_screen.TestConstructed.test_authorization_explicit_versus_silence_versus_negation) ... ok
+test_boston_ok (tests.test_screen.TestConstructed.test_boston_ok) ... ok
+test_isremote_alone_never_remote_in_us (tests.test_screen.TestConstructed.test_isremote_alone_never_remote_in_us) ... ok
+test_level (tests.test_screen.TestConstructed.test_level) ... ok
+test_remote_outside_us (tests.test_screen.TestConstructed.test_remote_outside_us) ... ok
+test_carried_forward_dead_postings (tests.test_screen.TestRealRecords.test_carried_forward_dead_postings) ... ok
+test_federal_role_hyphen_and_citizenship (tests.test_screen.TestRealRecords.test_federal_role_hyphen_and_citizenship) ... ok
+test_figma_equal_opportunity_citizenship_is_not_a_requirement (tests.test_screen.TestRealRecords.test_figma_equal_opportunity_citizenship_is_not_a_requirement) ... ok
+test_s50_conflict_not_remote (tests.test_screen.TestRealRecords.test_s50_conflict_not_remote) ... ok
+test_two_graduation_wordings_defer (tests.test_screen.TestRealRecords.test_two_graduation_wordings_defer) ... ok
+test_non_breaking_hyphen_is_folded (tests.test_screen.TestText.test_non_breaking_hyphen_is_folded) ... ok
+test_us_abbreviation_does_not_split_a_sentence (tests.test_screen.TestText.test_us_abbreviation_does_not_split_a_sentence) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 29.573s
+
+OK

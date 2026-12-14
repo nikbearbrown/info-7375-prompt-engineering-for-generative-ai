@@ -1,0 +1,20 @@
+# Read-only checks of the PM1 recovery run's saved results, 2026-12-13T20:40:04Z
+PASS  my approval 2 is bound to the changed version: 7028a424a17f… = recomputed now = the gate's
+PASS  approval 2's item fingerprint is the London version of anthropic:5364804008
+PASS  approval 2 holds exactly one decision of mine: refuse anthropic:5364804008
+PASS  approval 2 (2026-12-13T20:38:53Z) came after the trigger
+PASS  the changed posting is refused, and the reason is my fresh decision
+PASS  the stale approval 1 is still rejected under P2 for the other 9 batch-1 items (nothing re-approved automatically)
+PASS  approval 1 names f39a3a95d419…, not the changed version
+PASS  recovery: 0 requests, no shortlist version, nothing added
+PASS  mutated log: append-only (the trigger's 10 P2 refusals are unchanged)
+PASS  mutated log: my approval line, then 10 'refused' lines from the recovery run; no other file changed
+PASS  independent_check.py after the recovery: 7 PASS, exit 0
+PASS  genuine records unchanged per recovery.json (6 files)
+PASS  git: genuine proposals/, approvals/, shortlist/, config/, packet/, the trigger's result.json and the control copy are unchanged
+PASS  js1-contract-and-watch: every byte unchanged
+PASS  js2-loop-tools-diff: every byte unchanged
+PASS  js3-filter-tool-score: every byte unchanged
+PASS  js4-plan-evidence-memory: every byte unchanged
+
+17 PASS, 0 FAIL

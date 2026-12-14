@@ -1,0 +1,12 @@
+# First planted-error demo, run by Ashwin in the Claude Code desktop app's bash input on 2026-12-06. Verbatim.
+# INVALID: see NOTE.md. Kept, not deleted, because it is a real result of a real bug.
+# Command: cd ".../fall-2026/ashwin-t/js4-plan-evidence-memory" && python3 -m agent4 planted-demo 2026-12-06T18-57-28Z-live; echo "exit=$?"
+control (unmodified report): audit passed=False
+count-131-shown-as-99: audit passed=False; caught=True; 4 failure(s): displayed counts differ from the raw recount
+pay-174000-shown-as-184000: audit passed=False; caught=True; 4 failure(s): displayed pay amount not in the source's compensation text
+unit-invented-per-year: audit passed=False; caught=True; 3 failure(s): absence line names a posting that is not in that memory
+sponsorship-insufficient-upgraded-to-supported: audit passed=False; caught=True; 4 failure(s): qualifier 'supported' but S4 recorded 'insufficient'
+absence-404-shown-as-200: audit passed=False; caught=True; 3 failure(s): absence line names a posting that is not in that memory
+producer-pay-claim-max-184000: S4 control=supported, planted=contradicted; caught=True
+caught 6 of 6 planted errors; control passed=False
+exit=1

@@ -1,0 +1,1 @@
+This fresh listing was fetched live only for the liveness check (controlled failure). Its raw responses were deleted after the check to keep the repo small (each fetch is ~38 MB); listing.json keeps every posting id and the sha256 of each raw response.

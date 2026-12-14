@@ -1,0 +1,543 @@
+Sun Dec 13 18:46:15 EST 2026
+b908de36
+Python 3.9.6
+test_changed_observation_time_is_caught (tests.test_checks.Audit) ... ok
+test_invented_unit_is_caught (tests.test_checks.Audit) ... ok
+test_mutated_producer_location_is_contradicted (tests.test_checks.Audit) ... ok
+test_planted_count_99_vs_trace_is_caught (tests.test_checks.Audit) ... ok
+test_planted_demo_plumbing_on_fixture_run (tests.test_checks.Audit) ... ok
+test_planted_demo_uses_the_runs_historical_memory_and_needs_a_new_failure (tests.test_checks.Audit) ... ok
+test_planted_pay_160000_is_caught (tests.test_checks.Audit) ... ok
+test_real_render_passes (tests.test_checks.Audit) ... ok
+test_unexplained_number_and_dropped_claim_are_caught (tests.test_checks.Audit) ... ok
+test_upgraded_qualifier_is_caught (tests.test_checks.Audit) ... ok
+test_checker_does_not_import_the_producer (tests.test_checks.Independence) ... ok
+test_annual_in_a_bonus_paragraph_does_not_support_per_year (tests.test_checks.PayClause) ... ok
+test_cad_changed_to_usd_and_hour_to_year_fail (tests.test_checks.PayClause) ... ok
+test_pay_clause_is_the_ranges_own_sentence (tests.test_checks.PayClause) ... ok
+test_supported_units_and_currencies_pass (tests.test_checks.PayClause) ... ok
+test_usd_changed_to_cad_fails (tests.test_checks.PayClause) ... ok
+test_revenue_is_not_pay_and_unit_needs_words (tests.test_checks.Producer) ... ok
+test_a_broken_link_fails (tests.test_claimcheck.ClaimCheck) ... ok
+test_a_claim_its_record_does_not_hold_fails (tests.test_claimcheck.ClaimCheck) ... ok
+test_links_are_counted_project_wide_and_for_packet (tests.test_claimcheck.ClaimCheck) ... ok
+test_supported_and_unsupported_pass (tests.test_claimcheck.ClaimCheck) ... ok
+test_filter_on_planted_title_and_location (tests.test_eval.Eval)
+Ruling F7: the fixture has the real posting's office list ("Boston"), so the test shows the real ... ok
+test_label_parser_reads_only_the_fenced_block (tests.test_eval.Eval) ... ok
+test_planted_copies_change_one_field_and_leave_the_original (tests.test_eval.Eval) ... ok
+test_refuses_when_result_exists (tests.test_eval.EvalV1NoOverwrite) ... ok
+test_v2_and_v3_refuse_when_their_result_exists (tests.test_eval.EvalV2V3NoOverwrite) ... ok
+test_mechanisms_apart_p2_refused_by_the_gate_p4_planted (tests.test_eval2.Eval2) ... ok
+test_p4_needs_the_real_pay_text (tests.test_eval2.Eval2) ... ok
+test_refuses_without_ashwins_p4_label (tests.test_eval2.Eval2) ... ok
+test_compares_labels_with_the_filter_and_the_gate (tests.test_eval4.Eval4) ... ok
+test_needs_labels_first_and_never_overwrites (tests.test_eval4.Eval4) ... ok
+test_a_refusal_for_another_reason_is_not_counted_as_caught (tests.test_failure.Trigger) ... ok
+test_attention_demo_reviews_five_and_defers_the_rest (tests.test_failure.Trigger)
+A6 on a PLANTED queue of nine kept postings: five reviewed, four deferred for attention, real run unchanged. ... ok
+test_changed_pay_in_one_posting_refuses_the_old_yes (tests.test_failure.Trigger) ... ok
+test_refuses_without_a_gate_log (tests.test_failure.Trigger) ... ok
+test_simulated_404_blocks_release_and_leaves_the_real_project_alone (tests.test_failure.Trigger) ... ok
+test_F1_a_failed_release_check_uses_up_the_approval (tests.test_gate.Gate) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/p-seeded
+control (unmodified report): audit passed=True
+count: line 9; audit passed=False; caught=True; displayed counts differ from the raw recount
+pay: line 21; audit passed=False; caught=True; displayed pay amount not in the source's compensation text; displayed pay range not found as a range in the source text
+producer-pay-claim-max-184000: S4 control=supported, planted=contradicted; caught=True
+caught 3 of 3 planted errors; control passed=True
+/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/.claude/worktrees/dazzling-davinci-4d8f57/fall-2026/ashwin-t/js5-gate-register-run/tests/tmp/js5-test-53ajiaqd/evidence/planted-p-seeded exists; refusing to overwrite an earlier demo
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 6/12; audit passed=True (0 failures); run folder runs/h-seeded
+control (unmodified report): audit passed=True
+count: line 9; audit passed=False; caught=True; displayed counts differ from the raw recount
+harmless: line 1; audit passed=True; caught=False; no new failure
+producer-pay-claim-max-184000: S4 control=supported, planted=contradicted; caught=True
+caught 2 of 3 planted errors; control passed=True
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/u-seeded
+claims: 1 supported, 1 unsupported, 0 failing; links: 1 project-wide (0 in packet/), broken 1
+claims: 0 supported, 1 unsupported, 1 failing; links: 1 project-wide (0 in packet/), broken 0
+claims: 1 supported, 1 unsupported, 0 failing; links: 3 project-wide (1 in packet/), broken 1
+claims: 1 supported, 1 unsupported, 0 failing; links: 1 project-wide (0 in packet/), broken 0
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/v-seeded
+judged: skipped 10/12; excluded before judgment: 3/3; agree 14/15; changed since v1: [{'id': 'P2', 'v1': 'KEEP', 'v2': 'SKIP'}]
+wrote eval/RESULT-v2.md and .json
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/v-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/v-seeded
+refused: eval/LABELS-P4.md is missing (Ashwin writes P4's blind label first)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/v4-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/v4-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/n-seeded
+shown: runs/n-seeded/gate-proposal.md
+fingerprint a4fcba1b10ea4149a149e73abf8442bc79fd0c0c4ec480988728355130e41ba5
+overall approvable; expires 2026-12-14T00:16:17Z
+approved: a4fcba1b10ea4149a149e73abf8442bc79fd0c0c4ec480988728355130e41ba5
+valid until 2026-12-14T00:16:17Z; release must recheck availability (G1)
+refused: no valid approval for this exact proposal (A2; expired or used up, F1)
+{
+ "label": "SIMULATED (not a live observation): HTTP 404 injected for one posting at the pre-release check",
+ "fingerprint_still_matches_approval": true,
+ "release_exit_code": 2,
+ "released_shortlist_written": false,
+ "real_project_untouched": true,
+ "caught": false
+}
+record: /Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/.claude/worktrees/dazzling-davinci-4d8f57/fall-2026/ashwin-t/js5-gate-register-run/tests/tmp/js5-test-9d4dwn1q/failure/simulated-404-8000-2026-12-13T23-46-17Z/trigger-result.json
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/q-seeded
+shown: runs/q-seeded/gate-proposal.md
+fingerprint 339e62b819077ba21ee716d8a2ea74bb08d617415577e2a8f74df944630226e3
+overall approvable; expires 2026-12-14T00:16:17Z
+shown: runs/q-seeded/gate-proposal.md
+fingerprint 05f0dca618cdf018f1e0159ce1faf9f3ed8d09b301be56166998f01d16df0067
+overall approvable; expires 2026-12-14T00:16:17Z
+{
+ "label": "PLANTED: copies of one real posting with new ids, marked live without any request, in a copy of a real run; not real postings",
+ "kept_in_queue": 9,
+ "reviewed": [
+  "greenhouse/klaviyo/8000",
+  "greenhouse/klaviyo/9900000001",
+  "greenhouse/klaviyo/9900000002",
+  "greenhouse/klaviyo/9900000003",
+  "greenhouse/klaviyo/9900000004"
+ ],
+ "deferred_for_attention": [
+  "greenhouse/klaviyo/9900000005",
+  "greenhouse/klaviyo/9900000006",
+  "greenhouse/klaviyo/9900000007",
+  "greenhouse/klaviyo/9900000008"
+ ],
+ "real_project_untouched": true,
+ "five_reviewed_rest_deferred": true
+}
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/c-seeded
+shown: runs/c-seeded/gate-proposal.md
+fingerprint 206cda7e7abc2f726e30816e47fed9abc64485aef4809a591a22ad1377ea583b
+overall approvable; expires 2026-12-14T00:16:17Z
+approved: 206cda7e7abc2f726e30816e47fed9abc64485aef4809a591a22ad1377ea583b
+valid until 2026-12-14T00:16:17Z; release must recheck availability (G1)
+refused: A3: fingerprint 206cda7e7abc is not the current proposal 89a60e78f767; a new proposal needs a new yes
+refused: no valid approval for this exact proposal (A2; expired or used up, F1)
+{
+ "label": "PLANTED (not a live observation): one posting's pay text changed in a copy of a real run's list response",
+ "a3_fields_changed": [
+  "pay",
+  "description_sha256"
+ ],
+ "approve_with_old_yes_exit": 2,
+ "release_exit": 2,
+ "real_gate_log_unchanged": true,
+ "old_yes_refused": true
+}
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/g-seeded
+refused: no gate log; Ashwin must show and approve the real proposal first
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/f-seeded
+shown: runs/f-seeded/gate-proposal.md
+fingerprint e03725b82796fa0773a0d4bfd379d4dcd85a3709181eed27c299c382a5f2574d
+overall approvable; expires 2026-12-14T00:16:18Z
+approved: e03725b82796fa0773a0d4bfd379d4dcd85a3709181eed27c299c382a5f2574d
+valid until 2026-12-14T00:16:18Z; release must recheck availability (G1)
+refused: greenhouse/klaviyo/8000 changed ['availability']
+{
+ "label": "SIMULATED (not a live observation): HTTP 404 injected for one posting at the pre-release check",
+ "fingerprint_still_matches_approval": true,
+ "release_exit_code": 2,
+ "released_shortlist_written": false,
+ "real_project_untouched": true,
+ "caught": true
+}
+record: /Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/.claude/worktrees/dazzling-davinci-4d8f57/fall-2026/ashwin-t/js5-gate-register-run/tests/tmp/js5-test-jrpmtidj/failure/simulated-404-8000-2026-12-13T23-46-18Z/trigger-result.json
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+ok
+test_F1_one_approval_releases_once (tests.test_gate.Gate) ... ok
+test_F2_three_kept_on_one_board_two_checked_one_deferred (tests.test_gate.Gate) ... ok
+test_F3_a_restricted_posting_is_refused_at_the_gate (tests.test_gate.Gate) ... ok
+test_F3_sponsorship_restriction_refuses_unknown_escalates (tests.test_gate.Gate) ... ok
+test_F4_a_legacy_show_without_input_hashes_is_not_yet (tests.test_gate.Gate) ... ok
+test_F4_an_input_edited_after_show_blocks_approve_and_release (tests.test_gate.Gate) ... ok
+test_F5_showing_again_does_not_extend_the_window (tests.test_gate.Gate) ... ok
+test_F6_a_board_outside_the_approved_scope_is_escalated (tests.test_gate.Gate) ... ok
+test_attention_budget_reviews_five_and_defers_the_rest (tests.test_gate.Gate) ... ok
+test_changed_report_is_not_yet_and_other_date_is_escalated (tests.test_gate.Gate) ... ok
+test_each_A3_field_changes_the_fingerprint (tests.test_gate.Gate)
+Ruling F7: one run, one field changed at a time in its saved bytes; the run_id never changes. ... ok
+test_expiry_is_30_minutes_from_show (tests.test_gate.Gate) ... ok
+test_fingerprint_is_stable_and_show_writes_the_proposal (tests.test_gate.Gate) ... ok
+test_one_changed_posting_cannot_ride_an_old_yes (tests.test_gate.Gate)
+Ruling F7: the same run, only one posting's title changed after the yes. ... ok
+test_release_after_expiry_is_refused (tests.test_gate.Gate) ... ok
+test_release_of_an_unchanged_approved_shortlist (tests.test_gate.Gate) ... ok
+test_release_rechecks_and_refuses_a_changed_title (tests.test_gate.Gate) ... shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:18Z
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:18Z; release must recheck availability (G1)
+refused: greenhouse/klaviyo/8000 changed ['availability']
+refused: no valid approval for this exact proposal (A2; expired or used up, F1)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:18Z
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:18Z; release must recheck availability (G1)
+released 1 posting(s): runs/a-seeded/released-shortlist.md
+refused: no valid approval for this exact proposal (A2; expired or used up, F1)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9f4709273f500c04292d82e420652f6428df1387da25da4cf834878f025b931
+overall approvable; expires 2026-12-14T00:16:19Z
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:19Z
+not yet: shown before input hashing existed (legacy show, F4); a fresh collection and show are needed
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:19Z
+not yet: run files changed since the proposal was first shown (F4): ['decisions.json']
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:19Z; release must recheck availability (G1)
+refused: run files changed since the proposal was first shown (F4): ['decisions.json']
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:20Z
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:20Z (first shown 2026-12-13T23:46:20Z; re-showing does not extend it, F5)
+refused: A2/G1: expired at 2026-12-14T00:16:20Z (30 minutes after it was first shown)
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:20Z (first shown 2026-12-13T23:46:20Z; re-showing does not extend it, F5)
+expired: this proposal can no longer be approved; a fresh collection is needed
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:20Z
+refused: outside the approved scope (A1/A4); escalated to Ashwin Thankachan
+escalated to Ashwin Thankachan: outside the approved scope (2026-12-13; greenhouse/hubspotjobs, greenhouse/klaviyo)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+escalated to Ashwin Thankachan: outside the approved scope (1999-01-01; greenhouse/hubspotjobs, greenhouse/klaviyo)
+not yet: report.md changed after the audit
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:21Z
+refused: A2/G1: expired at 2026-12-14T00:16:21Z (30 minutes after it was first shown)
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:21Z; release must recheck availability (G1)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:21Z
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:21Z
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:21Z; release must recheck availability (G1)
+refused: A3: fingerprint d9b113f21a99 is not the current proposal dde68e7e89b6; a new proposal needs a new yes
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:22Z
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:22Z; release must recheck availability (G1)
+refused: no valid approval for this exact proposal (A2; expired or used up, F1)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:22Z
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:22Z; release must recheck availability (G1)
+released 1 posting(s): runs/a-seeded/released-shortlist.md
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:22Z
+ok
+test_release_refuses_a_closed_posting (tests.test_gate.Gate) ... ok
+test_wrong_approver_and_unshown_proposal_are_refused (tests.test_gate.Gate) ... ok
+test_agreeing_fields_are_no_conflict (tests.test_gate.LocationConflict) ... ok
+test_us_and_outside_us_fields_conflict (tests.test_gate.LocationConflict) ... ok
+test_real_fingerprints (tests.test_gate.RealRunsUnchanged) ... ok
+test_a_too_short_prefix_says_so (tests.test_gate_interactive.Interactive) ... ok
+test_a_wrong_fingerprint_prefix_is_refused (tests.test_gate_interactive.Interactive) ... ok
+test_another_name_is_refused (tests.test_gate_interactive.Interactive) ... ok
+test_limit_a_direct_call_to_approve_skips_the_terminal_check (tests.test_gate_interactive.Interactive)
+Limit 1: the check lives in the command line. Python code calling gate.approve() records a yes with ... ok
+test_limit_a_program_with_a_pseudo_terminal_passes (tests.test_gate_interactive.Interactive)
+Limit 2: a program can open a pseudo-terminal and type the answers. The check proves a terminal, ... ok
+test_no_terminal_is_refused_and_nothing_is_approved (tests.test_gate_interactive.Interactive) ... ok
+test_not_typing_APPROVE_cancels (tests.test_gate_interactive.Interactive) ... ok
+test_typed_at_a_terminal_is_approved_and_says_how (tests.test_gate_interactive.Interactive) ... ok
+test_posting_text_stays_one_string_field (tests.test_notes.Injection) ... ok
+test_reader_rejects_a_forged_extra_field (tests.test_notes.Injection) ... ok
+test_safe_protocol_keeps_both_updates (tests.test_notes.Race) ... ok
+test_wrong_version_loses_an_update (tests.test_notes.Race) ... ok
+test_a_paused_run_makes_no_request_and_no_folder (tests.test_pause.Pause) ... ok
+test_approve_and_release_refuse_while_paused_and_the_approval_survives (tests.test_pause.Pause) ... ok
+test_resume_needs_a_terminal_ashwin_and_RESUME (tests.test_pause.Pause) ... ok
+test_allow_list_and_config_refusals (tests.test_run.Flow) ... ok
+test_budget_never_exceeded_when_everything_fails (tests.test_run.Flow) ... ok
+test_commit_refused_without_approval_or_after_edit (tests.test_run.Flow) ... ok
+test_failed_board_is_partial_and_healthy_board_still_saves (tests.test_run.Flow) ... ok
+test_filter_disagreement_is_run_fatal (tests.test_run.Flow) ... ok
+test_meta_total_mismatch_is_incomplete (tests.test_run.Flow) ... ok
+test_second_proposal_from_same_revision_is_rejected (tests.test_run.Flow) ... ok
+test_source_time_going_backwards_freezes_the_board (tests.test_run.Flow) ... ok
+test_source_times_refused_in_live_mode (tests.test_run.Flow) ... ok
+test_truncated_nonempty_list_is_frozen_not_removed (tests.test_run.Flow) ... ok
+test_two_runs_diff_and_fresh_is_not_true (tests.test_run.Flow) ... ok
+test_counts_filter_and_gate_apart_and_sweeps_every_posting (tests.test_skipsplit.SkipSplit) ... ok
+test_writes_once_and_refuses_to_overwrite (tests.test_skipsplit.SkipSplit) ... ok
+test_corrupt_file_is_run_fatal_not_revision_zero (tests.test_store.Store) ... ok
+test_lock_busy_then_killed_holder_releases_lock (tests.test_store.Store) ... ok
+test_missing_file_is_revision_zero_then_one (tests.test_store.Store) ... ok
+test_new_revision_must_be_expected_plus_one (tests.test_store.Store) ... ok
+test_stale_write_rejected_and_file_unchanged (tests.test_store.Store) ... ok
+
+----------------------------------------------------------------------
+Ran 92 tests in 14.715s
+
+OK
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:22Z; release must recheck availability (G1)
+refused: greenhouse/klaviyo/8000 changed ['title']
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:22Z
+approved: d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+valid until 2026-12-14T00:16:22Z; release must recheck availability (G1)
+refused: greenhouse/klaviyo/8000 changed ['availability']
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+refused: A2: this exact proposal was never shown (run `gate show` first)
+shown: runs/a-seeded/gate-proposal.md
+fingerprint d9b113f21a995e8399e8760c59384c4f57cb220ced22828a501b6d8fe43a4465
+overall approvable; expires 2026-12-14T00:16:23Z
+refused: A2: only Ashwin Thankachan can approve
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/i-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/inj-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/p-seeded
+{"status": "run-fatal", "exit_code": 3}
+{"status": "partial-nothing-to-approve", "exit_code": 1}
+  greenhouse/klaviyo: usable=False watcher status failed: HTTP 503
+  greenhouse/hubspotjobs: usable=False watcher status failed: HTTP 503
+  attempts 4/12; audit passed=True (0 failures); run folder runs/b-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/c-seeded
+refused: no approval for this exact proposal
+approval recorded: approvals/668724411cec379e5a5339bb1c8d810b1603064a9ba9fe9755474adab40ca7c6.json
+refused: report.md changed after the audit
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/e1-seeded
+approval recorded: approvals/4c3d519e077a7a1cf6c9501187133ae7951dbafd309fc64635514f08c5ad6955.json
+committed: memory revision 1
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=False watcher status failed: no response: timeout
+  attempts 4/12; audit passed=True (0 failures); run folder runs/e2-seeded
+approval recorded: approvals/073b70a8e2cd91a3289ddcc7fa99b3e8f31122bef86c6d01bb8086436b7c56ef.json
+committed: memory revision 2
+{"status": "run-fatal", "exit_code": 3}
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=False watcher status incomplete: meta.total 16 != 11 jobs returned
+  greenhouse/hubspotjobs: usable=True 
+  attempts 3/12; audit passed=True (0 failures); run folder runs/m-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/a-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/b-seeded
+approval recorded: approvals/b59afbc311daef20b217f3f8f705a79e3de278d2a645291449a71c24ff4c17cb.json
+committed: memory revision 1
+approval recorded: approvals/3c3cad0d8183b0bc7b42236dcb42feae87cd5a169113177efd051ed67e14e5c6.json
+rejected: stale write: expected revision 0 (none), current is 1 (b59afbc311da)
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/r1-seeded
+approval recorded: approvals/af4d9ca9b233b6cad3f9de8f63f3e539ee459f2c5c679a278a8c4f0a9b81f880.json
+committed: memory revision 1
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=False source time goes backwards: memory has 2026-12-06T15:00:00Z, this observation is 2026-11-09T20:21:52Z
+  greenhouse/hubspotjobs: usable=True 
+  attempts 3/12; audit passed=True (0 failures); run folder runs/r2-seeded
+{"status": "run-fatal", "exit_code": 3}
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/t1-seeded
+approval recorded: approvals/8ac773d4e0455d389f496ad89343341b19c0dbd43f74da793f607e7aa77f965d.json
+committed: memory revision 1
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=False count fell from 150 to 3 (more than 20%): anomaly flag; board frozen
+  greenhouse/hubspotjobs: usable=True 
+  attempts 3/12; audit passed=True (0 failures); run folder runs/t2-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/d1-seeded
+approval recorded: approvals/35fea012fc60442bf0a6c2a8230e2d1260fa643da080cef3f7c4e8358edab11a.json
+committed: memory revision 1
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 5/12; audit passed=True (0 failures); run folder runs/d2-seeded
+approval recorded: approvals/2b073043efc1bfb78b30beff7f62c12503033bc0cef62354b11f1e26da2801f0.json
+committed: memory revision 2
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/s-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True 
+  greenhouse/hubspotjobs: usable=True 
+  attempts 4/12; audit passed=True (0 failures); run folder runs/s-seeded
+exit 0

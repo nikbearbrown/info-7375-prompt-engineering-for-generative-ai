@@ -1,0 +1,35 @@
+{
+  "status": "blocked",
+  "fingerprint": "7e13f1ddf8663592f3863ac7f31d7711664310371bc3842b3b01a152ba3bb7ed",
+  "at": "2026-12-11T19:34:07+00:00",
+  "reasons": [
+    "G5 C-LIVE fail for stripe:8421434: GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False"
+  ],
+  "live_checks": [
+    {
+      "posting": "stripe:8421434",
+      "kind": "live",
+      "claim": true,
+      "check": "C-LIVE",
+      "verdict": "fail",
+      "detail": "GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False"
+    },
+    {
+      "posting": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "kind": "live",
+      "claim": true,
+      "check": "C-LIVE",
+      "verdict": "pass",
+      "detail": "GET https://api.ashbyhq.com/posting-api/job-board/notion -> 200; live now = True"
+    },
+    {
+      "posting": "notion:85947779-6b87-466a-98bc-30a640448c28",
+      "kind": "live",
+      "claim": true,
+      "check": "C-LIVE",
+      "verdict": "pass",
+      "detail": "GET https://api.ashbyhq.com/posting-api/job-board/notion -> 200; live now = True"
+    }
+  ],
+  "open": []
+}

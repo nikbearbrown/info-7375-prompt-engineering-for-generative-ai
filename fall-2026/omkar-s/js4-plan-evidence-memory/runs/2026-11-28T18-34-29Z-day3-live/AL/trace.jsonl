@@ -1,0 +1,26 @@
+{"detail": "memory version 4, 1438 records, 0 without provenance", "edge": "S2->S3", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:35Z", "watcher": "AL"}
+{"base_version": 4, "records": 1438, "step": "S2", "utc": "2026-11-28T18:34:35Z", "watcher": "AL"}
+{"attempts": 1, "board": "ashby:linear", "count": 30, "http": 200, "observed_utc": "2026-11-28T18:34:36Z", "reason": "", "sha256": "624a0ca155208d293c51518fd96fd639f8ccdc568cbd5c8ba4412b1563461ac8", "status": "ok", "step": "S3", "utc": "2026-11-28T18:34:36Z", "watcher": "AL"}
+{"attempts": 1, "board": "ashby:webflow", "count": 30, "http": 200, "observed_utc": "2026-11-28T18:34:36Z", "reason": "", "sha256": "345eba03062246ebb8f1d332e5a113249da4cb0ec2e585c0f8b88714459eb0d8", "status": "ok", "step": "S3", "utc": "2026-11-28T18:34:36Z", "watcher": "AL"}
+{"attempts": 1, "board": "lever:spotify", "count": 98, "http": 200, "observed_utc": "2026-11-28T18:34:37Z", "reason": "", "sha256": "6860a57feab65bcf5d5045249a44c1cb527ee1fb31498e3a2ee694713b867158", "status": "ok", "step": "S3", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "ashby:linear: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "ashby:webflow: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "lever:spotify: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "ashby:linear: ok: count 30 vs last 30 (100%); still listed 30 (100%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "ashby:webflow: ok: count 30 vs last 30 (100%); still listed 30 (100%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "lever:spotify: ok: count 98 vs last 98 (100%); still listed 98 (100%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "ashby:linear: 30 records for 30 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:38Z", "watcher": "AL"}
+{"detail": "ashby:webflow: 30 records for 30 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:39Z", "watcher": "AL"}
+{"detail": "lever:spotify: 98 records for 98 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:40Z", "watcher": "AL"}
+{"filter": "1.6", "kept": 3, "records": 158, "step": "S4", "utc": "2026-11-28T18:34:40Z", "watcher": "AL"}
+{"detail": "ashby:linear: new 0 + first observed 0 + relisted 0 + still 30 = 30; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:40Z", "watcher": "AL"}
+{"detail": "ashby:webflow: new 0 + first observed 0 + relisted 0 + still 30 = 30; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:40Z", "watcher": "AL"}
+{"detail": "lever:spotify: new 0 + first observed 0 + relisted 0 + still 98 = 98; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:40Z", "watcher": "AL"}
+{"board": "lever:spotify", "http": 200, "id": "ced2c220-6b5c-4e74-8e06-37d50985097c", "reason": "", "status": "live", "step": "S6", "utc": "2026-11-28T18:34:41Z", "watcher": "AL", "why_checked": "kept today"}
+{"board": "lever:spotify", "http": 200, "id": "9899871a-4307-4367-9f74-039569d7a650", "reason": "", "status": "live", "step": "S6", "utc": "2026-11-28T18:34:42Z", "watcher": "AL", "why_checked": "kept today"}
+{"detail": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:49Z", "watcher": "AL"}
+{"detail": "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-11-28T18:34:56Z", "watcher": "AL"}
+{"detail": "lever:spotify:9899871a-4307-4367-9f74-039569d7a650: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-11-28T18:35:04Z", "watcher": "AL"}
+{"detail": "12 claim verdicts, one per claim: True; canary results ['contradicted', 'contradicted']", "edge": "S8->S9", "ok": true, "step": "edge", "utc": "2026-11-28T18:35:04Z", "watcher": "AL"}
+{"base_version": 4, "step": "S9", "upserts": 172, "utc": "2026-11-28T18:35:04Z", "watcher": "AL"}
+{"result": "accepted", "step": "S9", "utc": "2026-11-28T18:35:05Z", "version": 5, "watcher": "AL"}

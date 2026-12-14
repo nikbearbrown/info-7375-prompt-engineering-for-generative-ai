@@ -1,0 +1,809 @@
+{
+ "claims": [
+  {
+   "claim": "The earlier real collection (JS4, 2026-12-06T18:57:28Z) saw klaviyo 131 and hubspotjobs 63 postings.",
+   "detail": "all found",
+   "id": "C1",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/baseline-memory.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The first JS5 live run (2026-12-13T18:56:41Z) saw klaviyo 126 and hubspotjobs 51.",
+   "detail": "all found",
+   "id": "C2",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/report.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Since Dec 6, 35 remembered postings were not observed (klaviyo 12, hubspotjobs 23) and 18 were new (7, 11).",
+   "detail": "all found",
+   "id": "C3",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/report.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Two of the unobserved hubspotjobs postings returned HTTP 404 when rechecked one by one.",
+   "detail": "all found",
+   "id": "C4",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/report.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The inherited filter kept 1 of 177 postings in the first JS5 run.",
+   "detail": "1 KEEP of 177",
+   "id": "C5",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/decisions.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "On the 14-item evaluation set the agent skipped 11 (78.6%); Ashwin's blind labels expected 12.",
+   "detail": "all found",
+   "id": "C6",
+   "records": [
+    "eval/RESULT.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The agent disagreed with Ashwin's labels on P1, P2 (kept, labeled SKIP) and E6 (skipped, labeled KEEP).",
+   "detail": "all found",
+   "id": "C7",
+   "records": [
+    "eval/RESULT.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "An approval of the first proposal, fingerprint 3236ffbc..., was recorded under the name Ashwin Thankachan at 19:13:11Z, with his statement. The record holds the name given to the command, not an authenticated identity (F12); Claude Code ran the command at Ashwin's instruction.",
+   "detail": "1 matching event(s)",
+   "id": "C8",
+   "records": [
+    "approvals/gate-log.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The SIMULATED 404 at the pre-release check was caught: the fingerprint still matched, release exited 2, nothing was released.",
+   "detail": "all found",
+   "id": "C9",
+   "records": [
+    "failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The trigger left the real gate log unchanged (same sha256) and the real run folder with the same number of files. The original trigger did not compare each file's content hash; that comparison was added later (F9, 74949cfe) and the saved trigger was not rerun with it.",
+   "detail": "all found",
+   "id": "C10",
+   "records": [
+    "failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "After gate approve became interactive-only, Ashwin approved proposal d43c88be... at 23:05:41Z from a terminal, 125.8 seconds after the prompt. The record shows a terminal, not a person.",
+   "detail": "1 matching event(s)",
+   "id": "C19",
+   "records": [
+    "approvals/gate-log.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Recovery needed a new proposal (fingerprint fc3984e4...) and a new approval (19:20:56Z).",
+   "detail": "1 matching event(s)",
+   "id": "C11",
+   "records": [
+    "approvals/gate-log.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Every released posting was rechecked live at release (HTTP 200) and matched the approved proposal.",
+   "detail": "all found",
+   "id": "C12",
+   "records": [
+    "runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/release-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Changing one posting's pay text (PLANTED, in a copy) refused the old yes at approve and at release.",
+   "detail": "all found",
+   "id": "C13",
+   "records": [
+    "evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The released posting's sponsorship is unknown: the posting has no sponsorship or work-authorization wording.",
+   "detail": "all found",
+   "id": "C14",
+   "records": [
+    "runs/2026-12-13T19-14-09Z-live/released-shortlist.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "No model was called at runtime in either JS5 live run.",
+   "detail": "all found",
+   "id": "C15",
+   "records": [
+    "runs/2026-12-13T19-14-09Z-live/manifest.json",
+    "runs/2026-12-13T18-56-41Z-live/manifest.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Every network request in the JS5 runs and the release went to boards-api.greenhouse.io.",
+   "detail": "13 requests, 0 elsewhere",
+   "id": "C16",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/trace.jsonl",
+    "runs/2026-12-13T19-14-09Z-live/trace.jsonl",
+    "runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/trace.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The released posting is still accepting applications.",
+   "detail": "HTTP 200 means the board still lists it, not that anyone is hiring; no record can show this.",
+   "id": "C17",
+   "records": [],
+   "result": "unsupported"
+  },
+  {
+   "claim": "The Claude Code transcripts will be deleted after grading (REGISTER.md R1).",
+   "detail": "A future intention; no record exists yet.",
+   "id": "C18",
+   "records": [],
+   "result": "unsupported"
+  }
+ ],
+ "links": [
+  {
+   "from": "CONTROLLED-FAILURE.md",
+   "resolves": true,
+   "to": "evidence/skip-split-2026-12-14T00-51-07Z-live.md"
+  },
+  {
+   "from": "CONTROLLED-FAILURE.md",
+   "resolves": true,
+   "to": "evidence/date-boundary-approve-terminal-2026-12-14T00-52Z/output.txt"
+  },
+  {
+   "from": "FRICTIONAL.md",
+   "resolves": true,
+   "to": "eval/RESULT-v3.md"
+  },
+  {
+   "from": "FRICTIONAL.md",
+   "resolves": true,
+   "to": "packet/transfer-reflection.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "APPROVAL.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "agent5/gate.py"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "approvals/gate-log.jsonl"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "eval/RESULT.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "eval/RESULT-v2.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "eval/RESULT-v3.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "eval/MY-FINDINGS.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "REGISTER.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "CONTROLLED-FAILURE.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "claims/CHECK.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "packet/README.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "packet/audit-note.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "packet/transfer-reflection.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "SIGNOFF.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "FRICTIONAL.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "SOURCES.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "state/PROVENANCE.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "SOURCES.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "eval/RESULT-v3.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "review/2026-12-13-independent-verification/report.md"
+  },
+  {
+   "from": "README.md",
+   "resolves": true,
+   "to": "SOURCES.md"
+  },
+  {
+   "from": "REGISTER.md",
+   "resolves": true,
+   "to": "agent5/pause.py"
+  },
+  {
+   "from": "REGISTER.md",
+   "resolves": true,
+   "to": "tests/test_pause.py"
+  },
+  {
+   "from": "SIGNOFF.md",
+   "resolves": true,
+   "to": "config/budgets.json"
+  },
+  {
+   "from": "SIGNOFF.md",
+   "resolves": true,
+   "to": "packet/gates.md"
+  },
+  {
+   "from": "SIGNOFF.md",
+   "resolves": true,
+   "to": "CONTROLLED-FAILURE.md"
+  },
+  {
+   "from": "SIGNOFF.md",
+   "resolves": true,
+   "to": "evidence/tests-run-by-ashwin-2026-12-13-final-5/output.txt"
+  },
+  {
+   "from": "eval/v4/LABELS-v4.md",
+   "resolves": true,
+   "to": "CANDIDATES.md"
+  },
+  {
+   "from": "eval/v4/RESULT-v4.md",
+   "resolves": true,
+   "to": "LABELS-v4.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "LINKS-READ.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "brief.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "data-boundary.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "action-surface-map.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "plan.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "gates.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "premortem.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "evidence.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "artifact.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "audit-note.md"
+  },
+  {
+   "from": "packet/README.md",
+   "resolves": true,
+   "to": "transfer-reflection.md"
+  },
+  {
+   "from": "packet/action-surface-map.md",
+   "resolves": true,
+   "to": "../agent5/__main__.py"
+  },
+  {
+   "from": "packet/action-surface-map.md",
+   "resolves": true,
+   "to": "../../js1-contract-and-watch/action-surfaces/COMPARISON.md"
+  },
+  {
+   "from": "packet/artifact.md",
+   "resolves": true,
+   "to": "../runs/2026-12-13T19-14-09Z-live/released-shortlist.md"
+  },
+  {
+   "from": "packet/artifact.md",
+   "resolves": true,
+   "to": "../runs/2026-12-13T19-14-09Z-live/gate-proposal.md"
+  },
+  {
+   "from": "packet/artifact.md",
+   "resolves": true,
+   "to": "../agent5/__main__.py"
+  },
+  {
+   "from": "packet/artifact.md",
+   "resolves": true,
+   "to": "../../js3-filter-tool-score/SHORTLIST.md"
+  },
+  {
+   "from": "packet/artifact.md",
+   "resolves": true,
+   "to": "../../js4-plan-evidence-memory/README.md"
+  },
+  {
+   "from": "packet/audit-note.md",
+   "resolves": true,
+   "to": "../review/2026-12-13-claude-review/reply.md"
+  },
+  {
+   "from": "packet/audit-note.md",
+   "resolves": true,
+   "to": "../eval/RESULT-v2.md"
+  },
+  {
+   "from": "packet/audit-note.md",
+   "resolves": true,
+   "to": "../eval/RESULT-v3.md"
+  },
+  {
+   "from": "packet/audit-note.md",
+   "resolves": true,
+   "to": "../approvals/gate-log.jsonl"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "gates.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "transfer-reflection.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../REGISTER.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../agent5/config.py"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../../js1-contract-and-watch/CONTRACT.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../../js2-loop-tools-diff/GATE.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../../js3-filter-tool-score/FILTER.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../FILTER.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../../js4-plan-evidence-memory/PLAN.md"
+  },
+  {
+   "from": "packet/brief.md",
+   "resolves": true,
+   "to": "../README.md"
+  },
+  {
+   "from": "packet/data-boundary.md",
+   "resolves": true,
+   "to": "../REGISTER.md"
+  },
+  {
+   "from": "packet/data-boundary.md",
+   "resolves": true,
+   "to": "../agent5/config.py"
+  },
+  {
+   "from": "packet/data-boundary.md",
+   "resolves": true,
+   "to": "../claims/CHECK.md"
+  },
+  {
+   "from": "packet/data-boundary.md",
+   "resolves": true,
+   "to": "../config/filter.json"
+  },
+  {
+   "from": "packet/data-boundary.md",
+   "resolves": true,
+   "to": "../../js2-loop-tools-diff/GATE.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../claims/CHECK.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../claims/claims.json"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../state/PROVENANCE.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../runs/2026-12-13T18-56-41Z-live/report.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../runs/2026-12-13T19-14-09Z-live/report.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../MY-WORDS.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../FRICTIONAL.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../eval/LABELS.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../eval/RESULT.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../eval/MY-FINDINGS.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../../js4-plan-evidence-memory/EVIDENCE.md"
+  },
+  {
+   "from": "packet/evidence.md",
+   "resolves": true,
+   "to": "../README.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../APPROVAL.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../agent5/gate.py"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../tests/test_gate.py"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../tests/test_gate_interactive.py"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../tests/test_failure.py"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../tests/test_skipsplit.py"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/claude-code-cannot-approve-2026-12-13T22-14-58Z/output.txt"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../approvals/gate-log.jsonl"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../eval/RESULT.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../eval/RESULT-v3.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../eval/v4/LABELS-v4.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../eval/v4/RESULT-v4.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/skip-split-2026-12-13T18-56-41Z-live.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/skip-split-2026-12-13T19-14-09Z-live.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/skip-split-2026-12-13T22-20-40Z-live.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/skip-split-2026-12-13T23-01-39Z-live.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../evidence/attention-overflow-8-2026-12-13T22-16-23Z/attention-result.json"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../config/budgets.json"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../CONTROLLED-FAILURE.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../../js2-loop-tools-diff/GATE.md"
+  },
+  {
+   "from": "packet/gates.md",
+   "resolves": true,
+   "to": "../agent5/approve.py"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../MY-WORDS.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../APPROVAL.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../eval/LABELS.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../REGISTER.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../CONTROLLED-FAILURE.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../../js4-plan-evidence-memory/PLAN.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../../js4-plan-evidence-memory/MY-DECISIONS.md"
+  },
+  {
+   "from": "packet/plan.md",
+   "resolves": true,
+   "to": "../config/budgets.json"
+  },
+  {
+   "from": "packet/premortem.md",
+   "resolves": true,
+   "to": "../CONTROLLED-FAILURE.md"
+  },
+  {
+   "from": "packet/premortem.md",
+   "resolves": true,
+   "to": "../failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"
+  },
+  {
+   "from": "packet/premortem.md",
+   "resolves": true,
+   "to": "../../js4-plan-evidence-memory/MY-DECISIONS.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "../eval/RESULT-v2.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "../evidence/skip-split-2026-12-13T23-01-39Z-live.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "../CONTROLLED-FAILURE.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "../eval/RESULT.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "../eval/RESULT-v2.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "../eval/MY-FINDINGS.md"
+  },
+  {
+   "from": "packet/transfer-reflection.md",
+   "resolves": true,
+   "to": "audit-note.md"
+  },
+  {
+   "from": "review/2026-12-13-claude-review/README.md",
+   "resolves": true,
+   "to": "../../packet/audit-note.md"
+  },
+  {
+   "from": "review/2026-12-13-independent-verification/report.md",
+   "resolves": true,
+   "to": "../../packet/LINKS-READ.md"
+  }
+ ],
+ "ok": true,
+ "removed": [
+  {
+   "claim": "REGISTER.md and CONTROLLED-FAILURE.md: Ashwin's text was \"typed ... shortly before 14:10 ET\".",
+   "id": "O1",
+   "why": "No record supported 14:10. The record is the commit time, 14:06:30 ET (15cf41ca). Removed and replaced by \"14:07\" in 87bf42c0 and 11ab4839."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+reports/a8-observed.txt -- A8's predictions against the measurement
+recorded 2026-12-07T00:55:32Z
+platform Linux-6.8.0-149-generic-aarch64-with-glibc2.35, python 3.10.12
+
+  1. attempt 3 tears in strictly between 0 and 12    OBSERVED 3 of 12        held
+  2. attempts 1 and 2 tear in 0 of 12               OBSERVED 0 of 24        held
+  3. when it tears the count is small (1-10)       OBSERVED [1]            held
+  4. the three earlier artifacts stay unedited     OBSERVED unedited      held
+
+All four held, including prediction 3, which A8 flagged as the one I was
+least sure of. When the two-write append tears, it tears exactly one line.
+
+The rate: 3 of 12 on this machine. That is a count of 12 repeats on one
+machine on one evening, and it is not the probability of the race -- scheduler
+load, core count and what else the machine is doing all matter and none of
+them were controlled. JS3's rule, carried: a count is not a rate.
+
+What has held in every run on both machines: a single write(2) to an
+O_APPEND file does not tear, at 200 bytes or at 8192. That is premortem P3's
+actual prediction and it has not been contradicted once.
+
+What A7 got wrong and this corrects: the outcome is not determined by the
+machine. A7's own prediction file is left as written, because it is the
+record of what I believed from two runs.

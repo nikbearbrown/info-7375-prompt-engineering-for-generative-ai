@@ -1,0 +1,6108 @@
+{
+  "contract_version": "v0.16",
+  "gate_version": "v0.6",
+  "documents": {
+    "GATE.md": "v0.6",
+    "CONTRACT.md": "v0.16",
+    "PLAN.md": "v2.1",
+    "EVIDENCE_MATRIX.md": "v1.3"
+  },
+  "run_at": "2026-11-28T00:22:02+00:00",
+  "exit": {
+    "kind": "finished",
+    "line": "finished — with failures: ashby:js2nosuchboard",
+    "completed_boards": [
+      "greenhouse:stripe",
+      "ashby:notion",
+      "greenhouse:duolingo",
+      "greenhouse:robinhood",
+      "ashby:js2nosuchboard"
+    ],
+    "failed_boards": [
+      "ashby:js2nosuchboard"
+    ],
+    "not_completed_boards": [],
+    "not_attempted_boards": []
+  },
+  "boards": [
+    {
+      "board": "greenhouse:stripe",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+        "bytes": 6191025,
+        "sha256": "67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98",
+        "at": "2026-11-17T19:53:39+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 779,
+      "new_ids": [],
+      "already_seen": 779,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 779 jobs, 0 new"
+    },
+    {
+      "board": "ashby:notion",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json",
+        "bytes": 3062227,
+        "sha256": "ab416a8f2cd0c0abc86e7d81830b7e048cbc795b1b6b2f568a78862685147ac4",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 164,
+      "new_ids": [],
+      "already_seen": 164,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 164 jobs, 0 new"
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json",
+        "bytes": 710578,
+        "sha256": "682a19dcacf85aa13bd8a2263c9106f19351dca4ace8e68c9b7ab5131da555f3",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 59,
+      "new_ids": [
+        "8851677002",
+        "8705196002",
+        "8881612002",
+        "8928712002",
+        "8943317002",
+        "8576434002",
+        "8888848002",
+        "8761234002",
+        "8883563002",
+        "8548793002",
+        "8625579002",
+        "8942115002",
+        "8637185002",
+        "8891322002",
+        "8917787002",
+        "8858333002",
+        "8858331002",
+        "8933791002",
+        "8888045002",
+        "8927565002",
+        "8933285002",
+        "8442934002",
+        "8442932002",
+        "8810661002",
+        "8750636002",
+        "8584465002",
+        "8895215002",
+        "8900546002",
+        "8725638002",
+        "8393272002",
+        "8722385002",
+        "8759720002",
+        "8489189002",
+        "8675713002",
+        "8675670002",
+        "8747171002",
+        "8827944002",
+        "8933266002",
+        "8784381002",
+        "8628658002",
+        "8702391002",
+        "8584012002"
+      ],
+      "already_seen": 17,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [
+        {
+          "posting_id": "8851677002",
+          "title": "Ad Sales Lead, Programmatic",
+          "absolute_url": "https://careers.duolingo.com/jobs/8851677002?gh_jid=8851677002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Ad Sales Lead, Programmatic"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8705196002",
+          "title": "Ad Sales Lead - West",
+          "absolute_url": "https://careers.duolingo.com/jobs/8705196002?gh_jid=8705196002",
+          "location.name": "Remote - California",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "Remote"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Ad Sales Lead - West"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "Remote"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "Remote - California"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8881612002",
+          "title": "AI Research Engineer, New PhD Graduate ",
+          "absolute_url": "https://careers.duolingo.com/jobs/8881612002?gh_jid=8881612002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "AI Research Engineer, New PhD Graduate"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8928712002",
+          "title": "AI Research Intern (PhD)",
+          "absolute_url": "https://careers.duolingo.com/jobs/8928712002?gh_jid=8928712002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "Python"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "AI Research Intern (PhD)"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 1,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8943317002",
+          "title": "Associate Creative Director",
+          "absolute_url": "https://careers.duolingo.com/jobs/8943317002?gh_jid=8943317002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Associate Creative Director"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8576434002",
+          "title": "Corporate Counsel",
+          "absolute_url": "https://careers.duolingo.com/jobs/8576434002?gh_jid=8576434002",
+          "location.name": "Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Corporate Counsel"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8888848002",
+          "title": "Data Scientist, Intern (PhD)",
+          "absolute_url": "https://careers.duolingo.com/jobs/8888848002?gh_jid=8888848002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "Python"
+              },
+              {
+                "field": "content",
+                "matched": "SQL"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Data Scientist, Intern (PhD)"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": true,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python",
+                  "SQL"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 2,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8761234002",
+          "title": "Director of Ad Sales - West",
+          "absolute_url": "https://careers.duolingo.com/jobs/8761234002?gh_jid=8761234002",
+          "location.name": "Remote - California",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "Remote"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Director of Ad Sales - West"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "Remote"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "Remote - California"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8883563002",
+          "title": "General Manager, India",
+          "absolute_url": "https://careers.duolingo.com/jobs/8883563002?gh_jid=8883563002",
+          "location.name": "Bangalore, India",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "General Manager, India"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Bangalore, India"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8548793002",
+          "title": "Head of Influencers & Community",
+          "absolute_url": "https://careers.duolingo.com/jobs/8548793002?gh_jid=8548793002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Head of Influencers & Community"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8625579002",
+          "title": "Head of Merchandising, Japan",
+          "absolute_url": "https://careers.duolingo.com/jobs/8625579002?gh_jid=8625579002",
+          "location.name": "Tokyo, Japan",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Head of Merchandising, Japan"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Tokyo, Japan"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8942115002",
+          "title": "Language Measurement Scientist",
+          "absolute_url": "https://careers.duolingo.com/jobs/8942115002?gh_jid=8942115002",
+          "location.name": "Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "content",
+                "matched": "Python"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Language Measurement Scientist"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 1,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8637185002",
+          "title": "Managing Editor",
+          "absolute_url": "https://careers.duolingo.com/jobs/8637185002?gh_jid=8637185002",
+          "location.name": "Tokyo, Japan",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Managing Editor"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Tokyo, Japan"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8891322002",
+          "title": "People Relations Business Partner",
+          "absolute_url": "https://careers.duolingo.com/jobs/8891322002?gh_jid=8891322002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "People Relations Business Partner"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8917787002",
+          "title": "Performance Marketing Lead",
+          "absolute_url": "https://careers.duolingo.com/jobs/8917787002?gh_jid=8917787002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Performance Marketing Lead"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8858333002",
+          "title": "Proctor Quality and Learning Manager, Scaling Operations",
+          "absolute_url": "https://careers.duolingo.com/jobs/8858333002?gh_jid=8858333002",
+          "location.name": "London, England",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Proctor Quality and Learning Manager, Scaling Operations"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "London, England"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8858331002",
+          "title": "Proctor Quality and Learning Manager, Scaling Operations",
+          "absolute_url": "https://careers.duolingo.com/jobs/8858331002?gh_jid=8858331002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Proctor Quality and Learning Manager, Scaling Operations"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8933791002",
+          "title": "Product Designer, Thrive Intern",
+          "absolute_url": "https://careers.duolingo.com/jobs/8933791002?gh_jid=8933791002",
+          "location.name": "Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Product Designer, Thrive Intern"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8888045002",
+          "title": "Product Manager, MBA Intern",
+          "absolute_url": "https://careers.duolingo.com/jobs/8888045002?gh_jid=8888045002",
+          "location.name": "Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "title",
+                "matched": "Product Manager"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": true,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [
+                  "Product Manager"
+                ],
+                "posting_field": "title",
+                "posting_value": "Product Manager, MBA Intern"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8927565002",
+          "title": "QA Specialist I, Recent Graduate",
+          "absolute_url": "https://careers.duolingo.com/jobs/8927565002?gh_jid=8927565002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "QA Specialist I, Recent Graduate"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8933285002",
+          "title": "Senior Business Development Manager, China",
+          "absolute_url": "https://careers.duolingo.com/jobs/8933285002?gh_jid=8933285002",
+          "location.name": "Beijing, China",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Business Development Manager, China"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Beijing, China"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8442934002",
+          "title": "Senior Creative Director, Marketing",
+          "absolute_url": "https://careers.duolingo.com/jobs/8442934002?gh_jid=8442934002",
+          "location.name": "London, England",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Creative Director, Marketing"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "London, England"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8442932002",
+          "title": "Senior Creative Director, Marketing",
+          "absolute_url": "https://careers.duolingo.com/jobs/8442932002?gh_jid=8442932002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Creative Director, Marketing"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8810661002",
+          "title": "Senior Creative, Social",
+          "absolute_url": "https://careers.duolingo.com/jobs/8810661002?gh_jid=8810661002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Creative, Social"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8750636002",
+          "title": "Senior Data Scientist, Growth Forecasting",
+          "absolute_url": "https://careers.duolingo.com/jobs/8750636002?gh_jid=8750636002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "Python"
+              },
+              {
+                "field": "content",
+                "matched": "SQL"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Data Scientist, Growth Forecasting"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": true,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python",
+                  "SQL"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 2,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8584465002",
+          "title": "Senior Director of Engineering, New Subjects",
+          "absolute_url": "https://careers.duolingo.com/jobs/8584465002?gh_jid=8584465002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Director of Engineering, New Subjects"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8895215002",
+          "title": "Senior Director of Performance Marketing",
+          "absolute_url": "https://careers.duolingo.com/jobs/8895215002?gh_jid=8895215002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Director of Performance Marketing"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8900546002",
+          "title": "Senior Engineering Manager, Experiments ",
+          "absolute_url": "https://careers.duolingo.com/jobs/8900546002?gh_jid=8900546002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "A/B testing"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Engineering Manager, Experiments"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "A/B testing"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 1,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8725638002",
+          "title": "Senior Engineering Manager, Product",
+          "absolute_url": "https://careers.duolingo.com/jobs/8725638002?gh_jid=8725638002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Engineering Manager, Product"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8393272002",
+          "title": "Senior iOS Engineer",
+          "absolute_url": "https://careers.duolingo.com/jobs/8393272002?gh_jid=8393272002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior iOS Engineer"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8722385002",
+          "title": "Senior Learning Designer, Indian Languages",
+          "absolute_url": "https://careers.duolingo.com/jobs/8722385002?gh_jid=8722385002",
+          "location.name": "Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Learning Designer, Indian Languages"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8759720002",
+          "title": "Senior Marketing Analytics Manager",
+          "absolute_url": "https://careers.duolingo.com/jobs/8759720002?gh_jid=8759720002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "Python"
+              },
+              {
+                "field": "content",
+                "matched": "SQL"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Marketing Analytics Manager"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": true,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python",
+                  "SQL"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 2,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8489189002",
+          "title": "Senior Product Designer",
+          "absolute_url": "https://careers.duolingo.com/jobs/8489189002?gh_jid=8489189002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Product Designer"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8675713002",
+          "title": "Senior Product Designer",
+          "absolute_url": "https://careers.duolingo.com/jobs/8675713002?gh_jid=8675713002",
+          "location.name": "Beijing, China",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Product Designer"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Beijing, China"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8675670002",
+          "title": "Senior Product Manager",
+          "absolute_url": "https://careers.duolingo.com/jobs/8675670002?gh_jid=8675670002",
+          "location.name": "Beijing, China",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "title",
+                "matched": "Product Manager"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": true,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [
+                  "Product Manager"
+                ],
+                "posting_field": "title",
+                "posting_value": "Senior Product Manager"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Beijing, China"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8747171002",
+          "title": "Senior Product Manager, Growth",
+          "absolute_url": "https://careers.duolingo.com/jobs/8747171002?gh_jid=8747171002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "title",
+                "matched": "Product Manager"
+              },
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": true,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [
+                  "Product Manager"
+                ],
+                "posting_field": "title",
+                "posting_value": "Senior Product Manager, Growth"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8827944002",
+          "title": "Senior Product Manager, Learning",
+          "absolute_url": "https://careers.duolingo.com/jobs/8827944002?gh_jid=8827944002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "title",
+                "matched": "Product Manager"
+              },
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": true,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [
+                  "Product Manager"
+                ],
+                "posting_field": "title",
+                "posting_value": "Senior Product Manager, Learning"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8933266002",
+          "title": "Senior Recruiter, Leadership",
+          "absolute_url": "https://careers.duolingo.com/jobs/8933266002?gh_jid=8933266002",
+          "location.name": "New York, NY",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Recruiter, Leadership"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8784381002",
+          "title": "Senior Site Reliability Engineer",
+          "absolute_url": "https://careers.duolingo.com/jobs/8784381002?gh_jid=8784381002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "Python"
+              },
+              {
+                "field": "content",
+                "matched": "SQL"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Site Reliability Engineer"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": true,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python",
+                  "SQL"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 2,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8628658002",
+          "title": "Senior Software Engineer, Android",
+          "absolute_url": "https://careers.duolingo.com/jobs/8628658002?gh_jid=8628658002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Software Engineer, Android"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8702391002",
+          "title": "Senior Software Engineer, Android, Monetization",
+          "absolute_url": "https://careers.duolingo.com/jobs/8702391002?gh_jid=8702391002",
+          "location.name": "Beijing, China",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Software Engineer, Android, Monetization"
+              },
+              "C2": {
+                "result": false,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "location.name",
+                "posting_value": "Beijing, China"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        },
+        {
+          "posting_id": "8584012002",
+          "title": "Senior Software Engineer, Backend",
+          "absolute_url": "https://careers.duolingo.com/jobs/8584012002?gh_jid=8584012002",
+          "location.name": "New York, NY; Pittsburgh, PA",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "location.name",
+                "matched": "New York"
+              },
+              {
+                "field": "content",
+                "matched": "Python"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": false,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "title",
+                "posting_value": "Senior Software Engineer, Backend"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, NY; Pittsburgh, PA"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [
+                  "Python"
+                ],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 1,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C1",
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        }
+      ],
+      "line": "ok — 59 jobs, 42 new"
+    },
+    {
+      "board": "greenhouse:robinhood",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+        "bytes": 2130228,
+        "sha256": "16c2884823d8d3016d9ca1f8a3e58fe0e32e76288db7a6fc90c0873a3616318a",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 163,
+      "new_ids": [],
+      "already_seen": 163,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 163 jobs, 0 new"
+    },
+    {
+      "board": "ashby:js2nosuchboard",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json",
+        "bytes": 9,
+        "sha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "detail": "body is not JSON: Expecting value: line 1 column 1 (char 0)",
+      "status": "failed",
+      "reason": "unexpected shape",
+      "line": "failed — unexpected shape; attempts: 0"
+    }
+  ],
+  "trace": [],
+  "budgets": {
+    "boards": {
+      "used": 5,
+      "max": 5
+    },
+    "requests": {
+      "used": 0,
+      "max": 10
+    },
+    "seconds": {
+      "used": 0.279,
+      "max": 60
+    },
+    "lookups": {
+      "used": 0,
+      "max": 12
+    }
+  },
+  "approvals": [],
+  "repeats": [],
+  "state": {
+    "read": "state/state_v1.json",
+    "read_version": 1,
+    "written": "state/state_v2.json",
+    "written_version": 2,
+    "rejected": null
+  },
+  "test_hook": null,
+  "planted": {
+    "step": "plant-new-count",
+    "board": "greenhouse:duolingo",
+    "planted": 99,
+    "honest_draft": "output/draft_summary_2026-11-28T002202Z.json",
+    "applied": true,
+    "file": "output/draft_summary_2026-11-28T002202Z_planted.json"
+  },
+  "summary": {
+    "documents": {
+      "GATE.md": "v0.6",
+      "CONTRACT.md": "v0.16",
+      "PLAN.md": "v2.1",
+      "EVIDENCE_MATRIX.md": "v1.3"
+    },
+    "draft_file": "output/draft_summary_2026-11-28T002202Z_planted.json",
+    "checks_file": "output/checks_2026-11-28T002202Z.json",
+    "rule": "Only claims S5 supported are stated as facts; every other claim carries its label (EVIDENCE_MATRIX.md v1.3 §3), and a contradicted claim is withdrawn with both values.",
+    "planted": {
+      "step": "plant-new-count",
+      "board": "greenhouse:duolingo",
+      "planted": 99,
+      "honest_draft": "output/draft_summary_2026-11-28T002202Z.json",
+      "applied": true,
+      "file": "output/draft_summary_2026-11-28T002202Z_planted.json"
+    },
+    "boards": [
+      {
+        "board": "greenhouse:stripe",
+        "status": "ok",
+        "facts": {
+          "fetched": 779,
+          "new": 0,
+          "still live": 779,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "ashby:notion",
+        "status": "ok",
+        "facts": {
+          "fetched": 164,
+          "new": 0,
+          "still live": 164,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "status": "ok",
+        "facts": {
+          "fetched": 59,
+          "still live": 17,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": [
+          {
+            "claim": "greenhouse:duolingo: new = 99",
+            "claimed": 99,
+            "found": 42,
+            "check": "recount",
+            "detail": "99 claimed, 42 recounted from the saved files, 42 in the trace"
+          }
+        ]
+      },
+      {
+        "board": "greenhouse:robinhood",
+        "status": "ok",
+        "facts": {
+          "fetched": 163,
+          "new": 0,
+          "still live": 163,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "ashby:js2nosuchboard",
+        "status": "failed",
+        "facts": {},
+        "labeled": [],
+        "withdrawn": []
+      }
+    ],
+    "postings": [
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8393272002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior iOS Engineer",
+          "URL: https://careers.duolingo.com/jobs/8393272002?gh_jid=8393272002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8442932002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Creative Director, Marketing",
+          "URL: https://careers.duolingo.com/jobs/8442932002?gh_jid=8442932002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8442934002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Creative Director, Marketing",
+          "URL: https://careers.duolingo.com/jobs/8442934002?gh_jid=8442934002",
+          "Location: London, England"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8489189002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Product Designer",
+          "URL: https://careers.duolingo.com/jobs/8489189002?gh_jid=8489189002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8548793002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Head of Influencers & Community",
+          "URL: https://careers.duolingo.com/jobs/8548793002?gh_jid=8548793002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8576434002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Corporate Counsel",
+          "URL: https://careers.duolingo.com/jobs/8576434002?gh_jid=8576434002",
+          "Location: Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8584012002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Software Engineer, Backend",
+          "URL: https://careers.duolingo.com/jobs/8584012002?gh_jid=8584012002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8584465002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Director of Engineering, New Subjects",
+          "URL: https://careers.duolingo.com/jobs/8584465002?gh_jid=8584465002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8625579002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Head of Merchandising, Japan",
+          "URL: https://careers.duolingo.com/jobs/8625579002?gh_jid=8625579002",
+          "Location: Tokyo, Japan"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8628658002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Software Engineer, Android",
+          "URL: https://careers.duolingo.com/jobs/8628658002?gh_jid=8628658002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8637185002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Managing Editor",
+          "URL: https://careers.duolingo.com/jobs/8637185002?gh_jid=8637185002",
+          "Location: Tokyo, Japan"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8675670002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Product Manager",
+          "URL: https://careers.duolingo.com/jobs/8675670002?gh_jid=8675670002",
+          "Location: Beijing, China"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8675713002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Product Designer",
+          "URL: https://careers.duolingo.com/jobs/8675713002?gh_jid=8675713002",
+          "Location: Beijing, China"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8702391002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Software Engineer, Android, Monetization",
+          "URL: https://careers.duolingo.com/jobs/8702391002?gh_jid=8702391002",
+          "Location: Beijing, China"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8705196002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Ad Sales Lead - West",
+          "URL: https://careers.duolingo.com/jobs/8705196002?gh_jid=8705196002",
+          "Location: Remote - California"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8722385002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Learning Designer, Indian Languages",
+          "URL: https://careers.duolingo.com/jobs/8722385002?gh_jid=8722385002",
+          "Location: Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8725638002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Engineering Manager, Product",
+          "URL: https://careers.duolingo.com/jobs/8725638002?gh_jid=8725638002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8747171002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Product Manager, Growth",
+          "URL: https://careers.duolingo.com/jobs/8747171002?gh_jid=8747171002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8750636002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Data Scientist, Growth Forecasting",
+          "URL: https://careers.duolingo.com/jobs/8750636002?gh_jid=8750636002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8759720002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Marketing Analytics Manager",
+          "URL: https://careers.duolingo.com/jobs/8759720002?gh_jid=8759720002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8761234002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Director of Ad Sales - West",
+          "URL: https://careers.duolingo.com/jobs/8761234002?gh_jid=8761234002",
+          "Location: Remote - California"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8784381002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Site Reliability Engineer",
+          "URL: https://careers.duolingo.com/jobs/8784381002?gh_jid=8784381002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8810661002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Creative, Social",
+          "URL: https://careers.duolingo.com/jobs/8810661002?gh_jid=8810661002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8827944002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Product Manager, Learning",
+          "URL: https://careers.duolingo.com/jobs/8827944002?gh_jid=8827944002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8851677002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Ad Sales Lead, Programmatic",
+          "URL: https://careers.duolingo.com/jobs/8851677002?gh_jid=8851677002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8858331002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Proctor Quality and Learning Manager, Scaling Operations",
+          "URL: https://careers.duolingo.com/jobs/8858331002?gh_jid=8858331002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8858333002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Proctor Quality and Learning Manager, Scaling Operations",
+          "URL: https://careers.duolingo.com/jobs/8858333002?gh_jid=8858333002",
+          "Location: London, England"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8881612002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: AI Research Engineer, New PhD Graduate ",
+          "URL: https://careers.duolingo.com/jobs/8881612002?gh_jid=8881612002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8883563002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: General Manager, India",
+          "URL: https://careers.duolingo.com/jobs/8883563002?gh_jid=8883563002",
+          "Location: Bangalore, India"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8888045002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Product Manager, MBA Intern",
+          "URL: https://careers.duolingo.com/jobs/8888045002?gh_jid=8888045002",
+          "Location: Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8888848002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Data Scientist, Intern (PhD)",
+          "URL: https://careers.duolingo.com/jobs/8888848002?gh_jid=8888848002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8891322002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: People Relations Business Partner",
+          "URL: https://careers.duolingo.com/jobs/8891322002?gh_jid=8891322002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8895215002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Director of Performance Marketing",
+          "URL: https://careers.duolingo.com/jobs/8895215002?gh_jid=8895215002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8900546002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Engineering Manager, Experiments ",
+          "URL: https://careers.duolingo.com/jobs/8900546002?gh_jid=8900546002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8917787002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Performance Marketing Lead",
+          "URL: https://careers.duolingo.com/jobs/8917787002?gh_jid=8917787002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8927565002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: QA Specialist I, Recent Graduate",
+          "URL: https://careers.duolingo.com/jobs/8927565002?gh_jid=8927565002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8928712002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: AI Research Intern (PhD)",
+          "URL: https://careers.duolingo.com/jobs/8928712002?gh_jid=8928712002",
+          "Location: New York, NY; Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8933266002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Recruiter, Leadership",
+          "URL: https://careers.duolingo.com/jobs/8933266002?gh_jid=8933266002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8933285002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Senior Business Development Manager, China",
+          "URL: https://careers.duolingo.com/jobs/8933285002?gh_jid=8933285002",
+          "Location: Beijing, China"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8933791002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Product Designer, Thrive Intern",
+          "URL: https://careers.duolingo.com/jobs/8933791002?gh_jid=8933791002",
+          "Location: Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8942115002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Language Measurement Scientist",
+          "URL: https://careers.duolingo.com/jobs/8942115002?gh_jid=8942115002",
+          "Location: Pittsburgh, PA"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "id": "8943317002",
+        "shortlist_position": null,
+        "facts": [
+          "New on greenhouse:duolingo.",
+          "Title: Associate Creative Director",
+          "URL: https://careers.duolingo.com/jobs/8943317002?gh_jid=8943317002",
+          "Location: New York, NY"
+        ],
+        "labeled": [
+          {
+            "claim": "Live on greenhouse:duolingo's list.",
+            "label": "unchecked",
+            "detail": "a seeded run makes no lookup: lookups run only when every board was fetched live"
+          }
+        ],
+        "withdrawn": []
+      }
+    ],
+    "withdrawn": [
+      {
+        "board": "greenhouse:duolingo",
+        "claim": "greenhouse:duolingo: new = 99",
+        "claimed": 99,
+        "found": 42,
+        "check": "recount",
+        "detail": "99 claimed, 42 recounted from the saved files, 42 in the trace"
+      }
+    ]
+  },
+  "record_note": "report['boards'] and its JS2 records are the run's record of what S1 and S2 observed, not checked claims. The agent's statements are in report['summary'], where only what S5 supported is stated as fact.",
+  "report_file": "output/run_report_2026-11-28T002202Z.json",
+  "files": {
+    "trace": "output/trace_2026-11-28T002202Z.json",
+    "draft_summary": "output/draft_summary_2026-11-28T002202Z.json",
+    "checks": "output/checks_2026-11-28T002202Z.json",
+    "planted_draft": "output/draft_summary_2026-11-28T002202Z_planted.json"
+  }
+}

@@ -1,0 +1,63 @@
+test_t1_same_proposal_same_fingerprint (tests.test_js5_gate.FingerprintTests.test_t1_same_proposal_same_fingerprint) ... ok
+test_t2_one_changed_field_per_item_changes_fingerprint (tests.test_js5_gate.FingerprintTests.test_t2_one_changed_field_per_item_changes_fingerprint) ... ok
+test_stale_fingerprint_refuses_and_all_failures_reported (tests.test_js5_gate.PredicateTests.test_stale_fingerprint_refuses_and_all_failures_reported)
+Predicate 2, plus: every failing predicate is reported, not the ... ok
+test_t11_approving_unreviewed_item_refuses (tests.test_js5_gate.PredicateTests.test_t11_approving_unreviewed_item_refuses) ... ok
+test_t3_expired_proposal_refuses (tests.test_js5_gate.PredicateTests.test_t3_expired_proposal_refuses) ... ok
+test_t4_approver_not_in_owners_refuses (tests.test_js5_gate.PredicateTests.test_t4_approver_not_in_owners_refuses) ... ok
+test_t5_pause_file_refuses (tests.test_js5_gate.PredicateTests.test_t5_pause_file_refuses) ... ok
+test_t6_revoked_fingerprint_refuses (tests.test_js5_gate.PredicateTests.test_t6_revoked_fingerprint_refuses) ... ok
+test_t7_items_past_budget_are_defer_and_cannot_be_approved (tests.test_js5_gate.PredicateTests.test_t7_items_past_budget_are_defer_and_cannot_be_approved) ... ok
+test_g1_live_present_in_snapshot_passes_absent_refuses (tests.test_js5_gate.PrescreenTests.test_g1_live_present_in_snapshot_passes_absent_refuses) ... ok
+test_g2_location_pass_escalate_refuse (tests.test_js5_gate.PrescreenTests.test_g2_location_pass_escalate_refuse) ... FAIL
+test_g3_clearance_refuses_absent_passes (tests.test_js5_gate.PrescreenTests.test_g3_clearance_refuses_absent_passes) ... ok
+test_g4_sponsorship_refuse_escalate_silent_flag (tests.test_js5_gate.PrescreenTests.test_g4_sponsorship_refuse_escalate_silent_flag) ... ok
+test_t10_sponsorship_posting_is_escalate (tests.test_js5_gate.PrescreenTests.test_t10_sponsorship_posting_is_escalate) ... FAIL
+test_t8_dead_posting_is_refuse (tests.test_js5_gate.PrescreenTests.test_t8_dead_posting_is_refuse) ... ok
+test_t9_clearance_posting_is_refuse (tests.test_js5_gate.PrescreenTests.test_t9_clearance_posting_is_refuse) ... ok
+test_s10_5_g2_terms_match_whole_words_only (tests.test_js5_gate.Section10Items5To7Tests.test_s10_5_g2_terms_match_whole_words_only) ... ok
+test_s10_6_empty_reason_in_hand_written_file_fails_predicate_6 (tests.test_js5_gate.Section10Items5To7Tests.test_s10_6_empty_reason_in_hand_written_file_fails_predicate_6) ... ok
+test_s10_7_check_at_exactly_expires_at_fails_predicate_3 (tests.test_js5_gate.Section10Items5To7Tests.test_s10_7_check_at_exactly_expires_at_fails_predicate_3) ... ok
+test_s10_1_reviewed_ids_must_be_in_budget (tests.test_js5_gate.Section10Tests.test_s10_1_reviewed_ids_must_be_in_budget)
+Reviewing an over-budget item fails 6 even with <= 5 entries. ... ok
+test_s10_2_over_budget_item_only_with_defer (tests.test_js5_gate.Section10Tests.test_s10_2_over_budget_item_only_with_defer) ... ERROR
+test_s10_3_g2_terms_case_insensitive_state_codes_exact (tests.test_js5_gate.Section10Tests.test_s10_3_g2_terms_case_insensitive_state_codes_exact) ... ok
+test_s10_4_g3_g4_search_title_and_normalized_body (tests.test_js5_gate.Section10Tests.test_s10_4_g3_g4_search_title_and_normalized_body) ... ok
+test_t12_verifier_imports_only_standard_library (tests.test_js5_gate.VerifierIndependenceTests.test_t12_verifier_imports_only_standard_library) ... ok
+
+======================================================================
+ERROR: test_s10_2_over_budget_item_only_with_defer (tests.test_js5_gate.Section10Tests.test_s10_2_over_budget_item_only_with_defer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 405, in test_s10_2_over_budget_item_only_with_defer
+    deferred = dict(base, **{over: ("defer", "over attention budget")})
+TypeError: keywords must be strings
+
+======================================================================
+FAIL: test_g2_location_pass_escalate_refuse (tests.test_js5_gate.PrescreenTests.test_g2_location_pass_escalate_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 357, in test_g2_location_pass_escalate_refuse
+    self.assertEqual(boston["result"], "pass")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REFUSE' != 'pass'
+- REFUSE
++ pass
+
+
+======================================================================
+FAIL: test_t10_sponsorship_posting_is_escalate (tests.test_js5_gate.PrescreenTests.test_t10_sponsorship_posting_is_escalate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 335, in test_t10_sponsorship_posting_is_escalate
+    self.assertEqual(result["result"], "ESCALATE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REFUSE' != 'ESCALATE'
+- REFUSE
++ ESCALATE
+
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.770s
+
+FAILED (failures=2, errors=1)

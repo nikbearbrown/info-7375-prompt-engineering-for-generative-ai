@@ -1,0 +1,86 @@
+END-TO-END on a fresh copy · started 2026-11-28T17:16:18Z · python Python 3.14.2 · claude=0 fast=1
+PASS  1 unit tests
+      ....................../private/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4e2e.pAf0XCVHb1/tests/test_memory.py:136: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4mem-_751i34e/writes.jsonl' mode='r' encoding='utf-8'>
+        rows = [json.loads(l) for l in open(os.path.join(self.d, "writes.jsonl"))]
+      ResourceWarning: Enable tracemalloc to get the object allocation traceback
+      .../private/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4e2e.pAf0XCVHb1/tests/test_memory.py:60: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4mem-_9g6pi69/writes.jsonl' mode='r' encoding='utf-8'>
+        rows = [json.loads(l) for l in open(os.path.join(self.d, "writes.jsonl"))]
+      ResourceWarning: Enable tracemalloc to get the object allocation traceback
+      ./private/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4e2e.pAf0XCVHb1/tests/test_memory.py:93: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4mem-flgei0mx/writes.jsonl' mode='r' encoding='utf-8'>
+        acc = [json.loads(l) for l in open(os.path.join(self.d, "writes.jsonl")) if '"accepted"' in l]
+      ResourceWarning: Enable tracemalloc to get the object allocation traceback
+      ........................../private/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4e2e.pAf0XCVHb1/tests/test_watcher.py:75: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/js4test-iosr5lrv/state/seen-postings.json' mode='r' encoding='utf-8'>
+        txt = open(os.path.join(self.day1_state, "seen-postings.json")).read()
+      ResourceWarning: Enable tracemalloc to get the object allocation traceback
+      ..
+      ----------------------------------------------------------------------
+      Ran 54 tests in 72.682s
+      
+      OK
+PASS  3 plan check: RUNNABLE
+      plan v1: order = S1 -> S2.AL -> S2.G -> S3.AL -> S3.G -> S3b.AL -> S3b.G -> S4.AL -> S4.G -> S5.AL -> S5.G -> S6.AL -> S6.G -> S7.AL -> S7.G -> S8.AL -> S8.G -> S9.AL -> S9.G -> S9b -> S10
+        watcher G: 5 boards, 5 lookup boards, worst case 70 requests <= 70: ok
+        watcher AL: 3 boards, 1 lookup boards, worst case 18 requests <= 20: ok
+      RUNNABLE
+PASS  4 committed evidence re-checked offline
+      PASS  frozen     evidence/PLAN-v0-frozen.md sha256[:16]=900110a429cb384a is in TIMELINE
+      PASS  frozen     evidence/PLAN-v1-frozen.md sha256[:16]=f0b7c74a7c5ef4e2 is in TIMELINE
+      PASS  frozen     evidence/PREMORTEM-frozen.md sha256[:16]=74d8a5ad6a2c1561 is in TIMELINE
+      PASS  frozen     PREMORTEM.md unchanged since frozen
+      PASS  seed       8 boards; sha256 mismatches: []
+      PASS  versions   current v4; accepted rows [1, 2, 3, 4]; parent chain ok: True
+      PASS  rejected   2 stale writes rejected; proposal statuses ['rebased', 'rebased']
+      PASS  provenance 1438 records, 0 with a fact naming no observation
+      PASS  counts     2026-11-28T16-56-52Z-day1-seeded: 21 counts recomputed from the run's files equal
+      PASS  c6         2026-11-28T16-56-52Z-day1-seeded: real narrative verified; planted (8->65) contradicted
+      PASS  canary     2026-11-28T16-56-52Z-day1-seeded/G: 2 canary rows, results ['contradicted', 'contradicted']
+      PASS  canary     2026-11-28T16-56-52Z-day1-seeded/AL: 2 canary rows, results ['contradicted', 'contradicted']
+      PASS  counts     2026-11-28T16-59-26Z-day2-live: 21 counts recomputed from the run's files equal
+      PASS  counts     2026-11-28T17-01-10Z-day2-live: 21 counts recomputed from the run's files equal
+      PASS  c6         2026-11-28T17-01-10Z-day2-live: real narrative verified; planted (1113->1170) contradicted
+      PASS  canary     2026-11-28T17-01-10Z-day2-live/G: 2 canary rows, results ['contradicted', 'contradicted']
+      PASS  canary     2026-11-28T17-01-10Z-day2-live/AL: 2 canary rows, results ['contradicted', 'contradicted']
+      PASS  fresh      v2 (written 2026-11-28T16:57:32Z): listed observed 2026-11-17T06:16:31Z seeded=True; v4: gone HTTP 404 at 2026-11-28T17:01:28Z
+      
+      18/18 PASS
+PASS  5 recheck day 1 reproduces 6 changes
+      
+PASS  6 seeded day from scratch (INCOMPLETE: webflow empty) (exit 3 as expected)
+      run 2026-11-28T17-17-32Z-e2e-seeded: INCOMPLETE  ->  runs/2026-11-28T17-17-32Z-e2e-seeded/REPORT.md
+PASS  6b memory is v2 after a seeded day, one stale write rejected and rebased
+      
+PASS  7 LIVE day (network: 3 allow-listed hosts) (exit 3 as expected)
+      run 2026-11-28T17-17-40Z-e2e-live: INCOMPLETE  ->  runs/2026-11-28T17-17-40Z-e2e-live/REPORT.md
+PASS  7b live day wrote v4; some lookups 404 -> gone
+      
+PASS  8 premortem P1-P4 (constructed transports, no Claude)
+          "reason": "accepted p-2026-11-28T171806Z-pm-AL-b4-67818 by Omkar (simulated in premortem: a person's command, run by Claude Code): test of the accept path only",
+          "result": "accepted",
+          "run": null,
+          "utc": "2026-11-28T17:18:06Z",
+          "writer": "human:Omkar (simulated in premortem: a person's command, run by Claude Code)"
+         }
+        },
+        "plan_check_with_shared_board": {
+         "plan_ok": false,
+         "problems": [
+          "budget: watcher AL worst case 88 requests > max_requests 20",
+          "parallel: board greenhouse:klaviyo is owned by ['G', 'AL']; watchers must be disjoint",
+          "parallel: board greenhouse:hubspotjobs is owned by ['G', 'AL']; watchers must be disjoint",
+          "parallel: board greenhouse:toast is owned by ['G', 'AL']; watchers must be disjoint",
+          "parallel: board greenhouse:datadog is owned by ['G', 'AL']; watchers must be disjoint",
+          "parallel: board greenhouse:webflow is owned by ['G', 'AL']; watchers must be disjoint"
+         ]
+        }
+       },
+       "finished_utc": "2026-11-28T17:18:06Z",
+       "pruned": {
+        "removed_identical_to_real_state": 30,
+        "gzipped_final_state_files": 6
+       }
+      }
+PASS  8b premortem outcomes
+      P1 naive lost G; CAS kept both; P2 0 changes; P3 data only; P4 needs_review + plan refused
+FAIL  9 privacy: no home path, real e-mail or persona contact in the folder (exit 1)
+      runs/premortem-2026-11-28T17-18-01Z/P4-plan/persona/aarav-patel.example.json
+RESULT: 10 PASS, 1 FAIL · finished 2026-11-28T17:18:07Z

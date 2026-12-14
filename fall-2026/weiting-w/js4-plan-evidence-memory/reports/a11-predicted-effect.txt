@@ -1,0 +1,82 @@
+A11 -- the evidence matrix is about the claims, not about the arithmetic
+
+Written before the code for this amendment moved. PLAN.md 15.
+
+recorded 2026-12-07T02:20:47Z
+
+WHY
+  The assignment's Step 2 names the claims it wants covered: "still live,
+  new, location or remote status, what the employer says about work
+  authorization or sponsorship, pay", and asks, for each, which check
+  supports it, what failure that check catches, and why it fails differently
+  from the thing that produced the claim.
+
+  What `reports/evidence-matrix.md` covers is the tool server's arithmetic:
+  four checks over two transcripts, catching a planted total. That is one row
+  of the matrix the assignment asked for -- the score row -- and I built it as
+  if it were the whole thing. Re-reading the assignment is what found this,
+  which is now the third defect found that way (A9, A10, this).
+
+  The arithmetic matrix stays. It is the only row with a planted error caught
+  by a check that separates two transcripts, and nothing here replaces it.
+
+THE CHANGE
+  A claims layer: claims/claims.py emits typed claims about a posting, each
+  carrying the claim, the value, the BASIS it came from, and a span where the
+  basis is text. Six claims, six checks, in reports/claims-matrix.md.
+
+  New steps X1 (emit claims), X2 (summarise, honestly and with a plant),
+  X3 (run the checks and write the matrix).
+
+PREDICTED EFFECT, exactly
+  1. CL3, remote status. 210 postings carry the board's `isRemote` field.
+     **140 of them say isRemote=true while their own workplaceType says
+     Hybrid** -- all 140 on ashby:ramp. A remote claim taken from isRemote
+     alone is unsupported for 140 of 210, and the check that finds it reads a
+     different field of the same response rather than re-reading the one the
+     claim came from.
+  2. CL4, work authorization. A span is findable in **18 of 295** bodies, so
+     **277 claims must come back `insufficient`**. Absence is not denial --
+     JS3's rule E3 -- so `insufficient` is the answer and not "no
+     sponsorship".
+  3. CL5, pay. A currency figure is findable in **214 of 295** bodies, so 81
+     abstain. Example span: `$240,000—$320,000`.
+  4. CL1, still live. Checkable only where there are two captures, which is
+     the Reddit board: 140 of its 157 postings were in the 2026-10-31 state
+     and 17 were not.
+     **And this is the finding I expect to matter most: none of the four
+     shortlisted postings is on the Reddit board.** 3 are lever:spotify and
+     1 is ashby:ramp, boards for which I have exactly one capture. So the
+     liveness check cannot be run on a single posting I would actually act
+     on. I predict the matrix has to say that in the row.
+  5. CL2, new. 17 of the Reddit postings are new against the 2026-10-31
+     capture, and `first_published` gives a second, independent basis.
+  6. CL6, the planted summary. X2 writes the honest summary and a planted
+     copy with two deliberate errors: one NUMBER (a posting's total in the
+     claim differs from the sum of the trace printed beside it) and one FACT
+     (the summary says remote where the trace's own span says hybrid). CL6
+     catches the number, CL3 catches the fact, and the matrix records which
+     check caught which -- so "a check ran" is again not doing the work of
+     "a check works".
+  7. Six checks run, not three. The plan goes to 22 steps; I am not
+     predicting the edge count, because A9's prediction was wrong by one edge
+     and the reason was that I counted the edges I had written down rather
+     than the edges the plan needed.
+
+HOW IT COULD BE WRONG
+  Prediction 1 may be a misreading rather than a contradiction: Ashby may
+  intend isRemote to mean "has any remote option" and workplaceType to mean
+  "the primary arrangement", in which case 140 postings are not contradicting
+  themselves and my claim was wrong to read isRemote as "this job is remote".
+  I cannot settle that from the bytes. Either way the check earns its place,
+  because either way a claim built on isRemote alone is one I should not act
+  on -- and the matrix has to state both readings instead of picking the one
+  that makes the number look like a catch.
+
+  Prediction 4 is the uncomfortable one and I expect it to hold.
+
+PINNED BY
+  tests/test_claims.py::test_the_remote_contradiction_count
+  tests/test_claims.py::test_authorization_abstains_unless_a_span_is_quotable
+  tests/test_claims.py::test_the_planted_summary_differs_from_its_trace
+  tests/test_claims.py::test_no_shortlisted_posting_has_a_liveness_check

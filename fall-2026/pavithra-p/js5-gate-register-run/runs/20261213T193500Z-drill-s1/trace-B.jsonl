@@ -1,0 +1,16 @@
+{"t": 0.004, "watcher": "B", "step": "S1", "decision": "read memory version 1", "version": 1}
+{"t": 0.008, "watcher": "B", "step": "S2", "action": "REPLAY evidence/raw/20261125T204144Z-lever-spotify-a1.json", "board": "lever:spotify", "jobs": 96, "decision": "checked (REPLAY)"}
+{"t": 0.026, "watcher": "B", "step": "S2", "action": "REPLAY evidence/raw/20261125T204144Z-ashby-ramp-a1.json", "board": "ashby:ramp", "jobs": 183, "decision": "checked (REPLAY)"}
+{"t": 0.026, "watcher": "B", "step": "S2", "action": "REPLAY", "board": "lever:no-such-board", "decision": "failed: REPLAY: no checked list for this board in the replayed run"}
+{"t": 0.027, "watcher": "B", "step": "S3", "board": "lever:spotify", "new": 0, "still_listed": 96, "missing": 0}
+{"t": 0.13, "watcher": "B", "step": "S3", "board": "ashby:ramp", "new": 0, "still_listed": 183, "missing": 0}
+{"t": 0.411, "watcher": "B", "step": "S4", "shortlist": [{"key": "ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27", "score": 7}, {"key": "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f", "score": 6}, {"key": "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040", "score": 6}, {"key": "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c", "score": 6}], "kept": 10}
+{"t": 0.489, "watcher": "B", "step": "S6", "posting": "ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.489, "watcher": "B", "step": "S7", "posting": "ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27", "results": {"listed": "supported"}}
+{"t": 0.489, "watcher": "B", "step": "S6", "posting": "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.489, "watcher": "B", "step": "S7", "posting": "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f", "results": {"listed": "supported"}}
+{"t": 0.489, "watcher": "B", "step": "S6", "posting": "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.49, "watcher": "B", "step": "S7", "posting": "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040", "results": {"listed": "supported"}}
+{"t": 0.49, "watcher": "B", "step": "S6", "posting": "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.49, "watcher": "B", "step": "S7", "posting": "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c", "results": {"listed": "supported"}}
+{"t": 0.503, "watcher": "B", "step": "S8", "decision": "wrote version 2", "version_written": 2, "sha256": "915ca01854659134a935644d757de6d71cee24f60f69ee62a3d1b2a1dc9cb0f4"}

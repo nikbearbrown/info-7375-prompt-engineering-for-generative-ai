@@ -1,0 +1,30 @@
+evidence/signoff-refused.txt
+the human gate refusing, twice. PLAN.md 13.3.
+recorded 2026-12-07T00:30:19Z
+
+A sentence in a README is not enforced by anything, so H1 is a node in
+the graph and R1 is unreachable without SIGNOFF.md. These are the two
+ways it refuses, captured from the runner's own output.
+
+=== no SIGNOFF.md at all ===
+  python3 -m plan.runner --after-signoff     -> exit 4
+
+  [FAIL] H1->R1  signoff_names_this_commit  observed='SIGNOFF.md does not exist'
+  STOPPED  R-SIGNOFF
+  edge H1->R1 condition signoff_names_this_commit failed: observed 'SIGNOFF.md does not exist', expected 'a commit hash in SIGNOFF.md'
+
+=== a SIGNOFF.md that names no commit ===
+  python3 -m plan.runner --after-signoff     -> exit 4
+
+  [FAIL] H1->R1  signoff_names_this_commit  observed=None
+  STOPPED  R-SIGNOFF
+  edge H1->R1 condition signoff_names_this_commit failed: observed None, expected 'a commit hash in SIGNOFF.md'
+
+What this does NOT establish:
+
+  `--after-signoff` is a flag on a command line. Nothing in this folder
+  can verify that a person typed it rather than a script, and nothing
+  checks that the commit named in SIGNOFF.md is the commit the person
+  actually read. The gate makes the human's absence visible; it cannot
+  manufacture the human's attention.
+

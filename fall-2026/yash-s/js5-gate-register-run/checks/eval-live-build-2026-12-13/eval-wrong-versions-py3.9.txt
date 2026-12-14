@@ -1,0 +1,11 @@
+$ sandbox-exec -p '<deny all outbound network>' /usr/bin/python3 -B checks/eval-live-build-2026-12-13/eval_wrong_versions.py .   # 2026-12-13 14:28:38 EST
+CAUGHT  E1 CRLF output: FAILED (failures=1); failing: ['FAIL: test_my_labeled_rows_stay_byte_identical_and_the_file_stays_lf']
+CAUGHT  E2 my rows rewritten, not appended: FAILED (failures=1); failing: ['FAIL: test_my_labeled_rows_stay_byte_identical_and_the_file_stays_lf']
+CAUGHT  E3 cases already in the set not excluded: FAILED (errors=1); failing: ['ERROR: test_proposed_cases_skip_postings_already_in_the_set']
+CAUGHT  E4 controls and inconclusive lookups counted as dead: FAILED (errors=5); failing: ['ERROR: test_dead_cases_are_only_unlisted_postings_whose_lookup_answered_404', 'ERROR: test_my_labeled_rows_stay_byte_identical_and_the_file_stays_lf', 'ERROR: test_no_posting_appears_twice', 'ERROR: test_proposed_cases_skip_postings_already_in_the_set', 'ERROR: test_the_skip_draw_is_the_documented_one_over_the_whole_pool']
+CAUGHT  E5 the 404 evidence not verified: FAILED (failures=1); failing: ['FAIL: test_a_404_file_that_does_not_match_its_record_is_refused_and_nothing_is_written']
+CAUGHT  E6 a duplicate silently replaced: FAILED (failures=1); failing: ['FAIL: test_a_duplicate_is_refused_never_replaced']
+CAUGHT  E7 show cuts the text at 6,000 characters: FAILED (failures=1); failing: ['FAIL: test_show_prints_the_whole_text_so_late_eligibility_wording_is_visible']
+
+7 of 7 wrong versions caught
+exit code: 0

@@ -1,0 +1,87 @@
+A7 -- an edge condition may not require a race to reproduce
+
+Written before the code for this amendment moved. PLAN.md section 15.
+
+recorded 2026-12-07T00:48:43Z
+
+HOW IT WAS FOUND
+  By running the folder on a second machine. Everything was built and run in
+  one Linux environment; the first full run in the other one produced a
+  different answer to premortem P3.
+
+    environment A   Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39, Python 3.13.18
+    environment B   Linux-6.8.0-149-generic-aarch64-with-glibc2.35, Python 3.10.12
+
+    attempt                                      A      B
+    1  short record, one write                   0      0
+    2  8192-byte record, one write               0      0
+    3  short record, two writes per record       1      0
+
+  (Torn lines. A is committed verbatim as evidence/workers-unlocked-linux.txt;
+  B is evidence/workers-unlocked.txt.)
+
+  Both are Linux. They differ in kernel, architecture -- x86_64 against
+  aarch64 -- glibc and Python minor version. The two-write race tore a line
+  in one and not in the other, with the same code, the same corpus and the
+  same number of records.
+
+  A race is a property of a machine and a moment, and I had written an edge
+  condition that required one to happen.
+
+THE DEFECT
+  PLAN.md section 6's edge W2->R1 carries
+  unlocked_run_tore_at_least_one_line. In environment B that condition is
+  FALSE, so R-PREMORTEM stops the run and reports/run.md can never be
+  produced there.
+
+  Section 6.1 anticipated the non-reproduction and said what to do about it:
+  record it, do not loop. What section 6.1 did not notice is that it had made
+  the whole downstream of the plan conditional on a coin landing a particular
+  way, which is a different mistake from the one it was guarding against.
+
+  Weakening the condition to "the report says what happened" would make it
+  unfalsifiable -- wrong version P-W2, the thing section 9.1 exists to
+  prevent. So it has to stay falsifiable without demanding the race.
+
+THE CHANGE
+  The condition becomes unlocked_run_is_fully_recorded, which holds when:
+
+    (a) all three attempts ran and each reports a torn-line count;
+    (b) the report's verdict claims tearing if and only if some count is
+        non-zero -- a verdict saying "tearing appeared" over three zeros
+        fails, and so does one saying nothing tore while something did;
+    (c) attempts 1 and 2 report zero torn lines, which is P3's actual
+        prediction and is the part that has held in both environments.
+
+  (b) is what keeps it falsifiable. It compares the prose against the
+  numbers, which is the one thing a machine can check about an honest report.
+
+  W2 also records platform and Python version from now on, so a cross-machine
+  comparison needs no footnote. The artifact from environment A does not
+  carry them, because W2 did not record them when it was produced; that is
+  stated in README.md rather than back-filled into the file.
+
+PREDICTED EFFECT, exactly
+  1. `python3 -m plan.runner --after-signoff` in environment B stops at
+     R-SIGNOFF (SIGNOFF.md names no commit), not at R-PREMORTEM. That is the
+     only change to how the run behaves.
+  2. A doctored report is still refused: a verdict claiming tearing with
+     every count zero fails the condition.
+  3. The four currently failing tests pass -- three in tests/test_workers.py
+     and one in tests/test_readme_claims.py, all of which asserted that
+     attempt 3 tore.
+  4. tests/test_workers.py gains a test over environment A's artifact
+     asserting attempt 3 DID tear there, so the trigger is still evidenced
+     rather than quietly dropped.
+  5. The plan stays 15 steps and 26 edges; no other condition changes.
+
+HOW IT COULD BE WRONG
+  (c) is a claim about both environments drawn from two runs. If a third
+  environment tears on attempt 1 or 2, the condition fails there and P3 was
+  wrong about the atomicity of a single short append -- which would be worth
+  more than this amendment is.
+
+PINNED BY
+  tests/test_workers.py::test_the_report_verdict_matches_the_numbers
+  tests/test_workers.py::test_a_verdict_that_claims_tearing_with_no_torn_lines_is_refused
+  tests/test_workers.py::test_attempt_three_tore_in_the_other_environment
