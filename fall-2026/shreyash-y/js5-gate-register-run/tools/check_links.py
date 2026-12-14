@@ -22,7 +22,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ["README.md", "APPROVAL.md", "REGISTER.md", "CONTROLLED-FAILURE.md", "CLAIMS.md", "SOURCES.md",
-        "FRICTIONAL.md"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "packet").glob("*.md"))
+        "FRICTIONAL.md", "CLAUDE-CODE-LOG.md"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "packet").glob("*.md"))
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
 GH_RE = re.compile(r"^https://github\.com/shreyashyadav1/info-7375-prompt-engineering-for-generative-ai/"
                    r"(?:blob|tree)/([0-9a-f]{40})/(.+?)(?:#.*)?$")

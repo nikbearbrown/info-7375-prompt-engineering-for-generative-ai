@@ -5,7 +5,8 @@ agent (a subagent, `claude-opus-5-5`) to grade the folder as the TA would. It wa
 rubric, and earlier feedback on his work for calibration (details redacted, see below). It worked on
 `git archive` copies in the session's scratchpad and left the repository unchanged. It ran for about 604 s,
 finishing at about 20:50 EST. **This is an estimate by Claude, not the TA's grade.** The report is copied
-below unedited, except for three redactions. What was done about it is in [FRICTIONAL.md](../FRICTIONAL.md), Part 2.
+below unedited, except for three redactions. What was done about it is in [CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md), Claude Code's log, which was Part 2 of FRICTIONAL.md until it
+was moved out.
 
 **Redacted on 2026-12-13 at about 22:02 EST, at Shreyash's request** ([`inputs/answers-round7-2026-12-13.md`](../inputs/answers-round7-2026-12-13.md)): a past grade and a past
 deduction, in two places in the report and one in this header. The unredacted text is still in this branch's git history

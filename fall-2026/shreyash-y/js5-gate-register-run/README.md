@@ -116,7 +116,7 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | Part 4: graph, packet, audit note | [CLAIMS.md](CLAIMS.md) and [`claims.json`](claims.json); the ten documents in [`packet/`](packet/); the [audit note](packet/audit-note.md) with the Gap Account |
 | Part 5: the decision | [`packet/transfer-reflection.md`](packet/transfer-reflection.md) |
 | Part 6: the sign-off | [below](#sign-off--job-search-agent-5) |
-| Sources, frictions | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
+| Sources, frictions | [SOURCES.md](SOURCES.md); [FRICTIONAL.md](FRICTIONAL.md), Shreyash's entries only; [CLAUDE-CODE-LOG.md](CLAUDE-CODE-LOG.md), Claude Code's log |
 
 ## Language and toolchain
 
@@ -171,7 +171,8 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 20:56–20:58 | misquotes of Shreyash's words fixed (REGISTER.md E1, E3, E4, E5, A1, the round-1b list; CONTROLLED-FAILURE.md D); his four conditions saved; the race-count script; the review's exact command | the commit after `d356a39` |
 | 21:00–21:41 | **Shreyash ran three checks himself** (362 OK, 8 of 8, 15 of 15) and sent his final words: what he checked, what is still missing, decision narrow, transfer reflection, Frictional entry 3 and **his signature on the submission, not on full operation** | `9bd0c97`, the final commit |
 | 21:45–21:55 | the same helper agent re-graded `41f45ce`: an estimated 95/100 ([second grade estimate](evidence/grade-estimate-2-2026-12-13.md)) | n/a |
-| 22:02–22:1x | Shreyash's last words: remove his past grade from the final version, his "How", his Gap Account, a Frictional line, his claim-edge judgment, tracker and inputs retention, and **his approval of the final commit, push and submission, not full operation**; then the final privacy scan and checks | the final commit |
+| 22:02–22:05 | Shreyash's last words: remove his past grade from the final version, his "How", his Gap Account, a Frictional line, his claim-edge judgment, tracker and inputs retention, and **his approval of the final commit, push and submission, not full operation**; then the final privacy scan and checks | `ccb8724` |
+| 22:07–22:09 | after his JS4 grade, on his "Yes, move it": Claude Code's log moved out of FRICTIONAL.md into [CLAUDE-CODE-LOG.md](CLAUDE-CODE-LOG.md), unchanged, so FRICTIONAL.md holds only his four entries | the final commit |
 
 ## What Shreyash decided at the end
 

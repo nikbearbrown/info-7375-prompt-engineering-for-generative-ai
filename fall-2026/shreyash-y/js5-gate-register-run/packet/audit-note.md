@@ -196,7 +196,7 @@ that reads only the packet, it is a *structural gap for this review*.
     the evaluation set is weak evidence about new postings. Claim G6.
 15. **The Linear posting's queue reason is incomplete.** The frozen queue gives only "S4 hold" for the
     Linear posting, although its location claim also failed.
-    [FRICTIONAL.md, part 2](../FRICTIONAL.md#part-2--claude-codes-log).
+    [CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
 
 ## 7. The sign-off
 

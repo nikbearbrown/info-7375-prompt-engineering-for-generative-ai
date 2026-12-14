@@ -17,10 +17,17 @@ Scope: every file git tracks in this folder (642 files), searched with git grep.
 
 Scope: the staged final tree (git grep --cached).
 
-- Shreyash's past grade or the TA's deduction: **none left** (searched: 98.5, "took 0.5 off", "JS2 TA", "0.5 off for"). Both
+- Shreyash's past grade or the TA's deduction: **none left** (searched for the grade's number and the deduction's wording; the search terms are not
+  repeated here, because they would repeat the grade). Both
   grade reports now carry redaction notes. The unredacted text is still in git history (`d3c13b9`), and he chose not to have
   the history rewritten.
 - Real email or school domain: none.
 - Credential patterns outside the tests, `data/` and `runs/`: none.
 - Absolute local paths in files changed since `d356a39`: none.
 - Phone numbers other than the fictional 555 number: none.
+
+## Third scan, before the final commit after the Frictional move
+
+- The second scan's own line had listed the grade's number among its search terms. That line is reworded, and the
+  number is in no file of the final version. The older wording stays in git history (`ccb8724`).
+- Past grade or deduction, real email or school domain, credentials outside the tests, `data/` and `runs/`: none.
