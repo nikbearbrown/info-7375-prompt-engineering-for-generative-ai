@@ -96,7 +96,7 @@ Left out: caches, credentials (there are none), my real résumé, and my Claude 
 
 ## Sign-off — Job-Search Agent 5
 
-*Drafted by Claude Code from the record. Varnika read it; her decision to sign or withhold is on the last line.*
+*Drafted by Claude Code from the record. I read it; my decision, withhold, and my reason are mine.*
 
 ```text
 Sign-off — Job-Search Agent 5
@@ -143,5 +143,8 @@ Not claiming:
   - That an empty queue of findings means a sound agent.
   - That deleting files removes the data: Git history keeps it.
 
-Signed or withheld: ____________ (name, date)
+Signed or withheld: WITHHELD — Varnika M, 2026-12-13
 ```
+
+**Why I withheld, in my own words:** I would withhold the sign-off for now because the fixes made after the review have not
+been reviewed independently. I also have not checked the queued postings or the employers' terms of use.

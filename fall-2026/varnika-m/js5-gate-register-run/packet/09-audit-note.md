@@ -59,8 +59,15 @@ For each gap, one question: would a better prompt, a second run, a differently b
 
 ### Structural gaps for this review (owing to what kind of reviewer it is)
 
-*(Varnika's own words go here: what a model reading only these files could never reach. Ideas: whether my one-minute
-review of each posting was a real judgment; what I would accept for my own job search; who bears the consequence.)*
+*In my own words:*
+
+> The reviewer could read my records, but it could not know whether I carefully judged each job or whether those jobs would
+> actually be right for a real person. I am the one who would face the consequences of using the agent. The reviewer does not
+> make that decision for me.
+
+**Would a second review close these?** No. A second read-only review of the same files, by the same kind of reviewer, sees the
+same records. Evidence that could help: someone watching me review, or a real candidate's own judgment of the postings.
+The person accountable for the decision now is me.
 
 ## 6. Sign-off
 

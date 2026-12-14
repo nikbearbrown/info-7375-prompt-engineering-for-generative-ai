@@ -15,16 +15,29 @@ Packet: [01 brief](01-brief.md) · [02 data-boundary](02-data-boundary.md) · [0
 
 ## My decision
 
-*(Varnika's own words: ship, narrow, defer, or stop, for my own use of this agent, and why.)*
+**NARROW.** *In my own words:*
+
+> I would use this agent only as a first filter, not to decide which jobs I should apply for. I would read every posting myself,
+> especially anything involving work authorization or security clearance. The five constructed postings that passed the filter
+> showed me that I cannot rely on it to catch everything.
+
+Evidence: the five fool attempts in [../eval/RESULTS.md](../eval/RESULTS.md); the clearance flag catching 15 of 19
+([../CLAIMS.md](../CLAIMS.md), C6b).
 
 ## One task I will hand to an agent more readily after this work
 
-*(Varnika's own words, pointing to evidence in this packet.)*
+> I would let an agent remove clearly unsuitable postings and explain why it skipped them, as long as I can check its reasons.
+
+Evidence: 1,001 of 1,057 skipped, each with the rule that failed; 25 of 25 real must-skip items skipped ([../eval/RESULTS.md](../eval/RESULTS.md)).
 
 ## One task I will keep practicing myself
 
-*(Varnika's own words, pointing to evidence in this packet.)*
+> I will decide whether a job is actually right for me and whether I meet its requirements.
+
+Evidence: the 7 escalated postings that only a candidate can answer (REGISTER.md section 5), and my own Gap Account
+([09-audit-note.md](09-audit-note.md)).
 
 ## The decision that stays human
 
-*(Varnika's own words.)*
+*(Not answered separately. My answer just above, deciding whether a job is right for me and whether I meet its requirements,
+is that decision. The controlled recovery I cite is in [../controlled-failure/README.md](../controlled-failure/README.md).)*
