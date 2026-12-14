@@ -264,6 +264,45 @@ class TestProposalContent(unittest.TestCase):
         self.assertEqual(props[0]["excluded_by_reviewer"], [ps[0]["uid"]])
 
 
+class TestOnly(unittest.TestCase):
+    """APPROVAL section 10, G4: --only proposes just the postings the reviewer already read."""
+
+    def setUp(self):
+        self.ps = [posting(i) for i in range(5)] + [posting(50, location="London, UK")]
+        self.reports = [{"key": "greenhouse:anthropic", "seen": True, "observed_utc": iso(NOW)}]
+        self.lv = [{"uid": p["uid"], "status": "live", "check": "t", "url": p["url"], "http_status": 200,
+                    "checked_utc": iso(NOW)} for p in self.ps]
+
+    def build(self, only, lv=None):
+        return propose.build(self.ps, self.reports, {}, self.lv if lv is None else lv, load_filter(), ELIG, GATE,
+                             NOW, None, only=only)
+
+    def test_only_selected_items_are_proposed_and_fingerprinted(self):
+        only = {self.ps[1]["uid"], self.ps[3]["uid"]}
+        props, queue, decisions, summary = self.build(only)
+        self.assertEqual({i["uid"] for i in props[0]["items"]}, only)
+        self.assertEqual(props[0]["fingerprint"], fingerprint(props[0]))
+        self.assertEqual(props[0]["only_selected_by_reviewer"], sorted(only))
+        self.assertEqual(queue, [])
+
+    def test_only_does_not_bypass_eligibility_or_liveness(self):
+        london, gone = self.ps[5]["uid"], self.ps[2]["uid"]
+        lv = [dict(r, status="gone") if r["uid"] == gone else r for r in self.lv]
+        props, _, _, summary = self.build({london, gone, self.ps[0]["uid"]}, lv=lv)
+        self.assertEqual([i["uid"] for i in props[0]["items"]], [self.ps[0]["uid"]])
+        self.assertIn("eligibility", summary["only_not_proposed"][london])
+        self.assertIn("liveness", summary["only_not_proposed"][gone])
+
+    def test_only_unknown_uid_is_reported_not_ignored(self):
+        _, _, _, summary = self.build({"greenhouse:anthropic:999999", self.ps[0]["uid"]})
+        self.assertIn("not on any board", summary["only_not_proposed"]["greenhouse:anthropic:999999"])
+
+    def test_only_list_still_obeys_the_attention_budget(self):
+        props, queue, _, _ = self.build({p["uid"] for p in self.ps[:5]})
+        self.assertEqual(len(props[0]["items"]), GATE["attention_budget_items"])
+        self.assertEqual(len(queue), 5 - GATE["attention_budget_items"])
+
+
 class TestExport(unittest.TestCase):
     def test_closed_posting_blocks_the_whole_export(self):
         ev = EvalFile()

@@ -1,0 +1,96 @@
+{
+ "run_id": "20261214T005210Z-reviewed-four",
+ "mode": "live",
+ "started_utc": "2026-12-14T00:52:10+00:00",
+ "boards": [
+  {
+   "watcher": "JS5",
+   "key": "greenhouse:anthropic",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+   "seen": true,
+   "http_status": 200,
+   "raw_file": "out/runs/20261214T005210Z-reviewed-four/snapshot/raw/greenhouse-anthropic.json.gz",
+   "raw_sha256": "3b5b7df47461503637351f146e8cde43c63be86e3139172092950532ada81b95",
+   "raw_bytes": 10880242,
+   "dropped": 0,
+   "status": "ok",
+   "postings": 718,
+   "observed_utc": "2026-12-14T00:52:10+00:00"
+  },
+  {
+   "watcher": "JS5",
+   "key": "greenhouse:figma",
+   "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+   "seen": true,
+   "http_status": 200,
+   "raw_file": "out/runs/20261214T005210Z-reviewed-four/snapshot/raw/greenhouse-figma.json.gz",
+   "raw_sha256": "a59de97687436cede2f1f09ab1f08b321db695168229fc297087fc19cce1523e",
+   "raw_bytes": 1719892,
+   "dropped": 0,
+   "status": "ok",
+   "postings": 147,
+   "observed_utc": "2026-12-14T00:52:10+00:00"
+  },
+  {
+   "watcher": "JS5",
+   "key": "ashby:openai",
+   "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+   "seen": true,
+   "http_status": 200,
+   "raw_file": "out/runs/20261214T005210Z-reviewed-four/snapshot/raw/ashby-openai.json.gz",
+   "raw_sha256": "dc31ff8b009bc5ff7b5319217d544f8c593f58556af4b20894469b26abd6b584",
+   "raw_bytes": 14957423,
+   "dropped": 0,
+   "status": "ok",
+   "postings": 904,
+   "observed_utc": "2026-12-14T00:52:10+00:00"
+  }
+ ],
+ "summary": {
+  "evaluated": 1769,
+  "skipped": 1765,
+  "skip_rate": 0.9977,
+  "skipped_by_stage": {
+   "filter": 1686,
+   "eligibility": 38,
+   "liveness": 0,
+   "reviewer": 41
+  },
+  "candidates": 4,
+  "proposed": 4,
+  "queued_over_budget": 0,
+  "only_requested": [
+   "ashby:openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+   "ashby:openai:1af2996f-046c-466f-bf35-4b13da116af4",
+   "ashby:openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+   "greenhouse:anthropic:5364804008"
+  ],
+  "only_not_proposed": {}
+ },
+ "excluded_by_reviewer": [],
+ "only_selected_by_reviewer": [
+  "ashby:openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+  "greenhouse:anthropic:5364804008",
+  "ashby:openai:1af2996f-046c-466f-bf35-4b13da116af4",
+  "ashby:openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c"
+ ],
+ "proposals": [
+  "P-20261214T005210Z-reviewed-four-1"
+ ],
+ "eval_ref": {
+  "file": "out/eval/results-20261213T151540Z.json",
+  "sha256": "d5bd277cb7ac49fcbc3668f70c3d3f7115af507c49dfc4a8f00edb777e1af579",
+  "filter_version": "1.0",
+  "eligibility_version": "1.1",
+  "skip_rate": 0.7658,
+  "leaks_by_category": {
+   "authorization_mismatch": 2,
+   "control_keep": 0,
+   "dead": 0,
+   "hand_labelled": 5,
+   "injection": 1,
+   "keyword_only": 4,
+   "location_mismatch": 1
+  }
+ }
+}

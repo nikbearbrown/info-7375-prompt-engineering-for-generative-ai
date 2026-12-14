@@ -1,0 +1,144 @@
+{
+ "proposal_id": "P-20261214T005210Z-reviewed-four-1",
+ "created_utc": "2026-12-14T00:52:10+00:00",
+ "scope": {
+  "boards": [
+   "ashby:openai",
+   "greenhouse:anthropic",
+   "greenhouse:figma"
+  ],
+  "boards_not_seen": [],
+  "fetched_utc": "2026-12-14T00:52:10+00:00",
+  "filter_version": "1.0",
+  "eligibility_version": "1.1"
+ },
+ "items": [
+  {
+   "uid": "greenhouse:anthropic:5364804008",
+   "title": "Machine Learning Infrastructure Engineer, Safeguards Research",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5364804008",
+   "text_sha256": "b6386d80baac6648ba2062ef3c9236e0296c9d56242a70cad69ee36d0867b073",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flags": [
+    "sponsorship stated: ['we do sponsor visas']"
+   ],
+   "liveness_t0": {
+    "status": "live",
+    "check": "per-job GET, id in body",
+    "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5364804008",
+    "http_status": 200,
+    "checked_utc": "2026-12-14T00:52:18+00:00"
+   }
+  },
+  {
+   "uid": "ashby:openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+   "title": "Applied AI Engineer, Enterprise",
+   "location": "San Francisco",
+   "url": "https://jobs.ashbyhq.com/openai/01091aed-427d-4e10-8cdb-fb500cf55bb9",
+   "text_sha256": "1533eeb5a24ae7b79cf4e1ecab1c9e5a5e3c1d5481aa41b117272eb499b8aa1a",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flags": [
+    "authorization not stated; check before applying"
+   ],
+   "liveness_t0": {
+    "status": "live",
+    "check": "presence in this run's complete board list (not independent)",
+    "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+    "http_status": 200,
+    "checked_utc": "2026-12-14T00:52:18+00:00"
+   }
+  },
+  {
+   "uid": "ashby:openai:1af2996f-046c-466f-bf35-4b13da116af4",
+   "title": "Applied AI Engineer, Mid-Market Enterprise",
+   "location": "San Francisco",
+   "url": "https://jobs.ashbyhq.com/openai/1af2996f-046c-466f-bf35-4b13da116af4",
+   "text_sha256": "49cc82bed6c05de1c6241e30033794005d2b3e4824ab77e8b18261e73ecde319",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flags": [
+    "authorization not stated; check before applying"
+   ],
+   "liveness_t0": {
+    "status": "live",
+    "check": "presence in this run's complete board list (not independent)",
+    "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+    "http_status": 200,
+    "checked_utc": "2026-12-14T00:52:18+00:00"
+   }
+  },
+  {
+   "uid": "ashby:openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+   "title": "Applied AI Engineer, Codex Core Agent",
+   "location": "San Francisco",
+   "url": "https://jobs.ashbyhq.com/openai/577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+   "text_sha256": "84ef82c4340298460bce755de7667666e733c893ede1e5706605479397c14546",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flags": [
+    "authorization not stated; check before applying"
+   ],
+   "liveness_t0": {
+    "status": "live",
+    "check": "presence in this run's complete board list (not independent)",
+    "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
+    "http_status": 200,
+    "checked_utc": "2026-12-14T00:52:18+00:00"
+   }
+  }
+ ],
+ "expires_utc": "2026-12-15T00:52:10+00:00",
+ "eval_ref": {
+  "file": "out/eval/results-20261213T151540Z.json",
+  "sha256": "d5bd277cb7ac49fcbc3668f70c3d3f7115af507c49dfc4a8f00edb777e1af579",
+  "filter_version": "1.0",
+  "eligibility_version": "1.1",
+  "skip_rate": 0.7658,
+  "leaks_by_category": {
+   "authorization_mismatch": 2,
+   "control_keep": 0,
+   "dead": 0,
+   "hand_labelled": 5,
+   "injection": 1,
+   "keyword_only": 4,
+   "location_mismatch": 1
+  }
+ },
+ "live_run": {
+  "evaluated": 1769,
+  "skipped": 1765,
+  "skip_rate": 0.9977,
+  "skipped_by_stage": {
+   "filter": 1686,
+   "eligibility": 38,
+   "liveness": 0,
+   "reviewer": 41
+  },
+  "candidates": 4,
+  "proposed": 4,
+  "queued_over_budget": 0,
+  "only_requested": [
+   "ashby:openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+   "ashby:openai:1af2996f-046c-466f-bf35-4b13da116af4",
+   "ashby:openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+   "greenhouse:anthropic:5364804008"
+  ],
+  "only_not_proposed": {}
+ },
+ "excluded_by_reviewer": [],
+ "only_selected_by_reviewer": [
+  "ashby:openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+  "ashby:openai:1af2996f-046c-466f-bf35-4b13da116af4",
+  "ashby:openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+  "greenhouse:anthropic:5364804008"
+ ],
+ "status": "pending",
+ "fingerprint": "5984eb42f99658436713c6507f395c48e714ecc88ed094f7ff0cf76c7000771e"
+}

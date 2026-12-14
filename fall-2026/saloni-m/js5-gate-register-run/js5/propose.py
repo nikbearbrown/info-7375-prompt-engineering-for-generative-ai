@@ -4,6 +4,7 @@ are JS4's code (js5/boards.py, js5/filter.py, js5/checks.py).
     python3 -m js5.propose                       # live: 3 board GETs + per-posting liveness GETs
     python3 -m js5.propose --seeded ../js3-filter-tool-score/out/snapshots/20261126T162725Z
     python3 -m js5.propose --exclude <uid> ...   # a reviewed recovery: re-propose without these
+    python3 -m js5.propose --only <uid> ...      # only postings the reviewer already read (APPROVAL section 10, G4)
 
 Writes out/runs/<stamp>/ (run.json, decisions.jsonl: one line per posting, no posting text) and
 out/proposals/P-<stamp>-1.json (+ -queue.json when more pass than one review can cover).
@@ -53,7 +54,8 @@ def latest_eval_ref(filter_version, eligibility_version):
     return None
 
 
-def build(postings, reports, raw_desc, live_records, flt, elig_cfg, gate_cfg, now, eval_ref, exclude=(), run_id=None):
+def build(postings, reports, raw_desc, live_records, flt, elig_cfg, gate_cfg, now, eval_ref, exclude=(), run_id=None,
+          only=None):
     """Pure: returns (proposals, queue, decisions, summary). No I/O, so the tests can call it."""
     seen_keys = {r["key"] for r in reports if r["seen"]}
     fetched = max((r.get("observed_utc") or iso(now)) for r in reports) if reports else iso(now)
@@ -73,6 +75,8 @@ def build(postings, reports, raw_desc, live_records, flt, elig_cfg, gate_cfg, no
             d.update(stage="eligibility", outcome="skip", why=e["reasons"])
         elif p["uid"] in exclude:
             d.update(stage="reviewer", outcome="skip", why=["excluded by the reviewer in a recovery (--exclude)"])
+        elif only is not None and p["uid"] not in only:
+            d.update(stage="reviewer", outcome="skip", why=["not in the reviewer's --only list (stays for a later review)"])
         else:
             lv = live.get(p["uid"])
             status = lv["status"] if lv else "unknown"
@@ -112,11 +116,19 @@ def build(postings, reports, raw_desc, live_records, flt, elig_cfg, gate_cfg, no
                "skipped_by_stage": {st: sum(d["outcome"] == "skip" and d["stage"] == st for d in decisions)
                                     for st in ("filter", "eligibility", "liveness", "reviewer")},
                "candidates": len(candidates), "proposed": len(batch), "queued_over_budget": len(rest)}
+    if only is not None:
+        # every uid the reviewer asked for is accounted for: proposed, or skipped with the stage that skipped it
+        found = {d["uid"]: d for d in decisions}
+        summary["only_requested"] = sorted(only)
+        summary["only_not_proposed"] = {u: (f"{found[u]['stage']}: {found[u].get('why')}" if u in found
+                                            else "not on any board seen in this run")
+                                        for u in sorted(only) if u not in {c[0]["uid"] for c in batch}}
     proposals = []
     if batch:
         prop = {"proposal_id": f"P-{run_id or stamp(now)}-1", "created_utc": iso(now), "scope": scope, "items": items,
                 "expires_utc": expires, "eval_ref": eval_ref, "live_run": summary,
-                "excluded_by_reviewer": sorted(exclude), "status": "pending"}
+                "excluded_by_reviewer": sorted(exclude), "only_selected_by_reviewer": sorted(only) if only is not None else None,
+                "status": "pending"}
         prop["fingerprint"] = fingerprint(prop)
         proposals.append(prop)
     queue = [{"uid": p["uid"], "title": scrub(p["title"]), "score": s["score"], "why": "over attention budget"}
@@ -128,6 +140,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeded", help="a saved JS3 snapshot folder: no network (SEEDED)")
     ap.add_argument("--exclude", nargs="*", default=[], help="uids the reviewer removed (recovery)")
+    ap.add_argument("--only", nargs="*", default=None, help="propose only these uids (reviewer already read them)")
     ap.add_argument("--label", default="")
     a = ap.parse_args(argv)
     why = paused()
@@ -159,7 +172,8 @@ def main(argv=None):
     flt = load_filter()
     raw_desc = raw_descriptions(reports)
     pre = [p for p in postings if score(p, flt)["decision"] == "keep"
-           and eligibility.check(p, elig_cfg)["decision"] != "skip" and p["uid"] not in a.exclude]
+           and eligibility.check(p, elig_cfg)["decision"] != "skip" and p["uid"] not in a.exclude
+           and (a.only is None or p["uid"] in a.only)]
     pre.sort(key=lambda p: (-score(p, flt)["score"], p["uid"]))  # best first, in case the GET budget runs out
     live_records = []
     if not a.seeded and pre:
@@ -167,9 +181,10 @@ def main(argv=None):
                                        {p["uid"] for p in postings})
     eval_ref = latest_eval_ref(flt["filter_version"], elig_cfg["eligibility_version"])
     proposals, queue, decisions, summary = build(postings, reports, raw_desc, live_records, flt, elig_cfg, gate_cfg,
-                                                 now, eval_ref, set(a.exclude), run_id)
+                                                 now, eval_ref, set(a.exclude), run_id,
+                                                 set(a.only) if a.only is not None else None)
     run = {"run_id": run_id, "mode": f"SEEDED from {a.seeded}" if a.seeded else "live", "started_utc": iso(now),
-           "boards": reports, "summary": summary, "excluded_by_reviewer": a.exclude,
+           "boards": reports, "summary": summary, "excluded_by_reviewer": a.exclude, "only_selected_by_reviewer": a.only,
            "proposals": [p["proposal_id"] for p in proposals], "eval_ref": eval_ref}
     policy.write_bytes(os.path.join(run_dir, "run.json"), dumps(run))
     policy.write_bytes(os.path.join(run_dir, "decisions.jsonl"),

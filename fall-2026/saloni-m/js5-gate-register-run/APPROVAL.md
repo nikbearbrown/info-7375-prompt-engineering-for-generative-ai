@@ -170,6 +170,8 @@ not through the board parser that built the proposal.
 | G2 | same | ties in score are broken round-robin across boards, then by uid | the same sheet had 8 of 8 items from OpenAI. 46 candidates tied at score 5, and sorting ties by uid puts every `ashby:` before every `greenhouse:`, so the attention budget could never show a Greenhouse posting |
 | G3 | same | A8 also refuses a proposal made under rules older than the current ones | after G1 the v1.0 proposal was still "ready": its own evaluation file matched its own rules. A rule change should stop an old yes from counting. `gate show` on it now says **refuse** |
 
+| G4 | 2026-12-14 ~00:55 (7:55 pm ET on 12-13), after two refused batches | `js5.propose --only <uid> …`: a proposal may hold only postings the reviewer has already read. They still go through the full pipeline: board fetch, filter, eligibility, fresh T0 liveness, a new fingerprint, and the whole gate (A1–A9). A listed uid that is not proposed is reported with the stage that dropped it, never silently ignored. The list still obeys the attention budget. Saloni chose this (Option B); Claude Code implemented it; tests `TestOnly` | §7's refill rule turned each review into a new one. After refusing `P-20261214T003444Z-after-escalation-clean-1` (keep 2 of 8) and `P-20261214T004544Z-after-refusal-1` (keep 4 of 8, plus 1 escalated), each re-proposal refilled to 8 with postings I had not read. Re-reading 6 new postings per round to approve 4 I had already checked would make the review less careful, not more. The other 30 queued postings are not dropped: they stay in the queue for a later review |
+
 The first proposal (`P-20261213T151416Z-live-1`) and its run are kept as they were.
 
 ## 11. What happened (added after the runs, 2026-12-13)
