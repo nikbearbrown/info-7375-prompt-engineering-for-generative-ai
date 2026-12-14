@@ -26,7 +26,7 @@ outbox/ is written only by the handoff command; it joins approvals.tsv on GATE.m
 
 ## §4 Two live writers
 Stale-write rejection: agent/memory.py, lines 253 and 262. JS4 showed it only in seeded runs and lost 0.5 for that.
-Live' means two agent processes running at once, both having read the same state version, each attempting its state write. I expect: the first write lands as the next version; the second is rejected as stale, its run ends incomplete, and no partial state or notes entry from it survives. The demo prints the state version each run read; if the two runs did not overlap, the demo is rerun, not reported.
+'Live' means two agent processes running at once, both having read the same state version, each attempting its state write. I expect: the first write lands as the next version; the second is rejected as stale, its run ends incomplete, and no partial state or notes entry from it survives. The demo prints the state version each run read; if the two runs did not overlap, the demo is rerun, not reported.
 
 ## §5 Evaluation
 The pool is the 20 sealed postings, defined before labeling. Both the labeling tool and the judge-chat tool need a "final" mode. Hand-verdict rules: FILTER.md §5, version 2.1 (which clarified that years under "Preferred qualifications" don't count against a posting, SEAL.md §10). A posting I cannot label is marked unclear, counted in every denominator, and never counted as a fit or a miss; no posting is excluded after labeling begins.

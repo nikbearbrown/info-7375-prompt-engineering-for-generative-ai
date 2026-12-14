@@ -29,3 +29,17 @@ Added 2026-12-13: setup facts and findings from Claude's notes of 2026-12-12. Re
 **What I understand now / still do not understand:** about -B: it may not reach child processes, so "no cache files" is a claim I can't yet make. Unresolved: the cache cause, untested because valid cache already existed.
 
 **Evidence and next step:** FINAL-CP1 commit 13e0645a; FINAL-CP2 commit 161a2f59; 693 tests OK.
+
+**Date and what I was working on:** 2026-12-13 — reviewing CP3, closing the gaps before labeling, Build 1, and labeling the 20 sealed postings.
+
+**I tried / expected:** review FINAL-CP3 in the morning; then the labeling build; then blind labels. I expected 20 quick calls; each one needed the three parts checked in order, and rushing was the main risk.
+
+**What happened:** The review found missing attribution, two claims ahead of the commit, and three gaps to close before labeling. I fixed them in FINAL-CP4, 2949c628, at 14:20: the SEAL.md amendment; judge prompt v1 (JS1's revision, hash 45c7d524…, matching the source file); the sealed file's hash, 62174255…; label_final_cases.md; the saved Build 1 prompt. Claude Code's Build 1: I accepted its plan with its nine defaults, plus three changes of my own — one fixed refusal line; the two rules it can't enforce listed in its report; list kept. Tests went from 693 to 701, verify printed ok. It broke its own code 7 ways in a scratch copy, and each break was caught by a new test. Independent check: 701 OK on Python 3.13 and 3.12; on 3.11, 700 pass plus the one known failure; 0 of the 20 sealed ids appear in the changed files. FINAL-CP5, a2ab358f, at 14:46, after my own test run. Labeling: 20 postings labeled in ~/final-vault, check printed ok, file made read-only. Hash eac8039b…, FINAL-CP6 eaf35ae8, at 19:26.
+
+**What I did next:** I told Claude I was rushing and didn't know how to do step B; we slowed down to small steps. I chose VS Code over nano; we disabled its extensions so no AI tool would see the labels, and made the Tab characters visible and real.
+
+**What Claude or another person contributed:** the review, the Build 1 prompt, the lists of facts, the labeling walkthrough, the VS Code precautions, and the independent checks. Mine: every decision, the amendments, the labels.
+
+**What I understand now / still do not understand:** Blindness is mostly precautions around the tool, not in it — extensions off, tabs visible, read-only file. Still open: the judge chats and what they do to prediction #2.
+
+**Evidence and next step:** FINAL-CP4 2949c628; FINAL-CP5 a2ab358f; FINAL-CP6 eaf35ae8; labels' hash eac8039b…. Next: the evaluation build.

@@ -3,6 +3,8 @@
 **Author:** Prasad Shinde · **Written:** 2026-12-13, before the labeling build.
 Each case states what the tool must do. The build is checked against this file; a case that behaves otherwise is a failed case, not a reason to edit this file after the fact.
 
+Added 2026-12-13: the case list came from Claude's pointers of 2026-12-13; the expected results and their wording are mine.
+
 ## L1 — final mode shows the posting and nothing about it
 `show N` in final mode prints exactly four things: the posting's board key and id, its cleaned title, its location, and its text. It prints no verdict, no score, no filter condition, no URL, no date, and no group. The labeler sees the posting the way a reader would, with nothing that hints at how the rules or the judge treated it.
 

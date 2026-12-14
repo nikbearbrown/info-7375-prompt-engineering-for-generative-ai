@@ -8,7 +8,7 @@ Base rates: the 20 are 15 "product" and 5 "other" (SEAL.md §4). JS3's held-out 
 - I'm wrong if: the count is not 1.
 
 ## Before: full system vs rules alone on missed fits (2026-12-12)
-The judge sees every posting the rules kept and every posting in the 15-row rejection sample (FINAL_CONTRACT §5), so catching a rules-miss is possible. With ~1 fit expected in the pool, there is little room to miss fewer.
+The judge sees every posting the rules kept and every posting in the up-to-15 rejection sample (FINAL_CONTRACT §5), so catching a rules-miss is possible. With ~1 fit expected in the pool, there is little room to miss fewer.
 - Expected: the full system misses the same number of fits as rules alone.
 - Confidence: 60%
 - I'm wrong if: the judge catches a fit the rules rejected, or rejects a fit the rules kept.

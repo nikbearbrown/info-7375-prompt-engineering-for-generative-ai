@@ -21,3 +21,8 @@ Continuity is the claim: the loop has memory across assignments, and resetting i
 Facts: 3.11.18 fails one test (test_hand_and_heldout_cannot_be_combined). 3.12.16 and 3.13.18 pass on Linux; 3.13.17 and 3.16.0a1 pass on my Mac. 3.9.6 gives 41 errors and 1 failure. The likely cause is a change to Python's argument parser in 3.12. The 3.11 failure came from Claude's experiment in a Linux scratch copy.
 Options: (a) say "3.12 or later"; (b) add an explicit check so 3.11 works — a small build and a test.
 I chose (b). A stranger on 3.11 shouldn't fail a demo over an argument-parser change; the fix is small and gets a test.
+
+## D4 — 2026-12-13 — when to push
+Facts: the stranger run is Wednesday, Dec 16, and running it from a fresh clone means the folder has to be on GitHub by then. The course's GitHub page: "A local-only commit is not a GitHub posting." JS5's lesson: verify a push on GitHub by its hash; merge origin/main, don't rebase.
+Options: push before Wednesday and again at the end; or push only at the end and give the stranger a zip.
+I chose push only at the end, and give the stranger a zip, because I don't want to risk anyone copying my project before the deadline. Trade-off accepted: the stranger run tests a zip of the committed tree, not a fresh clone, and STRANGER-RUN.md will say so plainly. The final push still gets verified on GitHub by its hash.
