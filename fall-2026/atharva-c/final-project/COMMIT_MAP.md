@@ -1,0 +1,44 @@
+# COMMIT_MAP
+
+The final project was built in a local repository and copied onto this branch (`atharva-final-project`, started from `atharva-js5-gate-register-run` at `7d508a01`) with `git cherry-pick -x`, the same way as JS4 and JS5. Cherry-picking gives every commit a new hash but keeps its original author date, message and content; this folder is identical to the local one (same git tree). The documents cite the **local** hashes. This table maps each one to its commit on this branch, and every commit message here ends with `(cherry picked from commit <local hash>)`. This file was added after the commits it maps, and changes no other file.
+
+| Local hash (cited in docs) | This branch | Date | Commit |
+|---|---|---|---|
+| `1cb811f` | `001c5ce0` | 2026-12-13 | Seeded Faults: three committed TLC slices (dev Jan 1-10, held-out Jan 11-20, reserve Jan 21-31) and the 16-fault catalogue (8 dev, 8 held-out), set aside before any suite was generated |
+| `ecef57f` | `2a80337d` | 2026-12-13 | Seeded Faults: contract, premortem, budget, owners, 11 failure cases with predictions, and tests, before any sf/ code (tests fail on import) |
+| `f8b6d76` | `5a1d0076` | 2026-12-13 | Seeded Faults: sf/ implementation (policy, spec, sandbox, faults, proposers, loop, gate, propose, approve, export, evaluate). 25/25 tests. |
+| `fc09f0c` | `5228c484` | 2026-12-13 | Seeded Faults: failcases runner (first run: 10 held, 1 broke = FC09 shuffle; FC10 prediction wrong, caught), revise (the reviewed recovery tool), dbt project scaffold |
+| `853e38b` | `abecd912` | 2026-12-13 | Seeded Faults: heuristic v1 hands tests over max_new at a time. First real run (v0, kept in out/run-20261213-heuristic-v0-truncated) caught 2/8 dev faults because 30 proposals were truncated to 12 and never re-offered. Rerun: 7/8 (D03 swap uncaught), proposal ce0862d51e8e. Held-out data not yet read. |
+| `747001c` | `c71f7457` | 2026-12-13 | Seeded Faults: controlled-failure trigger. sf.evaluate on the unapproved heuristic suite: dev 7/8, held-out faults on held-out data 1/8, 3 tests noisy on clean held-out (pickup range fails all 5000 rows). dbt cross-check in a scratch copy with a fixture approval shows the same 3 failing. |
+| `8957e8a` | `087c849e` | 2026-12-13 | Seeded Faults: audit predictions (Claude's), committed before the reviewer runs |
+| `0d34237` | `decf0dea` | 2026-12-13 | Seeded Faults: README, packet 01-08 and 10, data boundary, controlled failure (trigger and catch; recovery left to Atharva), sign-off (withheld), driver's seat, stranger-run and demo templates, sources, frictional record; saved test and inspection outputs |
+| `d108bd8` | `c9e01cee` | 2026-12-13 | Seeded Faults: clean-clone check by Claude (not a stranger run; pip install not tested) |
+| `905392b` | `3f25a9db` | 2026-12-13 | Seeded Faults: independent reviewer findings (Claude subagent, fresh context, reviewed 8957e8a) and its repro scripts, saved before any fix |
+| `c7a14d2` | `c185f0eb` | 2026-12-13 | Seeded Faults: regression tests for review findings 1-6, before the fixes (they fail) |
+| `d51521c` | `03e4096e` | 2026-12-13 | Seeded Faults: fixes for review findings 1-6 (rationale control chars, duplicate ids + E7, DuckDB errors as rejected-invalid, loop read allow-list, fingerprint v2 over all proposal fields, balanced parens / no block comments), FC08 no longer reads the reserve slice, evaluate checks dbt files byte for byte, symlink test in a temp folder. 34/34 tests. Fresh run run-20261214-heuristic-v2 (fingerprint 91c1a3372056, identical suite, eval 1/8). Contract and docs updated; AUDIT_NOTE and packet 09 written (rulings left to Atharva). |
+| `29efd5a` | `f4dffe73` | 2026-12-13 | Seeded Faults: detectability oracles (one per fault) and tests for the film-feedback additions, before the code (tests fail on import) |
+| `7e84694` | `09344ff0` | 2026-12-13 | Seeded Faults: film-feedback additions. sf.evaluate: detectability oracles checked before scoring, false-alarm rate with its denominator, the pitch targets reported met/not met, --seeds spread, --baseline fault-by-fault comparison. New sf.explain: clean row, faulted row and the failing check per fault. Bug found by the new tests: detectable() reused an existing table. 44/44 tests. |
+| `6d8634a` | `6d3d1799` | 2026-12-13 | Seeded Faults: 10-seed evaluation of the v2 suite (16/16 faults detectable, held-out 1/8 on every seed, pitch targets NOT met), sf.explain worked examples, failcases re-run, suites/README for the person-written baseline, docs updated (README, CONTRACT, CONTROLLED_FAILURE with held-out re-read disclosure, packet 07, DEMO, SIGNOFF, FRICTIONAL, SOURCES). 44/44 tests. |
+| `865d432` | `5ff1455d` | 2026-12-13 | Audit round 2: my predictions, before the review; Frictional Dec 13 |
+| `551fa70` | `e2c4cc51` | 2026-12-13 | Audit round 2: independent reviewer's findings saved as returned (11 findings, 1 high), its repro scripts, and the prediction-vs-finding map. No fix yet. |
+| `87f3d85` | `ab733fee` | 2026-12-13 | Audit round 2: regression tests for findings 1-11, before the fixes (16 fail). Finding 11: the reseed tautology replaced; the pitch-target test now checks the verdicts and the baseline column. |
+| `259a51a` | `b27aaa4d` | 2026-12-13 | Audit round 2: fixes for findings 1-10. --baseline validated in full (valid specs, non-empty, unique ids, not under out/) and hashed before the reserve ledger is written; the hash goes into the ledger, result and report. False-alarm caveat on the suite-size denominator; one-decimal percentages with exact verdicts; catch target states the count it means (7/8); per-fault seed counts kept per cell; detectability tracked on every seed; explain shows a changed row the oracle flags and reports a fault that changed nothing; report handles an empty suite. 64/64 tests. |
+| `c43aa41` | `8b9d21eb` | 2026-12-13 | Audit round 2: 10-seed evaluation and explain re-run on the v2 suite after the fixes (same numbers, same example rows), audit note section 2b with rulings left to Atharva, contract, controlled failure, packet 07, README, sign-off and session log updated. 64/64 tests. |
+| `1af9310` | `7d114598` | 2026-12-13 | My rulings on round 1 and 2 findings; Frictional round 2 entry |
+| `ed6f20c` | `60cd2ac2` | 2026-12-13 | My rulings on round 1 and 2 findings (1af9310 held only the Frictional entry) |
+| `bf2a10c` | `90561dd6` | 2026-12-13 | Test: a missing --baseline file must be a clean refusal, not a traceback (fails before the fix) |
+| `571c321` | `b7c809fe` | 2026-12-13 | A missing --baseline file is refused with a one-line error. 65/65 tests. |
+| `2aeb77b` | `382f5a4c` | 2026-12-13 | My baseline suite (written without looking at H01-H08); fare-sum tolerance set on dev data |
+| `c041d3c` | `5aaefcf8` | 2026-12-13 | Comparison with my baseline (2aeb77b): baseline 4/8 held-out, 0 false alarms; generated 1/8, 3 noisy |
+| `ab07f02` | `0eab1550` | 2026-12-13 | Docs: the person-written baseline exists and was compared (4/8 vs 1/8); SOURCES states what Claude did to the baseline file. |
+| `4a7550b` | `1435b7f5` | 2026-12-13 | Frictional: baseline suite, fare-sum fix on dev, comparison, H02 finding |
+| `7e1fba3` | `1a77426a` | 2026-12-13 | Gate: rejected v2 suite 91c1a3372056 (pickup range pinned to dev dates; 3 noisy, 1/8 on held-out) |
+| `abec652` | `fdcd0952` | 2026-12-13 | Recovery (c), step 1: keep_redundant=true so the loop keeps column tests; export of rejected v2 refused (E1) |
+| `afb18b5` | `1b0041c3` | 2026-12-13 | Recovery (c), step 2: loop with keep_redundant, 35 tests, 7/8 dev; proposal 584290e12373 (not for approval) |
+| `772d2ef` | `c3225ce2` | 2026-12-13 | Recovery (c), step 3: my revision of the recovery suite (12 changes, reasons in revision.json) |
+| `3d5dc91` | `ad5873cf` | 2026-12-13 | Recovery (c), step 4: approved and exported c9f2b0532e8a (29 tests) |
+| `9059e83` | `eeadb20e` | 2026-12-13 | Reserve run (once): c9f2b0532e8a caught 5/8 held-out faults, 3/29 noisy; no prediction was committed before this run |
+| `b1da4a8` | `b6581484` | 2026-12-13 | Docs: factual record of the recovery (reject v2, keep_redundant, 13-change revision, approve and export c9f2b0532e8a, reserve once: 5/8, 3/29 noisy), the missing pre-reserve prediction stated, the three misses explained; narrative left to Atharva. |
+| `9beb0d5` | `cfd23e2f` | 2026-12-13 | Frictional: rejecting v2, recovery choices, reserve run before a prediction |
+| `4632098` | `b3e44811` | 2026-12-15 | Fresh-clone dry run (Claude, Dec 15, before the stranger run): fix 2 problems it found |
+| `ee1496f` | `bcde69a6` | 2026-12-15 | STRANGER-RUN: record the Dec 15 dry run, before the stranger run |

@@ -33,6 +33,8 @@ This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-pr
 - Optional, to run the exported suite: `dbt-core==1.12.5`, `dbt-duckdb==1.11.0`
 - Optional, for `--proposer claude`: Claude Code CLI 2.1.283 (`claude`), signed in
 
+**Commit hashes:** the documents cite hashes from the local repository where this was built; [COMMIT_MAP.md](COMMIT_MAP.md) maps each to its commit on the GitHub branch `atharva-final-project`.
+
 ## Run it from a fresh clone
 
 From `fall-2026/atharva-c/final-project/`:
