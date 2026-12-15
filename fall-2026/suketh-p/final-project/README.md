@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-15, 10:13 EST)
+## Where it stands (2026-12-15, 12:16 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 383 tests ([log](evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
@@ -25,15 +25,16 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 - **Held-out run.** On 2026-12-15, Fine Print read the 30 held-out postings once, with the frozen prompt.
   - **FAIL** by rule 10, on agreement alone: 17 of 19 scored rows agree, with 18 needed. Both misses went to a person.
   - Every other line passes: no accepted misquote, no unsupported clearance, no false exclusion, and every planted fault caught ([eval/REPORT.md](eval/REPORT.md)).
+  - What this result can and cannot show, including how few postings tested each line: [eval/LIMITS.md](eval/LIMITS.md), Claude Code's draft, not yet confirmed by the student.
 - **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)).
 - **This README's commands.** Run as written, each printed what this README says it should:
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt));
   - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)).
 
 **Not run yet:**
-- **The gate session.** One posting came out worth a look (L45). Before it can be shortlisted, two steps remain:
-  - its address must be checked, a lookup that needs the student's approval;
-  - the student must give a verdict at the gate.
+- **The gate session.** 14 held-out postings need the student's verdict: L45, the one that came out worth a look, and the 13 that came out needs a person. Two steps remain:
+  - their open status must be checked. Request L1 ([approvals/REQUEST-L1.md](approvals/REQUEST-L1.md)) asks for at most 5 requests: the Ashby board listings for Notion and OpenAI, and the Greenhouse addresses of three postings. It awaits the student's approval.
+  - the student must then give each verdict at the gate, within six hours of the check. 13 of the 14 carry a sponsorship unknown, which the student must acknowledge before that posting can be shortlisted.
 - **The stranger run** is planned for 2026-12-15 at 1:00 pm ET.
 
 ## What changed since the October pitch
@@ -165,7 +166,8 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `contract/field-rules.json` and `labels/conventions.json`: the student's answers, as data the code reads.
 - `runs/`: the capture, the controlled-failure runs, every live run with its saved replies, and the deliberate cases' run.
 - `state/`: which postings each split has read, and the model calls made each day.
-- `eval/`: the sample, the controlled failure, the deliberate cases, the prompt log, the development scores (`DEV-1.md` to `DEV-3.md`), the frozen prompt and the held-out report (`REPORT.md`).
+- `eval/`: the sample, the controlled-failure casebook, the deliberate cases, the prompt log, the development scores (`DEV-1.md` to `DEV-3.md`), the frozen prompt, the held-out report (`REPORT.md`) and what the evaluation can and cannot show (`LIMITS.md`).
+- `design/`: Claude Code's design and the build plans that the code cites, copied in on 2026-12-15 ([design/README.md](design/README.md)).
 - `labels/`: the labelling page, the label template and the student's labels (`labels.tsv`).
 - `approvals/`: each request and the student's approval for each live step.
 - `evidence/test-runs/`: every test run's log.
