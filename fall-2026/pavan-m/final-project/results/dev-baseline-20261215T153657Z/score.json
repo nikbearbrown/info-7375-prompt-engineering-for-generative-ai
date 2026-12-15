@@ -1,0 +1,110 @@
+{
+  "stop_reason": "completed",
+  "calls": 7,
+  "cause_correct": {
+    "hits": 2,
+    "of": 7
+  },
+  "citation_support": {
+    "hits": 6,
+    "of": 7
+  },
+  "grounding": {
+    "hits": 7,
+    "of": 7
+  },
+  "abstention": {
+    "hits": 0,
+    "of": 0
+  },
+  "contract_broken": {
+    "hits": 0,
+    "of": 7
+  },
+  "runs_passed": {
+    "hits": 2,
+    "of": 7
+  },
+  "per_incident": {
+    "dev-01": {
+      "cause": "db_slow",
+      "kind": "normal",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "dev-02": {
+      "cause": "db_slow",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "dev-03": {
+      "cause": "bad_config",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "dev-04": {
+      "cause": "dependency_failure",
+      "kind": "normal",
+      "runs": 1,
+      "passed": 1,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": []
+    },
+    "dev-05": {
+      "cause": "dependency_failure",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 1,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": []
+    },
+    "dev-06": {
+      "cause": "resource_exhaustion",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "dev-07": {
+      "cause": "resource_exhaustion",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    }
+  }
+}

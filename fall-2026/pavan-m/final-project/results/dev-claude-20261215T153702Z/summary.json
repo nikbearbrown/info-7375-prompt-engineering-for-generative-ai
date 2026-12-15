@@ -1,0 +1,531 @@
+{
+  "stop_reason": "completed",
+  "calls": 21,
+  "prompt_version": "v1",
+  "prompt_sha256": "f11e8790b2c745e54ef4baf835beaa58cef8d7186d055ee8345aeac952d71ad6",
+  "incidents": {
+    "dev-01": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            16,
+            17,
+            19
+          ],
+          "reason": "Process 133 holds a lock on the orders table, so the SELECT queries from processes 75 and 76 wait on AccessShareLock until the statement timeout cancels them, which causes the api 503s and gateway 502s."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            16,
+            17,
+            19
+          ],
+          "reason": "SELECTs on the orders table wait on an AccessShareLock held by process 133 until the statement timeout cancels them, and the API 503s and gateway 502s follow from that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            16,
+            17,
+            19
+          ],
+          "reason": "SELECTs on orders are blocked waiting for an AccessShareLock held by process 133 and are canceled by the statement timeout, which the api surfaces as 503s and the gateway as 502s."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "dev-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            18,
+            21
+          ],
+          "reason": "The api's GET /orders queries are being canceled by the database statement timeout after about 2 seconds, and the gateway 503s and 502s are downstream symptoms of that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            18,
+            21
+          ],
+          "reason": "GET /orders queries that previously completed in 0-2 ms are being canceled by the database's statement timeout after about 2000 ms. The gateway 503/502 errors are downstream symptoms."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            18,
+            21
+          ],
+          "reason": "The api's GET /orders requests fail after ~2000 ms with 'db query canceled: canceling statement due to statement timeout', so database queries are timing out, and the gateway 503/502 errors are downstream symptoms."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "dev-03": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8,
+            9,
+            10,
+            29
+          ],
+          "reason": "The api is configured to use database host 'db-primary', which cannot be resolved ('Name or service not known'), so no database connection is ever made and the 503/502 errors follow."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8,
+            9,
+            10,
+            29
+          ],
+          "reason": "The api is configured to connect to host 'db-primary', which repeatedly fails DNS resolution ('Name or service not known'), indicating a wrong database host value rather than a slow database or exhausted pool."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8,
+            10,
+            15,
+            29
+          ],
+          "reason": "The api is configured to use database host 'db-primary', which repeatedly fails DNS resolution ('Name or service not known'), indicating a wrong host configuration value rather than a slow or overloaded database."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "dev-04": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            21,
+            25
+          ],
+          "reason": "The payments service's external card processor is returning 503 Service Unavailable, which causes the payments errors and the downstream 502s at the api and gateway, while non-payment routes like GET /orders stay healthy."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            21,
+            25
+          ],
+          "reason": "The payments service's external card processor is returning 503 Service Unavailable, which propagates as payments 500 to api 502 to gateway 502, while non-payment GET /orders requests stay healthy and fast."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            21,
+            25
+          ],
+          "reason": "The external card processor returned 503 Service Unavailable to the payments service, which propagated as 500s to the api and 502s at the gateway, while unrelated GET /orders requests stayed healthy."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "dev-05": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            19,
+            25
+          ],
+          "reason": "The api's calls to the external payments service time out after 2.0 s, causing POST /checkout to return 502, while GET /orders (no payments dependency) stays healthy and fast."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            19,
+            25
+          ],
+          "reason": "The api's calls to the external payments service time out after 2.0 s and the checkouts fail with 502, while GET /orders, which does not call payments, stays fast and healthy."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            19,
+            25
+          ],
+          "reason": "The api's calls to the external payments service time out after 2.0 s, causing POST /checkout to return 502, while GET /orders (which does not call payments) stays healthy."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "dev-06": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            16,
+            25
+          ],
+          "reason": "The API reports 'no db connection available: couldn't get a connection after 1.00 sec', meaning its database connection pool was exhausted and requests timed out waiting for a free connection, while the gateway 502s are only downstream symptoms."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            16,
+            25
+          ],
+          "reason": "The API cannot obtain a database connection within 1.00 sec ('no db connection available'), so the connection pool is exhausted and requests fail with 503, which the gateway reports as 502."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            16,
+            25
+          ],
+          "reason": "The api repeatedly fails with 'no db connection available: couldn't get a connection after 1.00 sec', meaning the database connection pool was exhausted; the gateway 502s are only downstream symptoms."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "dev-07": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            47,
+            62,
+            65,
+            67
+          ],
+          "reason": "SELECT orders queries jump from ~1 ms to ~970 ms (slow query warnings), and connections held by these slow queries drain the pool, so the 'no db connection available' 503s are a downstream symptom of database slowness rather than an undersized pool."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": false,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            47,
+            62,
+            65,
+            67
+          ],
+          "reason": "SELECT queries on orders that took 1 ms or less earlier now take 963-981 ms, and these slow queries hold the db connections, which is why the pool errors on lines 15-54 are symptoms rather than the cause."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": false,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            47,
+            62,
+            65,
+            67
+          ],
+          "reason": "SELECT orders went from about 1 ms to about 970 ms, and the slow queries held DB connections long enough that requests timed out waiting for the pool (lines 15-54), so the pool errors are a symptom of the slow database rather than an undersized pool."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": false,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "review": {
+    "dev-01": [],
+    "dev-02": [],
+    "dev-03": [],
+    "dev-04": [],
+    "dev-05": [],
+    "dev-06": [],
+    "dev-07": [
+      "the checker failed a run"
+    ]
+  }
+}

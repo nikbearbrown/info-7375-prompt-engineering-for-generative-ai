@@ -14,3 +14,10 @@ Provenance: Claude proposed 2–4 options per question; I chose one for each. Th
 | 7 | Incidents and held-out split | 12 incidents: 7 development, 5 held-out (set aside before any tuning), plus an ablated twin of each held-out incident with the decisive line removed, whose correct answer is "not enough evidence." |
 | 8 | Acceptance check | Adopt the professor's check exactly: pass only if the cited lines include the cause, not just the symptom; the ablated twin must get "not enough evidence." |
 | 9 | Premortem (my prediction, written before building) | It will name the symptom as the cause — for example, blaming the API when the database was slow — because the loudest error dominates the log. |
+
+## Addendum — 2026-12-15, after the dev run, before the held-out run
+
+| # | Question | My choice |
+|---|---|---|
+| 10 | dev-07 failed 3/3 (Claude said `db_slow`, key says `resource_exhaustion`). Genuine failure or false positive? | **Genuine; keep the key unchanged.** I set the key before any output; changing it after seeing the answer would be moving the goalposts. The ambiguity, and the service's timer counting pool-wait time as query time (which produced misleading "slow query" lines), go in the audit note. |
+| 11 | Change the prompt before the held-out run? | **No. Keep prompt v1.** ho-04 comes from the same scenario family as dev-07, so tuning on dev-07 would inflate the held-out score. |

@@ -51,3 +51,4 @@ def test_score_keeps_the_three_checks_separate():
     assert sc["citation_support"] == {"hits": 1, "of": 2}
     assert sc["abstention"] == {"hits": 0, "of": 1}
     assert sc["runs_passed"] == {"hits": 1, "of": 3}
+    assert sc["support_when_cause_right"] == {"hits": 1, "of": 2}
