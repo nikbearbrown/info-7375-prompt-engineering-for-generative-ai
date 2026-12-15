@@ -40,3 +40,9 @@ Both runs read state version 4; the second starts 2 seconds after the first. The
 ## After: two live writers (2026-12-14)
 - Actual: Run 1 (started 18:39:58 UTC) read state version 4 and saved version 5, finished with exit code 0 (the one board failure is the deliberately fake board, as designed), wrote proposals/proposal-v5.md empty — no postings kept — and added 214 notes.md entries. Run 2 (started 18:40:00 UTC) also read version 4 and was rejected as stale ("read version 4, file at version 5"), ended incomplete with exit code 3, wrote no proposal and no notes entry, and its state was kept as evidence/state_rejected_2026-12-14T184000Z.json, not in state/. Console files: review/two_writers_1_2026-12-14.txt and review/two_writers_2_2026-12-14.txt (renamed from A/B, which are JS4's notes watchers inside every run, not these two runs).
 - Prediction held: yes — every point: first run saved, second rejected with the version it found, no proposal or notes from the rejected run, rejected state in evidence/.
+
+## Before: the judge chats (2026-12-15)
+The rules arm rejected all 20 (FINAL-CP15, 2e55b717). The judge set was drawn and committed before any chat (FINAL-CP16, 75fcf2e9, seed 35c8b2b0): 17 of 20 judged — kept 0, cannot_tell 0, risky 2 (rejected on exactly one condition), random 15. The other 3 rejected postings keep the rules' verdict in the full system. Skills never decide a verdict (C3 threshold 0), so every rejection was on role, location or level. Judge prompt v2 is new, with no track record of its own; no base rate exists for its checker failures.
+- (a) Relevant: 1 of 17 judged. Confidence 50%. I'm wrong if: the count is [0, or 3 or more].
+- (b) cannot_tell: 1 of 17 judged. Confidence 50%. I'm wrong if: the count is [0, or 4 or more].
+- (c) Replies failing the checker on attempt 1, before retry: 2 of 17. Confidence 50%. I'm wrong if: [none fail, or 5 or more fail]. No position ends up abstained after the retry.
