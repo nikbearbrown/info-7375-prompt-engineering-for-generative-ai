@@ -37,10 +37,6 @@ The heuristic is deterministic: the same data and the same code give the same su
 
 ## D. Human observation
 
-*TODO-ATHARVA:*
-
-- Your approval session: what you read, how long it took, and whether you approved, rejected or deferred.
-- The recovery decision and the reserve result.
-- What the stranger did.
-
-The approval sessions and the reserve run happened (`7e1fba3` rejected v2; `3d5dc91` approved the revision; `9059e83` reserve). Their description here is Atharva's to write. The stranger run has not happened.
+- **Gate session 1 — rejecting `out/run-20261214-heuristic-v2` (`91c1a3372056`, committed `7e1fba3`):** I inspected all 7 proposed tests (`[1/7]` through `[7/7]`) in `sf.approve`, checking each compiled SQL `WHERE` clause, `error_if` threshold, and clean/dev fault count (about 5 minutes). Seeing `tpep_pickup_datetime_range` pinned to the Jan 1–10 dev dates (`2024-01-01 00:04:58` to `2024-01-10 23:47:37`) alongside dev min/max bounds on `PULocationID` (`4–265`) and `fare_amount` (`-80.0` to `303.3`) confirmed why held-out evaluation produced 3 noisy tests and only 1/8 catches, so I recorded `reject` and verified `sf.export` refused with `E1`.
+- **Recovery decision, gate session 2 (`3d5dc91`), and reserve run (`9059e83`):** I chose recovery option (c)—enabling `keep_redundant` (`abec652`) and applying 13 revisions in `revision.json` (dropping 6 dev-pinned range tests and replacing 7 limits with NYC TLC data-dictionary domains). In `sf.approve` on `out/run-20261214-recovery-keep-r1` (`c9f2b0532e8a`), I reviewed all 29 tests (`[1/29]` through `[29/29]`, about 10 minutes), confirmed the revised bounds and restored column checks had `clean=0` on dev, recorded `approve` (`3d5dc91`), and exported the dbt project. Running `python -m sf.evaluate out/run-20261214-recovery-keep-r1 --reserve` (`9059e83`) caught **5/8** held-out faults with **3/29** noisy tests (`trip_distance_range`, `fare_amount_range`, and `improvement_surcharge_values`, 2 clean rows each); I ran `--reserve` before committing a written prediction and disclosed that ordering error in `FRICTIONAL.md`.
+- **Stranger run:** *Not yet run — to be added after a classmate/friend runs the repo from `README.md` on a clean machine (see `STRANGER-RUN.md`).*
