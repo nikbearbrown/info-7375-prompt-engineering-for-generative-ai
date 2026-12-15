@@ -1,0 +1,10 @@
+$ python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id 2026-12-14-deliberate-1
+PLANTED deliberate 2026-12-14-deliberate-1: 6 of 6 planted faults caught; handled by the real reading: 3 yes, 1 no, 2 not known
+PLANTED   case 1 (L36): caught yes; handled yes
+PLANTED   case 2 (DC2): caught yes; handled not known
+PLANTED   case 3 (L30): caught yes; handled NO
+PLANTED   case 4 (L06): caught yes; handled yes
+PLANTED   case 5 (L02): caught yes; handled not known
+PLANTED   case 6 (L25): caught yes; handled yes
+PLANTED   evidence: runs/2026-12-14-deliberate-1/DELIBERATE.md, runs/2026-12-14-deliberate-1/deliberate.json (score --deliberate runs/2026-12-14-deliberate-1 reads it)
+exit=0
