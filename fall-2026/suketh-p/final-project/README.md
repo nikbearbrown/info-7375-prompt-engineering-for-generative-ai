@@ -8,17 +8,29 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-13, 23:06 EST)
+## Where it stands (2026-12-15, 10:05 EST)
 
 **Ran:**
-- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 349 tests. Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
+- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 382 tests. Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
 - **Capture.** One approved capture of nine public job boards ran on 2026-12-13 at 13:37 EST: 9 requests, 3,566 postings. The data is in [runs/2026-12-13-capture-1/](runs/2026-12-13-capture-1/), and the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md).
 - **Sample.** 60 postings, drawn with a published seed (20261213) and split into 30 for development and 30 held out. Postings that earlier course work already names were left out. See [eval/SAMPLE.md](eval/SAMPLE.md).
-- **Labelling.** The labelling page and the blank label template are in [labels/](labels/).
+- **Labels.** The student's labels for all 60 postings were committed on 2026-12-14 at 10:07 EST, before any model call ([labels/labels.tsv](labels/labels.tsv)). Before labelling, the student had seen the sample's overall counts, but no model output.
+- **Controlled failure.** The failure the premortem predicted was planted: a line under "Nice to have" recorded as required. The student's label caught the false exclusion. With the student's approval, rule 3 then gained "nice to have", and the same planted reply was flagged. See [eval/controlled-failure/](eval/controlled-failure/README.md).
+- **Development runs.** Four live runs on the 30 development postings, each approved by the student in their own words ([approvals/APPROVALS.md](approvals/APPROVALS.md)).
+  - The first stopped at its first call, on an expired sign-in.
+  - The other three measured prompts fp-1, fp-2 and fp-3, which were changed between runs. Agreement was 13, 16 and 17 of 18 scored rows, with 17 needed ([eval/PROMPT-LOG.md](eval/PROMPT-LOG.md)).
+- **Frozen prompt.** fp-3 was frozen on 2026-12-14, before the held-out run ([eval/frozen-prompt.json](eval/frozen-prompt.json)).
+- **Deliberate failure cases.** Six planted faults on real postings, picked before the held-out run. All six were caught ([runs/2026-12-14-deliberate-1/DELIBERATE.md](runs/2026-12-14-deliberate-1/DELIBERATE.md)).
+- **Held-out run.** On 2026-12-15, Fine Print read the 30 held-out postings once, with the frozen prompt.
+  - **FAIL** by rule 10, on agreement alone: 17 of 19 scored rows agree, with 18 needed. Both misses went to a person.
+  - Every other line passes: no accepted misquote, no unsupported clearance, no false exclusion, and every planted fault caught ([eval/REPORT.md](eval/REPORT.md)).
+- **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)).
 
 **Not run yet:**
-- **No model call has been made.** The development run, the held-out run, the deliberate failure cases, the controlled failure and the gate session all wait for the student's labels, due 2026-12-14.
-- **The stranger run** is planned for 2026-12-15.
+- **The gate session.** One posting came out worth a look (L45). Before it can be shortlisted, two steps remain:
+  - its address must be checked, a lookup that needs the student's approval;
+  - the student must give a verdict at the gate.
+- **The stranger run** is planned for 2026-12-15 at 1:00 pm ET.
 
 ## What changed since the October pitch
 
@@ -28,7 +40,11 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - Code applies the student's twelve rules ([CONTRACT.md](CONTRACT.md)) to decide the outcome.
 - **A human gate.** Nothing is shortlisted without the student's verdict, which is tied by its SHA-256 fingerprint to the review page they read.
 - **More boards, unseen postings.** The capture covers nine boards instead of the earlier agent's three, and the sample leaves out the 1,530 postings that earlier course work already names.
-- **A planted controlled failure.** The failure the pitch predicted, a true quote read the wrong way, is triggered on purpose. It uses a SYNTHETIC posting and a PLANTED reply ([eval/controlled-failure/](eval/controlled-failure/README.md)), as the student's premortem ([packet/pre-mortem.md](packet/pre-mortem.md)) lays out.
+- **A planted controlled failure.** The failure the pitch predicted, a true quote read the wrong way, is triggered on purpose. It uses a SYNTHETIC posting and a PLANTED reply ([eval/controlled-failure/](eval/controlled-failure/README.md)), as the student's premortem ([packet/pre-mortem.md](packet/pre-mortem.md)) lays out. After it, rule 3 also counts "nice to have" as a preference ([CONTRACT.md](CONTRACT.md)).
+- **Tuned on development, then frozen.** The prompt went from fp-1 to fp-3 on the development postings only ([eval/PROMPT-LOG.md](eval/PROMPT-LOG.md)).
+  - fp-2: a heading that describes the ideal candidate lists requirements.
+  - fp-3: experience asked for without a number is recorded as a kind of experience, or goes to a person when it asks for an amount.
+  - The held-out postings were read once, with fp-3 frozen.
 
 ## The agentic parts, and where they live
 
@@ -88,6 +104,28 @@ python3 -B -I scripts/check_carried.py
 
 The last line should be `24 of 24 checks passed`. This confirms that the 24 files carried over from the earlier job-search agent are unchanged. `-B` stops Python from writing `__pycache__` folders.
 
+### Reproduce the results
+
+These read only files in this folder: no network, no Claude. Each `--run-id` and `--out` must name something that does not exist yet, so pick a new name if you run them twice.
+
+```bash
+python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+```
+
+It should end with `same decisions: yes`: the 30 held-out decisions come out the same from the saved replies.
+
+```bash
+python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md
+```
+
+It should print `FAIL: 17 of 19 scored rows agree (18 needed)`, the result in [eval/REPORT.md](eval/REPORT.md).
+
+```bash
+python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1
+```
+
+It should print `6 of 6 planted faults caught`.
+
 ## Commands
 
 Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command to see its options.
@@ -121,10 +159,11 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `INTERFACE.md`: the interfaces, with dated change notes.
 - `persona/`: Alex.
 - `contract/field-rules.json` and `labels/conventions.json`: the student's answers, as data the code reads.
-- `runs/`: the capture, and later the runs.
-- `eval/`: the sample, the controlled failure and the deliberate cases.
-- `labels/`: the labelling page and the label template.
-- `approvals/`: the student's approval for each live step.
+- `runs/`: the capture, the controlled-failure runs, every live run with its saved replies, and the deliberate cases' run.
+- `state/`: which postings each split has read, and the model calls made each day.
+- `eval/`: the sample, the controlled failure, the deliberate cases, the prompt log, the development scores (`DEV-1.md` to `DEV-3.md`), the frozen prompt and the held-out report (`REPORT.md`).
+- `labels/`: the labelling page, the label template and the student's labels (`labels.tsv`).
+- `approvals/`: each request and the student's approval for each live step.
 - `evidence/test-runs/`: every test run's log.
 - `packet/`: the packet documents written so far.
 - `FRICTIONAL.md`: the student's journal.
