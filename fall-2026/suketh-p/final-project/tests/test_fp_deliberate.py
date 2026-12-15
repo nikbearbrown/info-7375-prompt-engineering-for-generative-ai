@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from fineprint import decide, score
+from fineprint import decide, deliberate, score
 from fineprint.__main__ import main
 from fineprint.boards import Board
 from fineprint.checks import FLAG_PREFERRED
@@ -269,16 +269,25 @@ class CommandLineTest(unittest.TestCase):
         self.assertEqual(code, 1, printed)                          # a run's evidence is never replaced
         self.assertIn("already exists", printed)
 
-    def test_the_committed_cases_wait_for_the_labels(self):
+    def test_cases_not_yet_picked_wait_for_the_labels(self):
         committed = json.loads((ROOT / "eval" / "deliberate" / "cases.json").read_text(encoding="utf-8"))
-        self.assertEqual([c["case"] for c in committed["cases"]], [1, 2, 3, 4, 5, 6])
-        self.assertTrue(all(c["posting"] is None and c["planted"] is None and c["real_run"] is None
-                            for c in committed["cases"]))
-        shutil.copy(ROOT / "eval" / "deliberate" / "cases.json", self.root / "eval" / "deliberate" / "cases.json")
+        skeleton = [{"case": c["case"], "pattern": c["pattern"], "check": c["check"],
+                     "posting": None, "planted": None, "real_run": None} for c in committed["cases"]]
+        self.write("eval/deliberate/cases.json", json.dumps({**committed, "cases": skeleton}))
         code, printed = self.run_main("deliberate", "--cases", "eval/deliberate/cases.json", "--run-id", "D2")
         self.assertEqual(code, 1, printed)
         self.assertIn("labels", printed)
         self.assertFalse((self.root / "runs" / "D2").exists())
+
+    def test_the_committed_cases_are_the_six_picked_before_the_held_out_run(self):
+        cases = json.loads((ROOT / "eval" / "deliberate" / "cases.json").read_text(encoding="utf-8"))["cases"]
+        self.assertEqual([c["case"] for c in cases], [1, 2, 3, 4, 5, 6])
+        self.assertEqual(deliberate.unpicked(cases), [])
+        deliberate._check(cases)                                    # raises on a malformed case
+        self.assertEqual([c["posting"]["label_id"] for c in cases], ["L36", "DC2", "L30", "L06", "L02", "L25"])
+        dev_4 = "runs/2026-12-14-dev-4"
+        self.assertEqual([c["real_run"] for c in cases], [dev_4, None, dev_4, dev_4, None, dev_4])
+        self.assertTrue(all(c["planted"]["PLANTED"] is True and c["why"].strip() for c in cases))
 
 
 if __name__ == "__main__":
