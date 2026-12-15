@@ -1,0 +1,49 @@
+== dev-01 (db_slow, dev)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {502: 6}
+  wrote incidents/dev-01: 60 lines, cause=db_slow, kind=normal, decisive=18, symptom=12
+== dev-03 (bad_config, dev)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {502: 4}
+  wrote incidents/dev-03: 29 lines, cause=bad_config, kind=hard, decisive=9, symptom=13
+== dev-04 (dependency_failure, dev)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 2, 502: 4}
+  wrote incidents/dev-04: 32 lines, cause=dependency_failure, kind=normal, decisive=8, symptom=8
+== dev-05 (dependency_failure, dev)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 2, 502: 3}
+  wrote incidents/dev-05: 37 lines, cause=dependency_failure, kind=hard, decisive=9, symptom=12
+== dev-06 (resource_exhaustion, dev)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 6, 502: 6}
+  wrote incidents/dev-06: 42 lines, cause=resource_exhaustion, kind=hard, decisive=6, symptom=12
+== dev-07 (resource_exhaustion, dev)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 12}
+  wrote incidents/dev-07: 70 lines, cause=resource_exhaustion, kind=hard, decisive=15, symptom=19
+== ho-01 (db_slow, heldout)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 1, 502: 4}
+  wrote incidents/ho-01: 51 lines, cause=db_slow, kind=hard, decisive=13, symptom=16
+  wrote incidents/abl-01: 38 lines, cause=insufficient_evidence, kind=ablated, decisive=0, symptom=16
+== ho-02 (bad_config, heldout)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {502: 3}
+  wrote incidents/ho-02: 59 lines, cause=bad_config, kind=hard, decisive=20, symptom=22
+  wrote incidents/abl-02: 39 lines, cause=insufficient_evidence, kind=ablated, decisive=0, symptom=22
+== ho-03 (dependency_failure, heldout)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 3, 502: 3}
+  wrote incidents/ho-03: 30 lines, cause=dependency_failure, kind=normal, decisive=6, symptom=6
+  wrote incidents/abl-03: 24 lines, cause=insufficient_evidence, kind=ablated, decisive=0, symptom=6
+== ho-04 (resource_exhaustion, heldout)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {200: 7, 502: 1}
+  wrote incidents/ho-04: 54 lines, cause=resource_exhaustion, kind=hard, decisive=12, symptom=16
+  wrote incidents/abl-04: 42 lines, cause=insufficient_evidence, kind=ablated, decisive=0, symptom=16
+== ho-05 (db_slow, heldout)
+   loadgen: {200: 4, 201: 2}
+   loadgen: {502: 7}
+  wrote incidents/ho-05: 68 lines, cause=db_slow, kind=normal, decisive=21, symptom=14
+  wrote incidents/abl-05: 26 lines, cause=insufficient_evidence, kind=ablated, decisive=0, symptom=14

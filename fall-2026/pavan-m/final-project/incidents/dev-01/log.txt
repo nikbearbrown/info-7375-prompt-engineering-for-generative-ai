@@ -1,0 +1,60 @@
+15:16:20.664 api: INFO POST /checkout 201 in 32 ms
+15:16:20.665 api: INFO POST /checkout 201 in 27 ms
+15:16:20.666 gateway: INFO POST /checkout -> 201
+15:16:20.666 gateway: INFO POST /checkout -> 201
+15:16:20.686 api: INFO GET /orders 200 in 1 ms
+15:16:20.686 api: INFO GET /orders 200 in 2 ms
+15:16:20.687 gateway: INFO GET /orders -> 200
+15:16:20.687 gateway: INFO GET /orders -> 200
+15:16:20.702 api: INFO GET /orders 200 in 0 ms
+15:16:20.702 api: INFO GET /orders 200 in 0 ms
+15:16:20.702 gateway: INFO GET /orders -> 200
+15:16:20.703 gateway: INFO GET /orders -> 200
+15:16:22.353 db: LOG:  process 75 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.543 ms at character 23
+15:16:22.353 db: DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+15:16:22.353 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:22.353 db: LOG:  process 76 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.822 ms at character 23
+15:16:22.353 db: DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+15:16:22.353 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:23.852 db: ERROR:  canceling statement due to statement timeout
+15:16:23.852 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:23.852 db: ERROR:  canceling statement due to statement timeout
+15:16:23.852 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:23.854 api: ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+15:16:23.854 api: ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+15:16:23.857 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:23.857 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:23.858 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:23.858 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:24.381 db: LOG:  process 76 still waiting for AccessShareLock on relation 16386 of database 16384 after 504.585 ms at character 23
+15:16:24.381 db: DETAIL:  Process holding the lock: 133. Wait queue: 75, 76.
+15:16:24.381 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:24.381 db: LOG:  process 75 still waiting for AccessShareLock on relation 16386 of database 16384 after 505.383 ms at character 23
+15:16:24.381 db: DETAIL:  Process holding the lock: 133. Wait queue: 75, 76.
+15:16:24.381 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:25.876 db: ERROR:  canceling statement due to statement timeout
+15:16:25.876 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:25.877 db: ERROR:  canceling statement due to statement timeout
+15:16:25.877 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:25.877 api: ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+15:16:25.878 api: ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+15:16:25.879 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:25.879 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:25.879 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:25.879 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:26.395 db: LOG:  process 76 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.069 ms at character 23
+15:16:26.395 db: DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+15:16:26.395 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:26.396 db: LOG:  process 75 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.799 ms at character 23
+15:16:26.396 db: DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+15:16:26.396 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:27.895 db: ERROR:  canceling statement due to statement timeout
+15:16:27.895 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:27.896 db: ERROR:  canceling statement due to statement timeout
+15:16:27.896 db: STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+15:16:27.896 api: ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+15:16:27.897 api: ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+15:16:27.899 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:27.899 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:27.900 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:27.900 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)

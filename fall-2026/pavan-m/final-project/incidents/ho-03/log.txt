@@ -1,0 +1,30 @@
+15:19:51.321 api: INFO POST /checkout 201 in 36 ms
+15:19:51.322 api: INFO POST /checkout 201 in 39 ms
+15:19:51.324 gateway: INFO POST /checkout -> 201
+15:19:51.324 gateway: INFO POST /checkout -> 201
+15:19:51.349 api: INFO GET /orders 200 in 2 ms
+15:19:51.349 api: INFO GET /orders 200 in 2 ms
+15:19:51.350 gateway: INFO GET /orders -> 200
+15:19:51.351 gateway: INFO GET /orders -> 200
+15:19:51.367 api: INFO GET /orders 200 in 0 ms
+15:19:51.367 api: INFO GET /orders 200 in 1 ms
+15:19:51.368 gateway: INFO GET /orders -> 200
+15:19:51.368 gateway: INFO GET /orders -> 200
+15:19:55.067 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:19:55.070 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:19:55.072 api: ERROR POST /checkout 502 after 30 ms: payments returned 500
+15:19:55.074 api: ERROR POST /checkout 502 after 31 ms: payments returned 500
+15:19:55.076 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:19:55.076 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:19:55.076 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:19:55.077 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:19:55.128 api: INFO GET /orders 200 in 3 ms
+15:19:55.130 gateway: INFO GET /orders -> 200
+15:19:55.138 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:19:55.140 api: ERROR POST /checkout 502 after 13 ms: payments returned 500
+15:19:55.143 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:19:55.144 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:19:55.169 api: INFO GET /orders 200 in 6 ms
+15:19:55.173 gateway: INFO GET /orders -> 200
+15:19:55.177 api: INFO GET /orders 200 in 0 ms
+15:19:55.179 gateway: INFO GET /orders -> 200

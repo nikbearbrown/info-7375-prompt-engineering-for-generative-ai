@@ -1,0 +1,24 @@
+{
+  "scenario": "dev-07",
+  "captured_at": "2026-12-15T15:18:11Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "3",
+    "DB_POOL_SIZE": "2",
+    "DB_POOL_WAIT_S": "1"
+  },
+  "fault": null,
+  "traffic": {
+    "reports": 6,
+    "orders": 6,
+    "concurrency": 8
+  },
+  "services_captured": [
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "no db connection available",
+    "evidence": "no db connection available"
+  },
+  "repo_commit": "a8737a38"
+}

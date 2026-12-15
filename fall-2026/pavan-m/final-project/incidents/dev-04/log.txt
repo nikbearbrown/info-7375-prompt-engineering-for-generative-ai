@@ -1,0 +1,32 @@
+15:17:11.609 api: INFO POST /checkout 201 in 27 ms
+15:17:11.609 api: INFO POST /checkout 201 in 29 ms
+15:17:11.610 gateway: INFO POST /checkout -> 201
+15:17:11.611 gateway: INFO POST /checkout -> 201
+15:17:11.628 api: INFO GET /orders 200 in 1 ms
+15:17:11.628 api: INFO GET /orders 200 in 1 ms
+15:17:11.629 gateway: INFO GET /orders -> 200
+15:17:11.629 gateway: INFO GET /orders -> 200
+15:17:11.643 api: INFO GET /orders 200 in 0 ms
+15:17:11.643 api: INFO GET /orders 200 in 0 ms
+15:17:11.644 gateway: INFO GET /orders -> 200
+15:17:11.644 gateway: INFO GET /orders -> 200
+15:17:14.275 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:17:14.276 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:17:14.276 api: ERROR POST /checkout 502 after 9 ms: payments returned 500
+15:17:14.277 api: ERROR POST /checkout 502 after 10 ms: payments returned 500
+15:17:14.278 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:17:14.279 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:17:14.279 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:17:14.279 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:17:14.313 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:17:14.314 api: ERROR POST /checkout 502 after 9 ms: payments returned 500
+15:17:14.316 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:17:14.316 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:17:14.317 payments: ERROR charge failed: card processor returned 503 Service Unavailable
+15:17:14.318 api: ERROR POST /checkout 502 after 8 ms: payments returned 500
+15:17:14.319 gateway: WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+15:17:14.319 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+15:17:14.337 api: INFO GET /orders 200 in 1 ms
+15:17:14.339 gateway: INFO GET /orders -> 200
+15:17:14.341 api: INFO GET /orders 200 in 1 ms
+15:17:14.342 gateway: INFO GET /orders -> 200

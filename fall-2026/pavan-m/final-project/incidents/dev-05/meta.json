@@ -1,0 +1,28 @@
+{
+  "scenario": "dev-05",
+  "captured_at": "2026-12-15T15:17:28Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "3"
+  },
+  "fault": {
+    "type": "redeploy",
+    "service": "payments",
+    "env": {
+      "PAYMENTS_MODE": "slow"
+    }
+  },
+  "traffic": {
+    "checkouts": 3,
+    "orders": 2,
+    "concurrency": 3
+  },
+  "services_captured": [
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "payments returned 5\\d\\d|payments call timed out|card processor|cannot reach payments",
+    "evidence": "payments returned 5\\d\\d|payments call timed out|card processor|cannot reach payments"
+  },
+  "repo_commit": "a8737a38"
+}

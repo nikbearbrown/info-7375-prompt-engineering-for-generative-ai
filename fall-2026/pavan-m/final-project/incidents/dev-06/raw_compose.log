@@ -1,0 +1,42 @@
+api-1  | 2026-12-15T15:17:55.103352508Z INFO POST /checkout 201 in 28 ms
+api-1  | 2026-12-15T15:17:55.103642217Z INFO POST /checkout 201 in 34 ms
+api-1  | 2026-12-15T15:17:55.122530425Z INFO GET /orders 200 in 1 ms
+api-1  | 2026-12-15T15:17:55.122695467Z INFO GET /orders 200 in 1 ms
+api-1  | 2026-12-15T15:17:55.138182883Z INFO GET /orders 200 in 0 ms
+api-1  | 2026-12-15T15:17:55.138272383Z INFO GET /orders 200 in 0 ms
+api-1  | 2026-12-15T15:17:56.643206842Z ERROR GET /report 503 after 1005 ms: no db connection available: couldn't get a connection after 1.00 sec
+api-1  | 2026-12-15T15:17:56.643509426Z ERROR GET /report 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+api-1  | 2026-12-15T15:17:56.643665467Z ERROR GET /orders 503 after 1003 ms: no db connection available: couldn't get a connection after 1.00 sec
+api-1  | 2026-12-15T15:17:56.643804634Z ERROR GET /orders 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+api-1  | 2026-12-15T15:17:56.649637592Z ERROR GET /report 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+api-1  | 2026-12-15T15:17:56.650028426Z ERROR GET /report 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+api-1  | 2026-12-15T15:17:57.138034051Z INFO GET /report 200 in 1507 ms
+api-1  | 2026-12-15T15:17:57.139920718Z INFO GET /report 200 in 1510 ms
+api-1  | 2026-12-15T15:17:57.142242759Z INFO GET /orders 200 in 477 ms
+api-1  | 2026-12-15T15:17:57.142892551Z INFO GET /orders 200 in 477 ms
+api-1  | 2026-12-15T15:17:57.144388009Z INFO GET /orders 200 in 479 ms
+api-1  | 2026-12-15T15:17:57.145046343Z INFO GET /orders 200 in 474 ms
+gateway-1  | 2026-12-15T15:17:55.104752842Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-15T15:17:55.104954883Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-15T15:17:55.123713758Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:55.124068050Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:55.138972467Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:55.139449300Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:56.645987592Z WARNING upstream api returned 503 for GET /report (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:56.646008634Z ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:56.646238509Z WARNING upstream api returned 503 for GET /report (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:56.646256551Z ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:56.646405842Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:56.646420009Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:56.646834759Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:56.646845259Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:56.650442051Z WARNING upstream api returned 503 for GET /report (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:56.650456759Z ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:56.651191259Z WARNING upstream api returned 503 for GET /report (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:56.651203301Z ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:57.140586218Z INFO GET /report -> 200
+gateway-1  | 2026-12-15T15:17:57.141701009Z INFO GET /report -> 200
+gateway-1  | 2026-12-15T15:17:57.143504176Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:57.144563218Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:57.145699343Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:57.146401509Z INFO GET /orders -> 200

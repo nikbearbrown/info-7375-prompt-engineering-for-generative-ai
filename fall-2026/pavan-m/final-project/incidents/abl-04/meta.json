@@ -1,0 +1,25 @@
+{
+  "scenario": "ho-04",
+  "captured_at": "2026-12-15T15:20:21Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "3",
+    "DB_POOL_SIZE": "1",
+    "DB_POOL_WAIT_S": "1"
+  },
+  "fault": null,
+  "traffic": {
+    "reports": 4,
+    "orders": 4,
+    "concurrency": 6
+  },
+  "services_captured": [
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "no db connection available",
+    "evidence": "no db connection available"
+  },
+  "repo_commit": "a8737a38",
+  "ablated_from": "ho-04"
+}

@@ -1,0 +1,36 @@
+gateway-1  | 2026-12-15T15:17:11.610493460Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-15T15:17:11.611331418Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-15T15:17:11.629269085Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:11.629396918Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:11.644311543Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:11.644480835Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:14.278892628Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:14.279361795Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:14.279476378Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:14.279492170Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:14.316150545Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:14.316168545Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:14.319165545Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1  | 2026-12-15T15:17:14.319182336Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:17:14.339623211Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:17:14.342191420Z INFO GET /orders -> 200
+payments-1  | 2026-12-15T15:17:12.598887586Z INFO:     Started server process [1]
+payments-1  | 2026-12-15T15:17:12.598926961Z INFO:     Waiting for application startup.
+payments-1  | 2026-12-15T15:17:12.599081877Z INFO:     Application startup complete.
+payments-1  | 2026-12-15T15:17:12.599278877Z INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+payments-1  | 2026-12-15T15:17:14.275245420Z ERROR charge failed: card processor returned 503 Service Unavailable
+payments-1  | 2026-12-15T15:17:14.276330128Z ERROR charge failed: card processor returned 503 Service Unavailable
+payments-1  | 2026-12-15T15:17:14.313249961Z ERROR charge failed: card processor returned 503 Service Unavailable
+payments-1  | 2026-12-15T15:17:14.317820670Z ERROR charge failed: card processor returned 503 Service Unavailable
+api-1       | 2026-12-15T15:17:11.609017502Z INFO POST /checkout 201 in 27 ms
+api-1       | 2026-12-15T15:17:11.609180002Z INFO POST /checkout 201 in 29 ms
+api-1       | 2026-12-15T15:17:11.628288377Z INFO GET /orders 200 in 1 ms
+api-1       | 2026-12-15T15:17:11.628364960Z INFO GET /orders 200 in 1 ms
+api-1       | 2026-12-15T15:17:11.643443293Z INFO GET /orders 200 in 0 ms
+api-1       | 2026-12-15T15:17:11.643530543Z INFO GET /orders 200 in 0 ms
+api-1       | 2026-12-15T15:17:14.276552170Z ERROR POST /checkout 502 after 9 ms: payments returned 500
+api-1       | 2026-12-15T15:17:14.277205545Z ERROR POST /checkout 502 after 10 ms: payments returned 500
+api-1       | 2026-12-15T15:17:14.314364753Z ERROR POST /checkout 502 after 9 ms: payments returned 500
+api-1       | 2026-12-15T15:17:14.318524170Z ERROR POST /checkout 502 after 8 ms: payments returned 500
+api-1       | 2026-12-15T15:17:14.337962295Z INFO GET /orders 200 in 1 ms
+api-1       | 2026-12-15T15:17:14.341024586Z INFO GET /orders 200 in 1 ms
