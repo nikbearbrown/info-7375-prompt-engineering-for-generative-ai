@@ -70,7 +70,11 @@ The regression tests were committed failing (`c7a14d2`, 9 failing) before the fi
 
 ## 4. Gap Account: what a reviewer of this kind could never reach
 
-*Claude drafted this. Atharva, revise it in your own words.*
+*Atharva's Gap Account first; Claude's earlier draft (2026-12-14) below it.*
+
+**Atharva:** Neither reviewer pass could reach real production traffic outside the static January 2024 parquet sample or test how an actual on-call data engineer would respond to the 29 alerts in live dbt runs. Because both reviewers were fresh instances of the same Claude model family that wrote the code, they also could not catch blind spots shared by that model or judge whether the 16 seeded faults represent real NYC TLC pipeline failures.
+
+**Claude's draft:**
 
 - **Same model, same blind spots.** The reviewer is the model that wrote the code. It found real bugs, but it cannot show what neither instance would think of. Nobody outside reviewed it.
 - **Code, not judgment.** It could check that the gate refuses tampering. It cannot judge whether a person, seeing 7 tests and 8 columns of counts, actually understands them. Nor can it judge whether "noisy" tests are wrong rules or real alerts a team would want.
@@ -78,5 +82,5 @@ The regression tests were committed failing (`c7a14d2`, 9 failing) before the fi
 - **Paths it was forbidden or unable to take.**
   - It did not read the reserve slice.
   - It could not run claude mode (no sign-in).
-  - It could not see a real human approval (none exists).
+  - It could not see a real human approval (none existed when either review ran; Atharva's two gate decisions, `7e1fba3` and `3d5dc91`, came after).
 - **It reviewed before the documents existed.** `8957e8a` predates the packet. The packet's claims were checked only by Claude, the author, and by the reviewer's partial read of CONTRACT and PREMORTEM.
