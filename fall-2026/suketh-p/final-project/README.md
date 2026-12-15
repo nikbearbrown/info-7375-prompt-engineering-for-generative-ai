@@ -8,10 +8,11 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-15, 10:05 EST)
+## Where it stands (2026-12-15, 10:12 EST)
 
 **Ran:**
-- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 382 tests. Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
+- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 383 tests ([log](evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
+  - One test failed from 18:12 EST on 2026-12-14 until 10:09 EST on 2026-12-15. It still expected the deliberate cases file to be unfilled, but the cases had been filled at 18:12. Running this README's commands in a fresh copy found it ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-1.txt)). The test was rewritten; nothing under `fineprint/` changed.
 - **Capture.** One approved capture of nine public job boards ran on 2026-12-13 at 13:37 EST: 9 requests, 3,566 postings. The data is in [runs/2026-12-13-capture-1/](runs/2026-12-13-capture-1/), and the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md).
 - **Sample.** 60 postings, drawn with a published seed (20261213) and split into 30 for development and 30 held out. Postings that earlier course work already names were left out. See [eval/SAMPLE.md](eval/SAMPLE.md).
 - **Labels.** The student's labels for all 60 postings were committed on 2026-12-14 at 10:07 EST, before any model call ([labels/labels.tsv](labels/labels.tsv)). Before labelling, the student had seen the sample's overall counts, but no model output.

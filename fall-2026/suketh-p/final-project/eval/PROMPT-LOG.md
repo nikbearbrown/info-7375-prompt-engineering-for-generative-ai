@@ -106,6 +106,7 @@ Nothing else in the prompt changed.
 - `eval/frozen-prompt.json` names fp-3, SHA-256 `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad`.
 - A held-out run is refused unless that file matches the prompt as it is then (`fineprint/run.py`, `_check_frozen_prompt`).
 - Nothing under `fineprint/`, `tests/` or `scripts/` has changed since fp-3's commit `948c7d9b`, whose tests passed on four Pythons.
+  - Added on 2026-12-15, after the held-out run: `tests/test_fp_deliberate.py` changed in `a51971bb`. One of its tests expected `eval/deliberate/cases.json` to be unfilled, which stopped being true when the cases were filled at 18:12 on 12-14. Nothing under `fineprint/` or `scripts/` has changed, so the prompt is still the frozen fp-3.
 
 **Known before the freeze, and carried into the held-out run:**
 - The L37 gap above.
