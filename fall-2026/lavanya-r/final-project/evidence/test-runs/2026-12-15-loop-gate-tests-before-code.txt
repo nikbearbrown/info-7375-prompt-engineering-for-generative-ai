@@ -1,0 +1,31 @@
+EE
+======================================================================
+ERROR: test_loop (unittest.loader._FailedTest.test_loop)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_loop
+Traceback (most recent call last):
+  File "/Users/lavanyarajesh/anaconda3/lib/python3.11/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lavanyarajesh/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_loop.py", line 9, in <module>
+    from checker.loop import Limits, run_loop
+ModuleNotFoundError: No module named 'checker.loop'
+
+
+======================================================================
+ERROR: test_gate (unittest.loader._FailedTest.test_gate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_gate
+Traceback (most recent call last):
+  File "/Users/lavanyarajesh/anaconda3/lib/python3.11/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lavanyarajesh/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_gate.py", line 9, in <module>
+    from checker.gate import GateError, build_packet, check_before_run, fingerprint, mark_used, record, render
+ModuleNotFoundError: No module named 'checker.gate'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (errors=2)

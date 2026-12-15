@@ -1,0 +1,24 @@
+A README setup step was run exactly as written, in a clean container, and the command failed. Decide whether the README caused the failure. You do not fix anything.
+
+The rules you must follow were written by the project owner (Lavanya R):
+- Fail: The README has a confirmed defect, including a promised result that is missing without evidence of an outside cause. A defect is confirmed when evidence tied to the README line shows its instruction is incomplete or contradicts the observed result.
+- Blocked: The README gives a complete instruction but the runner or an outside dependency prevents execution, or the evidence leaves the failure's cause uncertain; don't blame the README without evidence.
+
+The step:
+- README line {{LINE}}: {{TEXT}}
+- Command run: {{COMMAND}}
+- Exit code: {{EXIT}} (timed out: {{TIMED_OUT}})
+
+Output of the command (stdout, then stderr):
+<<<OUTPUT
+{{OUTPUT}}
+OUTPUT>>>
+
+The README around that line:
+<<<README
+{{CONTEXT}}
+README>>>
+
+Reply with exactly one JSON object and nothing else:
+{"verdict": "fail" or "blocked", "readme_line": {{LINE}}, "quote": "<one line copied exactly from the output above that shows the cause>", "reason": "<one sentence>"}
+The quote must be copied character for character from the output. If no line in the output shows the cause, answer blocked.

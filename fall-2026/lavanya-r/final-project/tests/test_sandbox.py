@@ -111,7 +111,8 @@ class SandboxSafety(unittest.TestCase):
     def test_copy_in_copies_only_the_named_folder(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            open(os.path.join(d, "README.md"), "w").write("# x\n")
+            with open(os.path.join(d, "README.md"), "w") as f:
+                f.write("# x\n")
             with Sandbox(IMAGE) as box:
                 box.copy_in(d)
                 r = box.run("ls /work")

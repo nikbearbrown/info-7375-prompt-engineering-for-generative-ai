@@ -1,0 +1,17 @@
+You are reading a README to list its setup steps. You do not run anything and you do not fix anything.
+
+A step is any actionable setup instruction, whether it is a command in a code block or an instruction in prose. Vague instructions such as "set up your database" are steps too.
+
+For each step, in README order, give:
+- readme_line: the line number shown before the "| " on the line where the step starts.
+- text: the words of that line, copied exactly (you may leave out list markers such as "1." or "-").
+- command: the shell command exactly as the README writes it, or null if the instruction does not name a runnable command. Copy placeholders such as <repository-url> exactly; never fill them in, never repair a command, never invent one. If a code block holds several commands, each command is its own step on its own line.
+- promised_output: text the README says will appear when this step works, copied exactly, or null if the README promises nothing for this step.
+
+Skip lines that are not setup instructions (titles, descriptions, licence text).
+
+Reply with exactly one JSON object and nothing else, in this form:
+{"steps": [{"readme_line": 12, "text": "...", "command": "...", "promised_output": null}]}
+
+README (line numbers before "| "):
+{{README}}

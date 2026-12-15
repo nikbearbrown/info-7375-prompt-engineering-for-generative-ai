@@ -14,8 +14,8 @@ def write_run(out_dir, readme_path, rows, notes):
         f"- Run at: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}",
     ] + [f"- {n}" for n in notes] + [
         "",
-        "| Step | README line | Command | Exit code | Result | Reason | Receipt |",
-        "|---|---|---|---|---|---|---|",
+        "| Step | README line | Command | Exit code | Result | Claude said | Reason | Receipt |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         s, v, r = row["step"], row["verdict"], row["receipt"]
@@ -26,12 +26,14 @@ def write_run(out_dir, readme_path, rows, notes):
                 "status": row["status"],
                 "verdict": v.__dict__ if v else None,
                 "receipt": r.to_dict() if r else None,
+                "claude_attempts": row.get("attempts", []),
             }, f, indent=2)
         cmd = (s.command or s.text).replace("|", "\\|")
         code = str(r.exit_code) if r else "not run" if row["status"] == "not run" else "—"
         label = v.label if v else row["status"]
-        why = v.reason if v else row.get("why", "")
-        lines.append(f"| {s.id} | {s.readme_line} | `{cmd}` | {code} | **{label}** | {why} | [{rec_name}]({rec_name}) |")
+        why = (v.reason if v else row.get("why", "")).replace("|", "\\|")
+        said = (v.claude_original or "—") if v else "—"
+        lines.append(f"| {s.id} | {s.readme_line} | `{cmd}` | {code} | **{label}** | {said} | {why} | [{rec_name}]({rec_name}) |")
     path = os.path.join(out_dir, "report.md")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")

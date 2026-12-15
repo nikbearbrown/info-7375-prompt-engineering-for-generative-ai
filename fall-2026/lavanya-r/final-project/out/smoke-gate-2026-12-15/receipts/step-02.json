@@ -1,0 +1,35 @@
+{
+  "step": {
+    "id": 2,
+    "readme_line": 9,
+    "text": "python -c \"print('dependencies ok')\"",
+    "command": "python -c \"print('dependencies ok')\"",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 9,
+      "command": "python -c \"print('dependencies ok')\"",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python -c \"print('dependencies ok')\"",
+    "readme_line": 9,
+    "exit_code": 0,
+    "stdout": "dependencies ok\n",
+    "stderr": "",
+    "duration_s": 0.07,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": []
+}

@@ -36,8 +36,10 @@ class Sandbox:
     MAX_OUTPUT_CHARS = 20_000
     DEFAULT_TIMEOUT_S = 300
 
-    def __init__(self, image: str, network: Optional[str] = None, workdir: str = "/work"):
+    def __init__(self, image: str, network: Optional[str] = None, workdir: str = "/work",
+                 env: Optional[dict] = None):
         self.image = image
+        self.env = dict(env or {})  # set by the runner and shown at the gate; never copied from the host
         self.network = network or "none"
         self.workdir = workdir
         self.container_id: Optional[str] = None
@@ -50,6 +52,7 @@ class Sandbox:
             "--memory", "1g", "--pids-limit", "512",
             "--security-opt", "no-new-privileges",
             "--env", "HOME=/root",
+            *[a for k, v in sorted(self.env.items()) for a in ("--env", f"{k}={v}")],
             "--workdir", self.workdir,
             "--entrypoint", "sleep",
             self.image, "infinity",

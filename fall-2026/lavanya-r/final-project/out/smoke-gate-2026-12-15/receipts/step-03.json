@@ -1,0 +1,43 @@
+{
+  "step": {
+    "id": 3,
+    "readme_line": 10,
+    "text": "python app.py --config config/config.json",
+    "command": "python app.py --config config/config.json",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 10,
+      "command": "python app.py --config config/config.json",
+      "exit_code": 1,
+      "timed_out": false,
+      "claude_quote": "FileNotFoundError: [Errno 2] No such file or directory: 'config/config.json'",
+      "claude_reason": "The Setup section runs app.py with config/config.json but has no step that creates or provides that file, so the instruction is incomplete and the command fails in a clean container.",
+      "citation_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python app.py --config config/config.json",
+    "readme_line": 10,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 4, in <module>\n    with open(path) as f:  # the README never says to create this file\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/config.json'\n",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 10, \"quote\": \"FileNotFoundError: [Errno 2] No such file or directory: 'config/config.json'\", \"reason\": \"The Setup section runs app.py with config/config.json but has no step that creates or provides that file, so the instruction is incomplete and the command fails in a clean container.\"}",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 8,
+    "text": "python --version",
+    "command": "python --version",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 8,
+      "command": "python --version",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python --version",
+    "readme_line": 8,
+    "exit_code": 0,
+    "stdout": "Python 3.11.18\n",
+    "stderr": "",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": []
+}
