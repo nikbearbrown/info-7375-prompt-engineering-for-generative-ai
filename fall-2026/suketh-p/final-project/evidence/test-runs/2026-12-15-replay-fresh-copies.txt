@@ -1,0 +1,32 @@
+# a fresh copy of the folder at commit 216d4e85 (git archive), Python 3.12.7
+$ python3 -B -m fineprint run --split held-out --run-id 2026-12-15-replay-python3 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run 2026-12-15-replay-python3 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/2026-12-15-replay-python3/RESULTS.md, runs/2026-12-15-replay-python3/results.json, runs/2026-12-15-replay-python3/trace.jsonl
+exit=0
+# a fresh copy of the folder at commit 216d4e85 (git archive), Python 3.10.19
+$ python3.10 -B -m fineprint run --split held-out --run-id 2026-12-15-replay-python3.10 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run 2026-12-15-replay-python3.10 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/2026-12-15-replay-python3.10/RESULTS.md, runs/2026-12-15-replay-python3.10/results.json, runs/2026-12-15-replay-python3.10/trace.jsonl
+exit=0
+# a fresh copy of the folder at commit 216d4e85 (git archive), Python 3.13.3
+$ python3.13 -B -m fineprint run --split held-out --run-id 2026-12-15-replay-python3.13 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run 2026-12-15-replay-python3.13 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/2026-12-15-replay-python3.13/RESULTS.md, runs/2026-12-15-replay-python3.13/results.json, runs/2026-12-15-replay-python3.13/trace.jsonl
+exit=0
+# a fresh copy of the folder at commit 216d4e85 (git archive), Python 3.14.6
+$ python3.14 -B -m fineprint run --split held-out --run-id 2026-12-15-replay-python3.14 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run 2026-12-15-replay-python3.14 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/2026-12-15-replay-python3.14/RESULTS.md, runs/2026-12-15-replay-python3.14/results.json, runs/2026-12-15-replay-python3.14/trace.jsonl
+exit=0
