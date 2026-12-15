@@ -115,3 +115,15 @@ Nothing else in the prompt changed.
   - fp-3's check: "deep" before "learning", "neural" or "reinforcement" names a technique, not an amount.
 
 The held-out postings are read once, with this prompt (Phase 2 plan, "Runs", step 5).
+
+**Held-out result** (run `2026-12-14-heldout-1`, 2026-12-15, `eval/REPORT.md`): **FAIL** by rule 10, on agreement alone.
+- **Agreement:** 17 of 19 scored rows agree, with 18 needed.
+- **The misses:** both went to a person.
+  - L01: Claude abstained on its start date, graduation window and experience lines.
+  - L53: Claude abstained on "deep database and scaling experience" as an amount without a number, as fp-3's line says.
+- **The other lines pass:**
+  - no accepted misquote;
+  - no unsupported clearance, so the L37 gap did not occur;
+  - no false exclusion;
+  - all six deliberate cases caught.
+- The result stands: no prompt change follows from it.

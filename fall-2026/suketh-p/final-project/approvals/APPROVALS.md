@@ -201,3 +201,26 @@ Every live step and every gate decision needs the student's approval, given in t
   - a resumed run or a rerun, which needs its own approval;
   - any lookup, including Tuesday's liveness check (request L1);
   - any change to the prompt, the code or the labels.
+
+**The deliberate cases**, as the approval says:
+- The six picks were committed before the held-out run (`dbeb2826`, 18:12 EST on 2026-12-14).
+- They ran at 18:12 EST with no model call: `runs/2026-12-14-deliberate-1`, committed as `7d7f4fcc`.
+- 6 of 6 planted faults were caught.
+
+**Ran:** 2026-12-15, 09:43:55 to 09:47:21 EST, on commit `7d7f4fcc`, with the approved command. It ran inside the approved window, after a zero-cost sign-in probe at 09:43:48 EST. It finished: all 30 held-out postings read once with the frozen prompt fp-3, using 30 of the 120 approved calls (one per posting), no lookups, in 206.5 s.
+- Decisions: worth a look 1, ruled out 16, needs a person 13.
+- The state now holds 30 calls on the UTC day 2026-12-15.
+- Record: `runs/2026-12-14-heldout-1/` (commit `7f6fe283`), `evidence/live/2026-12-14-heldout-1-console.txt`, and `state/fineprint.json`.
+
+**Scored** once, at 09:48 EST, against the committed labels (`8d8d0366`) with the six deliberate case results, into `eval/REPORT.md`, as the approval says. **FAIL** by rule 10, on agreement alone.
+- Agreement: 17 of 19 scored rows agree; 18 are needed. The misses are L01 (label ruled out) and L53 (label worth a look). Fine Print sent both to a person.
+- Accepted misquotes: none (57 quotes rechecked). Unsupported clearances: none. False exclusions: 0. Deliberate failure cases: every planted fault caught.
+- **Why, from the saved readings:**
+  - L01: Claude abstained on three lines, and rule 9 sent each to a person. The student's label rules Alex out on the start date.
+    - start date: "start right away, no date given";
+    - graduation window: "says not a new grad role, no graduation dates given";
+    - experience: "asks 0-2 years (less than two years), an upper limit not a minimum".
+  - L53: Claude abstained on "deep database and scaling experience" as an amount without a number, as fp-3's line says. The student's label says Alex meets it.
+- The held-out result stands. The held-out postings are read once (`REQUEST-H1.md`), and no prompt or code change follows from this result.
+- Console: `evidence/live/2026-12-14-heldout-1-score-console.txt`.
+- Under this approval's terms, any further run needs a new approval.
