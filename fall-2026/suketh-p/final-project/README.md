@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-15, 10:12 EST)
+## Where it stands (2026-12-15, 10:11 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 383 tests ([log](evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
@@ -26,6 +26,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - **FAIL** by rule 10, on agreement alone: 17 of 19 scored rows agree, with 18 needed. Both misses went to a person.
   - Every other line passes: no accepted misquote, no unsupported clearance, no false exclusion, and every planted fault caught ([eval/REPORT.md](eval/REPORT.md)).
 - **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)).
+- **This README's commands.** Run as written in a fresh copy of this folder at commit `63844bc8`, each printed what this README says it should ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt)).
 
 **Not run yet:**
 - **The gate session.** One posting came out worth a look (L45). Before it can be shortlisted, two steps remain:
