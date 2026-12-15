@@ -23,7 +23,14 @@ chat statement, the time, the reply's SHA-256, and the judge-v2 checker's
 result. --retry saves the one retry (position_NN_retry.*), allowed only
 after a reply that failed the checker; when the retry fails too, it also
 writes position_NN_abstained.json. No third attempt. Every file is
-create-only. It prints the paths and valid or invalid (n problems), never
+create-only.
+
+Build 3b (DECISIONS.md D6): each new record also names the checker rule it
+was checked under (checker_rule). A first reply saved before that fix has
+no such field; --retry refuses for it until tools/eval_final.py recheck
+has written its re-check record, which then stands in for the original as
+attempt 1. The project folder is put on the import path here, so the
+command runs as typed, with no PYTHONPATH. It prints the paths and valid or invalid (n problems), never
 the reply's text: a reply quotes the posting.
 
 Usage:
@@ -43,6 +50,11 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
+# Build 3b: --set final imports tools.eval_final, which needs the project folder on the path. Run as a plain
+# command, only tools/ is there; prep_chat.py got the folder by accident, through show_posting.py.
+PROJECT = TOOLS.parent
+if str(PROJECT) not in sys.path:
+    sys.path.insert(1, str(PROJECT))
 
 import chat_common as common  # noqa: E402
 

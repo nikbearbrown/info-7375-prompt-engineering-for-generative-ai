@@ -5,6 +5,7 @@ its 2026-12-14 amendment). Run from the project folder:
     python3.13 -B tools/eval_final.py draw                      E3: the judge set
     python3.13 -B tools/prep_chat.py N --set final              E4: one judge chat (this module's prepare)
     python3.13 -B tools/save_reply.py N --set final --model M --chat TEXT [--retry]     E5, E7
+    python3.13 -B tools/eval_final.py recheck                   D6: the one-time re-check of the first replies
     python3.13 -B tools/eval_final.py reveal LABELS             E9: the reveal, then the report (E10)
     python3.13 -B tools/eval_final.py rebuild [--from-corpus]   E11: recompute the report
 
@@ -17,6 +18,7 @@ What each writes, all create-only (mode "x"; nothing is ever overwritten or appe
     draw     eval/final/judge_set.tsv     position, group (kept, cannot_tell, risky, random)
     save     eval/judge_replies/position_NN.txt and .json; position_NN_retry.txt and .json;
              position_NN_abstained.json after a failed retry
+    recheck  eval/judge_replies/position_NN_recheck.json, one per judged position (D6)
     reveal   vault/final_labels.tsv (the labels, byte for byte), then eval/final/report.md
     rebuild  nothing
 
@@ -44,6 +46,26 @@ gives the same bytes. Plain rebuild reads only files inside this folder and trus
 results saved with each reply; --from-corpus also recomputes the rules from the corpus and re-checks
 every reply against its posting.
 
+The re-check (DECISIONS.md D6; the E6 amendment of 2026-12-15). The checker now accepts, under
+judge-v2, a résumé citation of entries joined by " | " (agent/replies.py). The 17 first replies were
+saved and checked before that fix, so recheck runs once, after the build is committed: it re-checks
+every judged position's first reply, byte for byte, with the current checker, and writes a new
+record beside the original, which it never touches. Refusals, in order: E1; the reveal has already
+happened; no rules output or judge set; the checker code (agent/replies.py, agent/rule.py), the
+evaluation code (this file, label_view, filter_run, seal_draw, agent/filter.py, agent/adapters.py),
+rules.tsv, judge_set.tsv, the prompt or any reply file not committed and unchanged; a re-check record
+already exists; a retry or abstention exists; a judged position has no first reply; a first record
+that does not match its reply or the committed prompt; a first record saved after the fix (it carries
+checker_rule). It prints counts only, never a verdict, and when any reply is still invalid it prints
+D6's switch condition: no retry and no reveal until Prasad decides.
+
+A re-check record stands in for its original record as attempt 1 everywhere: judge_result, prep_chat
+and save_reply --retry (a first reply saved before the fix, with no re-check, gets no retry chat
+until it is re-checked), the reveal (its committed-file check includes the records), the report
+(verdicts from a re-check are marked "(re-check)"; the records are listed as inputs), plain rebuild,
+and rebuild --from-corpus, which compares the current checker with the re-check record where one
+exists.
+
 No message names a posting id, a title or posting text: positions only. The report, written at the
 reveal, shows ids (E10), never titles.
 
@@ -56,6 +78,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -89,6 +112,15 @@ GROUPS = ("kept", "cannot_tell", "risky", "random")
 NONE = "-"
 VALID, INVALID = "valid", "invalid"
 NOT_JUDGED = "not judged"
+
+# D6: the checker rule every new record names; a first record without it was saved before the fix.
+CHECKER_RULE = "judge-v2, D6 (2026-12-15)"
+CHECKER_CODE = ("agent/replies.py", "agent/rule.py")
+EVAL_CODE = ("tools/eval_final.py", "tools/label_view.py", "tools/filter_run.py", "tools/seal_draw.py",
+             "agent/filter.py", "agent/adapters.py")
+SWITCH_LINE = ("stop: D6's switch condition is met: a reply is still invalid after the re-check, so the checker "
+               "fix is not the whole cause; no retry and no reveal until Prasad decides (DECISIONS.md D6)")
+PROBLEM_KINDS = ("format", "RESUME_FIELD", "POSTING_FIELD")
 
 _HASH_LINE = re.compile(r"([0-9a-f]{64})  (\S+)")
 _POSITION = re.compile(r"[0-9]{1,2}")
@@ -330,9 +362,54 @@ def read_sidecar(root, position, attempt):
     return record
 
 
-def judge_result(root, position):
-    """("valid", verdict, attempt) / ("invalid", None, 2) after an abstention / ("pending", None, n) / None."""
+def recheck_name(position):
+    return f"position_{position:02d}_recheck.json"
+
+
+def read_recheck(root, position):
+    """The re-check record of a position's first reply, or None. It must name that reply and its original record
+    by their current SHA-256."""
+    folder = Path(root) / REPLIES_DIR
+    path = folder / recheck_name(position)
+    if not path.exists():
+        return None
+    stem = reply_name(position, 1)
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        reply_sha = hashlib.sha256((folder / f"{stem}.txt").read_bytes()).hexdigest()
+        original_sha = hashlib.sha256((folder / f"{stem}.json").read_bytes()).hexdigest()
+    except (OSError, ValueError) as exc:
+        raise EvalError(f"refused: {REPLIES_DIR}/{recheck_name(position)}: the record, or the reply it re-checks, "
+                        f"cannot be read ({type(exc).__name__})") from exc
+    if (not isinstance(record, dict) or record.get("position") != position or record.get("attempt") != 1
+            or record.get("rechecks") != f"{stem}.txt" or record.get("reply_sha256") != reply_sha
+            or record.get("original_record_sha256") != original_sha or record.get("checker_rule") != CHECKER_RULE
+            or record.get("checker") not in (VALID, INVALID)
+            or (record["checker"] == VALID and record.get("verdict") not in MAPPED)):
+        raise EvalError(f"refused: {REPLIES_DIR}/{recheck_name(position)} does not describe {stem}.txt and "
+                        f"{stem}.json as they are")
+    return record
+
+
+def first_record(root, position):
+    """(attempt 1's record, rechecked): the re-check record where one exists, else the original; (None, False)."""
     first = read_sidecar(root, position, 1)
+    if first is None:
+        return None, False
+    recheck = read_recheck(root, position)
+    return (recheck, True) if recheck is not None else (first, False)
+
+
+def needs_recheck(root, position):
+    """A first reply saved before D6's fix (its record has no checker_rule) that has not been re-checked."""
+    first = read_sidecar(root, position, 1)
+    return first is not None and "checker_rule" not in first and read_recheck(root, position) is None
+
+
+def judge_result(root, position):
+    """("valid", verdict, attempt) / ("invalid", None, 2) after an abstention / ("pending", None, n) / None.
+    Attempt 1 is the re-check record where one exists (D6)."""
+    first, _ = first_record(root, position)
     if first is None:
         return None
     if first["checker"] == VALID:
@@ -417,6 +494,7 @@ def report_text(root):
     groups = read_judge_set(root)
     labels = read_revealed_labels(root, final)
     judged = {p: judge_result(root, p) for p in groups}
+    rechecked = {p for p in groups if first_record(root, p)[1]}
     rows, rules_v, full_v = [], {}, {}
     for p in range(1, SIZE + 1):
         rules_v[p] = rules[p]["mapped"]
@@ -426,7 +504,8 @@ def report_text(root):
         elif result is None or result[0] == "pending":
             raise EvalError(f"refused: position {p} is in the judge set but has no reply or recorded abstention")
         elif result[0] == VALID:
-            judge_cell = MAPPED[result[1]] + (" (retry)" if result[2] == 2 else "")
+            judge_cell = MAPPED[result[1]] + (" (retry)" if result[2] == 2 else
+                                              " (re-check)" if p in rechecked else "")
             full_v[p] = MAPPED[result[1]]
         else:
             judge_cell, full_v[p] = INVALID, rules_v[p]
@@ -454,6 +533,8 @@ def report_text(root):
             f"{g} {sum(1 for x in groups.values() if x == g)}" for g in GROUPS) + f"); seed {SEED}",
         f"- valid replies: {count[VALID]}; invalid after a retry (abstained): {count[INVALID]}; "
         f"retries: {retries}",
+        f"- valid on re-check: {sum(1 for p, r in judged.items() if r and r[0] == VALID and r[2] == 1 and p in rechecked)}"
+        f" of {len(rechecked)} re-checked (D6)",
         "",
         "## Postings",
         "",
@@ -520,7 +601,7 @@ def reveal_ready(root):
             raise EvalError(f"refused: position {p}'s reply failed the checker and has no retry yet; "
                             f"nothing revealed")
     for rel in reply_files(root):
-        match = re.fullmatch(rf"{REPLIES_DIR}/position_(\d\d)(_retry\.txt|_retry\.json|\.txt|\.json|_abstained\.json)",
+        match = re.fullmatch(rf"{REPLIES_DIR}/position_(\d\d)(_retry\.txt|_retry\.json|\.txt|\.json|_abstained\.json|_recheck\.json)",
                              rel)
         if match is None or int(match.group(1)) not in groups:
             raise EvalError(f"refused: {rel} is not a reply for a position in the judge set; nothing revealed")
@@ -579,12 +660,17 @@ def cmd_rebuild(root, corpus, from_corpus, out):
                 record = read_sidecar(root, p, attempt)
                 if record is None:
                     continue
-                posting = same_text(root, corpus, latest, p, final[p - 1])
                 stem = reply_name(p, attempt)
+                compared = f"{REPLIES_DIR}/{stem}.json"
+                if attempt == 1:
+                    recheck = read_recheck(root, p)  # D6: the current checker is compared with the re-check
+                    if recheck is not None:
+                        record, compared = recheck, f"{REPLIES_DIR}/{recheck_name(p)}"
+                posting = same_text(root, corpus, latest, p, final[p - 1])
                 checker, verdict, _ = check_reply_text((Path(root) / REPLIES_DIR / f"{stem}.txt").read_bytes(),
                                                        people, posting)
                 if (checker, verdict) != (record["checker"], record.get("verdict")):
-                    differs.append(f"{REPLIES_DIR}/{stem}.json")
+                    differs.append(compared)
     if judge_set_text(draw(read_rules(root), final)).encode("utf-8") != (Path(root) / JUDGE_SET_FILE).read_bytes():
         differs.append(JUDGE_SET_FILE)
     try:
@@ -599,6 +685,94 @@ def cmd_rebuild(root, corpus, from_corpus, out):
     out.write(f"identical: {REPORT_FILE}" + (f", {RULES_FILE}, every reply's checker result" if from_corpus else "")
               + f", {JUDGE_SET_FILE}\n")
     return 0
+
+
+# ---------------------------------------------------------------- D6: the one-time re-check
+
+def problem_kinds(reasons):
+    """The kinds of a reply's checker problems (SEAL.md's 2026-12-15 clarification): never their text."""
+    kinds = set()
+    for reason in reasons:
+        if reason.startswith("RESUME_FIELD"):
+            kinds.add("RESUME_FIELD")
+        elif reason.startswith("POSTING_FIELD"):
+            kinds.add("POSTING_FIELD")
+        else:
+            kinds.add("format")
+    return kinds
+
+
+def cmd_recheck(root, corpus, out, now=None):
+    check_seals(root)
+    for rel in (REVEALED_FILE, REPORT_FILE):
+        if (Path(root) / rel).exists():
+            raise EvalError(f"refused: the reveal has already happened ({rel} exists); the re-check comes before it")
+    read_rules(root)
+    groups = read_judge_set(root)
+    require_committed(root, list(CHECKER_CODE + EVAL_CODE) + [RULES_FILE, JUDGE_SET_FILE, PROMPT_FILE]
+                      + reply_files(root), "the re-check runs once, on committed code and committed replies (D6)")
+    files = reply_files(root)
+    done = [rel for rel in files if rel.endswith("_recheck.json")]
+    if done:
+        raise EvalError(f"refused: {done[0]} already exists; the re-check runs once")
+    later = [rel for rel in files if "_retry." in rel or rel.endswith("_abstained.json")]
+    if later:
+        raise EvalError(f"refused: {later[0]} exists; the re-check comes before any retry or abstention")
+    prompt_text, _ = read_prompt(root)
+    prompt_sha = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+    for p in groups:
+        first = read_sidecar(root, p, 1)
+        if first is None:
+            raise EvalError(f"refused: position {p} is in the judge set but has no first reply; nothing re-checked")
+        if first.get("prompt_version") != PROMPT_VERSION or first.get("prompt_sha256") != prompt_sha:
+            raise EvalError(f"refused: position {p}'s first reply was not saved with the committed judge-v2 prompt; "
+                            f"nothing re-checked")
+        if "checker_rule" in first:
+            raise EvalError(f"refused: position {p}'s first reply was saved under the current checker rule; the "
+                            f"re-check is only for replies saved before D6's fix")
+    final = final_set(root)
+    latest, people = corpus_postings(root, corpus), persona(root)
+    code, head = run_git(root, "rev-parse", "HEAD")
+    if code != 0:
+        raise EvalError("refused: git cannot name the commit the re-check runs at")
+    code_sha = {rel: _sha(root, rel) for rel in CHECKER_CODE + EVAL_CODE}
+    when = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    records = {}
+    for p in groups:  # every reply is checked before any record is written
+        stem = reply_name(p, 1)
+        data = (Path(root) / REPLIES_DIR / f"{stem}.txt").read_bytes()
+        posting = same_text(root, corpus, latest, p, final[p - 1])
+        checker, verdict, reasons = check_reply_text(data, people, posting)
+        records[p] = {
+            "position": p,
+            "attempt": 1,
+            "rechecks": f"{stem}.txt",
+            "reply_sha256": hashlib.sha256(data).hexdigest(),
+            "original_record_sha256": _sha(root, f"{REPLIES_DIR}/{stem}.json"),
+            "checker": checker,
+            "checker_rule": CHECKER_RULE,
+            "verdict": verdict,
+            "problems": reasons,
+            "commit": head.strip(),
+            "code_sha256": code_sha,
+            "rechecked": when,
+            "why": "DECISIONS.md D6; tests/expected/eval_final_cases.md, amendment of 2026-12-15",
+        }
+    for p, record in records.items():
+        write_new(root, f"{REPLIES_DIR}/{recheck_name(p)}", json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    invalid = [r for r in records.values() if r["checker"] == INVALID]
+    out.write(f"re-checked {len(records)} first replies ({CHECKER_RULE}): valid {len(records) - len(invalid)}, "
+              f"invalid {len(invalid)}\n")
+    if invalid:
+        kinds = [problem_kinds(r["problems"]) for r in invalid]
+        out.write("still invalid, by problem kind (a reply can count in more than one): "
+                  + ", ".join(f"{kind} {sum(kind in k for k in kinds)}" for kind in PROBLEM_KINDS) + "\n")
+    out.write(f"written: {len(records)} records, {REPLIES_DIR}/position_NN_recheck.json\n")
+    if invalid:
+        out.write(SWITCH_LINE + "\n")
+    else:
+        out.write(f"next: commit {REPLIES_DIR}/; every judged position has a valid reply, so no retry; then the "
+                  f"reveal\n")
 
 
 # ---------------------------------------------------------------- E4: one judge chat (prep_chat --set final)
@@ -629,6 +803,9 @@ def prepare(root, corpus, arg):
     if result is not None and result[0] == INVALID:
         raise EvalError(f"refused: position {position} has failed its retry and is recorded as abstained; "
                         f"no third attempt (E7)")
+    if needs_recheck(root, position):
+        raise EvalError(f"refused: position {position}'s first reply was saved before D6's checker fix; run "
+                        f"tools/eval_final.py recheck before any retry chat")
     prompt_text, version = read_prompt(root)
     key = final_set(root)[position - 1]
     latest = corpus_postings(root, corpus)
@@ -681,8 +858,11 @@ def save(root, corpus, arg, model, chat, retry, data, collected):
     if data.decode("utf-8", errors="replace").lstrip().startswith("PROMPT_VERSION:"):
         raise EvalError("refused: this is the prompt (it starts with PROMPT_VERSION:), not the judge's reply")
     attempt = 2 if retry else 1
-    first = read_sidecar(root, position, 1)
+    first, _ = first_record(root, position)
     if retry:
+        if first is not None and needs_recheck(root, position):
+            raise EvalError(f"refused: position {position}'s first reply was saved before D6's checker fix; run "
+                            f"tools/eval_final.py recheck before any retry")
         if first is None:
             raise EvalError(f"refused: position {position} has no first reply; --retry follows a failed one")
         if first["checker"] == VALID:
@@ -712,6 +892,7 @@ def save(root, corpus, arg, model, chat, retry, data, collected):
         "collected": collected,
         "reply_sha256": hashlib.sha256(data).hexdigest(),
         "checker": checker,
+        "checker_rule": CHECKER_RULE,
         "verdict": verdict,
         "problems": reasons,
     }
@@ -739,6 +920,7 @@ def main(argv=None, root=_ROOT, corpus=seal_draw.CORPUS, out=None, err=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("rules", help="E2: the rules arm over the 20 sealed postings")
     commands.add_parser("draw", help="E3: the judge set, seed 35c8b2b0")
+    commands.add_parser("recheck", help="D6: re-check the first replies once with the current checker")
     reveal = commands.add_parser("reveal", help="E9: check and copy the labels, then write the report")
     reveal.add_argument("labels")
     rebuild = commands.add_parser("rebuild", help="E11: rebuild the report and compare it byte for byte")
@@ -750,6 +932,8 @@ def main(argv=None, root=_ROOT, corpus=seal_draw.CORPUS, out=None, err=None):
             cmd_rules(root, corpus, out)
         elif args.command == "draw":
             cmd_draw(root, out)
+        elif args.command == "recheck":
+            cmd_recheck(root, corpus, out)
         elif args.command == "reveal":
             cmd_reveal(root, args.labels, out)
         else:

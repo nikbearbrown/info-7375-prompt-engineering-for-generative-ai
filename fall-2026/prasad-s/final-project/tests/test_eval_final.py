@@ -663,5 +663,484 @@ class EvalFinalCases(unittest.TestCase):
             self.assertEqual(w.run("rebuild")[1], plain + "differs: eval/final/report.md\n")
 
 
+
+# ---------------------------------------------------------------- Build 3b: D6's checker fix and the re-check
+
+PERSONA = json.loads((PROJECT / "resume_persona.json").read_text(encoding="utf-8"))
+
+
+def list_reply(verdict, cite):
+    """A constructed judge-v2 reply citing each résumé list whole, as CANDIDATE shows it (not Claude output)."""
+    lines = [f"VERDICT: {verdict}"]
+    lines += [f"RESUME_FIELD: {name}=" + " | ".join(PERSONA[name]) for name in ("target_titles", "locations", "skills")]
+    lines += ["RESUME_FIELD: max_years_required=3", f"POSTING_FIELD: title={cite}",
+              "REASON: Constructed reply, not Claude output."]
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def old_save(root, corpus, p, data):
+    """A first reply saved as Build 3 saved it, before D6: the single-entry rule, and no checker_rule in the record."""
+    with mock.patch.dict(replies.VERSIONS[replies.JUDGE_V2], {"joined_lists": False}):
+        eval_final.save(root, corpus, str(p), MODEL, CHAT, False, data, COLLECTED)
+    path = Path(root) / f"eval/judge_replies/position_{p:02d}.json"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    del record["checker_rule"]
+    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return record
+
+
+def with_code(root):
+    """The checker and evaluation code, copied in, so the re-check's committed-code check has files to check."""
+    for folder in ("agent", "tools"):
+        shutil.copytree(PROJECT / folder, Path(root) / folder, ignore=shutil.ignore_patterns("__pycache__"))
+
+
+BAD = position(GH_KEYS[1])  # the risky C2 posting, always judged: its reply cites a title the posting lacks
+MISSING_CITE = "Nowhere-in-this-posting"
+
+
+def prechecked(tmp, bad=True, kinds=STANDARD):
+    """rules, draw, and every judged position's first reply saved before the fix, all whole-list citations."""
+    w = World(tmp, kinds=kinds)
+    with_code(w.root)
+    w.run("rules")
+    w.run("draw")
+    groups = sorted(w.judge_set())
+    for p in groups:
+        kind = kind_of(w.kinds, p)
+        old_save(w.root, w.corpus, p, list_reply(EXPECTED_ROW[kind][0], MISSING_CITE if bad and p == BAD else CITE[kind]))
+    return w, groups
+
+
+def recheck_files(root):
+    return sorted(q.name for q in (Path(root) / eval_final.REPLIES_DIR).glob("*_recheck.json"))
+
+
+class RecheckCases(unittest.TestCase):
+    def test_D6_checker_accepts_entries_joined_by_bar(self):
+        posting = {"title": "Product Manager", "location": {"name": "New York"}, "content": "Python"}
+
+        def problems(field, value, version="judge-v2"):
+            text = f"VERDICT: relevant\nRESUME_FIELD: {field}={value}\nPOSTING_FIELD: title=Product Manager\nREASON: x\n"
+            return replies.validate_reply(text, PERSONA, posting, version=version).reasons
+
+        joined = {name: " | ".join(PERSONA[name]) for name in ("target_titles", "locations", "skills")}
+        for field, value in [("target_titles", "Product Manager"), *joined.items(), ("skills", "SQL | Python"),
+                             ("locations", "Remote | NYC"), ("skills", "Python | Python"), ("max_years_required", "3")]:
+            with self.subTest(passes=value):
+                self.assertEqual(problems(field, value), [])
+        refused = {
+            ("skills", "Python, SQL"): "RESUME_FIELD skills='Python, SQL' is not a résumé skills value",
+            ("skills", "Python  |  SQL"): "RESUME_FIELD skills='Python  |  SQL': 'Python ', ' SQL' are not a résumé "
+                                          "skills entry",
+            ("skills", "Python|SQL"): "RESUME_FIELD skills='Python|SQL' is not a résumé skills value",
+            ("skills", "Python | "): "RESUME_FIELD skills='Python | ': '' is not a résumé skills entry",
+            ("skills", "Python | | SQL"): "RESUME_FIELD skills='Python | | SQL': '| SQL' is not a résumé skills entry",
+            ("skills", "Python | Go"): "RESUME_FIELD skills='Python | Go': 'Go' is not a résumé skills entry",
+            ("target_titles", "Product Manager | New York"): "RESUME_FIELD target_titles='Product Manager | New "
+                                                             "York': 'New York' is not a résumé target_titles entry",
+            ("max_years_required", "3 | 3"): "RESUME_FIELD max_years_required='3 | 3' is not a résumé "
+                                             "max_years_required value",
+        }
+        for (field, value), reason in refused.items():
+            with self.subTest(refused=value):
+                self.assertEqual(problems(field, value), [reason])
+        # v1 is unchanged: a joined list is still not one entry.
+        self.assertEqual(problems("skills", joined["skills"], version=None),
+                         [f"RESUME_FIELD skills={joined['skills']!r} is not a résumé skills value"])
+        self.assertEqual(problems("skills", "Python", version=None), [])
+        # POSTING_FIELD citations are still matched exactly, under judge-v2 too.
+        text = "VERDICT: relevant\nRESUME_FIELD: skills=Python\nPOSTING_FIELD: title=Product | Manager\nREASON: x\n"
+        self.assertEqual(replies.validate_reply(text, PERSONA, posting, version="judge-v2").reasons,
+                         ["POSTING_FIELD title='Product | Manager' is not in the posting's title after §4 cleanup"])
+
+    @unittest.skipUnless(GIT, NO_GIT)
+    def test_D6_recheck_writes_new_records_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w, groups = prechecked(tmp)
+            originals = {k: v for k, v in w.tree().items() if k.startswith(eval_final.REPLIES_DIR)}
+            self.assertTrue(all(json.loads(w.read(f"eval/judge_replies/position_{p:02d}.json"))["checker"] == "invalid"
+                                for p in groups))  # the old rule failed every whole-list citation
+            # Refusals before the commit, and once the reveal has happened.
+            code, out, err = w.run("recheck")
+            self.assertEqual((code, out), (1, ""))
+            self.assertIn("is not committed, or differs from its commit (git); the re-check runs once, on committed "
+                          "code and committed replies (D6)", err)
+            w.write(eval_final.REVEALED_FILE, "x\n")
+            self.assertEqual(w.run("recheck"), (1, "", "refused: the reveal has already happened (vault/final_labels.tsv "
+                                                      "exists); the re-check comes before it\n"))
+            (w.root / eval_final.REVEALED_FILE).unlink()
+            commit_all(w.root)
+            # Works: one record per judged position, counts only, the switch line, the originals untouched.
+            fixed = eval_final.datetime(2026, 12, 15, 18, 0, tzinfo=eval_final.timezone.utc)
+            with mock.patch.object(eval_final, "datetime") as clock:
+                clock.now.return_value = fixed
+                code, out, err = w.run("recheck")
+            self.assertEqual((code, err), (0, ""))
+            n = len(groups)
+            self.assertEqual(out, f"re-checked {n} first replies (judge-v2, D6 (2026-12-15)): valid {n - 1}, invalid 1\n"
+                                  f"still invalid, by problem kind (a reply can count in more than one): format 0, "
+                                  f"RESUME_FIELD 0, POSTING_FIELD 1\n"
+                                  f"written: {n} records, eval/judge_replies/position_NN_recheck.json\n"
+                                  f"{eval_final.SWITCH_LINE}\n")
+            self.assertEqual(leaked(out), [])
+            self.assertIn("relevant", "".join(json.loads(w.read(f"eval/judge_replies/{name}"))["verdict"] or ""
+                                              for name in recheck_files(w.root)))
+            for verdict in ("relevant", "not_relevant", "cannot_tell", "worth", "unclear"):
+                self.assertNotIn(verdict, out)  # counts only, never a verdict
+            self.assertEqual({k: v for k, v in w.tree().items() if k in originals}, originals)
+            self.assertEqual(recheck_files(w.root), [f"position_{p:02d}_recheck.json" for p in groups])
+            record = json.loads(w.read(f"eval/judge_replies/position_{BAD:02d}_recheck.json"))
+            head = git(w.root, "rev-parse", "HEAD").stdout.strip()
+            self.assertEqual({k: record[k] for k in ("position", "attempt", "rechecks", "checker", "checker_rule",
+                                                     "verdict", "commit", "rechecked")},
+                             {"position": BAD, "attempt": 1, "rechecks": f"position_{BAD:02d}.txt", "checker": "invalid",
+                              "checker_rule": "judge-v2, D6 (2026-12-15)", "verdict": None, "commit": head,
+                              "rechecked": "2026-12-15T18:00:00Z"})
+            self.assertEqual(record["original_record_sha256"], w.sha(f"eval/judge_replies/position_{BAD:02d}.json"))
+            self.assertEqual(set(record["code_sha256"]), set(eval_final.CHECKER_CODE + eval_final.EVAL_CODE))
+            # It runs once.
+            commit_all(w.root)
+            self.assertEqual(w.run("recheck"), (1, "", f"refused: eval/judge_replies/position_{groups[0]:02d}_recheck.json "
+                                                      f"already exists; the re-check runs once\n"))
+        # With nothing left invalid, no switch line: the next step is the reveal.
+        with tempfile.TemporaryDirectory() as tmp:
+            w, groups = prechecked(tmp, bad=False)
+            commit_all(w.root)
+            code, out, err = w.run("recheck")
+            self.assertEqual((code, err), (0, ""))
+            self.assertNotIn("stop:", out)
+            self.assertTrue(out.endswith("next: commit eval/judge_replies/; every judged position has a valid reply, so "
+                                         "no retry; then the reveal\n"))
+        # The later refusals, each writing nothing.
+        def retry_file(w, groups):
+            (w.root / f"eval/judge_replies/position_{groups[0]:02d}_retry.txt").write_bytes(b"x")
+
+        def first_missing(w, groups):
+            for suffix in ("txt", "json"):
+                (w.root / f"eval/judge_replies/position_{groups[-1]:02d}.{suffix}").unlink()
+
+        def other_prompt(w, groups):
+            path = w.root / f"eval/judge_replies/position_{groups[0]:02d}.json"
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["prompt_sha256"] = "0" * 64
+            path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+        def saved_after_fix(w, groups):
+            for suffix in ("txt", "json"):
+                (w.root / f"eval/judge_replies/position_{groups[0]:02d}.{suffix}").unlink()
+            kind = kind_of(w.kinds, groups[0])
+            w.save(groups[0], list_reply(EXPECTED_ROW[kind][0], CITE[kind]))
+
+        cases = {
+            "a retry": (retry_file, "refused: eval/judge_replies/position_{first:02d}_retry.txt exists; the re-check "
+                                    "comes before any retry or abstention\n"),
+            "no first reply": (first_missing, "refused: position {last} is in the judge set but has no first reply; "
+                                              "nothing re-checked\n"),
+            "another prompt": (other_prompt, "refused: position {first}'s first reply was not saved with the committed "
+                                             "judge-v2 prompt; nothing re-checked\n"),
+            "saved after the fix": (saved_after_fix, "refused: position {first}'s first reply was saved under the "
+                                                     "current checker rule; the re-check is only for replies saved "
+                                                     "before D6's fix\n"),
+        }
+        for name, (change, refusal) in cases.items():
+            with self.subTest(refusal=name), tempfile.TemporaryDirectory() as tmp:
+                w, groups = prechecked(tmp)
+                change(w, groups)
+                commit_all(w.root)
+                self.assertEqual(w.run("recheck"), (1, "", refusal.format(first=groups[0], last=groups[-1])))
+                self.assertEqual(recheck_files(w.root), [])
+
+    @unittest.skipUnless(GIT, NO_GIT)
+    def test_D6_recheck_counts_as_attempt_1(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w, groups = prechecked(tmp)
+            commit_all(w.root)
+            good = position(AB_KEYS[0])  # the kept posting
+            # Before the re-check: a first reply saved before the fix gets no retry chat and no retry.
+            self.assertEqual(w.prep(str(BAD), "--set", "final"),
+                             (1, "", f"refused: position {BAD}'s first reply was saved before D6's checker fix; run "
+                                     f"tools/eval_final.py recheck before any retry chat\n", []))
+            with self.assertRaises(eval_final.EvalError) as caught:
+                w.save(BAD, reply("not_relevant", "Product Manager"), retry=True)
+            self.assertEqual(str(caught.exception), f"refused: position {BAD}'s first reply was saved before D6's "
+                                                    f"checker fix; run tools/eval_final.py recheck before any retry")
+            self.assertEqual(eval_final.judge_result(w.root, good), ("pending", None, 1))
+            self.assertEqual(w.run("recheck")[0], 0)
+            commit_all(w.root)
+            # Valid on re-check counts as attempt 1 valid: no further chat, no retry.
+            self.assertEqual(eval_final.judge_result(w.root, good), ("valid", "relevant", 1))
+            self.assertEqual(eval_final.first_record(w.root, good)[1], True)
+            self.assertEqual(w.prep(str(good), "--set", "final"),
+                             (1, "", f"refused: position {good} already has a valid reply; no further chat\n", []))
+            with self.assertRaises(eval_final.EvalError) as caught:
+                w.save(good, reply("relevant", "Product Manager"), retry=True)
+            self.assertEqual(str(caught.exception), f"refused: position {good}'s first reply is valid; there is no retry")
+            # Still invalid on re-check: its one normal retry (E7), then no third attempt.
+            self.assertEqual(eval_final.judge_result(w.root, BAD), ("pending", None, 1))
+            code, out, err, copied = w.prep(str(BAD), "--set", "final")
+            self.assertEqual((code, err, len(copied)), (0, "", 1))
+            w.save(BAD, reply("not_relevant", "Product Manager"), retry=True)
+            self.assertEqual(eval_final.judge_result(w.root, BAD), ("valid", "not_relevant", 2))
+            with self.assertRaises(eval_final.EvalError):
+                w.save(BAD, reply("not_relevant", "Product Manager"), retry=True)
+            # The draw still refuses: replies exist.
+            (w.root / eval_final.JUDGE_SET_FILE).unlink()
+            self.assertEqual(w.run("draw")[2], "refused: eval/judge_replies/ already holds a reply; the judge set is "
+                                               "drawn before any chat\n")
+
+    @unittest.skipUnless(GIT, NO_GIT)
+    def test_D6_recheck_in_reveal_report_and_rebuild(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w, groups = prechecked(tmp)
+            commit_all(w.root)
+            w.run("recheck")
+            w.save(BAD, reply("not_relevant", "Product Manager"), retry=True)
+            # The reveal's committed-file check includes the re-check records.
+            commit_all(w.root)
+            (w.root / f"eval/judge_replies/position_{groups[0]:02d}_recheck.json").write_text("{}\n", encoding="utf-8")
+            code, out, err = w.run("reveal", str(w.labels))
+            self.assertEqual(code, 1)
+            git(w.root, "checkout", "--", f"eval/judge_replies/position_{groups[0]:02d}_recheck.json")
+            git(w.root, "rm", "-q", "--cached", f"eval/judge_replies/position_{groups[1]:02d}_recheck.json")
+            git(w.root, "commit", "-q", "-m", "one record untracked")
+            code, out, err = w.run("reveal", str(w.labels))
+            self.assertEqual((code, out), (1, ""))
+            self.assertEqual(err, f"refused: eval/judge_replies/position_{groups[1]:02d}_recheck.json is not committed, "
+                                  f"or differs from its commit (git); everything the labels are compared against is "
+                                  f"committed before the reveal (E9)\n")
+            commit_all(w.root)
+            self.assertEqual(w.run("reveal", str(w.labels))[0], 0)
+            report = w.read(eval_final.REPORT_FILE)
+            n = len(groups)
+            self.assertIn(f"- valid on re-check: {n - 1} of {n} re-checked (D6)\n", report)
+            good = position(AB_KEYS[0])
+            self.assertIn(f"| {good} | {FINAL_ORDER[good - 1][1]} | not_worth | worth | - | worth (re-check) | worth |",
+                          report)
+            self.assertIn(f"| {BAD} | {FINAL_ORDER[BAD - 1][1]} | not_worth | not_worth | C2 | not_worth (retry) | "
+                          f"not_worth |", report)
+            for p in groups:
+                self.assertIn(f"- `eval/judge_replies/position_{p:02d}_recheck.json` ", report)
+            # Rebuilds: from corpus compares the current checker with the re-check record, not the original.
+            self.assertEqual(json.loads(w.read(f"eval/judge_replies/position_{good:02d}.json"))["checker"], "invalid")
+            self.assertEqual(w.run("rebuild")[0], 0)
+            code, out, err = w.run("rebuild", "--from-corpus")
+            self.assertEqual((code, err), (0, ""))
+            self.assertIn("identical:", out)
+            path = w.root / f"eval/judge_replies/position_{good:02d}_recheck.json"
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["verdict"] = "not_relevant"
+            path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+            code, out, err = w.run("rebuild", "--from-corpus")
+            self.assertEqual(code, 1)
+            self.assertIn(f"differs: eval/judge_replies/position_{good:02d}_recheck.json\n", out)
+            self.assertIn("differs: eval/final/report.md\n", out)
+            self.assertIn("differs: eval/final/report.md\n", w.run("rebuild")[1])
+            # A changed original record no longer matches its re-check record: refused.
+            original = w.root / f"eval/judge_replies/position_{good:02d}.json"
+            original.write_text(original.read_text(encoding="utf-8") + " ", encoding="utf-8")
+            code, out, err = w.run("rebuild")
+            self.assertEqual(code, 1)
+            self.assertIn(f"position_{good:02d}_recheck.json does not describe position_{good:02d}.txt and "
+                          f"position_{good:02d}.json as they are", err)
+
+
+# ---------------------------------------------------------------- Build 3b: the commands as typed, as processes
+
+TYPED_FINAL = ([("greenhouse:stripe", str(9100000 + i)) for i in range(10)]
+               + [("greenhouse:duolingo", str(9200000 + i)) for i in range(5)]
+               + [("ashby:notion", f"c-typed-{i:02d}") for i in range(5)])
+TYPED_ORDER = V.by_rank(TYPED_FINAL)
+TYPED_KINDS = {TYPED_FINAL[15]: "kept", TYPED_FINAL[0]: "cannot", TYPED_FINAL[1]: "risky_c2", TYPED_FINAL[10]: "risky_c4"}
+TYPED_BAD = TYPED_ORDER.index(TYPED_FINAL[1]) + 1
+
+
+def typed_job(key, kind):
+    board, posting_id = key
+    if kind == "other":
+        return V.gh_job(posting_id) if board.startswith("greenhouse:") else V.ab_job(posting_id)
+    title, location, text = KINDS[kind]
+    if board.startswith("greenhouse:"):
+        return V.gh_job(posting_id, title=title, location={"name": location},
+                        content=None if text is None else f"&lt;p&gt;{text}&lt;/p&gt;")
+    return V.ab_job(posting_id, title=title, location=location, descriptionPlain=text)
+
+
+class TypedWorld:
+    """A project folder with its own copy of tools/ and agent/, its corpus at seal_draw.CORPUS's paths (the
+    20 real file names, constructed contents), and fake pbcopy and pbpaste at the front of PATH. Every command
+    runs as a separate process, as typed, from the project folder, with no PYTHONPATH."""
+
+    def __init__(self, tmp):
+        from tools import seal_draw
+        self.tmp = Path(tmp)
+        self.root = self.tmp / "project"
+        with_code(self.root)
+        V.write(self.root, "resume_persona.json", (PROJECT / "resume_persona.json").read_text(encoding="utf-8"))
+        V.write(self.root, eval_final.PROMPT_FILE, (PROJECT / eval_final.PROMPT_FILE).read_text(encoding="utf-8"))
+        V.write(self.root, "vault/final_heldout_ids.tsv", V.seal_tsv([("product", TYPED_FINAL[:15]),
+                                                                     ("other", TYPED_FINAL[15:])]))
+        for name, start in (("vault/js3_heldout_ids_v2.tsv", 9300000), ("vault/js3_heldout_ids.tsv", 9400000)):
+            keys = [("greenhouse:robinhood", str(start + i)) for i in range(30)]
+            V.write(self.root, name, V.seal_tsv([("product", keys[:22]), ("other", keys[22:])]))
+        manifest = ["path\tboard_key\tutc_time\tsha256\tjobs\tunique_ids\tsha256sums_check\tsidecar_check"]
+        for board, rel, utc in seal_draw.CORPUS:
+            jobs = [typed_job(key, TYPED_KINDS.get(key, "other")) for key in TYPED_FINAL if key[0] == board]
+            V.write(self.root, rel, {"jobs": jobs})
+            digest = hashlib.sha256((self.root / rel).read_bytes()).hexdigest()
+            manifest.append(f"{rel}\t{board}\t{utc}\t{digest}\t0\t0\tnot listed\tno sidecar")
+        V.write(self.root, "vault/corpus_manifest.tsv", "\n".join(manifest) + "\n")
+        sealed = hashlib.sha256((self.root / "vault/final_heldout_ids.tsv").read_bytes()).hexdigest()
+        V.write(self.root, "vault/final_heldout_ids.sha256", f"{sealed}  vault/final_heldout_ids.tsv\n")
+        self.labels = self.tmp / "elsewhere" / "labels.tsv"
+        rows = ["\t".join([str(p), b, i, "not_worth", "role", f"constructed evidence {p}"])
+                for p, (b, i) in enumerate(TYPED_ORDER, start=1)]
+        V.write(self.tmp, "elsewhere/labels.tsv", "\n".join(["\t".join(label_view.LABEL_HEADER)] + rows) + "\n")
+        digest = hashlib.sha256(self.labels.read_bytes()).hexdigest()
+        V.write(self.root, eval_final.LABELS_HASH_FILE, f"{digest}  final_labels.tsv\n")
+        bin_dir = self.tmp / "bin"
+        bin_dir.mkdir()
+        for name, body in (("pbcopy", 'cat > "$FAKE_CLIPBOARD"'), ("pbpaste", 'cat "$FAKE_REPLY"')):
+            (bin_dir / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+            (bin_dir / name).chmod(0o755)
+        self.clipboard, self.reply = self.tmp / "clipboard.txt", self.tmp / "reply.txt"
+        self.env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP")}
+        self.env.update(PATH=str(bin_dir) + os.pathsep + os.environ.get("PATH", ""), FAKE_CLIPBOARD=str(self.clipboard),
+                        FAKE_REPLY=str(self.reply))
+
+    def typed(self, *argv):
+        """python3.13 -B <argv>, run from the project folder as its own process."""
+        done = subprocess.run([sys.executable, "-B", *argv], cwd=self.root, env=self.env, capture_output=True,
+                              text=True)
+        return done.returncode, done.stdout, done.stderr
+
+    def judge_set(self):
+        return sorted(eval_final.read_judge_set(self.root))
+
+    def kind(self, p):
+        return TYPED_KINDS.get(TYPED_ORDER[p - 1], "other")
+
+
+class TypedCommands(unittest.TestCase):
+    def assert_one_line_refusal(self, result, text=None, out_before=""):
+        code, out, err = result
+        self.assertEqual((code, out), (1, out_before), err)
+        self.assertNotIn("Traceback", err)
+        self.assertEqual(err.count("\n"), 1, err)
+        self.assertTrue(err.startswith("refused: "), err)
+        if text is not None:
+            self.assertEqual(err, text)
+
+    def test_commands_run_as_typed_without_pythonpath(self):
+        """The import bug: every command runs as a plain process, with no PYTHONPATH and outside any git repository."""
+        with tempfile.TemporaryDirectory() as tmp:
+            t = TypedWorld(tmp)
+            for tool in ("tools/eval_final.py", "tools/prep_chat.py", "tools/save_reply.py"):
+                with self.subTest(help=tool):
+                    code, out, err = t.typed(tool, "--help")
+                    self.assertEqual((code, err), (0, ""))
+            # Step 3's two commands: one-line refusals, no traceback.
+            self.assert_one_line_refusal(t.typed("tools/prep_chat.py", "21", "--set", "final"),
+                                         "refused: --set final takes a position 1-20, not an id or anything else\n")
+            self.assert_one_line_refusal(t.typed("tools/save_reply.py", "21", "--set", "final", "--model", "x", "--chat",
+                                                 "y", "--from-file", "/nonexistent"),
+                                         "refused: cannot read --from-file (FileNotFoundError)\n")
+            # Works with no git: the rules arm, the draw, and a reply saved from the (fake) clipboard.
+            self.assertEqual(t.typed("tools/eval_final.py", "rules")[0], 0)
+            code, out, err = t.typed("tools/eval_final.py", "draw")
+            self.assertEqual((code, err), (0, ""))
+            p = TYPED_BAD
+            t.reply.write_bytes(list_reply("not_relevant", "Product Manager"))
+            code, out, err = t.typed("tools/save_reply.py", str(p), "--set", "final", "--model", MODEL, "--chat", CHAT)
+            self.assertEqual((code, err), (0, ""))
+            self.assertIn("checker: valid\n", out)  # whole-list citations pass under D6
+            # The commands that need git, or later steps, refuse in one line.
+            for argv in (("tools/prep_chat.py", str(p), "--set", "final"), ("tools/eval_final.py", "recheck"),
+                         ("tools/eval_final.py", "reveal", str(t.labels))):
+                with self.subTest(refuses=argv):
+                    self.assert_one_line_refusal(t.typed(*argv))
+            # rebuild names its mode first, then refuses: no labels have been revealed.
+            self.assert_one_line_refusal(t.typed("tools/eval_final.py", "rebuild"),
+                                         "refused: vault/final_labels.tsv is missing or does not match "
+                                         "vault/final_labels.sha256\n",
+                                         out_before="rebuild mode: plain (committed files in this folder only; trusts "
+                                                    "the checker results saved with each reply)\n")
+
+    @unittest.skipUnless(GIT, NO_GIT)
+    def test_run_order_as_typed_fresh(self):
+        """Build 3's run order, every command as typed, a commit after each step."""
+        with tempfile.TemporaryDirectory() as tmp:
+            t = TypedWorld(tmp)
+            for step in ("rules", "draw"):
+                code, out, err = t.typed("tools/eval_final.py", step)
+                self.assertEqual((code, err), (0, ""), step)
+                commit_all(t.root)
+            for p in t.judge_set():
+                code, out, err = t.typed("tools/prep_chat.py", str(p), "--set", "final")
+                self.assertEqual((code, err), (0, ""))
+                self.assertTrue(t.clipboard.read_text(encoding="utf-8").startswith("PROMPT_VERSION: judge-v2\n"))
+                self.assertIn("\nTITLE: ", t.clipboard.read_text(encoding="utf-8"))
+                t.reply.write_bytes(list_reply(EXPECTED_ROW[t.kind(p)][0], CITE[t.kind(p)]))
+                code, out, err = t.typed("tools/save_reply.py", str(p), "--set", "final", "--model", MODEL, "--chat", CHAT)
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn("checker: valid\n", out)
+                commit_all(t.root)
+            # A second save for a position refuses in one line.
+            self.assert_one_line_refusal(t.typed("tools/save_reply.py", str(t.judge_set()[0]), "--set", "final",
+                                                 "--model", MODEL, "--chat", CHAT))
+            code, out, err = t.typed("tools/eval_final.py", "reveal", str(t.labels))
+            self.assertEqual((code, err), (0, ""))
+            line = (t.root / eval_final.LABELS_HASH_FILE).read_text(encoding="utf-8").split()
+            self.assertEqual(hashlib.sha256((t.root / eval_final.REVEALED_FILE).read_bytes()).hexdigest(), line[0])
+            for argv in (("rebuild",), ("rebuild", "--from-corpus")):
+                code, out, err = t.typed("tools/eval_final.py", *argv)
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn("identical: eval/final/report.md", out)
+            commit_all(t.root)
+
+    @unittest.skipUnless(GIT, NO_GIT)
+    def test_run_order_as_typed_recheck(self):
+        """Build 3b's run order from where the real evaluation stands: first replies saved before the fix, then
+        the re-check, the stop, one retry, the reveal and the rebuilds, every command as typed."""
+        with tempfile.TemporaryDirectory() as tmp:
+            t = TypedWorld(tmp)
+            for step in ("rules", "draw"):
+                self.assertEqual(t.typed("tools/eval_final.py", step)[0], 0)
+                commit_all(t.root)
+            from tools import seal_draw
+            for p in t.judge_set():  # as Build 3 saved them: written in-process, in Build 3's record format
+                cite = MISSING_CITE if p == TYPED_BAD else CITE[t.kind(p)]
+                old_save(t.root, seal_draw.CORPUS, p, list_reply(EXPECTED_ROW[t.kind(p)][0], cite))
+            commit_all(t.root)
+            # A retry before the re-check refuses.
+            t.reply.write_bytes(list_reply("not_relevant", "Product Manager"))
+            self.assert_one_line_refusal(t.typed("tools/save_reply.py", str(TYPED_BAD), "--set", "final", "--model",
+                                                 MODEL, "--chat", CHAT, "--retry"))
+            code, out, err = t.typed("tools/eval_final.py", "recheck")
+            self.assertEqual((code, err), (0, ""))
+            n = len(t.judge_set())
+            self.assertTrue(out.startswith(f"re-checked {n} first replies (judge-v2, D6 (2026-12-15)): valid {n - 1}, "
+                                           f"invalid 1\n"))
+            self.assertTrue(out.endswith(eval_final.SWITCH_LINE + "\n"))  # the stop is visible in the output
+            commit_all(t.root)
+            # (Prasad decides here.) Then the one retry, the reveal and the rebuilds.
+            self.assertEqual(t.typed("tools/prep_chat.py", str(TYPED_BAD), "--set", "final")[0], 0)
+            code, out, err = t.typed("tools/save_reply.py", str(TYPED_BAD), "--set", "final", "--model", MODEL, "--chat",
+                                     CHAT, "--retry")
+            self.assertEqual((code, err), (0, ""))
+            self.assertIn("checker: valid\n", out)
+            commit_all(t.root)
+            self.assertEqual(t.typed("tools/eval_final.py", "reveal", str(t.labels))[:2],
+                             (0, "revealed: vault/final_labels.tsv (matches vault/final_labels.sha256)\n"
+                                 "written: eval/final/report.md\n"))
+            report = (t.root / eval_final.REPORT_FILE).read_text(encoding="utf-8")
+            self.assertIn("(re-check)", report)
+            self.assertIn("(retry)", report)
+            for argv in (("rebuild",), ("rebuild", "--from-corpus")):
+                code, out, err = t.typed("tools/eval_final.py", *argv)
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn("identical: eval/final/report.md", out)
+
+
 if __name__ == "__main__":
     unittest.main()

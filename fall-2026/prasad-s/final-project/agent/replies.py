@@ -9,6 +9,16 @@ not_relevant, RESUME_FIELD target_titles, locations or skills. With version
 "judge-v2" (eval/judge_prompt_v2.txt), VERDICT may also be cannot_tell, and
 RESUME_FIELD may also be max_years_required, whose value must equal the
 persona's number written as text ("3"). Any other version is a ValueError.
+
+D6 (2026-12-15; the E6 amendment of that date): under judge-v2 only, a
+RESUME_FIELD value for target_titles, locations or skills passes if it is
+one résumé entry, or entries joined by " | " (space, bar, space) where
+every piece is exactly an entry, case and spaces included. Order does not
+matter, part of the list is enough, and a repeated entry is still an
+entry. Nothing is trimmed or repaired: a comma, an extra space, an empty
+piece or one piece not on the résumé fails the citation. max_years_required
+(exactly the persona's number), POSTING_FIELD citations and v1's
+single-entry rule are unchanged.
 """
 
 import json
@@ -28,10 +38,11 @@ POSTING_FIELDS = ("title", "location.name", "content")
 JUDGE_V2 = "judge-v2"
 VERSIONS = {
     None: {"verdicts": VERDICTS, "resume_fields": RESUME_FIELDS,
-           "verdict_problem": "is not relevant or not_relevant"},
+           "verdict_problem": "is not relevant or not_relevant", "joined_lists": False},
     JUDGE_V2: {"verdicts": VERDICTS + ("cannot_tell",), "resume_fields": RESUME_FIELDS + ("max_years_required",),
-               "verdict_problem": "is not relevant, not_relevant or cannot_tell"},
+               "verdict_problem": "is not relevant, not_relevant or cannot_tell", "joined_lists": True},
 }
+LIST_SEPARATOR = " | "  # D6: how CANDIDATE in eval/judge_prompt_v2.txt joins a list field's entries
 NUMBER_FIELDS = ("max_years_required",)  # a number in the persona, cited as its text
 METADATA_KEYS = ("file", "collected", "model", "prompt_version")
 
@@ -133,11 +144,22 @@ def _resume_values(persona, name):
 
 def check_citations(parsed, persona, posting, version=None):
     """§6 validator step 2: every cited value exists, in the field it names."""
-    _rules(version)
+    rules = _rules(version)
     reasons = []
     for item in parsed["resume_fields"]:
-        if item["value"] not in _resume_values(persona, item["field"]):
-            reasons.append(f"RESUME_FIELD {item['field']}={item['value']!r} is not a résumé {item['field']} value")
+        name, value = item["field"], item["value"]
+        allowed = _resume_values(persona, name)
+        if value in allowed:
+            continue
+        if rules["joined_lists"] and name not in NUMBER_FIELDS and LIST_SEPARATOR in value:
+            # D6: every piece must be exactly an entry; nothing is trimmed.
+            outside = [piece for piece in value.split(LIST_SEPARATOR) if piece not in allowed]
+            if not outside:
+                continue
+            reasons.append(f"RESUME_FIELD {name}={value!r}: " + ", ".join(repr(piece) for piece in outside)
+                           + f" {'is' if len(outside) == 1 else 'are'} not a résumé {name} entry")
+            continue
+        reasons.append(f"RESUME_FIELD {name}={value!r} is not a résumé {name} value")
     # Decision 2026-10-27: posting citations use §4 matching (case-insensitive substring).
     for item in parsed["posting_fields"]:
         text = posting_field(posting, item["field"])

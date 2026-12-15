@@ -13,7 +13,10 @@ eval/judge_prompt_v2.txt are committed and unchanged (git), and the
 position is in the judge set with no valid reply or abstention yet. The
 prompt is always eval/judge_prompt_v2.txt (--prompt is refused), and the
 posting block is label_view's cleaned title, location and text, with
-(missing) for a missing field. On screen: the position, the set, the
+(missing) for a missing field. A position whose first reply was saved
+before DECISIONS.md D6's checker fix gets no retry chat until
+tools/eval_final.py recheck has re-checked it; a position valid on
+re-check already has its valid reply. On screen: the position, the set, the
 prompt version and the character count, never an id or any text.
 
 Usage:
