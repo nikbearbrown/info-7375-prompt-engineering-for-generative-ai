@@ -51,6 +51,7 @@ pip install -r requirements.txt
    ```bash
    python -m sf.loop --proposer heuristic --run-id my-run
    ```
+   It should end in `plateau` with 7/8 dev faults caught (D03 is never caught) and **exit code 1**. That is expected: the exit codes are complete 0, plateau 1, budget-exhausted 2, error 3, paused 4 (`EXIT_CODES` in [sf/loop.py](sf/loop.py)).
 3. **Build the proposal.** This writes `out/my-run/proposal.md`; read it.
    ```bash
    python -m sf.propose out/my-run

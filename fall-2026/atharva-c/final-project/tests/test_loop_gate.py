@@ -83,7 +83,8 @@ class Faults(unittest.TestCase):
 
 class LoopExits(unittest.TestCase):
     def test_complete_when_every_dev_fault_is_caught(self):
-        r = L.run(make_root(), Scripted([GOOD]), budget(), run_id="t-complete")
+        # this test is about pruning, so it fixes keep_redundant instead of reading the live budget.json
+        r = L.run(make_root(), Scripted([GOOD]), budget(keep_redundant=False), run_id="t-complete")
         self.assertEqual(r["exit"], "complete", r.get("reason"))
         self.assertEqual(r["uncaught"], [])
         # D06 (future pickup) is already caught by dropoff_after_pickup, so the range test adds nothing
