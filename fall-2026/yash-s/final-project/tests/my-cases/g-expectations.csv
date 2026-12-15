@@ -1,0 +1,11 @@
+test_id,scenario,expected_result,expected_reason_code,expected_shortlist_effect,why
+G01,The card's text changes by one character after I see it; then I approve,,,,
+G02,Only the agent's score changes after I see the card; then I approve,,,,
+G03,I approve an unchanged card with a reason of exactly 19 characters,,,,
+G04,"I approve an unchanged card, with everything valid and the posting live",,,,
+G05,25 hours pass after the listings were observed; then I approve,,,,
+G06,"I revoke an approved entry, with a valid reason",,,,
+G07,"After approval, the board shows the posting with its text changed; then verification runs",,,,
+G08,"Another website, open in my browser, posts an approval to the local server",,,,
+G09,I pause; the PAUSED file is deleted by hand; then I approve,,,,
+G10,Offline (SIMULATED) mode: I approve an unchanged card,,,,

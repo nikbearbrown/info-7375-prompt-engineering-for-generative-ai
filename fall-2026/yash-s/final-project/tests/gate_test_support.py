@@ -1,0 +1,62 @@
+"""Shared support for the gate tests. Written by Claude Code, 2026-12-14. It contains NO expected outcomes.
+
+Used by Claude Code's skeletons (test_essential_gate.py) and by Yash's own tests (test_my_gate.py).
+
+  get_harness(test, network="fake_live", cards=3)
+      Returns a Harness for one test, in its own temporary folder. While the gate does not exist yet
+      (tests/gate_harness.py is missing), it SKIPS the calling test with "gate not implemented yet".
+
+  RESULTS, REASON_CODES, SHORTLIST_EFFECTS
+      The words allowed by CONTRACT.md section 14.
+
+Planned harness interface (tests/gate_harness.py, NOT YET WRITTEN). It will be written after Yash's commit,
+to fit these calls. Any later change to this interface is listed in CONTRACT.md section 15 with Yash's approval.
+
+  Harness(folder, network="fake_live", cards=3)
+      A fresh SYNTHETIC copy of the project: one proposal with `cards` proposed cards, numbered 1, 2, 3, ...,
+      all live on the board, observed at the harness clock's "now". network="fake_live" is a fake board that
+      answers like the real one, with no real network. network="offline" is SIMULATED mode (CONTRACT C10.4).
+  h.view_card(n)                 card n as the review page shows it: a dict with "card_hash", "text", "score", ...
+  h.submit(card, decision, reason, approver="Yash Saraf", origin="local", token="valid", host="local")
+                                 one decision through the review page's request handler -> Outcome
+                                 decision: "approve", "refuse", "defer" or "needs_advice"
+                                 token: "valid", "wrong" or None; origin and host: "local", or another site's name
+  h.revoke(n, reason)            revokes card n's approval through the review page -> Outcome
+  h.pause()                      pauses from the command line
+  h.resume(reason)               resumes with a logged command -> Outcome
+  h.delete_pause_file_by_hand()  deletes config/PAUSED without any logged resume
+  h.change_on_disk(n, field, value)    changes one field of card n's source data on disk
+  h.change_on_board(n, field, value)   the fake board starts serving posting n with one field changed
+  h.remove_from_board(n)         posting n is confirmed removed (the fake board answers an Anthropic-style 404)
+  h.make_board_unreachable()     every board request times out
+  h.verify_entry(n)              runs the live verification of card n's shortlist entry -> Outcome
+  h.advance_clock(hours=0, days=0)     moves the harness clock forward
+  h.shortlist_entry(n)           card n's entry, a dict with "status" ("approved", "stale" or "needs_re_review")
+                                 and "simulated" (True or False); None if card n has no entry
+  h.effect_since(n, before)      compares with an earlier h.shortlist_entry(n); returns one shortlist effect
+  Outcome                        .result (a gate result) and .reason_code (a reason code, or None)
+"""
+
+import pathlib
+import tempfile
+
+RESULTS = {"added", "refused", "deferred", "recorded", "removed", "marked"}
+SHORTLIST_EFFECTS = {"unchanged", "added", "added_simulated", "removed", "needs_re_review", "stale", "restored"}
+REASON_CODES = {
+    "card_changed", "text_unavailable", "reason_missing", "reason_too_short", "reason_copied",
+    "approver_not_allowed", "proposal_changed", "scope_mismatch", "expired", "batch_over_limit",
+    "attention_budget", "item_skipped", "item_escalated", "needs_advice", "revoked", "superseded",
+    "posting_changed", "paused", "liveness_removed", "liveness_unknown", "bad_token", "bad_origin",
+    "bad_host", "budget_exhausted", "none",
+}
+
+
+def get_harness(test, network="fake_live", cards=3):
+    """A Harness in a fresh temporary folder, or skip `test` while the gate does not exist."""
+    try:
+        from gate_harness import Harness
+    except ImportError:
+        test.skipTest("gate not implemented yet (tests/gate_harness.py does not exist)")
+    folder = tempfile.TemporaryDirectory()
+    test.addCleanup(folder.cleanup)
+    return Harness(pathlib.Path(folder.name), network=network, cards=cards)
