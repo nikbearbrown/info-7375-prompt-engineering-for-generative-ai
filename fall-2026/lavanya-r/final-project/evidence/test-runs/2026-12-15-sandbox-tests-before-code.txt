@@ -1,0 +1,21 @@
+E
+======================================================================
+ERROR: tests.test_sandbox (unittest.loader._FailedTest.tests.test_sandbox)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_sandbox
+Traceback (most recent call last):
+  File "/Users/lavanyarajesh/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lavanyarajesh/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/Users/lavanyarajesh/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_sandbox.py", line 16, in <module>
+    from checker.sandbox import Sandbox, SandboxError  # does not exist yet: tests come first
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'checker'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
