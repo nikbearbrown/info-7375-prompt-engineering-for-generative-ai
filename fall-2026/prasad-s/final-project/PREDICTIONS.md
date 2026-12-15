@@ -68,3 +68,25 @@ No base rate exists for judge-v2's checker failures.
 - I'm wrong if: any position abstains.
 
 Restated 2026-12-15 before the first judge chat, in the usual shape: the three judge predictions under one heading (FINAL-CP17) became four headings, the Expected lines now state the range the "wrong if" lines already allowed, the abstention claim got its own heading, and the square brackets were removed. The original is in FINAL-CP17; nothing is hidden.
+
+## After: fits among the 20 sealed postings (2026-12-15)
+- Actual: 1 fit as sealed (position 14), 19 non-fits. A dated re-check after the reveal (SEAL.md) found position 14 states minimum requirements of 8+ years, so under FILTER.md §5 its label should be not_worth; after the re-check the count is 0.
+- Prediction held: yes, as sealed — the prediction was about my labels as I made them. Against the re-checked labels it would be no.
+
+## After: full system vs rules alone on missed fits (2026-12-15)
+- Actual: rules missed 1 of 1, full system missed 1 of 1 as sealed; 0 and 0 after the re-check. The judge saw position 14 (a risky draw, rejected by rules on level alone) and also rejected it on level, quoting the 8+ years minimum.
+- Prediction held: yes, either way.
+
+## After: judge relevant verdicts (2026-12-15)
+- Actual: 0 of 17 relevant; all 17 not_relevant, agreeing with the rules on every posting judged.
+- Prediction held: no.
+
+## After: judge cannot_tell verdicts (2026-12-15)
+- Actual: 0 of 17 cannot_tell.
+- Prediction held: no.
+
+## After: judge abstentions (2026-12-15)
+- Actual: 0 abstentions; 0 retries needed after the D6 re-check.
+- Prediction held: yes.
+
+Tally, 2026-12-15: 3 of 6 predictions held (fits, full-vs-rules, abstentions), 3 did not (relevant, cannot_tell, checker failures), at confidences of 50–60%.
