@@ -1,0 +1,35 @@
+{
+  "step": {
+    "id": 3,
+    "readme_line": 10,
+    "text": "python app.py --config config/config.json",
+    "command": "python app.py --config config/config.json",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "blocked",
+    "reason": "command failed and no valid Claude judgment is available; cause uncertain",
+    "evidence": {
+      "readme_line": 10,
+      "command": "python app.py --config config/config.json",
+      "exit_code": 1,
+      "timed_out": false,
+      "signal": null
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python app.py --config config/config.json",
+    "readme_line": 10,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 4, in <module>\n    with open(path) as f:  # the README never says to create this file\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/config.json'\n",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}

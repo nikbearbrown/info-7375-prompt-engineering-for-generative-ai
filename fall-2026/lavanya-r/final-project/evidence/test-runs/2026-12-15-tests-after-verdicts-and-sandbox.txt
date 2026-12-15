@@ -1,0 +1,45 @@
+test_container_deleted_after_run (tests.test_sandbox.SandboxSafety.test_container_deleted_after_run) ... ok
+test_container_deleted_even_when_a_step_raises (tests.test_sandbox.SandboxSafety.test_container_deleted_even_when_a_step_raises) ... ok
+test_later_steps_see_earlier_files_and_directory (tests.test_sandbox.SandboxSafety.test_later_steps_see_earlier_files_and_directory) ... ok
+test_no_access_to_host_files (tests.test_sandbox.SandboxSafety.test_no_access_to_host_files) ... ok
+test_no_network_by_default (tests.test_sandbox.SandboxSafety.test_no_network_by_default) ... ok
+test_no_secrets_from_host_environment (tests.test_sandbox.SandboxSafety.test_no_secrets_from_host_environment) ... ok
+test_output_is_capped (tests.test_sandbox.SandboxSafety.test_output_is_capped) ... ok
+test_receipt_records_command_and_real_exit_code (tests.test_sandbox.SandboxSafety.test_receipt_records_command_and_real_exit_code) ... ok
+test_stderr_is_kept_separately (tests.test_sandbox.SandboxSafety.test_stderr_is_kept_separately) ... ok
+test_timeout_is_recorded_not_hung (tests.test_sandbox.SandboxSafety.test_timeout_is_recorded_not_hung) ... ok
+test_missing_image_raises_clear_error (tests.test_sandbox.SandboxWithoutDocker.test_missing_image_raises_clear_error) ... ok
+test_extra_prose_around_json_is_rejected (tests.test_verdicts.Contract.test_extra_prose_around_json_is_rejected) ... ok
+test_missing_field_is_rejected (tests.test_verdicts.Contract.test_missing_field_is_rejected) ... ok
+test_not_json_is_rejected (tests.test_verdicts.Contract.test_not_json_is_rejected) ... ok
+test_pass_is_not_allowed_for_a_failed_command (tests.test_verdicts.Contract.test_pass_is_not_allowed_for_a_failed_command) ... ok
+test_unknown_verdict_is_rejected (tests.test_verdicts.Contract.test_unknown_verdict_is_rejected) ... ok
+test_valid_reply_parses (tests.test_verdicts.Contract.test_valid_reply_parses) ... ok
+test_wrong_readme_line_is_rejected (tests.test_verdicts.Contract.test_wrong_readme_line_is_rejected) ... ok
+test_case_01_exit_0_nothing_to_check_is_pass (tests.test_verdicts.HerCases.test_case_01_exit_0_nothing_to_check_is_pass) ... ok
+test_case_02_exit_0_with_npm_warn_is_warning (tests.test_verdicts.HerCases.test_case_02_exit_0_with_npm_warn_is_warning) ... ok
+test_case_03_wrong_config_path_with_matching_quote_is_fail (tests.test_verdicts.HerCases.test_case_03_wrong_config_path_with_matching_quote_is_fail) ... ok
+test_case_04_literal_placeholder_is_fail_without_running (tests.test_verdicts.HerCases.test_case_04_literal_placeholder_is_fail_without_running) ... ok
+test_case_05_promised_output_missing_is_fail (tests.test_verdicts.HerCases.test_case_05_promised_output_missing_is_fail) ... ok
+test_case_06_vague_instruction_is_unclear (tests.test_verdicts.HerCases.test_case_06_vague_instruction_is_unclear) ... ok
+test_case_07_etimedout_reaching_registry_is_blocked (tests.test_verdicts.HerCases.test_case_07_etimedout_reaching_registry_is_blocked) ... ok
+test_case_08_cause_uncertain_is_blocked (tests.test_verdicts.HerCases.test_case_08_cause_uncertain_is_blocked) ... ok
+test_case_09_dependent_step_is_not_run_with_blocker_named (tests.test_verdicts.HerCases.test_case_09_dependent_step_is_not_run_with_blocker_named) ... ok
+test_case_09b_independent_step_still_runs (tests.test_verdicts.HerCases.test_case_09b_independent_step_still_runs) ... ok
+test_case_10_quote_not_in_receipt_overrides_fail_to_blocked (tests.test_verdicts.HerCases.test_case_10_quote_not_in_receipt_overrides_fail_to_blocked) ... ok
+test_case_11_premortem_override_fail_with_etimedout_becomes_blocked (tests.test_verdicts.HerCases.test_case_11_premortem_override_fail_with_etimedout_becomes_blocked) ... ok
+test_case_12_sudo_is_blocked_without_running (tests.test_verdicts.HerCases.test_case_12_sudo_is_blocked_without_running) ... ok
+test_case_13_fail_beats_warning (tests.test_verdicts.HerCases.test_case_13_fail_beats_warning) ... ok
+test_clear_command_passes_preflight (tests.test_verdicts.HerPreflightDoesNotOverreach.test_clear_command_passes_preflight) ... ok
+test_shell_redirect_is_not_a_placeholder (tests.test_verdicts.HerPreflightDoesNotOverreach.test_shell_redirect_is_not_a_placeholder) ... ok
+test_deprecated_capitalised_matches (tests.test_verdicts.HerSignalDecision.test_deprecated_capitalised_matches) ... ok
+test_http_503 (tests.test_verdicts.HerSignalDecision.test_http_503) ... ok
+test_network_signal_case_insensitive (tests.test_verdicts.HerSignalDecision.test_network_signal_case_insensitive) ... ok
+test_network_signal_whole_only (tests.test_verdicts.HerSignalDecision.test_network_signal_whole_only) ... ok
+test_warning_colon_matches (tests.test_verdicts.HerSignalDecision.test_warning_colon_matches) ... ok
+test_zero_warnings_does_not_match (tests.test_verdicts.HerSignalDecision.test_zero_warnings_does_not_match) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 5.038s
+
+OK

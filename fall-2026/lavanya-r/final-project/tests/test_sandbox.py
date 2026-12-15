@@ -108,6 +108,17 @@ class SandboxSafety(unittest.TestCase):
         self.assertEqual(r.exit_code, 0)
         self.assertIn("/work/project", r.stdout)
 
+    def test_copy_in_copies_only_the_named_folder(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "README.md"), "w").write("# x\n")
+            with Sandbox(IMAGE) as box:
+                box.copy_in(d)
+                r = box.run("ls /work")
+                mounts = box.inspect()["Mounts"]
+        self.assertIn("README.md", r.stdout)
+        self.assertEqual(mounts, [], "copying in must not mount the host folder")
+
     def test_output_is_capped(self):
         with Sandbox(IMAGE) as box:
             r = box.run("python -c \"print('a' * 2_000_000)\"")
