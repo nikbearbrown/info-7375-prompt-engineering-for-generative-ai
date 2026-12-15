@@ -1,0 +1,198 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-heldout-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L01",
+  "board": "ashby/notion",
+  "key": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+  "split": "held-out",
+  "stratum": "keep",
+  "status": "read",
+  "read_in": "2026-12-14-heldout-1",
+  "posting": {
+    "board": "ashby/notion",
+    "key": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+    "title": "Software Engineer, Early Career (AI)",
+    "location": "San Francisco, California",
+    "captured_at": "2026-12-13T18:37:57Z",
+    "text_sha256": "d092b394fdb89d9d1c88bccdaae8f8ebced35837a630ca86fd978da55815ac0e"
+  },
+  "approval": {
+    "run_id": "2026-12-14-heldout-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the reader abstained: asks 0-2 years (less than two years), an upper limit not a minimum (rule 9)",
+      "graduation_window: unclear: the reader abstained: says not a new grad role, no graduation dates given (rule 9)",
+      "start_date: unclear: the reader abstained: start right away, no date given (rule 9)",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"San Francisco, California\")"
+    ],
+    "flags": [
+      "experience: asks 0-2 years (less than two years), an upper limit not a minimum",
+      "graduation_window: says not a new grad role, no graduation dates given",
+      "sponsorship: I cannot tell whether this role offers sponsorship.",
+      "start_date: start right away, no date given"
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "abstain",
+      "category": "experience",
+      "reason": "asks 0-2 years (less than two years), an upper limit not a minimum"
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "says not a new grad role, no graduation dates given"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is in San Francisco, California, and is tagged on-site in the description.",
+      "quote": "San Francisco, California",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": "onsite"
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "start right away, no date given"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "d96cba6b9f0996d3fcdf83e184fdf3195fcf0330c2fde5fa22eab2ed5b1e70b8",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "abstain",
+          "category": "experience",
+          "reason": "asks 0-2 years (less than two years), an upper limit not a minimum"
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "says not a new grad role, no graduation dates given"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is in San Francisco, California, and is tagged on-site in the description.",
+          "quote": "San Francisco, California",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": "onsite"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "start right away, no date given"
+        }
+      ],
+      "checks": [
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}
