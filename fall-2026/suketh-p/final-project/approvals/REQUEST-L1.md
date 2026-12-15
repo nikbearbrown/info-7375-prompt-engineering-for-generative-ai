@@ -84,4 +84,6 @@ python3 -B -m fineprint liveness --run-id 2026-12-15-open-1 --approve 2026-12-15
 
 ## The student's approval
 
-Not yet given. An approval names the run ID (`2026-12-15-open-1`), the most requests (5) and when the check may run.
+Received by 12:36:09 EST on 2026-12-15, word for word. [APPROVALS.md](APPROVALS.md) also has it, with the question it answers:
+
+> I approve open-status check 2026-12-15-open-1 for 2 p.m. ET on 15 December. Make at most five read-only requests in total to the public Greenhouse and Ashby job-board addresses. I’ll give my gate verdicts within six hours of the check.

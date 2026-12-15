@@ -224,3 +224,22 @@ Every live step and every gate decision needs the student's approval, given in t
 - The held-out result stands. The held-out postings are read once (`REQUEST-H1.md`), and no prompt or code change follows from this result.
 - Console: `evidence/live/2026-12-14-heldout-1-score-console.txt`.
 - Under this approval's terms, any further run needs a new approval.
+
+## 2026-12-15 · L1: the open-status check, 2026-12-15-open-1
+
+**Asked.** Open-status check request L1 ([REQUEST-L1.md](REQUEST-L1.md)) was committed at 11:25 EST as `406f9062` and pushed to GitHub at 12:32 EST, in `2232bbc2`. Claude Code's message reporting the push ended: "Do you approve open-status check 2026-12-15-open-1? It makes at most 5 read-only requests to the public Greenhouse and Ashby job-board addresses, at a time you choose. If yes, type the approval in your own words with the run ID, the 5 requests, and when it may run. Your gate verdicts must come within six hours of the check."
+
+**The student's approval**, received by 12:36:09 EST on 2026-12-15, word for word:
+
+> I approve open-status check 2026-12-15-open-1 for 2 p.m. ET on 15 December. Make at most five read-only requests in total to the public Greenhouse and Ashby job-board addresses. I’ll give my gate verdicts within six hours of the check.
+
+**What the approval covers.**
+- **The check:** run ID `2026-12-15-open-1`, with at most five requests in total. Each is a read-only HTTPS GET to one of the public Greenhouse or Ashby job-board addresses in REQUEST-L1's table.
+- **The command:** `python3 -B -m fineprint liveness --run-id 2026-12-15-open-1 --approve 2026-12-15-open-1:5 --results runs/2026-12-14-heldout-1`.
+- **When:** 2 pm Eastern on 2026-12-15. Claude Code's reading, which the student can change: the check starts at 14:00 EST. If it cannot start by 14:10 EST, for example because the computer is asleep, it does not run, and a later time needs the student's word.
+- **The gate:** the student gives the verdicts within six hours of the check. The gate holds to the same limit: `fineprint/gate.py` defers any verdict made more than six hours after the check (rule 11).
+- **Not part of the approval, because they send no request:** the four proposal pages, the review and the gate decisions (REQUEST-L1, "After the check").
+- It does not cover any of these:
+  - a second check or a rerun, which needs its own approval;
+  - any call to Claude;
+  - any change to a result, label, prompt or code.
