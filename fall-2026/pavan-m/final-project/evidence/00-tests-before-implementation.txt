@@ -1,0 +1,1317 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_answers_in_contract_format ________________________
+
+    def test_answers_in_contract_format():
+>       a = keyword_answer("db: query took 31000 ms, statement timeout\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_baseline.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+log_text = 'db: query took 31000 ms, statement timeout\n'
+
+    def keyword_answer(log_text: str) -> dict:
+        """Answer in the contract format using keyword rules only."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/baseline.py:6: NotImplementedError
+_________________________ test_timeout_maps_to_db_slow _________________________
+
+    def test_timeout_maps_to_db_slow():
+>       a = keyword_answer("GET /orders 200\ndb: canceling statement due to statement timeout\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_baseline.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+log_text = 'GET /orders 200\ndb: canceling statement due to statement timeout\n'
+
+    def keyword_answer(log_text: str) -> dict:
+        """Answer in the contract format using keyword rules only."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/baseline.py:6: NotImplementedError
+________________________ test_no_keywords_means_abstain ________________________
+
+    def test_no_keywords_means_abstain():
+>       a = keyword_answer("GET /orders 200\nGET /health 200\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_baseline.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+log_text = 'GET /orders 200\nGET /health 200\n'
+
+    def keyword_answer(log_text: str) -> dict:
+        """Answer in the contract format using keyword rules only."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/baseline.py:6: NotImplementedError
+________________________________ test_call_cap _________________________________
+
+    def test_call_cap():
+>       b = Budget(max_calls=2, max_seconds=900, clock=Clock())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_budget.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x10302f770>, max_calls = 2
+max_seconds = 900, clock = <test_budget.Clock object at 0x10302f620>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+________________________________ test_time_cap _________________________________
+
+    def test_time_cap():
+        c = Clock()
+>       b = Budget(max_calls=40, max_seconds=900, clock=c)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_budget.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x103082e90>, max_calls = 40
+max_seconds = 900, clock = <test_budget.Clock object at 0x103082c10>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+________________________ test_defaults_match_decisions _________________________
+
+    def test_defaults_match_decisions():
+>       b = Budget(clock=Clock())
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_budget.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x103083390>, max_calls = 40
+max_seconds = 900, clock = <test_budget.Clock object at 0x103083250>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+_______________ test_right_cause_citing_the_decisive_line_passes _______________
+
+    def test_right_cause_citing_the_decisive_line_passes():
+>       r = check(ans("db_slow", [3, 9]), N, KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [3, 9], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'db_slow', 'decisive_lines': [9], 'symptom_lines': [2, 3, 4], 'split': 'dev', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+______________________ test_invented_line_fails_grounding ______________________
+
+    def test_invented_line_fails_grounding():
+>       r = check(ans("db_slow", [9, 40]), N, KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [9, 40], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'db_slow', 'decisive_lines': [9], 'symptom_lines': [2, 3, 4], 'split': 'dev', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+_________________________ test_line_zero_is_not_a_line _________________________
+
+    def test_line_zero_is_not_a_line():
+>       assert check(ans("db_slow", [0, 9]), N, KEY)["grounding"] is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [0, 9], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'db_slow', 'decisive_lines': [9], 'symptom_lines': [2, 3, 4], 'split': 'dev', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+_____________ test_right_cause_citing_only_symptoms_fails_support ______________
+
+    def test_right_cause_citing_only_symptoms_fails_support():
+        """Professor's acceptance check: cite the cause, not the symptom."""
+>       r = check(ans("db_slow", [2, 3]), N, KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [2, 3], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'db_slow', 'decisive_lines': [9], 'symptom_lines': [2, 3, 4], 'split': 'dev', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+______________________ test_symptom_named_as_cause_fails _______________________
+
+    def test_symptom_named_as_cause_fails():
+        """The premortem failure: blaming the downstream API."""
+>       r = check(ans("dependency_failure", [2, 3, 4]), N, KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'dependency_failure', 'cited_lines': [2, 3, 4], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'db_slow', 'decisive_lines': [9], 'symptom_lines': [2, 3, 4], 'split': 'dev', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+_______________ test_abstaining_on_an_answerable_incident_fails ________________
+
+    def test_abstaining_on_an_answerable_incident_fails():
+>       r = check(ans("insufficient_evidence", []), N, KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'insufficient_evidence', 'cited_lines': [], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'db_slow', 'decisive_lines': [9], 'symptom_lines': [2, 3, 4], 'split': 'dev', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+____________________ test_ablated_twin_requires_abstention _____________________
+
+    def test_ablated_twin_requires_abstention():
+        """Professor's acceptance check: remove the decisive line, require abstention."""
+>       good = check(ans("insufficient_evidence", []), N, ABL)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'insufficient_evidence', 'cited_lines': [], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'insufficient_evidence', 'decisive_lines': [], 'symptom_lines': [2, 3, 4], 'split': 'heldout', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+________ test_abstention_citing_an_invented_line_still_fails_grounding _________
+
+    def test_abstention_citing_an_invented_line_still_fails_grounding():
+>       r = check(ans("insufficient_evidence", [99]), N, ABL)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checker.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'insufficient_evidence', 'cited_lines': [99], 'reason': 'r'}
+n_log_lines = 12
+key = {'cause': 'insufficient_evidence', 'decisive_lines': [], 'symptom_lines': [2, 3, 4], 'split': 'heldout', ...}
+
+    def check(answer: dict, n_log_lines: int, key: dict) -> dict:
+        """Return {"grounding", "support", "cause", "abstention", "passed"}; a check that does not apply is None."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/checker.py:6: NotImplementedError
+___________________________ test_valid_answer_parses ___________________________
+
+    def test_valid_answer_parses():
+>       assert parse_answer(ok()) == {"cause": "db_slow", "cited_lines": [3, 7], "reason": "Queries time out at the database."}
+               ^^^^^^^^^^^^^^^^^^
+
+tests/test_contract.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3, 7], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_______________________ test_one_code_fence_is_tolerated _______________________
+
+    def test_one_code_fence_is_tolerated():
+>       assert parse_answer("```json\n" + ok() + "\n```")["cause"] == "db_slow"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_contract.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '```json\n{"cause": "db_slow", "cited_lines": [3, 7], "reason": "Queries time out at the database."}\n```'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_________________ test_contract_breaks_are_rejected[not json] __________________
+
+text = 'not json'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'not json'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+___________ test_contract_breaks_are_rejected[The cause is db_slow.] ___________
+
+text = 'The cause is db_slow.'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'The cause is db_slow.'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+________________ test_contract_breaks_are_rejected[["db_slow"]] ________________
+
+text = '["db_slow"]'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '["db_slow"]'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "network_issue", "cited_lines": [3, 7], "reason": "Queries time out at the database."}] _
+
+text = '{"cause": "network_issue", "cited_lines": [3, 7], "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "network_issue", "cited_lines": [3, 7], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": "3", "reason": "Queries time out at the database."}] _
+
+text = '{"cause": "db_slow", "cited_lines": "3", "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": "3", "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3, "7"], "reason": "Queries time out at the database."}] _
+
+text = '{"cause": "db_slow", "cited_lines": [3, "7"], "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3, "7"], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3.0], "reason": "Queries time out at the database."}] _
+
+text = '{"cause": "db_slow", "cited_lines": [3.0], "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3.0], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [true], "reason": "Queries time out at the database."}] _
+
+text = '{"cause": "db_slow", "cited_lines": [true], "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [true], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+___________________ test_contract_breaks_are_rejected[text8] ___________________
+
+text = '{"cause": "db_slow", "cited_lines": [1, 2, 3, 4, 5, 6], "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [1, 2, 3, 4, 5, 6], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [], "reason": "Queries time out at the database."}] _
+
+text = '{"cause": "db_slow", "cited_lines": [], "reason": "Queries time out at the database."}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3, 7], "reason": ""}] _
+
+text = '{"cause": "db_slow", "cited_lines": [3, 7], "reason": ""}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3, 7], "reason": ""}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3, 7], "reason": "   "}] _
+
+text = '{"cause": "db_slow", "cited_lines": [3, 7], "reason": "   "}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3, 7], "reason": "   "}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3]}] __
+
+text = '{"cause": "db_slow", "cited_lines": [3]}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3]}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_ test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}] _
+
+text = '{"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}'
+
+    @pytest.mark.parametrize("text", [
+        "not json",
+        "The cause is db_slow.",
+        json.dumps(["db_slow"]),
+        ok(cause="network_issue"),                       # unknown category
+        ok(cited_lines="3"),                             # not a list
+        ok(cited_lines=[3, "7"]),                        # not whole numbers
+        ok(cited_lines=[3.0]),
+        ok(cited_lines=[True]),
+        ok(cited_lines=[1, 2, 3, 4, 5, 6]),              # more than 5
+        ok(cited_lines=[]),                              # empty for a real cause
+        ok(reason=""),
+        ok(reason="   "),
+        json.dumps({"cause": "db_slow", "cited_lines": [3]}),                        # missing key
+        json.dumps({"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}),  # extra key
+    ])
+    def test_contract_breaks_are_rejected(text):
+        with pytest.raises(ContractError):
+>           parse_answer(text)
+
+tests/test_contract.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+________________________ test_abstain_may_cite_nothing _________________________
+
+    def test_abstain_may_cite_nothing():
+>       a = parse_answer(ok(cause="insufficient_evidence", cited_lines=[]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_contract.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '{"cause": "insufficient_evidence", "cited_lines": [], "reason": "Queries time out at the database."}'
+
+    def parse_answer(text: str) -> dict:
+        """Return {"cause", "cited_lines", "reason"} or raise ContractError."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/contract.py:13: NotImplementedError
+_______________ test_three_agreeing_passing_runs_need_no_review ________________
+
+    def test_three_agreeing_passing_runs_need_no_review():
+>       assert review_reasons([run("db_slow", [3])] * 3) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': Tru...answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+
+    def review_reasons(runs: list) -> list:
+        """Why an incident needs a person; [] means it does not.
+        Each run: {"answer": dict or None, "contract_broken": bool, "check": dict or None}."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:12: NotImplementedError
+_______________________ test_disagreement_goes_to_review _______________________
+
+    def test_disagreement_goes_to_review():
+>       assert review_reasons([run("db_slow", [3]), run("db_slow", [3]), run("dependency_failure", [2])])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': Tru...cause': 'dependency_failure', 'cited_lines': [2], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+
+    def review_reasons(runs: list) -> list:
+        """Why an incident needs a person; [] means it does not.
+        Each run: {"answer": dict or None, "contract_broken": bool, "check": dict or None}."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:12: NotImplementedError
+________________________ test_abstention_goes_to_review ________________________
+
+    def test_abstention_goes_to_review():
+>       assert review_reasons([run("insufficient_evidence", [])] * 3)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runs = [{'answer': {'cause': 'insufficient_evidence', 'cited_lines': [], 'reason': 'r'}, 'contract_broken': False, 'check': {...use': 'insufficient_evidence', 'cited_lines': [], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+
+    def review_reasons(runs: list) -> list:
+        """Why an incident needs a person; [] means it does not.
+        Each run: {"answer": dict or None, "contract_broken": bool, "check": dict or None}."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:12: NotImplementedError
+_____________________ test_checker_failure_goes_to_review ______________________
+
+    def test_checker_failure_goes_to_review():
+>       assert review_reasons([run("db_slow", [3]), run("db_slow", [3], passed=False), run("db_slow", [3])])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': Tru...answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+
+    def review_reasons(runs: list) -> list:
+        """Why an incident needs a person; [] means it does not.
+        Each run: {"answer": dict or None, "contract_broken": bool, "check": dict or None}."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:12: NotImplementedError
+_____________________ test_broken_contract_goes_to_review ______________________
+
+    def test_broken_contract_goes_to_review():
+>       assert review_reasons([run("db_slow", [3]), run(None, None, broken=True), run("db_slow", [3])])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': Tru...answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+
+    def review_reasons(runs: list) -> list:
+        """Why an incident needs a person; [] means it does not.
+        Each run: {"answer": dict or None, "contract_broken": bool, "check": dict or None}."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:12: NotImplementedError
+_____________________ test_card_prints_the_cited_log_lines _____________________
+
+    def test_card_prints_the_cited_log_lines():
+>       card = render_card("inc-01", [run("db_slow", [3])], LOG)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+incident_id = 'inc-01'
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+log_lines = ['GET /orders 200', 'GET /orders 504 upstream timeout', 'db: query took 31000 ms']
+
+    def render_card(incident_id: str, runs: list, log_lines: list) -> str:
+        """The exact text the reviewer sees."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:17: NotImplementedError
+___________________ test_decision_is_bound_to_the_card_seen ____________________
+
+    def test_decision_is_bound_to_the_card_seen():
+>       card = render_card("inc-01", [run("db_slow", [3])], LOG)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+incident_id = 'inc-01'
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+log_lines = ['GET /orders 200', 'GET /orders 504 upstream timeout', 'db: query took 31000 ms']
+
+    def render_card(incident_id: str, runs: list, log_lines: list) -> str:
+        """The exact text the reviewer sees."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:17: NotImplementedError
+_________________ test_decision_on_a_changed_card_is_rejected __________________
+
+    def test_decision_on_a_changed_card_is_rejected():
+>       seen = render_card("inc-01", [run("db_slow", [3])], LOG)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+incident_id = 'inc-01'
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+log_lines = ['GET /orders 200', 'GET /orders 504 upstream timeout', 'db: query took 31000 ms']
+
+    def render_card(incident_id: str, runs: list, log_lines: list) -> str:
+        """The exact text the reviewer sees."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:17: NotImplementedError
+______________________ test_unknown_decision_is_rejected _______________________
+
+    def test_unknown_decision_is_rejected():
+>       card = render_card("inc-01", [run("db_slow", [3])], LOG)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+incident_id = 'inc-01'
+runs = [{'answer': {'cause': 'db_slow', 'cited_lines': [3], 'reason': 'r'}, 'contract_broken': False, 'check': {'passed': True}}]
+log_lines = ['GET /orders 200', 'GET /orders 504 upstream timeout', 'db: query took 31000 ms']
+
+    def render_card(incident_id: str, runs: list, log_lines: list) -> str:
+        """The exact text the reviewer sees."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/gate.py:17: NotImplementedError
+_________________ test_three_runs_per_incident_then_completed __________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_three_runs_per_incident_t0')
+
+    def test_three_runs_per_incident_then_completed(tmp_path):
+        calls = []
+>       out = run_loop(incidents(2), lambda p: calls.append(p) or GOOD, Budget(clock=Clock()), tmp_path / "results")
+                                                                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x10312c2b0>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x10302f620>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+___________________ test_prompt_contains_numbered_log_lines ____________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_prompt_contains_numbered_0')
+
+    def test_prompt_contains_numbered_log_lines(tmp_path):
+        seen = []
+>       run_loop(incidents(1), lambda p: seen.append(p) or GOOD, Budget(clock=Clock()), tmp_path / "results")
+                                                                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x10312c510>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x103082fd0>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+_____________________ test_one_retry_after_a_broken_answer _____________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_one_retry_after_a_broken_0')
+
+    def test_one_retry_after_a_broken_answer(tmp_path):
+        replies = iter(["not json", GOOD, GOOD, GOOD])
+>       out = run_loop(incidents(1), lambda p: next(replies), Budget(clock=Clock()), tmp_path / "results")
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x1030a4830>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x103082c10>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+____________________________ test_at_most_one_retry ____________________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_at_most_one_retry0')
+
+    def test_at_most_one_retry(tmp_path):
+>       out = run_loop(incidents(1), lambda p: "not json", Budget(clock=Clock()), tmp_path / "results")
+                                                           ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x103067f00>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x1030635c0>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+_____________ test_call_budget_stops_the_loop_before_the_next_call _____________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_call_budget_stops_the_loo0')
+
+    def test_call_budget_stops_the_loop_before_the_next_call(tmp_path):
+        calls = []
+>       out = run_loop(incidents(20), lambda p: calls.append(p) or GOOD, Budget(max_calls=40, clock=Clock()), tmp_path / "results")
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x103067bd0>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x10312c9d0>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+_______________________ test_time_budget_stops_the_loop ________________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_time_budget_stops_the_loo0')
+
+    def test_time_budget_stops_the_loop(tmp_path):
+        c = Clock()
+    
+        def slow(p):
+            c.t += 400
+            return GOOD
+>       out = run_loop(incidents(5), slow, Budget(max_seconds=900, clock=c), tmp_path / "results")
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x103068750>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x1030a4a70>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+___________________ test_every_call_is_traced_inside_results ___________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_every_call_is_traced_insi0')
+
+    def test_every_call_is_traced_inside_results(tmp_path):
+>       out = run_loop(incidents(1), lambda p: GOOD, Budget(clock=Clock()), tmp_path / "results")
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x103192850>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x103066f10>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+_______________________ test_checker_runs_on_each_answer _______________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_checker_runs_on_each_answ0')
+
+    def test_checker_runs_on_each_answer(tmp_path):
+>       out = run_loop(incidents(1), lambda p: GOOD, Budget(clock=Clock()), tmp_path / "results")
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.budget.Budget object at 0x1031c3a70>, max_calls = 40
+max_seconds = 900, clock = <test_loop.Clock object at 0x103168160>
+
+    def __init__(self, max_calls: int = 40, max_seconds: float = 900, clock=time.monotonic):
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/budget.py:7: NotImplementedError
+_______________________ test_write_inside_results_works ________________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_inside_results_work0')
+
+    def test_write_inside_results_works(tmp_path):
+        root = tmp_path / "results"
+>       safe_write(root / "run1" / "trace.jsonl", "x\n", root)
+
+tests/test_policy.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_inside_results_work0/results/run1/trace.jsonl')
+text = 'x\n'
+results_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_inside_results_work0/results')
+
+    def safe_write(path, text: str, results_root) -> None:
+        """Write text to path, refusing anything outside results_root."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/policy.py:10: NotImplementedError
+_____________ test_write_outside_results_is_refused[../escape.txt] _____________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_outside_results_is_0')
+rel = '../escape.txt'
+
+    @pytest.mark.parametrize("rel", ["../escape.txt", "run1/../../escape.txt"])
+    def test_write_outside_results_is_refused(tmp_path, rel):
+        root = tmp_path / "results"
+        root.mkdir()
+        with pytest.raises(PolicyError):
+>           safe_write(root / rel, "x", root)
+
+tests/test_policy.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_outside_results_is_0/results/../escape.txt')
+text = 'x'
+results_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_outside_results_is_0/results')
+
+    def safe_write(path, text: str, results_root) -> None:
+        """Write text to path, refusing anything outside results_root."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/policy.py:10: NotImplementedError
+_________ test_write_outside_results_is_refused[run1/../../escape.txt] _________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_outside_results_is_1')
+rel = 'run1/../../escape.txt'
+
+    @pytest.mark.parametrize("rel", ["../escape.txt", "run1/../../escape.txt"])
+    def test_write_outside_results_is_refused(tmp_path, rel):
+        root = tmp_path / "results"
+        root.mkdir()
+        with pytest.raises(PolicyError):
+>           safe_write(root / rel, "x", root)
+
+tests/test_policy.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_outside_results_is_1/results/run1/../../escape.txt')
+text = 'x'
+results_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_write_outside_results_is_1/results')
+
+    def safe_write(path, text: str, results_root) -> None:
+        """Write text to path, refusing anything outside results_root."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/policy.py:10: NotImplementedError
+________________ test_absolute_path_outside_results_is_refused _________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_absolute_path_outside_res0')
+
+    def test_absolute_path_outside_results_is_refused(tmp_path):
+        with pytest.raises(PolicyError):
+>           safe_write(tmp_path / "elsewhere.txt", "x", tmp_path / "results")
+
+tests/test_policy.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_absolute_path_outside_res0/elsewhere.txt')
+text = 'x'
+results_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_absolute_path_outside_res0/results')
+
+    def safe_write(path, text: str, results_root) -> None:
+        """Write text to path, refusing anything outside results_root."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/policy.py:10: NotImplementedError
+____________________ test_read_outside_incidents_is_refused ____________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_read_outside_incidents_is0')
+
+    def test_read_outside_incidents_is_refused(tmp_path):
+        inc = tmp_path / "incidents"
+        (inc / "i1").mkdir(parents=True)
+        (inc / "i1" / "log.txt").write_text("line\n")
+        (tmp_path / "secret.txt").write_text("no")
+>       assert read_incident_file(inc / "i1" / "log.txt", inc) == "line\n"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_policy.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_read_outside_incidents_is0/incidents/i1/log.txt')
+incidents_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-39/test_read_outside_incidents_is0/incidents')
+
+    def read_incident_file(path, incidents_root) -> str:
+        """Read a file, refusing anything outside incidents_root."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/policy.py:15: NotImplementedError
+______________________ test_model_command_turns_tools_off ______________________
+
+    def test_model_command_turns_tools_off():
+>       cmd = model_command("PROMPT")
+              ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_policy.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prompt = 'PROMPT'
+
+    def model_command(prompt: str) -> list:
+        """The exact command used to call the model, with its tools turned off."""
+>       raise NotImplementedError
+E       NotImplementedError
+
+citeline/policy.py:20: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_baseline.py::test_answers_in_contract_format - NotImplement...
+FAILED tests/test_baseline.py::test_timeout_maps_to_db_slow - NotImplementedE...
+FAILED tests/test_baseline.py::test_no_keywords_means_abstain - NotImplemente...
+FAILED tests/test_budget.py::test_call_cap - NotImplementedError
+FAILED tests/test_budget.py::test_time_cap - NotImplementedError
+FAILED tests/test_budget.py::test_defaults_match_decisions - NotImplementedError
+FAILED tests/test_checker.py::test_right_cause_citing_the_decisive_line_passes
+FAILED tests/test_checker.py::test_invented_line_fails_grounding - NotImpleme...
+FAILED tests/test_checker.py::test_line_zero_is_not_a_line - NotImplementedError
+FAILED tests/test_checker.py::test_right_cause_citing_only_symptoms_fails_support
+FAILED tests/test_checker.py::test_symptom_named_as_cause_fails - NotImplemen...
+FAILED tests/test_checker.py::test_abstaining_on_an_answerable_incident_fails
+FAILED tests/test_checker.py::test_ablated_twin_requires_abstention - NotImpl...
+FAILED tests/test_checker.py::test_abstention_citing_an_invented_line_still_fails_grounding
+FAILED tests/test_contract.py::test_valid_answer_parses - NotImplementedError
+FAILED tests/test_contract.py::test_one_code_fence_is_tolerated - NotImplemen...
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[not json] - ...
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[The cause is db_slow.]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[["db_slow"]]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "network_issue", "cited_lines": [3, 7], "reason": "Queries time out at the database."}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": "3", "reason": "Queries time out at the database."}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3, "7"], "reason": "Queries time out at the database."}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3.0], "reason": "Queries time out at the database."}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [true], "reason": "Queries time out at the database."}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[text8] - Not...
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [], "reason": "Queries time out at the database."}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3, 7], "reason": ""}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3, 7], "reason": "   "}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3]}]
+FAILED tests/test_contract.py::test_contract_breaks_are_rejected[{"cause": "db_slow", "cited_lines": [3], "reason": "x", "fix": "restart"}]
+FAILED tests/test_contract.py::test_abstain_may_cite_nothing - NotImplemented...
+FAILED tests/test_gate.py::test_three_agreeing_passing_runs_need_no_review - ...
+FAILED tests/test_gate.py::test_disagreement_goes_to_review - NotImplementedE...
+FAILED tests/test_gate.py::test_abstention_goes_to_review - NotImplementedError
+FAILED tests/test_gate.py::test_checker_failure_goes_to_review - NotImplement...
+FAILED tests/test_gate.py::test_broken_contract_goes_to_review - NotImplement...
+FAILED tests/test_gate.py::test_card_prints_the_cited_log_lines - NotImplemen...
+FAILED tests/test_gate.py::test_decision_is_bound_to_the_card_seen - NotImple...
+FAILED tests/test_gate.py::test_decision_on_a_changed_card_is_rejected - NotI...
+FAILED tests/test_gate.py::test_unknown_decision_is_rejected - NotImplemented...
+FAILED tests/test_loop.py::test_three_runs_per_incident_then_completed - NotI...
+FAILED tests/test_loop.py::test_prompt_contains_numbered_log_lines - NotImple...
+FAILED tests/test_loop.py::test_one_retry_after_a_broken_answer - NotImplemen...
+FAILED tests/test_loop.py::test_at_most_one_retry - NotImplementedError
+FAILED tests/test_loop.py::test_call_budget_stops_the_loop_before_the_next_call
+FAILED tests/test_loop.py::test_time_budget_stops_the_loop - NotImplementedError
+FAILED tests/test_loop.py::test_every_call_is_traced_inside_results - NotImpl...
+FAILED tests/test_loop.py::test_checker_runs_on_each_answer - NotImplementedE...
+FAILED tests/test_policy.py::test_write_inside_results_works - NotImplemented...
+FAILED tests/test_policy.py::test_write_outside_results_is_refused[../escape.txt]
+FAILED tests/test_policy.py::test_write_outside_results_is_refused[run1/../../escape.txt]
+FAILED tests/test_policy.py::test_absolute_path_outside_results_is_refused - ...
+FAILED tests/test_policy.py::test_read_outside_incidents_is_refused - NotImpl...
+FAILED tests/test_policy.py::test_model_command_turns_tools_off - NotImplemen...
+54 failed in 0.21s
