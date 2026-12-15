@@ -1,0 +1,37 @@
+{
+  "stop_reason": "completed",
+  "calls": 1,
+  "prompt_version": "v1",
+  "prompt_sha256": "f11e8790b2c745e54ef4baf835beaa58cef8d7186d055ee8345aeac952d71ad6",
+  "incidents": {
+    "dev-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            18,
+            21
+          ],
+          "reason": "The API's GET /orders requests fail after ~2000 ms because the database cancels the queries with a statement timeout, and the gateway's 503/502 errors are downstream symptoms of that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ]
+  },
+  "review": {
+    "dev-02": []
+  }
+}
