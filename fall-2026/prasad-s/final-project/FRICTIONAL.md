@@ -57,3 +57,11 @@ Added 2026-12-13: setup facts and findings from Claude's notes of 2026-12-12. Re
 **What I understand now / still do not understand:** A prediction record is only as honest as its commit order: decided, written, committed, then run — CP8b is what it looks like when one step slips and gets labelled instead of hidden. Still open: packet/outbox, Python 3.11, and whether the evaluation shows anything.
 
 **Evidence and next step:** FINAL-CP8b b7900b55; FINAL-CP9 49b745f9; 711 tests; evidence/state_rejected_2026-12-14T184000Z.json; review/two_writers_1_2026-12-14.txt and review/two_writers_2_2026-12-14.txt. Next: packet and outbox, the Python 3.11 fix, README stranger path.
+
+**Date and what I was working on:** 2026-12-15, the judge chats for the sealed-set evaluation.
+**I tried / expected:** 17 fresh incognito chats with judge prompt v2; expected 1 to 4 first replies to fail the checker.
+**What happened:** 17 of 17 failed, 2–3 problems each.
+**What I did next:** stopped before retrying any position, ran shape-only checks under a SEAL clarification, and decided D6: fix the checker to match the frozen prompt, re-check once.
+**What Claude or another person contributed:** Claude.ai's v2 draft dropped v1's one-value-per-line sentence, which caused the failures; Claude also wrote the shape-check scripts and the D6 options.
+**What I understand now / still do not understand:** [your pick — e.g. a frozen prompt is only frozen if the checker enforces the same rules it states / what else v2 may have dropped that shape checks can't see]
+**Evidence and next step:** review/ shape-check outputs, DECISIONS.md D6; next, the checker build, then the one-time re-check.

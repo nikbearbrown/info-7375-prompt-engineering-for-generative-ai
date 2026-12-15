@@ -21,6 +21,10 @@ Base rates: Run 3 found 91 new postings in the 7 days since Run 2 and kept 0. Ru
 - I'm wrong if: new postings land outside 80–90, or any posting is kept.
 Added 2026-12-14: this prediction is judged on the live run whose state is saved.
 
+## After: judge replies failing the checker (2026-12-15)
+- Actual: 17 of 17 first replies failed the checker, against the expected 1 to 4. Every failure was a whole-list RESUME_FIELD citation: judge-v2 told the judge to copy values exactly as written in CANDIDATE and never said one value per line, while the checker enforced v1's single-entry rule (DECISIONS.md D6). Evidence: the shape check and field-name check outputs in review/.
+- Prediction held: no.
+
 ## After: the next live run (2026-12-14)
 - Actual: the saved run (Run 1) found 97 new postings (Stripe 63, Notion 6, Duolingo 7, Robinhood 21) and kept 0.
 - Prediction held: no — kept 0 as expected, but 97 is outside the strict 80–90, and by the rule written before the run, outside is wrong. The range was set from Run 3's 7-day gap; this run came 8 days after Run 3.

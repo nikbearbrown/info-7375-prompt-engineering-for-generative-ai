@@ -51,3 +51,8 @@ Decided from Claude Code's Build 3 plan, which named eight points the cases abov
 - E5: save_reply takes a required --chat argument, saved as my own statement of how the chat was run. The tool does not stamp "fresh Incognito chat" by itself; it cannot know, and the record should not claim what the code can't back up.
 - The committed eval/judge_prompt_v2.txt is the prompt to use. Its SKILLS line was tightened on purpose before FINAL-CP12, after checking against FILTER.md §5.
 - Tests: the full suite passes outside a git repo; git-check tests make their own temporary repo and skip with a stated reason if git is missing. Every E test checks one case that works and one that must refuse or catch a problem.
+
+## Amendment — 2026-12-15 (checker fix and one-time re-check, D6)
+E6: under judge-v2 only, a RESUME_FIELD citation passes if it is one résumé entry, or entries joined by " | " where every piece is exactly an entry. Anything not on the résumé still fails. max_years_required and judge-v1 are unchanged; POSTING_FIELD citations are still checked exactly.
+One-time re-check: one command, run once, only after the build is committed. It re-checks the 17 saved first replies byte for byte and writes new create-only records beside the originals, never touching them. A reply valid on re-check counts as attempt 1 valid. A reply still invalid gets its normal one retry (E7).
+E9, E10, E11: re-check records are inputs; they must be committed before the reveal, and the report marks verdicts that came from a re-check.
