@@ -243,3 +243,15 @@ Every live step and every gate decision needs the student's approval, given in t
   - a second check or a rerun, which needs its own approval;
   - any call to Claude;
   - any change to a result, label, prompt or code.
+
+**The time moved.** Received by 13:04:15 EST on 2026-12-15, word for word:
+
+> Lets do it in the night after 8 as I have other works to do now
+
+**What it changes.**
+- Only the time. Claude Code's reading, which the student can change: the check runs after 20:00 EST tonight, 2026-12-15, when the student says they are ready. That way the six hours for the gate verdicts start while they are at the desk.
+- The 2 pm run never happened. Claude Code stopped its waiting job at about 13:04 EST, before anything was sent. Neither `runs/2026-12-15-open-1/` nor its console log exists.
+- The rest of the approval stands:
+  - run ID `2026-12-15-open-1` and the same command;
+  - at most five read-only requests in total, to the public Greenhouse and Ashby job-board addresses;
+  - the student's gate verdicts within six hours of the check.
