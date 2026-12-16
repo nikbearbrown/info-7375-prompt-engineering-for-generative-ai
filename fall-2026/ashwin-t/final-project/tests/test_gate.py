@@ -50,12 +50,17 @@ class FakeTTY(io.StringIO):
 
 class GateCase(unittest.TestCase):
     def setUp(self):
-        self.root = tempfile.mkdtemp(prefix="tracecase-gate-")
-        self.addCleanup(shutil.rmtree, self.root, True)
-        self.run = os.path.join(self.root, "evidence", "runs", RUN_ID)
-        os.makedirs(os.path.dirname(self.run))
-        shutil.copytree(FIXTURE, self.run)
+        self.root, self.run = self._new_root()
         self.out = io.StringIO()
+
+    def _new_root(self):
+        """A private project root holding one fresh copy of the fixture run."""
+        root = tempfile.mkdtemp(prefix="tracecase-gate-")
+        self.addCleanup(shutil.rmtree, root, True)
+        run = os.path.join(root, "evidence", "runs", RUN_ID)
+        os.makedirs(os.path.dirname(run))
+        shutil.copytree(FIXTURE, run)
+        return root, run
 
     # -- helpers ----------------------------------------------------------
 
@@ -231,7 +236,13 @@ class ApproveTests(GateCase):
         gate.PROJECT_ROOT = self.root
         sys.stderr = io.StringIO()
         try:
-            self.assertEqual(gate.main(["approve", RUN_ID]), gate.EXIT_REFUSED)
+            # now= injected even though the tty check runs before any window
+            # is consulted: no call in this file reads the real clock, so a
+            # later reordering cannot quietly make this test dated.
+            self.assertEqual(
+                gate.main(["approve", RUN_ID], now=T0 + timedelta(minutes=1)),
+                gate.EXIT_REFUSED,
+            )
         finally:
             gate.PROJECT_ROOT, sys.stderr = saved
 
@@ -685,7 +696,17 @@ class GateLogTests(GateCase):
 
 
 class ExitCodeTests(GateCase):
-    """CONTRACT 3.5: 0 success, 1 partial, 2 refused, 3 not ready, 4 check failed."""
+    """CONTRACT 3.5: 0 success, 1 partial, 2 refused, 3 not ready, 4 check failed.
+
+    Every call goes through :meth:`_main`, which injects the same simulated
+    clock the rest of this file uses.  Before 2026-12-16 these called
+    ``gate.main`` directly, and ``main`` was the one entry point with no clock
+    seam, so the whole class ran against the real wall clock while asserting
+    on a fixture whose approval expires at a fixed instant.  It passed for
+    thirty minutes and then became a dated test.  Routing through ``_main``
+    is what keeps that from coming back: there is no longer a call here that
+    *could* read the real clock.
+    """
 
     def setUp(self):
         super().setUp()
@@ -699,30 +720,194 @@ class ExitCodeTests(GateCase):
     def _restore(self):
         sys.stderr, sys.stdout = self._saved_stderr, self._saved_stdout
 
+    def _main(self, argv, now=None):
+        """gate.main on the simulated clock, never the real one."""
+        return gate.main(argv, now=T0 + timedelta(minutes=5) if now is None else now)
+
     def test_show_returns_zero(self):
-        self.assertEqual(gate.main(["show", RUN_ID]), gate.EXIT_OK)
+        self.assertEqual(self._main(["show", RUN_ID]), gate.EXIT_OK)
 
     def test_show_returns_four_on_a_broken_citation(self):
         self._rewrite_log_line(3, "{}")
-        self.assertEqual(gate.main(["show", RUN_ID]), gate.EXIT_CHECK_FAILED)
+        self.assertEqual(self._main(["show", RUN_ID]), gate.EXIT_CHECK_FAILED)
 
     def test_release_returns_three_before_any_approval(self):
-        gate.main(["show", RUN_ID])
-        self.assertEqual(gate.main(["release", RUN_ID]), gate.EXIT_NOT_READY)
+        self._main(["show", RUN_ID])
+        self.assertEqual(self._main(["release", RUN_ID]), gate.EXIT_NOT_READY)
 
     def test_release_returns_zero_then_two_after_tampering(self):
+        # Still proves exactly what it did before: a clean release succeeds,
+        # and the same command refuses once a cited line is changed under it.
+        # The only difference is that both calls happen at a stated instant
+        # inside the approval window instead of at whatever time the suite is
+        # run -- so a failure here now means the gate is wrong, which is what
+        # a test is for.
         proposal = self._show()
-        self._approve(proposal)
-        self.assertEqual(gate.main(["release", RUN_ID]), gate.EXIT_OK)
+        approval = self._approve(proposal)
+        within = gate.parse_iso(approval["window_expires_at"]) - timedelta(minutes=1)
+
+        self.assertEqual(self._main(["release", RUN_ID], now=within), gate.EXIT_OK)
+        self.assertTrue(os.path.exists(os.path.join(self.run, "release.json")))
+
         self._rewrite_log_line(3, "{}")
-        self.assertEqual(gate.main(["release", RUN_ID]), gate.EXIT_REFUSED)
+        self.assertEqual(self._main(["release", RUN_ID], now=within), gate.EXIT_REFUSED)
+        # The refusal is the fingerprint, not the clock: assert on the reason
+        # so this can never pass for the wrong cause again.
+        self.assertEqual(self._log_events()[-1]["reason"], "fingerprint_changed")
+
+    def test_release_returns_two_once_the_window_closes(self):
+        # The behaviour that used to leak in by accident, now asserted on
+        # purpose and at a stated time.
+        proposal = self._show()
+        approval = self._approve(proposal)
+        after = gate.parse_iso(approval["window_expires_at"]) + timedelta(seconds=1)
+        self.assertEqual(self._main(["release", RUN_ID], now=after), gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["reason"], "window_expired")
 
     def test_unknown_run_id_is_not_ready(self):
-        self.assertEqual(gate.main(["show", "no-such-run"]), gate.EXIT_NOT_READY)
+        self.assertEqual(self._main(["show", "no-such-run"]), gate.EXIT_NOT_READY)
 
     def test_usage_error_is_not_ready(self):
-        self.assertEqual(gate.main([]), gate.EXIT_NOT_READY)
-        self.assertEqual(gate.main(["dance", RUN_ID]), gate.EXIT_NOT_READY)
+        self.assertEqual(self._main([]), gate.EXIT_NOT_READY)
+        self.assertEqual(self._main(["dance", RUN_ID]), gate.EXIT_NOT_READY)
+
+    def test_main_defaults_to_the_real_clock(self):
+        # The seam must not change the CLI's observable behaviour: omitting
+        # now= still works and still returns 0 for a command that does not
+        # consult a window.
+        self.assertEqual(gate.main(["show", RUN_ID]), gate.EXIT_OK)
+
+
+class ClockIndependenceTests(GateCase):
+    """CONTRACT 0.5: the suite's verdict must not depend on the day it runs.
+
+    Added 2026-12-16, after a test that passed when it was written went red
+    two days later for no reason anyone chose.  Nothing had changed in the
+    gate; a fixture's approval window had simply been overtaken by the real
+    clock, because ``gate.main`` was the one entry point without a ``now=``
+    seam.  The grader runs this suite on a date nobody here picked, and a
+    suite that reports a verdict based on the calendar is evidence that has
+    silently stopped meaning what it says.
+
+    So the whole show -> approve -> release cycle is run at instants scattered
+    across years, including through the CLI, and the outcome must be
+    identical every time.
+    """
+
+    #: Offsets from the fixture's own built_at, including the grader's likely
+    #: window and dates far outside it in both directions.
+    OFFSETS = [
+        ("the day it was written", timedelta(0)),
+        ("four days later, when it is graded", timedelta(days=4)),
+        ("ninety days later", timedelta(days=90)),
+        ("five years later", timedelta(days=365 * 5)),
+        ("a year before the fixture was written", timedelta(days=-365)),
+    ]
+
+    def _cycle(self, at, root, run):
+        """One full show -> approve -> release, entirely on a simulated clock."""
+        proposal = gate.show(RUN_ID, root=root, now=at)
+        approval = gate.approve(
+            RUN_ID,
+            root=root,
+            now=at + timedelta(minutes=2),
+            stdin=FakeTTY(
+                [
+                    "A. Thankachan",
+                    proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN],
+                    "approved in a test, at a stated instant",
+                    "APPROVE",
+                ]
+            ),
+            stdout=io.StringIO(),
+        )
+        record = gate.release(RUN_ID, root=root, now=at + timedelta(minutes=5))
+        return proposal, approval, record
+
+    def test_the_whole_cycle_is_unchanged_at_any_simulated_date(self):
+        reference = None
+        for label, offset in self.OFFSETS:
+            with self.subTest(label):
+                root, run = self._new_root()
+                proposal, approval, record = self._cycle(T0 + offset, root, run)
+
+                self.assertTrue(record["released"])
+                self.assertEqual(record["fingerprint"], proposal["fingerprint"])
+                self.assertEqual(approval["fingerprint"], proposal["fingerprint"])
+
+                # The fingerprint is a function of the evidence and the
+                # action, never of when the cycle ran.  If a timestamp ever
+                # leaks into it, every one of these dates produces a
+                # different digest and this assertion says so.
+                if reference is None:
+                    reference = proposal["fingerprint"]
+                else:
+                    self.assertEqual(proposal["fingerprint"], reference)
+
+    def test_the_cli_cycle_is_unchanged_ninety_days_later(self):
+        # The specific hole that was open: the CLI path.  Had this existed on
+        # 2026-12-14 it would have failed that same afternoon.
+        saved = gate.PROJECT_ROOT
+        self.addCleanup(setattr, gate, "PROJECT_ROOT", saved)
+        saved_out, saved_err = sys.stdout, sys.stderr
+        self.addCleanup(lambda: (setattr(sys, "stdout", saved_out),
+                                 setattr(sys, "stderr", saved_err)))
+
+        for label, offset in (("today", timedelta(0)), ("ninety days later", timedelta(days=90))):
+            with self.subTest(label):
+                root, run = self._new_root()
+                gate.PROJECT_ROOT = root
+                sys.stdout, sys.stderr = io.StringIO(), io.StringIO()
+                at = T0 + offset
+                proposal, _approval, _record = self._cycle(at, root, run)
+                del proposal
+                # release through the CLI, a second time, still inside the
+                # window: the command is idempotent and must still return 0.
+                self.assertEqual(
+                    gate.main(["release", RUN_ID], now=at + timedelta(minutes=6)),
+                    gate.EXIT_OK,
+                )
+
+    def test_a_window_is_measured_from_the_proposal_not_from_today(self):
+        # The window is a duration, not a date.  Thirty-one simulated minutes
+        # after a proposal built in 2031 must refuse exactly as it would for
+        # one built today.
+        far = T0 + timedelta(days=365 * 5)
+        root, run = self._new_root()
+        proposal = gate.show(RUN_ID, root=root, now=far)
+        del proposal
+        with self.assertRaises(gate.GateRefused) as caught:
+            gate.approve(
+                RUN_ID,
+                root=root,
+                now=far + timedelta(minutes=30, seconds=1),
+                stdin=FakeTTY(["A", "0" * 12, "s", "APPROVE"]),
+                stdout=io.StringIO(),
+            )
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_no_gate_function_reads_the_real_clock_when_now_is_given(self):
+        # A structural guard rather than a behavioural one: if someone adds a
+        # utcnow() call inside show/approve/release, every timestamp they
+        # write stops matching the injected instant and this fails.
+        at = T0 + timedelta(days=90)
+        root, run = self._new_root()
+        del run
+        proposal, approval, record = self._cycle(at, root, root)
+        self.assertEqual(proposal["built_at"], gate.iso(at))
+        self.assertEqual(approval["approved_at"], gate.iso(at + timedelta(minutes=2)))
+        self.assertEqual(record["released_at"], gate.iso(at + timedelta(minutes=5)))
+        for event in self._read_log(root):
+            self.assertTrue(
+                event["at"].startswith(gate.iso(at)[:8]),
+                "gate log entry %r was not written on the simulated clock" % event,
+            )
+
+    @staticmethod
+    def _read_log(root):
+        path = os.path.join(root, gate.GATE_LOG)
+        with open(path, encoding="utf-8") as handle:
+            return [json.loads(line) for line in handle if line.strip()]
 
 
 class TimestampTests(unittest.TestCase):

@@ -765,11 +765,23 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
 _USAGE = "usage: python3 -m agent.gate {show|approve|release} <run_id>\n"
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Optional[Sequence[str]] = None, *, now: Optional[datetime] = None) -> int:
     """Run one gate command and return its CONTRACT 3.5 exit code.
 
     Returns rather than exits so the tests can assert on the code without
     catching SystemExit; ``__main__`` below does the exiting.
+
+    ``now`` is the same injected clock every other public function here takes,
+    and it is threaded straight through.  It was missing until 2026-12-16, and
+    its absence made ``main`` the one entry point pinned to the real wall
+    clock: a test driving the CLI against a fixture with fixed timestamps
+    passed on the day it was written and then started failing once more than
+    thirty minutes of real time had gone by.  Nothing was wrong with the gate
+    -- the approval really had expired -- but the suite's verdict had quietly
+    become a function of the date it ran on, which CONTRACT 0.5 forbids.  A
+    clock seam on three of four entry points is not a clock seam.
+
+    ``None`` means the real clock, so the CLI behaves exactly as before.
     """
     argv = list(sys.argv[1:] if argv is None else argv)
     if len(argv) != 2 or argv[0] not in ("show", "approve", "release"):
@@ -777,7 +789,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return EXIT_NOT_READY
     command, run_id = argv
     try:
-        result = {"show": show, "approve": approve, "release": release}[command](run_id)
+        result = {"show": show, "approve": approve, "release": release}[command](
+            run_id, now=now
+        )
     except GateRefused as refused:
         sys.stderr.write("refused: %s\n" % refused.reason)
         return refused.exit_code

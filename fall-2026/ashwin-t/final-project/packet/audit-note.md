@@ -1,0 +1,116 @@
+# Audit note
+
+**Document 9 of 10.** Ashwin Thankachan · INFO 7375 · final project.
+
+> **DRAFT — needs Ashwin's rulings before submission.** Claude Code drafted this from the project
+> record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
+> `RULING: [ ]` and must be judged genuine or false positive by me, in my words, before this is
+> submitted. The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
+
+---
+
+## 1. Predictions, written before the critique
+
+What I expected a reviewer to find, recorded before any review happened:
+
+| # | Prediction | Outcome |
+|---|---|---|
+| P1 | The gate would be the strongest part — it is the piece I thought hardest about | Partly. It was also where the contract contradicted itself (F1) |
+| P2 | The evaluation would be the weakest part, because of model access | **Held.** It is the weakest part, for exactly that reason |
+| P3 | Someone would object that the tool allow-list is only three tools | Not raised. Worth raising against myself: see Gap Account G4 |
+| P4 | Documentation would lag the code | **Held, badly.** On 2026-12-16, four days out, the code had 363 passing tests and `packet/` was empty |
+
+## 2. Findings, and my ruling on each
+
+Findings came from the five build workstreams reviewing each other's interfaces, and from running the
+system. Each needs my judgement, not Claude's.
+
+**F1 — The contract contradicted itself on invalidation.**
+§2.4 required a new deploy to invalidate an approval; §2.3 defined the fingerprint over cited evidence
+only, so an uncited deploy could never move it. Raised by the gate workstream while implementing.
+Fixed in [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-001 by versioning the deploy list
+separately. The design of hashing every backing file was considered and rejected: a live service appends
+log lines constantly, so every approval would expire on grant and people would learn to bypass the gate.
+`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+
+**F2 — Run folders were not self-contained.**
+Citations resolved relative to the run folder, but the loop left the source files where it had read
+them. Every citation in every run would have resolved to nothing and the gate would have refused every
+proposal. Found by a cross-module test, not by inspection.
+`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+
+**F3 — `python3 -m unittest` ran zero tests and printed `OK`.**
+`tests/__init__.py` was missing, so the bare command documented in the contract discovered nothing and
+exited 0. Every workstream was truthfully reporting a green suite; the command a grader types checked
+nothing. Fixed, plus `tests/test_suite_is_discoverable.py` so it fails loudly if it recurs.
+`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+
+**F4 — A test that passed on 2026-12-14 failed on 2026-12-16.**
+`gate.main()` was the one entry point of four without an injectable clock, so a fixture with fixed
+timestamps ran against the real wall clock. It would have been red on the grading date. Fixed, and the
+whole suite is now verified clean at +4, +90 and +1825 days.
+`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+
+**F5 — `canonical_json` was implemented twice, unenforced.**
+Two modules independently needed the same JSON-to-bytes spelling and happened to agree. A drift in
+either would have failed every trace and deploy citation system-wide, and would have looked exactly like
+the agent fabricating references. Pinned by `tests/test_canon.py`, which was mutation-checked against
+three plausible drifts.
+`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+
+**F6 — `datetime.utcnow()` is deprecated and returns a naive datetime.**
+Raised during a clock sweep. Not a live failure; it breaks on a future Python and conflicts with the
+contract's UTC-with-Z requirement.
+`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+
+## 3. Failed cases
+
+**The evaluation has not been run against a live model.** The agent's decision step currently replays
+`evidence/transcripts/stale-cache-01.json`, which is **hand-written, not a recording of a model**; the
+file says so in its own `note` field. Eighteen scenarios scored against one hand-written script would
+measure the script, not the agent. No accuracy number is reported anywhere in this packet, and
+`eval/harness.py` has a test that fails the build if a headline percentage appears in its output.
+
+**Large parts of the service have never run.** The Docker daemon was down on the build machine and
+there is no Redis on it. Every Redis path — cache hit, fill, invalidate — and the worker role have never
+executed. [service/README.md](../service/README.md) carries a verified / not-verified table.
+
+**No human has yet approved or refused a real proposal.** One `gate show` is recorded in
+`evidence/approvals/gate-log.jsonl`. A fixture approval was exercised interactively but against test
+data, not a real investigation.
+
+## 4. Gap Account — what a reviewer of this kind could never reach
+
+The reviewers here were other instances of the same model, reading each other's code against a shared
+contract. That catches a specific and limited class of thing.
+
+**G1 — Everything downstream of a wrong contract.** Five workstreams built faithfully against
+`CONTRACT.md`. Where the contract was wrong they implemented the error correctly, and the only two
+contract errors found (F1, F2) were caught because a module could not satisfy two clauses at once. A
+contract that is wrong but *self-consistent* would have passed every review here untouched.
+
+**G2 — Whether the diagnoses are any good.** Every check in this project verifies that a citation
+resolves, never that the evidence supports the conclusion. That split is deliberate and is the project's
+central claim, but it means no automated part of this system can tell a good diagnosis from a confident
+wrong one. Only the human scoring pass against [eval/RUBRIC.md](../eval/RUBRIC.md) can, and it has not
+been run.
+
+**G3 — Shared blind spots.** Reviewers drawn from one model share its habits. Three of the six findings
+above (F2, F3, F4) are of one kind — *a success report that was not earned* — and all three were found
+by accident rather than by anyone looking for that category. There is no reason to think we found all of
+them.
+
+**G4 — Whether three read-only tools are the right surface.** Nobody challenged the tool set. An agent
+limited to logs, traces and deploys cannot see configuration, metrics, or the state of the database, and
+a whole class of real incidents is therefore invisible to it by construction. I predicted this objection
+(P3) and then did not raise it against myself until writing this document.
+
+**G5 — The fingerprint's remaining blindness.** It covers the cited evidence and the deploy list, and
+nothing else. A configuration change made outside the deploy log — a feature flag flipped, an
+environment variable edited in place — moves neither version and passes unnoticed. C-001 narrowed this
+gap; it did not close it. Stated in the fingerprint docstring so it cannot be quietly forgotten.
+
+**G6 — Fresh-clone behaviour on a machine that is not mine.** Everything here was run on one Mac with a
+Homebrew Python and a Homebrew Postgres. The stranger run in
+[../STRANGER-RUN.md](../STRANGER-RUN.md) is the only thing that can speak to this, and at the time of
+writing it has not happened.

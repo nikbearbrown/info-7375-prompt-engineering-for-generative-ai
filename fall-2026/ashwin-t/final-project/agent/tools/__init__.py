@@ -12,7 +12,7 @@ import hashlib
 import importlib
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from .. import policy
 
@@ -86,13 +86,41 @@ def make_record(index, kind, source, locator, content, observed_at):
     return record
 
 
-def utc_now_iso():
+#: The one timestamp spelling this project uses (CONTRACT.md 2).
+#: Fixed width, second precision, literal trailing Z. The fixed width is not
+#: cosmetic: agent/tools/read_deploys.py and faults/generate.py compare these
+#: strings LEXICOGRAPHICALLY, which is only chronological if every timestamp
+#: is the same length. Microseconds or an offset like "+00:00" would break
+#: those comparisons silently.
+ISO_Z_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+ISO_Z_WIDTH = 20  # len("2026-12-14T18:30:02Z")
+
+
+def utc_now_iso(now=None):
     """"2026-12-14T18:30:02Z" (CONTRACT.md 2: UTC ISO-8601 with Z).
 
-    Not used by any test: every tool takes `observed_at` as a keyword so tests
-    can pass a fixed timestamp and stay deterministic (non-negotiable 5).
+    Uses datetime.now(timezone.utc), not datetime.utcnow(). Two reasons:
+
+      1. utcnow() is deprecated and scheduled for removal, so on a newer
+         interpreter than ours -- quite possibly the grader's -- it warns
+         today and stops working later.
+      2. utcnow() returns a NAIVE datetime. CONTRACT.md 2 specifies UTC, and a
+         naive value only looks like UTC; nothing in it says so, and any
+         arithmetic against an aware datetime raises. The aware value is
+         honest about what it is.
+
+    `now` accepts a datetime for testing. The formatting is what is pinned by
+    tests (tests/test_tools.py::TestTimestampShape); the clock read is not,
+    because every tool takes `observed_at` as a keyword so no test ever needs
+    the real clock (non-negotiable 5).
     """
-    return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    moment = now if now is not None else datetime.now(timezone.utc)
+    if moment.tzinfo is not None:
+        # Render in UTC regardless of the incoming offset, then stamp the Z.
+        # Without this a caller passing an aware non-UTC datetime would get a
+        # local wall time wearing a Z, which is worse than wrong.
+        moment = moment.astimezone(timezone.utc)
+    return moment.strftime(ISO_Z_FORMAT)
 
 
 def load_module(name):

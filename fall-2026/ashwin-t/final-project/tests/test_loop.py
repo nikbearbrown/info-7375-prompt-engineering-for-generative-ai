@@ -18,6 +18,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -32,6 +33,9 @@ TRANSCRIPTS = os.path.join(HERE, "fixtures", "transcripts")
 SHIPPED_TRANSCRIPTS = os.path.join(PROJECT_ROOT, "evidence", "transcripts")
 
 FIXED_NOW = "2026-12-14T18:30:00Z"
+#: The same instant as an aware datetime, for modules whose clock seam takes
+#: a datetime rather than a string (the gate). Matches T0 in test_gate.py.
+GATE_T0 = datetime(2026, 12, 14, 18, 31, 0, tzinfo=timezone.utc)
 
 
 def transcript(name):
@@ -422,7 +426,11 @@ class TestGateCanConsumeTheRunFolder(unittest.TestCase):
             clock=FakeClock([0.0]),
             evidence_root=os.path.join(tmp, "evidence"),
         )
-        proposal = gate.show(run_id, root=tmp)
+        # `now=` is not optional here even though `show` consults no window:
+        # it stamps built_at from the real clock otherwise, and this test
+        # becomes a time bomb the moment anyone extends it to approve or
+        # release (both of which DO check the 30-minute window).
+        proposal = gate.show(run_id, root=tmp, now=GATE_T0)
 
         self.assertEqual(proposal["proposal_id"], "pr-0001")
         self.assertEqual(proposal["run_id"], run_id)

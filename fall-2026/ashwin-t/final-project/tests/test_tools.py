@@ -10,10 +10,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
 import unittest
+import warnings
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -297,6 +300,112 @@ class TestReadDeploys(unittest.TestCase):
         self.assertEqual(
             [r["locator"]["deploy_id"] for r in records], ["dp-0005", "dp-0006"]
         )
+
+
+class TestTimestampShape(unittest.TestCase):
+    """CONTRACT.md 2: "UTC ISO-8601 with Z (2026-12-14T18:30:00Z)".
+
+    Pinned because the shape is load-bearing, not cosmetic:
+    agent/tools/read_deploys.py and faults/generate.py order these timestamps
+    with a plain string comparison, which is only chronological while every
+    timestamp is the same width. A stray microsecond field or a "+00:00"
+    offset would reorder deploy history silently.
+
+    None of these tests read the clock for a VALUE; the two that call the live
+    function assert only shape, which no date can change.
+    """
+
+    #: The only spelling the contract allows.
+    PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+    def test_the_contract_example_round_trips(self):
+        moment = datetime(2026, 12, 14, 18, 30, 0, tzinfo=timezone.utc)
+        self.assertEqual(tools_pkg.utc_now_iso(moment), "2026-12-14T18:30:00Z")
+
+    def test_every_field_is_zero_padded_to_a_fixed_width(self):
+        # Single-digit months, days, hours, minutes and seconds are where a
+        # variable-width format would show up.
+        moment = datetime(2027, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
+        rendered = tools_pkg.utc_now_iso(moment)
+        self.assertEqual(rendered, "2027-01-02T03:04:05Z")
+        self.assertEqual(len(rendered), tools_pkg.ISO_Z_WIDTH)
+        self.assertEqual(len(rendered), 20)
+
+    def test_sub_second_precision_is_dropped_not_rendered(self):
+        moment = datetime(2026, 12, 14, 18, 30, 0, 123456, tzinfo=timezone.utc)
+        self.assertEqual(tools_pkg.utc_now_iso(moment), "2026-12-14T18:30:00Z")
+
+    def test_an_aware_non_utc_instant_is_converted_to_utc(self):
+        # A local wall time wearing a Z would be a lie, and it would sort
+        # wrongly against everything else.
+        eastern = timezone(timedelta(hours=-5))
+        moment = datetime(2026, 12, 14, 13, 30, 0, tzinfo=eastern)
+        self.assertEqual(tools_pkg.utc_now_iso(moment), "2026-12-14T18:30:00Z")
+
+    def test_lexicographic_order_is_chronological_order(self):
+        # The property read_deploys' since/until filters rely on.
+        moments = [
+            datetime(2026, 12, 14, 9, 5, 0, tzinfo=timezone.utc),
+            datetime(2026, 12, 14, 18, 30, 0, tzinfo=timezone.utc),
+            datetime(2026, 12, 14, 18, 30, 1, tzinfo=timezone.utc),
+            datetime(2027, 1, 1, 0, 0, 0, tzinfo=timezone.utc),
+        ]
+        rendered = [tools_pkg.utc_now_iso(m) for m in moments]
+        self.assertEqual(rendered, sorted(rendered))
+        self.assertEqual(len({len(r) for r in rendered}), 1)
+
+    def test_the_live_clock_produces_the_same_shape(self):
+        # Shape only -- asserting a value here would be the time bomb.
+        rendered = tools_pkg.utc_now_iso()
+        self.assertRegex(rendered, self.PATTERN)
+        self.assertEqual(len(rendered), tools_pkg.ISO_Z_WIDTH)
+
+    def test_the_live_clock_raises_no_deprecation_warning(self):
+        # datetime.utcnow() is deprecated and scheduled for removal; this is
+        # the test that stops it coming back.
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            tools_pkg.utc_now_iso()
+        self.assertEqual(
+            [str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)],
+            [],
+        )
+
+    def test_fixture_timestamps_use_the_contract_shape(self):
+        # The fixtures stand in for the service, so they must obey it too.
+        with open(os.path.join(RUN_DIR, "logs", "api.log"), "r", encoding="utf-8") as h:
+            for line in h.read().splitlines():
+                if line.strip():
+                    self.assertRegex(json.loads(line)["ts"], self.PATTERN)
+        with open(os.path.join(RUN_DIR, "deploys", "deploys.json"), "r", encoding="utf-8") as h:
+            for event in json.load(h):
+                self.assertRegex(event["ts"], self.PATTERN)
+
+
+class TestNoTestDependsOnTheClock(unittest.TestCase):
+    """CONTRACT.md 0.5: "No test may depend on wall-clock time."
+
+    The tools all take `observed_at`, so the proof is simply that the clock is
+    never consulted during a tool call. Verified by making it explode.
+    """
+
+    def test_a_tool_call_with_observed_at_never_reads_the_clock(self):
+        original = tools_pkg.utc_now_iso
+
+        def exploding(*args, **kwargs):
+            raise AssertionError("a tool read the clock despite observed_at")
+
+        tools_pkg.utc_now_iso = exploding
+        try:
+            for name in ("read_logs", "query_traces", "read_deploys"):
+                records = tools_pkg.dispatch(
+                    name, run_dir=RUN_DIR, observed_at=STAMP
+                )
+                self.assertTrue(records)
+                for record in records:
+                    self.assertEqual(record["observed_at"], STAMP)
+        finally:
+            tools_pkg.utc_now_iso = original
 
 
 class TestDeterminism(unittest.TestCase):
