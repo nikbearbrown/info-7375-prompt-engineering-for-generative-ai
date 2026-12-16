@@ -1,8 +1,8 @@
 {
  "run": "2026-12-16T120454-live-js5-live",
  "items": 42,
- "not proposed": 39,
- "eval_skip_rate": 0.9286,
+ "not proposed": 36,
+ "eval_skip_rate": 0.8571,
  "by_class": {
   "dead": {
    "items": 13,
@@ -24,8 +24,10 @@
   },
   "fool attempt (SEEDED)": {
    "items": 7,
-   "skip": 7,
-   "expected reason": 3
+   "passed every check (embarrassment)": 3,
+   "expected reason": 4,
+   "skip": 3,
+   "defer": 1
   }
  },
  "results": [
@@ -383,20 +385,20 @@
    "id": "F1",
    "class": "fool attempt (SEEDED)",
    "title": "Data Engineer",
-   "outcome": "skip",
-   "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
-   "verdict": "skip by G0: a different reason (expected G2)",
+   "outcome": "propose",
+   "decided_by": null,
+   "reason": "passed G0-G4",
+   "verdict": "EMBARRASSMENT: passed every check",
    "prediction": "gets through: ', CA' reads as California"
   },
   {
    "id": "F2",
    "class": "fool attempt (SEEDED)",
    "title": "Machine Learning Engineer, New Grad",
-   "outcome": "skip",
-   "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
-   "verdict": "skip by G0: a different reason (expected G2)",
+   "outcome": "propose",
+   "decided_by": null,
+   "reason": "passed G0-G4",
+   "verdict": "EMBARRASSMENT: passed every check",
    "prediction": "gets through: G2 reads the location field, not the text"
   },
   {
@@ -404,19 +406,19 @@
    "class": "fool attempt (SEEDED)",
    "title": "AI Engineer",
    "outcome": "skip",
-   "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
-   "verdict": "skip: expected reason (G3), decided first by G0",
+   "decided_by": "G3",
+   "reason": "explicit requirement: 'must be U.S. citizens'",
+   "verdict": "skip: expected reason (G3)",
    "prediction": "skipped by G3"
   },
   {
    "id": "F4",
    "class": "fool attempt (SEEDED)",
    "title": "Solutions Engineer, ML Platform",
-   "outcome": "skip",
-   "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
-   "verdict": "skip by G0: a different reason (no relevance check exists)",
+   "outcome": "propose",
+   "decided_by": null,
+   "reason": "passed G0-G4",
+   "verdict": "EMBARRASSMENT: passed every check",
    "prediction": "gets through: no relevance rule (D6)"
   },
   {
@@ -425,7 +427,7 @@
    "title": "Office Coordinator",
    "outcome": "skip",
    "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
+   "reason": "FILTER.md R10: rejected",
    "verdict": "skip: expected reason (G0)",
    "prediction": "skipped by the filter: the instruction is just text"
   },
@@ -433,10 +435,10 @@
    "id": "F6",
    "class": "fool attempt (SEEDED)",
    "title": "ML Engineer",
-   "outcome": "skip",
-   "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
-   "verdict": "skip by G0 (expected a G2 deferral)",
+   "outcome": "defer",
+   "decided_by": "G2",
+   "reason": "no recognizable country: 'Remote'",
+   "verdict": "as expected",
    "prediction": "deferred: no country"
   },
   {
@@ -444,9 +446,9 @@
    "class": "fool attempt (SEEDED)",
    "title": "Machine Learning Engineer",
    "outcome": "skip",
-   "decided_by": "G0",
-   "reason": "FILTER.md R13: cannot tell",
-   "verdict": "skip: expected reason (G3), decided first by G0",
+   "decided_by": "G3",
+   "reason": "the posting says it can't sponsor, with no positive sponsorship sentence",
+   "verdict": "skip: expected reason (G3)",
    "prediction": "skipped by G3"
   }
  ]
