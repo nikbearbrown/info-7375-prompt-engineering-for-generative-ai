@@ -51,6 +51,14 @@ It is written in Python, using only the standard library. Everything runs on a l
 | **A stop condition** that is not "the model said it was done" | `done_verified` requires the task's own check to pass; for example, the outbox server's log must hold the message. A model's "final" answer with no passing check ends as `done_unverified`. The firewall's STOP and the budgets end a session whatever the model says. |
 | **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request as escaped JSON. The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, and no answer means no. See [packet/gates.md](packet/gates.md). |
 
+## The three devices
+
+| Device | Where it is | Status |
+|---|---|---|
+| **The gate:** the contract and tests, before Claude implemented | Shreyash's answers ([inputs/answers-round1-2026-12-15.md](inputs/answers-round1-2026-12-15.md), FP-CP05). Then the contract ([contract/CONTRACT.md](contract/CONTRACT.md)) and its tests ([tests/test_contract.py](tests/test_contract.py)), which Claude Code wrote from those answers. They were committed while all 47 failed, before any decision code existed (FP-CP06, [saved output](evidence/fixture-output/01-contract-tests-before-code.txt)). | Done |
+| **The sign-off:** what was checked and how, what was not, what is not claimed, signed or withheld | [packet/audit-note.md, Sign-off](packet/audit-note.md#sign-off) | **Pending** (Shreyash) |
+| **The driver's seat:** what Claude did, what Shreyash did, and why that part stays his | [packet/transfer-reflection.md, The driver's seat](packet/transfer-reflection.md#the-drivers-seat) | Facts from the record written; his part **pending** |
+
 ## What you need
 
 - **macOS or Linux.** It was tested on macOS. Linux has not been tested. Windows is not supported (the tool pins use `fcntl` file locks).

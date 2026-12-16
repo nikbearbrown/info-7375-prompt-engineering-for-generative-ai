@@ -18,7 +18,8 @@
 | FP-CP12 2d60e061 | 12-16 03:28 | `agent.run`, setup's tool registration, the R10 fix for tool approvals, contract Changes | — |
 | FP-CP13 866eb015 | 12-16 03:34 | Python version check, `check_sends.py` hardening and its first behaviour tests | — |
 | FP-CP14 68365fda | 12-16 03:42 | README, the six pre-build documents, a privacy edit to two test outputs, and a refusal of reused output folders | — |
-| FP-CP15 | 12-16 | Loop-exit tests, the evidence document, artifact, SOURCES, this log, and the drafts of the rest | — |
+| FP-CP15 b69d43b9 | 12-16 03:50 | Loop-exit tests, the evidence document, artifact, SOURCES, this log, the stranger-run protocol | — |
+| FP-CP16 | 12-16 | The audit note: the controlled failure in the chapter's eight fields, failed cases, the review protocol, a draft Gap Account. The transfer reflection's skeleton, and the three devices in the README. Every judgment is left to Shreyash. | — |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
