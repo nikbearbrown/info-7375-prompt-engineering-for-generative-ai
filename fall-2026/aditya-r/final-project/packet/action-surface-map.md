@@ -1,0 +1,37 @@
+# 3. Action-surface map
+
+Status: pre-build draft, 2026-12-16 (Claude, Opus 5.5). This is the intended surface. After the
+build, every row must be checked against the code and the run traces. A row the code contradicts
+gets corrected here, with the reason recorded.
+Links: [brief](brief.md) · [data-boundary](data-boundary.md) · [plan](plan.md) · [gates](gates.md).
+
+Capability and authority are separate columns. A capability the code does not have cannot be granted by a prompt or by transcript text.
+
+| Action | Kind | Component | Target | Authority required | Reversible? |
+|---|---|---|---|---|---|
+| Read raw turns for one client/session | read | loop tools | SQLite raw store (D7) | loop policy (allowlisted tool) | n/a |
+| Append raw turns | write (append-only) | ingest | raw store | ingest step only; never the loop | no edit or delete through the app |
+| Verify raw hashes | read | integrity check | raw store | automatic before any derivation | n/a |
+| Propose an observation (quote + span + interpretation) | propose → write | loop tool + H2 verifier | observations table | H2 verifier accepts; rejected ones are logged, not stored | append-only; superseded, never overwritten |
+| Look up earlier observations (memory) | read | loop tool | observations for the same client only | loop policy; cross-client reads denied | n/a |
+| Score raw client sentences | read + compute | fine-tuned checker (H3) | raw client utterances only | automatic; failure blocks | n/a |
+| Run deterministic checks | read + compute | rule checker (H3) | raw store | automatic | n/a |
+| Create an internal review item + proposed action | propose → write | loop tool | review queue | loop policy | stays pending until decided |
+| Approve / refuse / defer | decide | coordinator (human) via local page | decision bound to the displayed snapshot digest | the coordinator role | a new decision supersedes an old one; the old one is kept |
+| Execute an approved proposal | write | separate executor (H5) | local simulated receipt only | valid, unexpired, unused approval of the exact current digest | receipt is local; nothing leaves the machine |
+
+## Forbidden (no capability in code)
+
+Sending any message, email, call or network request at runtime. Editing or deleting raw turns
+through the application. Changing agency-owned data, because there is none. Clinical advice.
+Reading another client's records during a session. Writing outside the project's run folder.
+Letting transcript text add tools or change policy; transcript text is treated as data.
+
+## What the application cannot stop
+
+A local database administrator can edit SQLite directly. The application detects this through
+hash verification but cannot prevent it (H1). A digest binds a decision to content. It does not
+prove who clicked, because there is no authentication in this build ([gates](gates.md)).
+
+- **OPEN (Aditya):** confirm the authority column, especially who may play the coordinator role in
+  the demo and whether "defer" should expire.
