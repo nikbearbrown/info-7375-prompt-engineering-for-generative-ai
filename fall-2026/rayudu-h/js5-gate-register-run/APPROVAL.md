@@ -27,8 +27,8 @@ Every posting in the run goes through these checks, in order. The first one that
 
 | Check | Passes when | If it fails | Why |
 |---|---|---|---|
-| **G0 filter** | `FILTER.md` v1.2 keeps it | **skip** (the filter's rule, e.g. R2 or R17) | unchanged from JS3: the filter is the first gate |
-| **G1 live** | listed in **this** run's response | gone or absent: **skip** ("dead"). Carried over unchecked ("listed when last seen"): **defer** ("not yet: liveness not checked") | JS4 showed that "fresh is not true": 8 postings the notes called live returned HTTP 404 |
+| **G0 filter** | `FILTER.md` v1.2 keeps it | **skip** (the filter's rule, e.g. R2 or R17). **Added Dec 16, after the first eval run:** the filter's "cannot tell" (R13) is a **defer**, never a skip | unchanged from JS3: the filter is the first gate. R13 says "cannot tell" is never a rejection |
+| **G1 live** | listed in **this** run's response, **with its text** (added Dec 16 after review finding F8: a posting confirmed only through its job endpoint has no text, so it is deferred) | gone or absent: **skip** ("dead"). Carried over unchecked ("listed when last seen"): **defer** ("not yet: liveness not checked") | JS4 showed that "fresh is not true": 8 postings the notes called live returned HTTP 404 |
 | **G2 location** | at least one listed location is **in the US** | every location is outside the US: **skip**. No recognizable country: **defer** to a person | Priya is on F-1 OPT, which authorizes work in the US only (D4) |
 | **G3 authorization** | the text has no explicit blocker | "unable to sponsor" with no positive sponsorship sentence, "U.S. citizen" or "U.S. person" required, or an active security clearance required: **skip** | `needs_sponsorship: true` and "excluded: roles requiring active security clearance" in Priya's profile |
 | **G4 needs someone else** | none of E1 or E2 applies | **escalate** (section 5) | some facts can be answered only by someone other than Hemanth |
@@ -55,7 +55,7 @@ An approval **counts** if and only if all of these hold. Each is checked by code
 | **P6** | The release is for the same scope: the same run and the same boards |
 | **P7** | No later record refuses or revokes the same fingerprint |
 
-**How a yes is given:** in chat, as `approve 1a2b3c4d`, or `refuse 1a2b3c4d: <reason>`, `defer 1a2b3c4d: <reason>`, or `narrow 1a2b3c4d: drop 3, 7`. Claude Code appends Hemanth's message **verbatim** to `approvals/approvals.jsonl` (append-only), with the time and the line "typed into this file by Claude Code". This is the same practice as the JS3 and JS4 sign-offs.
+**How a yes is given:** in chat, as `approve 1a2b3c4d`, or `refuse 1a2b3c4d: <reason>`, `defer 1a2b3c4d: <reason>`, or `narrow 1a2b3c4d: drop 3, 7`, or `revoke 1a2b3c4d` to withdraw a yes. When there are several records for one proposal, **the latest by time decides** (added after review finding F3). Claude Code appends Hemanth's message **verbatim** to `approvals/approvals.jsonl` (append-only), with the time and the line "typed into this file by Claude Code". This is the same practice as the JS3 and JS4 sign-offs.
 
 **What makes a yes stop counting:**
 - the proposal expires;

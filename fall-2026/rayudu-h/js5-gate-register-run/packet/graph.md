@@ -4,21 +4,22 @@ Each claim in the final report, the record that supports it, and what the check 
 
 ```mermaid
 graph LR
-  C1["C1: The Dec 16 run evaluated 1,225 postings"] --> R170244["proposals/2026-12-16T120454-live-js5-live.json"]
-  C2["C2: It skipped 93.3% of what it evaluated"] --> R170244["proposals/2026-12-16T120454-live-js5-live.json"]
-  C3["C3: 66 passed every check; 10 were proposed (the att"] --> R170244["proposals/2026-12-16T120454-live-js5-live.json"]
-  C4["C4: 3 postings were escalated to someone other than "] --> R170244["proposals/2026-12-16T120454-live-js5-live.json"]
-  C5["C5: Hemanth approved fingerprint cb7dd8eb"] --> R323490["approvals/approvals.jsonl"]
-  C6["C6: The real shortlist was released"] --> R941346["releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json"]
-  C7["C7: All 10 approved items were live at release time "] --> R941346["releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json"]
-  C8["C8: The SEEDED dead-item release was refused"] --> R651018["releases/2026-12-16T120454-live-js5-live-SEEDED-dead--2026-12-16T121842-0500.json"]
-  C9["C9: A one-character change made the old yes stop cou"] --> R198443["releases/2026-12-16T120454-live-js5-live--2026-12-16T121901-0500.json"]
-  C10["C10: The eval set has 42 items; 36 were not proposed"] --> R126010["evals/should-skip-report.json"]
-  C11["C11: All 13 dead items were skipped"] --> R126010["evals/should-skip-report.json"]
-  C12["C12: 3 of 7 SEEDED fool attempts got through"] --> R126010["evals/should-skip-report.json"]
-  C13["C13: The live run reconciles with an independent reco"] --> R70712["runs-js4/2026-12-16T120454-live-js5-live/reconcile.json"]
-  C14["C14: A stale write was rejected and merged in the liv"] --> R737722["runs-js4/2026-12-16T120454-live-js5-live/report.json"]
-  C15["C15: 129 tests pass"] --> R434188["evals/pytest-output.txt"]
+  C1["C1: The Dec 16 run evaluated 1,225 postings"] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
+  C2["C2: It skipped 93.3% of what it evaluated"] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
+  C3["C3: 66 passed every check; 10 were proposed (the att"] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
+  C4["C4: 3 postings were escalated to someone other than "] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
+  C5["C5: Hemanth approved fingerprint cb7dd8eb"] --> R62f5a4["approvals/approvals.jsonl"]
+  C6["C6: The real shortlist was released"] --> Ra10a0b["releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json"]
+  C7["C7: All 10 approved items were live at release time "] --> Ra10a0b["releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json"]
+  C8["C8: The SEEDED dead-item release was refused"] --> R8f6a7f["releases/2026-12-16T120454-live-js5-live-SEEDED-dead--2026-12-16T121842-0500.json"]
+  C9["C9: A one-character change made the old yes stop cou"] --> R3006c7["releases/2026-12-16T120454-live-js5-live--2026-12-16T121901-0500.json"]
+  C10["C10: The eval set has 42 items; 36 were not proposed"] --> R1e5584["evals/should-skip-report.json"]
+  C11["C11: All 13 dead items were skipped"] --> R1e5584["evals/should-skip-report.json"]
+  C12["C12: 3 of 7 SEEDED fool attempts got through"] --> R1e5584["evals/should-skip-report.json"]
+  C13["C13: The live run reconciles with an independent reco"] --> R6caa20["runs-js4/2026-12-16T120454-live-js5-live/reconcile.json"]
+  C14["C14: A stale write was rejected and merged in the liv"] --> Rd6e8ef["runs-js4/2026-12-16T120454-live-js5-live/report.json"]
+  C15["C15: 132 tests pass"] --> R484696["evals/pytest-output.txt"]
+  C16["C16: The recovery shortlist was approved and released"] --> R62a093["releases/2026-12-16T120454-live-js5-live-SEEDED-recovered--2026-12-16T122752-0500.json"]
 ```
 
 | Claim | Text | Record | Check |
@@ -37,7 +38,8 @@ graph LR
 | C12 | 3 of 7 SEEDED fool attempts got through | `evals/should-skip-report.json` | **supported**: by_class.fool attempt (SEEDED).passed every check (embarrassment) = 3 |
 | C13 | The live run reconciles with an independent recount | `runs-js4/2026-12-16T120454-live-js5-live/reconcile.json` | **supported**: ok = True |
 | C14 | A stale write was rejected and merged in the live run | `runs-js4/2026-12-16T120454-live-js5-live/report.json` | **supported**: writes.B.status = 'written after merge' |
-| C15 | 129 tests pass | `evals/pytest-output.txt` | **supported**: text contains '129 passed': True |
+| C15 | 132 tests pass | `evals/pytest-output.txt` | **supported**: text contains '132 passed': True |
+| C16 | The recovery shortlist was approved and released | `releases/2026-12-16T120454-live-js5-live-SEEDED-recovered--2026-12-16T122752-0500.json` | **supported**: verdict = 'released' |
 
 ## Orphan claims removed
 

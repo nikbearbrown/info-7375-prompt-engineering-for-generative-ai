@@ -124,3 +124,23 @@ def test_filter_cannot_tell_is_deferred_not_skipped():
     entry = {"title": "ML Engineer", "location": "Boston, MA", "status": "listed", "status_source": "run-1"}
     a = gate.assess(entry, "Python, SQL.", filterdoc.load(), "run-1")       # under 200 characters: R13
     assert a["outcome"] == "defer" and a["decided_by"] == "G0"
+
+
+def test_review_F8_listed_without_text_in_this_run_is_deferred():
+    from js3 import filterdoc
+    entry = {"title": "ML Engineer", "location": "Boston, MA", "status": "listed",
+             "status_source": "S5 job endpoint HTTP 200, run-1", "decision": {"value": "kept", "rule": "R10", "score": 6}}
+    a = gate.assess(entry, None, filterdoc.load(), "run-1")
+    assert a["outcome"] == "defer" and a["decided_by"] == "G1"
+
+
+def test_review_F3_latest_by_time_not_file_order():
+    p = proposal()
+    early_refuse = approval(p, decision="refuse", at=(T0 + dt.timedelta(minutes=30)).isoformat())
+    later_ok = approval(p)                                      # 1 hour after T0
+    assert gate.predicate(p, [later_ok, early_refuse], "run-1", NOW)["verdict"] == "approved"
+
+
+def test_review_F7_more_authorization_wording():
+    assert gate.authorization_check("Candidates must be authorized to work in the United States without sponsorship.")[0] == "skip"
+    assert gate.authorization_check("Due to ITAR, applicants must be U.S. persons.")[0] == "skip"

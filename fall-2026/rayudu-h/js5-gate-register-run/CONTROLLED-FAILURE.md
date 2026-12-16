@@ -32,15 +32,19 @@ This is a different source from the notes and a different code path. If **any** 
 
 *(appended after the run; the prediction above is unedited)*
 
+**Correction to the heading of section 1:** it says "about 12:15 PM". The commit of the prediction is **12:07:36** (`235f144`). The time was my estimate, and it was wrong. The order still holds: the prediction was committed at 12:07, and the failure was triggered at 12:18.
+
 | Time (Dec 16, EST) | What | Record |
 |---|---|---|
 | 12:07 PM | SEEDED proposal `12dc7534…` built from the seeded notes; the dead posting is item 1 | `proposals/…-SEEDED-dead.json` |
 | 12:18 PM | Hemanth: "approve cb7dd8eb, approve 12dc7534" | `approvals/approvals.jsonl` |
 | 12:18 PM | release: **P1–P7 all held** (the yes was valid); release-time check: `greenhouse:anthropic:4887959008` **own job endpoint HTTP 404**; the other 9 live. **Verdict: refused**; nothing written (`approved-seeded/` doesn't exist) | `releases/…-SEEDED-dead--…121842….json` |
 | 12:19 PM | recovery: the seeded notes entry corrected from the release record ("gone", HTTP 404); new proposal `ef432942…` built: the dead item is gone and the queue's next item (Software Engineer, Security) moves in. **Different fingerprint, so the old yes doesn't carry over** | `memory-seeded/js5-controlled-failure/notes.json`, `proposals/…-SEEDED-recovered.json` |
-| *pending* | Hemanth reviews the difference and approves `ef432942`; release | — |
+| 12:27 PM | Hemanth reviewed the difference (one item out, one in) and replied "approve ef432942, agree, narrow, defaults". Release: **P1–P7 held, 10/10 live, released** (into `approved-seeded/`, since it is a SEEDED run). The recovered list is identical to the real one | `releases/…-SEEDED-recovered--…122752….json` |
 
-**Matched the prediction:** yes, on every point so far. The predicate passed and the release-time check refused. It refused the whole release, not just the one item.
+**Matched the prediction:** yes, on every point. The predicate passed and the release-time check refused. It refused the whole release, not just the one item.
 
 **What the reviewer added (F8):** the dead item reached the proposal through a path where G3 and G4 never ran, because there was no text in this run. The release-time check caught it anyway, but G1 should have deferred it.
 
+
+**After the review fix (F8, Dec 16):** the same SEEDED notes now give **"defer by G1"** for the dead posting, because its text isn't in this run's response. It no longer reaches a proposal at all. The release-time check stays as the second layer.

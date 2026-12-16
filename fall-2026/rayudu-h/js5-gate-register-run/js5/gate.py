@@ -1,6 +1,6 @@
 """The gate from APPROVAL.md: item checks G0-G4, the proposal, the fingerprint, the predicate P1-P7, release.
 
-Written after APPROVAL.md (bd20b87, D1-D6 accepted 3cee28a). Standard library only.
+Written after APPROVAL.md (bd20b87, D1-D6 accepted 384d45f). Standard library only.
 """
 from __future__ import annotations
 
@@ -62,7 +62,9 @@ def location_check(location: str) -> tuple:
 
 # ---- G3 authorization, G4 escalation ------------------------------------------------------------
 CITIZEN = re.compile(r"(must be (a )?U\.?S\.? citizens?|U\.?S\.? citizenship (is )?required|requires? U\.?S\.? citizenship|"
-                     r"U\.?S\.? persons? (only|status (is )?required)|must be a U\.?S\.? person)", re.I)
+                     r"U\.?S\.? persons? (only|status (is )?required)|must be a U\.?S\.? person|"
+                     r"(authori[sz]ed|eligible) to work in the (U\.?S\.?|United States) without (visa )?sponsorship|"
+                     r"(ITAR|export control)[^.]{0,60}(U\.?S\.? persons?|citizens?))", re.I)   # review F7
 CLEARANCE_REQ = re.compile(r"((active|current|existing) (TS/SCI |secret |top secret )?(security )?clearance|"
                            r"(must|required to) (have|hold|possess|maintain) [^.]{0,30}clearance|clearance (is )?required)", re.I)
 E1_AUTH = re.compile(r"(have or (independently )?obtain|independently obtain)[^.]{0,60}work authori[sz]ation", re.I)
@@ -110,7 +112,9 @@ def assess(entry: dict, text: str | None, flt: dict, run_label: str) -> dict:
         res["filter_score"] = dec.get("score", 0)
     res["checks"]["G0"] = list(g0)
     st, src = entry.get("status"), entry.get("status_source", "")
-    if st == "listed" and run_label in src:
+    if st == "listed" and run_label in src and text is None:      # review F8: G3/G4 can't run without text
+        g1 = ("defer", f"not yet: listed per {src!r}, but its text isn't in this run's response, so G3/G4 can't run")
+    elif st == "listed" and run_label in src:
         g1 = ("pass", f"listed in this run ({run_label})")
     elif st == "listed when last seen" or (st == "listed" and run_label not in src):
         g1 = ("defer", f"not yet: liveness not checked in this run ({src})")
@@ -164,7 +168,8 @@ def now_iso(now: dt.datetime | None = None) -> str:
 
 
 def build_proposal(run_dir: Path, notes_path: Path, now: dt.datetime | None = None, label: str = "") -> dict:
-    run_dir, notes_path = Path(run_dir), Path(notes_path)
+    run_dir = Path(run_dir) if Path(run_dir).is_absolute() else ROOT / run_dir
+    notes_path = Path(notes_path) if Path(notes_path).is_absolute() else ROOT / notes_path
     flt = filterdoc.load()
     notes = json.loads(notes_path.read_text())
     entries = {k: e for k, e in notes["entries"].items() if e["board"] in BOARDS}
@@ -241,10 +246,12 @@ def predicate(prop: dict, recs: list, run_id: str, now: dt.datetime) -> dict:
     mine = [r for r in recs if r["proposal"].endswith(prop["proposal_id"] + ".json")]
     if not mine:
         return {"verdict": "deferred", "reason": "not yet: no approval recorded for this proposal", "fingerprint": fp}
+    mine.sort(key=lambda r: dt.datetime.fromisoformat(r["at"]))   # review F3: by time, not file order
     last = mine[-1]
     exp = dt.datetime.fromisoformat(prop["binding"]["expires_at"])
     later_no = [r for r in recs if r.get("fingerprint_shown") == last.get("fingerprint_shown")
-                and r["decision"] in ("refuse", "revoke") and r["at"] > last["at"]]
+                and r["decision"] in ("refuse", "revoke")
+                and dt.datetime.fromisoformat(r["at"]) > dt.datetime.fromisoformat(last["at"])]
     c = {
         "P1 approver": last["approver"] in APPROVERS and last["approver"].lower() not in NEVER_APPROVERS,
         "P2 decision is approve": last["decision"] == "approve",
@@ -274,7 +281,7 @@ def live_check(items: list, fetch=None) -> list:
         try:
             if system == "greenhouse":
                 fetch(policy, f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{jid}", 30.0)
-                out.append({"key": it["key"], "live": True, "how": "own job endpoint HTTP 200"})
+                out.append({"key": it["key"], "live": True, "how": "own job endpoint answered without an HTTP error"})
             else:
                 if board not in listings:
                     raw = fetch(policy, SYSTEMS[system].url(board), 30.0)
