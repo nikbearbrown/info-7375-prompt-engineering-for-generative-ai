@@ -108,3 +108,17 @@ JS3's proposal rebuilt with propose.py p1 from the restored supervised/p1 inputs
 - Expected: the approval is refused with expiry among the failed rows, then the handoff is held for "record".
 - Confidence: 75%
 - I'm wrong if: the packet command refuses the posting as sealed — which would mean Stripe 7737124 is in JS3's v2 set after all — or the approval counts, or expiry is not among the failed rows.
+
+## After: the main constructed packet (2026-12-16)
+- Actual: approved at 18:31:18Z, inside the window from the constructed clock (18:24:42Z); handed off at 18:32:28Z. The outbox copy is byte-identical to the approved packet (cmp), with one "handed off" receipt line.
+- Prediction held: yes.
+
+## After: the changed field (2026-12-16)
+- Actual: in a /tmp copy, one letter of Location was changed; the handoff was held at 18:33:30Z on the fingerprint row. The receipt names posting 1 Location with both values and both fingerprints; columns checked with awk.
+- Prediction held: yes.
+
+## After: the real Stripe packet, K8 (2026-12-16)
+- Actual: the packet built, so its sealed check passed; the approval was refused at 18:47:27Z on expiry alone; the handoff was held for "record".
+- Prediction held: yes.
+
+Tally, 2026-12-16: 3 of 3 packet predictions held, at confidences of 75–85%.
