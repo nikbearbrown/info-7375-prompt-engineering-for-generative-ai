@@ -19,7 +19,7 @@ from js4 import checks
 
 from . import ROOT
 
-BUDGET = 15                                  # D3: 10 until Dec 16 12:5x PM; Hemanth: "D3 15 per review"
+BUDGET = 15                                  # D3: 10 until Dec 16 12:53 PM; Hemanth: "D3 15 per review"
 EXPIRY_HOURS = 24                            # D2
 APPROVERS = ("Hemanth Rayudu",)              # D1
 NEVER_APPROVERS = ("claude", "claude code", "agent", "reviewer", "priya nair")

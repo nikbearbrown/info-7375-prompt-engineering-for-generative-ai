@@ -4,7 +4,7 @@
 
 - **JS4** predicted a lost update in the shared notes and triggered it on purpose: 103 entries were lost with the version check off, and 0 with it on.
 - **JS5, Claude's prediction:** a dead posting slips through on a valid yes. It was triggered, and the release was refused.
-- **JS5, Hemanth's predictions (H1–H6):** each was triggered before any fix. The results, before → after:
+- **JS5, Hemanth's predictions (H1–H6):** H1–H4 are Claude's four examples, which Hemanth pasted back; H5–H6 are in Hemanth's own words. Each was triggered before any fix. The results, before → after:
   - **H1** (a yes reused after expiry, on another list or another run): refused → refused.
   - **H2** (an approval Claude writes itself): one naming Claude Code is refused. One naming Hemanth is still **accepted**, and Hemanth chose to keep it as a known limit.
   - **H3** ("four years" in words): got through → skipped.

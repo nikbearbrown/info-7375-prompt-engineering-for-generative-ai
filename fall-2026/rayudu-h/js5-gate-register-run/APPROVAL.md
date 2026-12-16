@@ -27,7 +27,7 @@ Every posting in the run goes through these checks, in order. The first one that
 
 | Check | Passes when | If it fails | Why |
 |---|---|---|---|
-| **G0 filter** | `FILTER.md` v1.2 keeps it | **skip** (the filter's rule, e.g. R2 or R17). **Added Dec 16, after the first eval run:** the filter's "cannot tell" (R13) is a **defer**, never a skip | unchanged from JS3: the filter is the first gate. R13 says "cannot tell" is never a rejection |
+| **G0 filter** | `FILTER.md` keeps it (v1.2 at first; v1.4 since Hemanth's changes on Dec 16) | **skip** (the filter's rule, e.g. R2 or R17). **Added Dec 16, after the first eval run:** the filter's "cannot tell" (R13) is a **defer**, never a skip | unchanged from JS3: the filter is the first gate. R13 says "cannot tell" is never a rejection |
 | **G1 live** | listed in **this** run's response, **with its text** (added Dec 16 after review finding F8: a posting confirmed only through its job endpoint has no text, so it is deferred) | gone or absent: **skip** ("dead"). Carried over unchecked ("listed when last seen"): **defer** ("not yet: liveness not checked") | JS4 showed that "fresh is not true": 8 postings the notes called live returned HTTP 404 |
 | **G2 location** | at least one listed location is **in the US** | every location is outside the US: **skip**. No recognizable country: **defer** to a person | Priya is on F-1 OPT, which authorizes work in the US only (D4) |
 | **G3 authorization** | the text has no explicit blocker | "unable to sponsor" with no positive sponsorship sentence, "U.S. citizen" or "U.S. person" required, or an active security clearance required: **skip** | `needs_sponsorship: true` and "excluded: roles requiring active security clearance" in Priya's profile |
@@ -110,9 +110,9 @@ At release, the gate ends in exactly one of these:
 
 ## 7. The attention budget
 
-**One review covers at most 10 items (D3).**
+**One review covers at most 15 items (D3).** Hemanth changed it from 10 at 12:53 PM on Dec 16: "D3 15 per review". The proposals before that (`cb7dd8eb`, `4a11541e`, `ad6476c6`) used 10.
 
-**Why 10:** Hemanth's JS3 labeling batches were 10 items each. Reading one posting's requirements carefully takes about 2–3 minutes, so 10 items take about 25–30 minutes. That is one honest sitting.
+**Claude's original reason for 10 (the draft):** Hemanth's JS3 labeling batches were 10 items each. Reading one posting's requirements carefully takes about 2–3 minutes, so 10 items take about 25–30 minutes. That is one honest sitting.
 
 **When the queue is longer:**
 - the top 10 are proposed;

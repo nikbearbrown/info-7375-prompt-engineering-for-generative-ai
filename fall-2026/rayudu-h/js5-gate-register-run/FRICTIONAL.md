@@ -21,7 +21,9 @@
   - **The review postings:** all 20.
   - **Earlier assignments:** JS3 (submitted, `879f70e`). Hemanth blind-labeled 95 postings on Nov 22, relabeled 90 with the experience requirement visible on Nov 23–24, and labeled 20 more out of sample (96–115).
 
-## 1. It was late, and finished in a one-hour push
+**Not answered.** A second question was asked at 2:06 PM: what Hemanth accepted, changed or rejected from Claude, what they still don't understand, what changed in how they think about agents and gates, and (optionally) why JS5 was late. Hemanth replied "its ok, we will submit the assignment". So none of those is answered here in Hemanth's words. The record of what Hemanth accepted, changed and rejected is in SOURCES.md, built from their quoted decisions.
+
+## 1. It was late, and planned as a one-hour push
 
 - **Dec 11, 3:40–3:46 PM:**
   - JS5 started: JS4 was copied unchanged (`97c620e`) and the APPROVAL.md draft was committed (`bd20b87`).
@@ -35,10 +37,18 @@
 **What the hour cost:**
 - The reviewer is only Claude, the same model family as the author.
 - The fingerprint demo is SEEDED, not a real posting change.
-- I accepted almost every default (SOURCES.md).
+- Until 12:31 PM, Hemanth accepted almost every default ("agree, narrow, defaults").
 - **The JS5 tests were written after the gate code**, not before.
 
-## 2. What I checked, changed or learned
+**The hour became more than two.** Between 12:31 and 12:40 PM, Hemanth pasted the JS4 grade ("I dont want you to do blunder mistakes") and said "yes" to redoing the parts that are theirs. From 12:40 PM to 2:06 PM, Hemanth:
+- reviewed three lists;
+- changed the filter twice;
+- answered D1–D6;
+- predicted H1–H6;
+- judged the review;
+- wrote the decision and section 0.
+
+## 2. What was checked, changed or learned
 
 | What happened | Evidence | What changed |
 |---|---|---|
@@ -51,31 +61,40 @@
 | Two timestamps written in documents were Claude's estimates and were wrong ("about 12:15" was 12:07; "about 12:30" was 12:21) | commit times | corrections added below the predictions, which are left unedited |
 | The link checker failed on the README link, because the README still described JS4 at the time | `python -m js5.packet links` | the README was rewritten for JS5. "A link is a claim" caught a real stale claim |
 | Claude wrote "He accepted" about Hemanth in APPROVAL.md | APPROVAL.md status line | fixed to "Hemanth accepted" in the next commit (`ef73738`) |
+| **Claude Code released the final list twice** (`9f042e1a` at 13:19:10 and 13:19:12), by running the release command a second time. The gate allowed both | the two files in `releases/` | not fixed; both records kept; listed under "Not checked". If the agent ever applied, this would be a duplicate application |
+| **The claim graph caught its own stale claims.** Rerunning the eval set after FILTER v1.4 overwrote the report, so 3 claims about the earlier report (36 not proposed, 3 fakes through) no longer matched | `python -m js5.packet graph`: 13/16, then 30/30 | the v2 and v1.3 reports were restored from git (`3cd54e5`, `6afd138`); the claims point at them; new claims cover the new numbers |
+| **One approval record mixes Claude's words into the quote field.** The 13:16 narrow record has Claude's reading of Hemanth's numbering ("1–5 = ranks 1, 2, 13, 14, 15") in parentheses after the verbatim message | `approvals/approvals.jsonl`, line 7 | not edited, because the log is append-only. It is labeled "Claude's reading" and listed under "Not checked" |
+| Claude told Hemanth in chat that they had dropped 9 postings. The records show **7** (13 kept of 20) | `review/hemanth-shortlist-review.md`, `packet/filter-v13.md`, `packet/filter-v14.md` | corrected in the next message; the files use 7 |
+| A third estimated time was wrong: CONTROLLED-FAILURE.md §5 said "about 1:05–1:10 PM", but the recovery was committed at 1:04:56 | `b9675a49` | the heading was corrected |
+| Hemanth's reason 2 says the agent is "doing a great job in checking the postings and applying for me". **The agent applied nowhere.** It has no code path to apply | REGISTER.md "Never" | Hemanth's words kept as written, with a labeled note in `packet/transfer-reflection.md` |
+| Hemanth's numbers-in-words prediction (H3) found a form the digit reader missed: "four (4) years" | `tests/test_js5_recovery_v14.py` | fixed under the v1.4 flag. 0 real postings use that form |
 
-## 3. What I accepted, modified or rejected from Claude
+## 3. What Hemanth accepted, changed or rejected from Claude
 
-- **Accepted:**
-  - D1–D6 as written ("ok lets do it");
-  - every review verdict ("agree");
-  - **narrow** and the transfer defaults ("approve ef432942, agree, narrow, defaults").
-- **Approved as proposed:** the real list, including **#2 "GTM Engineer, Growth" and #6 "Business Systems Engineer"**. Claude had pointed out that they look like keyword-only matches and offered `narrow`.
-- **Rejected:** nothing.
-
-Under a one-hour limit, accepting defaults was the trade I made. The gate records it honestly, but it doesn't make the defaults right.
+The full list, with every decision quoted, is in **SOURCES.md**. In short:
+- **Changed:** D3 (budget 10 → 15), D4–D6 in Hemanth's words; R17 to 4 years; "AppliedAI" and the Microsoft stack; 7 of 20 postings dropped.
+- **Rejected:**
+  - fixing H2 now ("leave the signature limit, fix all the others");
+  - Claude's "keyword-only" call on GTM Engineer and Business Systems Engineer: Hemanth kept both.
+- **Accepted:** Claude's dead-posting prediction and SEEDED demo; the recovery list; and before the JS4 grade, the defaults ("agree, narrow, defaults"), which were later replaced.
 
 ## 4. Unresolved
 
-- Location false friends ("Toronto, CA", and a field that contradicts the text).
-- Relevance: keyword-only matches reach the shortlist.
-- Authorization wording beyond the patterns; coverage never measured.
-- The approval log can't prove who typed the yes.
-- The release-time check doesn't re-check the posting's text.
-- The 3 escalations (2 to a DSO, 1 to a recruiter) were never sent to anyone.
+- **Relevance:**
+  - 2 of 7 fakes still pass: London written only in the text, and a Solutions Engineer job with ML words.
+  - So does 1 of 5 keyword-only postings.
+  - Staff/Senior titles with no stated years pass the filter.
+- **R17 = 3 years:** Hemanth dropped every 3+ posting in the last review, but the rule still says 4. Not decided.
+- **The approval log can't prove who typed the yes** (H2/F4). Hemanth chose to leave this.
+- **Releasing the same yes twice is not prevented.**
+- **The release-time check** doesn't re-check the posting's text. Ashby "live" means present in the listing.
+- **Authorization wording** beyond the patterns: coverage never measured.
+- **The escalations** (3 on the first list, 2 on the final run) were never sent to anyone.
 
 ## 5. Traceability
 
 Commits in this folder, in order:
 - Dec 11: `97c620e` (copy), `bd20b87` (APPROVAL draft).
-- Dec 16: `384d45f` (D1–D6 accepted), `ef73738` (gate code, live run, proposal), `235f144` (failure predicted), `7b1c984` (narrow, SEEDED proposal), `19cd87c` (approvals, releases, demos), `b2a0662` (eval set before running), `85280df` (G0 fix, eval v2), `3cd54e5` (audit predictions), `49b3962` (register, packet, review), then the review fixes and these documents.
+- Dec 16: `384d45f` (D1–D6 accepted), `ef73738` (gate code, live run, proposal), `235f144` (failure predicted), `7b1c984` (narrow, SEEDED proposal), `19cd87c` (approvals, releases, demos), `b2a0662` (eval set before running), `85280df` (G0 fix, eval v2), `3cd54e5` (audit predictions), `49b3962` (register, packet, review), `40033db` (review fixes, 12:31), then Hemanth's redo: `0d92060` (review of the 10, 12:40), `6afd138` (FILTER v1.3, 12:46), `f08b6ed` (5 unseen, 12:48), `171238f` (ad6476c6, 12:50), `745fe28` and `b5b3fe2` (D1–D6, 12:53–12:54), `19fe453` (H1–H6 predicted, 12:59), `dcbc05f` (triggered, 1:00), `b9675a4` (FILTER v1.4 recovery, 1:04), `f810b7c` (narrowed, 1:16), `39ff09e` (final 9f042e1a, 1:19), `39c1aa9` (verdicts, 1:21), `e028411` and `d1c51b5` (decision and reasons, 1:27 and 2:00), `40b9b5c` (FRICTIONAL section 0, 2:06), `cfb44df` (packet to the final state, 2:11), then these documents.
 
 Claude's outputs used as evidence are in `review/` and `runs-js4/2026-12-16T120454-live-js5-live/report.json`, with dates and models.

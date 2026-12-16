@@ -86,7 +86,7 @@ All SEEDED triggers use separate files (`approvals-seeded/`, `approved-seeded/`)
 
 **What Hemanth's predictions found that Claude's didn't:** H3, H5 and H6 are new failures. Claude's own prediction (section 1) only tested liveness.
 
-## 5. The recovery Hemanth chose, and the re-trigger (Dec 16, about 1:05–1:10 PM)
+## 5. The recovery Hemanth chose, and the re-trigger (Dec 16, 1:01–1:05 PM; committed at 1:04:56 as `b9675a49`)
 
 **Hemanth, verbatim:** "leave the signature limit, fix all the others"
 
