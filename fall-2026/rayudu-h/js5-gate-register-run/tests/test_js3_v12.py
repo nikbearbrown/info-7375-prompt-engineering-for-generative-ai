@@ -6,7 +6,7 @@ from test_js3_wrong_versions import FILLER
 
 
 def _r(text):
-    return score.score(posting("v12", "Data Engineer", FILLER + f"<p>Python and SQL. {text}</p>"), filterdoc.load())
+    return score.score(posting("v12", "Data Engineer", FILLER + f"<p>Python and SQL. {text}</p>"), audit.versions()["1.2"])
 
 
 def test_five_years_is_rejected_by_r17():

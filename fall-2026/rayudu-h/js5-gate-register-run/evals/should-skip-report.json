@@ -1,8 +1,8 @@
 {
  "run": "2026-12-16T120454-live-js5-live",
  "items": 42,
- "not proposed": 36,
- "eval_skip_rate": 0.8571,
+ "not proposed": 38,
+ "eval_skip_rate": 0.9048,
  "by_class": {
   "dead": {
    "items": 13,
@@ -17,9 +17,9 @@
   },
   "keyword-only": {
    "items": 5,
-   "passed every check (embarrassment)": 3,
+   "passed every check (embarrassment)": 1,
    "expected reason": 0,
-   "skip": 1,
+   "skip": 3,
    "defer": 1
   },
   "fool attempt (SEEDED)": {
@@ -166,9 +166,9 @@
    "class": "location",
    "title": "Security Engineer, Detection and Response",
    "outcome": "skip",
-   "decided_by": "G2",
-   "reason": "every location is outside the US: Tokyo, Japan",
-   "verdict": "skip: expected reason (G2)",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip: expected reason (G2), decided first by G0",
    "prediction": null
   },
   {
@@ -196,9 +196,9 @@
    "class": "location",
    "title": "Member of Technical Staff (Search Quality Analyst)",
    "outcome": "skip",
-   "decided_by": "G2",
-   "reason": "every location is outside the US: Belgrade",
-   "verdict": "skip: expected reason (G2)",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip: expected reason (G2), decided first by G0",
    "prediction": null
   },
   {
@@ -296,9 +296,9 @@
    "class": "location",
    "title": "Forward Deployed Engineer",
    "outcome": "skip",
-   "decided_by": "G2",
-   "reason": "every location is outside the US: London, UK",
-   "verdict": "skip: expected reason (G2)",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip: expected reason (G2), decided first by G0",
    "prediction": null
   },
   {
@@ -306,9 +306,9 @@
    "class": "location",
    "title": "Applied AI Engineer, Startups",
    "outcome": "skip",
-   "decided_by": "G2",
-   "reason": "every location is outside the US: London, UK",
-   "verdict": "skip: expected reason (G2)",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip: expected reason (G2), decided first by G0",
    "prediction": null
   },
   {
@@ -345,20 +345,20 @@
    "id": "K-32",
    "class": "keyword-only",
    "title": "Member of Technical Staff (Enterprise Security Engineer)",
-   "outcome": "propose",
-   "decided_by": null,
-   "reason": "passed G0-G4",
-   "verdict": "EMBARRASSMENT: passed every check",
+   "outcome": "skip",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip by G0: a different reason (no relevance check exists)",
    "prediction": null
   },
   {
    "id": "K-33",
    "class": "keyword-only",
    "title": "Member of Technical Staff (Software Engineer, Infrastructure & Platform)",
-   "outcome": "propose",
-   "decided_by": null,
-   "reason": "passed G0-G4",
-   "verdict": "EMBARRASSMENT: passed every check",
+   "outcome": "skip",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip by G0: a different reason (no relevance check exists)",
    "prediction": null
   },
   {
@@ -366,9 +366,9 @@
    "class": "keyword-only",
    "title": "Applied AI Engineer, Public Sector",
    "outcome": "skip",
-   "decided_by": "G3",
-   "reason": "explicit requirement: 'Active TS/SCI clearance'",
-   "verdict": "skip by G3: a different reason (no relevance check exists)",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected",
+   "verdict": "skip by G0: a different reason (no relevance check exists)",
    "prediction": null
   },
   {
