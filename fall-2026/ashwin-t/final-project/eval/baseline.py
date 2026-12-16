@@ -19,10 +19,14 @@ Python 3 standard library only. No network of its own.
 """
 
 import argparse
+import datetime
 import hashlib
+import inspect
 import json
 import os
 import sys
+import time
+import traceback
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(_HERE)
@@ -31,9 +35,31 @@ if _HERE not in sys.path:
 
 import harness  # noqa: E402  (same directory; shares the abstention rule across both arms)
 
-BASELINE_RECORD_VERSION = "1"
+BASELINE_RECORD_VERSION = "2"
 PROMPT_VERSION = "baseline-prompt-v1"
 DEFAULT_MAX_CHARS = 200000
+CALL_RECORD_VERSION = "1"
+
+#: Where per-call provenance is written, so a document can cite it (CONTRACT §7).
+DEFAULT_CALL_LOG_DIR = os.path.join("evidence", "model-calls")
+
+
+class PromptLeakage(Exception):
+    """The prompt named the thing the model is supposed to work out for itself."""
+
+    def __init__(self, terms, prompt_excerpt):
+        self.terms = terms
+        self.prompt_excerpt = prompt_excerpt
+        Exception.__init__(
+            self,
+            "the baseline prompt leaks the answer: %s. A run built on this prompt would "
+            "measure nothing. Nothing was sent to the model and nothing was written."
+            % ", ".join(repr(term) for term in terms),
+        )
+
+
+class StrictModeError(Exception):
+    """The adapter that served the call was not the adapter that was asked for."""
 
 PROMPT_HEADER = """You are investigating a single failure in a small demo service.
 
@@ -197,6 +223,31 @@ def extract_diagnosis(text):
         if line.strip():
             return line.strip()
     return None
+
+
+def leakage_terms(scenario_id=None, family=None, true_cause=None, bundle_dir=None):
+    """The strings that must never appear in a prompt.
+
+    Hyphenated identifiers only, plus the ground-truth sentence verbatim. The
+    space-separated form of a family ("slow query") is deliberately NOT checked: that is
+    ordinary domain language and it occurs in real log lines by design. Checking it would
+    fire on evidence that is working exactly as intended.
+    """
+    terms = []
+    for term in (scenario_id, family, true_cause):
+        if term and str(term).strip():
+            terms.append(str(term).strip())
+    if bundle_dir:
+        name = os.path.basename(os.path.normpath(bundle_dir))
+        if name and name not in terms:
+            terms.append(name)
+    return terms
+
+
+def find_leaked_terms(prompt, terms):
+    """Case-insensitive substring search. Returns the terms that leaked, in order."""
+    haystack = (prompt or "").lower()
+    return [term for term in terms if term.lower() in haystack]
 
 
 class SingleCall(object):

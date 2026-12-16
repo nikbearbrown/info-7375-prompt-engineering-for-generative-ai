@@ -188,16 +188,79 @@ def _first_json_object(text):
 # observe: build the prompt
 # ---------------------------------------------------------------------------
 
-def build_prompt(scenario_id, evidence, journal, step, step_budget):
+def scrub(text, run_dir=None):
+    """Remove filesystem paths from a string before the model can read it.
+
+    The second leakage channel after the prompt header. Scenario folders are
+    named after the scenario -- faults/scenarios/stale-cache-01/ -- so an
+    error message that echoes a path tells the model the answer family just as
+    plainly as a label would, and it does it through the ERROR path, which is
+    exactly where nobody looks. `read_logs` failing on a missing service used
+    to raise "log file not found: /.../stale-cache-01/logs/billing.log", and
+    the loop fed that straight into the journal and then into the next prompt.
+
+    Two passes, because one is not enough:
+
+      1. Replace the run folder itself, in every spelling the caller might
+         have used (as given, absolute, and its basename -- the basename is
+         usually the scenario id on its own).
+      2. Replace any REMAINING token that still looks like a path. This is the
+         backstop for paths the loop never knew about: a transcript filename,
+         a traceback, an OS error naming some other file.
+
+    Operators lose nothing: the unredacted message is kept in steps.json and
+    in model.LAST_ERROR, neither of which the model ever sees.
+    """
+    out = str(text)
+    if run_dir:
+        variants = []
+        given = str(run_dir)
+        absolute = os.path.abspath(os.path.expanduser(given))
+        for variant in (absolute, given, os.path.basename(absolute.rstrip(os.sep))):
+            # Longest first, so replacing the basename cannot chop a longer
+            # match into pieces that then slip through.
+            if variant and variant not in variants:
+                variants.append(variant)
+        for variant in sorted(variants, key=len, reverse=True):
+            out = out.replace(variant, "<run_dir>")
+    tokens = []
+    for token in out.split():
+        # A path is anything still carrying a separator. "logs/api.log" is
+        # caught too, and that is fine: the model does not need a filename to
+        # understand "that service has no log", and the tools below now say
+        # so in words instead.
+        if "/" in token or "\\" in token or os.sep in token:
+            tokens.append("<path>")
+        else:
+            tokens.append(token)
+    return " ".join(tokens)
+
+def build_prompt(evidence, journal, step, step_budget):
     """Render the state of the investigation as a prompt.
 
     The replay adapter ignores this entirely -- that is what makes replay
     deterministic -- but it has to be real, because the `anthropic` adapter
     reads it and because a prompt nobody can inspect is not reviewable.
+
+    NO SCENARIO IDENTITY MAY ENTER THIS FUNCTION. It takes no scenario_id, on
+    purpose, so that the identity of the failure cannot be rendered here even
+    by accident. Telling the model it is working on "stale-cache-01" hands it
+    the answer family before it reads a single log line, and on a trap
+    scenario -- where the alert deliberately names the wrong subsystem -- it
+    destroys the trap outright. Every number the evaluation produces would be
+    measuring the label, not the agent. The run still records scenario_id in
+    the manifest for scoring (CONTRACT.md 2.5); it simply never reaches a
+    prompt.
+
+    The framing below is therefore deliberately neutral: it says what the job
+    is and what the rules are, and nothing about which failure this is. Note
+    that it must not be replaced with a "sanitised" label either -- a family
+    name like "cache problem" leaks exactly as much as the id does.
     """
     lines = [
-        "You are TraceCase, investigating a failure in a demo service.",
-        "Scenario: %s" % scenario_id,
+        "You are TraceCase. You are investigating a failure in a service.",
+        "You do not know what the failure is or which part of the system is",
+        "at fault. Work it out from the evidence, and cite what you rely on.",
         "Step %d of %d." % (step, step_budget),
         "",
         "You may call only these read-only tools; anything else is refused:",

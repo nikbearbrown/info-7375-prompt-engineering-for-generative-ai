@@ -58,6 +58,7 @@ same tree produce byte-identical output.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -119,15 +120,6 @@ def relpath(root, path):
     """`path` as a project-relative POSIX path (so output is stable)."""
     rel = os.path.relpath(path, root)
     return rel.replace(os.sep, "/")
-
-
-def strip_code_spans(line):
-    """Blank out `inline code`, preserving length so columns do not shift.
-
-    Without this, a document that *shows* markdown syntax inside backticks --
-    which the packet documents do -- would be read as making the link.
-    """
-    return _CODE_SPAN_RE.sub(lambda m: " " * len(m.group(0)), line)
 
 
 def strip_inline_markup(text):
@@ -248,36 +240,48 @@ def clean_target(raw):
     return target.replace("\\ ", " ")
 
 
-def extract_links(text):
-    """Every markdown link in `text`, as dicts, in source order.
+def mask_code(text):
+    """`text` with code blanked out and every other character and offset kept.
 
-    Links inside fenced code blocks and inline code spans are skipped: a
-    document that quotes link syntax is not making the link.
+    Fenced blocks and inline code spans become runs of spaces, so a document
+    that *quotes* link syntax is not read as making the link, while character
+    offsets -- and therefore line numbers -- stay exactly where they were.
     """
     lines = text.split("\n")
     inside, _ = fenced_regions(lines)
+    kept = [" " * len(line) if inside[i] else line for i, line in enumerate(lines)]
+    joined = "\n".join(kept)
+    return _CODE_SPAN_RE.sub(lambda m: " " * len(m.group(0)), joined)
+
+
+def extract_links(text):
+    """Every markdown link in `text`, as dicts, in source order.
+
+    Works on the whole document rather than line by line, because a link's text
+    may wrap (`[the admin\\nendpoint](#the-admin-endpoint)` in
+    service/README.md does).  A line-at-a-time reader silently drops those,
+    which is the worst possible failure for a tool whose job is to not miss a
+    claim.
+    """
+    masked = mask_code(text)
     links = []
-    for i, line in enumerate(lines):
-        if inside[i]:
-            continue
-        clean = strip_code_spans(line)
-        for match in _INLINE_LINK_RE.finditer(clean):
-            links.append({
-                "line": i + 1,
-                "text": match.group("text").strip(),
-                "target": clean_target(match.group("target")),
-                "image": match.group(1) == "!",
-                "kind": "inline",
-            })
-        ref = _REF_DEF_RE.match(clean)
-        if ref:
-            links.append({
-                "line": i + 1,
-                "text": ref.group("label").strip(),
-                "target": clean_target(ref.group("target")),
-                "image": False,
-                "kind": "reference-definition",
-            })
+    for match in _INLINE_LINK_RE.finditer(masked):
+        links.append({
+            "line": masked.count("\n", 0, match.start()) + 1,
+            "text": " ".join(match.group("text").split()),
+            "target": clean_target(match.group("target")),
+            "image": match.group(1) == "!",
+            "kind": "inline",
+        })
+    for match in _REF_DEF_RE.finditer(masked):
+        links.append({
+            "line": masked.count("\n", 0, match.start()) + 1,
+            "text": match.group("label").strip(),
+            "target": clean_target(match.group("target")),
+            "image": False,
+            "kind": "reference-definition",
+        })
+    links.sort(key=lambda link: (link["line"], link["target"]))
     return links
 
 
@@ -368,8 +372,20 @@ def check_links(root, md_files):
                 if not target_md.lower().endswith(".md"):
                     record["note"] = "anchor not checked (target is not markdown)"
                     continue
-                if anchor not in anchors_for(target_md):
-                    record["reason"] = "no heading '#%s' in %s" % (anchor, target_md)
+                known = anchors_for(target_md)
+                if anchor not in known:
+                    reason = "no heading '#%s' in %s" % (anchor, target_md)
+                    # A renamed or numbered heading is the usual cause
+                    # ("## 2. Toolchain" is #2-toolchain, not #toolchain), so
+                    # name the nearest real anchor rather than only the miss.
+                    near = difflib.get_close_matches(anchor, sorted(known), n=1, cutoff=0.6)
+                    if not near:
+                        near = [a for a in sorted(known)
+                                if a.endswith("-" + anchor) or a.startswith(anchor + "-")][:1]
+                    if near:
+                        reason += "; nearest heading is '#%s'" % near[0]
+                        record["suggestion"] = near[0]
+                    record["reason"] = reason
                     broken.append(record)
 
     broken.sort(key=lambda r: (r["source"], r["line"], r["target"]))
@@ -526,12 +542,10 @@ def find_command_blocks(root, md_files):
                 if line.startswith("$ "):
                     line = line[2:]
                 for segment in _segments(line):
-                    found = _check_segment(root, src_dir, segment)
-                    if found is None:
-                        continue
-                    found.update({"source": rel_md, "line": start + 1 + offset,
-                                  "command": segment.strip()[:110]})
-                    invocations.append(found)
+                    for found in _check_segment(root, src_dir, segment):
+                        found.update({"source": rel_md, "line": start + 1 + offset,
+                                      "command": segment.strip()[:110]})
+                        invocations.append(found)
 
     invocations.sort(key=lambda inv: (inv["source"], inv["line"], inv["ref"]))
     blocks.sort(key=lambda b: (b["source"], b["line"]))
@@ -551,45 +565,71 @@ def _exists_either(root, src_dir, candidates):
     return None
 
 
+def _found(root, src_dir, ref, kind, candidates):
+    resolved = _exists_either(root, src_dir, candidates)
+    return {"ref": ref, "kind": kind,
+            "exists": resolved is not None, "resolved": resolved}
+
+
 def _check_segment(root, src_dir, segment):
-    """One shell segment -> {"ref", "kind", "exists", "resolved"} or None."""
+    """One shell segment -> a list of {"ref","kind","exists","resolved"}.
+
+    A list, not one result, because `python3 -m unittest tests.a tests.b`
+    names two things a document is claiming exist.
+    """
     tokens = _tokens(segment)
     if not tokens:
-        return None
+        return []
     head = tokens[0]
 
     if head in ("python", "python3"):
         rest = [t for t in tokens[1:] if not t.startswith("-") or t == "-m"]
         if not rest:
-            return None
+            return []
         if rest[0] == "-m":
             if len(rest) < 2:
-                return None
+                return []
             module = rest[1]
-            if module in STDLIB_MODULES:
-                return None
-            resolved = _exists_either(root, src_dir, _module_candidates(module))
-            return {"ref": module, "kind": "python module",
-                    "exists": resolved is not None, "resolved": resolved}
+            if module not in STDLIB_MODULES:
+                return [_found(root, src_dir, module, "python module",
+                               _module_candidates(module))]
+            if module != "unittest":
+                return []
+            # `python3 -m unittest tests.test_gate tests.test_loop`: the
+            # dotted names after it are the real claim.
+            out = []
+            for name in rest[2:]:
+                if name in ("discover", "-") or "." not in name:
+                    continue
+                if name.endswith(".py") or "/" in name:
+                    out.append(_found(root, src_dir, name, "python script", [name]))
+                    continue
+                # tests.test_gate.ClassName.test_x -> longest prefix that is a file
+                parts = name.split(".")
+                for cut in range(len(parts), 0, -1):
+                    candidate = ".".join(parts[:cut])
+                    hit = _exists_either(root, src_dir,
+                                         _module_candidates(candidate))
+                    if hit is not None:
+                        out.append({"ref": candidate, "kind": "test module",
+                                    "exists": True, "resolved": hit})
+                        break
+                else:
+                    out.append({"ref": name, "kind": "test module",
+                                "exists": False, "resolved": None})
+            return out
         script = rest[0]
         if not script.endswith(".py"):
-            return None
-        resolved = _exists_either(root, src_dir, [script])
-        return {"ref": script, "kind": "python script",
-                "exists": resolved is not None, "resolved": resolved}
+            return []
+        return [_found(root, src_dir, script, "python script", [script])]
 
     if head in ("bash", "sh", "zsh") and len(tokens) > 1 and not tokens[1].startswith("-"):
-        script = tokens[1]
-        resolved = _exists_either(root, src_dir, [script])
-        return {"ref": script, "kind": "shell script",
-                "exists": resolved is not None, "resolved": resolved}
+        return [_found(root, src_dir, tokens[1], "shell script", [tokens[1]])]
 
     if head.startswith("./"):
-        resolved = _exists_either(root, src_dir, [head])
-        return {"ref": head, "kind": "executable",
-                "exists": resolved is not None, "resolved": resolved}
+        return [_found(root, src_dir, head, "executable", [head])]
 
-    return None
+    return []
 
 
 # --------------------------------------------------------------------------
@@ -636,7 +676,7 @@ def render(report, out):
     if not broken:
         write("  every link resolves.\n")
     else:
-        write("  %s:\n" % _plural(len(broken), "BROKEN LINK"))
+        write("  %s, in source order:\n" % _plural(len(broken), "BROKEN LINK").upper())
         width = max(len("%s:%d" % (b["source"], b["line"])) for b in broken)
         for item in broken:
             write("    %-*s  [%s](%s)\n        %s\n"

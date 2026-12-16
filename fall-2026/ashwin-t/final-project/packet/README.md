@@ -1,0 +1,75 @@
+# The packet — ten documents
+
+Ashwin Thankachan · INFO 7375, Prompt Engineering for Generative AI · Fall 2026
+
+This is the index of the Chapter 15 packet for **TraceCase**. Ten documents, in the order they are
+meant to be read. Each line says what the document contains and whether it exists yet.
+
+Back to the [project README](../README.md).
+
+---
+
+## Status, and how to re-check it
+
+The **Present** column below was true when this index was last edited, on **2026-12-16**. It is a
+snapshot typed by a person, so it can go stale the moment somebody adds a file. Do not trust it —
+re-derive it:
+
+```bash
+python3 scripts/claimcheck.py      # from the project root
+```
+
+`claimcheck` opens every link in every document, including the ones on this page, and names the ones
+that do not resolve. A document listed below as missing will appear in its output as a broken link,
+with this file and the line number. That is the intended behaviour: the index links to all ten
+whether or not they exist, so that the gap is visible in a tool's output rather than hidden by an
+omission.
+
+---
+
+## The ten documents
+
+| # | Document | What it contains | Present |
+|---|---|---|---|
+| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | **not written yet** |
+| 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and what the labelling does *not* enforce. | yes |
+| 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — the read surface is three tools, the write surface is `evidence/` and `results/`, and the send surface is where the one network call lives. | yes |
+| 4 | [plan.md](plan.md) | How the build was sequenced against the contract, and what was deliberately left out of v1. | **not written yet** |
+| 5 | [gates.md](gates.md) | The single human gate: `show` / `approve` / `release`, the three versions the fingerprint is taken over, the two 30-minute windows, and the gap the fingerprint does not cover. | yes |
+| 6 | [premortem.md](premortem.md) | The failure predicted before the code existed — a person approves one thing and the system runs another — and how it would be caught. | yes (draft, needs Ashwin's sign-off) |
+| 7 | [evidence.md](evidence.md) | What was actually run, what it produced, and which numbers in this packet come from which file. | **not written yet** |
+| 8 | [artifact.md](artifact.md) | The thing built: what it does, how to run it, and its real boundaries. | **not written yet** |
+| 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach. | yes (draft, needs Ashwin's rulings) |
+| 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | **not written yet** |
+
+Four of the ten do not exist. Nothing in this repository pretends otherwise, and no document that
+does exist should be read as standing in for one that does not.
+
+---
+
+## Documents outside the packet that the packet depends on
+
+These are not part of the ten, but every one of the ten is held against them:
+
+| File | Why it matters |
+|---|---|
+| [contracts/CONTRACT.md](../contracts/CONTRACT.md) | Written 2026-12-14, **before implementation**. Every module is built against it. |
+| [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) | Every amendment to the contract after v1, with the reason it was needed. Three so far. |
+| [eval/RUBRIC.md](../eval/RUBRIC.md) | The claim-support rubric, frozen before any run. A human scores against it; no code does. |
+| [eval/README.md](../eval/README.md) | How the three numbers are computed, and the limits on quoting any of them. |
+| [faults/README.md](../faults/README.md) | The 18 scenarios, the five traps, the three unanswerable cases — and the disclosure that all of it is synthetic. |
+| [service/README.md](../service/README.md) | The demo service, and the table of what was actually executed against what was only written down. |
+
+---
+
+## Two rules this packet is written under
+
+**Every number must be reproducible from a file.** CONTRACT.md §0.3. If a document states a count,
+the file it came from is named beside it. `claimcheck` collects every "N tests" claim across all
+documents and prints them together, so two documents disagreeing about the same number is visible
+without anyone having to notice it by eye.
+
+**Code decides citation validity; a person decides whether a citation supports the claim.** That
+split is the project's central honesty claim (CONTRACT.md §2.2 and §5), and it applies to the packet
+too: `claimcheck` can tell you a link resolves, and it cannot tell you the target says what the link
+says. The second half is still a reader's job.

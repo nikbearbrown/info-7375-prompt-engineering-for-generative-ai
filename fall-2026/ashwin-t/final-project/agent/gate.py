@@ -285,6 +285,100 @@ def _live_world_version(folder: str) -> str:
     return world_version(checker.deploy_ids(folder))
 
 
+# How many known values the refusal message lists per source before it
+# abbreviates.  A refusal has to be actionable -- "dp-0007 is not there, these
+# three are" tells a person what to do next -- without pasting a whole log.
+_MAX_NAMED = 8
+
+
+def action_target_inventory(folder: str) -> "Dict[str, List[str]]":
+    """What the run observed, as the three inventories C-004 names.
+
+    Keyed by a human-readable source label, because the label goes verbatim
+    into the refusal message: a refusal that does not say where it looked is
+    not a reason, it is just a no.
+    """
+    return {
+        "deploys/deploys.json (deploy_id)": sorted(checker.deploy_ids(folder) or ()),
+        "logs/*.log (service)": sorted(checker.log_services(folder)),
+        "traces/*.json (attrs.service)": sorted(checker.span_services(folder)),
+    }
+
+
+def _describe(inventory: "Dict[str, List[str]]") -> str:
+    parts = []
+    for source, values in inventory.items():
+        if not values:
+            parts.append("%s: nothing" % source)
+            continue
+        shown = ", ".join(values[:_MAX_NAMED])
+        if len(values) > _MAX_NAMED:
+            shown += ", ... (%d more)" % (len(values) - _MAX_NAMED)
+        parts.append("%s: %s" % (source, shown))
+    return "; ".join(parts)
+
+
+def _check_action_grounded(action: Any, folder: str) -> str:
+    """C-004: refuse an action whose target is not a thing the run observed.
+
+    **Why this exists.**  ``evidence/runs/demo-integration`` proposed
+    ``revert_deploy dp-0007`` against a world containing only dp-0001..dp-0003.
+    Every citation verified, the fingerprint computed, the suite was green.
+    Citation validity was carrying more weight than it can bear: it says the
+    bytes behind the *reasoning* are real, and says nothing about whether the
+    thing the *action* names exists.
+
+    **Existence, not correctness.**  Reverting dp-0001 would pass this and
+    still be the wrong fix.  Whether the action answers the diagnosis is the
+    judgement the person at the gate is there to make, and C-004 is explicit
+    that this check must not try to make it.  So the target is looked up in
+    every inventory rather than only the one its shape suggests: deciding that
+    ``revert_deploy`` may only target a deploy would be reasoning about whether
+    the action fits its target, which is the human's job.
+
+    **Unrecognised shapes are refused, deliberately.**  A target that matches
+    nothing in any inventory is refused even though the code cannot say what
+    kind of thing it was meant to be.  Three reasons, in order: C-004 says
+    "anything that resolves to nothing is refused"; a gate should fail closed,
+    because a wrong refusal costs a re-collection while a wrong pass costs a
+    person approving an action on something that is not there; and allowing
+    unclassifiable targets through would leave the hole open for exactly the
+    invented-but-plausible identifiers that opened it.
+
+    Returns the source label the target was found in, for the log.
+    """
+    if not isinstance(action, Mapping):
+        raise GateRefused("action must be an object (CONTRACT 2.3)", EXIT_CHECK_FAILED)
+
+    target = action.get("target")
+    if not isinstance(target, str) or not target.strip():
+        # An action with no target names nothing, so there is nothing to
+        # ground.  Refused rather than waved through: CONTRACT 2.3 gives every
+        # action a target, and "it did not say what it would act on" is not a
+        # reason to show it to a person.
+        raise GateRefused(
+            "action %r has no target to check: an action must name what it acts on "
+            "(CONTRACT 2.3, C-004)" % (action.get("name"),),
+            EXIT_CHECK_FAILED,
+            target=target,
+        )
+
+    inventory = action_target_inventory(folder)
+    for source, values in inventory.items():
+        if target in values:
+            return source
+
+    raise GateRefused(
+        "action target %r was not found in anything this run observed. "
+        "Searched %s. Nothing in this run names %r, so there is no grounded "
+        "action to approve (C-004)." % (target, _describe(inventory), target),
+        EXIT_CHECK_FAILED,
+        target=target,
+        searched=list(inventory),
+        inventory=inventory,
+    )
+
+
 def _state(run_id: str, root: Any):
     """Load the run's draft, evidence and claims, and derive the live digests."""
     folder = run_dir(run_id, root)

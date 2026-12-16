@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Set
 
 from agent.fingerprint import canonical_json, sha256_bytes
 
@@ -50,6 +50,8 @@ __all__ = [
     "MISMATCHED",
     "LocatorError",
     "deploy_ids",
+    "log_services",
+    "span_services",
     "resolve_locator",
     "live_sha256",
     "verify",
@@ -180,6 +182,71 @@ def deploy_ids(root) -> Optional[List[str]]:
         if isinstance(entry, Mapping) and isinstance(entry.get("deploy_id"), str):
             out.append(entry["deploy_id"])
     return out
+
+
+def log_services(root) -> Set[str]:
+    """Every distinct ``service`` value across ``logs/*.log`` (CONTRACT 2.6).
+
+    One of the three inventories the gate's action-groundedness check searches
+    (C-004).  Only the ``service`` *field* is read, never the file name: 2.6
+    lets ``logs/<service>.log`` and the field agree, and the field is the one
+    the service actually wrote.
+
+    A line that will not parse is skipped rather than fatal.  This is an
+    inventory of what the world contains, not a verification of anything, so a
+    corrupt tail on a log file should not be able to make a valid target
+    disappear -- and a line that cannot be parsed names no service anyway.
+    """
+    found: Set[str] = set()
+    folder = _run_path(root, "logs")
+    if not os.path.isdir(folder):
+        return found
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".log"):
+            continue
+        try:
+            with open(os.path.join(folder, name), "rb") as handle:
+                raw = handle.read()
+        except OSError:
+            continue
+        for line in raw.split(b"\n"):
+            if not line.strip():
+                continue
+            try:
+                entry = json.loads(line.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if isinstance(entry, Mapping) and isinstance(entry.get("service"), str):
+                found.add(entry["service"])
+    return found
+
+
+def span_services(root) -> Set[str]:
+    """Every distinct ``attrs.service`` across ``traces/*.json`` (CONTRACT 2.6).
+
+    The second service inventory C-004 names.  A service can appear in a trace
+    without having written a log line the run collected, so both are searched.
+    """
+    found: Set[str] = set()
+    folder = _run_path(root, "traces")
+    if not os.path.isdir(folder):
+        return found
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json"):
+            continue
+        try:
+            doc = _read_json(root, "traces", name)
+        except LocatorError:
+            continue
+        if not isinstance(doc, Mapping):
+            continue
+        for span in doc.get("spans") or []:
+            if not isinstance(span, Mapping):
+                continue
+            attrs = span.get("attrs")
+            if isinstance(attrs, Mapping) and isinstance(attrs.get("service"), str):
+                found.add(attrs["service"])
+    return found
 
 
 def resolve_locator(record: Mapping[str, Any], root) -> bytes:

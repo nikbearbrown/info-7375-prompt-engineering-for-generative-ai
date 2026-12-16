@@ -164,7 +164,10 @@ outbound HTTP call exists in the whole Python codebase, and it is a POST to the
 Anthropic Messages API, not a fetch:
 [agent/model.py:255-268](../agent/model.py). A grep for `urllib`, `socket`,
 `http.client`, `requests` and `smtplib` across the non-test Python returns that
-call and nothing else. The Java service makes no outbound HTTP call at all — no
+call, some docstrings describing it, and one further hit that is the literal
+string `"http.client"` used as a span *name* in
+[faults/generate.py:1093](../faults/generate.py) — data, not a call. The Java
+service makes no outbound HTTP call at all — no
 `HttpClient`, `RestTemplate`, `WebClient`, `HttpURLConnection` or `Socket`
 appears anywhere under
 [service/src/main/java/](../service/src/main/java/edu/neu/tracecase/service).

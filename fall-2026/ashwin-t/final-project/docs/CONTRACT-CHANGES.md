@@ -83,3 +83,62 @@ Recorded so the reasoning is not lost; no contract text changed.
 5. **Release authorises; it does not act.** v1 is read-only, so the release record carries
    `"applied": false`. Executing the fix would make the gate the one component able to write to the
    service, which §0.4 forbids.
+
+---
+
+## C-004 — a proposal could name an action target that does not exist
+
+**Raised by:** Ashwin's independent reviewer, 2026-12-16, pointing at `evidence/runs/demo-integration`.
+**Status:** accepted. Contract §2.3 and §3.4 amended. The failed run is preserved, not deleted.
+
+**The problem.** The run at `evidence/runs/demo-integration/` produced this, and the gate accepted it:
+
+```
+diagnosis: Deploy dp-0007 removed invalidate-on-write and raised the price cache TTL to 3600s ...
+action:    {"name": "revert_deploy", "target": "dp-0007", "params": {"service": "api"}}
+```
+
+`faults/scenarios/stale-cache-01/deploys/deploys.json` contains exactly three deploys: `dp-0001`,
+`dp-0002`, `dp-0003`. **There is no `dp-0007`.** The real cause is `dp-0002`, "price cache ttl 60s ->
+3600s".
+
+The gate built a complete, fingerprinted proposal for it and the checker marked all four citations
+`verified`. Both were correct within their own terms: every *cited* locator did resolve to the bytes it
+claimed. Nothing in the system ever asked whether the thing the action proposes to act on exists.
+
+**Why it matters.** Citation validity was carrying more weight than it can bear. A proposal can cite
+real evidence, pass every check, and still ask a person to revert a deploy that is not there. The gate's
+whole purpose is to bind a human's yes to something real; "something real" has to include the target of
+the action, not only the evidence behind the reasoning.
+
+**Two causes, recorded separately.**
+
+1. *Immediate.* The run replayed `evidence/transcripts/stale-cache-01.json`, which is hand-written and
+   was not written against this scenario's deploy list. It invented a plausible-looking deploy id. This
+   is direct evidence for something already stated in `packet/audit-note.md` §3: a replay-driven run is
+   not an investigation, and no number may be computed from one.
+2. *Systemic.* Nothing validated the action target against the world. This would have been reachable by
+   a live model too — inventing a plausible identifier is exactly what a language model does under
+   uncertainty.
+
+**The accepted fix — an action-groundedness check, enforced in the gate.**
+
+`gate.show` refuses with exit 4 (check failed) unless the action's `target` is present in the evidence
+the run collected or in the world the run observed:
+
+- a `deploy_id` must appear in `deploys/deploys.json`
+- a service or component name must appear as a `service` in the logs or as an `attrs.service` in a span
+- a target that resolves to nothing is refused, naming what was looked for and where
+
+The gate is the enforcement point because it is the last thing between a proposal and a person, and
+because refusing there means no human is ever shown an ungrounded action. The loop should also avoid
+producing one, but the loop is the component we are checking, so it cannot be the component that checks.
+
+**What this does NOT do.** It verifies that the target *exists*, not that acting on it is *correct* —
+reverting `dp-0001` would pass this check and still be the wrong fix. Whether an action is the right
+response to a diagnosis stays a human judgement at the gate, as it was before. This narrows the gap;
+it does not close it, and the Gap Account says so.
+
+**Tests required:** a proposal naming a deploy id absent from `deploys.json` is refused with exit 4; a
+proposal naming a present deploy id is allowed; the refusal names the missing target and the source it
+was looked for in; and the preserved `demo-integration` run is refused by the new check.

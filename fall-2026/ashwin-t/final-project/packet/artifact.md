@@ -1,0 +1,428 @@
+# The artifact: what TraceCase is, and how to run it
+
+Every command in this document was executed on 2026-12-16 on the machine described in
+[Toolchain](#toolchain), and the output under it is that run's real output, pasted. Where a command
+failed, the failure and its exit code are shown rather than hidden. Commands that were **not** run
+are in [What was not run](#what-was-not-run) and are labelled there; none of them appear above it.
+
+---
+
+## 1. What the system is
+
+TraceCase is an agent that investigates a failure in a small demo service by reading that service's
+logs, traces and deploy history; records every byte it read as an `EvidenceRecord` with a locator and
+a sha256; proposes **one** fix; and releases nothing until a person approves that exact proposal at a
+terminal. Approval is pinned to a fingerprint computed over the diagnosis, the action, the cited
+evidence and the full deploy list. If anything underneath moves between approval and release, release
+is refused.
+
+Five parts, all Python standard library:
+
+| Part | Files | What it does |
+|---|---|---|
+| policy | `agent/policy.py` | the tool allow-list as **data**, the refusal as **code**; the CONTRACT §3.5 exit codes |
+| tools | `agent/tools/` | `read_logs`, `query_traces`, `read_deploys`. Read-only. Nothing else, no shell |
+| loop | `agent/loop.py` | observe → decide → act → record → stop, under a step budget and a time budget |
+| checker | `agent/checker.py` | re-reads each cited locator and compares sha256. Sets `citation_status`. Never sets `support_label` |
+| gate | `agent/gate.py` | `show` (build + fingerprint), `approve` (tty only), `release` (recompute, refuse on any difference) |
+
+Beside them: `faults/` (18 synthetic scenarios and their generator), `eval/` (the harness, the
+single-prompt baseline, the human rubric), and `service/` (a Spring Boot demo service — a separate
+stack, and the only part of the repository that is not reproducible on this machine).
+
+**The model.** `agent/model.py` has exactly two adapters. `replay` reads a recorded transcript and is
+the offline default; `anthropic` is a live HTTPS call that needs `ANTHROPIC_API_KEY`. Everything in
+this document ran on `replay`.
+
+> **The transcript is hand-written.** `evidence/transcripts/stale-cache-01.json` is the only
+> transcript in the repository and its own `note` field says: *"HAND-WRITTEN, not a recording of a
+> live model."* No live model call has ever been made by this project. Every agent run shown below
+> replays turns a person typed. Nothing here measures a model.
+
+---
+
+## 2. Toolchain
+
+All versions below were read from the tool itself, by running it.
+
+```
+$ python3 --version
+Python 3.9.6
+
+$ which python3
+/usr/bin/python3
+```
+
+```
+$ java -version
+openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment Homebrew (build 17.0.19+0)
+OpenJDK 64-Bit Server VM Homebrew (build 17.0.19+0, mixed mode, sharing)
+```
+
+```
+$ cd service && ./mvnw --version
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: /Users/ashwinthankachan/.m2/wrapper/dists/apache-maven-3.9.9/3477a4f1
+Java version: 17.0.19, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@17/17.0.19/libexec/openjdk.jdk/Contents/Home
+Default locale: en_US, platform encoding: UTF-8
+OS name: "mac os x", version: "26.6.2", arch: "aarch64", family: "mac"
+```
+
+There is no Maven on the PATH; `./mvnw` is the Maven Wrapper and it resolved 3.9.9 out of
+`~/.m2/wrapper`, as the `Maven home:` line shows.
+
+```
+$ docker version
+Client:
+ Version:           29.2.1
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        a5c7197
+ Built:             Mon Feb  2 17:16:37 2026
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+Cannot connect to the Docker daemon at unix:///Users/ashwinthankachan/.docker/run/docker.sock. Is the docker daemon running?
+```
+
+```
+$ command -v redis-server
+(no output; exit 1)
+$ command -v redis-cli
+(no output; exit 1)
+```
+
+```
+$ python3 -c "import os; print('ANTHROPIC_API_KEY present in environment:', 'ANTHROPIC_API_KEY' in os.environ)"
+ANTHROPIC_API_KEY present in environment: False
+```
+
+| Tool | Version | Verified how |
+|---|---|---|
+| macOS | 26.6.2 (Darwin 25.6.0, arm64) | `uname -msr`, `sw_vers` |
+| Python | 3.9.6 at `/usr/bin/python3` | `python3 --version` |
+| Java | OpenJDK 17.0.19 (Homebrew) | `java -version` |
+| Maven | 3.9.9, from `~/.m2/wrapper` | `./mvnw --version` |
+| Docker client | 29.2.1 | `docker version` |
+| Docker daemon | **not running** | `docker version` server section |
+| Redis | **not installed** | `command -v redis-server` → exit 1 |
+| `ANTHROPIC_API_KEY` | **not set** | the Python check above |
+
+Nothing else is needed. The agent, checker, gate and evaluation have no third-party runtime
+dependencies (CONTRACT §0.2), and none was installed to run anything in this document.
+
+---
+
+## 3. From a fresh clone to a passing suite
+
+```bash
+git clone <repo> info-7375
+cd info-7375/fall-2026/ashwin-t/final-project
+python3 -m unittest
+```
+
+**The suite must be run from the project folder.** `python3 -m unittest` discovers from the current
+directory, and the `tests/` package is only importable when the project folder is the start
+directory. Run from the parent and you get a green result that tested nothing:
+
+```
+$ cd .../ashwin-t/final-project && python3 -m unittest
+----------------------------------------------------------------------
+Ran 459 tests in 1.159s
+
+OK
+(exit 0)
+
+$ cd .. && python3 -m unittest
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+(exit 0)
+```
+
+A `Ran 0 tests ... OK` is the signature of the wrong working directory, not of a clean build.
+
+`459` is the count observed at `2026-12-16T23:10:06Z`. The suite grew while this document was being
+written — see [the note on the moving test count](evidence.md#0-how-to-read-this-and-one-caveat-about-the-count)
+in `evidence.md`.
+
+That is the whole installation. No virtualenv, no `pip install`, no key, no network, no Docker.
+
+---
+
+## 4. Running the agent
+
+### 4.1 See the allow-list
+
+```
+$ python3 -m agent tools
+query_traces   read_only=True  Read spans from traces/<trace_id>.json in a run folder.
+read_deploys   read_only=True  Read deploy events from deploys/deploys.json in a run folder.
+read_logs      read_only=True  Read JSONL log lines from logs/<service>.log in a run folder.
+(exit 0)
+```
+
+### 4.2 Investigate one run folder
+
+A "run folder" is a directory holding `logs/`, `traces/` and `deploys/` in the shapes CONTRACT §2.6
+fixes. Three kinds exist in the repository: `tests/fixtures/run-stale-cache-01/` (the fixture the
+hand-written transcript was written against), `faults/scenarios/<id>/` (18 synthetic scenarios), and
+`service/samples/<id>/` (output from the real service).
+
+```
+$ python3 -m agent run \
+    --run-dir tests/fixtures/run-stale-cache-01 \
+    --scenario-id stale-cache-01 \
+    --run-id packet-demo \
+    --transcript stale-cache-01 \
+    --evidence-root /tmp/.../out
+{
+  "run_id": "packet-demo",
+  "scenario_id": "stale-cache-01",
+  "started_at": "2026-12-16T23:05:05Z",
+  "ended_at": "2026-12-16T23:05:05Z",
+  "model_adapter": "replay",
+  "runtime_model_calls": 0,
+  "steps_used": 6,
+  "step_budget": 12,
+  "stop_reason": "supported",
+  "tool_calls": [
+    { "tool": "read_deploys", "args": {}, "allowed": true, "at": "2026-12-16T23:05:05Z" },
+    { "tool": "read_logs", "args": {"service": "api", "level": "error"}, "allowed": true, "at": "2026-12-16T23:05:05Z" },
+    { "tool": "read_logs", "args": {"service": "api", "contains": "cache hit"}, "allowed": true, "at": "2026-12-16T23:05:05Z" },
+    { "tool": "query_traces", "args": {"trace_id": "9f3a1c77d2b44e01", "name_contains": "cache"}, "allowed": true, "at": "2026-12-16T23:05:05Z" },
+    { "tool": "read_logs", "args": {"service": "worker", "contains": "invalidate"}, "allowed": true, "at": "2026-12-16T23:05:05Z" }
+  ],
+  "evidence_count": 8,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}
+manifest: /tmp/.../out/runs/packet-demo/manifest.json
+(exit 0)
+```
+
+(The `tool_calls` array is reflowed here for width; the key order and values are exactly as emitted.
+`--evidence-root` is shown pointing at a scratch directory because these runs were made in a copy of
+the tree; drop the flag and the run folder is written under `evidence/runs/`, which is where the gate
+looks by default.)
+
+`--transcript` may be omitted: `evidence/transcripts/` holds exactly one `.json` file and the replay
+adapter uses it when there is exactly one. With several it refuses to guess and names none. Omitting
+it produced the identical result (`stop_reason: supported`, 8 evidence records, exit 0).
+
+The run folder it writes:
+
+```
+evidence/runs/packet-demo/
+  manifest.json    the RunManifest (CONTRACT §2.5)
+  evidence.json    the EvidenceRecord list (§2.1)
+  claims.json      the Claim records (§2.2)
+  draft.json       diagnosis + action + claim ids, the gate's input (C-002)
+  steps.json       the per-step journal
+  logs/ traces/ deploys/     a copy of the sources, so every locator still resolves
+```
+
+### 4.3 The gate
+
+```
+$ python3 -m agent.gate show packet-demo
+{
+  "proposal_id": "pr-0001",
+  "run_id": "packet-demo",
+  "diagnosis": "Deploy dp-0007 removed invalidate-on-write and raised the price cache TTL to 3600s, so checkout kept serving a price written before the update.",
+  "claims": ["cl-001", "cl-002", "cl-003", "cl-004"],
+  "action": {"name": "revert_deploy", "target": "dp-0007", "params": {"service": "api"}},
+  "evidence_version": "739af07166eedbd9922724922cc41ee8c974761644b7efcff6c9b2e7dc3e3e6b",
+  "world_version": "31dbf6dfdf6db0483ec453cf8326ae8ffd49573579d6bda03595d23069296207",
+  "fingerprint": "d88aa6445f909085b7b268045dad601770ff009e4e340a6652cd510663762d93",
+  "built_at": "2026-12-16T23:05:20Z"
+}
+(exit 0)
+```
+
+```
+$ python3 -m agent.gate approve packet-demo
+refused: approve needs an interactive terminal; stdin is not a tty (CONTRACT 3.4). Run it yourself in a shell.
+(exit 2)
+```
+
+**`approve` is the one step that cannot be automated, and that is the point.** It must be run by a
+person, by hand, in a real shell. It asks for a name, the first 12 characters of the fingerprint, a
+statement, and the literal word `APPROVE`. Nothing in this packet was approved, because no person
+approved it — see [What was not run](#what-was-not-run).
+
+```
+$ python3 -m agent.gate release packet-demo
+refused: no approval on file for pr-0001; run `approve` at a terminal first
+(exit 3)
+```
+
+### 4.4 Exit codes
+
+CONTRACT §3.5, and every entry point uses these and only these.
+
+| Code | Meaning | Observed on |
+|---|---|---|
+| 0 | success | `agent tools`, a supported run, `gate show` |
+| 1 | partial — ran, no supported conclusion | an abstaining run; a run that hit the step budget |
+| 2 | refused by policy or by the gate | a denied tool name; `gate approve` without a tty |
+| 3 | not ready — a precondition is missing | a missing run folder; `gate release` with no approval |
+| 4 | the checker rejected the result | `gate show` when a cited locator no longer matches |
+
+All five were observed; the commands are in `evidence.md`.
+
+---
+
+## 5. What runs without an API key
+
+**Everything.** There is no step in this document that needed one, and none was set.
+
+The adapter resolution is explicit about it:
+
+```
+$ python3 -c 'from agent import model; print(model.resolve_adapter("anthropic"))'
+('replay', 'ANTHROPIC_API_KEY is not set')
+```
+
+Asking for the live adapter with no key does not fail the run; it degrades and records the
+degradation:
+
+```
+$ python3 -m agent run ... --adapter anthropic --transcript stale-cache-01 --run-id packet-nokey
+(exit 0)
+model_adapter: replay | runtime_model_calls: 0 | stop_reason: supported | exit: 0
+```
+
+The manifest says `replay`, not `anthropic`: it records what ran, not what was asked for.
+`runtime_model_calls: 0` because replaying a recorded turn is not a model call.
+
+### What would change with a key
+
+Set `ANTHROPIC_API_KEY` and pass `--adapter anthropic` and the loop sends the prompt built by
+`agent/loop.py::build_prompt` to `https://api.anthropic.com/v1/messages` (model
+`claude-sonnet-4-5` unless `TRACECASE_MODEL` says otherwise, 30 s timeout). Then:
+
+- the manifest's `model_adapter` reads `anthropic` and `runtime_model_calls` counts the calls;
+- the run stops being deterministic, so none of the test suite may use it (CONTRACT §0.5);
+- a failed call — DNS, timeout, HTTP error, no text block — degrades to `replay` for that step and
+  the manifest records `replay`. `complete()` never raises and never hangs.
+
+**This has never been done.** No live call has been made in this project, by anyone, ever.
+`runtime_model_calls` is `0` in every manifest in the repository.
+
+---
+
+## 6. What runs without Docker, and what needs it
+
+### Without Docker — the whole agent side
+
+The test suite, every `python3 -m agent` command, the checker, the gate, the fault generator, the
+evaluation harness and the baseline all ran with the daemon down. So did the Java build and the
+service's evidence self-check:
+
+```
+$ cd service && rm -rf target && ./mvnw -q -DskipTests package
+(no output; exit 0)
+
+$ ls -lT target/service-0.0.1-SNAPSHOT.jar
+-rw-r--r--@ 1 ashwinthankachan  wheel  58685533 Dec 16 18:08:23 2026 target/service-0.0.1-SNAPSHOT.jar
+```
+
+58,685,533 bytes, 242 entries, 19 compiled classes. The clean build took 1.8 s wall clock **with a
+warm `~/.m2`**; a genuinely cold first run also downloads the Maven distribution into
+`~/.m2/wrapper` and every dependency, and will take far longer.
+
+The self-check writes a §2.6-shaped run folder with no database, no Redis and no container:
+
+```
+$ cd service && ./mvnw -q exec:java -Dexec.args="/tmp/.../selfcheck"
+run folder: /tmp/.../selfcheck
+  logs/api.log      10 lines
+  logs/worker.log   4 lines
+  traces/           4 files
+  deploys/deploys.json written
+(exit 0)
+```
+
+```
+$ TRACECASE_SAMPLE_DIR=/tmp/.../selfcheck python3 -m unittest tests.test_service_shapes -q
+----------------------------------------------------------------------
+Ran 23 tests in 0.012s
+
+OK
+(exit 0)
+```
+
+### With Docker down — the refusal is clean
+
+```
+$ ./scripts/service-up.sh
+The Docker daemon is not running, so Postgres and Redis cannot start.
+
+  Start Docker Desktop (or 'colima start'), wait for it to say it is running,
+  then run this script again.
+
+  Nothing has been started, and nothing has been changed.
+  To check:  docker info
+(exit 1)
+
+$ ./scripts/service-down.sh
+==> the Docker daemon is not running, so there are no containers to stop
+    (any processes above were stopped)
+(exit 0)
+
+$ cd service && docker compose up -d
+unable to get image 'postgres:16-alpine': Cannot connect to the Docker daemon at unix:///Users/ashwinthankachan/.docker/run/docker.sock. Is the docker daemon running?
+(exit 1)
+```
+
+### Needs Docker — the live service
+
+Everything in this list is **unverified**. It has never been executed here, because the daemon was
+never running and there is no Redis on this machine at all. `service/README.md` carries the same
+table; this repeats it so no reader of this document has to go and find it.
+
+| Not verified | Why not |
+|---|---|
+| `docker compose up` starting Postgres and Redis, health checks passing | daemon not running |
+| `scripts/service-up.sh` past the daemon check | same |
+| Any Redis path at all — cache hit, cache fill, invalidation, queue push, queue pop | no Redis on this machine |
+| The worker role — `PriceWorker` has never run | needs Redis |
+| `GET /price/{id}` returning 200 | needs Redis |
+| Faults 1 (stale cache), 2 (slow query), 3 (pool exhaustion) and 5 (queue backlog) producing the evidence described | needs Redis; fault 3 also needs load |
+| The exact `CannotGetJdbcConnectionException` text under pool exhaustion | not reproduced |
+
+What **was** verified against a real JVM, by the service workstream and re-verified here where the
+command was cheap: the jar builds, the Maven Wrapper works with no Maven installed, the emitters
+write §2.6 shapes, and the agent's three tools read that output. `service/README.md` lists the rest,
+including a Spring run against a local Homebrew Postgres on port 55432.
+
+If you have Docker, the sequence is `./scripts/service-up.sh`, then the curl recipes in
+`service/README.md`, then `./scripts/service-down.sh`. **Those recipes are read off the code, not off
+a run.** Anyone who gets them working should correct `service/README.md` where it is wrong.
+
+---
+
+## 7. What was not run
+
+Stated plainly, because a reader must not infer these from silence.
+
+1. **No live model call, ever.** Every agent run in this packet replays
+   `evidence/transcripts/stale-cache-01.json`, which the file itself labels hand-written. No number
+   in this packet is a measurement of a model.
+2. **No human approval, ever.** `evidence/approvals/` contains only `gate-log.jsonl`, and that log
+   holds exactly one event — a `show` on 2026-12-14. There is no `ap-0001.json` in the repository, so
+   `gate release` has never succeeded for any run. The gate's refusal behaviour is demonstrated in
+   `evidence.md` by the recomputation the gate itself performs and by the named tests that cover the
+   end-to-end path; the `approve` step itself is left to a person, by design.
+3. **Nothing involving Redis, the worker role, or a container.** See the table above.
+4. **No claim-support scoring.** `eval/labels/` contains `TEMPLATE.label.json` and
+   `_HOW-TO-SCORE.md` and nothing else, so every claim in the system is `unscored`. The harness says
+   so, loudly, and `unscored` is not a pass.
+5. **The `tracecase` package named in CONTRACT §0.1 and §6 does not exist.** The entry points are
+   `python3 -m agent` and `python3 -m agent.gate`. `agent/__main__.py` flags the divergence in its
+   own docstring rather than resolving it unilaterally. In particular
+   `python3 -m tracecase change-demo <run_id>` — the contract's named trigger for the controlled
+   failure — is not implemented anywhere in the repository; `evidence.md` plants the change by hand
+   instead and says so.
