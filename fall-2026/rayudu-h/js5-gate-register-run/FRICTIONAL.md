@@ -1,6 +1,25 @@
 # FRICTIONAL.md: Job-Search Agent 5
 
-> **How this was written.** Claude Code organized these entries from the sessions of Dec 11 and Dec 16, 2026 (EST). Facts come from those sessions, committed files and command output. Hemanth's words are quoted verbatim. Where Hemanth said nothing, no feeling is attributed.
+> **How this was written.** **Section 0 is Hemanth's own account.** It is Hemanth's answers in chat on Dec 16, 2026 (EST), copied verbatim, typos included. Claude Code asked the questions and added only the record that each answer points to. **Sections 1–5 are Claude Code's factual log** of the same sessions, built from commits, files and command output. They attribute no feelings to Hemanth. Claude Code wrote the first version of this file before the JS4 grade came back. The JS4 grade said that version "records no experience of your own", so section 0 was added from Hemanth's answers.
+
+## 0. In Hemanth's words (Dec 16, 2026, after 2:00 PM)
+
+**Asked:** "What did you try or expect going in, and what happened that you didn't expect? What was the hardest decision or most confusing moment for you, and what did you do about it? What did you check yourself instead of trusting Claude?"
+
+> 1. I tried everything and thought it would get relevant roles, but got few irrelevant roles
+> 2. there was no confusing moment, and the hardest decision is to decide the gates and took a little time for that
+> 3. I checked the plan, the review postings, and more than a 100 postings in previous assignemnts
+
+**The record each answer points to (added by Claude Code):**
+- **Answer 1, "got few irrelevant roles":**
+  - **Hemanth's reviews:** 20 postings over three rounds; 13 kept, 7 dropped. Each drop gives experience as the reason: 4+ years, then 3+ years ([review](review/hemanth-shortlist-review.md), `packet/filter-v13.md`, `packet/filter-v14.md`).
+  - **The eval set** still lets 2 of the 7 fake postings through, plus 1 of the 5 keyword-only postings (`evals/should-skip-report.json`).
+- **Answer 2, "decide the gates":**
+  - **The D1–D6 questions** were first asked on Dec 11 (`bd20b87`) and answered on Dec 16: "D1 keep, D2 keep, D3 15 per review, D4 any us location passes, D5 need F1-OPT sponsorship, D6 relevance is any AI Engineer role", then "D5 keep as is, D6 judge at review myself" (APPROVAL.md section 10).
+- **Answer 3, "the plan, the review postings, and more than a 100 postings":**
+  - **The plan:** D1–D6, above.
+  - **The review postings:** all 20.
+  - **Earlier assignments:** JS3 (submitted, `879f70e`). Hemanth blind-labeled 95 postings on Nov 22, relabeled 90 with the experience requirement visible on Nov 23–24, and labeled 20 more out of sample (96–115).
 
 ## 1. It was late, and finished in a one-hour push
 
