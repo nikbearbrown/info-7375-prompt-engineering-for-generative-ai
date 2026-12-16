@@ -68,6 +68,28 @@ def cmd_narrow(a):
     return 0
 
 
+def cmd_change_one(a):
+    """SEEDED: a copy of an approved proposal where one item's text differs by one character; release it."""
+    import copy
+    f = _p(a.proposal)
+    prop = json.loads(f.read_text())
+    seeded = copy.deepcopy(prop)
+    it = seeded["binding"]["items"][a.item - 1]
+    posts = gate.load_run_postings(ROOT / "runs-js4" / prop["binding"]["scope"]["run_id"])
+    text = posts[it["key"]]["text"]
+    assert gate.sha(text) == it["text_sha256"], "the approved text hash must match the run's text"
+    it["text_sha256"] = gate.sha(text + ".")                      # the employer adds one character
+    seeded["seeded"] = f"SEEDED: item {a.item} ({it['key']}) text changed by one character after the yes"
+    out = ROOT / "proposals-seeded"
+    out.mkdir(exist_ok=True)
+    sf = out / f.name
+    sf.write_text(json.dumps(seeded, indent=1, ensure_ascii=False) + "\n")
+    print(f"old fingerprint {gate.fingerprint(prop['binding'])}\nnew fingerprint {gate.fingerprint(seeded['binding'])}")
+    rel = gate.release(sf, APPROVALS, prop["binding"]["scope"]["run_id"], out_dir=ROOT / "approved-seeded")
+    print(f"{rel['verdict'].upper()}: {rel['reason']}\n  record: {rel['file']}")
+    return 0 if rel["verdict"] == "refused" else 4
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="js5")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -81,6 +103,8 @@ def main(argv=None):
     s.set_defaults(f=cmd_release)
     s = sub.add_parser("narrow"); s.add_argument("proposal"); s.add_argument("--drop", required=True)
     s.set_defaults(f=cmd_narrow)
+    s = sub.add_parser("change-one"); s.add_argument("proposal"); s.add_argument("--item", type=int, default=4)
+    s.set_defaults(f=cmd_change_one)
     s = sub.add_parser("evalset"); s.add_argument("run_dir"); s.set_defaults(f=lambda a: __import__("js5.evalset", fromlist=["x"]).main(a))
     a = ap.parse_args(argv)
     return a.f(a)
