@@ -2,6 +2,8 @@
 
 *This guide was written by Claude Code on 2026-12-14, at my request. It explains how; it contains no test. **The three tests, their scenarios, their inputs and their assertions are mine.** Claude Code does not write, edit or "fix" my test file.*
 
+> **2026-12-16: what I actually did.** I selected and approved three scenarios and their expected outcomes (Y01 for T8, Y02 for T13, Y03 for T27). **At my request, Claude Code wrote their implementation** in [tests/test_my_gate.py](../test_my_gate.py), whose header records this. The guide below is kept as it was written on 2026-12-14. Where it says that I write the steps and assertions, or that Claude Code never edits the file, it no longer describes these three tests.
+
 ## What these three tests are for
 
 The ten essential tests (G01–G10) have scenarios written by Claude Code; I only wrote their expected outcomes. These three are different: **I choose the situation, write the steps and write the assertions.** They are the part of the gate device that is mine from start to finish.

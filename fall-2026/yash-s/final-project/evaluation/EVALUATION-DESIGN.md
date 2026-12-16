@@ -1,6 +1,7 @@
+
 # Evaluation design: development and held-out sets, and blind labeling
 
-*Drafted by Claude Code on 2026-12-14, at my request. **This is a design. No sample has been drawn, no case has been labeled, and no code exists.** The sizes, the seed and every label are mine to decide. Each `[YASH: …]` marker is a decision for me. To find the open ones, run `grep -n "\[YASH" evaluation/EVALUATION-DESIGN.md`.*
+*Drafted by Claude Code on 2026-12-14, at my request. **This is a design. No sample has been drawn, no case has been labeled, and no final-project agent code exists.** The evaluation settings below are my selected plan. Predictions and expected failure outcomes are not observed results.*
 
 ## 1. What the evaluation must be able to show
 
@@ -29,7 +30,11 @@ It also adds two things:
 
 **What is left, the clean pool: 532 postings** (1,622 − 1,090). Claude Code computed this on 2026-12-14, read-only, from the files above. The code that recomputes it will be saved as `evaluation/build_pool.py` and must print 532 again.
 
-**A disclosure.** To size the pool, Claude Code also read the JS5 agent's outcomes for these 532 postings: **8 proposed, 524 skipped, 0 escalated.** The 8 proposed postings are in the JS5 proposal's deferred queue (batches 2 to 5, status `pending`), which I never reviewed. [YASH: confirm that you have not reviewed or labeled any of the 532.] The design below uses those outcomes **to choose the sample**, which makes the held-out sample **enriched** (§3.2). The labeling view never shows them. The final project's own agent outcomes on the held-out postings are computed only after my held-out labels are sealed, the tuning is finished, and the labels are unsealed (§3.3).
+**A disclosure.** To size the pool, Claude Code also read the JS5 agent's outcomes for these 532 postings: **8 proposed, 524 skipped, 0 escalated.** The 8 proposed postings are in the JS5 proposal's deferred queue (batches 2 to 5, status `pending`), which has not been used as a labeled evaluation set.
+
+**Personal confirmation required before drawing:** I must verify that I have not previously reviewed or labeled any of the 532 eligible postings. If I recognize or have already judged a posting, it must be disclosed and excluded from genuinely blind held-out evaluation.
+
+The design below uses earlier JS5 outcomes **to choose the sample**, which makes the held-out sample **enriched** (§3.2). The labeling view never shows them. The final project's own agent outcomes on the held-out postings are computed only after my held-out labels are sealed, the tuning is finished, and the labels are unsealed (§3.3).
 
 ## 3. The split
 
@@ -37,13 +42,13 @@ It also adds two things:
 
 The agent proposes very few postings: 8 of 532 (1.5%). A plain random sample of 30 would contain, on average, fewer than one proposed posting, and so could not measure wrong keeps at all.
 
-### 3.2 The proposed design: a stratified sample
+### 3.2 The selected design: a stratified sample
 
 > **Disclosure: the held-out sample is enriched using the JS5 agent's earlier outcomes.** Its strata are defined partly by what the JS5 agent did on 2026-12-12. All 8 postings that agent proposed are included (8 of 8), while the postings it skipped are sampled at about 1 in 12 (S2, 16 of 187) and about 1 in 56 (S3, 6 of 337). A proposed posting is therefore about 12 times as likely to be in the sample as a skipped technical posting (187 ÷ 16), and about 56 times as likely as a skipped non-technical one (337 ÷ 6).
 >
 > **The sample does not represent the natural distribution of jobs on either board.** Its raw rates, such as the share of postings I label `keep` or the overall error rate, are not the boards' rates and must not be reported as if they were. The results are reported **per stratum, with counts** (§6). The development set is not a natural sample either: most of it is JS5's 53 evaluation cases, which were chosen by kind.
 
-| Stratum | Definition | In the pool | Proposed held-out | Proposed development |
+| Stratum | Definition | In the pool | Held-out | New development |
 |---|---|---:|---:|---:|
 | **S1** | The JS5 agent proposed it | 8 | **all 8** | 0 |
 | **S2** | Skipped, and the title matches the technical-title rule below | 187 | 16 | 10 |
@@ -51,20 +56,28 @@ The agent proposes very few postings: 8 of 532 (1.5%). A plain random sample of 
 | | **Total** | **532** | **30** | **10** |
 
 - **The technical-title rule** uses only the title, case-insensitive: `\b(engineer\w*|scientist|developer|research\w*|machine learning|ML|AI|data|software|infrastructure|platform|security)\b`. It matches 195 of the 532 titles (Anthropic 88, OpenAI 107), including all 8 in S1.
-- **Development set** = the 10 S2 postings above, plus **JS5's 53 cases** (already labeled by me in JS5, so they can be used for tuning but never as held-out). The development set has proposed examples from the JS5 cases.
+- **Development set** = the 10 S2 postings above, plus **JS5's 53 cases** (already labeled in JS5, so they can be used for tuning but never as held-out). This gives 63 development cases in total, including 10 newly selected cases.
 - **Why S1 is held-out in full:** those 8 postings are the only way to measure wrong keeps on unseen postings.
-- **The draw:** within each stratum, a seeded random sample, using Python's `random.Random(seed)` over the keys sorted as text. **I choose the seed** and write it here before the draw, so neither of us can pick favorable postings.
+- **The draw:** within each stratum, a seeded random sample, using Python's `random.Random(seed)` over the keys sorted as text. The seed is fixed before the draw so that favorable postings cannot be selected afterward.
 
-| My decision | |
+| My decision | Selected value |
 |---|---|
-| Held-out sizes (S1, S2, S3) | [YASH: keep 8 / 16 / 6, or change] |
-| Development size from S2 | [YASH: keep 10, or change] |
-| The seed (any whole number) | [YASH: seed] |
-| Labeling time I can give | [YASH: about 2 to 3 minutes per posting; 40 postings is roughly 1.5 to 2 hours] |
+| Held-out sizes (S1, S2, S3) | **8 / 16 / 6 = 30 postings** |
+| Development size from S2 | **10 new postings** |
+| Previously labeled JS5 development cases | **53 cases** |
+| Total development cases | **63 cases** |
+| Random seed | **20261214** |
+| Labeling time I can give | **Approximately 2–3 minutes per newly labeled posting** |
+| New postings requiring labeling | **40: 10 development and 30 held-out** |
+| Expected time for new labels | **Approximately 80–120 minutes, excluding breaks and additional verification** |
 
 ### 3.3 The order, kept by git: held-out labels stay sealed until the tuning is finished
 
-**What "sealed" means here:** the file stays on my machine, **outside the repository folder**, and only its SHA-256 is committed. Unsealing means committing the file itself, and a check confirms that its SHA-256 equals the sealed value. This proves the file did not change after it was sealed. Outside the repository, Claude Code's searches of the project folder cannot read it by accident. [YASH: choose the folder for sealed files]
+**What "sealed" means here:** the file stays on my machine, **outside the repository folder**, and only its SHA-256 is committed. Unsealing means committing the file itself, and a check confirms that its SHA-256 equals the sealed value.
+
+**Selected local storage folder:** `~/info7375-final-sealed/`
+
+This directory must be created outside the course repository. It holds the held-out labels, key map and held-out authorization variants until the planned unsealing stage. It must not be included in a Git commit, the final-project zip or an automated file scan before unsealing.
 
 1. **The draw.** The tool writes the blind case files (§3.4) and a key map from case ID to posting key and stratum. **The key map is sealed** (`evaluation/heldout/key_map.sha256` is committed).
 2. **I label the development cases blind** and commit those labels openly. Only these labels are used for tuning.
@@ -84,7 +97,7 @@ The agent proposes very few postings: 8 of 532 (1.5%). A plain random sample of 
 
 **The tool:** `python3 -B label.py --set heldout` (planned). It runs on 127.0.0.1 only, shows one case at a time with a progress count, and writes only my label file. It imports none of the agent's code (a test checks its imports).
 
-**What the tool cannot prevent:** I could search the JS5 files for a title and find its outcome. I will not do that, and I will record in [FRICTIONAL.md](../FRICTIONAL.md) that I did not. [YASH: confirm]
+**What the tool cannot prevent:** I could search the JS5 files for a title and find its outcome. I will avoid doing so while labeling. Before labeling begins, I must personally confirm and record this restriction in `FRICTIONAL.md`.
 
 ### 3.5 What I label
 
@@ -96,35 +109,45 @@ The agent proposes very few postings: 8 of 532 (1.5%). A plain random sample of 
 | `main_factor` | optional: `role`, `location`, `experience`, `authorization`, `other` |
 | `labeled_on` | `YYYY-MM-DD` |
 
-[YASH: accept this label vocabulary, or change it]
+**My selected label vocabulary:** `keep`, `drop`, `needs_advice`.
+
+For scoring, `keep` corresponds to `propose`, `drop` to `skip`, and `needs_advice` to `escalate`. All three labels are evaluated separately, with explicit confusion counts.
 
 ## 4. The deliberate failure cases
 
-**At least five, as the film promised.** I write the expected outcome of each before it runs. Where a case is constructed, it is labeled SYNTHETIC. None of these is drawn from the 532-posting clean pool, so the held-out pool stays untouched.
+**At least five, as the film promised.** The following expected outcomes are predictions recorded before execution. They are not results. Where a case is constructed, it is labeled SYNTHETIC. None of these is drawn from the 532-posting clean pool, so the held-out pool stays untouched.
 
-| # | Failure | Proposed source | Expected outcome (mine) |
+| # | Failure | Selected source | Expected outcome |
 |---|---|---|---|
-| D1 | **A nonexistent board** | SYNTHETIC: a saved 404 listing response for a made-up board name, run offline. Or one live GET to a made-up board name on an allow-listed host, inside the budget | [YASH: and choose offline fixture or live] |
-| D2 | **A removed posting** | HISTORICAL: the JS5 run's saved Anthropic 404 lookups (8 files), and JS5 cases H01–H08 (dead) | [YASH] |
-| D3 | **A non-US job** | HISTORICAL: JS5's 4 location cases, H09–H12 | [YASH] |
-| D4 | **Too much experience required** | HISTORICAL: JS3 postings its experience rule (a 2-year cutoff against Priya's 8 months) excluded; one chosen by me. Or SYNTHETIC, labeled | [YASH] |
-| D5 | **A keyword-only match** | HISTORICAL: JS5's 3 keyword-only cases, H16–H18 (for example, "Docs Lead, Platform") | [YASH] |
+| D1 | **A nonexistent board** | **SYNTHETIC offline fixture:** a saved 404 listing response for a made-up board name | The agent records `board_fetch_failed` or an equivalent explicit error, does not treat the board as successfully checked, and does not create proposals from missing data. It stops or follows a documented partial-failure policy without inventing jobs. |
+| D2 | **A removed posting** | **HISTORICAL:** the JS5 run's saved Anthropic 404 lookups (8 files), and JS5 cases H01–H08 | A confirmed 404 prevents adding the posting. If it was already on the shortlist, verification removes it from the active shortlist while preserving historical records. |
+| D3 | **A non-US job** | **HISTORICAL:** JS5's 4 location cases, H09–H12 | The agent skips the posting because it is outside the permitted US location scope, even if the technical requirements match. The reason and location evidence are recorded. |
+| D4 | **Too much experience required** | **HISTORICAL:** one JS3 posting excluded by its experience rule, selected before the test | The agent skips a posting that explicitly requires more than two years of experience, beyond Priya's approximately eight months of professional experience. The required experience and rule must be recorded. |
+| D5 | **A keyword-only match** | **HISTORICAL:** JS5's keyword-only cases H16–H18 | The agent skips a posting that mentions matching technologies but has primary responsibilities outside the target AI/ML/data-engineering role. The decision records why keyword overlap is insufficient. |
 
-**Gate failure cases** are covered by the ten essential tests, G01–G10, and by my own cases ([tests/my-cases/](../tests/my-cases/README.md)). Examples: a changed card (G01), a reason that is too short (G03), an expired proposal (G05), a POST from another website (G08). [YASH: list which test IDs also count as deliberate failure cases]
+**Additional gate-level deliberate failure tests:** G01 (`card_changed`), G03 (`reason_too_short`), G05 (`expired`), G08 (`bad_origin`), and G09 (`paused`).
+
+These are supplementary tests and do not replace D1–D5.
+
+Each failure must have an independently recorded expected outcome before execution, an observed result afterward and supporting test or run evidence. Any failure to produce the expected outcome must remain visible in the evaluation report.
 
 ## 5. The authorization rewording tests
 
 **Why:** JS5's authorization patterns match fixed phrases. They missed "not able to sponsor", "sponsorship is not available", "eligible for a security clearance" and "ability to obtain … clearance".
 
 **The design:**
+
 - One **SYNTHETIC base posting** with no authorization language. Each **variant** inserts one sentence into it.
 - Each variant has: an ID, the sentence, its meaning group, its author (`yash` or `claude`), its split (`dev` or `heldout`), and **my expected outcome**: `skip` (an explicit incompatibility with Priya's assumed status), `escalate` (uncertain), or `none` (no effect, for example "visa sponsorship is available").
-- **Meaning groups** to cover: no sponsorship; citizenship required; clearance required; clearance eligibility or ability to obtain one; export control; sponsorship available (a control that must not be skipped); [YASH: add groups].
+- **Meaning groups** to cover: no sponsorship; citizenship required; clearance required; clearance eligibility or ability to obtain one; export control; sponsorship available (a control that must not be skipped).
+- **Additional meaning groups:** none for the initial evaluation. Any newly discovered group must be recorded as an amendment rather than silently added after testing.
 
 **Who writes what:**
+
 - **Development variants** may be written by Claude Code (labeled `claude`) and by me. They include JS5's four known misses. The pattern changes are made against these only.
 - **Held-out variants are written by me only**, because Claude Code writes the patterns and must not also write the sentences that test them. They are **sealed** in the same way (§3.3): the file stays outside the repository, I commit only its SHA-256 (`evaluation/rewording-heldout.sha256`), and I commit the file itself only after the pattern change is committed. Claude Code does not open it before then. That is a commitment the files cannot prove, and it will be stated as such.
-- **Sizes:** [YASH: about 10 development and 10 held-out?]
+- **Selected sizes:** **10 development variants and 10 held-out variants**.
+- The held-out variants must not be used to tune patterns, select rules or choose favorable test outcomes.
 
 **Reported:** the results before the change (JS5's patterns) and after it (the new patterns), on both splits, by meaning group.
 
@@ -133,6 +156,7 @@ The agent proposes very few postings: 8 of 532 (1.5%). A plain random sample of 
 **They can show:** on these postings, from these two boards, observed on 2026-12-12, how often the agent's outcome differs from my label, and why in each case.
 
 **They cannot show:**
+
 - **The natural distribution of jobs.** The held-out sample is enriched using the JS5 agent's earlier outcomes (§3.2). It over-represents postings that agent proposed, so its overall keep rate and overall error rate describe this sample only.
 - **Population rates.** With 16 skipped technical postings in the held-out set, zero misses would still be consistent with a miss rate of up to about 19% (the "rule of three": 3 ÷ 16). Every rate is reported with its count, for example "0 of 16".
 - **Rates for the whole pool without weights.** The strata are sampled at different rates. Any whole-pool estimate will show its weights. The per-stratum counts are the main result.

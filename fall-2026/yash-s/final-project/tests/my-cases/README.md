@@ -1,11 +1,11 @@
 # My tests for the gate
 
-*This page, the test skeletons and the support module were written by Claude Code on 2026-12-14, at my request. **Every expected outcome is mine.** Claude Code wrote none of them, and adds no cases to [gate-cases.csv](gate-cases.csv) or to my own test file.*
+*This page, the test skeletons and the support module were written by Claude Code on 2026-12-14, at my request. **Every expected outcome is mine.** Claude Code wrote none of them, and adds no cases to [gate-cases.csv](gate-cases.csv). For my three tests (Part E), I selected the scenarios and expected outcomes, and Claude Code wrote the test implementation at my request (2026-12-16).*
 
 ## What must be done before any gate code
 
 1. **The ten essential tests (Part A): I fill in the table** [g-expectations.csv](g-expectations.csv): 4 values per test, 40 in all.
-2. **My own three tests (Part E): I write them**, in `tests/test_my_gate.py`.
+2. **My three tests (Part E):** I approve their scenarios and expected outcomes and review their implementation, in [tests/test_my_gate.py](../test_my_gate.py).
 3. **I record my decisions on P1–P10 and sign [CONTRACT.md](../../CONTRACT.md)** (§0 and §16).
 4. **I commit all of these together.** That commit is the evidence for "the contract and tests you wrote before Claude implemented".
 
@@ -63,7 +63,7 @@ Write each word exactly as shown, without quotes, for example `refused` rather t
 
 ## Part C: the coverage checklist
 
-Each row is a **situation** that needs at least one test. **The rows say nothing about what should happen.** That is for my cases. T1–T45 are the scenarios I reviewed on 2026-12-14. T46 and T47 were added on 2026-12-14 because of my decisions Y5 and Y6; **I decided to keep them** (2026-12-14, transcribed by Claude Code). T48 was proposed by Claude Code on 2026-12-14, after my P6 decision. [YASH: keep or drop T48]
+Each row is a **situation** that needs at least one test. **The rows say nothing about what should happen.** That is for my cases. T1–T45 are the scenarios I reviewed on 2026-12-14. T46 and T47 were added on 2026-12-14 because of my decisions Y5 and Y6; **I decided to keep them** (2026-12-14, transcribed by Claude Code). T48 was proposed by Claude Code on 2026-12-14, after my P6 decision. Keep T48. A stale posting must return to approved status only after a successful live verification confirms its content is unchanged.
 
 | # | Situation | Contract | Covered by |
 |---|---|---|---|
@@ -114,19 +114,15 @@ Each row is a **situation** that needs at least one test. **The rows say nothing
 | T45 | A check that the code has no path for sending, logging in, or calling a model API | N1, N3 | |
 | T46 | I mark a card `needs_advice`, then approve the same card later | C4.6, N7 | |
 | T47 | Resuming after a pause with no logged command, and with a reason under 20 characters | C11.4, C4.3 | |
-| T48 | A stale entry is verified again: content unchanged, content changed, confirmed removed, and inconclusive (proposed; see the note above) | C7.3, C7.4, C10.6 | |
+| T48 | A stale entry is verified again: content unchanged, content changed, confirmed removed, and inconclusive (proposed by Claude Code; **kept by me on 2026-12-16**, see the note above) | C7.3, C7.4, C10.6 | |
 
 For a row without a G test, I write my own case in [gate-cases.csv](gate-cases.csv) and put its ID in the "Covered by" column.
-
-## Part E: my own three tests
-
-I write three executable tests myself, in `tests/test_my_gate.py`: the situation, the steps and the assertions. Claude Code writes none of it and never edits that file. How to do it: [MY-OWN-TESTS-GUIDE.md](MY-OWN-TESTS-GUIDE.md).
 
 ## Part D: the columns of gate-cases.csv
 
 | Column | What to write |
 |---|---|
-| `case_id` | `Y-01`, `Y-02`, … in order. Never reuse an ID |
+| `case_id` | `Y-04`, `Y-05`, … in order (Y01–Y03 are my three tests in Part E). Never reuse an ID |
 | `area` | the checklist row it covers, for example `T13` |
 | `setup` | what is true before the action |
 | `action` | who does what |
@@ -139,3 +135,15 @@ I write three executable tests myself, in `tests/test_my_gate.py`: the situation
 If a cell contains a comma, put the whole cell in double quotes. Numbers or Excel does this automatically when it saves as CSV.
 
 **Encoding:** Claude Code later turns each of my rows into an executable test named after my case ID (for example, `test_Y07`). Its docstring says *"Case Y-07 by Yash (gate-cases.csv, commit …); encoding by Claude Code."* If a row is ambiguous, Claude Code asks rather than guessing. I review each encoding against my row and record that review in [FRICTIONAL.md](../../FRICTIONAL.md).
+
+## Part E: my own three tests
+
+Three executable tests in [tests/test_my_gate.py](../test_my_gate.py):
+
+| Test | Checklist | My approved scenario (2026-12-16) |
+|---|---|---|
+| Y01 | T8 | An approval with an empty reason must be refused with `reason_missing`, leaving the shortlist unchanged |
+| Y02 | T13 | An unauthorized approver must be refused with `approver_not_allowed`, leaving the shortlist unchanged |
+| Y03 | T27 | After more than seven days without live verification, an approved posting must become stale, stay visible and stop counting as currently approved. Also (approved 2026-12-16): reading a shortlist entry must not change its status. The seven-day clock begins at the later of the initial successful live check and the latest successful verification |
+
+**Who did what:** I selected and approved the three scenarios and their expected outcomes. At my request, **Claude Code wrote the test implementation** (2026-12-16). I review it before committing it. After my commit, Claude Code changes that file only if I ask. The guide I was given for writing them myself is [MY-OWN-TESTS-GUIDE.md](MY-OWN-TESTS-GUIDE.md).

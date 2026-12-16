@@ -9,8 +9,9 @@ Used by Claude Code's skeletons (test_essential_gate.py) and by Yash's own tests
   RESULTS, REASON_CODES, SHORTLIST_EFFECTS
       The words allowed by CONTRACT.md section 14.
 
-Planned harness interface (tests/gate_harness.py, NOT YET WRITTEN). It will be written after Yash's commit,
-to fit these calls. Any later change to this interface is listed in CONTRACT.md section 15 with Yash's approval.
+Planned harness interface (tests/gate_harness.py, NOT YET WRITTEN). It will be written to fit these calls.
+Additions made before Yash's approval commit are dated below. After that commit, any change to this interface
+is listed in CONTRACT.md section 15 with Yash's approval.
 
   Harness(folder, network="fake_live", cards=3)
       A fresh SYNTHETIC copy of the project: one proposal with `cards` proposed cards, numbered 1, 2, 3, ...,
@@ -34,6 +35,18 @@ to fit these calls. Any later change to this interface is listed in CONTRACT.md 
   h.shortlist_entry(n)           card n's entry, a dict with "status" ("approved", "stale" or "needs_re_review")
                                  and "simulated" (True or False); None if card n has no entry
   h.effect_since(n, before)      compares with an earlier h.shortlist_entry(n); returns one shortlist effect
+  h.update_staleness()           (added 2026-12-16, at Yash's request, for Y03) applies CONTRACT C7.3 at the
+                                 harness clock's current time. Every real shortlist entry whose last live check
+                                 is more than 7 days old becomes "stale", in a new shortlist version with a log
+                                 line. The seven-day clock begins at the later of the initial successful live
+                                 check (A9, when the entry was added) and the latest successful verification
+                                 (C10.5); confirmed by Yash on 2026-12-16. This is the ONLY call that marks an
+                                 entry stale: reading an entry or a page never changes any status (CONTRACT
+                                 C11.2; Y03 asserts this, approved by Yash on 2026-12-16). Returns the card
+                                 numbers it marked stale.
+  h.shortlist_view()             (added 2026-12-16, for Y03) what the shortlist page shows (CONTRACT C7.4): a
+                                 dict of card-number lists, "currently_approved", "stale" and "needs_re_review".
+                                 Only "currently_approved" counts as currently approved.
   Outcome                        .result (a gate result) and .reason_code (a reason code, or None)
 """
 

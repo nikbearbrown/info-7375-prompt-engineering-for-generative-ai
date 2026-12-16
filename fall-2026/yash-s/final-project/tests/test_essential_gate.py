@@ -40,9 +40,19 @@ def one_character_changed(text):
 
 
 def read_expectations():
-    """Yash's table, keyed by test_id. utf-8-sig accepts the byte-order mark some spreadsheet programs add."""
+    """Yash's table, keyed by test_id. It tolerates what spreadsheet programs may add when saving: a byte-order
+    mark (utf-8-sig), blank lines (including one above the header row), and spaces around column names.
+    It never changes the file."""
     with open(EXPECTATIONS, newline="", encoding="utf-8-sig") as f:
-        return {row["test_id"].strip(): row for row in csv.DictReader(f)}
+        rows = [row for row in csv.reader(f) if any(cell.strip() for cell in row)]
+    if not rows:
+        return {}
+    header = [name.strip() for name in rows[0]]
+    table = {}
+    for row in rows[1:]:
+        record = dict(zip(header, row))
+        table[(record.get("test_id") or "").strip()] = record
+    return table
 
 
 class EssentialGateTests(unittest.TestCase):

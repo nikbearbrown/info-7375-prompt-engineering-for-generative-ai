@@ -1,6 +1,7 @@
+
 # CONTRACT — The Evidence-Bound Human Gate
 
-> **Status: final draft for my approval. Not yet approved or signed (§16).**
+> **Status: approved as written on 2026-12-14 (§16).**
 > Prepared by Claude Code on 2026-12-14, from my decisions of 2026-12-14. No gate code may be written until I have approved and signed this file, written the expected outcomes of the ten essential tests ([tests/my-cases/README.md](tests/my-cases/README.md)), and committed both.
 
 **Where each rule comes from.** Every rule carries one or more tags:
@@ -17,20 +18,20 @@ To find what I still have to complete: `grep -n "\[YASH" CONTRACT.md`
 
 ## 0. Points to check before I sign
 
-These are the places where my decisions met an earlier default or needed an interpretation. **I record my own answer in the last column:** `accept`, or `change: …`. Claude Code fills in nothing in that column.
+These are the places where my decisions met an earlier default or needed an interpretation. **I record my own answer in the last column:** `accept`, or `change: …`. The decisions below were confirmed by me on 2026-12-14 and recorded in this table.
 
 | # | The point | Rules | My decision |
 |---|---|---|---|
-| P1 | **A changed posting (Y10).** The entry stays visible, becomes `needs_re_review`, and does not count as currently approved until I decide on a new card. A change found by a later run or by a verification check both count. This replaced Claude Code's earlier default, "stays listed and marked". | C9.3, C10.6 | [YASH] |
-| P2 | **Pausing (Y7).** Card decisions and revocations go through the review page only. Pausing also works from the command line, so that it works even when the web server is broken. Resuming needs a logged command with a reason. | A10, C11.4 | [YASH] |
-| P3 | **SIMULATED offline mode (Y11).** It writes only to `simulated/`, never to the real shortlist, and every page shows a SIMULATED banner. | C10.4 | [YASH] |
-| P4 | **What `needs_advice` does (Y5).** The item is not added and cannot be approved from this proposal. It can return in a new run after I record the advice and its date. A later decision on the same card cannot override it. | C4.5, C4.6 | [YASH] |
-| P5 | **Reasons (Y6).** The 20-character reason applies to every human decision: card decisions, revocations, and resuming after a pause. | C4.3, C9.1, C11.4 | [YASH] |
-| P6 | **Stale entries: my decision of 2026-12-14, transcribed by Claude Code.** A stale entry (7 days without verification) stays visible but **does not count as currently approved** until it is reverified. | C7.3, C7.4, C10.6 | [YASH] |
-| P7 | **Verification (Y9, Y11).** Only a live check verifies. A fixture check never does, so a SIMULATED entry is never verified. | C10.5 | [YASH] |
-| P8 | **New, found while reviewing P6: what "the posting changed" means.** It means the posting's **content** changed: its title, company, location(s), URL or full text. Run-specific card fields (the observation and expiry times, the raw file, the JSON path, the batch, the proposal ID) differ on every run, so they do not count. Neither does a change in the agent's own score, reasons or category. Without this rule, every new run would mark every entry `needs_re_review`, and no stale entry could ever be reverified. | C9.3, C10.5 | [YASH] |
-| P9 | **New, found while reviewing P6: what a verification does to an entry already on the shortlist.** If the content is unchanged, the entry becomes `approved` (a stale entry is restored without a new decision, because its content is identical to the card I approved). If the content changed, it becomes `needs_re_review`. If the posting is confirmed removed (an Anthropic 404), the entry is removed from the shortlist in a new version, with `liveness_removed`. If the check is inconclusive, nothing changes, and the 7-day clock keeps running. | C10.6 | [YASH] |
-| P10 | **New, found while reviewing P6: what the 24-hour expiry limits.** It limits when an approval can **add** an item. It does not end an entry already on the shortlist. That entry's standing is governed by staleness (C7.3, C7.4), changes (C9.3) and revocation (C9.1). Without this, every entry would stop counting 24 hours after I approved it, which contradicts P6. | C7.1 | [YASH] |
+| P1 | **A changed posting (Y10).** The entry stays visible, becomes `needs_re_review`, and does not count as currently approved until I decide on a new card. A change found by a later run or by a verification check both count. This replaced Claude Code's earlier default, "stays listed and marked". | C9.3, C10.6 | accept |
+| P2 | **Pausing (Y7).** Card decisions and revocations go through the review page only. Pausing also works from the command line, so that it works even when the web server is broken. Resuming needs a logged command with a reason. | A10, C11.4 | accept |
+| P3 | **SIMULATED offline mode (Y11).** It writes only to `simulated/`, never to the real shortlist, and every page shows a SIMULATED banner. | C10.4 | accept |
+| P4 | **What `needs_advice` does (Y5).** The item is not added and cannot be approved from this proposal. It can return in a new run after I record the advice and its date. A later decision on the same card cannot override it. | C4.5, C4.6 | accept |
+| P5 | **Reasons (Y6).** The 20-character reason applies to every human decision: card decisions, revocations, and resuming after a pause. | C4.3, C9.1, C11.4 | accept |
+| P6 | **Stale entries: my decision of 2026-12-14, transcribed by Claude Code.** A stale entry (7 days without verification) stays visible but **does not count as currently approved** until it is reverified. | C7.3, C7.4, C10.6 | accept |
+| P7 | **Verification (Y9, Y11).** Only a live check verifies. A fixture check never does, so a SIMULATED entry is never verified. | C10.5 | accept |
+| P8 | **New, found while reviewing P6: what "the posting changed" means.** It means the posting's **content** changed: its title, company, location(s), URL or full text. Run-specific card fields (the observation and expiry times, the raw file, the JSON path, the batch, the proposal ID) differ on every run, so they do not count. Neither does a change in the agent's own score, reasons or category. Without this rule, every new run would mark every entry `needs_re_review`, and no stale entry could ever be reverified. | C9.3, C10.5 | accept |
+| P9 | **New, found while reviewing P6: what a verification does to an entry already on the shortlist.** If the content is unchanged, the entry becomes `approved` (a stale entry is restored without a new decision, because its content is identical to the card I approved). If the content changed, it becomes `needs_re_review`. If the posting is confirmed removed (an Anthropic 404), the entry is removed from the shortlist in a new version, with `liveness_removed`. If the check is inconclusive, nothing changes, and the 7-day clock keeps running. | C10.6 | accept |
+| P10 | **New, found while reviewing P6: what the 24-hour expiry limits.** It limits when an approval can **add** an item. It does not end an entry already on the shortlist. That entry's standing is governed by staleness (C7.3, C7.4), changes (C9.3) and revocation (C9.1). Without this, every entry would stop counting 24 hours after I approved it, which contradicts P6. | C7.1 | accept |
 
 ---
 
@@ -167,7 +168,7 @@ The system refuses to:
 - **N9** [Y3] show posting text as HTML, or act on instructions inside a posting;
 - **N10** [Y12] overwrite or delete any card, decision, revocation or shortlist version;
 - **N11** [Y12] run, decide or add anything while paused;
-- **N12** [YASH: optional. Add anything else, or write "none".]
+- **N12** none
 
 ## 13. What the gate cannot know (these go in the sign-off as "Not checked")
 
@@ -175,7 +176,7 @@ The system refuses to:
 - **Whether I read the full text.** Showing it does not prove I read it.
 - **Whether my reason is true or careful.** The gate checks only its length and that it is not a copy.
 - **Whether a posting means what it says.** The card shows the employer's text; the gate cannot check it against reality.
-- [YASH: optional. Add anything else, or write "none".]
+- none
 
 ## 14. Vocabulary (my tests and the code use these words)
 
@@ -199,11 +200,11 @@ After I approve and commit this file, I change it only by adding dated entries h
 
 ## 16. My approval
 
-*Everything in this section is mine to complete. Claude Code has not filled in any of it.*
+*I reviewed and completed this approval section on 2026-12-14.*
 
 - I have read every rule above, including those marked [D], and recorded my decision on P1–P10 in §0.
-- Decision: [YASH: "approved as written" or "approved with the changes below"]
-- Changes, if any: [YASH: list them, or write "none"]
-- Name: [YASH]
-- Date: [YASH]
-- Signature: [YASH]
+- Decision: approved as written
+- Changes, if any: none
+- Name: Yash Saraf
+- Date: 2026-12-14
+- Signature: Yash Saraf

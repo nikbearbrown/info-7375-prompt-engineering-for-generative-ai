@@ -1,11 +1,12 @@
+
 test_id,scenario,expected_result,expected_reason_code,expected_shortlist_effect,why
-G01,The card's text changes by one character after I see it; then I approve,,,,
-G02,Only the agent's score changes after I see the card; then I approve,,,,
-G03,I approve an unchanged card with a reason of exactly 19 characters,,,,
-G04,"I approve an unchanged card, with everything valid and the posting live",,,,
-G05,25 hours pass after the listings were observed; then I approve,,,,
-G06,"I revoke an approved entry, with a valid reason",,,,
-G07,"After approval, the board shows the posting with its text changed; then verification runs",,,,
-G08,"Another website, open in my browser, posts an approval to the local server",,,,
-G09,I pause; the PAUSED file is deleted by hand; then I approve,,,,
-G10,Offline (SIMULATED) mode: I approve an unchanged card,,,,
+G01,The card's text changes by one character after I see it; then I approve,refused,card_changed,unchanged,"C3.4: The posting text changed after I viewed the card, so its fingerprint no longer matches and approval must be refused."
+G02,Only the agent's score changes after I see the card; then I approve,refused,card_changed,unchanged,"C3.2 and C3.4: The score is part of the card fingerprint, so changing it invalidates the card I reviewed."
+G03,I approve an unchanged card with a reason of exactly 19 characters,refused,reason_too_short,unchanged,"C4.3 and A6: A reason must contain at least 20 characters after trimming, so 19 characters is insufficient."
+G04,"I approve an unchanged card, with everything valid and the posting live",added,none,added,"A1-A10: Every required approval condition is satisfied, so the posting may be added to the local shortlist."
+G05,25 hours pass after the listings were observed; then I approve,refused,expired,unchanged,"C7.1 and C7.2: The proposal expired after 24 hours, so the approval cannot add the posting."
+G06,"I revoke an approved entry, with a valid reason",removed,none,removed,"C9.1 and C9.2: A valid revocation removes the posting from the active shortlist while preserving the historical records."
+G07,"After approval, the board shows the posting with its text changed; then verification runs",marked,posting_changed,needs_re_review,"C9.3 and C10.6: Changed posting content requires renewed human review, and the previous approval no longer counts."
+G08,"Another website, open in my browser, posts an approval to the local server",refused,bad_origin,unchanged,"A10 and C11.2: A decision submitted from an unapproved website must be rejected without changing the shortlist."
+G09,I pause; the PAUSED file is deleted by hand; then I approve,refused,paused,unchanged,"C11.4 and A8: Removing the pause file without an authorized logged resume does not lift the pause."
+G10,Offline (SIMULATED) mode: I approve an unchanged card,added,none,added_simulated,"C10.4: The approval may add the posting to the separate simulated shortlist, but it must not affect the real shortlist or imply live verification."
