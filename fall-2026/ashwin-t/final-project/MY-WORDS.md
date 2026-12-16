@@ -1,0 +1,101 @@
+# My words
+
+Ashwin Thankachan · INFO 7375 · TraceCase final project.
+
+Everything in this file is mine. Claude Code transcribed it and added the evidence links; the
+judgements, the predictions and the reasoning are my own. Where Claude wrote something and I only
+agreed to it, this file says so rather than letting it pass as mine.
+
+This file exists because of a specific failure. An earlier draft of
+[packet/audit-note.md](packet/audit-note.md) presented four items as predictions written before a
+critique, when no such record existed — they had been composed after the findings were known. My
+reviewer caught it. The correction is in audit-note §1, and this file is the practice that stops it
+happening again: predictions get written down and committed **before** the review they are about, so
+git timestamps them independently of anything I or Claude later claim.
+
+---
+
+## 2026-12-16 — predictions for the next independent review
+
+**Pre-registered. Recorded before the review ran, committed on its own so the ordering is provable.**
+These are predictions about the *upcoming* review only. They are not retroactive, and they must not be
+edited after the review reports. If I am wrong, the wrongness stays on the page.
+
+### P-R1 · I trust the gate more than the agent
+
+I trust the approval gate more than the investigation agent, because the gate's behaviour is governed
+by explicit rules — a fingerprint, a window, a comparison — and the agent's is not.
+
+But I expect edge cases where a valid proposal still recommends an incorrect action. Valid and correct
+are different things, and I think the review will find somewhere that gap is still open.
+
+*Relevant evidence when this is scored:* [docs/CONTRACT-CHANGES.md](docs/CONTRACT-CHANGES.md) C-004,
+which added an existence check on the action target but explicitly does **not** check correctness;
+[evidence/runs/demo-integration/FAILED-RUN.md](evidence/runs/demo-integration/FAILED-RUN.md), the run
+that proposed reverting a deploy that was never there.
+
+### P-R2 · The model will struggle to tell similar symptoms apart, and to say "I don't know"
+
+My main concern is whether the model can distinguish between similar failure symptoms, and whether it
+can recognise when there is not enough evidence to reach a conclusion at all.
+
+I expect the ambiguous scenarios to be the hardest ones. I expect it to prefer producing an answer over
+abstaining.
+
+*Relevant evidence when this is scored:* the three scenarios marked `answerable: false` in
+[faults/catalogue.json](faults/catalogue.json) — `stale-cache-03`, `exhausted-connection-pool-03`,
+`gc-pause-02` — where the only correct output is "I don't know yet"; and the five marked
+`deliberate_failure: true`, which are built to make a confident agent wrong.
+
+### P-R3 · Offline setup will be fine; Docker and the local model will not
+
+I expect the offline parts to be straightforward for another person to run — standard library, no key,
+one command.
+
+I expect Docker and the local model configuration to be where a stranger gets stuck.
+
+*Relevant evidence when this is scored:* [STRANGER-RUN.md](STRANGER-RUN.md) when it exists;
+[service/README.md](service/README.md)'s verified / not-verified table, which currently records that no
+container in `docker-compose.yml` has ever been started on this machine.
+
+---
+
+## Decisions I have made
+
+Recorded as I make them, so the reasoning is not reconstructed later.
+
+**2026-12-16 · Build TraceCase, not the job-search agent.** Claude proposed consolidating JS1–JS5 into
+the final project, on the grounds that it already had 92 passing tests and a packet. I rejected that.
+JS1–JS5 were separate graded coursework. TraceCase is the project I pitched in the film and it is the
+one I want to build. Claude accepted this and did not raise it again.
+
+**2026-12-16 · Install Ollama and run qwen2.5:7b locally.** Claude had asked three times about model
+access and I had not answered. I chose the local model over API credits: it is free, it runs offline,
+and it means the evaluation can be reproduced by anyone without an account. It also finally closes the
+open question the November film left on screen — B18 said model access was unresolved, and it was still
+unresolved a month later.
+
+**2026-12-16 · A fictional approver identity in committed evidence.** Approval records carry a typed
+name, and a gate log is append-only by design, so a real name once committed is in git history
+permanently and cannot be removed by any later deletion procedure. Committed evidence therefore uses a
+fictional on-call engineer. The person operating the gate is still me; the recorded identity is not.
+
+---
+
+## Still mine to do
+
+These are the parts of the rubric that require my own participation, and that nobody may write for me.
+Tracked here so they do not get quietly absorbed.
+
+| # | What | Where | Status |
+|---|---|---|---|
+| 1 | Rulings on each review finding: genuine or false positive, with my reason | [packet/audit-note.md](packet/audit-note.md) §2 | pending |
+| 2 | Gap Account sign-off — what I am claiming not to know | [packet/audit-note.md](packet/audit-note.md) §4 | pending |
+| 3 | Human scoring pass: claim support, against the frozen rubric | [eval/RUBRIC.md](eval/RUBRIC.md), labels in `eval/labels/` | pending |
+| 4 | Diagnosis verdicts for each scored run | `eval/labels/` | pending |
+| 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | pending |
+| 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | pending |
+| 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending |
+| 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | pending |
+| 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | pending |
+| 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending |
