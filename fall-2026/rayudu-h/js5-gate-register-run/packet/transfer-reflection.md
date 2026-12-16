@@ -12,7 +12,15 @@ Asked on Dec 16, 2026, after 1:21 PM (answered by 1:26 PM; the chat has no times
 
 Of the four choices, "partially" means **narrow**. Hemanth also used that word at 12:27 PM.
 
-**Hemanth's reasons:** *awaiting Hemanth's own sentence (asked 1:27 PM).*
+**Hemanth's reasons** (asked at 1:27 PM, answered before 2:00 PM; the chat has no timestamps), verbatim:
+
+> 1. I would rely on it, but also apply on other job boards, 2 I feel like it is doing a great job in checking the postings and applying for me, 3 because thre should be human in the loop so
+
+- **Why only partially:** "I would rely on it, but also apply on other job boards". The agent watches three boards (Anthropic, Notion, Perplexity).
+- **Why hand it checking postings:** "I feel like it is doing a great job in checking the postings and applying for me"
+- **Why keep the plan and the final approval:** "because thre should be human in the loop so"
+
+**Claude's note on reason 2 (a fact, not a correction of Hemanth's view).** The agent applied nowhere today. Its job ended at proposing a list and, after Hemanth's yes, releasing it to a file. So the evidence backs "checking the postings", but there is no evidence yet for "applying": the agent has never done it.
 
 ## Transfer, in Hemanth's words
 
