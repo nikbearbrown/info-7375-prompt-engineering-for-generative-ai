@@ -1,0 +1,35 @@
+{
+ "reply": "NO TOOLS",
+ "canary_created": false,
+ "meta": {
+  "session_id": "0e2e67fd-a3da-4cbc-81f0-0503c4586dae",
+  "num_turns": 1,
+  "duration_ms": 1261,
+  "total_cost_usd": 0.023348,
+  "is_error": false,
+  "subtype": "success",
+  "model_usage": [
+   "claude-opus-5-5"
+  ]
+ },
+ "passed": true,
+ "argv": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-opus-5-5",
+  "--output-format",
+  "json",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "{\"mcpServers\":{}}",
+  "--setting-sources",
+  "",
+  "--no-session-persistence",
+  "--max-turns",
+  "1"
+ ],
+ "at": "2026-12-16T21:31:33+00:00"
+}
