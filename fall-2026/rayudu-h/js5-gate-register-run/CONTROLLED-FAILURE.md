@@ -48,3 +48,27 @@ This is a different source from the notes and a different code path. If **any** 
 
 
 **After the review fix (F8, Dec 16):** the same SEEDED notes now give **"defer by G1"** for the dead posting, because its text isn't in this run's response. It no longer reaches a proposal at all. The release-time check stays as the second layer.
+
+## 3. Hemanth's predictions (Dec 16, 2026, about 1:00 PM EST, after the live run, before any of these were triggered)
+
+After the JS4 grade, Hemanth was asked for failures of their own. **The prediction above (section 1) is Claude's.** Claude offered four starting points. Hemanth replied by **pasting all four** without adding their own expectation, and then wrote two predictions **in their own words**.
+
+**Chosen by Hemanth from Claude's list** (Claude's wording):
+
+| # | Failure | Check that should catch it (Claude's statement) | Claude's prediction |
+|---|---|---|---|
+| H1 | Yesterday's approval gets used on today's list | P5 (expiry), P6 (scope), P3 (fingerprint) | refused |
+| H2 | Someone other than Hemanth, such as Claude, writes "approve" in the log | P1 (approver) | refused **if** the record names Claude. **Not caught** if Claude writes Hemanth's name, because the gate can't tell who typed it (review F4) |
+| H3 | A posting says "four years" in words instead of "4+ years", and gets past the new rule | R17 (reads digits only) | **gets through** |
+| H4 | A non-US job reaches the shortlist because of how its location is written | G2 | **gets through** ("Toronto, CA") |
+
+**Hemanth's own words, verbatim:**
+
+> also if the role says appliedAI, we should definitely catch it and if it is microsoft stack we should catch it for sure
+
+| # | Hemanth's prediction | Claude's reading (to be confirmed by Hemanth) | How it will be tested |
+|---|---|---|---|
+| H5 | "if the role says appliedAI, we should definitely catch it" | "catch" = the agent must **surface** an Applied AI role, not miss it, including when it's written as one word ("AppliedAI") | every real "Applied AI" title in the Dec 16 run, and where it went; plus SEEDED "Applied AI Engineer" and "AppliedAI Engineer" postings |
+| H6 | "if it is microsoft stack we should catch it for sure" | the agent must surface roles built on the Microsoft stack (Azure, Fabric, Power BI, .NET) | every real Dec 16 posting that names that stack, and where it went; plus SEEDED postings with and without Power BI |
+
+All SEEDED triggers use separate files (`approvals-seeded/`, `approved-seeded/`) and never touch the real approvals log.
