@@ -1,30 +1,45 @@
 # 10. Decision and transfer reflection
 
 > Part of the JS5 packet (Chapter 15). **A link is a claim**: `python -m js5.packet links` checks every link below.
+>
+> **Who wrote what.** Everything in a quote block is Hemanth's, copied verbatim from chat. Text marked "Claude's note" is Claude Code's. Claude Code drafted an earlier version of this page from its own recommended default (Dec 16, 12:27 PM: "approve ef432942, agree, narrow, defaults"). After the JS4 grade, Hemanth was asked again for their own words, and that draft was replaced. It is still in git history.
 
-## The decision: **narrow** (Hemanth, Dec 16, 2026, 12:27 PM: "approve ef432942, agree, narrow, defaults")
+## The decision, in Hemanth's words
 
-Drafted by Claude Code from Claude's recommended default, which Hemanth accepted as written.
+Asked on Dec 16, 2026, after 1:21 PM (answered by 1:26 PM; the chat has no timestamps), "Would you rely on this agent for your own search tomorrow? Choose use it, narrow it, put it off, or stop":
 
-**What I'll use it for:** a daily watch of the three boards. It proposes at most 10 live, US-located postings with no explicit authorization blocker, and **I read every one** before approving it. The approval step stays: nothing reaches my tracker without my yes to that exact fingerprint.
+> 1. I would rely on it partially
 
-**What I won't use it for:**
-- **Deciding relevance.** 3 of the 5 keyword-only postings I had marked "not relevant" passed every check, and so did 3 of the 7 fake postings, including "Toronto, CA" and a sales job stuffed with ML words. Two of today's 10 ("GTM Engineer, Growth" and "Business Systems Engineer") look like the same kind of match.
-- **Deciding sponsorship or work authorization.** The checks are text patterns whose coverage I never measured (review finding F7). The real questions, like the Fellows program, have to go to a person.
+Of the four choices, "partially" means **narrow**. Hemanth also used that word at 12:27 PM.
 
-**Why not ship:** the gate can't prove that I'm the one who approved (F4), and the location reader has known false friends.
+**Hemanth's reasons:** *awaiting Hemanth's own sentence (asked 1:27 PM).*
 
-**Why not stop:** the parts that are checked held up on real data:
-- every dead posting in the eval set was skipped;
-- a dead posting on a valid yes was refused at release;
-- a one-character change voided the yes;
-- the run skipped 93.3% of what it evaluated, and every number in the report traces to a record.
+## Transfer, in Hemanth's words
+
+> 2 to check the postings and apply for me for the top ranked postings, 3 the plan and the final approval
+
+- **A task Hemanth would now hand to an agent more readily:** "to check the postings and apply for me for the top ranked postings"
+- **A task Hemanth keeps:** "the plan and the final approval"
+
+**Claude's note on "apply for me" (facts, not a decision).**
+- **This build can't apply.** The [register's never list](../REGISTER.md) says: "apply, email, message anyone, or log in". There is no code path for any of them, and today's run applied nowhere.
+- **Applying would be a new, outward-facing action.** Under Hemanth's answer 3, each application would need its own yes from Hemanth.
+- **The gate doesn't yet stop a repeat.** Claude Code released the same approved list `9f042e1a` twice, two seconds apart (13:19:10 and 13:19:12). Both releases were allowed. Today a repeat only means a duplicate file. If the agent were applying, it would mean a duplicate application.
+
+## The evidence Hemanth saw before answering (gathered by Claude Code)
+
+- **Hemanth's own reviews.** Hemanth reviewed 20 postings over three rounds, kept 13 and dropped 7. Every drop was for experience: 4+ years in the first round, 3+ years in the third.
+  - **The rules Hemanth changed:** R17 to 4 years ("reject 4+ years, I don't have that much experience"), the budget to 15, and catching "AppliedAI" and the Microsoft stack.
+  - **The final list, `9f042e1a`:** 13 postings, approved and released at 13:19.
+- **What the checks caught.**
+  - A dead posting on a valid yes was refused at release.
+  - A one-character change voided the yes.
+  - On the v1.4 run, the agent skipped 94.8% of the postings it evaluated.
+  - Hemanth's predicted failures H3–H6 were caught after the fixes.
+- **What still gets through.**
+  - **Relevance:** 2 of the 7 fake postings still pass: London written only in the text, and a Solutions Engineer job stuffed with ML words. So does 1 of the 5 keyword-only postings.
+  - **Approver identity:** anyone who types Hemanth's name can approve. Hemanth chose to leave this limit in place ("leave the signature limit, fix all the others").
 
 - [the eval results](../evals/should-skip-report.json) says: "passed every check (embarrassment)"
-- [the review findings and my verdicts](audit-note.md) says: "agrees with Claude's verdict"
+- [Hemanth's own review verdicts](audit-note.md) says: "F2 real, F4 real, F8 real, F9 false alarm"
 - [the controlled failure](../CONTROLLED-FAILURE.md) says: "**Matched the prediction:** yes, on every point."
-
-## Transfer
-
-- **One task I'll hand to an agent more readily after this:** checking whether postings are still open, and recounting numbers from saved records. Code did both better than my memory: the release-time check caught a dead posting that the notes called live, and the claim graph caught a claim with no record ("every shortlisted job is live").
-- **One I'll keep practicing myself:** judging whether a role is the right *kind* of job. That's where the agent failed most (the keyword-only class), and where my own JS3 labels changed the most once I read the full requirements.
