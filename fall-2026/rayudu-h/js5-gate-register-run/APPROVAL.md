@@ -125,7 +125,7 @@ At release, the gate ends in exactly one of these:
 |---|---|---|---|
 | D1 | Who may approve | Hemanth Rayudu only, in chat, naming the fingerprint | accepted (Dec 16) |
 | D2 | When a proposal expires | 24 hours after it is built | accepted (Dec 16) |
-| D3 | Attention budget | 10 items per review | accepted (Dec 16) |
+| D3 | Attention budget | 10 items per review | accepted (Dec 16); **changed by Hemanth to 15**, see section 10 |
 | D4 | Location | any US location passes; outside the US only: skip; no country: defer | accepted (Dec 16) |
 | D5 | Escalation | E1 to the DSO, E2 to the recruiter, as in section 5 | accepted (Dec 16) |
 | D6 | Relevance | no new relevance rule; the keyword-only class is measured, and Hemanth catches it at review | accepted (Dec 16) |
@@ -135,3 +135,18 @@ At release, the gate ends in exactly one of these:
 - **It can't verify who typed the yes.** Anyone with write access to this folder could append an approval line. The record says who typed it (Claude Code, quoting Hemanth's chat message), and that is all it can say.
 - **It can't tell whether Hemanth read each posting** before approving it. The budget makes reading possible; it doesn't prove it happened.
 - **On Ashby, "live" means present in the board's full listing.** There is no per-job endpoint on the allow-list.
+
+## 10. Hemanth's own answers on D1–D6 (Dec 16, 2026, about 12:52 PM)
+
+The defaults above were accepted at 12:04 PM with "ok lets do it". After the JS4 grade, Hemanth was asked to go through each one again and keep or change it in their own words. **Their reply, verbatim:**
+
+> D1 keep, D2 keep, D3 15 per review, D4 any us location passes, D5 need F1-OPT sponsorship, D6 relevance is any AI Engineer role
+
+| # | Hemanth | What changed |
+|---|---|---|
+| D1 | keep | nothing |
+| D2 | keep | nothing |
+| D3 | **"15 per review"** | `BUDGET = 15` in `js5/gate.py`. The proposals already built and released today used 10. The next run proposes up to 15. Today Hemanth did review 15 postings (10, then 5) |
+| D4 | "any us location passes" | nothing; this is the rule as written, now in Hemanth's words |
+| D5 | "need F1-OPT sponsorship" | *being clarified with Hemanth (it can mean two different rules)* |
+| D6 | "relevance is any AI Engineer role" | *being clarified with Hemanth (as a title rule it would drop 6 of the 10 postings they approved)* |
