@@ -1,0 +1,25 @@
+# CONTRIBUTIONS — DayThread final project
+
+Who did what, kept as the work happens. Field labels follow the Frictional tool's CONTRIBUTIONS
+fields (`course_evidence.py` @ ad1df6f); the course repo has no template. Aditya's own judgments
+are recorded only when he gives them; until then they are marked pending. Related:
+[FRICTIONAL.md](FRICTIONAL.md) · [VERIFICATION.md](VERIFICATION.md).
+
+**Starting sources and licenses:**
+- Aditya's earlier DayThread work in this repo: the October pitch and replay ([final-project-film/](../final-project-film/README.md)) and the November plan ([final-project-film-2/](../final-project-film-2/README.md)). The replay fixture was drafted by Claude and adopted by Aditya (its `fixture.json` records this).
+- Course repository `nikbearbrown/info-7375-prompt-engineering-for-generative-ai` @ `5a2d1cb`: MIT License (root `LICENSE`, "Copyright (c) 2026 Rohit Ghumare"). Read-only reference; no course code copied so far.
+- Frictional `nikbearbrown/frictional` @ `ad1df6f`: no license file in that revision. Used only as an external review tool; none of its code is copied into this project.
+- Planned (license to be rechecked at install and recorded here): `distilbert/distilroberta-base` (Apache-2.0 per the Hugging Face API on 2026-11-23), PyTorch, Hugging Face Transformers.
+- This project's own license: not chosen yet (Aditya's decision).
+
+**What I personally attempted / built (Aditya):** pending Aditya's account. Recorded so far from earlier files only: the October prediction and review, the Film 2 plan decisions.
+
+**What Claude contributed (model identifier):** Claude Opus 5.5 (`claude-opus-5-5`) in the Claude Code VS Code extension, from 2026-12-16. Aditya to confirm the label his client displays. So far Claude: read the requirements, films and course materials; cloned the course repo and Frictional; wrote the private progress file and rubric checklist; drafted the six pre-build packet documents with Aditya's judgments left open; wrote the stub interface, blank acceptance-test scaffold, held-out schema and seal script; ran the checks in VERIFICATION.md; wrote the Claude's-observation entries in FRICTIONAL.md. Commits are made under the repository's configured identity (Aditya Raj) with a `Co-Authored-By: Claude` trailer; the trailer marks Claude-made changes.
+
+**Accepted, changed, or rejected (Aditya's decisions on Claude's suggestions):** pending, first checkpoint 2026-12-16.
+
+**Other people:** none so far. The stranger run will name its tester here.
+
+**What I can explain / what remains unclear (Aditya):** pending.
+
+**Evidence links / commit references:** [packet/](packet/brief.md), [tests/acceptance/](tests/acceptance/README.md), [eval/seal_heldout.py](eval/seal_heldout.py), [VERIFICATION.md](VERIFICATION.md); commit hashes are added once the commits exist.

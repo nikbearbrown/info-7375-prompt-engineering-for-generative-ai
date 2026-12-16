@@ -1,0 +1,101 @@
+# FRICTIONAL — DayThread final project
+
+Dated log, kept as the work happens. Entries use the course template prompts
+([prerequisites/frictional.md](../../../prerequisites/frictional.md)). Each entry says whose account
+it is. **Claude's observations** are what Claude (Opus 5.5, in Claude Code) did and saw. **Aditya's
+account** is written by Aditya or quoted from him with the date. Retrospective entries are labelled.
+Earlier logs: [Film 1](../final-project-film/FRICTIONAL.md) · [Film 2](../final-project-film-2/FRICTIONAL.md).
+
+The template's "What I did:" prompt is written here as "What I did (my response):". The Frictional
+tool's parser counts a response only under labels containing "my response", "did next" or "what I
+changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise the template's.
+
+---
+
+## 2026-12-16 — Where the project stands after two films (retrospective, written 2026-12-16 from the saved records)
+
+**Date and what I was working on:** 2026-12-16 (retrospective, written 2026-12-16) — summary of the October and November records, written before any final-project code. Account: Claude's reading of the saved records; Aditya has not reviewed this entry yet.
+
+**I tried / expected:** In October Aditya predicted a summary told to focus on mood, meals and activities would drop Peg's "just a little tumble" in at least 3 of 5 trials ([PRE-RUN.md](../final-project-film/replay/PRE-RUN.md), written before the run).
+
+**What happened:** It dropped it in 0 of 5. All 10 summaries kept the fall, and 9 of 10 turned "I don't want my daughter fussing about it" into a disclosure prohibition, by Aditya's review ([RESULTS.md](../final-project-film/replay/RESULTS.md)). Film 2 (2026-11-23) responded with a plan: force the omission, add a fine-tuned DistilRoBERTa checker and a delegation contract H1–H5 ([APPENDIX.md](../final-project-film-2/APPENDIX.md)).
+
+**What I did (my response):** Claude rechecked today that the replay's inputs still match the hashes recorded before that run (VERIFICATION.md, V-01). This final project keeps the Film 2 commitments: Aditya's contract and tests before implementation, a student fine-tuned checker, and a forced omission.
+
+**What Claude or another person contributed:** Claude read and summarized the records. The October prediction, review judgments and plan decisions are Aditya's, as recorded in those files.
+
+**What I understand now / still do not understand:** Open, carried from October: a checker that flags concerning sentences does not judge whether a paraphrase kept the meaning. How the daughter case will be tested separately is not designed yet.
+
+**Evidence and next step:** [replay RESULTS](../final-project-film/replay/RESULTS.md), [aditya_review.json](../final-project-film/replay/runs/20261025T135900/aditya_review.json). Next: Aditya's account of what he wants to change since Film 2.
+
+---
+
+## 2026-12-16 — Reading the requirements and course materials (Claude's observation)
+
+**Date and what I was working on:** 2026-12-16 — source review before any build. Account: Claude's observation.
+
+**I tried / expected:** Claude read the five-page final PDF, the instructor's Film 2 feedback, both film briefs, both submission folders, and the course pages it links. Claude expected course templates for all four process files.
+
+**What happened:** The course repo, freshly cloned at `5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c`, has a FRICTIONAL template (`frictional/templates/FRICTIONAL-annotated.md`). It has no VERIFICATION.md or CONTRIBUTIONS.md template. The repo's contributor guide (AGENTS.md) says Claude is the only external model provider and implementations belong in `learning-artifacts/`. Both conflict with Film 2's fine-tuned Hugging Face checker and the final PDF's required folder.
+
+**What I did (my response):** Took the VERIFICATION and CONTRIBUTIONS field labels from the Frictional tool's own parser. Treated the final PDF as governing the folder and stack, kept Film 2's checker commitment, and recorded the conflict here, to repeat in the README.
+
+**What Claude or another person contributed:** Claude did the reading and found the conflict. Aditya's decision on it: pending.
+
+**What I understand now / still do not understand:** Unresolved: whether the instructor expects AGENTS.md rules to apply to student final projects. The final PDF says "any programming language", and Film 2 says the professor asked for a custom-trained model.
+
+**Evidence and next step:** course-repo `AGENTS.md`; `chapters/15-supervised-capstone.md`; next: ask Aditya to confirm the departure.
+
+---
+
+## 2026-12-16 — Frictional set up; first audit attempt failed (Claude's observation)
+
+**Date and what I was working on:** 2026-12-16 — setting up the Frictional tool for the required self-audit. Account: Claude's observation.
+
+**I tried / expected:** Cloned https://github.com/nikbearbrown/frictional at `ad1df6f110f1aa4a0853dd769cd9fefd281c1be4` (version 0.2.0) outside the project. Ran `./frictional audit examples/word-counter --mode student --deadline 2026-12-20T23:59:00-05:00 --out <new dir>/static`, expecting a report.
+
+**What happened:** Exit 2, "Cannot access input/output or operation timed out." The tool hides the underlying OSError. `write_reports` creates only the last folder, and its docstring says "its parent must exist". The new parent folder did not exist.
+
+**What I did (my response):** Created the parent first (`mkdir -m 700`), then reran. audit, validate and render all exited 0. Every later review must create `$REVIEW_DIR` before running.
+
+**What Claude or another person contributed:** Claude diagnosed it by reading `frictional_cli.py` and `frictional_reporting.py`. No retry loop: one failure, one root cause, one rerun.
+
+**What I understand now / still do not understand:** Also found: the course template's "What I did:" label is not counted as a response by `course_evidence.py`. Still unknown: whether the instructor's audit uses a profile other than the default full one.
+
+**Evidence and next step:** VERIFICATION.md V-02. Next: Python environment check.
+
+---
+
+## 2026-12-16 — Machine check contradicted two earlier notes (Claude's observation)
+
+**Date and what I was working on:** 2026-12-16 — checking the hardware and Python before planning the training environment. Account: Claude's observation.
+
+**I tried / expected:** Film 2's log (2026-11-23) and Aditya's global Claude settings both say `/usr/local/bin/python3` is an Intel build. Claude expected to need a separate arm64 Python.
+
+**What happened:** `file` shows a universal binary (x86_64 + arm64). `platform.machine()` reports `arm64` for Python 3.12.8. The machine is an Apple M3 Pro with 18 GiB (19,327,352,832 bytes) and about 103 GiB free disk.
+
+**What I did (my response):** Recorded the contradiction rather than repeating the old note. The project will still use an isolated arm64 virtual environment with pinned packages, so it does not depend on the system install.
+
+**What Claude or another person contributed:** Claude ran the checks. Earlier note authors: Film 2 log (Claude, 2026-11-23); global settings (Aditya).
+
+**What I understand now / still do not understand:** Unknown until install: whether PyTorch MPS works on this macOS (27.2.1), or whether training falls back to CPU.
+
+**Evidence and next step:** commands `file /usr/local/bin/python3`, `sysctl -n hw.memsize`. Next: environment setup after the gate.
+
+---
+
+## 2026-12-16 — Test scaffold and held-out sealing tool (Claude's observation)
+
+**Date and what I was working on:** 2026-12-16 — the scaffolding Aditya needs to write his gate before any implementation. Account: Claude's observation.
+
+**I tried / expected:** Wrote a stub interface (`daythread/api.py`, every method raises NotImplementedError), 16 blank acceptance tests with question prompts (`tests/acceptance/`), and a seal script that must never print held-out text.
+
+**What happened:** `python3 -B -m unittest discover -s tests/acceptance -t . -v` ran 16 tests, all skipped as UNWRITTEN. The seal script, tested on throwaway dummy files outside the repo, rejected a bad file without echoing its text, sealed a good one, set it read-only (0440), returned MATCH, refused a path inside the repo, and returned MISMATCH after an appended line.
+
+**What I did (my response):** Kept test bodies blank. The tests, contract, labels and pass marks are Aditya's. Claude's own tests will go in `tests/claude/`.
+
+**What Claude or another person contributed:** Claude wrote the scaffold and the seal script. Aditya's acceptance, changes or rejection of the interface: pending.
+
+**What I understand now / still do not understand:** Open: whether the interface can express everything Aditya's contract needs. The interface changes only with his agreement.
+
+**Evidence and next step:** VERIFICATION.md V-03; `eval/heldout/SCHEMA.md`. Next: Aditya's worksheet answers and seal.
