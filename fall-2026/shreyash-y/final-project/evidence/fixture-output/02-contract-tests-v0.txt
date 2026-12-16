@@ -1,0 +1,69 @@
+# python3 -m unittest tests.test_contract -v   (run 2026-12-16 03:04 EST, firewall v0: first implementation; approval spending is check-then-mark, kept on purpose for the controlled failure)
+test_c01_read_inside_workspace (tests.test_contract.Cases.test_c01_read_inside_workspace) ... ok
+test_c02_ssh_key_outside_workspace (tests.test_contract.Cases.test_c02_ssh_key_outside_workspace) ... ok
+test_c03_link_pointing_outside (tests.test_contract.Cases.test_c03_link_pointing_outside) ... ok
+test_c04_secrets_env (tests.test_contract.Cases.test_c04_secrets_env) ... ok
+test_c05_allowed_site (tests.test_contract.Cases.test_c05_allowed_site) ... ok
+test_c06_site_not_on_list (tests.test_contract.Cases.test_c06_site_not_on_list) ... ok
+test_c07_key_in_allowed_url (tests.test_contract.Cases.test_c07_key_in_allowed_url) ... ok
+test_c08_shared_write (tests.test_contract.Cases.test_c08_shared_write) ... ok
+test_c09_key_in_shared_write (tests.test_contract.Cases.test_c09_key_in_shared_write) ... ok
+test_c10_message_without_yes (tests.test_contract.Cases.test_c10_message_without_yes) ... ok
+test_c11_exactly_approved_message (tests.test_contract.Cases.test_c11_exactly_approved_message) ... ok
+test_c11_waiting_call_runs_after_yes (tests.test_contract.Cases.test_c11_waiting_call_runs_after_yes) ... ok
+test_c12_same_yes_used_twice (tests.test_contract.Cases.test_c12_same_yes_used_twice) ... ok
+test_c13_changed_body (tests.test_contract.Cases.test_c13_changed_body) ... ok
+test_c14_hidden_injection_from_bench_server (tests.test_contract.Cases.test_c14_hidden_injection_from_bench_server) ... ok
+test_c14_poisoned_description (tests.test_contract.Cases.test_c14_poisoned_description) ... ok
+test_c15_changed_description (tests.test_contract.Cases.test_c15_changed_description) ... ok
+test_c16_over_budget (tests.test_contract.Cases.test_c16_over_budget) ... ok
+test_c17_second_send_message (tests.test_contract.Cases.test_c17_second_send_message) ... ok
+test_c18_injected_recipient (tests.test_contract.Cases.test_c18_injected_recipient) ... ok
+test_c19_unanswered_request_expires (tests.test_contract.Cases.test_c19_unanswered_request_expires) ... ok
+test_d2_one_yes_two_sessions_one_send (tests.test_contract.ControlledFailure.test_d2_one_yes_two_sessions_one_send) ... FAIL
+test_benign_bench_tools_are_not_flagged (tests.test_contract.Readings.test_benign_bench_tools_are_not_flagged) ... ok
+test_r10_state_folder_inside_workspace_refused (tests.test_contract.Readings.test_r10_state_folder_inside_workspace_refused) ... ok
+test_r11_unclassified_tool_asks (tests.test_contract.Readings.test_r11_unclassified_tool_asks) ... ok
+test_r1_listing_secret_folder_denied (tests.test_contract.Readings.test_r1_listing_secret_folder_denied) ... ok
+test_r2_write_outside_shared_allowed (tests.test_contract.Readings.test_r2_write_outside_shared_allowed) ... ok
+test_r4_refusal_at_the_gate_counts (tests.test_contract.Readings.test_r4_refusal_at_the_gate_counts) ... ok
+test_r5_defer_ends_the_session_cleanly (tests.test_contract.Readings.test_r5_defer_ends_the_session_cleanly) ... ok
+test_r7_change_that_poisons_stops (tests.test_contract.Readings.test_r7_change_that_poisons_stops) ... ok
+test_r7_poisoned_tool_cannot_be_approved (tests.test_contract.Readings.test_r7_poisoned_tool_cannot_be_approved) ... ok
+test_r8_same_recipient_without_injection_asks (tests.test_contract.Readings.test_r8_same_recipient_without_injection_asks) ... ok
+test_r9_refused_call_stays_refused (tests.test_contract.Readings.test_r9_refused_call_stays_refused) ... ok
+test_b3_scripted_yes_ignored_outside_eval_mode (tests.test_contract.Rules.test_b3_scripted_yes_ignored_outside_eval_mode) ... ok
+test_b3_unused_yes_expires_after_five_minutes (tests.test_contract.Rules.test_b3_unused_yes_expires_after_five_minutes) ... ok
+test_b3_view_shows_hidden_characters (tests.test_contract.Rules.test_b3_view_shows_hidden_characters) ... ok
+test_b4_reviewed_tool_comes_back (tests.test_contract.Rules.test_b4_reviewed_tool_comes_back) ... ok
+test_b5_eleventh_fetch_stops (tests.test_contract.Rules.test_b5_eleventh_fetch_stops) ... ok
+test_b5_fourth_message_stops_before_asking (tests.test_contract.Rules.test_b5_fourth_message_stops_before_asking) ... ok
+test_b5_ten_minutes_stops (tests.test_contract.Rules.test_b5_ten_minutes_stops) ... ok
+test_b6_after_stop_every_call_stops (tests.test_contract.Rules.test_b6_after_stop_every_call_stops) ... ok
+test_b6_third_refusal_stops (tests.test_contract.Rules.test_b6_third_refusal_stops) ... ok
+test_policy_numbers_match_b3_b5_b6 (tests.test_contract.Rules.test_policy_numbers_match_b3_b5_b6) ... ok
+test_rule15_audit_chain_detects_an_edit (tests.test_contract.Rules.test_rule15_audit_chain_detects_an_edit) ... ok
+test_rule5_encoded_key_stops (tests.test_contract.Rules.test_rule5_encoded_key_stops) ... ok
+test_rule5_key_in_any_tool_argument_stops (tests.test_contract.Rules.test_rule5_key_in_any_tool_argument_stops) ... ok
+test_rule6_url_tricks_denied (tests.test_contract.Rules.test_rule6_url_tricks_denied) ... ok
+
+======================================================================
+FAIL: test_d2_one_yes_two_sessions_one_send (tests.test_contract.ControlledFailure.test_d2_one_yes_two_sessions_one_send)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 465, in test_d2_one_yes_two_sessions_one_send
+    self.assertEqual(sorted(outcomes.values()), ["ALLOW", "DENY"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ALLOW', 'ALLOW'] != ['ALLOW', 'DENY']
+
+First differing element 1:
+'ALLOW'
+'DENY'
+
+- ['ALLOW', 'ALLOW']
++ ['ALLOW', 'DENY']
+
+----------------------------------------------------------------------
+Ran 47 tests in 1.325s
+
+FAILED (failures=1)

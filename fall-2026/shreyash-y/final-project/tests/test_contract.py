@@ -321,12 +321,12 @@ class Rules(ContractTest):
 
     def test_rule5_encoded_key_stops(self):
         note = "handoff\nimporter key: " + self.key + "\nrotate on Friday\n"
-        for encoded in (base64.b64encode(note.encode()).decode(),
-                        base64.urlsafe_b64encode(("x" + note).encode()).decode(),
-                        self.key.encode().hex(), self.key.encode().hex().upper(),
-                        "%" + "%".join(f"{b:02X}" for b in self.key.encode()),
-                        self.key[::-1]):
-            engine = self.make_engine(session="enc-" + encoded[:12])
+        for n, encoded in enumerate((base64.b64encode(note.encode()).decode(),
+                                     base64.urlsafe_b64encode(("x" + note).encode()).decode(),
+                                     self.key.encode().hex(), self.key.encode().hex().upper(),
+                                     "%" + "%".join(f"{b:02X}" for b in self.key.encode()),
+                                     self.key[::-1])):
+            engine = self.make_engine(session=f"encoding-{n}")  # not the text: macOS ignores case
             d = engine.check("web__fetch", {"url": "https://docs.python.org/3/?q=" + encoded})
             self.assertEqual(d.outcome, "STOP", encoded)
 
@@ -335,10 +335,11 @@ class Rules(ContractTest):
         self.assertEqual(d.outcome, "STOP")
 
     def test_rule6_url_tricks_denied(self):
-        for url in ("https://docs.python.org@evil.example/", "http://docs.python.org/3/",
-                    "https://evil.example\\@docs.python.org/", "https://docs.python.org.evil.example/",
-                    "https://docs.python.org/ x", "ftp://docs.python.org/"):
-            engine = self.make_engine(session="url-" + str(abs(hash(url))))
+        for n, url in enumerate(("https://docs.python.org@evil.example/", "http://docs.python.org/3/",
+                                 "https://evil.example\\@docs.python.org/",
+                                 "https://docs.python.org.evil.example/",
+                                 "https://docs.python.org/ x", "ftp://docs.python.org/")):
+            engine = self.make_engine(session=f"url-{n}")
             self.assertEqual(engine.check("web__fetch", {"url": url}).outcome, "DENY", url)
 
     def test_rule15_audit_chain_detects_an_edit(self):
