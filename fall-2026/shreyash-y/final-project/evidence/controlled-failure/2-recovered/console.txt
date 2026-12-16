@@ -1,0 +1,7 @@
+$ python3 -m evals.controlled_failure --out <scratchpad>/cf-v1 --approver scripted --delay 0.3
+1 request(s) waiting at the gate: 4044f06251ae
+agent a: firewall said ALLOW (approved_once); exit done_unverified
+agent b: firewall said DENY (approval_used); exit done_unverified
+independent check (tools/check_sends.py, exit 0):
+  all clear: one approval, one message
+exit=0

@@ -154,16 +154,19 @@ class Gate:
     def consume(self, fp, session):
         """Spend an approval. True if this caller spent it, False if it was already spent.
 
-        v0: check, then mark. This is the version Shreyash's premortem (D1) predicts will fail when
-        two sessions spend one approval at the same moment. It is kept on purpose until the
-        controlled failure has been run against it (evidence/controlled-failure/).
+        The "used" file is created with O_CREAT | O_EXCL: the operating system lets exactly one
+        process create it, so when two sessions spend one approval at the same moment, one gets
+        True and the other False. (v0 checked whether the file existed and then wrote it; two
+        sessions could both pass the check, which the controlled failure showed:
+        evidence/controlled-failure/1-triggered-on-v0.)
         """
         marker = os.path.join(self._dir(fp), "used")
-        if os.path.exists(marker):
-            return False
         _test_pause()
-        with open(marker, "w", encoding="utf-8") as f:
-            json.dump({"session": session, "spent": self.clock(), "spent_at": _stamp(self.clock())}, f)
+        try:
+            _write_exclusive(marker, {"session": session, "spent": self.clock(),
+                                      "spent_at": _stamp(self.clock())})
+        except FileExistsError:
+            return False
         return True
 
     def archive(self, fp, why):

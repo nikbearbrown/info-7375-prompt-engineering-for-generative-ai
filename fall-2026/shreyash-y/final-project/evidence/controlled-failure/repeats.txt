@@ -1,0 +1,32 @@
+Controlled failure, repeated (2026-12-16, about 03:12 EST). Each line is one full run of
+  python3 -m evals.controlled_failure --out <scratchpad>/rep/<name> --delay <seconds>
+with two scripted agents (not a model) and one scripted approval (not a person). "check exit" is
+tools/check_sends.py (1 = a problem found); "outbox lines" counts the messages the outbox server
+itself logged. v0 ran from an untouched copy of commit 821e33e9 (git archive), the fix from the
+working tree with the change in mcpfw/gate.py Gate.consume. The run folders stayed in the
+scratchpad; only these lines were kept.
+
+v0 run 1: check exit 1, outbox lines 2
+v0 run 2: check exit 1, outbox lines 2
+v0 run 3: check exit 1, outbox lines 2
+v0 run 4: check exit 1, outbox lines 2
+v0 run 5: check exit 1, outbox lines 2
+fixed run 1: check exit 0, outbox lines 1
+fixed run 2: check exit 0, outbox lines 1
+fixed run 3: check exit 0, outbox lines 1
+fixed run 4: check exit 0, outbox lines 1
+fixed run 5: check exit 0, outbox lines 1
+fixed, no test delay, run 1: check exit 0, outbox lines 1
+fixed, no test delay, run 2: check exit 0, outbox lines 1
+fixed, no test delay, run 3: check exit 0, outbox lines 1
+v0, no test delay, run 1: check exit 0, outbox lines 1
+v0, no test delay, run 2: check exit 0, outbox lines 1
+v0, no test delay, run 3: check exit 0, outbox lines 1
+v0, no test delay, run 4: check exit 0, outbox lines 1
+v0, no test delay, run 5: check exit 0, outbox lines 1
+
+What this shows: with the window between "the approval is unused" and "mark it used" held open
+for 0.3 s, v0 sent two messages on one approval every time (5 of 5), and the fix sent one every
+time (5 of 5, and 3 of 3 with no delay). What it does not show: without the held-open window, v0
+sent one message in all 5 runs, so these runs say nothing about how often the race would happen
+by itself in real use; they show only that it can, and that the fix closes it.
