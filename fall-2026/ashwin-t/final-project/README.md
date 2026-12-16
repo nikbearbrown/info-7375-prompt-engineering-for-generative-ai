@@ -102,17 +102,18 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 539 tests` · `OK` · under Python 3.9.6 and 3.15.3 both |
-| `python3 scripts/claimcheck.py` | exit `1`: `links: 413 checked, 6 broken; files: 13 expected, 0 missing` |
+| `python3 -m unittest` | `Ran 580 tests` · `OK` · under Python 3.9.6 and 3.15.3 both |
+| `python3 scripts/claimcheck.py` | exit `1`: 6 broken links, 13 contract paths expected, 0 missing. The link total is deliberately not quoted here — it changed between two runs five minutes apart |
 | `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | exit `0`, manifest written, 8 evidence records, `proposal_id: pr-0001` |
 | `python3 -m agent tools` | the three read-only tools, and nothing else |
 | `python3 eval/harness.py --split held-out …` | ran; **0 runs found for 7 scenarios** — no evaluation has been performed yet |
 
-**Do not quote that table.** Both counts moved several times on the day it was written, as documents
-and tests were still landing: the suite went 363 → 459 → 539 in under an hour. The row is a record
-of one run at one moment, not a property of the repository. Run the two commands yourself; that is
-what they are for, and `claimcheck` exists precisely because numbers written into prose go stale
-while the prose keeps asserting them.
+**Do not quote that table.** Both counts moved repeatedly on the day it was written, as documents
+and tests were still landing: the suite went 363 → 459 → 539 → 580 inside an hour, and the link
+count went 18 → 200 → 414 alongside it. The table records one run at one moment; it is not a
+property of the repository. Run the two commands yourself — that is what they are for, and
+`claimcheck` exists precisely because a number written into prose goes stale while the prose goes
+on asserting it.
 
 The six broken links `claimcheck` reports are real and are named in its output. Five of them point
 at two documents that have not been written (`packet/brief.md`,

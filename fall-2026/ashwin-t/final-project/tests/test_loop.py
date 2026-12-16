@@ -217,7 +217,8 @@ class TestSupportedRun(unittest.TestCase):
             claims = json.load(h)
         for claim in claims:
             # The checker sets this (CONTRACT.md 3.3); the loop must not.
-            self.assertEqual(claim["citation_status"], "missing")
+            # null, never a verdict (C-005).
+            self.assertIsNone(claim["citation_status"])
             # A human sets this (CONTRACT.md 2.2); code must never.
             self.assertIsNone(claim["support_label"])
 
@@ -415,6 +416,129 @@ class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
             self.assertIn(name, prompt)
 
 
+class TestLoopWritesNoVerdict(unittest.TestCase):
+    """docs/CONTRACT-CHANGES.md C-005, and CONTRACT.md 2.2.
+
+    `citation_status` is set by the checker, in code. `support_label` is set
+    by a human. The loop is entitled to write neither, and the value it does
+    write must be distinguishable from all three verdicts -- not one of them
+    wearing the word "placeholder".
+
+    General over every claim of every run, not a single hard-coded case: the
+    defect this replaces was uniform across four claims and a test pinned to
+    one of them would have passed just as happily.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def _claims_from_disk(self, run_id, transcript_path, **overrides):
+        kwargs = dict(
+            run_dir=RUN_DIR,
+            scenario_id="stale-cache-01",
+            run_id=run_id,
+            adapter="replay",
+            transcript=transcript_path,
+            now=fixed_now,
+            clock=FakeClock([0.0]),
+            evidence_root=os.path.join(self.tmp, run_id),
+        )
+        kwargs.update(overrides)
+        loop_module.run(**kwargs)
+        path = os.path.join(
+            self.tmp, run_id, "runs", run_id, "claims.json"
+        )
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+
+    def test_every_claim_on_disk_has_a_null_citation_status(self):
+        claims = self._claims_from_disk(
+            "verdict-0001", os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json")
+        )
+        self.assertTrue(claims, "the run produced no claims to check")
+        for claim in claims:
+            with self.subTest(claim=claim["claim_id"]):
+                self.assertIsNone(claim["citation_status"])
+                self.assertIsNone(claim["support_label"])
+
+    def test_no_claim_ever_carries_a_verdict_string(self):
+        # Stated as the prohibition itself, so it keeps holding if the null
+        # sentinel is ever replaced by some other non-verdict value.
+        claims = self._claims_from_disk(
+            "verdict-0002", os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json")
+        )
+        for claim in claims:
+            self.assertNotIn(claim["citation_status"], loop_module.CITATION_VERDICTS)
+
+    def test_the_prohibition_holds_across_several_transcripts(self):
+        for index, name in enumerate(("abstain", "messy-output", "denied-tool")):
+            with self.subTest(transcript=name):
+                claims = self._claims_from_disk(
+                    "verdict-multi-%d" % index, transcript(name), step_budget=6
+                )
+                for claim in claims:
+                    self.assertIsNone(claim["citation_status"])
+                    self.assertNotIn(
+                        claim["citation_status"], loop_module.CITATION_VERDICTS
+                    )
+
+    def test_a_model_supplied_verdict_is_discarded(self):
+        # The model does not get to grade its own citations either.
+        claims = loop_module._number_claims(
+            [
+                {"text": "a", "cites": ["ev-0001"], "citation_status": "verified"},
+                {"text": "b", "cites": ["ev-0002"], "citation_status": "mismatched"},
+                {"text": "c", "cites": ["ev-0003"], "citation_status": "missing"},
+            ]
+        )
+        self.assertEqual(len(claims), 3)
+        for claim in claims:
+            self.assertIsNone(claim["citation_status"])
+
+    def test_null_is_distinguishable_from_every_verdict(self):
+        # The property C-005 actually needs: "not yet checked" must not be
+        # confusable with any conclusion.
+        self.assertNotIn(None, loop_module.CITATION_VERDICTS)
+        self.assertEqual(
+            loop_module.CITATION_VERDICTS, ("verified", "missing", "mismatched")
+        )
+
+    def test_the_checker_still_fills_the_verdict_in(self):
+        # Round trip: the loop leaves it null, the checker sets it. If this
+        # fails, null broke the hand-off and the fix traded one bug for
+        # another.
+        gate_path = os.path.join(PROJECT_ROOT, "agent", "checker.py")
+        if not os.path.isfile(gate_path):
+            self.skipTest("agent/checker.py belongs to another workstream")
+        from agent import checker
+
+        run_id = "verdict-roundtrip"
+        root = os.path.join(self.tmp, run_id)
+        loop_module.run(
+            run_dir=RUN_DIR,
+            scenario_id="stale-cache-01",
+            run_id=run_id,
+            adapter="replay",
+            transcript=os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json"),
+            now=fixed_now,
+            clock=FakeClock([0.0]),
+            evidence_root=root,
+        )
+        folder = os.path.join(root, "runs", run_id)
+        with open(os.path.join(folder, "claims.json"), "r", encoding="utf-8") as h:
+            claims = json.load(h)
+        with open(os.path.join(folder, "evidence.json"), "r", encoding="utf-8") as h:
+            evidence = json.load(h)
+        for claim in claims:
+            self.assertIsNone(claim["citation_status"])
+        verified = checker.verify(claims, evidence, root=folder)
+        for claim in verified:
+            self.assertIn(claim["citation_status"], loop_module.CITATION_VERDICTS)
+            # And the checker still does not touch the human's field.
+            self.assertIsNone(claim["support_label"])
+
+
 class TestScrub(unittest.TestCase):
     """`loop.scrub` is the backstop for the path-leak channel."""
 
@@ -587,7 +711,7 @@ class TestRunFolderHandoff(unittest.TestCase):
         )
         for claim in claims:
             self.assertIsNone(claim["support_label"])
-            self.assertEqual(claim["citation_status"], "missing")
+            self.assertIsNone(claim["citation_status"])
 
     def test_evidence_json_locators_resolve_to_the_recorded_hashes(self):
         # The property the checker re-tests across the whole system: 1-based

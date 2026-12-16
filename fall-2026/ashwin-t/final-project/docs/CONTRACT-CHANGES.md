@@ -193,3 +193,56 @@ matters for an approval. The defect was the loop forging it, not the harness rea
 harness agrees on the same run; the harness reports `unchecked` rather than `verified` when no verdict
 and no checker exist; and `evidence/runs/demo-integration` is re-run so the committed artifact stops
 carrying four false verdicts.
+
+---
+
+## C-006 — a third model adapter: `ollama`
+
+**Raised by:** the loop/model workstream, 2026-12-16, which implemented the adapter and then flagged
+that doing so required this entry.
+**Status:** accepted. Contract §3.1 amended.
+
+§3.1 named two adapters and said plainly: *"Adding a third is a contract change."* It is now three.
+
+**What was added.** An `ollama` adapter speaking to a local Ollama daemon over loopback. Installed and
+verified on this machine on 2026-12-16: `qwen2.5:7b`, 4.7 GB, responding.
+
+**Why a local model rather than the `anthropic` adapter we already had.** Model access had been the
+project's open question since the November film, where B18 said on screen that a university seat covers
+the assistant and not API calls from code. It was still open a month later. A local model closes it
+without credits, and three consequences follow that are worth more than the convenience:
+
+1. **The evaluation leaves no data on the network.** Prompts carry evidence content — up to 200,000
+   characters of it in the baseline arm. With `ollama` the destination is `localhost:11434`. See
+   [DATA-POLICY.md](DATA-POLICY.md) §1.
+2. **Anyone can reproduce it** without an account, a key or a budget.
+3. **The claim "targets a model interface, not a vendor" is now demonstrated rather than asserted** —
+   there are two live adapters behind one interface, not one adapter and an intention.
+
+**Determinism.** `temperature` 0.0 and `seed` 0 by default, with every parameter recorded per call
+alongside the model version the provider reports. An evaluation whose generation settings are not
+recorded cannot be rerun, and a result that cannot be rerun is not evidence.
+
+`num_ctx` is 8192 rather than Ollama's default 2048. At 2048 a prompt carrying a dozen evidence records
+is silently truncated, and the agent would look incompetent for a reason nothing in the transcript
+would reveal — a quiet failure wearing the shape of a real result, which is the pattern this project
+keeps catching in itself.
+
+**Strict mode.** `complete(..., strict=True)` raises rather than degrading. A live evaluation that
+quietly falls back to replaying a hand-written transcript would be fabricated data. Every record states
+the adapter that *actually* served the call, never the one requested.
+
+**What this does not change.** `replay` stays the default, `urllib` is still imported lazily, and the
+whole suite still runs offline with no daemon and no key. The `anthropic` adapter stays in the code and
+is **not used for this project's evaluation**; DATA-POLICY §1 says why.
+
+**Operational note, not a contract term.** A cold first call on this machine took **55.1 s wall** for a
+45 ms generation — almost entirely model load; the next call took 3.9 s. `loop.DEFAULT_TIME_BUDGET_S`
+is 60 s, which is correct for `replay` and would let one cold step consume an entire run. Live
+evaluations must pass an explicit `--time-budget` (≥600 s for a 12-step run here) or warm the model
+before the clock starts. Recorded here because the first live run would otherwise fail for a reason
+that has nothing to do with the agent.
+
+**Tests required and present:** happy path, config precedence, and six failure kinds
+(`connection_refused`, `timeout`, `http_error`, `bad_json`, `empty_response`, `not_configured`), all
+stubbed so the suite never opens a socket. An empty generation counts as a failure, not an answer.

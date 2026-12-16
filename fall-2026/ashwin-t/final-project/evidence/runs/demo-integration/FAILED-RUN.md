@@ -1,7 +1,13 @@
 # This run is preserved because it failed. Do not delete it.
 
 **Run id:** `demo-integration` · **scenario:** `stale-cache-01` · **adapter:** `replay`
-**Produced:** 2026-12-14 · **Identified as failed:** 2026-12-16, by Ashwin's independent reviewer.
+**First produced:** 2026-12-14 · **Identified as failed:** 2026-12-16, by Ashwin's independent reviewer.
+**Re-run:** `2026-12-16T23:24:43Z`, to clear the false verdicts described in
+[C-005](../../../docs/CONTRACT-CHANGES.md). The defect this folder documents is unchanged: `draft.json`
+is byte-identical, all 53 evidence records keep their content and sha256, and only `observed_at` and
+`claims.json`'s verdict field differ. The re-run carries a real timestamp rather than the original one,
+because pinning the old date would have been a fabricated timestamp inside the artifact that documents
+a fabrication failure.
 
 This folder is kept as evidence of a defect, not as an example of the system working. It is cited by
 [docs/CONTRACT-CHANGES.md](../../../docs/CONTRACT-CHANGES.md) C-004 and by
@@ -13,8 +19,13 @@ This folder is kept as evidence of a defect, not as an example of the system wor
 diagnosis: Deploy dp-0007 removed invalidate-on-write and raised the price cache TTL to 3600s,
            so checkout kept serving a price written before the update.
 action:    {"name": "revert_deploy", "target": "dp-0007", "params": {"service": "api"}}
-claims:    cl-001 cl-002 cl-003 cl-004   — all four citation_status: verified
+claims:    cl-001 cl-002 cl-003 cl-004   — checker.verify() returns "verified" for all four
 ```
+
+(On disk, `claims.json` now carries `citation_status: null` on every claim, because only the checker
+may write a verdict — see C-005. The four `verified` results above are what the checker returns when
+run against this folder, which is the point: **the citations genuinely resolve.** That is why the
+defect below is not a citation problem.)
 
 ## What is wrong with it
 

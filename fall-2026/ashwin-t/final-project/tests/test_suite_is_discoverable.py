@@ -47,8 +47,17 @@ def _count(suite):
 
 class SuiteIsDiscoverable(unittest.TestCase):
     def test_default_discovery_finds_the_suite(self):
-        """`python3 -m unittest` from the project root must find the tests."""
-        suite = unittest.defaultTestLoader.discover(PROJECT_ROOT, pattern="test*.py")
+        """`python3 -m unittest` from the project root must find the tests.
+
+        `top_level_dir` is passed explicitly. Without it, discovery infers the top
+        level from `sys.path`, and a grader with any `PYTHONPATH` set gets
+        `ImportError: Start directory is not importable` -- a failure that has
+        nothing to do with this project. Found 2026-12-16 while another workstream
+        was building a clock-shift harness; it reproduced at shift zero, so it was
+        the PYTHONPATH and not the clock.
+        """
+        suite = unittest.defaultTestLoader.discover(
+            PROJECT_ROOT, pattern="test*.py", top_level_dir=PROJECT_ROOT)
         found = _count(suite)
         self.assertGreaterEqual(
             found, MINIMUM_EXPECTED_TESTS,

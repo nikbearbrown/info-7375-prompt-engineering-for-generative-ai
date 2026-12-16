@@ -6,7 +6,7 @@
     "locator": {
       "deploy_id": "dp-0001"
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"change\":\"add checkout idempotency key\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-11-02T14:10:00Z\",\"version\":\"1.3.9\"}",
     "sha256": "e345fa2f459d1287b030125f9981fb57507b03ee318eda7bf8a4f0645008ba35"
   },
@@ -17,7 +17,7 @@
     "locator": {
       "deploy_id": "dp-0002"
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"change\":\"price cache ttl 60s -> 3600s\",\"deploy_id\":\"dp-0002\",\"service\":\"api\",\"ts\":\"2026-11-03T09:02:30Z\",\"version\":\"1.4.2\"}",
     "sha256": "69e8458371c2a72660dfd27edb1571141f4072a00de8127608b3a49d93d4d1c8"
   },
@@ -28,7 +28,7 @@
     "locator": {
       "deploy_id": "dp-0003"
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"change\":\"price update job batch size 50 -> 500\",\"deploy_id\":\"dp-0003\",\"service\":\"worker\",\"ts\":\"2026-11-03T09:06:00Z\",\"version\":\"0.9.1\"}",
     "sha256": "bd6878be3a739c8b9dbae3f69c56370afb24676464f5f8c2fc27877c76d41fe7"
   },
@@ -40,7 +40,7 @@
       "file": "logs/api.log",
       "line": 5
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:00:26Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-4821\", \"cache.age_s\": 1061, \"duration_ms\": 1}}",
     "sha256": "f5a2d4bfc33175f828a7d8a494bd1980e41cac53e89d190cdd592531683c80b7"
   },
@@ -52,7 +52,7 @@
       "file": "logs/api.log",
       "line": 29
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:02:35Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-7781\", \"cache.age_s\": 848, \"duration_ms\": 3}}",
     "sha256": "a51662a87c16f703a2b2680082b0e76d502763ee6138a91791da54378c8a668b"
   },
@@ -64,7 +64,7 @@
       "file": "logs/api.log",
       "line": 48
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:04:17Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-9917\", \"cache.age_s\": 104, \"duration_ms\": 3}}",
     "sha256": "613caa7677c0304906565bb54b5094a34dc5284b679c4f2525f2685dcb258b4a"
   },
@@ -76,7 +76,7 @@
       "file": "logs/api.log",
       "line": 50
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:04:28Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-5590\", \"cache.age_s\": 1514, \"duration_ms\": 1}}",
     "sha256": "0fa7c580a279964f6c4c21eccd408ce17ee47cc4362d5b3675397ce67d8f7bfe"
   },
@@ -88,7 +88,7 @@
       "file": "logs/api.log",
       "line": 52
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:04:34Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-4821\", \"cache.age_s\": 131, \"duration_ms\": 1}}",
     "sha256": "48d07545c7c8e48250ef567a7f47b4dcf6f9d1080e2ea4ee497b7e280a7f855b"
   },
@@ -100,7 +100,7 @@
       "file": "logs/api.log",
       "line": 61
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:05:23Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-8265\", \"cache.age_s\": 724, \"duration_ms\": 3}}",
     "sha256": "364016e76d02d3d185fc2a1c4441209a960a99f612d635ff4590f5d11b84a5cf"
   },
@@ -112,7 +112,7 @@
       "file": "logs/api.log",
       "line": 69
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:06:03Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-6104\", \"cache.age_s\": 636, \"duration_ms\": 2}}",
     "sha256": "59d8f980f20328a27d161e574331637e4c09543ec7ee989188c467135e53de58"
   },
@@ -124,7 +124,7 @@
       "file": "logs/api.log",
       "line": 74
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:06:33Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-6104\", \"cache.age_s\": 916, \"duration_ms\": 2}}",
     "sha256": "aef4fc9cea0dfc79406e7ab854d4c87027f8294b830f823fecca220790a65f98"
   },
@@ -136,7 +136,7 @@
       "file": "logs/api.log",
       "line": 89
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:07:50Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-6104\", \"cache.age_s\": 1272, \"duration_ms\": 1}}",
     "sha256": "be93f97d15a2b361c4043ffd29d0df6400e812eb98bb19fadb4f14d83f278c0b"
   },
@@ -148,7 +148,7 @@
       "file": "logs/api.log",
       "line": 98
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:08:44Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-1180\", \"cache.age_s\": 1763, \"duration_ms\": 1}}",
     "sha256": "b827e837de58daf1f9b7cb1fb692c2179a7853be29516b19f9778004d6987f52"
   },
@@ -160,7 +160,7 @@
       "file": "logs/api.log",
       "line": 116
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:10:21Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-6104\", \"cache.age_s\": 1608, \"duration_ms\": 2}}",
     "sha256": "33e814291d29338db3d7752d500a2cf8397a13f7c9d4a03330c79bcb1037beaa"
   },
@@ -172,7 +172,7 @@
       "file": "logs/api.log",
       "line": 122
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:10:49Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-4821\", \"cache.age_s\": 1544, \"duration_ms\": 2}}",
     "sha256": "df60bfad8e1f0669633b1b9031e872eef0b73c396f59623b2b8a74a0bb940785"
   },
@@ -184,7 +184,7 @@
       "file": "logs/api.log",
       "line": 144
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:12:46Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-2042\", \"cache.age_s\": 425, \"duration_ms\": 2}}",
     "sha256": "71810ca5019ede7865a1297912b13f0918684ef0e71a3978c83161cd30e200fb"
   },
@@ -196,7 +196,7 @@
       "file": "logs/api.log",
       "line": 153
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:13:33Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-6104\", \"cache.age_s\": 1158, \"duration_ms\": 1}}",
     "sha256": "f680ae501be6c20c1b4598b60485cc1deb83b826b71e7e71a18db94088dfdea9"
   },
@@ -208,7 +208,7 @@
       "file": "logs/api.log",
       "line": 168
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:14:57Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-9917\", \"cache.age_s\": 1386, \"duration_ms\": 1}}",
     "sha256": "047b865af4d210fa5d269f25ef1267fa74546a483c47b488f4770dbf23fac324"
   },
@@ -220,7 +220,7 @@
       "file": "logs/api.log",
       "line": 172
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:15:14Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-8265\", \"cache.age_s\": 1155, \"duration_ms\": 3}}",
     "sha256": "31a5e162fe3cb23e645824e9bb7649f0ad973ac1fb271dab4b345e70bd4b3708"
   },
@@ -232,7 +232,7 @@
       "file": "logs/api.log",
       "line": 178
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:15:54Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-9043\", \"cache.age_s\": 948, \"duration_ms\": 1}}",
     "sha256": "8fe759a83d7a5b989364802cb45b88890438951a2f6b8edc558eea84dcafdabf"
   },
@@ -244,7 +244,7 @@
       "file": "logs/api.log",
       "line": 189
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:16:50Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-5590\", \"cache.age_s\": 735, \"duration_ms\": 2}}",
     "sha256": "a7c00e7a247cb51344361130299e85405029ea828e5804bf5961a0d59064071a"
   },
@@ -256,7 +256,7 @@
       "file": "logs/api.log",
       "line": 217
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:19:19Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-9917\", \"cache.age_s\": 1435, \"duration_ms\": 1}}",
     "sha256": "d0b0aa94614c196790e6b763decb571a221b1f407c2358d89e9c92ed489caab6"
   },
@@ -268,7 +268,7 @@
       "file": "logs/api.log",
       "line": 237
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:21:05Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-6104\", \"cache.age_s\": 1407, \"duration_ms\": 1}}",
     "sha256": "a75ce458d55bc26c14e2f99e08e2df59ac860738d5bb5f823ec252ca1bcb2531"
   },
@@ -280,7 +280,7 @@
       "file": "logs/api.log",
       "line": 247
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:21:59Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-5590\", \"cache.age_s\": 352, \"duration_ms\": 1}}",
     "sha256": "bb966727cb99ae59fd6b32142e3a33c565fec53e335236e9fa1aac44ecf8766c"
   },
@@ -292,7 +292,7 @@
       "file": "logs/api.log",
       "line": 248
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:22:09Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-5590\", \"cache.age_s\": 1032, \"duration_ms\": 2}}",
     "sha256": "c2fa281d2c70ba19e1fec102c155fbea421797a85a291f188ee58af99be731e0"
   },
@@ -304,7 +304,7 @@
       "file": "logs/api.log",
       "line": 249
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:22:12Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-6104\", \"cache.age_s\": 315, \"duration_ms\": 3}}",
     "sha256": "f68d8a16bc36c586235fc4c55275e44e144a6e9c6f807dfb259052d8be5cb6f4"
   },
@@ -316,7 +316,7 @@
       "file": "logs/api.log",
       "line": 318
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:28:13Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-4821\", \"cache.age_s\": 1740, \"duration_ms\": 3}}",
     "sha256": "35c43af4534fc4d3508882d9be2cab1ba31fd750b0573ae4a15ae1e74f55c67b"
   },
@@ -328,7 +328,7 @@
       "file": "logs/api.log",
       "line": 319
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:28:18Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-5590\", \"cache.age_s\": 242, \"duration_ms\": 2}}",
     "sha256": "9f9c0bbf2fa8a5cea55827a73f25fae8e7b3334f6399bbc91b671685514cedbf"
   },
@@ -340,7 +340,7 @@
       "file": "logs/api.log",
       "line": 333
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:29:27Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-9917\", \"cache.age_s\": 536, \"duration_ms\": 2}}",
     "sha256": "b457c1c33a9eab66dadb7302cf88948729237846454c3f99e2bb69d2e3fa532e"
   },
@@ -352,7 +352,7 @@
       "file": "logs/api.log",
       "line": 335
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:29:37Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-7781\", \"cache.age_s\": 669, \"duration_ms\": 2}}",
     "sha256": "92d00fdd2887f05be4ac9acb85bd7cfe8b345384bc653b584381fe5e1cb2ba7b"
   },
@@ -364,7 +364,7 @@
       "file": "logs/api.log",
       "line": 342
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:30:16Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-5590\", \"cache.age_s\": 137, \"duration_ms\": 2}}",
     "sha256": "72e60e09f76d1a25ff43bd65e701607a0ddbc1ee7723a6e7b4fbf625316ef207"
   },
@@ -376,7 +376,7 @@
       "file": "logs/api.log",
       "line": 350
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:30:50Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-8265\", \"cache.age_s\": 1134, \"duration_ms\": 3}}",
     "sha256": "bb1496ed212635403a6738e82f76ef6840a222db1d223def5b8835f94b63ff91"
   },
@@ -388,7 +388,7 @@
       "file": "logs/api.log",
       "line": 355
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:31:15Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-5590\", \"cache.age_s\": 125, \"duration_ms\": 2}}",
     "sha256": "e601c5a3268a753103df9fce7f2ee3389acd4be81a1cc5fa21ddba852a476111"
   },
@@ -400,7 +400,7 @@
       "file": "logs/api.log",
       "line": 358
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:31:28Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-4821\", \"cache.age_s\": 405, \"duration_ms\": 2}}",
     "sha256": "34710119311436ed4c15cbb4675b38363693df6cbf5f33b1e620abd3240a7b13"
   },
@@ -412,7 +412,7 @@
       "file": "logs/api.log",
       "line": 361
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:31:39Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-3317\", \"cache.age_s\": 1678, \"duration_ms\": 3}}",
     "sha256": "928582a2d94f6fdab1b260c4aaf903e4845f4a758066b6a8ab57763407190a96"
   },
@@ -424,7 +424,7 @@
       "file": "logs/api.log",
       "line": 366
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:32:03Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-7781\", \"cache.age_s\": 872, \"duration_ms\": 3}}",
     "sha256": "f8f229eacdc8dbacbb8985bceb5b11d62aa320367587ccb16d57155f3f5b380f"
   },
@@ -436,7 +436,7 @@
       "file": "logs/api.log",
       "line": 368
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:32:13Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-7781\", \"cache.age_s\": 668, \"duration_ms\": 1}}",
     "sha256": "20324ee23ddafc9457f33ce438c25b3c680dd2e914f58bbc40dbe197dfbf2379"
   },
@@ -448,7 +448,7 @@
       "file": "logs/api.log",
       "line": 388
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:33:50Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-5590\", \"cache.age_s\": 1082, \"duration_ms\": 2}}",
     "sha256": "61f0e15325909166beea6ee1ebf3bcbbcd9a2a86e79e8eb4a08ab86db9ecc158"
   },
@@ -460,7 +460,7 @@
       "file": "logs/api.log",
       "line": 390
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:34:00Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-8265\", \"cache.age_s\": 1218, \"duration_ms\": 1}}",
     "sha256": "7a3b4eb3fa4a2915f75295b412f486b5d6e0de12417df755bd246cc5ceeb2126"
   },
@@ -472,7 +472,7 @@
       "file": "logs/api.log",
       "line": 392
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:34:10Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-8265\", \"cache.age_s\": 110, \"duration_ms\": 2}}",
     "sha256": "78ce9115cfa3d2e8c4736521c30368e149a945cae79d80624359842e94081e46"
   },
@@ -484,7 +484,7 @@
       "file": "logs/api.log",
       "line": 393
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:34:10Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-5590\", \"cache.age_s\": 1097, \"duration_ms\": 3}}",
     "sha256": "40ebeac6ed07dee280a507d2b28acdad6af7645e7bc34c5a497cbe4fe1470b93"
   },
@@ -496,7 +496,7 @@
       "file": "logs/api.log",
       "line": 403
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:35:01Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-4821\", \"cache.age_s\": 2641, \"duration_ms\": 2}}",
     "sha256": "af391a8f296a85e65c0e52379d337cc9f93448f72e84fe214b7d40b7338d2f46"
   },
@@ -508,7 +508,7 @@
       "file": "logs/api.log",
       "line": 416
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:36:12Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-8265\", \"cache.age_s\": 116, \"duration_ms\": 2}}",
     "sha256": "9b9f921290a4403b4c5377388b6e899f5868b606949643b48cd6c1ae224de223"
   },
@@ -520,7 +520,7 @@
       "file": "logs/api.log",
       "line": 434
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:37:47Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-2042\", \"cache.age_s\": 1370, \"duration_ms\": 1}}",
     "sha256": "2239b56367d17c821a9f5fe9d83835fb7435b1791719097d2121ce1769ba2de4"
   },
@@ -532,7 +532,7 @@
       "file": "logs/api.log",
       "line": 448
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:39:00Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-8265\", \"cache.age_s\": 377, \"duration_ms\": 1}}",
     "sha256": "f3ff040e443881c588f6f00aee6c0ba7bd6129e895cf14a802487fb63b71e954"
   },
@@ -544,7 +544,7 @@
       "file": "logs/api.log",
       "line": 481
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:41:59Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-7781\", \"cache.age_s\": 553, \"duration_ms\": 1}}",
     "sha256": "c9b693280281d45fe8efd58fa1a42332c3975bdd51ffef1c5196120bde84bb62"
   },
@@ -556,7 +556,7 @@
       "file": "logs/api.log",
       "line": 483
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:42:12Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-2042\", \"cache.age_s\": 1505, \"duration_ms\": 2}}",
     "sha256": "c4369be68738c3ad15dc050262747068d56be5e198ad4120fd998301bf8a5931"
   },
@@ -568,7 +568,7 @@
       "file": "logs/api.log",
       "line": 505
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:44:12Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-3317\", \"cache.age_s\": 1015, \"duration_ms\": 1}}",
     "sha256": "ac9868a040852c558c470bbe3d10022ff5ebc09506a0bd7592412a390f40f559"
   },
@@ -580,7 +580,7 @@
       "file": "logs/api.log",
       "line": 524
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:45:47Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-8265\", \"cache.age_s\": 532, \"duration_ms\": 2}}",
     "sha256": "1ea8ea7a06c826b926ade7738aa6bf6a95d21f001635335842f2e2f9a87adf7b"
   },
@@ -592,7 +592,7 @@
       "file": "logs/api.log",
       "line": 529
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:46:20Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"inventory:SKU-8265\", \"cache.age_s\": 751, \"duration_ms\": 1}}",
     "sha256": "b32f7fad42f659f4038da88d37fc96f302228247fc3f864b3c4a333a4d7b2d48"
   },
@@ -604,7 +604,7 @@
       "file": "logs/api.log",
       "line": 531
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:46:29Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-2042\", \"cache.age_s\": 1708, \"duration_ms\": 3}}",
     "sha256": "73781ba26c435344598a2d2f588b3fcfb88ee1b7e51ac51083f9f9b2353bcd33"
   },
@@ -616,7 +616,7 @@
       "file": "logs/api.log",
       "line": 555
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:48:35Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-4821\", \"cache.age_s\": 138, \"duration_ms\": 2}}",
     "sha256": "4e6ad6dde8ded908bda1e82f84d599bc5fdb1d9885b545a2b5e5c779155dafa5"
   },
@@ -628,7 +628,7 @@
       "file": "logs/api.log",
       "line": 563
     },
-    "observed_at": "2026-12-14T16:45:14Z",
+    "observed_at": "2026-12-16T23:24:43Z",
     "content": "{\"ts\": \"2026-11-03T09:49:20Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-7781\", \"cache.age_s\": 1179, \"duration_ms\": 3}}",
     "sha256": "6f8f4737e35ba27816b871033cec5251f80dc529da1b4700e0ebcc4ca711ee76"
   }

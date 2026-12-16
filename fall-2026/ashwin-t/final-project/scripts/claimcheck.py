@@ -3,6 +3,7 @@
 
     python3 scripts/claimcheck.py                 # from the project root
     python3 scripts/claimcheck.py --root DIR      # check a different tree
+    python3 scripts/claimcheck.py --verbose       # every advisory finding, not a summary
     python3 scripts/claimcheck.py --strict        # advisories become failures
     python3 scripts/claimcheck.py --json          # machine-readable report
 
@@ -22,24 +23,35 @@ compares it against the filesystem.  Neither one is allowed to guess.
 
 WHAT IT CHECKS, AND WHAT IT DELIBERATELY DOES NOT
 -------------------------------------------------
-It checks four things:
+It decides three things, and reports two more without deciding them.
+
+DECIDED (these set the exit code):
 
   1. Every relative markdown link in every .md file (sandbox/ excluded) resolves
      to a file or directory that exists.
   2. Every `#anchor` resolves to a heading that exists in the target document.
-     A link to a real file at a section that was renamed is still a broken claim.
+     A link to a real file at a section that was renamed is still a broken claim,
+     and when a near miss exists ("#toolchain" against "## 2. Toolchain") the
+     report names the heading that is actually there.
   3. Every directory and file named in CONTRACT.md section 1 exists.
-  4. Numbers are *collected*, not judged: every "N tests" claim and every
-     command-tagged code block is listed with its source, so a human can see at
-     a glance whether two documents disagree about the same number.
+
+REPORTED (printed under ADVISORY; no effect on the exit code without --strict):
+
+  4. Code citations written as `agent/policy.py:28-47` in a link's *text*, where
+     the destination is the whole file.  Those line numbers are a claim nothing
+     else would check, so each is held against the file it points at: does the
+     text name that file, and is the file that long?
+  5. Every "N tests" claim and every command-tagged code block, listed with its
+     source, so a human can see at a glance whether two documents disagree about
+     the same number.
 
 It does NOT run anything.  It does not execute a command it finds, it does not
-run the test suite, and it never touches the network.  Checks 1-3 are decided
-by the filesystem; check 4 is *reported* and decides nothing, because whether
-"72 tests" and "363 tests" are the same claim about the same suite is a
-judgment, and a tool that guessed at it would be inventing a verdict.  That is
-the same split the contract draws in section 5 between what code may decide and
-what a person must.
+run the test suite, and it never touches the network.  Items 4 and 5 decide
+nothing on purpose: whether "72 tests" and "539 tests" are the same claim about
+the same suite is a judgment -- a per-module count and a whole-suite count look
+identical from here -- and a tool that guessed would be inventing a verdict.
+That is the same split the contract draws in section 5 between what code may
+decide and what a person must.
 
 Everything printed below the "ADVISORY" line is in the second category and does
 not move the exit code unless you pass --strict.

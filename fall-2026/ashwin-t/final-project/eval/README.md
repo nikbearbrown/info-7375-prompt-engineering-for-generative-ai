@@ -174,6 +174,82 @@ reported as `UNCHECKED` rather than as a good or a bad score.
 
 ---
 
+## Running against a live model
+
+### Strict mode — never silently replay
+
+`agent/model.py` degrades to the replay adapter when a live one is unavailable. That is right for an
+ordinary run and **wrong for an evaluation**: a live evaluation that quietly replays is fabricated
+data. Both tools therefore have a strict mode where *the requested adapter is the adapter*.
+
+```bash
+python3 eval/baseline.py --bundles-root faults/scenarios --adapter ollama --strict \
+    --model qwen2.5:7b --temperature 0 --seed 7 --context-length 8192 \
+    --freeze-id held-out-freeze-1
+
+python3 eval/harness.py --split held-out --require-adapter ollama --freeze-id held-out-freeze-1
+```
+
+`baseline.py --strict` aborts with **exit 4**, having written nothing, when the adapter that served
+the call is not the one requested, when the adapter reports **zero live calls** (so no model
+actually answered), or when the call fails. It also passes `strict=True` down to the adapter so the
+refusal happens at the source as well.
+
+`harness.py --require-adapter NAME` refuses to produce a report at all — **exit 4**, no file written
+— unless every run in the set was actually served by `NAME` with at least one live call. It reads
+`model_adapter`, which is always the adapter that *served* the call, never the one requested.
+
+### What is recorded for every live call
+
+Written to `evidence/model-calls/<run_id>.json`, beside the result rather than inside it:
+
+| Field | |
+|---|---|
+| `adapter_requested` / `adapter_served` | what was asked for, and what actually answered |
+| `model_name` / `model_version` | as the provider reports them |
+| `parameters_requested` / `parameters_sent` / `parameters_effective` | what we wanted, what the adapter accepted, and what the provider says it used |
+| `parameters_requested_but_not_applied` | parameters the adapter will not take — so a dropped seed never looks like an honoured one |
+| `raw_response_text` | the response unmodified; the parsed diagnosis is derived from it, never a replacement for it |
+| `runtime_seconds` / `provider_runtime_seconds` | our wall clock and the provider's own |
+| `tokens` / `tokens_raw` | input and output counts when the provider gives them |
+| `context` | prompt size against tokens actually read — see below |
+| `tool_calls` | always `[]`; the baseline has no tools by construction |
+| `failure` / `retries` | type, message and traceback. **A failed call is kept, never dropped** |
+| `freeze`, `prompt_sha256`, `started_at` / `ended_at` | what it was run under, and when |
+
+### Context truncation — check this before trusting any baseline number
+
+A prompt longer than the model's context window is cut at the window **silently**. The call record
+compares the prompt against the tokens the provider says it read, and both the record and stdout say
+so when most of the evidence never arrived. A measured example, `stale-cache-01` on `qwen2.5:7b`:
+
+```
+prompt_chars 154913   estimated_prompt_tokens ~38728
+input_tokens_reported 4098   context_window 8192   fraction_of_estimate_read 0.106
+```
+
+The baseline read about **a tenth** of the evidence. A baseline in that state has not been given
+"the same evidence in one prompt" and must not be compared with the agent until the window is raised
+or the prompt reduced. The token figure is a crude 4-characters-per-token estimate and is labelled as
+one; it is only ever used to raise the question, never to adjust a number.
+
+### Answer leakage
+
+The prompt is searched, **before the call**, for the scenario id, its family, its `true_cause` and
+the bundle's folder name. If any appears, `baseline.py` raises and exits 4 without sending anything:
+a run on a leaking prompt measures nothing. Verified across all 18 catalogue scenarios — zero hits.
+The space-separated form of a family ("slow query") is deliberately *not* a leak term: that is
+ordinary log language and it occurs in real evidence by design.
+
+### Which freeze a result was produced under
+
+Ashwin's protocol is dev cases first, then freeze prompts, model configuration, scoring rules and
+implementation, and only then the held-out set. Every report and every baseline record therefore
+carries a `freeze` block: an optional `--freeze-id` label plus a **fingerprint computed from the
+bytes of `eval/RUBRIC.md`, `eval/harness.py` and `eval/baseline.py`**. The fingerprint cannot be kept
+accurate by remembering to pass a flag. If two result files disagree on it, they were not produced
+by the same evaluation and their numbers are not comparable.
+
 ## Honest limits — read this before quoting any number
 
 **The held-out set is small.** It currently holds **7** scenarios (the catalogue has 18 in total: 11

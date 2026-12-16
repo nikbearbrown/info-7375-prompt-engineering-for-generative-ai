@@ -1,8 +1,8 @@
 {
   "run_id": "demo-integration",
   "scenario_id": "stale-cache-01",
-  "started_at": "2026-12-14T16:45:14Z",
-  "ended_at": "2026-12-14T16:45:14Z",
+  "started_at": "2026-12-16T23:24:43Z",
+  "ended_at": "2026-12-16T23:24:43Z",
   "model_adapter": "replay",
   "runtime_model_calls": 0,
   "steps_used": 6,
@@ -13,7 +13,7 @@
       "tool": "read_deploys",
       "args": {},
       "allowed": true,
-      "at": "2026-12-14T16:45:14Z"
+      "at": "2026-12-16T23:24:43Z"
     },
     {
       "tool": "read_logs",
@@ -22,7 +22,7 @@
         "level": "error"
       },
       "allowed": true,
-      "at": "2026-12-14T16:45:14Z"
+      "at": "2026-12-16T23:24:43Z"
     },
     {
       "tool": "read_logs",
@@ -31,7 +31,7 @@
         "contains": "cache hit"
       },
       "allowed": true,
-      "at": "2026-12-14T16:45:14Z"
+      "at": "2026-12-16T23:24:43Z"
     },
     {
       "tool": "query_traces",
@@ -40,7 +40,7 @@
         "name_contains": "cache"
       },
       "allowed": true,
-      "at": "2026-12-14T16:45:14Z"
+      "at": "2026-12-16T23:24:43Z"
     },
     {
       "tool": "read_logs",
@@ -49,7 +49,7 @@
         "contains": "invalidate"
       },
       "allowed": true,
-      "at": "2026-12-14T16:45:14Z"
+      "at": "2026-12-16T23:24:43Z"
     }
   ],
   "evidence_count": 53,

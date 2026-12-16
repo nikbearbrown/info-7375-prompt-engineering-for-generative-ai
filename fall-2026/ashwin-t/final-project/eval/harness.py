@@ -330,14 +330,60 @@ def load_agent_run(run_dir, use_checker=True):
     claims = [claim for claim in claims if isinstance(claim, dict)]
 
     # Where citation_status came from, so the report can say whose verdict it is.
+    #
+    # CONTRACT §2.2 / C-005: only the checker may set citation_status. `null` means NOT
+    # YET CHECKED — it is not a verdict and must never be read as one. So any claim
+    # carrying null is a gap, and the harness fills it by running the checker itself.
+    # A status that IS present is kept: it records what the checker concluded when the
+    # gate ran, which is the moment an approval refers to.
+    gaps = [claim for claim in claims if claim.get("citation_status") is None]
     status_source = "claims on disk"
-    if claims and all(claim.get("citation_status") is None for claim in claims):
+    if not claims:
+        status_source = "no claims"
+    elif gaps:
         if use_checker:
-            claims, status_source, checker_problems = run_checker(claims, evidence, run_dir)
+            checked, checker_source, checker_problems = run_checker(claims, evidence, run_dir)
             problems.extend(checker_problems)
+            if checker_source == "unchecked":
+                status_source = "unchecked"
+            else:
+                by_id = {
+                    claim.get("claim_id"): claim
+                    for claim in checked
+                    if claim.get("claim_id") is not None
+                }
+                filled = 0
+                for index, claim in enumerate(claims):
+                    if claim.get("citation_status") is not None:
+                        continue  # a real verdict from the moment the gate ran
+                    replacement = by_id.get(claim.get("claim_id"))
+                    if replacement is None:
+                        continue
+                    claims[index] = replacement
+                    # Only a real verdict counts as filled. A checker that hands back a
+                    # null has not checked anything, and saying otherwise would turn
+                    # "nobody knows" into "we ran the checker".
+                    if replacement.get("citation_status") in CITATION_STATUSES:
+                        filled += 1
+                on_disk = len(claims) - len(gaps)
+                if filled and on_disk:
+                    status_source = "claims on disk + agent.checker.verify()"
+                elif filled:
+                    status_source = "agent.checker.verify()"
+                else:
+                    status_source = "unchecked"
+                if filled < len(gaps):
+                    problems.append(
+                        "%s: %d claim(s) had no citation_status and the checker returned no "
+                        "verdict for them; they are reported unchecked, never verified"
+                        % (run_id, len(gaps) - filled)
+                    )
         else:
             status_source = "unchecked"
-            problems.append("%s: citation_status is empty on disk and --no-checker was given" % run_id)
+            problems.append(
+                "%s: %d claim(s) carry no citation_status and --no-checker was given; "
+                "they are reported unchecked, never verified" % (run_id, len(gaps))
+            )
 
     diagnosis = None
     if isinstance(proposal, dict):
@@ -574,7 +620,8 @@ def load_labels(labels_dir):
 
 def score_citations(run):
     """NUMBER 1. Code. Reads only the checker's citation_status (CONTRACT §2.2)."""
-    counts = {"verified": 0, "missing": 0, "mismatched": 0, "uncited": 0, "unreadable": 0}
+    counts = {"verified": 0, "missing": 0, "mismatched": 0, "uncited": 0,
+              "unreadable": 0, "unchecked": 0}
     problems = []
     for claim in run["claims"]:
         claim_id = claim.get("claim_id", "<no id>")
@@ -590,6 +637,9 @@ def score_citations(run):
             continue
         if status in CITATION_STATUSES:
             counts[status] += 1
+        elif status is None:
+            # No verdict exists. CONTRACT §2.2 / C-005: absence is never a pass.
+            counts["unchecked"] += 1
         else:
             counts["unreadable"] += 1
             problems.append(
@@ -606,6 +656,7 @@ def score_citations(run):
         "mismatched": counts["mismatched"],
         "uncited": counts["uncited"],
         "unreadable_status": counts["unreadable"],
+        "unchecked_claims": counts["unchecked"],
         # Denominator is every claim: a claim that cites nothing cannot have valid
         # citations, so dropping it would reward citing nothing.
         "verified_over_all_claims": None if total == 0 else [counts["verified"], total],
@@ -615,7 +666,8 @@ def score_citations(run):
             "this arm ran without the checker, so citation_status was never set; "
             "citation validity is UNCHECKED, not valid"
         )
-        for key in ("verified", "missing", "mismatched", "uncited", "unreadable_status"):
+        for key in ("verified", "missing", "mismatched", "uncited", "unreadable_status",
+                    "unchecked_claims"):
             result[key] = 0
         result["claims_total"] = total
         result["verified_over_all_claims"] = None
@@ -767,6 +819,7 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
         "mismatched": 0,
         "uncited": 0,
         "unreadable_status": 0,
+        "unchecked_claims": 0,
         "runs_with_checker": 0,
         "runs_without_checker": 0,
         "status_sources": [],
@@ -818,7 +871,8 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
         status_sources.add(citation["status_source"])
         if citation["checked"]:
             citation_totals["runs_with_checker"] += 1
-            for key in ("claims_total", "verified", "missing", "mismatched", "uncited", "unreadable_status"):
+            for key in ("claims_total", "verified", "missing", "mismatched", "uncited",
+                        "unreadable_status", "unchecked_claims"):
                 citation_totals[key] += citation[key]
         else:
             citation_totals["runs_without_checker"] += 1
@@ -1120,6 +1174,9 @@ def render_text(report):
             out("   mismatched                    : %d" % citation["mismatched"])
             out("   missing                       : %d" % citation["missing"])
             out("   claims citing nothing         : %d" % citation["uncited"])
+            if citation["unchecked_claims"]:
+                out("   UNCHECKED (no verdict at all) : %d   <- never counted as verified"
+                    % citation["unchecked_claims"])
             if citation["unreadable_status"]:
                 out("   unreadable citation_status    : %d" % citation["unreadable_status"])
             out("   verified over all claims      : %s" % _ratio(citation["verified_over_all_claims"]))

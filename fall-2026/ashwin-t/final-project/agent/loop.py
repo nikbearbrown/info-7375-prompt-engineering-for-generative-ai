@@ -561,14 +561,35 @@ def run(
     return manifest
 
 
-def _number_claims(raw):
-    """Give every claim a contract-shaped id and the four keys of CONTRACT 2.2.
+#: The three verdicts CONTRACT.md 2.2 defines. The loop may write NONE of
+#: them -- it exists here so the loop can assert it never does.
+CITATION_VERDICTS = ("verified", "missing", "mismatched")
 
-    `citation_status` starts as "missing" and `support_label` as None, and the
-    loop never changes either: the checker sets the first (3.3) and a human
-    sets the second (2.2). Writing them here as placeholders -- rather than
-    leaving them out -- means a downstream reader can tell the difference
-    between "not checked yet" and "key absent".
+
+def _number_claims(raw):
+    """Give every claim a contract-shaped id and the five keys of CONTRACT 2.2.
+
+    BOTH VERDICT FIELDS ARE null, AND THE LOOP NEVER FILLS EITHER IN
+    (docs/CONTRACT-CHANGES.md C-005).
+
+      citation_status  set by the checker, in code (CONTRACT.md 2.2, 3.3)
+      support_label    set by a human against a fixed rubric (2.2)
+
+    This used to initialise citation_status to "missing", which was wrong in a
+    way worth spelling out, because it is the exact failure this project
+    exists to catch. "missing" is not a neutral placeholder -- it is one of
+    the three verdicts in CITATION_VERDICTS. The loop was publishing a
+    conclusion about evidence it had never checked, and it was WRONG: on
+    evidence/runs/demo-integration every claim said "missing" while the
+    checker, run on the same folder, returned "verified" for all four. The
+    harness read the on-disk value and reported 0 of 4 citations valid for a
+    run whose citations all resolve. A false number, produced by a
+    placeholder, on its way into a graded evaluation.
+
+    null is the honest value: it is distinguishable from all three verdicts
+    and it means "nobody has checked this yet". Writing the keys with null --
+    rather than omitting them -- still lets a reader tell "not checked" from
+    "this producer does not know about the field".
     """
     out = []
     if not isinstance(raw, list):
@@ -582,10 +603,16 @@ def _number_claims(raw):
                 "claim_id": claim.get("claim_id") or ("cl-%03d" % i),
                 "text": str(claim.get("text", "")),
                 "cites": [str(c) for c in cites] if isinstance(cites, list) else [],
-                "citation_status": "missing",
+                # Never a verdict. Not even one that looks defensible.
+                "citation_status": None,
                 "support_label": None,
             }
         )
+    # Belt and braces: a future edit that reintroduces a verdict here fails
+    # loudly at the point of the mistake rather than quietly on disk.
+    for claim in out:
+        assert claim["citation_status"] is None, "the loop must not set a verdict"
+        assert claim["support_label"] is None, "the loop must not set support_label"
     return out
 
 

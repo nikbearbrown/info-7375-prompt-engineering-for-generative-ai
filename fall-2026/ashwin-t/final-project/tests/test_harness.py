@@ -663,6 +663,226 @@ class TestToleratesMissingModules(HarnessTestCase):
 # ------------------------------------------------------------ label stubs
 
 
+class TestNullStatusIsNotAVerdict(HarnessTestCase):
+    """C-005: null means NOT YET CHECKED. It is never a verdict and never a pass."""
+
+    def test_null_statuses_are_filled_by_the_checker_not_trusted(self):
+        make_run(self.root, "r1", "stale-cache-01",
+                 claims=[claim("cl-001", citation_status=None)])
+        fake = _fake_checker({"cl-001": "verified"})
+        with fake:
+            _, report = self.run_harness()
+        citation = report["arms"]["agent"]["citation_validity"]
+        self.assertEqual(1, citation["verified"])
+        self.assertEqual(0, citation["unchecked_claims"])
+        self.assertEqual(["agent.checker.verify()"], citation["status_sources"])
+
+    def test_a_null_status_with_no_checker_is_unchecked_never_verified(self):
+        make_run(self.root, "r1", "stale-cache-01",
+                 claims=[claim("cl-001", citation_status=None),
+                         claim("cl-002", citation_status=None)])
+        _, report = self.run_harness(extra=["--no-checker"])
+        citation = report["arms"]["agent"]["citation_validity"]
+        self.assertEqual(0, citation["verified"])
+        self.assertEqual(0, citation["runs_with_checker"])
+        self.assertEqual(1, citation["runs_without_checker"])
+        self.assertTrue(any("never verified" in p for p in report["problems"]))
+
+    def test_a_checker_that_returns_nothing_leaves_claims_unchecked(self):
+        make_run(self.root, "r1", "stale-cache-01",
+                 claims=[claim("cl-001", citation_status=None)])
+        with _fake_checker({}):  # returns the claims with no verdict added
+            _, report = self.run_harness()
+        citation = report["arms"]["agent"]["citation_validity"]
+        self.assertEqual(0, citation["verified"])
+        self.assertEqual(0, citation["runs_with_checker"],
+                         "a run with no verdict at all is not a checked run")
+
+    def test_a_real_on_disk_verdict_is_kept_not_recomputed(self):
+        """The gate-time verdict is the one an approval refers to (C-005 design note)."""
+        make_run(self.root, "r1", "stale-cache-01",
+                 claims=[claim("cl-001", citation_status="mismatched")])
+        with _fake_checker({"cl-001": "verified"}):
+            _, report = self.run_harness()
+        citation = report["arms"]["agent"]["citation_validity"]
+        self.assertEqual(1, citation["mismatched"])
+        self.assertEqual(0, citation["verified"])
+        self.assertEqual(["claims on disk"], citation["status_sources"])
+
+    def test_a_mixed_run_fills_only_the_gaps(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[
+            claim("cl-001", citation_status="mismatched"),
+            claim("cl-002", citation_status=None),
+        ])
+        with _fake_checker({"cl-001": "verified", "cl-002": "verified"}):
+            _, report = self.run_harness()
+        citation = report["arms"]["agent"]["citation_validity"]
+        self.assertEqual(1, citation["mismatched"], "the on-disk verdict survived")
+        self.assertEqual(1, citation["verified"], "only the gap was filled")
+        self.assertEqual(["claims on disk + agent.checker.verify()"],
+                         citation["status_sources"])
+
+    def test_a_placeholder_verdict_string_is_still_trusted_and_that_is_the_loops_job(self):
+        """C-005: the harness cannot tell a forged 'missing' from a real one. The loop
+        must write null. This pins the boundary so the fix stays on the right side."""
+        make_run(self.root, "r1", "stale-cache-01",
+                 claims=[claim("cl-001", citation_status="missing")])
+        with _fake_checker({"cl-001": "verified"}):
+            _, report = self.run_harness()
+        self.assertEqual(1, report["arms"]["agent"]["citation_validity"]["missing"])
+
+
+def _fake_checker(verdicts):
+    """Context manager installing a stand-in agent.checker that returns ``verdicts``."""
+
+    class _Patch(object):
+        def __enter__(self):
+            module = types.ModuleType("agent.checker")
+
+            def verify(claims, evidence, root=None):
+                out = []
+                for item in claims:
+                    status = verdicts.get(item.get("claim_id"))
+                    out.append(dict(item, citation_status=status))
+                return out
+
+            module.verify = verify
+            package = types.ModuleType("agent")
+            package.__path__ = []
+            package.checker = module
+            self.saved = {name: sys.modules.get(name) for name in ("agent", "agent.checker")}
+            sys.modules["agent"] = package
+            sys.modules["agent.checker"] = module
+            return self
+
+        def __exit__(self, *exc):
+            for name, module in self.saved.items():
+                if module is None:
+                    sys.modules.pop(name, None)
+                else:
+                    sys.modules[name] = module
+            return False
+
+    return _Patch()
+
+
+class TestLoopCheckerHarnessRoundTrip(unittest.TestCase):
+    """C-005: the loop, the checker and the harness must agree about the same folder.
+
+    They disagreed because nothing tested the three together. This uses the REAL checker
+    against a real run folder, so it fails if any of the three drifts.
+    """
+
+    RUN_DIR = os.path.join(PROJECT_ROOT, "evidence", "runs", "demo-integration")
+
+    def setUp(self):
+        if not os.path.isdir(self.RUN_DIR):
+            self.skipTest("evidence/runs/demo-integration is not present")
+        self.root = tempfile.mkdtemp(prefix="tracecase-roundtrip-")
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.copy = os.path.join(self.root, "evidence", "runs", "demo-integration")
+        shutil.copytree(self.RUN_DIR, self.copy)
+
+    def _claims_and_evidence(self):
+        with open(os.path.join(self.copy, "claims.json"), encoding="utf-8") as handle:
+            claims = json.load(handle)
+        with open(os.path.join(self.copy, "evidence.json"), encoding="utf-8") as handle:
+            evidence = json.load(handle)
+        return claims, evidence
+
+    def _null_the_statuses(self):
+        """What the loop writes after C-005: no verdict at all."""
+        claims, _ = self._claims_and_evidence()
+        for item in claims:
+            item["citation_status"] = None
+        write_json(os.path.join(self.copy, "claims.json"), claims)
+        return claims
+
+    def test_harness_counts_match_the_checker_on_the_same_folder(self):
+        try:
+            sys.path.insert(0, PROJECT_ROOT)
+            from agent import checker
+        except ImportError:
+            self.skipTest("agent.checker is not importable")
+
+        self._null_the_statuses()
+        claims, evidence = self._claims_and_evidence()
+
+        direct = checker.verify(claims, evidence, root=self.copy)
+        expected = {}
+        for item in direct:
+            expected[item["citation_status"]] = expected.get(item["citation_status"], 0) + 1
+
+        run, _ = harness.load_agent_run(self.copy)
+        citation, _ = harness.score_citations(run)
+
+        self.assertEqual(expected.get("verified", 0), citation["verified"])
+        self.assertEqual(expected.get("missing", 0), citation["missing"])
+        self.assertEqual(expected.get("mismatched", 0), citation["mismatched"])
+        self.assertEqual(len(claims), citation["claims_total"])
+        self.assertEqual(0, citation["unchecked_claims"])
+        self.assertEqual("agent.checker.verify()", citation["status_source"])
+
+    def test_a_forged_missing_placeholder_would_have_been_caught(self):
+        """The exact C-005 defect: placeholders on disk vs the checker's real verdict."""
+        try:
+            sys.path.insert(0, PROJECT_ROOT)
+            from agent import checker
+        except ImportError:
+            self.skipTest("agent.checker is not importable")
+
+        claims, evidence = self._claims_and_evidence()
+        truth = checker.verify(
+            [dict(item, citation_status=None) for item in claims], evidence, root=self.copy)
+        verified_truth = sum(1 for item in truth if item["citation_status"] == "verified")
+
+        forged = [dict(item, citation_status="missing") for item in claims]
+        write_json(os.path.join(self.copy, "claims.json"), forged)
+        run, _ = harness.load_agent_run(self.copy)
+        forged_citation, _ = harness.score_citations(run)
+
+        self._null_the_statuses()
+        run, _ = harness.load_agent_run(self.copy)
+        honest_citation, _ = harness.score_citations(run)
+
+        self.assertEqual(verified_truth, honest_citation["verified"])
+        self.assertNotEqual(forged_citation["verified"], honest_citation["verified"],
+                            "this is the disagreement C-005 was raised about")
+
+    def test_committed_artifact_carries_no_forged_verdicts(self):
+        """evidence/runs/demo-integration must not ship placeholder verdicts (C-005)."""
+        with open(os.path.join(self.RUN_DIR, "claims.json"), encoding="utf-8") as handle:
+            claims = json.load(handle)
+        try:
+            sys.path.insert(0, PROJECT_ROOT)
+            from agent import checker
+        except ImportError:
+            self.skipTest("agent.checker is not importable")
+        with open(os.path.join(self.RUN_DIR, "evidence.json"), encoding="utf-8") as handle:
+            evidence = json.load(handle)
+        truth = {
+            item["claim_id"]: item["citation_status"]
+            for item in checker.verify(
+                [dict(c, citation_status=None) for c in claims], evidence, root=self.RUN_DIR)
+        }
+        for item in claims:
+            status = item.get("citation_status")
+            if status is None:
+                continue
+            self.assertEqual(
+                truth[item["claim_id"]], status,
+                "%s carries citation_status %r on disk but the checker says %r.\n"
+                "This is the C-005 defect still present in the committed artifact: a "
+                "verdict nothing earned. The harness half of C-005 is done (it now treats "
+                "null as unchecked and runs the checker). What remains is NOT an eval "
+                "change: agent/loop.py must write null, and then "
+                "evidence/runs/demo-integration must be re-run so the stored claims stop "
+                "carrying placeholder verdicts. This test goes green on its own once that "
+                "lands; it is deliberately not skipped, because a green suite over a known "
+                "false artifact is the exact failure C-005 was raised about."
+                % (item["claim_id"], status, truth[item["claim_id"]]))
+
+
 class TestStrictAdapter(HarnessTestCase):
     """A live evaluation that quietly replayed is fabricated data."""
 
