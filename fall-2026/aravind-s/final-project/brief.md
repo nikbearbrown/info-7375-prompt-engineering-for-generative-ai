@@ -4,11 +4,11 @@
 
 Draft, 2026-12-07, for Aravind's review. Drafted with Claude Code from the dated records cited below. Sections 1 and 5 are Aravind's notes of 2026-12-07, organized by Claude Code at his request; the facts added to them come from the records they link to. The table in section 5 is drafted from the code.
 
-This brief was written in December, after the build. Each section cites a record from before the build where one exists. The first brief was the October pitch's, dated 2026-10-09: [PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md).
+This brief was written in December, after the build. Each section cites a record from before the build where one exists. The first brief was the October pitch's, dated 2026-10-09: [PROJECT-BRIEF.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/8164179c75d36655b5d887ae574242dcdadeedd3/fall-2026/aravind-s/final-project-film/PROJECT-BRIEF.md), in this course repository.
 
 ## 1. The need
 
-Without Klaxon, a payments on-call engineer checks the logs, metrics, traces, recent deploys and the ledger by hand to find out what went wrong. During an incident, it is easy to miss something important and approve a fix that looks successful while the money is still wrong. One example, from my October brief: providers deliver webhooks at least once, so a payment can arrive twice. If the code books it twice, the money is wrong while every request returns 200 ([PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md), section 2).
+Without Klaxon, a payments on-call engineer checks the logs, metrics, traces, recent deploys and the ledger by hand to find out what went wrong. During an incident, it is easy to miss something important and approve a fix that looks successful while the money is still wrong. One example, from my October brief: providers deliver webhooks at least once, so a payment can arrive twice. If the code books it twice, the money is wrong while every request returns 200 ([PROJECT-BRIEF.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/8164179c75d36655b5d887ae574242dcdadeedd3/fall-2026/aravind-s/final-project-film/PROJECT-BRIEF.md), section 2).
 
 This can hurt customers through wrong charges, missing payments, failed refunds or delays. It can also leave the company's books different from what the payment provider reports.
 

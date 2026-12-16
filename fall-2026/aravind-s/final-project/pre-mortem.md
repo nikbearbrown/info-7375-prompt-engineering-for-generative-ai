@@ -200,7 +200,7 @@ The run ends at its budget, or after invalid replies, with nothing to propose.
 
 An alert fires with nothing wrong, and Klaxon explains a problem that is not there.
 
-- **First predicted:** 2026-10-09: the October brief, section 6, plans to "add misleading symptoms" ([PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md)). For the money check: 2026-10-12, known gap 3, "The money check assumes no client traffic while it runs" (`cc6fad7`; [STATUS.md:483](klaxon/docs/STATUS.md#L483)), before the runs that measured it. For the loop, the record came after a run showed it (below).
+- **First predicted:** 2026-10-09: the October brief, section 6, plans to "add misleading symptoms" ([PROJECT-BRIEF.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/8164179c75d36655b5d887ae574242dcdadeedd3/fall-2026/aravind-s/final-project-film/PROJECT-BRIEF.md)). For the money check: 2026-10-12, known gap 3, "The money check assumes no client traffic while it runs" (`cc6fad7`; [STATUS.md:483](klaxon/docs/STATUS.md#L483)), before the runs that measured it. For the loop, the record came after a run showed it (below).
 - **Detection:** the system prompt's line "An alert can be wrong: before you explain it, confirm its symptom with a tool." ([loop.py:254](klaxon/src/klaxon/agent/loop.py#L254); his call, "Yes, add it", 2026-10-18, [DECISIONS.md:353](klaxon/docs/DECISIONS.md#L353)). A false-alarm case in each evaluation since week 5.
 - **Response:** the case is graded against "the alert does not reproduce". Any fix still needs his typed id.
 - **Residual risk:** the case is one kind of alert, a lag ([gap 9 (a)](klaxon/docs/STATUS.md#L493)), and its fresh stack leaves a backlog the evidence can support ([gap 11 (a)](klaxon/docs/STATUS.md#L497)).
@@ -290,7 +290,7 @@ A saved run cannot be checked offline, because its replay takes another branch o
 
 From the October brief's own risks: "Klaxon grading its own homework: I build both the incidents and the agent, so the incidents could be too easy."
 
-- **First predicted:** 2026-10-09 ([PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md), section 6), before any fault was built.
+- **First predicted:** 2026-10-09 ([PROJECT-BRIEF.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/8164179c75d36655b5d887ae574242dcdadeedd3/fall-2026/aravind-s/final-project-film/PROJECT-BRIEF.md), section 6), before any fault was built.
 - **Detection:** two held-out faults, written by Aravind alone (5.5).
 - **Response:** "report the failures" (the same section).
 - **Residual risk:** "One or two faults with three seeds each is a small sample." ([HELD-OUT.md:43](klaxon/docs/HELD-OUT.md#L43)).

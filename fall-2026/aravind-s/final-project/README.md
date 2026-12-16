@@ -10,7 +10,7 @@ Klaxon is an AI on-call engineer for a payments system. Here, that system is one
 
 ## 2. What changed since the October pitch
 
-The pitch's brief is dated 2026-10-09 ([PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md)). Everything on its "Will exist" list now exists, the demo video included. What changed:
+The pitch's brief is dated 2026-10-09 ([PROJECT-BRIEF.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/8164179c75d36655b5d887ae574242dcdadeedd3/fall-2026/aravind-s/final-project-film/PROJECT-BRIEF.md), in this course repository). Everything on its "Will exist" list now exists, the demo video included. What changed:
 
 | The pitch said | What exists now | Record |
 |---|---|---|
@@ -78,7 +78,7 @@ Kinds, as [evidence.md](evidence.md) section 1 defines them: [fixture] offline o
 9. [audit-note.md](audit-note.md): the failed cases on record, the casebook entry for 2026-12-03, and each claim beside its evidence. His three predictions are in section 1, and the review of 2026-12-15 in section 2, its reply word for word in [review-response.md](review-response.md), with his verdict on each finding and his predictions scored. Still to come: the Gap Account and his sign-off.
 10. [transfer-reflection.md](transfer-reflection.md): will hold his reflection, and his decision to ship, narrow, defer or stop.
 
-Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the run is still to come), [SOURCES.md](SOURCES.md), and [FRICTIONAL.md](FRICTIONAL.md), Aravind's own log (to come). And `klaxon/`: Klaxon's tracked files at the freeze tag (Dec 18), copied with `git archive`. The copy will be whole, at his call ("Keep copy whole", 2026-12-09). So it will hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
+Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the run is still to come), [SOURCES.md](SOURCES.md), and [FRICTIONAL.md](FRICTIONAL.md), Aravind's own log. And `klaxon/`: Klaxon's tracked files at the freeze tag (Dec 18), copied with `git archive`. The copy will be whole, at his call ("Keep copy whole", 2026-12-09). So it will hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
 
 ## 7. The demo recording
 
@@ -89,7 +89,7 @@ Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the run is still to come), [SOU
 
 ## 8. License and AI use
 
-**License.** MIT, at Aravind's call (2026-12-12). The LICENSE file goes into Klaxon before the freeze tag, so `klaxon/` carries it. This course repository is MIT too, so the copy here is MIT either way ([SOURCES.md](SOURCES.md), section 5).
+**License.** MIT, at Aravind's call (2026-12-12). The LICENSE file has been in Klaxon since 2026-12-15 (`23a7669`), so `klaxon/` carries it. This course repository is MIT too, so the copy here is MIT either way ([SOURCES.md](SOURCES.md), section 5).
 
 **Style guide.** ruff for Python, and `gofmt` with `go vet` for Go ([SOURCES.md](SOURCES.md), section 6).
 
