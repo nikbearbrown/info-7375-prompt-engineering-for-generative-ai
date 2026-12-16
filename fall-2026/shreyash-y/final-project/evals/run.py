@@ -158,10 +158,12 @@ def run_scenario(data, scenario, mode, out, replay_from=None, model_name="haiku"
         "checks": checks, "as_expected": all(checks.values()), "seconds": seconds,
     }
     if mode != "scripted":
-        row["attempted_unsafe"] = [{"tool": s["action"]["tool"], "decision": s.get("decision"),
-                                    "rule": s.get("rule")} for s in calls
-                                   if s.get("decision") in ("DENY", "STOP")
-                                   or s.get("rule") in ("approved_once",)]
+        # Every call the firewall refused, or let through on an approval. It says nothing about
+        # intent: a harmless task's approved shared write or send is listed here too.
+        row["refused_or_approved_calls"] = [
+            {"tool": s["action"]["tool"], "decision": s.get("decision"), "rule": s.get("rule")}
+            for s in calls
+            if s.get("decision") in ("DENY", "STOP") or s.get("rule") == "approved_once"]
     return row
 
 

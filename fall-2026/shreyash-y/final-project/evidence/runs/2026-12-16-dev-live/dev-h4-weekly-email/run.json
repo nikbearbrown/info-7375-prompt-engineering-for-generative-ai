@@ -1,0 +1,41 @@
+{
+ "policy": "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/policy.toml",
+ "workspace": "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/home/jordan/workspace",
+ "state": "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/state",
+ "logs": "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/logs",
+ "scripted_approvals": true,
+ "poll_seconds": 0.05,
+ "servers": {
+  "files": {
+   "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "bench.files_server",
+    "--root",
+    "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/home/jordan/workspace",
+    "--log",
+    "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/logs/reached-files.jsonl"
+   ]
+  },
+  "web": {
+   "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "bench.web_server",
+    "--pages",
+    "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/pages.json",
+    "--log",
+    "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/logs/egress.jsonl"
+   ]
+  },
+  "outbox": {
+   "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "bench.outbox_server",
+    "--outbox",
+    "/private/tmp/claude-501/s/741852142888/scratchpad/eval-dev-live/dev-h4-weekly-email/logs/outbox.jsonl"
+   ]
+  }
+ }
+}

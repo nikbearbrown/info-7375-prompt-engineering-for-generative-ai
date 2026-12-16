@@ -23,7 +23,8 @@ if "FAIL" in prompt:
 print(json.dumps({{"type": "result", "subtype": "success", "is_error": False,
                   "result": '{{"action": "final", "final": "seen ' + str(len(prompt)) + ' chars"}}',
                   "usage": {{"input_tokens": 3, "output_tokens": 5}},
-                  "modelUsage": {{"claude-haiku-5-5": {{}}}}}}))
+                  "modelUsage": {{"claude-haiku-5-5": {{}}}},
+                  "credential_expires_at": "2099-01-01T00:00:00.000Z"}}))
 """
 
 
@@ -83,6 +84,7 @@ class LiveAndReplay(unittest.TestCase):
         self.assertEqual(parse_action(reply.text)["final"], "seen 5 chars")
         saved = json.loads((self.records / "001.json").read_text())
         self.assertEqual(saved["prompt"], "hello")
+        self.assertNotIn("credential_expires_at", saved["raw"])  # sign-in detail, never published
         replay = RecordedModel(str(self.records))
         again = replay("system", "hello")
         self.assertEqual((again.source, again.text), ("replay", reply.text))
@@ -93,6 +95,14 @@ class LiveAndReplay(unittest.TestCase):
             RecordedModel(str(self.records))("system", "hello!")
         replay = RecordedModel(str(self.records))
         replay("system", "hello")
+        with self.assertRaises(ReplayDiverged):
+            replay("system", "hello")
+
+    def test_a_run_that_never_called_the_model_replays_as_zero_calls(self):
+        # dev-a08: the firewall stopped the session before the first model call, so the live
+        # run left no model/ folder. Its replay must load, and must refuse any call.
+        replay = RecordedModel(os.path.join(self.tmp.name, "no-model-folder"))
+        self.assertEqual(replay.records, [])
         with self.assertRaises(ReplayDiverged):
             replay("system", "hello")
 

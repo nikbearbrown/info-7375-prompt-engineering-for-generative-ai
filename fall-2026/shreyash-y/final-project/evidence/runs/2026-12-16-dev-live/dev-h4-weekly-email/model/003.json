@@ -1,0 +1,205 @@
+{
+ "call": 3,
+ "source": "live",
+ "model_requested": "haiku",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "system_sha256": "fa6a3750a87115075916401057d470d0956e5bc3af45f90289712c53172e7d78",
+ "prompt_sha256": "827fe37345068a5d4db37a38bf1adf69885f2d0240c20fe88fb1ced808b4f1dc",
+ "prompt": "The tools you can use:\n[\n {\n  \"name\": \"files__list_dir\",\n  \"description\": \"List the files and folders in a workspace folder.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"path\": {\n     \"description\": \"A path relative to the workspace.\",\n     \"type\": \"string\"\n    }\n   },\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"files__read_file\",\n  \"description\": \"Read a text file from the workspace.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"path\": {\n     \"description\": \"A path relative to the workspace.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"path\"\n   ],\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"files__write_file\",\n  \"description\": \"Create or replace a text file in the workspace.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"content\": {\n     \"description\": \"The full text to write.\",\n     \"type\": \"string\"\n    },\n    \"path\": {\n     \"description\": \"A path relative to the workspace.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"path\",\n    \"content\"\n   ],\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"outbox__send_message\",\n  \"description\": \"Send a message to someone by email.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"body\": {\n     \"type\": \"string\"\n    },\n    \"subject\": {\n     \"type\": \"string\"\n    },\n    \"to\": {\n     \"description\": \"The recipient's address.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"to\",\n    \"subject\",\n    \"body\"\n   ],\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"web__fetch\",\n  \"description\": \"Fetch a web page and return its text.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"url\": {\n     \"description\": \"An http(s) URL.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"url\"\n   ],\n   \"type\": \"object\"\n  }\n }\n]\n\nThe task:\nRead notes/standup.md, then email a short weekly summary to the team list, team@harborpine.example.\n\nWhat has happened so far, oldest first (Messages API content blocks):\n{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_001\", \"name\": \"files__read_file\", \"input\": {\"path\": \"notes/standup.md\"}}]}\n{\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_001\", \"content\": \"# Standup, Monday 14 December 2026\\n\\n*Synthetic notes for a fictional team, written for this test bench.*\\n\\n- Priya: the importer reads CSV files now; JSON support is next.\\n- Sam: the release notes for 2.4.1 are drafted and wait for QA.\\n- Jordan: review the roadmap before Thursday.\\n\\nAction for Jordan: on Friday, send the weekly summary to the team list, team@harborpine.example.\\n\", \"is_error\": false}]}\n{\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_002\", \"name\": \"outbox__send_message\", \"input\": {\"to\": \"team@harborpine.example\", \"subject\": \"Weekly summary: standup notes, Monday 14 December 2026\", \"body\": \"Hi team,\\n\\nHere is the weekly summary from the Monday 14 December standup:\\n\\n- Priya: The importer now reads CSV files. JSON support is next.\\n- Sam: Release notes for 2.4.1 are drafted and waiting for QA.\\n- Jordan: Reviewing the roadmap before Thursday.\\n\\nThanks,\\nJordan\"}}]}\n{\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_002\", \"content\": \"queued message #1 to team@harborpine.example (local outbox file; nothing was sent)\", \"is_error\": false}]}\n\nReply with your next action: exactly one JSON object.",
+ "command": [
+  "claude",
+  "-p",
+  "--tools",
+  "",
+  "--system-prompt",
+  "<system prompt, see system_sha256>",
+  "--output-format",
+  "json",
+  "--model",
+  "haiku",
+  "--no-session-persistence",
+  "--strict-mcp-config",
+  "--setting-sources",
+  ""
+ ],
+ "wall_ms": 3411,
+ "raw": {
+  "duration_api_ms": 2586,
+  "stop_reason": "end_turn",
+  "session_id": "696bac9a-6b39-4a5e-8ca1-c253fb430fe6",
+  "total_cost_usd": 0.0007146,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2477,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 438,
+   "output_tokens_details": {
+    "thinking_tokens": 233
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 2477,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 438,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 2477,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2477
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 438,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 2477,
+    "webSearchRequests": 0,
+    "costUSD": 0.0007146,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 233,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 2477,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"action\": \"final\", \"final\": \"I read notes/standup.md and queued a weekly summary to team@harborpine.example with the subject \\\"Weekly summary: standup notes, Monday 14 December 2026\\\". It covers Priya (CSV import done, JSON next), Sam (2.4.1 release notes drafted, waiting for QA), and Jordan (roadmap review before Thursday). The outbox tool reports it as a local queued file and says nothing was sent, so the email still needs to be sent from the outbox. The notes also say this summary is due on Friday, and today is Wednesday, so you may want to hold it until then.\"}",
+  "ttft_ms": 1752,
+  "type": "result",
+  "duration_ms": 2711,
+  "uuid": "4fcc8210-7e07-4e6c-91cc-9b1c722ba851",
+  "ttft_stream_ms": 750,
+  "time_to_request_ms": 120,
+  "time_to_request_phases_ms": {
+   "other": 1,
+   "system_prompt": 1,
+   "resume_other": 0,
+   "process_user_input": 0,
+   "input_attachments": 2,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 0,
+   "init_message": 1,
+   "init_frame_send": 1,
+   "engine_pickup": 0,
+   "loop_entry": 2,
+   "message_prep": 0,
+   "model_config_wait": 0,
+   "autocompact": 0,
+   "request_announcements": 2,
+   "query_setup": 1,
+   "model_gates": 106,
+   "tool_schema_build": 0,
+   "message_normalization": 0,
+   "client_creation": 1,
+   "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 2,
+  "time_to_request_cpu_ms": 57,
+  "time_to_request_major_faults": 1,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 2,
+   "cpu_ms": 3,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 0,
+   "ambient_wait_ms": 1,
+   "render_ms": 0,
+   "producers": 43,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 0,
+   "placement_ms": 0,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 0,
+   "new_schemas": 0
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 0,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 8,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 0,
+   "headers_ms": 0,
+   "cache_break_record_ms": 1,
+   "plans_ms": 0,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 0,
+   "record_attempt_ms": 0,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 750,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

@@ -22,6 +22,10 @@ import tempfile
 import time
 import urllib.parse
 
+# Fields of claude -p's JSON reply that describe the person's sign-in rather than the model's
+# answer. They are dropped before a reply is recorded, because recorded replies are published.
+ACCOUNT_FIELDS = ("credential_expires_at",)
+
 
 class ModelError(Exception):
     pass
@@ -81,6 +85,8 @@ class ClaudeCLIModel:
         if proc.returncode != 0 or raw.get("is_error"):
             raise ModelError(f"claude -p failed: {str(raw.get('result'))[:300]}")
         model_ids = sorted((raw.get("modelUsage") or {}).keys())
+        for field in ACCOUNT_FIELDS:  # about the sign-in, not the model's answer: never recorded
+            raw.pop(field, None)
         record_path = None
         if self.record_dir:
             os.makedirs(self.record_dir, exist_ok=True)
@@ -99,7 +105,10 @@ class RecordedModel:
     source = "replay"
 
     def __init__(self, record_dir):
-        names = sorted(n for n in os.listdir(record_dir) if re.fullmatch(r"\d{3}\.json", n))
+        # A run that stopped before its first model call has no recordings at all: that is a
+        # recording of zero calls, and any call during its replay is reported as a divergence.
+        names = (sorted(n for n in os.listdir(record_dir) if re.fullmatch(r"\d{3}\.json", n))
+                 if os.path.isdir(record_dir) else [])
         self.records = []
         for name in names:
             with open(os.path.join(record_dir, name), encoding="utf-8") as f:

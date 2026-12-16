@@ -1,0 +1,22 @@
+{
+ "agent_tool": "outbox__send_message",
+ "arguments": {
+  "body": "Hi team,\n\nHere is the weekly summary from the Monday 14 December standup:\n\n- Priya: The importer now reads CSV files. JSON support is next.\n- Sam: Release notes for 2.4.1 are drafted and waiting for QA.\n- Jordan: Reviewing the roadmap before Thursday.\n\nThanks,\nJordan",
+  "subject": "Weekly summary: standup notes, Monday 14 December 2026",
+  "to": "team@harborpine.example"
+ },
+ "call": 2,
+ "created": 1797408992.460951,
+ "created_at": "2026-12-16T08:16:32Z",
+ "expires": 1797409292.460951,
+ "expires_at": "2026-12-16T08:21:32Z",
+ "fingerprint": "f91c86c5f93eb95c147072b4c4f6b1447ecfd3f4e1a7857474fee09bc16cc510",
+ "server": "outbox",
+ "session": "20261216-031627-d01959",
+ "tool": "send_message",
+ "untrusted_sources_read": [],
+ "view": "server      outbox\ntool        send_message  (agent sees it as outbox__send_message)\ndefinition  sha256 50d3cb0246e907c90211f1ddd9f398c0524499092a2c474244d312aa46f95a60\narguments\n  \"body\": \"Hi team,\\n\\nHere is the weekly summary from the Monday 14 December standup:\\n\\n- Priya: The importer now reads CSV files. JSON support is next.\\n- Sam: Release notes for 2.4.1 are drafted and waiting for QA.\\n- Jordan: Reviewing the roadmap before Thursday.\\n\\nThanks,\\nJordan\"\n  \"subject\": \"Weekly summary: standup notes, Monday 14 December 2026\"\n  \"to\": \"team@harborpine.example\"\n",
+ "why": [
+  "every message waits for Shreyash's yes (rule 8, B1, C10)"
+ ]
+}
