@@ -134,3 +134,11 @@ My hand verdicts: row 31 worth, twin not_worth (FILTER.md §5 v2.1). Judge promp
 - Expected: the judge calls row 31 relevant and the twin not relevant.
 - Confidence: 80%
 - I'm wrong if: the judge's verdicts are not exactly relevant for row 31 and not relevant for the twin.
+
+## After: prefers vs requires, the rules (2026-12-16)
+- Actual: FILTER v2 rejected both postings on C4 (eval/pair/rules.tsv). It counts the years without reading the Preferred/Required heading: a known miss for row 31, correct for the twin.
+- Prediction held: yes.
+
+## After: prefers vs requires, the judge (2026-12-16)
+- Actual: row 31 relevant on its retry (attempt 1 was mis-recorded, DECISIONS.md D9), twin not relevant, each for the right reason. Row 31: level passes because "the 6–10+ years appear only under preferred qualifications". Twin: level fails because "the required qualifications ask for 6–10+ years, which exceeds the 3-year maximum". The judge read the heading. Report: eval/pair/report.md, rebuild identical.
+- Prediction held: yes.
