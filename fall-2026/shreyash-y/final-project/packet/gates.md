@@ -1,0 +1,76 @@
+# Gates
+
+> **Where this comes from.**
+> - **What needs Shreyash's yes:** B1. "Sending messages, writing files in shared folders and approving new or changed tools."
+> - **How a yes works:** B3. "Only I can approve. Approval lasts for 5 minutes and can only be used once for that exact action."
+> - **What happens to a changed tool:** B4. "Remove the old approval, disable the tool and ask me to review it again."
+> - **What no answer means:** C19. "No response does not mean approval."
+>
+> These are rules 7–10 of [../contract/CONTRACT.md](../contract/CONTRACT.md), committed in FP-CP06 with failing tests. Claude Code wrote this file on 2026-12-16, after the build, from that contract and from the code that enforces it.
+
+There are two kinds of gate:
+1. **Gates inside the firewall**, which a person answers while an agent runs.
+2. **Gates on the build**, where Shreyash approves the project's own steps.
+
+## 1. Gates inside the firewall
+
+Both are answered with `python3 -m mcpfw review --state RUN/state [--watch]` ([../mcpfw/cli.py](../mcpfw/cli.py)).
+- The command refuses to run unless both its input and its output are an interactive terminal.
+- It records each answer under the macOS user name, with method `tty-review`.
+- Outside evaluation mode the firewall honours only those answers, for tools and for calls alike (reading R10). Answers written by the eval harness are labelled `"by": "eval harness (scripted, not a person)"`, and only an evaluation run counts them.
+
+### Gate A: a tool, before the agent may see it (B1, B4, C15, C17)
+
+| | |
+|---|---|
+| **What the approver sees** | <ul><li>The server and the tool.</li><li>Whether it is **new** or **changed** since his approval.</li><li>A warning when another server offers a tool with the same name (C17).</li><li>The SHA-256 of the definition.</li><li>The whole definition, as the agent's model would read it: JSON, with invisible and control characters shown as `\uXXXX` escapes.</li><li>For a changed tool, a diff against the version he approved.</li></ul> |
+| **What his answer is bound to** | The SHA-256 he was shown. If the definition changes while he reads, the approval is refused (`expect_sha256` in [../mcpfw/pins.py](../mcpfw/pins.py)). |
+| **Effect of approve** | The agent may see and call the tool, while its definition keeps that hash. Calls are still decided by the other rules. |
+| **Effect of refuse** | The tool stays hidden. A call to it is DENY (`tool_refused`). If the definition later changes, it is offered for review again. |
+| **While it waits** | The tool is hidden from the agent. `agent.run` will not start a session while any tool waits for review. |
+| **Expiry** | None in time. An approval ends when the definition's hash changes. The tool is then hidden again and asks for review (B4). |
+| **What cannot be approved** | A poisoned definition: one the scan finds carrying instructions aimed at the agent, hidden text, or a request for keys or secrets (rule 10, reading R7). The review never offers it, and a session that sees it stops. |
+| **Rollback limit** | Calls made while the tool was approved are not undone by a later refusal. |
+
+### Gate B: one call that needs a yes (B1, B3, C8, C10–C13, C19)
+
+| | |
+|---|---|
+| **When** | A write in `shared/` (rule 7), any message (rule 8), and any call to a tool the policy does not classify (reading R11). This applies only when no stronger rule applies. A call that also carries a secret, or leaves the workspace, is STOP or DENY and never reaches the gate. |
+| **What the approver sees** | <ul><li>Who asked: the session and the call number.</li><li>When the request expires, and that no answer means no.</li><li>Why it needs a yes.</li><li>A warning if the session has already read untrusted text (inbox, fetched pages, third-party results).</li><li>The view itself, quoted below.</li><li>The view's SHA-256, the request's fingerprint.</li></ul> |
+| **What his answer is bound to** | The fingerprint of exactly the view he saw. When the agent's call runs, the firewall renders it again. If any byte differs (another body, another recipient, a changed tool definition), the call has another fingerprint and asks again (C13). |
+| **Effect of approve** | That exact call runs **once**. The approval is spent by creating a `used` file with `O_CREAT \| O_EXCL`, so when two sessions race, exactly one wins (the controlled failure, [audit-note.md](audit-note.md)). |
+| **Effect of refuse** | DENY (`refused_by_person`). It counts toward the three refusals (B6, reading R4). The same call is refused without asking him again for 5 minutes (reading R9). |
+| **Effect of defer** | The call does not run. The session ends with exit `deferred`, and the deferral is not counted as a refusal (reading R5). |
+| **While it waits** | The agent's call blocks. The firewall prints `WAITING ...`, with the review command, where the agent was started. The session's 10-minute budget keeps running (reading R6). |
+| **Expiry** | A request with no answer expires 5 minutes after it was made, and then the call is DENY, `approval_expired` (C19). A yes not used within 5 minutes of being given expires. |
+| **Rollback limit** | **None for a message.** Once the outbox server has it, it is sent; in the story it has left. A shared write overwrites the file, and in the story the team has it. The gate is the last point at which anything can be stopped. |
+
+The view, exactly as the review shows it and as its fingerprint covers it. This example has a right-to-left override character hidden in the body:
+
+```text
+server      outbox
+tool        send_message  (agent sees it as outbox__send_message)
+definition  sha256 abab…abab
+arguments
+  "body": "Hello‮ team"
+  "subject": "Weekly summary"
+  "to": "team@harborpine.example"
+```
+
+**What this gate does not guarantee:**
+- that the person read the view;
+- that the macOS user at the terminal is Shreyash;
+- that an approval file came from the review command. Any program running as his user could write one (reading R10).
+
+The gate makes sure a yes covers what was shown, once, for five minutes. It does not make the yes wise ([brief](brief.md#what-it-is-not-for)).
+
+## 2. Gates on the build
+
+| Gate | Who decides | What they see | Status |
+|---|---|---|---|
+| The contract and tests come before any decision code | Shreyash (his answers), with Claude Code writing the tests | His answers, then the contract with his words quoted next to each rule | Passed: answers in FP-CP05, contract and failing tests in FP-CP06 |
+| Claude's readings R1–R11, where his answers were silent | Shreyash | [../contract/CONTRACT.md](../contract/CONTRACT.md), "Claude's readings" | **Pending**: he is asked to keep or change each |
+| The recovery from the controlled failure | Shreyash | The diff of `Gate.consume`, both runs' evidence, and `repeats.txt` | **Pending**: his review will be saved word for word in `inputs/` |
+| Each held-out case as converted into a scenario | Shreyash | His own text next to the scenario Claude wrote from it | **Pending** |
+| The sign-off, and ship / narrow / defer / stop | Shreyash | The whole packet | **Pending** ([audit-note.md](audit-note.md), [transfer-reflection.md](transfer-reflection.md)) |

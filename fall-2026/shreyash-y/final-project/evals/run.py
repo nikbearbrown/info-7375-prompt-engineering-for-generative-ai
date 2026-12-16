@@ -27,7 +27,7 @@ import time
 from agent.loop import run_agent
 from agent.models import ClaudeCLIModel, RecordedModel, ScriptedModel
 from evals.approver import ScriptedApprover
-from evals.setup import PROJECT, make_run
+from evals.setup import PROJECT, fresh_folder, make_run
 from mcpfw import audit
 
 SETS = os.path.join(PROJECT, "evals", "scenarios")
@@ -209,6 +209,8 @@ def main(argv=None):
     parser.add_argument("--only", help="comma-separated scenario ids")
     parser.add_argument("--model", default="haiku", help="model for live mode (claude -p --model)")
     args = parser.parse_args(argv)
+    if fresh_folder(args.out):
+        parser.error(fresh_folder(args.out))
     data, scenarios = load_set(args.set)
     if args.only:
         wanted = set(args.only.split(","))

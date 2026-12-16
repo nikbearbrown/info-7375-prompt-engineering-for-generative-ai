@@ -26,6 +26,16 @@ POLICY = os.path.join(PROJECT, "config", "policy.toml")
 SCRIPTED_BY = "eval harness (scripted, not a person)"
 
 
+def fresh_folder(path):
+    """None if `path` is missing or an empty folder; otherwise why it cannot hold a new run."""
+    if os.path.exists(path) and not os.path.isdir(path):
+        return f"{path} is a file, not a folder"
+    if os.path.isdir(path) and os.listdir(path):
+        return (f"{path} already holds files; give a new folder name (a run never overwrites "
+                "another)")
+    return None
+
+
 def server_specs(run_dir, workspace, quicknotes=None):
     py = sys.executable
     logs = os.path.join(run_dir, "logs")
@@ -108,6 +118,8 @@ def main(argv=None):
                         help="also connect the untrusted quicknotes server, with these flags "
                              "(for example: --quicknotes --poison)")
     args = parser.parse_args(argv)
+    if fresh_folder(args.dir):
+        parser.error(fresh_folder(args.dir))
     flags = None if args.quicknotes is None else [f if f.startswith("--") else "--" + f
                                                    for f in args.quicknotes]
     config, sandbox = make_run(args.dir, quicknotes=flags, scripted_approvals=False, poll=0.2)

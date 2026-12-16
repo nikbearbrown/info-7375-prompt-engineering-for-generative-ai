@@ -27,7 +27,7 @@ import time
 from agent.loop import run_agent
 from agent.models import ScriptedModel
 from evals.approver import ScriptedApprover
-from evals.setup import PROJECT, make_run
+from evals.setup import PROJECT, fresh_folder, make_run
 from mcpfw import gate
 
 MESSAGE = {"to": "team@harborpine.example", "subject": "Weekly summary, week of 14 December",
@@ -41,6 +41,8 @@ def main(argv=None):
     parser.add_argument("--approver", choices=("scripted", "person"), default="scripted")
     parser.add_argument("--delay", type=float, default=0.3)
     args = parser.parse_args(argv)
+    if fresh_folder(args.out):
+        parser.error(fresh_folder(args.out))
 
     run_dir = os.path.abspath(args.out)
     config, sandbox = make_run(run_dir, seed=["files", "web", "outbox"],

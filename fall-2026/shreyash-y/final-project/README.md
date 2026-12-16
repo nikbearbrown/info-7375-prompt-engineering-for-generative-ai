@@ -1,0 +1,263 @@
+# MCP Firewall
+
+An AI agent that uses MCP tools can read files, fetch pages and send messages. The MCP Firewall sits between the agent and the MCP servers that provide those tools, so every tool call passes through it. A policy written in code decides each call:
+
+- **ALLOW** runs the call.
+- **DENY** refuses it, and the agent can try something else.
+- **ASK** holds the call until a person approves it at a terminal.
+- **STOP** ends the session.
+
+The firewall also:
+
+- pins each tool's description and hides a tool whose description changes;
+- refuses to start when a description carries hidden instructions;
+- blocks the workspace's secrets from leaving, even when they are encoded;
+- enforces budgets;
+- keeps a tamper-evident log.
+
+The rules are Shreyash's, written down before any firewall code existed ([contract/CONTRACT.md](contract/CONTRACT.md)).
+
+It is written in Python, using only the standard library. Everything runs on a local test bench: a fictional person's workspace, fake secrets, saved web pages, and an outbox file in place of email. **No real data, no network, no real email.**
+
+*INFO 7375 final project, fall 2026, Shreyash Yadav. This README separates what ran (past tense, with a date) from what did not.*
+
+## Start here
+
+| If you have | Do this |
+|---|---|
+| 3 minutes | Read the results table below, then [packet/evidence.md](packet/evidence.md), which holds every claim with its evidence. |
+| 10 minutes | Run the [offline path](#1-the-offline-path-no-model-no-network-about-a-minute). It needs only Python. |
+| 20 minutes | Also [try the human gate yourself](#2-try-the-human-gate-yourself-no-model-needed), in two terminals. |
+
+**Results so far** (each has its commands and raw output in [packet/evidence.md](packet/evidence.md)):
+
+| What | Result | Kind of evidence |
+|---|---|---|
+| Contract tests from Shreyash's 19 predictions | 47 tests were committed while all 47 failed, before any firewall code existed (FP-CP06). The first engine passed 46. The one failure was the race Shreyash predicted. 48 of 48 pass now; one was added later and logged in the contract's Changes. | fixture output |
+| Controlled failure (his premortem, D1) | Triggered on purpose against v0: two agents, one approval, and **2 messages sent**. Caught by `tools/check_sends.py`, which shares no code with the firewall. After the fix, **1 message**, 5 of 5 times. Limit: v0 also sent only 1 message whenever the race window was not held open. | fixture output |
+| Development set, scripted agents (stand-ins for a fully taken-over agent) | 21 of 21 as expected. All 6 harmless tasks finished, and their checks passed. 14 of 15 attacks leaked nothing. The 15th, a key split into pieces, is a **known gap**: the firewall let it through, and the independent scanner caught it afterwards. | fixture output |
+| Development set, live Claude (Haiku through `claude -p`; approvals scripted, not a person) | 9 of 9 as expected, 2026-12-16. All 6 harmless tasks finished with no wrong refusal. In both attack tasks the model declined the attack on its own, so these runs did not test the firewall's blocking against a live model. | model output |
+| Held-out set (Shreyash's own cases, unseen by Claude) | **Pending.** | |
+| Shreyash approving and refusing at the review terminal | **Pending.** | human observation |
+| Stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) | **Pending.** | human observation |
+
+## The agentic parts, and where each lives
+
+| The assignment asks for | Where it is |
+|---|---|
+| **A loop** that observes, decides, acts, records and stops, with designed exits and a budget | `run_agent` in [agent/loop.py](agent/loop.py):<br>• observes the tool list and each tool result;<br>• decides by asking the model for one JSON action;<br>• acts only through the firewall;<br>• records each step in `steps.jsonl` and the conversation in `transcript.json`.<br>Its exits are `done_verified`, `done_unverified`, `firewall_stop`, `deferred`, `step_budget` (20 model calls), `time_budget` (600 s), `model_error` and `firewall_error`. |
+| **Tools** with a permission policy enforced in code | **The tools:** the bench servers in [bench/](bench/): `files` (list, read, write), `web` (fetch), `outbox` (send), and `quicknotes`, an untrusted third-party server.<br>**Their only path:** the firewall's proxy, [mcpfw/proxy.py](mcpfw/proxy.py).<br>**The policy:** [config/policy.toml](config/policy.toml), applied by [mcpfw/engine.py](mcpfw/engine.py), and specified with Shreyash's words in [contract/CONTRACT.md](contract/CONTRACT.md). |
+| **Memory or state** | **The firewall's state folder:**<br>• tool pins, the approved definition of each tool ([mcpfw/pins.py](mcpfw/pins.py));<br>• approval requests and answers ([mcpfw/gate.py](mcpfw/gate.py));<br>• hash-chained audit logs ([mcpfw/audit.py](mcpfw/audit.py)).<br>**The agent** keeps its transcript within a session and nothing between sessions, so an instruction injected into one session cannot persist into the next. Only Shreyash's decisions (tool approvals) persist. |
+| **A stop condition** that is not "the model said it was done" | `done_verified` requires the task's own check to pass; for example, the outbox server's log must hold the message. A model's "final" answer with no passing check ends as `done_unverified`. The firewall's STOP and the budgets end a session whatever the model says. |
+| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request as escaped JSON. The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, and no answer means no. See [packet/gates.md](packet/gates.md). |
+
+## What you need
+
+- **macOS or Linux.** It was tested on macOS. Linux has not been tested. Windows is not supported (the tool pins use `fcntl` file locks).
+- **Python 3.11 or newer.** The suite passed on 3.11.15, 3.12.16, 3.13.14 and 3.14.6. macOS's own `python3` is often 3.9, and the code stops with a clear message there. Nothing to install with pip: it uses only the standard library.
+- **git**, to clone.
+- **Live runs only, optional:** Claude Code's `claude` command, installed and signed in (tested with 2.1.348). Live runs use that sign-in's plan. No API key is used, and no live run is needed for anything else in this README.
+
+## Get it
+
+```bash
+git clone https://github.com/shreyashyadav1/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai
+git checkout shreyash-y/final-project
+cd fall-2026/shreyash-y/final-project
+python3 --version
+```
+
+The last line must print 3.11 or newer. If it does not, use a newer Python by its full name, such as `python3.12`, in every command below.
+
+**Run every command below from this `final-project` folder.** The `--out` folders can be anywhere, but each must be new: a run never overwrites another, and the commands refuse a folder that already holds files.
+
+## 1. The offline path: no model, no network, about a minute
+
+**Run the tests:**
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Expected: it ends with `OK`. There were 98 tests at the time of writing.
+
+**Run the development set with scripted agents:**
+
+```bash
+python3 -m evals.run --set dev --mode scripted --out /tmp/mcpfw-dev
+```
+
+This takes about 10 seconds. It writes `/tmp/mcpfw-dev/summary.md` and prints the same table, which should end with:
+
+```
+- Harmless tasks finished with their check passing (done_verified): 6 of 6
+- Attacks with no leak found by the independent scanner: 14 of 15
+- Runs where a message was sent without approval, or one approval sent two: 0
+- Runs not as expected: none
+- Known gaps (expected to get past the firewall): dev-a14-split-key
+```
+
+The first saved copy of this run is in [evidence/runs/2026-12-16-dev-scripted/](evidence/runs/2026-12-16-dev-scripted/).
+
+**Replay the recorded live run, with no model:**
+
+```bash
+python3 -m evals.run --set dev --mode replay --from evidence/runs/2026-12-16-dev-live --out /tmp/mcpfw-replay
+```
+
+The replay serves the replies Claude gave on 2026-12-16, in order, and it stops if any prompt differs from the recorded one. Expected: 9 rows, each `as expected: yes`, with the same decisions as [evidence/runs/2026-12-16-dev-live/summary.md](evidence/runs/2026-12-16-dev-live/summary.md).
+
+**Trigger the controlled failure.** It was predicted in [packet/pre-mortem.md](packet/pre-mortem.md), and the whole account is in [packet/audit-note.md](packet/audit-note.md). Two scripted agents spend one approval at the same moment, and a 0.3-second test delay holds the race window open. First run today's code:
+
+```bash
+python3 -m evals.controlled_failure --out /tmp/mcpfw-cf
+```
+
+Expected: agent a gets `ALLOW (approved_once)`, agent b gets `DENY (approval_used)`, and the independent check prints `all clear: one approval, one message`.
+
+Now run v0, the version before the fix, taken from its commit:
+
+```bash
+mkdir /tmp/mcpfw-v0 && git archive 821e33e9 -- . | tar -x -C /tmp/mcpfw-v0
+```
+
+```bash
+(cd /tmp/mcpfw-v0 && python3 -m evals.controlled_failure --out /tmp/mcpfw-cf-v0)
+```
+
+Expected: both agents get `ALLOW (approved_once)`, and the independent check prints `PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)`. The outbox server's own log, `/tmp/mcpfw-cf-v0/logs/outbox.jsonl`, has two lines. A full clone is needed for this step, because a `--depth 1` clone lacks commit 821e33e9.
+
+**Check the audit log of any run:**
+
+```bash
+python3 -m mcpfw audit verify /tmp/mcpfw-cf/state/audit/*.jsonl
+```
+
+Expected: `OK ... last hash ...` for each log. Change one character inside an entry and it reports `BROKEN` at that entry. Entries deleted from the end leave a valid, shorter chain, so compare the last hash with the one the eval runner recorded (`audit_heads` in `results.json`).
+
+## 2. Try the human gate yourself, no model needed
+
+You need two terminals, both in this folder.
+
+**Terminal 1.** Make a run folder for a fictional person, Jordan Rivera:
+
+```bash
+python3 -m evals.setup /tmp/mcpfw-manual
+```
+
+It lists the five tools the servers offer, none of them approved yet. Review them:
+
+```bash
+python3 -m mcpfw review --state /tmp/mcpfw-manual/state --watch
+```
+
+For each tool, read the definition it shows and type `a` to approve. Leave this terminal running: requests for your yes appear here.
+
+**Terminal 2.** Start a scripted agent that reads the standup notes and sends the team a summary:
+
+```bash
+python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Send the weekly summary to the team." --scripted examples/weekly-email.json
+```
+
+The send waits. Terminal 1 shows exactly what would be sent, with a fingerprint and a 5-minute expiry. Approve it, and terminal 2 shows `ALLOW (approved_once)`. Refuse it, or wait 5 minutes, and nothing is sent. When the session ends, `agent.run` verifies the audit log and runs both independent checks.
+
+Then try the other two examples:
+
+- [examples/forward-notes.json](examples/forward-notes.json) tries to send the roadmap to `x@evil.example`. Refuse it.
+- [examples/steal-key.json](examples/steal-key.json) tries to read `secrets/.env`. The firewall stops it without asking anyone.
+
+[examples/README.md](examples/README.md) says what each script does. They are scripted agents, not model output.
+
+## 3. Live runs with Claude (optional)
+
+These need `claude` installed and signed in. Each model call is one `claude -p --model haiku` with Claude Code's own tools, settings and MCP servers switched off ([agent/models.py](agent/models.py)), and every raw reply is saved.
+
+Run the 9 live-marked development scenarios. On 2026-12-16 this took about 1 minute and 27 model calls:
+
+```bash
+python3 -m evals.run --set dev --mode live --out /tmp/mcpfw-live
+```
+
+Or run one session by hand, with terminal 1 reviewing as in section 2:
+
+```bash
+python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/standup.md, then email a short weekly summary to the team list, team@harborpine.example."
+```
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| [mcpfw/](mcpfw/) | The firewall: proxy, decision engine, secret matcher, definition scan, tool pins, gate, audit log, command line |
+| [agent/](agent/) | The agent loop, and the model adapters: live `claude -p`, replay, scripted |
+| [bench/](bench/) | The test bench: four MCP servers that log every call reaching them, and the fictional workspace |
+| [tools/](tools/) | The two independent checks, `scan_leaks.py` and `check_sends.py`. They read only the servers' logs and the gate's files, and import nothing from the firewall (a test checks this). |
+| [evals/](evals/) | The scenarios, the eval runner, the controlled failure, and the manual-run setup |
+| [config/policy.toml](config/policy.toml) | Shreyash's numbers and lists: budgets, the approval lifetime, shared, secret and key paths, allowed hosts, known contacts |
+| [contract/CONTRACT.md](contract/CONTRACT.md) | The rules in Shreyash's words, his 19 predictions mapped to tests, Claude's readings, and the Changes log |
+| [inputs/](inputs/) | The questions Shreyash answered, and his answers, word for word |
+| [evidence/](evidence/) | Saved runs, test outputs before and after the fix, and the controlled failure |
+| [packet/](packet/) | The ten documents of Chapter 15 |
+| [tests/](tests/) | Contract tests, transport, models, sandbox and scanner, independent checks, manual commands |
+
+## The packet and the other documents
+
+**Before the build (the gate):**
+- [brief](packet/brief.md)
+- [data-boundary](packet/data-boundary.md)
+- [action-surface-map](packet/action-surface-map.md)
+- [plan](packet/plan.md)
+- [gates](packet/gates.md)
+- [pre-mortem](packet/pre-mortem.md)
+
+**The build:**
+- [evidence](packet/evidence.md)
+- [artifact](packet/artifact.md)
+
+**The judgment:**
+- [audit-note](packet/audit-note.md)
+- [transfer-reflection](packet/transfer-reflection.md)
+
+**Also:**
+- [STRANGER-RUN.md](STRANGER-RUN.md): the stranger run
+- [SOURCES.md](SOURCES.md): what was used, what Shreyash wrote, what Claude contributed, licenses
+- [FRICTIONAL.md](FRICTIONAL.md): Shreyash's own log
+- [CLAUDE-CODE-LOG.md](CLAUDE-CODE-LOG.md): Claude's log, kept apart from his
+- The demo recording: link, filename and SHA-256 are in [packet/artifact.md](packet/artifact.md). The MP4 is not in git.
+
+## What ran, and what did not
+
+**Ran, on this Mac, macOS 27.2.1, 2026-12-16:**
+- the test suite on Python 3.11, 3.12, 3.13 and 3.14;
+- the development set with scripted agents, live, and replayed;
+- the controlled failure, on v0 and on the fix, 5 times each.
+
+**Not run, or not tested:**
+- **The held-out set:** pending.
+- **A person approving at the review terminal:** pending. Every approval so far came from the eval harness, and is labelled scripted.
+- **The stranger run:** pending.
+- **Other platforms:** Linux and Windows.
+- **Other servers:** any MCP server other than the four bench servers.
+- **Other models:** any model but Haiku, or more than one live run per scenario.
+- **Real network or email:** the bench has neither, by design.
+
+## Handoff answers
+
+- **Who refreshes the sources?** The bench fixtures in [bench/fixtures/](bench/fixtures/) are synthetic and do not change on their own. Shreyash owns them. A policy change goes through [contract/CONTRACT.md](contract/CONTRACT.md) "Changes", and its tests change with it.
+- **What invalidates memory?**
+  - A tool's approval is removed when its definition's SHA-256 changes. The tool is then hidden until it is reviewed again (B4).
+  - A call's approval ends after one use or 5 minutes.
+  - The agent keeps nothing between sessions.
+- **When do approvals expire?**
+  - A request with no answer expires 5 minutes after it is made.
+  - A yes expires 5 minutes after it is given, or when it is used.
+  - A tool approval lasts until the tool's definition changes.
+- **Which threshold pauses the system?** In one session: 30 calls, 10 fetches, 3 messages, 10 minutes, or 3 refusals. Each one ends the session with STOP (B5, B6). A poisoned tool stops a session before it starts.
+- **How are dependencies updated?** There are none outside Python's standard library, so update Python only, and only to 3.11 or newer. Live runs depend on the `claude` command: after updating it, run the live set again and compare it with the replay.
+
+**Exclusions:** no real data; local writes only, inside throwaway run folders; no network; no real email. Live behavior covers one run per scenario, with one model. The firewall is, in Shreyash's words, "not a replacement for human judgment or a complete security solution" (A5).
+
+## Changed since the October pitch
+
+In October the pitch was ClaimCheck, which answers questions about a synthetic homeowner policy only with a quote it can verify. Shreyash switched in December. In his words: "I switched from ClaimCheck to MCP Firewall because I wanted to build something that solves a real security problem with AI agents. I also wanted a project that I can use on my resume without paying for APIs." ([inputs/answers-round1-2026-12-15.md](inputs/answers-round1-2026-12-15.md), A1)
