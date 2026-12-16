@@ -255,3 +255,9 @@ Every live step and every gate decision needs the student's approval, given in t
   - run ID `2026-12-15-open-1` and the same command;
   - at most five read-only requests in total, to the public Greenhouse and Ashby job-board addresses;
   - the student's gate verdicts within six hours of the check.
+
+**Ran:** 2026-12-15, 20:02:57 to 20:03:04 EST, on commit `63714890`, with the approved command. Claude Code took the student's message "Lets continue where we left off", received by 20:02:28 EST, as their word that they were ready.
+- It used 5 of the 5 approved requests, in REQUEST-L1's order, and made no call to Claude.
+- All 14 postings are open. The 11 Ashby postings are on their boards' listings. The 3 Greenhouse postings each answered 200 with their own job ID.
+- The answers were checked between 20:02:58 and 20:03:03 EST. By rule 11, every gate verdict must therefore come before 02:02:58 EST on 2026-12-16.
+- Record: `runs/2026-12-15-open-1/` (`open-status.json` and the five saved bodies) and `evidence/live/2026-12-15-open-1-console.txt`.
