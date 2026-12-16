@@ -193,6 +193,139 @@ def count_bundle(bundle):
     }
 
 
+#: Rule id of the matched-evidence selector. See eval/SELECTION-RULE.md, which is
+#: normative: if this code and that file disagree, the file is the rule.
+SELECTION_RULE_ID = "MS-1"
+TRACE_SUBBUDGET_FRACTION = 0.25
+TIER_1_LEVELS = frozenset(["error", "fatal", "critical"])
+TIER_2_LEVELS = frozenset(["warn", "warning"])
+OMISSION_MARKER = "... %d lines omitted by %s ..."
+
+
+def _log_level(line):
+    """The ``level`` field of a JSONL log line; ``info`` when absent or unparseable.
+
+    Reads ONLY ``level``. It never looks at ``msg`` — selecting on message content is
+    how a selector starts quietly choosing the decisive lines (SELECTION-RULE.md §5).
+    """
+    try:
+        obj = json.loads(line)
+    except ValueError:
+        return "info"
+    if not isinstance(obj, dict):
+        return "info"
+    level = obj.get("level")
+    return str(level).lower() if isinstance(level, str) else "info"
+
+
+def select_subset(bundle, budget_chars):
+    """Rule MS-1. Deterministic, and blind to everything that knows the answer.
+
+    Takes a bundle and a character budget; it is never given the scenario identity, so
+    it cannot consult the catalogue, the true cause or the folder name even by accident.
+    Returns ``(subset, manifest)``.
+    """
+    spent = 0
+    manifest = {
+        "selection_rule": SELECTION_RULE_ID,
+        "budget_chars": budget_chars,
+        "deploys_included": False,
+        "traces_included": [],
+        "traces_skipped": [],
+        "logs": {},
+        "budget_exceeded": False,
+    }
+    subset = {"dir": bundle["dir"], "logs": [], "traces": [], "deploys": None}
+
+    # Step 1 — deploys, in full. The only complete list for the window (rubric R8).
+    if bundle["deploys"]:
+        subset["deploys"] = dict(bundle["deploys"])
+        spent += len(bundle["deploys"]["text"])
+        manifest["deploys_included"] = True
+        if spent > budget_chars:
+            manifest["budget_exceeded"] = True
+
+    # Step 2 — traces, up to a quarter of what remains, whole files only.
+    remaining = max(0, budget_chars - spent)
+    trace_budget = int(remaining * TRACE_SUBBUDGET_FRACTION)
+    trace_spent = 0
+    for trace in sorted(bundle["traces"], key=lambda item: item["file"]):
+        size = len(trace["text"])
+        if trace_spent + size <= trace_budget:
+            subset["traces"].append(dict(trace))
+            trace_spent += size
+            manifest["traces_included"].append(trace["file"])
+        else:
+            manifest["traces_skipped"].append(trace["file"])
+    spent += trace_spent
+
+    # Step 3 — logs, with the remainder, in tier order.
+    log_budget = max(0, budget_chars - spent)
+    candidates = []
+    for entry in sorted(bundle["logs"], key=lambda item: item["file"]):
+        for number, line in enumerate(entry["lines"], start=1):
+            level = _log_level(line)
+            tier = 1 if level in TIER_1_LEVELS else (2 if level in TIER_2_LEVELS else 3)
+            candidates.append((entry["file"], number, line, tier))
+
+    chosen = set()
+    used = 0
+    for tier in (1, 2):
+        for file_name, number, line, line_tier in candidates:
+            if line_tier != tier:
+                continue
+            cost = len(line) + 1
+            if used + cost > log_budget:
+                continue
+            chosen.add((file_name, number))
+            used += cost
+
+    # Tier 3 by uniform stride over what is left, in original order.
+    tier3 = [item for item in candidates if item[3] == 3 and (item[0], item[1]) not in chosen]
+    if tier3 and used < log_budget:
+        average = max(1, sum(len(item[2]) + 1 for item in tier3) // len(tier3))
+        slots = max(0, (log_budget - used) // average)
+        if slots:
+            stride = max(1, -(-len(tier3) // slots))  # ceil division
+            for index in range(0, len(tier3), stride):
+                file_name, number, line, _ = tier3[index]
+                cost = len(line) + 1
+                if used + cost > log_budget:
+                    break
+                chosen.add((file_name, number))
+                used += cost
+
+    # Step 4 — emit in original order, keeping original 1-based line numbers.
+    for entry in sorted(bundle["logs"], key=lambda item: item["file"]):
+        kept, rendered, gap = [], [], 0
+        for number, line in enumerate(entry["lines"], start=1):
+            if (entry["file"], number) in chosen:
+                if gap:
+                    rendered.append(OMISSION_MARKER % (gap, SELECTION_RULE_ID))
+                    gap = 0
+                kept.append(number)
+                rendered.append(line)
+            else:
+                gap += 1
+        if gap:
+            rendered.append(OMISSION_MARKER % (gap, SELECTION_RULE_ID))
+        subset["logs"].append({"file": entry["file"], "lines": rendered,
+                               "line_numbers": kept})
+        manifest["logs"][entry["file"]] = {
+            "lines_total": len(entry["lines"]),
+            "lines_kept": len(kept),
+            "line_numbers_kept": kept,
+        }
+
+    original = sum(len(line) + 1 for entry in bundle["logs"] for line in entry["lines"])
+    manifest["log_chars_original"] = original
+    manifest["log_chars_kept"] = used
+    manifest["fraction_of_log_lines_kept"] = (
+        None if not candidates else round(len(chosen) / float(len(candidates)), 3)
+    )
+    return subset, manifest
+
+
 def build_prompt(bundle, max_chars=DEFAULT_MAX_CHARS):
     """One prompt holding the whole bundle. Log lines carry their 1-based numbers so the
     baseline can point at evidence the same way the agent's locators do (CONTRACT §2.6)."""
