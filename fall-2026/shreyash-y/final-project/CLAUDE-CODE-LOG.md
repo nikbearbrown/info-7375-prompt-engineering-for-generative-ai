@@ -1,0 +1,62 @@
+# Claude Code's log
+
+> Claude Code's own account of the work: Claude Code in the Claude desktop app, model `claude-opus-5-5`. It is kept apart from Shreyash's log ([FRICTIONAL.md](FRICTIONAL.md)), so his words and Claude's never mix. Times are taken from the commits, in Eastern time.
+
+## What Claude Code did, in order
+
+| Commit | When | What Claude Code did | What Shreyash had already decided |
+|---|---|---|---|
+| FP-CP01 1d4e007b | 12-15 20:53 | Wrote the round-1 questions | He chose the MCP Firewall as the project |
+| FP-CP02 to 04 | 12-15 21:00–21:04 | Plumbing that decides nothing: MCP framing, bench servers, model adapters, sandbox, leak scanner | — (written while he answered) |
+| FP-CP05 51dee2e4 | 12-16 02:48 | Saved his answers word for word | A1–F2 |
+| FP-CP06 e2456117 | 12-16 02:56 | Contract and 47 tests from his answers, committed while all failed | His rules and his 19 predictions are the expected values |
+| FP-CP07 06b6583e | 12-16 03:04 | Engine v0. Approval spending was left check-then-mark on purpose: 46 of 47 passed. | D1, the race he predicted |
+| FP-CP08 821e33e9 | 12-16 03:09 | Proxy, review command, loop, send check. Triggered the controlled failure on v0. | D2, how to trigger and check it |
+| FP-CP09 803cf29c | 12-16 03:10 | The `O_EXCL` fix and its evidence. **His review is still pending.** | — |
+| FP-CP10 80404174 | 12-16 03:16 | Eval runner, 21 development scenarios, scripted run | — |
+| FP-CP11 de4e3aa0 | 12-16 03:22 | Live run with Haiku, and its replay | — |
+| FP-CP12 2d60e061 | 12-16 03:28 | `agent.run`, setup's tool registration, the R10 fix for tool approvals, contract Changes | — |
+| FP-CP13 866eb015 | 12-16 03:34 | Python version check, `check_sends.py` hardening and its first behaviour tests | — |
+| FP-CP14 68365fda | 12-16 03:42 | README, the six pre-build documents, a privacy edit to two test outputs, and a refusal of reused output folders | — |
+| FP-CP15 | 12-16 | Loop-exit tests, the evidence document, artifact, SOURCES, this log, and the drafts of the rest | — |
+
+## Choices Claude Code made, which Shreyash can keep or change
+
+- **Readings R1–R11 in the contract,** where his answers were silent. Each is marked for him to confirm. Confirmation is pending.
+- **The design:**
+  - the firewall is an MCP proxy;
+  - tools are renamed `server__tool`;
+  - definitions are listed again before every call;
+  - an approval covers the SHA-256 of the exact view the person saw;
+  - the audit log is a hash chain.
+- **Keeping v0 wrong on purpose.** The race he predicted was left in the first engine, so the controlled failure would run against real code rather than a staged copy.
+- **Writing the development set itself.** The 21 development scenarios share Claude Code's blind spots. That is why the held-out set is his, written without Claude.
+- **The live model: Haiku through `claude -p`, with Claude Code's tools switched off.** It uses his existing sign-in, with no API key and no purchase, as A1 asked: "without paying for APIs".
+
+## Mistakes Claude Code made and corrected
+
+| # | Mistake | How it was found | Fixed in |
+|---|---|---|---|
+| 1 | Two tests used session names that differed only in letter case. macOS treats those as one file. | A test error | FP-CP07 (only the names changed; the expected values did not) |
+| 2 | A second session printed `expires None` while joining a request | The console output | FP-CP08 |
+| 3 | A tool that turned poisoned mid-session was reported as `session_stopped`, not `tool_poisoned` | The scripted run | FP-CP10 |
+| 4 | The firewall's messages to the agent held timestamps, so a replay could never match its recording | The first replay attempt | FP-CP10 |
+| 5 | The replay crashed on a run that never called the model (dev-a08) | Running the replay | FP-CP11, with a test |
+| 6 | A results field named `attempted_unsafe` also listed harmless approved calls | Reading the live results | FP-CP11 (renamed; the saved run keeps the old name, with a note) |
+| 7 | Recorded replies kept `credential_expires_at`, a detail of his sign-in | A privacy search before committing | FP-CP11 |
+| 8 | In a normal session, a tool approved by a script was offered to the agent. R10 said that should not happen. | Writing `agent.run` | FP-CP12, with a test, logged in the contract's Changes |
+| 9 | Manual setup recorded no tools, so the README's first step, the review, would have shown nothing | Writing `agent.run` | FP-CP12 |
+| 10 | R9 said a refused call "stays refused", but the code keeps a refusal for 5 minutes | Re-reading the contract against the code | FP-CP12, logged in Changes |
+| 11 | `check_sends.py` said "all clear" for a folder that does not exist, and counted scripted approvals in a normal run | Trying the commands on Python 3.9 | FP-CP13, with its first five behaviour tests |
+| 12 | On Python 3.9 the code failed with confusing errors. The approver's `_stop` also shadowed `threading.Thread._stop`. | Running the suite on every Python on this Mac | FP-CP13 |
+| 13 | Two saved test outputs held the project folder's path, including his macOS user name | The privacy search while writing the data boundary | FP-CP14. The earlier commits still hold the original text. |
+| 14 | A draft of the pre-mortem gave a writing time, "about 04:05", that had not yet happened | Checking the clock before committing | Before FP-CP14 was committed |
+| 15 | A draft of SOURCES said no line ran past 100 characters. 109 did. | Counting before committing | FP-CP15 |
+| 16 | The loop's exits and the review's terminal check had no tests | Writing the evidence document | FP-CP15, `tests/test_loop.py` |
+
+## What Claude Code did not do
+
+- **It did not open Shreyash's held-out file after he began writing it.** It read the untouched template once on 2026-12-16, while the file still had its Dec 15 timestamp and 984 bytes, to check that the instructions matched the bench.
+- **It did not answer at the review terminal.** Every approval in the evidence so far was made by the eval harness, and is labelled scripted, not a person.
+- **It did not write any entry in FRICTIONAL.md.** The one entry there is his F2 answer, quoted unchanged.
+- **It did not push anything.**

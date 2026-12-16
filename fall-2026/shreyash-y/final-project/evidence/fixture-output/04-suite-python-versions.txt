@@ -1,0 +1,25 @@
+# The whole suite on each Python on this Mac (macOS 27.2.1), run 2026-12-16 03:44 EST for commit FP-CP15.
+# Command: <python> -m unittest discover -s tests   (from the final-project folder)
+
+== Python 3.11.15
+OK
+Ran 107 tests in 8.713s
+
+== Python 3.12.16
+OK
+Ran 107 tests in 7.544s
+
+== Python 3.13.14
+OK
+Ran 107 tests in 8.926s
+
+== Python 3.14.6
+OK
+Ran 107 tests in 9.984s
+
+== Python 3.9.6
+    sys.exit(f"MCP Firewall needs Python 3.11 or newer; this is Python {sys.version.split()[0]} "
+FAILED (errors=6)
+Ran 13 tests in 0.549s
+SystemExit: MCP Firewall needs Python 3.11 or newer; this is Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3). See README.md, 'What you need'.
+
