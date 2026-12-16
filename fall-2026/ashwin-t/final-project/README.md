@@ -102,14 +102,23 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 459 tests` · `OK` · under Python 3.9.6 and 3.15.3 both |
-| `python3 scripts/claimcheck.py` | exit `1`: 200 links checked, 1 broken; 13 contract paths expected, 0 missing |
+| `python3 -m unittest` | `Ran 539 tests` · `OK` · under Python 3.9.6 and 3.15.3 both |
+| `python3 scripts/claimcheck.py` | exit `1`: `links: 413 checked, 6 broken; files: 13 expected, 0 missing` |
 | `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | exit `0`, manifest written, 8 evidence records, `proposal_id: pr-0001` |
 | `python3 -m agent tools` | the three read-only tools, and nothing else |
 | `python3 eval/harness.py --split held-out …` | ran; **0 runs found for 7 scenarios** — no evaluation has been performed yet |
 
-The test count and the link count move as the packet is written. Re-run both rather than believing
-this table; that is what they are for.
+**Do not quote that table.** Both counts moved several times on the day it was written, as documents
+and tests were still landing: the suite went 363 → 459 → 539 in under an hour. The row is a record
+of one run at one moment, not a property of the repository. Run the two commands yourself; that is
+what they are for, and `claimcheck` exists precisely because numbers written into prose go stale
+while the prose keeps asserting them.
+
+The six broken links `claimcheck` reports are real and are named in its output. Five of them point
+at two documents that have not been written (`packet/brief.md`,
+`packet/transfer-reflection.md`) and at a `STRANGER-RUN.md` that does not exist. They are left
+broken rather than unlinked, so the gap shows up in a tool's output instead of being hidden by an
+omission.
 
 **Not run by me:** `python3 -m agent.gate show|approve|release`, because `show` writes into
 `evidence/runs/demo-integration/` and `approve` needs an interactive terminal. The gate's behaviour
@@ -196,8 +205,11 @@ bytes; `claimcheck` re-reads a markdown link and compares it against the filesys
 - resolves every relative link in every `.md` file (`sandbox/` excluded), reporting each broken one
   with its source file and line number;
 - resolves every `#anchor` against the headings of the document it points into, so a link to a real
-  file at a renamed section is still caught;
+  file at a renamed section is still caught, and names the nearest real heading when one is close
+  (`#toolchain` → `#2-toolchain`);
 - checks that every path named in CONTRACT.md §1 exists;
+- re-checks every code citation written as `path.py:28-47` in a link's text: that the text names the
+  file the link points at, and that the file really is that long;
 - **collects** every "N tests" claim and every command-tagged code block across all documents and
   prints them together, so two documents disagreeing about the same number is visible at a glance;
 - exits `0` when everything resolves and `1` otherwise, after a summary line of the form
@@ -221,5 +233,8 @@ directory.
   rather than resolved by renaming something the contract fixed.
 - Two documents in `packet/` (`premortem.md`, `audit-note.md`) are marked as drafts needing Ashwin's
   own rulings before submission. They say so at the top of themselves.
-- Four of the ten packet documents do not exist yet. [packet/README.md](packet/README.md) lists
-  which, and links to them anyway so that `claimcheck` reports the gap instead of hiding it.
+- Two of the ten packet documents do not exist: the brief and the transfer reflection.
+  [packet/README.md](packet/README.md) says which, and links to them anyway so that `claimcheck`
+  reports the gap instead of hiding it.
+- `claimcheck` exits `1` on this repository today, and that is the correct answer. A checker that
+  was made to pass by deleting the links it could not resolve would be worth nothing.

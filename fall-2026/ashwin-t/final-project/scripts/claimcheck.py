@@ -711,7 +711,7 @@ def _plural(count, word):
     return "%d %s" % (count, word if count == 1 else word + "s")
 
 
-def render(report, out):
+def render(report, out, verbose=False):
     write = out.write
     write("claimcheck -- TraceCase\n")
     write("root: %s\n" % report["root"])
@@ -759,6 +759,12 @@ def render(report, out):
     write("  code citations of the form `path.py:28-47` in link text\n")
     write("    %d checked against the file they point at; %d do not hold\n"
           % (len(line_claims), len(bad_ranges)))
+    if verbose:
+        for item in line_claims:
+            write("    %-3s %s:%d  %s (%s has %s lines)\n"
+                  % ("ok" if not item["problems"] else "NO", item["source"],
+                     item["line"], item["text"], item["resolved"],
+                     item["file_lines"]))
     for item in bad_ranges:
         write("    DOES NOT HOLD  %s:%d  [%s]\n" % (item["source"], item["line"],
                                                     item["text"]))
@@ -772,22 +778,36 @@ def render(report, out):
         write("    none found.\n")
     else:
         distinct = sorted({c["number"] for c in claims})
-        for claim in claims:
-            flags = []
-            if claim["ran"]:
-                flags.append("\"Ran N tests\"")
-            if claim["in_code_block"]:
-                flags.append("in a code block")
-            suffix = ("  (%s)" % ", ".join(flags)) if flags else ""
-            write("    %-6d %s:%d%s\n        %s\n"
-                  % (claim["number"], claim["source"], claim["line"], suffix,
-                     claim["context"]))
+        if verbose:
+            for claim in claims:
+                flags = []
+                if claim["ran"]:
+                    flags.append("\"Ran N tests\"")
+                if claim["in_code_block"]:
+                    flags.append("in a code block")
+                suffix = ("  (%s)" % ", ".join(flags)) if flags else ""
+                write("    %-6d %s:%d%s\n        %s\n"
+                      % (claim["number"], claim["source"], claim["line"], suffix,
+                         claim["context"]))
+        else:
+            write("    %-7s %-7s %s\n" % ("number", "places", "in"))
+            for number in distinct:
+                here = [c for c in claims if c["number"] == number]
+                files = sorted({c["source"] for c in here})
+                write("    %-7d %-7d %s\n" % (number, len(here), ", ".join(files)))
+        files_all = sorted({c["source"] for c in claims})
         if len(distinct) > 1:
-            write("    -> %d distinct numbers claimed: %s\n"
-                  % (len(distinct), ", ".join(str(n) for n in distinct)))
-            write("       If any two of these describe the same suite, they disagree.\n")
+            write("    -> %d distinct numbers claimed across %s: %s\n"
+                  % (len(distinct), _plural(len(files_all), "file"),
+                     ", ".join(str(n) for n in distinct)))
+            write("       Two documents claiming different numbers for the same suite is a\n")
+            write("       disagreement. Which pairs those are is a reader's call, not this\n")
+            write("       tool's -- a per-module count and a whole-suite count look identical\n")
+            write("       from here.\n")
         else:
             write("    -> one number claimed everywhere: %d\n" % distinct[0])
+        if not verbose:
+            write("       --verbose prints every occurrence with its line and context.\n")
     write("\n")
 
     blocks = report["command_blocks"]
@@ -801,6 +821,12 @@ def render(report, out):
         write("    UNRESOLVED  %s:%d  %s %r\n        %s\n"
               % (item["source"], item["line"], item["kind"], item["ref"],
                  item["command"]))
+    if verbose:
+        for item in invocations:
+            write("    %-3s %s:%d  %s %s -> %s\n"
+                  % ("ok" if item["exists"] else "NO", item["source"],
+                     item["line"], item["kind"], item["ref"],
+                     item["resolved"] or "(not found)"))
     write("\n")
 
     # Summary -----------------------------------------------------------
@@ -832,6 +858,8 @@ def main(argv=None):
     parser.add_argument("--strict", action="store_true",
                         help="also fail on advisories: an unresolved command "
                              "path, or two documents claiming different test counts")
+    parser.add_argument("--verbose", action="store_true",
+                        help="list every advisory finding, not just a summary")
     parser.add_argument("--json", action="store_true",
                         help="print the report as JSON instead of text")
     args = parser.parse_args(argv)
@@ -850,7 +878,7 @@ def main(argv=None):
         json.dump(report, sys.stdout, indent=2, sort_keys=True, ensure_ascii=False)
         sys.stdout.write("\n")
     else:
-        render(report, sys.stdout)
+        render(report, sys.stdout, verbose=args.verbose)
     return 1 if failed(report, strict=args.strict) else 0
 
 

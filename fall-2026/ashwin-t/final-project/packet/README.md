@@ -32,18 +32,20 @@ omission.
 | # | Document | What it contains | Present |
 |---|---|---|---|
 | 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | **not written yet** |
-| 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and what the labelling does *not* enforce. | yes |
-| 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — the read surface is three tools, the write surface is `evidence/` and `results/`, and the send surface is where the one network call lives. | yes |
-| 4 | [plan.md](plan.md) | How the build was sequenced against the contract, and what was deliberately left out of v1. | **not written yet** |
+| 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and the fact that no code enforces those labels. | yes |
+| 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — three read-only tools, a write surface confined to `evidence/` and `results/`, and the one place a network call could happen. | yes |
+| 4 | [plan.md](plan.md) | The plan of operation: the steps from a run folder to an authorised action, the evidence on each edge, every stop path, every refusal path, and where the plan has not been exercised. | yes |
 | 5 | [gates.md](gates.md) | The single human gate: `show` / `approve` / `release`, the three versions the fingerprint is taken over, the two 30-minute windows, and the gap the fingerprint does not cover. | yes |
 | 6 | [premortem.md](premortem.md) | The failure predicted before the code existed — a person approves one thing and the system runs another — and how it would be caught. | yes (draft, needs Ashwin's sign-off) |
-| 7 | [evidence.md](evidence.md) | What was actually run, what it produced, and which numbers in this packet come from which file. | **not written yet** |
-| 8 | [artifact.md](artifact.md) | The thing built: what it does, how to run it, and its real boundaries. | **not written yet** |
+| 7 | [evidence.md](evidence.md) | For each claim the project makes about itself: the command that demonstrates it and what that command actually printed on 2026-12-16, failures included. | yes |
+| 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a section listing what was not run at all. | yes |
 | 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach. | yes (draft, needs Ashwin's rulings) |
 | 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | **not written yet** |
 
-Four of the ten do not exist. Nothing in this repository pretends otherwise, and no document that
-does exist should be read as standing in for one that does not.
+**Two of the ten do not exist: 1 (brief) and 10 (transfer-reflection).** They are linked above
+anyway, so `claimcheck` reports them as broken links from this file rather than letting an omission
+hide them. Nothing in this repository pretends they are written, and no document that does exist
+should be read as standing in for one that does not.
 
 ---
 

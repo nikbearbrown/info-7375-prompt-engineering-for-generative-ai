@@ -451,7 +451,17 @@ class TestClaimTests(TreeCase):
         self.write("a.md", "72 tests\n")
         self.write("b.md", "363 tests\n")
         _, out = self.run_main()
-        self.assertIn("2 distinct numbers claimed: 72, 363", out)
+        self.assertIn("2 distinct numbers claimed across 2 files: 72, 363", out)
+        self.assertIn("a.md", out)
+        self.assertIn("b.md", out)
+
+    def test_the_default_output_groups_and_verbose_shows_every_line(self):
+        self.write("a.md", "72 tests\nand again 72 tests\n")
+        _, grouped = self.run_main()
+        _, detailed = self.run_main("--verbose")
+        self.assertNotIn("a.md:2", grouped)
+        self.assertIn("a.md:2", detailed)
+        self.assertIn("one number claimed everywhere: 72", grouped)
 
     def test_numbers_never_move_the_exit_code(self):
         self.write("a.md", "72 tests\n")

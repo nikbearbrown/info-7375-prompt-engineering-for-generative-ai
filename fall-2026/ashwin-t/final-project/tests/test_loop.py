@@ -894,6 +894,313 @@ class TestModelSeam(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
+# the ollama adapter
+# ---------------------------------------------------------------------------
+
+#: A realistic /api/generate body, keys as the server actually returns them.
+OLLAMA_OK = {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T23:20:11.209843Z",
+    "response": '{"thought": "look at deploys", "action": {"tool": "read_deploys"}}',
+    "done": True,
+    "done_reason": "stop",
+    "total_duration": 4611686018,
+    "eval_duration": 45496000,
+    "prompt_eval_count": 34,
+    "eval_count": 21,
+}
+
+
+class StubTransport(object):
+    """Stands in for `model._http_post_json`.
+
+    The whole point of routing every live call through one tiny function is
+    that the suite can exercise the adapter -- parsing, classification, strict
+    mode, the lot -- with no daemon running and no socket opened
+    (non-negotiable 5).
+    """
+
+    def __init__(self, body=None, raises=None):
+        self.body = body
+        self.raises = raises
+        self.calls = []
+
+    def __call__(self, url, body, timeout):
+        self.calls.append({"url": url, "body": body, "timeout": timeout})
+        if self.raises is not None:
+            raise self.raises
+        return self.body if isinstance(self.body, str) else json.dumps(self.body)
+
+
+class OllamaTestCase(unittest.TestCase):
+    """Shared plumbing: install a stub transport, keep the environment clean."""
+
+    def setUp(self):
+        model_module.reset_replay()
+        self.addCleanup(model_module.reset_replay)
+        self._real_transport = model_module._http_post_json
+        self.addCleanup(
+            setattr, model_module, "_http_post_json", self._real_transport
+        )
+        # Any TRACECASE_OLLAMA_* already in the environment would make these
+        # tests depend on the machine they run on. ANTHROPIC_API_KEY goes too:
+        # without that, a test that exercises the anthropic adapter would make
+        # a REAL network call on a developer machine that happens to have a
+        # key set, which non-negotiable 5 forbids.
+        self._saved_env = {}
+        variables = list(model_module.OLLAMA_ENV.values()) + ["ANTHROPIC_API_KEY"]
+        for variable in variables:
+            if variable in os.environ:
+                self._saved_env[variable] = os.environ.pop(variable)
+        self.addCleanup(os.environ.update, self._saved_env)
+
+    def install(self, **kwargs):
+        stub = StubTransport(**kwargs)
+        model_module._http_post_json = stub
+        return stub
+
+
+class TestOllamaHappyPath(OllamaTestCase):
+    def test_a_good_response_is_parsed(self):
+        stub = self.install(body=OLLAMA_OK)
+        result = model_module.complete("prompt", adapter="ollama")
+
+        self.assertEqual(result["adapter"], "ollama")
+        # A real call counts as one; replay must stay 0 so an offline run can
+        # never claim model usage it did not have.
+        self.assertEqual(result["calls"], 1)
+        self.assertEqual(result["text"], OLLAMA_OK["response"])
+        self.assertEqual(result["model_requested"], "qwen2.5:7b")
+        self.assertEqual(result["model_reported"], "qwen2.5:7b")
+        self.assertEqual(result["finished_reason"], "stop")
+        self.assertEqual(result["created_at"], OLLAMA_OK["created_at"])
+        self.assertEqual(len(stub.calls), 1)
+
+    def test_the_text_is_raw_and_unmodified(self):
+        # Not stripped, not reformatted: the eval records what the model said.
+        payload = dict(OLLAMA_OK, response="  \n leading and trailing  \n")
+        self.install(body=payload)
+        result = model_module.complete("prompt", adapter="ollama")
+        self.assertEqual(result["text"], "  \n leading and trailing  \n")
+
+    def test_token_counts_and_runtime_are_reported(self):
+        self.install(body=OLLAMA_OK)
+        result = model_module.complete("prompt", adapter="ollama")
+        self.assertEqual(result["usage"]["prompt_tokens"], 34)
+        self.assertEqual(result["usage"]["completion_tokens"], 21)
+        self.assertEqual(result["usage"]["total_duration_ns"], 4611686018)
+        self.assertIsInstance(result["runtime_s"], float)
+        self.assertGreaterEqual(result["runtime_s"], 0.0)
+
+    def test_the_recorded_parameters_are_the_parameters_sent(self):
+        # The requirement that matters most for reproducibility: what the
+        # result CLAIMS was used must be what went on the wire, not a second
+        # description of it that can drift.
+        stub = self.install(body=OLLAMA_OK)
+        result = model_module.complete("prompt", adapter="ollama")
+        sent = stub.calls[0]["body"]
+        self.assertEqual(result["params"], sent["options"])
+        self.assertEqual(result["request"]["model"], sent["model"])
+        self.assertIs(sent["stream"], False)
+        self.assertEqual(sent["prompt"], "prompt")
+
+    def test_defaults_are_deterministic(self):
+        stub = self.install(body=OLLAMA_OK)
+        model_module.complete("prompt", adapter="ollama")
+        options = stub.calls[0]["body"]["options"]
+        # Greedy decoding and a fixed seed, or the evaluation is not
+        # reproducible.
+        self.assertEqual(options["temperature"], 0.0)
+        self.assertEqual(options["seed"], 0)
+        self.assertEqual(options["num_ctx"], 8192)
+        self.assertEqual(options["num_predict"], 1024)
+
+
+class TestOllamaConfig(OllamaTestCase):
+    def test_defaults(self):
+        config = model_module.ollama_config()
+        self.assertEqual(config["host"], "http://localhost:11434")
+        self.assertEqual(config["model"], "qwen2.5:7b")
+
+    def test_environment_overrides_defaults(self):
+        os.environ["TRACECASE_OLLAMA_MODEL"] = "llama3.1:8b"
+        os.environ["TRACECASE_OLLAMA_NUM_CTX"] = "4096"
+        os.environ["TRACECASE_OLLAMA_TEMPERATURE"] = "0.7"
+        config = model_module.ollama_config()
+        self.assertEqual(config["model"], "llama3.1:8b")
+        self.assertEqual(config["num_ctx"], 4096)
+        self.assertEqual(config["temperature"], 0.7)
+
+    def test_arguments_override_the_environment(self):
+        os.environ["TRACECASE_OLLAMA_MODEL"] = "llama3.1:8b"
+        config = model_module.ollama_config(model="qwen2.5:14b")
+        self.assertEqual(config["model"], "qwen2.5:14b")
+
+    def test_none_overrides_are_ignored(self):
+        # So a caller can pass optional arguments straight through.
+        self.assertEqual(
+            model_module.ollama_config(model=None)["model"], "qwen2.5:7b"
+        )
+
+    def test_a_malformed_environment_value_keeps_the_default(self):
+        # Silently becoming a different number would be worse than ignoring it.
+        os.environ["TRACECASE_OLLAMA_NUM_CTX"] = "not-a-number"
+        config = model_module.ollama_config()
+        self.assertEqual(config["num_ctx"], 8192)
+        self.assertIn("TRACECASE_OLLAMA_NUM_CTX", model_module.LAST_ERROR)
+
+    def test_host_override_reaches_the_url(self):
+        stub = self.install(body=OLLAMA_OK)
+        model_module.complete(
+            "p", adapter="ollama", ollama_options={"host": "http://127.0.0.1:9999"}
+        )
+        self.assertEqual(
+            stub.calls[0]["url"], "http://127.0.0.1:9999/api/generate"
+        )
+
+    def test_the_timeout_is_generous_and_configurable(self):
+        stub = self.install(body=OLLAMA_OK)
+        model_module.complete("p", adapter="ollama")
+        # A 7B model on CPU can take tens of seconds; the anthropic timeout
+        # would cut it off.
+        self.assertEqual(stub.calls[0]["timeout"], 300.0)
+        model_module.complete("p", adapter="ollama", timeout=12.5)
+        self.assertEqual(stub.calls[1]["timeout"], 12.5)
+
+
+class TestOllamaFailuresAreData(OllamaTestCase):
+    """Every failure mode must be reportable, not swallowed."""
+
+    def _refused(self):
+        import urllib.error
+
+        return urllib.error.URLError(ConnectionRefusedError(61, "Connection refused"))
+
+    def test_connection_refused_under_strict_raises(self):
+        self.install(raises=self._refused())
+        with self.assertRaises(model_module.ModelUnavailable) as caught:
+            model_module.complete("p", adapter="ollama", strict=True)
+        failure = caught.exception.as_dict()
+        self.assertEqual(failure["adapter"], "ollama")
+        self.assertEqual(failure["kind"], "connection_refused")
+        self.assertIsNotNone(failure["reason"])
+        self.assertIsNotNone(failure["runtime_s"])
+
+    def test_connection_refused_without_strict_falls_back_and_says_so(self):
+        self.install(raises=self._refused())
+        result = model_module.complete(
+            "p", adapter="ollama", transcript=transcript("abstain")
+        )
+        # The adapter reported is the one that ACTUALLY served the call.
+        self.assertEqual(result["adapter"], "replay")
+        self.assertEqual(result["calls"], 0)
+        self.assertIn("read_deploys", result["text"])
+        # And the failure is still available as structured data.
+        self.assertEqual(model_module.LAST_FAILURE["kind"], "connection_refused")
+        self.assertEqual(model_module.LAST_FAILURE["adapter"], "ollama")
+
+    def test_timeout_is_classified_as_a_timeout(self):
+        import socket
+
+        for error in (socket.timeout("timed out"), TimeoutError("timed out")):
+            with self.subTest(error=type(error).__name__):
+                self.install(raises=error)
+                with self.assertRaises(model_module.ModelUnavailable) as caught:
+                    model_module.complete("p", adapter="ollama", strict=True)
+                self.assertEqual(caught.exception.kind, "timeout")
+
+    def test_a_timeout_wrapped_in_urlerror_is_still_a_timeout(self):
+        import socket
+        import urllib.error
+
+        self.install(raises=urllib.error.URLError(socket.timeout("timed out")))
+        with self.assertRaises(model_module.ModelUnavailable) as caught:
+            model_module.complete("p", adapter="ollama", strict=True)
+        self.assertEqual(caught.exception.kind, "timeout")
+
+    def test_a_malformed_body_is_reported_with_the_body(self):
+        self.install(body="<html>502 Bad Gateway</html>")
+        with self.assertRaises(model_module.ModelUnavailable) as caught:
+            model_module.complete("p", adapter="ollama", strict=True)
+        self.assertEqual(caught.exception.kind, "bad_json")
+        # The body is the evidence, so it has to survive into the record.
+        self.assertIn("502 Bad Gateway", caught.exception.detail)
+
+    def test_a_json_body_that_is_not_an_object_is_malformed(self):
+        self.install(body="[1, 2, 3]")
+        with self.assertRaises(model_module.ModelUnavailable) as caught:
+            model_module.complete("p", adapter="ollama", strict=True)
+        self.assertEqual(caught.exception.kind, "bad_json")
+
+    def test_an_empty_generation_is_a_failure_not_an_answer(self):
+        for empty in ("", "   \n  "):
+            with self.subTest(empty=repr(empty)):
+                self.install(body=dict(OLLAMA_OK, response=empty, done_reason="length"))
+                with self.assertRaises(model_module.ModelUnavailable) as caught:
+                    model_module.complete("p", adapter="ollama", strict=True)
+                self.assertEqual(caught.exception.kind, "empty_response")
+                self.assertIn("length", caught.exception.detail)
+
+    def test_an_http_error_is_classified(self):
+        import urllib.error
+
+        self.install(raises=urllib.error.HTTPError(
+            "http://localhost:11434/api/generate", 500, "boom", {}, None
+        ))
+        with self.assertRaises(model_module.ModelUnavailable) as caught:
+            model_module.complete("p", adapter="ollama", strict=True)
+        self.assertEqual(caught.exception.kind, "http_error")
+        self.assertIn("500", caught.exception.reason)
+
+    def test_strict_also_refuses_a_missing_anthropic_key(self):
+        saved = os.environ.pop("ANTHROPIC_API_KEY", None)
+        try:
+            with self.assertRaises(model_module.ModelUnavailable) as caught:
+                model_module.complete("p", adapter="anthropic", strict=True)
+            self.assertEqual(caught.exception.kind, "not_configured")
+        finally:
+            if saved is not None:
+                os.environ["ANTHROPIC_API_KEY"] = saved
+
+    def test_strict_does_not_affect_the_replay_adapter(self):
+        # replay is not a live adapter; asking for it strictly is not an error.
+        result = model_module.complete(
+            "p", adapter="replay", strict=True, transcript=transcript("abstain")
+        )
+        self.assertEqual(result["adapter"], "replay")
+
+
+class TestDefaultPathStaysOffline(OllamaTestCase):
+    def test_a_replay_call_never_touches_the_transport(self):
+        def explode(*args, **kwargs):
+            raise AssertionError("the offline path opened the HTTP stack")
+
+        model_module._http_post_json = explode
+        result = model_module.complete(
+            "p", adapter="replay", transcript=transcript("abstain")
+        )
+        self.assertEqual(result["adapter"], "replay")
+        self.assertEqual(result["calls"], 0)
+
+    def test_replay_still_returns_exactly_the_contract_keys(self):
+        # CONTRACT.md 3.1. The ollama result is a superset; replay is not.
+        result = model_module.complete(
+            "p", adapter="replay", transcript=transcript("abstain")
+        )
+        self.assertEqual(set(result), {"text", "adapter", "calls"})
+
+    def test_every_adapter_returns_the_three_contract_keys(self):
+        self.install(body=OLLAMA_OK)
+        for adapter in model_module.ADAPTERS:
+            with self.subTest(adapter=adapter):
+                result = model_module.complete(
+                    "p", adapter=adapter, transcript=transcript("abstain")
+                )
+                self.assertTrue({"text", "adapter", "calls"}.issubset(result))
+                self.assertIn(result["adapter"], model_module.ADAPTERS)
+
+
+# ---------------------------------------------------------------------------
 # the decision parser
 # ---------------------------------------------------------------------------
 

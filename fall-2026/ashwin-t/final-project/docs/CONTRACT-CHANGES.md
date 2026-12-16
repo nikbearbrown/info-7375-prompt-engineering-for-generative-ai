@@ -142,3 +142,54 @@ it does not close it, and the Gap Account says so.
 **Tests required:** a proposal naming a deploy id absent from `deploys.json` is refused with exit 4; a
 proposal naming a present deploy id is allowed; the refusal names the missing target and the source it
 was looked for in; and the preserved `demo-integration` run is refused by the new check.
+
+---
+
+## C-005 — the loop wrote a verdict it is not entitled to write
+
+**Raised by:** the packet-evidence workstream, 2026-12-16, after the harness and the checker disagreed
+about the same run.
+**Status:** accepted. Contract §2.2 clarified. Affects `agent/loop.py` and `eval/harness.py`.
+
+**The problem.** `agent/loop.py` initialised every Claim with `citation_status: "missing"` as a
+placeholder. `evidence/runs/demo-integration/claims.json` therefore reads:
+
+```
+cl-001 citation_status='missing'   cl-002 citation_status='missing'
+cl-003 citation_status='missing'   cl-004 citation_status='missing'
+```
+
+while `checker.verify()` on that same folder returns **all four `verified`**.
+
+`"missing"` is not a neutral default. It is one of the three verdicts §2.2 defines, and §2.2 says
+plainly that `citation_status` is set **by the checker, in code**. The loop was writing a conclusion
+about evidence it had not checked and is not permitted to reach.
+
+**What it cost.** `eval/harness.py` reads statuses from disk and only falls back to running the checker
+when it finds them *empty* — not when it finds them wrong. So the harness reported **0 of 4 verified**
+for a run whose citations all resolve. Had the evaluation been run and quoted, the packet would have
+carried a citation-validity figure that was false, produced by a placeholder rather than by any check.
+
+This is the same failure the project exists to detect, for the third time: a value that looks like a
+verdict and was never earned. The first was a suite printing `OK` having run nothing; the second was a
+predictions table composed after the fact.
+
+**The accepted fix.**
+
+1. **The loop writes `null`.** An unchecked claim has no verdict. `null` means "not yet checked" and is
+   distinguishable from all three verdicts. The loop may never write `verified`, `missing` or
+   `mismatched` — only the checker may, per §2.2.
+2. **The harness treats `null` as unchecked** and runs `checker.verify()` itself, recording provenance
+   as it already does. A status that is present but came from something other than the checker is a
+   bug, not an input.
+3. **Neither may treat absence as pass.** A claim with no verdict and no checker available is reported
+   `unchecked`, never counted as verified. The harness already does this; it must stay true.
+
+**Why not simply make the harness distrust on-disk statuses always.** Because the on-disk status is
+worth having — it records what the checker concluded at the time the gate ran, which is the moment that
+matters for an approval. The defect was the loop forging it, not the harness reading it.
+
+**Tests required:** the loop writes `null` and never a verdict string; a round-trip loop → checker →
+harness agrees on the same run; the harness reports `unchecked` rather than `verified` when no verdict
+and no checker exist; and `evidence/runs/demo-integration` is re-run so the committed artifact stops
+carrying four false verdicts.

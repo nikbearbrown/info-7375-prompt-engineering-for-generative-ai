@@ -334,6 +334,61 @@ def supported_parameters(complete_fn):
 #: The only generation parameter CONTRACT §3.1 guarantees ``complete`` accepts.
 CONTRACT_PARAMETERS = ("max_tokens",)
 
+#: Parameters a local-server adapter takes inside its options bag rather than as a
+#: keyword of its own. Mapped only when the adapter actually accepts ``ollama_options``;
+#: otherwise they are recorded as requested-but-not-applied.
+OPTION_PARAMETERS = {
+    "temperature": "temperature",
+    "seed": "seed",
+    "context_length": "num_ctx",
+    "num_predict": "num_predict",
+}
+
+
+#: Rough characters-per-token for a size sanity check. Deliberately crude and only ever
+#: used to RAISE A QUESTION, never to adjust a number.
+CHARS_PER_TOKEN_ESTIMATE = 4
+#: Below this fraction of the estimate, assume the provider dropped evidence.
+TRUNCATION_RATIO = 0.6
+
+
+def context_check(record):
+    """Did the provider actually read the whole prompt?
+
+    A prompt longer than the model's context window is silently cut at the window, and a
+    baseline that read a third of the evidence is not "the same evidence in one prompt".
+    Nothing here corrects anything; it records the comparison so the gap cannot pass
+    unnoticed. The token estimate is crude by design and is labelled as an estimate.
+    """
+    reported = record.get("tokens", {}).get("input")
+    estimate = max(1, record["prompt_chars"] // CHARS_PER_TOKEN_ESTIMATE)
+    out = {
+        "prompt_chars": record["prompt_chars"],
+        "estimated_prompt_tokens": estimate,
+        "estimate_basis": "%d characters per token, crude" % CHARS_PER_TOKEN_ESTIMATE,
+        "input_tokens_reported": reported,
+        "context_window": None,
+        "truncation_suspected": None,
+    }
+    effective = record.get("parameters_effective") or {}
+    for key in ("num_ctx", "context_length", "n_ctx"):
+        if isinstance(effective.get(key), int):
+            out["context_window"] = effective[key]
+            break
+    if reported is None:
+        out["note"] = "the provider reported no input token count; truncation cannot be checked"
+        return out
+    out["fraction_of_estimate_read"] = round(float(reported) / estimate, 3)
+    out["truncation_suspected"] = reported < TRUNCATION_RATIO * estimate
+    if out["truncation_suspected"]:
+        out["note"] = (
+            "the provider reports reading ~%d tokens of an estimated ~%d: most of the "
+            "evidence never reached the model. This baseline did NOT see the same "
+            "evidence as the agent, and the comparison is not sound until the context "
+            "window is raised or the prompt is reduced." % (reported, estimate)
+        )
+    return out
+
 
 def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
                clock=time.monotonic, now=None):
@@ -344,17 +399,30 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
     """
     parameters = dict(parameters or {})
     accepted = supported_parameters(complete_fn)
+
+    def takes(name):
+        return accepted == "any" or (accepted is not None and name in accepted)
+
     sent, not_applied = {}, {}
+    options = {}
     for name, value in sorted(parameters.items()):
         if value is None:
             continue
-        if accepted == "any":
-            usable = True
-        elif accepted is None:
-            usable = name in CONTRACT_PARAMETERS
+        option_name = OPTION_PARAMETERS.get(name)
+        if option_name and takes("ollama_options"):
+            options[option_name] = value
+        elif takes(name):
+            sent[name] = value
+        elif accepted is None and name in CONTRACT_PARAMETERS:
+            sent[name] = value
         else:
-            usable = name in accepted
-        (sent if usable else not_applied)[name] = value
+            not_applied[name] = value
+    if options:
+        sent["ollama_options"] = options
+    # The adapter has its own strict switch (it raises instead of degrading). Use it as
+    # well as the check below: refusing at the source beats detecting afterwards.
+    if strict and takes("strict"):
+        sent["strict"] = True
 
     record = {
         "call_record_version": CALL_RECORD_VERSION,
@@ -367,6 +435,10 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
         "parameters_requested": dict(parameters),
         "parameters_sent": dict(sent),
         "parameters_requested_but_not_applied": dict(not_applied),
+        "parameters_effective": None,   # what the provider says it used
+        "provider_request": None,
+        "provider_runtime_seconds": None,
+        "context": None,
         "model_name": None,
         "model_version": None,
         "raw_response_text": None,
@@ -405,8 +477,24 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
     record["raw_response_text"] = response.get("text")
     record["adapter_served"] = response.get("adapter", adapter)
     record["live_calls_reported"] = response.get("calls")
-    record["model_name"] = response.get("model")
-    record["model_version"] = response.get("model_version") or response.get("version")
+    # "as the provider reports it" first, then what we asked for.
+    record["model_name"] = (
+        response.get("model_reported")
+        or response.get("model")
+        or response.get("model_requested")
+    )
+    record["model_version"] = (
+        response.get("model_version") or response.get("version")
+        or response.get("model_reported")
+    )
+    # The parameters the provider actually used, which are what a reproduction needs —
+    # not the ones we asked for. The ollama adapter returns its resolved options here.
+    if isinstance(response.get("params"), dict):
+        record["parameters_effective"] = dict(response["params"])
+    if isinstance(response.get("request"), dict):
+        record["provider_request"] = dict(response["request"])
+    if response.get("runtime_s") is not None:
+        record["provider_runtime_seconds"] = response["runtime_s"]
     usage = response.get("usage")
     if isinstance(usage, dict):
         record["tokens"] = {
@@ -414,6 +502,9 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
             "output": usage.get("output_tokens", usage.get("completion_tokens")),
             "total": usage.get("total_tokens"),
         }
+        record["tokens_raw"] = dict(usage)
+
+    record["context"] = context_check(record)
 
     # Whatever the adapter module last failed at, even when it swallowed the error and
     # degraded. CONTRACT §3.1 lets complete() never raise; that must not hide anything.
@@ -477,6 +568,15 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         problems.append(
             "the model call failed: %s: %s"
             % (call_record["failure"]["type"], call_record["failure"]["message"])
+        )
+    context = call_record.get("context") or {}
+    if context.get("truncation_suspected"):
+        problems.append("CONTEXT TRUNCATION: %s" % context.get("note"))
+    if call_record["parameters_requested_but_not_applied"]:
+        problems.append(
+            "these generation parameters were requested but the adapter does not take "
+            "them, so they were NOT applied: %s"
+            % ", ".join(sorted(call_record["parameters_requested_but_not_applied"]))
         )
     text = response.get("text")
     diagnosis = extract_diagnosis(text)

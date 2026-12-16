@@ -6,7 +6,9 @@ on, the evidence that sits on each edge, and every way the system can stop or re
 This is the system's plan, not a project schedule. Every step, condition and exit code below is read
 out of `agent/loop.py`, `agent/policy.py`, `agent/checker.py` and `agent/gate.py` as they stand, and
 every "demonstrated by" points at a command and its real output in
-[`evidence.md`](evidence.md).
+[`evidence.md`](evidence.md). The code was read, and the commands were run, on 2026-12-16 between
+23:04Z and 23:19Z; another workstream was editing the same files throughout, and every digest and
+exit code cited here was re-verified at 23:18Z against the changed code.
 
 ---
 
@@ -87,7 +89,7 @@ it is written. There is no sixth, and no `None`.
 |---|---|---|---|
 | `supported` | the model proposed a conclusion **and** `supported()` agreed | 0 | [evidence.md §3](evidence.md#3-a-full-agent-run-on-a-real-scenario) — 6 steps, 8 records, exit 0 |
 | `insufficient_evidence` | the model returned `{"abstain": {...}}` | 1 | [§3](evidence.md#claim-abstention-is-a-legitimate-outcome) — `proposal_id: null`, exit 1 |
-| `step_budget` | `steps_used >= step_budget` at the top of an iteration | 1 | [§3](evidence.md#claim-the-model-does-not-get-to-say-the-run-is-over) — 5 of 5, exit 1 |
+| `step_budget` | `steps_used >= step_budget` at the top of an iteration | 1 | [§3](evidence.md#claim-the-model-does-not-get-to-say-the-run-is-over-agentlooppy-rule-1) — 5 of 5, exit 1 |
 | `time_budget` | `clock() - started >= time_budget_s` at the top of an iteration | 1 | not triggered in this packet; the budget is 60 s and every run finished in well under a second |
 | `tool_error` | `tool_errors >= max_tool_errors` (default 2) | 1 | one tool error observed in `demo-integration` ([§8](evidence.md#also-fixture-output-incidentally)); the threshold was never reached |
 

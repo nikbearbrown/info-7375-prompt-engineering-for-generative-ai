@@ -1,9 +1,9 @@
 # The artifact: what TraceCase is, and how to run it
 
 Every command in this document was executed on 2026-12-16 on the machine described in
-[Toolchain](#toolchain), and the output under it is that run's real output, pasted. Where a command
+[Toolchain](#2-toolchain), and the output under it is that run's real output, pasted. Where a command
 failed, the failure and its exit code are shown rather than hidden. Commands that were **not** run
-are in [What was not run](#what-was-not-run) and are labelled there; none of them appear above it.
+are in [What was not run](#7-what-was-not-run) and are labelled there; none of them appear above it.
 
 ---
 
@@ -128,7 +128,7 @@ directory. Run from the parent and you get a green result that tested nothing:
 ```
 $ cd .../ashwin-t/final-project && python3 -m unittest
 ----------------------------------------------------------------------
-Ran 459 tests in 1.159s
+Ran 539 tests in 1.371s
 
 OK
 (exit 0)
@@ -137,15 +137,20 @@ $ cd .. && python3 -m unittest
 ----------------------------------------------------------------------
 Ran 0 tests in 0.000s
 
-OK
-(exit 0)
+NO TESTS RAN
+(exit 5)
 ```
 
-A `Ran 0 tests ... OK` is the signature of the wrong working directory, not of a clean build.
+**Check the count, not the word.** Earlier the same day the parent-directory case printed `OK` and
+exited 0 on zero tests; that was fixed mid-session and now exits 5. On an older checkout you will
+see the silent version, and `Ran 0 tests ... OK` is the signature of the wrong working directory,
+not of a clean build.
 
-`459` is the count observed at `2026-12-16T23:10:06Z`. The suite grew while this document was being
-written — see [the note on the moving test count](evidence.md#0-how-to-read-this-and-one-caveat-about-the-count)
-in `evidence.md`.
+`539` is the count at `2026-12-16T23:18:49Z`. The suite grew from 369 to 539 while this document was
+being written, because another workstream was committing to the same project. See
+[the note on measurements](evidence.md#0-how-to-read-this-and-one-caveat-about-the-count) in
+`evidence.md` for the full time series, including one transient red run that is reported there
+rather than dropped.
 
 That is the whole installation. No virtualenv, no `pip install`, no key, no network, no Docker.
 
@@ -250,7 +255,7 @@ refused: approve needs an interactive terminal; stdin is not a tty (CONTRACT 3.4
 **`approve` is the one step that cannot be automated, and that is the point.** It must be run by a
 person, by hand, in a real shell. It asks for a name, the first 12 characters of the fingerprint, a
 statement, and the literal word `APPROVE`. Nothing in this packet was approved, because no person
-approved it — see [What was not run](#what-was-not-run).
+approved it — see [What was not run](#7-what-was-not-run).
 
 ```
 $ python3 -m agent.gate release packet-demo
