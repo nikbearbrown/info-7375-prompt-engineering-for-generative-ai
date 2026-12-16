@@ -2,7 +2,7 @@
 
 > **Who wrote what.** Every rule in this file is written by Akshit Verma. Claude Code added the headings, the questions in *italics*, and the boxes marked **[Claude Code] Facts** (on 2026-12-16). Those boxes hold measured facts with their sources and make no decisions. Code and tests are written **from** this contract, after it is signed. A rule changes only through a dated amendment at the end.
 
-**Status:** NOT SIGNED. (Replace this line with your signature and date when you are done.)
+**Status:** NOT SIGNED.
 
 ---
 
@@ -10,7 +10,7 @@
 
 *In one or two sentences: who is SponsorScout for, and what does it decide for them? What does it not decide?*
 
->
+SponsorScout is for international students looking for entry-level data jobs, who have a short visa clock and can only work for employers that sponsor. For each sponsor, it tells them whether to apply, network, check by hand, or skip, with the public record behind every answer. A strong sponsor with nothing open isn't dropped but goes on a networking list. It never applies, emails, or contacts anyone. Whether and how to act on a verdict, including approving each job board the resolver proposes, is the student's decision.
 
 ---
 
@@ -40,13 +40,25 @@
 
 *For each input, what may SponsorScout say from it, and what may it never say from it? For example, does an LCA filing say the company "sponsors now"?*
 
-| Input | It may be used to say | It may never be used to say |
-|---|---|---|
-| 80 Days CSV row | | |
-| DOL LCA case record | | |
-| SEC Form D filing | | |
-| Live ATS posting | | |
-| LLM output | | |
+### 2.1 The 80 Days to Stay CSV row
+- **May say:** It lets SponsorScout say the company has sponsored H-1B workers before: how many approvals and denials it had, which job titles it sponsored most (which answers "has it sponsored data roles?"), and a website to start the board search from.
+- **Never:** It must never be used to claim the company is sponsoring now, has an opening today, will sponsor this student, or sponsors entry-level roles. Past counts describe history, and an approval rate is not anyone's personal odds. The website is also only a lead: it doesn't prove which job board belongs to the company.
+
+### 2.2 A DOL LCA case record
+- **May say:** It lets SponsorScout say that on the decision date, this legal entity filed for a specific job title, at a stated wage and worksite, and got that case status.
+- **Never:** It must never be used to claim the company "sponsors now" or will hire this student. A March 2026 LCA shows the company was filing for that one role in March. It doesn't show that the role is open today, that it was entry-level, or that it led to an approved H-1B. Many LCAs are for extensions or transfers of people already employed, and a certified LCA is only an early step, not a visa approval. The legal name may also differ from the brand name, so matching it to a company needs checking.
+
+### 2.3 An SEC Form D filing
+- **May say:** It lets SponsorScout say the company reported raising money, on a given date and for a given amount. This answers the "raised money recently?" check.
+- **Never:** It must never be used to claim the company is hiring, sponsors visas, is financially healthy, or will spend the money on new staff. Funding is a signal, not a job or a sponsorship. A filing under a similar name also isn't proof it's the same company.
+
+### 2.4 A live Greenhouse, Lever, or Ashby posting fetched today
+- **May say:** It lets SponsorScout say an entry-level data job was open on that board when it was fetched, with its title and location. This answers the "is a job open today?" check.
+- **Never:** It must never be used to claim the job sponsors visas, will still be open tomorrow, or belongs to the right company unless the student approved that board. The film shows five boards belonging to other companies, like a childcare center. The opposite also holds: no posting or no board found doesn't mean the company isn't hiring. The film had five approved but empty boards and 67 companies with no board under the names tried, which leads to "check by hand," not "skip."
+
+### 2.5 Anything the LLM says
+- **May say:** Its output can be used as a proposal. Suggested aliases are names worth trying when searching for boards, and a classification is a hint about whether a posting looks like an entry-level data role. **[PENDING — Akshit to reword: the film's five wrong boards were picked out by Claude Code acting as operator, not by an LLM job inside SponsorScout.]**
+- **Never:** It must never be used as evidence for a verdict on its own. An LLM alias doesn't prove a board belongs to a company, a label doesn't prove a role is entry-level, and the LLM can't establish sponsorship or funding. **[PENDING — Akshit to reword: the Weight Watchers "name-mismatch" came from the resolver's code name check, not the LLM.]** Every verdict has to trace back to the public record, and the student approves or refuses each board based on the saved raw response.
 
 ---
 
