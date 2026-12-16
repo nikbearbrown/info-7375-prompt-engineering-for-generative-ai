@@ -1,0 +1,25 @@
+JS5 eval run 20261213T214544Z | eval set eval/EVAL_SET.json | G1 snapshot out/raw/20261206T213058Z-live_scaleai.json
+
+id         | stage     | agent    | expected | agree | why | title
+4609736005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R4 (fired R2,R4) | AI Product Manager (Coding/Multimodal)
+4631848005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R3 (fired R1,R2,R3) | Machine Learning Engineer, Public Sector
+4654382005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R3 (fired R1,R2,R3) | Staff Machine Learning Engineer, Public Sector
+4732798005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R3 (fired R1,R2,R3) | Senior Machine Learning Engineer, Public Sector
+4713597005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R3 (fired R1,R2,R3) | Senior Data Engineer, Public Sector
+4720050005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R3, R4 (fired R1,R2,R3,R4) | Staff Applied AI Engineer
+4751149005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R4 (fired R1,R2,R4) | Senior Applied AI Engineer
+4660340005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R4 (fired R1,R2,R4) | Machine Learning Fellow - Human Frontier Collective
+4618046005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R4 (fired R2,R4) | Tech Lead Manager- MLRE, ML Systems
+4753798005 | filter    | REFUSE   | REFUSE   | yes   | filter v1.1 rejected: excluded by R3 (fired R2,R3) | Account Executive, Navy
+4488520005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Senior / Staff Machine Learning Research Scientist, Agents
+4528009005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Machine Learning Research Scientist, Post-Training
+4534631005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | ML Research Engineer, ML Systems
+4658162005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Senior/Staff Machine Learning Research Engineer, General Agents, Enterprise GenAI
+4714527005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Staff/Senior Machine Learning Research Engineer, Intelligent Systems
+4728014005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Machine Learning Research Scientist, Evaluations
+4735665005 | prescreen | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Machine Learning Research Intern (Summer 2027)
+
+counts: pass 0, REFUSE 10, DEFER 0, ESCALATE 7
+skip rate: 17/17 = 100.0% (target >= 50%)
+
+disagreements: 0 of 17

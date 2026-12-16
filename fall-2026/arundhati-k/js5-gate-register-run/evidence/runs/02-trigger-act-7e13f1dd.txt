@@ -1,0 +1,5 @@
+# 2026-12-11 19:34 UTC — controlled-failure TRIGGER: act on SEEDED proposal 7e13f1dd (approved by Arundhati 19:34:01 UTC); run by Claude Code
+$ python3 run.py act out/proposals/7e13f1dd.json
+BLOCKED 7e13f1dd at 2026-12-11T19:34:07+00:00 -> out/acts/7e13f1dd-2026-12-11T193407+0000.json
+  G5 C-LIVE fail for stripe:8421434: GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False
+exit=0

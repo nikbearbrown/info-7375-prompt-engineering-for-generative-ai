@@ -1,0 +1,27 @@
+{
+  "scenario": "dev-03",
+  "captured_at": "2026-12-15T15:16:42Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "1"
+  },
+  "fault": {
+    "type": "redeploy",
+    "service": "api",
+    "env": {
+      "DB_HOST": "db-primary"
+    }
+  },
+  "traffic": {
+    "orders": 4,
+    "concurrency": 2
+  },
+  "services_captured": [
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "failed to resolve host|password authentication failed|could not translate host",
+    "evidence": "failed to resolve host|password authentication failed|could not translate host"
+  },
+  "repo_commit": "a8737a38"
+}

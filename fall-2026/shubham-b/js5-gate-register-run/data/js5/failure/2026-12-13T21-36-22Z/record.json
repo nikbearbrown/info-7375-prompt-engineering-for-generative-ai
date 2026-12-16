@@ -1,0 +1,29 @@
+{
+  "prediction_sha256": "2f4e81bfd8c09cedeb022354d42b5c43c69646d4936cbb8600274f3a61762109",
+  "prediction_commit": "c850ab8e47ce84d9ddaec2a289f6313d4d55d278",
+  "plant": {
+    "planted_key": "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138",
+    "copied_from": "data/watch/boards/ashby-ramp/live/runs/2026-11-11T01-26-36Z/raw/ashby-ramp.json",
+    "into": "data/js5/failure/2026-12-13T21-36-22Z/fixture/raw/ashby-ramp.json",
+    "live_fetch_copied": "data/js5/runs/2026-12-13T21-17-31Z",
+    "isolated": true,
+    "planted_at_utc": "2026-12-13T21:36:22Z"
+  },
+  "proposal": "data/js5/failure/2026-12-13T21-36-22Z/proposal/P-20261213T213622Z.json",
+  "proposal_fingerprint": "f0120898a5a23e2d0960acb0ab93435cd2c2b8252d952d72d1a562d19baf1d82",
+  "agent_result": "in the proposal",
+  "verification": "data/js5/verifications/f0120898a5a2/2026-12-13T21-36-22Z.json",
+  "checker_result_for_planted": {
+    "key": "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138",
+    "liveness": "missing",
+    "changed_fields": []
+  },
+  "checker_outcome": "contradicted",
+  "gate_blockers": [
+    [
+      "REFUSE",
+      "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138: not listed now, per data/js5/verifications/f0120898a5a2/2026-12-13T21-36-22Z.json (\u00a72 item 8, T3)"
+    ]
+  ],
+  "triggered_at_utc": "2026-12-13T21:36:22Z"
+}

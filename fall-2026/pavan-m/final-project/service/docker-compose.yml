@@ -1,0 +1,64 @@
+# Cite-the-Line test service: a small shop backend that can be broken on purpose.
+# Only used to CREATE incidents. The agent itself never talks to it.
+name: citeline
+
+x-app: &app
+  build: .
+  image: citeline-app:latest
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: shop
+    command: ["postgres", "-c", "log_lock_waits=${PG_LOG_LOCK_WAITS:-off}", "-c", "deadlock_timeout=500ms"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shop"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  payments:
+    <<: *app
+    command: ["uvicorn", "payments:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
+    environment:
+      PAYMENTS_MODE: "${PAYMENTS_MODE:-ok}"
+    healthcheck: &health
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8001/health').raise_for_status()"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  api:
+    <<: *app
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    environment:
+      DB_HOST: "${DB_HOST:-db}"
+      DB_PASSWORD: "${DB_PASSWORD:-demo}"
+      DB_POOL_SIZE: "${DB_POOL_SIZE:-5}"
+      DB_POOL_WAIT_S: "${DB_POOL_WAIT_S:-2}"
+      PAYMENTS_URL: http://payments:8001
+    depends_on:
+      db: {condition: service_healthy}
+      payments: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+
+  gateway:
+    <<: *app
+    command: ["uvicorn", "gateway:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    environment:
+      API_URL: http://api:8000
+      GATEWAY_RETRIES: "${GATEWAY_RETRIES:-1}"
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8080/health').raise_for_status()"]
+
+  loadgen:
+    <<: *app
+    profiles: ["tools"]
+    entrypoint: ["python", "loadgen.py"]

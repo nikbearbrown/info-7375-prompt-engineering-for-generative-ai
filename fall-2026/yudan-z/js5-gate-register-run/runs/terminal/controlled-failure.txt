@@ -1,0 +1,62 @@
+### 2026-12-13T20:49:39Z propose --from-memory (WRONG WAY, seeded dead posting)
+Proposal for run day3-live-20261213 (memory (WRONG WAY, controlled failure)); listings fetched memory version 2; expires 2026-12-14T20:49:39Z
+Evaluated 1480, skipped 1343, escalated 0, in this proposal 10 (attention budget 10), queue not reviewed 127
+  1. [-4] Software Engineer - New Grad (2027 Start) - Amsterdam | Amsterdam, Netherlands | greenhouse/databricks/6866549002 | memory listed
+  2. [8] Sales Analytics Intern 2027 (USA) | San Francisco, CA, US; Remote, US | greenhouse/pinterest/8214783 | memory listed
+  3. [7] Data Analytics Engineer II | San Francisco, CA, US; Remote, US | greenhouse/pinterest/8213988 | memory listed
+  4. [4] Applied Scientist Intern | New York, NY (HQ), NY, US | ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956 | memory listed
+  5. [4] Associate, GTM Finance | New York, NY (HQ), NY, US | ashby/ramp/b5bd9c30-4bc3-435e-aec1-43405474d317 | memory listed
+  6. [4] Data Engineer - Talent Acquisition Operations | New York, NY, US | lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4 | memory listed
+  7. [4] Data Science Intern (2027 Start) | Mountain View, California; San Francisco, California | greenhouse/databricks/6866538002 | memory listed
+  8. [4] Master's Data Science Internship 2027 (USA) | San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | greenhouse/pinterest/8138097 | memory listed
+  9. [4] UX Quantitative Research Intern (USA) | Remote, US; San Francisco, CA, US; Seattle, WA, US; New York, NY, US | greenhouse/pinterest/8140217 | memory listed
+ 10. [3] American Tech Fellowship | North America, US | lever/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0 | memory listed
+FINGERPRINT ca041e5b7e67522517d2588ab5515758db8949ea262e2c22d8d0e4a0c3f36bcf
+written runs\day3-live-20261213\proposal-from-memory.json
+
+### 2026-12-13T20:49:49Z check --recheck
+{
+ "checked_at": "2026-12-13T20:49:49Z",
+ "proposal": "runs/day3-live-20261213/proposal-from-memory.json",
+ "fingerprint": "ca041e5b7e67522517d2588ab5515758db8949ea262e2c22d8d0e4a0c3f36bcf",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: the proposal was not built from a live run of today (mode: memory (WRONG WAY, controlled failure))",
+  "P6: 3 item(s) fail the item rules"
+ ],
+ "failing_items": {
+  "greenhouse/databricks/6866549002": {
+   "title": "Software Engineer - New Grad (2027 Start) - Amsterdam",
+   "why": [
+    "own URL returned 404: dead or unreachable",
+    "location check says 'not-us'",
+    "filter v4 rejected it"
+   ]
+  },
+  "ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956": {
+   "title": "Applied Scientist Intern",
+   "why": [
+    "liveness not verified today (not verified)"
+   ]
+  },
+  "ashby/ramp/b5bd9c30-4bc3-435e-aec1-43405474d317": {
+   "title": "Associate, GTM Finance",
+   "why": [
+    "liveness not verified today (not verified)"
+   ]
+  }
+ },
+ "escalated_items": [],
+ "queue_not_reviewed": 127
+}
+recheck greenhouse/databricks/6866549002 lookup 404
+recheck greenhouse/pinterest/8214783 lookup 200
+recheck greenhouse/pinterest/8213988 lookup 200
+recheck ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956 not verified None
+recheck ashby/ramp/b5bd9c30-4bc3-435e-aec1-43405474d317 not verified None
+recheck lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4 lookup 200
+recheck greenhouse/databricks/6866538002 lookup 200
+recheck greenhouse/pinterest/8138097 lookup 200
+recheck greenhouse/pinterest/8140217 lookup 200
+recheck lever/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0 lookup 200
+exit 1

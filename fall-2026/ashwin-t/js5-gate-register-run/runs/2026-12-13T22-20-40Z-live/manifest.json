@@ -1,0 +1,96 @@
+{
+ "allow_list": {
+  "host": "boards-api.greenhouse.io",
+  "paths": [
+   "/v1/boards/{board}/jobs?content=true",
+   "/v1/boards/{board}/jobs/{id}"
+  ]
+ },
+ "baseline": {
+  "hash": "3b39834316985d5b8e24f600cd078a99ab74eedc9b554c8f3baab38dadf990a7",
+  "revision": 1,
+  "snapshot": "baseline-memory.json",
+  "snapshot_doc_hash": "3b39834316985d5b8e24f600cd078a99ab74eedc9b554c8f3baab38dadf990a7"
+ },
+ "boards": [
+  "greenhouse/klaviyo",
+  "greenhouse/hubspotjobs"
+ ],
+ "budgets": {
+  "anomaly_drop_fraction": 0.2,
+  "changed_by": "Ashwin Thankachan (PLAN.md v2 section 6, accepted 2026-11-30)",
+  "collection": {
+   "initial": 2,
+   "retries": 2
+  },
+  "commit_seconds": 10.0,
+  "historical": {
+   "initial": 2,
+   "retries": 2
+  },
+  "liveness": {
+   "initial": 2,
+   "retries": 2
+  },
+  "max_attempts": 12,
+  "request_timeout_seconds": 10.0,
+  "retry_delay_seconds": 1.0,
+  "runtime_model_calls": 0,
+  "schema_version": 1,
+  "wall_seconds": 120.0,
+  "worker_rebases": 1
+ },
+ "code_sha256": {
+  "__main__.py": "951f8559072374b8290b653a4b3323542eb0dd40522406f81f43618bc86142f6",
+  "approve.py": "d0037cbfecb88e49f5a92486a782432a4ba094ee14bd7962d812b07b578829a7",
+  "audit.py": "20648e9239ad2c12fd438d16f401c0d55f544e4ca937fa917122e706b7ce6862",
+  "canon.py": "e485a71288903885e951b3609b08287ec0395d4cabeedf0329bd5492a2cd9055",
+  "checks.py": "75df7be85a00e87cc284a51ce5ea19595e1a90c93fb7ea967c2581f8e8d247d7",
+  "claimcheck.py": "5e2f0c985c6c83487ff67a5cc2d6d4f40698fbac9c75d214238c6183a860c382",
+  "compare.py": "69461f7d8233525ede550ed3e6695d88099218fb2dd393a33836af23dc50f632",
+  "config.py": "d041b66eb6879bcdcaad62eca360559e35b560f7fa829b43cb73dc006fafed2d",
+  "evalset.py": "55241df54d01d2407fc9a1f77054666acb58603049431093f172128565dae971",
+  "evalset2.py": "fa01c33696962ac1185518014d9c934e53a2370314ec7948718ece2d35e58cf3",
+  "failure.py": "100239ddbbb88bb926dd56dc2f8bdcc31519bb265c3934eaff79ccc7c43ce957",
+  "fetch.py": "48822ac629bc53f0348b42183138272ab8c0f0a363a480175ea609b9417aa058",
+  "filter.py": "bfa3b8a9f4ef2b04f1ef853faf5124ecb440455f8875150edfba394ebf28443a",
+  "gate.py": "35c4998913d71ab2c8c413ca080722d766c6f45511b4b181775687ad6f069d0b",
+  "greenhouse.py": "be7791e9b5beb3f124b35acf216a7d2f599d8f14cd36fc6a1d70f87dfafeaace",
+  "net.py": "08b8697d6d9d0ef6bb70e0046e4075640334250b38295527401e9dfd44588706",
+  "planted.py": "bf1854de148915d2e7571a23076ed47a890aadf56c433d38ea04eb9f9af7132f",
+  "race.py": "3e7f1f482f33d8f8df459a0c6bef3a25899d2ff87638be7ba5a8b84c229769aa",
+  "rawread.py": "25d7a95536e633a3d31447c4afbf44ed2fca4bd5dbd0cac182a0fd4b10d445f2",
+  "render.py": "a0c6c245837dd23df96c385ed5f58f3c463b18770afa981c4758bb6722156f69",
+  "run.py": "1d5adc51afc97f2e99ba40ea7f0260a8fbb83cceac08dd2d3f10c48dd3e8ae9d",
+  "schema.py": "c08224367b194a2f981fc0208e9b151e3a5f1d406ec56e4d96b350d71a034335",
+  "skipsplit.py": "eed4808c46fe7da0b351937e8e19c4e5f74057523134cf118ee82be2649340d6",
+  "store.py": "a5bbf0bab72f31867f69b3ffdc9c6d0600da676387669b8918c9550c06c72d99",
+  "textnorm.py": "c4a6fac82c84771c64877a93d416703f045904fee870c027ebf810a731324872",
+  "watcher.py": "2938c5deb30fd26a82d75b5d644921f80fc2c0dd841ab383aef1d96c3f544843"
+ },
+ "filter": {
+  "config_sha256": "b52c5a7cc1dfa3f2cc68833f18b90384147c0269394a40e5a654187086c7626f",
+  "filter_md_sha256": "5677cb3c4fe959a8b409b0d285430b9d1cd825e3b8eed18a8cf6ce1b9fadb408",
+  "version": "v1.1"
+ },
+ "historical": {
+  "doc_hash": "80cf6eaaa187c1a1fbbbd80af6d7a16a52164dcd5399d39de0aa70ee2ff2137f",
+  "path": "historical/js1-klaviyo-2026-10-31/memory.json"
+ },
+ "inputs": {
+  "FILTER.md": "5677cb3c4fe959a8b409b0d285430b9d1cd825e3b8eed18a8cf6ce1b9fadb408",
+  "config/boards.json": "ec4a69f7344024a91947de5bef04ab22cb4aa5fb9064cfceb7ea84f90f8cbdfe",
+  "config/budgets.json": "6699ba569a7c3a816e8831a7f59242f89a1488c8e087e5ac85d58a5525923a59",
+  "config/filter.json": "b52c5a7cc1dfa3f2cc68833f18b90384147c0269394a40e5a654187086c7626f"
+ },
+ "mode": "live",
+ "namespace": "live",
+ "notes_at_start": {
+  "hash": "45a25c20ade5425a61830c7559630eafb62fe8a1eaed040f979487954312affa",
+  "revision": 4
+ },
+ "run_id": "2026-12-13T22-20-40Z-live",
+ "runtime_model_calls": 0,
+ "source_times": null,
+ "started_utc": "2026-12-13T22:20:40Z"
+}

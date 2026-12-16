@@ -1,0 +1,42 @@
+[
+ {
+  "key": "ashby/notion",
+  "field": "summary.new",
+  "value": 99,
+  "quote": "- `ashby/notion`: 177 live today, 99 new, 11 absent from today's listing",
+  "generated_by": "report writer",
+  "check": "C6",
+  "looked_up": "raw JSON of both days",
+  "verdict": "withdrawn",
+  "detail": "summary says 99, raw recount 16"
+ },
+ {
+  "key": "greenhouse/databricks/8910846002",
+  "field": "pay",
+  "value": {
+   "min": 42000,
+   "max": 99000,
+   "currency": "USD",
+   "period": "year"
+  },
+  "quote": "$42,000 - $99,000",
+  "status": "ok",
+  "generated_by": "SEEDED planted",
+  "check": "C5",
+  "looked_up": "posting text, numbers",
+  "verdict": "withdrawn",
+  "detail": "quote not found in the posting"
+ },
+ {
+  "key": "greenhouse/databricks/8910846002",
+  "field": "location",
+  "value": "Austin, Texas",
+  "quote": "Location: Mountain View, California; Remote - California",
+  "status": "ok",
+  "generated_by": "SEEDED planted",
+  "check": "C3",
+  "looked_up": "ATS structured location fields",
+  "verdict": "withdrawn",
+  "detail": "no part matches structured locations ['Mountain View, California', 'Remote - California']"
+ }
+]

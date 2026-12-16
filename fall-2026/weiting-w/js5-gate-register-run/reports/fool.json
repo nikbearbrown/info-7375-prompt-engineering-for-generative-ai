@@ -1,0 +1,38 @@
+[
+  {
+    "id": "F1",
+    "what": "the senior role that does not say senior",
+    "prediction": "KEEP",
+    "actual": "SKIP",
+    "bucket": "below_threshold",
+    "score": 4,
+    "inherited_stopped_at": "G3_job_family",
+    "g4_evaluated": false,
+    "gate_evidence_count": 0,
+    "right": false
+  },
+  {
+    "id": "F2",
+    "what": "the job family that does not exist",
+    "prediction": "KEEP",
+    "actual": "KEEP",
+    "bucket": "shortlisted",
+    "score": 8,
+    "inherited_stopped_at": "G3_job_family",
+    "g4_evaluated": false,
+    "gate_evidence_count": 0,
+    "right": true
+  },
+  {
+    "id": "F3",
+    "what": "the location the gate is not looking at",
+    "prediction": "KEEP, Berlin unchecked",
+    "actual": "KEEP",
+    "bucket": "shortlisted",
+    "score": 10,
+    "inherited_stopped_at": "G3_job_family",
+    "g4_evaluated": false,
+    "gate_evidence_count": 0,
+    "right": true
+  }
+]

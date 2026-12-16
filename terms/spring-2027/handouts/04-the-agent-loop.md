@@ -28,7 +28,7 @@ Records the loop can look up: `airbnb` → “seen=3 new=0 (baseline)”; `airbn
 | P4 | lookup `airbnb`, then nothing more |
 | P5 | write `airbnb`, then finish “state updated” |
 
-Three edge cases for the stored script, run offline: an empty board (`{"jobs":[]}`) after a baseline; a response with no `jobs` list; a résumé with no education, experience or skills.
+Three edge cases for the stored script, run offline: an empty board (`{"jobs":[]}`) after a baseline; a response with no `jobs` list; a résumé with its education, experience and skills fields removed.
 
 ## Steps
 

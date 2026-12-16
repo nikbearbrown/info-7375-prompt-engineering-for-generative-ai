@@ -1,0 +1,250 @@
+{
+ "_comment": "Claims made in packet/evidence.md (the final report), word for word, each with the record that supports it. Claude wrote both the claims and their checks; Siddi has not checked them. Revised at 10:15 ET after the independent review (finding 8): C3, C5 and C8 now check what they say; C4 split; C17 reworded because 'every network request' was false (Claude calls go to Anthropic).",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The supervised run evaluated 14 candidates at the gate.",
+   "check": {
+    "type": "json_value",
+    "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
+    "pointer": "/evaluated",
+    "equals": 14
+   }
+  },
+  {
+   "id": "C2",
+   "text": "It proposed 2 of them.",
+   "check": {
+    "type": "json_value",
+    "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
+    "pointer": "/counts/propose",
+    "equals": 2
+   }
+  },
+  {
+   "id": "C3",
+   "text": "It refused 3, all confirmed dead (liveness gone).",
+   "check": {
+    "type": "json_count",
+    "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
+    "pointer": "/items",
+    "where": {
+     "gate_status": "refuse",
+     "liveness": "gone"
+    },
+    "equals": 3
+   }
+  },
+  {
+   "id": "C4",
+   "text": "It deferred 9.",
+   "check": {
+    "type": "json_value",
+    "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
+    "pointer": "/counts/defer",
+    "equals": 9
+   }
+  },
+  {
+   "id": "C4b",
+   "text": "4 of the 9 were deferred because their liveness could not be confirmed (all Notion).",
+   "check": {
+    "type": "json_count",
+    "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
+    "pointer": "/items",
+    "where": {
+     "gate_status": "defer",
+     "liveness": "unknown"
+    },
+    "equals": 4
+   }
+  },
+  {
+   "id": "C5",
+   "text": "Both proposed postings had liveness 'live' when proposed.",
+   "check": {
+    "type": "json_count",
+    "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
+    "pointer": "/items",
+    "where": {
+     "gate_status": "propose",
+     "liveness": "live"
+    },
+    "equals": 2
+   }
+  },
+  {
+   "id": "C5b",
+   "text": "Radar (stripe:8243617) was on that day's board list and its lookup returned HTTP 200.",
+   "check": {
+    "type": "jsonl_count",
+    "record": "runs/2026-12-13T11-29-30Z/checks/liveness.jsonl",
+    "where": {
+     "key": "stripe:8243617",
+     "on_today_list": true,
+     "http_status": 200,
+     "verdict": "live"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C5c",
+   "text": "Revenue (stripe:8379544) was on that day's board list and its lookup returned HTTP 200.",
+   "check": {
+    "type": "jsonl_count",
+    "record": "runs/2026-12-13T11-29-30Z/checks/liveness.jsonl",
+    "where": {
+     "key": "stripe:8379544",
+     "on_today_list": true,
+     "http_status": 200,
+     "verdict": "live"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C6",
+   "text": "Siddi Kommuri approved the real proposal, fingerprint b5cfb8ab…, at 12:48:21Z (07:48 ET).",
+   "check": {
+    "type": "jsonl_count",
+    "record": "evidence/approvals/approvals.jsonl",
+    "where": {
+     "decision": "approve",
+     "approver": "Siddi Kommuri",
+     "at": "2026-12-13T12:48:21+00:00",
+     "fingerprint": "b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C7",
+   "text": "The first supervised run crashed with a KeyError in S4 and is kept as evidence.",
+   "check": {
+    "type": "contains",
+    "record": "runs/2026-12-13T11-26-29Z/console.txt",
+    "text": "KeyError"
+   }
+  },
+  {
+   "id": "C8",
+   "text": "Before the fix, the gate released a seeded proposal in which Radar was gone (the controlled failure fired).",
+   "check": {
+    "type": "json_count",
+    "record": "evidence/controlled-failure/2-wrong-release-b5cfb8ab70b2.json",
+    "pointer": "/shortlist",
+    "where": {
+     "key": "stripe:8243617",
+     "liveness": "gone"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C9",
+   "text": "The independent check caught the seeded change.",
+   "check": {
+    "type": "contains",
+    "record": "evidence/controlled-failure/2-trigger-console.txt",
+    "text": "changed: stripe:8243617 liveness: 'live' -> 'gone'"
+   }
+  },
+  {
+   "id": "C10",
+   "text": "After the fix, the gate refuses to release the changed proposal.",
+   "check": {
+    "type": "contains",
+    "record": "evidence/controlled-failure/5-fixed-gate-console.txt",
+    "text": "release refused"
+   }
+  },
+  {
+   "id": "C11",
+   "text": "After the check fix, the real proposal passes the independent check (no false alarm).",
+   "check": {
+    "type": "contains",
+    "record": "evidence/controlled-failure/10-after-check-fix-console.txt",
+    "text": "approved fingerprint:     b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06  (Siddi Kommuri, 2026-12-13T12:48:21+00:00, real approval)\nCHECK PASSED"
+   }
+  },
+  {
+   "id": "C12",
+   "text": "The evaluation set skipped 5 of 5 postings.",
+   "check": {
+    "type": "json_value",
+    "record": "evidence/evalset/siddi-set-2026-12-13/results.json",
+    "pointer": "/skipped",
+    "equals": 5
+   }
+  },
+  {
+   "id": "C13",
+   "text": "No evaluation-set posting fooled the agent into a proposal.",
+   "check": {
+    "type": "json_value",
+    "record": "evidence/evalset/siddi-set-2026-12-13/results.json",
+    "pointer": "/fooled",
+    "equals": 0
+   }
+  },
+  {
+   "id": "C14",
+   "text": "The rules filter kept SYN-04, the data-entry job; it was deferred, not refused.",
+   "check": {
+    "type": "json_count",
+    "record": "evidence/evalset/siddi-set-2026-12-13/results.json",
+    "pointer": "/items",
+    "where": {
+     "id": "SYN-04",
+     "rules_verdict": "keep",
+     "gate_status": "defer"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C15",
+   "text": "Filter v1.2 changes 2 verdicts over the 1,121 saved postings.",
+   "check": {
+    "type": "contains",
+    "record": "evidence/filter-v1.2/impact.txt",
+    "text": "verdicts changed: 2"
+   }
+  },
+  {
+   "id": "C16",
+   "text": "The latest saved test run ran 37 tests",
+   "check": {
+    "type": "contains",
+    "record": "evidence/tests-latest.txt",
+    "text": "Ran 37 tests"
+   }
+  },
+  {
+   "id": "C16b",
+   "text": "and all of them passed.",
+   "check": {
+    "type": "contains",
+    "record": "evidence/tests-latest.txt",
+    "text": "\n\nOK\n"
+   }
+  },
+  {
+   "id": "C17",
+   "text": "Job-board requests go through js4/policy.py, which refuses any host outside the three allow-listed job-board APIs; Claude judgments go separately to Anthropic through the Claude CLI.",
+   "check": {
+    "type": "contains",
+    "record": "js4/policy.py",
+    "text": "if p.hostname not in ALLOWED_HOSTS"
+   }
+  }
+ ],
+ "removed": [
+  {
+   "id": "C18",
+   "text": "The Stripe careers page lists the Radar role in New York, Seattle and South San Francisco HQ.",
+   "why": "UNSUPPORTED in the first pass (evidence/claims-first-pass.txt): no saved record shows it. The saved Greenhouse lookup (runs/2026-12-13T11-29-30Z/raw/liveness-stripe-8243617.json) and today's board list both give 'Seattle' only. The three cities were first reported in a pasted reply from another AI assistant that said it read cached copies of the page (07:43 ET), then in Siddi's 07:46 answer ('retrieved today', source not stated); no copy of the page was saved. Siddi's audit prediction 1 expected this. Removed from the report; the discrepancy stays in the audit note as an open question. Found by the independent reviewer (finding 7) and confirmed by Claude at 10:05 ET: the exact string 'New York, Seattle, South San Francisco HQ' is the listed location of a different posting in the same proposal, stripe:8194283 (PhD Data Scientist, Intern), which suggests the two postings were confused."
+  }
+ ]
+}

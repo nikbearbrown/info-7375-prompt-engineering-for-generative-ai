@@ -1,0 +1,30 @@
+# Workplace survey on saved snapshot 2026-12-11, 1050 postings
+
+OLD JS4 C-REMOTE verdicts: {('figma', 'pass'): 149, ('notion', 'fail'): 104, ('notion', 'pass'): 68, ('stripe', 'fail'): 112, ('stripe', 'pass'): 617}
+NEW C-WORKPLACE verdicts:  {('figma', 'pass'): 25, ('figma', 'unknown'): 124, ('notion', 'pass'): 105, ('notion', 'unknown'): 67, ('stripe', 'fail'): 1, ('stripe', 'pass'): 126, ('stripe', 'unknown'): 602}
+NEW claim values:          {('figma', 'hybrid'): 25, ('figma', 'unknown'): 124, ('notion', 'hybrid'): 104, ('notion', 'remote'): 1, ('notion', 'unknown'): 67, ('stripe', 'hybrid'): 13, ('stripe', 'remote'): 114, ('stripe', 'unknown'): 602}
+
+Every NEW fail (claim and independent check disagree):
+  stripe:8352150 | Engineering Manager - Internal Systems A | claim=hybrid | source says unknown: no workplace field, no remote in location/offices, no arrangement sentence in raw text
+
+For a by-hand check: 8 of 38 postings classed hybrid from text (seed 20261211):
+  figma:6266096004 | Manager, Designer Advocates - Figma Weav | https://boards.greenhouse.io/figma/jobs/6266096004?gh_jid=6266096004
+      quote: 'This is a hybrid role based in New York, with at least two days per week in the office.'
+  stripe:8148731 | Sales Development Representative, Japan | https://stripe.com/jobs/search?gh_jid=8148731
+      quote: '- This role requires in-office participation three (3) days per week in our Tokyo office'
+  stripe:8352150 | Engineering Manager - Internal Systems A | https://stripe.com/jobs/search?gh_jid=8352150
+      quote: 'We enable technical and nontechnical users to build hybrid code and no-code automations while working with central Operations, Developer Pro'
+  figma:6280479004 | Account Executive, Mid Market (Seoul, So | https://boards.greenhouse.io/figma/jobs/6280479004?gh_jid=6280479004
+      quote: 'This is a full time role in our South Korea office within a hybrid environment.'
+  figma:6250826004 | Senior Inside Sales Representative | https://boards.greenhouse.io/figma/jobs/6250826004?gh_jid=6250826004
+      quote: 'This is a full-time, hybrid role based out of either our New York or San Francisco hubs.'
+  figma:6203089004 | Designer Advocate (Berlin, Germany) | https://boards.greenhouse.io/figma/jobs/6203089004?gh_jid=6203089004
+      quote: 'This is a full time, hybrid role based out of our Berlin hub.'
+  figma:6274152004 | Director, Marketing (London, United King | https://boards.greenhouse.io/figma/jobs/6274152004?gh_jid=6274152004
+      quote: 'This is a full time role that will be based in London in a hybrid working environment.'
+  stripe:7277406 | Account Executive, Commercial (Hunter) | https://stripe.com/jobs/search?gh_jid=7277406
+      quote: '- You will be required to work from the Chicago office three (3) days per week'
+
+notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f: old C-REMOTE fail; new claim hybrid -> C-WORKPLACE pass (source says hybrid: workplaceType='Hybrid' (isRemote=True not used))
+
+notion:85947779-6b87-466a-98bc-30a640448c28: old C-REMOTE fail; new claim hybrid -> C-WORKPLACE pass (source says hybrid: workplaceType='Hybrid' (isRemote=True not used))

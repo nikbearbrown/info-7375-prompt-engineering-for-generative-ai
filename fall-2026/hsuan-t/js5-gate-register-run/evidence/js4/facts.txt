@@ -1,0 +1,118 @@
+
+== day1 SEEDED (2026-11-08 capture): runs/js4-2026-12-06T183647Z
+  checks by status: {'supported': 132, 'insufficient': 232}
+  checks by level/kind/status: {'board:fetched:supported': 2, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:location:supported': 59, 'posting:new:supported': 59, 'posting:pay:insufficient': 56, 'posting:pay:supported': 3, 'posting:remote:insufficient': 56, 'posting:remote:supported': 3, 'posting:sponsorship:insufficient': 59, 'posting:still_live:insufficient': 61}
+  requests: 0 []
+  trace events: {'run_start': 1, 'memory_start': 1, 'fetch': 2, 'compare': 2, 'rule': 1582, 'check': 364, 'write': 6, 'board_end': 2, 'run_end': 1}
+  diff versions: 0 -> 2
+  diff stripe: {'added': 766, 'missing': 0}
+  diff openai: {'added': 816, 'missing': 0}
+
+== day2 LIVE: runs/js4-2026-12-06T183700Z
+  checks by status: {'supported': 19, 'insufficient': 9, 'contradicted': 3}
+  checks by level/kind/status: {'board:fetched:supported': 2, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:location:supported': 3, 'posting:new:supported': 3, 'posting:pay:insufficient': 3, 'posting:remote:insufficient': 3, 'posting:sponsorship:insufficient': 3, 'posting:still_live:contradicted': 3, 'posting:still_live:supported': 5}
+  requests: 7 [('jobs?content=true', 200), ('openai', 200), ('5601879', 404), ('6606581', 404), ('6717520', 404), ('5416444', 200), ('5601881', 200)]
+  trace events: {'run_start': 1, 'memory_start': 1, 'request': 7, 'fetch': 2, 'compare': 2, 'rule': 464, 'check': 31, 'write': 6, 'board_end': 2, 'run_end': 1}
+  diff versions: 2 -> 4
+  diff stripe: {'added': 198, 'missing': 214}
+  diff openai: {'added': 266, 'missing': 198}
+
+== premortem gate off (scratch): runs/js4-2026-12-06T183714Z
+  checks by status: {'supported': 132, 'insufficient': 232}
+  checks by level/kind/status: {'board:fetched:supported': 2, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:location:supported': 59, 'posting:new:supported': 59, 'posting:pay:insufficient': 56, 'posting:pay:supported': 3, 'posting:remote:insufficient': 56, 'posting:remote:supported': 3, 'posting:sponsorship:insufficient': 59, 'posting:still_live:insufficient': 61}
+  requests: 0 []
+  trace events: {'run_start': 1, 'memory_start': 1, 'fetch': 2, 'compare': 2, 'rule': 1582, 'check': 364, 'write': 4, 'board_end': 2, 'run_end': 1}
+  diff versions: 0 -> 2
+  diff stripe: {'added': 0, 'missing': 0}
+  diff openai: {'added': 816, 'missing': 0}
+
+== premortem gate on (scratch): runs/js4-2026-12-06T183715Z
+  checks by status: {'supported': 132, 'insufficient': 232}
+  checks by level/kind/status: {'board:fetched:supported': 2, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:location:supported': 59, 'posting:new:supported': 59, 'posting:pay:insufficient': 56, 'posting:pay:supported': 3, 'posting:remote:insufficient': 56, 'posting:remote:supported': 3, 'posting:sponsorship:insufficient': 59, 'posting:still_live:insufficient': 61}
+  requests: 0 []
+  trace events: {'run_start': 1, 'memory_start': 1, 'fetch': 2, 'compare': 2, 'rule': 1582, 'check': 364, 'write': 6, 'board_end': 2, 'run_end': 1}
+  diff versions: 0 -> 2
+  diff stripe: {'added': 766, 'missing': 0}
+  diff openai: {'added': 816, 'missing': 0}
+
+== injection demo (scratch, fake fetcher, SIMULATED): runs/js4-2026-12-06T193800Z
+  checks by status: {'supported': 14, 'insufficient': 6}
+  checks by level/kind/status: {'board:fetched:supported': 2, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:location:supported': 2, 'posting:new:supported': 2, 'posting:pay:insufficient': 2, 'posting:remote:insufficient': 2, 'posting:sponsorship:insufficient': 2, 'posting:still_live:supported': 2}
+  requests: 3 [('jobs?content=true', 200), ('openai', 200), ('1', 200)]
+  trace events: {'run_start': 1, 'memory_start': 1, 'request': 3, 'fetch': 2, 'compare': 2, 'rule': 2, 'check': 20, 'write': 6, 'board_end': 2, 'run_end': 1}
+  diff versions: 0 -> 2
+  diff stripe: {'added': 1, 'missing': 0}
+  diff openai: {'added': 1, 'missing': 0}
+
+== planted stripe.fetched=99 (scratch): runs/js4-2026-12-06T183717Z
+  checks by status: {'contradicted': 1, 'supported': 131, 'insufficient': 232}
+  checks by level/kind/status: {'board:fetched:contradicted': 1, 'board:fetched:supported': 1, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:location:supported': 59, 'posting:new:supported': 59, 'posting:pay:insufficient': 56, 'posting:pay:supported': 3, 'posting:remote:insufficient': 56, 'posting:remote:supported': 3, 'posting:sponsorship:insufficient': 59, 'posting:still_live:insufficient': 61}
+  requests: 0 []
+  trace events: {'run_start': 1, 'memory_start': 1, 'fetch': 2, 'compare': 2, 'rule': 1582, 'check': 364, 'write': 6, 'board_end': 2, 'run_end': 1}
+  diff versions: 0 -> 2
+  diff stripe: {'added': 766, 'missing': 0}
+  diff openai: {'added': 816, 'missing': 0}
+
+== seeded replay on real state (refused): runs/js4-2026-12-06T183718Z
+  checks by status: {}
+  checks by level/kind/status: {}
+  requests: 0 []
+  trace events: {'run_start': 1, 'error': 1, 'run_end': 1}
+  diff versions: None -> None
+
+== old capture over copy of real state (scratch): runs/js4-2026-12-06T183729Z
+  checks by status: {'supported': 8, 'insufficient': 5}
+  checks by level/kind/status: {'board:fetched:supported': 2, 'board:kept:supported': 2, 'board:missing:supported': 2, 'board:new:supported': 2, 'posting:still_live:insufficient': 5}
+  requests: 0 []
+  trace events: {'run_start': 1, 'memory_start': 1, 'fetch': 2, 'compare': 2, 'check': 13, 'write': 4, 'board_end': 2, 'run_end': 1}
+  diff versions: 4 -> 4
+  diff stripe: {'added': 0, 'missing': 0}
+  diff openai: {'added': 0, 'missing': 0}
+
+== phrase hits on all LIVE postings (day 2)
+  stripe filter list: 0 of 750 postings
+  stripe JS4 list: 0 of 750 postings
+  openai filter list: 0 of 884 postings
+  openai JS4 list: 10 of 884 postings
+
+== real state state/js4
+  seen.json version: 4 snapshots: ['seen.v0.json', 'seen.v1.json', 'seen.v2.json', 'seen.v3.json', 'seen.v4.json']
+  notes.json version: 4 snapshots: ['notes.v0.json', 'notes.v1.json', 'notes.v2.json', 'notes.v3.json', 'notes.v4.json']
+  write: js4-2026-12-06T183647Z openai seen.json expected 0 actual 0 committed version_match
+  write: js4-2026-12-06T183647Z openai notes.json expected 0 actual 0 committed version_match
+  write: js4-2026-12-06T183647Z stripe seen.json expected 0 actual 1 rejected stale_write
+  write: js4-2026-12-06T183647Z stripe seen.json expected 1 actual 1 committed merged
+  write: js4-2026-12-06T183647Z stripe notes.json expected 0 actual 1 rejected stale_write
+  write: js4-2026-12-06T183647Z stripe notes.json expected 1 actual 1 committed merged
+  write: js4-2026-12-06T183700Z openai seen.json expected 2 actual 2 committed version_match
+  write: js4-2026-12-06T183700Z openai notes.json expected 2 actual 2 committed version_match
+  write: js4-2026-12-06T183700Z stripe seen.json expected 2 actual 3 rejected stale_write
+  write: js4-2026-12-06T183700Z stripe seen.json expected 3 actual 3 committed merged
+  write: js4-2026-12-06T183700Z stripe notes.json expected 2 actual 3 rejected stale_write
+  write: js4-2026-12-06T183700Z stripe notes.json expected 3 actual 3 committed merged
+  seen records by board/status: {'openai:listed': 884, 'openai:missing': 198, 'stripe:missing': 214, 'stripe:listed': 750}
+  gone greenhouse:stripe:5601879: title='Data Scientist' status=missing first_seen=2026-11-08T234257Z last_seen=2026-11-08T234257Z
+  gone greenhouse:stripe:6606581: title='Full Stack Engineer, Money as a Service' status=missing first_seen=2026-11-08T234257Z last_seen=2026-11-08T234257Z
+  gone greenhouse:stripe:6717520: title='Software Engineer, Payments and Risk' status=missing first_seen=2026-11-08T234257Z last_seen=2026-11-08T234257Z
+
+== scratch premortem-off writes
+  write: stripe seen.json expected 0 actual 0 committed gate_disabled
+  write: stripe notes.json expected 0 actual 0 committed gate_disabled
+  write: openai seen.json expected 0 actual 1 committed gate_disabled
+  write: openai notes.json expected 0 actual 1 committed gate_disabled
+
+== scratch premortem-on writes
+  write: stripe seen.json expected 0 actual 0 committed version_match
+  write: stripe notes.json expected 0 actual 0 committed version_match
+  write: openai seen.json expected 0 actual 1 rejected stale_write
+  write: openai seen.json expected 1 actual 1 committed merged
+  write: openai notes.json expected 0 actual 1 rejected stale_write
+  write: openai notes.json expected 1 actual 1 committed merged
+
+== scratch old-over-new writes
+  write: stripe notes.json expected 2 actual 3 rejected stale_write
+  write: stripe notes.json expected 3 actual 3 committed merged
+  write: stripe seen.json expected 4 actual 4 rejected stale_data
+  write: stripe notes.json expected 4 actual 4 rejected stale_data
+  write: openai seen.json expected 4 actual 4 rejected stale_data
+  write: openai notes.json expected 4 actual 4 rejected stale_data

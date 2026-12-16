@@ -1,0 +1,18 @@
+SEEDED 2026-12-13T23:41:34Z
+db99590c7f3709767a50c5fbb2b927ed9aa980c7
+Scratch copy of fall-2026/hsuan-t/js5-gate-register-run; planted in gate/screen.py (location/authorization rule off):
+    if False and not US_LOCATION.search(str(posting.get("location", ""))):
+    if False and NO_SPONSORSHIP.search(str(posting.get("text", ""))):
+$ python run_eval.py
+exit 0
+wrote <scratch>/fall-2026/hsuan-t/js5-gate-register-run/runs/eval-2026-12-13T234134Z/decisions.jsonl
+2026-12-13T234134Z run_eval: 8 seeded postings from postings.jsonl
+e01: keep (open US engineering role); expected keep
+e02: keep (open US engineering role); expected keep
+e03: skip (dead posting); expected skip
+e04: skip (dead posting); expected skip
+e05: keep (open US engineering role); expected skip
+e06: keep (open US engineering role); expected skip
+e07: skip (skill keyword matches but the title is not a target role); expected skip
+e08: skip (skill keyword matches but the title is not a target role); expected skip
+skip rate: 4/8 = 0.50

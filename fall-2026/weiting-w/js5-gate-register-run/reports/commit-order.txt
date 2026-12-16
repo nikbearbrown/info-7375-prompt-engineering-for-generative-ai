@@ -1,0 +1,56 @@
+COMMIT ORDER, CHECKED RATHER THAN ASSERTED
+
+Generated on the approver's own machine so that SIGNOFF.md's 'Cleared by' rows
+rest on output rather than on my word for it. Command and output below; rerun it
+with:
+
+  git log --name-status --reverse --format='%h %s' -- fall-2026/weiting-w/js5-gate-register-run
+
+Produced: 2026-12-13 23:14 EST
+
+=== 1. The first commit touching this folder contains APPROVAL.md and nothing else
+  commit fd82926d  JS5: APPROVAL.md v1.0 -- proposal, predicate, fingerprint, refusals, evaluation set, attention budget
+  fall-2026/weiting-w/js5-gate-register-run/APPROVAL.md
+
+=== 2. The controlled-failure prediction commit touches no file under approval/
+  commit c2251ba0  JS5: controlled-failure prediction and the evaluation set, both before any gate code
+  fall-2026/weiting-w/js5-gate-register-run/eval/__init__.py
+  fall-2026/weiting-w/js5-gate-register-run/eval/build_cases.py
+  fall-2026/weiting-w/js5-gate-register-run/eval/cases.json
+  fall-2026/weiting-w/js5-gate-register-run/eval/fool_attempts.md
+  fall-2026/weiting-w/js5-gate-register-run/failure/PREDICTION.md
+
+=== 3. Amendment A1's prediction commit contains no .py file
+  commit 1c257bf1  JS5: the read-only Claude review, verbatim, and amendment A1's prediction before its code
+  fall-2026/weiting-w/js5-gate-register-run/reports/a1-predicted-effect.txt
+  fall-2026/weiting-w/js5-gate-register-run/reports/review-prompt.txt
+  fall-2026/weiting-w/js5-gate-register-run/reports/review-reply.md
+  -> .py files in that commit: 0
+
+=== 4. A1's code commit comes after A1's prediction commit
+  prediction: 1c257bf1 2026-12-14 01:30
+  code:       47c80e35 2026-12-14 01:41
+  -> prediction is an ancestor of code: yes
+
+=== 5. The reviewer-prediction commit precedes the review-reply commit
+  2084cbc2 2026-12-14 01:19 JS5: the ten-document packet, and a link checker that reads what it points at
+  1c257bf1 2026-12-14 01:30 JS5: the read-only Claude review, verbatim, and amendment A1's prediction before its code
+
+=== 6. Every commit touching this folder, in order
+  fd82926d 12-13 19:37  JS5: APPROVAL.md v1.0 -- proposal, predicate, fingerprint, refusals, evaluation set, attention budget
+  c2251ba0 12-13 19:40  JS5: controlled-failure prediction and the evaluation set, both before any gate code
+  88056533 12-13 19:45  JS5: the gate (P1-P8), the fingerprint and its byte-digest counterpart, 50 tests
+  fe9111a7 12-13 19:49  JS5: REGISTER.md, the review sheet, the approval tool, and the controlled-failure driver
+  64377b50 12-14 01:10  JS5: narrowing as a gate action, not a note -- a second proposal with its own fingerprint
+  40a2e68b 12-14 01:12  JS5: the claim-to-evidence graph, with the checker opening every file a claim names
+  b3fe6569 12-14 01:18  JS5: the orphan claim removed, and kept on the record as removed
+  2084cbc2 12-14 01:19  JS5: the ten-document packet, and a link checker that reads what it points at
+  1c257bf1 12-14 01:30  JS5: the read-only Claude review, verbatim, and amendment A1's prediction before its code
+  47c80e35 12-14 01:41  JS5: amendment A1's code, and every one of the review's fourteen findings acted on
+  8cee3435 12-14 01:42  JS5: the review sheet keeps a fingerprint-stamped copy, so a refusal's record survives
+  90282c1e 12-14 01:44  JS5: the attention-budget test was leaving a fabricated reading record in out/
+  976974a0 12-14 02:06  JS5: the command sequence I published did not work, and three things found fixing it
+  7f11eb20 12-14 02:07  JS5: three remaining past-tense claims about a run that has not happened yet
+  1f5b1907 12-14 02:17  JS5: a help text left behind by its own fix, and the third environment
+  43968360 12-14 02:29  JS5: the run's own report cited a file that never existed, and I falsified a capture
+  38c7d8c3 12-14 03:15  JS5: the supervised run's own records, and what their timestamps admit

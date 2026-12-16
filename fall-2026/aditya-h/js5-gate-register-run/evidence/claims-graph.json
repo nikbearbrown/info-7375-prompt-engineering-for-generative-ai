@@ -1,0 +1,204 @@
+[
+ {
+  "id": "C1",
+  "text": "The first live run evaluated 253 postings new since Dec 6",
+  "value": 253,
+  "evidence": {
+   "file": "runs/20261214T002429Z/run-summary.json",
+   "compute": "evaluated"
+  },
+  "status": "supported",
+  "recomputed": 253
+ },
+ {
+  "id": "C2",
+  "text": "It skipped 97.6% of them, all by the filter (0 by the gate's triage)",
+  "value": [
+   97.6,
+   0
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/run-summary.json",
+   "compute": "[round(100*skipped/evaluated,1), skip_reasons['triage']]"
+  },
+  "status": "supported",
+  "recomputed": [
+   97.6,
+   0
+  ]
+ },
+ {
+  "id": "C3",
+  "text": "Under gate v1 it proposed 6 postings, 2 of them escalated",
+  "value": [
+   6,
+   2
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/run-summary.json",
+   "compute": "[proposed, escalated]"
+  },
+  "status": "supported",
+  "recomputed": [
+   6,
+   2
+  ]
+ },
+ {
+  "id": "C4",
+  "text": "Evaluation set v1: 23 evaluated, 100% skipped",
+  "value": [
+   23,
+   100.0
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/evalset-v1.json",
+   "compute": "[evaluated, skip_rate_pct]"
+  },
+  "status": "supported",
+  "recomputed": [
+   23,
+   100.0
+  ]
+ },
+ {
+  "id": "C4b",
+  "text": "Evaluation set v2 (after the audit): 28 evaluated, 23/23 expected skips passed, 5 real conditional-sponsorship postings no longer proposed as yes",
+  "value": [
+   28,
+   23,
+   5
+  ],
+  "evidence": {
+   "file": "runs/20261214T002429Z/evalset.json",
+   "compute": "[evaluated, expected_skip_passed, sum(1 for r in rows if r['kind'].startswith('real kept') and r['passed'])]"
+  },
+  "status": "supported",
+  "recomputed": [
+   28,
+   23,
+   5
+  ]
+ },
+ {
+  "id": "C5",
+  "text": "Under gate v1 Aditya approved 5 and deferred 1",
+  "value": [
+   5,
+   1
+  ],
+  "evidence": {
+   "file": "approvals/db4f1202f7a087603c9e2527bd51d9e45326cc89b3fdac838ea7aba16ae09283.json",
+   "compute": "[sum(1 for v in items.values() if v == 'approve'), sum(1 for v in items.values() if v == 'defer')]"
+  },
+  "status": "supported",
+  "recomputed": [
+   5,
+   1
+  ]
+ },
+ {
+  "id": "C6",
+  "text": "Every posting acted on under v1 was in the fresh listing fetched at act time",
+  "value": true,
+  "evidence": {
+   "file": "runs/20261214T002429Z/acted.json",
+   "compute": "all(i['id'] in set(x for b in load('runs/20261214T002834Z/listing.json')['boards'].values() if b.get('ok') for x in b['ids']) for i in local_review_list)"
+  },
+  "status": "supported",
+  "recomputed": true
+ },
+ {
+  "id": "C7",
+  "text": "Nothing was sent anywhere",
+  "value": false,
+  "kind": "by-construction",
+  "evidence": {
+   "file": "runs/20261214T002429Z/acted.json",
+   "compute": "sent_anywhere"
+  },
+  "status": "by construction",
+  "recomputed": false
+ },
+ {
+  "id": "C8",
+  "text": "The controlled failure (attempt 2) caught 6 dead postings among 65 stale ones",
+  "value": [
+   65,
+   6
+  ],
+  "evidence": {
+   "file": "runs/controlled-failure-attempt2/result.json",
+   "compute": "[total_items, total_dead]"
+  },
+  "status": "supported",
+  "recomputed": [
+   65,
+   6
+  ]
+ },
+ {
+  "id": "C9",
+  "text": "Attempt 1 found no dead posting (prediction not triggered)",
+  "value": 0,
+  "evidence": {
+   "file": "runs/controlled-failure-attempt1/result.json",
+   "compute": "len(dead)"
+  },
+  "status": "supported",
+  "recomputed": 0
+ },
+ {
+  "id": "C10",
+  "text": "Changing one posting voids the real approval",
+  "value": "refuse",
+  "evidence": {
+   "file": "runs/20261214T002429Z/gate-demo.json",
+   "compute": "cases[\"one posting's title changed\"]['answer']"
+  },
+  "status": "supported",
+  "recomputed": "refuse"
+ },
+ {
+  "id": "C12",
+  "text": "Under gate v2 the recovery proposal had 6 items, all escalated",
+  "value": [
+   6,
+   6
+  ],
+  "evidence": {
+   "file": "runs/20261214T003751Z/run-summary.json",
+   "compute": "[proposed, escalated]"
+  },
+  "status": "supported",
+  "recomputed": [
+   6,
+   6
+  ]
+ },
+ {
+  "id": "C13",
+  "text": "Under gate v2 nothing was approvable: the act step refused and acted on nothing",
+  "value": [
+   "refuse",
+   0
+  ],
+  "evidence": {
+   "file": "runs/20261214T003751Z/act-proposal-batch1.json",
+   "compute": "[answer, len(approved_items)]"
+  },
+  "status": "supported",
+  "recomputed": [
+   "refuse",
+   0
+  ]
+ },
+ {
+  "id": "C11",
+  "text": "The agent is right about 95% of the time",
+  "value": 95,
+  "evidence": null,
+  "status": "unsupported",
+  "recomputed": null
+ }
+]

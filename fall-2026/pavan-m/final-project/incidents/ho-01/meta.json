@@ -1,0 +1,26 @@
+{
+  "scenario": "ho-01",
+  "captured_at": "2026-12-15T15:18:35Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "3"
+  },
+  "fault": {
+    "type": "db_lock",
+    "seconds": 15
+  },
+  "traffic": {
+    "orders": 3,
+    "checkouts": 2,
+    "concurrency": 2
+  },
+  "services_captured": [
+    "payments",
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "statement timeout|still waiting for \\w+Lock|slow query",
+    "evidence": "statement timeout|still waiting for \\w+Lock|slow query|Process holding the lock|STATEMENT:|acquired \\w+Lock"
+  },
+  "repo_commit": "a8737a38"
+}

@@ -1,0 +1,74 @@
+test_s10_11_fellow_is_refuse_at_stage_filter (tests.test_js5_gate.EvalPipelineTests.test_s10_11_fellow_is_refuse_at_stage_filter) ... FAIL
+test_t1_same_proposal_same_fingerprint (tests.test_js5_gate.FingerprintTests.test_t1_same_proposal_same_fingerprint) ... ok
+test_t2_one_changed_field_per_item_changes_fingerprint (tests.test_js5_gate.FingerprintTests.test_t2_one_changed_field_per_item_changes_fingerprint) ... ok
+test_stale_fingerprint_refuses_and_all_failures_reported (tests.test_js5_gate.PredicateTests.test_stale_fingerprint_refuses_and_all_failures_reported)
+Predicate 2, plus: every failing predicate is reported, not the ... ok
+test_t11_approving_unreviewed_item_refuses (tests.test_js5_gate.PredicateTests.test_t11_approving_unreviewed_item_refuses) ... ok
+test_t3_expired_proposal_refuses (tests.test_js5_gate.PredicateTests.test_t3_expired_proposal_refuses) ... ok
+test_t4_approver_not_in_owners_refuses (tests.test_js5_gate.PredicateTests.test_t4_approver_not_in_owners_refuses) ... ok
+test_t5_pause_file_refuses (tests.test_js5_gate.PredicateTests.test_t5_pause_file_refuses) ... ok
+test_t6_revoked_fingerprint_refuses (tests.test_js5_gate.PredicateTests.test_t6_revoked_fingerprint_refuses) ... ok
+test_t7_items_past_budget_are_defer_and_cannot_be_approved (tests.test_js5_gate.PredicateTests.test_t7_items_past_budget_are_defer_and_cannot_be_approved) ... ok
+test_g1_live_present_in_snapshot_passes_absent_refuses (tests.test_js5_gate.PrescreenTests.test_g1_live_present_in_snapshot_passes_absent_refuses) ... ok
+test_g2_location_pass_escalate_refuse (tests.test_js5_gate.PrescreenTests.test_g2_location_pass_escalate_refuse) ... ok
+test_g3_clearance_refuses_absent_passes (tests.test_js5_gate.PrescreenTests.test_g3_clearance_refuses_absent_passes) ... ok
+test_g4_sponsorship_refuse_escalate_silent_flag (tests.test_js5_gate.PrescreenTests.test_g4_sponsorship_refuse_escalate_silent_flag) ... ok
+test_t10_sponsorship_posting_is_escalate (tests.test_js5_gate.PrescreenTests.test_t10_sponsorship_posting_is_escalate) ... ok
+test_t8_dead_posting_is_refuse (tests.test_js5_gate.PrescreenTests.test_t8_dead_posting_is_refuse) ... ok
+test_t9_clearance_posting_is_refuse (tests.test_js5_gate.PrescreenTests.test_t9_clearance_posting_is_refuse) ... ok
+test_s10_5_g2_terms_match_whole_words_only (tests.test_js5_gate.Section10Items5To7Tests.test_s10_5_g2_terms_match_whole_words_only) ... ok
+test_s10_6_empty_reason_in_hand_written_file_fails_predicate_6 (tests.test_js5_gate.Section10Items5To7Tests.test_s10_6_empty_reason_in_hand_written_file_fails_predicate_6) ... ok
+test_s10_7_check_at_exactly_expires_at_fails_predicate_3 (tests.test_js5_gate.Section10Items5To7Tests.test_s10_7_check_at_exactly_expires_at_fails_predicate_3) ... ok
+test_s10_8_whitespace_only_reason_fails_predicate_6 (tests.test_js5_gate.Section10Items8To9Tests.test_s10_8_whitespace_only_reason_fails_predicate_6) ... FAIL
+test_s10_9_refuse_on_id_not_in_proposal_fails_predicate_6 (tests.test_js5_gate.Section10Items8To9Tests.test_s10_9_refuse_on_id_not_in_proposal_fails_predicate_6) ... FAIL
+test_s10_9_unknown_decision_value_fails_predicate_6 (tests.test_js5_gate.Section10Items8To9Tests.test_s10_9_unknown_decision_value_fails_predicate_6) ... FAIL
+test_s10_1_reviewed_ids_must_be_in_budget (tests.test_js5_gate.Section10Tests.test_s10_1_reviewed_ids_must_be_in_budget)
+Reviewing an over-budget item fails 6 even with <= 5 entries. ... ok
+test_s10_2_over_budget_item_only_with_defer (tests.test_js5_gate.Section10Tests.test_s10_2_over_budget_item_only_with_defer) ... ok
+test_s10_3_g2_terms_case_insensitive_state_codes_exact (tests.test_js5_gate.Section10Tests.test_s10_3_g2_terms_case_insensitive_state_codes_exact) ... ok
+test_s10_4_g3_g4_search_title_and_normalized_body (tests.test_js5_gate.Section10Tests.test_s10_4_g3_g4_search_title_and_normalized_body) ... ok
+test_t12_verifier_imports_only_standard_library (tests.test_js5_gate.VerifierIndependenceTests.test_t12_verifier_imports_only_standard_library) ... ok
+
+======================================================================
+FAIL: test_s10_11_fellow_is_refuse_at_stage_filter (tests.test_js5_gate.EvalPipelineTests.test_s10_11_fellow_is_refuse_at_stage_filter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 585, in test_s10_11_fellow_is_refuse_at_stage_filter
+    self.assertEqual(rows[0]["agent"], "REFUSE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESCALATE' != 'REFUSE'
+- ESCALATE
++ REFUSE
+
+
+======================================================================
+FAIL: test_s10_8_whitespace_only_reason_fails_predicate_6 (tests.test_js5_gate.Section10Items8To9Tests.test_s10_8_whitespace_only_reason_fails_predicate_6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 540, in test_s10_8_whitespace_only_reason_fails_predicate_6
+    self.assertFalse(result["counts"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_s10_9_refuse_on_id_not_in_proposal_fails_predicate_6 (tests.test_js5_gate.Section10Items8To9Tests.test_s10_9_refuse_on_id_not_in_proposal_fails_predicate_6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 560, in test_s10_9_refuse_on_id_not_in_proposal_fails_predicate_6
+    self.assertFalse(result["counts"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_s10_9_unknown_decision_value_fails_predicate_6 (tests.test_js5_gate.Section10Items8To9Tests.test_s10_9_unknown_decision_value_fails_predicate_6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rithikasr/Projects/info-7375/fall-2026/rithika-s/js5-gate-register-run/tests/test_js5_gate.py", line 549, in test_s10_9_unknown_decision_value_fails_predicate_6
+    self.assertFalse(result["counts"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.524s
+
+FAILED (failures=4)

@@ -1,0 +1,398 @@
+{
+  "what_this_is": "Every claim the final report makes, with the record it rests on. A claim whose evidence cannot be opened and found to say what the claim says is an orphan, and graph/check_claims.py marks it rather than letting it pass.",
+  "how_to_read_a_row": "`asserted_in` is where the claim is made. `evidence` is what has to be true for it to stand: each entry names a file and a string that must occur in that file. `kind` is `measured` (produced by a run recorded in this repository), `derived` (arithmetic over such a run), `replayed` (a run reproduced from committed input), `stated-by-source` (a board said it), `stated-by-me` (my own judgement, which evidence cannot support and which is marked as such), or `claude-said`.",
+  "closed_label_list": [
+    "measured",
+    "derived",
+    "replayed",
+    "stated-by-source",
+    "stated-by-me",
+    "claude-said"
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The four postings JS4 shortlisted all carry empty gate evidence, so the location gate cited nothing for any of them.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a71.2, README.md",
+      "evidence": [
+        {
+          "file": "../js4-plan-evidence-memory/evidence/decisions.json",
+          "must_contain": "\"gate_evidence\": []"
+        },
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "test_two_of_the_four_shortlisted_postings_are_outside_the_personas_locations"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_two_of_the_four_shortlisted_postings_are_outside_the_personas_locations PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "Two of the four shortlisted postings are in Stockholm and London, which no phrase in the persona's locations_ok matches.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a71.2 and \u00a75 case E2, README.md, DECISION.md",
+      "evidence": [
+        {
+          "file": "../js4-plan-evidence-memory/evidence/decisions.json",
+          "must_contain": "\"location\": \"Stockholm\""
+        },
+        {
+          "file": "../js4-plan-evidence-memory/evidence/decisions.json",
+          "must_contain": "\"location\": \"London\""
+        },
+        {
+          "file": "../js3-filter-tool-score/data/resume.persona.json",
+          "must_contain": "locations_ok"
+        },
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "assert outside == [\"London\", \"Stockholm\"]"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "The location gate is never reached for a posting whose job family fails G3, because the inherited rule short-circuits and JS3's amendment A1 overrides the verdict in exactly that case.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, DECISION.md, packet/03-action-surface.md",
+      "evidence": [
+        {
+          "file": "../js3-filter-tool-score/inherited/rule.py",
+          "must_contain": "GATE_ORDER"
+        },
+        {
+          "file": "../js3-filter-tool-score/jobfilter/pipeline.py",
+          "must_contain": "!= \"G3_job_family\""
+        },
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "test_the_location_gate_is_never_reached_when_the_family_gate_fails_first"
+        },
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "test_the_location_gate_does_work_when_it_is_actually_asked"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_the_location_gate_is_never_reached_when_the_family_gate_fails_first PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_js5_location_rule_agrees_with_js3s_own_rule PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "claim": "The evaluation set skipped 4 of 7 cases, a skip rate of 57%.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md section 10, reports/evalset.md",
+      "evidence": [
+        {
+          "file": "reports/evalset.json",
+          "must_contain": "\"skip_rate\": 0.5714"
+        },
+        {
+          "file": "reports/evalset.md",
+          "must_contain": "skip rate: **57%**"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "claim": "A posting that states plainly it cannot provide visa sponsorship was scored and proposed, against my own prediction that it would be skipped.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, packet/09-audit-note.md",
+      "evidence": [
+        {
+          "file": "eval/cases.json",
+          "must_contain": "\"case_id\": \"E6\""
+        },
+        {
+          "file": "reports/evalset.json",
+          "must_contain": "\"E6\""
+        },
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "test_a_posting_that_refuses_sponsorship_is_proposed_anyway"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_a_posting_that_refuses_sponsorship_is_proposed_anyway PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "claim": "Two of three postings written to fool the filter got through, and one of them scored 10 with its Berlin location never examined.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a710, reports/fool.md, DECISION.md",
+      "evidence": [
+        {
+          "file": "eval/fool_attempts.md",
+          "must_contain": "F3 \u2014 the location the gate is not looking at"
+        },
+        {
+          "file": "reports/fool.json",
+          "must_contain": "\"id\": \"F3\""
+        },
+        {
+          "file": "reports/fool.md",
+          "must_contain": "attempts that got through"
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "claim": "My prediction about F1 was wrong: the unlabelled senior role was stopped by the score threshold, not by any gate.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a710, reports/fool.md, FRICTIONAL.md",
+      "evidence": [
+        {
+          "file": "eval/fool_attempts.md",
+          "must_contain": "| F1 | KEEP | | |"
+        },
+        {
+          "file": "reports/fool.json",
+          "must_contain": "\"right\": false"
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "claim": "The controlled failure was predicted before any gate code existed, and the predicted behaviour holds: P4 passes, P5 fails, the gate refuses with R-BYTES. Until reports/controlled-failure.md exists this is shown by a test over a constructed proposal, not by the supervised run.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a710, reports/controlled-failure.md, README.md",
+      "evidence": [
+        {
+          "file": "failure/PREDICTION.md",
+          "must_contain": "Predicted gate output: refusal with code `R-BYTES`"
+        },
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5"
+        },
+        {
+          "file": "reports/controlled-failure.md",
+          "must_contain": "R-BYTES"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5 PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "claim": "The fingerprint's field list deliberately omits location, at v1.0 and still at v1.1 after amendment A1, and a test pins that gap so it cannot be closed without raising the version.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a73.2, failure/PREDICTION.md \u00a72",
+      "evidence": [
+        {
+          "file": "approval/fingerprint.py",
+          "must_contain": "NOT_FINGERPRINTED"
+        },
+        {
+          "file": "tests/test_fingerprint.py",
+          "must_contain": "test_location_does_not_change_the_digest_at_v1_0"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_location_is_still_outside_the_field_list_at_v1_1 PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "claim": "A proposal field in neither the fingerprint's field list nor its not-fingerprinted list makes canonicalisation refuse, so a new field cannot silently escape coverage.",
+      "kind": "measured",
+      "asserted_in": "failure/PREDICTION.md \u00a76, reports/controlled-failure.md \u00a77",
+      "evidence": [
+        {
+          "file": "approval/fingerprint.py",
+          "must_contain": "def coverage_gaps"
+        },
+        {
+          "file": "tests/test_fingerprint.py",
+          "must_contain": "test_canonical_refuses_an_unaccounted_field"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_canonical_refuses_an_unaccounted_field PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_coverage_gaps_finds_a_top_level_field_in_no_list PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "claim": "The gate has four distinct outcomes with four exit codes, and a deferral whose recheck_after has passed still does not become an approval.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a74, REGISTER.md \u00a75",
+      "evidence": [
+        {
+          "file": "approval/gate.py",
+          "must_contain": "Outcome.DEFERRED: 3"
+        },
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_a_deferral_does_not_become_an_approval"
+        },
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_each_of_the_four_decisions_has_its_own_outcome"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_a_deferral_does_not_become_an_approval PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "claim": "An approval is single-use: the same approval_id is refused with R-REPLAY the second time, and a refusal in the log does not spend it.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a72, \u00a71.4",
+      "evidence": [
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_p7_refuses_the_same_approval_twice"
+        },
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_a_refusal_in_the_log_does_not_spend_the_id"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_p7_refuses_the_same_approval_twice PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_a_refusal_in_the_log_does_not_spend_the_id PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "claim": "The attention budget of ten items is enforced in the review sheet, where attention is spent, with the remainder written as `unreviewed`; P8 refuses an over-budget proposal at the gate as a backstop. Both are exercised against a proposal that fits and one that does not.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a76.1",
+      "evidence": [
+        {
+          "file": "approval/gate.py",
+          "must_contain": "ATTENTION_BUDGET = 10"
+        },
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_p8_refuses_a_proposal_longer_than_one_review_can_hold"
+        },
+        {
+          "file": "tests/test_gate.py",
+          "must_contain": "test_p8_accepts_a_proposal_exactly_at_the_budget"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_attention_budget.py::test_an_over_budget_proposal_is_truncated_before_the_reviewer_reads_it PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_p8_refuses_a_proposal_longer_than_one_review_can_hold PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "claim": "The captured corpus contains exactly one genuine work-authorization restriction and one false positive, and both are gated on the title so neither body is ever read.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a710, REGISTER.md \u00a74, FRICTIONAL.md",
+      "evidence": [
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "test_the_corpus_contains_exactly_one_real_authorization_restriction"
+        },
+        {
+          "file": "tests/test_findings.py",
+          "must_contain": "valid right to work in singapore"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_the_corpus_contains_exactly_one_real_authorization_restriction PASSED"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "claim": "23 of the 163 postings live on 2026-10-31 were gone by 2026-11-11.",
+      "kind": "measured",
+      "asserted_in": "APPROVAL.md \u00a71.4 and \u00a75 case E1, REGISTER.md \u00a71",
+      "evidence": [
+        {
+          "file": "../js4-plan-evidence-memory/evidence/liveness-diff.json",
+          "must_contain": "\"gone\": 23"
+        },
+        {
+          "file": "eval/cases.json",
+          "must_contain": "7954598"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "claim": "The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it.",
+      "kind": "stated-by-me",
+      "asserted_in": "APPROVAL.md \u00a72.2, REGISTER.md \u00a72, packet/09-audit-note.md Gap Account, SIGNOFF.md",
+      "evidence": [
+        {
+          "file": "approval/approvers.txt",
+          "must_contain": "This is not authentication"
+        },
+        {
+          "file": "approval/gate.py",
+          "must_contain": "def _approvers"
+        }
+      ],
+      "note": "Marked stated-by-me on purpose. The code shows the check is a string comparison; that it is therefore not authentication is my reading of what the check means, and no test can establish it."
+    },
+    {
+      "id": "C17",
+      "claim": "Nothing in this folder can apply, email, message or log in, because no such code exists.",
+      "kind": "stated-by-me",
+      "asserted_in": "REGISTER.md \u00a73.2, packet/03-action-surface.md",
+      "evidence": [
+        {
+          "file": "REGISTER.md",
+          "must_contain": "there is no apply code, which is not the same as a prevention"
+        }
+      ],
+      "note": "The absence of code is not a control. Marked stated-by-me rather than measured because a grep that finds nothing proves nothing about what a future commit may add."
+    },
+    {
+      "id": "C18",
+      "claim": "JS4's run of the same pipeline produced 3,210 claims over 452 postings and 6 checks.",
+      "kind": "measured",
+      "asserted_in": "packet/07-evidence.md",
+      "evidence": [
+        {
+          "file": "../js4-plan-evidence-memory/evidence/claims-matrix.json",
+          "must_contain": "claims_examined"
+        }
+      ]
+    }
+  ],
+  "removed_claims": [
+    {
+      "id": "C19",
+      "claim": "Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer.",
+      "removed_on": "2026-12-13",
+      "why": "The checker found no evidence for it and there is none to find. approval/gate.py contains no location check and no test asserts one, because the gate's job is to bind an approval to a proposal, not to judge the proposal's contents. APPROVAL.md section 7 already said so in the commit before any gate code existed. Removed rather than rewritten, and never asserted in any document, because the honest version of this sentence is the opposite of what it says: the gate is exactly the thing that does NOT stop a Stockholm posting reaching a reviewer, which is why the decision is to narrow the proposal rather than to trust the gate.",
+      "what_replaced_it": "Nothing. There is no weaker version of this claim that is both true and worth making."
+    }
+  ],
+  "what_supported_means": "A claim is 'supported' when every file it names contains every string it says is there. For behavioural claims that now includes a line from reports/pytest.txt, which is captured output from a real run, so 'supported' means the named test passed and not merely that a function with that name exists. It still does not mean the checker ran anything itself: reports/pytest.txt is a file like any other, and a reviewer who wants more than my word for it has to run pytest. Review finding 14, 2026-12-13."
+}

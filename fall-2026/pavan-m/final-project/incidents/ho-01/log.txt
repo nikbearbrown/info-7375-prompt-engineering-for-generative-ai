@@ -1,0 +1,51 @@
+15:18:36.636 payments: INFO charge ok
+15:18:36.636 payments: INFO charge ok
+15:18:36.639 api: INFO POST /checkout 201 in 20 ms
+15:18:36.639 api: INFO POST /checkout 201 in 20 ms
+15:18:36.640 gateway: INFO POST /checkout -> 201
+15:18:36.641 gateway: INFO POST /checkout -> 201
+15:18:36.655 api: INFO GET /orders 200 in 0 ms
+15:18:36.656 gateway: INFO GET /orders -> 200
+15:18:36.657 api: INFO GET /orders 200 in 0 ms
+15:18:36.657 gateway: INFO GET /orders -> 200
+15:18:36.668 api: INFO GET /orders 200 in 0 ms
+15:18:36.669 gateway: INFO GET /orders -> 200
+15:18:36.670 api: INFO GET /orders 200 in 0 ms
+15:18:36.670 gateway: INFO GET /orders -> 200
+15:18:37.784 payments: INFO charge ok
+15:18:37.784 payments: INFO charge ok
+15:18:39.788 api: ERROR POST /checkout 503 after 2010 ms: db query canceled: canceling statement due to statement timeout
+15:18:39.788 api: ERROR POST /checkout 503 after 2011 ms: db query canceled: canceling statement due to statement timeout
+15:18:39.790 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 1/3)
+15:18:39.790 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 1/3)
+15:18:39.804 payments: INFO charge ok
+15:18:39.804 payments: INFO charge ok
+15:18:41.818 api: ERROR POST /checkout 503 after 2020 ms: db query canceled: canceling statement due to statement timeout
+15:18:41.820 api: ERROR POST /checkout 503 after 2022 ms: db query canceled: canceling statement due to statement timeout
+15:18:41.827 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 2/3)
+15:18:41.829 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 2/3)
+15:18:41.856 payments: INFO charge ok
+15:18:41.856 payments: INFO charge ok
+15:18:43.863 api: ERROR POST /checkout 503 after 2018 ms: db query canceled: canceling statement due to statement timeout
+15:18:43.864 api: ERROR POST /checkout 503 after 2021 ms: db query canceled: canceling statement due to statement timeout
+15:18:43.869 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 3/3)
+15:18:43.869 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 3/3)
+15:18:43.869 gateway: ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+15:18:43.870 gateway: ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+15:18:45.908 api: ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+15:18:45.909 api: ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+15:18:45.910 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:45.911 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:47.926 api: ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+15:18:47.926 api: ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+15:18:47.927 gateway: WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+15:18:47.927 gateway: WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+15:18:49.939 api: ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+15:18:49.939 api: ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+15:18:49.946 gateway: WARNING upstream api returned 503 for GET /orders (attempt 3/3)
+15:18:49.946 gateway: ERROR GET /orders -> 502 Bad Gateway after 3 attempt(s)
+15:18:49.946 gateway: WARNING upstream api returned 503 for GET /orders (attempt 3/3)
+15:18:49.946 gateway: ERROR GET /orders -> 502 Bad Gateway after 3 attempt(s)
+15:18:51.910 api: WARNING slow query: SELECT orders took 1943 ms
+15:18:51.910 api: INFO GET /orders 200 in 1943 ms
+15:18:51.911 gateway: INFO GET /orders -> 200
