@@ -52,3 +52,10 @@ A was Claude's lean; I chose A. Simplest build, the judgment is visibly mine, an
 Trade-off accepted: I am both the claims' writer and their approver, and Claude plays no part in packets. That is honest: Claude's role is the judge step and MCP.
 I'd switch to C if packet drafting became the thing being evaluated, or if there were a spare build cycle to give it the same frozen-prompt treatment as the judge.
 Added 2026-12-16: the packet command's sealed check confirmed that Stripe 7737124 is in neither the final's set nor JS3's v2 set. Until then, that rested on the record.
+
+## D9 — 2026-12-16 — row 31's mis-recorded first attempt: commit it as recorded
+What happened: pbpaste showed the judge's reply on the clipboard ("VERDICT: relevant"), but copying the save command from chat then replaced the clipboard, so pair.py save stored the command's own text (163 bytes) and the checker marked it invalid. The incognito chat was closed, so the reply itself is lost. The judge did not fail; the recording did. The observed verdict was never recorded, so it is not evidence; it belongs in FRICTIONAL.md as an observation only.
+Options: A, delete the two uncommitted files and redo attempt 1 quietly — nothing in git would show it, but it hides a failure, and the tools are create-only precisely so that cannot happen; B, build a way to void a mis-recorded attempt — changes the rules after the fact and costs another build; C, commit attempt 1 as recorded, say plainly what it is, and use the one retry E7 allows.
+C was Claude's lean; I chose C. The record shows a clean first reply only if one existed.
+Trade-off accepted: if the retry also fails, row 31 abstains, its full verdict falls back to the rules, and the pair cannot show a rescue.
+Guard for the retry: type the save command by hand instead of copying it, so the clipboard still holds the reply when save reads it.
