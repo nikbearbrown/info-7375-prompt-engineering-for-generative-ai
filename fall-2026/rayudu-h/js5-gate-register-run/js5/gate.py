@@ -311,3 +311,18 @@ def release(proposal_file: Path, approvals: Path, run_id: str, now: dt.datetime 
     rf.write_text(json.dumps(rel, indent=1, ensure_ascii=False) + "\n")
     rel["file"] = str(rf.relative_to(ROOT))
     return rel
+
+
+def narrow(prop: dict, drop_ranks: list, now: dt.datetime | None = None) -> dict:
+    """A narrowed proposal is a NEW proposal: fewer items, new fingerprint, same scope, expiry not extended."""
+    new = json.loads(json.dumps(prop))
+    keep = [it for it in prop["items_detail"] if it["rank"] not in set(drop_ranks)]
+    new["proposal_id"] = prop["proposal_id"] + "-narrowed"
+    new["narrowed_from"] = {"proposal_id": prop["proposal_id"], "fingerprint": fingerprint(prop["binding"]),
+                            "dropped_ranks": sorted(drop_ranks)}
+    new["binding"]["created_at"] = now_iso(now)
+    new["binding"]["items"] = [{k: it[k] for k in ("key", "title", "location", "url", "text_sha256")} for it in keep]
+    new["items_detail"] = [dict(it, rank=i + 1) for i, it in enumerate(keep)]
+    new["header"] = f"narrowed by Hemanth from {prop['proposal_id']}: {len(keep)} items"
+    new["fingerprint_when_built"] = fingerprint(new["binding"])
+    return new

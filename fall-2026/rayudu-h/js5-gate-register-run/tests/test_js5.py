@@ -107,3 +107,13 @@ def test_authorization_and_escalation():
     e = gate.escalation_check("you need to have or independently obtain full-time work authorization in the US")
     assert e[0] == "escalate" and "DSO" in e[1]
     assert gate.escalation_check("Python and SQL.")[0] == "pass"
+
+
+def test_narrow_is_a_new_proposal_that_needs_its_own_yes():
+    p = proposal(3)
+    p["items_detail"] = [dict(it, rank=i + 1) for i, it in enumerate(p["items_detail"])]
+    rec = approval(p)
+    n = gate.narrow(p, [2], now=T0 + dt.timedelta(minutes=30))
+    assert len(n["binding"]["items"]) == 2 and n["binding"]["expires_at"] == p["binding"]["expires_at"]
+    n["proposal_id"] = "p1"                                   # even under the same name, the old yes doesn't ride
+    assert gate.predicate(n, [rec], "run-1", NOW)["verdict"] == "refused"

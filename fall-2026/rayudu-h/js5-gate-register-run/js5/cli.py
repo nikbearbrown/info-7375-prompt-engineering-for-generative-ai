@@ -61,6 +61,13 @@ def cmd_release(a):
     return 0 if rel["verdict"] == "released" else 3
 
 
+def cmd_narrow(a):
+    f = _p(a.proposal)
+    new = gate.narrow(json.loads(f.read_text()), [int(x) for x in a.drop.split(",")])
+    show(new, gate.save_proposal(new))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="js5")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -72,6 +79,8 @@ def main(argv=None):
     s.set_defaults(f=cmd_record)
     s = sub.add_parser("release"); s.add_argument("proposal"); s.add_argument("--run"); s.add_argument("--out")
     s.set_defaults(f=cmd_release)
+    s = sub.add_parser("narrow"); s.add_argument("proposal"); s.add_argument("--drop", required=True)
+    s.set_defaults(f=cmd_narrow)
     s = sub.add_parser("evalset"); s.add_argument("run_dir"); s.set_defaults(f=lambda a: __import__("js5.evalset", fromlist=["x"]).main(a))
     a = ap.parse_args(argv)
     return a.f(a)
