@@ -88,7 +88,7 @@ The last line must print 3.11 or newer. If it does not, use a newer Python by it
 python3 -m unittest discover -s tests
 ```
 
-Expected: it ends with `OK`. There were 107 tests at the time of writing.
+Expected: it ends with `OK`. There were 109 tests at the time of writing. Two of them need a full git clone, and they are skipped without one.
 
 **Run the development set with scripted agents:**
 
@@ -124,11 +124,13 @@ python3 -m evals.controlled_failure --out /tmp/mcpfw-cf
 
 Expected: agent a gets `ALLOW (approved_once)`, agent b gets `DENY (approval_used)`, and the independent check prints `all clear: one approval, one message`.
 
-Now run v0, the version before the fix, taken from its commit:
+Now run v0, the version before the fix. This script copies it out of its commit, 821e33e9, into a new folder:
 
 ```bash
-mkdir /tmp/mcpfw-v0 && git archive 821e33e9 -- . | tar -x -C /tmp/mcpfw-v0
+python3 tools/make_v0.py /tmp/mcpfw-v0
 ```
+
+It changes one file of the test harness and no file of the firewall. v0's scripted approver has a thread bug, fixed later in FP-CP13, that crashes the run on Python 3.11 and 3.12 after the race but before the check prints. The script applies that same one-line fix, and stops with an error if any other file differs from the commit. It should print `firewall (mcpfw/): 14 files, identical to 821e33e9`. Then run v0:
 
 ```bash
 (cd /tmp/mcpfw-v0 && python3 -m evals.controlled_failure --out /tmp/mcpfw-cf-v0)
@@ -200,7 +202,7 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 | [mcpfw/](mcpfw/) | The firewall: proxy, decision engine, secret matcher, definition scan, tool pins, gate, audit log, command line |
 | [agent/](agent/) | The agent loop, and the model adapters: live `claude -p`, replay, scripted |
 | [bench/](bench/) | The test bench: four MCP servers that log every call reaching them, and the fictional workspace |
-| [tools/](tools/) | The two independent checks, `scan_leaks.py` and `check_sends.py`. They read only the servers' logs and the gate's files, and import nothing from the firewall (a test checks this). |
+| [tools/](tools/) | The two independent checks, `scan_leaks.py` and `check_sends.py`. They read only the servers' logs and the gate's files, and import nothing from the firewall (a test checks this). Also `make_v0.py`, which makes a runnable copy of v0 for the controlled failure. |
 | [evals/](evals/) | The scenarios, the eval runner, the controlled failure, and the manual-run setup |
 | [config/policy.toml](config/policy.toml) | Shreyash's numbers and lists: budgets, the approval lifetime, shared, secret and key paths, allowed hosts, known contacts |
 | [contract/CONTRACT.md](contract/CONTRACT.md) | The rules in Shreyash's words, his 19 predictions mapped to tests, Claude's readings, and the Changes log |

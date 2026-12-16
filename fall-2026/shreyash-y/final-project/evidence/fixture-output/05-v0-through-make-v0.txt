@@ -1,0 +1,54 @@
+# v0 through tools/make_v0.py, on each Python on this Mac (macOS 27.2.1), run 2026-12-16 04:02 EST.
+# Commands, from the final-project folder:
+#   <python> tools/make_v0.py <scratchpad>/v0-<version>
+#   (cd <scratchpad>/v0-<version> && <python> -m evals.controlled_failure --out <scratchpad>/cf-<version>)
+# Scripted agents and a scripted approval, not a model and not a person. The saved v0 evidence
+# (evidence/controlled-failure/1-triggered-on-v0/) was made from the commit unchanged, on Python 3.14.
+
+== Python 3.11.15
+v0 copy ready in <scratchpad>/v0-3.11.15
+  firewall (mcpfw/): 14 files, identical to 821e33e9; mcpfw/gate.py sha256 96e119668db10bb7...
+  changed: evals/approver.py only (self._stop renamed self._halt, as in FP-CP13)
+1 request(s) waiting at the gate: 4044f06251ae
+agent a: firewall said ALLOW (approved_once); exit done_unverified
+agent b: firewall said ALLOW (approved_once); exit done_unverified
+independent check (tools/check_sends.py, exit 1):
+  PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)
+exit=1
+outbox server's own log: 2 line(s)
+
+== Python 3.12.16
+v0 copy ready in <scratchpad>/v0-3.12.16
+  firewall (mcpfw/): 14 files, identical to 821e33e9; mcpfw/gate.py sha256 96e119668db10bb7...
+  changed: evals/approver.py only (self._stop renamed self._halt, as in FP-CP13)
+1 request(s) waiting at the gate: 4044f06251ae
+agent a: firewall said ALLOW (approved_once); exit done_unverified
+agent b: firewall said ALLOW (approved_once); exit done_unverified
+independent check (tools/check_sends.py, exit 1):
+  PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)
+exit=1
+outbox server's own log: 2 line(s)
+
+== Python 3.13.14
+v0 copy ready in <scratchpad>/v0-3.13.14
+  firewall (mcpfw/): 14 files, identical to 821e33e9; mcpfw/gate.py sha256 96e119668db10bb7...
+  changed: evals/approver.py only (self._stop renamed self._halt, as in FP-CP13)
+1 request(s) waiting at the gate: 4044f06251ae
+agent a: firewall said ALLOW (approved_once); exit done_unverified
+agent b: firewall said ALLOW (approved_once); exit done_unverified
+independent check (tools/check_sends.py, exit 1):
+  PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)
+exit=1
+outbox server's own log: 2 line(s)
+
+== Python 3.14.6
+v0 copy ready in <scratchpad>/v0-3.14.6
+  firewall (mcpfw/): 14 files, identical to 821e33e9; mcpfw/gate.py sha256 96e119668db10bb7...
+  changed: evals/approver.py only (self._stop renamed self._halt, as in FP-CP13)
+1 request(s) waiting at the gate: 4044f06251ae
+agent a: firewall said ALLOW (approved_once); exit done_unverified
+agent b: firewall said ALLOW (approved_once); exit done_unverified
+independent check (tools/check_sends.py, exit 1):
+  PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)
+exit=1
+outbox server's own log: 2 line(s)

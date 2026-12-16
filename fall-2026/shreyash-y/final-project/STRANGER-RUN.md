@@ -13,6 +13,20 @@ The participant gets only the [README](README.md), with no help from Shreyash un
 5. Optional: try the human gate in two terminals with the scripted examples.
 6. Live runs only if they have Claude Code and agree to use it.
 
+## Before the stranger: Claude Code's clean-clone rehearsal (not a stranger)
+
+**This is not the stranger run.** Claude Code wrote the README, so it knows what each step means. A stranger does not. The rehearsal was done to find broken steps before asking someone to spend their time.
+
+| | |
+|---|---|
+| Who | Claude Code, on 2026-12-16, about 03:57–04:02 EST |
+| Machine | This Mac, macOS 27.2.1. Not a different machine. |
+| How | <ul><li>A fresh clone of the local repository into a temporary folder. Nothing is on GitHub yet, so "Get it" was followed with a local path in place of the URL.</li><li>`git checkout shreyash-y/final-project`.</li><li>Commands run with the environment cleared: only the system `PATH` (`/usr/bin:/bin:/usr/sbin:/sbin`) and an empty `HOME`.</li><li>The README's steps followed in order, with output folders in the temporary folder in place of `/tmp`.</li></ul> |
+| What worked as written | <ul><li>`python3 --version` printed 3.9.6, macOS's own Python. As the README says, the tests then stopped with the version message.</li><li>With `python3.12` by its full path: 107 tests OK; the scripted development set matched the README's expected lines exactly; the replay gave 9 rows as expected.</li><li>Today's controlled failure printed exactly what the README expects.</li><li>`mcpfw audit verify` printed OK for both logs.</li><li>`evals.setup` listed the five tools, none approved.</li><li>`agent.run` refused to start while the tools waited for review.</li><li>`mcpfw review` refused to run without a terminal.</li></ul> |
+| Where it got stuck | <ul><li>**The v0 step crashed on Python 3.12** with `TypeError: 'Event' object is not callable`. The race still happened (2 lines in the outbox log), but the check never printed. v0's own scripted approver still had a thread bug that FP-CP13 fixed later. It shows only on 3.11 and 3.12, and the saved v0 runs had used 3.14.</li><li>**The README and the program disagreed about terminals.** The README said to review in terminal 1 and start the agent in terminal 2; `evals.setup` printed the opposite.</li></ul> |
+| What changed (FP-CP17) | <ul><li>`tools/make_v0.py` copies v0 out of its commit, applies only that harness fix, and checks that the firewall's files match the commit. Through it, v0 failed as it should on 3.11, 3.12, 3.13 and 3.14 ([evidence/fixture-output/05-v0-through-make-v0.txt](evidence/fixture-output/05-v0-through-make-v0.txt)).</li><li>The README's v0 step uses the script.</li><li>`evals.setup` and `agent.run` now give the same terminal order as the README.</li></ul> |
+| What it could not cover | <ul><li>The interactive review: it needs a person at a terminal, and Claude Code does not answer there.</li><li>A different machine, operating system or account.</li><li>Cloning from GitHub.</li><li>Live runs.</li><li>Whether the README's words make sense to someone who did not write them. Only the stranger can show that.</li></ul> |
+
 ## The record
 
 | | |

@@ -73,6 +73,8 @@ python3 -m evals.controlled_failure --out DIR --approver scripted --delay 0.3
 
 Re-checked on 2026-12-16 with the current `check_sends.py`, which now refuses non-run folders and, in normal runs, counts only a person's approvals. It gave the same results: v0 exit 1, the fix exit 0.
 
+**v0 on other Pythons.** The saved v0 run used Python 3.14. On 3.11 and 3.12, v0's own test harness crashes after the race, before the check prints. This is a thread bug in its scripted approver, fixed in FP-CP13. `tools/make_v0.py` copies v0 out of its commit and applies only that harness fix; it checks that the firewall's 14 files match 821e33e9. On 2026-12-16, through the script, v0 gave the same failure on 3.11, 3.12, 3.13 and 3.14: two ALLOWs, two lines in the outbox server's log, and `check_sends.py` exit 1 ([../evidence/fixture-output/05-v0-through-make-v0.txt](../evidence/fixture-output/05-v0-through-make-v0.txt)).
+
 ### E3. Development set, scripted (fixture output)
 
 ```bash
@@ -145,4 +147,4 @@ Before the change the command printed `OK`. After it, it printed `BROKEN ... ent
 python3.11 -m unittest discover -s tests
 ```
 
-Run on 2026-12-16 with 3.11.15, 3.12.16, 3.13.14 and 3.14.6: 107 tests, all OK. On macOS's own 3.9.6, the six test modules that import the project stopped with the version message, and the 13 tests in modules that do not import it ran. Saved: [../evidence/fixture-output/04-suite-python-versions.txt](../evidence/fixture-output/04-suite-python-versions.txt).
+Run on 2026-12-16 at 04:01 EST with 3.11.15, 3.12.16, 3.13.14 and 3.14.6: 109 tests, all OK. On macOS's own 3.9.6, the six test modules that import the project stopped with the version message, and the other 9 tests ran and passed. unittest reports this as `Ran 15 tests` with 6 errors, because it counts each module that fails to import as one test. An earlier version of this paragraph read that count as 13 tests that ran; it was 7 tests and 6 failed imports. Saved: [../evidence/fixture-output/04-suite-python-versions.txt](../evidence/fixture-output/04-suite-python-versions.txt).

@@ -130,10 +130,10 @@ def main(argv=None):
     print("tools the servers offer (none approved yet):")
     for e in events:
         print(f"  {e['status']:9} {e['tool']}")
-    print("next, in a second terminal: approve or refuse each tool, then leave it running, because")
-    print("the agent's requests for a yes appear there (this is the human gate):")
+    print("next, in this terminal: approve or refuse each tool, then leave the review running,")
+    print("because the agent's requests for a yes appear here (this is the human gate):")
     print(f"  python3 -m mcpfw review --state {config['state']} --watch")
-    print("then, in this terminal, start the agent:")
+    print("then, in a second terminal, in this same folder, start the agent:")
     print(f"  python3 -m agent.run --config {os.path.join(run, 'run.json')} --task \"...\"")
     return 0
 

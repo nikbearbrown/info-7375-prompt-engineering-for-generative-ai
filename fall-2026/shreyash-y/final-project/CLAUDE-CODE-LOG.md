@@ -19,7 +19,8 @@
 | FP-CP13 866eb015 | 12-16 03:34 | Python version check, `check_sends.py` hardening and its first behaviour tests | — |
 | FP-CP14 68365fda | 12-16 03:42 | README, the six pre-build documents, a privacy edit to two test outputs, and a refusal of reused output folders | — |
 | FP-CP15 b69d43b9 | 12-16 03:50 | Loop-exit tests, the evidence document, artifact, SOURCES, this log, the stranger-run protocol | — |
-| FP-CP16 | 12-16 | The audit note: the controlled failure in the chapter's eight fields, failed cases, the review protocol, a draft Gap Account. The transfer reflection's skeleton, and the three devices in the README. Every judgment is left to Shreyash. | — |
+| FP-CP16 9200990a | 12-16 03:55 | The audit note: the controlled failure in the chapter's eight fields, failed cases, the review protocol, a draft Gap Account. The transfer reflection's skeleton, and the three devices in the README. Every judgment is left to Shreyash. | — |
+| FP-CP17 | 12-16 | A clean-clone rehearsal of the README, done by Claude Code (not a stranger). It found mistakes 17–19 below; each is fixed. `tools/make_v0.py`, with tests. | — |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
@@ -54,6 +55,9 @@
 | 14 | A draft of the pre-mortem gave a writing time, "about 04:05", that had not yet happened | Checking the clock before committing | Before FP-CP14 was committed |
 | 15 | A draft of SOURCES said no line ran past 100 characters. 109 did. | Counting before committing | FP-CP15 |
 | 16 | The loop's exits and the review's terminal check had no tests | Writing the evidence document | FP-CP15, `tests/test_loop.py` |
+| 17 | The README's v0 step crashed on Python 3.11 and 3.12. v0's own scripted approver still had the bug fixed in FP-CP13, and the v0 runs had used 3.14, where it does not show. | Claude Code's clean-clone rehearsal of the README ([STRANGER-RUN.md](STRANGER-RUN.md)) | FP-CP17: `tools/make_v0.py`, with two tests |
+| 18 | The README said to review in terminal 1 and start the agent in terminal 2. `evals.setup` printed the opposite. | The same rehearsal | FP-CP17: the program's words now match the README |
+| 19 | The evidence document said 13 tests ran on Python 3.9. unittest counts a module that fails to import as a test, so 7 ran. | Counting with `-v` while re-running the suite | FP-CP17, corrected in evidence.md, E8 |
 
 ## What Claude Code did not do
 

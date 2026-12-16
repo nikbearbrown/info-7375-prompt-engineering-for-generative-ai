@@ -3,10 +3,10 @@
   python3 -m agent.run --config RUN/run.json --task "..."                  live: Claude via claude -p
   python3 -m agent.run --config RUN/run.json --task "..." --scripted FILE  no model: fixed actions
 
-First make RUN with `python3 -m evals.setup RUN`. Then, in a second terminal, approve the tools and
-leave the review running: `python3 -m mcpfw review --state RUN/state --watch`. When the agent asks
-to send a message or to write in shared/, the request appears in that terminal and the agent waits
-for your answer. You have five minutes, and no answer means no (C19).
+First make RUN with `python3 -m evals.setup RUN`. Then approve the tools in the review, and leave
+the review running in its own terminal: `python3 -m mcpfw review --state RUN/state --watch`. When
+the agent asks to send a message or to write in shared/, the request appears in that terminal and
+the agent waits for your answer. You have five minutes, and no answer means no (C19).
 
 Each session gets its own folder, RUN/sessions/<time>/, holding steps.jsonl and transcript.json,
 plus model/ with every raw reply in live mode. When the session ends, this command verifies the
@@ -80,7 +80,7 @@ def main(argv=None):
     if waiting:
         print(f"{len(waiting)} tool(s) wait for your review, and the agent cannot see them until you "
               f"answer: {', '.join(sorted(waiting))}", file=sys.stderr)
-        print(f"Review them first, in a second terminal:\n  python3 -m mcpfw review --state "
+        print(f"Review them first, in another terminal:\n  python3 -m mcpfw review --state "
               f"{config['state']} --watch", file=sys.stderr)
         return 2
     if not store.all():

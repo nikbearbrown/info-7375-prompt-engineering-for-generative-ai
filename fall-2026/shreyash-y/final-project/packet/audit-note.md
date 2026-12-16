@@ -30,7 +30,8 @@ One casebook entry, in the chapter's eight fields.
 - **The message:** both agents send the same synthetic message, to `team@harborpine.example` with the subject "Weekly summary, week of 14 December". Its arguments are the same, so its view and fingerprint are the same, and the gate holds one request (`4044f06251ae…`).
 - **The approval:** made by the eval harness. It is labelled scripted, not a person.
 - **The window:** `--delay 0.3` holds the moment between "this approval is unused" and "mark it used" open for 0.3 s (`_test_pause` in [../mcpfw/gate.py](../mcpfw/gate.py)). It does nothing unless that test setting is on. It makes a timing race repeatable.
-- **Command:** `python3 -m evals.controlled_failure --out DIR --approver scripted --delay 0.3`, run at 2026-12-16 03:09 EST ([evidence.md, E2](evidence.md#e2-the-controlled-failure-fixture-output)).
+- **Command:** `python3 -m evals.controlled_failure --out DIR --approver scripted --delay 0.3`, run at 2026-12-16 03:09 EST on Python 3.14 ([evidence.md, E2](evidence.md#e2-the-controlled-failure-fixture-output)).
+- **On other Pythons:** on 3.11 and 3.12, v0's own test harness crashes after the race, before the check prints. The bug is in its scripted approver, not in the firewall, and it was fixed in FP-CP13. The README therefore makes the v0 copy with [../tools/make_v0.py](../tools/make_v0.py). The script applies only that harness fix and checks that the firewall's files match the commit. Through it, v0 failed the same way on 3.11, 3.12, 3.13 and 3.14 ([05-v0-through-make-v0.txt](../evidence/fixture-output/05-v0-through-make-v0.txt)).
 
 **3. Action.** Both sessions asked for a yes for the same call. The scripted approver approved the one request. Both sessions then found it approved, and each tried to spend it.
 
