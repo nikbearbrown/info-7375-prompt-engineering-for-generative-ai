@@ -1048,6 +1048,20 @@ def build_parser():
     parser.add_argument("--temperature", type=float, default=None)
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--context-length", type=int, default=None, dest="context_length")
+    parser.add_argument("--experiment", default="A", choices=["A", "B"],
+                        help="A: full bundle, as much as fits (C-007). "
+                             "B: matched-evidence subset chosen by rule %s "
+                             "(eval/SELECTION-RULE.md). Reported separately, never merged."
+                             % SELECTION_RULE_ID)
+    parser.add_argument("--budget-chars", type=int, default=None,
+                        help="experiment B only: the character budget rule %s selects within"
+                             % SELECTION_RULE_ID)
+    parser.add_argument("--write-subset", default=None, metavar="DIR",
+                        help="experiment B: materialise the selected subset under DIR so the "
+                             "agent arm can be pointed at the same bytes")
+    parser.add_argument("--no-warm-up", dest="warm_up", action="store_false",
+                        help="skip the warm-up call; the first scenario then carries the "
+                             "model-load cost in its runtime")
     parser.add_argument("--now", default=None, help="timestamp to record (kept out of the clock for tests)")
     parser.add_argument("--quiet", action="store_true")
     return parser

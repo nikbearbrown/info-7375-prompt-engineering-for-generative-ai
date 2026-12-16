@@ -607,6 +607,117 @@ class TestLiveCallProvenance(BaselineTestCase):
         self.assertEqual(64, len(record["freeze"]["fingerprint"]))
 
 
+class TestSelectionRuleMS1(unittest.TestCase):
+    """Rule MS-1, eval/SELECTION-RULE.md. Deterministic and blind to the answer."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="tracecase-subset-")
+        self.addCleanup(shutil.rmtree, self.root, True)
+
+    def _bundle(self, lines, traces=None, deploys=None):
+        bundle = os.path.join(self.root, "b")
+        for sub in ("logs", "traces", "deploys"):
+            os.makedirs(os.path.join(bundle, sub), exist_ok=True)
+        with open(os.path.join(bundle, "logs", "api.log"), "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
+        for name, payload in (traces or {}).items():
+            with open(os.path.join(bundle, "traces", name), "w", encoding="utf-8") as handle:
+                handle.write(payload)
+        with open(os.path.join(bundle, "deploys", "deploys.json"), "w", encoding="utf-8") as handle:
+            json.dump(deploys if deploys is not None else DEPLOYS, handle)
+        return baseline.read_bundle(bundle)[0]
+
+    @staticmethod
+    def _line(level, index):
+        return json.dumps({"ts": "2026-12-14T18:%02d:00Z" % (index % 60),
+                           "level": level, "service": "api", "msg": "event %d" % index,
+                           "fields": {}})
+
+    def test_errors_are_kept_before_info(self):
+        lines = [self._line("info", i) for i in range(40)]
+        lines[17] = self._line("error", 17)
+        bundle = self._bundle(lines)
+        _, manifest = baseline.select_subset(bundle, 1200)
+        kept = manifest["logs"]["logs/api.log"]["line_numbers_kept"]
+        self.assertIn(18, kept, "the error line (1-based 18) must survive")
+
+    def test_it_is_deterministic(self):
+        lines = [self._line("info", i) for i in range(60)]
+        bundle = self._bundle(lines)
+        first, m1 = baseline.select_subset(bundle, 1500)
+        second, m2 = baseline.select_subset(bundle, 1500)
+        self.assertEqual(m1, m2)
+        self.assertEqual(baseline.build_prompt(first)[0], baseline.build_prompt(second)[0])
+
+    def test_deploys_are_always_included_in_full(self):
+        bundle = self._bundle([self._line("info", i) for i in range(30)])
+        subset, manifest = baseline.select_subset(bundle, 300)
+        self.assertTrue(manifest["deploys_included"])
+        self.assertEqual(bundle["deploys"]["text"], subset["deploys"]["text"])
+
+    def test_original_line_numbers_are_preserved_in_the_manifest(self):
+        lines = [self._line("info", i) for i in range(20)]
+        lines[4] = self._line("error", 4)
+        bundle = self._bundle(lines)
+        _, manifest = baseline.select_subset(bundle, 400)
+        kept = manifest["logs"]["logs/api.log"]["line_numbers_kept"]
+        self.assertEqual(sorted(kept), kept)
+        self.assertTrue(all(1 <= n <= 20 for n in kept))
+
+    def test_omissions_are_marked_so_a_subset_is_never_mistaken_for_a_bundle(self):
+        bundle = self._bundle([self._line("info", i) for i in range(40)])
+        subset, _ = baseline.select_subset(bundle, 300)
+        rendered = "\n".join(subset["logs"][0]["lines"])
+        self.assertIn("omitted by MS-1", rendered)
+
+    def test_a_trace_too_large_is_skipped_whole_not_truncated(self):
+        big = json.dumps({"trace_id": "t-big", "spans": [{"span_id": "s%d" % i}
+                                                         for i in range(200)]})
+        small = json.dumps({"trace_id": "t-small", "spans": [{"span_id": "s1"}]})
+        bundle = self._bundle([self._line("info", i) for i in range(10)],
+                              traces={"a-small.json": small, "b-big.json": big})
+        subset, manifest = baseline.select_subset(bundle, 2000)
+        self.assertIn("traces/b-big.json", manifest["traces_skipped"])
+        for trace in subset["traces"]:
+            json.loads(trace["text"])  # whatever survived is still valid JSON
+
+    def test_level_is_read_but_message_content_is_never_consulted(self):
+        """SELECTION-RULE §5: promoting lines by msg content is the named attack."""
+        self.assertEqual("error", baseline._log_level(
+            json.dumps({"level": "ERROR", "msg": "all fine"})))
+        self.assertEqual("info", baseline._log_level(
+            json.dumps({"level": "info", "msg": "FATAL stale cache timeout"})))
+        self.assertEqual("info", baseline._log_level("not json at all"))
+        self.assertEqual("info", baseline._log_level(json.dumps({"msg": "no level"})))
+
+    def test_the_selector_is_never_given_the_scenario(self):
+        import inspect as _inspect
+        names = set(_inspect.signature(baseline.select_subset).parameters)
+        self.assertEqual({"bundle", "budget_chars"}, names)
+        for forbidden in ("scenario", "scenario_id", "catalogue", "true_cause", "family"):
+            self.assertNotIn(forbidden, names)
+
+    def test_a_subset_is_smaller_than_the_bundle_it_came_from(self):
+        bundle = self._bundle([self._line("info", i) for i in range(200)])
+        subset, manifest = baseline.select_subset(bundle, 2000)
+        self.assertLess(manifest["log_chars_kept"], manifest["log_chars_original"])
+        self.assertLess(manifest["fraction_of_log_lines_kept"], 1.0)
+        self.assertLessEqual(len(baseline.build_prompt(subset)[0]),
+                             len(baseline.build_prompt(bundle)[0]))
+
+    def test_a_generous_budget_keeps_everything(self):
+        bundle = self._bundle([self._line("info", i) for i in range(20)])
+        _, manifest = baseline.select_subset(bundle, 1000000)
+        self.assertEqual(1.0, manifest["fraction_of_log_lines_kept"])
+
+    def test_the_rule_id_matches_the_committed_rule_file(self):
+        path = os.path.join(PROJECT_ROOT, "eval", "SELECTION-RULE.md")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn("`%s`" % baseline.SELECTION_RULE_ID, text)
+        self.assertIn("%d%%" % int(baseline.TRACE_SUBBUDGET_FRACTION * 100), text)
+
+
 class TestTimestampShape(unittest.TestCase):
     """Pins eval/baseline.py's timestamp spelling. Mirrors
     tests/test_tools.py::TestTimestampShape; the two must stay in step."""

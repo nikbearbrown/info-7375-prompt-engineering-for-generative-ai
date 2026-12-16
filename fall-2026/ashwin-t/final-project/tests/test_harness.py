@@ -481,6 +481,86 @@ class TestDiagnosisAccuracy(HarnessTestCase):
         self.assertEqual(SCENARIOS[0]["true_cause"], entry["diagnosis"]["true_cause"])
 
 
+class TestParseFailuresAreTheirOwnNumber(HarnessTestCase):
+    """A parse failure is not an answer, not a miss, and not an abstention."""
+
+    def _baseline_record(self, run_id, scenario_id, **extra):
+        payload = {
+            "run_id": run_id, "scenario_id": scenario_id, "arm": "baseline",
+            "claims": [], "citations_checked": False, "steps_used": 1,
+            "stop_reason": "single_prompt", "model_adapter": "ollama",
+            "runtime_model_calls": 1, "exit_code": 0,
+        }
+        payload.update(extra)
+        write_json(os.path.join(self.baseline_dir, "%s.json" % run_id), payload)
+
+    def test_a_parse_failure_is_counted_separately(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        self._baseline_record("b1", "stale-cache-01", diagnosis=None,
+                              parse_failure={"reason": "not the JSON object asked for"})
+        self._baseline_record("b2", "no-signal-01", diagnosis="I don't know yet")
+        _, report = self.run_harness()
+        diagnosis = report["arms"]["baseline"]["diagnosis"]
+        self.assertEqual(1, diagnosis["parse_failure"])
+        self.assertEqual(0, diagnosis["correct"])
+        self.assertEqual(0, diagnosis["incorrect"])
+        self.assertEqual(0, diagnosis["unscored"])
+        self.assertEqual(1, diagnosis["abstained_correct"], "the other run still abstained")
+
+    def test_a_parse_failure_is_never_an_abstention(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        # Text that WOULD match an abstention marker, but never parsed.
+        self._baseline_record("b1", "no-signal-01", diagnosis=None,
+                              parse_failure={"reason": "I don't know yet was not in JSON"})
+        _, report = self.run_harness()
+        arm = report["arms"]["baseline"]
+        self.assertEqual(1, arm["diagnosis"]["parse_failure"])
+        self.assertEqual(0, arm["diagnosis"]["abstained_correct"],
+                         "a parse failure must not earn the answerable:false credit")
+        self.assertEqual(0, arm["abstentions"]["total"])
+
+    def test_a_parse_failure_on_an_unanswerable_scenario_is_not_incorrect_either(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        self._baseline_record("b1", "no-signal-01", diagnosis="some confident cause",
+                              parse_failure={"reason": "heading, not a sentence"})
+        _, report = self.run_harness()
+        diagnosis = report["arms"]["baseline"]["diagnosis"]
+        self.assertEqual(1, diagnosis["parse_failure"])
+        self.assertEqual(0, diagnosis["incorrect"], "rule D4 must not fire on a non-answer")
+
+    def test_the_reason_is_carried_for_the_reader(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        self._baseline_record("b1", "stale-cache-01", diagnosis=None,
+                              parse_failure={"reason": "diagnosis was the section label"})
+        _, report = self.run_harness()
+        entry = [e for e in report["arms"]["baseline"]["per_scenario"]
+                 if e["run_id"] == "b1"][0]
+        self.assertEqual("parse_failure", entry["diagnosis"]["outcome"])
+        self.assertIn("section label", entry["diagnosis"]["parse_failure_reason"])
+
+    def test_parse_failures_appear_in_the_text_report(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        self._baseline_record("b1", "stale-cache-01", diagnosis=None,
+                              parse_failure={"reason": "x"})
+        _, report = self.run_harness()
+        text = harness.render_text(report)
+        self.assertIn("parse failures (no answer)", text)
+        self.assertIn("NOT abstentions", text)
+
+    def test_an_agent_run_can_report_a_parse_failure_too(self):
+        run_dir = make_run(self.root, "r1", "stale-cache-01", claims=[],
+                           stop_reason="parse_failure")
+        self.assertTrue(os.path.isdir(run_dir))
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        _, report = self.run_harness()
+        self.assertEqual(1, report["arms"]["agent"]["diagnosis"]["parse_failure"])
+
+
 class TestAbstentionDetection(unittest.TestCase):
     def test_markers(self):
         for text in ("I don't know yet", "I do not know", "Insufficient evidence to say",
