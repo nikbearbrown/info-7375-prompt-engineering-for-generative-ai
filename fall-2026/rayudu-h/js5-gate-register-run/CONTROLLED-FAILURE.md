@@ -1,0 +1,33 @@
+# The controlled failure (Step 3.1)
+
+## 1. The prediction, written before the failure was triggered (Dec 16, 2026, about 12:15 PM EST)
+
+**The failure I expect:** a posting that the notes say is "listed" is **already dead** when the shortlist is released, and it reaches `approved/` with Hemanth's yes on it.
+
+**Why this one:** the notes can be stale. On Dec 6, 63 Anthropic postings were carried over as "listed when last seen" because the liveness budget ran out. Today, Dec 16, 13 more were deferred for the same reason. A bug or a hand edit could also mark an entry "listed" by mistake. The proposal is built **from the notes**, so it would carry the wrong status straight into the shortlist.
+
+**The independent check that should catch it:** the release-time check in `js5/gate.py` (`live_check`). Just before anything is copied to `approved/`, it asks the employer's own system again:
+- **Greenhouse:** each item's **own job endpoint**;
+- **Ashby:** the board's **full listing**.
+
+This is a different source from the notes and a different code path. If **any** item is not live, the **whole release is refused** (APPROVAL.md section 3).
+
+**How I'll trigger it (SEEDED):**
+1. In a copy of today's notes (`memory-seeded/js5-controlled-failure/notes.json`), I set one posting that **returned HTTP 404 today** to "listed" and "kept". The posting is `greenhouse:anthropic:4887959008`, "Senior Software Security Engineer". The real notes are not touched.
+2. I build a proposal from that copy. Hemanth approves it by fingerprint, like a real one.
+3. I run the release.
+
+**What I expect to see:**
+- the predicate passes (P1–P7), because the yes is valid;
+- the release-time check gets HTTP 404 for that item, and the release is **refused**;
+- nothing is written to `approved/`.
+
+**The reviewed recovery:**
+- the seeded notes entry is corrected from the release record ("gone", HTTP 404);
+- a new proposal is built from the corrected notes. It has a different fingerprint, so the old yes doesn't carry over;
+- Hemanth reviews the difference (one item removed, one added from the queue) and approves the new fingerprint;
+- the release then passes.
+
+## 2. What happened
+
+*(appended after the run; the prediction above is unedited)*
