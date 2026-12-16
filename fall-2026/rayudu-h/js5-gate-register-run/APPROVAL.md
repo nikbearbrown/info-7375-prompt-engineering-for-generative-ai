@@ -148,5 +148,5 @@ The defaults above were accepted at 12:04 PM with "ok lets do it". After the JS4
 | D2 | keep | nothing |
 | D3 | **"15 per review"** | `BUDGET = 15` in `js5/gate.py`. The proposals already built and released today used 10. The next run proposes up to 15. Today Hemanth did review 15 postings (10, then 5) |
 | D4 | "any us location passes" | nothing; this is the rule as written, now in Hemanth's words |
-| D5 | "need F1-OPT sponsorship" | *being clarified with Hemanth (it can mean two different rules)* |
-| D6 | "relevance is any AI Engineer role" | *being clarified with Hemanth (as a title rule it would drop 6 of the 10 postings they approved)* |
+| D5 | "need F1-OPT sponsorship"; asked which rule they meant: **"D5 keep as is"** | nothing. Escalation stays as written, and the reason is now Hemanth's: Priya needs F-1 OPT sponsorship, so unclear authorization questions go to the DSO or the recruiter. The stricter reading ("propose only postings that say they sponsor") was shown to send all 10 approved postings to the recruiter |
+| D6 | "relevance is any AI Engineer role"; asked which rule they meant: **"D6 judge at review myself"** | no relevance rule in code. "Any AI engineering role" is Hemanth's standard, applied by Hemanth at review. As a title rule (AI, ML or Research in the title) it would have dropped 6 of the 10 postings Hemanth approved |
