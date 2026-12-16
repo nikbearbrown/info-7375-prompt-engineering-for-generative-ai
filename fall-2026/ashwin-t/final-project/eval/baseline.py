@@ -326,6 +326,54 @@ def select_subset(bundle, budget_chars):
     return subset, manifest
 
 
+def write_subset(subset, manifest, out_dir, scenario_id=None):
+    """Materialise a selected subset so BOTH arms can be pointed at the same bytes.
+
+    "The same evidence" then becomes a checkable claim about files on disk rather than
+    an assurance. ``subset.json`` carries the rule id, the budget, the kept line numbers
+    and a sha256 over everything emitted.
+    """
+    digest = hashlib.sha256()
+    for entry in subset["logs"]:
+        path = os.path.join(out_dir, entry["file"])
+        parent = os.path.dirname(path)
+        if parent and not os.path.isdir(parent):
+            os.makedirs(parent)
+        body = "\n".join(entry["lines"]) + ("\n" if entry["lines"] else "")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(body)
+        digest.update(entry["file"].encode("utf-8"))
+        digest.update(body.encode("utf-8"))
+    for trace in subset["traces"]:
+        path = os.path.join(out_dir, trace["file"])
+        parent = os.path.dirname(path)
+        if parent and not os.path.isdir(parent):
+            os.makedirs(parent)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(trace["text"])
+        digest.update(trace["file"].encode("utf-8"))
+        digest.update(trace["text"].encode("utf-8"))
+    if subset["deploys"]:
+        path = os.path.join(out_dir, subset["deploys"]["file"])
+        parent = os.path.dirname(path)
+        if parent and not os.path.isdir(parent):
+            os.makedirs(parent)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(subset["deploys"]["text"])
+        digest.update(subset["deploys"]["text"].encode("utf-8"))
+
+    stamped = dict(manifest)
+    stamped["scenario_id"] = scenario_id
+    stamped["subset_sha256"] = digest.hexdigest()
+    stamped["note"] = (
+        "Selected by rule %s (eval/SELECTION-RULE.md) from the full bundle, without "
+        "consulting the catalogue, the true cause or the scenario id. Both arms of "
+        "experiment B read exactly these bytes." % SELECTION_RULE_ID
+    )
+    harness.write_json(os.path.join(out_dir, "subset.json"), stamped)
+    return stamped
+
+
 def build_prompt(bundle, max_chars=DEFAULT_MAX_CHARS):
     """One prompt holding the whole bundle. Log lines carry their 1-based numbers so the
     baseline can point at evidence the same way the agent's locators do (CONTRACT §2.6)."""
@@ -865,9 +913,19 @@ def _adapter_last_error():
 def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="replay",
                  max_chars=DEFAULT_MAX_CHARS, max_tokens=1024, now=None,
                  forbidden_terms=(), strict=False, parameters=None, clock=time.monotonic,
-                 freeze=None):
-    """Build the prompt, make EXACTLY ONE model call, and return the baseline record."""
+                 freeze=None, experiment="A", budget_chars=None):
+    """Build the prompt, make EXACTLY ONE model call, and return the baseline record.
+
+    ``experiment`` is "A" (full bundle, as much as fits — CONTRACT-CHANGES C-007) or "B"
+    (matched evidence: the subset rule MS-1 selects, which the agent arm is given too).
+    The two are separate experiments and their results are never merged.
+    """
     bundle, problems = read_bundle(bundle_dir)
+    subset_manifest = None
+    if experiment == "B":
+        if not budget_chars:
+            raise ValueError("experiment B needs a declared budget_chars")
+        bundle, subset_manifest = select_subset(bundle, budget_chars)
     prompt, prompt_info = build_prompt(bundle, max_chars=max_chars)
 
     # Answer leakage is checked BEFORE the call. A prompt that names the scenario, its
@@ -931,6 +989,18 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         "prompt_chars": prompt_info["prompt_chars"],
         "prompt_truncated": prompt_info["truncated"],
         "prompt_characters_dropped": prompt_info["characters_dropped"],
+        "experiment": experiment,
+        "experiment_note": (
+            "A: full bundle, as much as fits at the declared context size. Compares an "
+            "agent that reads selectively against a single prompt that cannot hold the "
+            "evidence — not like-for-like (CONTRACT-CHANGES C-007)."
+            if experiment == "A" else
+            "B: matched evidence. Both arms receive the same subset, chosen by rule %s "
+            "(eval/SELECTION-RULE.md) without consulting the catalogue or the true "
+            "cause. Never merged with experiment A." % SELECTION_RULE_ID
+        ),
+        "selection_rule": SELECTION_RULE_ID if experiment == "B" else None,
+        "subset_manifest": subset_manifest,
         "evidence_bundle": count_bundle(bundle),
         "leakage_check": {
             "terms_checked": terms,
@@ -1110,6 +1180,22 @@ def main(argv=None):
         "context_length": args.context_length,
     }
 
+    if args.experiment == "B" and not args.budget_chars:
+        print("experiment B needs --budget-chars: rule %s selects within a declared "
+              "budget, and an undeclared budget is not a rule (eval/SELECTION-RULE.md §5)."
+              % SELECTION_RULE_ID, file=sys.stderr)
+        return 2
+
+    # Pay the model-load cost before any scenario is timed, so a cold start is never
+    # folded into a scenario's runtime.
+    warm_up_record = None
+    if args.warm_up:
+        warm_up_record = warm_up(complete, args.adapter, parameters=parameters, now=args.now)
+        if not args.quiet:
+            print("warm-up: adapter %s, %.2fs (not attributed to any scenario)"
+                  % (warm_up_record["adapter_served"],
+                     warm_up_record["runtime_seconds"] or 0.0))
+
     exit_code = 0
     for bundle_dir in bundles:
         scenario_id, scenario_error = scenario_id_for(bundle_dir, args.scenario_id, known_ids)
@@ -1136,7 +1222,8 @@ def main(argv=None):
                 run_id=args.run_id, adapter=args.adapter, max_chars=args.max_chars,
                 max_tokens=args.max_tokens, now=args.now,
                 forbidden_terms=terms, strict=args.strict, parameters=parameters,
-                freeze=freeze,
+                freeze=freeze, experiment=args.experiment,
+                budget_chars=args.budget_chars,
             )
         except PromptLeakage as exc:
             print("ANSWER LEAKAGE in %s: %s" % (bundle_dir, exc), file=sys.stderr)
@@ -1145,6 +1232,20 @@ def main(argv=None):
             print("STRICT MODE: %s" % exc, file=sys.stderr)
             return 4
 
+        if args.write_subset and record["subset_manifest"]:
+            subset_dir = os.path.join(args.write_subset, scenario_id)
+            full, _ = read_bundle(bundle_dir)
+            subset, manifest = select_subset(full, args.budget_chars)
+            stamped = write_subset(subset, manifest, subset_dir, scenario_id)
+            record["subset_dir"] = subset_dir
+            record["subset_sha256"] = stamped["subset_sha256"]
+            if not args.quiet:
+                print("   subset (%s) -> %s  sha %s"
+                      % (SELECTION_RULE_ID, subset_dir, stamped["subset_sha256"][:16]))
+
+        if warm_up_record is not None:
+            # Recorded, but kept out of the scenario's own timing.
+            record["warm_up"] = warm_up_record
         out_path = os.path.join(args.out_dir, "%s.json" % record["run_id"])
         harness.write_json(out_path, record)
         # Per-call provenance lives under evidence/ so a document can cite it directly,
@@ -1157,6 +1258,8 @@ def main(argv=None):
             "freeze": freeze,
             "prompt_version": PROMPT_VERSION,
             "prompt_sha256": record["prompt_sha256"],
+            "experiment": record["experiment"],
+            "warm_up": warm_up_record,
             "calls": record["model_calls"],
         })
 

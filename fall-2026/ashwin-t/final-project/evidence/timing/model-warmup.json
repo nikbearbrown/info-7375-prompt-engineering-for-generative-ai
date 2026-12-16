@@ -1,0 +1,7 @@
+{
+  "measured_at": "2026-12-16T23:46:08Z",
+  "model": "qwen2.5:7b",
+  "cold_start_seconds": 6.97,
+  "warm_call_seconds": 0.19,
+  "note": "cold_start is model load plus a 4-token generation; warm_call is the same request with the model resident. Recorded separately so no scenario runtime folds in a model load."
+}

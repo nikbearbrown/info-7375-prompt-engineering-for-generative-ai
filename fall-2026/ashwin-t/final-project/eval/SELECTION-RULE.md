@@ -115,6 +115,42 @@ afterwards.
 
 ---
 
+## 4a. What the rule actually does to this catalogue — measured before any run
+
+Measured 2026-12-16, **before any experiment-B evaluation**, at a 65,000-character budget. This
+consults only the bundles and the rule; no ground truth, no labels, no results. It is recorded here
+rather than in a result file because it is a property of the rule, and because publishing it before
+the run is what stops it being quoted selectively afterwards. **The rule was not changed in
+response to it.**
+
+| | |
+|---|---|
+| Log lines retained | 29.5% – 57.7% per scenario |
+| Tier-1 (`error`) lines dropped | none, in any of the 18 scenarios |
+| Scenarios with **zero** tier-1 lines | **10 of 18** |
+
+Those ten are every `stale-cache`, every `slow-query`, every `gc-pause`, two `queue-backlog` and two
+`bad-config-deploy` scenario. The consequences are the opposite of what §4.5 feared, and worth
+stating plainly:
+
+- **The severity-correlation worry is smaller than expected for this catalogue.** In ten of eighteen
+  scenarios there is no error line to promote, so Tier 1 cannot hand over the answer. Where tier-1
+  lines do exist the budget is large enough to keep all of them, so no scenario is being *starved*
+  of its loudest evidence either.
+- **Blind-spot §4.1 is correspondingly larger.** In exactly those ten scenarios, selection reduces
+  to uniform stride sampling over undifferentiated `info` lines. Whether the decisive line survives
+  is a matter of stride arithmetic, not of relevance. `stale-cache-01` is the clearest case: the
+  decisive line is an ordinary `cache hit` with an old `written_at` and nothing marks it out.
+
+So for roughly half this catalogue, experiment B is a test of both arms against a *sampled* view of
+the evidence in which the answer may simply be absent. That is a real property of a budget-bound
+matched comparison and it is why §6 requires those scenarios to be identified from the manifests and
+reported separately rather than averaged in.
+
+The budget itself must be set from the supervisor's measured context behaviour for the model and
+build actually in use. 65,000 characters is the figure these numbers were measured at; it is not a
+recommendation, and the measured coverage above will move if the budget moves.
+
 ## 5. How an adversary could make this look better than it is
 
 Named so a reader can check whether any of it happened.

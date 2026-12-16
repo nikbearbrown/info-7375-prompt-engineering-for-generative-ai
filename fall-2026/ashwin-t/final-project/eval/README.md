@@ -9,6 +9,7 @@ reports the three numbers, the single-prompt baseline, and the human label files
 | `harness.py` | runs a scenario set, computes the numbers code may compute, reads the ones it may not. |
 | `baseline.py` | the single-prompt baseline: same evidence, one prompt, no loop, no tools, no checker. |
 | `labels/` | the human scoring pass. One file per run. See `labels/_HOW-TO-SCORE.md`. |
+| `SELECTION-RULE.md` | rule `MS-1` for experiment B's matched subset. Frozen before any B run. |
 
 Python 3 standard library only; tested on 3.9, 3.12 and 3.13. Everything runs offline.
 
@@ -153,6 +154,70 @@ Refused tool calls (with the names refused), runs that exited `refused` (exit co
 total/min/max, and runs that hit a step or time budget.
 
 ---
+
+## Two experiments, reported separately
+
+| | Experiment A — full bundle | Experiment B — matched evidence |
+|---|---|---|
+| Baseline gets | as much of the bundle as fits at the declared context size | the subset rule `MS-1` selects |
+| Agent gets | the whole bundle, read selectively through tools | **the same subset**, byte for byte |
+| Compares | an agent that reads selectively vs a prompt that cannot hold the evidence | two approaches over identical evidence |
+| Run with | `--experiment A` (default) | `--experiment B --budget-chars N --write-subset DIR` |
+
+**They are never merged, averaged, or combined into one number.** A reader shown only one of them
+has been misled. Experiment A is defined by `docs/CONTRACT-CHANGES.md` **C-007**, which also states
+plainly what it does not measure: if the agent wins A, much of the reason is reach, not reasoning.
+
+The selection rule for B is `eval/SELECTION-RULE.md`, committed on its own and before any B run. It
+is deterministic and is never given the scenario identity, so it cannot consult the catalogue, the
+true cause or the folder name. Read §4 and §4a of that file before quoting any B number: for ten of
+the eighteen scenarios there is no `error` line at all, so selection falls back to blind stride
+sampling and **the decisive evidence may simply be absent from the subset**. Those scenarios are
+identified from the subset manifests and reported separately, never averaged in.
+
+`--write-subset DIR` materialises the subset to disk with a `subset.json` manifest and a sha256, so
+"both arms got the same evidence" is a checkable claim about bytes rather than an assurance.
+
+## Structured output and parse failures
+
+The baseline prompt asks for a single JSON object, `{"diagnosis": ..., "evidence": [...]}`. The
+extractor accepts that, a fenced block, or an object embedded in prose, and **rejects everything
+else**. There is no first-line fallback: a heading, a banner, a bare label, an empty string or a
+non-string is a **parse failure**, recorded with the raw text preserved.
+
+A parse failure is its own number, reported beside the others and never folded into any of them:
+
+```
+   parse failures (no answer)    : 2   <- never correct, NOT abstentions
+```
+
+It is not correct, not incorrect, and **not an abstention** — an abstention is a deliberate act by
+the model, a parse failure is not. This exists because `=== ANALYSIS ===` was once scored as a
+diagnosis by a first-line fallback.
+
+## Measured versus estimated
+
+Every figure says which it is, because the two are not the same kind of claim:
+
+- **Measured** — `input_tokens_measured` (the provider's `prompt_eval_count`), `prompt_chars_measured`,
+  `context_window_configured`, `wall_seconds`, `generation_seconds`.
+- **Estimated** — `prompt_tokens_estimated` and `fraction_of_bundle_read_estimated`, both derived
+  from a crude 4-characters-per-token heuristic that is **not a tokenizer**. They exist to raise the
+  question of coverage and are never presented as token counts.
+
+Context observations belong to **qwen2.5:7b under the Ollama build on the machine they were measured
+on, on the dates measured**. Nothing here supports a claim about 7B models in general, and no
+document may make one.
+
+### Timing
+
+`warm_up()` makes one throwaway call before any scenario is timed, so model-load cost is never
+folded into a scenario's runtime; it is recorded separately with `purpose: "warm-up"` and is never
+scored. Per call, `generation_seconds` is the provider's `eval_duration`, and everything else the
+provider counted is reported as `load_and_prompt_eval_seconds` — model load **and** prompt
+evaluation together, because the adapter does not expose `load_duration` separately. `load_seconds`
+is therefore `null`: not zero, unknown. Isolating it would need the model owner to surface
+`load_duration` and `prompt_eval_duration`.
 
 ## The baseline: what it does and does not show
 
@@ -333,7 +398,7 @@ silent edit.
 python3 -m unittest tests.test_harness tests.test_baseline -q
 ```
 
-118 tests, offline and deterministic: no network, no model call, no wall clock. The clock is injected
+151 tests, offline and deterministic: no network, no model call, no wall clock. The clock is injected
 wherever a duration or a timestamp is recorded. Every fixture is built in a temporary directory, so
 the tests never write the project's real `evidence/`, `results/` or `eval/labels/`; the round-trip
 test copies a run folder before touching it.

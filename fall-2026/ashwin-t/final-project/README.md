@@ -117,15 +117,16 @@ property of the repository. Run the two commands yourself — that is what they 
 `claimcheck` exists precisely because a number written into prose goes stale while the prose goes
 on asserting it.
 
-The six broken links `claimcheck` reports are real and are named in its output. Five of them point
-at two documents that have not been written (`packet/brief.md`,
-`packet/transfer-reflection.md`) and at a `STRANGER-RUN.md` that does not exist. They are left
-broken rather than unlinked, so the gap shows up in a tool's output instead of being hidden by an
-omission.
+`claimcheck` reported six broken links when this section was first written: the two packet documents
+that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
+and the current run reports **427 links checked, 0 broken**. They were left broken rather than
+unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
-**Not run by me:** `python3 -m agent.gate show|approve|release`, because `show` writes into
-`evidence/runs/demo-integration/` and `approve` needs an interactive terminal. The gate's behaviour
-is covered by `tests/test_gate.py`, not by a demonstration on this page.
+**The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,
+on purpose — a script piping the word APPROVE is exactly the failure the gate exists to prevent, so
+the check is on the channel rather than on who claims to be using it. The approval records in
+`evidence/approvals/` were typed by a person at a real terminal; nothing on this page produced them.
+`tests/test_gate.py` covers the mechanism.
 
 ---
 
