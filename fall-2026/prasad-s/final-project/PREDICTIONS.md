@@ -158,3 +158,15 @@ Committed after the main, changed-field and K8 packet runs, so the approval scre
 - Expected: a corrected claims file, different only in line 4, gives a new packet that I approve and hand off, with an outbox copy byte-identical to it.
 - Confidence: 85%
 - I'm wrong if: the corrected packet is refused, or the handoff is held.
+
+## After: controlled failure, the code lets it through (2026-12-16)
+- Actual: the planted packet built with nothing refused (FINAL-CP49), because K2 checks only that the field exists and the value matches.
+- Prediction held: yes.
+
+## After: controlled failure, the refusal is recorded (2026-12-16)
+- Actual: I refused the planted packet with my reason recorded and no failed rows (FINAL-CP50); no approved copy was saved; its handoff was held for "record" (FINAL-CP51). The catch was not blind, since I planted the claim.
+- Prediction held: yes.
+
+## After: controlled failure, the recovery works (2026-12-16)
+- Actual: the corrected claims file differed only in line 4; the new packet was approved and handed off, outbox copy byte-identical (FINAL-CP52–CP55).
+- Prediction held: yes.
