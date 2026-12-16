@@ -2,11 +2,21 @@
 
     complete(prompt, *, adapter, max_tokens=1024) -> {"text", "adapter", "calls"}
 
-Two adapters, and only two -- "adding a third is a contract change":
+Three adapters:
 
   replay     reads a recorded transcript from evidence/transcripts/.
              The offline default. No sockets, no key, no clock.
   anthropic  live HTTPS to the Messages API. Needs ANTHROPIC_API_KEY.
+  ollama     live HTTP to a local ollama server. No key; needs the daemon.
+
+!! CONTRACT CHANGE, NOT YET RECORDED !!
+CONTRACT.md 3.1 says "Adding a third [adapter] is a contract change", and
+section 0 of the contract says such a change is "proposed to the supervisor
+and recorded in docs/CONTRACT-CHANGES.md with the reason -- never changed
+silently". `ollama` is that third adapter. This module does not own
+docs/CONTRACT-CHANGES.md, so the entry (C-004) still has to be written by
+whoever does. Flagged here so it cannot be lost: the code and the contract
+disagree until that happens.
 
 Non-negotiable 1: a missing key degrades to `replay` and never crashes. This
 module therefore has ONE promise above all others: `complete()` never raises
@@ -14,6 +24,14 @@ and never blocks indefinitely. Every failure -- missing key, missing
 transcript, exhausted transcript, DNS failure, timeout, HTTP 500, unparseable
 body -- turns into a normal return whose `adapter` field says what actually
 happened, so the manifest records the truth rather than an intention.
+
+THE ONE EXCEPTION: `strict=True`. During an evaluation a silent degrade to
+`replay` is not a graceful fallback, it is fabricated data -- the run would
+look like a model run and score like one, while actually replaying a
+hand-written transcript. Under `strict=True` any degradation from the
+requested adapter raises `ModelUnavailable` instead, naming the reason.
+Strict is opt-in, so the default path keeps the contract's never-raise
+guarantee exactly as written.
 
 TRANSCRIPT FORMAT (defined here; the contract fixes the folder, not the shape):
 
@@ -36,6 +54,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 
 #: Where the contract says recorded transcripts live.
 DEFAULT_TRANSCRIPT_DIR = os.path.join("evidence", "transcripts")
@@ -46,12 +65,81 @@ ANTHROPIC_VERSION = "2023-06-01"
 DEFAULT_TIMEOUT_S = 30.0
 DEFAULT_MODEL = "claude-sonnet-4-5"
 
-#: Only these two names are adapters (CONTRACT.md 3.1).
-ADAPTERS = ("replay", "anthropic")
+# --- ollama -----------------------------------------------------------------
+#: Defaults chosen to work on the machine this project is evaluated on, and
+#: every one of them overridable (argument first, then environment, then this).
+OLLAMA_DEFAULTS = {
+    "host": "http://localhost:11434",
+    "path": "/api/generate",
+    "model": "qwen2.5:7b",
+    # Determinism for evaluation: greedy decoding, fixed seed. Both are
+    # RECORDED in the result, because a number nobody can reproduce is not a
+    # result (CONTRACT.md 0.3).
+    "temperature": 0.0,
+    "seed": 0,
+    # Ollama's own default num_ctx is 2048, which silently TRUNCATES a prompt
+    # carrying a dozen evidence records -- the agent would look stupid for a
+    # reason nothing in the transcript would show. 8192 fits the prompts this
+    # loop builds with room to spare.
+    "num_ctx": 8192,
+    "num_predict": 1024,
+}
+#: A 7B model on CPU can take tens of seconds on a long prompt, so the
+#: anthropic timeout is far too tight here. Generous, and configurable.
+OLLAMA_DEFAULT_TIMEOUT_S = 300.0
+
+#: Environment overrides, one per config key.
+OLLAMA_ENV = {
+    "host": "TRACECASE_OLLAMA_HOST",
+    "path": "TRACECASE_OLLAMA_PATH",
+    "model": "TRACECASE_OLLAMA_MODEL",
+    "temperature": "TRACECASE_OLLAMA_TEMPERATURE",
+    "seed": "TRACECASE_OLLAMA_SEED",
+    "num_ctx": "TRACECASE_OLLAMA_NUM_CTX",
+    "num_predict": "TRACECASE_OLLAMA_NUM_PREDICT",
+}
+_OLLAMA_NUMERIC = {"temperature": float, "seed": int, "num_ctx": int, "num_predict": int}
+
+#: Adapter names (CONTRACT.md 3.1, plus ollama -- see the module docstring).
+ADAPTERS = ("replay", "anthropic", "ollama")
+
+#: Adapters that reach the network. Used to decide what `strict` governs.
+LIVE_ADAPTERS = ("anthropic", "ollama")
 
 #: Why the last call degraded, for operators. Diagnostics only: it is never
 #: written into a manifest, because CONTRACT.md 2.5 fixes the manifest keys.
 LAST_ERROR = None
+
+#: The last failure as STRUCTURED data, for callers that must persist it
+#: (requirement: "failures are data"). Same shape as ModelUnavailable.as_dict.
+#: Set even when the call degraded quietly instead of raising.
+LAST_FAILURE = None
+
+
+class ModelUnavailable(RuntimeError):
+    """A live adapter could not serve the call.
+
+    Raised only under `strict=True`. Carries structured fields so the caller
+    can persist the failure rather than re-parse a message string.
+    """
+
+    def __init__(self, adapter, kind, reason, detail=None, runtime_s=None):
+        self.adapter = adapter
+        self.kind = kind          # connection_refused | timeout | http_error |
+                                  # bad_json | empty_response | not_configured
+        self.reason = reason
+        self.detail = detail
+        self.runtime_s = runtime_s
+        super().__init__("%s adapter unavailable (%s): %s" % (adapter, kind, reason))
+
+    def as_dict(self):
+        return {
+            "adapter": self.adapter,
+            "kind": self.kind,
+            "reason": self.reason,
+            "detail": self.detail,
+            "runtime_s": self.runtime_s,
+        }
 
 # Replay is stateful (turn 1, then turn 2, ...). The cursor is keyed by the
 # resolved transcript path and guarded by a lock so that a future concurrent
@@ -93,7 +181,9 @@ def complete(
     transcript=None,
     transcript_dir=None,
     model=None,
-    timeout=DEFAULT_TIMEOUT_S,
+    timeout=None,
+    strict=False,
+    ollama_options=None,
 ):
     """Return {"text": str, "adapter": str, "calls": int}. Never raises.
 
@@ -111,23 +201,65 @@ def complete(
     still works. They exist because the replay adapter has to be told which
     transcript to read.
     """
-    global LAST_ERROR
+    global LAST_ERROR, LAST_FAILURE
     LAST_ERROR = None
+    LAST_FAILURE = None
 
     chosen, reason = resolve_adapter(adapter)
     if reason:
         LAST_ERROR = reason
+        if strict and adapter in LIVE_ADAPTERS:
+            # Requirement: never silently fall back during an evaluation.
+            LAST_FAILURE = {
+                "adapter": adapter,
+                "kind": "not_configured",
+                "reason": reason,
+                "detail": None,
+                "runtime_s": None,
+            }
+            raise ModelUnavailable(adapter, "not_configured", reason)
 
-    if chosen == "anthropic":
+    if chosen == "ollama":
+        config = ollama_config(model=model, **(ollama_options or {}))
+        result, failure = call_ollama(prompt, config=config, timeout=timeout)
+        if failure is None:
+            return result
+        LAST_FAILURE = failure
+        LAST_ERROR = "%s: %s" % (failure["kind"], failure["reason"])
+        if strict:
+            raise ModelUnavailable(
+                "ollama",
+                failure["kind"],
+                failure["reason"],
+                detail=failure["detail"],
+                runtime_s=failure["runtime_s"],
+            )
+
+    elif chosen == "anthropic":
         text, error = _call_anthropic(
-            prompt, max_tokens=max_tokens, model=model, timeout=timeout
+            prompt,
+            max_tokens=max_tokens,
+            model=model,
+            timeout=DEFAULT_TIMEOUT_S if timeout is None else timeout,
         )
         if error is None:
             return {"text": text, "adapter": "anthropic", "calls": 1}
         # Live call failed. Degrade rather than crash the run, and say so.
         LAST_ERROR = error
+        LAST_FAILURE = {
+            "adapter": "anthropic",
+            "kind": "http_error",
+            "reason": error,
+            "detail": None,
+            "runtime_s": None,
+        }
+        if strict:
+            raise ModelUnavailable("anthropic", "http_error", error)
 
     text = _replay(prompt, transcript=transcript, transcript_dir=transcript_dir)
+    # "adapter" is always the adapter that ACTUALLY served the call. A caller
+    # that asked for ollama and reads "replay" here knows the run is replayed
+    # data, which is the whole point of reporting it this way.
     return {"text": text, "adapter": "replay", "calls": 0}
 
 
@@ -205,14 +337,20 @@ def _replay(prompt, transcript=None, transcript_dir=None):
         path = resolve_transcript_path(transcript, transcript_dir)
         turns = load_transcript(path)
     except Exception as exc:  # noqa: BLE001 -- complete() must never raise
+        # The operator-facing reason keeps the transcript PATH; the
+        # model-facing note must not. Transcript files are named after the
+        # scenario (stale-cache-01.json), so returning this detail to the loop
+        # would leak the answer family into the journal and then into the next
+        # prompt. See agent/loop.scrub for the same problem on the tool side.
         LAST_ERROR = "replay unavailable: %s" % exc
-        return _note(LAST_ERROR)
+        return _note("no recorded model output is available for this step")
 
     with _LOCK:
         cursor = _CURSORS.get(path, 0)
         if cursor >= len(turns):
+            # Same split as above: path stays in LAST_ERROR, never in the note.
             LAST_ERROR = "transcript %s exhausted after %d turns" % (path, len(turns))
-            return _note(LAST_ERROR)
+            return _note("there is no further recorded model output")
         _CURSORS[path] = cursor + 1
         return turns[cursor]
 
@@ -223,6 +361,9 @@ def _note(message):
     The loop parses model output as JSON; handing it a JSON object with no
     action means "this step produced nothing", which costs a step and lets the
     budget end the run honestly instead of an exception ending it abruptly.
+
+    `message` is MODEL-FACING and must stay free of paths, filenames and
+    anything naming the scenario. Diagnostic detail belongs in LAST_ERROR.
     """
     return json.dumps({"note": message})
 
@@ -277,3 +418,187 @@ def _call_anthropic(prompt, max_tokens=1024, model=None, timeout=DEFAULT_TIMEOUT
     if not text:
         return None, "anthropic returned no text block"
     return text, None
+
+
+# --------------------------------------------------------------------------
+# ollama (live, local)
+# --------------------------------------------------------------------------
+
+def ollama_config(**overrides):
+    """Resolve the ollama configuration and return exactly what will be used.
+
+    Precedence, most explicit first: keyword argument, environment variable,
+    OLLAMA_DEFAULTS. Returning the resolved dict rather than reading the
+    environment deep inside the request builder is the whole point -- the
+    evaluation has to record the parameters that were ACTUALLY sent, and the
+    only way to be sure of that is to compute them once, send those, and
+    report the same object back.
+
+    `None` overrides are ignored so a caller can pass through optional
+    arguments without having to filter them first.
+    """
+    config = dict(OLLAMA_DEFAULTS)
+    for key, variable in OLLAMA_ENV.items():
+        raw = os.environ.get(variable)
+        if raw is None or raw == "":
+            continue
+        caster = _OLLAMA_NUMERIC.get(key)
+        if caster is None:
+            config[key] = raw
+            continue
+        try:
+            config[key] = caster(raw)
+        except (TypeError, ValueError):
+            # A malformed environment value must not silently become a
+            # different number; keep the default and say so.
+            global LAST_ERROR
+            LAST_ERROR = "ignoring %s=%r: not a %s" % (variable, raw, caster.__name__)
+    for key, value in overrides.items():
+        if value is not None and key in config:
+            config[key] = value
+    return config
+
+
+def ollama_url(config):
+    return config["host"].rstrip("/") + "/" + config["path"].lstrip("/")
+
+
+def ollama_request_body(prompt, config):
+    """The exact JSON body sent to /api/generate.
+
+    Built as its own function so a test can assert that what is recorded as
+    "the parameters used" is the same object that was put on the wire, rather
+    than a second description of it that could drift.
+    """
+    return {
+        "model": config["model"],
+        "prompt": prompt,
+        # Non-streaming: one request, one JSON object, no partial-chunk
+        # assembly to get wrong.
+        "stream": False,
+        "options": {
+            "temperature": config["temperature"],
+            "seed": config["seed"],
+            "num_ctx": config["num_ctx"],
+            "num_predict": config["num_predict"],
+        },
+    }
+
+
+def _classify_transport_error(exc):
+    """Map an exception from urlopen onto a stable `kind` string.
+
+    Stable because the evaluation persists these and will group by them; a
+    kind that changes spelling between Python versions would split one failure
+    mode into two in the results.
+    """
+    import socket
+    import urllib.error
+
+    if isinstance(exc, urllib.error.HTTPError):
+        return "http_error", "HTTP %s from the ollama server" % exc.code
+    if isinstance(exc, socket.timeout):
+        return "timeout", "the ollama server did not answer in time"
+    # 3.10+ aliases socket.timeout to TimeoutError; 3.9 does not.
+    if isinstance(exc, TimeoutError):
+        return "timeout", "the ollama server did not answer in time"
+    if isinstance(exc, urllib.error.URLError):
+        reason = getattr(exc, "reason", None)
+        if isinstance(reason, (socket.timeout, TimeoutError)):
+            return "timeout", "the ollama server did not answer in time"
+        if isinstance(reason, ConnectionRefusedError):
+            return "connection_refused", "nothing is listening on the ollama host"
+        return "connection_refused", "cannot reach the ollama host: %s" % (reason,)
+    if isinstance(exc, ConnectionRefusedError):
+        return "connection_refused", "nothing is listening on the ollama host"
+    return "connection_refused", "%s: %s" % (type(exc).__name__, exc)
+
+
+def _http_post_json(url, body, timeout):
+    """POST JSON, return the decoded body text. Imported lazily, like anthropic.
+
+    Split out so tests can stub the transport without a running daemon and
+    without monkeypatching urllib itself.
+    """
+    import urllib.request
+
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        method="POST",
+        headers={"content-type": "application/json"},
+    )
+    # An explicit timeout is what keeps the "never hang" promise; urlopen's
+    # own default is to wait forever.
+    with urllib.request.urlopen(request, timeout=float(timeout)) as response:
+        return response.read().decode("utf-8")
+
+
+def call_ollama(prompt, config=None, timeout=None):
+    """One live ollama call. Returns (result_dict, failure_dict). Never raises.
+
+    Exactly one of the two is None. The caller decides whether a failure is
+    fatal (strict) or a reason to degrade (default) -- this function does not
+    decide policy, it only reports facts.
+    """
+    config = config if config is not None else ollama_config()
+    timeout = OLLAMA_DEFAULT_TIMEOUT_S if timeout is None else float(timeout)
+    url = ollama_url(config)
+    body = ollama_request_body(prompt, config)
+
+    def failure(kind, reason, detail=None, started=None):
+        return {
+            "adapter": "ollama",
+            "kind": kind,
+            "reason": reason,
+            "detail": detail,
+            "runtime_s": None if started is None else round(time.monotonic() - started, 3),
+        }
+
+    started = time.monotonic()
+    try:
+        raw = _http_post_json(url, body, timeout)
+    except Exception as exc:  # noqa: BLE001 -- classified just below
+        kind, reason = _classify_transport_error(exc)
+        return None, failure(kind, reason, "%s: %s" % (type(exc).__name__, exc), started)
+    runtime_s = round(time.monotonic() - started, 3)
+
+    try:
+        payload = json.loads(raw)
+    except ValueError as exc:
+        # Truncated so a megabyte of HTML error page does not end up in a
+        # results file, but kept, because the body IS the evidence here.
+        return None, failure("bad_json", "the ollama server did not return JSON",
+                             "%s | body[:500]=%r" % (exc, raw[:500]), started)
+    if not isinstance(payload, dict):
+        return None, failure("bad_json", "the ollama response was not a JSON object",
+                             "type=%s" % type(payload).__name__, started)
+
+    text = payload.get("response")
+    if not isinstance(text, str) or not text.strip():
+        # An empty generation is a real failure mode (num_predict 0, a stop
+        # token hit immediately, a model that refused) and must be recorded as
+        # one, not passed on as a valid empty answer.
+        return None, failure("empty_response", "the model returned no text",
+                             "done_reason=%r" % payload.get("done_reason"), started)
+
+    return {
+        "text": text,  # RAW and unmodified: not stripped, not reformatted.
+        "adapter": "ollama",
+        "calls": 1,
+        "model_requested": config["model"],
+        # What the provider says it actually ran, which is not always what was
+        # asked for (a missing tag resolves to :latest, for instance).
+        "model_reported": payload.get("model"),
+        "params": body["options"],
+        "request": {"url": url, "model": body["model"], "stream": body["stream"]},
+        "runtime_s": runtime_s,
+        "usage": {
+            "prompt_tokens": payload.get("prompt_eval_count"),
+            "completion_tokens": payload.get("eval_count"),
+            "total_duration_ns": payload.get("total_duration"),
+            "eval_duration_ns": payload.get("eval_duration"),
+        },
+        "finished_reason": payload.get("done_reason"),
+        "created_at": payload.get("created_at"),
+    }, None

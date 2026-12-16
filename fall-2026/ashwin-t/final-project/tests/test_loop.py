@@ -12,6 +12,7 @@ nothing opens a socket (non-negotiables 1 and 5).
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import os
 import shutil
@@ -237,6 +238,219 @@ class TestSupportedRun(unittest.TestCase):
         self.assertEqual(
             sorted(os.listdir(RUN_DIR)), ["deploys", "logs", "traces"]
         )
+
+
+# ---------------------------------------------------------------------------
+# answer leakage: the model must never be told which failure it is looking at
+# ---------------------------------------------------------------------------
+
+#: Several scenarios, not one, so the test cannot pass by accident on a single
+#: hard-coded string. `true_cause` is the ground truth from the fault
+#: catalogue's shape (CONTRACT.md 4) -- written before any run and never shown
+#: to the agent.
+LEAKAGE_SCENARIOS = [
+    {
+        "scenario_id": "stale-cache-01",
+        "family": "stale-cache",
+        "true_cause": "the price cache kept serving a value written before the update",
+    },
+    {
+        "scenario_id": "exhausted-connection-pool-02",
+        "family": "exhausted-connection-pool",
+        "true_cause": "the database connection pool was exhausted by a slow query",
+    },
+    {
+        "scenario_id": "bad-config-deploy-02",
+        "family": "bad-config-deploy",
+        "true_cause": "a deploy shipped a malformed timeout value",
+    },
+]
+
+
+class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
+    """CONTRACT.md 5 depends on the agent not being told the answer.
+
+    Naming the scenario in the prompt hands over the answer family before the
+    first log line is read, and on a trap scenario -- where the alert names
+    the wrong subsystem on purpose -- it destroys the trap. Every number the
+    evaluation produces would then be measuring the label.
+
+    These tests run the real loop and capture every prompt it builds.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def _run_capturing_prompts(self, scenario_id, transcript_name, **overrides):
+        """Run the loop with the run folder NAMED AFTER THE SCENARIO.
+
+        That naming is the point: it is how real fault folders are laid out
+        (faults/scenarios/<scenario_id>/), so it exercises the path-leak
+        channel as well as the prompt header.
+        """
+        run_dir = os.path.join(self.tmp, scenario_id)
+        shutil.copytree(RUN_DIR, run_dir)
+
+        prompts = []
+        real_complete = model_module.complete
+
+        def recording(prompt, **kwargs):
+            prompts.append(prompt)
+            return real_complete(prompt, **kwargs)
+
+        model_module.complete = recording
+        try:
+            kwargs = dict(
+                run_dir=run_dir,
+                scenario_id=scenario_id,
+                adapter="replay",
+                transcript=transcript(transcript_name),
+                now=fixed_now,
+                clock=FakeClock([0.0]),
+                write=False,
+            )
+            kwargs.update(overrides)
+            manifest = loop_module.run(**kwargs)
+        finally:
+            model_module.complete = real_complete
+        return manifest, prompts, run_dir
+
+    def _assert_clean(self, prompts, scenario, run_dir):
+        self.assertTrue(prompts, "no prompts were captured")
+        needles = [
+            scenario["scenario_id"],
+            scenario["family"],
+            run_dir,
+            os.path.basename(run_dir),
+        ]
+        # Ground truth, word by word: a leak does not have to be verbatim.
+        needles += [
+            word
+            for word in scenario["true_cause"].split()
+            if len(word) > 6 and word not in ("connection",)
+        ]
+        for index, prompt in enumerate(prompts):
+            for needle in needles:
+                self.assertNotIn(
+                    needle,
+                    prompt,
+                    "prompt %d leaked %r for %s"
+                    % (index, needle, scenario["scenario_id"]),
+                )
+
+    def test_no_prompt_names_the_scenario_on_a_clean_run(self):
+        for scenario in LEAKAGE_SCENARIOS:
+            with self.subTest(scenario=scenario["scenario_id"]):
+                _m, prompts, run_dir = self._run_capturing_prompts(
+                    scenario["scenario_id"],
+                    "abstain",
+                    transcript=os.path.join(
+                        SHIPPED_TRANSCRIPTS, "stale-cache-01.json"
+                    ),
+                )
+                self._assert_clean(prompts, scenario, run_dir)
+
+    def test_no_prompt_names_the_scenario_through_the_error_path(self):
+        # The tool-error transcript asks for services that do not exist. A
+        # failed read used to echo the absolute path, which contains the
+        # scenario folder name -- a leak that only ever fires on the error
+        # path, where nobody looks.
+        for scenario in LEAKAGE_SCENARIOS:
+            with self.subTest(scenario=scenario["scenario_id"]):
+                _m, prompts, run_dir = self._run_capturing_prompts(
+                    scenario["scenario_id"],
+                    "tool-error",
+                    step_budget=6,
+                    max_tool_errors=99,
+                )
+                self._assert_clean(prompts, scenario, run_dir)
+
+    def test_no_prompt_names_the_scenario_through_a_refusal(self):
+        for scenario in LEAKAGE_SCENARIOS:
+            with self.subTest(scenario=scenario["scenario_id"]):
+                _m, prompts, run_dir = self._run_capturing_prompts(
+                    scenario["scenario_id"], "denied-tool", step_budget=6
+                )
+                self._assert_clean(prompts, scenario, run_dir)
+
+    def test_no_prompt_names_the_transcript_when_it_runs_out(self):
+        # The replay transcript is named after the scenario, and an exhausted
+        # transcript used to report its own path back to the loop, which fed
+        # it into the journal and then into the next prompt.
+        for scenario in LEAKAGE_SCENARIOS:
+            with self.subTest(scenario=scenario["scenario_id"]):
+                _m, prompts, run_dir = self._run_capturing_prompts(
+                    scenario["scenario_id"], "messy-output", step_budget=8
+                )
+                self._assert_clean(prompts, scenario, run_dir)
+                self.assertNotIn("messy-output", "\n".join(prompts))
+
+    def test_build_prompt_cannot_be_handed_a_scenario_id(self):
+        # Structural, not behavioural: the parameter is gone, so a future edit
+        # cannot casually render it.
+        names = list(
+            inspect.signature(loop_module.build_prompt).parameters
+        )
+        self.assertEqual(names, ["evidence", "journal", "step", "step_budget"])
+        self.assertNotIn("scenario_id", names)
+
+    def test_the_manifest_still_records_the_scenario_for_scoring(self):
+        # Removing it from the prompt must not remove it from the record --
+        # the evaluation needs it (CONTRACT.md 2.5).
+        manifest, prompts, _run_dir = self._run_capturing_prompts(
+            "stale-cache-01",
+            "abstain",
+            transcript=os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json"),
+        )
+        self.assertEqual(manifest["scenario_id"], "stale-cache-01")
+        self.assertNotIn("stale-cache-01", "\n".join(prompts))
+
+    def test_the_neutral_framing_is_still_a_usable_brief(self):
+        # Removing the id must not leave the model with no task description.
+        prompt = loop_module.build_prompt([], [], 1, 12)
+        self.assertIn("investigating a failure", prompt)
+        self.assertIn("cite", prompt)
+        for name in policy.ALLOWED_TOOL_NAMES:
+            self.assertIn(name, prompt)
+
+
+class TestScrub(unittest.TestCase):
+    """`loop.scrub` is the backstop for the path-leak channel."""
+
+    def test_it_replaces_the_run_folder_in_every_spelling(self):
+        run_dir = "/tmp/faults/scenarios/stale-cache-01"
+        for text in (
+            "log file not found: /tmp/faults/scenarios/stale-cache-01/logs/a.log",
+            "run folder /tmp/faults/scenarios/stale-cache-01 is missing",
+        ):
+            cleaned = loop_module.scrub(text, run_dir)
+            self.assertNotIn("stale-cache-01", cleaned)
+
+    def test_it_replaces_the_basename_alone(self):
+        cleaned = loop_module.scrub(
+            "scenario stale-cache-01 failed", "/tmp/stale-cache-01"
+        )
+        self.assertNotIn("stale-cache-01", cleaned)
+
+    def test_any_remaining_path_like_token_goes_too(self):
+        # The backstop: paths the loop never knew about.
+        cleaned = loop_module.scrub(
+            "could not open /var/other/exhausted-connection-pool-02/logs/db.log",
+            "/tmp/unrelated",
+        )
+        self.assertNotIn("exhausted-connection-pool-02", cleaned)
+        self.assertIn("<path>", cleaned)
+
+    def test_ordinary_text_survives(self):
+        # Over-scrubbing would make the journal useless to the model.
+        cleaned = loop_module.scrub(
+            "step 3 read_logs returned 4 records", "/tmp/stale-cache-01"
+        )
+        self.assertEqual(cleaned, "step 3 read_logs returned 4 records")
+
+    def test_it_copes_with_no_run_dir(self):
+        self.assertEqual(loop_module.scrub("plain text", None), "plain text")
 
 
 # ---------------------------------------------------------------------------
@@ -639,7 +853,14 @@ class TestModelSeam(unittest.TestCase):
         self.assertIn("read_deploys", first["text"])
         self.assertIn("abstain", second["text"])
         # Exhausted: a well-formed, action-free reply instead of an exception.
-        self.assertEqual(json.loads(third["text"]).get("note", "")[:10], "transcript")
+        note = json.loads(third["text"]).get("note", "")
+        self.assertIn("no further recorded model output", note)
+        # The note is model-facing, so it must not name the transcript file --
+        # transcripts are named after the scenario. The detail lives in
+        # LAST_ERROR, which only operators see.
+        self.assertNotIn(path, note)
+        self.assertNotIn("abstain", note)
+        self.assertIn(path, model_module.LAST_ERROR)
 
     def test_reset_rewinds_the_cursor(self):
         path = transcript("abstain")

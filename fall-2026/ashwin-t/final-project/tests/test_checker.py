@@ -306,6 +306,57 @@ class DeployListTests(RunFolderCase):
         self.assertEqual(checker.deploy_ids(self.run), [])
 
 
+class WorldInventoryTests(RunFolderCase):
+    """`log_services` / `span_services` feed the gate's C-004 check.
+
+    These are inventories of what the run observed, not verification: they
+    set nothing on any claim and make no judgement.  The gate decides what to
+    refuse; the checker only reports what is there.
+    """
+
+    def test_log_services_reads_the_service_field(self):
+        self.assertEqual(checker.log_services(self.run), {"api", "worker-1"})
+
+    def test_log_services_ignores_the_file_name(self):
+        # CONTRACT 2.6 names log files after their service, but the field is
+        # what the service actually wrote, so the field is what is read.
+        os.rename(
+            os.path.join(self.run, "logs", "worker-1.log"),
+            os.path.join(self.run, "logs", "renamed.log"),
+        )
+        self.assertEqual(checker.log_services(self.run), {"api", "worker-1"})
+
+    def test_a_corrupt_line_does_not_hide_the_rest(self):
+        with open(os.path.join(self.run, "logs", "api.log"), "a", encoding="utf-8") as handle:
+            handle.write("this is not json\n")
+        self.assertIn("api", checker.log_services(self.run))
+
+    def test_missing_logs_directory_is_empty_not_an_error(self):
+        shutil.rmtree(os.path.join(self.run, "logs"))
+        self.assertEqual(checker.log_services(self.run), set())
+
+    def test_span_services_reads_attrs_service(self):
+        path = os.path.join(self.run, "traces", "7f3a1c2b.json")
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+        doc["spans"][0]["attrs"]["service"] = "checkout"
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(doc, handle)
+        self.assertEqual(checker.span_services(self.run), {"checkout"})
+
+    def test_span_services_is_empty_when_no_span_names_one(self):
+        self.assertEqual(checker.span_services(self.run), set())
+
+    def test_inventories_do_not_touch_claims(self):
+        # The checker's one job stays its one job: these read the world and
+        # return sets, and nothing about a claim changes.
+        before = copy.deepcopy(self.claims)
+        checker.log_services(self.run)
+        checker.span_services(self.run)
+        checker.deploy_ids(self.run)
+        self.assertEqual(self.claims, before)
+
+
 class LocatorSafetyTests(RunFolderCase):
     def test_absolute_locator_is_refused(self):
         record = {

@@ -303,6 +303,59 @@ class AnchorCheckTests(TreeCase):
         self.assertEqual(len(self.report()["broken_links"]), 1)
 
 
+class LineRangeClaimTests(TreeCase):
+    """`[agent/policy.py:28-47](../agent/policy.py)` claims three things: the
+    file exists, the link points at that file, and the file is that long."""
+
+    def test_the_pattern_is_recognised(self):
+        self.assertEqual(cc._line_range_claim("agent/policy.py:28-47"),
+                         ("agent/policy.py", 28, 47))
+        self.assertEqual(cc._line_range_claim("read_logs.py:20"),
+                         ("read_logs.py", 20, 20))
+        self.assertIsNone(cc._line_range_claim("the allow-list"))
+        self.assertIsNone(cc._line_range_claim("CONTRACT.md"))
+
+    def test_a_claim_that_fits_the_file_holds(self):
+        self.write("agent/policy.py", "\n".join("line %d" % n for n in range(1, 101)))
+        self.write("packet/a.md", "[agent/policy.py:28-47](../agent/policy.py)\n")
+        claims = self.report()["line_claims"]
+        self.assertEqual(len(claims), 1)
+        self.assertEqual(claims[0]["problems"], [])
+
+    def test_a_line_past_the_end_of_the_file_does_not_hold(self):
+        self.write("agent/policy.py", "one\ntwo\nthree\n")
+        self.write("packet/a.md", "[agent/policy.py:28-47](../agent/policy.py)\n")
+        problems = self.report()["line_claims"][0]["problems"]
+        self.assertEqual(len(problems), 1)
+        self.assertIn("past the end", problems[0])
+
+    def test_text_naming_a_different_file_does_not_hold(self):
+        self.write("agent/policy.py", "a\nb\nc\n")
+        self.write("agent/gate.py", "a\nb\nc\n")
+        self.write("packet/a.md", "[agent/policy.py:2](../agent/gate.py)\n")
+        problems = self.report()["line_claims"][0]["problems"]
+        self.assertIn("the text names agent/policy.py", problems[0])
+
+    def test_a_failing_range_is_advisory_by_default(self):
+        self.write("agent/policy.py", "one\n")
+        self.write("packet/a.md", "[agent/policy.py:900](../agent/policy.py)\n")
+        code, out = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertIn("DOES NOT HOLD", out)
+
+    def test_strict_makes_a_failing_range_fail(self):
+        self.write("agent/policy.py", "one\n")
+        self.write("packet/a.md", "[agent/policy.py:900](../agent/policy.py)\n")
+        code, _ = self.run_main("--strict")
+        self.assertEqual(code, 1)
+
+    def test_a_range_on_a_missing_file_is_a_broken_link_not_a_range_claim(self):
+        self.write("packet/a.md", "[agent/gone.py:1-5](../agent/gone.py)\n")
+        report = self.report()
+        self.assertEqual(len(report["broken_links"]), 1)
+        self.assertEqual(report["line_claims"], [])
+
+
 # ---------------------------------------------------------------------------
 # CONTRACT section 1
 # ---------------------------------------------------------------------------

@@ -371,7 +371,7 @@ def run(
     stop_reason = None
 
     if degrade_reason:
-        journal.append("model adapter degraded to replay: %s" % degrade_reason)
+        journal.append(scrub("model adapter degraded to replay: %s" % degrade_reason, run_dir))
 
     started_clock = clock()
     while True:
@@ -387,7 +387,7 @@ def run(
         step_record = {"step": steps_used, "at": now()}
 
         # --- observe -------------------------------------------------------
-        prompt = build_prompt(scenario_id, evidence, journal, steps_used, step_budget)
+        prompt = build_prompt(evidence, journal, steps_used, step_budget)
 
         # --- decide --------------------------------------------------------
         reply = model_module.complete(
@@ -425,7 +425,7 @@ def run(
                     policy.ALLOWED_TOOL_NAMES,
                 )
                 step_record["error"] = reason
-                journal.append("step %d %s" % (steps_used, reason))
+                journal.append(scrub("step %d %s" % (steps_used, reason), run_dir))
                 steps.append(step_record)
                 continue
             try:
@@ -445,14 +445,18 @@ def run(
                 tool_calls[-1]["allowed"] = False
                 step_record["allowed"] = False
                 step_record["error"] = str(exc)
-                journal.append("step %d refused: %s" % (steps_used, exc))
+                journal.append(scrub("step %d refused: %s" % (steps_used, exc), run_dir))
                 steps.append(step_record)
                 continue
             except Exception as exc:  # noqa: BLE001 -- bad args, missing file
                 tool_errors += 1
                 step_record["error"] = "%s: %s" % (type(exc).__name__, exc)
                 journal.append(
-                    "step %d tool %s failed: %s" % (steps_used, name, step_record["error"])
+                    scrub(
+                        "step %d tool %s failed: %s"
+                        % (steps_used, name, step_record["error"]),
+                        run_dir,
+                    )
                 )
                 steps.append(step_record)
                 if tool_errors >= max_tool_errors:
@@ -462,7 +466,10 @@ def run(
             evidence.extend(records)
             step_record["evidence_added"] = [r["evidence_id"] for r in records]
             journal.append(
-                "step %d %s returned %d records" % (steps_used, name, len(records))
+                scrub(
+                    "step %d %s returned %d records" % (steps_used, name, len(records)),
+                    run_dir,
+                )
             )
             steps.append(step_record)
             continue
@@ -485,8 +492,11 @@ def run(
             # the loop continues. This branch is rule 1 at the top of the file.
             step_record["error"] = "conclusion rejected: %s" % why
             journal.append(
-                "step %d conclusion REJECTED (%s); keep investigating"
-                % (steps_used, why)
+                scrub(
+                    "step %d conclusion REJECTED (%s); keep investigating"
+                    % (steps_used, why),
+                    run_dir,
+                )
             )
             steps.append(step_record)
             continue
@@ -507,7 +517,7 @@ def run(
         step_record["kind"] = "noop"
         note = decision.get("note") or "no action in model reply"
         step_record["error"] = str(note)[:500]
-        journal.append("step %d produced no action (%s)" % (steps_used, note))
+        journal.append(scrub("step %d produced no action (%s)" % (steps_used, note), run_dir))
         steps.append(step_record)
 
     ended_at = now()

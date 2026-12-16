@@ -4,6 +4,7 @@ Offline, deterministic, stdlib only. The model is a fake callable injected into
 ``run_baseline``; no real adapter is loaded and no network is touched.
 """
 
+import datetime
 import importlib.util
 import json
 import os
@@ -11,6 +12,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import warnings
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -280,6 +282,287 @@ class TestMissingNeighbours(BaselineTestCase):
             for name in [n for n in list(sys.modules) if n == "agent" or n.startswith("agent.")]:
                 del sys.modules[name]
             sys.modules.update(saved_modules)
+
+
+class TestNoAnswerLeakage(BaselineTestCase):
+    """The prompt must never name the thing the model is supposed to work out."""
+
+    SCENARIO_ID = "stale-cache-01"
+    FAMILY = "stale-cache"
+    TRUE_CAUSE = ("Redis returned a price written before the update landed, so checkout "
+                  "quoted the old price.")
+
+    def test_prompt_contains_neither_id_nor_family_nor_true_cause(self):
+        bundle_dir = make_bundle(self.root, name=self.SCENARIO_ID)
+        bundle, _ = baseline.read_bundle(bundle_dir)
+        prompt, _ = baseline.build_prompt(bundle)
+        lowered = prompt.lower()
+        self.assertNotIn(self.SCENARIO_ID, lowered)
+        self.assertNotIn(self.FAMILY, lowered)
+        self.assertNotIn(self.TRUE_CAUSE.lower(), lowered)
+
+    def test_the_bundle_folder_name_never_reaches_the_prompt(self):
+        bundle_dir = make_bundle(self.root, name="stale-cache-01")
+        bundle, _ = baseline.read_bundle(bundle_dir)
+        prompt, _ = baseline.build_prompt(bundle)
+        self.assertNotIn("stale-cache-01", prompt)
+        self.assertNotIn(self.root, prompt, "no absolute path may reach the prompt")
+        # the file headers are relative names only
+        self.assertIn("--- logs/api.log ---", prompt)
+
+    def test_truncation_message_leaks_nothing(self):
+        bundle_dir = make_bundle(self.root, name="stale-cache-01")
+        bundle, _ = baseline.read_bundle(bundle_dir)
+        prompt, info = baseline.build_prompt(bundle, max_chars=350)
+        self.assertTrue(info["truncated"])
+        self.assertNotIn("stale-cache", prompt)
+        self.assertNotIn(self.root, prompt)
+
+    def test_an_empty_bundle_leaks_no_path(self):
+        missing = os.path.join(self.root, "stale-cache-01-missing")
+        bundle, problems = baseline.read_bundle(missing)
+        self.assertTrue(problems)
+        prompt, _ = baseline.build_prompt(bundle)
+        self.assertNotIn("stale-cache-01", prompt)
+        self.assertNotIn(self.root, prompt,
+                         "read_bundle's problems carry the path; the prompt must not")
+
+    def test_run_baseline_aborts_rather_than_send_a_leaking_prompt(self):
+        bundle_dir = make_bundle(self.root, name="leaky")
+        # "cache hit" is really in the fixture logs, so use it as a stand-in for a term
+        # that reaches the prompt: the guard must fire on it.
+        model = FakeModel()
+        with self.assertRaises(baseline.PromptLeakage) as caught:
+            baseline.run_baseline(bundle_dir, "x-01", model,
+                                  forbidden_terms=["cache hit", "stale-cache-01"])
+        self.assertEqual(["cache hit"], caught.exception.terms)
+        self.assertEqual([], model.calls, "nothing was sent to the model")
+
+    def test_the_guard_is_on_by_default_via_the_folder_name(self):
+        """Default terms come from the bundle folder name, so a careless render is caught."""
+        terms = baseline.leakage_terms(bundle_dir="/x/faults/scenarios/stale-cache-01")
+        self.assertEqual(["stale-cache-01"], terms)
+
+    def test_spaced_family_is_deliberately_not_a_leak_term(self):
+        """'slow query' is ordinary log language and occurs in real evidence by design."""
+        terms = baseline.leakage_terms(scenario_id="slow-query-01", family="slow-query")
+        self.assertIn("slow-query", terms)
+        self.assertNotIn("slow query", terms)
+        self.assertEqual([], baseline.find_leaked_terms("db reported a slow query", terms))
+
+    def test_find_leaked_terms_is_case_insensitive(self):
+        self.assertEqual(
+            ["Stale-Cache-01"],
+            baseline.find_leaked_terms("see stale-cache-01 logs", ["Stale-Cache-01"]))
+
+
+class TestStrictMode(BaselineTestCase):
+    """A live evaluation that quietly replays is fabricated data."""
+
+    def test_degrading_to_another_adapter_aborts(self):
+        def degrades(prompt, adapter="ollama", **kwargs):
+            return {"text": "DIAGNOSIS: x", "adapter": "replay", "calls": 0}
+
+        with self.assertRaises(baseline.StrictModeError) as caught:
+            baseline.run_baseline(self.bundle, "stale-cache-01", degrades,
+                                  adapter="ollama", strict=True)
+        message = str(caught.exception)
+        self.assertIn("'ollama' was requested", message)
+        self.assertIn("'replay' served", message)
+        self.assertIn("fabricated data", message)
+
+    def test_zero_live_calls_aborts_even_when_the_name_matches(self):
+        def replays(prompt, adapter="replay", **kwargs):
+            return {"text": "DIAGNOSIS: x", "adapter": "replay", "calls": 0}
+
+        with self.assertRaises(baseline.StrictModeError) as caught:
+            baseline.run_baseline(self.bundle, "stale-cache-01", replays,
+                                  adapter="replay", strict=True)
+        self.assertIn("no model actually answered", str(caught.exception))
+
+    def test_a_matching_live_call_is_allowed(self):
+        def lives(prompt, adapter="ollama", **kwargs):
+            return {"text": "DIAGNOSIS: x", "adapter": "ollama", "calls": 1}
+
+        record = baseline.run_baseline(self.bundle, "stale-cache-01", lives,
+                                       adapter="ollama", strict=True)
+        self.assertEqual("ollama", record["model_adapter"])
+        self.assertEqual("ollama", record["adapter_requested"])
+        self.assertEqual(1, record["runtime_model_calls"])
+
+    def test_a_failure_aborts_in_strict_mode(self):
+        def broken(prompt, adapter="ollama", **kwargs):
+            raise OSError("connection refused")
+
+        with self.assertRaises(baseline.StrictModeError) as caught:
+            baseline.run_baseline(self.bundle, "stale-cache-01", broken,
+                                  adapter="ollama", strict=True)
+        self.assertIn("connection refused", str(caught.exception))
+
+    def test_without_strict_a_degraded_adapter_is_recorded_as_what_served(self):
+        def degrades(prompt, adapter="ollama", **kwargs):
+            return {"text": "DIAGNOSIS: x", "adapter": "replay", "calls": 0}
+
+        record = baseline.run_baseline(self.bundle, "stale-cache-01", degrades,
+                                       adapter="ollama", strict=False)
+        self.assertEqual("ollama", record["adapter_requested"])
+        self.assertEqual("replay", record["model_adapter"],
+                         "the record carries the adapter that ACTUALLY served the call")
+        self.assertFalse(record["strict"])
+
+
+class TestLiveCallProvenance(BaselineTestCase):
+    def test_every_reproducibility_field_is_recorded(self):
+        def rich(prompt, adapter="ollama", max_tokens=1024, model=None, temperature=None,
+                 seed=None, context_length=None):
+            return {
+                "text": "DIAGNOSIS: the cache served a stale price",
+                "adapter": "ollama", "calls": 1,
+                "model": "qwen2.5:7b", "model_version": "sha256:abc123",
+                "usage": {"input_tokens": 1200, "output_tokens": 40, "total_tokens": 1240},
+            }
+
+        ticks = iter([100.0, 102.5])
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01", rich, adapter="ollama", strict=True,
+            parameters={"model": "qwen2.5:7b", "temperature": 0.0, "seed": 7,
+                        "context_length": 8192},
+            max_tokens=512, clock=lambda: next(ticks), now="2026-12-16T10:00:00Z")
+
+        self.assertEqual(1, len(record["model_calls"]))
+        call = record["model_calls"][0]
+        self.assertEqual("ollama", call["adapter_requested"])
+        self.assertEqual("ollama", call["adapter_served"])
+        self.assertEqual("qwen2.5:7b", call["model_name"])
+        self.assertEqual("sha256:abc123", call["model_version"])
+        self.assertEqual("DIAGNOSIS: the cache served a stale price", call["raw_response_text"])
+        self.assertEqual(2.5, call["runtime_seconds"])
+        self.assertEqual([], call["tool_calls"])
+        self.assertEqual({"input": 1200, "output": 40, "total": 1240}, call["tokens"])
+        self.assertEqual(1, call["live_calls_reported"])
+        self.assertIsNone(call["failure"])
+        self.assertEqual(
+            {"context_length": 8192, "max_tokens": 512, "model": "qwen2.5:7b",
+             "seed": 7, "temperature": 0.0},
+            call["parameters_sent"])
+        self.assertEqual({}, call["parameters_requested_but_not_applied"])
+        self.assertEqual(64, len(call["prompt_sha256"]))
+        self.assertEqual("2026-12-16T10:00:00Z", call["started_at"])
+
+    def test_parameters_the_adapter_cannot_take_are_recorded_as_not_applied(self):
+        def contract_only(prompt, *, adapter="replay", max_tokens=1024):
+            return {"text": "DIAGNOSIS: x", "adapter": "replay", "calls": 1}
+
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01", contract_only, adapter="replay",
+            parameters={"temperature": 0.0, "seed": 7})
+        call = record["model_calls"][0]
+        self.assertEqual({"max_tokens": 1024}, call["parameters_sent"])
+        self.assertEqual({"seed": 7, "temperature": 0.0},
+                         call["parameters_requested_but_not_applied"],
+                         "a seed that was dropped must not look like a seed that was honoured")
+
+    def test_a_failed_call_is_preserved_not_dropped(self):
+        def broken(prompt, adapter="replay", **kwargs):
+            raise OSError("connection refused")
+
+        ticks = iter([10.0, 11.0])
+        record = baseline.run_baseline(self.bundle, "stale-cache-01", broken,
+                                       strict=False, clock=lambda: next(ticks))
+        call = record["model_calls"][0]
+        self.assertEqual("OSError", call["failure"]["type"])
+        self.assertIn("connection refused", call["failure"]["message"])
+        self.assertIn("Traceback", call["failure"]["traceback"])
+        self.assertEqual(1.0, call["runtime_seconds"])
+        self.assertIsNone(record["diagnosis"])
+        self.assertEqual(1, record["exit_code"])
+        self.assertTrue(any("connection refused" in p for p in record["problems"]))
+
+    def test_raw_response_is_stored_unmodified(self):
+        messy = "  \n some preamble\nDIAGNOSIS: the cache went stale  \ntrailing noise\n"
+        record = baseline.run_baseline(self.bundle, "stale-cache-01", FakeModel(messy))
+        self.assertEqual(messy, record["model_calls"][0]["raw_response_text"])
+        self.assertEqual(messy, record["raw_response"])
+        self.assertEqual("the cache went stale", record["diagnosis"],
+                         "the parsed diagnosis is derived, the raw text is kept intact")
+
+    def test_the_freeze_travels_with_the_record(self):
+        freeze = harness.freeze_stamp("dev-freeze-1")
+        record = baseline.run_baseline(self.bundle, "stale-cache-01", FakeModel(),
+                                       freeze=freeze)
+        self.assertEqual("dev-freeze-1", record["freeze"]["freeze_id"])
+        self.assertEqual(64, len(record["freeze"]["fingerprint"]))
+
+
+class TestTimestampShape(unittest.TestCase):
+    """Pins eval/baseline.py's timestamp spelling. Mirrors
+    tests/test_tools.py::TestTimestampShape; the two must stay in step."""
+
+    PATTERN = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$"
+
+    def test_the_contract_shape(self):
+        moment = datetime.datetime(2027, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc)
+        rendered = baseline.utc_now_iso(moment)
+        self.assertEqual("2027-01-02T03:04:05Z", rendered)
+        self.assertEqual(baseline.ISO_Z_WIDTH, len(rendered))
+        self.assertEqual(20, len(rendered))
+
+    def test_sub_second_precision_is_dropped_not_rendered(self):
+        moment = datetime.datetime(2026, 12, 14, 18, 30, 0, 123456,
+                                   tzinfo=datetime.timezone.utc)
+        self.assertEqual("2026-12-14T18:30:00Z", baseline.utc_now_iso(moment))
+
+    def test_an_aware_non_utc_instant_is_converted_to_utc(self):
+        eastern = datetime.timezone(datetime.timedelta(hours=-5))
+        moment = datetime.datetime(2026, 12, 14, 13, 30, 0, tzinfo=eastern)
+        self.assertEqual("2026-12-14T18:30:00Z", baseline.utc_now_iso(moment))
+
+    def test_lexicographic_order_is_chronological_order(self):
+        moments = [
+            datetime.datetime(2026, 12, 14, 9, 5, 0, tzinfo=datetime.timezone.utc),
+            datetime.datetime(2026, 12, 14, 18, 30, 0, tzinfo=datetime.timezone.utc),
+            datetime.datetime(2026, 12, 14, 18, 30, 1, tzinfo=datetime.timezone.utc),
+            datetime.datetime(2027, 1, 1, 0, 0, 0, tzinfo=datetime.timezone.utc),
+        ]
+        rendered = [baseline.utc_now_iso(m) for m in moments]
+        self.assertEqual(sorted(rendered), rendered)
+        self.assertEqual(1, len({len(value) for value in rendered}))
+
+    def test_the_live_clock_produces_the_same_shape(self):
+        rendered = baseline.utc_now_iso()
+        self.assertRegex(rendered, self.PATTERN)
+        self.assertEqual(baseline.ISO_Z_WIDTH, len(rendered))
+
+    def test_the_live_clock_raises_no_deprecation_warning(self):
+        # datetime.utcnow() is deprecated and scheduled for removal; this is the test
+        # that stops it coming back.
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            baseline.utc_now_iso()
+            baseline._utc()
+        self.assertEqual(
+            [],
+            [str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)],
+        )
+
+    def test_a_recorded_call_timestamp_has_the_contract_shape(self):
+        record = baseline.call_model(
+            lambda prompt, adapter="replay", **kw: {"text": "x", "adapter": "replay", "calls": 1},
+            "a prompt", "replay")[1]
+        for field in ("started_at", "ended_at"):
+            self.assertRegex(record[field], self.PATTERN)
+
+    def test_no_deprecation_warning_from_a_whole_baseline_run(self):
+        root = tempfile.mkdtemp(prefix="tracecase-warn-")
+        self.addCleanup(shutil.rmtree, root, True)
+        bundle = make_bundle(root)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            baseline.run_baseline(bundle, "stale-cache-01", FakeModel())
+        self.assertEqual(
+            [],
+            [str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)],
+        )
 
 
 class TestRecordFeedsTheHarness(BaselineTestCase):

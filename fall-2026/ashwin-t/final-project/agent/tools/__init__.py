@@ -162,5 +162,10 @@ def resolve_run_dir(run_dir):
         raise FileNotFoundError("run_dir is required")
     path = os.path.abspath(os.path.expanduser(str(run_dir)))
     if not os.path.isdir(path):
-        raise FileNotFoundError("run folder not found: %s" % path)
+        # The one place a path is genuinely useful to an operator, and the
+        # one place it must not reach the model. The message stays path-free;
+        # the full path is available to the caller as `.filename`.
+        error = FileNotFoundError("the run folder does not exist")
+        error.filename = path
+        raise error
     return path

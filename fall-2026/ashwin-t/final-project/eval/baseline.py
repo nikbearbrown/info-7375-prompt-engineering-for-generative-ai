@@ -270,16 +270,214 @@ class SingleCall(object):
         return self._complete_fn(*args, **kwargs)
 
 
+#: The one timestamp spelling this project uses (CONTRACT.md §2).
+#: Fixed width, second precision, literal trailing Z. The fixed width is not cosmetic:
+#: agent/tools/read_deploys.py and faults/generate.py compare these strings
+#: LEXICOGRAPHICALLY, which is only chronological if every timestamp is the same length.
+#: Microseconds or an offset like "+00:00" would break those comparisons silently.
+#:
+#: This is the same spelling as agent/tools/__init__.py's ISO_Z_FORMAT / utc_now_iso.
+#: It is duplicated rather than imported: eval/ reads the agent's output but does not
+#: otherwise depend on the agent package, and importing it only for a strftime string
+#: would make the evaluation fail to run whenever the agent fails to import. If one of
+#: these two changes, change both.
+ISO_Z_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+ISO_Z_WIDTH = 20
+
+
+def utc_now_iso(now=None):
+    """"2026-12-16T10:00:00Z" — UTC ISO-8601 with Z (CONTRACT.md §2).
+
+    Uses ``datetime.now(timezone.utc)``, never ``datetime.utcnow()``: the latter is
+    deprecated and scheduled for removal, and it returns a NAIVE datetime that only
+    looks like UTC.
+
+    ``now`` accepts a datetime for testing. An aware non-UTC instant is converted before
+    formatting — a local wall time wearing a Z sorts wrongly against everything else,
+    which is worse than an obvious error.
+    """
+    moment = now if now is not None else datetime.datetime.now(datetime.timezone.utc)
+    if moment.tzinfo is not None:
+        moment = moment.astimezone(datetime.timezone.utc)
+    return moment.strftime(ISO_Z_FORMAT)
+
+
+def _utc(stamp=None):
+    """The timestamp to record: an explicit one from the caller, else the clock."""
+    if stamp:
+        return stamp
+    return utc_now_iso()
+
+
+def supported_parameters(complete_fn):
+    """Which generation parameters this adapter's ``complete`` will actually accept.
+
+    CONTRACT §3.1 fixes only ``prompt``, ``adapter`` and ``max_tokens``. A richer adapter
+    (a local Ollama one, say) may take ``model``, ``temperature``, ``seed`` or a context
+    length. Rather than guess, ask the signature, send what it takes, and record what it
+    would not take as *requested but not applied* — so a reader is never left believing a
+    seed was honoured when it was dropped on the floor.
+    """
+    target = getattr(complete_fn, "_complete_fn", complete_fn)  # see through SingleCall
+    try:
+        signature = inspect.signature(target)
+    except (TypeError, ValueError):
+        return None  # cannot tell: fall back to the contract's parameters only
+    names = set()
+    for name, parameter in signature.parameters.items():
+        if parameter.kind == inspect.Parameter.VAR_KEYWORD:
+            return "any"
+        names.add(name)
+    return names
+
+
+#: The only generation parameter CONTRACT §3.1 guarantees ``complete`` accepts.
+CONTRACT_PARAMETERS = ("max_tokens",)
+
+
+def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
+               clock=time.monotonic, now=None):
+    """Make one model call and record everything a reader needs to reproduce it.
+
+    Returns ``(response, call_record)``. A failure is data: the exception is recorded and
+    re-raised only in strict mode, so an ordinary run keeps the evidence of what broke.
+    """
+    parameters = dict(parameters or {})
+    accepted = supported_parameters(complete_fn)
+    sent, not_applied = {}, {}
+    for name, value in sorted(parameters.items()):
+        if value is None:
+            continue
+        if accepted == "any":
+            usable = True
+        elif accepted is None:
+            usable = name in CONTRACT_PARAMETERS
+        else:
+            usable = name in accepted
+        (sent if usable else not_applied)[name] = value
+
+    record = {
+        "call_record_version": CALL_RECORD_VERSION,
+        "started_at": _utc(now),
+        "adapter_requested": adapter,
+        "adapter_served": None,
+        "strict": bool(strict),
+        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "prompt_chars": len(prompt),
+        "parameters_requested": dict(parameters),
+        "parameters_sent": dict(sent),
+        "parameters_requested_but_not_applied": dict(not_applied),
+        "model_name": None,
+        "model_version": None,
+        "raw_response_text": None,
+        "runtime_seconds": None,
+        "tool_calls": [],  # the baseline has no tools, by construction
+        "tokens": {"input": None, "output": None, "total": None},
+        "live_calls_reported": None,
+        "retries": [],
+        "failure": None,
+    }
+
+    started = clock()
+    try:
+        response = complete_fn(prompt, adapter=adapter, **sent)
+    except Exception as exc:  # a failure is data, not a reason to lose the run
+        record["runtime_seconds"] = round(clock() - started, 6)
+        record["failure"] = {
+            "type": type(exc).__name__,
+            "message": str(exc),
+            "traceback": traceback.format_exc(),
+        }
+        record["ended_at"] = _utc(now)
+        if strict:
+            raise StrictModeError(
+                "strict mode: the model call failed (%s: %s). Nothing is recorded as a "
+                "result." % (type(exc).__name__, exc)
+            )
+        return None, record
+
+    record["runtime_seconds"] = round(clock() - started, 6)
+    record["ended_at"] = _utc(now)
+
+    if not isinstance(response, dict):
+        response = {"text": response}
+
+    record["raw_response_text"] = response.get("text")
+    record["adapter_served"] = response.get("adapter", adapter)
+    record["live_calls_reported"] = response.get("calls")
+    record["model_name"] = response.get("model")
+    record["model_version"] = response.get("model_version") or response.get("version")
+    usage = response.get("usage")
+    if isinstance(usage, dict):
+        record["tokens"] = {
+            "input": usage.get("input_tokens", usage.get("prompt_tokens")),
+            "output": usage.get("output_tokens", usage.get("completion_tokens")),
+            "total": usage.get("total_tokens"),
+        }
+
+    # Whatever the adapter module last failed at, even when it swallowed the error and
+    # degraded. CONTRACT §3.1 lets complete() never raise; that must not hide anything.
+    last_error = _adapter_last_error()
+    if last_error:
+        record["adapter_last_error"] = last_error
+
+    if strict:
+        served = record["adapter_served"]
+        if served != adapter:
+            raise StrictModeError(
+                "strict mode: adapter %r was requested but %r served the call%s. A live "
+                "evaluation that quietly replays is fabricated data, so this run is "
+                "aborted." % (adapter, served, (" (%s)" % last_error) if last_error else "")
+            )
+        if not record["live_calls_reported"]:
+            raise StrictModeError(
+                "strict mode: adapter %r reported %r live model calls, so no model "
+                "actually answered%s. This run is aborted rather than recorded."
+                % (adapter, record["live_calls_reported"],
+                   (" (%s)" % last_error) if last_error else "")
+            )
+
+    return response, record
+
+
+def _adapter_last_error():
+    """``agent.model.LAST_ERROR`` if the adapter module exposes one."""
+    module = sys.modules.get("agent.model")
+    if module is None:
+        return None
+    value = getattr(module, "LAST_ERROR", None)
+    return None if value is None else str(value)
+
+
 def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="replay",
-                 max_chars=DEFAULT_MAX_CHARS, max_tokens=1024, now=None):
+                 max_chars=DEFAULT_MAX_CHARS, max_tokens=1024, now=None,
+                 forbidden_terms=(), strict=False, parameters=None, clock=time.monotonic,
+                 freeze=None):
     """Build the prompt, make EXACTLY ONE model call, and return the baseline record."""
     bundle, problems = read_bundle(bundle_dir)
     prompt, prompt_info = build_prompt(bundle, max_chars=max_chars)
 
+    # Answer leakage is checked BEFORE the call. A prompt that names the scenario, its
+    # family or its ground truth measures nothing, so the run is abandoned, not recorded.
+    terms = list(forbidden_terms) or leakage_terms(bundle_dir=bundle_dir)
+    leaked = find_leaked_terms(prompt, terms)
+    if leaked:
+        raise PromptLeakage(leaked, prompt[:400])
+
+    call_parameters = dict(parameters or {})
+    call_parameters.setdefault("max_tokens", max_tokens)
+
     guarded = SingleCall(complete_fn)
-    response = guarded(prompt, adapter=adapter, max_tokens=max_tokens)
-    if not isinstance(response, dict):
-        response = {"text": response}
+    response, call_record = call_model(
+        guarded, prompt, adapter,
+        parameters=call_parameters, strict=strict, clock=clock, now=now,
+    )
+    if response is None:
+        response = {}
+        problems.append(
+            "the model call failed: %s: %s"
+            % (call_record["failure"]["type"], call_record["failure"]["message"])
+        )
     text = response.get("text")
     diagnosis = extract_diagnosis(text)
     abstained, abstention_reason = harness.detect_abstention(diagnosis, None)
@@ -298,15 +496,27 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         "prompt_truncated": prompt_info["truncated"],
         "prompt_characters_dropped": prompt_info["characters_dropped"],
         "evidence_bundle": count_bundle(bundle),
-        "model_adapter": response.get("adapter", adapter),
-        "runtime_model_calls": response.get("calls", guarded.calls),
+        "leakage_check": {
+            "terms_checked": terms,
+            "leaked": [],
+            "note": "the prompt was searched for these strings before the call; none occurred",
+        },
+        "freeze": freeze,
+        "adapter_requested": adapter,
+        # The adapter that ACTUALLY served the call, never the one that was asked for.
+        "model_adapter": call_record["adapter_served"] or adapter,
+        "model_name": call_record["model_name"],
+        "model_version": call_record["model_version"],
+        "strict": bool(strict),
+        "runtime_model_calls": call_record["live_calls_reported"] or 0,
+        "model_calls": [call_record],
         "loop": False,
         "tools_used": [],
         "citations_checked": False,
         "steps_used": 1,
         "step_budget": 1,
         "stop_reason": "single_prompt",
-        "exit_code": 0,
+        "exit_code": 0 if call_record["failure"] is None else 1,
         "raw_response": text,
         "diagnosis": diagnosis,
         "abstained": abstained,
@@ -382,10 +592,25 @@ def build_parser():
     parser.add_argument("--catalogue", default=os.path.join(PROJECT_ROOT, "faults", "catalogue.json"),
                         help="used only to confirm that a bundle folder name is a real scenario_id")
     parser.add_argument("--run-id", default=None, help="overrides the default <bundle>-baseline")
-    parser.add_argument("--adapter", default="replay", choices=["replay", "anthropic"])
+    # Not a fixed choice list: CONTRACT §3.1 names two adapters today, and a third (a
+    # local Ollama one, say) is a contract change the model owner makes. When it lands,
+    # this passes the name straight through instead of needing an edit here.
+    parser.add_argument("--adapter", default="replay",
+                        help="adapter to request, e.g. replay, anthropic")
+    parser.add_argument("--strict", action="store_true",
+                        help="the requested adapter IS the adapter: abort (exit 4) if "
+                             "anything else serves the call, or if no live call happened")
     parser.add_argument("--out-dir", default=os.path.join(PROJECT_ROOT, "results", "baseline"))
+    parser.add_argument("--call-log-dir", default=os.path.join(PROJECT_ROOT, DEFAULT_CALL_LOG_DIR),
+                        help="where per-call provenance is written, under evidence/")
+    parser.add_argument("--freeze-id", default=None,
+                        help="human label for the freeze this run was produced under")
     parser.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--model", default=None, help="model name to request of the adapter")
+    parser.add_argument("--temperature", type=float, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--context-length", type=int, default=None, dest="context_length")
     parser.add_argument("--now", default=None, help="timestamp to record (kept out of the clock for tests)")
     parser.add_argument("--quiet", action="store_true")
     return parser
@@ -424,6 +649,16 @@ def main(argv=None):
         for problem in catalogue_problems:
             print("note: %s" % problem, file=sys.stderr)
 
+    by_id = {scenario["scenario_id"]: scenario for scenario in known}
+    freeze = harness.freeze_stamp(args.freeze_id)
+    parameters = {
+        "max_tokens": args.max_tokens,
+        "model": args.model,
+        "temperature": args.temperature,
+        "seed": args.seed,
+        "context_length": args.context_length,
+    }
+
     exit_code = 0
     for bundle_dir in bundles:
         scenario_id, scenario_error = scenario_id_for(bundle_dir, args.scenario_id, known_ids)
@@ -431,20 +666,64 @@ def main(argv=None):
             print(scenario_error, file=sys.stderr)
             exit_code = max(exit_code, 3)
             continue
-        record = run_baseline(
-            bundle_dir, scenario_id, complete,
-            run_id=args.run_id, adapter=args.adapter, max_chars=args.max_chars,
-            max_tokens=args.max_tokens, now=args.now,
+
+        scenario = by_id.get(scenario_id, {})
+        terms = leakage_terms(
+            scenario_id=scenario_id,
+            family=scenario.get("family"),
+            true_cause=scenario.get("true_cause"),
+            bundle_dir=bundle_dir,
         )
+        if not scenario and not args.quiet:
+            print("note: %s is not in the catalogue; the leakage check can only use its "
+                  "id and folder name, not its family or true_cause" % scenario_id,
+                  file=sys.stderr)
+
+        try:
+            record = run_baseline(
+                bundle_dir, scenario_id, complete,
+                run_id=args.run_id, adapter=args.adapter, max_chars=args.max_chars,
+                max_tokens=args.max_tokens, now=args.now,
+                forbidden_terms=terms, strict=args.strict, parameters=parameters,
+                freeze=freeze,
+            )
+        except PromptLeakage as exc:
+            print("ANSWER LEAKAGE in %s: %s" % (bundle_dir, exc), file=sys.stderr)
+            return 4
+        except StrictModeError as exc:
+            print("STRICT MODE: %s" % exc, file=sys.stderr)
+            return 4
+
         out_path = os.path.join(args.out_dir, "%s.json" % record["run_id"])
         harness.write_json(out_path, record)
+        # Per-call provenance lives under evidence/ so a document can cite it directly,
+        # separately from the result it produced.
+        call_log_path = os.path.join(args.call_log_dir, "%s.json" % record["run_id"])
+        harness.write_json(call_log_path, {
+            "run_id": record["run_id"],
+            "scenario_id": scenario_id,
+            "arm": "baseline",
+            "freeze": freeze,
+            "prompt_version": PROMPT_VERSION,
+            "prompt_sha256": record["prompt_sha256"],
+            "calls": record["model_calls"],
+        })
+
         if not args.quiet:
             print("baseline %s (scenario %s) -> %s" % (record["run_id"], scenario_id, out_path))
-            print("   adapter: %s   model calls: %s   prompt chars: %d%s"
-                  % (record["model_adapter"], record["runtime_model_calls"], record["prompt_chars"],
+            print("   adapter requested: %s   served: %s   live calls: %s"
+                  % (record["adapter_requested"], record["model_adapter"],
+                     record["runtime_model_calls"]))
+            print("   model: %s %s   prompt chars: %d%s"
+                  % (record["model_name"] or "(not reported)",
+                     record["model_version"] or "",
+                     record["prompt_chars"],
                      "  [TRUNCATED]" if record["prompt_truncated"] else ""))
+            print("   leakage check: %d term(s) searched, none found"
+                  % len(record["leakage_check"]["terms_checked"]))
             print("   diagnosis: %s" % (record["diagnosis"] or "(none extracted)"))
             print("   abstained: %s (%s)" % (record["abstained"], record["abstention_reason"]))
+            print("   call log: %s" % call_log_path)
             for problem in record["problems"]:
                 print("   note: %s" % problem)
         if record["problems"]:

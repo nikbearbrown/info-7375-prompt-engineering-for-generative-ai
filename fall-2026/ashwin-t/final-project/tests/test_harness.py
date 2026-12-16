@@ -663,6 +663,115 @@ class TestToleratesMissingModules(HarnessTestCase):
 # ------------------------------------------------------------ label stubs
 
 
+class TestStrictAdapter(HarnessTestCase):
+    """A live evaluation that quietly replayed is fabricated data."""
+
+    def _run_with_adapter(self, run_id, scenario_id, adapter, calls):
+        run_dir = make_run(self.root, run_id, scenario_id, claims=[])
+        path = os.path.join(run_dir, "manifest.json")
+        with open(path, encoding="utf-8") as handle:
+            manifest = json.load(handle)
+        manifest["model_adapter"] = adapter
+        manifest["runtime_model_calls"] = calls
+        write_json(path, manifest)
+
+    def test_refuses_to_report_when_an_adapter_does_not_match(self):
+        self._run_with_adapter("r1", "stale-cache-01", "ollama", 4)
+        self._run_with_adapter("r2", "no-signal-01", "replay", 0)
+        code, report = self.run_harness(extra=["--require-adapter", "ollama"])
+        self.assertEqual(4, code)
+        self.assertIsNone(report, "no report is written when strict mode refuses")
+
+    def test_refuses_when_the_name_matches_but_no_model_answered(self):
+        self._run_with_adapter("r1", "stale-cache-01", "ollama", 0)
+        self._run_with_adapter("r2", "no-signal-01", "ollama", 3)
+        code, _ = self.run_harness(extra=["--require-adapter", "ollama"])
+        self.assertEqual(4, code)
+
+    def test_allows_a_consistent_live_set(self):
+        self._run_with_adapter("r1", "stale-cache-01", "ollama", 4)
+        self._run_with_adapter("r2", "no-signal-01", "ollama", 2)
+        code, report = self.run_harness(extra=["--require-adapter", "ollama"])
+        self.assertIn(code, (0, 1))
+        self.assertEqual("ollama", report["required_adapter"])
+        self.assertEqual(["ollama"], report["arms"]["agent"]["model"]["adapters_that_served"])
+        self.assertEqual(6, report["arms"]["agent"]["model"]["live_model_calls"])
+
+    def test_runs_outside_the_split_do_not_trip_strict_mode(self):
+        self._run_with_adapter("r1", "stale-cache-01", "ollama", 4)
+        self._run_with_adapter("r2", "no-signal-01", "ollama", 2)
+        self._run_with_adapter("r3", "dev-only-01", "replay", 0)  # dev split, not held-out
+        code, _ = self.run_harness(extra=["--require-adapter", "ollama"], split="held-out")
+        self.assertIn(code, (0, 1))
+
+    def test_adapters_are_reported_even_without_strict_mode(self):
+        self._run_with_adapter("r1", "stale-cache-01", "replay", 0)
+        self._run_with_adapter("r2", "no-signal-01", "ollama", 2)
+        _, report = self.run_harness()
+        self.assertEqual(["ollama", "replay"],
+                         report["arms"]["agent"]["model"]["adapters_that_served"])
+        self.assertIsNone(report["required_adapter"])
+
+    def test_verify_adapters_names_the_offenders(self):
+        violations = harness.verify_adapters(
+            [{"arm": "agent", "run_id": "r1", "scenario_id": "s1",
+              "model_adapter": "replay", "runtime_model_calls": 0}],
+            "ollama")
+        self.assertEqual(1, len(violations))
+        self.assertIn("'replay', not 'ollama'", violations[0])
+
+
+class TestFreezeStamp(HarnessTestCase):
+    """A result file that cannot say what it was run against is not evidence."""
+
+    def test_report_carries_a_freeze_fingerprint(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        _, report = self.run_harness(extra=["--freeze-id", "held-out-freeze-1"])
+        freeze = report["freeze"]
+        self.assertEqual("held-out-freeze-1", freeze["freeze_id"])
+        self.assertEqual(64, len(freeze["fingerprint"]))
+        self.assertEqual(harness.RUBRIC_VERSION, freeze["rubric_version"])
+        covered = {entry["path"] for entry in freeze["files"]}
+        self.assertEqual({os.path.join("eval", "RUBRIC.md"),
+                          os.path.join("eval", "harness.py"),
+                          os.path.join("eval", "baseline.py")}, covered)
+        self.assertEqual([], freeze["files_missing"])
+
+    def test_fingerprint_is_stable_and_label_independent(self):
+        first = harness.freeze_stamp("a")
+        second = harness.freeze_stamp("b")
+        self.assertEqual(first["fingerprint"], second["fingerprint"])
+
+    def test_fingerprint_changes_when_the_rubric_changes(self):
+        fake_root = os.path.join(self.root, "proj", "eval")
+        os.makedirs(fake_root)
+        for name in ("RUBRIC.md", "harness.py", "baseline.py"):
+            with open(os.path.join(fake_root, name), "w", encoding="utf-8") as handle:
+                handle.write("v1")
+        root = os.path.join(self.root, "proj")
+        before = harness.freeze_stamp(None, project_root=root)["fingerprint"]
+        with open(os.path.join(fake_root, "RUBRIC.md"), "w", encoding="utf-8") as handle:
+            handle.write("v2 — a rule changed")
+        after = harness.freeze_stamp(None, project_root=root)["fingerprint"]
+        self.assertNotEqual(before, after)
+
+    def test_missing_frozen_files_are_named_not_silently_skipped(self):
+        empty = os.path.join(self.root, "empty-proj")
+        os.makedirs(empty)
+        freeze = harness.freeze_stamp(None, project_root=empty)
+        self.assertEqual(3, len(freeze["files_missing"]))
+        self.assertEqual([], freeze["files"])
+
+    def test_freeze_appears_in_the_text_report(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[])
+        make_run(self.root, "r2", "no-signal-01", claims=[])
+        _, report = self.run_harness(extra=["--freeze-id", "dev-freeze-1"])
+        text = harness.render_text(report)
+        self.assertIn("freeze: dev-freeze-1", text)
+        self.assertIn(report["freeze"]["fingerprint"][:16], text)
+
+
 class TestEmitLabels(HarnessTestCase):
     def test_template_carries_cited_bytes_but_never_the_true_cause(self):
         evidence = [{

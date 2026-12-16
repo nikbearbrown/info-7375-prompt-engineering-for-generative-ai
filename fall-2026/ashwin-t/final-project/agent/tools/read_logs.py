@@ -57,7 +57,10 @@ def call(
     rel = os.path.join("logs", "%s.log" % service)
     path = os.path.join(root, rel)
     if not os.path.isfile(path):
-        raise FileNotFoundError("log file not found: %s" % path)
+        # Named by SERVICE, not by path. A scenario folder is named after the
+        # scenario, so echoing a path here would leak the answer family into
+        # the loop's journal and then into the next prompt (see loop.scrub).
+        raise FileNotFoundError("no log file for service %r in this run" % service)
 
     limit = max(0, min(int(limit), MAX_LIMIT))
     start_line = max(1, int(start_line))

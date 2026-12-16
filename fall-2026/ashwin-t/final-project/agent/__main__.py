@@ -54,6 +54,20 @@ def main(argv=None):
     run_cmd.add_argument("--evidence-root", default="evidence")
     run_cmd.add_argument("--quiet", action="store_true")
 
+    model_cmd = sub.add_parser(
+        "model", help="make one model call through an adapter (for verification)"
+    )
+    model_cmd.add_argument("--adapter", default="ollama", choices=list(model_module.ADAPTERS))
+    model_cmd.add_argument("--prompt", default="Reply with exactly: ok")
+    model_cmd.add_argument("--model", default=None, help="override the model name")
+    model_cmd.add_argument("--host", default=None, help="ollama host, e.g. http://localhost:11434")
+    model_cmd.add_argument("--timeout", type=float, default=None)
+    model_cmd.add_argument(
+        "--strict", action="store_true",
+        help="refuse to fall back to replay; exit 3 if the adapter is unavailable",
+    )
+    model_cmd.add_argument("--transcript", default=None)
+
     tools_cmd = sub.add_parser("tools", help="show the allow-list, or call one tool")
     tools_cmd.add_argument("--call", default=None, metavar="NAME",
                            help="dispatch one tool; a denied name exits 2")
@@ -62,6 +76,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "run":
         return _cmd_run(args)
+    if args.command == "model":
+        return _cmd_model(args)
     if args.command == "tools":
         return _cmd_tools(args)
     parser.print_help()
@@ -95,6 +111,46 @@ def _cmd_run(args):
             sys.stderr.write("model note: %s\n" % model_module.LAST_ERROR)
     # The loop already decided the exit code; the CLI does not second-guess it.
     return manifest["exit_code"]
+
+
+def _cmd_model(args):
+    """One model call, with the full record printed as JSON.
+
+    Exists so the adapter can be verified end to end by hand without running a
+    whole investigation:
+
+        python3 -m agent model --adapter ollama --strict
+
+    Exit 0 on a served call, 3 when a strict call found the adapter
+    unavailable (not ready), which is the honest code for "the daemon is not
+    running" (CONTRACT.md 3.5).
+    """
+    options = {}
+    if args.host:
+        options["host"] = args.host
+    try:
+        result = model_module.complete(
+            args.prompt,
+            adapter=args.adapter,
+            model=args.model,
+            timeout=args.timeout,
+            strict=args.strict,
+            transcript=args.transcript,
+            ollama_options=options or None,
+        )
+    except model_module.ModelUnavailable as exc:
+        json.dump(exc.as_dict(), sys.stderr, indent=2)
+        sys.stderr.write("\n")
+        return policy.EXIT_NOT_READY
+    json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
+    sys.stdout.write("\n")
+    if model_module.LAST_FAILURE:
+        sys.stderr.write("degraded: %s\n" % json.dumps(model_module.LAST_FAILURE))
+    # Asked for a live adapter but got replay: that is a degraded run, and the
+    # exit code should not call it a clean success.
+    if args.adapter != result["adapter"]:
+        return policy.EXIT_PARTIAL
+    return policy.EXIT_OK
 
 
 def _cmd_tools(args):

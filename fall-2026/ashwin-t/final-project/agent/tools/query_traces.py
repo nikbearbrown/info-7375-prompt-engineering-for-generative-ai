@@ -49,7 +49,8 @@ def call(
     root = resolve_run_dir(run_dir)
     traces_dir = os.path.join(root, "traces")
     if not os.path.isdir(traces_dir):
-        raise FileNotFoundError("traces folder not found: %s" % traces_dir)
+        # Path-free on purpose: see read_logs for why.
+        raise FileNotFoundError("this run has no traces")
 
     limit = max(0, min(int(limit), MAX_LIMIT))
     needle = name_contains.lower() if isinstance(name_contains, str) else None
@@ -98,7 +99,7 @@ def _trace_files(traces_dir, trace_id):
     if trace_id:
         path = os.path.join(traces_dir, "%s.json" % trace_id)
         if not os.path.isfile(path):
-            raise FileNotFoundError("trace not found: %s" % path)
+            raise FileNotFoundError("no trace %r in this run" % trace_id)
         return [path]
     # sorted() so a run over a whole folder is reproducible on any filesystem.
     return [

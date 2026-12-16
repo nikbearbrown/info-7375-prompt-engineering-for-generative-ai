@@ -44,7 +44,8 @@ def call(
     root = resolve_run_dir(run_dir)
     path = os.path.join(root, "deploys", "deploys.json")
     if not os.path.isfile(path):
-        raise FileNotFoundError("deploys file not found: %s" % path)
+        # Path-free on purpose: see read_logs for why.
+        raise FileNotFoundError("this run has no deploy history")
 
     limit = max(0, min(int(limit), MAX_LIMIT))
     stamp = observed_at or _now()
@@ -52,7 +53,7 @@ def call(
     with open(path, "r", encoding="utf-8") as handle:
         events = json.load(handle)
     if not isinstance(events, list):
-        raise ValueError("deploys.json must hold a JSON array")
+        raise ValueError("the deploy history is not a JSON array")
 
     out = []
     index = int(start_index)

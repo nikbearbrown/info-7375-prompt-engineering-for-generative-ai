@@ -28,6 +28,7 @@ Every other module may be absent; that is reported, not crashed on.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -63,6 +64,52 @@ ABSTENTION_MARKERS = (
 ABSTAINING_STOP_REASONS = ("insufficient_evidence",)
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+#: The files whose contents define "the evaluation as it was run". Ashwin's protocol is
+#: dev cases first, then FREEZE prompts, model configuration, scoring rules and
+#: implementation, and only then the held-out set. A result that cannot say what it was
+#: run against is not evidence, so every report carries a fingerprint over these.
+FROZEN_FILES = (
+    os.path.join("eval", "RUBRIC.md"),
+    os.path.join("eval", "harness.py"),
+    os.path.join("eval", "baseline.py"),
+)
+
+
+def freeze_stamp(freeze_id=None, project_root=PROJECT_ROOT):
+    """Identify the evaluation that produced a result: rubric, code and scoring rules.
+
+    The fingerprint is computed from the files themselves, so it cannot be kept accurate
+    by remembering to pass a flag. ``freeze_id`` is a human label for the freeze, not a
+    substitute for the hash.
+    """
+    digest = hashlib.sha256()
+    files, missing = [], []
+    for relative in FROZEN_FILES:
+        path = os.path.join(project_root, relative)
+        try:
+            with open(path, "rb") as handle:
+                blob = handle.read()
+        except OSError:
+            missing.append(relative)
+            continue
+        file_hash = hashlib.sha256(blob).hexdigest()
+        digest.update(relative.encode("utf-8"))
+        digest.update(file_hash.encode("utf-8"))
+        files.append({"path": relative, "sha256": file_hash})
+    return {
+        "freeze_id": freeze_id,
+        "fingerprint": digest.hexdigest(),
+        "rubric_version": RUBRIC_VERSION,
+        "harness_version": HARNESS_VERSION,
+        "files": files,
+        "files_missing": missing,
+        "note": (
+            "fingerprint is sha256 over the rubric, the harness and the baseline. If it "
+            "differs between two result files, they were not produced by the same "
+            "evaluation and their numbers are not comparable."
+        ),
+    }
 
 
 # --------------------------------------------------------------------------- io
@@ -398,6 +445,30 @@ def load_baseline_runs(baseline_dir):
             }
         )
     return runs, problems
+
+
+def verify_adapters(runs, required):
+    """Strict mode for the reporting side: every run must have been served by ``required``.
+
+    ``model_adapter`` in a RunManifest and in a baseline record is the adapter that ACTUALLY
+    ran, not the one that was asked for (CONTRACT §3.1). A live evaluation that quietly
+    replayed is fabricated data, so this refuses to report it rather than footnoting it.
+    """
+    violations = []
+    for run in runs:
+        served = run.get("model_adapter")
+        if served != required:
+            violations.append(
+                "%s run %s (scenario %s) was served by %r, not %r"
+                % (run.get("arm"), run.get("run_id"), run.get("scenario_id"), served, required)
+            )
+        elif not run.get("runtime_model_calls"):
+            violations.append(
+                "%s run %s (scenario %s) reports %r live model calls, so no model answered"
+                % (run.get("arm"), run.get("run_id"), run.get("scenario_id"),
+                   run.get("runtime_model_calls"))
+            )
+    return violations
 
 
 def index_runs_by_scenario(runs):
@@ -816,6 +887,14 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
         "claim_support": support_summary,
         "diagnosis": dict(diagnosis_counts),
         "abstentions": abstentions,
+        "model": {
+            "adapters_that_served": sorted(
+                {str(run.get("model_adapter")) for run in runs_by_scenario.values()}
+            ),
+            "live_model_calls": sum(
+                run.get("runtime_model_calls") or 0 for run in runs_by_scenario.values()
+            ),
+        },
         "refused": {
             "refused_tool_calls": refused_tool_calls,
             "refused_tool_names": sorted(refused_tool_names),
@@ -848,7 +927,8 @@ def small_set_caveat(count):
     )
 
 
-def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, io_problems, split, now=None):
+def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, io_problems,
+             split, now=None, freeze=None, required_adapter=None):
     agent_index, agent_problems = index_runs_by_scenario(agent_runs)
     baseline_index, baseline_problems = index_runs_by_scenario(baseline_runs)
 
@@ -867,6 +947,8 @@ def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, i
         "rubric_version": RUBRIC_VERSION,
         "generated_at": now,
         "split": split or "all",
+        "freeze": freeze if freeze is not None else freeze_stamp(),
+        "required_adapter": required_adapter,
         "scenario_set": [
             {
                 "scenario_id": scenario["scenario_id"],
@@ -1008,6 +1090,11 @@ def render_text(report):
     out("TraceCase evaluation — %s (rubric %s)" % (report["harness_version"], report["rubric_version"]))
     out("split: %s   scenarios in set: %d   generated_at: %s"
         % (report["split"], len(report["scenario_set"]), report["generated_at"] or "not recorded"))
+    freeze = report.get("freeze") or {}
+    out("freeze: %s   fingerprint: %s"
+        % (freeze.get("freeze_id") or "(unlabelled)", (freeze.get("fingerprint") or "?")[:16]))
+    if report.get("required_adapter"):
+        out("strict: every run was served by %r" % report["required_adapter"])
     out("")
     for caveat in report["caveats"]:
         out("! " + caveat)
@@ -1067,6 +1154,9 @@ def render_text(report):
 
         out("")
         out("ALSO RECORDED")
+        out("   adapters that served          : %s"
+            % (", ".join(arm["model"]["adapters_that_served"]) or "none"))
+        out("   live model calls              : %d" % arm["model"]["live_model_calls"])
         out("   refused tool calls            : %d%s"
             % (arm["refused"]["refused_tool_calls"],
                (" (%s)" % ", ".join(arm["refused"]["refused_tool_names"]))
@@ -1112,6 +1202,13 @@ def build_parser():
                         help="write a blank label file per run into DIR and exit; never overwrites")
     parser.add_argument("--now", default=None, help="timestamp to record (kept out of the clock for tests)")
     parser.add_argument("--quiet", action="store_true", help="write the JSON report but print nothing")
+    parser.add_argument("--freeze-id", default=None,
+                        help="human label for the freeze this result was produced under; the "
+                             "fingerprint over the rubric and the code is recorded regardless")
+    parser.add_argument("--require-adapter", default=None, metavar="NAME",
+                        help="strict mode: abort (exit 4) unless every run in the set was "
+                             "actually served by NAME. A live evaluation that quietly "
+                             "replayed is fabricated data.")
     return parser
 
 
@@ -1150,9 +1247,26 @@ def main(argv=None):
                 print("   - %s" % problem)
         return 3
 
+    if args.require_adapter:
+        wanted = {scenario["scenario_id"] for scenario in scenarios}
+        in_set = [run for run in agent_runs + baseline_runs
+                  if run.get("scenario_id") in wanted]
+        violations = verify_adapters(in_set, args.require_adapter)
+        if violations:
+            print("STRICT MODE: refusing to report this evaluation.", file=sys.stderr)
+            print("Every run had to be served by %r. These were not:" % args.require_adapter,
+                  file=sys.stderr)
+            for violation in violations:
+                print("   - %s" % violation, file=sys.stderr)
+            print("No report was written. Re-run those scenarios against the adapter you "
+                  "intend to measure, or drop --require-adapter to report what you have.",
+                  file=sys.stderr)
+            return 4
+
     report = evaluate(
         scenarios, agent_runs, baseline_runs, labels,
         catalogue_problems, io_problems, args.split, now=args.now,
+        freeze=freeze_stamp(args.freeze_id), required_adapter=args.require_adapter,
     )
 
     out_path = args.out or os.path.join(PROJECT_ROOT, "results", "eval-%s.json" % (args.split or "all"))

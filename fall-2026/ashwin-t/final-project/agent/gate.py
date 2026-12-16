@@ -431,10 +431,18 @@ def show(
 ) -> Dict[str, Any]:
     """Build and fingerprint the proposal; open the 30-minute window.
 
-    Refuses with exit 4 (check failed) if any cited locator fails the checker
-    *before* a person is ever shown the proposal.  Putting a proposal with
-    broken citations in front of a human and asking them to approve it would
-    defeat the point of the gate; the agent has to collect again first.
+    Two refusals with exit 4 (check failed), both *before* a person is ever
+    shown the proposal, because showing a human something broken and asking
+    them to approve it defeats the point of the gate:
+
+    * **citations** -- any cited locator that fails the checker (CONTRACT 3.3);
+    * **action groundedness** -- an action target that is not a thing this run
+      observed (C-004).
+
+    They are separate on purpose and the log says which fired.  The first is
+    about the evidence behind the reasoning, the second about the object of
+    the action, and the preserved run at ``evidence/runs/demo-integration`` is
+    the case that proved a proposal can pass the first and fail the second.
     """
     at = _resolve_now(now)
     folder, draft, evidence, claims, cited, version, world = _recompute(run_id, root)
@@ -466,6 +474,26 @@ def show(
             EXIT_CHECK_FAILED,
             claims=statuses,
         )
+
+    # C-004.  Runs after the citation check so that a run with broken evidence
+    # is reported as broken evidence; a proposal has to get past the checker
+    # before "is the target real?" is the interesting question.
+    try:
+        grounded_in = _check_action_grounded(draft["action"], folder)
+    except GateRefused as refused:
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "show",
+                "reason": "action_not_grounded",
+                "target": refused.detail.get("target"),
+                "searched": refused.detail.get("searched"),
+            },
+            at,
+        )
+        raise
 
     proposal_id = draft.get("proposal_id") or "pr-0001"
     print_fp = fingerprint(draft["diagnosis"], draft["action"], version, world)
@@ -499,6 +527,12 @@ def show(
             "world_version": world,
             "deploys_seen": checker.deploy_ids(folder),
             "evidence_cited": cited,
+            # Which inventory grounded the action (C-004).  Recorded, not
+            # judged: a person reading the log can see that the target was
+            # found and where, and decide for themselves whether acting on it
+            # is right.
+            "action_target": draft["action"].get("target"),
+            "action_grounded_in": grounded_in,
             # The window opened by show: the person has 30 minutes to approve
             # what they are looking at.
             "window_expires_at": iso(at + WINDOW),

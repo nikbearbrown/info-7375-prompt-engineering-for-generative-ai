@@ -16,6 +16,7 @@ Every test runs against a temporary project root, so nothing here writes into
 the repository's ``evidence/``.
 """
 
+import hashlib
 import io
 import json
 import os
@@ -27,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from agent import gate  # noqa: E402
+from agent import checker, gate  # noqa: E402
 
 FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures_gate", "sample-run")
 RUN_ID = "2026-12-14T18-30-00Z-live"
@@ -53,13 +54,18 @@ class GateCase(unittest.TestCase):
         self.root, self.run = self._new_root()
         self.out = io.StringIO()
 
-    def _new_root(self):
-        """A private project root holding one fresh copy of the fixture run."""
+    def _new_root(self, source=None, run_id=RUN_ID):
+        """A private project root holding one fresh copy of a run folder.
+
+        `source` defaults to the sample fixture.  Tests that use the
+        preserved failing run pass it here so they work on a copy: that
+        folder is cited evidence and must never be written to.
+        """
         root = tempfile.mkdtemp(prefix="tracecase-gate-")
         self.addCleanup(shutil.rmtree, root, True)
-        run = os.path.join(root, "evidence", "runs", RUN_ID)
+        run = os.path.join(root, "evidence", "runs", run_id)
         os.makedirs(os.path.dirname(run))
-        shutil.copytree(FIXTURE, run)
+        shutil.copytree(FIXTURE if source is None else source, run)
         return root, run
 
     # -- helpers ----------------------------------------------------------
@@ -776,6 +782,247 @@ class ExitCodeTests(GateCase):
         # now= still works and still returns 0 for a command that does not
         # consult a window.
         self.assertEqual(gate.main(["show", RUN_ID]), gate.EXIT_OK)
+
+
+#: The preserved failing run (C-004).  It is cited evidence: these tests copy
+#: it and never write to it, and `test_the_preserved_run_is_not_modified`
+#: enforces that.
+PRESERVED_RUN = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "evidence", "runs", "demo-integration",
+)
+
+
+class ActionGroundednessTests(GateCase):
+    """C-004: an action must name something the run actually observed.
+
+    The hole this closes: a proposal can cite real evidence, pass every check
+    in the system, and still ask a person to revert a deploy that is not
+    there.  The preserved run at ``evidence/runs/demo-integration`` did
+    exactly that -- all four citations verified -- and the gate accepted it.
+
+    The check is existence only.  Reverting ``dp-0001`` would pass every test
+    in this class and still be the wrong fix; that judgement belongs to the
+    person at the gate, and none of these tests asserts otherwise.
+    """
+
+    def _set_action(self, **action):
+        self._edit_draft(action=action)
+
+    def _show_expecting_refusal(self):
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._show()
+        return caught.exception
+
+    # -- required test 1 --------------------------------------------------
+
+    def test_a_deploy_id_absent_from_deploys_json_is_refused(self):
+        self._set_action(name="revert_deploy", target="dp-9999", params={})
+        refused = self._show_expecting_refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertEqual(self._log_events()[-1]["reason"], "action_not_grounded")
+        self.assertEqual(self._log_events()[-1]["target"], "dp-9999")
+        # Refused before anything was built: no proposal reaches a person.
+        self.assertFalse(os.path.exists(os.path.join(self.run, "proposal.json")))
+
+    # -- required test 2 --------------------------------------------------
+
+    def test_a_deploy_id_present_in_deploys_json_is_allowed(self):
+        self._set_action(name="revert_deploy", target="dp-0042", params={})
+        proposal = self._show()
+        self.assertEqual(proposal["action"]["target"], "dp-0042")
+        event = self._log_events()[-1]
+        self.assertEqual(event["event"], "show")
+        self.assertEqual(event["action_grounded_in"], "deploys/deploys.json (deploy_id)")
+
+    # -- required test 3 --------------------------------------------------
+
+    def test_the_refusal_names_the_target_and_the_sources_searched(self):
+        self._set_action(name="revert_deploy", target="dp-9999", params={})
+        reason = self._show_expecting_refusal().reason
+
+        self.assertIn("dp-9999", reason)
+        for source in (
+            "deploys/deploys.json",
+            "logs/*.log",
+            "traces/*.json",
+        ):
+            self.assertIn(source, reason)
+        # It also says what *is* there, which is what makes the refusal
+        # actionable rather than merely correct.
+        self.assertIn("dp-0042", reason)
+
+    # -- required test 4 --------------------------------------------------
+
+    def test_the_preserved_failing_run_is_refused(self):
+        """``evidence/runs/demo-integration`` proposes reverting dp-0007.
+
+        The scenario has dp-0001, dp-0002 and dp-0003 and no dp-0007.  Before
+        C-004 the gate built and fingerprinted a proposal for it.
+        """
+        root, run = self._new_root(source=PRESERVED_RUN, run_id="demo-integration")
+
+        with self.assertRaises(gate.GateRefused) as caught:
+            gate.show("demo-integration", root=root, now=T0)
+
+        refused = caught.exception
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertEqual(refused.detail["target"], "dp-0007")
+        self.assertIn("dp-0007", refused.reason)
+        # The deploys that do exist are named, including dp-0002, which the
+        # preserved note records as the real cause.
+        self.assertIn("dp-0002", refused.reason)
+        self.assertFalse(os.path.exists(os.path.join(run, "release.json")))
+
+    def test_the_preserved_run_fails_groundedness_not_citations(self):
+        """The distinction the whole change rests on.
+
+        If this run failed the citation check instead, C-004 would be
+        unnecessary and the gate would already have caught it.  It does not:
+        every citation genuinely resolves, which is exactly why the hole was
+        invisible.
+        """
+        root, run = self._new_root(source=PRESERVED_RUN, run_id="demo-integration")
+        with open(os.path.join(run, "claims.json"), encoding="utf-8") as handle:
+            claims = json.load(handle)
+        with open(os.path.join(run, "evidence.json"), encoding="utf-8") as handle:
+            evidence = json.load(handle)
+
+        checked = checker.verify(claims, evidence, root=run)
+        self.assertTrue(checked)
+        for claim in checked:
+            self.assertEqual(
+                claim["citation_status"],
+                checker.VERIFIED,
+                "the preserved run's citations really do resolve",
+            )
+
+        with self.assertRaises(gate.GateRefused):
+            gate.show("demo-integration", root=root, now=T0)
+        self.assertEqual(self._read_log(root)[-1]["reason"], "action_not_grounded")
+
+    def test_the_preserved_run_is_not_modified(self):
+        """It is cited evidence (C-004, packet/audit-note.md): never written to."""
+        before = self._snapshot(PRESERVED_RUN)
+        root, _run = self._new_root(source=PRESERVED_RUN, run_id="demo-integration")
+        with self.assertRaises(gate.GateRefused):
+            gate.show("demo-integration", root=root, now=T0)
+        self.assertEqual(self._snapshot(PRESERVED_RUN), before)
+
+    # -- required test 5 --------------------------------------------------
+
+    def test_a_service_target_present_in_the_logs_is_allowed_and_one_absent_is_refused(self):
+        # Present: the fixture's logs carry service "api".
+        self._set_action(name="restart_service", target="api", params={})
+        proposal = self._show()
+        self.assertEqual(proposal["action"]["target"], "api")
+        self.assertEqual(
+            self._log_events()[-1]["action_grounded_in"], "logs/*.log (service)"
+        )
+
+        # Absent: nothing in this run ever mentions "billing".
+        root, _run = self._new_root()
+        self.root, self.run = root, _run
+        self._set_action(name="restart_service", target="billing", params={})
+        refused = self._show_expecting_refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertIn("billing", refused.reason)
+
+    def test_a_service_known_only_from_a_span_is_allowed(self):
+        # C-004 names attrs.service as a source in its own right: a service
+        # can appear in a trace without having written a log line the run
+        # collected.
+        path = os.path.join(self.run, "traces", "7f3a1c2b.json")
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+        doc["spans"][0]["attrs"]["service"] = "checkout"
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(doc, handle)
+        # The edited span is not cited (cl-001 cites span b2), so citations
+        # still verify and the groundedness check is what decides.
+        self._set_action(name="restart_service", target="checkout", params={})
+        proposal = self._show()
+        self.assertEqual(
+            self._log_events()[-1]["action_grounded_in"], "traces/*.json (attrs.service)"
+        )
+        self.assertEqual(proposal["action"]["target"], "checkout")
+
+    # -- unclassifiable and malformed targets -----------------------------
+
+    def test_an_unrecognised_target_shape_is_refused(self):
+        # The deliberate choice: fail closed.  "svc://cluster-7/pod-3" is not
+        # a deploy id and not a known service, and the code cannot say what
+        # it is.  Refusing costs a re-collection; allowing it would reopen
+        # the hole for any plausible-looking invented identifier.
+        self._set_action(name="drain", target="svc://cluster-7/pod-3", params={})
+        refused = self._show_expecting_refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertIn("svc://cluster-7/pod-3", refused.reason)
+
+    def test_a_missing_target_is_refused(self):
+        self._set_action(name="restart_worker", params={})
+        self.assertEqual(
+            self._show_expecting_refusal().exit_code, gate.EXIT_CHECK_FAILED
+        )
+
+    def test_an_empty_target_is_refused(self):
+        self._set_action(name="restart_worker", target="   ", params={})
+        self.assertEqual(
+            self._show_expecting_refusal().exit_code, gate.EXIT_CHECK_FAILED
+        )
+
+    def test_a_non_string_target_is_refused(self):
+        self._set_action(name="restart_worker", target=7, params={})
+        self.assertEqual(
+            self._show_expecting_refusal().exit_code, gate.EXIT_CHECK_FAILED
+        )
+
+    def test_a_near_miss_is_refused(self):
+        # Substring and case are not matches: "dp-004" is not "dp-0042".
+        for target in ("dp-004", "DP-0042", "dp-0042 ", "ap"):
+            with self.subTest(target=target):
+                root, run = self._new_root()
+                self.root, self.run = root, run
+                self._set_action(name="revert_deploy", target=target, params={})
+                self.assertEqual(
+                    self._show_expecting_refusal().exit_code, gate.EXIT_CHECK_FAILED
+                )
+
+    # -- the boundary C-004 draws -----------------------------------------
+
+    def test_existence_is_checked_but_correctness_is_not(self):
+        # dp-0042 is the deploy that *introduced* the cache in this fixture;
+        # reverting it may well be wrong.  The gate must still allow it
+        # through to the person, because judging that is their job and this
+        # check is explicitly not allowed to make it.
+        self._set_action(name="revert_deploy", target="dp-0042", params={})
+        self.assertTrue(self._show()["fingerprint"])
+
+    def test_the_target_is_not_required_to_match_the_action_name(self):
+        # revert_deploy pointed at a service is odd, and deciding it is odd
+        # would be reasoning about whether the action fits -- correctness,
+        # not existence.  Allowed through to the human.
+        self._set_action(name="revert_deploy", target="api", params={})
+        self.assertTrue(self._show()["fingerprint"])
+
+    # -- helpers ----------------------------------------------------------
+
+    @staticmethod
+    def _snapshot(folder):
+        out = {}
+        for base, _dirs, files in os.walk(folder):
+            for name in files:
+                path = os.path.join(base, name)
+                with open(path, "rb") as handle:
+                    out[os.path.relpath(path, folder)] = hashlib.sha256(
+                        handle.read()
+                    ).hexdigest()
+        return out
+
+    @staticmethod
+    def _read_log(root):
+        with open(os.path.join(root, gate.GATE_LOG), encoding="utf-8") as handle:
+            return [json.loads(line) for line in handle if line.strip()]
 
 
 class ClockIndependenceTests(GateCase):

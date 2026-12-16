@@ -104,6 +104,9 @@ _SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
 _HTML_ANCHOR_RE = re.compile(r"""<[^>]*\b(?:id|name)\s*=\s*["']([^"']+)["']""")
 _TESTS_RE = re.compile(r"(?:\b(Ran)\s+)?\b(\d[\d,]*)\s*\+?\s+tests?\b", re.IGNORECASE)
 _TITLE_RE = re.compile(r"""\s+("[^"]*"|'[^']*'|\([^()]*\))$""")
+#: Link text of the form `agent/policy.py:28-47`.
+_LINE_CLAIM_RE = re.compile(
+    r"^(?P<name>[\w./\-]+\.[A-Za-z0-9]+):(?P<start>\d+)(?:-(?P<end>\d+))?$")
 
 
 # --------------------------------------------------------------------------
@@ -285,6 +288,21 @@ def extract_links(text):
     return links
 
 
+def _line_range_claim(text):
+    """`agent/policy.py:28-47` -> ("agent/policy.py", 28, 47), else None.
+
+    The packet documents cite code as "file:line" in the *link text* while the
+    destination is the whole file, so the line numbers are a claim nothing
+    would otherwise check.
+    """
+    match = _LINE_CLAIM_RE.match(text.strip())
+    if not match:
+        return None
+    start = int(match.group("start"))
+    end = int(match.group("end") or match.group("start"))
+    return match.group("name"), start, max(start, end)
+
+
 def classify(target):
     """'external' | 'anchor' | 'relative' | 'absolute' | 'empty'."""
     if not target:
@@ -299,8 +317,12 @@ def classify(target):
 
 
 def check_links(root, md_files):
-    """Resolve every link in every file.  Returns (checked, broken, external)."""
+    """Resolve every link in every file.
+
+    Returns ``(checked, broken, external, line_claims)``.
+    """
     anchor_cache = {}
+    length_cache = {}
 
     def anchors_for(rel_md):
         if rel_md not in anchor_cache:
@@ -311,9 +333,19 @@ def check_links(root, md_files):
                 anchor_cache[rel_md] = set()
         return anchor_cache[rel_md]
 
+    def length_of(rel_path):
+        if rel_path not in length_cache:
+            try:
+                length_cache[rel_path] = len(
+                    read_text(os.path.join(root, rel_path)).split("\n"))
+            except OSError:
+                length_cache[rel_path] = None
+        return length_cache[rel_path]
+
     checked = []
     broken = []
     external = []
+    line_claims = []
 
     for rel_md in md_files:
         text = read_text(os.path.join(root, rel_md))
@@ -366,6 +398,22 @@ def check_links(root, md_files):
                     record["reason"] = "no such file or directory: %s" % target_md
                     broken.append(record)
                     continue
+                claim = _line_range_claim(link["text"])
+                if claim and os.path.isfile(full):
+                    name, start, end = claim
+                    total = length_of(target_md)
+                    problems = []
+                    if os.path.basename(name) != os.path.basename(target_md):
+                        problems.append("the text names %s but the link points at %s"
+                                        % (name, target_md))
+                    if total is not None and end > total:
+                        problems.append("line %d is past the end of %s (%d lines)"
+                                        % (end, target_md, total))
+                    line_claims.append({
+                        "source": rel_md, "line": link["line"], "text": link["text"],
+                        "resolved": target_md, "start": start, "end": end,
+                        "file_lines": total, "problems": problems,
+                    })
 
             if anchor:
                 record["resolved"] = target_md
@@ -389,7 +437,8 @@ def check_links(root, md_files):
                     broken.append(record)
 
     broken.sort(key=lambda r: (r["source"], r["line"], r["target"]))
-    return checked, broken, external
+    line_claims.sort(key=lambda c: (c["source"], c["line"], c["text"]))
+    return checked, broken, external, line_claims
 
 
 # --------------------------------------------------------------------------
@@ -638,7 +687,7 @@ def _check_segment(root, src_dir, segment):
 
 def build_report(root):
     md_files = iter_markdown_files(root)
-    checked, broken, external = check_links(root, md_files)
+    checked, broken, external, line_claims = check_links(root, md_files)
     expected, missing, contract_found = check_contract_paths(root)
     claims = find_test_claims(root, md_files)
     blocks, invocations = find_command_blocks(root, md_files)
@@ -648,6 +697,7 @@ def build_report(root):
         "links_checked": len(checked),
         "links_external": len(external),
         "broken_links": broken,
+        "line_claims": line_claims,
         "contract_found": contract_found,
         "contract_expected": [p + ("/" if d else "") for p, d in expected],
         "contract_missing": missing,
@@ -704,6 +754,18 @@ def render(report, out):
     write("  (claimcheck runs nothing.  Whether two of these numbers describe\n")
     write("   the same suite is a human's call, not this tool's.)\n\n")
 
+    line_claims = report["line_claims"]
+    bad_ranges = [c for c in line_claims if c["problems"]]
+    write("  code citations of the form `path.py:28-47` in link text\n")
+    write("    %d checked against the file they point at; %d do not hold\n"
+          % (len(line_claims), len(bad_ranges)))
+    for item in bad_ranges:
+        write("    DOES NOT HOLD  %s:%d  [%s]\n" % (item["source"], item["line"],
+                                                    item["text"]))
+        for problem in item["problems"]:
+            write("        %s\n" % problem)
+    write("\n")
+
     claims = report["test_claims"]
     write("  test-count claims in prose\n")
     if not claims:
@@ -754,6 +816,7 @@ def failed(report, strict=False):
     if strict:
         bad = bad or any(not i["exists"] for i in report["command_invocations"])
         bad = bad or len({c["number"] for c in report["test_claims"]}) > 1
+        bad = bad or any(c["problems"] for c in report["line_claims"])
     return bad
 
 
