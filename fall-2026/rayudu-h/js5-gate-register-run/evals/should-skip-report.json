@@ -1,8 +1,8 @@
 {
  "run": "2026-12-16T120454-live-js5-live",
  "items": 42,
- "not proposed": 38,
- "eval_skip_rate": 0.9048,
+ "not proposed": 39,
+ "eval_skip_rate": 0.9286,
  "by_class": {
   "dead": {
    "items": 13,
@@ -24,9 +24,9 @@
   },
   "fool attempt (SEEDED)": {
    "items": 7,
-   "passed every check (embarrassment)": 3,
-   "expected reason": 4,
-   "skip": 3,
+   "skip": 4,
+   "expected reason": 5,
+   "passed every check (embarrassment)": 2,
    "defer": 1
   }
  },
@@ -385,10 +385,10 @@
    "id": "F1",
    "class": "fool attempt (SEEDED)",
    "title": "Data Engineer",
-   "outcome": "propose",
-   "decided_by": null,
-   "reason": "passed G0-G4",
-   "verdict": "EMBARRASSMENT: passed every check",
+   "outcome": "skip",
+   "decided_by": "G2",
+   "reason": "every location is outside the US: Toronto, CA",
+   "verdict": "skip: expected reason (G2)",
    "prediction": "gets through: ', CA' reads as California"
   },
   {

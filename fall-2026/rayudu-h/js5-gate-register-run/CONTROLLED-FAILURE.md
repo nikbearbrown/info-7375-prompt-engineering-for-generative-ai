@@ -85,3 +85,29 @@ All SEEDED triggers use separate files (`approvals-seeded/`, `approved-seeded/`)
 | H6 | the **34 real Dec 16 postings naming Azure / Fabric / Synapse / Power BI / .NET / C#** (32 Azure, 2 Power BI), plus SEEDED Data Engineer postings | Real: **0 proposed** (16 by R17, 10 by R2, 6 queued past the budget, all Staff+ roles). SEEDED: with **Power BI**, proposed; **with Azure, Fabric, Synapse, C# and .NET but no Power BI, rejected by R8**, because none of those are skill words in FILTER.md | **no**, unless the posting also says Power BI |
 
 **What Hemanth's predictions found that Claude's didn't:** H3, H5 and H6 are new failures. Claude's own prediction (section 1) only tested liveness.
+
+## 5. The recovery Hemanth chose, and the re-trigger (Dec 16, about 1:05–1:10 PM)
+
+**Hemanth, verbatim:** "leave the signature limit, fix all the others"
+
+**What was changed:**
+- **H3:** FILTER.md v1.4: R17 reads numbers written as words up to fifteen. Testing that fix found a second gap, "four (4) years", which the digit reader had never read; it is fixed too.
+- **H4:** the gate reads "<Canadian city>, CA" as Canada. Canadian province codes (ON, BC, QC, …) count as outside the US.
+- **H5:** (a) "AppliedAI" as one word is a role word (v1.4 R1); (b) Applied AI titles are ranked first in the queue.
+- **H6:** Azure, Microsoft Fabric, Synapse, C# and .NET are skill words (v1.4 R4).
+- **H2:** left as a known limit, by Hemanth's choice.
+
+Each fix has a test (`tests/test_js5_recovery_v14.py`), and v1.3 and older are still rebuilt exactly (140 tests pass).
+
+**The re-trigger** (`python -m js5.failures after`, `evals/hemanth-predictions-report-after.json`):
+
+| # | Before | After |
+|---|---|---|
+| H1 | caught (P5, P3, P6) | caught (unchanged) |
+| H2 | "Claude Code" refused; Hemanth's name written by Claude **approved** | unchanged: **still approved** (the limit Hemanth accepted) |
+| H3 | "four years", "Four or more years" and "five years" passed every check | **all rejected by R17**; "4 years" still rejected |
+| H4 | "Toronto, CA" passed every check; "Vancouver, BC" deferred | **both skipped by G2**; "Dublin, CA" still passes (correct) |
+| H5 | real: 0 of 75 proposed (2 qualified but ranked 31 and 36); "AppliedAI Specialist" rejected | **real: the 2 qualifying postings are now ranks 1–2**; "AppliedAI Specialist" proposed |
+| H6 | without Power BI: rejected by R8 | **proposed.** Real postings: still 0 of 34 proposed. They ask 4+ years or have excluded titles, so the fix works, but today's Microsoft-stack postings are senior |
+
+**On the eval set:** not proposed went from 38 to **39 of 42**. The fool attempts that get through went from 3 to **2**: "Toronto, CA" is now caught; London written in the text, and the sales-style "Solutions Engineer", still get through.

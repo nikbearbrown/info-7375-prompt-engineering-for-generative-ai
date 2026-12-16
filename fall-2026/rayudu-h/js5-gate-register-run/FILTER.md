@@ -43,24 +43,26 @@ Matching is by whole word or whole phrase, ignoring case: `(?<![A-Za-z0-9])word(
 | R11 | **Location never decides.** It is shown and checked as claim C4 | Priya is open to remote; a location filter would throw out 94% of postings without anyone reading them | Hemanth, Q4 = a (as in JS1). The inherited ±1.0 location weight is **cut** | Boston 12 · remote 64 · elsewhere 1,100 |
 | R12 | **Sponsorship is not scored.** It is checked as claim C5 | No posting states sponsorship for the specific role. Every Anthropic posting carries the same company-wide paragraph ("We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate"). Notion and Perplexity use "sponsor" only for events and partners | Hemanth, Q5 = b | 815 of 815 Anthropic postings carry that paragraph. Notion and Perplexity: 0 postings say whether they sponsor the candidate (Perplexity's "Global Mobility Lead" talks about visas only because that is the job's subject) |
 | R13 | An empty title, or text shorter than 200 characters, gives **"cannot tell"**, never "rejected" | Missing text is missing evidence, not a reason to reject | proposed by Claude | 0 postings today |
-| R17 | **Rejected if the text asks for 4 or more years** of experience (**5 until v1.2; 4 from v1.3, Hemanth, Dec 16, 2026**). The rule reads every "N years", "N+ years" and "N or more years" and takes the largest; a range ("2-6 years", "3 to 6 years") counts by its lower bound | Priya has one 8-month co-op. In the second labeling pass, with the experience line visible, Hemanth rejected almost every posting asking for 5+ years | **fitted** (from v1.2): the cut-off 5 was chosen among 3, 4, 5 and 6 on the 75 corrected tuning labels; Hemanth delegated the decision ("Do whatever you recommend…") | v1.2 rejects 317 postings by this rule (after the exclusions); 107 of them were kept by v1.1 |
+| R17 | **Rejected if the text asks for 4 or more years** of experience (**5 until v1.2; 4 from v1.3, Hemanth, Dec 16, 2026**). **From v1.4, years written in words count too** ("four years", "five or more years"). The rule reads every "N years", "N+ years" and "N or more years" and takes the largest; a range ("2-6 years", "3 to 6 years") counts by its lower bound | Priya has one 8-month co-op. In the second labeling pass, with the experience line visible, Hemanth rejected almost every posting asking for 5+ years | **fitted** (from v1.2): the cut-off 5 was chosen among 3, 4, 5 and 6 on the 75 corrected tuning labels; Hemanth delegated the decision ("Do whatever you recommend…") | v1.2 rejects 317 postings by this rule (after the exclusions); 107 of them were kept by v1.1 |
 | R14 | **The shortlist:** the top **10** kept postings that are still listed in the latest snapshot, by score. Ties go to more distinct skills, then to the posting key | What reaches Priya. The tie-break is arbitrary but fixed | 10: Hemanth, Q7 (default); tie-break: proposed by Claude | — |
 
 ```filter
 {
-  "filter_version": "1.3",
+  "filter_version": "1.4",
   "matching": "whole word or phrase, ignore case",
-  "role_words_title": ["AI", "Engineer", "Engineering", "ML", "Machine Learning", "Data"],
+  "role_words_title": ["AI", "Engineer", "Engineering", "ML", "Machine Learning", "Data", "AppliedAI"],
   "exclude_title_words": ["Manager", "Director", "Head", "Intern", "Internship", "VP", "Vice President", "Chief",
                           "Recruiter", "Sales", "Account", "Counsel", "Finance", "Marketing", "Partner"],
   "exclude_text_phrases": ["security clearance"],
-  "skills": ["Python", "SQL", "Databricks", "Unity Catalog", "Power BI", "LangGraph", "MLflow", "Mem0", "Delta Lake", "AWS"],
+  "skills": ["Python", "SQL", "Databricks", "Unity Catalog", "Power BI", "LangGraph", "MLflow", "Mem0", "Delta Lake", "AWS",
+             "Azure", "Microsoft Fabric", "Synapse", "C#", ".NET"],
   "skills_unshipped": ["Ray", "Kubeflow"],
   "degree_terms": ["MS"],
   "seniority_title_words": ["Staff", "Principal", "Senior", "Sr", "Lead"],
   "seniority_ignore_phrases": ["Technical Staff"],
   "role_ignore_phrases": [],
   "experience_years_min": 4,
+  "experience_number_words": true,
   "experience_excludes": true,
   "experience_range_low": true,
   "weights": {"role_word": 3.0, "skill": 1.0, "skill_any": 0.5, "skill_unshipped": 0.25, "degree": 0.5, "seniority": -2.0},
@@ -149,6 +151,7 @@ Each entry gives: date · version · change · who asked · measurement · decis
 | Nov 24, 2026 | 1.2 | **Rejected (Y5):** a posting with no US location gets −2 (Priya is on F-1 OPT) | Claude | 57 → **57** correct; recall 91% → 82%. The location tension of the first pass mostly disappeared in the second (the London AI Inference posting became "relevant") | **rejected** (delegated); location still never decides |
 | Nov 24, 2026 | **1.2** | **Added (Z5, R17):** reject when the text asks for 5+ years, ranges by their lower bound | Claude; Hemanth: "Do whatever you recommend and complete the project, I need to submit this today" | On the 75 corrected tuning labels: **57 → 70** correct; recall 91% → 91%; precision 56% → **87%**; kept 212 → **105**. Cut-offs compared: 3 (65/75), 4 (68), **5 (70)**, 6 (64). **False friend found and fixed while measuring:** "Minimum 2-6 years … (depending on seniority level)" read as 6 years, so ranges now count by their lower bound (without that: 69/75). Held-out result in `SCORE.md` section 2c | **accepted** |
 | Dec 16, 2026 | **1.3** | **Changed (R17): reject from 4+ years, not 5+** | **Hemanth**: reviewing the JS5 shortlist themselves, they dropped all 5 postings that asked for 4+ years ("1 drop, 4 years is too much … 10 drop coz 4+ years"). Asked whether to change R17, they replied: "reject 4+ years, I don't have that much experience" | Before: of the 66 postings that passed every gate check on Dec 16, **18 asked for exactly 4 years**. Hemanth's JS3 second-pass labels on 4-year postings were **split 5 relevant / 5 not relevant**, so this rule will hide some postings Hemanth once wanted. **Hemanth accepted that trade-off.** The effect on the Dec 16 run is in `packet/filter-v13.md` | **accepted** |
+| Dec 16, 2026 | **1.4** | **Changed (R17, R1, R4)**, the recovery from Hemanth's own predicted failures H3, H5 and H6 (CONTROLLED-FAILURE.md sections 3–4): R17 reads years written in words; "AppliedAI" as one word is a role word; **Azure, Microsoft Fabric, Synapse, C# and .NET are skill words** | **Hemanth**, after seeing the results: "leave the signature limit, fix all the others". H5 and H6 in their words: "if the role says appliedAI, we should definitely catch it and if it is microsoft stack we should catch it for sure" | **R4 now means more than "skills Priya has shipped":** of the new words, only Power BI was already on her résumé. Hemanth chose this, knowing it changes the persona. The effect on the Dec 16 run is in `packet/filter-v14.md` | **accepted** |
 
 ## 7. Decision record
 

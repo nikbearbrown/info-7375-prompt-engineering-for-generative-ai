@@ -55,7 +55,12 @@ def versions(current: dict = None) -> dict:
     """Each released filter version, rebuilt from the current FILTER.md block by removing later rules.
     v1.2 = the block as written; v1.1 = without R17 (the experience rule); v1.0 = also without X1."""
     current = current or filterdoc.load()
-    v12 = copy.deepcopy(current)                       # v1.3 (Dec 16, Hemanth) only moved R17 from 5 to 4
+    v13 = copy.deepcopy(current)                       # v1.4 (Dec 16, Hemanth): number words, AppliedAI, MS skills
+    v13.pop("experience_number_words", None)
+    v13["role_words_title"] = [w for w in v13["role_words_title"] if w != "AppliedAI"]
+    v13["skills"] = [w for w in v13["skills"] if w not in ("Azure", "Microsoft Fabric", "Synapse", "C#", ".NET")]
+    v13["filter_version"] = "1.3"
+    v12 = copy.deepcopy(v13)                           # v1.3 (Dec 16, Hemanth) only moved R17 from 5 to 4
     v12["experience_years_min"], v12["filter_version"] = 5, "1.2"
     v11 = copy.deepcopy(v12)
     for k in EXPERIENCE_KEYS:
@@ -64,7 +69,7 @@ def versions(current: dict = None) -> dict:
     v10 = copy.deepcopy(v11)
     v10["seniority_ignore_phrases"], v10["role_ignore_phrases"] = [], []
     v10["filter_version"] = "1.0"
-    return {"1.0": v10, "1.1": v11, "1.2": v12, "1.3": current}
+    return {"1.0": v10, "1.1": v11, "1.2": v12, "1.3": v13, "1.4": current}
 
 
 def variants(current: dict) -> list:

@@ -24,6 +24,7 @@ EXPIRY_HOURS = 24                            # D2
 APPROVERS = ("Hemanth Rayudu",)              # D1
 NEVER_APPROVERS = ("claude", "claude code", "agent", "reviewer", "priya nair")
 BOARDS = ("greenhouse:anthropic", "ashby:notion", "ashby:perplexity")
+APPLIED_AI = re.compile(r"applied\s*ai", re.I)
 
 # ---- G2 location (D4) ------------------------------------------------------------------------
 US_CODES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM "
@@ -37,10 +38,19 @@ NON_US = re.compile(r"\b(UK|United Kingdom|England|London|Ireland|Dublin|IE|Japa
                     r"France|Paris|Singapore|Korea|Seoul|Australia|Sydney|Brazil|Netherlands|Amsterdam)\b")
 
 
+CA_PROVINCES = set("ON BC QC AB MB SK NS NB NL PE YT NT NU".split())
+CANADIAN_CITIES = re.compile(r"^(Toronto|Vancouver|Montr[eé]al|Ottawa|Calgary|Edmonton|Winnipeg|Waterloo|Kitchener|"
+                             r"Mississauga|Quebec City|Qu[eé]bec|Halifax|Burnaby|Markham)\b", re.I)
+
+
 def segment_country(seg: str) -> str:
     """'us' | 'non-us' | 'unknown' for one location segment."""
     seg = seg.strip()
     m = re.search(r",\s*([A-Z]{2})\s*$", seg)
+    if m and m.group(1) == "CA" and CANADIAN_CITIES.match(seg):      # H4 (Hemanth): "Toronto, CA" is Canada
+        return "non-us"
+    if m and m.group(1) in CA_PROVINCES:
+        return "non-us"
     if m and m.group(1) in US_CODES:
         return "us"
     if US_WORDS.search(seg) or US_CITIES.match(seg):
@@ -186,7 +196,8 @@ def build_proposal(run_dir: Path, notes_path: Path, now: dt.datetime | None = No
                      "text_source": "this run's response" if text is not None else "notes excerpt (not in this run)",
                      "sponsorship_reading": checks.sponsorship_in_text(text) if text else "no text", **a})
     cands = [r for r in rows if r["outcome"] == "propose"]
-    cands.sort(key=lambda r: (-r["filter_score"], tuple(-ord(c) for c in r["first_seen"]), r["key"]))
+    cands.sort(key=lambda r: (0 if APPLIED_AI.search(r["title"]) else 1,   # H5 (Hemanth): Applied AI first
+                              -r["filter_score"], tuple(-ord(c) for c in r["first_seen"]), r["key"]))
     items, over = cands[:BUDGET], cands[BUDGET:]
     for r in over:
         r["outcome"], r["decided_by"], r["reason"] = "defer", "budget", f"over budget: the review covers {BUDGET}"

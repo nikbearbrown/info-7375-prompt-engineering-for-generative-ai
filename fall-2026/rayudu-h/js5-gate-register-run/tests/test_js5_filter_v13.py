@@ -9,14 +9,15 @@ def _r(text, flt=None):
 
 
 def test_v13_rejects_four_years():
-    r = _r("You have 4+ years of experience.")
-    assert filterdoc.load()["filter_version"] == "1.3"
+    r = _r("You have 4+ years of experience.", audit.versions()["1.3"])
+    assert audit.versions()["1.3"]["filter_version"] == "1.3"
     assert r["decision"] == "rejected" and r["decided_by"] == "R17" and r["years_asked"] == 4
 
 
 def test_v13_keeps_three_years_and_none():
-    assert _r("You have 3+ years of experience.")["decision"] == "kept"
-    assert _r("We value curiosity.")["decision"] == "kept"
+    v13 = audit.versions()["1.3"]
+    assert _r("You have 3+ years of experience.", v13)["decision"] == "kept"
+    assert _r("We value curiosity.", v13)["decision"] == "kept"
 
 
 def test_v12_is_rebuilt_exactly():

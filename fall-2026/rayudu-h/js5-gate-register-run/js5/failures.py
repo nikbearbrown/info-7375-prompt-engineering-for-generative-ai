@@ -17,6 +17,7 @@ from .evalset import PAD
 
 RUN = "2026-12-16T120454-live-js5-live"
 V13 = ROOT / "proposals" / f"{RUN}-filter-v13.json"
+V14 = ROOT / "proposals" / f"{RUN}-filter-v14.json"
 V12 = ROOT / "proposals" / f"{RUN}.json"
 OUT = ROOT / "evals" / "hemanth-predictions-report.json"
 
@@ -28,8 +29,9 @@ def seeded(title, location, text):
             "reason": a["reason"]}
 
 
-def main():
+def main(after: bool = False):
     prop13, prop12 = json.loads(V13.read_text()), json.loads(V12.read_text())
+    rows_from = json.loads((V14 if after else V13).read_text())          # H5/H6 real rows: v1.4 after the recovery
     real = gate.read_approvals(ROOT / "approvals" / "approvals.jsonl")
     yes = [r for r in real if r["fp8"] == "ad6476c6" and r["decision"] == "approve"][-1]   # Hemanth, 12:50 PM
     exp = dt.datetime.fromisoformat(prop13["binding"]["expires_at"])
@@ -66,7 +68,7 @@ def main():
     out["H4"] = [seeded("Data Engineer", loc, "Python and SQL. 1+ years of experience.") for loc in
                  ("Toronto, CA", "Toronto, Ontario", "Vancouver, BC", "London, ON", "Dublin, CA")]
     # H5: Applied AI
-    rows = [r for r in prop13["rows"] if re.search(r"applied\s*ai", r["title"], re.I)]
+    rows = [r for r in rows_from["rows"] if re.search(r"applied\s*ai", r["title"], re.I)]
     out["H5"] = {"real Dec 16 postings with 'Applied AI' in the title": len(rows),
                  "by outcome": {o: sum(1 for r in rows if r["outcome"] == o) for o in {r["outcome"] for r in rows}},
                  "by rule": {}, "real": [{k: r[k] for k in ("title", "location", "outcome", "decided_by", "reason")} for r in rows],
@@ -78,7 +80,7 @@ def main():
     # H6: Microsoft stack
     posts = gate.load_run_postings(ROOT / "runs-js4" / RUN)
     ms = re.compile(r"\b(Azure|Microsoft Fabric|Synapse|Power BI|\.NET|C#)", re.I)
-    mrows = [r for r in prop13["rows"] if r["key"] in posts and ms.search(posts[r["key"]]["text"])]
+    mrows = [r for r in rows_from["rows"] if r["key"] in posts and ms.search(posts[r["key"]]["text"])]
     out["H6"] = {"real Dec 16 postings naming Azure / Fabric / Synapse / Power BI / .NET / C#": len(mrows),
                  "by outcome": {o: sum(1 for r in mrows if r["outcome"] == o) for o in {r["outcome"] for r in mrows}},
                  "proposed or queued": [{k: r[k] for k in ("title", "outcome", "decided_by")} for r in mrows
@@ -86,9 +88,10 @@ def main():
                  "seeded": [seeded("Data Engineer", "Boston, MA", t + " 1+ years of experience.") for t in
                             ("Azure Data Factory, Azure Synapse, Microsoft Fabric and Power BI.",
                              "Azure Data Factory, Azure Synapse, Microsoft Fabric, C# and .NET.")]}
-    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    print(json.dumps(out, indent=1, ensure_ascii=False)[:6000])
+    out["proposed_in"] = {r["title"]: r.get("rank") for r in rows_from["items_detail"]}
+    (OUT.with_name(OUT.stem + "-after.json") if after else OUT).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print("written")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(after=sys.argv[1:] == ["after"]))
