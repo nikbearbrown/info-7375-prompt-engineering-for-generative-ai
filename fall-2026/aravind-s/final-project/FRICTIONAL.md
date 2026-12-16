@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
 
-All entries were written on Sat, Dec 12, 2026, looking back, so each one is retrospective. Dates are Boston time. The links under each entry point to the record it rests on: Klaxon's `docs/DECISIONS.md` and `docs/STATUS.md`, its commits and its saved runs, in the packet's copy of Klaxon (`klaxon/`).
+The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, so each one is retrospective. Each later entry says when it was written. Dates are Boston time. The links under each entry point to the record it rests on: Klaxon's `docs/DECISIONS.md` and `docs/STATUS.md`, its commits and its saved runs, in the packet's copy of Klaxon (`klaxon/`).
 
 ## Fri, Oct 9: The pivot
 
@@ -167,3 +167,13 @@ All entries were written on Sat, Dec 12, 2026, looking back, so each one is retr
 - The clean-clone test used my Mac's existing pip cache. I would repeat dependency installation with the cache disabled on a genuinely clean machine.
 - The project was not compared against a normal runbook combined with the money check. I would like to measure whether Klaxon adds enough value to justify its extra complexity.
 - Evidence: [the held-out report](klaxon/evidence/heldout/report.md); the clean-clone test, [artifact.md](artifact.md), section 5; no baseline, [brief.md](brief.md), section 7.
+
+## Sun–Mon, Dec 13–14: Preparing the reviewer audit
+
+Written Tue, Dec 15; revised Wed, Dec 16.
+
+- Expected: I expected to finish reviewing the four main project documents, write three predictions about what the reviewer might find, and prepare the frozen packet for an independent review.
+- Hard or surprising: My first prediction draft referred to files from my Job-Search Agent project instead of the Klaxon packet. Those files were not part of this project, so the predictions were not useful. I had to rewrite all three and verify that each one pointed to an actual file and section. I also needed to correct the repository public date and the prediction locations before locking them.
+- Decision: I replaced the incorrect predictions with three Klaxon-specific ones, checked their evidence and locations, and locked them in commit d28d1062 at 9:44 PM on December 13. I made the audit-note correction in commit c73a2495 at 9:54 PM. On December 14, I decided to complete Brown's Frictional audit once, after the reviewer-driven changes, so it would assess the final version of the packet rather than an earlier draft.
+- Learned: Predictions need to be grounded in the exact packet being reviewed, not in assumptions or files from another project. Checking filenames, sections, dates, and evidence before locking the predictions made them more specific.
+- Evidence: the three predictions, [audit-note.md](audit-note.md), section 1 (this fork's `d28d1062`); the corrected row, [audit-note.md](audit-note.md), section 6, row 1 (`c73a2495`); the four documents, [brief.md](brief.md), [data-boundary.md](data-boundary.md), [action-surface-map.md](action-surface-map.md) and [plan.md](plan.md) (`edb23e3a`).
