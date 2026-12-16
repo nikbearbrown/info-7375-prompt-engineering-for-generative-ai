@@ -47,6 +47,9 @@ def check_claim(c: dict) -> tuple:
         vals = [_get(x, c["all_true"]["field"]) for x in _get(data, c["all_true"]["list"])]
         ok = bool(vals) and all(vals)
         return ("supported" if ok else "contradicted"), f"{sum(map(bool, vals))}/{len(vals)} true"
+    if c.get("count"):
+        n = len(_get(data, c["count"]))
+        return ("supported" if n == c["value"] else "contradicted"), f"len({c['count']}) = {n}"
     got = _get(data, c["get"])
     ok = got == c["value"]
     return ("supported" if ok else "contradicted"), f"{c['get']} = {got!r}"

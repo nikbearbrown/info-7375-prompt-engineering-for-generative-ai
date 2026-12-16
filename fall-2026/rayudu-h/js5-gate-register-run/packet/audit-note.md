@@ -61,7 +61,7 @@ These match the verdicts Claude recommended. The difference is that Hemanth gave
 
 The reviewer was a language model that read the documents and the code I pasted. It could never reach:
 - **whether the postings are open now.** It saw the release record, not the employers' systems;
-- **whether Hemanth read the 10 postings** before typing `approve`, or typed it at all. It saw a log line that Claude Code wrote;
+- **whether Hemanth read each posting** before typing `approve`, or typed it at all. It saw a log line that Claude Code wrote;
 - **whether the code shown is the code that ran.** It read `gate.py` as text and never executed it;
 - **whether a real F-1 student would want this list**, or what Priya's DSO would say about a fellowship;
 - **what is on Hemanth's machine**: the real résumé, the transcripts, and whether anything private slipped into a commit;

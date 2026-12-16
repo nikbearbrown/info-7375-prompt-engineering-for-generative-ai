@@ -4,7 +4,7 @@
 
 | Gate | Decides | Where |
 |---|---|---|
-| filter | kept, rejected, or "cannot tell" | `FILTER.md` v1.2 |
+| filter | kept, rejected, or "cannot tell" | `FILTER.md` v1.4 (v1.3 and v1.4 changed by Hemanth on Dec 16) |
 | run exits | finished, or a board with no result | JS2 `GATE.md` |
 | plan | the run happens only as planned, with budgets | JS4 `PLAN.md` |
 | **approval** | nothing is released without Hemanth's yes to this exact fingerprint | `APPROVAL.md` |

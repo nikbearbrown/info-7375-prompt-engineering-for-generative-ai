@@ -5,7 +5,7 @@
 The JS4 plan (S0–S10) still runs each day's collection. JS5 adds three steps after it: **propose**, then **approve**, then **release**.
 
 1. `python -m js4 run --mode live`: the two workers, versioned notes, independent recount. Ran Dec 16, 12:04 PM.
-2. `python -m js5 propose <run>`: checks G0–G4, budget of 10, fingerprint.
+2. `python -m js5 propose <run>`: checks G0–G4, a budget of 15 (Hemanth changed it from 10), fingerprint.
 3. Hemanth types `approve <fp8>`; Claude Code records it verbatim.
 4. `python -m js5 release <proposal>`: predicate P1–P7, then a release-time liveness check.
 

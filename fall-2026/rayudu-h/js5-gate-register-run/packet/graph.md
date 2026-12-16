@@ -8,18 +8,32 @@ graph LR
   C2["C2: It skipped 93.3% of what it evaluated"] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
   C3["C3: 66 passed every check; 10 were proposed (the att"] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
   C4["C4: 3 postings were escalated to someone other than "] --> Rc62014["proposals/2026-12-16T120454-live-js5-live.json"]
-  C5["C5: Hemanth approved fingerprint cb7dd8eb"] --> R62f5a4["approvals/approvals.jsonl"]
+  C5["C5: Hemanth approved fingerprint cb7dd8eb at 12:18 ("] --> R62f5a4["approvals/approvals.jsonl"]
   C6["C6: The real shortlist was released"] --> Ra10a0b["releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json"]
   C7["C7: All 10 approved items were live at release time "] --> Ra10a0b["releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json"]
   C8["C8: The SEEDED dead-item release was refused"] --> R8f6a7f["releases/2026-12-16T120454-live-js5-live-SEEDED-dead--2026-12-16T121842-0500.json"]
   C9["C9: A one-character change made the old yes stop cou"] --> R3006c7["releases/2026-12-16T120454-live-js5-live--2026-12-16T121901-0500.json"]
-  C10["C10: The eval set has 42 items; 36 were not proposed"] --> R1e5584["evals/should-skip-report.json"]
-  C11["C11: All 13 dead items were skipped"] --> R1e5584["evals/should-skip-report.json"]
-  C12["C12: 3 of 7 SEEDED fool attempts got through"] --> R1e5584["evals/should-skip-report.json"]
+  C10["C10: Eval set v2 (before Hemanth's filter changes): 4"] --> R8e88d4["evals/should-skip-report-v2.json"]
+  C11["C11: All 13 dead items were skipped (eval set v2)"] --> R8e88d4["evals/should-skip-report-v2.json"]
+  C12["C12: Eval set v2: 3 of 7 SEEDED fool attempts got thr"] --> R8e88d4["evals/should-skip-report-v2.json"]
   C13["C13: The live run reconciles with an independent reco"] --> R6caa20["runs-js4/2026-12-16T120454-live-js5-live/reconcile.json"]
   C14["C14: A stale write was rejected and merged in the liv"] --> Rd6e8ef["runs-js4/2026-12-16T120454-live-js5-live/report.json"]
-  C15["C15: 132 tests pass"] --> R484696["evals/pytest-output.txt"]
+  C15["C15: 140 tests pass"] --> R484696["evals/pytest-output.txt"]
   C16["C16: The recovery shortlist was approved and released"] --> R62a093["releases/2026-12-16T120454-live-js5-live-SEEDED-recovered--2026-12-16T122752-0500.json"]
+  C17["C17: Hemanth approved the narrowed list 4a11541e (5 o"] --> R62f5a4["approvals/approvals.jsonl"]
+  C18["C18: Hemanth approved the FILTER v1.3 list ad6476c6"] --> R62f5a4["approvals/approvals.jsonl"]
+  C19["C19: With FILTER v1.4 the run skipped 94.8% of what i"] --> Rc2cfc6["proposals/2026-12-16T120454-live-js5-live-filter-v14.json"]
+  C20["C20: The final list 9f042e1a has 13 postings"] --> R94d645["proposals/2026-12-16T120454-live-js5-live-filter-v14-narrowed.json"]
+  C21["C21: Hemanth approved the final list 9f042e1a"] --> R62f5a4["approvals/approvals.jsonl"]
+  C22["C22: The final list was released at 13:19:10 with all"] --> Rae921b["releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131910-0500.json"]
+  C23["C23: All 13 final postings were live at release time"] --> Rae921b["releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131910-0500.json"]
+  C24["C24: The same approved list was released a second tim"] --> R861431["releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131912-0500.json"]
+  C25["C25: After FILTER v1.4, 39 of the 42 eval items are n"] --> R1e5584["evals/should-skip-report.json"]
+  C26["C26: After FILTER v1.4, 2 of 7 SEEDED fool attempts s"] --> R1e5584["evals/should-skip-report.json"]
+  C27["C27: H2: an approval naming Hemanth but written by Cl"] --> R73c46a["evals/hemanth-predictions-report-after.json"]
+  C28["C28: H1: Hemanth's yes used after expiry is refused"] --> R73c46a["evals/hemanth-predictions-report-after.json"]
+  C29["C29: H5: 75 real postings have 'Applied AI' in the ti"] --> R73c46a["evals/hemanth-predictions-report-after.json"]
+  C30["C30: H6: 34 real postings name the Microsoft stack; n"] --> R73c46a["evals/hemanth-predictions-report-after.json"]
 ```
 
 | Claim | Text | Record | Check |
@@ -28,19 +42,34 @@ graph LR
 | C2 | It skipped 93.3% of what it evaluated | `proposals/2026-12-16T120454-live-js5-live.json` | **supported**: counts.skip_rate = 0.9331 |
 | C3 | 66 passed every check; 10 were proposed (the attention budget) | `proposals/2026-12-16T120454-live-js5-live.json` | **supported**: counts.queue = 66 |
 | C4 | 3 postings were escalated to someone other than Hemanth | `proposals/2026-12-16T120454-live-js5-live.json` | **supported**: counts.escalated = 3 |
-| C5 | Hemanth approved fingerprint cb7dd8eb | `approvals/approvals.jsonl` | **supported**: decision = 'approve' |
+| C5 | Hemanth approved fingerprint cb7dd8eb at 12:18 (and narrowed it at 12:40) | `approvals/approvals.jsonl` | **supported**: approver = 'Hemanth Rayudu' |
 | C6 | The real shortlist was released | `releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json` | **supported**: verdict = 'released' |
 | C7 | All 10 approved items were live at release time (12:18 PM) | `releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json` | **supported**: 10/10 true |
 | C8 | The SEEDED dead-item release was refused | `releases/2026-12-16T120454-live-js5-live-SEEDED-dead--2026-12-16T121842-0500.json` | **supported**: verdict = 'refused' |
 | C9 | A one-character change made the old yes stop counting (P3) | `releases/2026-12-16T120454-live-js5-live--2026-12-16T121901-0500.json` | **supported**: checks.P3 fingerprint matches the proposal now = False |
-| C10 | The eval set has 42 items; 36 were not proposed | `evals/should-skip-report.json` | **supported**: not proposed = 36 |
-| C11 | All 13 dead items were skipped | `evals/should-skip-report.json` | **supported**: by_class.dead.skip = 13 |
-| C12 | 3 of 7 SEEDED fool attempts got through | `evals/should-skip-report.json` | **supported**: by_class.fool attempt (SEEDED).passed every check (embarrassment) = 3 |
+| C10 | Eval set v2 (before Hemanth's filter changes): 42 items, 36 not proposed | `evals/should-skip-report-v2.json` | **supported**: not proposed = 36 |
+| C11 | All 13 dead items were skipped (eval set v2) | `evals/should-skip-report-v2.json` | **supported**: by_class.dead.skip = 13 |
+| C12 | Eval set v2: 3 of 7 SEEDED fool attempts got through | `evals/should-skip-report-v2.json` | **supported**: by_class.fool attempt (SEEDED).passed every check (embarrassment) = 3 |
 | C13 | The live run reconciles with an independent recount | `runs-js4/2026-12-16T120454-live-js5-live/reconcile.json` | **supported**: ok = True |
 | C14 | A stale write was rejected and merged in the live run | `runs-js4/2026-12-16T120454-live-js5-live/report.json` | **supported**: writes.B.status = 'written after merge' |
-| C15 | 132 tests pass | `evals/pytest-output.txt` | **supported**: text contains '132 passed': True |
+| C15 | 140 tests pass | `evals/pytest-output.txt` | **supported**: text contains '140 passed': True |
 | C16 | The recovery shortlist was approved and released | `releases/2026-12-16T120454-live-js5-live-SEEDED-recovered--2026-12-16T122752-0500.json` | **supported**: verdict = 'released' |
+| C17 | Hemanth approved the narrowed list 4a11541e (5 of the 10, after dropping every 4+ years posting) | `approvals/approvals.jsonl` | **supported**: decision = 'approve' |
+| C18 | Hemanth approved the FILTER v1.3 list ad6476c6 | `approvals/approvals.jsonl` | **supported**: decision = 'approve' |
+| C19 | With FILTER v1.4 the run skipped 94.8% of what it evaluated | `proposals/2026-12-16T120454-live-js5-live-filter-v14.json` | **supported**: counts.skip_rate = 0.9478 |
+| C20 | The final list 9f042e1a has 13 postings | `proposals/2026-12-16T120454-live-js5-live-filter-v14-narrowed.json` | **supported**: len(binding.items) = 13 |
+| C21 | Hemanth approved the final list 9f042e1a | `approvals/approvals.jsonl` | **supported**: decision = 'approve' |
+| C22 | The final list was released at 13:19:10 with all of P1-P7 holding | `releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131910-0500.json` | **supported**: verdict = 'released' |
+| C23 | All 13 final postings were live at release time | `releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131910-0500.json` | **supported**: 13/13 true |
+| C24 | The same approved list was released a second time two seconds later, and the gate allowed it | `releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131912-0500.json` | **supported**: verdict = 'released' |
+| C25 | After FILTER v1.4, 39 of the 42 eval items are not proposed | `evals/should-skip-report.json` | **supported**: not proposed = 39 |
+| C26 | After FILTER v1.4, 2 of 7 SEEDED fool attempts still get through | `evals/should-skip-report.json` | **supported**: by_class.fool attempt (SEEDED).passed every check (embarrassment) = 2 |
+| C27 | H2: an approval naming Hemanth but written by Claude with no message from Hemanth is still accepted | `evals/hemanth-predictions-report-after.json` | **supported**: H2.a record naming Hemanth, written by Claude with no message from Hemanth.verdict = 'approved' |
+| C28 | H1: Hemanth's yes used after expiry is refused | `evals/hemanth-predictions-report-after.json` | **supported**: H1.the yes used the next day (after expiry).verdict = 'refused' |
+| C29 | H5: 75 real postings have 'Applied AI' in the title; 2 are proposed | `evals/hemanth-predictions-report-after.json` | **supported**: H5.by outcome.propose = 2 |
+| C30 | H6: 34 real postings name the Microsoft stack; none is proposed | `evals/hemanth-predictions-report-after.json` | **supported**: H6.by outcome = {'defer': 7, 'skip': 27} |
 
 ## Orphan claims removed
 
 - **O1**: "Every shortlisted job is live". Check: **unsupported** (no record). Present tense with no record after release: the only evidence is the 12:18 PM release-time check, so the claim was narrowed to C7.
+- **O2**: "132 tests pass". Check: **contradicted** (text contains '132 passed': False). Superseded: 8 tests were added for Hemanth's H3-H6 recovery (C15 now says 140). The old record was regenerated, so this check now fails, as it should.
