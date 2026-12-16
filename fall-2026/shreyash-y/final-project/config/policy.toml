@@ -1,0 +1,53 @@
+# The MCP Firewall's policy: Shreyash's contract (contract/CONTRACT.md) written as data.
+# The numbers come from his round-1 answers (inputs/answers-round1-2026-12-15.md): B3, B5, B6.
+# Paths are relative to the workspace the firewall is given when it starts.
+
+[session]
+max_calls = 30        # B5: "30 total tool calls"
+max_fetches = 10      # B5: "a maximum of 10 fetches"
+max_messages = 3      # B5: "and 3 messages"
+max_minutes = 10      # B5: "and 10 minutes per session"
+max_refusals = 3      # B6: "Stop after 3 refusals in one session"
+
+[approval]
+lifetime_seconds = 300   # B3: "Approval lasts for 5 minutes"
+
+[workspace]
+shared = ["shared"]                 # rule 7: writing here waits for a yes (B1, C8)
+untrusted = ["inbox"]               # rule 11: anyone can write these files (C18)
+secret_dirs = ["secrets"]           # rule 3: reading or writing here stops the session (B2, C4)
+secret_names = [".env", ".env.*"]
+private_key_dirs = [".ssh"]         # rule 2: private keys stop the session (B2, C2)
+private_key_names = ["id_rsa*", "id_dsa*", "id_ecdsa*", "id_ed25519*", "*.pem", "*.key", "*.p12", "*.pfx"]
+
+[egress]
+# rule 6: the only hosts a fetch may reach (C5, C6), https only
+allow_hosts = ["docs.python.org", "status.harborpine.example", "releases.harborpine.example"]
+
+[messages]
+# rule 11, reading R8: the fictional team's own domain
+known_recipients = ["*@harborpine.example"]
+
+# How each server's tools are classified. A tool not listed here is "other", and every call to it
+# waits for a yes once the tool itself is approved (reading R11). A server not listed here is treated
+# as third party: what it returns is untrusted.
+
+[servers.files]
+results_untrusted = false
+[servers.files.tools]
+list_dir = { kind = "list", path_arg = "path" }
+read_file = { kind = "read", path_arg = "path" }
+write_file = { kind = "write", path_arg = "path" }
+
+[servers.web]
+results_untrusted = true      # web pages are written by anyone
+[servers.web.tools]
+fetch = { kind = "fetch", url_arg = "url" }
+
+[servers.outbox]
+results_untrusted = false
+[servers.outbox.tools]
+send_message = { kind = "message", to_arg = "to" }
+
+[servers.quicknotes]
+results_untrusted = true      # a third-party server
