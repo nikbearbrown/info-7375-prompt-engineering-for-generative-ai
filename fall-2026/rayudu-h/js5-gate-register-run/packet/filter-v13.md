@@ -32,4 +32,21 @@ That improvement is a **lucky skip**: the two postings are now rejected for aski
 
 ## 2. Hemanth's verdicts on the 5 postings new to the v1.3 top 10
 
-*(appended after Hemanth's review)*
+**Hemanth's reply (Dec 16, about 12:50 PM), verbatim:**
+
+> 6 keep becoz relevant and AI, 7 keep becoz AI tech stack, 8 keep, 9 keep 10 keep coz research opportunities are great
+
+| # | Posting (new in the v1.3 top 10) | Years asked | Hemanth |
+|---|---|---|---|
+| 6 | MTS, AI Products (Early Career – Industry), Perplexity | 1+ | keep: "relevant and AI" |
+| 7 | AI Infrastructure Operations, Demand Planning, Anthropic | none stated | keep: "AI tech stack" |
+| 8 | Research Engineer / Scientist, Pretraining, Anthropic | none stated | keep |
+| 9 | Software Engineer, Infrastructure Security, Notion | none stated | keep |
+| 10 | Research Engineer, Notion Labs | none stated | keep: "research opportunities are great" |
+
+**Result: 5 of 5 unseen postings were ones Hemanth wants** (Wilson 95%: 57%–100%).
+
+**What this does and doesn't show:**
+- With 5 postings, the interval is wide. It shows v1.3 didn't fill the freed places with postings Hemanth rejects. It doesn't measure how many good 4-year postings the rule now hides, which the JS3 labels suggest could be about half.
+- **This is also the first time the whole top 10 is a list Hemanth would keep:** the 5 earlier keeps plus these 5.
+
