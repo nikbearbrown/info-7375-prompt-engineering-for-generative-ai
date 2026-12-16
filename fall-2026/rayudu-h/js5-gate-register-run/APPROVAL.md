@@ -2,7 +2,7 @@
 
 > **Authorship.** Claude Code (Opus 5.5) drafted this on Dec 11, 2026, at Hemanth's request ("yes, start JS5"), from the data in `memory/notes.json` (JS4's notes, version 4). **No gate code existed while it was written**; the gate code is committed after this file. Every decision in section 8 is a **proposal until Hemanth accepts or changes it**.
 >
-> **Status:** draft, awaiting Hemanth.
+> **Status:** **accepted by Hemanth as written**, Dec 16, 2026. He accepted the plan that took D1–D6 as written with "ok lets do it". JS5 is late: it was due Dec 13, and Canvas still accepts late submissions. No gate code existed before this acceptance was committed.
 
 A shortlist is a **proposal**. Somebody has to be accountable for acting on it. This file says what a yes is a yes *to*, who may give it, and when it stops counting.
 
@@ -123,12 +123,12 @@ At release, the gate ends in exactly one of these:
 
 | # | Decision | Default proposed by Claude | Hemanth |
 |---|---|---|---|
-| D1 | Who may approve | Hemanth Rayudu only, in chat, naming the fingerprint | *awaiting* |
-| D2 | When a proposal expires | 24 hours after it is built | *awaiting* |
-| D3 | Attention budget | 10 items per review | *awaiting* |
-| D4 | Location | any US location passes; outside the US only: skip; no country: defer | *awaiting* |
-| D5 | Escalation | E1 to the DSO, E2 to the recruiter, as in section 5 | *awaiting* |
-| D6 | Relevance | no new relevance rule; the keyword-only class is measured, and Hemanth catches it at review | *awaiting* |
+| D1 | Who may approve | Hemanth Rayudu only, in chat, naming the fingerprint | accepted (Dec 16) |
+| D2 | When a proposal expires | 24 hours after it is built | accepted (Dec 16) |
+| D3 | Attention budget | 10 items per review | accepted (Dec 16) |
+| D4 | Location | any US location passes; outside the US only: skip; no country: defer | accepted (Dec 16) |
+| D5 | Escalation | E1 to the DSO, E2 to the recruiter, as in section 5 | accepted (Dec 16) |
+| D6 | Relevance | no new relevance rule; the keyword-only class is measured, and Hemanth catches it at review | accepted (Dec 16) |
 
 ## 9. What this gate cannot do
 
