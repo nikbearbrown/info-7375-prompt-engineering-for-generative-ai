@@ -142,3 +142,19 @@ My hand verdicts: row 31 worth, twin not_worth (FILTER.md §5 v2.1). Judge promp
 ## After: prefers vs requires, the judge (2026-12-16)
 - Actual: row 31 relevant on its retry (attempt 1 was mis-recorded, DECISIONS.md D9), twin not relevant, each for the right reason. Row 31: level passes because "the 6–10+ years appear only under preferred qualifications". Twin: level fails because "the required qualifications ask for 6–10+ years, which exceeds the 3-year maximum". The judge read the heading. Report: eval/pair/report.md, rebuild identical.
 - Prediction held: yes.
+
+## Before: controlled failure, the code lets it through (2026-12-16)
+Committed after the main, changed-field and K8 packet runs, so the approval screen has been seen on a clean packet; before the controlled trigger. One planted claim of four (claims/controlled_failure_planted.tsv): max_years_required cited with its exact value 3, sentence misreading it as Alex's experience. I planted it, so my catch is not blind; these predictions are about what the system records.
+- Expected: the packet command builds the planted packet with nothing refused, because K2 checks only that the field exists and the value matches.
+- Confidence: 90%
+- I'm wrong if: the build refuses any claim.
+
+## Before: controlled failure, the refusal is recorded (2026-12-16)
+- Expected: at approval, the planted claim sits beside max_years_required in full: 3. I refuse with approve.py refuse; approvals.tsv gets a refused line with my reason and no failed rows; no approved copy is saved; a handoff of the planted packet is held for "record".
+- Confidence: 85%
+- I'm wrong if: any of that does not happen.
+
+## Before: controlled failure, the recovery works (2026-12-16)
+- Expected: a corrected claims file, different only in line 4, gives a new packet that I approve and hand off, with an outbox copy byte-identical to it.
+- Confidence: 85%
+- I'm wrong if: the corrected packet is refused, or the handoff is held.
