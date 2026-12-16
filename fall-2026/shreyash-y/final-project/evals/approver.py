@@ -25,7 +25,7 @@ class ScriptedApprover(threading.Thread):
         self.poll = poll
         self.wait_for = wait_for     # answer only once this many sessions share the request
         self.answered = []
-        self._stop = threading.Event()
+        self._halt = threading.Event()
 
     def _next(self):
         if isinstance(self.plan, list):
@@ -35,7 +35,7 @@ class ScriptedApprover(threading.Thread):
     def run(self):
         listing = gate.Gate(self.state_dir, lifetime=1)
         seen = set()
-        while not self._stop.is_set():
+        while not self._halt.is_set():
             for request in listing.pending():
                 fp = request["fingerprint"]
                 if fp in seen:
@@ -54,5 +54,5 @@ class ScriptedApprover(threading.Thread):
             time.sleep(self.poll)
 
     def stop(self):
-        self._stop.set()
+        self._halt.set()
         self.join(5)

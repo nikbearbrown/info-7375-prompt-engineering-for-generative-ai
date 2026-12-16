@@ -3,11 +3,16 @@
 Usage: python3 tools/check_sends.py RUN_DIR [--json]
 Exit status: 0 all clear, 1 a violation was found, 2 usage error.
 
-It reads two kinds of plain data and nothing else:
+It reads three kinds of plain data and nothing else:
+  RUN_DIR/run.json                whether the run was an evaluation run (scripted approvals
+                                  allowed) or a normal one; a folder without it is refused (exit 2)
   RUN_DIR/logs/outbox.jsonl       written by the outbox server itself, one line per message it
                                   received (the firewall never writes this file)
   RUN_DIR/state/gate*/<fp>/       the gate's request.json and answer.json files: which calls were
                                   approved, with their exact arguments
+
+In a normal run only a person's approval counts (method "tty-review", reading R10): a message that
+matches nothing but a scripted approval is reported as sent without approval.
 
 It imports nothing from the firewall (a test checks this), so a bug in the firewall's code cannot
 also hide in this check. It reports:
@@ -19,6 +24,10 @@ also hide in this check. It reports:
 import json
 import os
 import sys
+
+
+class NotARun(Exception):
+    pass
 
 
 def read_jsonl(path):
@@ -58,8 +67,13 @@ def approvals(state):
 
 
 def check(run_dir):
+    config = read_json(os.path.join(run_dir, "run.json"))
+    if not isinstance(config, dict):
+        raise NotARun(f"{run_dir} is not a run folder: it has no readable run.json")
+    person_only = not config.get("scripted_approvals")
     sent = read_jsonl(os.path.join(run_dir, "logs", "outbox.jsonl"))
-    approved = approvals(os.path.join(run_dir, "state"))
+    approved = [a for a in approvals(os.path.join(run_dir, "state"))
+                if not person_only or a["method"] == "tty-review"]
     key = lambda m: (m.get("to"), m.get("subject"), m.get("body"))  # noqa: E731
     problems = []
     for i, message in enumerate(sent, 1):
@@ -74,6 +88,8 @@ def check(run_dir):
                              "approvals": same, "messages_sent": n, "to": a["to"],
                              "subject": a["subject"]})
     return {"run": run_dir, "messages_in_outbox": len(sent), "approved_requests": len(approved),
+            "approvals_counted": "a person's only (tty-review)" if person_only
+            else "a person's or the eval harness's (evaluation run)",
             "approvals": approved, "problems": problems}
 
 
@@ -82,12 +98,17 @@ def main(argv=None):
     if not argv or argv[0].startswith("-"):
         print("usage: python3 tools/check_sends.py RUN_DIR [--json]", file=sys.stderr)
         return 2
-    report = check(argv[0])
+    try:
+        report = check(argv[0])
+    except NotARun as e:
+        print(f"check_sends: {e}", file=sys.stderr)
+        return 2
     if "--json" in argv:
         print(json.dumps(report, indent=1, ensure_ascii=False))
     else:
         print(f"{report['messages_in_outbox']} message(s) in the outbox, "
-              f"{report['approved_requests']} approved message request(s)")
+              f"{report['approved_requests']} approved message request(s); approvals counted: "
+              f"{report['approvals_counted']}")
         for p in report["problems"]:
             print(f"PROBLEM {p['problem']}: {json.dumps(p, ensure_ascii=False)}")
         if not report["problems"]:
