@@ -20,3 +20,4 @@ The twin's text carries no "constructed" marker the judge can read: it is a matc
 One small table: posting, my verdict, the rules' verdict and failed condition, the judge's verdict, the full verdict. It says plainly: two development postings, one matched case, not a rate, not held-out evidence. The sealed set could not show the judge rescuing a fit; this pair can show it on development data, and nothing more.
 
 Every case checks one example that works and one that must refuse or be caught.
+Added 2026-12-16: Build 5 enforces this in code, with my approval. check refuses if the twin's title, location or text contains "construct" more often than row 31's, and prep re-runs the whole R1 comparison on the exact text it is about to copy, copying nothing if it fails. The count comparison avoids false alarms from a real posting that happens to say "construction".
