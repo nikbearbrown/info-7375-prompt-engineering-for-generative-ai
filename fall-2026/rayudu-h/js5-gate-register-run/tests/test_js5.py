@@ -117,3 +117,10 @@ def test_narrow_is_a_new_proposal_that_needs_its_own_yes():
     assert len(n["binding"]["items"]) == 2 and n["binding"]["expires_at"] == p["binding"]["expires_at"]
     n["proposal_id"] = "p1"                                   # even under the same name, the old yes doesn't ride
     assert gate.predicate(n, [rec], "run-1", NOW)["verdict"] == "refused"
+
+
+def test_filter_cannot_tell_is_deferred_not_skipped():
+    from js3 import filterdoc
+    entry = {"title": "ML Engineer", "location": "Boston, MA", "status": "listed", "status_source": "run-1"}
+    a = gate.assess(entry, "Python, SQL.", filterdoc.load(), "run-1")       # under 200 characters: R13
+    assert a["outcome"] == "defer" and a["decided_by"] == "G0"

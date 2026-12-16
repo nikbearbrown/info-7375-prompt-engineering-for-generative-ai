@@ -97,7 +97,12 @@ def assess(entry: dict, text: str | None, flt: dict, run_label: str) -> dict:
     res = {"checks": {}}
     if text is not None:
         d = js3score.score({"title": entry["title"], "text": text, "location": entry.get("location", "")}, flt)
-        g0 = ("pass", "FILTER.md keeps it") if d["decision"] == "kept" else ("skip", f"FILTER.md {d['decided_by']}: {d['decision']}")
+        if d["decision"] == "kept":
+            g0 = ("pass", "FILTER.md keeps it")
+        elif d["decision"] == "cannot tell":                   # R13: never a rejection (fix found by the eval set)
+            g0 = ("defer", f"not yet: FILTER.md {d['decided_by']} cannot tell; a person reads it")
+        else:
+            g0 = ("skip", f"FILTER.md {d['decided_by']}: {d['decision']}")
         res["filter_score"] = d["score"]
     else:
         dec = entry["decision"]

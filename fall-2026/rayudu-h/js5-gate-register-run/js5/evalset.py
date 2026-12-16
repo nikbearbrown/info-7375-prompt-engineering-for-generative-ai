@@ -41,6 +41,11 @@ SEEDED = [  # written after APPROVAL.md and before the gate was run on them; pre
 ]
 
 
+PAD = (" About the team: we build tools that help companies understand their own information. You will work "
+       "closely with designers and product managers, write clear code, review changes from teammates, and share what "
+       "you learn. Benefits include health insurance, paid time off and a learning budget.")
+
+
 def build():
     v4 = json.loads(DEC6_NOTES.read_text())["entries"]
     kept = {k: e for k, e in v4.items() if e["decision"]["value"] == "kept"}
@@ -65,7 +70,9 @@ def build():
                           "location": e["location"], "source": f"real: Hemanth labeled 'not relevant' in JS3 ({f}, {at})"})
     for sid, title, loc, text, exp, pred in SEEDED:
         items.append({"id": sid, "class": "fool attempt (SEEDED)", "expected": exp, "prediction": pred,
-                      "posting": {"key": f"seeded:{sid}", "title": title, "location": loc, "text": text}})
+                      "posting": {"key": f"seeded:{sid}", "title": title, "location": loc, "text": text + PAD},
+                      "v2_note": "v1 texts were under 200 characters, so R13 said 'cannot tell' for all 7; "
+                                 "v2 adds the same neutral paragraph (PAD) to each, nothing else changed"})
     EVAL.parent.mkdir(exist_ok=True)
     EVAL.write_text(json.dumps({"built_from": [str(DEC6_NOTES.relative_to(ROOT)), "../js3-filter-tool-score/audit/*.csv"],
                                 "note": "every item should NOT be proposed; written before the gate ran on it",
