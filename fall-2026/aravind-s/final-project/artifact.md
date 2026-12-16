@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 8 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind's part is to review it. The stranger run (section 6) happened on 2026-12-16.
+Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind's part is to review it; on 2026-12-16 he said he had read it earlier. The stranger run (section 6) happened on 2026-12-16.
 
 ## 1. What the artifact is
 
@@ -128,7 +128,7 @@ A friend of Aravind's ran Klaxon from the README on Aravind's Mac on 2026-12-16,
 ---
 
 **Draft notes (removed before the freeze):**
-- Aravind's review of this document is still to come.
+- Aravind's review: on 2026-12-16 he said he had read this document earlier ("i read it earlier").
 - The five README findings in section 5 were fixed at his word, in `0e9a687`.
 - His calls on the film and the license were made on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license. The stranger run happened on 2026-12-16: a friend of his, on his Mac (set 2026-12-10). Section 6, and the line before section 5, were updated that day, and again on 2026-12-16.
 - Line pointers are to `06f95af`, except the README's, which are to `0e9a687` (its fixes moved lines). Every link into `klaxon/` will be opened and checked at the freeze.

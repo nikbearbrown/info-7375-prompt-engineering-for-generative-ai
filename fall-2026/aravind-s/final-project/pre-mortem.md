@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 6 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is entry 1, his prediction (`19d2f28`), quoted as he typed it, and entry 2, his demo prediction (`75ec1f7`), quoted the same way; his review of this draft is still to come.
+Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is entry 1, his prediction (`19d2f28`), quoted as he typed it, and entry 2, his demo prediction (`75ec1f7`), quoted the same way; on 2026-12-16 he said he had read this draft earlier.
 
 This pre-mortem was put together in December, after the runs. So each entry says when its failure was first predicted, and where. A prediction counts only if its record is older than the run that showed the failure. Where the first record came later, or there is none, the entry says so.
 
@@ -343,7 +343,7 @@ Run on 2026-12-08, offline and read-only, in the Klaxon repo at `06f95af`, from 
 ---
 
 **Draft notes (removed before the freeze):**
-- Aravind's review of this draft is still to come. Entries 1 and 2 are his words; the rest is drafted from the records.
+- Aravind's review: on 2026-12-16 he said he had read this draft earlier ("i read it earlier"). Entries 1 and 2 are his words; the rest is drafted from the records.
 - The title line of his 2026-12-03 prediction is left out of the quote, because it holds a dash this packet's style does not use. He may want it quoted whole.
 - 4.5: line 12 of DECISIONS.md was fixed at his word in `72c4421`, after `06f95af`. Links here were checked at `06f95af`, where the line still holds the path; the freeze's copy should be `72c4421` or later.
 - Contradiction: the demo run began at 23:01:01 UTC by its `run.json`, and at 23:01:02 by STATUS.md:1261 and its folder's name. This draft uses `run.json`'s.

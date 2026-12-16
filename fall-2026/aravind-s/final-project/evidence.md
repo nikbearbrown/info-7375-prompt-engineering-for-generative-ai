@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 7 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part, a review of this document, is still to come.
+Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of this document; on 2026-12-16 he said he had read it earlier.
 
 This document holds the results behind the success criteria in [brief.md](brief.md), section 6. Each claim points to a saved record or to a command that can be run again, and to a check that could have disagreed with it.
 
@@ -325,7 +325,7 @@ Of the 70 settled verdicts on a diagnosis, 24 are his labels [human] and 46 the 
 ---
 
 **Draft notes (removed before the freeze):**
-- Aravind's review of this document is still to come.
+- Aravind's review: on 2026-12-16 he said he had read this document earlier ("i read it earlier").
 - The link to [pre-mortem.md](pre-mortem.md) was checked: its section 2 quotes his prediction and compares it with this run. [audit-note.md](audit-note.md) does not exist yet: check that link when it does.
 - Links into `klaxon/` point to the copy added at the freeze (Dec 18). Each linked path and line exists at `06f95af` (checked with `git cat-file -e`); if the copy is of a later commit, check the line anchors again.
 - Privacy: DECISIONS.md line 12's path with the Mac user name was taken out at his word in `72c4421` (2026-12-08), after the checks above ran at `06f95af`. Old commits keep it.

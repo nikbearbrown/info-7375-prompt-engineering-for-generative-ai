@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 5 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of all of it, and it is still to come. All of it is drafted from the record: `gate.jsonl` and its `damage_shown`, `make repair-apply`, `make label`, week 4's three expired requests, and his words on each push and live run (the packet's table, [STATUS.md](klaxon/docs/STATUS.md#L1218)).
+Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of all of it; on 2026-12-16 he said he had read it earlier. All of it is drafted from the record: `gate.jsonl` and its `damage_shown`, `make repair-apply`, `make label`, week 4's three expired requests, and his words on each push and live run (the packet's table, [STATUS.md](klaxon/docs/STATUS.md#L1218)).
 
 These gates were written down in December, after the build. Each part cites the earliest dated record that set it. His decisions came first, and Claude Code wrote the code and the tests to fit them.
 
@@ -142,7 +142,7 @@ From the book. Chapter 13 says a matching digest "says the record was written ag
 ---
 
 **Draft notes (removed before the freeze):**
-- Aravind's review of all of it is still to come.
+- Aravind's review: on 2026-12-16 he said he had read all of it earlier ("i read it earlier").
 - Not recorded in his words: the OK for fault 5's rerun on 2026-11-01 (DECISIONS says "at his word" only, [L594](klaxon/docs/DECISIONS.md#L594)).
 - The push that put `ed97276` on `main` had no line in DECISIONS. At his call ("Add it, dated late", 2026-12-09), DECISIONS records it late, from that session's transcript: his "Yes, push" at 2026-12-07 01:21 UTC. It was committed in `cd6bbe2`.
 - CI's push runs on `main` (`gh run list --branch main --limit 14`) showed four more pushes since 2026-12-03 with no line in DECISIONS: `6b8b031`, `b3708f0`, `15e6823` and `212ffbf`. At his word ("Yes, add them", 2026-12-09), DECISIONS records them late, each checked against its session's transcript. They were committed in `cd6bbe2`.

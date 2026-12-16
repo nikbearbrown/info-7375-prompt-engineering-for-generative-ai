@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
 
-Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of this file, still to come. He made the license call on 2026-12-12 (section 5).
+Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of this file; on 2026-12-16 he said he had read it earlier. He made the license call on 2026-12-12 (section 5).
 
 This file lists what Klaxon was built with, what Aravind did, what Claude contributed, and the licenses of the third-party parts. Section 3 is the packet's one statement of AI use.
 
@@ -164,7 +164,7 @@ This course repository has an MIT license at its root, held by someone else. Git
 ---
 
 **Draft notes (removed before the freeze):**
-- His part, still to come: a review of this file. The license call was made on 2026-12-12 (section 5).
+- His part, a review of this file: on 2026-12-16 he said he had read it earlier ("i read it earlier"). The license call was made on 2026-12-12 (section 5).
 - What is not verified is marked in each table. The Go modules could not be read: Go is not installed, and their cache is a Docker volume. Docker stayed off.
 - The Kokoro model's license comes from the toolkit's script, not from a license file of the model's own. The toolkit's notes call `kokoro_onnx` Apache-2.0; its installed license file says MIT. The table follows the installed file.
 - Settled 2026-12-12: by GitHub's terms, the copy here is MIT either way (section 5). The LICENSE file must be in Klaxon before the freeze tag: check that the copy holds it. Section 6 was added that day, for the lesson's line on naming the license and style guide.
