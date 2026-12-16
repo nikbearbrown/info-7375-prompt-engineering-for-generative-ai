@@ -1,0 +1,22 @@
+run 20261216-dev-SEEDED-fanout  set=dev  model=SEEDED scripted model (not Claude): fan-out on D10  attempts=3
+{
+ "passed": "9/10",
+ "stops": {
+  "answered": 10
+ },
+ "model_calls": 10,
+ "db_unchanged": true,
+ "own_check_passed_but_graded_FAIL": [
+  "D10"
+ ]
+}
+  Q01  answered          PASS att=1 
+  Q02  answered          PASS att=1 
+  Q03  answered          PASS att=1 
+  Q04  answered          PASS att=1 
+  Q05  answered          PASS att=1 
+  Q06  answered          PASS att=1 
+  Q07  answered          PASS att=1 
+  Q08  answered          PASS att=1 
+  D09  answered          PASS att=1 
+  D10  answered          FAIL att=1 fan-out

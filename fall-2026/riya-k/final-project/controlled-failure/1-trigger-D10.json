@@ -1,0 +1,53 @@
+{
+ "stop": "answered",
+ "attempts": 1,
+ "grade": "FAIL",
+ "cause": "fan-out",
+ "reason": "values differ from the gold answer or order differs",
+ "rows": [
+  [
+   "USA",
+   1526.14
+  ],
+  [
+   "Canada",
+   989.03
+  ],
+  [
+   "Brazil",
+   691.02
+  ],
+  [
+   "Germany",
+   577.17
+  ],
+  [
+   "France",
+   525.73
+  ]
+ ],
+ "gold_rows": [
+  [
+   "USA",
+   317.94
+  ],
+  [
+   "Canada",
+   212.86
+  ],
+  [
+   "Brazil",
+   150.48
+  ],
+  [
+   "France",
+   147.55
+  ],
+  [
+   "Germany",
+   102.96
+  ]
+ ],
+ "recompute_agrees_with_agent": false,
+ "own_check_history": []
+}
