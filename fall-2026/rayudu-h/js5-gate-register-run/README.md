@@ -126,7 +126,7 @@ Not checked:  relevance: 2 of 7 fakes (London written only in the text; a Soluti
 Not claiming: that this list is right for a real person; that approving proves I read each posting;
               that any escalation was answered (no DSO or recruiter was contacted); that SEEDED
               runs happened in the wild; that the agent applied anywhere (it can't)
-Signed or withheld: ____________ (awaiting Hemanth)
+Signed or withheld: Signed — Hemanth Rayudu, Dec 16, 2026 ("Sign it: Hemanth Rayudu, Dec 16, 2026", typed in chat)
 ```
 
 ## Driver's seat
