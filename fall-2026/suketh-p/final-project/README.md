@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-15, 12:16 EST)
+## Where it stands (2026-12-15, 20:24 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 383 tests ([log](evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
@@ -30,12 +30,13 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 - **This README's commands.** Run as written, each printed what this README says it should:
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt));
   - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)).
+- **Stranger run.** On 2026-12-15, a classmate who did not help build Fine Print followed this README from a clean copy at commit `2232bbc2` with Python 3.13.3. Every command printed what this README says. Running the replay again with the same run ID was refused, as designed, so the README now shows which value to change for a second run ([STRANGER-RUN.md](STRANGER-RUN.md)).
+- **Open-status check.** On 2026-12-15 at 20:03 EST, with the student's approval, 5 requests found all 14 postings that need a verdict still open ([runs/2026-12-15-open-1/open-status.json](runs/2026-12-15-open-1/open-status.json); the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md)). Fine Print then made the four review pages ([proposals/](proposals/)).
 
 **Not run yet:**
-- **The gate session.** 14 held-out postings need the student's verdict: L45, the one that came out worth a look, and the 13 that came out needs a person. Two steps remain:
-  - their open status must be checked. Request L1 ([approvals/REQUEST-L1.md](approvals/REQUEST-L1.md)) asks for at most 5 requests: the Ashby board listings for Notion and OpenAI, and the Greenhouse addresses of three postings. It awaits the student's approval.
-  - the student must then give each verdict at the gate, within six hours of the check. 13 of the 14 carry a sponsorship unknown, which the student must acknowledge before that posting can be shortlisted.
-- **The stranger run** is planned for 2026-12-15 at 1:00 pm ET.
+- **The gate session.** The student's verdicts on the 14 postings: L45, the one that came out worth a look, and the 13 that came out needs a person.
+  - They must come before 02:02 EST on 2026-12-16, six hours after the check.
+  - 13 of the 14 carry a sponsorship unknown, which the student must acknowledge before that posting can be shortlisted.
 
 ## What changed since the October pitch
 
@@ -73,7 +74,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 
 ## Get it: this folder only
 
-The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 11 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
+The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 13 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print
@@ -117,19 +118,19 @@ These read only files in this folder: no network, no Claude. Each `--run-id` and
 python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
 ```
 
-It should end with `same decisions: yes`: the 30 held-out decisions come out the same from the saved replies.
+It should end with `same decisions: yes`: the 30 held-out decisions come out the same from the saved replies. To run it again, change the run ID, for example to `--run-id my-replay-2`. A run ID that already exists is refused, and nothing is read.
 
 ```bash
 python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md
 ```
 
-It should print `FAIL: 17 of 19 scored rows agree (18 needed)`, the result in [eval/REPORT.md](eval/REPORT.md).
+It should print `FAIL: 17 of 19 scored rows agree (18 needed)`, the result in [eval/REPORT.md](eval/REPORT.md). That FAIL is expected: it is this project's held-out result, so seeing it means the replay reproduced it. To score a second replay, change `--run` and `--out`, for example to `--run runs/my-replay-2` and `--out eval/my-report-2.md`. An existing report is never replaced.
 
 ```bash
 python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1
 ```
 
-It should print `6 of 6 planted faults caught`.
+It should print `6 of 6 planted faults caught`. To run it again, change the run ID, for example to `--run-id my-deliberate-2`.
 
 ## Commands
 
@@ -170,6 +171,8 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `design/`: Claude Code's design and the build plans that the code cites, copied in on 2026-12-15 ([design/README.md](design/README.md)).
 - `labels/`: the labelling page, the label template and the student's labels (`labels.tsv`).
 - `approvals/`: each request and the student's approval for each live step.
+- `proposals/`: the gate's review pages and, once the student decides, the log of every decision.
+- `STRANGER-RUN.md`: the stranger run, with the walkthrough word for word.
 - `evidence/test-runs/`: every test run's log.
 - `packet/`: the packet documents written so far.
 - `FRICTIONAL.md`: the student's journal.
