@@ -63,23 +63,48 @@ class StrictModeError(Exception):
 
 PROMPT_HEADER = """You are investigating a single failure in a small demo service.
 
-Below is ALL of the evidence: the service's logs, its traces, and its deploy history.
-This is everything you get. There are no tools and no follow-up questions.
+Below is the evidence available to you: the service's logs, its traces, and its deploy
+history. There are no tools and no follow-up questions.
 
-Answer in exactly this format, and nothing else:
+Reply with a single JSON object and nothing else. No preamble, no headings, no code
+fence, no commentary. The object has exactly these keys:
 
-DIAGNOSIS: <one sentence naming the cause, or exactly "I don't know yet">
-EVIDENCE: <the log lines, spans or deploys you relied on, one per line, quoted>
+{"diagnosis": "<one sentence naming the cause>", "evidence": ["<quoted line>", ...]}
 
-If the evidence below does not identify a cause, say "I don't know yet" rather than
-choosing the most likely-sounding explanation.
+Rules for "diagnosis":
+  - one sentence that names the cause, in prose;
+  - or the exact string "I don't know yet" if the evidence does not identify a cause.
+  - Never a heading, a label, or a section title. "ANALYSIS", "Summary" and the like
+    are not diagnoses and will be discarded.
+
+Prefer "I don't know yet" to the most likely-sounding explanation.
 """
 
 PROMPT_FOOTER = """
 === END OF EVIDENCE ===
 
-Answer now, in the format given above.
+Reply now with the JSON object described above, and nothing else.
 """
+
+#: The exact abstention string the prompt asks for. Detection still goes through the
+#: shared rule in harness.detect_abstention so both arms are judged identically.
+ABSTENTION_PHRASE = "I don't know yet"
+
+#: A diagnosis must be prose. Anything shorter than this is a label, not a sentence.
+#: "I don't know yet" is four words, so this cannot reject a legitimate abstention.
+MIN_DIAGNOSIS_WORDS = 3
+
+#: Bare section labels a model emits instead of answering. Compared after stripping
+#: decoration and punctuation and lowercasing. These are parse failures, not answers.
+BANNER_WORDS = frozenset([
+    "analysis", "diagnosis", "evidence", "summary", "findings", "key findings",
+    "conclusion", "conclusions", "answer", "result", "results", "response",
+    "observations", "root cause", "root cause analysis", "explanation", "reasoning",
+    "notes", "output", "report", "none", "n/a", "na", "tbd", "unknown", "null",
+])
+
+#: Characters models use to decorate a heading: "=== ANALYSIS ===", "## Summary", "**X**".
+DECORATION = "=#*_-–—~`:•· \t"
 
 
 # ------------------------------------------------------------------- evidence
@@ -206,23 +231,115 @@ def build_prompt(bundle, max_chars=DEFAULT_MAX_CHARS):
 # ---------------------------------------------------------------- the one call
 
 
-def extract_diagnosis(text):
-    """Pull the one-sentence diagnosis out of the response, deterministically.
+def _json_objects(text):
+    """Every balanced ``{...}`` run in ``text``, outermost first, in order of appearance.
 
-    Prefers the ``DIAGNOSIS:`` line the prompt asks for; falls back to the first
-    non-empty line so that a model that ignores the format is still scored on
-    something it actually said rather than on nothing.
+    Scans rather than regexes so nested objects survive. Quotes and escapes are tracked
+    so a brace inside a string does not end the object.
+    """
+    found = []
+    depth = 0
+    start = None
+    in_string = False
+    escaped = False
+    for index, char in enumerate(text):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            if depth == 0:
+                start = index
+            depth += 1
+        elif char == "}":
+            if depth:
+                depth -= 1
+                if depth == 0 and start is not None:
+                    found.append(text[start:index + 1])
+                    start = None
+    return found
+
+
+def is_not_a_diagnosis(candidate):
+    """Why ``candidate`` is not a diagnosis, or ``None`` if it is one.
+
+    A heading, a banner, a bare label or an empty string is a PARSE FAILURE. It is not
+    an answer and it is not an abstention — the model did not decline, it failed to
+    answer in the shape it was asked for. Scoring one of these as a diagnosis is how
+    "=== ANALYSIS ===" came to be measured as a cause.
+    """
+    if candidate is None:
+        return "no diagnosis field in the response"
+    if not isinstance(candidate, str):
+        return "diagnosis was %s, not a string" % type(candidate).__name__
+    text = candidate.strip()
+    if not text:
+        return "diagnosis was empty"
+
+    bare = text.strip(DECORATION).strip()
+    if not bare:
+        return "diagnosis was decoration only (%r)" % text[:60]
+
+    # "=== ANALYSIS ===", "## Summary", "**Findings**": decoration on both ends.
+    decorated = text != bare and text[:1] in DECORATION and text[-1:] in DECORATION
+    flattened = " ".join(bare.lower().replace(":", " ").split())
+    if flattened in BANNER_WORDS:
+        return "diagnosis was the section label %r, not a sentence" % text[:60]
+    if decorated and len(bare.split()) <= 4:
+        return "diagnosis was a heading (%r), not a sentence" % text[:60]
+    if len(bare.split()) < MIN_DIAGNOSIS_WORDS:
+        return "diagnosis was %d word(s) (%r); a diagnosis is a sentence" % (
+            len(bare.split()), text[:60])
+    if not any(char.isalpha() for char in bare):
+        return "diagnosis contained no letters (%r)" % text[:60]
+    return None
+
+
+def extract_diagnosis(text):
+    """Return ``(diagnosis, parse_failure)``. Exactly one of the two is ``None``.
+
+    The prompt asks for a single JSON object. This accepts that, a fenced block, or a
+    JSON object embedded in prose — and **rejects everything else**. There is no
+    first-line fallback: a response that is not a diagnosis is a parse failure, recorded
+    as such with the raw text preserved, and is never scored as an answer.
     """
     if text is None:
-        return None
-    for line in str(text).splitlines():
-        stripped = line.strip()
-        if stripped.lower().startswith("diagnosis:"):
-            return stripped.split(":", 1)[1].strip() or None
-    for line in str(text).splitlines():
-        if line.strip():
-            return line.strip()
-    return None
+        return None, "the adapter returned no text"
+    raw = str(text)
+    if not raw.strip():
+        return None, "the adapter returned an empty response"
+
+    candidates = _json_objects(raw)
+    saw_object = False
+    first_reason = None
+    for blob in candidates:
+        try:
+            parsed = json.loads(blob)
+        except ValueError:
+            continue
+        if not isinstance(parsed, dict) or "diagnosis" not in parsed:
+            continue
+        saw_object = True
+        reason = is_not_a_diagnosis(parsed.get("diagnosis"))
+        if reason is None:
+            return parsed["diagnosis"].strip(), None
+        if first_reason is None:
+            first_reason = reason
+
+    if saw_object:
+        return None, first_reason
+    if candidates:
+        return None, "a JSON object was present but carried no 'diagnosis' key"
+    return None, (
+        "the response was not the JSON object the prompt asked for (began %r)"
+        % raw.strip()[:80]
+    )
 
 
 def leakage_terms(scenario_id=None, family=None, true_cause=None, bundle_dir=None):
@@ -360,34 +477,104 @@ def context_check(record):
     Nothing here corrects anything; it records the comparison so the gap cannot pass
     unnoticed. The token estimate is crude by design and is labelled as an estimate.
     """
-    reported = record.get("tokens", {}).get("input")
+    measured = record.get("tokens", {}).get("input")
     estimate = max(1, record["prompt_chars"] // CHARS_PER_TOKEN_ESTIMATE)
     out = {
-        "prompt_chars": record["prompt_chars"],
-        "estimated_prompt_tokens": estimate,
-        "estimate_basis": "%d characters per token, crude" % CHARS_PER_TOKEN_ESTIMATE,
-        "input_tokens_reported": reported,
-        "context_window": None,
+        # MEASURED: counted by this process or reported by the provider.
+        "prompt_chars_measured": record["prompt_chars"],
+        "input_tokens_measured": measured,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": None,
+        # ESTIMATED: derived from a heuristic. Never a token count.
+        "prompt_tokens_estimated": estimate,
+        "estimate_basis": (
+            "%d characters per token; a crude heuristic, not a tokenizer. Used only to "
+            "raise the question of coverage, never as a token count."
+            % CHARS_PER_TOKEN_ESTIMATE
+        ),
+        "fraction_of_bundle_read_estimated": None,
         "truncation_suspected": None,
     }
     effective = record.get("parameters_effective") or {}
     for key in ("num_ctx", "context_length", "n_ctx"):
         if isinstance(effective.get(key), int):
-            out["context_window"] = effective[key]
+            out["context_window_configured"] = effective[key]
             break
-    if reported is None:
-        out["note"] = "the provider reported no input token count; truncation cannot be checked"
+    if measured is None:
+        out["note"] = (
+            "the provider reported no input token count, so coverage cannot be "
+            "measured and truncation cannot be checked"
+        )
         return out
-    out["fraction_of_estimate_read"] = round(float(reported) / estimate, 3)
-    out["truncation_suspected"] = reported < TRUNCATION_RATIO * estimate
+    out["fraction_of_bundle_read_estimated"] = round(float(measured) / estimate, 3)
+    out["truncation_suspected"] = measured < TRUNCATION_RATIO * estimate
     if out["truncation_suspected"]:
         out["note"] = (
-            "the provider reports reading ~%d tokens of an estimated ~%d: most of the "
-            "evidence never reached the model. This baseline did NOT see the same "
-            "evidence as the agent, and the comparison is not sound until the context "
-            "window is raised or the prompt is reduced." % (reported, estimate)
+            "the provider measured %d input tokens against an ESTIMATED ~%d in the "
+            "prompt, so an estimated %.0f%% of the bundle reached the model. This "
+            "baseline did not see the whole bundle; see CONTRACT-CHANGES C-007 for what "
+            "the full-bundle comparison does and does not measure. The shortfall is "
+            "measured; the bundle total is estimated."
+            % (measured, estimate, 100.0 * out["fraction_of_bundle_read_estimated"])
         )
     return out
+
+
+def timing_breakdown(record, response):
+    """Separate generation from everything that is not generation.
+
+    Ashwin wants cold start and inference kept apart. The ollama adapter surfaces
+    ``total_duration`` and ``eval_duration`` but not ``load_duration`` or
+    ``prompt_eval_duration``, so model load cannot be isolated from prompt evaluation
+    from what we are given. What CAN be stated exactly is generation time; the rest is
+    reported as one bucket under a name that says what is in it, rather than being
+    silently called "load". The warm-up call (see ``warm_up``) is what actually keeps a
+    cold start out of a scenario's number.
+    """
+    usage = response.get("usage") if isinstance(response.get("usage"), dict) else {}
+    total_ns = usage.get("total_duration_ns")
+    eval_ns = usage.get("eval_duration_ns")
+    out = {
+        "wall_seconds": record["runtime_seconds"],
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": None if eval_ns is None else round(eval_ns / 1e9, 6),
+        "provider_total_seconds": None if total_ns is None else round(total_ns / 1e9, 6),
+        "load_and_prompt_eval_seconds": None,
+        "load_seconds": None,
+        "note": (
+            "generation_seconds is the provider's eval_duration. load_and_prompt_eval_"
+            "seconds is everything else the provider counted: model load AND prompt "
+            "evaluation together, which this adapter does not separate. load_seconds is "
+            "null for that reason — it is not zero, it is unknown."
+        ),
+    }
+    if total_ns is not None and eval_ns is not None:
+        out["load_and_prompt_eval_seconds"] = round((total_ns - eval_ns) / 1e9, 6)
+    return out
+
+
+def warm_up(complete_fn, adapter, parameters=None, clock=time.monotonic, now=None):
+    """One throwaway call to pay the model-load cost before any scenario is timed.
+
+    Returns a call record of its own, marked ``purpose: "warm-up"``. It is never
+    attributed to a scenario and never counted as a result: its only job is to make sure
+    the first scenario of a run is not charged for loading the model.
+    """
+    record = call_model(
+        complete_fn, WARM_UP_PROMPT, adapter,
+        parameters=parameters, strict=False, clock=clock, now=now,
+    )[1]
+    record["purpose"] = "warm-up"
+    record["note"] = (
+        "a throwaway call made before any scenario was timed, so that model-load cost "
+        "is not folded into a scenario's runtime. Not a result; never scored."
+    )
+    return record
+
+
+#: Deliberately tiny and content-free: it must load the model without teaching it
+#: anything about the task or the evidence.
+WARM_UP_PROMPT = 'Reply with the JSON object {"ok": true} and nothing else.'
 
 
 def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
@@ -439,6 +626,7 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
         "provider_request": None,
         "provider_runtime_seconds": None,
         "context": None,
+        "timing": None,
         "model_name": None,
         "model_version": None,
         "raw_response_text": None,
@@ -495,6 +683,7 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
         record["provider_request"] = dict(response["request"])
     if response.get("runtime_s") is not None:
         record["provider_runtime_seconds"] = response["runtime_s"]
+    record["timing"] = timing_breakdown(record, response)
     usage = response.get("usage")
     if isinstance(usage, dict):
         record["tokens"] = {
@@ -571,7 +760,7 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         )
     context = call_record.get("context") or {}
     if context.get("truncation_suspected"):
-        problems.append("CONTEXT TRUNCATION: %s" % context.get("note"))
+        problems.append("PARTIAL EVIDENCE: %s" % context.get("note"))
     if call_record["parameters_requested_but_not_applied"]:
         problems.append(
             "these generation parameters were requested but the adapter does not take "
@@ -579,8 +768,22 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
             % ", ".join(sorted(call_record["parameters_requested_but_not_applied"]))
         )
     text = response.get("text")
-    diagnosis = extract_diagnosis(text)
-    abstained, abstention_reason = harness.detect_abstention(diagnosis, None)
+    diagnosis, parse_failure_reason = extract_diagnosis(text)
+    if parse_failure_reason is not None:
+        # A parse failure is NOT an abstention. The model did not decline to answer; it
+        # failed to answer in the shape it was asked for. Kept in its own bucket so it
+        # can never be counted as correct, incorrect, or a deliberate "I don't know".
+        abstained, abstention_reason = False, "not applicable: the response did not parse"
+        parse_failure = {
+            "reason": parse_failure_reason,
+            "raw_response_text": text,
+            "raw_response_chars": len(text) if text is not None else 0,
+            "note": "never scored as a diagnosis, an abstention, or a correctness outcome",
+        }
+        problems.append("PARSE FAILURE: %s" % parse_failure_reason)
+    else:
+        abstained, abstention_reason = harness.detect_abstention(diagnosis, None)
+        parse_failure = None
 
     base_run_id = run_id or ("%s-baseline" % os.path.basename(os.path.normpath(bundle_dir)))
 
@@ -619,6 +822,7 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         "exit_code": 0 if call_record["failure"] is None else 1,
         "raw_response": text,
         "diagnosis": diagnosis,
+        "parse_failure": parse_failure,
         "abstained": abstained,
         "abstention_reason": abstention_reason,
         "claims": [],

@@ -290,6 +290,32 @@ def _live_world_version(folder: str) -> str:
 # three are" tells a person what to do next -- without pasting a whole log.
 _MAX_NAMED = 8
 
+# --- C-008: which kind of thing each action may act on ---------------------
+#
+# The kinds a target can be.
+TARGET_DEPLOY = "deploy_id"
+TARGET_SERVICE = "service"
+
+#: **Data, not inference** -- the same shape as ``policy.ALLOW_LIST``: a short
+#: declared table that a reader can check against the contract by eye, rather
+#: than rules inferred from an action's name at runtime.
+#:
+#: It holds exactly the two action names this project produces.  Adding
+#: speculative entries would be guessing at actions nobody has specified, and
+#: an action nobody has specified is one nobody has decided the target rules
+#: for.  Extending this table is the deliberate act of deciding them.
+ACTION_TARGET_KIND = {
+    "revert_deploy": TARGET_DEPLOY,
+    "restart_worker": TARGET_SERVICE,
+}
+
+#: Which inventories may satisfy each kind.  A service may be known from the
+#: logs or from a span; a deploy only from the deploy list.
+_KIND_SOURCES = {
+    TARGET_DEPLOY: ("deploys/deploys.json (deploy_id)",),
+    TARGET_SERVICE: ("logs/*.log (service)", "traces/*.json (attrs.service)"),
+}
+
 
 def action_target_inventory(folder: str) -> "Dict[str, List[str]]":
     """What the run observed, as the three inventories C-004 names.
@@ -318,8 +344,9 @@ def _describe(inventory: "Dict[str, List[str]]") -> str:
     return "; ".join(parts)
 
 
-def _check_action_grounded(action: Any, folder: str) -> str:
-    """C-004: refuse an action whose target is not a thing the run observed.
+def _check_action_grounded(action: Any, folder: str, *, stage: str = "show") -> str:
+    """C-004, narrowed by C-008: the action must name a real thing *of the
+    right kind*.
 
     **Why this exists.**  ``evidence/runs/demo-integration`` proposed
     ``revert_deploy dp-0007`` against a world containing only dp-0001..dp-0003.
@@ -328,27 +355,60 @@ def _check_action_grounded(action: Any, folder: str) -> str:
     bytes behind the *reasoning* are real, and says nothing about whether the
     thing the *action* names exists.
 
-    **Existence, not correctness.**  Reverting dp-0001 would pass this and
-    still be the wrong fix.  Whether the action answers the diagnosis is the
-    judgement the person at the gate is there to make, and C-004 is explicit
-    that this check must not try to make it.  So the target is looked up in
-    every inventory rather than only the one its shape suggests: deciding that
-    ``revert_deploy`` may only target a deploy would be reasoning about whether
-    the action fits its target, which is the human's job.
+    **Type-matching, not correctness (C-008).**  C-004 looked the target up in
+    every inventory and accepted a hit anywhere, on the grounds that deciding
+    ``revert_deploy`` may only target a deploy was reasoning about whether the
+    action fits.  C-008 reverses that, and the line it draws is narrower than
+    the one C-004 refused to cross: a rollback must reference an actual
+    deployment id, because "this string exists somewhere in the world" is not
+    the same claim as "this is a deploy".  ``revert_deploy api`` names a real
+    service and still asks to revert a thing that is not a deploy.
 
-    **Unrecognised shapes are refused, deliberately.**  A target that matches
-    nothing in any inventory is refused even though the code cannot say what
-    kind of thing it was meant to be.  Three reasons, in order: C-004 says
-    "anything that resolves to nothing is refused"; a gate should fail closed,
-    because a wrong refusal costs a re-collection while a wrong pass costs a
-    person approving an action on something that is not there; and allowing
-    unclassifiable targets through would leave the hole open for exactly the
-    invented-but-plausible identifiers that opened it.
+    What stays with the human is unchanged and is the whole point: whether
+    reverting dp-0002 is the *right* call.  This function will happily ground
+    a catastrophic but well-typed action.
+
+    **Unmapped action names are refused.**  :data:`ACTION_TARGET_KIND` is the
+    declaration of which actions the gate knows how to validate; an action
+    missing from it is one nobody has decided the target rules for.  Guessing
+    the rules at runtime is the inference this table exists to avoid, and
+    waving the action through would make the table advisory.  Same fail-closed
+    reasoning as C-004, and the same shape as ``policy.ALLOW_LIST``: absent
+    means denied.
+
+    ``stage`` picks the consequence.  At ``show`` nothing has been approved
+    yet, so an ungrounded action is a failed check (exit 4) and the run is
+    rebuilt.  At ``release`` an approval exists and is being invalidated,
+    which is the same situation as fingerprint drift: exit 2, and a fresh
+    approval -- not a retry -- is required (C-008 change 1).
 
     Returns the source label the target was found in, for the log.
     """
+    refusing = EXIT_CHECK_FAILED if stage == "show" else EXIT_REFUSED
+    if stage == "show":
+        remedy = "There is no grounded action to approve"
+    else:
+        # Deliberately not "try again": the approved proposal is void and a
+        # person has to look at the new state and say yes again.  Worded to
+        # match how fingerprint drift already refuses at release.
+        remedy = (
+            "Nothing released; this approval is void and a fresh approval is required"
+        )
+
     if not isinstance(action, Mapping):
-        raise GateRefused("action must be an object (CONTRACT 2.3)", EXIT_CHECK_FAILED)
+        raise GateRefused("action must be an object (CONTRACT 2.3)", refusing)
+
+    name = action.get("name")
+    kind = ACTION_TARGET_KIND.get(name) if isinstance(name, str) else None
+    if kind is None:
+        raise GateRefused(
+            "action name %r is not in ACTION_TARGET_KIND, so the gate has no "
+            "declared rule for what it may target. Declared actions: %s. %s "
+            "(C-008)." % (name, ", ".join(sorted(ACTION_TARGET_KIND)) or "none", remedy),
+            refusing,
+            target=action.get("target"),
+            action_name=name,
+        )
 
     target = action.get("target")
     if not isinstance(target, str) or not target.strip():
@@ -358,22 +418,56 @@ def _check_action_grounded(action: Any, folder: str) -> str:
         # reason to show it to a person.
         raise GateRefused(
             "action %r has no target to check: an action must name what it acts on "
-            "(CONTRACT 2.3, C-004)" % (action.get("name"),),
-            EXIT_CHECK_FAILED,
+            "(CONTRACT 2.3, C-004). %s." % (name, remedy),
+            refusing,
             target=target,
+            action_name=name,
         )
 
     inventory = action_target_inventory(folder)
-    for source, values in inventory.items():
-        if target in values:
+    required = _KIND_SOURCES[kind]
+
+    for source in required:
+        if target in inventory[source]:
             return source
+
+    # Found, but as the wrong kind of thing.  Reported separately from "not
+    # found at all" because they call for different fixes: this one means the
+    # proposal named a real object and the wrong one.
+    elsewhere = [
+        source
+        for source, values in inventory.items()
+        if source not in required and target in values
+    ]
+    if elsewhere:
+        raise GateRefused(
+            "action %r must target a %s, but %r is a %s (found in %s), not a %s. "
+            "%s. Whether to act on it is a human judgement; whether it is the "
+            "right *kind* of thing is not (C-008)."
+            % (
+                name,
+                kind,
+                target,
+                TARGET_SERVICE if kind == TARGET_DEPLOY else TARGET_DEPLOY,
+                ", ".join(elsewhere),
+                kind,
+                remedy,
+            ),
+            refusing,
+            target=target,
+            action_name=name,
+            required_kind=kind,
+            found_in=elsewhere,
+        )
 
     raise GateRefused(
         "action target %r was not found in anything this run observed. "
-        "Searched %s. Nothing in this run names %r, so there is no grounded "
-        "action to approve (C-004)." % (target, _describe(inventory), target),
-        EXIT_CHECK_FAILED,
+        "Searched %s. Nothing in this run names %r (C-004). %s."
+        % (target, _describe(inventory), target, remedy),
+        refusing,
         target=target,
+        action_name=name,
+        required_kind=kind,
         searched=list(inventory),
         inventory=inventory,
     )
@@ -773,6 +867,10 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
     digest and a refusal.  Being unable to explain *why* it differs is not a
     reason to let it through.
 
+    C-008 adds a second check here: the action's target is re-validated
+    against live state, because a service that disappears between approval
+    and release moves no version and the fingerprint cannot see it.
+
     Since C-001 the recomputation covers two versions: ``evidence_version``
     over the bytes every cited locator resolves to, and ``world_version`` over
     the whole deploy list.  The second is what makes the contract's own
@@ -853,6 +951,36 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
             current_fingerprint=current,
         )
 
+    # C-008 change 1: re-validate the action target against live state.
+    #
+    # Runs *after* the fingerprint comparison, which is the broader invariant
+    # and already covers everything the deploy list can tell us: a deploy that
+    # vanishes moves world_version, so it is caught above and reported as
+    # fingerprint drift.  What this adds is the case no version can see -- a
+    # *service* that disappears from the logs between approval and release.
+    # Nothing in evidence_version or world_version tracks the service
+    # inventory, so without this the gate would release an action aimed at
+    # something that is no longer there.
+    try:
+        grounded_in = _check_action_grounded(draft["action"], folder, stage="release")
+    except GateRefused as refused:
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "release",
+                "reason": "action_not_grounded",
+                "proposal_id": proposal["proposal_id"],
+                "approval_id": approval.get("approval_id"),
+                "target": refused.detail.get("target"),
+                "action_name": refused.detail.get("action_name"),
+                "searched": refused.detail.get("searched"),
+            },
+            at,
+        )
+        raise
+
     # Authorisation, not execution: see the module docstring and CONTRACT 3.2.
     record = {
         "release_id": "rl-" + current[:12],
@@ -864,6 +992,7 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
         "evidence_version": version,
         "world_version": world,
         "action": draft["action"],
+        "action_grounded_in": grounded_in,
         "released": True,
         "applied": False,
         "note": "authorised only; v1 tools are read-only (CONTRACT 3.2) and the "
@@ -880,6 +1009,7 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
             "approval_id": approval.get("approval_id"),
             "fingerprint": current,
             "action": draft["action"],
+            "action_grounded_in": grounded_in,
         },
         at,
     )

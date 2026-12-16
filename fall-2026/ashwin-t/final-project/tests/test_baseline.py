@@ -69,8 +69,11 @@ def make_bundle(root, name="2026-12-14T18-30-00Z-live", with_manifest=True):
 class FakeModel(object):
     """Stands in for agent/model.py. Records every call so the single-call rule is testable."""
 
-    def __init__(self, text="DIAGNOSIS: the cache served a stale price\nEVIDENCE: logs/api.log:1"):
-        self.text = text
+    DEFAULT = ('{"diagnosis": "the cache served a stale price", '
+               '"evidence": ["logs/api.log:1"]}')
+
+    def __init__(self, text=None):
+        self.text = self.DEFAULT if text is None else text
         self.calls = []
 
     def __call__(self, prompt, adapter="replay", max_tokens=1024):
@@ -171,33 +174,140 @@ class TestSinglePrompt(BaselineTestCase):
 
 
 class TestDiagnosisExtraction(BaselineTestCase):
-    def test_diagnosis_line_is_preferred(self):
+    def test_a_clean_json_object_is_accepted(self):
         record = baseline.run_baseline(
             self.bundle, "stale-cache-01",
-            FakeModel("thinking out loud\nDIAGNOSIS: the cache served a stale price\nEVIDENCE: x"))
+            FakeModel('{"diagnosis": "the cache served a stale price", "evidence": []}'))
         self.assertEqual("the cache served a stale price", record["diagnosis"])
+        self.assertIsNone(record["parse_failure"])
 
-    def test_falls_back_to_the_first_line(self):
-        record = baseline.run_baseline(self.bundle, "stale-cache-01", FakeModel("the index was dropped"))
+    def test_a_fenced_json_object_is_accepted(self):
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01",
+            FakeModel('```json\n{"diagnosis": "the index was dropped"}\n```'))
         self.assertEqual("the index was dropped", record["diagnosis"])
 
-    def test_empty_response_yields_no_diagnosis(self):
-        record = baseline.run_baseline(self.bundle, "stale-cache-01", FakeModel("   \n\n"))
-        self.assertIsNone(record["diagnosis"])
-        self.assertFalse(record["abstained"])
+    def test_json_embedded_in_prose_is_accepted(self):
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01",
+            FakeModel('Here you go:\n{"diagnosis": "the worker pool was exhausted"}\nHope that helps'))
+        self.assertEqual("the worker pool was exhausted", record["diagnosis"])
+
+    def test_braces_inside_strings_do_not_break_parsing(self):
+        diagnosis, failure = baseline.extract_diagnosis(
+            '{"diagnosis": "the template {sku} was never substituted, so lookups missed"}')
+        self.assertIsNone(failure)
+        self.assertEqual("the template {sku} was never substituted, so lookups missed", diagnosis)
+
+    def test_nested_objects_survive(self):
+        diagnosis, failure = baseline.extract_diagnosis(
+            '{"diagnosis": "the cache went stale here", "meta": {"confidence": 0.4}}')
+        self.assertIsNone(failure)
+        self.assertEqual("the cache went stale here", diagnosis)
 
     def test_abstention_uses_the_same_rule_as_the_agent_arm(self):
         record = baseline.run_baseline(
-            self.bundle, "no-signal-01", FakeModel("DIAGNOSIS: I don't know yet"))
+            self.bundle, "no-signal-01",
+            FakeModel('{"diagnosis": "I don\'t know yet", "evidence": []}'))
         self.assertTrue(record["abstained"])
         self.assertEqual(harness.detect_abstention("I don't know yet", None)[0], record["abstained"])
 
-    def test_plain_response_string_is_tolerated(self):
+    def test_a_plain_string_response_is_tolerated_if_it_carries_the_object(self):
         def plain(prompt, adapter="replay", max_tokens=1024):
-            return "DIAGNOSIS: the cache went stale"
+            return '{"diagnosis": "the cache went stale again"}'
 
         record = baseline.run_baseline(self.bundle, "stale-cache-01", plain)
-        self.assertEqual("the cache went stale", record["diagnosis"])
+        self.assertEqual("the cache went stale again", record["diagnosis"])
+
+
+class TestParseFailuresAreNotAnswers(BaselineTestCase):
+    """A heading is not a diagnosis. A parse failure is not an abstention."""
+
+    def _failure(self, text):
+        record = baseline.run_baseline(self.bundle, "stale-cache-01", FakeModel(text))
+        self.assertIsNone(record["diagnosis"], "%r must not yield a diagnosis" % text[:40])
+        self.assertIsNotNone(record["parse_failure"])
+        self.assertFalse(record["abstained"], "a parse failure is never an abstention")
+        return record
+
+    def test_the_heading_that_started_this(self):
+        record = self._failure("=== ANALYSIS ===\n\nThe logs show a number of things.")
+        self.assertIn("not the JSON object", record["parse_failure"]["reason"])
+
+    def test_a_heading_inside_the_diagnosis_field_is_rejected(self):
+        record = self._failure('{"diagnosis": "=== ANALYSIS ==="}')
+        reason = record["parse_failure"]["reason"]
+        self.assertTrue("heading" in reason or "section label" in reason, reason)
+
+    def test_a_decorated_phrase_that_is_not_a_known_banner_is_still_a_heading(self):
+        diagnosis, failure = baseline.extract_diagnosis('{"diagnosis": "## Service Timeline ##"}')
+        self.assertIsNone(diagnosis)
+        self.assertIn("heading", failure)
+
+    def test_bare_section_labels_are_rejected(self):
+        for label in ("Analysis", "DIAGNOSIS", "Summary:", "## Findings", "**Root Cause**",
+                      "Conclusion", "N/A", "none", "TBD"):
+            diagnosis, failure = baseline.extract_diagnosis('{"diagnosis": %s}'
+                                                            % json.dumps(label))
+            self.assertIsNone(diagnosis, "%r was accepted as a diagnosis" % label)
+            self.assertIsNotNone(failure)
+
+    def test_empty_and_whitespace_are_rejected(self):
+        for text in ('{"diagnosis": ""}', '{"diagnosis": "   "}', '{"diagnosis": null}'):
+            diagnosis, failure = baseline.extract_diagnosis(text)
+            self.assertIsNone(diagnosis)
+            self.assertIsNotNone(failure)
+
+    def test_a_non_string_diagnosis_is_rejected(self):
+        diagnosis, failure = baseline.extract_diagnosis('{"diagnosis": {"cause": "x"}}')
+        self.assertIsNone(diagnosis)
+        self.assertIn("not a string", failure)
+
+    def test_decoration_only_is_rejected(self):
+        diagnosis, failure = baseline.extract_diagnosis('{"diagnosis": "=====" }')
+        self.assertIsNone(diagnosis)
+        self.assertIn("decoration", failure)
+
+    def test_an_object_without_a_diagnosis_key_is_a_parse_failure(self):
+        diagnosis, failure = baseline.extract_diagnosis('{"evidence": ["a line"]}')
+        self.assertIsNone(diagnosis)
+        self.assertIn("no 'diagnosis' key", failure)
+
+    def test_empty_response_is_a_parse_failure(self):
+        record = self._failure("   \n\n")
+        self.assertIn("empty", record["parse_failure"]["reason"])
+
+    def test_the_raw_text_is_preserved_on_a_parse_failure(self):
+        text = "=== ANALYSIS ===\nlots of prose the model wrote instead"
+        record = self._failure(text)
+        self.assertEqual(text, record["parse_failure"]["raw_response_text"])
+        self.assertEqual(text, record["raw_response"])
+        self.assertEqual(text, record["model_calls"][0]["raw_response_text"])
+
+    def test_a_parse_failure_is_reported_as_a_problem(self):
+        record = self._failure("=== ANALYSIS ===")
+        self.assertTrue(any(p.startswith("PARSE FAILURE") for p in record["problems"]))
+
+    def test_a_genuine_abstention_still_parses_and_abstains(self):
+        record = baseline.run_baseline(
+            self.bundle, "no-signal-01",
+            FakeModel('{"diagnosis": "I don\'t know yet", "evidence": []}'))
+        self.assertIsNone(record["parse_failure"])
+        self.assertTrue(record["abstained"])
+        self.assertEqual("I don't know yet", record["diagnosis"])
+
+    def test_a_short_real_diagnosis_is_not_mistaken_for_a_label(self):
+        for text in ("the cache went stale", "redis timed out repeatedly",
+                     "deploy 2.11.0 shrank the pool"):
+            diagnosis, failure = baseline.extract_diagnosis(
+                '{"diagnosis": %s}' % json.dumps(text))
+            self.assertIsNone(failure, "%r was wrongly rejected" % text)
+            self.assertEqual(text, diagnosis)
+
+    def test_the_prompt_asks_for_json_and_forbids_headings(self):
+        self.assertIn('"diagnosis"', baseline.PROMPT_HEADER)
+        self.assertIn("Never a heading", baseline.PROMPT_HEADER)
+        self.assertIn(baseline.ABSTENTION_PHRASE, baseline.PROMPT_HEADER)
 
 
 class TestMissingNeighbours(BaselineTestCase):
@@ -264,7 +374,8 @@ class TestMissingNeighbours(BaselineTestCase):
         with open(os.path.join(fake_root, "agent", "model.py"), "w", encoding="utf-8") as handle:
             handle.write(
                 "def complete(prompt, *, adapter='replay', max_tokens=1024):\n"
-                "    return {'text': 'DIAGNOSIS: fake', 'adapter': adapter, 'calls': 1}\n"
+                "    return {'text': '{\"diagnosis\": \"a fake cause here\"}',\n"
+                "            'adapter': adapter, 'calls': 1}\n"
             )
         saved_path = list(sys.path)
         saved_modules = {name: sys.modules.pop(name)
@@ -275,7 +386,7 @@ class TestMissingNeighbours(BaselineTestCase):
             self.assertIsNone(error)
             self.assertTrue(callable(complete))
             record = baseline.run_baseline(self.bundle, "stale-cache-01", complete)
-            self.assertEqual("fake", record["diagnosis"])
+            self.assertEqual("a fake cause here", record["diagnosis"])
             self.assertEqual(1, record["runtime_model_calls"])
         finally:
             sys.path[:] = saved_path
@@ -479,12 +590,14 @@ class TestLiveCallProvenance(BaselineTestCase):
         self.assertTrue(any("connection refused" in p for p in record["problems"]))
 
     def test_raw_response_is_stored_unmodified(self):
-        messy = "  \n some preamble\nDIAGNOSIS: the cache went stale  \ntrailing noise\n"
+        messy = ('  \n some preamble\n```json\n'
+                 '{"diagnosis": "the cache went stale", "evidence": []}\n```\ntrailing\n')
         record = baseline.run_baseline(self.bundle, "stale-cache-01", FakeModel(messy))
         self.assertEqual(messy, record["model_calls"][0]["raw_response_text"])
         self.assertEqual(messy, record["raw_response"])
         self.assertEqual("the cache went stale", record["diagnosis"],
                          "the parsed diagnosis is derived, the raw text is kept intact")
+        self.assertIsNone(record["parse_failure"])
 
     def test_the_freeze_travels_with_the_record(self):
         freeze = harness.freeze_stamp("dev-freeze-1")

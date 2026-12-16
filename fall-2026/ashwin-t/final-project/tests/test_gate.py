@@ -913,7 +913,7 @@ class ActionGroundednessTests(GateCase):
 
     def test_a_service_target_present_in_the_logs_is_allowed_and_one_absent_is_refused(self):
         # Present: the fixture's logs carry service "api".
-        self._set_action(name="restart_service", target="api", params={})
+        self._set_action(name="restart_worker", target="api", params={})
         proposal = self._show()
         self.assertEqual(proposal["action"]["target"], "api")
         self.assertEqual(
@@ -923,7 +923,7 @@ class ActionGroundednessTests(GateCase):
         # Absent: nothing in this run ever mentions "billing".
         root, _run = self._new_root()
         self.root, self.run = root, _run
-        self._set_action(name="restart_service", target="billing", params={})
+        self._set_action(name="restart_worker", target="billing", params={})
         refused = self._show_expecting_refusal()
         self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
         self.assertIn("billing", refused.reason)
@@ -940,7 +940,7 @@ class ActionGroundednessTests(GateCase):
             json.dump(doc, handle)
         # The edited span is not cited (cl-001 cites span b2), so citations
         # still verify and the groundedness check is what decides.
-        self._set_action(name="restart_service", target="checkout", params={})
+        self._set_action(name="restart_worker", target="checkout", params={})
         proposal = self._show()
         self.assertEqual(
             self._log_events()[-1]["action_grounded_in"], "traces/*.json (attrs.service)"
@@ -954,7 +954,7 @@ class ActionGroundednessTests(GateCase):
         # a deploy id and not a known service, and the code cannot say what
         # it is.  Refusing costs a re-collection; allowing it would reopen
         # the hole for any plausible-looking invented identifier.
-        self._set_action(name="drain", target="svc://cluster-7/pod-3", params={})
+        self._set_action(name="restart_worker", target="svc://cluster-7/pod-3", params={})
         refused = self._show_expecting_refusal()
         self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
         self.assertIn("svc://cluster-7/pod-3", refused.reason)
@@ -998,12 +998,18 @@ class ActionGroundednessTests(GateCase):
         self._set_action(name="revert_deploy", target="dp-0042", params={})
         self.assertTrue(self._show()["fingerprint"])
 
-    def test_the_target_is_not_required_to_match_the_action_name(self):
-        # revert_deploy pointed at a service is odd, and deciding it is odd
-        # would be reasoning about whether the action fits -- correctness,
-        # not existence.  Allowed through to the human.
+    def test_the_target_must_match_the_kind_the_action_declares(self):
+        """C-008 reverses C-004 here, deliberately.
+
+        C-004 allowed ``revert_deploy api`` through on the grounds that
+        judging the pairing was correctness.  C-008 draws a narrower line: a
+        rollback must reference an actual deployment id.  "api" is a real
+        service, and reverting it is not a thing that can happen.
+        """
         self._set_action(name="revert_deploy", target="api", params={})
-        self.assertTrue(self._show()["fingerprint"])
+        refused = self._show_expecting_refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertEqual(refused.detail["required_kind"], gate.TARGET_DEPLOY)
 
     # -- helpers ----------------------------------------------------------
 
@@ -1023,6 +1029,203 @@ class ActionGroundednessTests(GateCase):
     def _read_log(root):
         with open(os.path.join(root, gate.GATE_LOG), encoding="utf-8") as handle:
             return [json.loads(line) for line in handle if line.strip()]
+
+
+class ActionTypeMatchingTests(GateCase):
+    """C-008 change 2: the target must be the *kind* the action declares.
+
+    This narrows C-004, which accepted a target found in any inventory.  The
+    line C-008 draws is type-matching, not correctness: a rollback must
+    reference an actual deployment id.  Whether rolling back *that* deployment
+    is the right decision stays with the person at the gate, and
+    `test_a_well_typed_but_questionable_action_is_still_allowed` holds that
+    line from the other side.
+    """
+
+    def _set_action(self, **action):
+        self._edit_draft(action=action)
+
+    def _refusal(self):
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._show()
+        return caught.exception
+
+    def test_revert_deploy_pointed_at_a_service_is_refused(self):
+        # "api" genuinely exists -- it is in the logs and in a span -- and is
+        # still not a thing that can be reverted.
+        self.assertIn("api", checker.log_services(self.run))
+        self._set_action(name="revert_deploy", target="api", params={})
+        refused = self._refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertEqual(refused.detail["required_kind"], gate.TARGET_DEPLOY)
+        self.assertIn("api", refused.reason)
+        self.assertIn("deploy", refused.reason)
+
+    def test_restart_worker_pointed_at_a_deploy_id_is_refused(self):
+        # dp-0042 genuinely exists in deploys.json and is still not a service
+        # you can restart.
+        self.assertIn("dp-0042", checker.deploy_ids(self.run))
+        self._set_action(name="restart_worker", target="dp-0042", params={})
+        refused = self._refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertEqual(refused.detail["required_kind"], gate.TARGET_SERVICE)
+        self.assertIn("dp-0042", refused.reason)
+
+    def test_revert_deploy_pointed_at_a_real_deploy_id_is_allowed(self):
+        self._set_action(name="revert_deploy", target="dp-0042", params={})
+        proposal = self._show()
+        self.assertEqual(proposal["action"]["target"], "dp-0042")
+        self.assertEqual(
+            self._log_events()[-1]["action_grounded_in"],
+            "deploys/deploys.json (deploy_id)",
+        )
+
+    def test_restart_worker_pointed_at_a_real_service_is_allowed(self):
+        self._set_action(name="restart_worker", target="worker-1", params={})
+        self.assertTrue(self._show()["fingerprint"])
+
+    def test_an_unmapped_action_name_is_refused(self):
+        # The deliberate choice: absent from ACTION_TARGET_KIND means denied,
+        # the same way policy.ALLOW_LIST denies an undeclared tool.  The
+        # target here is a perfectly real service; the action is what is
+        # undeclared.
+        self.assertNotIn("drain_node", gate.ACTION_TARGET_KIND)
+        self._set_action(name="drain_node", target="api", params={})
+        refused = self._refusal()
+        self.assertEqual(refused.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertIn("drain_node", refused.reason)
+        # The refusal names what *is* declared, so the fix is obvious.
+        for declared in gate.ACTION_TARGET_KIND:
+            self.assertIn(declared, refused.reason)
+
+    def test_the_mapping_is_data_and_covers_the_actions_in_use(self):
+        # Small, explicit and checkable by eye, like policy.ALLOW_LIST.
+        self.assertEqual(
+            gate.ACTION_TARGET_KIND,
+            {"revert_deploy": gate.TARGET_DEPLOY, "restart_worker": gate.TARGET_SERVICE},
+        )
+
+    def test_a_well_typed_but_questionable_action_is_still_allowed(self):
+        # dp-0042 is the deploy that introduced the cache in this fixture.
+        # Reverting it may be exactly the wrong move.  The gate still shows
+        # it, because that judgement is the human's and C-008 does not take
+        # it away.
+        self._set_action(name="revert_deploy", target="dp-0042", params={})
+        self.assertTrue(self._show()["fingerprint"])
+
+
+class ReleaseRegroundingTests(GateCase):
+    """C-008 change 1: the target is re-validated at release, not only at show.
+
+    C-004 checked only at ``show``.  A deploy target was still covered at
+    release because ``world_version`` tracks the deploy list, but a *service*
+    that disappears between approval and release moved no version and was
+    covered by nothing.
+    """
+
+    def _set_action(self, **action):
+        self._edit_draft(action=action)
+
+    def test_a_service_that_vanishes_between_approval_and_release_refuses(self):
+        self._set_action(name="restart_worker", target="worker-1", params={})
+        proposal = self._show()
+        self._approve(proposal)
+
+        # worker-1 goes away.  It is not cited by any claim and it is not a
+        # deploy, so neither evidence_version nor world_version moves: the
+        # fingerprint still matches and only the re-grounding can catch it.
+        os.remove(os.path.join(self.run, "logs", "worker-1.log"))
+
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        refused = caught.exception
+
+        self.assertEqual(refused.exit_code, gate.EXIT_REFUSED)
+        self.assertIn("worker-1", refused.reason)
+        self.assertIn("fresh approval is required", refused.reason)
+        # Not "try again" -- the approval is void.
+        self.assertNotIn("retry", refused.reason.lower())
+        self.assertFalse(os.path.exists(os.path.join(self.run, "release.json")))
+
+        event = self._log_events()[-1]
+        self.assertEqual(event["reason"], "action_not_grounded")
+        self.assertEqual(event["step"], "release")
+        self.assertEqual(event["target"], "worker-1")
+
+    def test_the_fingerprint_alone_would_not_have_caught_a_vanished_service(self):
+        """The precise gap C-008 closes, demonstrated rather than asserted."""
+        self._set_action(name="restart_worker", target="worker-1", params={})
+        proposal = self._show()
+        self._approve(proposal)
+        os.remove(os.path.join(self.run, "logs", "worker-1.log"))
+
+        # Recompute exactly what release compares: both versions are
+        # unchanged, so the fingerprint check passes and would have released.
+        _folder, draft, _ev, _cl, _cited, version, world = gate._recompute(
+            RUN_ID, self.root
+        )
+        self.assertEqual(version, proposal["evidence_version"])
+        self.assertEqual(world, proposal["world_version"])
+        from agent.fingerprint import fingerprint as _fp
+
+        self.assertEqual(
+            _fp(draft["diagnosis"], draft["action"], version, world),
+            proposal["fingerprint"],
+        )
+        # And yet release refuses, because of the new check.
+        with self.assertRaises(gate.GateRefused):
+            self._release()
+
+    def test_a_vanished_deploy_is_caught_by_world_version_first(self):
+        """Which check fires first for a deploy, recorded deliberately.
+
+        ``world_version`` covers the whole deploy list, so a deploy that
+        disappears moves the fingerprint and is refused as drift *before* the
+        re-grounding runs.  The re-grounding is a backstop for it, not the
+        primary detector -- that is why it sits after the fingerprint
+        comparison.
+        """
+        self._set_action(name="revert_deploy", target="dp-0042", params={})
+        proposal = self._show()
+        self._approve(proposal)
+
+        path = os.path.join(self.run, "deploys", "deploys.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump([], handle)
+
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+        event = self._log_events()[-1]
+        self.assertEqual(event["reason"], "fingerprint_changed")
+        self.assertIn("world", event["changed"])
+
+        # The re-grounding would also have caught it, had it got that far.
+        with self.assertRaises(gate.GateRefused) as direct:
+            gate._check_action_grounded(
+                {"name": "revert_deploy", "target": "dp-0042"},
+                self.run,
+                stage="release",
+            )
+        self.assertIn("fresh approval is required", direct.exception.reason)
+
+    def test_release_still_succeeds_when_the_target_is_still_there(self):
+        self._set_action(name="restart_worker", target="worker-1", params={})
+        self._approve(self._show())
+        record = self._release()
+        self.assertTrue(record["released"])
+        self.assertEqual(record["action_grounded_in"], "logs/*.log (service)")
+
+    def test_an_unrelated_service_disappearing_does_not_refuse(self):
+        # Only the target is re-validated.  Churn elsewhere in the world is
+        # not the gate's business, and refusing on it would be the
+        # always-refuses failure mode C-001 rejected.
+        self._set_action(name="restart_worker", target="worker-1", params={})
+        self._approve(self._show())
+        with open(os.path.join(self.run, "logs", "ghost.log"), "w", encoding="utf-8") as handle:
+            handle.write(json.dumps({"ts": "2026-12-14T18:30:00Z", "service": "ghost"}) + "\n")
+        self.assertTrue(self._release()["released"])
 
 
 class ClockIndependenceTests(GateCase):

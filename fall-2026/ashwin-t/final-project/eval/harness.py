@@ -405,6 +405,7 @@ def load_agent_run(run_dir, use_checker=True):
         "scenario_id": scenario_id,
         "source": run_dir,
         "diagnosis": diagnosis,
+        "parse_failure": manifest.get("parse_failure"),
         "claims": claims,
         "evidence": [item for item in evidence if isinstance(item, dict)],
         "citations_checked": status_source != "unchecked",
@@ -470,6 +471,7 @@ def load_baseline_runs(baseline_dir):
                 "scenario_id": obj.get("scenario_id"),
                 "source": path,
                 "diagnosis": obj.get("diagnosis"),
+                "parse_failure": obj.get("parse_failure"),
                 "claims": [claim for claim in claims if isinstance(claim, dict)]
                 if isinstance(claims, list)
                 else [],
@@ -745,6 +747,24 @@ def score_diagnosis(scenario, run, label):
             "true_cause": scenario["true_cause"],
         }
 
+    # A parse failure is checked FIRST and short-circuits everything. The model did not
+    # decline and it did not answer: there is no diagnosis to judge. It is never
+    # correct, never incorrect, and never an abstention (an abstention is a deliberate
+    # act; a parse failure is not).
+    parse_failure = run.get("parse_failure")
+    if parse_failure or run.get("stop_reason") == "parse_failure":
+        return {
+            "outcome": "parse_failure",
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "abstained": False,
+            "parse_failure_reason": (
+                parse_failure.get("reason") if isinstance(parse_failure, dict)
+                else "stop_reason=parse_failure"
+            ),
+            "diagnosis": None,
+            "true_cause": scenario["true_cause"],
+        }
+
     abstained, reason = detect_abstention(run.get("diagnosis"), run.get("stop_reason"))
     if label and label["abstained_override"] is not None:
         abstained = label["abstained_override"]
@@ -799,6 +819,7 @@ def score_diagnosis(scenario, run, label):
 DIAGNOSIS_OUTCOMES = (
     "correct",
     "incorrect",
+    "parse_failure",
     "abstained_correct",
     "abstained_incorrect",
     "abstained_unscored",
@@ -1206,6 +1227,8 @@ def render_text(report):
         out("   abstained, answerable:true    : %d   <- these are NEVER correct" % diagnosis["abstained_incorrect"])
         if diagnosis["abstained_unscored"]:
             out("   abstained, 'answerable' absent: %d   <- cannot be judged" % diagnosis["abstained_unscored"])
+        out("   parse failures (no answer)    : %d   <- never correct, NOT abstentions"
+            % diagnosis["parse_failure"])
         out("   unscored (no human verdict)   : %d" % diagnosis["unscored"])
         out("   no run for the scenario       : %d" % diagnosis["no_run"])
 

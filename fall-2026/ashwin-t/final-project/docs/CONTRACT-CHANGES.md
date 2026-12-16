@@ -264,22 +264,53 @@ prompt_chars 154913   estimated_prompt_tokens ~38728
 input_tokens_reported 4098   context_window 8192   fraction read ~0.106
 ```
 
-**What I measured.** A constant 64,090-character prompt at three context sizes:
+**What I measured — corrected 2026-12-16 after Ashwin challenged the first version.**
 
-| `num_ctx` | `prompt_eval_count` | wall time |
+My first measurement was three points at a single prompt size, and I drew a claim from it that the
+data did not support: that Ollama "truncates at half the configured window." Ashwin told me to verify
+that before concluding it. He was right, and the corrected finding is different.
+
+*Varying prompt size at a fixed `num_ctx` of 8192:*
+
+| prompt | MEASURED tokens read | fraction of window |
 |---|---|---|
-| 4096 | 2050 | 11.3 s |
-| 8192 | 4098 | 20.6 s |
-| 16384 | 8194 | 44.2 s |
+| 2,006 chars | 885 | 0.11 — **read whole** |
+| 8,113 chars | 3,490 | 0.43 — **read whole** |
+| 20,400 chars | 4,098 | 0.50 — **capped** |
+| 65,437 chars | 4,098 | 0.50 — **capped** |
 
-`prompt_eval_count` is `num_ctx / 2` in every case. So the truncation is Ollama's, it scales with
-`num_ctx`, and it is **not** a defect in our parameter passing — the earlier 4098 was the setting
-working as designed.
+So a prompt is read **in full until it reaches a ceiling at `num_ctx / 2`**, and only then truncated.
+It is not halved unconditionally. My original three points all sat above the ceiling, which is why
+they all read exactly half and looked like a rule.
 
-**Why raising the number does not fix it.** Reading ~38,700 tokens needs `num_ctx ≈ 80,000`.
-qwen2.5:7b supports 32k natively; at 32,768 the baseline would read ~16,400 tokens — still under half
-the bundle — and prompt evaluation alone would take roughly 90 s per scenario before a word is
-generated.
+*Token density, measured on three slices of real scenario evidence small enough to be read whole at
+`num_ctx` 32768:*
+
+| slice | MEASURED tokens | density |
+|---|---|---|
+| 4,000 chars | 1,800 | 2.22 chars/token |
+| 12,000 chars | 5,239 | 2.29 chars/token |
+| 30,000 chars | 13,226 | 2.27 chars/token |
+
+*The real bundle, `stale-cache-01`:*
+
+| | |
+|---|---|
+| size | 150,578 chars (MEASURED) |
+| token count | ~66,600 (DERIVED from the measured density above, not measured directly) |
+| read at `num_ctx` 8192 | 4,098 MEASURED — about 6% |
+| read at `num_ctx` 32768 | 16,386 MEASURED — about **25%** |
+| wall time at 32768 | 99.7 s, completed reliably |
+| needed to read it whole | `num_ctx` ~133,000 — four times qwen2.5:7b's native 32k |
+
+**My earlier figure was wrong.** C-007 first reported ~38,728 tokens from a 4-chars-per-token
+heuristic. Measured density is 2.26, so the bundle is ~66,600 tokens and the heuristic underestimated
+by 42%. The limitation is worse than first reported, not better. Every figure above is labelled
+MEASURED or DERIVED; none is an unlabelled estimate.
+
+**Scope of this finding.** It is about **qwen2.5:7b under the Ollama build on this machine**, measured
+on 2026-12-16. It is not a claim about Ollama in general, about other models, or about 7B models as a
+class. Nothing in this project may generalise it.
 
 **The amendment.** §5's baseline is redefined to what is actually true:
 
@@ -308,6 +339,90 @@ unrealistically small and quietly tune the benchmark to flatter the design. Drop
 entirely — a comparison that is hard to make fairly is not a reason to report nothing, provided the
 limitation travels with the number.
 
-**Open, for Ashwin.** What context size to run at: 8192 (fast, ~10% read) or 32768 (≈90 s per scenario,
-~42% read). Either is defensible if declared. This must be fixed **before** the freeze, because it is a
-model configuration and the freeze covers those.
+**Decided by Ashwin, 2026-12-16: `num_ctx` 32768.** His reasoning, in his words: *"I would rather
+spend additional evaluation time than unnecessarily disadvantage the baseline."* Verified reliable on
+this machine — 99.7 s per call, completed cleanly. At that setting the baseline reads about 25% of a
+real bundle, not the ~42% I guessed when I put the choice to him; the corrected measurement is above.
+
+**Also decided: a second experiment.** Ashwin asked for a matched-evidence comparison alongside the
+full-bundle one, where both arms receive the same evidence subset chosen to fit the window. The
+selection rule must be written and committed before any evaluation run, must be deterministic, and
+must not consult `true_cause`, the catalogue or the scenario id. The two experiments are reported
+separately and never merged. That work is specified to the evaluation workstream and will carry its
+own entry when the rule is written.
+
+---
+
+## C-008 — groundedness is re-checked at release, and targets are type-matched
+
+**Raised by:** Ashwin, 2026-12-16, ruling on a gap reported by the gate/checker workstream.
+**Status:** accepted. Two changes, both narrowing [C-004](#c-004--a-proposal-could-name-an-action-target-that-does-not-exist).
+**Note:** change 2 **reverses** a decision C-004 made. That is deliberate and is set out below, so the two
+entries do not silently disagree.
+
+### Change 1 — the action target is re-validated at release
+
+C-004 put the existence check in `gate.show` only. The gap: a **deploy** target is still covered at
+release, because `world_version` (C-001) hashes the whole deploy list, so a deploy that disappears moves
+the fingerprint. A **service** that disappears from the logs between approval and release moves nothing.
+`evidence_version` covers only cited locators and a service name is not one; `world_version` covers only
+deploys. The gate would have released an action aimed at something no longer there.
+
+Ashwin's ruling: *"I want the target validated again at release. If it disappears or becomes invalid,
+refuse release and require fresh approval."*
+
+`gate.release` now re-runs the groundedness check against live state, **after** the fingerprint
+comparison. The ordering is deliberate: the fingerprint is the broader invariant and already catches
+every deploy case, so a vanished deploy is reported as fingerprint drift and the re-grounding is its
+backstop, not its primary detector. What the re-grounding adds is the service case, which no version can
+see.
+
+The refusal exits **2** (refused), matching how fingerprint drift already refuses at release, and says a
+**fresh approval is required** — not that the run can be retried. An approval is a person's yes to a
+specific world; when that world changes, the yes is void, and only a person can issue a new one. At
+`show` the same check still exits **4** (check failed): nothing has been approved yet, so there is no
+approval to invalidate and the run is simply rebuilt.
+
+### Change 2 — action-specific target validation (reverses part of C-004)
+
+C-004 decided *not* to classify by action type, on the grounds that deciding whether an action fits its
+target is reasoning about correctness, which belongs to the human. It therefore accepted a target found
+in **any** inventory, and `revert_deploy api` passed.
+
+Ashwin has drawn a narrower line: *"A rollback should reference an actual deployment ID. Whether rolling
+back that deployment is the correct decision remains my responsibility."*
+
+That is **type-matching, not correctness**, and the distinction is the whole of this change. "This string
+exists somewhere in the world" is a weaker claim than "this is a deploy". Reverting a service is not a
+wrong decision; it is not a thing that can happen. Deciding whether reverting `dp-0002` is the right call
+is a judgement, and it stays with the person at the gate exactly as before.
+
+The mapping is **data, not inference** — the same shape as `policy.ALLOW_LIST`:
+
+| action | may target |
+|---|---|
+| `revert_deploy` | a `deploy_id`, from `deploys/deploys.json` |
+| `restart_worker` | a `service`, from a log line's `service` or a span's `attrs.service` |
+
+These are the only two action names the project produces. Speculative entries would be guessing at
+actions nobody has specified, and an action nobody has specified is one nobody has decided the target
+rules for.
+
+**An action name absent from the mapping is refused.** Same fail-closed reasoning as C-004, and the same
+convention as the tool allow-list: absent means denied. The mapping is the declaration of what the gate
+knows how to validate; inferring rules for an undeclared action at runtime is precisely the inference the
+table exists to avoid, and allowing it through would make the table advisory. Adding an action is the
+deliberate act of deciding its target rules.
+
+### What did not change
+
+The preserved run at `evidence/runs/demo-integration` is still refused, still for `dp-0007`, and still
+because no such deploy exists — C-008 must not change what that fixture means, and a test asserts it.
+
+### Cost, stated plainly
+
+Type-matching makes the gate refuse a class of proposal a human might have accepted after a moment's
+thought, and every new action name now needs a line in the mapping before it can ever be approved. That
+is the price of the table being a declaration rather than a guess. The check is still existence and kind
+only: a well-typed, grounded, catastrophic action passes it, and the person at the gate is the control
+for that. The Gap Account says so.
