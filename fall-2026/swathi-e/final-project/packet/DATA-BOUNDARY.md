@@ -16,10 +16,12 @@
 | Claude Code scratchpad (helper scripts, 4 count-only `.json` files) | internal | Local temporary folder (outside repo) | No | Delete by Dec 28, 2026 | Counts and column names only; no case numbers, employer names or data rows |
 | Claude Code memory note | internal | Claude Code's memory folder (outside repo) | No | Delete by Dec 28, 2026 | Project progress notes |
 | JS5 Nov 28 raw files | personal | Local only (`fall-2026/swathi-e/js4-plan-evidence-memory/evidence/live-raw/c7-live-2026-11-28/`) | No | Delete by Dec 28, 2026, with deletion log | Only for JS5 offline evaluation; not used in this project |
+| My drafts and notes | internal | `~/INFO7375/final-project-notes/` (outside repo) | No | Kept until submission | My own drafts and notes |
 
 No personal data of mine (résumé, contacts, tracker or private conversations) is used in this project.
 
 ## 1. DOL raw files
+
 The four DOL Excel files and the record layout PDF are stored in `~/INFO7375/data/final-project/dol/`, outside the course repository. They will not be committed, and I plan to delete the raw Excel files by December 28, 2026.
 
 **Provenance:** downloaded by hand in a browser on December 10, 2026 from the official page https://www.dol.gov/agencies/eta/foreign-labor/performance (LCA Programs, FY2026).
@@ -35,19 +37,27 @@ The four DOL Excel files and the record layout PDF are stored in `~/INFO7375/dat
 **Rebuilding the extract:** dol.gov blocks terminal downloads, so a person must download the four files in a browser from the page above. The rebuild script will check each file's SHA-256 against this table before building, and will stop if any hash differs. After I delete the raw files, the committed extract is what a fresh clone actually uses; a reviewer only needs the raw files to rebuild it.
 
 ## 2. Keep-list extract
+
 I will commit only the 16 approved columns for the sampled employers. The remaining 82 columns, including contact person, attorney, preparer, phone and FEIN information, will be removed before saving the extract.
 
+The 16 keep-list columns are: CASE_NUMBER, CASE_STATUS, RECEIVED_DATE, DECISION_DATE, VISA_CLASS, JOB_TITLE, SOC_CODE, SOC_TITLE, FULL_TIME_POSITION, EMPLOYER_NAME, TRADE_NAME_DBA, EMPLOYER_CITY, EMPLOYER_STATE, NAICS_CODE, WORKSITE_CITY, WORKSITE_STATE.
+
 ## 3. ai-jobs snapshot
+
 I will use the company names and job titles from the October 24, 2026 snapshot at commit `5c51503a`. The repository has no license, so I will wait for Aravind's final confirmation before committing any of its data.
 
 ## 4. SEEDED Northstar cases
+
 I will clearly mark these cases as SEEDED and keep them separate from the real DOL data. The check across all four FY2026 files found zero matches for Northstar Analytics.
 
 ## 5. Labels and gate receipts
+
 I will store my evaluation labels and gate receipts in the final project folder and commit them as evidence, after checking that they contain no personal or sensitive information.
 
 ## 6. JS5 raw files
+
 The November 28 raw files will not be used in this final project. I will delete them by December 28, 2026, as previously planned.
 
 ## 7. Risk: employer names that are people
+
 If an employer name looks like a person's name, I will flag it for manual review and exclude it from the committed extract if I cannot confirm that it represents a business without exposing personal information.
