@@ -44,6 +44,19 @@ What I expect a reviewer of the gate to find:
 
 **What changed because of the review:** F1, F3, F7 and F8 were fixed in code, with a test for each. The F6 mismatch was fixed in APPROVAL.md. The fixes leave today's real proposal unchanged (same 10 items, same counts) and leave the eval results unchanged. F8 now also defers the SEEDED dead posting at G1, so it is caught **before** release as well as at release. F2, F4, F5, F9 and F10 are left as they are and listed under "Not checked" in the sign-off.
 
+**Hemanth's own verdicts, asked again after the JS4 grade (Dec 16, about 1:22 PM), verbatim:**
+
+> F2 real, F4 real, F8 real, F9 false alarm
+
+| Finding | Hemanth's own verdict | What Hemanth had seen first |
+|---|---|---|
+| F2 location heuristic | **real** | their own H4 prediction: "Toronto, CA" got through until fixed; London written in the text still gets through |
+| F4 approvals written by Claude | **real** | their own H2 trigger: a record naming Hemanth, written by Claude, was approved. Hemanth chose to leave it as a known limit |
+| F8 no text, so no authorization checks | **real** | the SEEDED dead posting had taken that path; fixed with a test |
+| F9 "unexplained changed proposal" | **false alarm** | it was the SEEDED copy in `proposals-seeded/`; the review prompt left out the folder name |
+
+These match the verdicts Claude recommended. The difference is that Hemanth gave them after triggering H2 and H4 themselves.
+
 ## 3. The Gap Account: what a reviewer of this kind could never reach
 
 The reviewer was a language model that read the documents and the code I pasted. It could never reach:
