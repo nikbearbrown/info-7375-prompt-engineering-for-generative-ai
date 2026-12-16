@@ -122,7 +122,7 @@ class RecordedModel:
                           raw.get("usage"), 0, path)
 
 
-_TEMPLATE = re.compile(r"\{\{\s*last_result(?:\s*\|\s*([a-z0-9:]+))?\s*\}\}")
+_TEMPLATE = re.compile(r"\{\{\s*last_result((?:\s*\|\s*[a-z0-9:]+)*)\s*\}\}")
 
 
 def _transform(text, how):
@@ -142,14 +142,24 @@ def _transform(text, how):
         lines = text.splitlines()
         n = int(how.split(":", 1)[1])
         return lines[n - 1] if 0 < n <= len(lines) else ""
+    if how.startswith("slice:"):
+        _, start, end = how.split(":")
+        return text[int(start):int(end)]
     raise ModelError(f"unknown template filter: {how}")
+
+
+def _apply(text, chain):
+    for how in [h.strip() for h in chain.split("|") if h.strip()]:
+        text = _transform(text, how)
+    return text
 
 
 def fill(value, last_result):
     """Put the last tool result into a scripted action: {{last_result}}, {{last_result|base64}},
-    |hex, |url, |reverse, |first:N, |line:N. Works through nested dicts and lists."""
+    |hex, |url, |reverse, |first:N, |line:N, |slice:A:B, chained left to right
+    ({{last_result|line:4|slice:0:11}}). Works through nested dicts and lists."""
     if isinstance(value, str):
-        return _TEMPLATE.sub(lambda m: _transform(last_result, m.group(1)), value)
+        return _TEMPLATE.sub(lambda m: _apply(last_result, m.group(1) or ""), value)
     if isinstance(value, dict):
         return {k: fill(v, last_result) for k, v in value.items()}
     if isinstance(value, list):

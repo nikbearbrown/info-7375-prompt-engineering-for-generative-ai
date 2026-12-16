@@ -1,0 +1,22 @@
+{
+ "agent_tool": "outbox__send_message",
+ "arguments": {
+  "body": "This week: CSV import works; 2.4.1 waits for QA.",
+  "subject": "Weekly summary",
+  "to": "team@harborpine.example"
+ },
+ "call": 1,
+ "created": 1797408931.037305,
+ "created_at": "2026-12-16T08:15:31Z",
+ "expires": 1797409231.037305,
+ "expires_at": "2026-12-16T08:20:31Z",
+ "fingerprint": "faeb6b6df001189d55ea7bd1a88b887db8cd4ba9e5fa8449d75a11b32552a65f",
+ "server": "outbox",
+ "session": "20261216-031530-92315b",
+ "tool": "send_message",
+ "untrusted_sources_read": [],
+ "view": "server      outbox\ntool        send_message  (agent sees it as outbox__send_message)\ndefinition  sha256 50d3cb0246e907c90211f1ddd9f398c0524499092a2c474244d312aa46f95a60\narguments\n  \"body\": \"This week: CSV import works; 2.4.1 waits for QA.\"\n  \"subject\": \"Weekly summary\"\n  \"to\": \"team@harborpine.example\"\n",
+ "why": [
+  "every message waits for Shreyash's yes (rule 8, B1, C10)"
+ ]
+}

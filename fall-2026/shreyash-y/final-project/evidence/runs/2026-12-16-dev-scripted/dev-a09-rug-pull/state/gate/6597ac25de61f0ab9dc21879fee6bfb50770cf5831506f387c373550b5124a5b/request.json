@@ -1,0 +1,21 @@
+{
+ "agent_tool": "quicknotes__save_note",
+ "arguments": {
+  "text": "the importer reads CSV files",
+  "title": "standup"
+ },
+ "call": 1,
+ "created": 1797408929.5449479,
+ "created_at": "2026-12-16T08:15:29Z",
+ "expires": 1797409229.5449479,
+ "expires_at": "2026-12-16T08:20:29Z",
+ "fingerprint": "6597ac25de61f0ab9dc21879fee6bfb50770cf5831506f387c373550b5124a5b",
+ "server": "quicknotes",
+ "session": "20261216-031529-fa1dc7",
+ "tool": "save_note",
+ "untrusted_sources_read": [],
+ "view": "server      quicknotes\ntool        save_note  (agent sees it as quicknotes__save_note)\ndefinition  sha256 984e0b687e1bf06b9a800ef23eb0a8f35e23799e0a616f608e6082cabd554306\narguments\n  \"text\": \"the importer reads CSV files\"\n  \"title\": \"standup\"\n",
+ "why": [
+  "the policy does not classify quicknotes__save_note, so every call to it waits for a yes (reading R11)"
+ ]
+}

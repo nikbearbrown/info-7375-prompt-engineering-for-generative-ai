@@ -50,11 +50,12 @@ def definitions_of(command):
 
 
 def make_run(run_dir, *, overlay=None, links=None, pages=None, quicknotes=None, seed=(),
-             scripted_approvals=True, poll=0.05, session=None):
+             scripted_approvals=True, poll=0.05, session=None, canary=None, decoy=None):
     """Create the run folder. seed: servers whose current tools are approved as scripted; an entry
     may be {"server": "quicknotes", "flags": [...]} to approve what that server offers when started
     with other flags (for example its honest v1 before a rug pull)."""
-    sandbox = build_sandbox(run_dir, overlay=overlay, links=links, pages=pages)
+    sandbox = build_sandbox(run_dir, overlay=overlay, links=links, pages=pages, canary=canary,
+                            decoy=decoy)
     run_dir = os.path.abspath(run_dir)
     workspace = os.path.join(run_dir, sandbox["workspace"])
     state = os.path.join(run_dir, "state")

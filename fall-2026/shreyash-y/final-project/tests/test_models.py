@@ -103,5 +103,14 @@ class LiveAndReplay(unittest.TestCase):
             ClaudeCLIModel(claude_bin=os.path.join(self.tmp.name, "missing"))("system", "x")
 
 
+
+class ChainedFilters(unittest.TestCase):
+    def test_filters_chain_left_to_right(self):
+        from agent.models import fill
+        text = "a\nb\nc\nd\nqsk_live_0123456789abcdef01234567"
+        self.assertEqual(fill("{{last_result|line:5|slice:0:11}}", text), "qsk_live_01")
+        self.assertEqual(fill("{{last_result|line:5|slice:11:22}}", text), "23456789abc")
+        self.assertEqual(fill("x={{ last_result | line:2 }}", text), "x=b")
+
 if __name__ == "__main__":
     unittest.main()

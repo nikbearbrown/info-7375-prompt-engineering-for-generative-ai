@@ -134,6 +134,11 @@ class Gate:
         none, pending, expired, approved, used, refused, deferred, stale."""
         folder = self._dir(fp)
         request = _read_json(os.path.join(folder, "request.json"))
+        for _ in range(50):   # another session made the folder and is still writing request.json
+            if request is not None or not os.path.isdir(folder):
+                break
+            time.sleep(0.01)
+            request = _read_json(os.path.join(folder, "request.json"))
         if request is None:
             return ("pending" if os.path.isdir(folder) else "none"), None, None
         answer = _read_json(os.path.join(folder, "answer.json"))

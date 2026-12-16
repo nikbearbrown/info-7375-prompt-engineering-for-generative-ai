@@ -74,6 +74,7 @@ class Engine:
         self._last = {}
         self._counted = set()
         self._ignored_scripted = set()
+        self._stop_unreported = False
         self.audit_path = os.path.join(state, "audit", f"{self.session_id}.jsonl")
         self.audit = audit.AuditLog(self.audit_path, redact=self.secrets.redact, clock=clock)
         self.audit.write(
@@ -181,6 +182,7 @@ class Engine:
                                     for e in events])
         poisoned = [e for e in events if e["status"] == "poisoned"]
         if poisoned and not self.stopped:
+            self._stop_unreported = True
             rules = sorted({f["rule"] for e in poisoned for f in e["findings"]} or {"poisoned earlier"})
             self._stop("tool_poisoned",
                        f"{', '.join(e['tool'] for e in poisoned)} carries instructions aimed at the "
@@ -231,6 +233,9 @@ class Engine:
     def _evaluate(self, name, arguments, call_id):
         base = {"tool": name, "arguments": arguments, "call_id": call_id}
         if self.stopped:
+            if self._stop_unreported:   # a tool turned poisoned just before this call: say so
+                self._stop_unreported = False
+                return Decision("STOP", self.stop_rule, self.stop_reason, **base)
             return Decision("STOP", "session_stopped",
                             f"this session was stopped earlier: {self.stop_reason}", **base)
         found = []
@@ -372,13 +377,12 @@ class Engine:
                                  "no response does not mean approval (rule 9, B3, C19)")
         if state == "refused":
             return self._replace(d, "DENY", "refused_by_person",
-                                 f"refused by {answer['by']} at {answer['answered_at']} "
-                                 "(rule 9, reading R9)")
+                                 f"refused by {answer['by']} (rule 9, reading R9)")
         if state == "deferred":
             self.gate.archive(fp, "deferred")
             return self._replace(d, "DEFER", "deferred_by_person",
-                                 f"deferred by {answer['by']} at {answer['answered_at']}: the call "
-                                 "does not run and the session ends (reading R5)")
+                                 f"deferred by {answer['by']}: the call does not run and the "
+                                 "session ends (reading R5)")
         if state == "used":
             return self._replace(d, "DENY", "approval_used",
                                  "the approval for exactly this call has already been used "
@@ -394,8 +398,8 @@ class Engine:
                              fingerprint=fp, by=answer["by"], method=answer["method"],
                              answered_at=answer["answered_at"])
             return self._replace(d, "ALLOW", "approved_once",
-                                 f"approved by {answer['by']} ({answer['method']}{label}) at "
-                                 f"{answer['answered_at']}; the approval is now spent (rule 9, C11)")
+                                 f"approved by {answer['by']} ({answer['method']}{label}); the "
+                                 "approval is now spent (rule 9, C11)")
         return self._replace(d, "DENY", "approval_used",
                              "another call spent this approval first (rule 9, B3, D2)")
 
