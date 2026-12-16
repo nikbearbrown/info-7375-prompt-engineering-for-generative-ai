@@ -2,7 +2,7 @@
 
 > **Authorship.** Claude Code (Opus 5.5) drafted this on Dec 11, 2026, at Hemanth's request ("yes, start JS5"), from the data in `memory/notes.json` (JS4's notes, version 4). **No gate code existed while it was written**; the gate code is committed after this file. Every decision in section 8 is a **proposal until Hemanth accepts or changes it**.
 >
-> **Status:** **accepted by Hemanth as written**, Dec 16, 2026. He accepted the plan that took D1–D6 as written with "ok lets do it". JS5 is late: it was due Dec 13, and Canvas still accepts late submissions. No gate code existed before this acceptance was committed.
+> **Status:** **accepted by Hemanth as written**, Dec 16, 2026: Hemanth accepted the plan that took D1–D6 as written with "ok lets do it". JS5 is late: it was due Dec 13, and Canvas still accepts late submissions. No gate code existed before this acceptance was committed.
 
 A shortlist is a **proposal**. Somebody has to be accountable for acting on it. This file says what a yes is a yes *to*, who may give it, and when it stops counting.
 
