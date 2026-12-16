@@ -122,3 +122,15 @@ JS3's proposal rebuilt with propose.py p1 from the restored supervised/p1 inputs
 - Prediction held: yes.
 
 Tally, 2026-12-16: 3 of 3 packet predictions held, at confidences of 75–85%.
+
+## Before: prefers vs requires, the rules (2026-12-16)
+JS3's development row 31 (years stated as preferred) and its constructed twin (the same text, years stated as required), under tests/expected/prefers_requires_cases.md. JS5's evaluation already recorded row 31 as a wrong skip.
+- Expected: FILTER v2 rejects both postings on C4.
+- Confidence: 95%
+- I'm wrong if: the rules keep either posting, or reject either on a condition other than C4.
+
+## Before: prefers vs requires, the judge (2026-12-16)
+My hand verdicts: row 31 worth, twin not_worth (FILTER.md §5 v2.1). Judge prompt v2, one fresh incognito chat per posting, same model as the sealed run.
+- Expected: the judge calls row 31 relevant and the twin not relevant.
+- Confidence: 80%
+- I'm wrong if: the judge's verdicts are not exactly relevant for row 31 and not relevant for the twin.
