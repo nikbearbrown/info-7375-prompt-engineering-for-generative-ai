@@ -90,3 +90,21 @@ Restated 2026-12-15 before the first judge chat, in the usual shape: the three j
 - Prediction held: yes.
 
 Tally, 2026-12-15: 3 of 6 predictions held (fits, full-vs-rules, abstentions), 3 did not (relevant, cannot_tell, checker failures), at confidences of 50–60%.
+
+## Before: the main constructed packet (2026-12-16)
+Constructed posting (supervised/constructed/packet_postings_constructed.json), my claims in claims/packet_constructed_main.tsv, built and approved by hand after Build 4.
+- Expected: my approval counts; the handoff writes the outbox copy and a "handed off" receipt line.
+- Confidence: 85%
+- I'm wrong if: the approval does not count, or the handoff is held or refused.
+
+## Before: the changed field (2026-12-16)
+In a throwaway copy, I approve the constructed packet, then change one letter of one field and attempt the handoff.
+- Expected: the handoff is held, and the receipt names the changed field with both values and both fingerprints.
+- Confidence: 80%
+- I'm wrong if: the handoff goes through, or the held receipt does not name the field, both values and both fingerprints.
+
+## Before: the real Stripe packet, K8 (2026-12-16)
+JS3's proposal rebuilt with propose.py p1 from the restored supervised/p1 inputs; packet built from the Stripe posting (observed Oct 25–Nov 8, past the 48-hour window). The packet reuses claims/packet_constructed_main.tsv: the claims are about Alex, not about the posting, so they stay true.
+- Expected: the approval is refused with expiry among the failed rows, then the handoff is held for "record".
+- Confidence: 75%
+- I'm wrong if: the packet command refuses the posting as sealed — which would mean Stripe 7737124 is in JS3's v2 set after all — or the approval counts, or expiry is not among the failed rows.
