@@ -39,10 +39,14 @@ class MCPClient:
         self.timeout = timeout
         self.client_name = client_name
         self.client_version = client_version
-        self._stderr = open(stderr_path, "ab") if stderr_path else None
+        # stderr_path: a file to append the server's stderr to, "inherit" to pass it through to
+        # this process's stderr (a person watching a terminal sees it), or None to drop it.
+        self._stderr = open(stderr_path, "ab") if stderr_path and stderr_path != "inherit" else None
+        stderr = self._stderr if self._stderr else (None if stderr_path == "inherit"
+                                                    else subprocess.DEVNULL)
         self.proc = subprocess.Popen(
             self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=self._stderr if self._stderr else subprocess.DEVNULL, cwd=cwd, env=env)
+            stderr=stderr, cwd=cwd, env=env)
         self._ids = itertools.count(1)
         self._waiters = {}
         self._waiters_lock = threading.Lock()

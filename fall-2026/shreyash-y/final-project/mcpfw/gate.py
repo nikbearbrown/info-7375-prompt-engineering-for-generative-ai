@@ -35,7 +35,11 @@ class GateError(Exception):
 
 
 def _show(value):
-    text = json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return _show_text(json.dumps(value, ensure_ascii=False, sort_keys=True))
+
+
+def _show_text(text):
+    """Write invisible, direction-changing and control characters as visible escapes."""
     out = []
     for ch in text:
         if unicodedata.category(ch) in _VISIBLE_ESCAPE:

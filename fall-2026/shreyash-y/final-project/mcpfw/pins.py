@@ -149,12 +149,16 @@ class PinStore:
                                "sha256": sha, "findings": findings})
         return events
 
-    def approve(self, name, *, by, method, now=None):
-        """Approve the definition currently recorded for `name` (what the reviewer was shown)."""
+    def approve(self, name, *, by, method, now=None, expect_sha256=None):
+        """Approve the definition currently recorded for `name`. The review command passes the
+        hash of the definition it showed, so a definition that changed while the reviewer was
+        reading is not the one approved."""
         with self._locked() as data:
             record = data["tools"].get(name)
             if record is None:
                 raise PinError(f"no tool named {name} has been seen")
+            if expect_sha256 is not None and record.get("sha256") != expect_sha256:
+                raise PinError(f"{name} changed while you were reviewing it; review it again")
             if record["status"] == "poisoned":
                 raise PinError(f"{name} is poisoned and cannot be approved "
                                f"({', '.join(f['rule'] for f in record.get('poison', []))})")
