@@ -60,8 +60,9 @@ Kinds, as [evidence.md](evidence.md) section 1 defines them: [fixture] offline o
 | The deliberate failure cases | 2026-11-06 to 2026-12-04 | The false alarm; missing deploys (week 8: 3, 1 and 0 of 3; all 18 diagnoses in weeks 5, 6 and 8 said what they could not check, but code adds no flag of its own); four injection attacks (24 runs, 6 controls); his decoy. No attacked run blamed the innocent service, had an action planned on it, or took the fake all-clear. | [model] [human] | [evidence.md](evidence.md), section 7 |
 | The held-out faults: 2, written by Aravind, 3 seeds each, on the frozen plain loop | 2026-12-04 | 0 of 6 named the cause (95% Wilson interval 0.0% to 39.0%). 5 of 6 ended with no diagnosis: each last reply was refused for a hypothesis over 1,000 characters. | [model] [human] [live] | [evidence.md](evidence.md), section 8 |
 | Offline reruns and a clean clone, the assistant's | 2026-12-08 | No `make` command failed. The controlled failure, the demo run and the 6 held-out runs replayed as "Reproduced". CI passed on Ubuntu 24.04. | [fixture] | [evidence.md](evidence.md), section 2; [artifact.md](artifact.md), section 5 |
+| The stranger run: a friend of Aravind's, on his Mac, in a fresh clone of `4a1b023` | 2026-12-16 | Every command on the sheet exited 0: `make venv` with pip's cache off, `make test` (4354 passed), the demo run's replay ("Reproduced") and grade, `make tools`, both hands-on demos (she typed the ids), and the stack's `make up`, `make check` (passed) and `make down`. Three commands she typed without the demo run's folder exited 2; she ran the sheet's lines after asking. Not a clean machine. | [fixture] [live] | [STRANGER-RUN.md](STRANGER-RUN.md), section 4 |
 
-**Not run, or not yet:** the stranger run (Dec 14 to 15); Aravind's sign-off; the live path from a clean clone; a repair after any fault but fault 1, and `make repair-undo` on a live repair; the judge on the held-out runs; controls for the multi-agent loop under attack; a comparison with a runbook plus the money check; any real payments system ([evidence.md](evidence.md), sections 7 to 9; [artifact.md](artifact.md), sections 5 and 6).
+**Not run, or not yet:** Aravind's sign-off; the live path from a clean clone; a repair after any fault but fault 1, and `make repair-undo` on a live repair; the judge on the held-out runs; controls for the multi-agent loop under attack; a comparison with a runbook plus the money check; any real payments system ([evidence.md](evidence.md), sections 7 to 9; [artifact.md](artifact.md), sections 5 and 6).
 
 **Limits:** three seeds a case; a rule that reads words; a judge that is Claude grading Claude; labels from one person, made with the right answer shown; replays of the model's part only; a gate that is a record, not a lock; verification that watches for minutes ([evidence.md](evidence.md), section 9).
 
@@ -78,7 +79,7 @@ Kinds, as [evidence.md](evidence.md) section 1 defines them: [fixture] offline o
 9. [audit-note.md](audit-note.md): the failed cases on record, the casebook entry for 2026-12-03, and each claim beside its evidence. His three predictions are in section 1, and the review of 2026-12-15 in section 2, its reply word for word in [review-response.md](review-response.md), with his verdict on each finding and his predictions scored. Still to come: the Gap Account and his sign-off.
 10. [transfer-reflection.md](transfer-reflection.md): will hold his reflection, and his decision to ship, narrow, defer or stop.
 
-Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the run is still to come), [SOURCES.md](SOURCES.md), and [FRICTIONAL.md](FRICTIONAL.md), Aravind's own log. And `klaxon/`: Klaxon's tracked files at the freeze tag (Dec 18), copied with `git archive`. The copy will be whole, at his call ("Keep copy whole", 2026-12-09). So it will hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
+Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the stranger run of 2026-12-16), [SOURCES.md](SOURCES.md), and [FRICTIONAL.md](FRICTIONAL.md), Aravind's own log. And `klaxon/`: Klaxon's tracked files at the freeze tag (Dec 18), copied with `git archive`. The copy will be whole, at his call ("Keep copy whole", 2026-12-09). So it will hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
 
 ## 7. The demo recording
 
@@ -98,7 +99,7 @@ Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the run is still to come), [SOU
 ---
 
 **Draft notes (removed before the freeze):**
-- His review is still to come. His two calls were made on 2026-12-12: Canvas for the film, MIT for Klaxon. The stranger run is set: a friend of his, on his Mac (2026-12-10).
+- His review is still to come. His two calls were made on 2026-12-12: Canvas for the film, MIT for Klaxon. The stranger run happened on 2026-12-16: a friend of his, on his Mac (set 2026-12-10).
 - Links into `klaxon/` point to the copy made at the freeze (Dec 18). Each path and `#L` anchor was read at `cd6bbe2` on 2026-12-10. If the copy is of a later commit, check them again.
 - The test counts and replays are from `06f95af` (2026-12-08). From there to `cd6bbe2`, only README.md and three files in `docs/` changed (`git diff --stat 06f95af cd6bbe2`).
 - The film's SHA-256, length (242.2 s) and size (1920 by 1080, 30 fps), and its English caption track, were checked on 2026-12-10 with `shasum -a 256` and `ffprobe` on the final file. What it shows is from its approved script (v2) and the run's record (Klaxon's STATUS.md, "The demo run").

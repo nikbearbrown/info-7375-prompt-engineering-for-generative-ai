@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 8 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind's part is to review it. The stranger run (section 6) is still to come.
+Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind's part is to review it. The stranger run (section 6) happened on 2026-12-16.
 
 ## 1. What the artifact is
 
@@ -81,7 +81,7 @@ What the demo run of 2026-12-07 showed at each step, from its record ([STATUS.md
 - The repair proof, plan p-616a, reversed 51 postings ($3,218.19) on a copy of the ledger and wrote nothing.
 - Aravind applied it at 23:10:43 UTC. `make check` then passed all 5 invariants, exit 0.
 
-The clean-clone test did not run this path (section 5), and the stranger run will not either (section 6).
+The clean-clone test did not run this path (section 5), and the stranger run did not either (section 6).
 
 ## 5. The clean-clone test (2026-12-08, the assistant's)
 
@@ -114,9 +114,9 @@ Run by Claude Code, not by Aravind, on his Mac, in a new empty folder. It cloned
 4. It did not say that two checkouts on one machine share one stack.
 5. The heading at [README.md:84](klaxon/README.md#L84) said the repair proof had not run in a live gated run. It ran on 2026-12-03, and again in the demo run.
 
-## 6. The stranger run (to come, Dec 14 to 15)
+## 6. The stranger run (2026-12-16)
 
-A friend of Aravind's will run Klaxon from the README on Aravind's Mac, in a fresh clone (his call, 2026-12-10). STRANGER-RUN.md will record it: the environment, the commands, what failed, the questions they had to ask, and what changed after. It will not be the clean machine the course asks for: Python 3.12 and Docker Desktop are already installed there. It will run the offline path, its two hands-on demos and the stack. It will not run the live path: on Aravind's Mac that would use his Claude sign-in, and only he approves a write action there (STRANGER-RUN.md, section 2). If the friend cannot, Aravind will run a clean clone himself, and the file will say so.
+A friend of Aravind's ran Klaxon from the README on Aravind's Mac on 2026-12-16, in a fresh clone of `4a1b023` (his call, 2026-12-10). STRANGER-RUN.md, section 4, records it: the environment, the commands, what failed, the questions she asked, and what changed after. It was not the clean machine the course asks for: Python 3.12 and Docker Desktop were already installed there, though pip's cache was off and `make venv` downloaded every package. She ran the offline path, its two hands-on demos and the stack. Every command on the sheet exited 0. Three commands she typed without the demo run's folder exited 2; after she asked, she ran the sheet's lines, and both passed. `make reset` was not run before the stack. The live path was not run: on Aravind's Mac it would use his Claude sign-in, and only he approves a write action there (STRANGER-RUN.md, section 2).
 
 ## 7. What still needs a person
 
@@ -130,5 +130,5 @@ A friend of Aravind's will run Klaxon from the README on Aravind's Mac, in a fre
 **Draft notes (removed before the freeze):**
 - Aravind's review of this document is still to come.
 - The five README findings in section 5 were fixed at his word, in `0e9a687`.
-- His calls on the film and the license were made on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license. The stranger is set: a friend of his, on his Mac (2026-12-10). Section 6, and the line before section 5, were updated that day.
+- His calls on the film and the license were made on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license. The stranger run happened on 2026-12-16: a friend of his, on his Mac (set 2026-12-10). Section 6, and the line before section 5, were updated that day, and again on 2026-12-16.
 - Line pointers are to `06f95af`, except the README's, which are to `0e9a687` (its fixes moved lines). Every link into `klaxon/` will be opened and checked at the freeze.
