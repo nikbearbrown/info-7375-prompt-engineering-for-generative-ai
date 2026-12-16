@@ -80,6 +80,46 @@ name, and a gate log is append-only by design, so a real name once committed is 
 permanently and cannot be removed by any later deletion procedure. Committed evidence therefore uses a
 fictional on-call engineer. The person operating the gate is still me; the recorded identity is not.
 
+### 2026-12-16, evening — rulings on the evaluation design
+
+**Context size: 32768.** *"I would rather spend additional evaluation time than unnecessarily
+disadvantage the baseline."* Verified reliable at 99.7 s per call. At that size the baseline still
+reads only about 25% of a real bundle, which is worse than the ~42% Claude estimated when it put the
+choice to me — the corrected measurements are in [C-007](docs/CONTRACT-CHANGES.md).
+
+**Orientation: an inventory in the prompt, not a new tool.** The agent gets a read-only list of the
+service names, trace ids and deploy count present in its run. Scenario names, fault families and
+ground truth stay excluded. It is a directory listing, which is what an engineer sees on arrival.
+
+**The tools already did what Claude said they could not.** Claude's diagnosis of the first failed live
+run was that the agent had no way to discover what existed. I checked: `read_deploys` takes empty
+arguments, `query_traces` discovers traces without an id, and `read_logs` defaults to `api`. All three
+work with no arguments. The capability was always there — the prompt hid it, and its own schema example
+taught the model to pass the literal string `service_name`. Claude verified this and corrected itself.
+**The fix is to describe the tools honestly, not to add a fourth.**
+
+**P-R2 is not confirmed by that run.** Claude told me the failed run confirmed my prediction about
+ambiguous symptoms and abstention. It does not. It shows a tool-use failure — the model copying a
+placeholder out of the prompt. My prediction was about distinguishing similar symptoms and knowing when
+to abstain, and nothing has tested that yet. A prediction scored against the wrong evidence is worth
+less than no prediction, and this is the second time a pre-registration in this project nearly got
+marked against something it did not say.
+
+**Experiment B keeps all 18 scenarios.** *"I don't want to exclude difficult cases simply because the
+selection rule performs poorly on them."* Ten of the eighteen contain no error-level log lines at all,
+so the selection rule's severity priority does nothing for them and the decisive evidence may be
+sampled away. Those ten are reported separately from the other eight, and development stays separate
+from held-out. Four groups, never averaged.
+
+**Both arms get the same inventory in experiment B, derived only from the matched subset.** An
+inventory listing services whose lines were sampled away would hand the agent knowledge the baseline's
+evidence does not contain, which is the asymmetry B exists to remove.
+
+**Timing: expose what the provider actually measures.** `load_duration`, `prompt_eval_duration`,
+`eval_duration` and the token counts, with warm and cold recorded separately. Cold start has been
+measured at both 55.1 s from disk and 7.0 s page-cached — the same figure varying eightfold — so a
+single number for it would be misleading.
+
 ---
 
 ## Still mine to do

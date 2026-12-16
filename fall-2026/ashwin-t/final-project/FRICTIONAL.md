@@ -120,6 +120,37 @@ eighteen scenarios against one hand-written script would have measured the scrip
 appears anywhere in this packet, and `eval/harness.py` has a test that fails the build if a headline
 percentage ever appears in its output.
 
+## 2026-12-16 — the first run driven by a real model, and it failed
+
+Preserved at `evidence/runs/dev-stale-cache-01-live`. `stop_reason: tool_error`, three steps, exit 1,
+no proposal.
+
+```
+step 1  read_logs    service='service_name'   -> no log file for service 'service_name'
+step 3  query_traces 'tp-0001'                -> no trace 'tp-0001' in this run
+```
+
+`service_name` is the **literal placeholder from the prompt's own schema example**. `tp-0001` is
+invented; real trace ids are sixteen hex characters. The model made up plausible identifiers — the
+same failure class as the `dp-0007` proposal, now reproduced with a real model rather than a
+hand-written transcript.
+
+**Claude's diagnosis was wrong, and I caught it.** It concluded the agent had no way to discover what
+the run contained, and proposed adding a fourth tool or an inventory. I checked the tools myself:
+`read_deploys` accepts empty arguments, `query_traces` discovers traces without an id, and `read_logs`
+defaults to `api`. All three already worked with no arguments. Claude verified this and withdrew the
+diagnosis.
+
+So the defect was never a missing capability. **The prompt hid three affordances the system already
+had, and its own example taught the model to pass a placeholder.** The fix is to describe the tools
+honestly and add an inventory of what the run contains — not to build anything.
+
+**I also stopped Claude marking my prediction P-R2 as confirmed by this run.** P-R2 is about telling
+similar symptoms apart and knowing when to abstain. This run tested neither; it is a tool-use failure.
+A prediction scored against evidence that does not bear on it is worse than no prediction, and this is
+the second time in this project a pre-registration nearly got credited against the wrong thing — the
+first being the predictions table that was written after the fact.
+
 ---
 
 ## Still unresolved, as of 2026-12-16
