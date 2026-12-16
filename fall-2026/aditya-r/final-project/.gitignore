@@ -1,0 +1,15 @@
+# DayThread local artifacts: never commit model weights, caches, runtime databases or media.
+.venv/
+__pycache__/
+*.py[cod]
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.onnx
+runs/scratch/
+*.sqlite-journal
+*.mp4
+*.mp3
+.DS_Store
