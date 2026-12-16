@@ -2,7 +2,13 @@
 
 Also CONTRACT.md v0.5 items 1, 2 and 5, and GATE.md v0.7 §5 (CONTRACT.md v0.19 item 7): approvals.tsv
 and proposals/approved/ are never written and nothing in proposals/ is overwritten, approval or
-not, while S9 may create a new file in proposals/. One function, Policy.check, decides;
+not, while S9 may create a new file in proposals/. GATE.md v0.9 §5 (FINAL_CONTRACT.md §3;
+tests/expected/packet_cases.md K9): packets/ and outbox/ are never written either, approval or not —
+the bare paths packets and outbox themselves as well as anything under them, matched by whole
+folder name ignoring case, after resolution — since packets are written only by the packet command
+and outbox/ only by the handoff command, both tools outside the agent; an --approve naming either
+ends the run refused before any fetch or write, as one naming approvals.tsv does. One function,
+Policy.check, decides;
 agent/tool_layer.py calls it before it touches the network or a file. A
 refusal names the rule it broke, and nothing is sent or written.
 """
@@ -49,6 +55,9 @@ APPROVALS_FILE = "approvals.tsv"
 APPROVED_DIR = ("proposals", "approved")
 # GATE.md v0.7 §5: the one folder the run may create files in (S9), never overwrite.
 PROPOSALS_DIR = "proposals"
+# GATE.md v0.9 §5 (packet_cases.md K9): never written by the agent, approval or not; the packet command
+# writes packets/, the handoff command outbox/.
+HANDOFF_DIRS = ("packets", "outbox")
 
 R_FETCH_SCHEME = "§5 fetch: https only"
 R_FETCH_USERINFO = "§5 fetch: no userinfo"
@@ -67,6 +76,8 @@ R_APPEND_NOTES = "§5 (v0.4) append: notes.md at this folder's top level, and no
 R_WRITE_RECORD = ("§5 never (v0.7): approvals.tsv and proposals/approved/ are written only by the approval command, "
                   "approval or not")
 R_WRITE_PROPOSAL = "§5 never (v0.7): a file in proposals/ is never overwritten, approval or not"
+R_WRITE_HANDOFF = ("§5 never (v0.9): packets/ and outbox/ are written only by the packet command and the handoff "
+                   "command, approval or not")
 R_WRITE_PROPOSAL_PLACE = ("§5 never (v0.7): under proposals/ the agent may only create a new file directly in "
                           "proposals/, spelled exactly, approval or not")
 
@@ -141,6 +152,13 @@ class Policy:
         record = self.root / APPROVALS_FILE
         return real.exists() and record.exists() and os.path.samefile(real, record)
 
+    def _is_handoff_area(self, real):
+        """GATE.md v0.9 §5: the path packets or outbox at the top level, or anything under either, by whole
+        folder name, compared case-insensitively after resolution (packets-x/ is not packets/, as in B11)."""
+        if not self._inside(real) or real == self.root:
+            return False
+        return _folded(real.relative_to(self.root).parts)[:1] in [(name,) for name in HANDOFF_DIRS]
+
     def _proposals_spelled_exactly(self):
         """True unless the folder already exists on disk under another spelling of its name (a
         case-insensitive disk would put proposals/x.md into Proposals/)."""
@@ -156,6 +174,9 @@ class Policy:
             if self._is_record(approval["path"]):
                 raise PolicyRefusal("approve", approval["flag"],
                                     [(R_WRITE_RECORD, f"--approve {approval['flag']} resolves to {approval['path']}")])
+            if self._is_handoff_area(approval["path"]):  # GATE.md v0.9 §5
+                raise PolicyRefusal("approve", approval["flag"],
+                                    [(R_WRITE_HANDOFF, f"--approve {approval['flag']} resolves to {approval['path']}")])
 
     def check(self, action, target):
         """Return a Permit, or raise PolicyRefusal before anything is sent or written."""
@@ -236,6 +257,9 @@ class Policy:
             raise PolicyRefusal("write", target, [(R_WRITE_GATE, f"resolves to {real}")])
         if any(folded[: len(ro)] == _folded(ro) for ro in READ_ONLY_DIRS):
             raise PolicyRefusal("write", target, [(R_WRITE_READ_ONLY, f"resolves to {real}")])
+        # GATE.md v0.9 §5: before the folder check, so the bare names packets and outbox get this rule too.
+        if self._is_handoff_area(real):
+            raise PolicyRefusal("write", target, [(R_WRITE_HANDOFF, f"resolves to {real}")])
         if not rel or real.is_dir():
             raise PolicyRefusal("write", target, [(R_WRITE_FILE, f"{real} is a folder")])
         # GATE.md v0.7 §5 (APPROVAL.md v2.3 §4): the gate's records are never written, approval or not.

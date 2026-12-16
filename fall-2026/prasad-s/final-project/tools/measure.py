@@ -47,7 +47,10 @@ table_2.tsv, ..., each starting with "hand labels: <path as given>" and then
 "labels sha256: <hex>", the SHA-256 of the file's bytes as read (what
 shasum -a 256 prints, so a table can be checked against the hash committed in
 vault/, SEAL.md §9 steps 1 and 3); no kept_*.tsv files and no titles. It prints the tables, a blank line between
-them. --hand and --heldout cannot be used together.
+them. --hand and --heldout cannot be used together: argparse's mutually exclusive group refuses
+them, and an explicit check after parsing refuses them again (DECISIONS.md D3). --hand defaults
+to None and HAND_FILE is filled in after parsing, because Python 3.11's group check compares a
+value with its default by identity and so missed --hand given the very object HAND_FILE.
 
 Standard library only.
 """
@@ -270,17 +273,19 @@ def main(argv=None, root=_JS3, corpus=seal_draw.CORPUS, now=None, out=None, err=
     err = err or sys.stderr
     parser = argparse.ArgumentParser(prog="measure.py", description="Candidate FILTER changes on the JS3 corpus.")
     labels = parser.add_mutually_exclusive_group()
-    labels.add_argument("--hand", default=HAND_FILE, metavar="PATH",
+    labels.add_argument("--hand", default=None, metavar="PATH",  # None, not HAND_FILE: DECISIONS.md D3
                         help=f"the hand-verdict file to measure against (default: {HAND_FILE})")
     labels.add_argument("--heldout", action="append", metavar="LABELS",
                         help="a held-out labels file (label_view's format); repeat for more; scores the 30 "
                              "held-out postings instead of the audit (SEAL.md §9)")
     args = parser.parse_args(argv)
+    if args.hand is not None and args.heldout:  # DECISIONS.md D3: explicit, so every Python version refuses
+        parser.error("argument --heldout: not allowed with argument --hand")
     try:
         if args.heldout:
             run_heldout(root, corpus, now or datetime.now(timezone.utc), out, args.heldout)
             return 0
-        run(root, corpus, now or datetime.now(timezone.utc), out, hand=args.hand)
+        run(root, corpus, now or datetime.now(timezone.utc), out, hand=HAND_FILE if args.hand is None else args.hand)
     except MeasureError as exc:
         err.write(f"error: {exc}\n")
         return 1

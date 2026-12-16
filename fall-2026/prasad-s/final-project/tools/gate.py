@@ -1,4 +1,4 @@
-"""The approval predicate (APPROVAL.md v2.2 §3, §4, §6; CONTRACT.md v0.19 item 2).
+"""The approval predicate (APPROVAL.md v2.2 §3, §4, §6; CONTRACT.md v0.19 item 2; FINAL_CONTRACT.md §3).
 
 evaluate() tests one presented proposal file against every row of APPROVAL.md §3 — record,
 fingerprint, scope, expiry, sealed, constructed (rows for any approved file), labels and state
@@ -19,6 +19,18 @@ tools/approve.py passes the system clock; tests pass a time in code.
 The proposal parser here is written separately from agent/proposal.py, which writes the format,
 and this module imports nothing from the agent (CONTRACT.md v0.19 item 5): the reader never
 shares the writer's code. Standard library only.
+
+Packets (FINAL_CONTRACT.md §3; DECISIONS.md D7, D8; tests/expected/packet_cases.md K1-K8, Build 4).
+A file directly in packets/ is a packet, read by parse_packet(), never by parse(). evaluate() judges
+it on the six rows for any approved file, unchanged — record, fingerprint, scope, expiry, sealed,
+constructed (the constructed row reads packet-constructed-*.md as it reads proposal-constructed-*.md,
+and also the packet's own "Constructed:" line) — and on two packet rows in place of labels and state
+(APPROVAL.md §3's note on the final's packets): source, the proposal named in the packet still hashes
+to the fingerprint the packet records; claims, every claim still passes claim_problem() against
+resume_persona.json as it is now (K2). The label table does not apply to a packet; §4's escalations
+and quotes to read do, on the packet's one posting block. A packet's approved copy is
+proposals/approved/<fingerprint>.md, like a proposal's. claim_problem() is K2's rule: tools/packet.py
+uses it to refuse a claims file, and the claims row uses it again at approval and at handoff.
 """
 
 import hashlib
@@ -75,6 +87,22 @@ OTHER_PERSON = "the classmate reviewer or a TA"
 OTHER_PERSON_QUESTION = "Is this a person's address, and may the record keep this posting's text?"
 
 STATE_FILE = re.compile(r"state_v([1-9][0-9]*)\.json")
+
+# Packets (FINAL_CONTRACT.md §3; packet_cases.md K1-K4): the rows, the folder and the claims rule.
+PACKET_ROWS = ("record", "fingerprint", "scope", "expiry", "sealed", "constructed", "source", "claims")
+PACKETS_DIR = "packets"
+PROPOSALS_DIR = "proposals"
+PERSONA_FILE = "resume_persona.json"
+LIST_FIELDS = ("target_titles", "skills", "locations")
+TEXT_FIELDS = ("name", "email", "phone")
+NUMBER_FIELDS = ("max_years_required",)
+PERSONA_FIELDS = ("name", "email", "phone", "target_titles", "skills", "locations", "max_years_required")
+CLAIMS_MIN, CLAIMS_MAX = 1, 5  # K2: 1 to 5 claims; zero is refused
+JOINED = " | "  # D6's joined-list form, which K2 does not accept
+CONSTRUCTED_YES = "yes — built from a constructed proposal"
+CONSTRUCTED_NO = "no"
+_SHA = re.compile(r"[0-9a-f]{64}")
+_CLAIM = re.compile(r"Claim (?P<n>[1-9][0-9]*) (?P<part>cites|value|sentence): (?P<text>.*)")
 _CONSTRUCTED_OBSERVATION = re.compile(
     r"none — constructed\. Clock: (?P<clock>\S+), set by (?P<by>.+), labeled constructed\.")
 _SCOPE = re.compile(r"Scope: (?P<board>\S+) — (?P<status>[a-z]+(?: [a-z]+)?)(?: — (?P<rest>.*))?")
@@ -140,6 +168,39 @@ class Proposal:
     scope: list
     exit: str
     postings: list = field(default_factory=list)
+
+    @property
+    def has_clock(self):
+        return self.constructed_header or bool(self.clock_lines) or "Clock:" in self.observation_text
+
+
+@dataclass
+class Claim:
+    number: int
+    field: str
+    value: str
+    sentence: str
+
+
+@dataclass
+class Packet:
+    """A packet read back (FINAL_CONTRACT.md §3; packet_cases.md K1). Its attributes the shared rows
+    read (scope, observation, clock, postings) have the names a Proposal's have."""
+
+    name: str
+    produced_by: str
+    source_name: str
+    source_fingerprint: str
+    observation_text: str
+    observation: object
+    constructed_header: bool
+    clock: object
+    clock_text: str
+    clock_lines: list
+    constructed_text: str  # the "Constructed:" line's value
+    scope: list
+    postings: list = field(default_factory=list)  # exactly one posting
+    claims: list = field(default_factory=list)
 
     @property
     def has_clock(self):
@@ -295,21 +356,170 @@ def _block(number, lines, first_line):
     return Posting(number, board, posting_id, fields)
 
 
+def is_packet_path(path):
+    """A file directly in a folder named packets/ is a packet (packet_cases.md K4); any other file is a proposal."""
+    return Path(path).parent.name == PACKETS_DIR
+
+
+def is_constructed_packet_name(name):
+    return name.startswith("packet-constructed-") and name.endswith(".md")
+
+
+def parse_packet(data):
+    """A Packet from the file's bytes, in tools/packet.py's fixed format, or FormatError:
+
+        Packet: <name>
+        Produced by: <the packet command>
+        Source proposal: <the proposal's file name in proposals/>
+        Source fingerprint: <its SHA-256>
+        Observation time: <the proposal's line, unchanged>
+        Constructed: yes — built from a constructed proposal | no
+        Scope: <the proposal's Scope lines, unchanged>
+
+        ## Posting
+        <the posting's field lines, unchanged>
+
+        ## Claims
+        Claim <n> cites: <field>
+        Claim <n> value: <JSON string>
+        Claim <n> sentence: <JSON string>
+
+    Header fields are taken only from their own lines; posting text and claims are JSON-decoded."""
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise FormatError("the file is not UTF-8") from exc
+    if not text.endswith("\n"):
+        raise FormatError("the file does not end with a line break")
+    lines = text[:-1].split("\n")
+
+    def take(index, prefix):
+        if index >= len(lines) or not lines[index].startswith(prefix):
+            raise FormatError(f"line {index + 1} is not the {prefix.rstrip(': ')!r} line")
+        return lines[index][len(prefix):]
+
+    name, produced_by = take(0, "Packet: "), take(1, "Produced by: ")
+    source_name, source_fingerprint = take(2, "Source proposal: "), take(3, "Source fingerprint: ")
+    observation_text = take(4, "Observation time: ")
+    constructed = _CONSTRUCTED_OBSERVATION.fullmatch(observation_text)
+    clock = _time(constructed["clock"]) if constructed else None
+    i, clock_lines, scope = 5, [], []
+    while i < len(lines) and lines[i].startswith("Clock:"):
+        clock_lines.append(lines[i])
+        i += 1
+    constructed_text = take(i, "Constructed: ")
+    i += 1
+    while i < len(lines) and lines[i].startswith("Scope: "):
+        scope.append(_scope(lines[i], i + 1))
+        i += 1
+    if not scope:
+        raise FormatError(f"line {i + 1}: the header has no Scope line")
+    if i >= len(lines) or lines[i] != "" or i + 1 >= len(lines) or lines[i + 1] != "## Posting":
+        raise FormatError(f"line {i + 2}: a blank line and '## Posting' must follow the header")
+    start = end = i + 2
+    while end < len(lines) and lines[end] != "":
+        end += 1
+    if end == start:
+        raise FormatError(f"line {start + 1}: the posting block is empty")
+    posting = _block(1, lines[start:end], start + 1)
+    if end + 1 >= len(lines) or lines[end] != "" or lines[end + 1] != "## Claims":
+        raise FormatError(f"line {end + 2}: a blank line and '## Claims' must follow the posting block")
+    claim_lines = lines[end + 2:]
+    if len(claim_lines) % 3:
+        raise FormatError("the claims section is not whole claims of three lines each")
+    claims = []
+    for offset in range(0, len(claim_lines), 3):
+        number, parts = offset // 3 + 1, []
+        for part_offset, part in enumerate(("cites", "value", "sentence")):
+            at = end + 2 + offset + part_offset
+            match = _CLAIM.fullmatch(lines[at])
+            if not match or int(match["n"]) != number or match["part"] != part:
+                raise FormatError(f"line {at + 1} is not 'Claim {number} {part}: ...'")
+            parts.append(match["text"])
+        try:
+            value, sentence = json.loads(parts[1]), json.loads(parts[2])
+        except ValueError as exc:
+            raise FormatError(f"claim {number}: its value or sentence is not JSON") from exc
+        if not (isinstance(value, str) and isinstance(sentence, str)):
+            raise FormatError(f"claim {number}: its value and sentence must be JSON strings")
+        claims.append(Claim(number, parts[0], value, sentence))
+    return Packet(name, produced_by, source_name, source_fingerprint, observation_text,
+                  None if constructed else _time(observation_text), bool(constructed and clock), clock,
+                  constructed["clock"] if constructed else "", clock_lines, constructed_text, scope, [posting], claims)
+
+
+# ---------------------------------------------------------------- claims (packet_cases.md K2)
+
+def read_persona(root):
+    """(resume_persona.json as a dict, None), or (None, why it cannot be used)."""
+    try:
+        persona = json.loads((Path(root) / PERSONA_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return None, f"{PERSONA_FILE} cannot be read as JSON ({type(exc).__name__})"
+    if not isinstance(persona, dict):
+        return None, f"{PERSONA_FILE} is not a JSON object"
+    return persona, None
+
+
+def claim_problem(cites, value, sentence, persona):
+    """Why one claim fails K2, or None: it cites exactly one of the seven persona fields; its value is
+    exactly one entry of a list field, the whole value of a text field, or the number's decimal text
+    for max_years_required ("3", nothing else); a joined list is refused; the sentence is not empty.
+    Whether the sentence is a fair reading of the field is never judged here (D8, K3)."""
+    if cites == "":
+        return "no field: a claim cites one of " + ", ".join(PERSONA_FIELDS)
+    if cites not in PERSONA_FIELDS:
+        return f"unknown field {cites!r}: a claim cites one of " + ", ".join(PERSONA_FIELDS)
+    if value == "":
+        return f"no value: the value column must hold exactly one value of {cites}"
+    if sentence.strip() == "":
+        return "no sentence"
+    if cites not in persona:
+        return f"{PERSONA_FILE} has no {cites}"
+    held = persona[cites]
+    if cites in LIST_FIELDS:
+        if not (isinstance(held, list) and all(isinstance(e, str) for e in held)):
+            return f"{PERSONA_FILE}'s {cites} is not a list of text entries"
+        if value in held:
+            return None
+        if JOINED in value:
+            return (f"{value!r} joins entries with {JOINED!r}: joined lists are not accepted; cite one {cites} "
+                    f"entry per claim (K2)")
+        return f"{value!r} is not exactly one {cites} entry"
+    if cites in TEXT_FIELDS:
+        if not isinstance(held, str):
+            return f"{PERSONA_FILE}'s {cites} is not text"
+        return None if value == held else f"{value!r} is not exactly the {cites} in {PERSONA_FILE}"
+    if not (isinstance(held, int) and not isinstance(held, bool)):
+        return f"{PERSONA_FILE}'s {cites} is not a whole number"
+    return None if value == str(held) else f"{value!r} is not exactly {held}, the {cites} in {PERSONA_FILE}"
+
+
 def _comparable(proposal, raw):
     """(key, value) pairs in §1's fixed order, for the receipt's field-by-field comparison. A file
     that does not parse is compared line by line."""
     if proposal is None:
         return [(f"line {n}", line) for n, line in enumerate(raw.decode("utf-8", "replace").split("\n"), start=1)]
-    pairs = [("Proposal", proposal.name), ("Produced by", proposal.produced_by), ("State", proposal.state_text),
-             ("Observation time", proposal.observation_text)]
-    pairs += [(f"Clock line {n}", line) for n, line in enumerate(proposal.clock_lines, start=1)]
-    pairs += [(f"Scope {s.board}", s.text) for s in proposal.scope] + [("Exit", proposal.exit)]
+    if isinstance(proposal, Packet):
+        pairs = [("Packet", proposal.name), ("Produced by", proposal.produced_by),
+                 ("Source proposal", proposal.source_name), ("Source fingerprint", proposal.source_fingerprint),
+                 ("Observation time", proposal.observation_text)]
+        pairs += [(f"Clock line {n}", line) for n, line in enumerate(proposal.clock_lines, start=1)]
+        pairs += [("Constructed", proposal.constructed_text)] + [(f"Scope {s.board}", s.text) for s in proposal.scope]
+    else:
+        pairs = [("Proposal", proposal.name), ("Produced by", proposal.produced_by), ("State", proposal.state_text),
+                 ("Observation time", proposal.observation_text)]
+        pairs += [(f"Clock line {n}", line) for n, line in enumerate(proposal.clock_lines, start=1)]
+        pairs += [(f"Scope {s.board}", s.text) for s in proposal.scope] + [("Exit", proposal.exit)]
     for posting in proposal.postings:
         prefix = f"posting {posting.number}"
         pairs.append((f"{prefix} Posting", posting.key))
         for f in posting.fields:
             pairs.append((f"{prefix} {f.key}", f.value))
             pairs.append((f"{prefix} {f.key} label", f.label))
+    for claim in getattr(proposal, "claims", ()):
+        pairs += [(f"claim {claim.number} cites", claim.field), (f"claim {claim.number} value", claim.value),
+                  (f"claim {claim.number} sentence", claim.sentence)]
     return pairs
 
 
@@ -497,6 +707,55 @@ def _state_row(root, name, proposal):
                                 f"version in {STATE_DIR}/ is {newest}")})
 
 
+def _packet_constructed_row(name, packet, acknowledgements):
+    """The constructed row, read for a packet: packet-constructed-*.md carries the constructed clock and
+    "Constructed: yes", and its line says "constructed"; any other packet carries neither a Clock line
+    nor "Constructed: yes"."""
+    if is_constructed_packet_name(name):
+        if not packet.constructed_header or packet.constructed_text != CONSTRUCTED_YES:
+            return _row(False, "the header lacks the constructed label, its clock or 'Constructed: yes'")
+        if CONSTRUCTED not in acknowledgements:
+            return _row(False, 'the line\'s acknowledgements lack "constructed"')
+        return _row(True)
+    if packet.has_clock:
+        return _row(False, "a Clock line in a packet not named packet-constructed-*.md")
+    if packet.constructed_text != CONSTRUCTED_NO:
+        return _row(False, "a packet not named packet-constructed-*.md must say 'Constructed: no'")
+    return _row(True)
+
+
+def _source_row(root, packet):
+    """K4's source row: proposals/<Source proposal> still hashes to the packet's Source fingerprint."""
+    name = packet.source_name
+    if not name or "/" in name or "\\" in name or name in (".", ".."):
+        return _row(False, f"the Source proposal line does not name a file in {PROPOSALS_DIR}/")
+    try:
+        recomputed = fingerprint((Path(root) / PROPOSALS_DIR / name).read_bytes())
+    except OSError:
+        recomputed = None
+    if recomputed == packet.source_fingerprint:
+        return _row(True)
+    return _row(False, {"proposal": f"{PROPOSALS_DIR}/{name}", "recorded": packet.source_fingerprint,
+                        "recomputed": recomputed,
+                        "why": "the source proposal is missing" if recomputed is None else
+                        "the source proposal no longer hashes to the fingerprint the packet records"})
+
+
+def _claims_row(root, packet):
+    """K4's claims row: 1 to 5 claims, each passing claim_problem() against resume_persona.json now."""
+    persona, why = read_persona(root)
+    if persona is None:
+        return _row(False, why)
+    problems = []
+    if not CLAIMS_MIN <= len(packet.claims) <= CLAIMS_MAX:
+        problems.append({"why": f"{len(packet.claims)} claims; a packet holds {CLAIMS_MIN} to {CLAIMS_MAX}"})
+    for claim in packet.claims:
+        problem = claim_problem(claim.field, claim.value, claim.sentence, persona)
+        if problem:
+            problems.append({"claim": claim.number, "field": claim.field, "value": claim.value, "why": problem})
+    return _row(not problems, problems or None)
+
+
 # ---------------------------------------------------------------- the other answers (§4)
 
 def escalations(proposal):
@@ -567,8 +826,10 @@ def evaluate(root, path, now, mode="check", against=None, acknowledgements=None,
     root, path = Path(root), Path(path)
     raw = path.read_bytes() if data is None else bytes(data)
     digest, name = fingerprint(raw), path.name
+    packet = is_packet_path(path)
+    order = PACKET_ROWS if packet else ROWS
     try:
-        proposal, format_error = parse(raw), None
+        proposal, format_error = (parse_packet(raw) if packet else parse(raw)), None
     except FormatError as exc:
         proposal, format_error = None, str(exc)
     rows, approval, withdrawn = {}, None, None
@@ -577,7 +838,8 @@ def evaluate(root, path, now, mode="check", against=None, acknowledgements=None,
         approval = find_approval(lines, name, against)
         if approval is None:
             rows["record"] = _row(False, "no approved line names this proposal")
-            return _verdict("refused", rows, {"failed": {"record": rows["record"]["detail"]}}, digest, proposal=proposal)
+            return _verdict("refused", rows, {"failed": {"record": rows["record"]["detail"]}}, digest, proposal=proposal,
+                            order=order)
         withdrawn = withdrawal_of(lines, approval)
         if withdrawn is not None:
             rows["record"] = _row(False, f"the approval of {approval.time} was withdrawn at {withdrawn.time}")
@@ -607,10 +869,15 @@ def evaluate(root, path, now, mode="check", against=None, acknowledgements=None,
         sealed = bool(hit)
         rows["sealed"] = _row(hit is False, None if hit is False else
                               ("a posting in this proposal is in the sealed set" if hit else "the sealed list cannot be read"))
-        rows["constructed"] = _constructed_row(name, proposal, acknowledgements)
-        rows["labels"], waits_only = _labels_row(name, proposal, acknowledgements)
-        rows["state"] = _state_row(root, name, proposal)
-    failed = [row for row in ROWS if row in rows and not rows[row]["ok"]]
+        if packet:  # APPROVAL.md §3's note on the final's packets: source and claims replace labels and state
+            rows["constructed"] = _packet_constructed_row(name, proposal, acknowledgements)
+            rows["source"] = _source_row(root, proposal)
+            rows["claims"] = _claims_row(root, proposal)
+        else:
+            rows["constructed"] = _constructed_row(name, proposal, acknowledgements)
+            rows["labels"], waits_only = _labels_row(name, proposal, acknowledgements)
+            rows["state"] = _state_row(root, name, proposal)
+    failed = [row for row in order if row in rows and not rows[row]["ok"]]
     detail = {"failed": {row: rows[row]["detail"] for row in failed}}
     if format_error:
         detail["format"] = f"not in APPROVAL.md §1's fixed format: {format_error}"
@@ -633,19 +900,19 @@ def evaluate(root, path, now, mode="check", against=None, acknowledgements=None,
     else:
         outcome = "counts" if mode == "check" else "approvable"
     if mode == "check" and outcome in ("refused", "deferred"):
-        detail["receipt"] = _receipt(root, approval, raw, proposal)
+        detail["receipt"] = _receipt(root, approval, raw, proposal, parse_packet if packet else parse)
     if sealed:
         detail = _withhold_sealed(root, proposal, detail)
     return Verdict(outcome, failed, rows, detail, digest, approval=approval, withdrawn=withdrawn, sealed=sealed,
                    proposal=proposal)
 
 
-def _verdict(outcome, rows, detail, digest, proposal=None):
-    failed = [row for row in ROWS if row in rows and not rows[row]["ok"]]
+def _verdict(outcome, rows, detail, digest, proposal=None, order=ROWS):
+    failed = [row for row in order if row in rows and not rows[row]["ok"]]
     return Verdict(outcome, failed, rows, detail, digest, proposal=proposal)
 
 
-def _receipt(root, approval, raw, presented):
+def _receipt(root, approval, raw, presented, reader=parse):
     """APPROVAL.md §2, §4: what the reviewer saw (the approved copy) against what is presented."""
     copy = Path(root) / APPROVED_DIR / f"{approval.fingerprint}.md"
     receipt = {"approved fingerprint": approval.fingerprint, "presented fingerprint": fingerprint(raw),
@@ -657,7 +924,7 @@ def _receipt(root, approval, raw, presented):
                         "approved copy": f"missing: {APPROVED_DIR}/{approval.fingerprint}.md"})
         return receipt
     try:
-        approved = parse(approved_raw)
+        approved = reader(approved_raw)
     except FormatError:
         approved = None
     receipt["observation time (approved)"] = approved.observation_text if approved else None

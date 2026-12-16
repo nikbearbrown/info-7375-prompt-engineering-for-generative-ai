@@ -28,9 +28,22 @@ naming the file — and appends one line when it finds a failure, nothing when e
 nothing for a withdrawn approval. withdraw appends a withdrawn line with the reason. refuse appends
 a refused line with no failed rows and the reason.
 
+Packets (FINAL_CONTRACT.md §3; tests/expected/packet_cases.md K3, K4; Build 4). The same four
+actions take a packet: a file directly in packets/ is a packet (tools/gate.py, is_packet_path), and
+every path that names a proposal works exactly as before. approve prints the packet and its
+fingerprint and then, before asking for the typed confirmation, each claim beside the full value of
+the persona field it cites, from resume_persona.json as it is now (K3: code passes a claim whose
+field and value match; only the reader can see that its sentence misreads the field). Its prompts
+are the acknowledgement of each failed board in the packet's copied scope, "constructed" for a
+packet-constructed-*.md packet, and a reading of each pay or work-authorization quote; there is no
+list-only prompt, because the label table does not apply to a packet. The gate judges a packet on
+the six rows for any approved file and the two packet rows, source and claims (K4). A packet's
+approved copy is proposals/approved/<fingerprint>.md, like a proposal's.
+
 It is the only program that writes approvals.tsv (nine tab-separated columns, detail JSON-quoted,
-created on first use, append-only) and proposals/approved/. It writes nothing else and makes no
-network request. Standard library only.
+created on first use, append-only) and proposals/approved/, which holds approved copies of
+proposals and of packets. It writes nothing else — never packets/ or outbox/ — and makes no network
+request. Standard library only.
 """
 
 import argparse
@@ -145,12 +158,15 @@ def acknowledgements(stdin, stdout, name, proposal):
         if entry.status not in gate.OK_STATUSES:
             offer(f"The scope names {entry.board} as {entry.status}: {entry.reason}\n"
                   f"  To acknowledge it, type the board key ({entry.board}); leave blank to not acknowledge: ")
-    for posting in proposal.postings:
+    packet = isinstance(proposal, gate.Packet)
+    for posting in () if packet else proposal.postings:  # no label table for a packet (K4)
         if any(f.label == "list-only" for f in posting.fields):
             token = f"{posting.board} {posting.posting_id}"
             offer(f"Posting {posting.number} ({posting.key}) carries a list-only label.\n"
                   f"  To acknowledge it, type '{token}'; leave blank to not acknowledge: ")
-    if gate.is_constructed_name(name):
+    if packet and gate.is_constructed_packet_name(name):
+        offer("This packet is constructed.\n  To acknowledge it, type 'constructed'; leave blank to not acknowledge: ")
+    elif not packet and gate.is_constructed_name(name):
         offer("This proposal is constructed.\n  To acknowledge it, type 'constructed'; leave blank to not acknowledge: ")
     return typed
 
@@ -178,21 +194,57 @@ def _present(stdout, path, raw, digest, sealed):
                      + "----- end of the proposal -----\n")
 
 
+def _present_packet(stdout, root, path, raw, digest, packet, sealed):
+    """The packet, its fingerprint, then each claim beside the full value of the field it cites (K3)."""
+    stdout.write(f"Packet file: {path}\nFingerprint (SHA-256): {digest}\n")
+    if sealed:
+        stdout.write("Its contents are not shown: its posting is in the sealed set.\n")
+    else:
+        stdout.write("----- the packet, as saved -----\n" + raw.decode("utf-8", "replace") + "----- end of the packet -----\n")
+    if packet is None:
+        return
+    persona, why = gate.read_persona(root)
+    stdout.write(f"----- each claim beside the field it cites ({gate.PERSONA_FILE} as it is now) -----\n")
+    for claim in packet.claims:
+        stdout.write(f"Claim {claim.number}: {json.dumps(claim.sentence, ensure_ascii=False)}\n"
+                     f"  cites {claim.field}, value {json.dumps(claim.value, ensure_ascii=False)}\n")
+        if persona is None:
+            stdout.write(f"  {claim.field} in full: unknown — {why}\n")
+        elif claim.field in persona:
+            stdout.write(f"  {claim.field} in full: {json.dumps(persona[claim.field], ensure_ascii=False)}\n")
+        else:
+            stdout.write(f"  {claim.field} in full: no such field in {gate.PERSONA_FILE}\n")
+    stdout.write("----- end of the claims -----\n")
+
+
 def _in_proposals(root, path):
     return path.parent.resolve() == (root / "proposals").resolve()
 
 
+def _in_packets(root, path):
+    return path.parent.resolve() == (root / gate.PACKETS_DIR).resolve() and gate.is_packet_path(path)
+
+
+def _parse(path, raw):
+    """The file read as a packet when it is one, as a proposal otherwise; None when it is in neither format."""
+    try:
+        return gate.parse_packet(raw) if gate.is_packet_path(path) else gate.parse(raw)
+    except gate.FormatError:
+        return None
+
+
 def do_approve(root, path, stdin, stdout):
-    if not _in_proposals(root, path):
+    packet = _in_packets(root, path)
+    if not (packet or _in_proposals(root, path)):
         raise Stop("approve takes a proposal file directly in proposals/ (never proposals/approved/); nothing recorded")
     raw = path.read_bytes()
     digest, name = gate.fingerprint(raw), path.name
-    try:
-        proposal = gate.parse(raw)
-    except gate.FormatError:
-        proposal = None
+    proposal = _parse(path, raw)
     sealed = bool(proposal is not None and gate.sealed_hit(root, proposal))
-    _present(stdout, path, raw, digest, sealed)
+    if packet:
+        _present_packet(stdout, root, path, raw, digest, proposal, sealed)
+    else:
+        _present(stdout, path, raw, digest, sealed)
     confirm(stdin, stdout, digest)
     who = approver(stdin, stdout)
     now = system_now()
@@ -222,7 +274,7 @@ def do_approve(root, path, stdin, stdout):
     detail = {}
     if read:
         detail["readings"] = read
-    if not proposal.postings:
+    if not proposal.postings:  # a packet always holds one posting
         detail["empty"] = "empty: no postings"
     append(root, record_line(utc_text(now), "approved", name, digest, approver=who, acknowledgements=acks,
                              detail=detail))
@@ -299,12 +351,12 @@ def do_withdraw(root, path, against, stdin, stdout):
 def do_refuse(root, path, stdin, stdout):
     raw = path.read_bytes()
     digest = gate.fingerprint(raw)
-    try:
-        proposal = gate.parse(raw)
-    except gate.FormatError:
-        proposal = None
+    proposal = _parse(path, raw)
     sealed = bool(proposal is not None and gate.sealed_hit(root, proposal))
-    _present(stdout, path, raw, digest, sealed)
+    if gate.is_packet_path(path):
+        _present_packet(stdout, root, path, raw, digest, proposal, sealed)
+    else:
+        _present(stdout, path, raw, digest, sealed)
     confirm(stdin, stdout, digest)
     who = approver(stdin, stdout)
     detail = {}
