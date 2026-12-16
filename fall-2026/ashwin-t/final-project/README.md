@@ -8,7 +8,7 @@ traces and deploy history, and proposes exactly one fix. It releases nothing: a 
 that specific proposal, and if any byte underneath the approval changes before release, the release
 is refused and a fresh approval is required.
 
-The packet of ten documents is in **[packet/](packet/README.md)**.
+The packet is in **[packet/](packet/README.md)** — ten documents indexed, eight of them written.
 
 ---
 
@@ -106,11 +106,13 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 | `python3 scripts/claimcheck.py` | exit `1`: 6 broken links, 13 contract paths expected, 0 missing. The link total is deliberately not quoted here — it changed between two runs five minutes apart |
 | `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | exit `0`, manifest written, 8 evidence records, `proposal_id: pr-0001` |
 | `python3 -m agent tools` | the three read-only tools, and nothing else |
+| `python3 -m agent tools --call rm_rf --args '{}'` | `REFUSED: tool 'rm_rf' refused: not in the v1 allow-list`, exit `2` |
+| `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds`, exit `0` |
 | `python3 eval/harness.py --split held-out …` | ran; **0 runs found for 7 scenarios** — no evaluation has been performed yet |
 
 **Do not quote that table.** Both counts moved repeatedly on the day it was written, as documents
 and tests were still landing: the suite went 363 → 459 → 539 → 580 inside an hour, and the link
-count went 18 → 200 → 414 alongside it. The table records one run at one moment; it is not a
+count went 18 → 200 → 415 alongside it. The table records one run at one moment; it is not a
 property of the repository. Run the two commands yourself — that is what they are for, and
 `claimcheck` exists precisely because a number written into prose goes stale while the prose goes
 on asserting it.
@@ -139,7 +141,7 @@ Everything below is a summary. The authority is the two tables in
 
 - The whole Python side: agent, tools, checker, fingerprint, gate, loop, fault generator, evaluation
   harness, baseline, and `claimcheck`. Offline, deterministic, standard library only.
-- The service's Maven build (`./mvnw -DskipTests package` → a jar), the Maven Wrapper with no Maven
+- The service's Maven build (`cd service && ./mvnw -q -DskipTests package` → a 56 MB jar), the Maven Wrapper with no Maven
   installed, and the evidence emitters writing CONTRACT §2.6 shapes.
 - The Spring app starting for real against a local PostgreSQL 14 on a scratch data directory,
   seeding products, serving a request that produced a real trace file, appending deploy records, and
@@ -159,7 +161,7 @@ Everything below is a summary. The authority is the two tables in
   code, not off a run.
 - **`GET /price/{id}` ever returning 200.** It needs Redis.
 
-Two more limits that matter as much as the Docker one:
+Three more limits that matter as much as the Docker one:
 
 - **The fault scenarios are synthetic.** Everything under `faults/scenarios/` was written by
   `faults/generate.py`, not emitted by a running service. The shapes are the real shapes and the

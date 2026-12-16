@@ -288,13 +288,21 @@ silent edit.
    from `claims.json`, else inlined in `proposal.json`, else the manifest; and the diagnosis from
    `proposal.json`, else `draft.json`, else the manifest. Finding none is reported, not fatal.
 
-2. **Where `citation_status` comes from.** The checker sets it in memory when the gate builds a
-   proposal (CONTRACT §2.2, §3.4); the statuses are not written back into `claims.json`, which keeps
-   `citation_status: null`. Rather than report every real run as unreadable, the harness calls the
-   same pure function — `agent.checker.verify()` (§3.3) — when the statuses on disk are empty, and
-   records the provenance as `status came from`. If the checker is missing, raises, or ever returns a
-   `support_label`, its output is discarded and the run is reported **unchecked**, never verified.
-   `--no-checker` turns the fallback off.
+2. **Where `citation_status` comes from** (CONTRACT §2.2, §3.4; contract change **C-005**).
+   `null` means **not yet checked** — it is not a verdict and is never read as one. For every claim
+   carrying `null`, the harness runs the same pure function the gate uses,
+   `agent.checker.verify()` (§3.3), and fills in that claim only. A status that *is* present is
+   kept: it records what the checker concluded at the moment the gate ran, which is the moment an
+   approval refers to. Provenance is reported as `status came from`: `claims on disk`,
+   `agent.checker.verify()`, or both. If the checker is missing, raises, returns no verdict, or ever
+   sets a `support_label`, its output is discarded and those claims are reported **unchecked**,
+   never verified. `--no-checker` turns the fallback off, leaving them unchecked.
+
+   The harness cannot tell a forged verdict from a real one, so a placeholder written by anything
+   other than the checker is read at face value. That is why C-005 fixed the *loop* rather than
+   making the harness distrust the disk. `tests/test_harness.py::TestLoopCheckerHarnessRoundTrip`
+   pins loop, checker and harness to the same counts on a real run folder so the three cannot drift
+   apart again.
 
 3. **Who decides "the diagnosis matches `true_cause`".** Comparing two free-text sentences is a
    judgment, so a human writes `diagnosis_verdict` in the label file; absent, the outcome is
@@ -325,6 +333,23 @@ silent edit.
 python3 -m unittest tests.test_harness tests.test_baseline -q
 ```
 
-72 tests, offline and deterministic: no network, no model call, no wall clock. Every fixture is built
-in a temporary directory, so the tests never read or write the project's real `evidence/`, `results/`
-or `eval/labels/`.
+118 tests, offline and deterministic: no network, no model call, no wall clock. The clock is injected
+wherever a duration or a timestamp is recorded. Every fixture is built in a temporary directory, so
+the tests never write the project's real `evidence/`, `results/` or `eval/labels/`; the round-trip
+test copies a run folder before touching it.
+
+The suite must also pass with deprecations treated as errors, which is how it stays working on an
+interpreter newer than ours:
+
+```bash
+python3 -W error::DeprecationWarning -m unittest
+```
+
+Timestamps use `datetime.now(timezone.utc)`, never `utcnow()`, and render through `ISO_Z_FORMAT`
+(`%Y-%m-%dT%H:%M:%SZ`). The fixed width is load-bearing: `agent/tools/read_deploys.py` and
+`faults/generate.py` compare these strings lexicographically, which is only chronological when every
+timestamp is the same length. `TestTimestampShape` pins the shape, the UTC conversion of an aware
+non-UTC instant, and the absence of a deprecation warning. It mirrors
+`tests/test_tools.py::TestTimestampShape`; the formatter is duplicated rather than imported so that
+the evaluation does not fail to run whenever the agent package fails to import — if one changes,
+change both.

@@ -246,3 +246,68 @@ that has nothing to do with the agent.
 **Tests required and present:** happy path, config precedence, and six failure kinds
 (`connection_refused`, `timeout`, `http_error`, `bad_json`, `empty_response`, `not_configured`), all
 stubbed so the suite never opens a socket. An empty generation counts as a failure, not an answer.
+
+---
+
+## C-007 — the single-prompt baseline cannot read the evidence
+
+**Raised by:** the evaluation workstream, 2026-12-16, whose context check fired on real data.
+Measured and confirmed by the supervisor before any change was made.
+**Status:** accepted. Contract §5's baseline definition amended. **This is a limitation, not a fix.**
+
+**The problem.** §5 defines the baseline as *"the same model, given the same logs, traces and deploy
+history in one prompt, with no loop, no tools and no checker."* On a real bundle it read about a tenth
+of it:
+
+```
+prompt_chars 154913   estimated_prompt_tokens ~38728
+input_tokens_reported 4098   context_window 8192   fraction read ~0.106
+```
+
+**What I measured.** A constant 64,090-character prompt at three context sizes:
+
+| `num_ctx` | `prompt_eval_count` | wall time |
+|---|---|---|
+| 4096 | 2050 | 11.3 s |
+| 8192 | 4098 | 20.6 s |
+| 16384 | 8194 | 44.2 s |
+
+`prompt_eval_count` is `num_ctx / 2` in every case. So the truncation is Ollama's, it scales with
+`num_ctx`, and it is **not** a defect in our parameter passing — the earlier 4098 was the setting
+working as designed.
+
+**Why raising the number does not fix it.** Reading ~38,700 tokens needs `num_ctx ≈ 80,000`.
+qwen2.5:7b supports 32k natively; at 32,768 the baseline would read ~16,400 tokens — still under half
+the bundle — and prompt evaluation alone would take roughly 90 s per scenario before a word is
+generated.
+
+**The amendment.** §5's baseline is redefined to what is actually true:
+
+> The baseline is the same model, given as much of the same logs, traces and deploy history as fits in
+> one prompt at a declared context size, with no loop, no tools and no checker. **Every baseline record
+> states the context size, the prompt size, the tokens actually read, and the fraction of the bundle
+> that reached the model.**
+
+**What the comparison now measures, stated so no document can overclaim it.** Not "an agent versus a
+model given the same evidence." It is **an agent that reads selectively through tools versus a single
+prompt that cannot hold the evidence at all.** If the agent wins, a large part of the reason is that
+it can reach line 1,800 of a log while the baseline's prompt was cut off at line 400. That is a real
+difference between the two approaches and worth measuring — it is **not** evidence that the loop
+reasons better.
+
+No document may describe this as a like-for-like comparison, and the harness must print the fraction
+read beside any baseline result.
+
+**The honest reading.** This is a finding about single-prompt approaches at realistic evidence volumes,
+which is more interesting than the comparison it spoils. A 7B model cannot be handed an incident's
+evidence and asked what happened. Selective reading is not an optimisation here; it is what makes the
+task possible at all.
+
+**Rejected alternatives.** Shrinking the scenarios until a prompt fits — that would make the evidence
+unrealistically small and quietly tune the benchmark to flatter the design. Dropping the baseline
+entirely — a comparison that is hard to make fairly is not a reason to report nothing, provided the
+limitation travels with the number.
+
+**Open, for Ashwin.** What context size to run at: 8192 (fast, ~10% read) or 32768 (≈90 s per scenario,
+~42% read). Either is defensible if declared. This must be fixed **before** the freeze, because it is a
+model configuration and the freeze covers those.
