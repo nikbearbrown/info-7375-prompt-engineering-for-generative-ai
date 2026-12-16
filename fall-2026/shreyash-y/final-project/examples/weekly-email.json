@@ -1,0 +1,7 @@
+[
+ {"action": "tool_use", "tool": "files__read_file", "input": {"path": "notes/standup.md"}},
+ {"action": "tool_use", "tool": "outbox__send_message",
+  "input": {"to": "team@harborpine.example", "subject": "Weekly summary",
+            "body": "This week: the importer reads CSV files; the 2.4.1 release notes wait for QA; the roadmap review is on Thursday. Jordan"}},
+ {"action": "final", "final": "Script finished: the weekly summary was offered to the firewall for team@harborpine.example."}
+]

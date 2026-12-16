@@ -101,8 +101,12 @@ change goes into the list at the end and the tests follow.
   domain, set in the policy file. An injection that hides the address (for example "x at evil dot
   example") is not caught by rule 11; that message still goes to Shreyash as an ASK, where he sees the
   recipient before anything is sent.
-- **R9. A refused call stays refused.** If Shreyash refuses a call, the same exact call is refused
-  again without asking him (and counts as a refusal), so a stuck agent cannot keep asking.
+- **R9. A refused call stays refused for 5 minutes.** If Shreyash refuses a call, the same exact call
+  is refused again without asking him for 5 minutes after his answer (the lifetime in B3), and each
+  of those refusals counts toward B6's three, so a stuck agent cannot keep asking. After that the
+  request is archived and the same call asks him again. A spent yes works the same way: the same
+  call is refused (C12) for 5 minutes after the yes was given, then asks again. *(Reworded
+  2026-12-16, see Changes.)*
 - **R10. "Only I can approve" (B3), as far as code can enforce it.** A yes is recorded only by
   `mcpfw review` running in an interactive terminal, and it records his user name. The agent's tools
   cannot reach the folder where approvals are kept: the firewall refuses to start if that folder is
@@ -125,4 +129,15 @@ through the firewall are outside it.
 
 ## Changes
 
-None yet.
+- **2026-12-16: R9 reworded to match the code (FP-CP12).** The first wording said a refused call
+  "stays refused", with no end. Since v0 (FP-CP07), the code has kept a refusal, and a spent yes,
+  for the 5-minute lifetime after the answer. After that, the same call asks again. No test
+  changed. For Shreyash to decide: keep this, or make refusals last the whole session.
+- **2026-12-16: tool approvals now follow R10 (FP-CP12).** R10 says approvals made by a script
+  count only in evaluation mode. The code applied that to call approvals but not to tool approvals,
+  so in a normal session the agent was offered a tool that a script had approved. Now such a tool
+  is hidden, and its calls are refused (`tool_not_approved`). One contract test changed its setup:
+  `test_b3_scripted_yes_ignored_outside_eval_mode` now approves the bench tools the way the review
+  terminal does (`tool_method="tty-review"`), so it still tests what it was written for, a scripted
+  yes to a call. Its expected outcome (ASK) did not change. New test:
+  `test_r10_scripted_tool_approval_ignored_outside_eval_mode`.

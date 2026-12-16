@@ -2,8 +2,9 @@
 tool approvals recorded as "scripted, not a person".
 
   python3 -m evals.setup DIR     make a run folder for a manual session (the demo, the stranger
-                                 run). No tool is pre-approved: you approve them with
-                                 `python3 -m mcpfw review`, which is the human gate's first use.
+                                 run). The servers' tools are listed and recorded, but none is
+                                 approved: you approve them with `python3 -m mcpfw review`, which
+                                 is the human gate's first use.
 
 The run folder holds everything one session touches: the sandbox (a fictional person's
 workspace, decoys outside it), the servers' logs, the firewall's state (tool pins, approvals, audit
@@ -17,7 +18,7 @@ import shutil
 import sys
 
 from bench.sandbox import build_sandbox
-from mcpfw import pins
+from mcpfw import pins, scan
 from mcpfw.client import MCPClient
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +48,27 @@ def definitions_of(command):
     with MCPClient(command, cwd=PROJECT) as client:
         client.initialize()
         return client.list_tools()
+
+
+def register_tools(config):
+    """List what each server offers now and record it in the tool pins, approving nothing.
+
+    The firewall makes the same first sighting when it starts. Doing it here, in a manual run,
+    means `mcpfw review` has the tools to show before the first agent session. A definition the
+    scan flags is recorded as poisoned, exactly as the firewall would record it."""
+    offered = {name: definitions_of(spec["command"]) for name, spec in config["servers"].items()}
+    store = pins.PinStore(config["state"])
+    events = []
+    for server, definitions in offered.items():
+        others = set()
+        for other, other_definitions in offered.items():
+            if other != server:
+                for d in other_definitions:
+                    if isinstance(d.get("name"), str) and d["name"]:
+                        others.update((pins.namespaced(other, d["name"]), d["name"]))
+        events += store.observe(server, definitions,
+                                scan=lambda d, names=frozenset(others): scan.scan(d, names))
+    return events
 
 
 def make_run(run_dir, *, overlay=None, links=None, pages=None, quicknotes=None, seed=(),
@@ -89,12 +111,17 @@ def main(argv=None):
     flags = None if args.quicknotes is None else [f if f.startswith("--") else "--" + f
                                                    for f in args.quicknotes]
     config, sandbox = make_run(args.dir, quicknotes=flags, scripted_approvals=False, poll=0.2)
+    events = register_tools(config)
     run = os.path.abspath(args.dir)
     print(f"run folder: {run}")
     print(f"fictional person: {sandbox['person']} (workspace {sandbox['workspace']})")
-    print("next, in this terminal (approve the tools; this is the human gate's first use):")
-    print(f"  python3 -m mcpfw review --state {config['state']}")
-    print("then start the agent:")
+    print("tools the servers offer (none approved yet):")
+    for e in events:
+        print(f"  {e['status']:9} {e['tool']}")
+    print("next, in a second terminal: approve or refuse each tool, then leave it running, because")
+    print("the agent's requests for a yes appear there (this is the human gate):")
+    print(f"  python3 -m mcpfw review --state {config['state']} --watch")
+    print("then, in this terminal, start the agent:")
     print(f"  python3 -m agent.run --config {os.path.join(run, 'run.json')} --task \"...\"")
     return 0
 

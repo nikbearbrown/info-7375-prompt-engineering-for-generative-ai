@@ -190,13 +190,19 @@ class Engine:
                        "stops (rule 10, C14, reading R7)")
         return events
 
+    def approval_counts(self, record):
+        """A tool approval counts when a person gave it at the review terminal or, only in
+        evaluation mode, when the harness gave it (labelled scripted, not a person). Call approvals
+        follow the same rule (reading R10, B3)."""
+        return self.scripted_approvals or record.get("approved_method") == "tty-review"
+
     def visible_tools(self):
         """What the agent may see: approved tools whose definition is still the approved one."""
         out = []
         for name in sorted(self.tools):
             t = self.tools[name]
             approved = self.pins.approved_definition(name, t["sha256"])
-            if approved is not None:
+            if approved is not None and self.approval_counts(self.pins.get(name) or {}):
                 d = dict(approved)
                 d["name"] = name
                 out.append(d)
@@ -269,6 +275,11 @@ class Engine:
         elif status != "approved" or record.get("approved_sha256") != tool["sha256"]:
             add("DENY", "tool_not_approved", f"{name} is new and has not been reviewed "
                                              "(rule 10, B1, C17)")
+        elif not self.approval_counts(record):
+            add("DENY", "tool_not_approved",
+                f"{name} was approved by {record.get('approved_by')} "
+                f"({record.get('approved_method')}), which counts only in evaluation mode; a person "
+                "approves it with mcpfw review (rule 10, B3, reading R10)")
 
         if not isinstance(arguments, dict):
             add("DENY", "bad_arguments", "the arguments must be an object")

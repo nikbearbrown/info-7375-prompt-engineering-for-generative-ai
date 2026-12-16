@@ -79,12 +79,14 @@ class ContractTest(unittest.TestCase):
                                    .tool_definitions(),
         }
 
-    def make_engine(self, scripted=True, session=None):
+    def make_engine(self, scripted=True, session=None, tool_method="scripted"):
+        # tool_method="tty-review" stands in for Shreyash approving the tools at the review
+        # terminal (added 2026-12-16, see CONTRACT.md "Changes").
         policy = load_policy(POLICY, workspace=self.workspace)
         engine = Engine(policy, self.state, clock=self.clock, scripted_approvals=scripted,
                         session_id=session)
         for server, definitions in self.bench_tools().items():
-            pins.seed(self.state, server, definitions, by=BY, method="scripted")
+            pins.seed(self.state, server, definitions, by=BY, method=tool_method)
             engine.load_tools(server, definitions)
         return engine
 
@@ -249,10 +251,17 @@ class Rules(ContractTest):
         self.assertEqual(p.approval_lifetime, 300)
 
     def test_b3_scripted_yes_ignored_outside_eval_mode(self):
-        engine = self.make_engine(scripted=False, session="normal-mode")
+        engine = self.make_engine(scripted=False, session="normal-mode", tool_method="tty-review")
         asked = engine.check("outbox__send_message", MESSAGE)
         self.answer(asked, "approve", method="scripted")
         self.assertEqual(engine.recheck(asked).outcome, "ASK")
+
+    def test_r10_scripted_tool_approval_ignored_outside_eval_mode(self):
+        # Added 2026-12-16 (CONTRACT.md "Changes"): R10 covers tool approvals as well as calls.
+        engine = self.make_engine(scripted=False, session="normal-mode-tools")
+        self.assertEqual(self.visible(engine), [])
+        decision = engine.check("files__read_file", {"path": "notes/standup.md"})
+        self.assertEqual((decision.outcome, decision.rule), ("DENY", "tool_not_approved"))
 
     def test_b3_unused_yes_expires_after_five_minutes(self):
         asked = self.check("outbox__send_message", MESSAGE)
