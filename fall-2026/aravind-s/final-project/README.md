@@ -77,7 +77,7 @@ Kinds, as [evidence.md](evidence.md) section 1 defines them: [fixture] offline o
 7. [evidence.md](evidence.md): commands and results, each labeled by kind, and the limits.
 8. [artifact.md](artifact.md): how to run it, offline and live, and the clean-clone test.
 9. [audit-note.md](audit-note.md): the failed cases on record, the casebook entry for 2026-12-03, and each claim beside its evidence. His three predictions are in section 1, and the review of 2026-12-15 in section 2, its reply word for word in [review-response.md](review-response.md), with his verdict on each finding and his predictions scored. His Gap Account is in section 7, and his sign-off in section 8; its last line, signed or withheld, is still to come.
-10. [transfer-reflection.md](transfer-reflection.md): will hold his reflection, and his decision to ship, narrow, defer or stop.
+10. [transfer-reflection.md](transfer-reflection.md): his reflection, in his words (2026-12-16): what he would hand to an agent more readily, what he will keep practicing, the decision he kept, and his decision to ship, narrow, defer or stop: narrow.
 
 Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the stranger run of 2026-12-16), [SOURCES.md](SOURCES.md), and [FRICTIONAL.md](FRICTIONAL.md), Aravind's own log. And `klaxon/`: Klaxon's tracked files at the freeze tag (Dec 18), copied with `git archive`. The copy will be whole, at his call ("Keep copy whole", 2026-12-09). So it will hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
 
