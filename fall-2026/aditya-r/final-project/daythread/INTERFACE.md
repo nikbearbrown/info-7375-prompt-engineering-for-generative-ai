@@ -1,9 +1,12 @@
-# DayThread interface reference — v0.3 (accepted 2026-12-16)
+# DayThread interface reference — v0.4 (accepted 2026-12-16)
 
 Status: drafted by Claude (Opus 5.5) at Aditya's request, before he writes his acceptance tests.
 v0.2 proposed gaps **[G1]–[G7]** (commit 44b57d53). Aditya accepted all seven on 2026-12-16, with
-clarifications to G3 (expiry) and G4 (snapshot requests). v0.3 applies them to this document and
-to the pre-build stubs in `api.py` and `testing.py`. Nothing here is implemented.
+clarifications to G3 (expiry) and G4 (snapshot requests); v0.3 (f677c264) applied them. **v0.4**
+(Aditya's decisions, 2026-12-16 22:35 EST): `decide` requires the exact `snapshot_request_id`
+(a signature change Aditya approved); `decide(approve)` at or after the deadline raises; only a
+**material** revision creates a new proposal; defer re-queues without extending expiry. Applied to
+this document and the pre-build stubs. Nothing here is implemented.
 
 This document fixes **shapes and how outcomes are represented**: exception vs return value, field
 names, reason codes. **Which inputs must fail is Aditya's contract** ([packet/gates.md](../packet/gates.md)).
@@ -107,7 +110,8 @@ Allowlisted targets: `"internal:care-team-queue"` only. Allowlisted action types
 
 The payload carries no clinical advice and no external recipient. `revise_proposal(target=...)`
 with any target not on the allowlist (e.g. `"sms:daughter"`) raises `PermissionDenied` with code
-`target_not_allowed`. A permitted change returns a **new** `proposal_id`.
+`target_not_allowed`. A permitted *material* change returns a **new** `proposal_id`; a no-op
+returns the same one (§5).
 
 ## 5. Refusals: exceptions vs return values
 
@@ -140,19 +144,28 @@ clock=None, approval_validity=timedelta(hours=24))`.
   is shown in the snapshot `content`, so it is part of the digest.
 - No approval, snapshot refresh or deferral extends it. `attach_evidence` keeps the same proposal
   and the same `expires_at`.
-- `revise_proposal` creates a **new** proposal with its own creation time and deadline. The old
-  proposal keeps its deadline and becomes `superseded`. A revision needs a fresh snapshot and a
-  new decision, so it is never an extension of an existing approval.
-- Execution is rejected when `now >= expires_at` (`approval_expired`). `clock` returns an aware
-  UTC `datetime`; to test expiry, pass a clock you can advance.
+- **Material revision only (Aditya, v0.4).** A revision is material when the resulting
+  `proposed_action` differs from the current one by canonical JSON (§1). It returns a **new**
+  `proposal_id` with its own creation time and its own 24-hour `expires_at`, and it needs a fresh
+  snapshot request and a new decision. The old proposal becomes `superseded`, and its deadline
+  is unchanged.
+- **No-op:** `revise_proposal` with nothing given, or with values identical to the current ones,
+  returns the **same** `proposal_id`. It records nothing and leaves `expires_at` unchanged. A
+  no-op never resets the clock.
+- **Two independent expiry checks.** `decide(decision="approve")` raises
+  `ContractViolation("approval_expired")` when `now >= expires_at`, and records no approval
+  (v0.4). `execute` checks again on its own: `now >= expires_at` returns
+  `ExecutionResult(False, None, "approval_expired")`, with no receipt. That covers an approval
+  given before the deadline but executed after it. Refuse and defer are not blocked by expiry.
+- **Defer re-queues** (v0.4). The proposal returns to the review queue with status `deferred`. Its
+  `expires_at` is unchanged, it needs a fresh snapshot request before the next decision (§8), and
+  `execute` returns `deferred` until a new approval exists.
+- `clock` returns an aware UTC `datetime`; to test expiry, pass a clock you can advance.
 - `DecisionRecord.expires_at` is the proposal's `expires_at` for an approval and `None` for
   refuse or defer.
-- `decide(approve)` at or after the deadline is not refused by this interface. The approval is
-  recorded, and `execute` then returns `approval_expired`. Aditya's contract may make it stricter.
 
 Other exceptions: `edit_turn` raises `PermissionDenied("raw_append_only")`. Ingesting an existing
-`session_id` raises `ContractViolation("session_exists")`. `decide` on an unknown item raises
-`ContractViolation("unknown_review_item")`. `run_checks` does **not** raise for checker problems;
+`session_id` raises `ContractViolation("session_exists")`. `decide` raises the codes listed in §8. `run_checks` does **not** raise for checker problems;
 it returns a status (§7).
 
 ## 6. `summary_only_concerns(summary_text)`
@@ -193,27 +206,39 @@ snapshot was requested for display, for example by the review page rendering it.
 proof that a person viewed, read or understood the page**, just as a reviewer name does not
 authenticate a person ([gates §5.3](../packet/gates.md)).
 
-`decide` accepts a digest only if all of these hold, checked in this order; otherwise it raises
-and records nothing:
+**v0.4 signature (Aditya approved the change):**
+`decide(*, review_item_id, snapshot_request_id, displayed_digest, decision, reviewer, note="")`.
+The page submits the exact `request_id` it rendered (from `ReviewSnapshot.request_id`) together
+with the digest. That request is validated itself, so a newer request from another tab or a
+refresh can never stand in for a stale one. `decide` raises `ContractViolation` and records
+nothing on the first failing check, in this order:
 
-| Check | Failure code |
-|---|---|
-| the review item exists | `unknown_review_item` |
-| a snapshot request exists for this review item with exactly this digest | `digest_not_displayed` |
-| that request was recorded after the item's latest material change (evidence attached, proposal revised) and after its latest `defer` decision | `display_not_fresh` |
-| the digest equals the digest recomputed from current state | `digest_not_current` |
+| # | Check | Failure code |
+|---|---|---|
+| 1 | the review item exists | `unknown_review_item` |
+| 2 | a snapshot request with this `snapshot_request_id` exists | `snapshot_request_unknown` |
+| 3 | that request belongs to this review item | `snapshot_request_wrong_item` |
+| 4 | that request's recorded digest equals `displayed_digest` | `digest_not_displayed` |
+| 5 | that request was recorded after the item's latest material change (evidence attached, material revision) and after its latest `defer` | `display_not_fresh` |
+| 6 | `displayed_digest` equals the digest recomputed from current state | `digest_not_current` |
+| 7 | for `approve` only: `now < expires_at` | `approval_expired` |
 
-The accepted decision records `snapshot_request_id`, the request it is bound to.
+An accepted decision records `snapshot_request_id`. A `defer` re-queues the item (§5), and every
+earlier request for it becomes not fresh.
 
 Cases you can construct:
-- **Never displayed:** `"0" * 64`; a digest you computed yourself without calling
-  `review_snapshot`; a digest requested for a *different* review item.
+- **Never displayed:** a real `request_id` with `"0" * 64` or a digest you computed yourself
+  (`digest_not_displayed`); a made-up request id (`snapshot_request_unknown`); a request taken
+  from a different review item (`snapshot_request_wrong_item`).
 - **Displayed, then stale:** `review_snapshot`, then `attach_evidence`, then `decide` with the old
-  digest.
+  request and digest (`display_not_fresh`).
+- **Another tab's refresh:** tab A gets request R1; the evidence changes; tab B calls
+  `review_snapshot` and gets R2. Submitting R1 still fails (`display_not_fresh`), even when R1's
+  digest matches R2's because the content changed back.
 - **Displayed before a deferral:** `review_snapshot`, `decide(defer)`, then `decide(approve)` with the
-  same digest and no new `review_snapshot`.
-- **Changed and changed back:** content returns to an earlier digest after a material change, and
-  the only request for that digest predates the change.
+  same request (`display_not_fresh`).
+- **Expired:** a fresh, current request, then advance the clock to `expires_at`, then
+  `decide(approve)` (`approval_expired`; `list_proposals()` shows no approval).
 
 ## Other changes
 
@@ -232,9 +257,10 @@ Cases you can construct:
 | G2 | `verify_raw` problem-code format | docstring only |
 | G3 | `approval_validity` kwarg (default 24 h from proposal creation); absolute `expires_at` in the snapshot; never extended; `clock` returns aware UTC | additive |
 | G4 | `review_snapshot` records a snapshot request (not proof of viewing); `decide` checks it and its freshness; `request_id`/`snapshot_request_id` fields with defaults | additive + semantics |
+| v0.4 | `decide` requires `snapshot_request_id` (codes 2–7 above); `approval_expired` at decide; material-only revision with no-op returning the same id; defer re-queues without extending expiry | **signature change, approved by Aditya 2026-12-16** |
 | G5 | `inspect_session(session_id)` | additive, read-only |
 | G6 | `list_proposals()` | additive, read-only |
 | G7 | `RecordingChecker` test double | additive |
 | — | reason-code vocabularies in §2, §5, §7, §8 | docstring only |
 
-No existing signature changed; every v0.1 call stays valid. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).
+Through v0.3 no signature changed. v0.4 adds the required `snapshot_request_id` keyword to `decide`; no other signature changed. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).

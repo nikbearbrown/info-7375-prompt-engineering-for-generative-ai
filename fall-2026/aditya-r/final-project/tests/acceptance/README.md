@@ -23,7 +23,7 @@ the code does not exist yet.
    temporary database, `Turn(speaker, text)` for turns, and the interface in `daythread/api.py`.
 3. For each handoff H1–H5 write at least one success and one broken input. Add more broken inputs as
    extra methods.
-4. Shapes, reason codes and hashing: `daythread/INTERFACE.md` (v0.3). Doubles in
+4. Shapes, reason codes and hashing: `daythread/INTERFACE.md` (current version in its title). Doubles in
    `daythread/testing.py`: `ConstantChecker(score)`, `RecordingChecker(score)`, `FailingChecker()`,
    `corrupt_turn_text(db_path, turn_id, new_text)` (simulates editing SQLite directly), and
    `load_trained_checker_or_skip(self)` for tests that need the real model.

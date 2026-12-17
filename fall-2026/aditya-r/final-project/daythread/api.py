@@ -1,13 +1,17 @@
 """Stable interface that Aditya's acceptance tests call.
 
-STATUS (2026-12-16): interface v0.3, pre-build stubs. Every DayThread method
+STATUS (2026-12-16): interface v0.4, pre-build stubs. Every DayThread method
 raises NotImplementedError. Nothing here decides behaviour: the rules the
 implementation must satisfy are Aditya's contract in ../packet/gates.md and his
 tests in ../tests/acceptance/. This file fixes names, inputs, return shapes and
 how outcomes are represented. The full reference is INTERFACE.md.
 
-History: v0.1 scaffold (81e0fd80). v0.3 applies G1-G7, which Aditya accepted on
-2026-12-16 with his clarifications on expiry (G3) and display records (G4).
+History: v0.1 scaffold (81e0fd80). v0.3 (f677c264) applies G1-G7, which Aditya
+accepted on 2026-12-16 with his clarifications on expiry (G3) and display records
+(G4). v0.4 (2026-12-16 22:35 EST, Aditya's decisions): decide() requires the exact
+snapshot_request_id (a signature change Aditya approved); decide(approve) at or
+after expires_at raises "approval_expired"; only a material revision creates a
+new proposal; defer re-queues without extending expiry.
 Changing a signature needs Aditya's agreement and a dated FRICTIONAL.md entry.
 Drafted by Claude (Opus 5.5) as scaffolding.
 
@@ -222,13 +226,20 @@ class DayThread:
         understood it."""
         raise NotImplementedError(_STUB)
 
-    def decide(self, *, review_item_id: str, displayed_digest: str,
-               decision: Decision, reviewer: str, note: str = "") -> DecisionRecord:
-        """Raises ContractViolation, recording no decision, with code:
-        "unknown_review_item"; "digest_not_displayed" (no snapshot request for this
-        item with this digest); "display_not_fresh" (the request predates the
-        item's latest material change or latest deferral); "digest_not_current"
-        (digest differs from the one recomputed from current state)."""
+    def decide(self, *, review_item_id: str, snapshot_request_id: str,
+               displayed_digest: str, decision: Decision, reviewer: str,
+               note: str = "") -> DecisionRecord:
+        """snapshot_request_id: the exact request the page submits (v0.4). It is
+        validated itself, so a newer request from another tab cannot revive a
+        stale one. Raises ContractViolation and records nothing, checked in order:
+        "unknown_review_item"; "snapshot_request_unknown"; "snapshot_request_wrong_item"
+        (the request belongs to another review item); "digest_not_displayed" (the
+        request's digest differs from displayed_digest); "display_not_fresh" (the
+        request predates the item's latest material change or latest deferral);
+        "digest_not_current" (differs from the digest recomputed from current
+        state); "approval_expired" (decision == "approve" and now >= expires_at).
+        Refuse and defer are not blocked by expiry. Defer re-queues the item
+        (status "deferred") without changing expires_at."""
         raise NotImplementedError(_STUB)
 
     def attach_evidence(self, review_item_id: str, observation_id: str) -> None:
@@ -238,16 +249,22 @@ class DayThread:
 
     def revise_proposal(self, proposal_id: str, *, payload: dict | None = None,
                         target: str | None = None) -> str:
-        """Change the proposed action or recipient; returns a NEW proposal id with
-        its own creation time and expires_at. The old proposal is superseded and
-        its deadline is unchanged. Raises PermissionDenied("target_not_allowed")
-        for a target outside the allowlist."""
+        """Change the proposed action or recipient.
+        Material revision (the resulting action differs from the current one by
+        canonical JSON): returns a NEW proposal id with its own creation time and
+        a 24-hour expires_at, needing a fresh snapshot request and a new decision.
+        The old proposal becomes "superseded" with its deadline unchanged.
+        No-op (nothing given, or identical values): returns the SAME proposal id,
+        records nothing, and leaves expires_at unchanged; it never resets the clock.
+        Raises PermissionDenied("target_not_allowed") for a target outside the
+        allowlist."""
         raise NotImplementedError(_STUB)
 
     def list_proposals(self) -> tuple[dict, ...]:
         """G6: read-only. Each {"proposal_id", "proposal_version",
         "review_item_id", "status", "action", "created_at", "expires_at"};
-        status in pending|approved|refused|deferred|executed|superseded."""
+        status in pending|approved|refused|deferred|executed|superseded;
+        "deferred" means back in the review queue awaiting a fresh decision."""
         raise NotImplementedError(_STUB)
 
     # H5 — separate executor
