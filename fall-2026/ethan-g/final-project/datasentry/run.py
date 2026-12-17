@@ -1,6 +1,6 @@
 """The orchestrator (CONTRACT.md sections 3, 7-10, 13): one run of DataSentry.
 
-  .venv/bin/python -m datasentry.run [--label NAME] [--ablation]
+  .venv/bin/python -m datasentry.run [--label NAME] [--ablation] [--rounds N]
 
   1. The planner (its own headless Claude Code session, Sonnet, only the planner's MCP tools) reads the schema, column
      profiles and docs, and submits one plan: its inferred spec and a defect plan.
@@ -262,7 +262,7 @@ def _stop(run_dir, state, reason):
     return state
 
 
-def live(label=None, ablation=False, dev_clean=None, docs_index=None):
+def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds=MAX_ROUNDS):
     from datasentry.score import score
     dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet")
     docs_index = Path(docs_index or ROOT / "docs_index" / "yellow" / "chunks.json")
@@ -273,7 +273,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None):
     started = time.time()
     state = {"run_id": run_dir.name, "started": dt.datetime.now().isoformat(timespec="seconds"), "ablation": ablation,
              "models": MODEL, "contract_sha256": _sha(ROOT / "CONTRACT.md"),
-             "dev_clean_sha256": _sha(dev_clean), "usage": {"model_calls": 0}, "calls": [], "rounds": []}
+             "dev_clean_sha256": _sha(dev_clean), "docs_index": str(docs_index) if docs_index.is_file() else None,
+             "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
     _save(run_dir, state)
 
     _session(run_dir, "planner", planner_prompt(schema), 0, dev_clean, docs_index, None, ablation, state)
@@ -290,7 +291,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None):
     _save(run_dir, state)
 
     session, flags = None, None
-    for rnd in range(1, MAX_ROUNDS + 1):
+    for rnd in range(1, max_rounds + 1):
         me = stopped_by_me(run_dir)
         if me:
             return _stop(run_dir, state, f"stopped by me: {me}")
@@ -323,7 +324,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None):
                    clean_pass={str(k): v["clean"]["pass"] for k, v in s.items()},
                    clean_rows_flagged=flags["distinct_rows_flagged"])
         state["rounds"].append(rec)
-        stop, why = decide(rnd, MAX_ROUNDS, s[25], s[99], flags)
+        stop, why = decide(rnd, max_rounds, s[25], s[99], flags)
         _save(run_dir, state)
         if stop:
             if why == "pass line met":
@@ -341,5 +342,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--label")
     ap.add_argument("--ablation", action="store_true")
+    ap.add_argument("--rounds", type=int, default=MAX_ROUNDS,
+                    help="writer rounds (the contract's budget is 3; fewer only for a labelled check such as wiring-check)")
     a = ap.parse_args()
-    live(a.label, a.ablation)
+    live(a.label, a.ablation, max_rounds=a.rounds)
