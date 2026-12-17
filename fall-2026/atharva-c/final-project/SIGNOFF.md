@@ -24,19 +24,20 @@
 
 - **Any real model output.** The claude proposer has never produced a reply (the CLI's sign-in had expired). Its parsing is tested on hand-written strings only.
 - **Who is typing at `sf.approve`.** `--approver` is self-asserted, and nothing authenticates the person.
-- **A real human approval and export.** `approvals/` is empty. The export path was exercised only with fixture approvals in scratch copies.
-- **The reserve slice.** No person has read it. Code did, once: before the fix for finding 7, FC08 re-scored a suite on it in a temp folder, and that output was discarded. A draft profile of Jan 16–31 was seen in aggregate.
+- **Who approved, beyond the record.** Two real decisions are in `approvals/approvals.jsonl` (Atharva's reject `7e1fba3`, approve `3d5dc91`), and the approved suite was exported. Nothing proves who typed them (see the line above).
+- **The reserve slice before its one read.** It was read once, by Atharva's `--reserve` run (`9059e83`), with no prediction committed first. Before the fix for finding 7, FC08 had also re-scored a suite on it in a temp folder; that output was discarded and no person saw it.
 - **Type checking of expressions.** The validator checks tokens, not types. A wrongly typed expression is caught only when DuckDB runs it.
 - **The reserve ledger as a lock.** It is a file anyone can delete.
-- **Another machine, OS or Python version.** Only this Mac (Python 3.12.7, duckdb 1.5.6) was used. A fresh `pip install` of duckdb 1.5.6 was not tested; the existing October venv was used.
+- **Another machine, OS or Python version.** Only this Mac (Python 3.12.7) was used. Fresh-clone installs with a new venv (duckdb 1.5.6, mcp 2.3.0) were tested on this Mac on Dec 15 and Dec 17 (`out/evidence/dryrun-20261217.txt`); the stranger run on another Mac is pending.
 - **Whether DuckDB float rounding could change counts across versions**, which would trip E3 on a legitimate export.
 - **The `max_seconds` budget under a slow model.** Only the iteration, test, invalid and plateau limits were exercised by tests.
 - **Whether the fault catalogue resembles real-world TLC faults.** It was written from general knowledge, not from TLC incident data.
 - **The reviewer's findings beyond what is recorded in [AUDIT_NOTE.md](AUDIT_NOTE.md).**
+- **The MCP server from a real AI client.** It was checked by 13 tests and a scripted MCP client (`out/evidence/mcp-e2e-20261217.txt`), not from Claude Desktop or Claude Code, and only with `mcp` 2.3.0. The MCP code was not reviewed by an independent reviewer.
 
 ## What I am not claiming
 
-- That any generated suite catches real faults. The only generated suite scores 1/8 on held-out faults.
+- That any generated suite catches real faults. The unrevised generated suite scores 1/8 on held-out faults; after Atharva's revision, 5/8 on the reserve slice with 3/29 noisy tests, measured on a different slice, and the targets are still not met.
 - That Claude, as a proposer, beats the heuristic. That comparison has not been run.
 - That the slices are clean data. They are real records with real quirks.
 - That 8 held-out faults give a precise rate. The interval is [0.02, 0.47].

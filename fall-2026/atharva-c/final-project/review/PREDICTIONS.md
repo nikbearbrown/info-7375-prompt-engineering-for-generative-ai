@@ -13,4 +13,4 @@
 
 ## Atharva's predictions (write before reading the findings)
 
-- *TODO-ATHARVA*
+None recorded for round 1: Claude had summarised the findings in chat before Atharva wrote any, so they could not be independent ([AUDIT_NOTE.md §1](../AUDIT_NOTE.md)). Atharva's independent predictions are for round 2: [round2/PREDICTIONS.md](round2/PREDICTIONS.md) (`865d432`).
