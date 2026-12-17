@@ -1,6 +1,6 @@
 # What this evaluation can and cannot show
 
-Claude Code drafted this page on 2026-12-15 from the files linked. **The student has not yet confirmed it.** Every count comes from the file named beside it. The interval in point 2 is Claude Code's calculation.
+Claude Code drafted this page on 2026-12-15 from the files linked, and brought point 9 up to date on 2026-12-17 after the second open-status check. **The student has not yet confirmed it.** Every count comes from the file named beside it. The interval in point 2 is Claude Code's calculation.
 
 ## What it can show
 
@@ -36,5 +36,5 @@ The held-out run read 30 postings once, with the frozen prompt fp-3 ([REPORT.md]
    - The record does not yet say how the labels were filled in. `SOURCES.md` will.
    - Claude Code drafted the prompt changes. It had seen all 60 labels, held-out included, since the student attached the label file before it was committed (10:07 EST on 2026-12-14). The changes were drawn from development results, but the record cannot show that seeing the held-out labels had no influence.
    - A lapse at 09:36 EST printed 12 lines of posting text from the label page ([approvals/REQUEST-H1.md](../approvals/REQUEST-H1.md)).
-9. **Which postings are still open.** The postings were captured on 2026-12-13. The open-status check has not run yet: request L1 awaits the student's approval.
+9. **Which postings are open now.** The postings were captured on 2026-12-13. The open-status check asked only about the 14 held-out postings that Fine Print did not rule out, the ones the gate asks about. It ran twice: L1 between 20:02:58 and 20:03:03 EST on 2026-12-15, and L2 between 12:09:32 and 12:09:38 EST on 2026-12-17 ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). All 14 were open both times. Open means the posting's own address answered with its ID (3 Greenhouse postings) or its board's listing included it (11 Ashby postings), at that moment ([runs/2026-12-17-open-2/open-status.json](../runs/2026-12-17-open-2/open-status.json)). The check says nothing about the 16 held-out postings Fine Print ruled out, the 30 development postings, or any posting after 12:09 EST on 2026-12-17.
 10. **That the rules are right.** Fine Print is scored against the student's own rules and labels. Agreement shows that Fine Print applies those rules the way the student does. It does not show that the rules suit a real job search.
