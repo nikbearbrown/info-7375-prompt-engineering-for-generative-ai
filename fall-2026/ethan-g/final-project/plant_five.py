@@ -23,9 +23,15 @@ TYPES = ["negative_fare", "dropoff_before_pickup", "missing_value", "duplicate_r
 
 def main(seed=25):
     seed = int(seed)
-    out = HERE / "data" / "planted" / str(seed)
+    plant(pd.read_parquet(CLEAN), seed, HERE / "data" / "planted" / str(seed))
+    print(f"planted 5 defect types (seed {seed}) -> data/planted/{seed}/ : " + ", ".join(TYPES))
+
+
+def plant(df, seed, out, pickup="tpep_pickup_datetime", dropoff="tpep_dropoff_datetime"):
+    """Plant the five defect types into copies of one clean sample. The timestamp column names are parameters, so the
+    same planter serves a table that names them differently (green taxi: lpep_). Returns the answer key."""
+    out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    df = pd.read_parquet(CLEAN)
     rng = np.random.default_rng(seed)
     key = {}
 
@@ -35,7 +41,7 @@ def main(seed=25):
 
     rows = sorted(int(r) for r in rng.choice(len(df), PER_TYPE, replace=False))
     b = df.copy(); mins = pd.to_timedelta(rng.integers(5, 60, size=PER_TYPE), unit="m")
-    b.loc[rows, "tpep_dropoff_datetime"] = b.loc[rows, "tpep_pickup_datetime"].values - mins.values
+    b.loc[rows, dropoff] = b.loc[rows, pickup].values - mins.values
     b.to_parquet(out / "dropoff_before_pickup.parquet", index=False); key["dropoff_before_pickup"] = rows
 
     rows = sorted(int(r) for r in rng.choice(len(df), PER_TYPE, replace=False))
@@ -51,7 +57,7 @@ def main(seed=25):
     b.to_parquet(out / "wrong_type.parquet", index=False); key["wrong_type"] = {"column": "fare_amount", "rows": "whole column"}
 
     (out / "answer_key.json").write_text(json.dumps({"seed": seed, "per_type": PER_TYPE, "key": key}, indent=1) + "\n")
-    print(f"planted 5 defect types (seed {seed}) -> data/planted/{seed}/ : " + ", ".join(TYPES))
+    return key
 
 
 if __name__ == "__main__":
