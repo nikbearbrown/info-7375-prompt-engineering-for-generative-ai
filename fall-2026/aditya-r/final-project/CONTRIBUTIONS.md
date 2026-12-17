@@ -24,6 +24,7 @@ are recorded only when he gives them; until then they are marked pending. Relate
 - 2026-12-16, Aditya: "INTERFACE: accept G1–G7", with clarifications. G3: 24-hour validity from proposal creation, an absolute expiry inside the digested snapshot, never extended, reject at now >= expires_at. G4: a recorded snapshot request is not proof that a human viewed the page, and a fresh display is required after deferral or material changes. Applied in interface v0.3 ([daythread/INTERFACE.md](daythread/INTERFACE.md)).
 - 2026-12-16, Aditya: P-02 confirmed as his formal D4 pass mark, plus F2/precision/recall/FPR denominator conventions (quoted in [packet/gates.md §5.4](packet/gates.md)).
 - 2026-12-16, Aditya: "I confirm the existing MIT license scope covering my original Python source code only, with the stated exclusions."
+- 2026-12-16 22:35 EST, Aditya changed two of Claude's v0.3 rules. He accepted the new-proposal rule for material revisions only ("A no-op must not reset the clock"). He rejected Claude's "approval after the deadline is recorded but cannot execute" and replaced it with: decide(approve) at now >= expires_at raises ContractViolation("approval_expired") and records nothing, while execute() keeps its own expiry check. He decided "Defer re-queues without extending expiry". He required decide() to take the exact snapshot_request_id ("I approve this signature change"). Applied in interface v0.4.
 - His other judgments on the checkpoint-1 drafts: pending.
 
 **Other people:** none so far. The stranger run will name its tester here.

@@ -135,3 +135,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Still open: whether a deferred item re-queues or waits until its deadline. Per-case-type reporting, labeling rules, case types, split protocol and end-to-end criteria are not yet decided.
 
 **Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) v0.3; [daythread/api.py](daythread/api.py); [packet/gates.md](packet/gates.md) §5.2 and §5.4. Next: Aditya writes his acceptance tests against v0.3.
+
+---
+
+## 2026-12-16 22:35 EST — Aditya rejected one of Claude's rules and tightened the gate (interface v0.4)
+
+**Date and what I was working on:** 2026-12-16 22:35 EST — the last interface decisions before Aditya writes his tests. Account: Aditya's decisions quoted from his message; the edits are Claude's.
+
+**I tried / expected:** In v0.3 Claude had proposed two rules for Aditya to confirm. (1) Any `revise_proposal` creates a new proposal with a new 24-hour deadline. (2) `decide(approve)` after the deadline is recorded, and only `execute` refuses it.
+
+**What happened:** Aditya accepted (1) "for a material revision only … A no-op must not reset the clock". He changed (2): "At now >= expires_at, decide(approve) must raise ContractViolation("approval_expired") without recording an approval. Keep the independent expiry check in execute() and write no receipt." He decided "Defer re-queues without extending expiry". He also closed a gap Claude had missed: v0.3 `decide` checked that *some* fresh request existed for the digest, so "another tab's refresh" could revive a stale page. He required the exact `snapshot_request_id` ("I approve this signature change").
+
+**What I did (my response):** Interface v0.4. `decide(*, review_item_id, snapshot_request_id, displayed_digest, decision, reviewer, note="")` now has seven ordered failure codes (`snapshot_request_unknown`, `snapshot_request_wrong_item` and `approval_expired` are new). Material vs no-op is decided by canonical-JSON comparison of the resulting action, and a no-op returns the same proposal id. Defer sets status `deferred` (re-queued) and leaves `expires_at` unchanged. Stubs and decision records only.
+
+**What Claude or another person contributed:** Claude wrote the edits and chose the no-op representation (return the same id, record nothing), plus the check order and code names. The rules are Aditya's. Claude's v0.3 rule (2) was rejected.
+
+**What I understand now / still do not understand:** Claude's lesson: v0.3 validated "a request exists for this digest". Aditya's multi-tab case showed that is weaker than "this request is valid". Still open: whether one snapshot request may back more than one decision (for example approve, then refuse with the same request). v0.4 does not forbid it.
+
+**Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) §5 and §8; `daythread/api.py` (`decide`, `revise_proposal`); [packet/gates.md](packet/gates.md) §5.2. Next: Aditya writes his acceptance tests.
