@@ -77,6 +77,8 @@ class Tools:
         usage["_total"] = usage.get("_total", 0) + 1
         if tool not in TOOLS[self.role]:
             refused = f"tool {tool!r} is not allowed for the {self.role}"
+        elif tool == "search_docs" and self.cfg.get("ablation"):
+            refused = "search_docs is switched off for the ablation run"
         else:
             usage[tool] = usage.get(tool, 0) + 1
             if usage[tool] > self.limits[tool]:

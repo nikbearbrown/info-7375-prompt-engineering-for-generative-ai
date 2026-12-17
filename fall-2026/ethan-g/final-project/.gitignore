@@ -13,3 +13,6 @@ dbt_compare/.user.yml
 # never committed: recordings (the MP4 goes in the zip, not GitHub)
 *.mp4
 *.mov
+
+# planted copies are data (made from the development sample): the plan and answer key are kept, the copies are not
+runs/*/exam/planted-*/*.parquet
