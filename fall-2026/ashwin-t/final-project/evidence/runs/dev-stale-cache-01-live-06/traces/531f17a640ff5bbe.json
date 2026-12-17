@@ -1,54 +1,55 @@
 {
-  "trace_id": "531f17a640ff5bbe",
   "spans": [
     {
-      "span_id": "c3cf1fc0",
-      "parent_id": null,
-      "name": "POST /api/v1/checkout",
-      "start": "2026-11-03T09:31:00Z",
+      "attrs": {
+        "order.id": "ord-77214",
+        "service": "api"
+      },
       "duration_ms": 214,
-      "attrs": {
-        "service": "api",
-        "order.id": "ord-77214"
-      }
+      "name": "POST /api/v1/checkout",
+      "parent_id": null,
+      "span_id": "c3cf1fc0",
+      "start": "2026-11-03T09:31:00Z"
     },
     {
-      "span_id": "58d7ba41",
-      "parent_id": "c3cf1fc0",
-      "name": "cache.get",
-      "start": "2026-11-03T09:31:00Z",
-      "duration_ms": 3,
       "attrs": {
-        "service": "api",
-        "cache.key": "price:SKU-4821",
-        "cache.hit": true,
         "cache.age_s": 2641,
+        "cache.hit": true,
+        "cache.key": "price:SKU-4821",
+        "change_demo": true,
         "redis.ttl_s": 959,
+        "service": "api",
         "value": "19.99"
-      }
+      },
+      "duration_ms": 3,
+      "name": "cache.get",
+      "parent_id": "c3cf1fc0",
+      "span_id": "58d7ba41",
+      "start": "2026-11-03T09:31:00Z"
     },
     {
-      "span_id": "be77d2ec",
-      "parent_id": "c3cf1fc0",
-      "name": "db.query",
-      "start": "2026-11-03T09:31:00Z",
+      "attrs": {
+        "db.statement": "select * from cart where id = ?",
+        "service": "api"
+      },
       "duration_ms": 18,
-      "attrs": {
-        "service": "api",
-        "db.statement": "select * from cart where id = ?"
-      }
+      "name": "db.query",
+      "parent_id": "c3cf1fc0",
+      "span_id": "be77d2ec",
+      "start": "2026-11-03T09:31:00Z"
     },
     {
-      "span_id": "853c77e4",
-      "parent_id": "c3cf1fc0",
-      "name": "order.persist",
-      "start": "2026-11-03T09:31:00Z",
-      "duration_ms": 41,
       "attrs": {
-        "service": "api",
+        "catalog_item.price": "24.50",
         "price.charged": "19.99",
-        "catalog_item.price": "24.50"
-      }
+        "service": "api"
+      },
+      "duration_ms": 41,
+      "name": "order.persist",
+      "parent_id": "c3cf1fc0",
+      "span_id": "853c77e4",
+      "start": "2026-11-03T09:31:00Z"
     }
-  ]
+  ],
+  "trace_id": "531f17a640ff5bbe"
 }
