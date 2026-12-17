@@ -1,6 +1,6 @@
 # 5. Gates
 
-Status: pre-build skeleton, 2026-12-16. **The contract and the acceptance tests are Aditya's**
+Status: pre-build skeleton, 2026-12-16 (updated 2026-12-16 with Aditya's expiry, display, pass-mark and metric decisions, quoted). **The contract and the acceptance tests are Aditya's**
 and are not written yet. Claude (Opus 5.5) supplied only the structure below and the
 technical facts marked *design fact*. Links: [brief](brief.md) · [plan](plan.md) ·
 [action-surface-map](action-surface-map.md) · [pre-mortem](pre-mortem.md) · tests:
@@ -27,10 +27,10 @@ written before Claude implements anything.
 |---|---|
 | Decision options | approve · refuse · defer |
 | What the approver sees (the snapshot) | evidence quotes with surrounding context and locations, the proposed action, target, exact payload, proposal version, relevant check results (model score/threshold/revision and rule results), expiry — **OPEN (Aditya): confirm or change** |
-| Binding | *design fact:* the decision stores the SHA-256 digest of the canonical snapshot that was displayed; the executor recomputes it from current state |
+| Binding | *design fact:* the decision stores the SHA-256 digest of the canonical snapshot and the id of the recorded snapshot request it is bound to; the executor recomputes the digest from current state. **Aditya, 2026-12-16:** "distinguish a recorded snapshot request from proof that a human actually viewed or understood the rendered page." A snapshot request is only the former ([INTERFACE.md §8](../daythread/INTERFACE.md)) |
 | Authority | the coordinator role (fictional) — **OPEN (Aditya): who plays it in the demo** |
-| Expiry | **OPEN (Aditya):** how long an approval stays valid |
-| Pending behaviour | no decision means pending; defer means not executed — **OPEN (Aditya): does defer expire or re-queue?** |
+| Expiry | **Aditya, 2026-12-16:** "set the default approval validity to 24 hours from proposal creation, with an absolute expiry timestamp included in the displayed snapshot and its digest. Approval, refresh and deferral must never extend that deadline. Reject execution at now >= expires_at." Interface: [INTERFACE.md §5](../daythread/INTERFACE.md) |
+| Pending behaviour | no decision means pending; defer means not executed. **Aditya, 2026-12-16:** "Require a fresh display after deferral or material changes." Still **OPEN (Aditya):** whether a deferred item re-queues or simply waits until its deadline |
 | Rollback limits | *design fact:* the only effect is a local simulated receipt; a receipt cannot be "unsent", only superseded by a recorded correction |
 
 ## 5.3 Why a hash is not a person
@@ -46,7 +46,7 @@ label, and the README and the sign-off say so.
 |---|---|
 | Labeling rules (what is label 1 vs 0; other speakers; negation; ambiguous) | **OPEN** |
 | Case types and their definitions | **OPEN** |
-| Metrics and denominators (recall, precision, false-positive rate, per case type) | **OPEN: confirm** |
-| Pass mark for the fine-tuned checker vs the keyword baseline | **OPEN** |
+| Metrics and denominators | **Aditya, 2026-12-16:** "Calculate F2 directly as 5TP/(5TP+4FN+FP). Report F2 as zero whenever TP=0 and the denominator is positive. Report N/A only when the denominator is zero. Apply the same denominator-zero convention to precision, recall and FPR. Report all raw counts alongside metrics." Per-case-type reporting: **OPEN: confirm** |
+| Pass mark for the fine-tuned checker vs the keyword baseline | **Aditya, 2026-12-16 (formal D4 pass mark; same as P-02 in [PREDICTIONS.md](../PREDICTIONS.md)):** "Require strictly higher positive-class F2 than the frozen keyword baseline, recall ≥85% (at least 17/20 positives detected) and false-positive rate ≤15% (at most 3/20 negatives flagged). All three conditions must hold simultaneously before deterministic rule corrections. A tie is not a win." |
 | Split protocol (group by scenario family; dev vs held-out) | **OPEN: confirm** |
 | End-to-end workflow pass criteria | **OPEN** |

@@ -117,3 +117,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's open question for Aditya: P-02 states a concrete bar (strictly higher F2, ≥17/20 positives, ≤3/20 false alerts). It has not been copied into gates.md §5.4 as the pass mark, because Aditya has not said it is the D4 pass mark. F2 is undefined when there are no true positives and nothing is flagged. How to report that case is not yet decided.
 
 **Evidence and next step:** commit 6de72f37 (predictions); [LICENSE](LICENSE); [daythread/INTERFACE.md](daythread/INTERFACE.md). Next: Aditya accepts or rejects G1–G7, then writes his tests.
+
+---
+
+## 2026-12-16 — Interface accepted with Aditya's expiry and display rules; pass mark fixed
+
+**Date and what I was working on:** 2026-12-16 (evening, after the 21:08 EST message) — finalising the interface before Aditya writes his 16 tests. Account: Aditya's decisions quoted from his message; the edits and the consequences noted below are Claude's.
+
+**I tried / expected:** Claude's v0.2 proposal made approvals expire a fixed time after the *decision* (`decided_at + ttl`) and treated any recorded display as enough to decide on.
+
+**What happened:** Aditya accepted G1–G7 but changed both. Expiry: "24 hours from proposal creation, with an absolute expiry timestamp included in the displayed snapshot and its digest. Approval, refresh and deferral must never extend that deadline. Reject execution at now >= expires_at." Display: "distinguish a recorded snapshot request from proof that a human actually viewed or understood the rendered page. Require a fresh display after deferral or material changes." He also fixed his formal pass mark: P-02's three conditions, all required before deterministic rule corrections, "A tie is not a win". He set F2 = 5TP/(5TP+4FN+FP), reported as 0 when TP=0 with a positive denominator and N/A only when the denominator is zero, and confirmed the MIT scope.
+
+**What I did (my response):** v0.2's decided-at expiry was dropped. Interface v0.3: `approval_validity` (default 24 h), absolute `expires_at` inside the snapshot content, a new `display_not_fresh` code, and `request_id` / `snapshot_request_id` fields. The display concept was renamed "snapshot request" so it never claims a human looked. Stubs only; nothing implemented.
+
+**What Claude or another person contributed:** Claude wrote the v0.3 edits and pointed out two consequences for Aditya to accept or change. (1) `revise_proposal` creates a new proposal with its own 24-hour deadline, which needs a fresh snapshot and decision. Claude treats this as not an extension, but it is a judgment call. (2) `decide(approve)` after the deadline is recorded but can never execute. The decisions themselves are Aditya's.
+
+**What I understand now / still do not understand:** Still open: whether a deferred item re-queues or waits until its deadline. Per-case-type reporting, labeling rules, case types, split protocol and end-to-end criteria are not yet decided.
+
+**Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) v0.3; [daythread/api.py](daythread/api.py); [packet/gates.md](packet/gates.md) §5.2 and §5.4. Next: Aditya writes his acceptance tests against v0.3.

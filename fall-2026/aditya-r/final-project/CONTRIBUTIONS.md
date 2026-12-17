@@ -21,6 +21,9 @@ are recorded only when he gives them; until then they are marked pending. Relate
 - 2026-12-16, Aditya: "I have decided to keep the locally fine-tuned DistilRoBERTa checker and use MIT for my original code only." This settles worksheet A1 (keep the Film 2 checker despite the course contributor guide's Claude-only rule) and A2 (license).
 - 2026-12-16, Aditya: P-01..P-03 confirmed with his own confidences ([PREDICTIONS.md](PREDICTIONS.md)).
 - 2026-12-16, Aditya asked for a compact interface reference before writing his 16 tests, and asked that implementation, training-data generation and held-out access stay paused. The interface proposal he has to accept or reject: [daythread/INTERFACE.md](daythread/INTERFACE.md).
+- 2026-12-16, Aditya: "INTERFACE: accept G1–G7", with clarifications. G3: 24-hour validity from proposal creation, an absolute expiry inside the digested snapshot, never extended, reject at now >= expires_at. G4: a recorded snapshot request is not proof that a human viewed the page, and a fresh display is required after deferral or material changes. Applied in interface v0.3 ([daythread/INTERFACE.md](daythread/INTERFACE.md)).
+- 2026-12-16, Aditya: P-02 confirmed as his formal D4 pass mark, plus F2/precision/recall/FPR denominator conventions (quoted in [packet/gates.md §5.4](packet/gates.md)).
+- 2026-12-16, Aditya: "I confirm the existing MIT license scope covering my original Python source code only, with the stated exclusions."
 - His other judgments on the checkpoint-1 drafts: pending.
 
 **Other people:** none so far. The stranger run will name its tester here.
