@@ -42,3 +42,15 @@ The final project was built in a local repository and copied onto this branch (`
 | `9beb0d5` | `cfd23e2f` | 2026-12-13 | Frictional: rejecting v2, recovery choices, reserve run before a prediction |
 | `4632098` | `b3e44811` | 2026-12-15 | Fresh-clone dry run (Claude, Dec 15, before the stranger run): fix 2 problems it found |
 | `ee1496f` | `bcde69a6` | 2026-12-15 | STRANGER-RUN: record the Dec 15 dry run, before the stranger run |
+| `7261a6f` | `959dd66d` | 2026-12-15 | COMMIT_MAP (local hash -> GitHub branch atharva-final-project) and a README line pointing to it |
+| `4f32c4d` | `bdde9779` | 2026-12-15 | Recovery narrative in my own words (CONTROLLED_FAILURE §4) |
+| `83243c9` | `a46c50f7` | 2026-12-15 | Packet 07 §D: my human observation (two gate sessions, reserve run) |
+| `74831d1` | `50709640` | 2026-12-15 | Packet 10: my decision (narrow) and transfer reflection |
+| `5ff826a` | `7cbf3f02` | 2026-12-15 | DRIVERS_SEAT: what I did and what stays mine, in my own words |
+| `3635ebd` | `028763d7` | 2026-12-15 | SOURCES: my answers, Gemini disclosure, contributions; my Gap Account |
+| `fc21904` | `04818659` | 2026-12-15 | DEMO: revised after the real gate decisions; record in a throwaway clone; show recorded decisions and saved reports |
+| `afa07c6` | `43e07d98` | 2026-12-15 | Frictional: Dec 15 entry |
+| `6bd8c0b` | `e708213d` | 2026-12-17 | MCP server: contract section and 13 tests, before sf/mcp_tools.py and sf/mcp_server.py exist (tests fail on import); requirements adds mcp==2.3.0 |
+| `1b2177d` | `edb4075d` | 2026-12-17 | MCP server: sf/mcp_tools.py (four dev-only tools), sf/mcp_server.py (MCPServer, stdio), policy role 'mcp' (reads dev data + fault files + budget; writes out/ only); 13/13 MCP tests and 78/78 overall pass |
+| `e95b46f` | `113489b8` | 2026-12-17 | MCP server docs and evidence: README (toolchain, step 9, what ran, what did not run), packets 02/03/04/05/07/08/10, SOURCES, SIGNOFF, DRIVERS_SEAT, session record, DEMO optional segment; scripted MCP client check saved; stale 'no approval yet' lines corrected. 78 links, 0 broken |
+| `fcaaaf0` | `5219954a` | 2026-12-17 | Fresh-clone dry run after the MCP server (Claude, Dec 17): new venv installs mcp 2.3.0; 78/78 tests; every README step as designed; recorded in STRANGER-RUN.md as before the stranger run |
