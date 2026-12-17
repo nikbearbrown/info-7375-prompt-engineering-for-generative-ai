@@ -98,12 +98,38 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 - **Funding (G7):** suggested by Claude Code, chosen by me: a Form D filing only sets the order of the NETWORK list and is shown on the evidence card with its date and amount; it never changes a verdict. "Go with the suggested one, because it would never change a verdict. I believe this is aligned with the project as well, so I would like to go with this option".
 - **80 Days data history (G8):** "Yes": the company's `top_job_titles_sponsored` must match the same title rule as postings.
 
-| Verdict | What it means for Jack | Rule (all conditions) |
-|---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
+### 3.1 The verdict rules, assembled from my answers above
+
+> **[Claude Code]** This section puts the answers above together into one rule set and invents no rule. Each line names the answer it comes from. Cells marked **OPEN** are cases my answers don't cover yet.
+
+**Terms**
+- **R (recent filing):** an LCA case whose `EMPLOYER_NAME` equals the 80 Days company name after cleaning punctuation and removing endings (Inc, LLC, Corp, Co, Ltd, LP, Holdings…) (G2, Q6); with status Certified or Certified - Withdrawn (F2); and a decision date within 3 months back from the newest decision date in the data (F1).
+- **H (80 Days data history):** the company's `top_job_titles_sponsored` passes the title rule (G8).
+- **B (board):** a job board I approved at G1.
+- **Title rule:** the title contains "data" plus engineer, analyst or scientist, or is a Business Intelligence Engineer or Business Analyst title (G4). Titles with Senior, Staff, Lead, Principal, Manager or Director are excluded (G3).
+- **Qualifying posting:** on B and fetched this run; passes the title rule; states no years, or asks for a minimum of 2 years or fewer (G3); and is not excluded by the sponsorship or citizenship rule (G6).
+- **P:** at least one qualifying posting.
+
+**Rules, checked in this order (the first that applies decides):**
+
+| # | Situation | Verdict | From |
+|---|---|---|---|
+| 1 | A fetch failed for this company's board, or the LLM's second opinion disagrees with the code on any posting | MANUAL-CHECK | Option B; F6 |
+| 2 | P, and (R or H) | APPLY-TAILOR | Option B; F7; G1 (iii) |
+| 3 | B has postings that would qualify except that every one is excluded by the sponsorship/citizenship rule | SKIP | Q9; G5 |
+| 4 | No P, and R | NETWORK | Option B; section 1 |
+| 5 | No P, and no R | MANUAL-CHECK | G1 (iii) |
+| 6 | P, but neither R nor H | **OPEN-1** | — |
+| 7 | R, but no approved board at all (none found or all refused) | **OPEN-2**: NETWORK under rule 4 as written | — |
+
+| Verdict | What it means for Jack (in my words) |
+|---|---|
+| APPLY-TAILOR | |
+| NETWORK | |
+| MANUAL-CHECK | |
+| SKIP | |
+
+*Every verdict shows its evidence: the LCA case number, status and decision date; the board URL and the SHA-256 of the saved response; the posting title and the quote that passed or failed each rule; and the Form D date and amount, which only sets the order of the NETWORK list (G7).*
 
 *Every verdict must carry wording that reminds the reader: "a live posting and an earlier filing are different signals; neither promises present sponsorship or hiring". Write the exact wording SponsorScout must print:*
 
