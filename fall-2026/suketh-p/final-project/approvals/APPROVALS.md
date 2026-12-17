@@ -282,3 +282,9 @@ Every live step and every gate decision needs the student's approval, given in t
   - a third check or a rerun, which needs its own approval;
   - any call to Claude;
   - any change to a result, label, prompt or code.
+
+**Ran:** 2026-12-17, 12:09:31 to 12:09:38 EST, on commit `7bb52157`, with the approved command.
+- It used 5 of the 5 approved requests and made no call to Claude.
+- All 14 postings are open. The 11 Ashby postings are on their boards' listings. The 3 Greenhouse postings each answered 200 with their own job ID.
+- The answers were checked between 12:09:32 and 12:09:38 EST. By rule 11, every approval must therefore come before 18:09:32 EST on 2026-12-17.
+- Record: `runs/2026-12-17-open-2/` (`open-status.json` and the five saved bodies) and `evidence/live/2026-12-17-open-2-console.txt`.
