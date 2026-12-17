@@ -94,7 +94,7 @@ class TestOnlyAPersonInTheirOwnTerminal(unittest.TestCase):
         import subprocess
         e = Env()
         p = subprocess.run([sys.executable, "-m", "datasentry.gate", str(e.run)], cwd=ROOT, capture_output=True,
-                           text=True, stdin=subprocess.PIPE, input="approve\n")
+                           text=True, input="approve\n")
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("refused", p.stdout + p.stderr)
 
