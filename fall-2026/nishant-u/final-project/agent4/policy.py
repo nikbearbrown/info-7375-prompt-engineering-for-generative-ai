@@ -10,15 +10,28 @@ ALLOWED = (
     ("api.ashbyhq.com", re.compile(r"/posting-api/job-board/poshmark"), frozenset({""})),
 )
 
+# Amendment 2026-12-17 (PLAN.md "Permissions", Nishant U): two boards for the held-out transfer test only.
+# Same URL forms as the Greenhouse boards above; allowed only by a Policy built with purpose=TRANSFER.
+TRANSFER = "heldout-transfer"
+TRANSFER_ALLOWED = (
+    ("boards-api.greenhouse.io", re.compile(r"/v1/boards/(stitchfix|renttherunway)/jobs"), frozenset({"content=true"})),
+    ("boards-api.greenhouse.io", re.compile(r"/v1/boards/(stitchfix|renttherunway)/jobs/\d+"), frozenset({""})),
+)
+PURPOSES = {None: ALLOWED, TRANSFER: ALLOWED + TRANSFER_ALLOWED}
+
 
 class PolicyRefused(PermissionError):
     pass
 
 
 class Policy:
-    def __init__(self, root, run_id):
+    def __init__(self, root, run_id, purpose=None):
+        if purpose not in PURPOSES:
+            raise PolicyRefused(f"refused: unknown policy purpose {purpose!r}")
         self.root = Path(root).resolve()
         self.run_id = run_id
+        self.purpose = purpose
+        self.allowed = PURPOSES[purpose]
 
     def authorize_fetch(self, url, method="GET"):
         if method != "GET":
@@ -26,7 +39,7 @@ class Policy:
         parts = urllib.parse.urlsplit(url)
         if parts.scheme != "https" or parts.username or parts.password or parts.port or parts.fragment:
             raise PolicyRefused(f"refused: {url!r} (https, no userinfo, port or fragment)")
-        for host, path, queries in ALLOWED:
+        for host, path, queries in self.allowed:
             if parts.hostname == host and path.fullmatch(parts.path) and parts.query in queries:
                 return host
         raise PolicyRefused(f"refused: {url!r} is not one of PLAN.md's allowed hosts and paths")
