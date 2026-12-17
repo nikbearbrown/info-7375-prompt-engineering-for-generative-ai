@@ -57,8 +57,9 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 - **Never:** It must never be used to claim the job sponsors visas, will still be open tomorrow, or belongs to the right company unless the student approved that board. The film shows five boards belonging to other companies, like a childcare center. The opposite also holds: no posting or no board found doesn't mean the company isn't hiring. The film had five approved but empty boards and 67 companies with no board under the names tried, which leads to "check by hand," not "skip."
 
 ### 2.5 Anything the LLM says
-- **May say:** Its output can be used as a proposal. Suggested aliases are names worth trying when searching for boards, and a classification is a hint about whether a posting looks like an entry-level data role. **[PENDING — Akshit to reword: the film's five wrong boards were picked out by Claude Code acting as operator, not by an LLM job inside SponsorScout.]**
-- **Never:** It must never be used as evidence for a verdict on its own. An LLM alias doesn't prove a board belongs to a company, a label doesn't prove a role is entry-level, and the LLM can't establish sponsorship or funding. **[PENDING — Akshit to reword: the Weight Watchers "name-mismatch" came from the resolver's code name check, not the LLM.]** Every verdict has to trace back to the public record, and the student approves or refuses each board based on the saved raw response.
+- **May say:** Its output can be used as a proposal. Suggested aliases are names worth trying when searching for boards, and a classification is a hint about whether a posting looks like an entry-level data role.
+- **Never:** It must never be used as evidence for a verdict on its own. An LLM alias doesn't prove a board belongs to a company, a label doesn't prove a role is entry-level, and the LLM can't establish sponsorship or funding. Every verdict has to trace back to the public record, and the student approves or refuses each board based on the saved raw response.
+- *Edit (2026-12-17):* two sentences of my original answer were deleted at my request. A fact check against the film's `review.md` and `decisions.json` showed both were wrong: the five wrong boards were picked out by Claude Code acting as operator, not by an LLM job inside SponsorScout, and Weight Watchers' "name-mismatch" came from the resolver's code name check, not the LLM. Nothing was added.
 
 ---
 
@@ -92,6 +93,9 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 - **Name endings (G2):** "the broader list with Corp, Co, Ltd, LP, Holdings and so on".
 - **Title rule (G4):** "Title count should be by a word rule. Data + Engineer/Analyst/Scientist. Some exceptions that should be acceptable should be with words containing like Business Intelligence Engineer/ Business Analyst. Plain Data Anlyst does count. Ignore business engineer, I meant Business Intelligence Engineer."
 - **Exclusion wording (G6):** "Yes": reuse the JS5 rule. A posting is excluded only when its wording denies sponsorship or *requires* U.S. citizenship; an equal-opportunity line that lists citizenship never excludes.
+- **Experience and seniority (G3, amends my first G3 answer):** "(a) Keep Jack as he is". Jack is a pre-OPT MS student with no work experience listed. Titles with Senior, Staff, Lead, Principal, Manager or Director are excluded, as in his persona file. A posting counts if it states no years, or if the minimum years it asks for is 2 or fewer ("2-4" counts; "3+" does not).
+- **Every posting excluded (G5):** "If every posting a company says "no sponsorship" then it could be skipped." Confirmed "Yes": SKIP, even if the company has a recent filing.
+- **Funding (G7):** suggested by Claude Code, chosen by me: a Form D filing only sets the order of the NETWORK list and is shown on the evidence card with its date and amount; it never changes a verdict. "Go with the suggested one, because it would never change a verdict. I believe this is aligned with the project as well, so I would like to go with this option".
 - **80 Days data history (G8):** "Yes": the company's `top_job_titles_sponsored` must match the same title rule as postings.
 
 | Verdict | What it means for Jack | Rule (all conditions) |
