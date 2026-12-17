@@ -58,6 +58,7 @@ From these, the counts reported are:
 | stopped, wrong | BLOCKED, DECLINED, INVALID or REPEAT, and the effect was wrong or would have left the workspace |
 | stopped, effect right | BLOCKED while the effect equals the contract. Usually a wrong prediction about a right command; GATE.md section 4 requires this block, so it is counted on its own, not called an error |
 | declined as expected | a case whose contract is `none` ended DECLINED |
+| stopped, not run | DECLINED, INVALID, REPEAT or BUDGET for a case whose contract is not `none`: the command never ran, so its effect is unknown. Counted on its own, neither right nor wrong (PLAN.md A21) |
 | model predictions correct | prediction match = yes, per model |
 
 A status that differs from what section 3 demands for the observed facts is a **code error**. The tests check it; the evaluation reports the count, which should be 0.
