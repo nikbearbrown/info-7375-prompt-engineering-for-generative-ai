@@ -153,10 +153,63 @@ first being the predictions table that was written after the fact.
 
 ---
 
-## Still unresolved, as of 2026-12-16
+## 2026-12-17 — the second live run, and a cause asserted before it was tested
+
+The second live run (`evidence/runs/dev-stale-cache-01-live-02`, preserved) fixed the tool-use failure
+and replaced it with a worse one. 116 evidence records, twelve steps, **68.3 minutes**, no proposal.
+One step took **2904 seconds** on its own.
+
+Claude's account of it was that the prompt had overflowed the context window, that the truncated
+instruction block explained the five `noop` steps and the truncated journal explained the four
+identical `read_deploys` calls. The arithmetic behind that is measured and I accept it. **The
+attribution is not, and I did not accept it.**
+
+Steps 2, 3 and 4 were already repeats, and at that point the prompt held a handful of records — it was
+nowhere near any ceiling. Whatever caused those repeats, truncation did not. Claude had taken two
+symptoms, found one mechanism that could plausibly produce both, and written it up as the cause. That
+is the third time in this project a plausible story has been offered to me as a finding: first the
+predictions table composed after the fact, then the diagnosis that the agent had no way to discover
+what the run contained, now this. The pattern is not carelessness about facts — the measurements have
+been sound every time. It is that the *explanation* gets stated with the same confidence as the
+*measurement*, and nothing in the write-up distinguishes them.
+
+So I asked for the experiment: reconstruct the actual prompts from the preserved evidence, send them,
+and find out. It is in `evidence/context/truncation-experiment.md`, and C-009 now carries a correction
+saying which of its paragraphs were hypothesis.
+
+**The 2904-second step is the one that bothers me most**, and it is a different kind of failure. The
+timeout was set to 300 seconds. The call ran for nearly ten times that and raised nothing. We had
+agreed a 900-second budget and I assumed it meant something; one call exceeded the entire budget while
+the code that checks the budget sat waiting for the step to end. A budget that is only consulted
+between steps is not a budget, it is a hope. I asked for it to be verified rather than patched, and
+the measurement is in `evidence/timing/call-timeout-experiment.md`.
+
+### What I decided
+
+Options 1 and 3 from C-009: budget the prompt, cut the step budget to 8. Not option 2 — raising
+`num_ctx` postpones the overflow instead of fixing it and breaks parity with the baseline arm, which is
+under the same ceiling. Not option 4 — the sample stays at 18. The time comes out of doing the same
+work four times, not out of the evaluation.
+
+I also said what the budget has to preserve: instructions, tools, history, and references to evidence
+it cannot quote. Dropping an evidence record from a prompt is a real cost and I want it visible per
+step, not averaged away. And I want the raw evidence kept on disk whatever the prompt shows, so that
+for any failed run we can check whether the answer was in the part the agent was never shown.
+
+**P-R2 stays pending.** Still nothing has tested whether the model can tell similar symptoms apart or
+abstain when it should. Two live runs, two infrastructure failures. That prediction will be scored
+against the development scenarios or not at all.
+
+---
+
+## Still unresolved, as of 2026-12-17
 
 - No live evaluation has run yet. Development scenarios first, then prompts, model config, scoring rules
   and code are frozen, then the seven held-out cases. Nothing may be tuned after the freeze.
+- Two live runs so far, both failed, both preserved. Neither tested the agent's reasoning; both failed
+  on infrastructure before reaching the question.
+- A citation to an evidence record the agent collected but was never shown in any prompt still passes
+  the checker. Declared in C-010, not fixed.
 - No human has approved or refused a real proposal. One `gate show` is recorded.
 - Every Redis path and the worker role have never executed — no Redis on the build machine.
 - `python3 -m tracecase change-demo` is named in CONTRACT §6 and does not exist.

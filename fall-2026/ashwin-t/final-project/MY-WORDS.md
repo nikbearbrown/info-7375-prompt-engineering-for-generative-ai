@@ -122,6 +122,47 @@ single number for it would be misleading.
 
 ---
 
+### 2026-12-17 — rulings on the context overflow
+
+**Options 1 and 3, together. Budget the prompt, cut the step budget to 8. Keep all 18 scenarios.**
+Raising `num_ctx` was on the table and I turned it down: it postpones the overflow rather than fixing
+it, and it puts the two arms under different context limits, which stops them being a comparison. The
+sample is not where I am buying time.
+
+**The agent manages its context deliberately, and these four things are not droppable:** the
+instructions, the available tools, the investigation history, and references to the evidence it has
+collected but cannot quote. Deduplicate and prioritise *before* dropping anything. Keep the complete
+raw evidence on disk, so anything left out of a prompt is still retrievable — if a run fails I want to
+be able to ask whether the answer was in the part the agent was never shown.
+
+**Stop the agent repeating a call when the evidence has not changed.** It should notice it has already
+done that investigation and either try something else, conclude, or abstain. Four identical
+`read_deploys` calls in one run is not a reasoning style, it is a waste of my evening.
+
+**Record per step:** prompt size, actual input tokens, omitted evidence, model latency, truncation
+status. The last run's failure was invisible in its own evidence, which is why it cost 68 minutes to
+notice.
+
+**Investigate the 68 minutes rather than patching around it.** We agreed a 900-second budget. One call
+ran 2904 seconds. I want it verified that the budget binds individual blocking model calls and not
+only the loop between them, and the remaining time enforced properly.
+
+**Do not attribute the repeated calls or the `noop` steps to truncation without experimental
+evidence.** Claude's explanation was plausible and covered both symptoms, which is exactly when I stop
+trusting it. The early repeated deployment queries happened when the prompt was short. Verify what
+actually happened.
+
+**Both unsuccessful live runs are preserved as development evidence.** They are not embarrassments to
+be cleaned up; they are the only record of how this failed.
+
+**P-R2 stays pending.** Neither live run tested what P-R2 is about.
+
+**Development first, one scenario to verify the changes, then the rest. Freeze everything before the
+held-out evaluation. Comparable context constraints across both arms, with any difference documented.
+Nothing is pushed yet.**
+
+---
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.

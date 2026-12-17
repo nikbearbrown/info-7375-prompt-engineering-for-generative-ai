@@ -452,7 +452,19 @@ At 116 records that is ~46,000 characters of evidence alone. Measured density on
 chars/token (C-007), so the prompt is ~20,000 tokens against a **4,096-token ceiling** at the agent
 arm's `num_ctx` of 8192 — about five times over.
 
-**This explains both failure modes in that run, which I had been treating as two problems:**
+**CORRECTION, added 2026-12-17 before any result was reported.** What follows was written as a
+finding and it was not one. The arithmetic above is measured; the attribution below it is a
+*hypothesis*, and I asserted it as a cause on the strength of a plausible mechanism and no experiment.
+The supervisor stopped it: *"Don't attribute every repeated call or noop to truncation without
+experimental evidence. Verify what actually happened, including the early repeated deployment
+queries."* He was right, and the early repeats are the clearest reason why — at steps 2, 3 and 4 the
+prompt held a handful of records and was nowhere near the ceiling, so truncation cannot explain those
+and I had folded them into one story anyway. The experiment is recorded in
+`evidence/context/truncation-experiment.md`; read it before believing the two paragraphs below, which
+are kept unedited because a hypothesis I was confident about and did not test is exactly the kind of
+thing this file exists to keep.
+
+**The hypothesis, as originally written:**
 
 1. **Five `noop` steps** — "no action in model reply". The instruction block telling the model to emit
    an action was being truncated away. The model was not refusing to act; it never saw the request.
@@ -480,3 +492,112 @@ plan that assumes otherwise is wishful.
 **What must not happen:** reporting results from runs whose prompts were silently truncated. Every
 number from the second live run is a number about a truncated prompt, and nothing in the manifest said
 so. Whatever option is taken, the prompt size and whether it fit must be recorded per step.
+
+---
+
+## C-010 — a deliberate context budget, repeat suppression, and a deadline on every call
+
+**Decided by:** Ashwin, 2026-12-17, resolving C-009. **Options 1 and 3, together.** All 18 scenarios
+retained; step budget 12 → 8. Options 2 and 4 rejected — see below.
+
+His instruction, which is the specification for this entry:
+
+> "I want the agent to manage its context deliberately. Preserve the instructions, available tools,
+> investigation history and previously collected evidence references. Prioritize relevant evidence and
+> remove duplicates before dropping anything. Keep the complete raw evidence on disk so anything
+> omitted from the prompt remains retrievable."
+
+### What changed
+
+**A new module, `agent/context.py`.** The prompt gets a character budget derived from a measured
+ceiling, and what is dropped is dropped by a rule fixed before any evaluation run. The order is the
+policy:
+
+1. **Never dropped:** the instructions, the tool list, the inventory, the journal. An agent that can
+   still see a hundred log lines but no longer knows it may call a tool is worse off than one that
+   sees ten and knows what to do with them. `tests/test_context.py` squeezes the budget to 500
+   characters and asserts all four survive.
+2. **Exact duplicates removed.** Free and lossless. On the preserved run it alone removes **59 of
+   116** records.
+3. **What survives is ranked** `4·severity + 2·kind_floor + recency`, then quoted top-down until the
+   budget is spent.
+4. **Below that line, a one-line reference** for as many more as fit — id, kind and locator, no
+   content — so the model can tell "no such evidence" from "evidence I was not shown".
+5. **Only then omitted**, with the prompt stating how many, which id range, and that the full text is
+   on disk.
+
+**Nothing is deleted.** `evidence.json` holds every record at full length. This module decides what is
+*quoted*, not what is *kept*, and a test asserts that quoted + referenced + omitted + duplicates
+equals exactly what came in, at five different budgets.
+
+**Repeat suppression.** The test is *"would the answer be any different"*, not *"have you asked
+before"* — the honest form of the question. The loop re-dispatches (local file reads, cheap), compares
+a digest of kind and content, and suppresses only when the answer is genuinely unchanged; if the run
+folder really did change, the new records are kept. A suppressed repeat is recorded, counted, and fed
+back to the model as *"you already ran this at step N and the evidence has not changed… call another
+tool, call this one with different arguments, conclude and cite what you have, or abstain."*
+
+**A wall-clock deadline on every model call.** `urlopen(timeout=T)` bounds each blocking *socket
+operation*, not the call. The loop's time budget is checked between steps and cannot interrupt a step
+already running. Together those two facts let one call run **2904 seconds under a 300-second
+setting**, with `runtime_model_calls: 12` for 12 steps proving no retry was involved. Every call now
+runs under `min(per-call cap, time actually left in the run)`, enforced by the caller rather than by
+the socket. That second term is what makes the 900-second budget true rather than aspirational.
+
+**Telemetry, per step.** Prompt characters against the budget they had; the provider's own
+`prompt_eval_count` and `eval_count`; `load_duration`, `prompt_eval_duration`, `eval_duration`,
+`total_duration`; measured latency; the omitted evidence ids; and the adapter that **actually served
+the call**, which is not always the one that was asked for. A new `run-config.json` records the
+configuration the run really ran under. The earlier failure was invisible in its own evidence, and
+that is the part that made it expensive.
+
+### Truncation is three-valued, and that is the point
+
+`truncated` is `True`, `False`, or **`None` meaning nobody counted**. A replayed run reports no token
+count, so the honest answer for it is `None`. "We did not measure" and "we measured and it was fine"
+are different facts, and only the second licenses reporting a run as a result. A boolean here would
+have collapsed them into `False` and let an unmeasured run look clean — the same shape of error as the
+`citation_status: "missing"` placeholder in C-005.
+
+### The rejected alternatives
+
+**Option 2, raise `num_ctx` to 32768.** Rejected. It buys a 16,384-token ceiling at ~100 s per call,
+which trades a correctness problem for a time problem and does not fix the underlying defect: a prompt
+that grows without bound overruns *any* ceiling, just later. It also breaks arm parity — the baseline
+is constrained by the same ceiling (C-007), and two arms under different context limits are not a
+comparison. Both arms now derive their limit from `model.input_token_ceiling`, and a test asserts that
+moving the ceiling moves both.
+
+**Option 4, fewer scenarios.** Rejected by Ashwin explicitly: *"Do not reduce the evaluation sample."*
+All 18 are retained. The time is bought from the step budget and from not doing the same work four
+times, not from the sample.
+
+**Dropping the oldest records rather than ranking.** Rejected. Recency is in the ranking as a
+tie-breaker, not as the rule: an error line from step 2 should outrank an info line from step 7, and
+a first-in-first-out window would throw away the deploy events — the only grounded vocabulary an
+action has (C-004, C-008) — because they happen to be collected first. A test asserts deploy events
+are never entirely crowded out.
+
+**Clamping an over-budget prompt instead of flagging it.** Rejected, and this one nearly slipped
+through. The fixed sections are not droppable, so below about 2,300 characters there is no honest way
+to build this prompt at all. The renderer builds it anyway **and flags `over_budget`**. Quietly cutting
+it would have reproduced, in our own code, the exact failure we were fixing in the model's.
+
+### What this costs, stated plainly
+
+The agent now sees less evidence per prompt than it collected. On a scenario whose cause sits in a
+record the ranking put below the line, the agent can fail for a reason that is our ranking's fault and
+not the model's. That is a real limitation of the comparison and it is not engineered away; it is
+recorded per step as `evidence_omitted_ids`, so for any failed run a reader can check whether the
+answer was in the part we did not show it. The honest version of this result reports both.
+
+**An open question, flagged rather than silently decided.** `supported()` accepts a claim citing any
+evidence id the run collected, including one that was omitted from every prompt. The citation still
+resolves to real content, so it is not fabrication — but the model would be citing something it never
+read. The prompt now tells it not to. The checker does not stop it. Left as it is, and declared.
+
+### Two bugs the new tests caught
+
+The omission summary was appended *outside* the budget it reports on, overrunning by 48 characters at
+`num_ctx` 4096. And a prompt whose fixed sections alone exceed the budget used to overrun in silence.
+Both are now tested. A budget module that overruns its own budget would have been a poor joke.
