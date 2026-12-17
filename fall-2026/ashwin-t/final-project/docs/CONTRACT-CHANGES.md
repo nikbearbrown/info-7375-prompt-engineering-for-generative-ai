@@ -749,3 +749,63 @@ fingerprint `1840cf23…`, `gate show` exit 0, both claims `verified` by the che
 
 **All of §5 and §6 are prompt changes made during the development phase, which is what that phase is
 for.** They are recorded here, before the freeze, and none of them was made in response to a score.
+
+---
+
+## C-012 — `gate evidence`, and three fabricated entries in the audit log
+
+**Raised by:** Ashwin, 2026-12-17, before running a command I had just handed him.
+
+> "Before I run step 2, make gate evidence genuinely read-only. It currently calls show(), which
+> rewrites the proposal, refreshes the approval window and adds another show event. Inspecting
+> evidence should not alter the approval state. Add a regression test confirming that."
+
+### Why the command exists at all
+
+`gate show` prints a proposal whose claims are a list of ids — `cl-001`, `cl-002`. A reviewer cannot
+audit that. They can see that two claims were made, not what they say, not what evidence they rest
+on, and not whether that evidence says what the claim says it says. The gate's one job is that a
+person approves the specific thing in front of them, and the specific thing was not in front of them.
+That is a defect in the deliverable, found by a reviewer trying to use it for its stated purpose.
+
+### Why the first version was wrong
+
+It called `show`, and `show` is not an inspection. It rewrites `proposal.json` with a fresh
+`built_at` — **which restarts the 30-minute approval window** — and appends a `show` event to the
+append-only gate log. So reading the evidence changed the approval state and recorded that a person
+had been shown a proposal when nobody had.
+
+Fixed by splitting `_assemble` out of `show`: everything `show` computes, with nothing written and
+nothing logged. `show` raises refusals, writes and logs; `evidence` only reads. A refusal is
+*returned* rather than raised, so a refused proposal can still be inspected — that is exactly when a
+reviewer most needs to see it.
+
+`tests/test_gate_evidence.py` asserts it byte for byte: the sha256 of `proposal.json` and of the gate
+log, the file listing of the run folder, and `built_at`, all identical before and after — including
+after ten consecutive inspections. And the one that matters: an approval window opened at T0 still
+expires at T0+30 after four inspections inside it, and still *works* at T0+10.
+
+### Three fabricated entries in the real gate log, which have not been deleted
+
+The first version of `tests/test_gate_evidence.py` ran against `root=PROJECT_ROOT` and called
+`gate.show(..., write=False)`. **`write=False` suppresses `proposal.json` and does not stop logging.**
+So the test appended three `refused` events for `demo-integration` to the real
+`evidence/approvals/gate-log.jsonl`, each stamped `2026-12-14T18:31:00Z` — the test file's fixed
+clock — landing in the file *after* a `2026-12-17` entry.
+
+They are fabricated audit records, written by the test suite, into the log whose purpose is to say
+what a human was shown and when. They are identifiable by that out-of-order timestamp.
+
+**They have not been removed.** Deleting entries from an append-only audit log because they are
+embarrassing is the exact move the log exists to prevent, and a log that gets tidied when its
+contents are inconvenient is worth nothing. The project has already refused once to backdate a
+record it was ashamed of (the predictions table in `packet/audit-note.md`); this is the same
+principle and it costs something this time.
+
+Two guards added: every test in that file now runs against a copy in a temp directory, and
+`TheSuiteMustNotWriteToTheRealAuditLog` asserts that the whole suite leaves the real log's sha256
+unchanged.
+
+**Left as a known sharp edge, declared not fixed:** `show(write=False)` still logs. The flag means
+"do not write proposal.json", not "no side effects", and its name does not say so. Changing it now
+would alter the behaviour of existing callers mid-evaluation; it is written down here instead.

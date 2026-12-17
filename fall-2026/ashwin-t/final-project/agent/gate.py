@@ -516,6 +516,87 @@ def _recompute(run_id: str, root: Any):
 # ---------------------------------------------------------------------------
 
 
+def _assemble(run_id: str, root: Any, at: datetime) -> Dict[str, Any]:
+    """Everything `show` computes, with NOTHING written and nothing logged.
+
+    Split out of `show` on 2026-12-17 because `gate evidence` -- a command
+    whose entire job is to let a person LOOK at a proposal -- was calling
+    `show`, and `show` is not an inspection. It rewrites proposal.json with a
+    fresh `built_at`, which RESTARTS the 30-minute approval window, and it
+    appends a `show` event to the append-only gate log. Reading the evidence
+    was therefore changing the approval state and leaving a misleading audit
+    trail; entry 16 of evidence/approvals/gate-log.jsonl is a `show` event
+    that no person ever saw, written by me testing the inspection command.
+
+    Caught by Ashwin before he ran it:
+
+        "Before I run step 2, make gate evidence genuinely read-only. It
+         currently calls show(), which rewrites the proposal, refreshes the
+         approval window and adds another show event. Inspecting evidence
+         should not alter the approval state."
+
+    A refusal is RETURNED here, not raised, under the "refusal" key. `show`
+    raises it; `evidence` renders it, because a reviewer must be able to
+    inspect a proposal that the gate would refuse -- that is precisely when
+    they most need to see what it says.
+    """
+    folder, draft, evidence_records, claims, cited, version, world = _recompute(
+        run_id, root
+    )
+    verified = checker.verify(claims, evidence_records, root=folder)
+    context = {
+        "folder": folder,
+        "draft": draft,
+        "evidence": evidence_records,
+        "claims": claims,
+        "verified": verified,
+        "cited": cited,
+        "evidence_version": version,
+        "world_version": world,
+        "proposal": None,
+        "refusal": None,
+        "grounded_in": None,
+    }
+
+    bad = {
+        claim["claim_id"]: claim.get("citation_status")
+        for claim in verified
+        if claim.get("claim_id") in draft["claims"]
+        and claim.get("citation_status") != checker.VERIFIED
+    }
+    if bad:
+        context["refusal"] = GateRefused(
+            "citations do not check out: %s"
+            % ", ".join("%s=%s" % pair for pair in sorted(bad.items())),
+            EXIT_CHECK_FAILED,
+            claims=bad,
+        )
+        context["refusal_reason"] = "citations"
+        context["refusal_claims"] = bad
+        return context
+
+    try:
+        context["grounded_in"] = _check_action_grounded(draft["action"], folder)
+    except GateRefused as refused:
+        context["refusal"] = refused
+        context["refusal_reason"] = "action_not_grounded"
+        return context
+
+    proposal_id = draft.get("proposal_id") or "pr-0001"
+    context["proposal"] = {
+        "proposal_id": proposal_id,
+        "run_id": run_id,
+        "diagnosis": draft["diagnosis"],
+        "claims": list(draft["claims"]),
+        "action": draft["action"],
+        "evidence_version": version,
+        "world_version": world,
+        "fingerprint": fingerprint(draft["diagnosis"], draft["action"], version, world),
+        "built_at": iso(at),
+    }
+    return context
+
+
 def show(
     run_id: str,
     *,
@@ -539,74 +620,42 @@ def show(
     the case that proved a proposal can pass the first and fail the second.
     """
     at = _resolve_now(now)
-    folder, draft, evidence, claims, cited, version, world = _recompute(run_id, root)
+    context = _assemble(run_id, root, at)
+    folder = context["folder"]
+    draft = context["draft"]
+    cited = context["cited"]
+    version = context["evidence_version"]
+    world = context["world_version"]
 
-    # CONTRACT 3.3 does the verifying; the gate only consumes the verdict.  It
-    # does not and cannot look at support_label.
-    verified = checker.verify(claims, evidence, root=folder)
-    bad = [
-        claim["claim_id"]
-        for claim in verified
-        if claim.get("claim_id") in draft["claims"]
-        and claim.get("citation_status") != checker.VERIFIED
-    ]
-    if bad:
-        statuses = {
-            claim["claim_id"]: claim["citation_status"]
-            for claim in verified
-            if claim.get("claim_id") in bad
-        }
-        _log(
-            root,
-            "refused",
-            {"run_id": run_id, "step": "show", "reason": "citations", "claims": statuses},
-            at,
-        )
-        raise GateRefused(
-            "citations do not check out: %s"
-            % ", ".join("%s=%s" % pair for pair in sorted(statuses.items())),
-            EXIT_CHECK_FAILED,
-            claims=statuses,
-        )
+    refusal = context["refusal"]
+    if refusal is not None:
+        if context.get("refusal_reason") == "citations":
+            _log(
+                root,
+                "refused",
+                {"run_id": run_id, "step": "show", "reason": "citations",
+                 "claims": context["refusal_claims"]},
+                at,
+            )
+        else:
+            _log(
+                root,
+                "refused",
+                {
+                    "run_id": run_id,
+                    "step": "show",
+                    "reason": "action_not_grounded",
+                    "target": refusal.detail.get("target"),
+                    "searched": refusal.detail.get("searched"),
+                },
+                at,
+            )
+        raise refusal
 
-    # C-004.  Runs after the citation check so that a run with broken evidence
-    # is reported as broken evidence; a proposal has to get past the checker
-    # before "is the target real?" is the interesting question.
-    try:
-        grounded_in = _check_action_grounded(draft["action"], folder)
-    except GateRefused as refused:
-        _log(
-            root,
-            "refused",
-            {
-                "run_id": run_id,
-                "step": "show",
-                "reason": "action_not_grounded",
-                "target": refused.detail.get("target"),
-                "searched": refused.detail.get("searched"),
-            },
-            at,
-        )
-        raise
-
-    proposal_id = draft.get("proposal_id") or "pr-0001"
-    print_fp = fingerprint(draft["diagnosis"], draft["action"], version, world)
-
-    # Key order is CONTRACT 2.3's, exactly, with world_version added by C-001
-    # next to the evidence_version it sits beside in the fingerprint.  It is
-    # stored, not just hashed, so an auditor can see which deploy list was
-    # approved without having to recompute it.
-    proposal = {
-        "proposal_id": proposal_id,
-        "run_id": run_id,
-        "diagnosis": draft["diagnosis"],
-        "claims": list(draft["claims"]),
-        "action": draft["action"],
-        "evidence_version": version,
-        "world_version": world,
-        "fingerprint": print_fp,
-        "built_at": iso(at),
-    }
+    grounded_in = context["grounded_in"]
+    proposal = context["proposal"]
+    proposal_id = proposal["proposal_id"]
+    print_fp = proposal["fingerprint"]
 
     if write:
         _write_json(os.path.join(folder, PROPOSAL_FILE), proposal)
@@ -1020,7 +1069,172 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
 # Command line (CONTRACT 3.5 exit codes)
 # ---------------------------------------------------------------------------
 
-_USAGE = "usage: python3 -m agent.gate {show|approve|release} <run_id>\n"
+def evidence(run_id: str, *, now: Optional[datetime] = None, root: Any = None) -> str:
+    """Show a person what a proposal is asking them to believe. READ-ONLY.
+
+    WRITES NOTHING. No proposal.json, no gate-log entry, no change to the
+    approval window. `_assemble` is the pure half of `show`, and this calls
+    only that. tests/test_gate_evidence.py asserts the bytes of
+    proposal.json and of the gate log are identical before and after, and
+    that an approval valid before this runs is still valid after.
+
+    WHY IT EXISTS. `gate show` prints a proposal whose claims are a list of
+    ids -- "cl-001", "cl-002". A reviewer cannot audit that: they can see
+    that two claims were made, not what they say, nor what evidence they
+    rest on, nor whether that evidence says what the claim says it says. The
+    gate's one job is that a person approves the specific thing in front of
+    them, and the specific thing was not in front of them.
+
+    It also shows what the run collected and did NOT cite, and what was in
+    the run folder and never collected at all. Both were asked for by a
+    reviewer who had noticed that the cited records established a cache hit
+    and a TTL change but not that the cached value was wrong. Whether the
+    missing link is absent from the evidence or merely absent from the
+    citations is the difference between an agent that could not know and an
+    agent that did not look, and a reviewer cannot tell those apart from the
+    citations alone.
+
+    THIS FUNCTION JUDGES NOTHING. Not whether the action is right, not
+    whether the diagnosis is correct, not whether a claim is supported by
+    what it cites. Those are the reviewer's. A tool that offered an opinion
+    on them would be answering the question it exists to ask.
+    """
+    at = _resolve_now(now)
+    context = _assemble(run_id, root, at)
+    folder = context["folder"]
+    draft = context["draft"]
+    records = context["evidence"]
+    index = {record["evidence_id"]: record for record in records}
+    cited_ids = set()
+    out: List[str] = []
+
+    proposal = context["proposal"]
+    refusal = context["refusal"]
+    out.append("PROPOSAL %s  (run %s)" % (draft.get("proposal_id") or "pr-0001", run_id))
+    if proposal is not None:
+        out.append("fingerprint %s" % proposal["fingerprint"])
+    if refusal is not None:
+        out.append("")
+        out.append("*** THE GATE WOULD REFUSE THIS PROPOSAL ***")
+        out.append("    %s" % refusal.reason)
+        out.append("    Shown anyway: a proposal you cannot inspect is one you")
+        out.append("    cannot learn anything from.")
+    out.append("")
+    out.append("DIAGNOSIS")
+    out.append("  %s" % draft.get("diagnosis"))
+    out.append("")
+
+    verified = context["verified"]
+    out.append("CLAIMS AND WHAT THEY CITE  (%d)" % len(verified))
+    for claim in verified:
+        out.append("")
+        out.append("  %s  [citation_status: %s  -- from agent.checker, code]"
+                   % (claim["claim_id"], claim.get("citation_status")))
+        out.append("    claim: %s" % claim.get("text"))
+        if not claim.get("cites"):
+            out.append("    cites: NOTHING")
+        for evidence_id in claim.get("cites") or []:
+            cited_ids.add(evidence_id)
+            record = index.get(evidence_id)
+            if record is None:
+                out.append("    %s: NOT IN THIS RUN'S EVIDENCE" % evidence_id)
+                continue
+            out.append("    %s  %s  %s"
+                       % (evidence_id, record.get("kind"),
+                          json.dumps(record.get("locator"), sort_keys=True)))
+            out.append("        %s" % record.get("content"))
+
+    out.append("")
+    out.append("ACTION THIS PROPOSAL ASKS YOU TO AUTHORISE")
+    out.append("  %s" % json.dumps(draft.get("action"), sort_keys=True))
+    out.append("")
+
+    out.append("DEPLOY HISTORY THIS RUN OBSERVED  (what an action could target)")
+    deploys_path = os.path.join(folder, "deploys", "deploys.json")
+    target = (draft.get("action") or {}).get("target") if isinstance(
+        draft.get("action"), dict) else None
+    if os.path.exists(deploys_path):
+        with open(deploys_path) as handle:
+            for entry in json.load(handle):
+                marker = ("   <-- the action's target"
+                          if entry.get("deploy_id") == target else "")
+                out.append("  %s%s" % (json.dumps(entry, sort_keys=True), marker))
+    else:
+        out.append("  (none recorded in this run folder)")
+
+    uncited = [r for r in records if r["evidence_id"] not in cited_ids]
+    out.append("")
+    out.append("COLLECTED BY THIS RUN BUT NOT CITED  (%d of %d records)"
+               % (len(uncited), len(records)))
+    out.append("  The agent read these and did not use them. Full text is in")
+    out.append("  %s" % os.path.join(folder, "evidence.json"))
+    for record in uncited:
+        content = record.get("content", "")
+        out.append("  %s %-12s %s"
+                   % (record["evidence_id"], record.get("kind"),
+                      content[:150] + ("..." if len(content) > 150 else "")))
+
+    out.append("")
+    out.append("IN THE RUN FOLDER AND NEVER COLLECTED")
+    out.append("  What the agent could have read and did not look at.")
+    for section in _uncollected_summary(folder, records):
+        out.append("  %s" % section)
+
+    out.append("")
+    out.append("The gate has checked that the citations resolve and that the action")
+    out.append("names something this run actually observed. It has NOT checked that")
+    out.append("the action is right, or that it addresses the cause rather than")
+    out.append("reducing the effect. That judgement is yours, and nothing above is")
+    out.append("an opinion about it.")
+    out.append("")
+    out.append("This command wrote nothing. The approval window is unchanged.")
+    out.append("")
+    return "\n".join(out)
+
+
+def _uncollected_summary(folder: str, records: Sequence[Mapping[str, Any]]) -> List[str]:
+    """Per log file: how many lines exist, how many the run read, by level.
+
+    Counting rather than quoting, because the point is to tell a reviewer
+    whether there was something there to miss -- not to dump a thousand log
+    lines into a terminal.
+    """
+    lines: List[str] = []
+    collected = set()
+    for record in records:
+        locator = record.get("locator") or {}
+        if "file" in locator and "line" in locator:
+            collected.add((locator["file"], locator["line"]))
+    logs_dir = os.path.join(folder, "logs")
+    if not os.path.isdir(logs_dir):
+        return ["(no logs/ in this run folder)"]
+    for name in sorted(os.listdir(logs_dir)):
+        if not name.endswith(".log"):
+            continue
+        relative = "logs/%s" % name
+        totals: Dict[str, int] = {}
+        read: Dict[str, int] = {}
+        with open(os.path.join(logs_dir, name)) as handle:
+            for number, raw in enumerate(handle, start=1):
+                raw = raw.strip()
+                if not raw:
+                    continue
+                try:
+                    level = str(json.loads(raw).get("level", "?"))
+                except ValueError:
+                    level = "(unparseable)"
+                totals[level] = totals.get(level, 0) + 1
+                if (relative, number) in collected:
+                    read[level] = read.get(level, 0) + 1
+        summary = ", ".join(
+            "%s: %d of %d read" % (level, read.get(level, 0), totals[level])
+            for level in sorted(totals)
+        )
+        lines.append("%-18s %s" % (relative, summary))
+    return lines or ["(no log files)"]
+
+
+_USAGE = "usage: python3 -m agent.gate {show|evidence|approve|release} <run_id>\n"
 
 
 def main(argv: Optional[Sequence[str]] = None, *, now: Optional[datetime] = None) -> int:
@@ -1042,19 +1256,24 @@ def main(argv: Optional[Sequence[str]] = None, *, now: Optional[datetime] = None
     ``None`` means the real clock, so the CLI behaves exactly as before.
     """
     argv = list(sys.argv[1:] if argv is None else argv)
-    if len(argv) != 2 or argv[0] not in ("show", "approve", "release"):
+    if len(argv) != 2 or argv[0] not in ("show", "evidence", "approve", "release"):
         sys.stderr.write(_USAGE)
         return EXIT_NOT_READY
     command, run_id = argv
     try:
-        result = {"show": show, "approve": approve, "release": release}[command](
-            run_id, now=now
-        )
+        result = {
+            "show": show,
+            "evidence": evidence,
+            "approve": approve,
+            "release": release,
+        }[command](run_id, now=now)
     except GateRefused as refused:
         sys.stderr.write("refused: %s\n" % refused.reason)
         return refused.exit_code
     if command == "show":
         sys.stdout.write(json.dumps(result, indent=2) + "\n")
+    elif command == "evidence":
+        sys.stdout.write(result)
     elif command == "release":
         sys.stdout.write("released %s\n" % result["proposal_id"])
     return EXIT_OK
