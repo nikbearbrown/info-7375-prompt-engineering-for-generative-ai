@@ -56,6 +56,16 @@ def _sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def rank(chunks, query, k=5):
+    """BM25 ranking behind search_docs; datasentry/recall.py measures this same function."""
+    from rank_bm25 import BM25Okapi
+    tok = lambda t: re.findall(r"[a-z0-9]+", t.lower())
+    scores = BM25Okapi([tok(c["text"]) for c in chunks]).get_scores(tok(query))
+    best = sorted(range(len(chunks)), key=lambda i: -scores[i])[:k]
+    return [{"id": chunks[i]["id"], "source": chunks[i]["source"], "text": chunks[i]["text"],
+             "score": round(float(scores[i]), 3)} for i in best if scores[i] > 0]
+
+
 class Tools:
     def __init__(self, cfg):
         self.cfg = dict(cfg)
@@ -132,13 +142,7 @@ class Tools:
         idx = Path(self.cfg.get("docs_index", ""))
         if not idx.is_file():
             raise ToolRefused("there is no documentation index for this table")
-        from rank_bm25 import BM25Okapi
-        chunks = json.loads(idx.read_text())
-        tok = lambda t: re.findall(r"[a-z0-9]+", t.lower())
-        scores = BM25Okapi([tok(c["text"]) for c in chunks]).get_scores(tok(query))
-        best = sorted(range(len(chunks)), key=lambda i: -scores[i])[:k]
-        return [{"id": chunks[i]["id"], "source": chunks[i]["source"], "text": chunks[i]["text"],
-                 "score": round(float(scores[i]), 3)} for i in best if scores[i] > 0]
+        return rank(json.loads(idx.read_text()), query, k)
 
     # the planner
     def _submit_plan(self, plan):
