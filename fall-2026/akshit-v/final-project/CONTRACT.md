@@ -88,6 +88,7 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 - **The LLM on postings:** "It should also give a second opinion on postings, where it never decides, but a disagreement with the code sends the company to MANUAL-CHECK".
 - **Another qualifying posting:** "If same company has another qualifying posting then it can be APPLY-TAILOR." On the exclusion phrases: "Phrases like an equal-opportunity line mentioning "citizenship" can be a false alarm."
 - **Verdict scheme:** Option B (suggested by Claude Code, chosen by me) "because 80 Days history also has a good track of companies that provides sponsorship for students."
+- **No exact name match vs Option B (G1):** option (iii) (suggested by Claude Code, chosen by me). A company with no match, a qualifying posting and 80 Days data history gets APPLY-TAILOR. A company with no match and no qualifying posting gets MANUAL-CHECK, never NETWORK or SKIP. "I would go with (iii) because the count for the number of sponsors go down and hence it won't be able to track the companies with precision."
 
 | Verdict | What it means for Jack | Rule (all conditions) |
 |---|---|---|
