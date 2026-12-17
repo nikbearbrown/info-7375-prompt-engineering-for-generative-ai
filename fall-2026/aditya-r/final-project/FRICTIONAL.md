@@ -99,3 +99,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Open: whether the interface can express everything Aditya's contract needs. The interface changes only with his agreement.
 
 **Evidence and next step:** VERIFICATION.md V-03; `eval/heldout/SCHEMA.md`. Next: Aditya's worksheet answers and seal.
+
+---
+
+## 2026-12-16 21:08 EST — Aditya's decisions and predictions; the interface was too thin to write tests against
+
+**Date and what I was working on:** 2026-12-16 21:08 EST — still at checkpoint 1, before writing acceptance tests. Account: Aditya's decisions and predictions quoted verbatim from his message; the gap analysis is Claude's observation.
+
+**I tried / expected:** Aditya: "I have decided to keep the locally fine-tuned DistilRoBERTa checker and use MIT for my original code only." He confirmed three predictions with his own confidence: P-01 yes 75%, P-02 yes 55%, P-03 no 60% ([PREDICTIONS.md](PREDICTIONS.md)). Before writing his 16 tests he asked for one reference covering hashing, observation keys and rejection reasons, snapshot and receipt shapes, a valid target and payload, stale/expired/duplicate outcomes, the summary-only result, inspecting suppressed cases, and testing a never-displayed digest.
+
+**What happened:** Claude checked `daythread/api.py` v0.1 against those eight questions. Seven gaps (G1–G7). The most important is G4: `decide()` took only a digest, so a test could compute the current digest without calling `review_snapshot()` and the approval would look "bound to what was displayed" when nothing was displayed.
+
+**What I did (my response):** Predictions committed first, alone (6de72f37), before anything else. Claude wrote [daythread/INTERFACE.md](daythread/INTERFACE.md) as a proposal: all additive, no existing signature changed, `api.py` untouched until Aditya accepts. LICENSE added with Aditya's scope ("original code only").
+
+**What Claude or another person contributed:** Claude drafted the reference and the license scope wording. The decisions (keep the checker, MIT for original code only), the three predictions and the request to keep implementation, training data and held-out access paused are Aditya's. Acceptance or rejection of G1–G7 and of the LICENSE scope wording: pending.
+
+**What I understand now / still do not understand:** Claude's open question for Aditya: P-02 states a concrete bar (strictly higher F2, ≥17/20 positives, ≤3/20 false alerts). It has not been copied into gates.md §5.4 as the pass mark, because Aditya has not said it is the D4 pass mark. F2 is undefined when there are no true positives and nothing is flagged. How to report that case is not yet decided.
+
+**Evidence and next step:** commit 6de72f37 (predictions); [LICENSE](LICENSE); [daythread/INTERFACE.md](daythread/INTERFACE.md). Next: Aditya accepts or rejects G1–G7, then writes his tests.
