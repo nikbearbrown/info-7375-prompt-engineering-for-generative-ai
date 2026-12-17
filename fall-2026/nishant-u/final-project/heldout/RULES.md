@@ -71,4 +71,16 @@ Labels follow `RUBRIC.md`. Each label maps to one agent verdict:
 
 ## Amendments
 
-None.
+- **Amendment 2026-12-17 (Nishant U, to cut labeling time; written after the capture, before any labeling).**
+  - **New sizes:** 20 postings in all. Group A: 10, seeded draw. Group B: up to 6, seeded draw only if more than 6. Group C: 4, seeded draw.
+  - **No top-ups:** a short group is not filled from another group. Any shortfall is recorded.
+  - **Unchanged:** the seed (20261217), pools, eligibility rules, the shuffle, the label-to-verdict mapping, and the captures.
+  - **Answer sheet:** three columns, `kit_id`, `label` (`fit` / `fit-sponsorship-not-stated` / `not-fit` / `unknown`) and `note`.
+  - **New kit locations:** `heldout/kit-20/`, with the sealed mapping at `heldout/sealed/mapping-20.json`.
+  - **Order of events, stated plainly:**
+    - Captures C1 and C2 had already run under the original rules: 5 GETs at 23:46:51–53 UTC, commit `90cbaef2`.
+    - A 35-posting kit had been built from them, in `heldout/kit/`.
+    - Claude Code built that kit and scanned it for leaks, printing only counts, one skill phrase and link domains. Nishant U had not seen it.
+    - These sizes were therefore fixed after the capture, not before it. They leave no choice in the draw: the same seed, the same pools and the same procedure, with smaller sizes.
+    - The 35-posting kit is superseded and will never be labeled (`heldout/kit/SUPERSEDED.md`). Its sealed mapping, `heldout/sealed/mapping.json`, stays local and unopened.
+    - Nothing was fetched again.
