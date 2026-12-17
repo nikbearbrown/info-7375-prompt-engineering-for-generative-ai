@@ -128,3 +128,33 @@ Seal 0 (mode 0440, entry includes `By written_by` and `Protocol checks: passed`)
 **Reviewer or automated checker:** automated fixture run by Claude. Aditya has not reviewed it.
 
 **Handoff owner:** Aditya.
+
+---
+
+## V-05 — Claude's reference suite runs pre-build with only stub errors and model skips (2026-12-17)
+
+**Claim:** every test in `tests/claude/` imports, and before implementation each one either passes (interface and test-double checks), errors with the pre-build stub `NotImplementedError` raised in `daythread/api.py`, or skips because the trained checker is not built.
+
+**Candidate revision or content identifier:** `tests/claude/` and interface v0.5.1 as committed with this entry.
+
+**Input sources / fixtures:** the fictional sentences in `tests/claude/_support.py` and the test files. No held-out, practice-set or training data.
+
+**Environment and exact commands:** Python 3.12, from `final-project/`: `python3 -B -m unittest discover -s tests/claude -t . -v`. A classifier script read every error's traceback; each one had to end in the stub message and pass through `daythread/api.py`. `pyflakes` reported nothing on all files. An AST scan found no test method overriding a `unittest.TestCase` method.
+
+**Acceptance criteria:** no import errors, no failures, no errors other than the stub, no skip reason other than the missing model.
+
+**Expected result:** the 11 interface tests pass; every behaviour test errors at the stub; 1 skip.
+
+**Observed result:** ran 67 tests. 11 passed. 55 tests errored, all with the stub raised in `daythread/api.py`, producing 65 error entries because `test_invalid_budgets_refused_without_recording` (6 subtests plus its final call) and `test_valid_material_revisions_still_work` (5 subtests) report each subtest. 1 skip ("trained checker not built yet (pre-build)"). 0 failures, 0 other errors. `tests/acceptance` in the same run: 16 tests, 12 stub errors, 5 model skips, unchanged.
+
+**Checks that failed and subsequent revision:** in the first draft a helper was named `run`, which would have replaced `unittest.TestCase.run`. Claude renamed it to `run_loop` before the recorded run.
+
+**Shared assumptions:** a stub error proves the test reaches DayThread. It does not prove the assertions after that call are right; those lines have not executed.
+
+**Remaining limits:** the same assistant wrote these tests and will write the implementation (Chapter 15: shared context is not independence).
+
+**What would falsify the claim:** any import error, failure, non-stub error or other skip reason in that command.
+
+**Reviewer or automated checker:** automated run by Claude. Aditya has not reviewed it.
+
+**Handoff owner:** Aditya.

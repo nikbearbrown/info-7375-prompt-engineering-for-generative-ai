@@ -5,7 +5,8 @@ pre-build gate: the first six packet documents ([packet/](packet/brief.md)), a s
 ([daythread/api.py](daythread/api.py)) and blank acceptance tests that Aditya writes before
 implementation ([tests/acceptance/](tests/acceptance/README.md)). It also holds the held-out
 schema, the isolated generation prompt and the validation and sealing tool
-([eval/heldout/SCHEMA.md](eval/heldout/SCHEMA.md)).
+([eval/heldout/SCHEMA.md](eval/heldout/SCHEMA.md)). A separate, explicitly AI-authored reference suite written by Claude
+([tests/claude/](tests/claude/README.md)) covers nine further gaps. It is not Aditya's gate.
 
 DayThread will be a local, synthetic-data check-in workflow. It keeps a client's raw words, checks
 them independently with a student fine-tuned model and deterministic rules, and shows the evidence

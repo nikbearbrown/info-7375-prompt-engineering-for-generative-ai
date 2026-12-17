@@ -211,3 +211,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Open (Claude's question for Aditya): when the turn budget runs out, the turns not yet recorded are stored nowhere, because storing them would itself overrun the budget. A concern in turn 21 would therefore leave no raw trace, only a count in the notice. Still open from v0.4: whether one snapshot request may back more than one decision. Limit: the `message` filter catches common address forms, not a spelled-out address. Nothing is ever delivered, so it limits what a payload can carry; it does not prevent delivery.
 
 **Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) §4, §7, §9; `daythread/api.py`; `daythread/testing.py`; [packet/plan.md](packet/plan.md). Next: Aditya writes the nine tests and commits `tests/acceptance/` himself.
+
+---
+
+## 2026-12-17 — Interface v0.5.1 and Claude's AI-authored reference tests
+
+**Date and what I was working on:** 2026-12-17. Aditya resolved the two open interface questions and asked Claude for executable reference tests covering the nine gaps, kept apart from his own tests. Account: his decisions are quoted in INTERFACE.md, gates §5.2 and plan.md; the tests are Claude's.
+
+**I tried / expected:** v0.5.1 adds `snapshot_request_consumed` as decide check 6 and the strict turn budget. The reference tests were meant to cover every gap, with positive controls, exact rejection codes, state invariants and checks that nothing unauthorized happened. They had to run pre-build with only the expected stub errors and model skips.
+
+**What happened:** Claude placed the consumed-request check *after* `display_not_fresh`. Aditya's H4 test reuses a request after a deferral and expects `display_not_fresh`, and putting the check earlier would have changed that code. Claude wrote 67 tests in `tests/claude/`. Discovery: the 11 interface and test-double checks pass. The 55 behaviour tests error at their first DayThread call with the pre-build stub (65 error entries, because subtests in two tests are reported one by one). One real-model test skips. There were no failures and no other errors. One defect was caught before the run: a helper named `run` would have overridden `unittest.TestCase.run`, so Claude renamed it and scanned every file for other collisions. Aditya's acceptance tests and `_example_support.py` are byte-for-byte unchanged and unstaged.
+
+**What I did (my response):** labelled every file "AI-authored" and wrote [tests/claude/README.md](tests/claude/README.md), which says this suite is not the gate and not independent of the implementation. Added the test sentences to the list of acceptance examples that stay out of training.
+
+**What Claude or another person contributed:** Claude wrote the tests and the v0.5.1 specification details: a rejected decision consumes nothing; the most recent accepted decision is the current one; nothing after execution can add a second receipt. The two rules are Aditya's.
+
+**What I understand now / still do not understand:** Claude's note: before implementation, each behaviour test stops at its first stub call. Only linting and reading have checked the lines after it. Some assertions may turn out to be wrong once code exists. If so, each one will be judged against the interface text rather than loosened to pass, and the change recorded here. The student-authored gate is still Aditya's to write and commit.
+
+**Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) §8, §9; [tests/claude/](tests/claude/README.md); [VERIFICATION.md](VERIFICATION.md) V-05. Next: Aditya commits his acceptance tests and runs the isolated held-out generation.
