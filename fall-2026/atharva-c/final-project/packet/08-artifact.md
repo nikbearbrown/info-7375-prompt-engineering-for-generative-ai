@@ -14,9 +14,10 @@ The working system is this folder: `sf/` (code), `tests/`, `data/`, `faults/`, `
 | `sf/evaluate.py` | held-out and reserve evaluation |
 | `sf/revise.py` | a person's recorded revision |
 | `sf/failcases.py` | the deliberate failure cases |
+| `sf/mcp_tools.py`, `sf/mcp_server.py` | the same tools for outside agents over MCP: dev data only, no approve or export |
 
 **Known limits of the artifact as delivered:**
 
 - No claude-mode run.
-- No real approval or export.
+- The MCP server is checked by tests and a scripted client, not yet from Claude Desktop or Claude Code.
 - Tested on one Mac only ([README, What did not run](../README.md#what-did-not-run-or-is-not-done)).

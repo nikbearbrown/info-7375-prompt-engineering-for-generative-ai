@@ -23,6 +23,12 @@
 - Found and fixed its own bugs (FRICTIONAL.md): `unique_rows` SQL, the truncated heuristic, a loop attribute error.
 - Drafted every document in this folder, marking what Atharva must confirm.
 - Started a separate Claude subagent as reviewer.
+- **On 2026-12-15 and 2026-12-17:**
+  - ran the README from a fresh clone and fixed the two problems it found (`4632098`);
+  - posted the branch to GitHub with a COMMIT_MAP;
+  - fact-checked each of Atharva's texts against the commits before inserting it;
+  - rewrote DEMO.md;
+  - **built the MCP server at Atharva's request** (contract and tests first, `6bd8c0b`; code `1b2177d`), after advising that it wait until after the deadline.
 - **Started the final on the JS5 job-search agent before Atharva corrected it to Seeded Faults.** That work is set aside on branch `final-project-js5-attempt`.
 
 ## What Atharva did

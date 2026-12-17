@@ -35,6 +35,7 @@ sf.evaluate ──► out/<run>/eval/report.md
 | export | approval + E1–E6 | dbt tests | REFUSED, naming every failed check (exit 12) |
 | evaluate | proposal | report | refuses a second reserve read |
 | revise | a person's `--by` and `--why` | new run folder, `revision.json` | rejects invalid edited specs |
+| MCP (optional) | an MCP client | dev-only scores, examples, a proposal under `out/mcp-<name>/` | `{"error": ...}` on bad input; no approve or export tool, so a proposal still goes to the human gate |
 
 ## State and memory
 

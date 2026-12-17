@@ -18,6 +18,7 @@
 - **Supported, on one sample.** A person-written suite did better than the generated one: Atharva's 8 tests caught 4/8 held-out faults with 0 noisy tests (`c041d3c`).
 - **Partly supported.** The reviewed recovery helped: the revised 29-test suite caught 5/8 held-out faults on the reserve slice, but 3/29 tests were noisy there and both pitch targets were still not met (`9059e83`). The 1/8 and 5/8 come from different slices, so this is not a controlled comparison, and no prediction was committed before the reserve run.
 - **Not tested.** Whether a model proposer does better than the heuristic. No claude run yet.
+- **Supported, by tests and a scripted client only.** The MCP server offers 4 dev-only tools and no route to approval or export (`out/evidence/mcp-e2e-20261217.txt`). Not yet used from Claude Desktop or Claude Code.
 - **Not tested yet.** Whether a stranger can run it (planned Dec 17–18). A fresh-clone dry run by Claude on Dec 15 found two problems, fixed in `4632098`.
 
 ## The decision: ship / narrow / defer / stop

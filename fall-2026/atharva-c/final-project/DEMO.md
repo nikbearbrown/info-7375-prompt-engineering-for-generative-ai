@@ -13,6 +13,7 @@ Zoom the terminal (Cmd-+ several times) so table rows are readable at 1080p. Del
 1. **0:00–0:30 · What it is.** The README's first line. Why AI-written tests that pass on clean data are not evidence.
 2. **0:30–1:15 · The loop.** `python -m sf.loop --proposer heuristic --run-id demo`. It ends `plateau` with exit code 1 (expected). Show `budget.json` (the budget, and `keep_redundant: true`, your recovery edit) and a few lines of `out/demo/trace.jsonl`: observe → decide → act → record → exit.
 3. **1:15–1:45 · Tools and policy.** `python -m sf.failcases`: FC01–FC03 refused (SQL and file access), FC06–FC08 export refused, FC09 the one that breaks it.
+   *Optional, about 20 s:* `python out/evidence/mcp_client_check.py "$(which python)" "$PWD"`: an MCP client sees exactly four dev-only tools, and its `approve` call is refused as an unknown tool. An agent can draft and score; only a person approves.
 4. **1:45–3:00 · The human gate, your real decisions.**
    - `cat approvals/approvals.jsonl`: your **reject** of `91c1a3372056` and your **approve** of `c9f2b0532e8a`, each with its fingerprint and note.
    - `python -m sf.export out/run-20261214-heuristic-v2`: **REFUSED E1**, because your latest decision on it is reject.

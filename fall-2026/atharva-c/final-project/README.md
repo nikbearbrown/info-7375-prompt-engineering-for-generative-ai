@@ -21,7 +21,7 @@ This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-pr
 | **Loop** that observes, decides, acts, records and stops | `sf/loop.py` `run()`. Events `observe → decide → act → record → exit` in `out/<run>/trace.jsonl` |
 | **Budget** and designed **exits** | `budget.json`. Exits: `complete`, `plateau`, `budget-exhausted`, `error`, `paused` ([CONTRACT.md](CONTRACT.md#the-loop-sfloopy)) |
 | **Stop condition** that is not "the model said done" | `complete` requires every dev fault caught with zero dev noise. An empty proposal only counts toward `plateau` (`tests/test_loop_gate.py::test_empty_proposals_end_in_plateau_not_complete`, failure case FC04) |
-| **Tools** | `sf/db.py` (profile, run tests: in-memory DuckDB with file access switched off after load), `sf/faults.py` (plant faults), `sf/proposers.py` (decide) |
+| **Tools** | `sf/db.py` (profile, run tests: in-memory DuckDB with file access switched off after load), `sf/faults.py` (plant faults), `sf/proposers.py` (decide). The same tools are offered to outside agents through an **MCP server** (`sf/mcp_server.py`), dev data only, with no approve or export tool |
 | **Permission policy, enforced in code** | `sf/policy.py`: per-role read and write rules. The loop cannot read held-out data or faults. Only `sf.approve` writes `approvals/`, only `sf.export` writes `dbt_project/` ([action-surface map](packet/03-action-surface-map.md)) |
 | **Memory / state** | `out/<run>/state.json`, written after every iteration. The proposal, approvals log and export log persist across runs ([packet/04-plan.md](packet/04-plan.md#state-and-memory)) |
 | **Human gate** bound to what the approver saw | `sf/approve.py` shows each test's SQL and counts, then asks for the first 12 characters of the fingerprint. `sf/export.py` refuses unless checks E1–E6 pass ([packet/05-gates.md](packet/05-gates.md)) |
@@ -29,7 +29,7 @@ This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-pr
 ## Toolchain
 
 - Python 3.12.7 (macOS, Darwin 27.2)
-- `duckdb==1.5.6`, the only required package (`requirements.txt`)
+- `duckdb==1.5.6` and `mcp==2.3.0` (the MCP Python SDK), the two required packages (`requirements.txt`)
 - Optional, to run the exported suite: `dbt-core==1.12.5`, `dbt-duckdb==1.11.0`
 - Optional, for `--proposer claude`: Claude Code CLI 2.1.283 (`claude`), signed in
 
@@ -81,6 +81,12 @@ pip install -r requirements.txt
    python -m sf.failcases
    ```
 
+9. **The MCP server** (optional to try). An AI agent can list the dev faults, score a suite, see a worked example and draft a proposal, all on dev data. It has no tool that approves, exports or touches held-out data:
+   ```bash
+   python -m sf.mcp_server
+   ```
+   It speaks MCP over stdio, so it waits silently for a client; stop it with Ctrl-C. To check it end to end without an AI client, run `python out/evidence/mcp_client_check.py "$(which python)" "$PWD"` (it starts the server, calls every tool, and writes one `out/mcp-e2e-<time>/` run). To use it from Claude Code: `claude mcp add seeded-faults -- "$(which python)" -m sf.mcp_server --root "$PWD"`. For Claude Desktop, add the same command and arguments under `mcpServers` in its config file.
+
 Optional:
 
 - `cd dbt_project && dbt build --profiles-dir .` runs the exported suite in dbt.
@@ -111,6 +117,7 @@ Optional:
 | Recovery, option (c), by Atharva: v2 **rejected** at the gate; loop re-run with `keep_redundant`; 13-change revision; 29-test suite **approved** and exported; reserve evaluated **once** (no prediction was committed first) | reserve: **5/8** held-out faults, 3/29 noisy; pitch targets still NOT met | [CONTROLLED_FAILURE.md §4](CONTROLLED_FAILURE.md#4-recovery-atharvas-decision), `7e1fba3` → `9059e83` |
 | Atharva's baseline suite (`suites/atharva.json`, 8 tests, committed `2aeb77b` before the comparison; fare-sum tolerance set on dev data) against the generated v2 suite, `--seeds 10` | baseline **4/8** held-out faults, **0** false alarms on clean held-out data; generated 1/8, 3 noisy; target "no worse than the person-written suite" **NOT met** | `out/run-20261214-heuristic-v2/eval/`, `c041d3c` |
 | Audit round 2 on the film-feedback code: Atharva's predictions first (`865d432`), fresh reviewer, 11 findings (1 high), failing tests then fixes | 64/64 tests; same evaluation numbers after the fixes | `review/round2/`, `551fa70` → `87f3d85` → `259a51a` |
+| MCP server (added 2026-12-17 at Atharva's request, after the recovery): contract and 13 tests first (`6bd8c0b`), then the code (`1b2177d`); a scripted MCP client over stdio called every tool | 78/78 tests; client saw exactly 4 tools, dev faults only; H01, a path-escape run name and an `approve` call all refused | `out/evidence/mcp-e2e-20261217.txt` |
 | Film-feedback additions: detectability oracles, false-alarm rate, pitch targets, `--seeds`, `--baseline`, `sf.explain`; tests committed first | 44/44 tests; a bug the new tests found was fixed (`detectable()` reused an existing table) | `29efd5a` → `7e84694` |
 | `sf.evaluate out/run-20261214-heuristic-v2 --seeds 10` | all 16 faults detectable by their oracles; **pitch targets NOT met** (held-out 1/8 against ≥ 83%; false alarms 3/7 tests against ≤ 5%); the spread is flat (1/8 on all 10 seeds) | `out/run-20261214-heuristic-v2/eval/report.md` |
 | `sf.explain out/run-20261214-heuristic-v2` | 16 worked examples: clean row, faulted row, oracle counts, suite tests that catch it | `out/run-20261214-heuristic-v2/explain.md` |
@@ -119,7 +126,7 @@ Optional:
 ## What did not run, or is not done
 
 - **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
-- **No human approval and no real export.** `approvals/` is empty and `dbt_project/tests/` has no `sf_*.sql`. Both wait for Atharva. The proposal to review is `out/run-20261214-heuristic-v2/`.
+- **The MCP server was checked by tests and a scripted MCP client only** (`out/evidence/mcp-e2e-20261217.txt`), not yet from Claude Desktop or Claude Code.
 - **No stranger run yet** ([STRANGER-RUN.md](STRANGER-RUN.md)). **No demo recording yet** ([DEMO.md](DEMO.md)).
 - Not tested on a machine other than this Mac, or on another Python version.
 

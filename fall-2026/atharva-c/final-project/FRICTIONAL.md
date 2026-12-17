@@ -26,6 +26,14 @@
 - The `redundant` rule is a design question, not fixed.
 - FC09-type faults are invisible to per-column tests.
 
+## Build session record (Claude, 2026-12-15/17)
+
+| When | What was tried | What happened | What changed | Trace |
+| :--- | :--- | :--- | :--- | :--- |
+| Dec 15 | README from a fresh clone | one unit test failed: it read the live `budget.json`, broken since `keep_redundant` was set; the README did not explain the loop's exit code 1 | test fixed, README line added | `4632098`, `out/evidence/dryrun-20261215.txt` |
+| Dec 15 | First push to GitHub | refused: the scratch copy committed with Atharva's private university email | redone with the GitHub noreply address | branch `atharva-final-project` |
+| Dec 17 | MCP server (Atharva chose to add it to the submission; Claude had advised waiting) | SDK 2.3.0 renamed `FastMCP` to `MCPServer`, found by reading the installed package; first client script used a v1 attribute name | 4 dev-only tools; contract and 13 tests first | `6bd8c0b`, `1b2177d`, `out/evidence/mcp-e2e-20261217.txt` |
+
 ## My log (Atharva)
 
 ### 2026-12-13 — Redirecting the final project to Seeded Faults and verifying the baseline

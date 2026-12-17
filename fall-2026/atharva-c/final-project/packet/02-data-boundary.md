@@ -12,7 +12,8 @@ Labels follow the course policy: **public**, **synthetic**, **internal**, **pers
 | `evalset/failcases/*.json` | synthetic | 11 deliberate failure cases | kept |
 | `out/**` | derived from public | run traces, scorecards, evaluations | kept as evidence; may be deleted and regenerated |
 | `out/<run>/model/*.json` (claude mode only; none exist yet) | derived from public | prompt = dev column statistics and suite; reply = model text. **Sent to Anthropic** through the `claude` CLI | kept as evidence of what the model was sent and what it said |
-| `approvals/approvals.jsonl` (empty so far) | internal | approver name, decision, time, reviewed test ids | kept; it is the audit log of the gate |
+| `approvals/approvals.jsonl` (2 rows: Atharva's reject of v2 and approve of the recovery suite, 2026-12-14) | internal | approver name, decision, time, reviewed test ids | kept; it is the audit log of the gate |
+| MCP tool results (`sf/mcp_server.py`) | public (derived) | dev-slice counts, one dev row before and after a fault, proposal summaries, returned to whichever MCP client calls them; never held-out or reserve data | not stored by the server; `propose_suite` writes `out/mcp-<name>/` |
 | `owners.json`, `budget.json` | internal | configuration | kept |
 | Atharva's résumé, contacts, transcripts | personal | **not used, not in this folder** | — |
 

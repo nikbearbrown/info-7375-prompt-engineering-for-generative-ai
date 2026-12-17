@@ -1,0 +1,12 @@
+# MCP end-to-end check, 2026-12-17 (Claude): a real MCP client (mcp 2.3.0 ClientSession over stdio) starts 'python -m sf.mcp_server' in a fresh clone at 1b2177d and calls every tool. Script: out/evidence/mcp_client_check.py
+[12/17/26 15:15:12] INFO     Tool 'approve' failed: 'Unknown tool: server.py:453
+                             approve'                                           
+tools: ['explain_fault', 'list_faults', 'propose_suite', 'score_suite']
+list_faults: ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08']
+score_suite: 1 / 8 caught ['D04'] noisy []
+explain D04: 1 -> 9 detectable True
+explain H01: {'error': "'H01' is not a dev fault (dev faults: D01, D02, D03, D04, D05, D06, D07, D08); held-out faults are not available through MCP"}
+propose: plateau 35 tests 7 dev caught; fp b5c988598003
+  next: python -m sf.approve out/mcp-e2e --approver <name in owners.json>
+bad name: {'error': 'run_name must match [a-z0-9-]{1,40}'}
+approve call: is_error True Unknown tool: approve

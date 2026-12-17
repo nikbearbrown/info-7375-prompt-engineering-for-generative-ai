@@ -15,6 +15,8 @@
 | Send: model call | loop in `claude` mode | Atharva's signed-in CLI; budget `max_model_calls` | `sf/proposers.py` `ClaudeCLI` (`--tools ""`: the model gets no tools) | `max_model_calls` check in `sf/loop.py` (no live test) |
 | Send: anything else (HTTP, email, messages) | **nothing** | — | no such code exists | code inspection only |
 | Merge or deploy the dbt suite | **outside the system** | a person | not automated | — |
+| MCP: `list_faults`, `score_suite`, `explain_fault`, `propose_suite` | **any MCP client** (an AI agent) | none; dev data only | role `mcp` in `sf/policy.py` (reads dev data and fault files, writes `out/` only); the server registers only these four tools | `tests/test_mcp.py` (13 tests), `out/evidence/mcp-e2e-20261217.txt` |
+| MCP: approve, export, revise, held-out or reserve evaluation | **no MCP client** | — | no such tool exists; role `mcp` cannot read held-out data or write `approvals/`, `dbt_project/` | `test_exactly_four_tools`, `test_mcp_role_cannot_read_heldout_or_reserve`, `test_mcp_role_writes_only_out` |
 
 **Things it must never do.**
 
@@ -23,3 +25,4 @@
 - Execute model-written SQL.
 - Send anything except the claude-mode prompt.
 - Change its own budget, owners or fault catalogue.
+- Let an MCP client approve, export, or see held-out faults or data.

@@ -28,7 +28,9 @@
 
 **Refusal, deferral.** `reject` and `defer` are recorded and never allow export. Export prints every failed check by code.
 
-**Status:** no human approval has been recorded yet. The only approvals so far are fixtures inside scratch copies (failure cases FC06–FC08 and the dbt cross-check), never in `approvals/`.
+**Status:** two human decisions are recorded in `approvals/approvals.jsonl`: Atharva rejected the v2 suite `91c1a3372056` (`7e1fba3`) and approved the recovery suite `c9f2b0532e8a` (`3d5dc91`). Fixture approvals exist only inside scratch copies (FC06–FC08, the dbt cross-check).
+
+**No route through MCP.** The MCP server (added 2026-12-17) has no approve or export tool; `propose_suite` returns the `sf.approve` command for a person to run ([03](03-action-surface-map.md)).
 
 ## Gate 2: the recovery decision
 
