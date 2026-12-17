@@ -62,7 +62,8 @@ def replay(recorded, dev_clean=None, runs_dir=None, heldout_dir=None):
     docs = Path(rec["docs_index"]).expanduser() if rec.get("docs_index") else run.ROOT / "docs_index" / "none-recorded"
     if rec.get("docs_index") and not docs.is_absolute():
         docs = run.ROOT / docs
-    return run.live(label=f"fixture-of-{recorded.name}", ablation=rec.get("ablation", False), dev_clean=dev_clean,
+    name = recorded.parent.name if recorded.name == "recorded" else recorded.name
+    return run.live(label=f"fixture-of-{name}", ablation=rec.get("ablation", False), dev_clean=dev_clean,
                     docs_index=docs, max_rounds=rec.get("max_writer_rounds", run.MAX_ROUNDS),
                     session_fn=session_from(recorded), mode="fixture", replay_from=recorded.name, runs_dir=runs_dir,
                     heldout_dir=heldout_dir)
