@@ -1,0 +1,59 @@
+{
+ "run_id": "2026-12-17_065110_wiring-check",
+ "started": "2026-12-17T06:51:10",
+ "ablation": false,
+ "models": {
+  "planner": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5"
+ },
+ "contract_sha256": "99c1f9ea92b727df1d1810c12d9d74deb0d77ac35cb19a83dc2313ccfb89a82f",
+ "dev_clean_sha256": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+ "docs_index": null,
+ "max_writer_rounds": 1,
+ "usage": {
+  "model_calls": 2
+ },
+ "calls": [
+  {
+   "role": "planner",
+   "round": 0,
+   "seconds": 13.4,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "3c48987f-51a9-42f4-8a65-376b1c5ac1a9",
+   "is_error": false,
+   "model": "claude-sonnet-5-5",
+   "reply": "I submitted the plan and the plan check accepted it, with no reasons listed.\n\nThe docs search found no documentation index for this table, so I based the spec on the column profiles (10,000-row sample) and on what the columns obviously mean.\n\n- **Plantings (18 in total):**\n  - `negative_value` on `passenger_count`, `trip_distance` and `fare_amount`.\n  - `out_of_range` on those same three columns.\n  - `missing_value` on all five columns.\n  - `wrong_type` on all five columns.\n  - `order_violation`"
+  },
+  {
+   "role": "writer",
+   "round": 1,
+   "seconds": 26.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "e338d3b3-efd1-4beb-aff7-3fb01523bb23",
+   "is_error": false,
+   "model": "claude-opus-5-5",
+   "reply": "I wrote the checks file and submitted it, so it's now frozen. Against the clean copy it rejected 0 rows: no rule fired, and no column-level checks failed.\n\nThere's no documentation for this table, so every threshold comes from the column profiles. The file has these rules:\n\n| Rule | Protects against | Source |\n|---|---|---|\n| Pickup time: datetime type, no nulls | Missing or wrongly typed pickup times | Profile: 0 nulls, datetime64[us] |\n| Dropoff time: datetime type, no nulls | Missing or wrong"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "checks_sha256": "b9510a7aa04c4556126f8ae35dbbae0130a7f47116430d4bc2968e2d1983f15e",
+   "caught": {
+    "25": "15/18",
+    "99": "15/18"
+   },
+   "clean_pass": {
+    "25": true,
+    "99": true
+   },
+   "clean_rows_flagged": 0
+  }
+ ],
+ "plan_sha256": "c77e17f28ac1a53e45c1064a26d052bb0cedbda08c8f61be567ee3355b7b33d6",
+ "final_round": 1,
+ "stop_reason": "budget: 1 writer rounds used, pass line not met",
+ "ended": "2026-12-17T06:51:51"
+}

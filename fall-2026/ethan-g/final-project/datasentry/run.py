@@ -258,6 +258,10 @@ def _stop(run_dir, state, reason):
     state["stop_reason"] = reason
     state["ended"] = dt.datetime.now().isoformat(timespec="seconds")
     _save(run_dir, state)
+    for f in Path(run_dir).rglob("*.json*"):         # the records must not carry this machine's account name
+        t = f.read_text()
+        if str(Path.home()) in t:
+            f.write_text(_redact(t))
     print(f"stopped: {reason}\nrecord: {Path(run_dir).relative_to(ROOT)}/")
     return state
 
