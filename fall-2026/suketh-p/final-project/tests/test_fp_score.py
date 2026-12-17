@@ -110,6 +110,16 @@ class DenominatorTest(ScoreTestCase):
         self.assertEqual(scored["agreed"], 28)
         self.assertTrue(scored["passed"])
 
+    # Added on 2026-12-17 after the read-only review (finding 4), failing first: the labels were
+    # filled by an assistant at the student's request, so the report must not say the student labelled them.
+    def test_the_report_does_not_say_who_labelled_the_rows(self):
+        pairs = [("worth a look", "worth a look")] * 28 + [("needs a person", "worth a look")] * 2
+        scored = self.score(pairs)
+        words = " ".join(line["words"] for line in scored["lines"]) + score.report_md(scored)
+        self.assertIn("Rows labelled needs a person, left out of the denominator: 2", words)
+        self.assertNotIn("the student labelled", words)
+        self.assertNotIn("the student label", words.replace("the student labels", ""))
+
     def test_required_count_rounds_up(self):
         for rows, required in ((30, 27), (29, 27), (28, 26), (10, 9), (1, 1)):
             with self.subTest(rows=rows):

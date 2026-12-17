@@ -6,12 +6,14 @@ git clone in a temporary folder (no network), so commit-pinned GitHub links can 
 with git, the way the real check opens commit-pinned links to earlier work. Carried from JS5
 (commit 41098bdf) on 2026-12-17, changing only this docstring."""
 
+import importlib.util
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 CHECKER = Path(__file__).resolve().parent.parent / "checks" / "packet_links.py"
 OWNER_REPO = "student/course"
@@ -131,6 +133,50 @@ class PacketLinksTest(unittest.TestCase):
         code, out, _ = self.check()
         self.assertEqual(code, 1, out)
         self.assertIn(f"ISSUE evidence.md -> {link}: not in this clone at that commit", out)
+
+    # The next three were added on 2026-12-17 after the read-only review (finding 7), failing first:
+    # the README's clone is shallow, so it cannot hold the commits of earlier work, and git must not
+    # reach the network to fetch them.
+    def test_in_a_shallow_clone_a_commit_it_lacks_is_not_opened(self):
+        (self.clone / "old" / "PLAN.md").write_text("# Plan v0.2\n\nThe filter keeps U.S. and Canadian roles.\n",
+                                                    encoding="utf-8")
+        git(self.clone, "commit", "-q", "-am", "second")
+        shallow = self.clone.parent / "shallow"
+        subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{self.clone}", str(shallow)],
+                       capture_output=True, text=True, check=True)
+        git(shallow, "remote", "set-url", "origin", f"https://github.com/{OWNER_REPO}.git")
+        packet = shallow / "assignment" / "packet"
+        packet.mkdir(parents=True, exist_ok=True)
+        link = self.pinned("old/PLAN.md")
+        (packet / "evidence.md").write_text(f"The [first plan]({link}) kept only U.S. roles.", encoding="utf-8")
+        (packet / "links.json").write_text(json.dumps({"links": [
+            {"in": "evidence.md", "to": link, "says": "keeps only U.S. roles"}]}), encoding="utf-8")
+        done = subprocess.run([sys.executable, "-I", str(CHECKER), str(packet)], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertIn(f"NOT OPENED evidence.md -> {link}: its commit is not in this shallow clone", done.stdout)
+        self.assertTrue(done.stdout.rstrip().endswith("links: 0 confirmed, 0 issues, 1 not opened"), done.stdout)
+
+    def test_in_a_full_clone_a_commit_it_lacks_is_still_an_issue(self):
+        link = self.pinned("old/PLAN.md", ref="0123456789abcdef0123456789abcdef01234567")
+        self.packet_with(f"The [plan]({link}).", [{"in": "evidence.md", "to": link, "says": "keeps only U.S. roles"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"ISSUE evidence.md -> {link}: not in this clone at that commit", out)
+
+    def test_git_is_never_allowed_to_reach_the_network(self):
+        spec = importlib.util.spec_from_file_location("packet_links_under_test", CHECKER)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        seen = []
+
+        def fake_run(args, **kwargs):
+            seen.append(kwargs.get("env") or {})
+            return subprocess.CompletedProcess(args, 0, "", "")
+
+        with mock.patch.object(module.subprocess, "run", fake_run):
+            module._git(self.clone, "status")
+        self.assertEqual(seen[0].get("GIT_ALLOW_PROTOCOL"), "file")
+        self.assertEqual(seen[0].get("GIT_NO_LAZY_FETCH"), "1")
 
     def test_a_github_link_to_a_branch_is_not_pinned(self):
         link = self.pinned("old/PLAN.md", ref="main")
