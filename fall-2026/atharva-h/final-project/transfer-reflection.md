@@ -18,16 +18,15 @@ This reflection records my signed narrow decision. The checks behind it and my s
   5. **File-mode approvals** aren't tied to a person or run.
   6. **The live CLI** is untested against the real model, and its 180 s timeout isn't capped by the question budget.
   7. **Live-model gate limit:** I approved a recorded reply at the interactive gate on 2026-11-23 and again in the 2026-12-17 demo; a live Claude reply has not reached the gate.
-  8. **No stranger run.**
+  8. **Stranger run:** Aditya followed the README on 2026-12-17 and completed every step; it has not been repeated on Linux or a second Mac.
 - **Limits:** 15 questions, one file, one model run per question. I recounted D2 in Excel; the other key answers have not been independently recounted from the workbook.
 
 ## Decision basis and remaining work
 
-**Narrow.** I signed this decision on 2026-11-23 and accepted contract v2 after the scoring runs. The evidence supports a supervised portfolio demonstration on this one public FY2026 Q3 file, showing the SQL and matching rows alongside the answer. It does not establish general accuracy or support use on another DOL release without a new freeze. Before widening the claim or use, I would:
+**Narrow.** I first signed this decision on 2026-11-23 and signed it again with the current status on 2026-12-17. I accepted contract v2 after the scoring runs. The evidence supports a supervised portfolio demonstration on this one public FY2026 Q3 file, showing the SQL and matching rows alongside the answer. It does not establish general accuracy or support use on another DOL release without a new freeze. Before widening the claim or use, I would:
 - address the contract defects in a v3 contract: a `value` answer type, a refusal field, and Unicode-whitespace trimming
 - freeze a **new** held-out set written independently of the contract, then score it once
 - test a live Claude reply through the gate
-- complete a stranger run
 
 ## What I will hand to an agent more readily — Owner 
 
@@ -39,4 +38,4 @@ I will keep practicing how to define a question before seeing model SQL: whether
 
 ## Decision: Narrow — Owner 
 
-My decision is **narrow**, signed on 2026-11-23 in [SIGNOFF.md](SIGNOFF.md). V2's saved replies scored 9/10 on development and 5/5 on the already-used held-out set; the tests passed, and the SQL policy stopped scripted unsafe cases. I accepted v2 after those scoring runs. I approved the D2 answer at the interactive gate on 2026-11-23 and again in the 2026-12-17 demo, both times using a recorded Claude reply. This supports a supervised portfolio demonstration on the FY2026 Q3 file, not a general-purpose or live-ready release. D8 still fails, H3 can show a false warning, the held-out set was spent before my v2 review, the live Claude CLI has not reached a gate, and no stranger run is recorded. A broader release would need the contract fixes, a new held-out evaluation, a live-path check, and a stranger run listed above.
+My decision is **narrow**, signed on 2026-12-17 in [SIGNOFF.md](SIGNOFF.md) (first signed 2026-11-23). V2's saved replies scored 9/10 on development and 5/5 on the already-used held-out set; the tests passed, and the SQL policy stopped scripted unsafe cases. I accepted v2 after those scoring runs. I approved the D2 answer at the interactive gate on 2026-11-23 and again in the 2026-12-17 demo, both times using a recorded Claude reply. This supports a supervised portfolio demonstration on the FY2026 Q3 file, not a general-purpose or live-ready release. D8 still fails, H3 can show a false warning, the held-out set was spent before my v2 review, the live Claude CLI has not reached a gate, and the stranger run covered one Mac. A broader release would need the contract fixes, a new held-out evaluation, a live-path check, and the wider stranger runs listed above.

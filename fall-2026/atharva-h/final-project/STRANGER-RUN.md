@@ -1,16 +1,38 @@
 # Stranger run
 
-## Part A: a person who did not build it — NOT DONE YET
+## Part A: a person who did not build it — DONE 2026-12-17
 
-The brief asks for someone who didn't help build SponsorSQL (a classmate, a friend or a TA) to run it from [README.md](README.md) on a clean machine. To be filled in by the owner:
+The brief asks for someone who didn't help build SponsorSQL (a classmate, a friend or a TA) to run it from [README.md](README.md) on a clean machine.
 
-- **Who:** Aditya (name or role, and their relationship to the project)
-- **Machine and Python version:** Mac, Python 3
-- **What they ran:** (commands, in order) ______
-- **Where they got stuck:** ______
-- **What I changed because of it:** (commit) ______
+- **Who:** Aditya
+- **Machine and Python version:** Apple Silicon Mac (arm64), macOS 26.5.1, Python 3.14.7, Git 2.56.1.
+- **Revision tested:** `fc2dc9e9` (the README with the full "Run it" steps).
+- **What they ran,** in order, following the README:
 
-If nobody is available, write that here, and keep part B as the record of the clean-clone test.
+  ```bash
+  git ls-remote --heads https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git 'atharva-h*'
+  git clone --depth 1 --single-branch --branch atharva-h/final-project --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git work/repo
+  git -C work/repo sparse-checkout set fall-2026/atharva-h/final-project
+  cd work/repo/fall-2026/atharva-h/final-project
+  git --version
+  python3 --version
+  python3 -m unittest discover -s tests -t .
+  curl -sS -L -o data/LCA_Disclosure_Data_FY2026_Q3.xlsx 'https://web.archive.org/web/20261014033039id_/https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q3.xlsx'
+  shasum -a 256 data/LCA_Disclosure_Data_FY2026_Q3.xlsx
+  python3 -m sponsorsql load data/LCA_Disclosure_Data_FY2026_Q3.xlsx data/fy2026q3.sqlite
+  python3 -m sponsorsql evaluate --db data/fy2026q3.sqlite --set evals/heldout-questions.json --responses evals/proposals/heldout-responses.json --contract evals/PROMPT-CONTRACT-v2.md --out state/heldout.json
+  python3 -m sponsorsql failures --db data/fy2026q3.sqlite --out state/failures.json
+  python3 -m sponsorsql ask --db data/fy2026q3.sqlite --qid D2 --question "How many certified H-1B Data Analyst cases have a recorded worksite in Boston, MA?" --responses evals/proposals/round2-dev-responses.json --gate interactive
+  ```
+
+  Small differences from the README, none of which changed a result: an extra `git ls-remote` to check the branch, `git -C` instead of `cd`, and output files under `state/` instead of `/tmp/`. At the gate Aditya typed `d` (defer) and pressed Enter at the note prompt.
+- **What they saw:**
+  - 43 tests passed.
+  - The archive download returned 251,850,891 bytes; the SHA-256 matched the README exactly. The loader imported 437,496 rows.
+  - Held-out: 5/5, 0 policy denials. Deliberate failures: 10/10 as predicted. C1: failed against the key on the trigger, passed on recovery.
+  - D2: answer 40, 40 matching rows (first 20 shown), view SHA-256 `713713b8dbd417031d765c6560a04820f14b6b0b6c9532d30bca1459632c47e3`. Run `20261217T184035Z-21c71d` ended `deferred_by_human`; the run file was saved and no answer report was written.
+- **Where they got stuck:** nowhere. Every README step completed.
+- **What I changed because of it:** Aditya pointed out that README step 4 said refuse or defer "writes nothing", but the decision is still saved in the run record under `state/runs/`. The README now says refuse or defer skips the answer report and the decision is still saved under `state/runs/`. (commit `7c08b322`)
 
 ## Part B: clean-checkout test (done by Claude on 2026-11-21, not a stranger)
 
@@ -32,3 +54,5 @@ If nobody is available, write that here, and keep part B as the record of the cl
 - The same Mac, the same user account and the same Claude session that built the project.
 - The 252 MB download step (`curl`) wasn't repeated; the existing local copy was used, and the loader re-verified its checksum.
 - It shows the committed files are complete and the commands work. It doesn't show the README is clear to someone else; only part A can.
+
+**Repeated on 2026-12-17 (by Claude, still not a stranger):** every README step, from a sparse clone of the pushed branch and with the 252 MB workbook downloaded from the Internet Archive copy, on `/usr/bin/python3` (3.9.6). The checksum matched; 437,496 rows loaded in 82 s; 43 tests, development 9/10, held-out 5/5, failures 10/10, and D2 = 40 at the gate (deferred). The checks for this run found the replaced DOL file and the 3 GB full clone; both were fixed in the README before Aditya's run. Log: [evidence/clean-clone-2026-12-17.log](evidence/clean-clone-2026-12-17.log).

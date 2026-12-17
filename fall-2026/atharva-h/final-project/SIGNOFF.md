@@ -1,16 +1,21 @@
 # Sign-off — SIGNED : narrow
 
-**Status:** signed by Atharva Hambir on 2026-11-23; decision: narrow. Ticked boxes are checks Atharva did personally on 2026-11-23. An earlier AI-assisted pass the same day is recorded separately in [evidence/assisted-checks-2026-11-23.md](evidence/assisted-checks-2026-11-23.md); a box beginning “I” is ticked only for what Atharva did personally.
+**Status:** signed by Atharva Hambir on 2026-12-17, updated to the project's current state (first signed 2026-11-23); decision: narrow. Each ticked box is a check Atharva did personally, with its date. An earlier AI-assisted pass on 2026-11-23 is recorded separately in [evidence/assisted-checks-2026-11-23.md](evidence/assisted-checks-2026-11-23.md); a box beginning “I” is ticked only for what Atharva did personally.
 
 ## What I checked, and how — owner checklist
 
-- [x] I read `CONTRACT.md` and `pre-mortem.md` and agree with them as written. 
-- [x] I ran `python3 -m unittest discover -s tests -t .` myself and saw 43 tests pass.
-- [x] I ran a question on the real database with a **recorded Claude reply** (`--adapter recorded --gate interactive`) and made my own approve / refuse / defer decision. Run id: `20261124T031329Z-4d8997` (D2, Boston): I **approved** the answer 40 after seeing the SQL and matching rows; the system stopped `approved_and_exported`. Saved copies: [evidence/owner-gate-approve-2026-11-23.json](evidence/owner-gate-approve-2026-11-23.json) (paths made relative) and [evidence/owner-gate-approve-2026-11-23-report.md](evidence/owner-gate-approve-2026-11-23-report.md).
-- [x] I read the development and held-out results in `evals/results/` and compared at least 2 answers (D2 and H1) with their matching rows.
-- [x] I reviewed `evals/PROMPT-CONTRACT-v2.md` against v1 and **accept / revise / reject** it: accept
-- [x] I chose Q4's annual-wage meaning and Q6's BI-title meaning, or deliberately kept the existing definitions.
-- [x] I independently recounted at least one answer from the workbook in Excel. Question, method, and result: D2 (Boston), a `COUNTIFS` formula on Certified, H-1B, titles containing "Data Analyst", Boston, MA: 40, matching SponsorSQL.
+- [x] I read `CONTRACT.md` and `pre-mortem.md` and agree with them as written (2026-11-23).
+- [x] I ran `python3 -m unittest discover -s tests -t .` myself and saw 43 tests pass (2026-11-23).
+- [x] I ran a question on the real database with a **recorded Claude reply** (`--adapter recorded --gate interactive`) and made my own approve / refuse / defer decision (2026-11-23). Run id: `20261124T031329Z-4d8997` (D2, Boston): I **approved** the answer 40 after seeing the SQL and matching rows; the system stopped `approved_and_exported`. Saved copies: [evidence/owner-gate-approve-2026-11-23.json](evidence/owner-gate-approve-2026-11-23.json) (paths made relative) and [evidence/owner-gate-approve-2026-11-23-report.md](evidence/owner-gate-approve-2026-11-23-report.md).
+- [x] I read the development and held-out results in `evals/results/` and compared at least 2 answers (D2 and H1) with their matching rows (2026-11-23).
+- [x] I reviewed `evals/PROMPT-CONTRACT-v2.md` against v1 and **accept / revise / reject** it: accept (2026-11-23)
+- [x] I chose Q4's annual-wage meaning and Q6's BI-title meaning, or deliberately kept the existing definitions: I kept the existing definitions (2026-11-23; stated again 2026-12-15).
+- [x] I independently recounted at least one answer from the workbook in Excel. Question, method, and result: D2 (Boston), a `COUNTIFS` formula on Certified, H-1B, titles containing "Data Analyst", Boston, MA: 40, matching SponsorSQL (2026-11-23).
+- [x] I recorded and narrated the demo myself (2026-12-17): 4 min 31 s, SHA-256 `a9542104534b424cd610ab99a93b597a6dd38c4c3d8fbd6f8735d1080d5071ea`, [unlisted on YouTube](https://youtu.be/ucUJcnOsMj0).
+- [x] In the demo I approved the D2 (Boston) answer again at the interactive gate, after seeing answer 40, the SQL and the 40 matching rows (2026-12-17). Run id: `20261217T163503Z-6210d2`, stopped `approved_and_exported`. Saved copies: [evidence/owner-gate-approve-2026-12-17-demo.json](evidence/owner-gate-approve-2026-12-17-demo.json) and [evidence/owner-gate-approve-2026-12-17-demo-report.md](evidence/owner-gate-approve-2026-12-17-demo-report.md).
+- [x] I reviewed the controlled-failure recovery (C1) (2026-12-17): the October query gives 1,026 / 1,605 / 514 / 226 against the key's 1,027 / 1,609 / 516 / 226, and the recovered query matches the key exactly.
+- [x] I judged each of the 18 independent-review findings genuine or false positive, with a reason for each (2026-12-17): all 18 genuine ([audit-note.md](audit-note.md)).
+- [x] I arranged a stranger run (2026-12-17): Aditya, who did not help build SponsorSQL, followed the README at revision `fc2dc9e9` and completed every step; I changed the README's gate wording from their feedback ([STRANGER-RUN.md](STRANGER-RUN.md), part A).
 
 ## Earlier AI-assisted pass (before my own checks)
 
@@ -31,8 +36,8 @@ The checklist's quoted command with a positional question failed because the CLI
 - A working, authenticated **live Claude CLI** path and a live model answer reaching the gate.
 - A recount of any answer other than Boston. Atharva's Excel recount covers only D2 and uses a substring title criterion.
 - A new held-out set frozen **after** owner review of the contract. The current five held-out questions were already scored on v2 before owner approval.
-- A stranger run by someone outside the build. The recorded clean-checkout run is not a stranger run.
-- Whether these answers hold for a newer DOL release, for second worksites absent from the main file, or for every one of the 1,114 employer names in D6.
+- A stranger run on a second machine. Aditya's run covered one Mac; Linux and Windows were not tried.
+- Whether these answers hold for a newer DOL release (the DOL replaced the file at its address on 2026-11-12; the project uses the archived original, which matches the frozen checksum), for second worksites absent from the main file, or for every one of the 1,114 employer names in D6.
 - A live-model attempt to issue unsafe SQL. Policy enforcement was checked with tests and scripted failure cases.
 
 ## What I am not claiming
@@ -45,4 +50,4 @@ The checklist's quoted command with a positional question failed because the CLI
 
 - [x] Signed — ship / narrow / defer / stop (circle one): narrow
 
-Name: Atharva Hambir · Date: 11/23/2026
+Name: Atharva Hambir · Date: 12/17/2026
