@@ -1,0 +1,24 @@
+{
+  "reviewer": "fresh Claude Code session, print mode, no tools",
+  "command": "claude -p --tools \"\" --output-format json < review/prompt.md",
+  "note_on_command": "--output-format json was added to the requested command only to capture the session id; prompt sent on stdin",
+  "cwd": "a newly created empty temporary folder outside the repo (0 entries before and after); no user-level CLAUDE.md exists",
+  "claude_code_version": "2.1.332",
+  "model": [
+    "claude-opus-5-5"
+  ],
+  "session_id": "1b08dea5-4c82-4cc2-bd70-b7d5340cc070",
+  "started_at": "2026-11-29T16:33:47-05:00",
+  "finished_at": "2026-11-29T16:35:46-05:00",
+  "num_turns": 1,
+  "stop_reason": "end_turn",
+  "is_error": false,
+  "total_cost_usd": 0.2755868,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "8141f38f1b8dc9d251c0138a389bbecaa985ff85cfbc7de5aa81657e874da856",
+  "plan_reviewed": "PLAN.md v1 at commit 94cc231",
+  "raw_reply_files": [
+    "raw-reply.json (CLI output, unedited)",
+    "raw-reply.md (the 'result' field extracted verbatim)"
+  ]
+}

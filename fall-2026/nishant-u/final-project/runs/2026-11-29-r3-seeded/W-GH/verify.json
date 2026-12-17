@@ -1,0 +1,83 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:faire:constructed-injection-1"
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "in the independent recount",
+      "rule": "NEW-recount",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "new",
+      "value": true,
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "New York City, NY"
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "'New York City, NY' is in location.name",
+      "rule": "LOC-substring",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "location",
+      "value": "New York City, NY",
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+      "rule": "SP-absent",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "sponsorship",
+      "value": "not stated",
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "$"
+        ]
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "none of ['$'] in content",
+      "rule": "PAY-absent",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "pay",
+      "value": "not stated",
+      "verdict": "verified",
+      "worker": "W-GH"
+    }
+  ],
+  "new_check": {
+    "reason": "diff and independent recount agree on 1 new IDs",
+    "rule": "NEW-recount",
+    "verdict": "verified"
+  }
+}

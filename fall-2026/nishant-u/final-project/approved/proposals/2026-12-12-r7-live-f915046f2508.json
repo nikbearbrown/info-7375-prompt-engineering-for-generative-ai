@@ -1,0 +1,1955 @@
+{
+  "created_at": "2026-12-12T15:34:29+00:00",
+  "entries": [
+    {
+      "body_sha256": "f1f2d702ff034d840da383f94ec68c7c91f248f62645608aeb439577bb7aed07",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-29T22:21:06+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location",
+            "kind": "quote",
+            "quote": "US California (Redwood City) - Office"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-29T22:21:06+00:00",
+          "reason": "'US California (Redwood City) - Office' is in location",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "US California (Redwood City) - Office",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "workplaceType",
+            "kind": "quote",
+            "quote": "Hybrid"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-29T22:21:06+00:00",
+          "reason": "workplaceType is Hybrid",
+          "rule": "REM-workplaceType",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "hybrid",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "descriptionPlain",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-29T22:21:06+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in descriptionPlain",
+          "rule": "SP-absent",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "descriptionPlain",
+            "kind": "absent",
+            "terms": [
+              "$"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-29T22:21:06+00:00",
+          "reason": "none of ['$'] in descriptionPlain",
+          "rule": "PAY-absent",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "not stated",
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "last_seen": "2026-12-12T15:31:07+00:00",
+      "location": "US California (Redwood City) - Office",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "status": "live",
+      "title": "Sr. Software Engineer, Data Engineering"
+    },
+    {
+      "body_sha256": "f1f2d702ff034d840da383f94ec68c7c91f248f62645608aeb439577bb7aed07",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011"
+          },
+          "kind": "derived",
+          "observed_at": "2026-12-12T15:31:07+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location",
+            "kind": "quote",
+            "quote": "US California (Redwood City) - Office"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-12-12T15:31:07+00:00",
+          "reason": "'US California (Redwood City) - Office' is in location",
+          "rule": "LOC-substring",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "US California (Redwood City) - Office",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "workplaceType",
+            "kind": "quote",
+            "quote": "Hybrid"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-12-12T15:31:07+00:00",
+          "reason": "workplaceType is Hybrid",
+          "rule": "REM-workplaceType",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "hybrid",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "descriptionPlain",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-12-12T15:31:07+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in descriptionPlain",
+          "rule": "SP-absent",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "descriptionPlain",
+            "kind": "absent",
+            "terms": [
+              "$"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-12-12T15:31:07+00:00",
+          "reason": "none of ['$'] in descriptionPlain",
+          "rule": "PAY-absent",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+          "value": "not stated",
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "last_seen": "2026-12-12T15:31:07+00:00",
+      "location": "US California (Redwood City) - Office",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "status": "live",
+      "title": "Staff, Applied AI Scientist "
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8396231002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "New York City, NY; San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "New York City, NY; San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$197,500 - $271,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 197,500–271,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 271500.0,
+            "min": 197500.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8396231002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "New York City, NY; San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Strategy & Analytics Senior Lead - Multiple Openings"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8618124002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "New York City, NY; San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "New York City, NY; San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8618124002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "New York City, NY; San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied ML/AI Scientist - Search"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8660923002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "New York City, NY; San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "New York City, NY; San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8660923002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "New York City, NY; San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied ML/AI Scientist - Search"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8747498002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$246,500 to $339,000"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 246,500–339,000",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 339000.0,
+            "min": 246500.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8747498002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Staff Applied AI/ML Scientist"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8801507002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8801507002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied AI/ML Scientist - Brand Growth"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8801834002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "New York City, NY; San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "New York City, NY; San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$ 246,500 to $ 339,000"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 246,500–339,000",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 339000.0,
+            "min": 246500.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8801834002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "New York City, NY; San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Staff Applied Scientist, LTV Modeling"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8804205002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$ 196,000 to $ 269,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 196,000–269,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 269500.0,
+            "min": 196000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8804205002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Product Analytics Engineer - Ads"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8828560002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "New York City, NY; San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "New York City, NY; San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$ 174,500 to $ 240,000"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 174,500–240,000",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 240000.0,
+            "min": 174500.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8828560002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "New York City, NY; San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Finance Analytics Engineer"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8831888002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8831888002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied AI/ML Scientist - Listing Quality"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8832899002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8832899002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied AI/ML Scientist - Retailer Growth"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8833031002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$ 196,000 to $ 269,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 196,000–269,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 269500.0,
+            "min": 196000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8833031002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Analytics Engineer - Retailer Growth"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8845103002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8845103002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied AI/ML Scientist - Marketplace Quality"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8856357002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8856357002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied AI/ML Scientist - Search Ranking"
+    },
+    {
+      "body_sha256": "b1ca6f61464731886f0034a6f89a2479d36b78332805e36230cc6a8cc138e1cd",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:faire:8957560002"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-29T22:21:05+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "San Francisco, CA"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-29T22:21:05+00:00",
+          "reason": "'San Francisco, CA' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "San Francisco, CA",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-29T22:21:05+00:00",
+          "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+          "rule": "SP-benefit-sense",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": "offered",
+          "verdict": "contradicted"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$211,000 to $290,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-29T22:21:05+00:00",
+          "reason": "USD 211,000–290,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r1-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 290500.0,
+            "min": 211000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:faire:8957560002",
+      "last_seen": "2026-12-12T15:31:04+00:00",
+      "location": "San Francisco, CA",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied AI/ML Scientist - Retailer Growth"
+    },
+    {
+      "body_sha256": "3aff09c53c06efeb27cbbafee4411d38275f3cb10fb7f803555b296b93974827",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:instacart:7778693"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "United States - Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'United States - Remote' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "United States - Remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "location.name says remote",
+          "rule": "REM-location",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+          "rule": "SP-absent",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$265,000 — $279,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 265,000–279,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 279500.0,
+            "min": 265000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:instacart:7778693",
+      "last_seen": "2026-12-12T15:31:05+00:00",
+      "location": "United States - Remote",
+      "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": "live",
+      "title": "Staff Software Engineer,  Data Governance & Foundations"
+    },
+    {
+      "body_sha256": "3aff09c53c06efeb27cbbafee4411d38275f3cb10fb7f803555b296b93974827",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:instacart:7793089"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "United States - Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'United States - Remote' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "United States - Remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "location.name says remote",
+          "rule": "REM-location",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+          "rule": "SP-absent",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$207,000 — $218,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 207,000–218,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 218500.0,
+            "min": 207000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:instacart:7793089",
+      "last_seen": "2026-12-12T15:31:05+00:00",
+      "location": "United States - Remote",
+      "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": "live",
+      "title": "Senior Machine Learning Engineer, Operations Research"
+    },
+    {
+      "body_sha256": "3aff09c53c06efeb27cbbafee4411d38275f3cb10fb7f803555b296b93974827",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:instacart:7793391"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "United States - Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'United States - Remote' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "United States - Remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "location.name says remote",
+          "rule": "REM-location",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+          "rule": "SP-absent",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$240,000 — $253,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 240,000–253,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 253500.0,
+            "min": 240000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:instacart:7793391",
+      "last_seen": "2026-12-12T15:31:05+00:00",
+      "location": "United States - Remote",
+      "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": "live",
+      "title": "Senior Applied Scientist II, Ads Optimization"
+    },
+    {
+      "body_sha256": "3aff09c53c06efeb27cbbafee4411d38275f3cb10fb7f803555b296b93974827",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:instacart:8240305"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "United States - Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'United States - Remote' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "United States - Remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "location.name says remote",
+          "rule": "REM-location",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+          "rule": "SP-absent",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$207,000 — $218,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 207,000–218,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 218500.0,
+            "min": 207000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:instacart:8240305",
+      "last_seen": "2026-12-12T15:31:05+00:00",
+      "location": "United States - Remote",
+      "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": "live",
+      "title": "Senior Machine Learning Engineer, Fulfillment"
+    },
+    {
+      "body_sha256": "3aff09c53c06efeb27cbbafee4411d38275f3cb10fb7f803555b296b93974827",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:instacart:8372846"
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "United States - Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "'United States - Remote' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "United States - Remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "location.name says remote",
+          "rule": "REM-location",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+          "rule": "SP-absent",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$265,000 — $279,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-11-10T18:08:03+00:00",
+          "reason": "USD 265,000–279,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-11-29-r0-replay",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 279500.0,
+            "min": 265000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:instacart:8372846",
+      "last_seen": "2026-12-12T15:31:05+00:00",
+      "location": "United States - Remote",
+      "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": "live",
+      "title": "Staff Software Engineer, Ads Data Platform"
+    },
+    {
+      "body_sha256": "3aff09c53c06efeb27cbbafee4411d38275f3cb10fb7f803555b296b93974827",
+      "claims": [
+        {
+          "claim": "new",
+          "evidence": {
+            "kind": "trace_ref",
+            "ref": "diff.json#new/greenhouse:instacart:8444149"
+          },
+          "kind": "derived",
+          "observed_at": "2026-12-12T15:31:05+00:00",
+          "reason": "in the independent recount",
+          "rule": "NEW-recount",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": true,
+          "verdict": "verified"
+        },
+        {
+          "claim": "location",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "United States - Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-12-12T15:31:05+00:00",
+          "reason": "'United States - Remote' is in location.name",
+          "rule": "LOC-substring",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "United States - Remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "remote",
+          "evidence": {
+            "field": "location.name",
+            "kind": "quote",
+            "quote": "Remote"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-12-12T15:31:05+00:00",
+          "reason": "location.name says remote",
+          "rule": "REM-location",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "remote",
+          "verdict": "verified"
+        },
+        {
+          "claim": "sponsorship",
+          "evidence": {
+            "field": "content",
+            "kind": "absent",
+            "terms": [
+              "sponsor",
+              "visa",
+              "H-1B",
+              "immigration"
+            ]
+          },
+          "kind": "derived",
+          "observed_at": "2026-12-12T15:31:05+00:00",
+          "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+          "rule": "SP-absent",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": "not stated",
+          "verdict": "verified"
+        },
+        {
+          "claim": "pay",
+          "evidence": {
+            "field": "content",
+            "kind": "quote",
+            "quote": "$230,000 — $242,500"
+          },
+          "kind": "verbatim",
+          "observed_at": "2026-12-12T15:31:05+00:00",
+          "reason": "USD 230,000–242,500",
+          "rule": "PAY-reparse",
+          "run_id": "2026-12-12-r7-live",
+          "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+          "value": {
+            "currency": "USD",
+            "max": 242500.0,
+            "min": 230000.0
+          },
+          "verdict": "verified"
+        }
+      ],
+      "filter_verdict": "accept",
+      "filter_version": 2,
+      "key": "greenhouse:instacart:8444149",
+      "last_seen": "2026-12-12T15:31:05+00:00",
+      "location": "United States - Remote",
+      "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": "live",
+      "title": "Senior Software Engineer II - Data Infrastructure, Data Governance and Foundations Team"
+    }
+  ],
+  "excluded": [
+    {
+      "key": "greenhouse:faire:8623235002",
+      "refusals": [
+        {
+          "at": "2026-12-12T15:21:59.740178+00:00",
+          "batch_fingerprint": null,
+          "decided_by": null,
+          "fingerprint": "c89a63d6a94485841a29eb425d3573dc9903ad2e85dc7b8017d83c3463139a42",
+          "reason": "Refused by Nishant U: entry 8 (faire 8623235002) was never audited and its own pay claim is contradicted (the agent said not stated; its checker found a $ amount)"
+        }
+      ]
+    }
+  ],
+  "expires_at": "2026-12-14T15:34:29+00:00",
+  "memory_version": 8,
+  "run_date": "2026-12-12",
+  "run_id": "2026-12-12-r7-live",
+  "scope": {
+    "boards": [
+      "ashby:poshmark",
+      "greenhouse:faire",
+      "greenhouse:instacart"
+    ],
+    "run_id": "2026-12-12-r7-live"
+  }
+}

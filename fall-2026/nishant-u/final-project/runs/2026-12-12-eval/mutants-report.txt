@@ -1,0 +1,7 @@
+1 subset fingerprint: real gate -> passes; wrong version -> FAILS (the gate wrote an approved file it should have refused); CAUGHT
+2 truthy approval: real gate -> passes; wrong version -> FAILS (the gate wrote an approved file it should have refused); CAUGHT
+3 two-step single use: real gate -> passes; wrong version -> FAILS (2 attempts wrote the approved file); CAUGHT
+4 machine-clock expiry: real gate -> passes; wrong version -> FAILS (the gate wrote an approved file it should have refused); CAUGHT
+5 survives a changed posting: real gate -> passes; wrong version -> FAILS (the gate wrote an approved file it should have refused); CAUGHT
+6 any approver: real gate -> passes; wrong version -> FAILS (the gate wrote an approved file it should have refused); CAUGHT
+6 of 6 wrong versions caught

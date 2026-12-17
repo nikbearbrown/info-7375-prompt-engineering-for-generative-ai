@@ -1,0 +1,13 @@
+{
+  "boards": 3,
+  "requests": 10,
+  "seconds": 60,
+  "per_job_checks": 6,
+  "retries": 1,
+  "retry_wait_seconds": 2,
+  "request_timeout_seconds": 20,
+  "workers": {
+    "W-GH": {"lists": 2, "per_job_checks": 6, "retries": 1},
+    "W-ASHBY": {"lists": 1, "per_job_checks": 0, "retries": 0}
+  }
+}
