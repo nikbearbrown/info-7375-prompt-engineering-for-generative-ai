@@ -1,0 +1,143 @@
+# Contract tests before implementation
+# when: 2026-12-17 18:41:14 EST   commit before this file: 6f5813b5
+# command (from fall-2026/siddi-k/final-project): python -m unittest discover -s tests -v
+
+test_contract_d3_deferred (unittest.loader._FailedTest.test_contract_d3_deferred) ... ERROR
+test_contract_d4_signed_approval (unittest.loader._FailedTest.test_contract_d4_signed_approval) ... ERROR
+test_contract_d5_permissions (unittest.loader._FailedTest.test_contract_d5_permissions) ... ERROR
+test_contract_d6_premortem (unittest.loader._FailedTest.test_contract_d6_premortem) ... ERROR
+test_1_original_real_proposal_passes (test_fingerprint_check.Scenario.test_1_original_real_proposal_passes)
+Siddi: 'The original real proposal passes.' (with the later seeded approval in the same run's log) ... ok
+test_2_rebuilt_revenue_only_seeded_proposal_passes (test_fingerprint_check.Scenario.test_2_rebuilt_revenue_only_seeded_proposal_passes)
+Siddi: 'The rebuilt Revenue-only seeded proposal passes.' ... ok
+test_3_tampered_proposal_still_fails (test_fingerprint_check.Scenario.test_3_tampered_proposal_still_fails)
+Siddi: 'The tampered proposal still fails.' Both the labelled seeded copy and an unlabelled edit in place. ... ok
+test_4_seeded_approval_cannot_authorize_a_real_proposal (test_fingerprint_check.Scenario.test_4_seeded_approval_cannot_authorize_a_real_proposal)
+Siddi: 'A seeded approval cannot authorize a real proposal.' The hard case: a seeded copy with NO evidence ... ok
+test_false_alarm_replay_old_rule_would_pick_the_seeded_approval (test_fingerprint_check.Scenario.test_false_alarm_replay_old_rule_would_pick_the_seeded_approval)
+08:54: the old check used the NEWEST approval for the run, which is the seeded one. ... ok
+test_older_records_take_their_kind_from_the_approved_snapshot (test_fingerprint_check.Scenario.test_older_records_take_their_kind_from_the_approved_snapshot)
+The two records written before the `seeded` field existed (12:48Z real, 13:54Z seeded) are not rewritten. ... ok
+test_over_budget_waits_for_next_review (test_gate.AttentionBudget.test_over_budget_waits_for_next_review)
+§6: at most 10 in one review; the rest are deferred, never auto-approved. ... ok
+test_escalation_wording (test_gate.Classify.test_escalation_wording)
+§4c, §5: Jordan is a US citizen, so 'no sponsorship' alone is not escalated; a clearance is. ... ok
+test_refuse_defer_escalate_propose (test_gate.Classify.test_refuse_defer_escalate_propose)
+§4: no, not yet, someone else, and yes-candidate. ... ok
+test_split_verdict_needs_siddis_rule (test_gate.Classify.test_split_verdict_needs_siddis_rule)
+APPROVAL.md does not say what a split verdict does: the gate refuses to guess. ... ok
+test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes (test_gate.EditedInPlace.test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes)
+§4a + §3b: rebuilt from the evidence, the gone posting is refused, and the old approval does not carry over. ... ok
+test_record_names_the_evidence_not_the_stored_field (test_gate.EditedInPlace.test_record_names_the_evidence_not_the_stored_field)
+An approval of a stale file names what is actually in it. ... ok
+test_stale_stored_fingerprint_does_not_count (test_gate.EditedInPlace.test_stale_stored_fingerprint_does_not_count)
+§3b: live -> gone after approval, stored field unchanged -> the old approval does not count. ... ok
+test_unedited_file_still_counts (test_gate.EditedInPlace.test_unedited_file_still_counts)
+The fix must not break the normal path: the approved, unchanged proposal still counts. ... ok
+test_one_posting_change_changes_fingerprint_and_is_shown (test_gate.Fingerprint.test_one_posting_change_changes_fingerprint_and_is_shown)
+§3b: one posting going live -> gone gives a new fingerprint, and the change is shown field by field. ... ok
+test_recheck_time_is_part_of_the_fingerprint (test_gate.Fingerprint.test_recheck_time_is_part_of_the_fingerprint)
+§3a: an old liveness check cannot pass for a current one. ... ok
+test_same_content_any_order_same_fingerprint (test_gate.Fingerprint.test_same_content_any_order_same_fingerprint)
+§3: the fingerprint is of the content, not of the order it was listed in. ... ok
+test_agent_and_others_cannot_approve (test_gate.Predicate.test_agent_and_others_cannot_approve)
+§2b: only Siddi; never the agent, never Jordan. ... ok
+test_changed_shortlist_cannot_ride_on_old_yes (test_gate.Predicate.test_changed_shortlist_cannot_ride_on_old_yes)
+§3b: approve, then one posting goes gone -> the old approval no longer counts. ... ok
+test_expires_after_24_hours (test_gate.Predicate.test_expires_after_24_hours)
+§1 expiry, §2c. ... ok
+test_record_without_matching_run_does_not_count (test_gate.Predicate.test_record_without_matching_run_does_not_count)
+§2a: an approval that does not identify this run does not count. ... ok
+test_revoke_and_scope_change (test_gate.Predicate.test_revoke_and_scope_change)
+§2c: Siddi can revoke; a change in the boards in scope ends the approval. ... ok
+test_valid_approval_counts (test_gate.Predicate.test_valid_approval_counts)
+§2a: right approver, right run, matching fingerprint, within 24 hours. ... ok
+test_second_write_to_the_same_release_file_is_refused (test_gate.ReleaseNeverOverwrites.test_second_write_to_the_same_release_file_is_refused) ... ok
+test_all_live_releases (test_release_recheck.Blockers.test_all_live_releases) ... ok
+test_gone_unknown_or_conflicting_blocks (test_release_recheck.Blockers.test_gone_unknown_or_conflicting_blocks)
+Siddi: 'If a posting is gone, its liveness cannot be confirmed ... I would block the release'. ... ok
+test_a_failed_board_list_means_on_list_is_unknown (test_release_recheck.Wiring.test_a_failed_board_list_means_on_list_is_unknown) ... ok
+test_only_shortlisted_postings_are_rechecked_against_the_current_list (test_release_recheck.Wiring.test_only_shortlisted_postings_are_rechecked_against_the_current_list) ... ok
+test_or_more_about_the_company_is_ignored (test_years_gate.OrMoreYears.test_or_more_about_the_company_is_ignored) ... ok
+test_or_more_before_years_is_recognized_in_v1_2_only (test_years_gate.OrMoreYears.test_or_more_before_years_is_recognized_in_v1_2_only) ... ok
+test_each_phrasing_is_recognized (test_years_gate.RequirementsWithoutTheWordExperience.test_each_phrasing_is_recognized) ... ok
+test_v1_1_missed_all_of_them (test_years_gate.RequirementsWithoutTheWordExperience.test_v1_1_missed_all_of_them)
+The blind spot itself: v1.1 (broad=False) needs the word 'experience'. ... ok
+test_experience_sentences_behave_as_in_v1_1 (test_years_gate.Unchanged.test_experience_sentences_behave_as_in_v1_1) ... ok
+test_the_real_posting_now_fails_g3 (test_years_gate.Unchanged.test_the_real_posting_now_fails_g3)
+stripe:8415333's own sentence, against Jordan's cap of 4. ... ok
+test_v1_2_never_lowers_a_v1_1_requirement (test_years_gate.Unchanged.test_v1_2_never_lowers_a_v1_1_requirement)
+Found by the impact check on Claude's first attempt: with JS1's smallest-number rule, wider matching ... ok
+test_a_degree_alternative_is_still_not_a_requirement (test_years_gate.UnrelatedNumbers.test_a_degree_alternative_is_still_not_a_requirement)
+Unchanged from v1.1: years tied to a graduate degree do not count. ... ok
+test_company_age_is_not_a_requirement (test_years_gate.UnrelatedNumbers.test_company_age_is_not_a_requirement) ... ok
+
+======================================================================
+ERROR: test_contract_d3_deferred (unittest.loader._FailedTest.test_contract_d3_deferred)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_contract_d3_deferred
+Traceback (most recent call last):
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_contract_d3_deferred.py", line 21, in <module>
+    from js5 import gate, reconsider  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'reconsider' from 'js5' (C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__init__.py)
+
+
+======================================================================
+ERROR: test_contract_d4_signed_approval (unittest.loader._FailedTest.test_contract_d4_signed_approval)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_contract_d4_signed_approval
+Traceback (most recent call last):
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_contract_d4_signed_approval.py", line 22, in <module>
+    from js5 import gate, signing  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'signing' from 'js5' (C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__init__.py)
+
+
+======================================================================
+ERROR: test_contract_d5_permissions (unittest.loader._FailedTest.test_contract_d5_permissions)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_contract_d5_permissions
+Traceback (most recent call last):
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_contract_d5_permissions.py", line 26, in <module>
+    from js5 import gate, reconsider  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'reconsider' from 'js5' (C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__init__.py)
+
+
+======================================================================
+ERROR: test_contract_d6_premortem (unittest.loader._FailedTest.test_contract_d6_premortem)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_contract_d6_premortem
+Traceback (most recent call last):
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_contract_d6_premortem.py", line 30, in <module>
+    from js5 import gate, reconsider, signing  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'reconsider' from 'js5' (C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.017s
+
+FAILED (errors=4)
+# exit status: 1

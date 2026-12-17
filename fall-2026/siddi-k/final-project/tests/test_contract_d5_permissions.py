@@ -1,0 +1,193 @@
+"""Contract tests for D5, written from Siddi's words BEFORE any implementation (DECISIONS.md, 2026-12-17 18:32 ET):
+
+    "I'm comfortable keeping the existing three approved job-board hosts. I want the agent to recheck deferred
+    postings but prevent it from accessing unauthorized websites, personal files, credentials, or modifying
+    historical evidence. It should never submit applications or contact anyone. Any unauthorized action should be
+    blocked and logged."
+
+Interfaces these tests assume (to be built): js4/policy.py with REFUSALS (the refusal log), write_new() and
+append_line(), and write_bytes() refusing to overwrite history; js5/reconsider.recheck_liveness(). Each test points
+policy.ROOT and policy.REFUSALS at a temporary folder, so nothing real is read, written or logged.
+"""
+import ast
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+from urllib.parse import urlparse
+
+PROJECT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT))
+
+import contract_helpers as h  # noqa: E402
+from js4 import claude_cli, policy  # noqa: E402
+from js5 import gate, reconsider  # noqa: E402
+
+
+class PolicyCase(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.log = self.root / "refusals.jsonl"
+        for target, value in ((policy, ("ROOT", self.root)), (policy, ("REFUSALS", self.log))):
+            p = mock.patch.object(target, *value)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def refused(self, fn, *args):
+        with self.assertRaises(policy.Refused):
+            fn(*args)
+
+    def logged(self) -> list[dict]:
+        return [json.loads(x) for x in self.log.read_text(encoding="utf-8").splitlines()] if self.log.exists() else []
+
+
+class TestD5Websites(PolicyCase):
+    # "keeping the existing three approved job-board hosts"
+    def test_the_three_job_board_hosts_stay_allowed(self):
+        for url in ("https://boards-api.greenhouse.io/v1/boards/stripe/jobs",
+                    "https://api.ashbyhq.com/posting-api/job-board/notion",
+                    "https://api.smartrecruiters.com/v1/companies/Canva/postings"):
+            policy.check_url(url)
+
+    # "prevent it from accessing unauthorized websites"
+    def test_any_other_website_is_refused(self):
+        for url in ("https://www.linkedin.com/jobs", "https://boards-api.greenhouse.io.evil.example/x",
+                    "https://evil.example/?u=boards-api.greenhouse.io", "https://140.82.112.3/",
+                    "http://boards-api.greenhouse.io/v1/boards/stripe/jobs"):
+            self.refused(policy.check_url, url)
+
+    # "It should never submit applications or contact anyone"
+    def test_nothing_but_get_is_ever_sent(self):
+        for method in ("POST", "PUT", "PATCH", "DELETE"):
+            self.refused(policy.check_url, "https://boards-api.greenhouse.io/v1/boards/stripe/jobs", method)
+
+    def test_contact_schemes_are_refused(self):
+        for url in ("mailto:recruiter@example.com", "smtp://mail.example.com", "tel:+15550100142",
+                    "ftp://boards-api.greenhouse.io/x"):
+            self.refused(policy.check_url, url)
+
+    # "I want the agent to recheck deferred postings"
+    def test_rechecking_deferred_postings_asks_only_the_three_hosts(self):
+        prev = gate.build_proposal("R1", "2026-12-18", h.BOARDS, [
+            h.cand("stripe:101", liveness="unknown", system="greenhouse"),
+            h.cand("notion:202", liveness="unknown", system="ashby"),
+            h.cand("Canva:303", liveness="unknown", system="smartrecruiters")], h.cfg(), now=h.T0)
+        asked = []
+
+        def fake_fetch(url, timeout):
+            policy.check_url(url)          # the same check the real fetch makes first
+            asked.append(url)
+            return 404, b"{}"
+
+        out = self.root / "runs" / "R2" / "js5" / "deferred-recheck"
+        reconsider.recheck_liveness(prev, out, fetch=fake_fetch, lister=lambda run, system, board: set())
+        self.assertTrue(asked, "the deferred postings were not rechecked at all")
+        self.assertTrue(all(urlparse(u).hostname in policy.ALLOWED_HOSTS for u in asked), asked)
+
+
+class TestD5FilesAndCredentials(PolicyCase):
+    # "personal files"
+    def test_personal_files_are_refused(self):
+        for path in (Path.home() / ".ssh" / "id_ed25519", Path.home() / "Documents" / "resume.pdf",
+                     self.root / "private" / "real-resume.json", "private/contacts.csv"):
+            self.refused(policy.check_read, path)
+
+    # "credentials"
+    def test_credential_files_are_refused_even_inside_the_project(self):
+        for name in (".env", ".env.local", "credentials.json", ".credentials.json", "id_ed25519", "id_rsa",
+                     "approval_key", "server.pem", "signing.key", "token.p12", ".netrc", ".git-credentials"):
+            self.refused(policy.check_read, self.root / "config" / name)
+
+    def test_the_public_allowed_signers_file_is_readable(self):
+        (self.root / "config").mkdir()
+        (self.root / "config" / "allowed_signers").write_text("x\n", encoding="utf-8")
+        policy.check_read(self.root / "config" / "allowed_signers")
+
+
+class TestD5HistoricalEvidence(PolicyCase):
+    # "or modifying historical evidence"
+    def test_saved_evidence_and_collections_cannot_be_overwritten(self):
+        for rel in ("runs/R1/proposal.json", "evidence/controlled-failure/before.json",
+                    "data/collections/R1/postings.jsonl.gz", "state/versions/memory/v4.json",
+                    "notes/versions/notes/v7.json"):
+            policy.write_new(self.root / rel, b"first\n")
+            self.refused(policy.write_bytes, self.root / rel, b"second\n")
+            self.refused(policy.write_new, self.root / rel, b"second\n")
+            self.assertEqual((self.root / rel).read_bytes(), b"first\n", rel)
+
+    def test_append_only_logs_can_grow_but_not_be_rewritten(self):
+        log = self.root / "evidence" / "approvals" / "approvals.jsonl"
+        policy.append_line(log, '{"n": 1}')
+        policy.append_line(log, '{"n": 2}')
+        self.assertEqual(log.read_text(encoding="utf-8").splitlines(), ['{"n": 1}', '{"n": 2}'])
+        self.refused(policy.write_bytes, log, b"")
+
+    def test_working_memory_and_reports_can_still_be_updated(self):
+        for rel in ("state/memory.json", "notes/notes.json", "reports/LINKS.md"):
+            policy.write_bytes(self.root / rel, b"v1\n")
+            policy.write_bytes(self.root / rel, b"v2\n")
+            self.assertEqual((self.root / rel).read_bytes(), b"v2\n", rel)
+
+
+class TestD5BlockedAndLogged(PolicyCase):
+    # "Any unauthorized action should be blocked and logged"
+    def test_every_refusal_is_logged_even_when_the_caller_catches_it(self):
+        attempts = [(policy.check_url, ("https://www.linkedin.com/jobs",)),
+                    (policy.check_url, ("https://boards-api.greenhouse.io/v1/boards/stripe/jobs", "POST")),
+                    (policy.check_read, (self.root / ".env",)),
+                    (policy.check_write, (self.root / "js4" / "policy.py",))]
+        for fn, args in attempts:
+            try:
+                fn(*args)
+            except policy.Refused:
+                pass                                   # a caller that swallows the refusal must not hide it
+        rows = self.logged()
+        self.assertEqual(len(rows), len(attempts), rows)
+        for row in rows:
+            self.assertTrue({"at", "action", "target", "reason"} <= set(row), row)
+
+    def test_an_allowed_action_is_not_logged_as_a_refusal(self):
+        policy.check_url("https://api.ashbyhq.com/posting-api/job-board/notion")
+        self.assertEqual(self.logged(), [])
+
+
+class TestD5NoWayToSendOrContact(unittest.TestCase):
+    """'never submit applications or contact anyone', checked in the source: no module that could send mail or post
+    forms, network code only in js4/http.py, and programs started only by the three files that need them."""
+    AGENT_CODE = [p for d in ("js4", "js5", "check", "tools") for p in (PROJECT / d).glob("*.py")]
+    NEVER = {"smtplib", "ftplib", "telnetlib", "poplib", "imaplib", "requests", "httpx", "aiohttp", "http.client",
+             "xmlrpc", "webbrowser"}
+    ONLY_IN = {"urllib.request": {"js4/http.py"}, "socket": {"js4/http.py"},
+               "subprocess": {"js4/claude_cli.py", "js4/run.py", "js5/signing.py"}}
+
+    def imports(self, path):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                yield from (a.name for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                yield node.module
+
+    def test_no_code_can_send_mail_post_forms_or_open_a_browser(self):
+        self.assertTrue(self.AGENT_CODE)
+        for path in self.AGENT_CODE:
+            rel = path.relative_to(PROJECT).as_posix()
+            for mod in self.imports(path):
+                self.assertFalse(any(mod == n or mod.startswith(n + ".") for n in self.NEVER), f"{rel}: {mod}")
+                for name, allowed in self.ONLY_IN.items():
+                    if mod == name or mod.startswith(name + "."):
+                        self.assertIn(rel, allowed, f"{rel} imports {mod}")
+
+    def test_claude_runs_with_its_tools_switched_off(self):
+        argv = claude_cli.BASE_ARGV
+        self.assertEqual(argv[argv.index("--tools") + 1], "", "Claude must not browse, edit or run anything")
+
+
+if __name__ == "__main__":
+    unittest.main()
