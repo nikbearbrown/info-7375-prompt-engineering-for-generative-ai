@@ -1,6 +1,6 @@
 # Open-status check request L2 · for the student's approval
 
-Written by Claude Code on 2026-12-16. Nothing in this request has run. It runs only after the student approves it in the chat, in their own words. Claude Code then copies that approval into `APPROVALS.md`, unchanged.
+Written by Claude Code on 2026-12-16. Its run ID changed on 2026-12-17 from 2026-12-16-open-2, before any approval, because the check will now run on the 17th. Nothing in this request has run. It runs only after the student approves it in the chat, in their own words. Claude Code then copies that approval into `APPROVALS.md`, unchanged.
 
 ## Why a second check
 
@@ -20,7 +20,7 @@ The `liveness` command makes the same **5 requests** as [REQUEST-L1](REQUEST-L1.
 | 4 | `https://boards-api.greenhouse.io/v1/boards/figma/jobs/5802956004` | L27 |
 | 5 | `https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8464634` | L33 |
 
-Each answer is saved, gzip-compressed, under `runs/2026-12-16-open-2/raw/` and hashed before it is read. The results go to `runs/2026-12-16-open-2/open-status.json`.
+Each answer is saved, gzip-compressed, under `runs/2026-12-17-open-2/raw/` and hashed before it is read. The results go to `runs/2026-12-17-open-2/open-status.json`.
 
 What the answers can change at the gate:
 - A Greenhouse posting that answers 404 is gone, and the gate refuses it whatever the verdict.
@@ -30,13 +30,13 @@ What the answers can change at the gate:
 
 - **At most 5 requests**, each an HTTPS GET to one of two hosts only: `api.ashbyhq.com` and `boards-api.greenhouse.io` (`fineprint/policy.py`). A request beyond the limit is not sent, and its posting stays unverified.
 - **10 seconds** for each answer.
-- **Files** are written only inside `runs/2026-12-16-open-2/`, and a run ID that already exists is refused.
+- **Files** are written only inside `runs/2026-12-17-open-2/`, and a run ID that already exists is refused.
 - **When:** the student's choice. The verdicts must come within 6 hours of the check, so it should run when the student can read the four pages and decide the same evening.
 
 ## The command
 
 ```bash
-python3 -B -m fineprint liveness --run-id 2026-12-16-open-2 --approve 2026-12-16-open-2:5 --results runs/2026-12-14-heldout-1
+python3 -B -m fineprint liveness --run-id 2026-12-17-open-2 --approve 2026-12-17-open-2:5 --results runs/2026-12-14-heldout-1
 ```
 
 ## After the check (offline: no network, no model call)
@@ -44,20 +44,22 @@ python3 -B -m fineprint liveness --run-id 2026-12-16-open-2 --approve 2026-12-16
 1. **Propose.** Four new pages, laid out as L1's were (L01 to L18, L19 to L33, L35 to L49, L52 to L59). Each expires 24 hours after it is issued:
 
    ```bash
-   python3 -B -m fineprint propose --results runs/2026-12-14-heldout-1 --open-status runs/2026-12-16-open-2
+   python3 -B -m fineprint propose --results runs/2026-12-14-heldout-1 --open-status runs/2026-12-17-open-2
    ```
 
-   The pages are `proposals/2026-12-16-open-2-p1` to `-p4`: a `.json` file, with the page itself as `.md`.
+   The pages are `proposals/2026-12-17-open-2-p1` to `-p4`: a `.json` file, with the page itself as `.md`.
 
 2. **Read.** The student reads each page, either in the terminal with `review` or as the page's `.md` file in the app's file pane. The `.md` holds the same bytes, and `review` prints the SHA-256 to decide on.
 
 3. **Verdicts, in the student's words.** In the chat, the student sends Claude Code one verdict per posting: approve, refuse or defer. For each posting they approve that carries "sponsorship: I cannot tell whether this role offers sponsorship.", they also say whether they accept not knowing. Claude Code copies that message into `APPROVALS.md` unchanged and fills the verdicts into one `gate-decide` command per page:
 
    ```bash
-   python3 -B -m fineprint gate-decide --proposal proposals/2026-12-16-open-2-p1.json --fingerprint SHA256-OF-THE-PAGE --verdict "BOARD KEY=approve|refuse|defer" --acknowledge "BOARD KEY" --approver "Suketh Reddy Produtoor"
+   python3 -B -m fineprint gate-decide --proposal proposals/2026-12-17-open-2-p1.json --fingerprint SHA256-OF-THE-PAGE --verdict "BOARD KEY=approve|refuse|defer" --acknowledge "BOARD KEY" --approver "Suketh Reddy Produtoor"
    ```
 
    `--acknowledge` appears only for an approved posting whose sponsorship unknown the student accepts. Without it, the gate defers that posting.
+
+   The student sent their verdicts at 12:01:50 EST on 2026-12-17, before approving this request. Claude Code fills them in once the new pages exist, and the student checks each page's open status before running the commands.
 
 4. **Decide.** The student runs `review` and then `gate-decide` for each page, in their own terminal. Claude Code runs neither.
 
