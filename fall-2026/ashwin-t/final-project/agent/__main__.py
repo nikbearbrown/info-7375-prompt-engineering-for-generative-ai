@@ -51,6 +51,17 @@ def main(argv=None):
     run_cmd.add_argument("--transcript-dir", default=None)
     run_cmd.add_argument("--step-budget", type=int, default=loop_module.DEFAULT_STEP_BUDGET)
     run_cmd.add_argument("--time-budget", type=float, default=loop_module.DEFAULT_TIME_BUDGET_S)
+    run_cmd.add_argument(
+        "--per-call-timeout", type=float,
+        default=loop_module.DEFAULT_PER_CALL_TIMEOUT_S,
+        help="wall-clock deadline for any ONE model call; the call actually "
+             "gets the smaller of this and the time left in the run",
+    )
+    run_cmd.add_argument(
+        "--strict", action="store_true",
+        help="fail loudly instead of degrading to replay when the live model "
+             "is unreachable. Use for anything whose numbers will be reported",
+    )
     run_cmd.add_argument("--evidence-root", default="evidence")
     run_cmd.add_argument("--quiet", action="store_true")
 
@@ -98,6 +109,8 @@ def _cmd_run(args):
         transcript_dir=args.transcript_dir,
         step_budget=args.step_budget,
         time_budget_s=args.time_budget,
+        per_call_timeout_s=args.per_call_timeout,
+        strict=args.strict,
         evidence_root=args.evidence_root,
     )
     if not args.quiet:
