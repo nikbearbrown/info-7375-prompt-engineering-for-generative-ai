@@ -1,0 +1,36 @@
+"""Clean-copy feedback (CONTRACT.md section 8, option A): which of the checks' rules flag rows of the development clean
+copy, and how many, plus column-level failures and crashes. Counts only, never row numbers, and nothing about planted
+defects. The same content explain_clean.py gave the November runs, for any clean copy.
+"""
+import importlib.util
+from pathlib import Path
+
+import pandas as pd
+from pandera.errors import SchemaErrors
+
+
+def clean_flags(checks, clean):
+    try:
+        spec = importlib.util.spec_from_file_location("checks_under_test", str(checks))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        schema = mod.schema
+    except Exception as e:
+        return {"distinct_rows_flagged": 0, "per_rule": [],
+                "column_level": [{"column": "-", "check": "loading the checks", "failure": f"{type(e).__name__}: {str(e)[:160]}"}]}
+    df = pd.read_parquet(clean)
+    try:
+        schema.validate(df, lazy=True)
+        return {"distinct_rows_flagged": 0, "per_rule": [], "column_level": []}
+    except SchemaErrors as e:
+        fc = e.failure_cases
+        rows = fc[fc["index"].notna()]
+        per = rows.groupby("check")["index"].nunique().sort_values(ascending=False)
+        col = fc[fc["index"].isna()]
+        return {"distinct_rows_flagged": int(rows["index"].nunique()),
+                "per_rule": [{"check": str(k), "rows": int(n)} for k, n in per.items()],
+                "column_level": [{"column": str(r["column"]), "check": str(r["check"]), "failure": str(r["failure_case"])[:200]}
+                                 for _, r in col.iterrows()]}
+    except Exception as e:
+        return {"distinct_rows_flagged": 0, "per_rule": [],
+                "column_level": [{"column": "-", "check": "running the checks", "failure": f"{type(e).__name__}: {str(e)[:160]}"}]}
