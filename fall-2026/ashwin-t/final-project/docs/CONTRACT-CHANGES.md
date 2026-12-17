@@ -915,3 +915,62 @@ absent the interface renders the absence; `UNSCORED` is a visual state with no n
 the baseline arm reads `NOT RUN` rather than zero.
 
 Plan: [docs/FRONTEND-PLAN.md](FRONTEND-PLAN.md).
+
+---
+
+## C-015 — a fingerprint mismatch spends the approval permanently
+
+**CONTRACT 2.4 says:** release recomputes the fingerprint and refuses on any difference, and "a
+fresh approval is required."
+
+**What it did not say, and what the code therefore did not do:** whether the *same* approval
+becomes usable again once the difference goes away. It did. Demonstrated end to end before the
+fix, on a copy of the real run:
+
+```
+show -> approve ap-0001 -> plant a change in a cited span -> release REFUSED
+     -> restore the bytes -> release SUCCEEDED, on ap-0001
+```
+
+Nobody looked at anything between the refusal and the release. The gate treated "the fingerprint
+matches again" as "the approval still stands". That is the one piece of reasoning CONTRACT 2.4
+refuses to do everywhere else: it says *for any reason* and makes no attempt to classify a change
+as benign. **Undoing a change is still a change having happened**, and a signature given before it
+happened cannot speak to what happened after.
+
+**The rule:** an approval that has been refused at release for `fingerprint_changed` is **spent**.
+Release refuses it from then on, whatever the live state, and a fresh `show` + `approve` is the
+only way forward. Raised by Ashwin on 2026-12-17: *"I want a detected fingerprint mismatch to
+permanently invalidate that specific approval. Restoring the original evidence should still
+require fresh human review and approval."*
+
+**Where the fact lives: nowhere new.** It is derived from the append-only gate log, which already
+records every refusal with its `approval_id`. `gate._spent_approvals()` reads the log;
+`gate.approval_is_spent()` is the public question. No flag is written, no `ap-0001.revoked.json`
+is created, and the approval record on disk is never rewritten.
+
+**Rejected alternative:** a `spent: true` flag on the approval record, or a sibling revocation
+file. Either is a second source of truth about whether a signature is still good, and it would be
+the first thing a determined caller deleted. A derived fact cannot drift from the history it
+describes, and it cannot be removed without removing the refusal itself from an append-only log.
+
+**Only drift spends an approval.** `SPENDING_REASONS` is `{"fingerprint_changed"}` and nothing
+else. An expired window is a reason to ask again, not evidence that the world moved underneath
+the signature; an ungrounded action is a property of the proposal rather than of the approval.
+Burning a signature for either would punish the reviewer for the clock.
+
+**Check order:** the spent check runs **before** the window check. A spent approval is dead
+whether or not its window is open, and reporting `window_expired` for one would name the less
+specific truth.
+
+**What this does to the live tree:** `ap-0001` — Ashwin's real approval of
+`dev-stale-cache-01-live-06`, refused at 17:11:38Z for `fingerprint_changed` — **is now
+permanently spent**. Restoring the planted evidence will not bring it back. Nothing was written to
+make that true; it follows from the log entry that was already there.
+
+**A test it invalidated.** `test_changedemo.test_release_succeeds_once_the_evidence_is_back`
+asserted the hole. It was written by me on 2026-12-17, passed, and was wrong. It is now
+`test_restoring_the_evidence_does_not_revive_the_approval`, with the original intent recorded in
+its docstring rather than deleted.
+
+Reproduction and rules: `tests/test_spent_approvals.py`, 26 tests.

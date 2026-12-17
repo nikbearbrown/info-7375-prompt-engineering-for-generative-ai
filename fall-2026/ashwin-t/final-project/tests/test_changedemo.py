@@ -317,14 +317,40 @@ class TheGateRefusesAfterTheChange(DemoCase):
         self.assertIn(record["fingerprint_after"][: gate.FINGERPRINT_PREFIX_LEN], message)
         self.assertIn("Nothing released", message)
 
-    def test_release_succeeds_once_the_evidence_is_back(self):
+    def test_restoring_the_evidence_does_not_revive_the_approval(self):
+        """C-015. This test used to assert the opposite, and was wrong.
+
+        As first written it read "release succeeds once the evidence is
+        back", which is precisely the hole C-015 closes: the signature was
+        given against a fingerprint, the fingerprint moved, and putting the
+        bytes back was treated as putting the approval back. Nobody looked at
+        anything in between. The full reproduction lives in
+        tests/test_spent_approvals.py.
+        """
         self.approve()
         self.plant()
         with self.assertRaises(gate.GateRefused):
             gate.release(self.run_id, root=self.root, now=T0 + timedelta(minutes=5))
         changedemo.restore(self.run_id, root=self.root)
-        record = gate.release(self.run_id, root=self.root, now=T0 + timedelta(minutes=6))
-        self.assertTrue(record)
+
+        # The bytes match the approved fingerprint again.
+        self.assertTrue(changedemo.status(self.run_id, self.root)["matches"])
+
+        with self.assertRaises(gate.GateRefused) as caught:
+            gate.release(self.run_id, root=self.root, now=T0 + timedelta(minutes=6))
+        self.assertIn("cannot be used again", str(caught.exception))
+
+    def test_release_succeeds_on_a_fresh_approval_after_the_restore(self):
+        self.approve()
+        self.plant()
+        with self.assertRaises(gate.GateRefused):
+            gate.release(self.run_id, root=self.root, now=T0 + timedelta(minutes=5))
+        changedemo.restore(self.run_id, root=self.root)
+        gate.show(self.run_id, root=self.root, now=T0 + timedelta(minutes=6))
+        self.approve(now=T0 + timedelta(minutes=7))
+        self.assertTrue(
+            gate.release(self.run_id, root=self.root, now=T0 + timedelta(minutes=8))
+        )
 
     def test_the_refusal_is_recorded_in_the_gate_log(self):
         self.approve()

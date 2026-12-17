@@ -86,8 +86,12 @@ __all__ = [
     "WINDOW",
     "FINGERPRINT_PREFIX_LEN",
     "show",
+    "evidence",
     "approve",
     "release",
+    "read_log",
+    "approval_is_spent",
+    "SPENDING_REASONS",
     "main",
 ]
 
@@ -876,6 +880,79 @@ def approve(
 # ---------------------------------------------------------------------------
 
 
+#: Refusal reasons that permanently spend the approval they name (C-015).
+#: Only fingerprint drift is on this list.  An expired window is a reason to
+#: ask again, not evidence that the world moved underneath the signature, and
+#: an ungrounded action is a property of the proposal rather than of the
+#: approval -- neither should burn a signature that is otherwise sound.
+SPENDING_REASONS = frozenset({"fingerprint_changed"})
+
+
+def read_log(root: Any = None) -> List[Dict[str, Any]]:
+    """Every entry in the append-only gate log, in file order.
+
+    Reading only.  Unparseable lines are skipped rather than raising: the log
+    is evidence, and one bad line must not make the rest unreadable.
+    """
+    path = os.path.join(str(root or PROJECT_ROOT), GATE_LOG)
+    entries: List[Dict[str, Any]] = []
+    if not os.path.exists(path):
+        return entries
+    with open(path, "r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                parsed = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(parsed, Mapping):
+                entries.append(dict(parsed))
+    return entries
+
+
+def _spent_approvals(
+    root: Any, run_id: str, proposal_id: str
+) -> Dict[str, List[str]]:
+    """approval_id -> the timestamps at which it was refused for drift.
+
+    Derived from the gate log rather than stored anywhere new.  That is the
+    whole design: the log already records every refusal, it is append-only,
+    and a fact derived from it cannot be lost, forged separately, or fall out
+    of step with the history it describes.  A second file saying "this
+    approval is dead" would be a second source of truth, and the first thing
+    a determined caller would delete.
+    """
+    spent: Dict[str, List[str]] = {}
+    for entry in read_log(root):
+        if entry.get("event") != "refused" or entry.get("step") != "release":
+            continue
+        if entry.get("reason") not in SPENDING_REASONS:
+            continue
+        if entry.get("run_id") != run_id or entry.get("proposal_id") != proposal_id:
+            continue
+        approval_id = entry.get("approval_id")
+        if isinstance(approval_id, str):
+            spent.setdefault(approval_id, []).append(str(entry.get("at")))
+    return spent
+
+
+def approval_is_spent(run_id: str, approval_id: str, *, root: Any = None) -> bool:
+    """Whether this approval has been burned by a fingerprint mismatch.
+
+    Public because the read-only adapter and the console need to say so
+    without re-deriving the rule, and two implementations of "is this
+    approval still usable" would eventually disagree.
+    """
+    proposal_path = os.path.join(run_dir(run_id, root), PROPOSAL_FILE)
+    try:
+        proposal = _read_json(proposal_path, PROPOSAL_FILE)
+    except GateRefused:
+        return False
+    return approval_id in _spent_approvals(root, run_id, proposal.get("proposal_id"))
+
+
 def _latest_approval(root: Any, run_id: str, proposal_id: str) -> Dict[str, Any]:
     folder = os.path.join(str(root or PROJECT_ROOT), APPROVALS_DIR)
     best = None
@@ -930,6 +1007,39 @@ def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) ->
     folder = run_dir(run_id, root)
     proposal = _read_json(os.path.join(folder, PROPOSAL_FILE), PROPOSAL_FILE)
     approval = _latest_approval(root, run_id, proposal["proposal_id"])
+
+    # C-015: an approval that has already been refused for a changed
+    # fingerprint is SPENT, and putting the bytes back does not un-spend it.
+    #
+    # Before this, restoring the evidence made the old signature work again:
+    # approve, change a cited line, get refused, change it back, release --
+    # and the release went through on the original approval with no human
+    # having looked at anything in between.  Demonstrated end to end in
+    # tests/test_spent_approvals.py.  The window check is deliberately *after*
+    # this one: a spent approval is dead whether or not its window is open.
+    spent = _spent_approvals(root, run_id, proposal["proposal_id"])
+    if approval.get("approval_id") in spent:
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "release",
+                "reason": "approval_spent",
+                "proposal_id": proposal["proposal_id"],
+                "approval_id": approval.get("approval_id"),
+                "spent_by": sorted(spent[approval["approval_id"]]),
+            },
+            at,
+        )
+        raise GateRefused(
+            "approval %s was already refused for a changed fingerprint and "
+            "cannot be used again, even though the state now matches. "
+            "Restoring evidence is not a substitute for a person looking at "
+            "it: collect again, propose again, approve again."
+            % approval.get("approval_id"),
+            EXIT_REFUSED,
+        )
 
     expires = parse_iso(approval["window_expires_at"])
     if at > expires:
