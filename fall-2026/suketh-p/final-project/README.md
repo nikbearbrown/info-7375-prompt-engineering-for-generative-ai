@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-17, 12:17 EST)
+## Where it stands (2026-12-17, 13:07 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 383 tests ([log](evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
@@ -29,16 +29,22 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 - **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)).
 - **This README's commands.** Run as written, each printed what this README says it should:
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt));
-  - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)).
+  - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)), and again at commit `2d2f2006` on 2026-12-17 ([log](evidence/test-runs/2026-12-17-fresh-clone-from-github.txt)).
 - **Stranger run.** On 2026-12-15, a classmate who did not help build Fine Print followed this README from a clean copy at commit `2232bbc2` with Python 3.13.3. Every command printed what this README says. Running the replay again with the same run ID was refused, as designed, so the README now shows which value to change for a second run ([STRANGER-RUN.md](STRANGER-RUN.md)).
 - **Open-status checks.** Two, each approved by the student and limited to 5 read-only requests ([approvals/APPROVALS.md](approvals/APPROVALS.md)):
   - L1, on 2026-12-15 at 20:03 EST: all 14 postings that need a verdict were open ([runs/2026-12-15-open-1/open-status.json](runs/2026-12-15-open-1/open-status.json)). Its four review pages expired on 2026-12-16 at 20:03 EST with no decision.
   - L2, on 2026-12-17 at 12:09 EST: all 14 were still open ([runs/2026-12-17-open-2/open-status.json](runs/2026-12-17-open-2/open-status.json)). Fine Print then made four new review pages ([proposals/](proposals/)).
 - **Gate session.** On 2026-12-17 the student gave a verdict on each of the 14 postings, then ran each page's `review` and `gate-decide` in their own terminal, from 12:11 to 12:12 EST. All four decisions were accepted: 9 postings shortlisted, 4 refused and 1 deferred ([shortlist/shortlist.json](shortlist/shortlist.json), [proposals/decisions.jsonl](proposals/decisions.jsonl)). Every shortlisted posting has a sponsorship unknown, which the student accepted. Their verdicts, word for word, and how they reached the gate are in [approvals/APPROVALS.md](approvals/APPROVALS.md).
+- **Audit correction.** Later on 2026-12-17 the student withdrew L01 from the working shortlist. They stand by its label, ruled out: the posting asks for a full-time start right away, and Alex can start on 15 January 2027. The gate's records still show the approval, as the student asked, and the held-out score is unchanged. The working shortlist is 8 postings ([shortlist/README.md](shortlist/README.md)).
+- **Packet.** The Chapter 15 packet is in [packet/](packet/): the [brief](packet/brief.md), [data boundary](packet/data-boundary.md), [action-surface map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [premortem](packet/pre-mortem.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md) and [transfer reflection](packet/transfer-reflection.md), with Claude Code's comparison of the options, [Memo A](packet/memo-a.md).
+  - The premortem and the transfer reflection are the student's words. The student decided to defer live use and keep Fine Print as an offline course prototype.
+  - Claude Code drafted the other seven from the record on 2026-12-17, after the build. The student has not yet confirmed them.
+  - What Fine Print is built from, and who wrote what: [SOURCES.md](SOURCES.md).
+- **Not done yet:** the audit's read-only review and the student's audit note, the demo recording, and carrying out the student's decision about what stays public (see "Data and privacy").
 
 ## What changed since the October pitch
 
-- **A fictional person.** Fine Print reads postings for Alex, a fictional persona, as the brief's privacy rule asks. Alex's background was made up on the student's instruction ("Make them up"): an MS in Information Systems (December 2026), 24 months of full-time work and a 12-month co-op. See [persona/alex_background.json](persona/alex_background.json).
+- **A fictional person.** Fine Print reads postings for Alex, a fictional persona, as the brief's privacy rule asks. Alex's experience was made up on the student's instruction ("Make them up"): 24 months of full-time work and a 12-month co-op. Alex's degree, an MS in Information Systems (December 2026), and location are the student's own, kept only in a common form, because the student's rules are written around them. See [persona/alex_background.json](persona/alex_background.json).
 - **Claude chooses, code decides.** The student chose "Option 2: Claude chooses" on 2026-12-12.
   - Claude picks actions from a fixed menu: record, abstain, lookup, escalate or finish.
   - Code applies the student's twelve rules ([CONTRACT.md](CONTRACT.md)) to decide the outcome.
@@ -68,7 +74,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 
 - **Python 3.10 or newer**, standard library only. Tested with Python 3.10.19, 3.12.7, 3.13.3 and 3.14.6 on macOS.
 - **git 2.27 or newer**, for the clone below.
-- **Live runs only:** Claude Code's `claude` command, signed in. Only the student runs these, each with a dated approval. Replaying a run, scoring it and running the tests need neither `claude` nor a network connection.
+- **Live runs only:** Claude Code's `claude` command, signed in. Each live run needs the student's dated approval, committed before it runs. Claude Code ran the recorded ones on the student's machine ([packet/gates.md](packet/gates.md)). Replaying a run, scoring it and running the tests need neither `claude` nor a network connection.
 
 ## Get it: this folder only
 
@@ -151,8 +157,10 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 ## Data and privacy
 
 - **Postings:** public job postings from nine employers, taken from their public Greenhouse and Ashby job-board APIs. They were captured once, with the student's approval, and saved exactly as the APIs returned them.
-- **Alex** is fictional. No real person's data is used, and the student's résumé is not in this repository.
+- **Alex** is fictional. Two of Alex's values, the degree and the location, are the student's own, kept only in a common form ([persona/alex_background.json](persona/alex_background.json), `sources`). The rest is made up or the student's stated assumption. No other real person's data is used, and the student's résumé is not in this repository.
 - Fine Print never applies, emails, messages or signs in anywhere.
+- **What Claude is sent:** the posting's text, with Fine Print's instructions and what is settled so far. Alex's background is never sent; code compares the extracted requirements with it on this computer ([packet/data-boundary.md](packet/data-boundary.md)).
+- **What stays public: decided, not yet carried out.** On 2026-12-17 the student decided to keep three things out of the public release: the boards' raw answers, the full-text labelling page, and the saved prompts that hold complete postings. Their reasons, and what the change would touch, are in [SOURCES.md](SOURCES.md), section 4. Those files are still in this folder and in the branch's history.
 
 ## Folder map
 
@@ -170,8 +178,9 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `labels/`: the labelling page, the label template and the student's labels (`labels.tsv`).
 - `approvals/`: each request and the student's approval for each live step.
 - `proposals/`: the gate's review pages and the log of every decision (`decisions.jsonl`).
-- `shortlist/`: the postings the student approved at the gate (`shortlist.json`).
+- `shortlist/`: the postings the student approved at the gate (`shortlist.json`), and the working shortlist after the audit correction ([shortlist/README.md](shortlist/README.md)).
 - `STRANGER-RUN.md`: the stranger run, with the walkthrough word for word.
 - `evidence/test-runs/`: every test run's log.
-- `packet/`: the packet documents written so far.
+- `packet/`: the Chapter 15 packet. The audit note is not written yet.
+- `SOURCES.md`: what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the licences.
 - `FRICTIONAL.md`: the student's journal.

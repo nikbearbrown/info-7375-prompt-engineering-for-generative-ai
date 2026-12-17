@@ -1,0 +1,315 @@
+# Evidence
+
+Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.**
+
+This page has two parts:
+
+- **Section 1** is the claim-to-evidence graph. Each central claim about Fine Print gets five things: the mechanism that produced it, the file that records it, the check that tested it, who owns the decision, and the gap the check leaves.
+- **Section 2** lists the commands behind those claims and what each printed. It sorts them by the five kinds of evidence Chapter 15 separates. Each command is copied from the log named beside it.
+
+Nothing was run for this page. Every fact comes from a file in this folder or from git.
+
+The residual gaps in section 1 are raw material for the sign-off's "Not checked" line. That sign-off is the student's, in packet/audit-note.md, which is not written yet.
+
+Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made to be caught. SYNTHETIC marks a posting written for a test. SIMULATED marks a test's own stand-in input.
+
+## 1. Claims and their evidence
+
+| # | Claim | Kinds of evidence (section 2) |
+|---|---|---|
+| 1.1 | The loop has exits and a budget | code, fixture output, model output |
+| 1.2 | The tool policy is enforced in code | code, fixture output, external behaviour |
+| 1.3 | The labels were fixed before any model output existed | human observation, git |
+| 1.4 | The held-out run fails rule 10: 17 of 19 | model output, scored by code |
+| 1.5 | No unsupported clearance, no false exclusion | model output, scored by code |
+| 1.6 | Every accepted quote was found again: 57 | fixture output on model output |
+| 1.7 | Six PLANTED deliberate faults were all caught | fixture output |
+| 1.8 | The controlled failure was predicted, triggered, caught and recovered | human observation, fixture output |
+| 1.9 | The replay repeats the held-out decisions | fixture output |
+| 1.10 | Each gate decision is bound to the page reviewed | code, fixture output, human observation |
+| 1.11 | The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8 | human observation |
+| 1.12 | The README works from a fresh clone | fixture output |
+| 1.13 | A classmate ran Fine Print from the README | human observation |
+
+### 1.1 The loop has exits and a budget
+
+- **Mechanism.**
+  - `read_posting` in [fineprint/loop.py](../fineprint/loop.py) ends on one of six exits: resolved, escalated, budget-exhausted, model-error, refused or call-failed.
+  - Each posting gets at most 4 model calls (`DEFAULT_BUDGET`).
+  - A run stops at the approval's call limit, at 150 calls in a UTC day, after 60 postings or after 60 minutes. It also stops at once on a failed call ([fineprint/run.py](../fineprint/run.py), its opening note).
+- **Evidence.**
+  - Tests drive each exit with SIMULATED replies, among them `test_budget_exhausted_leaves_unresolved`, `test_two_bad_replies_in_a_row_is_model_error`, `test_two_fully_refused_turns_is_refused` and `test_lookup_gone_escalates` ([tests/test_fp_loop.py](../tests/test_fp_loop.py)).
+  - The run's limits have tests too: `test_call_limit_stops_with_budget_exhausted`, `test_day_cap` and `test_time_limit_stops_incomplete` ([tests/test_fp_run.py](../tests/test_fp_run.py)).
+  - In live use, dev-1's first posting ended call-failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
+- **Check.** All 383 tests passed on Python 3.10, 3.12, 3.13 and 3.14 ([log](../evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)).
+- **Decision owner.** The student, who set each run's call limit in their approval ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
+- **Residual gap.** Four live runs finished: dev-2, dev-3, dev-4 and the held-out run. In all of them, each of the 120 postings ended resolved after one call, with no refusal and no lookup (each run's `RESULTS.md` and `results.json`). So escalated, budget-exhausted, model-error and refused were reached only in tests and PLANTED runs. Only call-failed happened live, once, in dev-1.
+
+### 1.2 The tool policy is enforced in code
+
+- **Mechanism.**
+  - `check_action` in [fineprint/policy.py](../fineprint/policy.py) checks every action before it runs. An action off the menu is refused. `finish` is refused while anything is unresolved. A lookup needs an approval, goes only to the posting's own Greenhouse address, and happens at most once per posting.
+  - `NetworkPolicy` in the same file allows only an HTTPS GET, to two hosts, to the run's approved endpoints, within the approved request limit. It lets a network command write only inside `runs/<ID>/`.
+- **Evidence.**
+  - Tests: [tests/test_fp_actionpolicy.py](../tests/test_fp_actionpolicy.py) (9) and [tests/test_fp_policy.py](../tests/test_fp_policy.py) (11).
+  - The capture used `9 of 9 approved requests` ([console](../evidence/live/2026-12-13-capture-1-console.txt)).
+  - Each open-status check used `5 of 5 approved requests` ([L1](../evidence/live/2026-12-15-open-1-console.txt), [L2](../evidence/live/2026-12-17-open-2-console.txt)).
+- **Check.** The same test suite, and the request count each network command printed.
+- **Decision owner.** The student, who approved each network step and its limit.
+- **Residual gap.**
+  - Every model run approved 0 lookups (each run's `RESULTS.md`). So the lookup path ran only in tests and in PLANTED deliberate case 5.
+  - No live reply asked for an action off the menu or for an early `finish`.
+  - The `claude` command opens its own connections. `NetworkPolicy` does not govern them. Only the call limits and the day cap bound them.
+
+### 1.3 The labels were fixed before any model output existed
+
+- **Mechanism.**
+  - The labels were committed.
+  - Each run records the labels file's SHA-256 before it reads a posting.
+  - The scorer passes a run only with that same file ([fineprint/run.py](../fineprint/run.py), its opening note).
+- **Evidence.**
+  - `8d8d0366` added the 60 labels, and `bfbf4076` added the controlled-failure label. Both are dated 10:07:04 on 2026-12-14.
+  - The first model call started at 15:49:07Z (10:49:07 EST) that day, and it failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
+  - The held-out report says "Labels: pass" ([eval/REPORT.md](../eval/REPORT.md)).
+- **Check.** The commit times in git. The same labels SHA-256 (`fd6353b4…`) appears in the `RESULTS.md` of all five model runs and in each score page.
+- **Decision owner.** The student, whose labels they are.
+- **Residual gap.**
+  - Before labelling, the student saw the sample's overall counts, but no model output ([README.md](../README.md), "Labels").
+  - How the labels were filled in is not yet recorded ([SOURCES.md](../SOURCES.md), section 4).
+  - Claude Code had seen all 60 labels, held-out included, when it drafted the prompt changes ([eval/LIMITS.md](../eval/LIMITS.md), point 8).
+
+### 1.4 The held-out run fails rule 10: 17 of 19 scored rows agree, with 18 needed
+
+- **Mechanism.**
+  - Prompt fp-3 was frozen at 17:49 on 2026-12-14 ([approvals/APPROVALS.md](../approvals/APPROVALS.md), H1) and committed as `7dcebdf4` at 17:50:32 ([eval/frozen-prompt.json](../eval/frozen-prompt.json)).
+  - A held-out run is refused unless that file matches the prompt (`_check_frozen_prompt` in [fineprint/run.py](../fineprint/run.py)).
+  - Run H1 read the 30 held-out postings once. `score` then applied the student's rule 10.
+- **Evidence.** [eval/REPORT.md](../eval/REPORT.md), H1's [console](../evidence/live/2026-12-14-heldout-1-console.txt) and its [score console](../evidence/live/2026-12-14-heldout-1-score-console.txt).
+- **Check.** The scorer, against the labels. The replay (1.9) repeats the decisions.
+- **Decision owner.** The student, who wrote rule 10 and the labels.
+- **Residual gap.**
+  - Only 19 rows are scored. The 11 rows the student labelled needs a person are left out ([eval/REPORT.md](../eval/REPORT.md)).
+  - With 19 rows, Claude Code's calculation puts a 95% interval at about 69% to 97% ([eval/LIMITS.md](../eval/LIMITS.md), point 2).
+  - One person labelled every row (point 7). Each posting was read once (point 6).
+
+### 1.5 No unsupported clearance and no false exclusion on the held-out postings
+
+- **Mechanism.** The scorer's rule 10 lines.
+- **Evidence.** [eval/REPORT.md](../eval/REPORT.md): "Unsupported clearances: pass. None." and "False exclusions: pass. 0; at most one is allowed."
+- **Check.** The scorer, against the labels.
+- **Decision owner.** The student.
+- **Residual gap.**
+  - The 30 held-out labels are 17 ruled out, 11 needs a person and 2 worth a look (`labels/labels.tsv` with `eval/sample.json`). So "no false exclusion" rests on 2 postings, L45 and L53, and "no unsupported clearance" rests on 17.
+  - The gate asks no verdict on a posting Fine Print rules out. A false exclusion reaches the student only as a "ruled out: no verdict needed" section on the review page ([casebook](../eval/controlled-failure/README.md), parts 6 and 8).
+
+### 1.6 Every accepted quote was found again in the saved postings: 57 rechecked
+
+- **Mechanism.** [fineprint/recheck.py](../fineprint/recheck.py) imports nothing from `fineprint` or `jobwatch`. It rebuilds each posting's text from the raw capture and looks for each accepted quote there.
+- **Evidence.** [eval/REPORT.md](../eval/REPORT.md): "57 rechecked".
+- **Check.** This second reader is separate from the record check (`check_record` in [fineprint/checks.py](../fineprint/checks.py)), so a fault in one need not hide in the other.
+- **Decision owner.** The student, whose rule 10 fails a run on any accepted misquote.
+- **Residual gap.** A quote that is found was not necessarily read correctly. The controlled failure's quote was exact, and only its strength was wrong (1.8).
+
+### 1.7 Six PLANTED deliberate faults were all caught
+
+- **Mechanism.** `deliberate` sends PLANTED replies and lookup answers through the real code, with no model call.
+- **Evidence.**
+  - [runs/2026-12-14-deliberate-1/DELIBERATE.md](../runs/2026-12-14-deliberate-1/DELIBERATE.md) and its [console](../evidence/live/2026-12-14-deliberate-1-console.txt).
+  - The six picks are in [eval/deliberate/cases.json](../eval/deliberate/cases.json), committed as `dbeb2826` at 18:12:18 on 2026-12-14, before the held-out run.
+- **Check.** Each case names its own check: the record check, rule 3's flag, rule 5's sentence, the gate on a 404, or the scorer with the student's label.
+- **Decision owner.** The student, whose rule 10 needs every planted fault caught. Claude Code picked the cases (`written_by` in `cases.json`).
+- **Residual gap.**
+  - A planted fault shows what the code does with that fault, not how often Claude makes it.
+  - Case 3 was handled "NO": in dev-4, the real reading recorded L30's education line as required, and the label says either_or.
+  - Cases 2 and 5 name no real reading, so how one would handle them is not known.
+
+### 1.8 The controlled failure was predicted, triggered, caught and recovered
+
+- **Mechanism.** `controlled-failure` sends one PLANTED reply on one SYNTHETIC posting through the real loop, the record check, `decide` and the scorer. Rule 3's new words came tests-first.
+- **Evidence.** The [casebook](../eval/controlled-failure/README.md) records each step:
+  - the premortem, `5eb5ed34`, 15:28:03 on 2026-12-13;
+  - the student's label, `bfbf4076`, 10:07:04 on 2026-12-14;
+  - the planted reply, `4e838ede`, 10:09:08;
+  - run cf-1, `2cbaf6ce`, 10:09:31: ruled out, a false exclusion;
+  - the failing tests, `04a5928e`, then the fix, `7ed4cfa5`;
+  - run cf-2, `56840d58`: worth a look, with rule 3's flag;
+  - the control, `21763988`: still ruled out;
+  - the student's review, by 10:48.
+- **Check.** The student's label, committed before the planted reply existed.
+- **Decision owner.** The student, who made the prediction, the label, the choice of recovery and the review.
+- **Residual gap.**
+  - The test used one SYNTHETIC posting, one line and one control.
+  - Rule 3's flag never fired on Claude's own replies in the live runs (casebook, part 8).
+
+### 1.9 The replay repeats the held-out decisions
+
+- **Mechanism.** `run --replay` reads the saved replies. It makes no model call and no request.
+- **Evidence.** The [replay log](../evidence/test-runs/2026-12-15-replay-fresh-copies.txt): `same decisions: yes` on Python 3.12.7, 3.10.19, 3.13.3 and 3.14.6, each in a fresh copy of the folder at `216d4e85`.
+- **Check.** Each replayed decision is compared with the original run's.
+- **Decision owner.** None named in the record. Claude Code ran the replays ([evidence/test-runs/README.md](../evidence/test-runs/README.md)).
+- **Residual gap.** The replay repeats the code, not Claude ([eval/LIMITS.md](../eval/LIMITS.md), point 6).
+
+### 1.10 Each gate decision is bound to the page the student reviewed
+
+- **Mechanism.** `review_page` in [fineprint/gate.py](../fineprint/gate.py) hashes the page's bytes with SHA-256. `decide` accepts nothing unless all of these hold:
+  - the fingerprint matches;
+  - the approver is the sole approver;
+  - the proposal is at most 24 hours old;
+  - the page has no accepted decision yet.
+
+  A posting is shortlisted only if all of these hold:
+  - it was approved and not ruled out;
+  - its open status was at most 6 hours old at the time of the decision;
+  - any sponsorship unknown was acknowledged.
+
+  Every decision, accepted or not, is appended to the decision log.
+- **Evidence.**
+  - [proposals/decisions.jsonl](../proposals/decisions.jsonl) holds 4 accepted decisions. Each one's `fingerprint` equals its `page_sha256`.
+  - [tests/test_fp_gate.py](../tests/test_fp_gate.py) has 18 tests.
+- **Check.** The SHA-256 of each committed page, `proposals/2026-12-17-open-2-p1.md` to `-p4.md`, equals its recorded fingerprint. Anyone can recompute it with `shasum -a 256`, without Fine Print's code.
+- **Decision owner.** The student, the sole approver (rule 11, [CONTRACT.md](../CONTRACT.md)).
+- **Residual gap.**
+  - The approver is a typed name, compared as text. The gate cannot tell who typed it.
+  - The verdicts were received by 12:01:50 on 2026-12-17, before L2 was approved and before its pages existed ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2).
+  - In the student's terminal, each `review` printed its page before the matching `gate-decide` ran ([gate console](../evidence/live/2026-12-17-open-2-gate-console.txt)). What the student read on screen is not recorded.
+
+### 1.11 The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8
+
+- **Mechanism.** An accepted `gate-decide` writes [shortlist/shortlist.json](../shortlist/shortlist.json).
+- **Evidence.**
+  - The student's verdicts, word for word, are in [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2.
+  - The commands and their output are in the [gate console](../evidence/live/2026-12-17-open-2-gate-console.txt).
+  - `shortlist.json` has 9 entries.
+- **Check.** The verdict message gives 9 approve, 4 refuse and 1 defer. The four decisions shortlisted 1, 3, 2 and 3 postings, refused 2, 1, 1 and 0, and deferred 0, 0, 0 and 1.
+- **Decision owner.** The student.
+- **Residual gap.**
+  - Claude Code ran neither command ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
+  - The console was rebuilt from the student's paste, with each prompt shown as `$ `.
+  - The postings were last found open between 12:09:32 and 12:09:38 on 2026-12-17. Nothing has checked them since ([eval/LIMITS.md](../eval/LIMITS.md), point 9).
+  - After the gate, the student withdrew L01 from the working shortlist in a dated audit correction, received by 12:49:52 on 2026-12-17 ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). `shortlist.json` and `decisions.jsonl` still list L01. [shortlist/README.md](../shortlist/README.md) gives the working shortlist of 8.
+
+### 1.12 The README works from a fresh clone
+
+- **Mechanism.** The README's commands, run exactly as written.
+- **Evidence.**
+  - The [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt), at `05df278d`, with Python 3.12.7: every command printed `exit=0`.
+  - The [second fresh-clone log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), at `2d2f2006` after the push of 12:25 on 2026-12-17, with Python 3.12.7: every command printed `exit=0` again.
+  - The [fresh-copy log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt), at `63844bc8`.
+- **Check.** The line each command printed, against the line the README says to expect.
+- **Decision owner.** None named in the record. Claude Code ran all three checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)).
+- **Residual gap.**
+  - The last recorded clone is at `2d2f2006`. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
+  - The README names macOS as the tested system. No run on Windows or Linux is recorded. The Windows lines rest on tests run on macOS (`tests/test_fp_portable.py`, [log](../evidence/test-runs/2026-12-13-windows-GREEN.txt)).
+
+### 1.13 A classmate ran Fine Print from the README
+
+- **Mechanism.** A stranger run by a classmate who did not help build Fine Print ([STRANGER-RUN.md](../STRANGER-RUN.md)).
+- **Evidence.** [STRANGER-RUN.md](../STRANGER-RUN.md) gives the walkthrough word for word, from the student's message, received by 20:22 on 2026-12-15. The classmate used a clean copy at `2232bbc2` and Python 3.13.3.
+- **Check.** Human observation: the classmate's report, passed on by the student.
+- **Decision owner.** The student.
+- **Residual gap.**
+  - No console log of that run is in the repository.
+  - The walkthrough gives no time and no operating system.
+
+## 2. Commands and observed results
+
+### 2.1 Code inspection
+
+Claude Code read these at commit `2d2f2006` on 2026-12-17.
+
+| What | Where | What the code says |
+|---|---|---|
+| Loop exits and budget | [fineprint/loop.py](../fineprint/loop.py): `EXITS`, `DEFAULT_BUDGET` | Six exits. 4 calls, 20 actions per call and 1 lookup per posting |
+| Run limits | [fineprint/run.py](../fineprint/run.py): `MAX_CALLS`, `DAY_CAP`, `MAX_POSTINGS`, `RUN_SECONDS` | 150 calls per approval at most, 150 calls per UTC day, 60 postings, 3,600 s |
+| Network hosts | [fineprint/policy.py](../fineprint/policy.py): `ALLOWED_HOSTS` | `boards-api.greenhouse.io` and `api.ashbyhq.com` only |
+| How Claude is called | [fineprint/transport.py](../fineprint/transport.py): `COMMAND` | `claude -p --model claude-opus-5-5` with `--tools ""`, so Claude gets no tools |
+| What Claude is shown | [fineprint/prompt.py](../fineprint/prompt.py), its opening note | The posting, as data. "Never Alex's background, and never an outcome" |
+| Who sets the outcome | [fineprint/decide.py](../fineprint/decide.py): `decide` | Only code. It reads a record's fields, "never the claim Claude wrote" |
+| Gate limits | [fineprint/gate.py](../fineprint/gate.py): `SOLE_APPROVER`, `MAX_POSTINGS`, `EXPIRY`, `OPEN_STATUS_MAX_AGE` | One approver, 8 postings per page, 24 hours, 6 hours. `_proposal_problems` compares the approver as text |
+| Quote recheck | [fineprint/recheck.py](../fineprint/recheck.py) | Imports nothing from `fineprint` or `jobwatch` |
+| Every way out of the program | `fineprint/transport.py`, `fineprint/__main__.py`, `jobwatch/net.py`, `scripts/check_carried.py` | A search for subprocess and connection calls finds only: `claude` (`ClaudeCode`, and `claude --version` in `_cli_version`); `net.https_get`, called for collect, lookups and liveness; and `git ls-tree` in `check_carried.py` |
+
+### 2.2 Deterministic fixture output
+
+| Command, as logged | Log | Observed |
+|---|---|---|
+| `python3 -B -W error -m unittest`, `python3.10 -B -W error -m unittest`, `python3.13 -B -W error -m unittest`, `python3.14 -B -W error -m unittest` | [committed-cases-test-GREEN](../evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt) | `Ran 383 tests` and `OK` on each |
+| `python3 -B -I scripts/check_carried.py` | the same log | `24 of 24 checks passed` |
+| `python3 -B -W error -m unittest tests.test_contract_student`, the student's tests, before `decide` and `gate` existed | [contract-student-RED](../evidence/test-runs/2026-12-13-contract-student-RED.txt) | `FAILED (errors=5)` |
+| `python3 -B -W error -m unittest -v tests.test_contract_student`, after the gate | [gate-GREEN](../evidence/test-runs/2026-12-13-gate-GREEN.txt) | `Ran 5 tests` and `OK` |
+| `python3 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level` | [2026-12-13-sample.txt](../evidence/sample/2026-12-13-sample.txt) | `drew 60 postings (keep 8, fill 22, reject 30)`. Drawn again on 3.10 and 3.14: `sample.json identical` |
+| `python3 -B -m fineprint freeze-prompt --out eval/frozen-prompt.json` | [freeze-prompt console](../evidence/live/2026-12-14-freeze-prompt-console.txt) | `freeze-prompt: prompt fp-3, SHA-256 ec8b4de8…; wrote eval/frozen-prompt.json` |
+| `python3 -B -m fineprint controlled-failure --run-id 2026-12-14-cf-1 --posting eval/controlled-failure/posting.json --reply eval/controlled-failure/planted-reply.json --label eval/controlled-failure/student-label.tsv` (SYNTHETIC posting, PLANTED reply) | [cf-1](../evidence/controlled-failure/2026-12-14-cf-1.txt) | `PLANTED Decision: ruled out`. The scorer: `a false exclusion (label worth a look, Fine Print ruled out)` |
+| `python3 -B -m fineprint controlled-failure --run-id 2026-12-14-cf-2 --posting eval/controlled-failure/posting.json --reply eval/controlled-failure/planted-reply.json --label eval/controlled-failure/student-label.tsv`, after the fix | [cf-2](../evidence/controlled-failure/2026-12-14-cf-2.txt) | `PLANTED Decision: worth a look`, and `PLANTED Flag: preferred wording recorded as a requirement` |
+| `python3 -B -m fineprint controlled-failure --run-id 2026-12-14-cf-control --posting eval/controlled-failure/control-posting.json --reply eval/controlled-failure/control-reply.json --unlabelled` | [cf-control](../evidence/controlled-failure/2026-12-14-cf-control.txt) | `PLANTED Decision: ruled out` |
+| `python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id 2026-12-14-deliberate-1` | [deliberate console](../evidence/live/2026-12-14-deliberate-1-console.txt) | `6 of 6 planted faults caught; handled by the real reading: 3 yes, 1 no, 2 not known` |
+| `python3 -B -W error scripts/recheck_saved_records.py runs/2026-12-14-dev-2`: dev-2's saved records, checked and decided again by the current code | [dev-2 recheck](../evidence/live/2026-12-14-dev-2-recheck.txt) | `30 postings read, 4 with changed flags`. L29, L36 and L42 went from worth a look to needs a person |
+| `python3 -B -m fineprint run --split held-out --run-id 2026-12-15-replay-python3 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv`, then the same command three times with `python3.10`, `python3.13` and `python3.14` in place of `python3`, under run IDs `2026-12-15-replay-python3.10`, `2026-12-15-replay-python3.13` and `2026-12-15-replay-python3.14` | [replay log](../evidence/test-runs/2026-12-15-replay-fresh-copies.txt) | `30 replayed` and `same decisions: yes`, four times |
+| The README's commands, from its `git clone` line onward, as copied in [artifact.md](artifact.md), 2.3 to 2.5 | [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) at `05df278d`; [the same on 2026-12-17](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt) at `2d2f2006` | Every command `exit=0`. The score printed `FAIL: 17 of 19 scored rows agree (18 needed)`, the expected held-out result |
+| `python3 -B -m fineprint propose --results runs/2026-12-14-heldout-1 --open-status runs/2026-12-17-open-2` | [propose console](../evidence/live/2026-12-17-open-2-propose-console.txt) | 4 pages, with 3, 4, 3 and 4 postings needing a verdict. Each page's SHA-256 printed |
+
+### 2.3 Model output
+
+Each live run called `claude -p` through the student's sign-in, within the approval it names. Claude Code ran each command on the student's machine after that approval was committed ([gates.md](gates.md), "Who decides"). Times come from the "Ran" lines in [approvals/APPROVALS.md](../approvals/APPROVALS.md). Each reply was saved under `runs/<ID>/replies/` before it was parsed.
+
+| Run, prompt | Command, as logged | Console | Observed | Ran |
+|---|---|---|---|---|
+| dev-1, fp-1 | `python3 -B -m fineprint run --split development --run-id 2026-12-14-dev-1 --approve 2026-12-14-dev-1:120 --labels labels/labels.tsv` | [log](../evidence/live/2026-12-14-dev-1-console.txt) | `error: L02: turn 1: the call to Claude failed: claude -p exited with code 1` (see 2.5). `used 1 of 120 approved model calls`. No model output | 10:49:07 to 10:49:08, 2026-12-14 |
+| dev-2, fp-1 | `python3 -B -m fineprint run --split development --run-id 2026-12-14-dev-2 --approve 2026-12-14-dev-2:119 --labels labels/labels.tsv` | [log](../evidence/live/2026-12-14-dev-2-console.txt) | `decisions: worth a look 3, ruled out 13, needs a person 14`. `used 30 of 119` | 14:21:29 to 14:24:43 |
+| dev-3, fp-2 | `python3 -B -m fineprint run --split development --run-id 2026-12-14-dev-3 --approve 2026-12-14-dev-3:119 --labels labels/labels.tsv` | [log](../evidence/live/2026-12-14-dev-3-console.txt) | `decisions: worth a look 0, ruled out 16, needs a person 14`. `used 30 of 119` | 16:00:46 to 16:03:50 |
+| dev-4, fp-3 | `python3 -B -m fineprint run --split development --run-id 2026-12-14-dev-4 --approve 2026-12-14-dev-4:89 --labels labels/labels.tsv` | [log](../evidence/live/2026-12-14-dev-4-console.txt) | `decisions: worth a look 2, ruled out 16, needs a person 12`. `used 30 of 89` | 17:35:09 to 17:38:19 |
+| heldout-1, fp-3 frozen | `python3 -B -m fineprint run --split held-out --run-id 2026-12-14-heldout-1 --approve 2026-12-14-heldout-1:120 --labels labels/labels.tsv` | [log](../evidence/live/2026-12-14-heldout-1-console.txt) | `decisions: worth a look 1, ruled out 16, needs a person 13`. `used 30 of 120` | 09:43:55 to 09:47:21, 2026-12-15 |
+
+**Calls, counted.** `state/fineprint.json` records 91 calls on the UTC day 2026-12-14 and 30 on 2026-12-15: 121 in all. 120 returned a reply, and dev-1's one call failed. All 121 saved reply files name the model `claude-opus-5-5`. Each reply also holds the `claude` command's reported cost, `total_cost_usd`: $4.43 for all 121, and $1.12 for the held-out run (Claude Code's sums, 2026-12-17).
+
+**Scored by code against the labels.** The scoring is deterministic, but what it scores is the model output above. `eval/DEV-1.md` to `DEV-3.md` score runs dev-2 to dev-4. Dev-1 has no score, because it read nothing.
+
+| Command, as logged | Console | Printed |
+|---|---|---|
+| `python3 -B -m fineprint score --run runs/2026-12-14-dev-2 --labels labels/labels.tsv --out eval/DEV-1.md` | [log](../evidence/live/2026-12-14-dev-2-score-console.txt) | `FAIL: 13 of 18 scored rows agree (17 needed)` |
+| `python3 -B -m fineprint score --run runs/2026-12-14-dev-3 --labels labels/labels.tsv --out eval/DEV-2.md` | [log](../evidence/live/2026-12-14-dev-3-score-console.txt) | `FAIL: 16 of 18 scored rows agree (17 needed)` |
+| `python3 -B -m fineprint score --run runs/2026-12-14-dev-4 --labels labels/labels.tsv --out eval/DEV-3.md` | [log](../evidence/live/2026-12-14-dev-4-score-console.txt) | `not passed (lines not checked): 17 of 18 scored rows agree (17 needed)` |
+| `python3 -B -m fineprint score --run runs/2026-12-14-heldout-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/REPORT.md` | [log](../evidence/live/2026-12-14-heldout-1-score-console.txt) | `FAIL: 17 of 19 scored rows agree (18 needed)` |
+
+### 2.4 Human observation
+
+| What | Where it is recorded | Observed |
+|---|---|---|
+| The student's contract | [CONTRACT.md](../CONTRACT.md), `bdaab510`, 14:04:27 on 2026-12-13 | Twelve rules. Rule 12 lists what Fine Print must never do |
+| The student's five tests | [tests/test_contract_student.py](../tests/test_contract_student.py), `80dfb316`, 14:17:28 on 2026-12-13 | Committed before the code they test: `decide` came at 15:57:40 (`c566ea67`), the gate at 21:09:08 (`6939cc01`) |
+| The student's premortem | [pre-mortem.md](pre-mortem.md), received at 13:21:43 on 2026-12-13, committed as `5eb5ed34` | Its header says it came before any Phase 2 code existed |
+| The student's labels | [labels/labels.tsv](../labels/labels.tsv), 60 rows, and label CF1, both committed at 10:07:04 on 2026-12-14 | How they were filled in is not yet recorded ([SOURCES.md](../SOURCES.md), section 4) |
+| The student's approvals | [approvals/APPROVALS.md](../approvals/APPROVALS.md), word for word | C1, D1, the dev-2 rerun, D2, D3, the freeze of fp-3, H1, L1 (moved once at the student's request) and L2 |
+| The student's review of the recovery | [approvals/APPROVALS.md](../approvals/APPROVALS.md), received by 10:48 on 2026-12-14 | "I accept the Rule 3 fix." |
+| The student's gate session | [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2: verdicts received by 12:01:50, the terminal paste by 12:14:17, on 2026-12-17. [Gate console](../evidence/live/2026-12-17-open-2-gate-console.txt), rebuilt from the paste | Four `review` commands (console lines 1, 298, 586 and 880), each followed by a `gate-decide` (lines 282, 570, 864 and 1085). Each `gate-decide` printed `accepted`, from 17:11:29Z to 17:12:12Z |
+| The classmate's run | [STRANGER-RUN.md](../STRANGER-RUN.md), received by 20:22 on 2026-12-15 | 383 tests, 24 of 24, the replay, the expected FAIL and 6 of 6. A second replay with the same run ID was refused |
+
+The first gate decision, as the console logs it (lines 282 and 283):
+
+```text
+$ cd ~/"Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project" && python3 -B -m fineprint gate-decide --proposal proposals/2026-12-17-open-2-p1.json --fingerprint 9c04a445bce6ad9fe1fc3fdcc632b935cfb00852945ea84bca4918aac96d0b65 --verdict "ashby/notion https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28=approve" --verdict "ashby/openai https://jobs.ashbyhq.com/openai/e14fc37c-7ae5-4a6b-ba0d-a36860cf9bb2=refuse" --verdict "greenhouse/anthropic 5508496008=refuse" --acknowledge "ashby/notion https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28" --approver "Suketh Reddy Produtoor"
+gate-decide 2026-12-17-open-2-p1: accepted at 2026-12-17T17:11:29Z by Suketh Reddy Produtoor
+```
+
+### 2.5 External product behaviour
+
+| Command, as logged | Log | Observed |
+|---|---|---|
+| `python3 -B -m fineprint collect --run-id 2026-12-13-capture-1 --approve 2026-12-13-capture-1:9` | [capture console](../evidence/live/2026-12-13-capture-1-console.txt) | All nine boards answered `HTTP 200`: 3,566 postings in all. `used 9 of 9 approved requests, 12.06 s`. Ran 13:37:45 to 13:37:57 on 2026-12-13 |
+| `python3 -B -m fineprint liveness --run-id 2026-12-15-open-1 --approve 2026-12-15-open-1:5 --results runs/2026-12-14-heldout-1` | [L1 console](../evidence/live/2026-12-15-open-1-console.txt) | All 14 open: 11 listed on their Ashby board, and 3 Greenhouse postings whose own address answered with their ID. `used 5 of 5 approved requests` |
+| `python3 -B -m fineprint liveness --run-id 2026-12-17-open-2 --approve 2026-12-17-open-2:5 --results runs/2026-12-14-heldout-1` | [L2 console](../evidence/live/2026-12-17-open-2-console.txt) | The same 14 open, the same way. `used 5 of 5 approved requests` |
+| dev-1's one call to `claude -p` | the saved reply, [runs/2026-12-14-dev-1/replies/L02-t1.json](../runs/2026-12-14-dev-1/replies/L02-t1.json) | Return code 1. "Failed to authenticate. API Error: 401 OAuth access token has expired. Re-authenticate to continue." Cost 0 |
+
+Claude Code ran the three network commands above on the student's machine, each after the student's approval was committed.
+
+Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../approvals/APPROVALS.md). Each named a model that does not exist, so no model output was possible. They ran by 10:52 and at 11:40:29 and 11:41:56 on 2026-12-14, and at 09:43:48 on 2026-12-15. No log of them is in the repository.
+
+## Still open
+
+The student has not yet confirmed this page, and how the labels were filled in is still to be recorded in SOURCES.md.
+
+## Related pages
+
+- How to run Fine Print, and what it does not do: [artifact.md](artifact.md).
+- The human approvals: [gates.md](gates.md).
+- What the evaluation can and cannot show: [eval/LIMITS.md](../eval/LIMITS.md).

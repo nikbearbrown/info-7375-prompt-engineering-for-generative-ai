@@ -324,3 +324,14 @@ L59: approve, accept sponsorship unknown
 - Each shell prompt is shown as `$ `, because the prompt held the user and machine names. The last, empty prompt is left out.
 - Each review's output is the page as `review` prints it. It starts with the page's `.md` bytes and ends with the same two lines as the paste: the SHA-256 and "To decide".
 - Each `gate-decide` output equals the paste line for line. It also equals the command's own printing of the decision recorded in `proposals/decisions.jsonl`.
+
+**Audit correction, 2026-12-17: L01 is withdrawn from the working shortlist.** The student's words, received by 12:49:52 EST, copied word for word:
+
+> I stand by the original ruled out label. The posting asks for a full-time start right away, and Alex can start on 15 January 2027. The 17 December check confirmed that the posting was open. It gave me no evidence that the employer could wait until 15 January.
+>
+> I’d withdraw L01 from the working shortlist through a dated audit correction. The gate receipt should still show that I approved it on 17 December. The frozen evaluation still scores 17 of 19 against the original labels.
+
+What this changes, and what it does not (Claude Code):
+- The gate's own records stay as written. `proposals/decisions.jsonl` and `shortlist/shortlist.json` still show L01 approved and shortlisted at 12:11:29 EST on 2026-12-17. The gate accepts one decision per page ("already decided"), so the correction sits beside the receipt, not in it.
+- The working shortlist is the gate's 9 minus L01: 8 postings ([shortlist/README.md](../shortlist/README.md)).
+- The labels and the score do not change. The held-out run still scores 17 of 19 against the labels committed on 2026-12-14.

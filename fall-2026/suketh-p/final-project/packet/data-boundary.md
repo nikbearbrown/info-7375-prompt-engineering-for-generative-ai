@@ -1,0 +1,143 @@
+# Data boundary
+
+Drafted by Claude Code on 2026-12-17 from the record, after the build. **The student has not yet confirmed it.**
+
+Chapter 15 puts the data boundary among the six documents written before Claude executes anything. This one was written after every run. These earlier records set the boundary:
+
+| What | When (EST) | What it says about data |
+|---|---|---|
+| The October pitch, §5 ([final-project-film/PROJECT-BRIEF.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/8e244c3c/fall-2026/suketh-p/final-project-film/PROJECT-BRIEF.md)) | 2026-10-14 (`8e244c3c`) | In: "public postings from Greenhouse, Lever and Ashby, read only from an allowlist of hosts". And: "The repository uses a fictional profile; mine stays on my machine." |
+| Claude Code's design, section 5.2 "Data" ([design/DESIGN.md](../design/DESIGN.md)) | first written by 11:58 on 2026-12-12, last changed at 14:06 on 2026-12-13 ([design/README.md](../design/README.md); git dates the copy 2026-12-15) | Public job-board APIs only, a new capture approved before it runs, and a seeded sample of 60 |
+| `.gitignore`, in the folder's first commit | 12:09 on 2026-12-13 (`f30bed79`) | "Anything personal (a real résumé, transcripts, an application tracker) stays outside the repo." |
+| Capture request C1, "What is saved" ([approvals/REQUEST-C1.md](../approvals/REQUEST-C1.md)) | 13:20 on 2026-12-13, before the capture at 13:37 | Everything goes inside `runs/2026-12-13-capture-1/` and nowhere else |
+
+The pitch's §5 also lists "the sponsorship record" as an input. What it was to be is not recorded, and no separate sponsorship source is in the folder.
+
+## The policy applied
+
+The course brief's "Privacy and boundaries" (`assignments/assignment-final-project.md` in the course repository) asks for four things:
+- real data, the résumé, contacts and conversation transcripts stay on the student's machine;
+- a fictional persona, and synthetic or public data, wherever a person appears;
+- for other people's data: whose it is, how they consented, and how someone affected could contest a result;
+- respect for every site's terms of use.
+
+Chapter 14 lets only public, synthetic and internal data through without review (`chapters/14-governance-and-ethics.md` in the course repository, the validator's contract).
+
+**The classes, as Claude Code reads them:**
+
+| Class | Here |
+|---|---|
+| public | Published by its owner for anyone to read: the employers' postings |
+| synthetic | Made up for this project and labelled so: SYNTHETIC postings, PLANTED replies, SIMULATED test fixtures, Alex |
+| internal | Made in this project, about the project: code, logs, run records, reports |
+| personal | By or about a real person: the student's name and words, the classmate's walkthrough, values taken from the student's résumé |
+| unknown | The record does not settle it |
+
+The student must confirm each class below, the personal and unknown ones first.
+
+## Inventory
+
+All 545 files tracked in this folder at commit `2d2f2006` (`git ls-files`), 15.7 MB, in 17 rows.
+
+**Access, for every row.** Every file is tracked in git on the branch `final-project`. README.md's clone commands fetch that branch from GitHub. Anyone with a copy can read every row. The student's fork on GitHub is public, and so is the course repository, where the branch is an open pull request (`gh repo view`, 2026-12-17).
+
+**Retention and deletion, for every row.** No retention period or deletion date is recorded. A file deleted in a later commit stays in every earlier commit, and in every copy already pushed or cloned. Exceptions are in the row.
+
+| # | Files | Count | Class | Provenance | Notes |
+|---|---|---|---|---|---|
+| 1 | Raw posting bodies, `runs/*/raw/*.body.gz` | 19 | public, with other people's data inside (below) | The boards' public APIs: 9 from capture C1 (2026-12-13), 5 from each open-status check, L1 (2026-12-15) and L2 (2026-12-17). Saved compressed, as they arrived | 8.5 MB. A replay rebuilds every posting from the capture's bodies (`_postings` in [fineprint/run.py](../fineprint/run.py)), so deleting them stops the replay. The student decided to keep them out of the public release; not yet carried out (SOURCES.md, section 4) |
+| 2 | Capture and open-status records: `runs/2026-12-13-capture-1/trace.json` and `results.md`, and each `open-status.json` | 4 | internal | Written by the `collect` and `liveness` commands | The capture's trace lists each request's status, size and SHA-256. Each `open-status.json` gives each posting's state, HTTP status and check time |
+| 3 | The sample: `eval/sample.json`, `eval/seen-keys.json`, `eval/SAMPLE.md`, `evidence/sample/` | 6 | internal; the postings' board names and keys are public | `python3 -B -m fineprint sample`, seed 20261213 ([eval/SAMPLE.md](../eval/SAMPLE.md)) | |
+| 4 | Labels, `labels/` | 5 | internal; the labelling page holds public posting text | The page and template from the `label-page` command. `labels.tsv` was committed in `8d8d0366` (10:07 EST, 2026-12-14) as the file the student gave in the chat, before any model run | How the labels were filled in is not yet recorded; [SOURCES.md](../SOURCES.md) will say. The student decided to keep the full-text labelling page out of the public release; not yet carried out (SOURCES.md, section 4) |
+| 5 | Model runs: `runs/2026-12-14-dev-1` to `dev-4` and `runs/2026-12-14-heldout-1` | 256 | public posting text; internal replies and records; unknown for the account-linked IDs | 121 saved replies, 120 posting results, and each run's `results.json`, `trace.jsonl` and `RESULTS.md` | Each reply file holds the system prompt, the user prompt, the model, the CLI version and the CLI's JSON reply as returned. That reply includes a session ID, a UUID and a reported cost. The student decided to keep the saved prompts that hold complete postings out of the public release; not yet carried out (SOURCES.md, section 4) |
+| 6 | Synthetic and planted cases: `eval/controlled-failure/`, `eval/deliberate/`, `runs/2026-12-14-cf-1`, `cf-2`, `cf-control` and `deliberate-1`, `evidence/controlled-failure/` | 24 | synthetic; the six deliberate cases point to captured, public postings | Claude Code wrote the SYNTHETIC posting and its control (2026-12-13) and the PLANTED replies (2026-12-14). The student's label CF1 is `eval/controlled-failure/student-label.tsv` | No network request and no model call made any of them. The deliberate postings are five from the development split and one Databricks posting outside the 60 (case 2) |
+| 7 | The gate: `proposals/` and `shortlist/shortlist.json` | 18 | personal (the student's name, as approver); public quotes; internal | Eight review pages and their JSON from `propose`. `decisions.jsonl` and the shortlist from `gate-decide`, run by the student | The pages and the decision log name the approver. The shortlist's entries do not |
+| 8 | State, `state/fineprint.json` | 1 | internal | Written by `run`: which postings each split read, and model calls per UTC day | A missing state file reads as empty (`test_missing_file_is_empty_revision_0`). Deleting it would lose the day's call count and the record of which postings were read |
+| 9 | Approvals, `approvals/` | 8 | personal (the student's own words); internal | Claude Code's requests, with the student's replies copied word for word | |
+| 10 | The student's rules and journal: `CONTRACT.md`, `contract/field-rules.json`, `packet/pre-mortem.md`, `FRICTIONAL.md` | 4 | personal (the student's own words); internal | The student's words. Claude Code's headings and notes are marked in each file | |
+| 11 | The stranger run, `STRANGER-RUN.md` | 1 | personal (a classmate's run, not named) | From the student's message, received by 20:22 EST on 2026-12-15 | How the classmate agreed to have the walkthrough quoted is not recorded |
+| 12 | Alex, `persona/` | 2 | synthetic, with two values that are personal in a common form | `alex_morgan.json` is carried from JS5. `alex_background.json` was written by Claude Code on 2026-12-13 | Its `sources` mark the degree and location "kept-common": the student's own values, from their résumé, kept only in a common form |
+| 13 | Code: `fineprint/`, `jobwatch/`, `scripts/`, `variants/` | 40 | internal, except one public data file: `jobwatch/data/iso3166.tab`, country names copied from tzdata, which marks the file public domain | Claude Code. `jobwatch/` and `variants/` are carried from JS5 `41098bdf` ([CARRIED.json](../CARRIED.json)) | |
+| 14 | Tests, `tests/` | 32 | internal; 17 of the 32 files use the labels SIMULATED, SYNTHETIC or PLANTED | Claude Code, with 9 files carried from JS5. `tests/test_contract_student.py` holds the student's tests ([README.md](../README.md), folder map) | |
+| 15 | Test logs, `evidence/test-runs/` | 89 | internal | Each log is a command and its output ([evidence/test-runs/README.md](../evidence/test-runs/README.md)) | Six early RED logs were first committed with the full home path, which names the computer's user account. A later commit replaced it with `~`; the earlier commits are unchanged (same README) |
+| 16 | Live consoles, `evidence/live/` | 19 | internal; public quotes; the student's name in the gate console | The console output of each live step and of its scoring | The gate console was rebuilt from the student's paste. Each shell prompt is shown as `$ `, because it held the user and machine names ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2) |
+| 17 | Documents: `design/`, `README.md`, `INTERFACE.md`, `CARRIED.json`, `.gitignore`, `.gitattributes`, and in `eval/` the six Markdown pages and `frozen-prompt.json` | 17 | internal | Claude Code | |
+
+The counts add up to 545. The commit that adds this page adds the packet drafts, [SOURCES.md](../SOURCES.md), [shortlist/README.md](../shortlist/README.md) and one test log. They are internal, and quote the student's words. The student's full name is in 27 of the 545 files: the 8 review pages and their 8 JSON files, the decision log, the gate console, `fineprint/gate.py`, three test files, requests L1 and L2, README.md, INTERFACE.md and the Phase 2 plan (`git grep -l`).
+
+## Other people's data inside the postings
+
+Claude Code's count, on 2026-12-17, with a read-only script over the capture's nine bodies. The script is not committed.
+- **Linear.** One email address, on Linear's own domain, is in all 30 Linear postings. Its local part is not a role word such as "jobs". Whether it names a person was not checked. No Linear posting was sampled, so it never went to Claude. It is in the capture's raw body.
+- **Figma.** One accommodations mailbox, on Figma's own domain, is in all 147 Figma postings. The 4 sampled Figma postings carried it into 8 of the 121 prompts.
+- **Names of people** in the postings were not checked.
+
+Under the student's decision in SOURCES.md, section 4, the raw responses leave the public release. That is not yet carried out.
+
+## What leaves the machine
+
+| To | What | When | Record |
+|---|---|---|---|
+| Greenhouse and Ashby | 19 read-only HTTPS GETs. The code sets two headers, `Accept: application/json` and `User-Agent: jobwatch/0.2 (INFO 7375 course project; read-only public job board client)` (`https_get` in [jobwatch/net.py](../jobwatch/net.py)) | 9 on 2026-12-13, 5 on 2026-12-15, 5 on 2026-12-17 | [approvals/APPROVALS.md](../approvals/APPROVALS.md) |
+| Anthropic, through `claude -p` on the student's login | 121 calls by Fine Print: 91 on the UTC day 2026-12-14 (the first failed at sign-in) and 30 on 2026-12-15 ([state/fineprint.json](../state/fineprint.json)). Each sends the system prompt and one posting's title, location and text, the categories still unresolved, what code did with the last reply, and the budget left | 2026-12-14 and 2026-12-15 | The saved replies, row 5 |
+| Anthropic, outside Fine Print | Sign-in checks. On 2026-12-14 Claude Code sent requests naming a model that does not exist, so no model output was possible: several for D1's diagnosis, then at 11:40:29 and 11:41:56 EST. Before H1, "a zero-cost sign-in probe at 09:43:48 EST", which Claude Code ran (its working notes, kept on the student's machine, log it) | 2026-12-14 and 2026-12-15 | [approvals/APPROVALS.md](../approvals/APPROVALS.md), D1, D1's rerun and H1 |
+| GitHub | The folder, by `git push`. The record names three pushes: at 10:12 and 12:32 EST on 2026-12-15 (the second in `2232bbc2`), and at 12:25 EST on 2026-12-17 (`2d2f2006`) | 2026-12-15 and 2026-12-17 | [evidence/test-runs/README.md](../evidence/test-runs/README.md); [approvals/APPROVALS.md](../approvals/APPROVALS.md), L1 |
+
+**What the prompt never holds.** Alex's background ([fineprint/prompt.py](../fineprint/prompt.py); `test_background_is_not_in_the_prompt` in [tests/test_fp_prompt.py](../tests/test_fp_prompt.py)). The student's name is in no saved reply. From the personal rows, the system prompt quotes rule 5's sentence "I cannot tell whether this role offers sponsorship." word for word. The rest of its wording is Claude Code's, drawn from the contract ([fineprint/prompt.py](../fineprint/prompt.py), its opening note).
+
+**What Anthropic keeps** of these calls falls under the student's account terms. That was not checked for this page.
+
+## Excluded
+
+| What | Where it is instead | Record |
+|---|---|---|
+| The student's résumé | Not in this folder | [README.md](../README.md), "Data and privacy"; `.gitignore` |
+| Résumé details in the student's first answers: Alex's education, experience and relocation | Replaced. Experience was made up; degree and location are kept only in a common form | [persona/alex_background.json](../persona/alex_background.json), `written_by` and `source_legend` |
+| The first version of a Frictional paragraph, which gave details from the résumé | "stays on the student's machine" | [FRICTIONAL.md](../FRICTIONAL.md), the note on Entry 1 |
+| The Sunday task list Claude Code wrote at 12:43 EST on 2026-12-13 | "it stays on the student's machine" | [approvals/APPROVALS.md](../approvals/APPROVALS.md), C1 |
+| The Canvas brief as pasted | `private/`, a local folder kept off the repo | [design/README.md](../design/README.md) |
+| Conversation transcripts | Outside the repo | `.gitignore` |
+| Credentials | `.env` and `*.key` are ignored, and no such file is tracked | `.gitignore`; `git ls-files` |
+| The classmate's name | Not given, at the student's choice | [STRANGER-RUN.md](../STRANGER-RUN.md) |
+| User and machine names in shell prompts | Shown as `$ ` in the gate console | [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2 |
+| Home paths | Shown as `~` in the test logs, except in six earlier commits (row 15) | [evidence/test-runs/README.md](../evidence/test-runs/README.md) |
+| Caches | `__pycache__/`, `*.pyc` and `.DS_Store` are ignored | `.gitignore` |
+
+## The boards' terms of use
+
+- **Before 2026-12-17, no check was recorded.** A search of the tracked files outside `runs/` at `2d2f2006` for "terms of", "robots" and "rate limit" finds none (Claude Code, 2026-12-17).
+- **The student's review** is in [SOURCES.md](../SOURCES.md), section 4, received by 12:49:52 EST on 2026-12-17, after every capture and check had run. With it came their decision to keep the raw responses, the full-text labelling page and the saved prompts that hold complete postings out of the public release. That decision is not yet carried out. The same section has Claude Code's note on what the two boards' API pages say.
+- **How the requests were made:** 19 in all, 1 second apart, each naming the course project in its User-Agent.
+
+## Retention and deletion
+
+- **No schedule.** No retention period or deletion date is recorded for any file.
+- **Git history.** A pushed file stays in the history even after a later commit deletes it. That includes the six early test logs with the full home path.
+- **Never committed:** `__pycache__/`, `*.pyc`, `.DS_Store`, `.env`, `*.key` and `private/` (`.gitignore`).
+- **The raw bodies** are kept because the replay and the quote recheck read them (`_postings` in [fineprint/run.py](../fineprint/run.py); `capture_postings` in [fineprint/recheck.py](../fineprint/recheck.py)).
+- **Outside this folder:** what Anthropic and GitHub keep was not checked.
+
+The student's decision in SOURCES.md, section 4, keeps rows 1, 4 and 5's full posting text out of the public release, and says it must account for the commits already published. It is not yet carried out. The student must still set how long each row is kept, and how the pushed history is handled.
+
+## Whose data, consent, and contesting a result
+
+The course brief asks three things about other people's data. What the record shows, as Claude Code reads it on 2026-12-17:
+
+| Whose | How they agreed | How someone affected could contest a result |
+|---|---|---|
+| The employers, through their postings (row 1) | Not asked. The postings were read from the boards' public APIs. The student's review of the boards' terms is in [SOURCES.md](../SOURCES.md), section 4 | Not set. Fine Print sends its results to no one, but they sit in this public folder |
+| People named in the postings, such as the mailboxes above | Not asked | Not set |
+| The classmate who ran the stranger run (row 11) | Not recorded. The walkthrough came in the student's message, and the classmate is not named | Not set |
+| The student (rows 7, 9 and 10) | Their own project and words | They are the sole approver |
+
+**For the student to set:** how someone affected could contest a result, or why no one outside the project is affected; and how the classmate agreed to be quoted.
+
+## What this boundary allows
+
+This page constrains the action map ([action-surface-map.md](action-surface-map.md)). Inside these rows, Fine Print may:
+- read only public postings, and only from the two hosts on the allow-list;
+- send Claude only public posting text and the prompt, whose one sentence from the personal rows is rule 5's;
+- write only inside this folder;
+- send nothing to anyone else.
+
+The pushes to GitHub, which carry the personal rows, are Claude Code's, outside Fine Print.

@@ -1,0 +1,108 @@
+# Memo A · ship, narrow, defer or stop, compared on the record
+
+Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.**
+
+This is Memo A in Chapter 15's sense: Claude Code's assembly of the evidence, and its comparison of the four options against the same criteria. **It recommends none of them.** The criteria's weights and the decision are the student's. They are in the [transfer reflection](transfer-reflection.md), which the student sent after reading this memo. One correction the student asked for is listed at the end.
+
+## Who chose the criteria
+
+The nine criteria are Chapter 15's list:
+- benefit;
+- data exposure;
+- action consequence;
+- evidence strength;
+- reversibility;
+- review labour;
+- consent;
+- maintenance;
+- unresolved harm.
+
+Claude Code used them as they stand. When this memo was drafted, the student had not chosen criteria or weights. On 2026-12-17 they weighted all nine in the [transfer reflection](transfer-reflection.md).
+
+## The evidence
+
+Each option below is judged against these facts and nothing else. Counts that Claude Code computed for this memo say so.
+
+| | Fact | Where |
+|---|---|---|
+| E1 | The held-out run fails the student's rule 10: 17 of the 19 scored rows agree, and 18 are needed. The result stands. | [eval/REPORT.md](../eval/REPORT.md) |
+| E2 | Both misses went to a person. L01 was labelled ruled out and L53 worth a look; Fine Print sent both to a person. | [eval/LIMITS.md](../eval/LIMITS.md) |
+| E3 | Fine Print ruled out 16 of the 30 held-out postings, and the student labelled all 16 ruled out. Its only disagreements with the labels were the two postings in E2. *Claude Code's count, 2026-12-17, from `runs/2026-12-14-heldout-1/results.json` and `labels/labels.tsv`.* | [runs/2026-12-14-heldout-1/](../runs/2026-12-14-heldout-1/RESULTS.md) |
+| E4 | Only 2 held-out postings are labelled worth a look, so "no wrong exclusion" rests on 2 postings. With 19 rows, the 95% interval for agreement runs from about 69% to 97%. | [eval/LIMITS.md](../eval/LIMITS.md), points 1 and 2 |
+| E5 | The prompt was tuned on the 30 development postings. Development agreement rose from 13 to 16 to 17 of 18 (fp-1 to fp-3), and the held-out score is the one to quote. | [eval/PROMPT-LOG.md](../eval/PROMPT-LOG.md); [eval/LIMITS.md](../eval/LIMITS.md), point 3 |
+| E6 | The six PLANTED faults were all caught. The real reading handled 3 of them, missed 1, and 2 are not known. | `evidence/live/2026-12-14-deliberate-1-console.txt` |
+| E7 | The controlled failure was predicted, triggered, caught by the student's label and recovered. The rerun agreed with the label. | [eval/controlled-failure/README.md](../eval/controlled-failure/README.md) |
+| E8 | 14 of the 30 held-out postings needed the student's verdict at the gate. On 2026-12-17 the student decided all 14: 9 shortlisted, 4 refused, 1 deferred. | [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2; [proposals/decisions.jsonl](../proposals/decisions.jsonl) |
+| E9 | The student judged L01 twice, and the two judgments disagree. On 2026-12-14 they labelled it ruled out: "The role asks for a full-time start right away, and Alex is available from 15 January 2027." On 2026-12-17 they shortlisted it at the gate. The record does not say which judgment stands. The score uses the label, and labels never change after a run. | [labels/labels.tsv](../labels/labels.tsv); [proposals/decisions.jsonl](../proposals/decisions.jsonl) |
+| E10 | The held-out run used 30 of its 120 approved model calls and took 206 seconds. Each saved reply reports a cost, `total_cost_usd`, marked `costBasis: "list"`: $1.12 for the held-out run's 30 calls and $4.43 for all 121. What the student's account was charged is not recorded. *Claude Code's sum, 2026-12-17, corrected (see the end).* | `evidence/live/2026-12-14-heldout-1-console.txt`; `runs/*/replies/` |
+| E11 | Fine Print sends no message and applies to nothing. It reads public postings, sends their text to Claude, and writes files in its own folder. Each gate page lists every posting; the 16 ruled out are marked "ruled out: no verdict needed". The person may defer a ruled-out posting to move it to review, but an approve on it is refused. | [action-surface-map.md](action-surface-map.md); [gates.md](gates.md); [a review page](../proposals/2026-12-17-open-2-p1.md) |
+| E12 | The postings are public company text. Claude is sent only the posting text. Alex's background is never sent: code compares the extracted requirements with it locally. Alex is fictional. When this memo was drafted, no review of the boards' terms of use was recorded. | [fineprint/prompt.py](../fineprint/prompt.py); [approvals/REQUEST-H1.md](../approvals/REQUEST-H1.md); [data-boundary.md](data-boundary.md); [SOURCES.md](../SOURCES.md), section 4 |
+| E13 | The replay repeats the code's decisions on four Pythons. How often Claude's reading of the same posting changes has not been measured. | [eval/LIMITS.md](../eval/LIMITS.md), point 6 |
+| E14 | The 60 postings come from 5 of the 9 boards, 36 of them from OpenAI. They are compared with one fictional applicant. | [eval/LIMITS.md](../eval/LIMITS.md), points 4 and 5 |
+| E15 | A classmate who did not help build it ran the README from a clean copy, and every command printed what the README says. | [STRANGER-RUN.md](../STRANGER-RUN.md) |
+
+## What each option would mean here
+
+- **Ship.** Use Fine Print as built, for the bounded use in [the brief](brief.md). It reads public postings on the tested boards against Alex's background. The student decides every shortlist at the gate.
+- **Narrow.** Keep a smaller part. Two examples follow from the record; there may be others.
+  - **N1:** a verdict is required on every posting, the ruled-out ones included. Then no exclusion stands without a person's verdict. Today a ruled-out posting needs none (E11).
+  - **N2:** Fine Print is used only on the boards the sample came from (E14).
+- **Defer.** Hold use until named conditions are met. The student owns each one. The record suggests these:
+  - a new held-out set of fresh postings, with more labelled worth a look, scored with the frozen prompt;
+  - repeated readings of the same postings, to measure how often Claude's reading changes;
+  - a review of the boards' terms of use;
+  - the student's rulings on L01's two judgments and on Claude Code's two unruled readings.
+- **Stop.** Retire Fine Print: keep the record, run nothing live again, and decide what happens to the saved posting text. Chapter 15 says to stop when a simpler process dominates, among other reasons. The record has no comparison with a simpler process, such as JS5's filter alone or reading postings by hand.
+
+## The comparison
+
+| Criterion | Ship | Narrow | Defer | Stop |
+|---|---|---|---|---|
+| Benefit | 16 of 30 postings set aside with their reasons, in about 3.5 minutes (E3, E10) | N1 keeps the reasons, but the person gives 30 verdicts; N2 keeps the benefit only where the evidence is | None until the conditions are met | None. The record and what it taught remain |
+| Data exposure | Public posting text goes to Claude; Alex's background stays local (E12) | Same; N2 sends fewer boards | Nothing new | Nothing new; the saved posting text stays unless removed |
+| Action consequence | One act needs no verdict: ruling a posting out. The page lists it (E11). No message or application | N1 makes a verdict on each exclusion required | None | None |
+| Evidence strength | Fails the student's own bar (E1); "no wrong exclusion" rests on 2 worth-a-look postings (E4) | N1 needs less, because a person gives a verdict on each exclusion; N2 matches the sample (E14) | The conditions target the weakest evidence (E4, E13) | Needs no performance evidence, but no simpler process was compared |
+| Reversibility | A wrong exclusion can be deferred to review at the gate, but not approved, and nobody has to look at it (E11) | N1: no exclusion stands without a verdict | Fully reversible | Reversible: code and record are kept |
+| Review labour | 14 verdicts for 30 postings (E8) | N1: 30 verdicts | New labels, and possibly a second labeller | None |
+| Consent | The student owns it and is the only approver. Alex is fictional. Terms not reviewed (E12) | Same | Can include the terms review | None needed |
+| Maintenance | The model is named in the code; boards can change format; each gate needs a fresh open-status check | Less with N2 | The work of meeting the conditions | None |
+| Unresolved harm | A good job wrongly ruled out and passed over on the page; a misread start-date or sponsorship line (E9) | N1 leaves the person's judgment as the main risk (E9) | None new; the search goes on by hand | Lost benefit |
+
+## The strongest case against each option
+
+- **Against ship.** The student's own rule 10 says no (E1). Shipping past a failed bar means the bar was not one.
+- **Against narrow.** N1 asks for 30 verdicts instead of 14. That may cost nearly as much as reading the postings by hand, and the record does not measure how long the gate took.
+- **Against defer.** Every condition needs new labels or new live runs after the course ends. A defer with no date and owner for each condition is a stop by another name.
+- **Against stop.** On the held-out postings, Fine Print never ruled out a posting the student had not also ruled out, and it sent both of its misses to a person (E2, E3). Stopping discards that.
+
+## What would change the comparison
+
+- **If the held-out run had passed 18 of 19,** the main case against shipping would go. The thin evidence on exclusions (E4) would remain.
+- **If any of the 16 exclusions turned out wrong,** the case for N1 grows.
+- **If the boards' terms forbid storing or reusing posting text,** every option except stop needs a change to what is saved (E12).
+- **If Claude's reading of a posting changes from run to run,** the replay's repeatability says nothing about the next live run (E13).
+- **If Fine Print were used for a real person,** their background would be personal data. Claude would not be sent it (E12), but it would sit in the persona file and in every gate page's comparisons. The brief does not cover that.
+- **If the student rules that L01's gate verdict is right and its label is not,** the labels hold at least one judgment the student no longer holds. The score still cannot be recomputed against changed labels (E9).
+
+## What this memo does not establish
+
+It compares the options on the record as it stands on 2026-12-17. It does not show that any option is right for a real applicant. The weights, the choice and the signature are left to the student.
+
+## Correction
+
+**2026-12-17, after the student read the draft.**
+- **What was wrong.** The first draft said a fictional background goes to Claude, in three places: E12, the "Data exposure" row, and the real-person point under "What would change the comparison".
+- **What is true.** Claude is sent only the posting text. Code compares the extracted requirements with Alex's background locally.
+- **How it was checked.** The student pointed it out and cited `approvals/REQUEST-H1.md` and `fineprint/loop.py`. Claude Code checked it against [fineprint/prompt.py](../fineprint/prompt.py), which tells Claude the background is "not shown". Claude Code also checked the 30 saved held-out prompts: none holds Alex's degree or start date.
+- **What was changed.** Those three places were corrected.
+
+**2026-12-17, found by Claude Code after the student's reply.**
+- **What was wrong.** E10 said no money cost is recorded.
+- **What is true.** Each of the 121 saved replies holds the `claude` command's own report, with `total_cost_usd`. The 120 that reached the model also give `costBasis: "list"`. Claude Code's sums: $1.12 for the held-out run, $4.43 for all 121.
+- **What was changed.** E10 only.
+
+## After this memo
+
+**2026-12-17, in the same message as the student's decision.** The body of this memo is left as the student read it. Two things it describes have since changed:
+- **L01.** The student ruled that the label stands and withdrew L01 from the working shortlist by a dated audit correction. The gate's records still show the approval, and the working shortlist is 8 postings ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2; [shortlist/README.md](../shortlist/README.md)). E8 and E9 describe the record before that ruling. The case in the last point of "What would change the comparison" did not arise.
+- **The boards' terms.** The student reviewed them and decided what stays public ([SOURCES.md](../SOURCES.md), section 4). That decision is not yet carried out.
