@@ -13,7 +13,7 @@ Claude Code copied these four files here on 2026-12-15, unchanged. The code, the
 
 **What the copies can and cannot prove.** Git dates these files 2026-12-15, the day they were copied. The times in the table come from Claude Code's working notes and from the files' own change times; git cannot confirm them. Lines added during the build carry their own dates inside the files.
 
-**Paths inside them** are as they were when written. `private/` is a local folder that stays off the repo. DESIGN.md cites the Canvas brief there as pasted, and says its words match the course's [assignments/assignment-final-project.md](../../../../assignments/assignment-final-project.md).
+**Paths inside them** are as they were when written. `private/` is a local folder that stays off the repo. DESIGN.md cites the Canvas brief there as pasted, and says its words match `assignments/assignment-final-project.md` in the course repository.
 
 Full SHA-256:
 
