@@ -145,6 +145,17 @@ class ProposalLevelTest(GateTestCase):
         self.assertFalse(verdict["accepted"])
         self.assertTrue(any(reason.startswith("proposal expired") for reason in verdict["reasons"]))
 
+    # Added on 2026-12-17, after the code: it pins a refusal packet/gates.md lists and no test covered.
+    # It passed on its first run.
+    def test_unreadable_decision_time_is_not_accepted(self):
+        verdict = self.decide(self.proposal(), {GH_KEY: "approve"}, now="not a time")
+        self.assertFalse(verdict["accepted"])
+        self.assertEqual((verdict["shortlisted"], verdict["deferred"], verdict["refused"]), ([], [], []))
+        self.assertTrue(any(reason.startswith("the decision time cannot be read") for reason in verdict["reasons"]),
+                        verdict["reasons"])
+        self.assertIsNone(self.shortlist())
+        self.assertEqual(len(self.log()), 1)
+
     def test_fingerprint_differs(self):
         verdict = self.decide(self.proposal(), {GH_KEY: "approve"}, fingerprint="0" * 64)
         self.assertFalse(verdict["accepted"])
