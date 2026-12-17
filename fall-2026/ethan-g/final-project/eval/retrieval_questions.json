@@ -1,0 +1,89 @@
+{
+ "corpus": "docs_index/yellow/chunks.json",
+ "written_by": "Ethan Gomes, before any search_docs ranking was run",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "What does passenger_count record?",
+   "answer": "yellow-dd-passenger_count"
+  },
+  {
+   "id": "q02",
+   "question": "What unit is trip distance measured in, and what device reports it?",
+   "answer": "yellow-dd-trip_distance"
+  },
+  {
+   "id": "q03",
+   "question": "Is the pick-up time when the passenger gets in, or when the meter starts?",
+   "answer": "yellow-dd-tpep_pickup_datetime"
+  },
+  {
+   "id": "q04",
+   "question": "What event does the drop-off timestamp mark?",
+   "answer": "yellow-dd-tpep_dropoff_datetime"
+  },
+  {
+   "id": "q05",
+   "question": "Does the fare amount include tips, tolls and surcharges, or only the metered fare?",
+   "answer": "yellow-dd-fare_amount"
+  },
+  {
+   "id": "q06",
+   "question": "Who reports the number of passengers on a trip?",
+   "answer": "guide-05"
+  },
+  {
+   "id": "q07",
+   "question": "Does the TLC guarantee that the trip records are accurate?",
+   "answer": "guide-05"
+  },
+  {
+   "id": "q08",
+   "question": "What does a single row in the trip data represent?",
+   "answer": "guide-01"
+  },
+  {
+   "id": "q09",
+   "question": "When did the TLC start receiving taxi trip data from technology providers?",
+   "answer": "guide-02"
+  },
+  {
+   "id": "q10",
+   "question": "Which payment code marks a voided trip or a dispute?",
+   "answer": "yellow-dd-payment_type"
+  },
+  {
+   "id": "q11",
+   "question": "How do I check that every value in a column falls between a minimum and a maximum?",
+   "answer": "pandera-in_range"
+  },
+  {
+   "id": "q12",
+   "question": "How do I make a column reject missing (null) values?",
+   "answer": "pandera-column-parameters"
+  },
+  {
+   "id": "q13",
+   "question": "How do I reject rows that are duplicated across several columns together?",
+   "answer": "pandera-dataframeschema-parameters"
+  },
+  {
+   "id": "q14",
+   "question": "Does greater_than allow the minimum value itself, or only values above it?",
+   "answer": "pandera-greater_than"
+  },
+  {
+   "id": "q15",
+   "question": "How do I write a check that compares two columns, such as drop-off coming after pick-up?",
+   "answer": "pandera-dataframeschema-parameters"
+  }
+ ],
+ "unanswerable": [
+  {
+   "id": "q16",
+   "question": "Can fare_amount be negative?",
+   "answer": null,
+   "note": "No passage in the corpus says. yellow-dd-fare_amount only describes the fare as \"the time-and-distance fare calculated by the meter,\" and yellow-dd-payment_type lists voided trips and disputes without saying anything about negative amounts."
+  }
+ ]
+}
