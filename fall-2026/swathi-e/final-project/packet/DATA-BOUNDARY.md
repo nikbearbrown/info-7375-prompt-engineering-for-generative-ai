@@ -61,3 +61,47 @@ The November 28 raw files will not be used in this final project. I will delete 
 ## 7. Risk: employer names that are people
 
 If an employer name looks like a person's name, I will flag it for manual review and exclude it from the committed extract if I cannot confirm that it represents a business without exposing personal information.
+
+## 8. Updates (December 17, 2026)
+
+- ai-jobs: TA Aravind confirmed on December 15 that
+  company names and job titles may be committed as long
+  as no personal information is included.
+  Label: public.
+  Committed: yes, company names and job titles of the
+  60 sampled employers only.
+
+- Slim file: ~/INFO7375/data/final-project/slim/lca_fy2026_slim.csv
+  contains 553,859 rows and 17 columns.
+  SHA-256:
+  7c4e3bb4652e0fc5fdb4943f9d28b38e4b5453fa8636f3039ded36d2405e4467
+  Label: personal, because employer names may include
+  individuals' names. I will keep this file outside
+  the repository and delete it by December 28, 2026,
+  the same date as the raw DOL files.
+
+- Selection files: dev.csv and heldout.csv will remain
+  outside the repository during development and evaluation.
+  Their frozen hashes are recorded in SPLIT-FREEZE.md.
+
+- Labels: LABELS.csv and LABELLING-DECISIONS.md will remain
+  private in my notes folder. The label splitting tool
+  will create separate dev and held-out label files outside
+  the repository without modifying the original labels.
+  Only the independent scorer can read the relevant labels.
+
+- Run outputs: runs/ and evaluation-results/ will remain
+  outside the repository. I will commit only screened
+  evidence according to PLAN.md section 6.
+
+- Synthetic fixtures: These may be committed because
+  they contain SEEDED data rather than real employer
+  records or reference labels.
+
+- Pre-flight outputs: These will remain outside the
+  repository. Before committing any screened evidence,
+  I will replace my personal home directory path with ~.
+
+- Fresh clone: PLAN.md section 6 supersedes the earlier
+  statement about using a committed extract. A fresh
+  clone will use synthetic fixtures and offline replay.
