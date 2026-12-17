@@ -15,3 +15,15 @@ byte-identical to the source with `cmp`.
 was itself copied from JS3 (JS5 commit `fb0143ad`). `agent/__init__.py` is new,
 not copied. The docstrings inside the copied files still describe JS5 and JS3;
 they are left unchanged here. Adaptation to packet/GATES.md happens in later commits.
+
+## Changes after copying (2026-12-16)
+
+- `agent/gate.py` was rewritten to packet/GATES.md (commit `465736c7`) and
+  tests/test_gates.py (commit `ed737834`). Reused from JS5: canonical JSON +
+  SHA-256 fingerprint, owner-only and fingerprint-match checks, actual-clock UTC
+  timestamps, append-only JSON writing and the review text. Removed (GATES.md 8.7):
+  24-hour expiry, 48-hour data age, REVOKE, ESCALATE, simulated clock, and the
+  JS5-specific decide() checks, review budget and pause. SHA-256 after adaptation:
+  `a6f5b30d3263779c7641be21e2fa85d04a0e582411294682b86a736dda1d1fb3`. The unchanged copy is in commit `5d8e47f1`.
+- `agent/js3/__init__.py` and `agent/js3/descriptions.py` were deleted: the
+  adapted gate.py no longer imports them. They remain in commit `5d8e47f1`.
