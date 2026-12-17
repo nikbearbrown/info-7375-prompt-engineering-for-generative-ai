@@ -4,7 +4,8 @@ link's target and confirms that it contains the phrase recorded for that link in
 packet/links.json. Claude Code wrote it for JS5 on 2026-12-10 (commit 41098bdf) and carried it
 here on 2026-12-17. After the read-only review that day (finding 7), Claude Code changed it in
 two ways: its git commands can no longer reach the network, and in a shallow clone a link
-pinned to a commit the clone does not hold is NOT OPENED rather than an issue.
+pinned to a commit the clone does not hold is NOT OPENED rather than an issue. It also stopped
+calling every other web address "outside GitHub", since the pull request page is on GitHub.
 
 packet/links.json holds one entry per link, with the document and the target exactly as
 written in the Markdown:
@@ -77,7 +78,7 @@ def _open(document, target, root, clone, remotes, shallow=False):
             return None, "not in this clone at that commit", None
         return shown.stdout, None, None
     if "://" in target:
-        return None, None, "a web address outside GitHub; open it by hand"
+        return None, None, "a web address, not a file pinned to a commit; this check uses no network, so open it by hand"
     path = (document.parent / target.split("#")[0]).resolve()
     if not path.is_relative_to(root):
         return None, "outside the assignment folder; link a commit-pinned URL instead", None
