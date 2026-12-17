@@ -5,6 +5,7 @@ Every file read of data/faults and every file write goes through a Policy for a 
   evaluate  reads everything in data/ and faults/; writes out/
   approve   writes approvals/ (the human's command)
   export    writes dbt_project/ (after the export checks pass)
+  mcp       the MCP server: reads dev data, the fault files and the budget; writes out/ (CONTRACT.md > MCP server)
 A failed check raises PolicyViolation.
 """
 
@@ -17,12 +18,16 @@ HELDOUT_DATA = ("data/heldout_clean.parquet", "data/reserve_clean.parquet")
 # data/HELDOUT_CLEAN.parquet is not on the list, so it is refused even on a case-insensitive filesystem.
 # Held-out FAULTS are still filtered by sf.faults.catalogue(), not here: the catalogue is one file.
 LOOP_READ = ("data/dev_clean.parquet", "faults/catalogue.json", "budget.json", "owners.json")
+# The MCP role also reads the oracles (sf.mcp_tools filters them, and the catalogue, to dev faults).
+MCP_READ = LOOP_READ + ("faults/oracles.json",)
+READ_ALLOW = {"loop": LOOP_READ, "mcp": MCP_READ}
 WRITABLE = {
     "loop": ("out", "state"),
     "evaluate": ("out",),
     "revise": ("out",),
     "approve": ("approvals",),
     "export": ("dbt_project",),
+    "mcp": ("out",),
 }
 PROTECTED = ("budget.json", "owners.json", "faults", "data")
 
@@ -47,15 +52,16 @@ class Policy:
         return p.resolve()          # follows symlinks, collapses ..
 
     def sees_heldout(self) -> bool:
-        return self.role != "loop"
+        return self.role not in READ_ALLOW
 
     def check_read(self, path) -> Path:
         real = self._real(path)
         if not real.is_relative_to(self.root):
             raise PolicyViolation("read", str(path), "outside the project folder")
         if not self.sees_heldout():
-            if real not in {(self.root / p).resolve() for p in LOOP_READ}:
-                raise PolicyViolation("read", str(path), f"role {self.role!r} may read only {LOOP_READ}")
+            allow = READ_ALLOW[self.role]
+            if real not in {(self.root / p).resolve() for p in allow}:
+                raise PolicyViolation("read", str(path), f"role {self.role!r} may read only {allow}")
         return real
 
     def check_write(self, path) -> Path:
