@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS_INDEX = ROOT / "docs_index" / "yellow" / "chunks.json"   # the clean docs every real run uses
 MODEL = {"planner": "claude-sonnet-5-5", "writer": "claude-opus-5-5"}
 MAX_ROUNDS = 3
+MAX_MODEL_CALLS = 1 + MAX_ROUNDS                # 1 planner call and 3 writer calls per run
 CALL_TIMEOUT = 900
 WALL_CLOCK = 60 * 60
 SEEDS = (25, 99)
@@ -206,6 +207,10 @@ def plan_outcome(run_dir):
     return None
 
 
+def model_calls_left(state):
+    return max(0, MAX_MODEL_CALLS - state["usage"]["model_calls"])
+
+
 def out_of_time(started, now, limit=WALL_CLOCK):
     return now - started > limit
 
@@ -278,6 +283,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
          mode="live", replay_from=None, runs_dir=None, heldout_dir=None):
     """One run. session_fn replaces the Claude call (fixture replay); everything else is the same code."""
     from datasentry.score import score
+    if max_rounds > MAX_ROUNDS:
+        raise ValueError(f"the contract allows at most {MAX_ROUNDS} writer rounds per run, not {max_rounds}")
     sess = session_fn or _session
     dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet")
     docs_index = Path(docs_index or DOCS_INDEX)
@@ -294,6 +301,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
              "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
     _save(run_dir, state)
 
+    if not model_calls_left(state):
+        return _stop(run_dir, state, f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
     sess(run_dir, "planner", _prompt(run_dir, "planner", 0, planner_prompt(schema)), 0, dev_clean, docs_index, None,
          ablation, state)
     why = plan_outcome(run_dir)
@@ -315,6 +324,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
             return _stop(run_dir, state, f"stopped by me: {me}")
         if out_of_time(started, time.time()):
             return _stop(run_dir, state, "budget: the 60-minute wall clock is used up")
+        if not model_calls_left(state):
+            return _stop(run_dir, state, f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
         prompt = writer_prompt(schema) if rnd == 1 else round_prompt(rnd, flags)
         session, timed_out = sess(run_dir, "writer", _prompt(run_dir, "writer", rnd, prompt), rnd, dev_clean, docs_index,
                                   session, ablation, state)
@@ -373,4 +384,7 @@ if __name__ == "__main__":
     a = parse_args()
     if a.docs_index and not a.label:
         sys.exit("refused: a run with another docs index must have a --label")
-    live(a.label, a.ablation, docs_index=a.docs_index, max_rounds=a.rounds)
+    try:
+        live(a.label, a.ablation, docs_index=a.docs_index, max_rounds=a.rounds)
+    except ValueError as e:
+        sys.exit(f"refused: {e}")
