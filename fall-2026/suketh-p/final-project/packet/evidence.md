@@ -29,7 +29,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 | 1.10 | Each gate decision is bound to the page reviewed | code, fixture output, human observation |
 | 1.11 | The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8 | human observation |
 | 1.12 | The README works from a fresh clone | fixture output |
-| 1.13 | A classmate ran Fine Print from the README: not yet recorded | human observation |
+| 1.13 | A classmate ran Fine Print from the README: the session is confirmed, what they ran is not | human observation |
 
 ### 1.1 The loop has exits and a budget
 
@@ -69,6 +69,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - The scorer passes a run only with that same file ([fineprint/run.py](../fineprint/run.py), its opening note).
 - **Evidence.**
   - How they were made, in the student's words, received by 13:21:04 on 2026-12-17 ([SOURCES.md](../SOURCES.md), section 4): "I asked a separate desktop assistant to fill the 60 labels from the approved review page using my contract and Alex’s fictional background. The committed 60-row TSV and the separate CF1 label match the generated files byte for byte, and both were fixed before Fine Print’s first model call."
+  - Which assistant, in the student's answer received by 13:47:05: "The GPT-based desktop workspace assistant in this chat filled all 60 labels and the single CF1 label. The synthetic CF1 posting was already prepared when the assistant labelled it." (By Claude Code's reading, "this chat" is the student's chat with that assistant.) The SYNTHETIC posting was committed in `6103384c`, at 15:29:11 on 2026-12-13, the day before the label.
   - `8d8d0366` added the 60 labels, and `bfbf4076` added the controlled-failure label CF1. Both are dated 10:07:04 on 2026-12-14.
   - Fine Print's first model call started at 15:49:07Z (10:49:07 EST) that day, and it failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
   - Neither file has changed since. On 2026-12-17 their SHA-256s are `fd6353b4…` (`labels/labels.tsv`) and `64cf25bf…` (`eval/controlled-failure/student-label.tsv`) (Claude Code's check).
@@ -76,8 +77,8 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Check.** The commit times in git. The same labels SHA-256 (`fd6353b4…`) appears in the `RESULTS.md` of all five model runs and in each score page. In the student's words, "The timestamps and hashes establish when the labels were fixed."
 - **Decision owner.** The student, who had the labels filled and gave the file in the chat. Rule 10 scores against it.
 - **Residual gap.**
-  - The labels are a desktop assistant's readings, not a person's. What Fine Print agreed with is, in the student's words, "the committed assisted labels" ([transfer-reflection.md](transfer-reflection.md)). No person labelled the postings ([eval/LIMITS.md](../eval/LIMITS.md), points 7 and 8).
-  - The record does not name the assistant, and the generated files are not in the repository. The byte-for-byte match is the student's statement.
+  - The labels are a GPT-based assistant's readings, not a person's. What Fine Print agreed with is, in the student's words, "the committed assisted labels" ([transfer-reflection.md](transfer-reflection.md)). No person labelled the postings ([eval/LIMITS.md](../eval/LIMITS.md), points 7 and 8).
+  - The generated files are not in the repository. The byte-for-byte match is the student's statement.
   - The timestamps show when the labels were fixed, not how. What the assistant was given beyond what the student names is not recorded. The student had seen the sample's overall counts, and no Fine Print output existed yet ([README.md](../README.md), "Labels").
   - Claude Code had seen all 60 labels, held-out included, when it drafted the prompt changes ([eval/LIMITS.md](../eval/LIMITS.md), point 8).
 
@@ -93,7 +94,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Residual gap.**
   - Only 19 rows are scored. The 11 rows labelled needs a person are left out ([eval/REPORT.md](../eval/REPORT.md)).
   - With 19 rows, Claude Code's calculation puts a 95% interval at about 69% to 97% ([eval/LIMITS.md](../eval/LIMITS.md), point 2).
-  - A desktop assistant, not a person, labelled every row, and there is no second labeller (point 7). Each posting was read once (point 6).
+  - A GPT-based assistant, not a person, labelled every row, and there is no second labeller (point 7). Each posting was read once (point 6).
 
 ### 1.5 No unsupported clearance and no false exclusion on the held-out postings
 
@@ -131,7 +132,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Mechanism.** `controlled-failure` sends one PLANTED reply on one SYNTHETIC posting through the real loop, the record check, `decide` and the scorer. Rule 3's new words came tests-first.
 - **Evidence.** The [casebook](../eval/controlled-failure/README.md) records each step:
   - the premortem, `5eb5ed34`, 15:28:03 on 2026-12-13;
-  - label CF1, `bfbf4076`, 10:07:04 on 2026-12-14, filled by a separate desktop assistant at the student's request (1.3);
+  - label CF1, `bfbf4076`, 10:07:04 on 2026-12-14, filled by a GPT-based desktop workspace assistant at the student's request (1.3);
   - the planted reply, `4e838ede`, 10:09:08;
   - run cf-1, `2cbaf6ce`, 10:09:31: ruled out, a false exclusion;
   - the failing tests, `04a5928e`, then the fix, `7ed4cfa5`;
@@ -198,22 +199,25 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - The [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt), at `05df278d`, with Python 3.12.7: every command printed `exit=0`.
   - The [second fresh-clone log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), at `2d2f2006` after the push of 12:25 on 2026-12-17, with Python 3.12.7: every command printed `exit=0` again.
   - The [fresh-copy log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt), at `63844bc8`.
-  - The walkthrough in [STRANGER-RUN.md](../STRANGER-RUN.md), from a separate clean-copy run at `2232bbc2` with Python 3.13.3, received in the student's message by 20:22 on 2026-12-15. It says 383 tests passed, all 24 checks passed, the replay reproduced the 30 decisions, the score printed the expected FAIL, and all 6 planted faults were caught. On 2026-12-17 the student placed it here, with the reproducibility evidence, and not under 1.13.
+  - The walkthrough in [STRANGER-RUN.md](../STRANGER-RUN.md), received in the student's message by 20:22 on 2026-12-15, from a clean-copy check at `2232bbc2` with Python 3.13.3. The student's GPT-based desktop workspace assistant ran it, through `exec_command` (the student, 2026-12-17). It says 383 tests passed, all 24 checks passed, the replay reproduced the 30 decisions, the score printed the expected FAIL, and all 6 planted faults were caught. On 2026-12-17 the student placed it here, with the reproducibility evidence, and not under 1.13.
 - **Check.** The line each command printed, against the line the README says to expect.
-- **Decision owner.** None named in the record. Claude Code ran the three logged checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). Who ran the clean-copy run is not recorded.
+- **Decision owner.** None named in the record. Claude Code ran the three logged checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)), and the student's GPT-based desktop workspace assistant ran the clean-copy check.
 - **Residual gap.**
-  - The clean-copy run left no console log in the repository, and its walkthrough gives no time and no operating system.
+  - The clean-copy check left no console log in the repository, and its walkthrough gives no time and no operating system. It is an assistant's report, not a person's.
   - The last recorded clone is at `2d2f2006`. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
   - The README names macOS as the tested system. No run on Windows or Linux is recorded. The Windows lines rest on tests run on macOS (`tests/test_fp_portable.py`, [log](../evidence/test-runs/2026-12-13-windows-GREEN.txt)).
 
 ### 1.13 A classmate ran Fine Print from the README
 
 - **Mechanism.** A stranger run by a classmate who did not help build Fine Print ([STRANGER-RUN.md](../STRANGER-RUN.md)).
-- **Evidence.** None recorded yet. On 2026-12-17 the student wrote that the walkthrough in STRANGER-RUN.md "came from the separate clean-copy run" (now under 1.12), and: "I’ll use row 1.13 for observations I can verify from the classmate’s session."
-- **Check.** The student's observations of that session, once recorded.
+- **Evidence.**
+  - The student's account, received by 13:47:05 on 2026-12-17: "I can confirm that a classmate who had no role in building Fine Print took part in the session on 15 December 2026. I scheduled it for 1 p.m. ET and made commit `2232bbc2` available. The revision they actually used, their Python version, the commands they ran, what printed and where they needed help are still unconfirmed."
+  - `2232bbc2` was on GitHub from 12:32 that day ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L1).
+  - The walkthrough once credited to the classmate came from the student's GPT-based desktop workspace assistant (1.12).
+- **Check.** The student's own observation that the session took place. Nothing from the session itself is in the repository.
 - **Decision owner.** The student.
 - **Residual gap.**
-  - Nothing from the classmate's session is in the repository yet.
+  - The revision and Python version the classmate used, the commands they ran, what printed and where they needed help are unconfirmed. So the record shows that the session took place, not that the README worked for them.
   - The student has no record of the classmate's permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result").
 
 ## 2. Commands and observed results
@@ -253,6 +257,8 @@ Claude Code read these at commit `2d2f2006` on 2026-12-17.
 | The README's commands, from its `git clone` line onward, as copied in [artifact.md](artifact.md), 2.3 to 2.5 | [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) at `05df278d`; [the same on 2026-12-17](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt) at `2d2f2006` | Every command `exit=0`. The score printed `FAIL: 17 of 19 scored rows agree (18 needed)`, the expected held-out result |
 | `python3 -B -m fineprint propose --results runs/2026-12-14-heldout-1 --open-status runs/2026-12-17-open-2` | [propose console](../evidence/live/2026-12-17-open-2-propose-console.txt) | 4 pages, with 3, 4, 3 and 4 postings needing a verdict. Each page's SHA-256 printed |
 
+Not in this table, because it left no log: the clean-copy check of 2026-12-15. The student's GPT-based desktop workspace assistant ran the README's commands through `exec_command`, on a clean copy at `2232bbc2` with Python 3.13.3 (the student, 2026-12-17). Its walkthrough is in [STRANGER-RUN.md](../STRANGER-RUN.md), and 1.12 cites it.
+
 ### 2.3 Model output
 
 Each live run called `claude -p` through the student's sign-in, within the approval it names. Claude Code ran each command on the student's machine after that approval was committed ([gates.md](gates.md), "Who decides"). Times come from the "Ran" lines in [approvals/APPROVALS.md](../approvals/APPROVALS.md). Each reply was saved under `runs/<ID>/replies/` before it was parsed.
@@ -283,11 +289,11 @@ Each live run called `claude -p` through the student's sign-in, within the appro
 | The student's contract | [CONTRACT.md](../CONTRACT.md), `bdaab510`, 14:04:27 on 2026-12-13 | Twelve rules. Rule 12 lists what Fine Print must never do |
 | The student's five tests | [tests/test_contract_student.py](../tests/test_contract_student.py), `80dfb316`, 14:17:28 on 2026-12-13 | Committed before the code they test: `decide` came at 15:57:40 (`c566ea67`), the gate at 21:09:08 (`6939cc01`) |
 | The student's premortem | [pre-mortem.md](pre-mortem.md), received at 13:21:43 on 2026-12-13, committed as `5eb5ed34` | Its header says it came before any Phase 2 code existed |
-| How the labels were made | [labels/labels.tsv](../labels/labels.tsv), 60 rows, and label CF1, both committed at 10:07:04 on 2026-12-14; the student's account in [SOURCES.md](../SOURCES.md), section 4 | A separate desktop assistant filled them at the student's request. The labels are that assistant's output; the human observation is the student's account of how they were made (1.3) |
+| How the labels were made | [labels/labels.tsv](../labels/labels.tsv), 60 rows, and label CF1, both committed at 10:07:04 on 2026-12-14; the student's account in [SOURCES.md](../SOURCES.md), section 4 | A GPT-based desktop workspace assistant filled them at the student's request. The labels are that assistant's output; the human observation is the student's account of how they were made (1.3) |
 | The student's approvals | [approvals/APPROVALS.md](../approvals/APPROVALS.md), word for word | C1, D1, the dev-2 rerun, D2, D3, the freeze of fp-3, H1, L1 (moved once at the student's request) and L2 |
 | The student's review of the recovery | [approvals/APPROVALS.md](../approvals/APPROVALS.md), received by 10:48 on 2026-12-14 | "I accept the Rule 3 fix." |
 | The student's gate session | [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2: verdicts received by 12:01:50, the terminal paste by 12:14:17, on 2026-12-17. [Gate console](../evidence/live/2026-12-17-open-2-gate-console.txt), rebuilt from the paste | Four `review` commands (console lines 1, 298, 586 and 880), each followed by a `gate-decide` (lines 282, 570, 864 and 1085). Each `gate-decide` printed `accepted`, from 17:11:29Z to 17:12:12Z |
-| The separate clean-copy run | [STRANGER-RUN.md](../STRANGER-RUN.md), received by 20:22 on 2026-12-15. Who ran it is not recorded | 383 tests, 24 of 24, the replay, the expected FAIL and 6 of 6. A second replay with the same run ID was refused. The student's correction of 2026-12-17 says it is not the classmate's session (1.12, 1.13) |
+| The classmate's session | The student's account, received by 13:47:05 on 2026-12-17 (1.13) | A classmate with no role in building Fine Print took part on 2026-12-15. The student scheduled it for 1 p.m. and made `2232bbc2` available. Nothing else about it is confirmed |
 
 The first gate decision, as the console logs it (lines 282 and 283):
 
@@ -311,7 +317,7 @@ Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../ap
 
 ## Still open
 
-The student has not yet confirmed this page. Not yet recorded: which assistant filled the labels (1.3), who ran the separate clean-copy run (1.12), and the observations from the classmate's session (1.13).
+The student has not yet confirmed this page. Unconfirmed: what the classmate ran and saw in their session (1.13).
 
 ## Related pages
 

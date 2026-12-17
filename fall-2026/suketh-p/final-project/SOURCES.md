@@ -14,7 +14,7 @@ This page lists what Fine Print is built from, what the student wrote and decide
 | Nine public job boards, each downloaded once on 2026-12-13 (run `2026-12-13-capture-1`) | The 60 sampled postings (30 development, 30 held-out) | [approvals/REQUEST-C1.md](approvals/REQUEST-C1.md); [eval/SAMPLE.md](eval/SAMPLE.md) |
 | Five of those boards (Notion and OpenAI on Ashby; Anthropic, Figma and Stripe on Greenhouse), asked again about 14 held-out postings on 2026-12-15 (L1) and 2026-12-17 (L2) | Whether each posting was still open before the gate | [approvals/APPROVALS.md](approvals/APPROVALS.md) |
 | Alex, a fictional applicant | The background every rule compares a posting with | [persona/alex_background.json](persona/alex_background.json) |
-| A separate desktop assistant, which the record does not name | The 60 labels and label CF1, filled at the student's request before 10:07 EST on 2026-12-14 | Section 4; [labels/labels.tsv](labels/labels.tsv) |
+| A GPT-based desktop workspace assistant the student used | The 60 labels and label CF1, filled at the student's request before 10:07 EST on 2026-12-14. The clean-copy check of 2026-12-15 | Section 4; [labels/labels.tsv](labels/labels.tsv); [STRANGER-RUN.md](STRANGER-RUN.md) |
 | Claude, model `claude-opus-5-5`, through Claude Code's `claude -p` (version 2.1.291) | The readings of the postings in the live runs | 121 saved replies in `runs/*/replies/`, each naming that model and version |
 
 ## 2. What the student wrote and decided
@@ -26,7 +26,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The twelve rules and the five contract test cases | [CONTRACT.md](CONTRACT.md) | "The words are the student's", with the changes they approved, each dated |
 | The five contract tests, committed failing before the code they test | [tests/test_contract_student.py](tests/test_contract_student.py) | Commit `80dfb316`, 2026-12-13 14:17 EST |
 | The premortem | [packet/pre-mortem.md](packet/pre-mortem.md) | Commit `5eb5ed34`, before any Phase 2 code. "The words are the student's" |
-| The request for the labels, for the 60 postings and for the controlled-failure posting | [labels/labels.tsv](labels/labels.tsv); [eval/controlled-failure/student-label.tsv](eval/controlled-failure/student-label.tsv) | A separate desktop assistant filled them at the student's request (section 4). Commits `8d8d0366` and `bfbf4076`, 2026-12-14 10:07 EST, before Fine Print's first model call |
+| The request for the labels, for the 60 postings and for the controlled-failure posting | [labels/labels.tsv](labels/labels.tsv); [eval/controlled-failure/student-label.tsv](eval/controlled-failure/student-label.tsv) | A GPT-based desktop workspace assistant filled them at the student's request (section 4). Commits `8d8d0366` and `bfbf4076`, 2026-12-14 10:07 EST, before Fine Print's first model call |
 | Alex's assumptions: work setting, citizenship, clearance, F-1 with OPT dates, sponsorship, earliest start | [persona/alex_background.json](persona/alex_background.json) | Quoted in the student's words. The experience values were made up by Claude Code after the student chose "Make them up" (commit `07ad8d20`) |
 | Every approval of a live step, in their own words | [approvals/APPROVALS.md](approvals/APPROVALS.md) | Each recorded word for word |
 | The choices that changed the build: "Only ML and data", "Yes, cover them" (rule 3's words), "Yes, make both" (fp-2), "Try another fix" and "Build it" (fp-3), "Freeze fp-3" | [CONTRACT.md](CONTRACT.md); [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md); [approvals/APPROVALS.md](approvals/APPROVALS.md) | Each is the student's answer to a question Claude Code asked |
@@ -37,7 +37,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The review of the boards' terms and the decision about what stays public | Section 4 | Sent in the same message |
 | How someone affected can contest a result, and the classmate's consent | [packet/data-boundary.md](packet/data-boundary.md), "Whose data, consent, and contesting a result" | Received by 13:21:04 EST on 2026-12-17, recorded word for word |
 | The limit of the gate's name check, with the 15 December batch | [eval/LIMITS.md](eval/LIMITS.md), point 11 | The same message, word for word |
-| The stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) | The student found a classmate who did not help build Fine Print. On 2026-12-17 they corrected the record: the walkthrough they sent on 2026-12-15 came from a separate clean-copy run, not from the classmate's session. Observations from that session are not yet recorded |
+| The stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) | The student found a classmate who did not help build Fine Print, scheduled the session for 1 p.m. ET on 2026-12-15 and made commit `2232bbc2` available. What the classmate ran and saw is unconfirmed. On 2026-12-17 the student corrected the record: the walkthrough they sent on 2026-12-15 came from their GPT-based desktop workspace assistant's clean-copy check, not from the classmate's session |
 | Frictional | [FRICTIONAL.md](FRICTIONAL.md) | Entry 1 |
 
 ## 3. What Claude contributed
@@ -69,9 +69,8 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 **Not Claude:**
 - the boards' answers;
 - the approvals and the gate verdicts, which are the student's;
+- the labels, which a GPT-based desktop workspace assistant filled at the student's request, and the clean-copy check of 2026-12-15, which the same assistant ran (section 4);
 - the OpenAI desktop workspace assistant, which the student says helped draft their 17 December responses (section 4).
-
-**Not recorded:** which assistant filled the labels. The student calls it "a separate desktop assistant" (section 4).
 
 ## 4. Terms of use, other assistants, and what is not yet recorded
 
@@ -99,7 +98,7 @@ All three are in commits already pushed to the student's public fork and in the 
 
 ### Other assistants the student used
 
-The student's words, received by 13:21:04 EST on 2026-12-17, copied word for word.
+The student's words, copied word for word. The first two were received by 13:21:04 EST on 2026-12-17.
 
 **The labels:**
 
@@ -109,16 +108,24 @@ The student's words, received by 13:21:04 EST on 2026-12-17, copied word for wor
 
 > I used the OpenAI desktop workspace assistant to help draft my 17 December responses. Its web-search tool checked the [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board.html?utm_source=chatgpt.com), the [Ashby Job Postings API documentation](https://developers.ashbyhq.com/docs/public-job-posting-api?utm_source=chatgpt.com) and [Ashby’s integration partner guidance](https://developers.ashbyhq.com/docs/integration-partners?utm_source=chatgpt.com). The docs.greenhouse.io text in my reply came from the Greenhouse citation.
 
+**Which assistant, and the clean-copy check** (two of the student's answers, received by 13:47:05 EST, without their list numbers):
+
+> The GPT-based desktop workspace assistant in this chat filled all 60 labels and the single CF1 label. The synthetic CF1 posting was already prepared when the assistant labelled it.
+>
+> The same assistant ran the separate clean-copy check through `exec_command`. It used commit `2232bbc2` and Python 3.13.3. The 383 passing tests and replay results came from that run.
+
+By Claude Code's reading, "this chat" is the student's chat with that assistant. Claude Code is not GPT-based and did not fill the labels.
+
 What the record shows (Claude Code, 2026-12-17):
-- **The labels.** `8d8d0366` (the 60) and `bfbf4076` (CF1) are both dated 10:07:04 EST on 2026-12-14, and Fine Print's first model call started at 10:49:07 that day. Neither file has changed since: SHA-256 `fd6353b4…` and `64cf25bf…`. The student attached the 60 in the chat, so Claude Code saw every row before the commit ([eval/LIMITS.md](eval/LIMITS.md), point 8). The generated files are not in the repository, so the byte-for-byte match is the student's statement.
+- **The labels.** `8d8d0366` (the 60) and `bfbf4076` (CF1) are both dated 10:07:04 EST on 2026-12-14, and Fine Print's first model call started at 10:49:07 that day. Neither file has changed since: SHA-256 `fd6353b4…` and `64cf25bf…`. The student attached the 60 in the chat, so Claude Code saw every row before the commit ([eval/LIMITS.md](eval/LIMITS.md), point 8). The generated files are not in the repository, so the byte-for-byte match is the student's statement. The record fits the student's account of CF1: its SYNTHETIC posting was committed at 15:29:11 EST on 2026-12-13 (`6103384c`), the day before the label.
 - **The review page**, by Claude Code's reading, is the labelling page, [labels/LABEL-POSTINGS.html](labels/LABEL-POSTINGS.html): it is the only page built to show the 60 postings for review by 10:07 on 2026-12-14. CF1's posting has its own page, [eval/controlled-failure/LABEL-POSTING.html](eval/controlled-failure/LABEL-POSTING.html). The student does not say what CF1 was filled from.
+- **The clean-copy check.** No log of it is in the repository. Its walkthrough, received in the student's message by 20:22 EST on 2026-12-15, is in [STRANGER-RUN.md](STRANGER-RUN.md), and evidence row 1.12 cites it. `2232bbc2` was on GitHub from 12:32 EST that day.
 - **The 17 December responses.** Which of the student's messages that day the assistant helped draft is not itemised. This folder records each as the student sent it.
 - **The 15 December batch.** A separate assistant chose gate verdicts and supplied the student's name in a writable snapshot, not in the project checkout. The student's account is [eval/LIMITS.md](eval/LIMITS.md), point 11. None of its decisions is in [proposals/decisions.jsonl](proposals/decisions.jsonl).
 
 ### Not yet recorded
 
-- **Which assistant filled the labels.**
-- **Who ran the separate clean-copy run** whose walkthrough is in [STRANGER-RUN.md](STRANGER-RUN.md), and **the observations from the classmate's session** ([packet/evidence.md](packet/evidence.md), rows 1.12 and 1.13).
+- **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13).
 - **The demo recording.** Not made yet. Its tool, file name and SHA-256 will be added here and in the README.
 
 ## 5. Third-party material and licences

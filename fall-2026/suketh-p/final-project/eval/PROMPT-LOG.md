@@ -2,7 +2,7 @@
 
 Each change to the reader's prompt (`fineprint/prompt.py`) gets a new `PROMPT_VERSION` and an entry here, with the development result before and after (Phase 2 plan, "Runs", step 3). Tuning uses the 30 development postings only. The held-out postings are read once, with the prompt frozen in `eval/frozen-prompt.json`. Claude Code writes this log; each change has the student's answer, quoted.
 
-**Note, 2026-12-17.** Where this log says the student labelled a posting, or would send one to a person, read: the committed label. A separate desktop assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4).
+**Note, 2026-12-17.** Where this log says the student labelled a posting, or would send one to a person, read: the committed label. A GPT-based desktop workspace assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4).
 
 | Version | SHA-256 (`prompt.version_sha256()`) | Change | Development result |
 |---|---|---|---|

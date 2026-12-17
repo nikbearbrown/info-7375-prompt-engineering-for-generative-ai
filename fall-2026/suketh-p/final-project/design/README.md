@@ -15,7 +15,7 @@ Claude Code copied these four files here on 2026-12-15, unchanged. The code, the
 
 **Paths inside them** are as they were when written. `private/` is a local folder that stays off the repo. DESIGN.md cites the Canvas brief there as pasted, and says its words match `assignments/assignment-final-project.md` in the course repository.
 
-**Who filled the labels.** DESIGN.md's "Labels" says the student labels all 60 postings by hand, and step 2 of the Phase 2 plan's controlled-failure task says the student fills the label. On 2026-12-17 the student recorded that a separate desktop assistant filled the 60 labels and CF1 at their request ([SOURCES.md](../SOURCES.md), section 4). The copies are left unchanged, so their SHA-256s still hold.
+**Who filled the labels.** DESIGN.md's "Labels" says the student labels all 60 postings by hand, and step 2 of the Phase 2 plan's controlled-failure task says the student fills the label. On 2026-12-17 the student recorded that a GPT-based desktop workspace assistant filled the 60 labels and CF1 at their request ([SOURCES.md](../SOURCES.md), section 4). The copies are left unchanged, so their SHA-256s still hold.
 
 Full SHA-256:
 

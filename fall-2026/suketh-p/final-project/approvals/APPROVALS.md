@@ -2,7 +2,7 @@
 
 Every live step and every gate decision needs the student's approval, given in the chat before the step runs. An approval covers what it names and nothing more. This file quotes each request and each reply word for word, then records what ran under it. The approvals are the student's; Claude Code keeps this record.
 
-**Note, 2026-12-17.** Where this record calls a label the student's, or says the student labelled a posting, it means the committed label file. A separate desktop assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4).
+**Note, 2026-12-17.** Where this record calls a label the student's, or says the student labelled a posting, it means the committed label file. A GPT-based desktop workspace assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4).
 
 ## 2026-12-13 · C1: one download of nine public job boards
 
