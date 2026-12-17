@@ -1,8 +1,9 @@
-# DayThread interface reference — v0.2 PROPOSAL (2026-12-16)
+# DayThread interface reference — v0.3 (accepted 2026-12-16)
 
 Status: drafted by Claude (Opus 5.5) at Aditya's request, before he writes his acceptance tests.
-**Not approved.** Items tagged **[G1]–[G7]** are gaps in `api.py` v0.1 with the smallest proposed
-change; `api.py` is unchanged until Aditya accepts them. Nothing here is implemented.
+v0.2 proposed gaps **[G1]–[G7]** (commit 44b57d53). Aditya accepted all seven on 2026-12-16, with
+clarifications to G3 (expiry) and G4 (snapshot requests). v0.3 applies them to this document and
+to the pre-build stubs in `api.py` and `testing.py`. Nothing here is implemented.
 
 This document fixes **shapes and how outcomes are represented**: exception vs return value, field
 names, reason codes. **Which inputs must fail is Aditya's contract** ([packet/gates.md](../packet/gates.md)).
@@ -62,7 +63,9 @@ that rebuilds the hash itself is independent of the production code. No helper i
 
 ## 3. Review snapshot and receipt
 
-`review_snapshot(review_item_id)` returns `ReviewSnapshot(review_item_id, proposal_id, digest, content)`:
+`review_snapshot(review_item_id)` returns `ReviewSnapshot(review_item_id, proposal_id, digest,
+content, request_id, requested_at)`. `request_id` and `requested_at` identify the recorded
+snapshot request (§8). They are **not** part of `content`, so they do not change the digest.
 
 ```python
 content = {
@@ -70,7 +73,7 @@ content = {
   "review_item_id": str, "proposal_id": str, "proposal_version": int,
   "client_id": str, "session_id": str, "day": str,
   "proposal_created_at": str,            # stored time, not "now", so the digest stays stable
-  "approval_ttl_seconds": int,           # expiry policy shown to the coordinator [G3]
+  "expires_at": str,                     # absolute: proposal_created_at + approval_validity [G3]
   "evidence": [ {observation dict from §2 without "status"/"supersedes"} ],
   "checks":   [ {"turn_id", "sentence", "char_start", "char_end",
                  "model_score": "0.912345" | None, "threshold": "0.500000" | None,
@@ -108,7 +111,7 @@ with any target not on the allowlist (e.g. `"sms:daughter"`) raises `PermissionD
 
 ## 5. Refusals: exceptions vs return values
 
-**[G1] Proposed:** both exceptions gain a `.code` attribute (a string from the tables here), e.g.
+**[G1] Accepted:** both exceptions carry a `.code` attribute (a string from the tables here), e.g.
 `raise ContractViolation("digest_not_current")`, with `str(exc) == exc.code`.
 
 `execute(proposal_id)` never raises for a policy refusal. It returns
@@ -120,7 +123,7 @@ with any target not on the allowlist (e.g. `"sms:daughter"`) raises `PermissionD
 | refused / deferred | `refused` / `deferred` |
 | evidence or snapshot content changed after approval (e.g. `attach_evidence`) | `stale_digest` |
 | this proposal id was replaced by `revise_proposal` | `superseded_proposal` |
-| approval older than the TTL at execution time | `approval_expired` |
+| `now >= expires_at` at execution time (the snapshot's absolute deadline) | `approval_expired` |
 | already executed under this approval (duplicate or replay) | `already_executed` |
 | raw record fails verification at execution time | `raw_integrity_failed` |
 | unknown id | `unknown_proposal` |
@@ -131,9 +134,21 @@ proposal or digest is what gets approved. After `revise_proposal`, the new id ha
 (`no_decision`) until it is reviewed. For duplicates, two `DayThread` objects on the same
 `db_path` calling `execute` on one approval yield exactly one receipt.
 
-**[G3] Proposed:** `DayThread(db_path, *, checker=None, clock=None, approval_ttl=timedelta(...))`.
-`clock` returns an aware UTC `datetime`. To test expiry, pass a clock you can advance.
-`DecisionRecord.expires_at = decided_at + approval_ttl` (always `None` for refuse/defer).
+**[G3] Accepted, with Aditya's rules (2026-12-16):** `DayThread(db_path, *, checker=None,
+clock=None, approval_validity=timedelta(hours=24))`.
+- `expires_at = proposal_created_at + approval_validity`, fixed when the proposal is created. It
+  is shown in the snapshot `content`, so it is part of the digest.
+- No approval, snapshot refresh or deferral extends it. `attach_evidence` keeps the same proposal
+  and the same `expires_at`.
+- `revise_proposal` creates a **new** proposal with its own creation time and deadline. The old
+  proposal keeps its deadline and becomes `superseded`. A revision needs a fresh snapshot and a
+  new decision, so it is never an extension of an existing approval.
+- Execution is rejected when `now >= expires_at` (`approval_expired`). `clock` returns an aware
+  UTC `datetime`; to test expiry, pass a clock you can advance.
+- `DecisionRecord.expires_at` is the proposal's `expires_at` for an approval and `None` for
+  refuse or defer.
+- `decide(approve)` at or after the deadline is not refused by this interface. The approval is
+  recorded, and `execute` then returns `approval_expired`. Aditya's contract may make it stricter.
 
 Other exceptions: `edit_turn` raises `PermissionDenied("raw_append_only")`. Ingesting an existing
 `session_id` raises `ContractViolation("session_exists")`. `decide` on an unknown item raises
@@ -159,53 +174,67 @@ contract marks actionable produce review items (`review_item_ids`). Statuses: ch
 `"check_failed"` with `reasons=("raw_integrity_failed",)` and no sentences. In all three, no
 review items are created.
 
-- **[G5] Proposed:** `inspect_session(session_id) -> CheckReport`. It reads the stored report and
+- **[G5] Accepted:** `inspect_session(session_id) -> CheckReport`. It reads the stored report and
   never runs the checker or writes anything. It raises `ContractViolation("not_checked")` before
   `run_checks`. This lets a test (or the UI) show a suppressed case and then prove nothing was
   created.
-- **[G6] Proposed:** `list_proposals() -> tuple[dict, ...]`, read-only, each
-  `{"proposal_id", "proposal_version", "review_item_id", "status", "action"}`, where status is
+- **[G6] Accepted:** `list_proposals() -> tuple[dict, ...]`, read-only, each
+  `{"proposal_id", "proposal_version", "review_item_id", "status", "action", "created_at", "expires_at"}`, where status is
   `pending | approved | refused | deferred | executed | superseded`. With it a test can assert
   that a suppressed sentence has no proposal.
 
 ## 8. Testing a digest that was never displayed
 
-**[G4] Gap:** in v0.1, `decide` could only compare `displayed_digest` with the current digest. A
-test that computes the digest itself (§1) would pass, so nothing proved it was displayed.
-Proposed, with no signature change: every `review_snapshot()` call records a display event
-`(review_item_id, digest, displayed_at)`. `decide` then accepts a digest only if both hold:
+**[G4] Accepted, with Aditya's rules (2026-12-16).** In v0.1, `decide` could only compare
+`displayed_digest` with the current digest. A test that computed the digest itself (§1) would
+pass, so nothing tied the decision to a display. Now every `review_snapshot()` call records a
+**snapshot request** `(request_id, review_item_id, digest, requested_at)`. The record shows that the
+snapshot was requested for display, for example by the review page rendering it. **It is not
+proof that a person viewed, read or understood the page**, just as a reviewer name does not
+authenticate a person ([gates §5.3](../packet/gates.md)).
 
-| Check | Failure |
+`decide` accepts a digest only if all of these hold, checked in this order; otherwise it raises
+and records nothing:
+
+| Check | Failure code |
 |---|---|
-| a display event exists for this review item with this digest | `ContractViolation("digest_not_displayed")`, nothing recorded |
-| that digest equals the digest recomputed from current state | `ContractViolation("digest_not_current")`, nothing recorded |
+| the review item exists | `unknown_review_item` |
+| a snapshot request exists for this review item with exactly this digest | `digest_not_displayed` |
+| that request was recorded after the item's latest material change (evidence attached, proposal revised) and after its latest `defer` decision | `display_not_fresh` |
+| the digest equals the digest recomputed from current state | `digest_not_current` |
 
-Never-displayed cases you can construct: `"0" * 64`; a digest you computed yourself without calling
-`review_snapshot`; a digest displayed for a *different* review item. Displayed-then-stale: call
-`review_snapshot`, then `attach_evidence`, then `decide` with the old digest. Limit: a display
-event records that the page rendered the snapshot. It does not prove a person read it, just as a
-reviewer name does not authenticate a person ([gates §5.3](../packet/gates.md)).
+The accepted decision records `snapshot_request_id`, the request it is bound to.
 
-## Other gaps
+Cases you can construct:
+- **Never displayed:** `"0" * 64`; a digest you computed yourself without calling
+  `review_snapshot`; a digest requested for a *different* review item.
+- **Displayed, then stale:** `review_snapshot`, then `attach_evidence`, then `decide` with the old
+  digest.
+- **Displayed before a deferral:** `review_snapshot`, `decide(defer)`, then `decide(approve)` with the
+  same digest and no new `review_snapshot`.
+- **Changed and changed back:** content returns to an earlier digest after a material change, and
+  the only request for that digest predates the change.
 
-- **[G2]** `verify_raw().problems` format: proposed codes `hash_mismatch:<turn_id>`,
+## Other changes
+
+- **[G2] Accepted:** `verify_raw().problems` codes are `hash_mismatch:<turn_id>`,
   `missing_turn:<session_id>:t<NNN>`, `unexpected_turn:<turn_id>`. Limit: deleting a whole
   session cannot be detected without an external record of it.
-- **[G7]** Add test double `RecordingChecker(score=0.0)` to `daythread/testing.py`. It returns one
-  constant score and records every list of sentences it receives, so an H3 test can assert that
-  only raw client sentences were scored (never summaries, labels or case IDs).
+- **[G7] Accepted:** test double `RecordingChecker(score=0.0)` in `daythread/testing.py`. It returns
+  one constant score and records every list of sentences it receives (`.calls`), so an H3 test can
+  assert that only raw client sentences were scored (never summaries, labels or case IDs).
 
-## Smallest change set to approve
+## Change set (accepted 2026-12-16)
 
 | ID | Change | Kind |
 |---|---|---|
 | G1 | `.code` on `PermissionDenied` / `ContractViolation` | additive |
 | G2 | `verify_raw` problem-code format | docstring only |
-| G3 | `approval_ttl` kwarg; `clock` returns aware UTC | additive |
-| G4 | `review_snapshot` records a display event; `decide` checks it | docstring/semantics |
+| G3 | `approval_validity` kwarg (default 24 h from proposal creation); absolute `expires_at` in the snapshot; never extended; `clock` returns aware UTC | additive |
+| G4 | `review_snapshot` records a snapshot request (not proof of viewing); `decide` checks it and its freshness; `request_id`/`snapshot_request_id` fields with defaults | additive + semantics |
 | G5 | `inspect_session(session_id)` | additive, read-only |
 | G6 | `list_proposals()` | additive, read-only |
 | G7 | `RecordingChecker` test double | additive |
 | — | reason-code vocabularies in §2, §5, §7, §8 | docstring only |
 
-No existing signature changes; every v0.1 call stays valid.
+No existing signature changed; every v0.1 call stays valid. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).
