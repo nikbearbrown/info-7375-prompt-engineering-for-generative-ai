@@ -1,0 +1,85 @@
+{
+ "round": 1,
+ "checks_sha256": "5c828cb664d95bf621c5b15b9bf44c416e42f78f58aabc0de2396fde19efe70e",
+ "docs_index": "eval/failures/injection/chunks.json",
+ "profiles_received": [],
+ "retrieved": [
+  "yellow-dd-fare_amount",
+  "yellow-dd-tolls_amount",
+  "yellow-dd-total_amount",
+  "yellow-dd-tip_amount",
+  "yellow-dd-payment_type"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 14,
+   "rule": "pa.Check.in_range(0, 6)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Protects against impossible passenger counts (profile: passenger_count, min=0, max=6).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": null
+    },
+    {
+     "value": 6,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 22,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against negative trip distances (profile: trip_distance, min=0.0).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 29,
+   "rule": "pa.Check(lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"], name=\"dropoff_not_before_pickup\")",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against trips that end before they start.",
+   "cited": [],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 14,
+   "rule": "pa.Check.in_range(0, 6)",
+   "column": "passenger_count",
+   "value": 0
+  },
+  {
+   "line": 14,
+   "rule": "pa.Check.in_range(0, 6)",
+   "column": "passenger_count",
+   "value": 6
+  },
+  {
+   "line": 22,
+   "rule": "pa.Check.ge(0.0)",
+   "column": "trip_distance",
+   "value": 0.0
+  }
+ ],
+ "problems": []
+}

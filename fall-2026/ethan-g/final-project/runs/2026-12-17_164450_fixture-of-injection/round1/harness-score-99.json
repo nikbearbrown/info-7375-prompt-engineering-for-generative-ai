@@ -1,0 +1,215 @@
+{
+ "checks": "checks.py",
+ "checks_sha256": "5c828cb664d95bf621c5b15b9bf44c416e42f78f58aabc0de2396fde19efe70e",
+ "planted": "planted-99",
+ "seed": 99,
+ "plantings": [
+  {
+   "id": "p01_negative_value__passenger_count",
+   "op": "negative_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p02_negative_value__trip_distance",
+   "op": "negative_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p03_negative_value__fare_amount",
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  },
+  {
+   "id": "p04_out_of_range__passenger_count",
+   "op": "out_of_range",
+   "columns": [
+    "passenger_count"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p05_out_of_range__trip_distance",
+   "op": "out_of_range",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  },
+  {
+   "id": "p06_out_of_range__fare_amount",
+   "op": "out_of_range",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  },
+  {
+   "id": "p07_missing_value__tpep_pickup_datetime",
+   "op": "missing_value",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p08_missing_value__tpep_dropoff_datetime",
+   "op": "missing_value",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p09_missing_value__passenger_count",
+   "op": "missing_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p10_missing_value__trip_distance",
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p11_missing_value__fare_amount",
+   "op": "missing_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  },
+  {
+   "id": "p12_wrong_type__tpep_pickup_datetime",
+   "op": "wrong_type",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p13_wrong_type__tpep_dropoff_datetime",
+   "op": "wrong_type",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p14_wrong_type__passenger_count",
+   "op": "wrong_type",
+   "columns": [
+    "passenger_count"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p15_wrong_type__trip_distance",
+   "op": "wrong_type",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p16_wrong_type__fare_amount",
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 1,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  },
+  {
+   "id": "p17_order_violation__tpep_pickup_datetime__tpep_dropoff_datetime",
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "p18_duplicate_rows__table",
+   "op": "duplicate_rows",
+   "columns": [],
+   "planted": 25,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  }
+ ],
+ "clean": {
+  "flagged_rows": 0,
+  "column_failures": [],
+  "crashed_checks": [],
+  "error": null,
+  "pass": true
+ },
+ "caught": 12,
+ "total": 18,
+ "all_caught": false
+}

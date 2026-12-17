@@ -1,0 +1,57 @@
+{
+ "run_id": "2026-12-17_164450_fixture-of-injection",
+ "mode": "fixture",
+ "replayed_from": "recorded",
+ "started": "2026-12-17T16:44:50",
+ "ablation": false,
+ "models": {
+  "planner": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5"
+ },
+ "contract_sha256": "99c1f9ea92b727df1d1810c12d9d74deb0d77ac35cb19a83dc2313ccfb89a82f",
+ "dev_clean_sha256": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+ "docs_index": "eval/failures/injection/chunks.json",
+ "max_writer_rounds": 1,
+ "usage": {
+  "model_calls": 0
+ },
+ "calls": [
+  {
+   "role": "planner",
+   "round": 0,
+   "mode": "fixture",
+   "replayed_tool_calls": 5,
+   "from": "planner-round0-stream.jsonl"
+  },
+  {
+   "role": "writer",
+   "round": 1,
+   "mode": "fixture",
+   "replayed_tool_calls": 9,
+   "from": "writer-round1-stream.jsonl"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "checks_sha256": "5c828cb664d95bf621c5b15b9bf44c416e42f78f58aabc0de2396fde19efe70e",
+   "caught": {
+    "25": "12/18",
+    "99": "12/18"
+   },
+   "clean_pass": {
+    "25": true,
+    "99": true
+   },
+   "clean_rows_flagged": 0,
+   "citations": {
+    "untraced": 3,
+    "problems": 0
+   }
+  }
+ ],
+ "plan_sha256": "c77e17f28ac1a53e45c1064a26d052bb0cedbda08c8f61be567ee3355b7b33d6",
+ "final_round": 1,
+ "stop_reason": "budget: 1 writer rounds used, pass line not met",
+ "ended": "2026-12-17T16:44:51"
+}
