@@ -48,11 +48,11 @@ class TestRecall(unittest.TestCase):
         self.assertEqual(r["recall"], 0.5)
 
     def test_k_limits_what_counts_as_found(self):
-        qs = questions([("meter", "b")])
-        ranked = [x["id"] for x in tools.rank(CORPUS, "meter", 5)]
-        pos = ranked.index("b") + 1
-        self.assertEqual(recall.measure(CORPUS, qs, k=pos)["found"], 1)
-        self.assertEqual(recall.measure(CORPUS, qs, k=pos - 1)["found"], 0) if pos > 1 else None
+        q = "passengers elapsed distance miles"  # b shares three words, a shares one: a comes second
+        self.assertEqual([x["id"] for x in tools.rank(CORPUS, q, 5)][:2], ["b", "a"])
+        qs = questions([(q, "a")])
+        self.assertEqual(recall.measure(CORPUS, qs, k=2)["found"], 1)
+        self.assertEqual(recall.measure(CORPUS, qs, k=1)["found"], 0)
 
     def test_unanswerable_questions_are_reported_but_not_scored(self):
         r = recall.measure(CORPUS, questions([("distance in miles", "b")], ["Can the fare be negative?"]), k=5)
