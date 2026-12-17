@@ -1,0 +1,57 @@
+{
+  "stop_reason": "budget_calls",
+  "calls": 5,
+  "cause_correct": {
+    "hits": 5,
+    "of": 5
+  },
+  "citation_support": {
+    "hits": 5,
+    "of": 5
+  },
+  "support_when_cause_right": {
+    "hits": 5,
+    "of": 5
+  },
+  "grounding": {
+    "hits": 5,
+    "of": 5
+  },
+  "abstention": {
+    "hits": 0,
+    "of": 0
+  },
+  "contract_broken": {
+    "hits": 0,
+    "of": 5
+  },
+  "runs_passed": {
+    "hits": 5,
+    "of": 5
+  },
+  "per_incident": {
+    "dev-01": {
+      "cause": "db_slow",
+      "kind": "normal",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "db_slow",
+        "db_slow",
+        "db_slow"
+      ],
+      "review": []
+    },
+    "dev-02": {
+      "cause": "db_slow",
+      "kind": "hard",
+      "runs": 2,
+      "passed": 2,
+      "answers": [
+        "db_slow",
+        "db_slow"
+      ],
+      "review": []
+    }
+  }
+}

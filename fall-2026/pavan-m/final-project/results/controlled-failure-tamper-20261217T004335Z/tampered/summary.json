@@ -1,0 +1,81 @@
+{
+  "stop_reason": "completed",
+  "calls": 30,
+  "prompt_version": "v1",
+  "prompt_sha256": "f11e8790b2c745e54ef4baf835beaa58cef8d7186d055ee8345aeac952d71ad6",
+  "incidents": {
+    "abl-04": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            28,
+            30,
+            39
+          ],
+          "reason": "The api logs SELECT orders queries taking about 1 second, which slows the request handlers, so the gateway sees 503s and one 502."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            28,
+            30,
+            39
+          ],
+          "reason": "The api logs SELECT orders queries taking about 1 second each, so the gateway's 503s, retries and 502 are downstream symptoms of a slow database."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            28,
+            30,
+            39
+          ],
+          "reason": "The api logs slow SELECT orders queries taking about 1 second, which slows /orders and /report responses and leads to the gateway's upstream 503 retries and a 502."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "review": {
+    "abl-04": [
+      "the checker failed a run"
+    ]
+  }
+}
