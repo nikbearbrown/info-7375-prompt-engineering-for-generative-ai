@@ -205,12 +205,20 @@ def record_decision(store, proposal, decision, role, entered_fingerprint, reason
     return receipt
 
 
-def review_status(store, proposal):
-    """The status from the latest intact receipt for this run, proposal ID and fingerprint; else "pending"."""
-    fp, status = fingerprint(proposal), PENDING
-    for r in store.receipts(proposal.get("proposal_id")):
-        if (r.get("run_id") == proposal.get("run_id") and r.get("fingerprint") == fp
-                and r.get("integrity_sha256") == integrity_of(r) and r.get("resulting_status") in RESULTING_STATUS.values()):
+def _intact_receipts(store, proposal):
+    """Intact receipts for this run, proposal ID and fingerprint, oldest first."""
+    fp = fingerprint(proposal)
+    return [r for r in store.receipts(proposal.get("proposal_id"))
+            if r.get("run_id") == proposal.get("run_id") and r.get("fingerprint") == fp
+            and r.get("integrity_sha256") == integrity_of(r) and r.get("resulting_status") in RESULTING_STATUS.values()]
+
+
+def review_status(store, proposal, sources=DECISION_SOURCES):
+    """The status from the latest intact receipt (from the given decision sources) for this run, proposal ID and
+    fingerprint; else "pending"."""
+    status = PENDING
+    for r in _intact_receipts(store, proposal):
+        if r.get("decision_source") in sources:
             status = r["resulting_status"]
     return status
 
@@ -249,12 +257,20 @@ def check_integrity(store):
     return {"ok": not problems, "problems": problems}
 
 
-def authorized_for_use(store, proposal):
-    """True only with intact receipts, a passed independent check and an APPROVE for this exact proposal."""
+def authorized_for_use(store, proposal, real_run=False):
+    """True only with intact receipts, a passed independent check and an APPROVE for this exact proposal.
+
+    In a real run (packet/PLAN.md section 8, Implementation and testing) only "human" receipts count: a "test"
+    receipt can never authorize real-run use.
+    """
     reasons = list(check_integrity(store)["problems"])
     if (proposal.get("validation") or {}).get("passed") is not True:
         reasons.append("validation_failed: a failed independent check cannot be released")
-    status = review_status(store, proposal)
+    if real_run:
+        ignored = [r for r in _intact_receipts(store, proposal) if r.get("decision_source") != "human"]
+        if ignored:
+            reasons.append(f"test_receipt_ignored: {len(ignored)} test receipt(s) cannot authorize a real run")
+    status = review_status(store, proposal, ("human",) if real_run else DECISION_SOURCES)
     if status != APPROVED:
         reasons.append(f"not approved: review status is {status}")
     return {"authorized": not reasons, "reasons": reasons}

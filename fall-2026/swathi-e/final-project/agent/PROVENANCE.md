@@ -71,3 +71,23 @@ and the milestone-1 tests (commit `53609c5d`); no test file was changed.
 - `agent/formats.py` is unchanged; state.py uses its `utc_now`.
 - `agent/retrieve.py` is new (not copied). Its newest-first order is the one in
   tools/search_dol.py (`newest_first`). SHA-256: `bb8c2520849f7bcaf3f57ed4dd1b01615f3ab086b5053899ee2e8fa1bc46096f`.
+
+## Milestone 1 batch 2 (2026-12-17)
+
+Written by Claude Code (Opus 5.5) to packet/PLAN.md sections 8 and 9 and the milestone-1 tests
+(commit `53609c5d`); no test file was changed.
+
+- `agent/checks.py` is new. Standard library only; it reads the slim file itself and does
+  not import retrieve.py, model.py or loop.py (PLAN.md 8.6). SHA-256: `275022cb811d113dbf670aaf51870aab510a0c10d4edc6c19d4dd7721afc8bf9`.
+- `agent/model.py` is new (replay mode only). `NetworkGuard` is a pattern from JS4
+  `agent/run.py` NetworkGuard (branch js4-plan-evidence-memory-swathi-e, commit
+  `07bf7f9a`): the same TARGETS / save / block / restore structure, with subprocess
+  targets added and ReplayError raised instead of the JS4 PolicyError. run.py itself is
+  not copied (PLAN.md 8.14). The response schema and the code-fence rule follow
+  tools/preflight_isolation.py (T4). SHA-256: `962f3b991e4a42b3031dfc320bec7d2692a40cd53561a55a8f5c6ff4bd6506a9`.
+- `agent/loop.py` is new. SHA-256: `c5e5dceb21e62f7c9ab6d7ec2edf6e253dc44c26b7989b19d0716dd686446051`.
+- `agent/gate.py`: `authorized_for_use` gained the keyword `real_run=False`. With
+  real_run=True only "human" receipts count, and any intact test receipt adds a reason
+  (PLAN.md section 8, Implementation and testing). `review_status` gained an optional
+  `sources` argument (default: both sources, so earlier behaviour is unchanged).
+  tests/test_gates.py is unchanged and passes. SHA-256 after this change: `e85108ce76498e7e6a075d3377b8f4d72fa46cedd97a8599bef7c3d2e4ebb4f1`.
