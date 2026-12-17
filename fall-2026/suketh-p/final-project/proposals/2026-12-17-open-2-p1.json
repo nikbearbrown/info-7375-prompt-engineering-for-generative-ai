@@ -1,0 +1,1790 @@
+{
+  "schema": "fineprint-proposal/1",
+  "proposal_id": "2026-12-17-open-2-p1",
+  "issued_at": "2026-12-17T17:10:00Z",
+  "expires_at": "2026-12-18T17:10:00Z",
+  "approver": "Suketh Reddy Produtoor",
+  "postings": [
+    {
+      "verdict_key": "ashby/notion https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+      "result": {
+        "label_id": "L01",
+        "board": "ashby/notion",
+        "key": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+        "split": "held-out",
+        "stratum": "keep",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "ashby/notion",
+          "key": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+          "title": "Software Engineer, Early Career (AI)",
+          "location": "San Francisco, California",
+          "captured_at": "2026-12-13T18:37:57Z",
+          "text_sha256": "d092b394fdb89d9d1c88bccdaae8f8ebced35837a630ca86fd978da55815ac0e"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "needs a person",
+          "reasons": [
+            "experience: unclear: the reader abstained: asks 0-2 years (less than two years), an upper limit not a minimum (rule 9)",
+            "graduation_window: unclear: the reader abstained: says not a new grad role, no graduation dates given (rule 9)",
+            "start_date: unclear: the reader abstained: start right away, no date given (rule 9)",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"San Francisco, California\")"
+          ],
+          "flags": [
+            "experience: asks 0-2 years (less than two years), an upper limit not a minimum",
+            "graduation_window: says not a new grad role, no graduation dates given",
+            "sponsorship: I cannot tell whether this role offers sponsorship.",
+            "start_date: start right away, no date given"
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "abstain",
+            "category": "experience",
+            "reason": "asks 0-2 years (less than two years), an upper limit not a minimum"
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "says not a new grad role, no graduation dates given"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is in San Francisco, California, and is tagged on-site in the description.",
+            "quote": "San Francisco, California",
+            "source_field": "location",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": "onsite"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "start right away, no date given"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "d96cba6b9f0996d3fcdf83e184fdf3195fcf0330c2fde5fa22eab2ed5b1e70b8",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "abstain",
+                "category": "experience",
+                "reason": "asks 0-2 years (less than two years), an upper limit not a minimum"
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "says not a new grad role, no graduation dates given"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The job is in San Francisco, California, and is tagged on-site in the description.",
+                "quote": "San Francisco, California",
+                "source_field": "location",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "US",
+                  "setting": "onsite"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "start right away, no date given"
+              }
+            ],
+            "checks": [
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved",
+        "open_status": {
+          "run_id": "2026-12-17-open-2",
+          "state": "open",
+          "checked_at": "2026-12-17T17:09:32Z",
+          "source": "board-listing",
+          "http": 200,
+          "reason": "listed as of 2026-12-17T17:09:32Z",
+          "evidence": {
+            "path": "runs/2026-12-17-open-2/raw/ashby-notion.body.gz",
+            "sha256": "1b10faa3d44e21e8128019d15a3b81464183509046d4d156b39a1d00b8a3a7f7"
+          }
+        }
+      }
+    },
+    {
+      "verdict_key": "ashby/openai https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156",
+      "result": {
+        "label_id": "L03",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156",
+        "split": "held-out",
+        "stratum": "reject",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "ashby/openai",
+          "key": "https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156",
+          "title": "Software Engineer, Data Infrastructure",
+          "location": "San Francisco",
+          "captured_at": "2026-12-13T18:37:55Z",
+          "text_sha256": "0d5d8267bf9a71b5577a42758a4d68856b90947c7d7663549c639369eea2370f"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "ruled out",
+          "reasons": [
+            "experience: does not meet: every path fails: asks for 4 years (48 months); Alex has 36 months even with the 12-month co-op | asks for 4 years (48 months); Alex has 36 months even with the 12-month co-op (rule 4) (quote: \"Have 4+ years in data infrastructure engineering OR\")",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting describes the hoped-for applicant as having 4+ years in data infrastructure engineering, or 4+ years in infrastructure engineering with a strong interest in data.",
+            "quote": "Have 4+ years in data infrastructure engineering OR",
+            "source_field": "description",
+            "strength": "either_or",
+            "alternatives": [
+              {
+                "years": 4,
+                "field": "data infrastructure engineering",
+                "basis": "unclear"
+              },
+              {
+                "years": 4,
+                "field": "infrastructure engineering with a strong interest in data",
+                "basis": "unclear"
+              }
+            ],
+            "value": {},
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is based in San Francisco, CA, on a hybrid model of 3 days in the office per week.",
+            "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": "hybrid"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "d5107dcf39cde009d55dc21d21f6b0cf069fd8626c19e0bed5b048dc61689f2a",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting describes the hoped-for applicant as having 4+ years in data infrastructure engineering, or 4+ years in infrastructure engineering with a strong interest in data.",
+                "quote": "Have 4+ years in data infrastructure engineering OR",
+                "source_field": "description",
+                "strength": "either_or",
+                "alternatives": [
+                  {
+                    "years": 4,
+                    "field": "data infrastructure engineering",
+                    "basis": "unclear"
+                  },
+                  {
+                    "years": 4,
+                    "field": "infrastructure engineering with a strong interest in data",
+                    "basis": "unclear"
+                  }
+                ],
+                "value": {}
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The job is based in San Francisco, CA, on a hybrid model of 3 days in the office per week.",
+                "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "US",
+                  "setting": "hybrid"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved"
+      }
+    },
+    {
+      "verdict_key": "ashby/openai https://jobs.ashbyhq.com/openai/e14fc37c-7ae5-4a6b-ba0d-a36860cf9bb2",
+      "result": {
+        "label_id": "L07",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/e14fc37c-7ae5-4a6b-ba0d-a36860cf9bb2",
+        "split": "held-out",
+        "stratum": "reject",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "ashby/openai",
+          "key": "https://jobs.ashbyhq.com/openai/e14fc37c-7ae5-4a6b-ba0d-a36860cf9bb2",
+          "title": "Software Engineer, Delivery / CD",
+          "location": "San Francisco",
+          "captured_at": "2026-12-13T18:37:55Z",
+          "text_sha256": "ca34c7c38853f44fc0afa8da57fbffa9367def45593e57eda44736f104557a60"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "needs a person",
+          "reasons": [
+            "experience: unclear: the field 'building or operating continuous deployment platforms' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"Have experience building or operating continuous deployment platforms\")",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"San Francisco\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for experience building or operating continuous deployment platforms, with no number of years given.",
+            "quote": "Have experience building or operating continuous deployment platforms",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "basis": "unclear",
+              "field": "building or operating continuous deployment platforms"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is located in San Francisco, US; the posting does not say whether it is on-site, hybrid or remote.",
+            "quote": "San Francisco",
+            "source_field": "location",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": null
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "6be298cb6ef5de3e53c38086a18c2905d378ea92ff76ceaa307a4d1fd29c93f2",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting asks for experience building or operating continuous deployment platforms, with no number of years given.",
+                "quote": "Have experience building or operating continuous deployment platforms",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "basis": "unclear",
+                  "field": "building or operating continuous deployment platforms"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The job is located in San Francisco, US; the posting does not say whether it is on-site, hybrid or remote.",
+                "quote": "San Francisco",
+                "source_field": "location",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "US",
+                  "setting": null
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved",
+        "open_status": {
+          "run_id": "2026-12-17-open-2",
+          "state": "open",
+          "checked_at": "2026-12-17T17:09:34Z",
+          "source": "board-listing",
+          "http": 200,
+          "reason": "listed as of 2026-12-17T17:09:34Z",
+          "evidence": {
+            "path": "runs/2026-12-17-open-2/raw/ashby-openai.body.gz",
+            "sha256": "b3867e6ebc974061d2ffb22a80161dca9677db766feba46ae68487d4a068e926"
+          }
+        }
+      }
+    },
+    {
+      "verdict_key": "ashby/openai https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283",
+      "result": {
+        "label_id": "L10",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283",
+        "split": "held-out",
+        "stratum": "fill",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "ashby/openai",
+          "key": "https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283",
+          "title": "Forward Deployed Engineer - London",
+          "location": "London, UK",
+          "captured_at": "2026-12-13T18:37:55Z",
+          "text_sha256": "f495b685ee5b75bce60fd4f83523f22d8e445d11b0ebd0afaa8feb639f60d8bc"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "ruled out",
+          "reasons": [
+            "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"Bring 5+ years of engineering or technical deployment experience that includes customer-facing work\")",
+            "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"This role is based in London. We use a hybrid work model of 3 days in the office per week.\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+            "quote": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 5,
+              "basis": "unclear",
+              "field": "engineering or technical deployment experience that includes customer-facing work"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The role is based in London, UK, on a hybrid model of 3 days in the office per week.",
+            "quote": "This role is based in London. We use a hybrid work model of 3 days in the office per week.",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "non-US",
+              "setting": "hybrid"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "5b1249b4c254b4ee84399779dc52afc726e2d23a61b24c2427365678055a0e16",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting asks for 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+                "quote": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "years": 5,
+                  "basis": "unclear",
+                  "field": "engineering or technical deployment experience that includes customer-facing work"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The role is based in London, UK, on a hybrid model of 3 days in the office per week.",
+                "quote": "This role is based in London. We use a hybrid work model of 3 days in the office per week.",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "non-US",
+                  "setting": "hybrid"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved"
+      }
+    },
+    {
+      "verdict_key": "greenhouse/anthropic 5508496008",
+      "result": {
+        "label_id": "L11",
+        "board": "greenhouse/anthropic",
+        "key": "5508496008",
+        "split": "held-out",
+        "stratum": "reject",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "greenhouse/anthropic",
+          "key": "5508496008",
+          "title": "Data Center Mechanical Engineer",
+          "location": "Remote-Friendly (Travel Required), United States",
+          "captured_at": "2026-12-13T18:37:45Z",
+          "text_sha256": "3c84381965be75c8c2ac9b68c996212c6f631789a15b767f1c5067270a561946"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "needs a person",
+          "reasons": [
+            "experience: unclear: asks for 3 years (36 months); the wording leaves co-op eligibility unclear, and Alex's 12-month co-op decides it (rule 2); the field 'designing mechanical systems for large data center sites' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"Have 3+ years of experience designing mechanical systems for large data center sites\")",
+            "education: unclear: the field 'Mechanical Engineering or a closely related field' allows a related field, but the student's answer 2a covers ML and data roles, and this posting's title is not shown to be one (quote: \"Hold a degree in Mechanical Engineering or a closely related field.\")",
+            "location: unclear: the reader abstained: US, but location field says remote-friendly while description requires 25% in-office hybrid (rule 9)",
+            "sponsorship: meets: offers sponsorship (quote: \"Visa sponsorship: We do sponsor visas!\")"
+          ],
+          "flags": [
+            "location: US, but location field says remote-friendly while description requires 25% in-office hybrid"
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for 3+ years of experience designing mechanical systems for large data center sites.",
+            "quote": "Have 3+ years of experience designing mechanical systems for large data center sites",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 3,
+              "basis": "unclear",
+              "field": "designing mechanical systems for large data center sites"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "record",
+            "category": "education",
+            "claim": "The posting asks for a degree in Mechanical Engineering or a closely related field.",
+            "quote": "Hold a degree in Mechanical Engineering or a closely related field.",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "degree": "BS",
+              "field": "Mechanical Engineering or a closely related field",
+              "or_equivalent": false
+            },
+            "flags": []
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "record",
+            "category": "sponsorship",
+            "claim": "The employer states that it sponsors visas.",
+            "quote": "Visa sponsorship: We do sponsor visas!",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "policy": "offered"
+            },
+            "flags": []
+          },
+          "location": {
+            "kind": "abstain",
+            "category": "location",
+            "reason": "US, but location field says remote-friendly while description requires 25% in-office hybrid"
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "87a9cf6608f499e8cb2c4d1db62dfa9f74dd6d8b6c20686140ed6918f4039e0e",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting asks for 3+ years of experience designing mechanical systems for large data center sites.",
+                "quote": "Have 3+ years of experience designing mechanical systems for large data center sites",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "years": 3,
+                  "basis": "unclear",
+                  "field": "designing mechanical systems for large data center sites"
+                }
+              },
+              {
+                "kind": "record",
+                "category": "education",
+                "claim": "The posting asks for a degree in Mechanical Engineering or a closely related field.",
+                "quote": "Hold a degree in Mechanical Engineering or a closely related field.",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "degree": "BS",
+                  "field": "Mechanical Engineering or a closely related field",
+                  "or_equivalent": false
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "record",
+                "category": "sponsorship",
+                "claim": "The employer states that it sponsors visas.",
+                "quote": "Visa sponsorship: We do sponsor visas!",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "policy": "offered"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "location",
+                "reason": "US, but location field says remote-friendly while description requires 25% in-office hybrid"
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 2,
+                "category": "education",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 7,
+                "category": "sponsorship",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved",
+        "open_status": {
+          "run_id": "2026-12-17-open-2",
+          "state": "open",
+          "checked_at": "2026-12-17T17:09:35Z",
+          "source": "own-address",
+          "http": 200,
+          "reason": "a 200 whose body names id 5508496008",
+          "evidence": {
+            "path": "runs/2026-12-17-open-2/raw/greenhouse-anthropic-5508496008.body.gz",
+            "sha256": "517944e3374a88c42cfacfa45f56d51a68ae5d7c84f1bb67313bcb70061ea63c"
+          }
+        }
+      }
+    },
+    {
+      "verdict_key": "ashby/openai https://jobs.ashbyhq.com/openai/7b90b83c-ec28-4e65-a235-6675e37b91c3",
+      "result": {
+        "label_id": "L13",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/7b90b83c-ec28-4e65-a235-6675e37b91c3",
+        "split": "held-out",
+        "stratum": "fill",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "ashby/openai",
+          "key": "https://jobs.ashbyhq.com/openai/7b90b83c-ec28-4e65-a235-6675e37b91c3",
+          "title": "Forward Deployed Software Engineer - Seattle",
+          "location": "Seattle",
+          "captured_at": "2026-12-13T18:37:55Z",
+          "text_sha256": "417d2aed65d34d5ba18c4c557debe8d4bf2094013cb4854f964b4e60502abcfd"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "ruled out",
+          "reasons": [
+            "experience: does not meet: asks for 7 years (84 months); Alex has 36 months even with the 12-month co-op (quote: \"7+ years of professional full stack engineering experience (excluding internships)\")",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is based in Seattle. We use a hybrid work model of 3 days in the office per week.\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for 7+ years of professional full stack engineering experience, excluding internships.",
+            "quote": "7+ years of professional full stack engineering experience (excluding internships)",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 7,
+              "basis": "full-time",
+              "field": "professional full stack engineering"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is based in Seattle, US, on a hybrid model of 3 days in the office per week.",
+            "quote": "This role is based in Seattle. We use a hybrid work model of 3 days in the office per week.",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": "hybrid"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "a77bfbe720c94b062d202ae39aceab74c22c444c680526be7d5c6266ac1c1950",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting asks for 7+ years of professional full stack engineering experience, excluding internships.",
+                "quote": "7+ years of professional full stack engineering experience (excluding internships)",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "years": 7,
+                  "basis": "full-time",
+                  "field": "professional full stack engineering"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The job is based in Seattle, US, on a hybrid model of 3 days in the office per week.",
+                "quote": "This role is based in Seattle. We use a hybrid work model of 3 days in the office per week.",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "US",
+                  "setting": "hybrid"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved"
+      }
+    },
+    {
+      "verdict_key": "ashby/openai https://jobs.ashbyhq.com/openai/1f7c6071-ad3a-4903-9b05-4684f5c1a7c8",
+      "result": {
+        "label_id": "L16",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/1f7c6071-ad3a-4903-9b05-4684f5c1a7c8",
+        "split": "held-out",
+        "stratum": "fill",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "ashby/openai",
+          "key": "https://jobs.ashbyhq.com/openai/1f7c6071-ad3a-4903-9b05-4684f5c1a7c8",
+          "title": "Full Stack Software Engineer, Sales Platform",
+          "location": "San Francisco",
+          "captured_at": "2026-12-13T18:37:55Z",
+          "text_sha256": "b8058a12c2ba11cb18a8fe14bdf7d0b407713632c239ddd9c288b02ed0815db4"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "ruled out",
+          "reasons": [
+            "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"5+ years of professional software engineering experience, excluding internships, on product-driven teams.\")",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for 5 or more years of professional software engineering experience, not counting internships.",
+            "quote": "5+ years of professional software engineering experience, excluding internships, on product-driven teams.",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 5,
+              "basis": "full-time",
+              "field": "professional software engineering"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The role is based in San Francisco, CA, on a hybrid model with 3 days per week in the office.",
+            "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": "hybrid"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "954b161cbd8b5d3a3924d4d9123c5bfd687628c20fa15b1932a29cd9016dbeb7",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting asks for 5 or more years of professional software engineering experience, not counting internships.",
+                "quote": "5+ years of professional software engineering experience, excluding internships, on product-driven teams.",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "years": 5,
+                  "basis": "full-time",
+                  "field": "professional software engineering"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The role is based in San Francisco, CA, on a hybrid model with 3 days per week in the office.",
+                "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "US",
+                  "setting": "hybrid"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved"
+      }
+    },
+    {
+      "verdict_key": "greenhouse/stripe 7975725",
+      "result": {
+        "label_id": "L18",
+        "board": "greenhouse/stripe",
+        "key": "7975725",
+        "split": "held-out",
+        "stratum": "reject",
+        "status": "read",
+        "read_in": "2026-12-14-heldout-1",
+        "posting": {
+          "board": "greenhouse/stripe",
+          "key": "7975725",
+          "title": "Software Engineer, Core Infrastructure",
+          "location": "Sydney, Australia",
+          "captured_at": "2026-12-13T18:37:49Z",
+          "text_sha256": "adcd64b36961367550265ce42fc223a72491b7336fe430d0729b7a51cd1b3786"
+        },
+        "approval": {
+          "run_id": "2026-12-14-heldout-1",
+          "lookups": 0
+        },
+        "budget": {
+          "calls": 4,
+          "actions_per_call": 20,
+          "lookups": 1
+        },
+        "calls": 1,
+        "exit": "resolved",
+        "decision": {
+          "outcome": "ruled out",
+          "reasons": [
+            "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"5+ years of professional experience in a software development role\")",
+            "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"Sydney, Australia\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting requires 5+ years of professional experience in a software development role.",
+            "quote": "5+ years of professional experience in a software development role",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 5,
+              "basis": "unclear",
+              "field": "software development role"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is located in Sydney, Australia, with no on-site, hybrid or remote setting stated.",
+            "quote": "Sydney, Australia",
+            "source_field": "location",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "non-US",
+              "setting": null
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1,
+        "trace": [
+          {
+            "turn": 1,
+            "prompt_sha256": "ee574f2bff991f4fa9e417381abf91a4c9d59c513c07da4a22a1d51b8aa54875",
+            "reply": "read",
+            "actions": [
+              {
+                "kind": "record",
+                "category": "experience",
+                "claim": "The posting requires 5+ years of professional experience in a software development role.",
+                "quote": "5+ years of professional experience in a software development role",
+                "source_field": "description",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "years": 5,
+                  "basis": "unclear",
+                  "field": "software development role"
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "education",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "graduation_window",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "work_authorization",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "citizenship",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "clearance",
+                "reason": "not stated"
+              },
+              {
+                "kind": "abstain",
+                "category": "sponsorship",
+                "reason": "I cannot tell whether this role offers sponsorship."
+              },
+              {
+                "kind": "record",
+                "category": "location",
+                "claim": "The job is located in Sydney, Australia, with no on-site, hybrid or remote setting stated.",
+                "quote": "Sydney, Australia",
+                "source_field": "location",
+                "strength": "required",
+                "alternatives": [],
+                "value": {
+                  "country": "non-US",
+                  "setting": null
+                }
+              },
+              {
+                "kind": "abstain",
+                "category": "start_date",
+                "reason": "not stated"
+              }
+            ],
+            "checks": [
+              {
+                "action": 1,
+                "category": "experience",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              },
+              {
+                "action": 8,
+                "category": "location",
+                "ok": true,
+                "reasons": [],
+                "flags": []
+              }
+            ],
+            "refusals": [],
+            "lookups": [],
+            "resolved": [
+              "experience",
+              "education",
+              "graduation_window",
+              "work_authorization",
+              "citizenship",
+              "clearance",
+              "sponsorship",
+              "location",
+              "start_date"
+            ],
+            "not_run": [],
+            "budget_left": {
+              "calls": 3,
+              "lookups": 0
+            }
+          }
+        ],
+        "reason": "every category resolved"
+      }
+    }
+  ]
+}
