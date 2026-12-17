@@ -72,6 +72,23 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 - *A **live posting**: what makes it count? Entry-level? Which roles? Who decides that, code or the LLM? What evidence must be shown?*
 - *What if the signals disagree? For example, a live posting that says "no sponsorship".*
 
+**My answers (interview round 2, 2026-12-16, verbatim):**
+- **Verdict names:** "Keep the same": APPLY-TAILOR / NETWORK / MANUAL-CHECK / SKIP.
+- **Filing statuses:** "Take all 4 statuses, and lets keep within some number of months". (Both parts are settled in the follow-up answers below.)
+- **Same company:** "Only an exact match after cleaning punctuation and "Inc/LLC"".
+- **Which postings count:** "Job titles like Data Engineer, Junior Data Analyst, Data Integration Engineer, Business Engineer, Data Scientist, Data Adminsitrator, Database Analyst. Entry level should count like 0-2 yrs of work experience. The code rule should decide".
+- **Signals that disagree:** "In that case, go with the posting. If it says "we do not sponsor" or "must be a US citizen" then its not a valid posting for the candidate looking for sponsored jobs".
+
+**My follow-up answers (2026-12-17, verbatim):**
+- **Window:** a filing counts only if its decision date is within 3 months back from the newest decision date in the data (option (a), suggested by Claude Code, chosen by me).
+- **Statuses (amends "all 4" above):** "Leave Denied and Withdrawn, only take the other two statuses (Certified and Certified-Withdrawn)".
+- **No exact name match:** "Company should get manual-check".
+- **Titles:** "Any title containing them and relevant titles should be considered".
+- **Years:** "If a posting says nothing about years - It still counts. 2-4 years counts as well".
+- **The LLM on postings:** "It should also give a second opinion on postings, where it never decides, but a disagreement with the code sends the company to MANUAL-CHECK".
+- **Another qualifying posting:** "If same company has another qualifying posting then it can be APPLY-TAILOR." On the exclusion phrases: "Phrases like an equal-opportunity line mentioning "citizenship" can be a false alarm."
+- **Verdict scheme:** Option B (suggested by Claude Code, chosen by me) "because 80 Days history also has a good track of companies that provides sponsorship for students."
+
 | Verdict | What it means for Jack | Rule (all conditions) |
 |---|---|---|
 | | | |
@@ -81,7 +98,7 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 
 *Every verdict must carry wording that reminds the reader: "a live posting and an earlier filing are different signals; neither promises present sponsorship or hiring". Write the exact wording SponsorScout must print:*
 
->
+"A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now." (option 1, suggested by Claude Code, chosen by me)
 
 ---
 
