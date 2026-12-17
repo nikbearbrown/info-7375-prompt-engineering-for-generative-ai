@@ -35,7 +35,16 @@ An LCA filing is not a job offer, a visa approval, or a promise of sponsorship. 
 
 ## Run it
 
-**You need:** `git` 2.27 or newer and Python 3.9 or newer, nothing else. No `pip install`. Tested on macOS with Python 3.9.6 (`/usr/bin/python3`) and 3.14.7. The commands below are for macOS or Linux (on Linux, use `sha256sum` instead of `shasum -a 256`); Windows was not tested.
+**You need:** a Mac or Linux computer with `git` 2.27 or newer and Python 3.9 or newer, about 600 MB of free disk space and about 10 minutes. Nothing to install with `pip`, and **no Claude account or API key**: the Claude replies were recorded and are replayed from files in `evals/proposals/`. Tested on macOS with Python 3.9.6 (`/usr/bin/python3`) and 3.14.7. On Linux, use `sha256sum` instead of `shasum -a 256`. Windows was not tested.
+
+**0. Check the tools.** Open Terminal and run:
+
+```bash
+git --version        # needs 2.27 or newer
+python3 --version    # needs 3.9 or newer
+```
+
+On a Mac that has never used developer tools, the first of these opens a window asking to install the **Command Line Tools**. Click Install, wait for it to finish (a few minutes), then run both commands again.
 
 **1. Get the code.** This fetches only this project's folder from the course repository (about 5 MB, a few seconds) instead of the whole 3 GB repository:
 
@@ -54,7 +63,7 @@ Run every command below from that folder.
 python3 -m unittest discover -s tests -t .          # 43 tests, no data needed
 ```
 
-**3. Get the data and run the evaluations** (a 252 MB public download, then about 1–2 minutes to load).
+**3. Get the data and run the evaluations** (a 252 MB public download that took about 5 minutes in testing, then about 1–2 minutes to load).
 
 The DOL replaced the file at its own address on 2026-11-12, so downloading from dol.gov now gives a different file and the loader will stop with "Workbook checksum differs". Download the original instead, from the Internet Archive's copy of the DOL page taken on 2026-10-14. It is the same file this project was built and scored on (same size and content digest, checked 2026-12-17):
 
@@ -67,9 +76,14 @@ python3 -m sponsorsql evaluate --db data/fy2026q3.sqlite --set evals/heldout-que
 python3 -m sponsorsql failures --db data/fy2026q3.sqlite --out /tmp/failures.json
 ```
 
+What you should see:
+- `load` prints progress every 50,000 rows and ends with `loaded 437,496 populated rows into data/fy2026q3.sqlite`
+- `evaluate` prints `held-out: 5/5 pass (policy denials 0)`, then H1 to H5, each `PASS`
+- `failures` prints `deliberate failure cases behaving as predicted: 10/10`, then F1 to F10, each `as predicted`, and `C1   trigger pass=False  recovery pass=True  as predicted`
+
 If `shasum` doesn't print `f8ca8448…bd28b3`, the download is not the right file: delete it and download it again. Don't change the expected checksum.
 
-### See the human gate
+**4. See the human gate:**
 
 ```bash
 python3 -m sponsorsql ask --db data/fy2026q3.sqlite --qid D2 \
@@ -77,7 +91,17 @@ python3 -m sponsorsql ask --db data/fy2026q3.sqlite --qid D2 \
   --responses evals/proposals/round2-dev-responses.json --gate interactive
 ```
 
-You'll see the answer (40), the SQL, the matching rows and the view's SHA-256, then `Approve, refuse, or defer this answer? [a/r/d]`.
+You'll see the answer (40), the SQL, the matching rows, `answer 40 matches 40 matching rows`, and the view's SHA-256 (`713713b8…`), then `Approve, refuse, or defer this answer? [a/r/d]`. Type one letter and press Enter:
+- `a` (approve) writes a report to `outputs/answers/<run id>.md`
+- `r` (refuse) or `d` (defer) writes nothing
+
+It then asks for an optional note; press Enter to skip. The last lines name the run and how it ended (for example `stop = approved_and_exported`), and the run is saved under `state/runs/`.
+
+**5. Optional: the guided walkthrough used in the demo recording.** It shows where the loop, the tools, the policy and the gate are in the code, then runs steps 2 to 4 with captions. Press Enter to move on at each screen:
+
+```bash
+python3 demo/walkthrough.py
+```
 
 Every command, the toolchain, and where each agentic part lives in the code: [artifact.md](artifact.md).
 
