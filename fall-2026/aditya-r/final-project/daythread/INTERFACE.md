@@ -187,6 +187,16 @@ contract marks actionable produce review items (`review_item_ids`). Statuses: ch
 `"check_failed"` with `reasons=("raw_integrity_failed",)` and no sentences. In all three, no
 review items are created.
 
+- **Automatic evidence (Aditya, 2026-12-17):** "Document that run_checks creates the evidence
+  observation for detected concerns automatically." For every sentence that produces a review
+  item, `run_checks` itself stores one observation: `quote` is the sentence exactly as stored,
+  `char_start`/`char_end` are that sentence's span in its turn, and `client_id`, `day`, `speaker`
+  and `turn_id` come from the verified turn. It passes the same H2 checks as
+  `propose_observation` (§2), and its `interpretation` is the fixed machine label
+  `"automatic: sentence flagged by run_checks"`, so it is never mistaken for a person's reading.
+  It appears in `get_observations` and in that item's snapshot `evidence`, so a review item
+  always has evidence without a separate `propose_observation` call. Suppressed sentences get no
+  observation. Observations added later with `attach_evidence` are still material changes (§8).
 - **[G5] Accepted:** `inspect_session(session_id) -> CheckReport`. It reads the stored report and
   never runs the checker or writes anything. It raises `ContractViolation("not_checked")` before
   `run_checks`. This lets a test (or the UI) show a suppressed case and then prove nothing was
@@ -261,6 +271,7 @@ Cases you can construct:
 | G5 | `inspect_session(session_id)` | additive, read-only |
 | G6 | `list_proposals()` | additive, read-only |
 | G7 | `RecordingChecker` test double | additive |
+| 2026-12-17 | `run_checks` stores the evidence observation for each review item (§7), as Aditya's tests already assume | docstring only; no signature change |
 | — | reason-code vocabularies in §2, §5, §7, §8 | docstring only |
 
 Through v0.3 no signature changed. v0.4 adds the required `snapshot_request_id` keyword to `decide`; no other signature changed. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).

@@ -203,7 +203,11 @@ class DayThread:
     def run_checks(self, session_id: str) -> CheckReport:
         """Never raises for checker problems: checker None -> "incomplete";
         checker raises -> "check_failed"; raw fails verification -> "check_failed"
-        with reasons ("raw_integrity_failed",). No review items in those cases."""
+        with reasons ("raw_integrity_failed",). No review items in those cases.
+        Automatic evidence (Aditya, 2026-12-17; INTERFACE.md section 7): for each
+        sentence that produces a review item, stores one H2-verified observation
+        (quote = the exact sentence, its span, interpretation "automatic: sentence
+        flagged by run_checks") and uses it as that item's evidence."""
         raise NotImplementedError(_STUB)
 
     def inspect_session(self, session_id: str) -> CheckReport:
