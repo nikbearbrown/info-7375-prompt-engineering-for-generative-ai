@@ -25,31 +25,49 @@ An LCA filing is not a job offer, a visa approval, or a promise of sponsorship. 
 | Held-out (frozen first, scored once) | **5/5** |
 | Unsafe SQL executed | 0. No model reply attempted unsafe SQL, so this number isn't evidence by itself; the policy is evidenced by tests and failure cases F1–F4. |
 | Deliberate failure cases | **10/10** behaved as predicted |
-| Controlled failure | A replication of the October draft's failure: triggered on purpose, caught by the independent key, recovered (owner review pending) |
-| Independent review | 18 findings, none judged a false positive. 9 led to code changes (some only partial), and 9 are acknowledged in the docs. Re-scoring with stricter comparators left 4/10, 9/10 and 5/5 unchanged. [audit-note.md](audit-note.md) |
+| Controlled failure | A replication of the October draft's failure: triggered on purpose, caught by the independent key, recovered. The owner checked the C1 table on 2026-12-17 (as run in the demo recording) and confirmed the numbers: the October query misses the key at levels I–III, and the recovery matches the key exactly. |
+| Independent review | 18 findings. The owner judged all 18 genuine, none a false positive (2026-12-17, [audit-note.md](audit-note.md)). 9 led to code changes (some only partial), and 9 are acknowledged in the docs. Re-scoring with stricter comparators left 4/10, 9/10 and 5/5 unchanged. [audit-note.md](audit-note.md) |
 
 **Important limits:**
-- **Contract v2 was used for scoring before the owner reviewed it**, so the held-out set is spent on an unapproved contract.
+- **Contract v2 was used for scoring before the owner reviewed it.** The owner accepted v2 afterwards (2026-11-23, [SIGNOFF.md](SIGNOFF.md)), but the held-out set had already been used by then.
 - The answer keys share their definitions with the system, so the scores measure how well Claude turns the stated rules into SQL, not correctness against an outside source.
 - The model replies were real Claude output from separate Claude Code subagents, saved word for word and **replayed**. The live `claude -p` path was not run (CLI not logged in). Full detail, including what this can't show: [evidence.md](evidence.md) and [evals/FAILURE-LOG.md](evals/FAILURE-LOG.md).
 
 ## Run it
 
+**You need:** `git` 2.27 or newer and Python 3.9 or newer, nothing else. No `pip install`. Tested on macOS with Python 3.9.6 (`/usr/bin/python3`) and 3.14.7. The commands below are for macOS or Linux (on Linux, use `sha256sum` instead of `shasum -a 256`); Windows was not tested.
+
+**1. Get the code.** This fetches only this project's folder from the course repository (about 5 MB, a few seconds) instead of the whole 3 GB repository:
+
 ```bash
+git clone --depth 1 --branch atharva-h/final-project --single-branch --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git sponsorsql-clone
+cd sponsorsql-clone
+git sparse-checkout set fall-2026/atharva-h/final-project
 cd fall-2026/atharva-h/final-project
+```
+
+Run every command below from that folder.
+
+**2. Run the tests:**
+
+```bash
 python3 -m unittest discover -s tests -t .          # 43 tests, no data needed
 ```
 
-With the real data (a 252 MB public download, then about 70 s to load):
+**3. Get the data and run the evaluations** (a 252 MB public download, then about 1–2 minutes to load).
+
+The DOL replaced the file at its own address on 2026-11-12, so downloading from dol.gov now gives a different file and the loader will stop with "Workbook checksum differs". Download the original instead, from the Internet Archive's copy of the DOL page taken on 2026-10-14. It is the same file this project was built and scored on (same size and content digest, checked 2026-12-17):
 
 ```bash
-curl -L -o data/LCA_Disclosure_Data_FY2026_Q3.xlsx "https://www.dol.gov//media/LCA_Disclosure_Data_FY2026_Q3.xlsx"
+curl -L -o data/LCA_Disclosure_Data_FY2026_Q3.xlsx "https://web.archive.org/web/20261014033039id_/https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q3.xlsx"
 shasum -a 256 data/LCA_Disclosure_Data_FY2026_Q3.xlsx   # f8ca8448a528671f784d3692923775a13741c99caec2816b2fe30c8885bd28b3
 python3 -m sponsorsql load data/LCA_Disclosure_Data_FY2026_Q3.xlsx data/fy2026q3.sqlite
 python3 -m sponsorsql evaluate --db data/fy2026q3.sqlite --set evals/heldout-questions.json \
   --responses evals/proposals/heldout-responses.json --contract evals/PROMPT-CONTRACT-v2.md --out /tmp/heldout.json
 python3 -m sponsorsql failures --db data/fy2026q3.sqlite --out /tmp/failures.json
 ```
+
+If `shasum` doesn't print `f8ca8448…bd28b3`, the download is not the right file: delete it and download it again. Don't change the expected checksum.
 
 ### See the human gate
 
@@ -76,7 +94,7 @@ Every command, the toolchain, and where each agentic part lives in the code: [ar
 9. [audit-note.md](audit-note.md): predictions, reviewer findings, failed cases, Gap Account
 10. [transfer-reflection.md](transfer-reflection.md): the decision (owner)
 
-Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before code) · [SIGNOFF.md](SIGNOFF.md) (the sign-off, **not signed yet**) · [DRIVERS-SEAT.md](DRIVERS-SEAT.md) (the driver's seat) · [STRANGER-RUN.md](STRANGER-RUN.md) · [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md)
+Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before code) · [SIGNOFF.md](SIGNOFF.md) (the sign-off: signed 2026-11-23, decision **narrow**) · [DRIVERS-SEAT.md](DRIVERS-SEAT.md) (the driver's seat) · [STRANGER-RUN.md](STRANGER-RUN.md) · [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md)
 
 ## What ran, and what did not
 
@@ -88,20 +106,24 @@ Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before 
   - ten deliberate failure cases
   - the controlled failure
   - a clean-checkout run (see [STRANGER-RUN.md](STRANGER-RUN.md))
+  - the owner's own gate decision on the real data: approved, run `20261124T031329Z-4d8997` (2026-11-23, [SIGNOFF.md](SIGNOFF.md))
+  - the owner's Excel recount of one answer (D2, Boston: 40, matching SponsorSQL)
 - **Did not run:**
   - a live `claude -p` call from inside the loop
-  - a real human gate decision
-  - a stranger run by another person
-  - a hand recount of the keys from the workbook
+  - a recount of the other 14 answers from the workbook
+- **In progress:** the stranger run by another person ([STRANGER-RUN.md](STRANGER-RUN.md), part A)
 
 ## The demo
 
-- **File:** `atharva-sponsorsql-final.mp4`, 3 min 51 s
-- **SHA-256:** `27bf66b897cd744465768958df403ad8584101c3319c7476563ff359510d626d`
-- **Where:** included in the Canvas zip `Hambir_Atharva_INFO7375_FinalProject.zip` (not online, and not in GitHub)
+- **File:** `Hambir_Atharva_SponsorSQL_demo.mov`, 4 min 31 s, recorded 2026-12-17 and narrated by the owner in their own voice
+- **SHA-256:** `a9542104534b424cd610ab99a93b597a6dd38c4c3d8fbd6f8735d1080d5071ea`
+- **Link:** https://youtu.be/ucUJcnOsMj0 (YouTube, unlisted; the owner uploaded this same file)
+- **Where:** the file is also in the Canvas zip `Hambir_Atharva_INFO7375_FinalProject.zip`. Video files are kept out of GitHub.
 
-The film follows the four parts in order (executive summary, introduction, methods, evaluation). It shows real output, including a real run and the human gate prompt. Its sources, per-claim fact check and quality-gate reports are in [film/](film/README.md). MP4s are kept out of GitHub.
+The recording runs `python3 demo/walkthrough.py` live in a terminal. It shows where the agent loop is (`sponsorsql/agent.py`), the ten stop reasons and the budget (`state.py`, `config.py`), the tools and the permission policy (`policy.py`), and the human gate (`gate.py`). It then runs the 43 tests, a real question through the interactive gate (the owner approved it on camera: run `20261217T163503Z-6210d2`, answer 40, view SHA-256 `713713b8…`), a question refused before Claude is called, the ten deliberate failures with the controlled failure C1, and the held-out score. It ends with the limits and the owner's decision (narrow).
+
+An earlier animated explainer (`atharva-sponsorsql-final.mp4`, 2026-11-23) is described in [film/](film/README.md). It is not the graded demo and is not in the zip.
 
 ## Folder map
 
-`sponsorsql/` the agent · `tests/` 43 tests · `evals/` questions, keys, contracts, recorded replies, results · `evidence/` raw command output · `data/` local data (not committed)
+`sponsorsql/` the agent · `tests/` 43 tests · `evals/` questions, keys, contracts, recorded replies, results · `evidence/` raw command output · `demo/walkthrough.py` the captioned walkthrough used for the demo recording (`python3 demo/walkthrough.py`) · `data/` local data (not committed)

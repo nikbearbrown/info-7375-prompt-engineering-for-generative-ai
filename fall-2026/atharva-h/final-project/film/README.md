@@ -1,4 +1,6 @@
-# The demo film
+# The earlier explainer film
+
+This animated film came before the graded demo. The graded demo is the owner's narrated terminal recording of 2026-12-17 (see the main [README](../README.md#the-demo)). This film is not in the Canvas zip.
 
 | | |
 |---|---|
@@ -6,7 +8,7 @@
 | **SHA-256** | `27bf66b897cd744465768958df403ad8584101c3319c7476563ff359510d626d` |
 | **Length** | 3 min 51 s (231.5 s), under the four-minute target and the brief's five-minute limit |
 | **Format** | 1920×1080, H.264 video, AAC audio, 10.8 MB |
-| **Where** | Included in the Canvas zip `Hambir_Atharva_INFO7375_FinalProject.zip`. Not uploaded online and not in GitHub. |
+| **Where** | Kept locally. Not in the Canvas zip, not uploaded online and not in GitHub. |
 | **Built** | 2026-11-23 (second version, after the owner's script edits), with the local Brutalist toolkit (Manim, Remotion, Kokoro narration). No paid services. |
 
 ## What it shows, in the order the course asks for

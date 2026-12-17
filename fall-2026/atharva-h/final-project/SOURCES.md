@@ -4,11 +4,11 @@
 
 | Item | What it is | Licence / terms | How it was used |
 |---|---|---|---|
-| DOL OFLC LCA disclosure workbook FY2026 Q3 | `LCA_Disclosure_Data_FY2026_Q3.xlsx`, 251,850,891 bytes, SHA-256 `f8ca8448…bd28b3`, downloaded 2026-10-24 from https://www.dol.gov/agencies/eta/foreign-labor/performance | U.S. government public information | The only data source. 18 of 98 columns loaded. Not redistributed (too large for GitHub). |
+| DOL OFLC LCA disclosure workbook FY2026 Q3 | `LCA_Disclosure_Data_FY2026_Q3.xlsx`, 251,850,891 bytes, SHA-256 `f8ca8448…bd28b3`, downloaded 2026-10-24 from https://www.dol.gov/agencies/eta/foreign-labor/performance. The DOL replaced the file at its address on 2026-11-12; the identical original is archived by the Internet Archive at https://web.archive.org/web/20261014033039id_/https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q3.xlsx (same SHA-1 content digest as the local copy, checked 2026-12-17) | U.S. government public information | The only data source. 18 of 98 columns loaded. Not redistributed (too large for GitHub). |
 | Python 3 standard library | `sqlite3`, `zipfile`, `xml.etree`, `json`, `hashlib`, `unittest`, … | PSF License | Everything. No third-party packages. |
 | SQLite | Bundled with Python (3.53.4) | Public domain | Database, authorizer, progress-handler budget |
 | Claude (Claude Code, `claude-opus-5-5`) | The owner's Claude Code access | Anthropic terms | Wrote the code and documents with the owner (below). Separate subagents wrote the SQL proposals that were evaluated. |
-| Brutalist toolkit (local checkout `ba2d0e0`), Manim Community 0.18.1, Remotion, Kokoro TTS (`am_onyx`, Apache-2.0 weights) | Used only to make the demo film | As listed in the toolkit; free local pipeline | `film/` (script, scenes, gate reports). No paid generation. |
+| Brutalist toolkit (local checkout `ba2d0e0`), Manim Community 0.18.1, Remotion, `kokoro-onnx` 0.6.1 with the Kokoro voice `am_onyx` | Used only to make the earlier animated explainer film | Manim: MIT. Remotion: Remotion License (free for individuals; `LICENSE.md` in the toolkit's install). `kokoro-onnx`: MIT; Kokoro model: Apache 2.0 (both from the installed package's licence files, checked 2026-12-15). | `film/` (script, scenes, gate reports). Run locally; no paid generation. |
 | ChatGPT (GPT-6, high mode) | The owner's own test on 2026-10-24 | OpenAI terms | One saved comparison test (`evals/chatgpt-test-2026-10-24.md`). Not part of the system. |
 | MyVisaJobs employer search (https://www.myvisajobs.com/employers/search.aspx), H-1B / LCA Salary Explorer (https://h1bhq.com/search, https://h1bhq.com/about) | Reviewed online in an earlier Claude session on 2026-11-21; not re-checked in this session | Their sites' terms | Named as existing alternatives only. No scraping, no data used. |
 
@@ -17,12 +17,11 @@
 - Chose the project, the dataset and the target role; ran the ChatGPT test (2026-10-24).
 - Set the deadline, the four-minute film limit and the no-downloads constraint; approved the build (2026-11-21).
 - Reported reviewing the answer key and preparation files (2026-11-21).
+- On 2026-11-23: ran the 43 tests, compared D2 and H1 with their matching rows, recounted D2 in Excel (40), accepted contract v2, approved one answer at the interactive gate (run `20261124T031329Z-4d8997`), signed [SIGNOFF.md](SIGNOFF.md) (narrow), and wrote [FRICTIONAL.md](FRICTIONAL.md).
+- On 2026-12-17: recorded and narrated the demo in their own voice, approved the Boston question at the gate on camera (run `20261217T163503Z-6210d2`), checked the controlled-failure (C1) numbers (they match), and judged all 18 independent-review findings in `audit-note.md` (all genuine).
 - **Still to do, and must be the owner's own:**
-  - `FRICTIONAL.md`
-  - the sign-off
-  - the ship/narrow/defer/stop decision
-  - a real gate decision
-  - the stranger run
+  - the decision section of `transfer-reflection.md`, in the owner's words
+  - the stranger run write-up (`STRANGER-RUN.md`, part A)
 
 See [DRIVERS-SEAT.md](DRIVERS-SEAT.md).
 
@@ -40,6 +39,8 @@ Claude (Claude Code, Opus 5.5) in sessions on 2026-11-21:
 - **SQL proposals:** spawned three separate subagents to write the SQL proposals, and saved their replies word for word.
 - **Review:** spawned one separate reviewer subagent for the audit note.
 - **Documents:** drafted the packet documents, the README, this file and `DRIVERS-SEAT.md`. Did **not** write the owner's Frictional entries, the sign-off, or the decision.
+
+On 2026-12-15 Claude also wrote `demo/walkthrough.py`, the captioned walkthrough used for the demo recording. It only prints captions and source excerpts and calls the SponsorSQL command line. The owner narrates the recording in their own voice.
 
 **Rough estimate of code origin:** essentially all Python in this folder was written by Claude at the owner's direction; the owner's work is the direction, the decisions, and review (pending where noted). Claude responses shown as evidence are ones actually received on 2026-11-21, with dates in their provenance blocks.
 

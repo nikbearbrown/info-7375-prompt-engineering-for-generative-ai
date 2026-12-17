@@ -25,6 +25,8 @@ flowchart TD
     G -->|refuse| S7[STOP refused_by_human]
     G -->|defer, or hash differs| S8[STOP deferred_by_human]
     M -->|2 proposals used| S9[STOP budget_exhausted]
+    G -->|evaluation run, no gate| S10[STOP answered_not_released]
+    X -.->|unexpected error at any step| S11[STOP stopped_error]
 ```
 
 ## Steps, dependencies and evidence
@@ -54,4 +56,4 @@ The results are in [evidence.md](evidence.md).
 
 ## Stop and refusal paths
 
-The loop has nine stop reasons (`sponsorsql/state.py`). None comes from the model saying it's finished. Refusal happens before the model is called (screen), or after it (policy denial). Deferral happens on a clarification request, a human defer, or an approval bound to a different view.
+The loop has ten stop reasons (`STOP_REASONS` in `sponsorsql/state.py`); `stopped_error` was added after the independent review (finding 7). None comes from the model saying it's finished. Refusal happens before the model is called (screen), or after it (policy denial). Deferral happens on a clarification request, a human defer, or an approval bound to a different view.

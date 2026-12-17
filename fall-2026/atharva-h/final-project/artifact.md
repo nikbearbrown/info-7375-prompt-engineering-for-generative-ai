@@ -24,23 +24,24 @@ No third-party Python packages. No API key. No network access, except the one-ti
 | Tools | `sponsorsql/policy.py` (`execute`, `count_rows`), `sponsorsql/gate.py` (`export_report`) | Read-only SQL; one local write behind the gate |
 | Permission policy, in code | `sponsorsql/policy.py` | `check_text()`, `authorizer()`, `open_readonly()` |
 | State | `sponsorsql/state.py` | `RunState.save()` writes `state/runs/<id>.json` and `state/ledger.jsonl` |
-| Stop condition | `sponsorsql/state.py` (`STOP_REASONS`) | Nine reasons; none is "the model said it was done" |
+| Stop condition | `sponsorsql/state.py` (`STOP_REASONS`) | Ten reasons; none is "the model said it was done" |
 | Human gate | `sponsorsql/gate.py` | `build_view()`, `view_hash()`, `decide()`, `export_report()` |
 
 ## Run it from a fresh clone
 
 ```bash
-# 1. Get the code (only this folder is needed)
-git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
-cd info-7375-prompt-engineering-for-generative-ai
-git checkout atharva-h/final-project
+# 1. Get the code (only this project's folder, about 5 MB)
+git clone --depth 1 --branch atharva-h/final-project --single-branch --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git sponsorsql-clone
+cd sponsorsql-clone
+git sparse-checkout set fall-2026/atharva-h/final-project
 cd fall-2026/atharva-h/final-project
 
 # 2. Tests: no data needed (a synthetic database is built inside the tests)
 python3 -m unittest discover -s tests -t .
 
-# 3. Get and load the public data (252 MB download, about 70 s to load)
-curl -L -o data/LCA_Disclosure_Data_FY2026_Q3.xlsx "https://www.dol.gov//media/LCA_Disclosure_Data_FY2026_Q3.xlsx"
+# 3. Get and load the public data (252 MB download, about 1–2 minutes to load).
+#    The DOL replaced its file on 2026-11-12; this is the Internet Archive copy of the original (2026-10-14).
+curl -L -o data/LCA_Disclosure_Data_FY2026_Q3.xlsx "https://web.archive.org/web/20261014033039id_/https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q3.xlsx"
 shasum -a 256 data/LCA_Disclosure_Data_FY2026_Q3.xlsx    # must be f8ca8448a528671f784d3692923775a13741c99caec2816b2fe30c8885bd28b3
 python3 -m sponsorsql load data/LCA_Disclosure_Data_FY2026_Q3.xlsx data/fy2026q3.sqlite
 
