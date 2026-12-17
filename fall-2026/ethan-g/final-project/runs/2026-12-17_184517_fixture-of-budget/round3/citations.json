@@ -1,0 +1,82 @@
+{
+ "round": 3,
+ "checks_sha256": "aa7b01114d35926b4c24b7793ba2860da2575361e764abe9cb914f04474c5870",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [],
+ "error": null,
+ "rules": [
+  {
+   "line": 14,
+   "rule": "pa.Check.in_range(1, 6)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Protects against impossible passenger counts outside 0..6 (profile: passenger_count, min=0, max=6).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 1,
+     "traced_by": "profile passenger_count quantile 0.01"
+    },
+    {
+     "value": 6,
+     "traced_by": "profile passenger_count max"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 22,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against negative trip distances (profile: trip_distance, min=0.0).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 30,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Protects against negative fares (profile: fare_amount, min=0.0).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 36,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against trips that end before they start (profiles: dropoff min/quantiles each sit at or after pickup's; no threshold needed).",
+   "cited": [],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [],
+ "problems": []
+}

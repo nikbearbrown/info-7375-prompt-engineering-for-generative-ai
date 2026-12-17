@@ -1,0 +1,9 @@
+{
+ "run_id": "budget-scripted",
+ "mode": "scripted",
+ "note": "a scripted session, not a model: the writer profiles columns 21 times (the limit is 20), and its checks reject good zero-passenger trips in all 3 rounds, so the run ends when its writer rounds are used up",
+ "dev_clean_sha256": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "max_writer_rounds": 3,
+ "ablation": false
+}
