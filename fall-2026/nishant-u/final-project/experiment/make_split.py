@@ -18,6 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "runs" / "2026-10-29-1" / "raw.json"
 RAW_SHA256 = "3c10b536e3805bb5a4fca46800ac5caf4c521fa84c9beec30a8ab0beb995c2b7"
+# Redaction of 2026-12-17 (REDACTION.md): one Faire employee's email in raw.json was replaced by
+# "[email removed]" (TA ruling), which changed the file's hash. The recorded baseline hash above is kept;
+# this old -> new mapping is the only other hash accepted. Any other content is still refused.
+REDACTED_SHA256 = {
+    "3c10b536e3805bb5a4fca46800ac5caf4c521fa84c9beec30a8ab0beb995c2b7":
+        "e0a197ad69bdeeef1175723095eae03bf1fa7e112aa95bfa978e3bedb5deb7e9",
+}
 OUT = ROOT / "experiment"
 KIT = OUT / "labeling"
 SEED = 20261029
@@ -45,8 +52,8 @@ def main():
     if (OUT / "heldout_ids.json").exists():
         sys.exit("refused: experiment/heldout_ids.json already exists; the split is sealed")
     body = RAW.read_bytes()
-    if hashlib.sha256(body).hexdigest() != RAW_SHA256:
-        sys.exit("refused: raw.json does not match the baseline sha256")
+    if hashlib.sha256(body).hexdigest() not in (RAW_SHA256, REDACTED_SHA256[RAW_SHA256]):
+        sys.exit("refused: raw.json matches neither the baseline sha256 nor its redacted sha256")
     jobs = sorted(json.loads(body.decode("utf-8"))["jobs"], key=lambda j: j["id"])
 
     rng = random.Random(SEED)

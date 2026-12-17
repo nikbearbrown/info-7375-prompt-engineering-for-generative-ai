@@ -6,7 +6,9 @@ notes store the text of accepted postings. The control: agent4.notes.record_post
 text with every email address replaced by "[email removed]". Nothing else in the text changes. Notes
 written before the control are not rewritten (none holds an address; checked 2026-12-12).
 
-The real-data test reads the committed r0 replay body (verbatim public data) and never prints the address.
+The real-data test reads the committed r0 replay body. Since 2026-12-17 that body has the Faire contact
+address replaced by "[email removed]" (REDACTION.md), so the test checks the address is absent and uses a
+constructed copy with a made-up address to check the replacement.
 """
 import json
 import re
@@ -72,14 +74,25 @@ class Redaction(unittest.TestCase):
         self.assertEqual(e["text"], notes().posting_text("greenhouse", job))
         self.assertNotIn(REMOVED, e["text"])
 
-    def test_the_real_faire_posting_with_a_contact_address(self):
+    def test_the_real_faire_posting_is_redacted_and_notes_still_replace_addresses(self):
+        # Changed 2026-12-17 (REDACTION.md): the Faire employee's address was removed from the saved
+        # bodies by TA ruling, so this test no longer finds a real address. It checks that the address
+        # is absent, then puts a made-up address back into a copy to test the notes control.
         body = ROOT / "runs" / "2026-11-29-r0-replay" / "W-GH" / "raw" / "01-greenhouse-faire.body"
-        jobs = [j for j in json.loads(body.read_bytes())["jobs"]
-                if EMAIL.search(notes().posting_text("greenhouse", j))]
-        self.assertEqual(len(jobs), 1, "expected exactly one Faire posting with an address in the r0 body")
-        e = self.record("greenhouse", jobs[0])
+        jobs = json.loads(body.read_bytes())["jobs"]
+        texts = [notes().posting_text("greenhouse", j) for j in jobs]
+        self.assertFalse(any(EMAIL.search(t) for t in texts), "the redacted r0 body still holds an address")
+        redacted = [j for j, t in zip(jobs, texts) if REMOVED in t]
+        self.assertEqual(len(redacted), 1, "expected exactly one redacted Faire posting in the r0 body")
+
+        fake = "fictional.contact@example.com"
+        constructed = dict(redacted[0], content=redacted[0]["content"].replace(REMOVED, fake))
+        self.assertIn(fake, notes().posting_text("greenhouse", constructed))
+        e = self.record("greenhouse", constructed)
+        self.assertNotIn(fake, e["text"])
         self.assertIsNone(EMAIL.search(e["text"]))
         self.assertIn(REMOVED, e["text"])
+        self.assertIn("Please contact us directly at", e["text"])
         self.assertTrue(e["quoted"])
 
     def test_the_committed_notes_hold_no_address(self):

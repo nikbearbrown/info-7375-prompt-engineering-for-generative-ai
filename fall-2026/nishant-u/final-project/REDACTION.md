@@ -75,6 +75,14 @@ Known effects, observed on 2026-12-17 after the redaction:
 
 These were left unchanged in this commit (setup only, no code changes). Fixing them is a separate, later decision.
 
+### Fallout fixed — 2026-12-17 (Nishant U's decision of the same day)
+
+- **Test.** `test_the_real_faire_posting_with_a_contact_address` was replaced by `test_the_real_faire_posting_is_redacted_and_notes_still_replace_addresses` in `tests/test_js5_notes_redaction.py`. It checks that no posting text in the r0 replay Faire body contains an address, and that exactly one posting carries `[email removed]`. It then copies that posting, puts a made-up address (`fictional.contact@example.com`) where the redaction was, and checks that `agent4.notes.record_posting` still stores `[email removed]` and no address.
+- **Hash checks.** `experiment/hand_labels.py` and `experiment/make_split.py` keep the recorded baseline `RAW_SHA256` (`3c10b536…c2b7`) and add an explicit mapping, `REDACTED_SHA256 = {3c10b536…c2b7: e0a197ad…e7e9}`, with a comment citing this file. They accept the baseline hash or its mapped redacted hash. Any other content is still refused. The check is not skipped.
+- **New test.** `tests/test_final_redaction_mapping.py` (5 tests) checks four things. Both scripts carry the same mapping. The mapping equals the `runs/2026-10-29-1/raw.json` row in the table above. The committed redacted file loads (68 postings). A one-byte change, or any other body, is still refused, and `make_split.py` refuses before it writes anything.
+- **Observed.** `python -m unittest discover -s tests -t .` ran 484 tests: OK (1 skipped, the Windows symlink case). `experiment/rule_vs_hand.py` now runs. The `rule_vs_hand.md` it regenerated had the same content as the committed one.
+- **Not changed.** The 37 records that hold the old hashes (listed above) still describe what was fetched at the time. Replay or diff checks that compare those bodies with their recorded hashes will still report a mismatch. No such check is part of the test suite.
+
 ## Where the address still exists
 
 The address is still in the **history** of the earlier branches. Commits on `nishant-u-js1` through `nishant-u-js5` add or carry it, starting with `f0bddac7` (JS1 baseline run, 2026-10-29). Those branches are also pushed to the `fork` remote (`fork/nishant-u-js1` … `fork/nishant-u-js5`). This redaction does not touch them. Removing it there would mean rewriting published history, which needs a separate decision and authorization.
