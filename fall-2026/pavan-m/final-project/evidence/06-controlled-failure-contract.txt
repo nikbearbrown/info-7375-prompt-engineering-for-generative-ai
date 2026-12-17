@@ -1,0 +1,37 @@
+incident: dev-02 (40 lines, key=db_slow, decisive line 13)   output: results/controlled-failure-contract-20261217T044726Z
+
+########################################################################
+# CASE 1-garbage-twice
+########################################################################
+    fake model returned: I think it's the database.
+    fake model returned: Root cause: db_slow, line 13
+    calls: 2   retries: 1   contract_broken: True
+    error: not JSON: Expecting value: line 1 column 1 (char 0)
+    checker: null
+    sent to human gate: yes, an answer broke the contract after its retry
+
+########################################################################
+# CASE 2-retry-recovers
+########################################################################
+    fake model returned: Sure! Here is my analysis...
+    fake model returned: {"cause": "db_slow", "cited_lines": [13], "reason": "scripted correct answer citing a decisive line"}
+    calls: 2   retries: 1   contract_broken: False
+    error: None
+    checker: {"grounding": true, "support": true, "cause": true, "abstention": null, "passed": true}
+    sent to human gate: no
+
+########################################################################
+# CASE 3-invented-line
+########################################################################
+    fake model returned: {"cause": "db_slow", "cited_lines": [13, 540], "reason": "scripted answer that also cites a line the log does not have"}
+    calls: 1   retries: 0   contract_broken: False
+    error: None
+    checker: {"grounding": false, "support": false, "cause": true, "abstention": null, "passed": false}
+    sent to human gate: yes, the checker failed a run
+
+========================================================================
+RESULT
+  PASS  1 garbage-twice: 2 calls, 1 retry, contract broken, sent to gate
+  PASS  2 retry-recovers: 2 calls, 1 retry, answer kept, passes checker, not sent to gate
+  PASS  3 invented-line: 1 call, contract OK, checker FAILS, sent to gate
+  CONTROLLED FAILURE C: PASS, broken answers were retried once, then caught and sent to a person
