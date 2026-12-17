@@ -452,3 +452,60 @@ project.
    phases straight through.
 
 Nothing here is started. Nothing is pushed.
+
+---
+
+## 10. As built — Phase 1, 2026-12-17
+
+Both decisions in §9 were taken: the evaluation screen will read a **frozen report file**, and
+**Phase 1 was built and stopped for review**.
+
+### What exists
+
+| piece | state |
+|---|---|
+| `api/` read-only adapter | 13 GET routes, stdlib only, 57 tests |
+| `web/` client | React 19 · TS strict · Vite 7 · Tailwind v4, 22 component tests, 17 Playwright tests |
+| Investigations | all 18 runs, filterable, sortable |
+| Investigation detail | timeline, step detail, telemetry, proposal, citations, evidence drawer, fingerprint strip |
+| Overview, Evidence explorer, Approval center, Audit history, Evaluation | **not built**, shown in the nav as `soon` |
+
+### Three things the build changed from the plan
+
+**1. The plan said two outcomes; the data has three.** A run can conclude and still be refused by
+the gate. Three did — `exhausted-connection-pool-01`, `exhausted-connection-pool-02` and
+`-live-05`, all `action_not_grounded`. "13 concluded · 10 gate-ready · 3 refused by the gate ·
+5 stopped without a conclusion" replaced a binary that would have made a refusal look like a run
+that gave up. The gate refusing is the gate working.
+
+**2. `-live-02` cannot report model time, so it does not.** §5 promised "wall 4100s / model 420s
+side by side". The 420s was *my analysis*, not a measurement: that run predates per-step
+telemetry and the file carries no latency at all. The UI reports `model not recorded` and surfaces
+the sleep where it actually is — in the gaps between step timestamps, 2,904s then 884s, labelled
+as wall gaps rather than latency. Back-deriving the number would have been the same mistake C-011
+was written about, committed a second time in a nicer font.
+
+**3. The controlled-failure sequence was already live when the page was first rendered.** §6
+described five states to demonstrate. By the time the UI existed, Ashwin had run the whole
+sequence at a terminal — approve at 17:10:24Z, plant at 17:11:30Z, release refused at 17:11:38Z —
+so the detail page's *default* state for `-live-06` is the invalid one, built from `plant.json`
+and the live recomputation rather than from a scripted demo.
+
+### Two test-suite corrections the controlled failure forced
+
+Neither was a frontend problem; both were found because the frontend needed the tree in a state
+the suite had assumed away.
+
+- `TheToolMustNotTouchTheRealTree` asserted an *absolute* state — no plant present, fingerprint
+  matching. A deliberate plant made by a person failed it. The test's actual subject is whether
+  the suite misbehaves, so it is now differential against a snapshot taken at import.
+- Four test classes copy `-live-06` as a fixture and broke when its cited span stopped matching.
+  `tests/runfixture.py` now un-plants the copy using the pristine sources `change-demo` keeps.
+
+### Verified
+
+880 Python tests on 3.9 and 3.12 · `verify_suite` OK · claimcheck 432 links, 0 broken · 22 Vitest
+· 17 Playwright across 1440 / 1024 / 768 / 390 with zero horizontal overflow · `evidence/`
+byte-identical before and after the whole suite · production build 344 kB JS (107 kB gzipped).
+
+Screenshots in [docs/screenshots/](screenshots/).

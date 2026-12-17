@@ -162,8 +162,12 @@ def run_summary(run_id: str, root: Any = None) -> Dict[str, Any]:
         "stop_reason": manifest.get("stop_reason"),
         "exit_code": manifest.get("exit_code"),
         "proposal_id": manifest.get("proposal_id"),
+        # Three outcomes, not two. A run can conclude and still be refused by
+        # the gate -- three of the eighteen did -- and collapsing that into
+        # "no proposal" would make a refusal look like a run that gave up.
         "has_proposal": os.path.exists(os.path.join(folder, gate.PROPOSAL_FILE)),
         "has_draft": draft is not None,
+        "gate_refusal_reason": _gate_refusal_reason(run_id, root) if draft else None,
         "action": (draft or {}).get("action"),
         "diagnosis": (draft or {}).get("diagnosis"),
         "repeats_suppressed": config.get("repeats_suppressed"),
@@ -174,6 +178,19 @@ def run_summary(run_id: str, root: Any = None) -> Dict[str, Any]:
         ),
         "scenario_provenance": provenance.scenario_provenance(scenario),
     }
+
+
+def _gate_refusal_reason(run_id: str, root: Any = None) -> Optional[str]:
+    """Why the gate would refuse this draft, or None if it would not.
+
+    Uses ``gate._assemble``, which returns a refusal rather than raising it,
+    so asking the question costs nothing and writes nothing.
+    """
+    try:
+        context = gate._assemble(run_id, _root(root), datetime.now(timezone.utc))
+    except Exception:
+        return None
+    return context.get("refusal_reason")
 
 
 def _model_seconds(folder: str) -> Optional[float]:

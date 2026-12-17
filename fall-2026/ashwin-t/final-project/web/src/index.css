@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Fonts are self-hosted from npm. This project's claim is that it runs
+   offline; a UI that needed a CDN to render text would undercut it. */
+
+@theme {
+  /* Four surface steps. Depth comes from these, not from shadows. */
+  --color-bg: #0a0b0d;
+  --color-surface: #121316;
+  --color-raised: #17191d;
+  --color-overlay: #1c1f24;
+  --color-line: #24262b;
+  --color-line-strong: #31343a;
+
+  --color-fg: #e8eaed;
+  --color-fg-muted: #9aa1a9;
+  --color-fg-faint: #686e76;
+
+  /* One accent. */
+  --color-accent: #2e7dff;
+  --color-accent-hover: #4c90ff;
+  --color-accent-bg: #2e7dff14;
+  --color-accent-line: #2e7dff40;
+
+  /* State colours are earned: each means a thing the system computed. */
+  --color-verified: #2dd4a7;
+  --color-verified-bg: #2dd4a714;
+  --color-mismatch: #f0a020;
+  --color-mismatch-bg: #f0a02014;
+  --color-refused: #f0574e;
+  --color-refused-bg: #f0574e14;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-accent-line);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  /* Scrollbars that do not shout. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border: 3px solid var(--color-bg);
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-fg-faint);
+  }
+}
+
+@layer components {
+  /* A label above a block of data. 11px, uppercase, tracked. */
+  .eyebrow {
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-fg-faint);
+    font-weight: 500;
+  }
+
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+
+  /* UNSCORED is a visual state, never a number.
+     Two of this project's three numbers are human judgements that nobody has
+     made yet. Rendering them as 0, as a grey bar, or as "pending" would let a
+     reader mistake an absence for a result. The hatch makes that impossible
+     to do at a glance. */
+  .unscored {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgb(255 255 255 / 0.028) 5px,
+      rgb(255 255 255 / 0.028) 10px
+    );
+    color: var(--color-fg-faint);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-feature-settings: "zero" 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

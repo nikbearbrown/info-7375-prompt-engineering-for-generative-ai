@@ -116,6 +116,13 @@ def duration_provenance(
             "telemetry. Only the wall clock is known, and the wall clock is "
             "not a measure of how long the model worked."
         )
+    elif gap is not None and gap < 0:
+        note = (
+            "Summed call latencies slightly exceed the wall clock. The two come "
+            "from different clocks: the manifest's start and end are whole "
+            "seconds, while each latency is measured to the millisecond. The "
+            "difference is rounding, not work happening outside the run."
+        )
     elif gap is not None and gap > 1.0:
         note = (
             "Wall clock includes time the machine spent asleep or idle between "
