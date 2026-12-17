@@ -415,7 +415,8 @@ class TestNothingLeavesTheMachine(unittest.TestCase):
                                     f"{f.name} starts {text}")
             git_words = re.findall(r'git\("([a-z-]+)"', src)
             self.assertTrue(set(git_words) <= {"status", "log", "ls-files", "rev-parse"}, f"{f.name}: git {git_words}")
-            self.assertNotRegex(src, r'["\'](push|commit|remote|gh)["\']')
+            words = {n.value for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+            self.assertFalse(words & {"push", "commit", "remote", "gh"}, f"{f.name}")   # code samples held as text don't count
 
 
 class TestNothingCommittedThatMustNotBe(unittest.TestCase):
