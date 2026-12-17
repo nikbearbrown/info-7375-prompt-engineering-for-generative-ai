@@ -153,3 +153,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's lesson: v0.3 validated "a request exists for this digest". Aditya's multi-tab case showed that is weaker than "this request is valid". Still open: whether one snapshot request may back more than one decision (for example approve, then refuse with the same request). v0.4 does not forbid it.
 
 **Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) §5 and §8; `daythread/api.py` (`decide`, `revise_proposal`); [packet/gates.md](packet/gates.md) §5.2. Next: Aditya writes his acceptance tests.
+
+---
+
+## 2026-12-17 — Practice set imported; excluded from every model and evaluation use
+
+**Date and what I was working on:** 2026-12-17 — Aditya supplied 40 fictional labelled practice sentences in the Claude Code chat and asked for them to be stored, validated and kept apart from the model work. Account: Aditya's decisions quoted from his messages; the file handling, the check and the edits are Claude's.
+
+**I tried / expected:** Claude saved the rows verbatim to a private file outside Git, created exclusively with owner-only permissions, and checked them with a standard-library script against the structure Aditya specified (40 unique IDs and normalized texts, 20/20 labels, 20 paired families, 3 direct + 2 indirect positives per concern type, 5 negatives per negative case type).
+
+**What happened:** 0 discrepancies. SHA-256 `84a8c1c4450408a24e31c374831da5224a2ce175a4cdb1dbf09ba4d2fd97480a`. Claude raised two protocol gaps: the file had no data-boundary row, and D5 did not name it. It also raised one labeling question: `AI-DEMO-034` ("The movers confused the labels…") describes another person's action, but is tagged `near_match`. Aditya approved both documentation changes and decided: "For AI-DEMO-034, retain near_match. The movers confusing labels describes an ordinary logistical mistake. It does not establish that another person experienced the type of cognitive confusion DayThread is designed to detect."
+
+**What I did (my response):** Added data-boundary row D13 (source, classification, permitted use, storage, retention and deletion). Added three rows to gates.md §5.4: the practice-set exclusion; the leakage checks (normalized exact match and word-set Jaccard ≥ 0.80, on every train/dev generation and once in the final evaluation, never against the sealed file before then); and the AI-DEMO-034 interpretation. Added matching attributed addenda under D2 and D5 of the private worksheet. Predictions, interface, pass thresholds and test bodies are unchanged.
+
+**What Claude or another person contributed:** Claude did the storage, the validation script, the normalization and Jaccard definitions, and the wording of the edits. The exclusion, the use of the checks and the AI-DEMO-034 label are Aditya's decisions. Who wrote the practice sentences is not recorded in the rows.
+
+**What I understand now / still do not understand:** Claude's note: because the development assistant has seen these sentences, they can never be the held-out set. Their remaining risk is leakage into the train/dev data that Claude will later generate. That is why the check runs before every training run, not only at the end.
+
+**Evidence and next step:** [packet/data-boundary.md](packet/data-boundary.md) D13; [packet/gates.md](packet/gates.md) §5.4. Next: Aditya commits his acceptance tests and writes and seals the held-out set.

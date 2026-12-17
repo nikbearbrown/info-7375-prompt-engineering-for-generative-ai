@@ -1,6 +1,6 @@
 # 2. Data boundary
 
-Status: pre-build draft, 2026-12-16 (Claude, Opus 5.5). Rows marked *planned* do not exist yet.
+Status: pre-build draft, 2026-12-16 (Claude, Opus 5.5); D13 added 2026-12-17 on Aditya's instruction. Rows marked *planned* do not exist yet.
 Classifications use the brief's five labels: public, synthetic, internal, personal, unknown.
 Links: [brief](brief.md) · [action-surface-map](action-surface-map.md) · [plan](plan.md).
 
@@ -20,6 +20,17 @@ Policy: no real person's data enters the project. Every person who appears is fi
 | D10 | Claude Code session transcripts | the development conversations | personal (Aditya's conversations) | Aditya's machine | stay private | **excluded**; only short dated prompt excerpts in FRICTIONAL.md | exists (private) |
 | D11 | Instructor feedback on Film 2 (screenshot with a signed URL) | Canvas | internal | Aditya's machine | stays private | **excluded**; the acceptance check is paraphrased in the brief | exists (private) |
 | D12 | Recording of the demo (MP4) | to be recorded by Aditya | synthetic content, Aditya's voice | local | kept locally | Canvas ZIP only, never Git | planned |
+| D13 | Practice set: 40 fictional labelled sentences, IDs `AI-DEMO-001`…`040` (`_private/daythread-ai-practice-40.jsonl`, beside the course repo, outside Git) | supplied by Aditya in the Claude Code chat on 2026-12-17 as "fictional practice examples"; the rows do not record who wrote the wording; saved verbatim by Claude, SHA-256 `84a8c1c4450408a24e31c374831da5224a2ce175a4cdb1dbf09ba4d2fd97480a`, 8,264 bytes | synthetic | Aditya and the development assistant (it is **visible** to Claude); owner-only file permissions | kept until the final evaluation's leakage check has run and the submission is verified, then deleted at Aditya's discretion by removing the file. Copies also remain in the session transcript (D10), which deleting the file does not remove | **excluded** from GitHub and the ZIP; its SHA-256, counts and leakage-check results may be cited in evidence | exists (private) |
+
+**D13 permitted use (Aditya's decision, 2026-12-17).** The practice set may be used only to
+rehearse the record format, the count and split checks and the labeling rules, and as the
+reference corpus for the leakage checks in [gates.md §5.4](gates.md). It is **excluded** from
+training, development, tuning (including choosing keywords and thresholds), model selection and
+the independent held-out evaluation. It can never be the held-out set or replace it, because the
+development assistant has seen it. Any other use, for example in the demo or the acceptance
+tests, needs a new recorded decision first. Structural check on 2026-12-17 (standard-library
+script, run by Claude): 40 unique IDs and normalized texts, 20 positives and 20 negatives, 20
+families with one positive and one negative each, all `speaker: client`, 0 discrepancies.
 
 Exclusions: real client or patient records; Aditya's personal data, résumé or contacts; anything
 copied from a commercial product; the earlier films' MP4/MP3 files.
