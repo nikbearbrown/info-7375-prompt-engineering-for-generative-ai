@@ -1,0 +1,30 @@
+{
+  "trace_id": "1692c827337e36cf",
+  "spans": [
+    {
+      "span_id": "e400d8e2",
+      "parent_id": null,
+      "name": "GET /api/v1/catalog/SKU-7781",
+      "start": "2026-11-05T13:29:42Z",
+      "duration_ms": 31,
+      "attrs": {
+        "service": "api"
+      }
+    },
+    {
+      "span_id": "719d9a7b",
+      "parent_id": "e400d8e2",
+      "name": "cache.get",
+      "start": "2026-11-05T13:29:42Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "redis.node": "redis-primary.internal:6379",
+        "cache.key": "inventory:SKU-7781",
+        "cache.hit": true,
+        "value": 0,
+        "cache.age_s": 1904
+      }
+    }
+  ]
+}

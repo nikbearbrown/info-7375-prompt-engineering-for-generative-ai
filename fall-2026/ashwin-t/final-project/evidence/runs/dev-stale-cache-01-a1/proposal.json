@@ -1,0 +1,18 @@
+{
+  "proposal_id": "pr-0001",
+  "run_id": "dev-stale-cache-01-a1",
+  "diagnosis": "price cache TTL increased to 3600s in the last deploy",
+  "claims": [
+    "cl-001",
+    "cl-002"
+  ],
+  "action": {
+    "name": "revert_deploy",
+    "target": "dp-0002",
+    "params": {}
+  },
+  "evidence_version": "e782d565961e3b3d2c113ea0c3df9adafe0d2edd8316f16b5cfeb04f32c359ca",
+  "world_version": "af68632e4dbf19e9a4afc0569afb36381a7e8e243ddbc05e46be817123ddfd12",
+  "fingerprint": "1840cf232a7c30863acc20d3c03c0eafaf4c961589695a28832c8db414e21dfa",
+  "built_at": "2026-12-17T15:57:45Z"
+}

@@ -1,0 +1,632 @@
+{"ts": "2026-12-02T14:00:00Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918237}}
+{"ts": "2026-12-02T14:00:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-075681", "duration_ms": 363}}
+{"ts": "2026-12-02T14:00:12Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 56}}
+{"ts": "2026-12-02T14:00:20Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918175}}
+{"ts": "2026-12-02T14:00:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-064023", "duration_ms": 96}}
+{"ts": "2026-12-02T14:00:33Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-02T14:00:35Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 476, "duration_ms": 383}}
+{"ts": "2026-12-02T14:00:47Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 14}}
+{"ts": "2026-12-02T14:00:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-525871", "duration_ms": 236}}
+{"ts": "2026-12-02T14:00:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-129588", "duration_ms": 893}}
+{"ts": "2026-12-02T14:01:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-040777", "duration_ms": 689}}
+{"ts": "2026-12-02T14:01:05Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918483}}
+{"ts": "2026-12-02T14:01:12Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 398}}
+{"ts": "2026-12-02T14:01:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-211951", "duration_ms": 725}}
+{"ts": "2026-12-02T14:01:22Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 44}}
+{"ts": "2026-12-02T14:01:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-719124", "duration_ms": 196}}
+{"ts": "2026-12-02T14:01:32Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:01:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-712977", "duration_ms": 277}}
+{"ts": "2026-12-02T14:01:43Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 149, "duration_ms": 259}}
+{"ts": "2026-12-02T14:01:56Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 60}}
+{"ts": "2026-12-02T14:01:57Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918484}}
+{"ts": "2026-12-02T14:02:05Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 11}}
+{"ts": "2026-12-02T14:02:11Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 365, "duration_ms": 137}}
+{"ts": "2026-12-02T14:02:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-242053", "duration_ms": 412}}
+{"ts": "2026-12-02T14:02:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-312626", "duration_ms": 567}}
+{"ts": "2026-12-02T14:02:27Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 126, "duration_ms": 326}}
+{"ts": "2026-12-02T14:02:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-948609", "duration_ms": 741}}
+{"ts": "2026-12-02T14:02:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-489618", "duration_ms": 447}}
+{"ts": "2026-12-02T14:02:44Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-02T14:02:54Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:02:58Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-02T14:03:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-481712", "duration_ms": 176}}
+{"ts": "2026-12-02T14:03:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-002718", "duration_ms": 666}}
+{"ts": "2026-12-02T14:03:11Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-02T14:03:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-920979", "duration_ms": 629}}
+{"ts": "2026-12-02T14:03:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-692685", "duration_ms": 527}}
+{"ts": "2026-12-02T14:03:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-988884", "duration_ms": 154}}
+{"ts": "2026-12-02T14:03:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-510841", "duration_ms": 853}}
+{"ts": "2026-12-02T14:03:42Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 101, "duration_ms": 276}}
+{"ts": "2026-12-02T14:03:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-803399", "duration_ms": 245}}
+{"ts": "2026-12-02T14:03:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-571897", "duration_ms": 748}}
+{"ts": "2026-12-02T14:04:03Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 254, "duration_ms": 120}}
+{"ts": "2026-12-02T14:04:08Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918878}}
+{"ts": "2026-12-02T14:04:11Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 49}}
+{"ts": "2026-12-02T14:04:17Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:04:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-634479", "duration_ms": 676}}
+{"ts": "2026-12-02T14:04:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-981191", "duration_ms": 129}}
+{"ts": "2026-12-02T14:04:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-686237", "duration_ms": 848}}
+{"ts": "2026-12-02T14:04:41Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:04:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-918285", "duration_ms": 48}}
+{"ts": "2026-12-02T14:04:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-757817", "duration_ms": 392}}
+{"ts": "2026-12-02T14:04:59Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 79}}
+{"ts": "2026-12-02T14:05:02Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 82}}
+{"ts": "2026-12-02T14:05:10Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 285}}
+{"ts": "2026-12-02T14:05:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-965214", "duration_ms": 138}}
+{"ts": "2026-12-02T14:05:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-591950", "duration_ms": 262}}
+{"ts": "2026-12-02T14:05:25Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-02T14:05:33Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 87}}
+{"ts": "2026-12-02T14:05:38Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 42}}
+{"ts": "2026-12-02T14:05:45Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918088}}
+{"ts": "2026-12-02T14:05:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-543900", "duration_ms": 789}}
+{"ts": "2026-12-02T14:05:55Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918693}}
+{"ts": "2026-12-02T14:05:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-034535", "duration_ms": 549}}
+{"ts": "2026-12-02T14:06:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-462264", "duration_ms": 145}}
+{"ts": "2026-12-02T14:06:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-664809", "duration_ms": 806}}
+{"ts": "2026-12-02T14:06:15Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 31}}
+{"ts": "2026-12-02T14:06:20Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918091}}
+{"ts": "2026-12-02T14:06:28Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-02T14:06:30Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 11}}
+{"ts": "2026-12-02T14:06:39Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918214}}
+{"ts": "2026-12-02T14:06:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-322273", "duration_ms": 25}}
+{"ts": "2026-12-02T14:06:50Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 223, "duration_ms": 197}}
+{"ts": "2026-12-02T14:06:54Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:07:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-725027", "duration_ms": 438}}
+{"ts": "2026-12-02T14:07:10Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918014}}
+{"ts": "2026-12-02T14:07:15Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-405790", "duration_ms": 634}}
+{"ts": "2026-12-02T14:07:16Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 277}}
+{"ts": "2026-12-02T14:07:30Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 34}}
+{"ts": "2026-12-02T14:07:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-961984", "duration_ms": 202}}
+{"ts": "2026-12-02T14:07:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-379618", "duration_ms": 577}}
+{"ts": "2026-12-02T14:07:45Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 57}}
+{"ts": "2026-12-02T14:07:52Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 336}}
+{"ts": "2026-12-02T14:07:53Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:08:03Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 1}}
+{"ts": "2026-12-02T14:08:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-367878", "duration_ms": 135}}
+{"ts": "2026-12-02T14:08:12Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-02T14:08:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-670027", "duration_ms": 421}}
+{"ts": "2026-12-02T14:08:29Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 104}}
+{"ts": "2026-12-02T14:08:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-785780", "duration_ms": 275}}
+{"ts": "2026-12-02T14:08:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-160033", "duration_ms": 441}}
+{"ts": "2026-12-02T14:08:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-071972", "duration_ms": 644}}
+{"ts": "2026-12-02T14:08:47Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 421, "duration_ms": 125}}
+{"ts": "2026-12-02T14:08:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-428213", "duration_ms": 287}}
+{"ts": "2026-12-02T14:08:59Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 22}}
+{"ts": "2026-12-02T14:09:00Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-02T14:09:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-668726", "duration_ms": 363}}
+{"ts": "2026-12-02T14:09:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-951320", "duration_ms": 81}}
+{"ts": "2026-12-02T14:09:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-937425", "duration_ms": 51}}
+{"ts": "2026-12-02T14:09:26Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 76}}
+{"ts": "2026-12-02T14:09:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-154336", "duration_ms": 12}}
+{"ts": "2026-12-02T14:09:37Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:09:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-061250", "duration_ms": 699}}
+{"ts": "2026-12-02T14:09:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-089259", "duration_ms": 267}}
+{"ts": "2026-12-02T14:09:58Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918804}}
+{"ts": "2026-12-02T14:10:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-926930", "duration_ms": 391}}
+{"ts": "2026-12-02T14:10:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-621917", "duration_ms": 547}}
+{"ts": "2026-12-02T14:10:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-153591", "duration_ms": 179}}
+{"ts": "2026-12-02T14:10:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-205286", "duration_ms": 79}}
+{"ts": "2026-12-02T14:10:22Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 102, "duration_ms": 59}}
+{"ts": "2026-12-02T14:10:34Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-02T14:10:41Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 42}}
+{"ts": "2026-12-02T14:10:45Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 31, "duration_ms": 110}}
+{"ts": "2026-12-02T14:10:51Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 6}}
+{"ts": "2026-12-02T14:10:54Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 3}}
+{"ts": "2026-12-02T14:11:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-907433", "duration_ms": 538}}
+{"ts": "2026-12-02T14:11:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-844640", "duration_ms": 506}}
+{"ts": "2026-12-02T14:11:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-546095", "duration_ms": 184}}
+{"ts": "2026-12-02T14:11:14Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-02T14:11:23Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:11:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-769654", "duration_ms": 291}}
+{"ts": "2026-12-02T14:11:32Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:11:42Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918494}}
+{"ts": "2026-12-02T14:11:45Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-025476", "duration_ms": 665}}
+{"ts": "2026-12-02T14:11:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-596092", "duration_ms": 378}}
+{"ts": "2026-12-02T14:11:57Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 192}}
+{"ts": "2026-12-02T14:12:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-453804", "duration_ms": 297}}
+{"ts": "2026-12-02T14:12:08Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:12:17Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918743}}
+{"ts": "2026-12-02T14:12:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-824889", "duration_ms": 710}}
+{"ts": "2026-12-02T14:12:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-189594", "duration_ms": 814}}
+{"ts": "2026-12-02T14:12:35Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918478}}
+{"ts": "2026-12-02T14:12:39Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 72}}
+{"ts": "2026-12-02T14:12:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-595556", "duration_ms": 494}}
+{"ts": "2026-12-02T14:12:48Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:12:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-369381", "duration_ms": 495}}
+{"ts": "2026-12-02T14:13:05Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-02T14:13:09Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 94}}
+{"ts": "2026-12-02T14:13:09Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 444, "duration_ms": 76}}
+{"ts": "2026-12-02T14:13:19Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918661}}
+{"ts": "2026-12-02T14:13:25Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 179}}
+{"ts": "2026-12-02T14:13:32Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 1, "dlq.configured": false}}
+{"ts": "2026-12-02T14:13:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-352044", "duration_ms": 558}}
+{"ts": "2026-12-02T14:13:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-249323", "duration_ms": 70}}
+{"ts": "2026-12-02T14:13:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-867582", "duration_ms": 185}}
+{"ts": "2026-12-02T14:13:46Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 41}}
+{"ts": "2026-12-02T14:13:54Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:13:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-958393", "duration_ms": 569}}
+{"ts": "2026-12-02T14:14:01Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 1}}
+{"ts": "2026-12-02T14:14:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-734738", "duration_ms": 435}}
+{"ts": "2026-12-02T14:14:04Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 2, "dlq.configured": false}}
+{"ts": "2026-12-02T14:14:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-420491", "duration_ms": 108}}
+{"ts": "2026-12-02T14:14:17Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 69}}
+{"ts": "2026-12-02T14:14:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-541625", "duration_ms": 866}}
+{"ts": "2026-12-02T14:14:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-786607", "duration_ms": 378}}
+{"ts": "2026-12-02T14:14:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-282889", "duration_ms": 126}}
+{"ts": "2026-12-02T14:14:33Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 2}}
+{"ts": "2026-12-02T14:14:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-721836", "duration_ms": 686}}
+{"ts": "2026-12-02T14:14:36Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 3, "dlq.configured": false}}
+{"ts": "2026-12-02T14:14:45Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-305814", "duration_ms": 375}}
+{"ts": "2026-12-02T14:14:53Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918658}}
+{"ts": "2026-12-02T14:14:55Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 73}}
+{"ts": "2026-12-02T14:15:00Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 19, "duration_ms": 25}}
+{"ts": "2026-12-02T14:15:07Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 4, "dlq.configured": false}}
+{"ts": "2026-12-02T14:15:08Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 3}}
+{"ts": "2026-12-02T14:15:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-543969", "duration_ms": 508}}
+{"ts": "2026-12-02T14:15:18Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 247}}
+{"ts": "2026-12-02T14:15:18Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:15:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-264455", "duration_ms": 595}}
+{"ts": "2026-12-02T14:15:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-755444", "duration_ms": 327}}
+{"ts": "2026-12-02T14:15:39Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:15:39Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 5, "dlq.configured": false}}
+{"ts": "2026-12-02T14:15:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-687987", "duration_ms": 741}}
+{"ts": "2026-12-02T14:15:41Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 4}}
+{"ts": "2026-12-02T14:15:49Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 53}}
+{"ts": "2026-12-02T14:15:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-487975", "duration_ms": 653}}
+{"ts": "2026-12-02T14:15:56Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 89}}
+{"ts": "2026-12-02T14:16:07Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 95}}
+{"ts": "2026-12-02T14:16:10Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 6, "dlq.configured": false}}
+{"ts": "2026-12-02T14:16:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-932590", "duration_ms": 345}}
+{"ts": "2026-12-02T14:16:12Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 5}}
+{"ts": "2026-12-02T14:16:17Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 8}}
+{"ts": "2026-12-02T14:16:23Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 37}}
+{"ts": "2026-12-02T14:16:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-667631", "duration_ms": 222}}
+{"ts": "2026-12-02T14:16:33Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-863664", "duration_ms": 122}}
+{"ts": "2026-12-02T14:16:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-917347", "duration_ms": 100}}
+{"ts": "2026-12-02T14:16:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-575239", "duration_ms": 732}}
+{"ts": "2026-12-02T14:16:44Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 7, "dlq.configured": false}}
+{"ts": "2026-12-02T14:16:47Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 6}}
+{"ts": "2026-12-02T14:16:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-750968", "duration_ms": 558}}
+{"ts": "2026-12-02T14:16:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-651662", "duration_ms": 427}}
+{"ts": "2026-12-02T14:17:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-340956", "duration_ms": 83}}
+{"ts": "2026-12-02T14:17:14Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-02T14:17:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-224314", "duration_ms": 308}}
+{"ts": "2026-12-02T14:17:16Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 8, "dlq.configured": false}}
+{"ts": "2026-12-02T14:17:19Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 7}}
+{"ts": "2026-12-02T14:17:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-575861", "duration_ms": 96}}
+{"ts": "2026-12-02T14:17:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-138479", "duration_ms": 451}}
+{"ts": "2026-12-02T14:17:37Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:17:39Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 99, "duration_ms": 39}}
+{"ts": "2026-12-02T14:17:45Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 376}}
+{"ts": "2026-12-02T14:17:48Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 9, "dlq.configured": false}}
+{"ts": "2026-12-02T14:17:49Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 120}}
+{"ts": "2026-12-02T14:17:51Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 8}}
+{"ts": "2026-12-02T14:17:55Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:18:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-278984", "duration_ms": 640}}
+{"ts": "2026-12-02T14:18:06Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:18:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-613943", "duration_ms": 712}}
+{"ts": "2026-12-02T14:18:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-408576", "duration_ms": 35}}
+{"ts": "2026-12-02T14:18:19Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 10, "dlq.configured": false}}
+{"ts": "2026-12-02T14:18:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-822915", "duration_ms": 92}}
+{"ts": "2026-12-02T14:18:25Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 9}}
+{"ts": "2026-12-02T14:18:33Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 68}}
+{"ts": "2026-12-02T14:18:34Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:18:40Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 222}}
+{"ts": "2026-12-02T14:18:49Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 7}}
+{"ts": "2026-12-02T14:18:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-637407", "duration_ms": 223}}
+{"ts": "2026-12-02T14:18:51Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 11, "dlq.configured": false}}
+{"ts": "2026-12-02T14:18:58Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 10}}
+{"ts": "2026-12-02T14:19:00Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 67}}
+{"ts": "2026-12-02T14:19:04Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 0}}
+{"ts": "2026-12-02T14:19:13Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 30}}
+{"ts": "2026-12-02T14:19:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-750548", "duration_ms": 834}}
+{"ts": "2026-12-02T14:19:22Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 12, "dlq.configured": false}}
+{"ts": "2026-12-02T14:19:23Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-650228", "duration_ms": 213}}
+{"ts": "2026-12-02T14:19:31Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-02T14:19:32Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 11}}
+{"ts": "2026-12-02T14:19:34Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 344}}
+{"ts": "2026-12-02T14:19:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-320390", "duration_ms": 151}}
+{"ts": "2026-12-02T14:19:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-165049", "duration_ms": 386}}
+{"ts": "2026-12-02T14:19:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-212937", "duration_ms": 736}}
+{"ts": "2026-12-02T14:19:56Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 13, "dlq.configured": false}}
+{"ts": "2026-12-02T14:19:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-591877", "duration_ms": 75}}
+{"ts": "2026-12-02T14:19:59Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-128458", "duration_ms": 114}}
+{"ts": "2026-12-02T14:20:05Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 12}}
+{"ts": "2026-12-02T14:20:09Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 3}}
+{"ts": "2026-12-02T14:20:12Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 87}}
+{"ts": "2026-12-02T14:20:20Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 6}}
+{"ts": "2026-12-02T14:20:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-602121", "duration_ms": 121}}
+{"ts": "2026-12-02T14:20:26Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 14, "dlq.configured": false}}
+{"ts": "2026-12-02T14:20:33Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-02T14:20:36Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 205, "duration_ms": 290}}
+{"ts": "2026-12-02T14:20:37Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 13}}
+{"ts": "2026-12-02T14:20:39Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:20:53Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 488, "duration_ms": 99}}
+{"ts": "2026-12-02T14:20:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-231812", "duration_ms": 856}}
+{"ts": "2026-12-02T14:20:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-999478", "duration_ms": 557}}
+{"ts": "2026-12-02T14:21:00Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 15, "dlq.configured": false}}
+{"ts": "2026-12-02T14:21:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-157411", "duration_ms": 829}}
+{"ts": "2026-12-02T14:21:11Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 14}}
+{"ts": "2026-12-02T14:21:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-716108", "duration_ms": 566}}
+{"ts": "2026-12-02T14:21:14Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918017}}
+{"ts": "2026-12-02T14:21:22Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 20}}
+{"ts": "2026-12-02T14:21:30Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918878}}
+{"ts": "2026-12-02T14:21:30Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 16, "dlq.configured": false}}
+{"ts": "2026-12-02T14:21:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-636976", "duration_ms": 842}}
+{"ts": "2026-12-02T14:21:41Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 7}}
+{"ts": "2026-12-02T14:21:42Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 15}}
+{"ts": "2026-12-02T14:21:50Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 3}}
+{"ts": "2026-12-02T14:21:53Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-254797", "duration_ms": 617}}
+{"ts": "2026-12-02T14:21:54Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 3}}
+{"ts": "2026-12-02T14:22:03Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918183}}
+{"ts": "2026-12-02T14:22:03Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 17, "dlq.configured": false}}
+{"ts": "2026-12-02T14:22:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-553715", "duration_ms": 267}}
+{"ts": "2026-12-02T14:22:15Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 16}}
+{"ts": "2026-12-02T14:22:18Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-02T14:22:24Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918489}}
+{"ts": "2026-12-02T14:22:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-055313", "duration_ms": 614}}
+{"ts": "2026-12-02T14:22:30Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 3}}
+{"ts": "2026-12-02T14:22:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 4100}}
+{"ts": "2026-12-02T14:22:34Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 36, "duration_ms": 369}}
+{"ts": "2026-12-02T14:22:36Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 18, "dlq.configured": false}}
+{"ts": "2026-12-02T14:22:47Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:22:49Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 17}}
+{"ts": "2026-12-02T14:22:53Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-12-02T14:22:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-969593", "duration_ms": 178}}
+{"ts": "2026-12-02T14:23:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-811324", "duration_ms": 270}}
+{"ts": "2026-12-02T14:23:06Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 19, "dlq.configured": false}}
+{"ts": "2026-12-02T14:23:09Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 144}}
+{"ts": "2026-12-02T14:23:12Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 351}}
+{"ts": "2026-12-02T14:23:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-214089", "duration_ms": 137}}
+{"ts": "2026-12-02T14:23:21Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 18}}
+{"ts": "2026-12-02T14:23:23Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-02T14:23:34Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 66}}
+{"ts": "2026-12-02T14:23:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-568916", "duration_ms": 387}}
+{"ts": "2026-12-02T14:23:38Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 20, "dlq.configured": false}}
+{"ts": "2026-12-02T14:23:40Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-650227", "duration_ms": 446}}
+{"ts": "2026-12-02T14:23:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-895128", "duration_ms": 561}}
+{"ts": "2026-12-02T14:23:50Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 5970}}
+{"ts": "2026-12-02T14:23:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-457406", "duration_ms": 358}}
+{"ts": "2026-12-02T14:23:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-645765", "duration_ms": 374}}
+{"ts": "2026-12-02T14:23:56Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 19}}
+{"ts": "2026-12-02T14:24:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-411965", "duration_ms": 137}}
+{"ts": "2026-12-02T14:24:12Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:24:12Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 21, "dlq.configured": false}}
+{"ts": "2026-12-02T14:24:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-654003", "duration_ms": 875}}
+{"ts": "2026-12-02T14:24:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-253648", "duration_ms": 677}}
+{"ts": "2026-12-02T14:24:25Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:24:27Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 20}}
+{"ts": "2026-12-02T14:24:34Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:24:42Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 22, "dlq.configured": false}}
+{"ts": "2026-12-02T14:24:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-250167", "duration_ms": 358}}
+{"ts": "2026-12-02T14:24:43Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-02T14:24:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-579725", "duration_ms": 123}}
+{"ts": "2026-12-02T14:24:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-927576", "duration_ms": 801}}
+{"ts": "2026-12-02T14:25:02Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 21}}
+{"ts": "2026-12-02T14:25:04Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:25:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-486999", "duration_ms": 243}}
+{"ts": "2026-12-02T14:25:10Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 144, "duration_ms": 317}}
+{"ts": "2026-12-02T14:25:11Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 7840}}
+{"ts": "2026-12-02T14:25:16Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-12-02T14:25:16Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 23, "dlq.configured": false}}
+{"ts": "2026-12-02T14:25:28Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 256}}
+{"ts": "2026-12-02T14:25:32Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-12-02T14:25:35Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 22}}
+{"ts": "2026-12-02T14:25:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-560753", "duration_ms": 198}}
+{"ts": "2026-12-02T14:25:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-155394", "duration_ms": 705}}
+{"ts": "2026-12-02T14:25:48Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 24, "dlq.configured": false}}
+{"ts": "2026-12-02T14:25:50Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:25:52Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 60}}
+{"ts": "2026-12-02T14:25:59Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918769}}
+{"ts": "2026-12-02T14:26:07Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 23}}
+{"ts": "2026-12-02T14:26:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-459716", "duration_ms": 143}}
+{"ts": "2026-12-02T14:26:10Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:26:19Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 75}}
+{"ts": "2026-12-02T14:26:20Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 25, "dlq.configured": false}}
+{"ts": "2026-12-02T14:26:21Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 53}}
+{"ts": "2026-12-02T14:26:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-877549", "duration_ms": 838}}
+{"ts": "2026-12-02T14:26:30Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 9710}}
+{"ts": "2026-12-02T14:26:39Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 227, "duration_ms": 174}}
+{"ts": "2026-12-02T14:26:41Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 50}}
+{"ts": "2026-12-02T14:26:41Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 24}}
+{"ts": "2026-12-02T14:26:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-702402", "duration_ms": 351}}
+{"ts": "2026-12-02T14:26:50Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 26, "dlq.configured": false}}
+{"ts": "2026-12-02T14:26:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-820319", "duration_ms": 44}}
+{"ts": "2026-12-02T14:26:58Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 194}}
+{"ts": "2026-12-02T14:27:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-145480", "duration_ms": 503}}
+{"ts": "2026-12-02T14:27:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-742337", "duration_ms": 675}}
+{"ts": "2026-12-02T14:27:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-927883", "duration_ms": 297}}
+{"ts": "2026-12-02T14:27:13Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 25}}
+{"ts": "2026-12-02T14:27:17Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 3}}
+{"ts": "2026-12-02T14:27:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-728245", "duration_ms": 260}}
+{"ts": "2026-12-02T14:27:24Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 27, "dlq.configured": false}}
+{"ts": "2026-12-02T14:27:28Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918056}}
+{"ts": "2026-12-02T14:27:41Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 4}}
+{"ts": "2026-12-02T14:27:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-851484", "duration_ms": 875}}
+{"ts": "2026-12-02T14:27:47Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 26}}
+{"ts": "2026-12-02T14:27:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-653081", "duration_ms": 545}}
+{"ts": "2026-12-02T14:27:52Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 11580}}
+{"ts": "2026-12-02T14:27:54Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 28, "dlq.configured": false}}
+{"ts": "2026-12-02T14:27:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-498317", "duration_ms": 524}}
+{"ts": "2026-12-02T14:28:04Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 261, "duration_ms": 174}}
+{"ts": "2026-12-02T14:28:09Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 275, "duration_ms": 82}}
+{"ts": "2026-12-02T14:28:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-136375", "duration_ms": 381}}
+{"ts": "2026-12-02T14:28:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-234108", "duration_ms": 144}}
+{"ts": "2026-12-02T14:28:19Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 27}}
+{"ts": "2026-12-02T14:28:26Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 29, "dlq.configured": false}}
+{"ts": "2026-12-02T14:28:29Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 10}}
+{"ts": "2026-12-02T14:28:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-301948", "duration_ms": 684}}
+{"ts": "2026-12-02T14:28:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-870030", "duration_ms": 795}}
+{"ts": "2026-12-02T14:28:45Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 32}}
+{"ts": "2026-12-02T14:28:49Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-02T14:28:49Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918570}}
+{"ts": "2026-12-02T14:28:51Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 28}}
+{"ts": "2026-12-02T14:28:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-700064", "duration_ms": 578}}
+{"ts": "2026-12-02T14:29:00Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 30, "dlq.configured": false}}
+{"ts": "2026-12-02T14:29:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-266450", "duration_ms": 87}}
+{"ts": "2026-12-02T14:29:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-294428", "duration_ms": 627}}
+{"ts": "2026-12-02T14:29:12Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 13450}}
+{"ts": "2026-12-02T14:29:16Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918288}}
+{"ts": "2026-12-02T14:29:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-847733", "duration_ms": 795}}
+{"ts": "2026-12-02T14:29:25Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 29}}
+{"ts": "2026-12-02T14:29:32Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-02T14:29:32Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 31, "dlq.configured": false}}
+{"ts": "2026-12-02T14:29:36Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:29:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-131096", "duration_ms": 746}}
+{"ts": "2026-12-02T14:29:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-849953", "duration_ms": 791}}
+{"ts": "2026-12-02T14:29:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-655741", "duration_ms": 207}}
+{"ts": "2026-12-02T14:29:53Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-02T14:29:57Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 30}}
+{"ts": "2026-12-02T14:29:58Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:30:04Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 32, "dlq.configured": false}}
+{"ts": "2026-12-02T14:30:11Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 6}}
+{"ts": "2026-12-02T14:30:17Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 33}}
+{"ts": "2026-12-02T14:30:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-531999", "duration_ms": 20}}
+{"ts": "2026-12-02T14:30:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-815809", "duration_ms": 791}}
+{"ts": "2026-12-02T14:30:32Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 31}}
+{"ts": "2026-12-02T14:30:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 15320}}
+{"ts": "2026-12-02T14:30:33Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-639664", "duration_ms": 658}}
+{"ts": "2026-12-02T14:30:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-338949", "duration_ms": 870}}
+{"ts": "2026-12-02T14:30:36Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 33, "dlq.configured": false}}
+{"ts": "2026-12-02T14:30:42Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 21, "duration_ms": 48}}
+{"ts": "2026-12-02T14:30:46Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 3}}
+{"ts": "2026-12-02T14:30:57Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 199}}
+{"ts": "2026-12-02T14:30:57Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918758}}
+{"ts": "2026-12-02T14:31:03Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 176}}
+{"ts": "2026-12-02T14:31:04Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 32}}
+{"ts": "2026-12-02T14:31:06Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 34, "dlq.configured": false}}
+{"ts": "2026-12-02T14:31:08Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918060}}
+{"ts": "2026-12-02T14:31:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-376276", "duration_ms": 427}}
+{"ts": "2026-12-02T14:31:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-664475", "duration_ms": 680}}
+{"ts": "2026-12-02T14:31:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-259476", "duration_ms": 48}}
+{"ts": "2026-12-02T14:31:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-631779", "duration_ms": 418}}
+{"ts": "2026-12-02T14:31:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-760391", "duration_ms": 589}}
+{"ts": "2026-12-02T14:31:36Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 33}}
+{"ts": "2026-12-02T14:31:39Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 35, "dlq.configured": false}}
+{"ts": "2026-12-02T14:31:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-813357", "duration_ms": 481}}
+{"ts": "2026-12-02T14:31:50Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 17190}}
+{"ts": "2026-12-02T14:31:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-126740", "duration_ms": 521}}
+{"ts": "2026-12-02T14:31:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-908878", "duration_ms": 574}}
+{"ts": "2026-12-02T14:32:06Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 95}}
+{"ts": "2026-12-02T14:32:08Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:32:10Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 36, "dlq.configured": false}}
+{"ts": "2026-12-02T14:32:11Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 34}}
+{"ts": "2026-12-02T14:32:15Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918181}}
+{"ts": "2026-12-02T14:32:24Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918053}}
+{"ts": "2026-12-02T14:32:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-841436", "duration_ms": 629}}
+{"ts": "2026-12-02T14:32:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-598632", "duration_ms": 539}}
+{"ts": "2026-12-02T14:32:38Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 243, "duration_ms": 381}}
+{"ts": "2026-12-02T14:32:42Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 37, "dlq.configured": false}}
+{"ts": "2026-12-02T14:32:43Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 302}}
+{"ts": "2026-12-02T14:32:43Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 35}}
+{"ts": "2026-12-02T14:32:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-609660", "duration_ms": 466}}
+{"ts": "2026-12-02T14:33:00Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:33:01Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 324}}
+{"ts": "2026-12-02T14:33:08Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 14}}
+{"ts": "2026-12-02T14:33:12Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 19060}}
+{"ts": "2026-12-02T14:33:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-354919", "duration_ms": 43}}
+{"ts": "2026-12-02T14:33:14Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 38, "dlq.configured": false}}
+{"ts": "2026-12-02T14:33:15Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 36}}
+{"ts": "2026-12-02T14:33:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-406753", "duration_ms": 746}}
+{"ts": "2026-12-02T14:33:29Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 42, "duration_ms": 364}}
+{"ts": "2026-12-02T14:33:33Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:33:38Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:33:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-662785", "duration_ms": 624}}
+{"ts": "2026-12-02T14:33:47Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 39, "dlq.configured": false}}
+{"ts": "2026-12-02T14:33:49Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 37}}
+{"ts": "2026-12-02T14:33:51Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-02T14:33:51Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 201, "duration_ms": 354}}
+{"ts": "2026-12-02T14:34:00Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918293}}
+{"ts": "2026-12-02T14:34:01Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 346}}
+{"ts": "2026-12-02T14:34:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-729800", "duration_ms": 168}}
+{"ts": "2026-12-02T14:34:19Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 83}}
+{"ts": "2026-12-02T14:34:20Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 40, "dlq.configured": false}}
+{"ts": "2026-12-02T14:34:23Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 38}}
+{"ts": "2026-12-02T14:34:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-304953", "duration_ms": 849}}
+{"ts": "2026-12-02T14:34:31Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918895}}
+{"ts": "2026-12-02T14:34:31Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 20930}}
+{"ts": "2026-12-02T14:34:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-196370", "duration_ms": 595}}
+{"ts": "2026-12-02T14:34:38Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:34:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-398044", "duration_ms": 878}}
+{"ts": "2026-12-02T14:34:51Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:34:51Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 41, "dlq.configured": false}}
+{"ts": "2026-12-02T14:34:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-680967", "duration_ms": 578}}
+{"ts": "2026-12-02T14:34:56Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 39}}
+{"ts": "2026-12-02T14:35:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-733666", "duration_ms": 161}}
+{"ts": "2026-12-02T14:35:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-259075", "duration_ms": 462}}
+{"ts": "2026-12-02T14:35:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-202841", "duration_ms": 158}}
+{"ts": "2026-12-02T14:35:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-142918", "duration_ms": 562}}
+{"ts": "2026-12-02T14:35:23Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 42, "dlq.configured": false}}
+{"ts": "2026-12-02T14:35:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-449357", "duration_ms": 656}}
+{"ts": "2026-12-02T14:35:29Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 40}}
+{"ts": "2026-12-02T14:35:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-360733", "duration_ms": 854}}
+{"ts": "2026-12-02T14:35:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-656307", "duration_ms": 146}}
+{"ts": "2026-12-02T14:35:43Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:35:45Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 15}}
+{"ts": "2026-12-02T14:35:50Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 22800}}
+{"ts": "2026-12-02T14:35:53Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 498, "duration_ms": 298}}
+{"ts": "2026-12-02T14:35:54Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 43, "dlq.configured": false}}
+{"ts": "2026-12-02T14:35:58Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 74, "duration_ms": 262}}
+{"ts": "2026-12-02T14:36:01Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 41}}
+{"ts": "2026-12-02T14:36:06Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 377}}
+{"ts": "2026-12-02T14:36:08Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-02T14:36:14Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 315}}
+{"ts": "2026-12-02T14:36:24Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:36:27Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 44, "dlq.configured": false}}
+{"ts": "2026-12-02T14:36:31Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 54}}
+{"ts": "2026-12-02T14:36:34Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-02T14:36:35Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 42}}
+{"ts": "2026-12-02T14:36:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-129636", "duration_ms": 238}}
+{"ts": "2026-12-02T14:36:51Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-02T14:36:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-458614", "duration_ms": 187}}
+{"ts": "2026-12-02T14:36:58Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 45, "dlq.configured": false}}
+{"ts": "2026-12-02T14:37:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-174821", "duration_ms": 357}}
+{"ts": "2026-12-02T14:37:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-782331", "duration_ms": 462}}
+{"ts": "2026-12-02T14:37:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-176046", "duration_ms": 849}}
+{"ts": "2026-12-02T14:37:08Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 43}}
+{"ts": "2026-12-02T14:37:10Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 24670}}
+{"ts": "2026-12-02T14:37:15Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 30}}
+{"ts": "2026-12-02T14:37:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-253231", "duration_ms": 334}}
+{"ts": "2026-12-02T14:37:25Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 53}}
+{"ts": "2026-12-02T14:37:29Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 42}}
+{"ts": "2026-12-02T14:37:32Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 46, "dlq.configured": false}}
+{"ts": "2026-12-02T14:37:40Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-261484", "duration_ms": 268}}
+{"ts": "2026-12-02T14:37:41Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 44}}
+{"ts": "2026-12-02T14:37:48Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 31}}
+{"ts": "2026-12-02T14:37:52Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918608}}
+{"ts": "2026-12-02T14:37:59Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 332}}
+{"ts": "2026-12-02T14:38:03Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 117}}
+{"ts": "2026-12-02T14:38:04Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 47, "dlq.configured": false}}
+{"ts": "2026-12-02T14:38:12Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 95, "duration_ms": 48}}
+{"ts": "2026-12-02T14:38:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-081109", "duration_ms": 603}}
+{"ts": "2026-12-02T14:38:14Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 45}}
+{"ts": "2026-12-02T14:38:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-442640", "duration_ms": 295}}
+{"ts": "2026-12-02T14:38:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-410100", "duration_ms": 706}}
+{"ts": "2026-12-02T14:38:30Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 26540}}
+{"ts": "2026-12-02T14:38:32Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-02T14:38:34Z", "level": "error", "service": "worker", "msg": "Failed to deserialize record", "fields": {"topic": "orders.events", "partition": 2, "offset": 918442, "error": "com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field \"discount_tier\"", "attempt": 48, "dlq.configured": false}}
+{"ts": "2026-12-02T14:38:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-322050", "duration_ms": 493}}
+{"ts": "2026-12-02T14:38:42Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 20}}
+{"ts": "2026-12-02T14:38:46Z", "level": "warn", "service": "worker", "msg": "consumer restarting from last committed offset", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "offset": 918442, "restart": 46}}
+{"ts": "2026-12-02T14:38:50Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 12, "duration_ms": 119}}
+{"ts": "2026-12-02T14:38:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-211589", "duration_ms": 27}}
+{"ts": "2026-12-02T14:38:59Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-101539", "duration_ms": 196}}
+{"ts": "2026-12-02T14:39:07Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 96}}
+{"ts": "2026-12-02T14:39:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-865358", "duration_ms": 413}}
+{"ts": "2026-12-02T14:39:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-166889", "duration_ms": 248}}
+{"ts": "2026-12-02T14:39:20Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-02T14:39:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-299762", "duration_ms": 83}}
+{"ts": "2026-12-02T14:39:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-079668", "duration_ms": 551}}
+{"ts": "2026-12-02T14:39:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-767757", "duration_ms": 581}}
+{"ts": "2026-12-02T14:39:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-075736", "duration_ms": 618}}
+{"ts": "2026-12-02T14:39:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-631550", "duration_ms": 152}}
+{"ts": "2026-12-02T14:39:50Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 28410}}
+{"ts": "2026-12-02T14:39:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-362032", "duration_ms": 888}}
+{"ts": "2026-12-02T14:40:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-283138", "duration_ms": 218}}
+{"ts": "2026-12-02T14:40:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-075480", "duration_ms": 650}}
+{"ts": "2026-12-02T14:40:16Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 237, "duration_ms": 120}}
+{"ts": "2026-12-02T14:40:18Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918612}}
+{"ts": "2026-12-02T14:40:27Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918405}}
+{"ts": "2026-12-02T14:40:31Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 6}}
+{"ts": "2026-12-02T14:40:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-812838", "duration_ms": 313}}
+{"ts": "2026-12-02T14:40:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-696999", "duration_ms": 411}}
+{"ts": "2026-12-02T14:40:49Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 97}}
+{"ts": "2026-12-02T14:40:53Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-025377", "duration_ms": 273}}
+{"ts": "2026-12-02T14:40:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-436429", "duration_ms": 653}}
+{"ts": "2026-12-02T14:41:08Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918734}}
+{"ts": "2026-12-02T14:41:10Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 30280}}
+{"ts": "2026-12-02T14:41:13Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-12-02T14:41:15Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-02T14:41:25Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 63}}
+{"ts": "2026-12-02T14:41:26Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 89}}
+{"ts": "2026-12-02T14:41:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-066949", "duration_ms": 92}}
+{"ts": "2026-12-02T14:41:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-129768", "duration_ms": 352}}
+{"ts": "2026-12-02T14:41:50Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 26}}
+{"ts": "2026-12-02T14:41:52Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 0}}
+{"ts": "2026-12-02T14:41:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-159748", "duration_ms": 144}}
+{"ts": "2026-12-02T14:42:02Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:42:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-693982", "duration_ms": 599}}
+{"ts": "2026-12-02T14:42:14Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:42:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-517393", "duration_ms": 847}}
+{"ts": "2026-12-02T14:42:26Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-487581", "duration_ms": 395}}
+{"ts": "2026-12-02T14:42:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-799053", "duration_ms": 575}}
+{"ts": "2026-12-02T14:42:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 32150}}
+{"ts": "2026-12-02T14:42:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-030076", "duration_ms": 256}}
+{"ts": "2026-12-02T14:42:48Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 55}}
+{"ts": "2026-12-02T14:42:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-981378", "duration_ms": 58}}
+{"ts": "2026-12-02T14:42:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-361054", "duration_ms": 215}}
+{"ts": "2026-12-02T14:43:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-868525", "duration_ms": 81}}
+{"ts": "2026-12-02T14:43:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-915131", "duration_ms": 505}}
+{"ts": "2026-12-02T14:43:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-313113", "duration_ms": 751}}
+{"ts": "2026-12-02T14:43:16Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 205, "duration_ms": 337}}
+{"ts": "2026-12-02T14:43:27Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 89}}
+{"ts": "2026-12-02T14:43:34Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 34}}
+{"ts": "2026-12-02T14:43:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-203160", "duration_ms": 255}}
+{"ts": "2026-12-02T14:43:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-106317", "duration_ms": 357}}
+{"ts": "2026-12-02T14:43:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-721428", "duration_ms": 686}}
+{"ts": "2026-12-02T14:43:50Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 34020}}
+{"ts": "2026-12-02T14:43:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-335267", "duration_ms": 570}}
+{"ts": "2026-12-02T14:43:55Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 411, "duration_ms": 303}}
+{"ts": "2026-12-02T14:44:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-746288", "duration_ms": 791}}
+{"ts": "2026-12-02T14:44:13Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-02T14:44:15Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 139, "duration_ms": 311}}
+{"ts": "2026-12-02T14:44:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-472428", "duration_ms": 248}}
+{"ts": "2026-12-02T14:44:26Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 47}}
+{"ts": "2026-12-02T14:44:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-930678", "duration_ms": 573}}
+{"ts": "2026-12-02T14:44:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-031099", "duration_ms": 428}}
+{"ts": "2026-12-02T14:44:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-124309", "duration_ms": 381}}
+{"ts": "2026-12-02T14:44:54Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 24}}
+{"ts": "2026-12-02T14:44:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-604963", "duration_ms": 672}}
+{"ts": "2026-12-02T14:45:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-155372", "duration_ms": 347}}
+{"ts": "2026-12-02T14:45:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-703387", "duration_ms": 230}}
+{"ts": "2026-12-02T14:45:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-460014", "duration_ms": 414}}
+{"ts": "2026-12-02T14:45:12Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "partition": 2, "lag": 35890}}
+{"ts": "2026-12-02T14:45:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-384673", "duration_ms": 671}}
+{"ts": "2026-12-02T14:45:23Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-02T14:45:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-203097", "duration_ms": 889}}
+{"ts": "2026-12-02T14:45:35Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 230, "duration_ms": 288}}
+{"ts": "2026-12-02T14:45:39Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918437}}
+{"ts": "2026-12-02T14:45:45Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 43}}
+{"ts": "2026-12-02T14:45:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-754097", "duration_ms": 275}}
+{"ts": "2026-12-02T14:46:02Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 26}}
+{"ts": "2026-12-02T14:46:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-020067", "duration_ms": 795}}
+{"ts": "2026-12-02T14:46:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-073395", "duration_ms": 766}}
+{"ts": "2026-12-02T14:46:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-840791", "duration_ms": 808}}
+{"ts": "2026-12-02T14:46:24Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 39}}
+{"ts": "2026-12-02T14:46:29Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-02T14:46:30Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-02T14:46:39Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 368}}
+{"ts": "2026-12-02T14:46:48Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918546}}
+{"ts": "2026-12-02T14:46:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-884474", "duration_ms": 832}}
+{"ts": "2026-12-02T14:46:59Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-02T14:47:00Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 375, "duration_ms": 165}}
+{"ts": "2026-12-02T14:47:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-505241", "duration_ms": 526}}
+{"ts": "2026-12-02T14:47:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-124911", "duration_ms": 821}}
+{"ts": "2026-12-02T14:47:17Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 494, "duration_ms": 333}}
+{"ts": "2026-12-02T14:47:24Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 30}}
+{"ts": "2026-12-02T14:47:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-843183", "duration_ms": 263}}
+{"ts": "2026-12-02T14:47:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-890421", "duration_ms": 457}}
+{"ts": "2026-12-02T14:47:44Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918854}}
+{"ts": "2026-12-02T14:47:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-009425", "duration_ms": 818}}
+{"ts": "2026-12-02T14:47:53Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-02T14:48:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-107696", "duration_ms": 335}}
+{"ts": "2026-12-02T14:48:08Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 12}}
+{"ts": "2026-12-02T14:48:09Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-02T14:48:19Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918372}}
+{"ts": "2026-12-02T14:48:26Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 159, "duration_ms": 255}}
+{"ts": "2026-12-02T14:48:28Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 86}}
+{"ts": "2026-12-02T14:48:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-551726", "duration_ms": 889}}
+{"ts": "2026-12-02T14:48:42Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 38}}
+{"ts": "2026-12-02T14:48:46Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-02T14:48:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-971870", "duration_ms": 296}}
+{"ts": "2026-12-02T14:49:03Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 90, "duration_ms": 276}}
+{"ts": "2026-12-02T14:49:04Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-02T14:49:12Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 43}}
+{"ts": "2026-12-02T14:49:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-460429", "duration_ms": 237}}
+{"ts": "2026-12-02T14:49:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-147168", "duration_ms": 703}}
+{"ts": "2026-12-02T14:49:30Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 19}}
+{"ts": "2026-12-02T14:49:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-574172", "duration_ms": 51}}
+{"ts": "2026-12-02T14:49:39Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 8}}
+{"ts": "2026-12-02T14:49:43Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 54}}
+{"ts": "2026-12-02T14:49:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-263313", "duration_ms": 716}}
+{"ts": "2026-12-02T14:49:53Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}

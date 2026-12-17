@@ -1168,8 +1168,130 @@ def verify_adapters(runs, required):
     return violations
 
 
+#: The run manifest's own version, so a report can say which policy produced it.
+RUN_MANIFEST_VERSION = "RM-1"
+
+
+def load_run_manifest(path):
+    """Read the evaluation run manifest. Returns (manifest, problems).
+
+    See eval/RUN-POLICY.md. The short version: which run counts for which
+    scenario is DECLARED, never inferred, and a run on disk that nobody
+    declared is an error rather than something quietly skipped.
+    """
+    if not path:
+        return None, []
+    obj, error = read_json(path)
+    if error:
+        return None, ["run manifest %s: %s" % (path, error)]
+    if not isinstance(obj, dict):
+        return None, ["run manifest %s is not a JSON object" % path]
+    problems = []
+    version = obj.get("manifest_version")
+    if version != RUN_MANIFEST_VERSION:
+        problems.append(
+            "run manifest %s declares version %r; this harness implements %s"
+            % (path, version, RUN_MANIFEST_VERSION)
+        )
+    return obj, problems
+
+
+def select_runs(runs, manifest, arm, experiment):
+    """Choose the run for each scenario. DECLARED, not inferred.
+
+    WHY THIS REPLACED SORTING BY run_id.
+
+    The previous rule was "more than one run per scenario: take the last
+    run_id". On the state of this repository on 2026-12-17 that rule chose
+    `dev-stale-cache-01-live-02` for `stale-cache-01` -- the preserved
+    FAILED run, 116 records, a silently truncated prompt and no proposal --
+    because it happens to sort after `demo-integration`. The run that
+    actually reached a gate-ready proposal was filed under a mistyped
+    scenario_id and was never matched to the catalogue at all. The harness
+    would have scored the worst run in the repository and never seen the
+    best one, and the only sign of it was one line in PROBLEMS.
+
+    Alphabetical order is not a reason to prefer one experimental result
+    over another. Nothing about a run_id's spelling says which run is the
+    one being reported. So the manifest names it, a human writes the
+    manifest, and the harness refuses to guess.
+
+    Returns (index, problems, unaccounted). `unaccounted` lists runs present
+    on disk that the manifest neither selects nor excludes: they are not
+    silently dropped, because a result nobody noticed was left out is the
+    same failure as a result nobody noticed was included.
+    """
+    by_run_id = {str(run["run_id"]): run for run in runs}
+    index, problems, unaccounted = {}, [], []
+    selected, excluded = set(), set()
+
+    for entry in manifest.get("excluded") or []:
+        excluded.add(str(entry.get("run_id")))
+        if not entry.get("reason"):
+            problems.append(
+                "run manifest excludes %s with no reason given; an exclusion "
+                "nobody justified is indistinguishable from one nobody noticed"
+                % entry.get("run_id")
+            )
+
+    for entry in manifest.get("entries") or []:
+        if entry.get("arm") != arm or entry.get("experiment") != experiment:
+            continue
+        scenario_id = entry.get("scenario_id")
+        run_id = str(entry.get("run_id"))
+        selected.add(run_id)
+        run = by_run_id.get(run_id)
+        if run is None:
+            problems.append(
+                "run manifest names %s for scenario %s (%s arm, experiment %s) "
+                "and no such run is on disk. The scenario is reported as having "
+                "NO run rather than being filled from something else."
+                % (run_id, scenario_id, arm, experiment)
+            )
+            continue
+        if scenario_id in index:
+            problems.append(
+                "run manifest names two runs for scenario %s in the %s arm, "
+                "experiment %s: %s and %s"
+                % (scenario_id, arm, experiment, index[scenario_id]["run_id"], run_id)
+            )
+            continue
+        # The manifest is the authority on which scenario a run belongs to.
+        # Where it disagrees with the run's own manifest.json that is recorded
+        # here, not silently reconciled and not written back into the run
+        # folder -- a preserved run's own record is evidence and is not edited.
+        if run.get("scenario_id") != scenario_id:
+            problems.append(
+                "run %s records scenario_id %r but the run manifest assigns it "
+                "to %r. The run manifest wins for scoring and the run folder is "
+                "left untouched; check eval/RUN-POLICY.md for why this one is "
+                "declared rather than corrected in place."
+                % (run_id, run.get("scenario_id"), scenario_id)
+            )
+        index[scenario_id] = run
+
+    for run in runs:
+        run_id = str(run["run_id"])
+        if run_id not in selected and run_id not in excluded:
+            unaccounted.append(run_id)
+    if unaccounted:
+        problems.append(
+            "%d run(s) on disk are neither selected nor excluded by the run "
+            "manifest: %s. Every run must be accounted for, so that a result "
+            "left out was left out on purpose."
+            % (len(unaccounted), ", ".join(sorted(unaccounted)))
+        )
+    return index, problems, unaccounted
+
+
 def index_runs_by_scenario(runs):
-    """Map scenario_id -> run. More than one run per scenario: take the last run_id."""
+    """Map scenario_id -> run, with NO manifest. Ambiguity is not resolved.
+
+    Kept for runs made outside an evaluation. When a scenario has more than
+    one run this no longer picks one by spelling: it reports the ambiguity
+    and marks whatever it returns `ambiguous`, so the report can refuse to
+    treat it as a clean result. Use a run manifest to report anything.
+    """
     index, problems = {}, []
     buckets = {}
     for run in runs:
@@ -1182,7 +1304,10 @@ def index_runs_by_scenario(runs):
         bucket.sort(key=lambda run: str(run["run_id"]))
         if len(bucket) > 1:
             problems.append(
-                "scenario %s has %d %s runs (%s); the last run_id is used: %s"
+                "scenario %s has %d %s runs (%s) and NO run manifest says which "
+                "one counts. Sorting by run_id is not a reason to prefer a "
+                "result: %s is returned and marked ambiguous, and it is excluded "
+                "from any clean aggregate. Supply --run-manifest."
                 % (
                     scenario_id,
                     len(bucket),
@@ -1191,6 +1316,7 @@ def index_runs_by_scenario(runs):
                     bucket[-1]["run_id"],
                 )
             )
+            bucket[-1]["ambiguous"] = True
         index[scenario_id] = bucket[-1]
     return index, problems
 
@@ -1805,9 +1931,23 @@ def build_groups(scenarios, agent_index, baseline_index, labels, manifests):
 
 def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, io_problems,
              split, now=None, freeze=None, required_adapter=None, manifests=None,
-             experiment=None):
-    agent_index, agent_problems = index_runs_by_scenario(agent_runs)
-    baseline_index, baseline_problems = index_runs_by_scenario(baseline_runs)
+             experiment=None, run_manifest=None):
+    if run_manifest:
+        agent_index, agent_problems, _unacc_a = select_runs(
+            agent_runs, run_manifest, "agent", experiment
+        )
+        baseline_index, baseline_problems, _unacc_b = select_runs(
+            baseline_runs, run_manifest, "baseline", experiment
+        )
+    else:
+        agent_index, agent_problems = index_runs_by_scenario(agent_runs)
+        baseline_index, baseline_problems = index_runs_by_scenario(baseline_runs)
+        if agent_runs or baseline_runs:
+            agent_problems.append(
+                "NO RUN MANIFEST. Which run counts for which scenario was inferred, "
+                "not declared, so this report is not a reportable evaluation. "
+                "See eval/RUN-POLICY.md and pass --run-manifest."
+            )
 
     arms = {}
     arm_problems = []
@@ -2243,6 +2383,10 @@ def build_parser():
     parser.add_argument("--freeze-id", default=None,
                         help="human label for the freeze this result was produced under; the "
                              "fingerprint over the rubric and the code is recorded regardless")
+    parser.add_argument("--run-manifest", default=None, metavar="PATH",
+                        help="eval/RUN-MANIFEST.json: declares which run counts for "
+                             "which scenario. Required for a reportable evaluation; "
+                             "without it the harness will not choose between runs.")
     parser.add_argument("--require-adapter", default=None, metavar="NAME",
                         help="strict mode: abort (exit 4) unless every run in the set was "
                              "actually served by NAME. A live evaluation that quietly "
@@ -2302,11 +2446,15 @@ def main(argv=None):
                   file=sys.stderr)
             return 4
 
+    run_manifest, run_manifest_problems = load_run_manifest(args.run_manifest)
+    io_problems = list(io_problems) + run_manifest_problems
+
     report = evaluate(
         scenarios, agent_runs, baseline_runs, labels,
         catalogue_problems, io_problems, args.split, now=args.now,
         freeze=freeze_stamp(args.freeze_id), required_adapter=args.require_adapter,
         manifests=manifests, experiment=args.experiment,
+        run_manifest=run_manifest,
     )
 
     out_path = args.out or os.path.join(PROJECT_ROOT, "results", "eval-%s.json" % (args.split or "all"))

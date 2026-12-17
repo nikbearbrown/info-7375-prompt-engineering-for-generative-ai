@@ -1,0 +1,399 @@
+{"ts": "2026-11-27T09:00:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-192218", "duration_ms": 646}}
+{"ts": "2026-11-27T09:00:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-970993", "duration_ms": 835}}
+{"ts": "2026-11-27T09:00:24Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 37}}
+{"ts": "2026-11-27T09:00:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-967827", "duration_ms": 248}}
+{"ts": "2026-11-27T09:00:49Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:00:58Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 35}}
+{"ts": "2026-11-27T09:01:13Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:01:37Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=5, idle=5, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 5, "idle": 5, "waiting": 0}}
+{"ts": "2026-11-27T09:01:44Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 24}}
+{"ts": "2026-11-27T09:01:47Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 37}}
+{"ts": "2026-11-27T09:02:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-620759", "duration_ms": 306}}
+{"ts": "2026-11-27T09:02:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 12}}
+{"ts": "2026-11-27T09:02:23Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-339117", "duration_ms": 718}}
+{"ts": "2026-11-27T09:02:30Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 38}}
+{"ts": "2026-11-27T09:02:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-170714", "duration_ms": 665}}
+{"ts": "2026-11-27T09:03:04Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:03:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-035188", "duration_ms": 63}}
+{"ts": "2026-11-27T09:03:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-906684", "duration_ms": 207}}
+{"ts": "2026-11-27T09:03:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-537424", "duration_ms": 13}}
+{"ts": "2026-11-27T09:03:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-589039", "duration_ms": 761}}
+{"ts": "2026-11-27T09:03:57Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:04:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-577083", "duration_ms": 513}}
+{"ts": "2026-11-27T09:04:30Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:04:38Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-11-27T09:04:45Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 21}}
+{"ts": "2026-11-27T09:04:57Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-11-27T09:05:13Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-11-27T09:05:34Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 19}}
+{"ts": "2026-11-27T09:05:43Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 34}}
+{"ts": "2026-11-27T09:05:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-391613", "duration_ms": 253}}
+{"ts": "2026-11-27T09:06:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-236123", "duration_ms": 389}}
+{"ts": "2026-11-27T09:06:21Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 47}}
+{"ts": "2026-11-27T09:06:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-564185", "duration_ms": 890}}
+{"ts": "2026-11-27T09:06:37Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-11-27T09:06:43Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 293, "duration_ms": 281}}
+{"ts": "2026-11-27T09:06:56Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:07:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-947452", "duration_ms": 57}}
+{"ts": "2026-11-27T09:07:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-414530", "duration_ms": 43}}
+{"ts": "2026-11-27T09:07:32Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:07:50Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:08:04Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:08:16Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 11}}
+{"ts": "2026-11-27T09:08:32Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:08:39Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 21}}
+{"ts": "2026-11-27T09:08:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-181450", "duration_ms": 505}}
+{"ts": "2026-11-27T09:09:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-876470", "duration_ms": 679}}
+{"ts": "2026-11-27T09:09:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-695590", "duration_ms": 50}}
+{"ts": "2026-11-27T09:09:14Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 6}}
+{"ts": "2026-11-27T09:09:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-241012", "duration_ms": 696}}
+{"ts": "2026-11-27T09:09:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-068401", "duration_ms": 884}}
+{"ts": "2026-11-27T09:09:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-875602", "duration_ms": 469}}
+{"ts": "2026-11-27T09:10:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-292777", "duration_ms": 557}}
+{"ts": "2026-11-27T09:10:28Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:10:29Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:10:37Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 38}}
+{"ts": "2026-11-27T09:10:51Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-11-27T09:11:15Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 39}}
+{"ts": "2026-11-27T09:11:18Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 4}}
+{"ts": "2026-11-27T09:11:36Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 20}}
+{"ts": "2026-11-27T09:11:42Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 33}}
+{"ts": "2026-11-27T09:11:55Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 38}}
+{"ts": "2026-11-27T09:12:06Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 38}}
+{"ts": "2026-11-27T09:12:21Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:12:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-724648", "duration_ms": 440}}
+{"ts": "2026-11-27T09:12:36Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:13:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-678476", "duration_ms": 200}}
+{"ts": "2026-11-27T09:13:14Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 30}}
+{"ts": "2026-11-27T09:13:25Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:13:29Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:13:32Z", "level": "info", "service": "worker", "msg": "batch chunk size applied from configuration", "fields": {"batch.chunk.size": 50000, "batch.chunk.size.previous": 500, "source": "batch.chunk.size"}}
+{"ts": "2026-11-27T09:13:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-394055", "duration_ms": 432}}
+{"ts": "2026-11-27T09:13:53Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 6}}
+{"ts": "2026-11-27T09:14:11Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 39}}
+{"ts": "2026-11-27T09:14:14Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 6}}
+{"ts": "2026-11-27T09:14:32Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-11-27T09:14:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-119920", "duration_ms": 453}}
+{"ts": "2026-11-27T09:14:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-918287", "duration_ms": 338}}
+{"ts": "2026-11-27T09:14:58Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 36}}
+{"ts": "2026-11-27T09:15:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-532880", "duration_ms": 662}}
+{"ts": "2026-11-27T09:15:25Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 38}}
+{"ts": "2026-11-27T09:15:39Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 1}}
+{"ts": "2026-11-27T09:15:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-132606", "duration_ms": 735}}
+{"ts": "2026-11-27T09:16:14Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:16:24Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-11-27T09:16:32Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 4100, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:16:33Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 38}}
+{"ts": "2026-11-27T09:16:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-901327", "duration_ms": 753}}
+{"ts": "2026-11-27T09:16:48Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 19}}
+{"ts": "2026-11-27T09:16:59Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-11-27T09:17:16Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:17:31Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 23}}
+{"ts": "2026-11-27T09:17:36Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:17:56Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 23}}
+{"ts": "2026-11-27T09:18:05Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 29}}
+{"ts": "2026-11-27T09:18:07Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 14}}
+{"ts": "2026-11-27T09:18:22Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:18:30Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 21}}
+{"ts": "2026-11-27T09:18:41Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 6450, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:19:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-420343", "duration_ms": 80}}
+{"ts": "2026-11-27T09:19:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-472471", "duration_ms": 141}}
+{"ts": "2026-11-27T09:19:20Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:19:21Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:19:45Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-842697", "duration_ms": 307}}
+{"ts": "2026-11-27T09:19:53Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 19}}
+{"ts": "2026-11-27T09:20:00Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:20:17Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 17}}
+{"ts": "2026-11-27T09:20:30Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 36}}
+{"ts": "2026-11-27T09:20:34Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:20:51Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 8800, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:20:54Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 21}}
+{"ts": "2026-11-27T09:21:04Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-11-27T09:21:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-600850", "duration_ms": 474}}
+{"ts": "2026-11-27T09:21:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 9}}
+{"ts": "2026-11-27T09:21:29Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 31, "duration_ms": 297}}
+{"ts": "2026-11-27T09:21:49Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 34}}
+{"ts": "2026-11-27T09:22:07Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:22:11Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:22:25Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:22:36Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:22:51Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 5}}
+{"ts": "2026-11-27T09:23:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-740811", "duration_ms": 570}}
+{"ts": "2026-11-27T09:23:02Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 11150, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:23:18Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 28}}
+{"ts": "2026-11-27T09:23:24Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:23:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-641693", "duration_ms": 56}}
+{"ts": "2026-11-27T09:23:46Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-11-27T09:24:05Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-11-27T09:24:15Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:24:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 15}}
+{"ts": "2026-11-27T09:24:42Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:24:53Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 39}}
+{"ts": "2026-11-27T09:25:05Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:25:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-034788", "duration_ms": 685}}
+{"ts": "2026-11-27T09:25:10Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 13500, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:25:22Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 27}}
+{"ts": "2026-11-27T09:25:25Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 24}}
+{"ts": "2026-11-27T09:25:40Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 386, "duration_ms": 62}}
+{"ts": "2026-11-27T09:25:59Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-284047", "duration_ms": 530}}
+{"ts": "2026-11-27T09:26:13Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:26:14Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-11-27T09:26:28Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:26:37Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:27:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-598133", "duration_ms": 868}}
+{"ts": "2026-11-27T09:27:03Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 6}}
+{"ts": "2026-11-27T09:27:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 25}}
+{"ts": "2026-11-27T09:27:21Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 15850, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:27:29Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 44}}
+{"ts": "2026-11-27T09:27:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-214255", "duration_ms": 513}}
+{"ts": "2026-11-27T09:27:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-724051", "duration_ms": 837}}
+{"ts": "2026-11-27T09:28:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-468818", "duration_ms": 287}}
+{"ts": "2026-11-27T09:28:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-380452", "duration_ms": 850}}
+{"ts": "2026-11-27T09:28:36Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 3}}
+{"ts": "2026-11-27T09:28:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-346853", "duration_ms": 511}}
+{"ts": "2026-11-27T09:29:01Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:29:03Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 14}}
+{"ts": "2026-11-27T09:29:24Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 33}}
+{"ts": "2026-11-27T09:29:27Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-11-27T09:29:32Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 18200, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:29:38Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 19}}
+{"ts": "2026-11-27T09:29:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-560562", "duration_ms": 149}}
+{"ts": "2026-11-27T09:30:09Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 29}}
+{"ts": "2026-11-27T09:30:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-278808", "duration_ms": 478}}
+{"ts": "2026-11-27T09:30:29Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 10}}
+{"ts": "2026-11-27T09:30:36Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:31:02Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 43}}
+{"ts": "2026-11-27T09:31:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-927459", "duration_ms": 267}}
+{"ts": "2026-11-27T09:31:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-446394", "duration_ms": 645}}
+{"ts": "2026-11-27T09:31:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-247749", "duration_ms": 831}}
+{"ts": "2026-11-27T09:31:33Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:31:40Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 20550, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:31:52Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-11-27T09:32:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-920704", "duration_ms": 791}}
+{"ts": "2026-11-27T09:32:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-126445", "duration_ms": 309}}
+{"ts": "2026-11-27T09:32:32Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 35}}
+{"ts": "2026-11-27T09:32:44Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 32}}
+{"ts": "2026-11-27T09:32:52Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 34}}
+{"ts": "2026-11-27T09:33:12Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:33:16Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 12}}
+{"ts": "2026-11-27T09:33:33Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:33:43Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:33:51Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 22900, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:33:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-788143", "duration_ms": 138}}
+{"ts": "2026-11-27T09:34:05Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 23}}
+{"ts": "2026-11-27T09:34:21Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 11}}
+{"ts": "2026-11-27T09:34:22Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 3}}
+{"ts": "2026-11-27T09:34:29Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:34:50Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 41}}
+{"ts": "2026-11-27T09:35:09Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:35:16Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:35:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-702645", "duration_ms": 100}}
+{"ts": "2026-11-27T09:35:39Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 16}}
+{"ts": "2026-11-27T09:35:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-573635", "duration_ms": 214}}
+{"ts": "2026-11-27T09:36:01Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 25250, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:36:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-399099", "duration_ms": 424}}
+{"ts": "2026-11-27T09:36:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-632834", "duration_ms": 883}}
+{"ts": "2026-11-27T09:36:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-961491", "duration_ms": 298}}
+{"ts": "2026-11-27T09:36:42Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:36:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-807324", "duration_ms": 716}}
+{"ts": "2026-11-27T09:36:56Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:37:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-528411", "duration_ms": 664}}
+{"ts": "2026-11-27T09:37:25Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-11-27T09:37:26Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-880235", "duration_ms": 823}}
+{"ts": "2026-11-27T09:37:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-461524", "duration_ms": 124}}
+{"ts": "2026-11-27T09:38:00Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:38:12Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 27600, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:38:15Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:38:28Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:38:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-258365", "duration_ms": 574}}
+{"ts": "2026-11-27T09:38:47Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:38:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-353149", "duration_ms": 552}}
+{"ts": "2026-11-27T09:39:15Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-11-27T09:39:26Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-025609", "duration_ms": 453}}
+{"ts": "2026-11-27T09:39:38Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 210, "duration_ms": 49}}
+{"ts": "2026-11-27T09:39:44Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 3}}
+{"ts": "2026-11-27T09:40:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-719150", "duration_ms": 384}}
+{"ts": "2026-11-27T09:40:06Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:40:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-967931", "duration_ms": 255}}
+{"ts": "2026-11-27T09:40:21Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 29950, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:40:37Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 4}}
+{"ts": "2026-11-27T09:40:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-104880", "duration_ms": 408}}
+{"ts": "2026-11-27T09:40:53Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-368306", "duration_ms": 237}}
+{"ts": "2026-11-27T09:41:04Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:41:23Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 13}}
+{"ts": "2026-11-27T09:41:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-152879", "duration_ms": 747}}
+{"ts": "2026-11-27T09:41:48Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 36}}
+{"ts": "2026-11-27T09:41:54Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:42:11Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 22}}
+{"ts": "2026-11-27T09:42:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-918961", "duration_ms": 521}}
+{"ts": "2026-11-27T09:42:31Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 32300, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:42:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-705482", "duration_ms": 564}}
+{"ts": "2026-11-27T09:42:47Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 9}}
+{"ts": "2026-11-27T09:43:01Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=5, idle=5, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 5, "idle": 5, "waiting": 0}}
+{"ts": "2026-11-27T09:43:09Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:43:21Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 272, "duration_ms": 324}}
+{"ts": "2026-11-27T09:43:36Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 34}}
+{"ts": "2026-11-27T09:43:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-911894", "duration_ms": 579}}
+{"ts": "2026-11-27T09:43:53Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 213, "duration_ms": 180}}
+{"ts": "2026-11-27T09:43:58Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:44:14Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:44:33Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 21}}
+{"ts": "2026-11-27T09:44:40Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 34650, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:44:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-424168", "duration_ms": 299}}
+{"ts": "2026-11-27T09:44:58Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:45:03Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-11-27T09:45:12Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 16}}
+{"ts": "2026-11-27T09:45:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-095540", "duration_ms": 289}}
+{"ts": "2026-11-27T09:45:38Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:45:57Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:46:10Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 5}}
+{"ts": "2026-11-27T09:46:14Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 33}}
+{"ts": "2026-11-27T09:46:31Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 21}}
+{"ts": "2026-11-27T09:46:40Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:46:52Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 37000, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:46:54Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-11-27T09:46:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-704015", "duration_ms": 449}}
+{"ts": "2026-11-27T09:47:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-527115", "duration_ms": 521}}
+{"ts": "2026-11-27T09:47:25Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 30}}
+{"ts": "2026-11-27T09:47:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-155903", "duration_ms": 751}}
+{"ts": "2026-11-27T09:47:56Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-11-27T09:48:04Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 23}}
+{"ts": "2026-11-27T09:48:10Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-11-27T09:48:29Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 38}}
+{"ts": "2026-11-27T09:48:30Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 59}}
+{"ts": "2026-11-27T09:48:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-126351", "duration_ms": 264}}
+{"ts": "2026-11-27T09:48:59Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 14}}
+{"ts": "2026-11-27T09:49:02Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 39350, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:49:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-718684", "duration_ms": 108}}
+{"ts": "2026-11-27T09:49:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-626666", "duration_ms": 836}}
+{"ts": "2026-11-27T09:49:42Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 31}}
+{"ts": "2026-11-27T09:49:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-955871", "duration_ms": 605}}
+{"ts": "2026-11-27T09:50:05Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:50:22Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-11-27T09:50:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-305478", "duration_ms": 768}}
+{"ts": "2026-11-27T09:50:34Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=5, idle=5, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 5, "idle": 5, "waiting": 0}}
+{"ts": "2026-11-27T09:50:48Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:51:03Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 18}}
+{"ts": "2026-11-27T09:51:10Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 305, "duration_ms": 314}}
+{"ts": "2026-11-27T09:51:12Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 41700, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:51:17Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 16}}
+{"ts": "2026-11-27T09:51:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-462790", "duration_ms": 396}}
+{"ts": "2026-11-27T09:51:45Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:52:00Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 2}}
+{"ts": "2026-11-27T09:52:17Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:52:31Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 27}}
+{"ts": "2026-11-27T09:52:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-434135", "duration_ms": 602}}
+{"ts": "2026-11-27T09:52:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-275830", "duration_ms": 847}}
+{"ts": "2026-11-27T09:52:53Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 17}}
+{"ts": "2026-11-27T09:53:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-583943", "duration_ms": 172}}
+{"ts": "2026-11-27T09:53:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-737713", "duration_ms": 489}}
+{"ts": "2026-11-27T09:53:21Z", "level": "info", "service": "worker", "msg": "batch transaction committed", "fields": {"job.kind": "ledger.post", "rows": 50000, "tx.duration_ms": 44050, "db.locks_held": 50000}}
+{"ts": "2026-11-27T09:53:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-042443", "duration_ms": 603}}
+{"ts": "2026-11-27T09:53:51Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 493, "duration_ms": 305}}
+{"ts": "2026-11-27T09:53:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-504628", "duration_ms": 222}}
+{"ts": "2026-11-27T09:54:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-771251", "duration_ms": 713}}
+{"ts": "2026-11-27T09:54:15Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:54:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-459834", "duration_ms": 649}}
+{"ts": "2026-11-27T09:54:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-819998", "duration_ms": 436}}
+{"ts": "2026-11-27T09:54:56Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 2, "idle": 8, "waiting": 0}}
+{"ts": "2026-11-27T09:55:10Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T09:55:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-912222", "duration_ms": 298}}
+{"ts": "2026-11-27T09:55:38Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:55:53Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:56:01Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 33}}
+{"ts": "2026-11-27T09:56:06Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 9}}
+{"ts": "2026-11-27T09:56:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 20}}
+{"ts": "2026-11-27T09:56:29Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 25}}
+{"ts": "2026-11-27T09:56:40Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 215, "duration_ms": 145}}
+{"ts": "2026-11-27T09:56:52Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 16}}
+{"ts": "2026-11-27T09:57:07Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=5, idle=5, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 5, "idle": 5, "waiting": 0}}
+{"ts": "2026-11-27T09:57:16Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 256, "duration_ms": 130}}
+{"ts": "2026-11-27T09:57:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-168671", "duration_ms": 505}}
+{"ts": "2026-11-27T09:57:44Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 35}}
+{"ts": "2026-11-27T09:58:04Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T09:58:13Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-11-27T09:58:18Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 3}}
+{"ts": "2026-11-27T09:58:23Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T09:58:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-950108", "duration_ms": 393}}
+{"ts": "2026-11-27T09:58:53Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 5}}
+{"ts": "2026-11-27T09:59:12Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 4}}
+{"ts": "2026-11-27T09:59:16Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T09:59:38Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 4}}
+{"ts": "2026-11-27T09:59:39Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-11-27T09:59:45Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 34}}
+{"ts": "2026-11-27T10:00:11Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 164, "duration_ms": 351}}
+{"ts": "2026-11-27T10:00:25Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 18}}
+{"ts": "2026-11-27T10:00:26Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 39}}
+{"ts": "2026-11-27T10:00:45Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 27}}
+{"ts": "2026-11-27T10:00:53Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 2}}
+{"ts": "2026-11-27T10:01:10Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 93, "duration_ms": 247}}
+{"ts": "2026-11-27T10:01:20Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 17}}
+{"ts": "2026-11-27T10:01:25Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 22}}
+{"ts": "2026-11-27T10:01:37Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-11-27T10:02:00Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 3}}
+{"ts": "2026-11-27T10:02:05Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 352, "duration_ms": 186}}
+{"ts": "2026-11-27T10:02:25Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T10:02:35Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 186, "duration_ms": 231}}
+{"ts": "2026-11-27T10:02:47Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 31}}
+{"ts": "2026-11-27T10:02:58Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 11}}
+{"ts": "2026-11-27T10:02:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-290944", "duration_ms": 12}}
+{"ts": "2026-11-27T10:03:13Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T10:03:21Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=5, idle=5, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 5, "idle": 5, "waiting": 0}}
+{"ts": "2026-11-27T10:03:42Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=5, idle=5, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 5, "idle": 5, "waiting": 0}}
+{"ts": "2026-11-27T10:03:52Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 241, "duration_ms": 36}}
+{"ts": "2026-11-27T10:04:09Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T10:04:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-428172", "duration_ms": 677}}
+{"ts": "2026-11-27T10:04:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 27}}
+{"ts": "2026-11-27T10:04:38Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T10:04:57Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T10:05:08Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 35}}
+{"ts": "2026-11-27T10:05:19Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 11}}
+{"ts": "2026-11-27T10:05:22Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T10:05:33Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-11-27T10:05:44Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "update cart set updated_at = now() where id = ?", "duration_ms": 31}}
+{"ts": "2026-11-27T10:05:57Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 39}}
+{"ts": "2026-11-27T10:06:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-828650", "duration_ms": 439}}
+{"ts": "2026-11-27T10:06:16Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 34}}
+{"ts": "2026-11-27T10:06:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-852288", "duration_ms": 63}}
+{"ts": "2026-11-27T10:06:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-116534", "duration_ms": 305}}
+{"ts": "2026-11-27T10:07:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-164516", "duration_ms": 542}}
+{"ts": "2026-11-27T10:07:08Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 4}}
+{"ts": "2026-11-27T10:07:26Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 6, "idle": 4, "waiting": 0}}
+{"ts": "2026-11-27T10:07:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-920459", "duration_ms": 208}}
+{"ts": "2026-11-27T10:07:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-879569", "duration_ms": 530}}
+{"ts": "2026-11-27T10:07:55Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 7}}
+{"ts": "2026-11-27T10:08:05Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T10:08:30Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 2}}
+{"ts": "2026-11-27T10:08:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-993688", "duration_ms": 337}}
+{"ts": "2026-11-27T10:08:46Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T10:09:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-743629", "duration_ms": 548}}
+{"ts": "2026-11-27T10:09:08Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 25}}
+{"ts": "2026-11-27T10:09:15Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T10:09:39Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 56, "duration_ms": 143}}
+{"ts": "2026-11-27T10:09:47Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T10:10:04Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 36}}
+{"ts": "2026-11-27T10:10:07Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 7}}
+{"ts": "2026-11-27T10:10:26Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 16}}
+{"ts": "2026-11-27T10:10:38Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-11-27T10:10:39Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 17}}
+{"ts": "2026-11-27T10:10:56Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 4, "idle": 6, "waiting": 0}}
+{"ts": "2026-11-27T10:10:59Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 17}}
+{"ts": "2026-11-27T10:11:14Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 35}}
+{"ts": "2026-11-27T10:11:32Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T10:11:40Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T10:11:48Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 1, "idle": 9, "waiting": 0}}
+{"ts": "2026-11-27T10:12:00Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-11-27T10:12:18Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 15}}
+{"ts": "2026-11-27T10:12:32Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 2}}
+{"ts": "2026-11-27T10:12:48Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 9}}
+{"ts": "2026-11-27T10:12:56Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from catalog_item where sku = ?", "duration_ms": 26}}
+{"ts": "2026-11-27T10:13:06Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 7}}
+{"ts": "2026-11-27T10:13:10Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 31}}
+{"ts": "2026-11-27T10:13:28Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T10:13:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-806306", "duration_ms": 181}}
+{"ts": "2026-11-27T10:13:49Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 25}}
+{"ts": "2026-11-27T10:14:04Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select * from orders where id = ?", "duration_ms": 33}}
+{"ts": "2026-11-27T10:14:22Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "insert into audit_event (kind, payload) values (?, ?)", "duration_ms": 9}}
+{"ts": "2026-11-27T10:14:27Z", "level": "info", "service": "worker", "msg": "query completed", "fields": {"db.statement": "select count(*) from order_line where order_id = ?", "duration_ms": 35}}
+{"ts": "2026-11-27T10:14:34Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}
+{"ts": "2026-11-27T10:14:48Z", "level": "info", "service": "worker", "msg": "HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)", "fields": {"pool": "HikariPool-1", "total": 10, "active": 3, "idle": 7, "waiting": 0}}

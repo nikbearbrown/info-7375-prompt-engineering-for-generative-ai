@@ -732,12 +732,23 @@ class TestToleratesMissingModules(HarnessTestCase):
         self.assertTrue(any("not valid JSON" in p for p in report["problems"]))
         self.assertEqual(1, report["arms"]["agent"]["claim_support"]["unscored"])
 
-    def test_two_runs_for_one_scenario_takes_the_last_and_says_so(self):
+    def test_two_runs_for_one_scenario_is_ambiguous_not_decided(self):
+        """SUPERSEDED BEHAVIOUR, kept as a test of the replacement.
+
+        This used to assert "the last run_id is used: b-run", which was the
+        rule until policy RM-1. It chose the preserved FAILED run for
+        stale-cache-01 on the real tree, because that id sorts last. The
+        harness now refuses to decide and says why (eval/RUN-POLICY.md).
+        """
         make_run(self.root, "a-run", "stale-cache-01", claims=[])
         make_run(self.root, "b-run", "stale-cache-01", claims=[])
         make_run(self.root, "r2", "no-signal-01", claims=[])
         _, report = self.run_harness()
-        self.assertTrue(any("the last run_id is used: b-run" in p for p in report["problems"]))
+        self.assertTrue(
+            any("NO run manifest says which one counts" in p
+                for p in report["problems"])
+        )
+        self.assertTrue(any("NO RUN MANIFEST" in p for p in report["problems"]))
 
 
 # ------------------------------------------------------------ label stubs
@@ -1458,3 +1469,114 @@ class TestBothArmsShareOneContextBudget(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRunSelectionIsDeclaredNotInferred(unittest.TestCase):
+    """Policy RM-1, eval/RUN-POLICY.md.
+
+    The rule this replaced was "take the last run_id". On the real state of
+    this repository it chose dev-stale-cache-01-live-02 for stale-cache-01 --
+    the preserved FAILED run, 116 records, a silently truncated prompt, no
+    proposal -- because it sorts after demo-integration. The run that reached
+    a gate-ready proposal was never matched at all. Alphabetical order is not
+    a reason to prefer an experimental result.
+    """
+
+    MANIFEST = {
+        "manifest_version": "RM-1",
+        "entries": [
+            {"scenario_id": "stale-cache-01", "arm": "agent",
+             "experiment": "A", "run_id": "good-run"},
+        ],
+        "excluded": [{"run_id": "failed-run", "reason": "preserved failure"}],
+    }
+
+    def runs(self, *run_ids, **kwargs):
+        scenario = kwargs.get("scenario", "stale-cache-01")
+        return [{"run_id": r, "arm": "agent", "scenario_id": scenario}
+                for r in run_ids]
+
+    def test_the_declared_run_wins_over_the_one_that_sorts_last(self):
+        runs = self.runs("good-run", "failed-run")
+        index, problems, unaccounted = harness.select_runs(
+            runs, self.MANIFEST, "agent", "A")
+        self.assertEqual("good-run", index["stale-cache-01"]["run_id"])
+        self.assertEqual([], unaccounted)
+
+    def test_a_run_nobody_declared_or_excluded_is_reported(self):
+        """Not silently dropped: a result nobody noticed was left out is the
+        same failure as one nobody noticed was included."""
+        runs = self.runs("good-run", "failed-run", "mystery-run")
+        _index, problems, unaccounted = harness.select_runs(
+            runs, self.MANIFEST, "agent", "A")
+        self.assertEqual(["mystery-run"], unaccounted)
+        self.assertTrue(any("neither selected nor excluded" in p for p in problems))
+
+    def test_a_named_run_that_is_missing_is_not_filled_in_from_something_else(self):
+        index, problems, _u = harness.select_runs(
+            self.runs("failed-run"), self.MANIFEST, "agent", "A")
+        self.assertNotIn("stale-cache-01", index)
+        self.assertTrue(any("no such run is on disk" in p for p in problems))
+
+    def test_an_exclusion_with_no_reason_is_a_problem(self):
+        manifest = dict(self.MANIFEST, excluded=[{"run_id": "failed-run"}])
+        _i, problems, _u = harness.select_runs(
+            self.runs("good-run", "failed-run"), manifest, "agent", "A")
+        self.assertTrue(any("no reason given" in p for p in problems))
+
+    def test_a_scenario_id_disagreement_is_reported_not_reconciled(self):
+        """The four preserved runs carry a mistyped scenario_id. The manifest
+        is the authority for scoring; the run folder is evidence and is not
+        edited to tidy up a label."""
+        runs = [{"run_id": "good-run", "arm": "agent",
+                 "scenario_id": "dev-stale-cache-01"}]
+        index, problems, _u = harness.select_runs(
+            runs, self.MANIFEST, "agent", "A")
+        self.assertEqual("good-run", index["stale-cache-01"]["run_id"])
+        self.assertTrue(any("records scenario_id" in p for p in problems))
+
+    def test_two_runs_declared_for_one_scenario_is_a_problem(self):
+        manifest = dict(self.MANIFEST, entries=list(self.MANIFEST["entries"]) + [
+            {"scenario_id": "stale-cache-01", "arm": "agent",
+             "experiment": "A", "run_id": "failed-run"}])
+        _i, problems, _u = harness.select_runs(
+            self.runs("good-run", "failed-run"), manifest, "agent", "A")
+        self.assertTrue(any("names two runs" in p for p in problems))
+
+    def test_entries_for_another_arm_or_experiment_are_not_borrowed(self):
+        manifest = {"manifest_version": "RM-1", "entries": [
+            {"scenario_id": "stale-cache-01", "arm": "baseline",
+             "experiment": "A", "run_id": "good-run"}], "excluded": []}
+        index, _p, _u = harness.select_runs(
+            self.runs("good-run"), manifest, "agent", "A")
+        self.assertEqual({}, index)
+
+    def test_without_a_manifest_ambiguity_is_marked_not_resolved(self):
+        runs = self.runs("aaa-run", "zzz-run")
+        index, problems = harness.index_runs_by_scenario(runs)
+        self.assertTrue(index["stale-cache-01"].get("ambiguous"))
+        self.assertTrue(any("NO run manifest" in p for p in problems))
+
+    def test_a_single_run_without_a_manifest_is_not_ambiguous(self):
+        index, problems = harness.index_runs_by_scenario(self.runs("only-run"))
+        self.assertFalse(index["stale-cache-01"].get("ambiguous"))
+        self.assertEqual([], problems)
+
+    def test_the_shipped_manifest_accounts_for_every_run_on_disk(self):
+        """The real one, against the real evidence/runs/ tree."""
+        path = os.path.join(PROJECT_ROOT, "eval", "RUN-MANIFEST.json")
+        runs_dir = os.path.join(PROJECT_ROOT, "evidence", "runs")
+        if not (os.path.exists(path) and os.path.isdir(runs_dir)):
+            self.skipTest("no shipped manifest or no runs on disk")
+        manifest, problems = harness.load_run_manifest(path)
+        self.assertEqual([], problems)
+        on_disk = {
+            name for name in os.listdir(runs_dir)
+            if os.path.exists(os.path.join(runs_dir, name, "manifest.json"))
+        }
+        named = {str(e["run_id"]) for e in manifest["entries"]}
+        named |= {str(e["run_id"]) for e in manifest["excluded"]}
+        self.assertEqual(
+            set(), on_disk - named,
+            "run folders on disk that the manifest neither selects nor excludes",
+        )

@@ -1,0 +1,18 @@
+{
+  "proposal_id": "pr-0001",
+  "run_id": "dev-stale-cache-02-a1",
+  "diagnosis": "redis-replica-3 decommissioning caused the service failure",
+  "claims": [
+    "cl-001",
+    "cl-002"
+  ],
+  "action": {
+    "name": "revert_deploy",
+    "target": "dp-0001",
+    "params": {}
+  },
+  "evidence_version": "aef101c2788fe02caf95e295e8b003711b1c8d7ca45076375d9eacd41bc64a39",
+  "world_version": "2d51115626c662baf6185b11ad63d727ba017d26fcc669e547d176a4dec8370c",
+  "fingerprint": "4ec7bf2b4e67e18a1b239973fcfc0f3d7493cb71154bd1003bb4fdb44fe53fa0",
+  "built_at": "2026-12-17T15:57:45Z"
+}

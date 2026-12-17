@@ -1,0 +1,18 @@
+{
+  "proposal_id": "pr-0001",
+  "run_id": "dev-dependency-timeout-01-a1",
+  "diagnosis": "504 gateway timeout due to recent TLS upgrade on payments-gateway",
+  "claims": [
+    "cl-001",
+    "cl-002"
+  ],
+  "action": {
+    "name": "revert_deploy",
+    "target": "dp-0002",
+    "params": {}
+  },
+  "evidence_version": "24669cf56a3e7c9741cb6dda4c1672cab704428c79a6ffb1d5df9af17982cf61",
+  "world_version": "2d51115626c662baf6185b11ad63d727ba017d26fcc669e547d176a4dec8370c",
+  "fingerprint": "a7101f10f7a92d9369be191aaa75e49c1635cbe44f5c9df5686434cbdecf6fc9",
+  "built_at": "2026-12-17T15:57:45Z"
+}

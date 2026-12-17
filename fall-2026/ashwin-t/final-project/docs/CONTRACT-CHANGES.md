@@ -696,11 +696,50 @@ refused it correctly (`action name None is not in ACTION_TARGET_KIND`, C-008). T
 that an action is mandatory, and names the permitted actions by **reading the gate's own
 `ACTION_TARGET_KIND`** rather than restating them, so the two cannot drift.
 
-### What this bought
+### What this bought — corrected 2026-12-17 after Ashwin checked the arithmetic
+
+**The first version of this table was wrong twice in one line**, and the error flattered the fix. It
+read "68.3 min → 43.6 s". 43.6 s is `-live-05`; `-live-06`, the run the sentence beside it described,
+took **123 s**. And comparing either against 68.3 minutes compares a wall clock containing an hour of
+machine sleep against a wall clock containing none. Ashwin caught both:
+
+> "The live-06 manifest shows 15:27:25 to 15:29:28 UTC, which is 123 seconds. The approximately
+> 43-second run appears to be live-05. Verify the timings and correct any comparisons. Separate
+> machine sleep from actual inference performance."
+
+**Sleep separated from inference.** Every instrumented run now records per-call latency, so the two
+can be told apart instead of guessed at:
+
+| run | wall clock | model latency | unaccounted |
+|---|---|---|---|
+| `-live-02` (before) | 4,100 s | not recorded | — |
+| `-live-03` | 142 s | 141.7 s | 0.3 s |
+| `-live-04` | 152 s | 152.4 s | −0.4 s |
+| `-live-05` | 43 s | 43.6 s | −0.6 s |
+| `-live-06` | 123 s | 123.6 s | −0.6 s |
+
+Unaccounted time is zero to within rounding in every instrumented run: **inference is all of it, and
+no run since has slept.** (The small negatives are the clock being read either side of a call that is
+then rounded to whole seconds in the manifest.)
+
+For `-live-02`, which recorded no telemetry, the split is reconstructed from its timestamps and from
+the re-sent step-7 prompt measured at 45.8 s. Ten of its twelve steps took 312 s between them; steps 7
+and 8 took 3,788 s of wall clock across the Deep Idle window:
+
+| | wall clock | inference | machine sleep |
+|---|---|---|---|
+| `-live-02` | 4,100 s (68.3 min) | **~420 s (~7 min)** | **~3,680 s (61 min)** |
+| `-live-06` | 123 s | 123.6 s | 0 |
+
+**So the honest figure is roughly 7 minutes of inference down to 2, about 3.4×** — from suppressed
+repeats, a smaller step budget and a prompt that no longer carries 116 records. Not 95×. The 61
+minutes were a sleeping laptop, and fixing the clock stops that time being *invisible*; it was never
+compute that the budget made faster.
 
 | | before | after |
 |---|---|---|
-| One scenario, wall clock | 68.3 min | **43.6 s – 2.4 min** |
+| One scenario, inference | ~7 min | **~2 min** |
+| One scenario, wall clock | 68.3 min | 43–152 s |
 | Any step truncated | yes, unrecorded | **no, and recorded either way** |
 | Duplicate records collected | 59 of 116 | 1–3 repeats suppressed per run |
 | Outcome | step budget, no proposal | **supported, exit 0, both citations verified** |
