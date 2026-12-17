@@ -809,3 +809,59 @@ unchanged.
 **Left as a known sharp edge, declared not fixed:** `show(write=False)` still logs. The flag means
 "do not write proposal.json", not "no side effects", and its name does not say so. Changing it now
 would alter the behaviour of existing callers mid-evaluation; it is written down here instead.
+
+---
+
+## C-013 — the controlled failure changes the run, and copies the original aside
+
+**CONTRACT 6 says:** `python3 -m tracecase change-demo <run_id>` "plants a change in a cited log
+line inside a copy of the run."
+
+**What was built:** `python3 -m tracecase change-demo <run_id>` copies the run's pristine sources
+to `evidence/controlled-failure/<run_id>/before/`, then plants the change in the **live run
+folder**. The copy is of the original, not of the thing that gets changed.
+
+**Why the contract's wording could not be followed literally.** Release looks an approval up by
+`run_id` *and* `proposal_id` (`gate._latest_approval`). A copy under a new run_id carries no
+approval, so `gate.release` on it refuses with *"no approval for this proposal"* — a refusal that
+proves nothing about fingerprints and would make the demonstration a lie by misdirection. The only
+way to give the copy a valid approval is to write an approval record for a decision the human never
+made. This project does not fabricate the human's participation, and would rather amend the
+contract than forge a signature to satisfy its wording.
+
+**Rejected alternative:** copy the approval record across to the new run_id and rewrite its
+`run_id` field. It is three lines of code and it would have let the contract's sentence stand
+unedited. It was rejected because the resulting file in `evidence/approvals/` would be an approval
+with a real name on it that no person ever gave, sitting in the directory whose entire purpose is
+to record that a person did. A contract sentence is cheaper to amend than that.
+
+**Second rejected alternative:** run the whole gate demonstration on a clone of the run, so the
+human approves the clone. Rejected because he reviewed `dev-stale-cache-01-live-06` specifically,
+in his own terminal, and asked to make the decision on what he read. Moving the decision onto a
+duplicate at the last moment would quietly change what he was approving.
+
+**What keeps this safe.** Three things, each tested:
+
+1. The **stored EvidenceRecord is never edited** — only the source file under `logs/`, `traces/` or
+   `deploys/`. If the tool rewrote the record's frozen `sha256` too, both sides would move together
+   and the gate would notice nothing. That is the exact failure CONTRACT 2.4 exists to prevent, so
+   `test_the_stored_evidence_record_is_not_edited` pins it.
+2. `--restore` is **byte exact**, verified by hashing the whole run folder before the plant and
+   after the restore (`test_the_bytes_come_back_exactly`), and the fingerprint is checked back to
+   the approved value.
+3. Both the plant and the restore append to `evidence/controlled-failure/<run_id>/history.jsonl`.
+   `change-demo` writes **nothing** to the gate log — it is not the gate and has no business
+   speaking in the gate's voice. `test_change_demo_itself_writes_nothing_to_the_gate_log` holds
+   that line.
+
+**A second, smaller deviation, declared rather than hidden:** the contract says "a cited log line".
+`dev-stale-cache-01-live-06` cites a trace span and a deploy event and **no log line at all**, so on
+that run there is no cited log line to change. The tool prefers a cited `log_line` when the run has
+one and falls back to the first cited record otherwise, reporting which rule fired
+(`selection_rule` in `plant.json`). Refusing to demonstrate the gate on runs without a cited log
+line would have made the demonstration a property of the sample rather than of the system.
+
+**Not covered by this change:** the recovery path. CONTRACT 6 says recovery is "a fresh collection,
+a fresh proposal and a fresh approval, all recorded". `--restore` is not that — it is a way to give
+the preserved run back its original bytes after the demonstration, so the artifact the human
+reviewed survives the demo. The recovery proper is still a fresh `agent run`.

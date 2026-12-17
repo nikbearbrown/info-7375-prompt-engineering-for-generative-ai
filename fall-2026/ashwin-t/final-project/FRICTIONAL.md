@@ -202,6 +202,43 @@ against the development scenarios or not at all.
 
 ---
 
+## 2026-12-17 — the gate review, and a contract sentence I could not follow honestly
+
+Two things happened on the same proposal, and they pull in opposite directions.
+
+**The review found what the agent missed.** I read `dev-stale-cache-01-live-06` myself — the
+proposal, then the evidence behind both claims. Both claims hold. The cache hit is real, the TTL
+change is real. But the strongest evidence in the whole run is `ev-0057`, the `order.persist` span
+carrying `catalog_item.price: "24.50"` beside `price.charged: "19.99"`. It is the only record that
+shows the price was *wrong* rather than merely *old*. The agent collected it and built its
+proposal from two weaker records instead. It also never read a single one of the 39 `warn` lines
+sitting in the two source logs; all 50 log records it collected are `info`.
+
+So the citations are valid and the claims are supported and the diagnosis is still incomplete.
+Reverting dp-0002 cuts the stale window from an hour to a minute. It does not explain why
+`price:SKU-4821` was never invalidated when `price:SKU-9043` was — `ev-0020` shows the
+write-through invalidation mechanism exists and fires. A mitigation, not a fix. That distinction is
+the whole reason claim support and diagnosis accuracy are two numbers and not one; this is the
+first run where keeping them apart actually changed the verdict.
+
+I also caught a precision error the checker cannot see: the diagnosis says "the last deploy", and
+the last deploy is dp-0003 (worker, 09:06:00). The TTL moved in dp-0002 (api, 09:02:30). The action
+targets dp-0002 and is right; the sentence describing it is wrong. A reader who trusted the
+sentence would revert the wrong service. No automated check in this project catches that, and I do
+not think one could.
+
+**The contract sentence I could not follow.** CONTRACT §6 says `change-demo` "plants a change in a
+cited log line inside a copy of the run." I built it and found the wording unbuildable without
+forging something: release matches an approval by run_id, so a copy has no approval and refuses for
+the wrong reason. The only way to make the literal sentence work is to write an approval record
+with a real name on it for a decision nobody made. I amended the contract instead (C-013) — the
+change goes into the live run, the pristine original is copied aside, and `--restore` is byte
+exact. Writing C-013 took longer than writing the tool.
+
+Also: `dev-stale-cache-01-live-06` cites no log line at all. "A cited log line" was written into
+the contract months before any run existed to check it against, and the first real run it met does
+not have one.
+
 ## Still unresolved, as of 2026-12-17
 
 - No live evaluation has run yet. Development scenarios first, then prompts, model config, scoring rules
@@ -212,7 +249,12 @@ against the development scenarios or not at all.
   the checker. Declared in C-010, not fixed.
 - No human has approved or refused a real proposal. One `gate show` is recorded.
 - Every Redis path and the worker role have never executed — no Redis on the build machine.
-- `python3 -m tracecase change-demo` is named in CONTRACT §6 and does not exist.
+- ~~`python3 -m tracecase change-demo` is named in CONTRACT §6 and does not exist.~~ Built
+  2026-12-17; the contract's wording had to be amended to build it honestly (C-013).
+- The agent collected `ev-0057` and did not cite it, and read no `warn` lines at all. Whether
+  that is a prompt problem, a tool-surface problem or a 7B problem is untested.
+- Nothing in the project checks a diagnosis *sentence* against the action it justifies. "The
+  last deploy" naming the wrong deploy passed every automated check there is.
 - Release re-checks the fingerprint but not action groundedness, so a service that vanishes between
   approval and release is not covered by any version.
 

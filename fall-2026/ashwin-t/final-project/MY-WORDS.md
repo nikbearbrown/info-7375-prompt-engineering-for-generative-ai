@@ -163,6 +163,30 @@ Nothing is pushed yet.**
 
 ---
 
+## 2026-12-17 — my gate review of dev-stale-cache-01-live-06
+
+I ran `gate show` and then `gate evidence` in my own terminal and read the records behind both
+claims before deciding anything.
+
+**My words:**
+
+> I reviewed both claims and the additional evidence. The cache hit and TTL increase are supported,
+> but the strongest evidence of the pricing discrepancy was ev-0057, which the agent collected but
+> never cited. It also missed all 39 warning-level records. I consider reverting dp-0002 a
+> reasonable temporary mitigation because it reduces the stale cache window from an hour to a
+> minute. However, the evidence does not establish why the cache remained stale after the price
+> update, so I would not consider this a complete fix. I also noticed that dp-0003 occurred after
+> dp-0002, so the diagnosis should have specified the latest API deployment. Preserve these
+> observations as my gate review. I am willing to consider approval strictly as a temporary
+> mitigation within the sandbox.
+
+Kept in full, with each finding checked against the run, in
+[evidence/approvals/gate-review-dev-stale-cache-01-live-06.md](evidence/approvals/gate-review-dev-stale-cache-01-live-06.md).
+
+**This is not an approval.** Item 5 below stays pending until I type it at a terminal myself.
+
+---
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
