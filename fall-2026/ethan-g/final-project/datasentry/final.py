@@ -4,7 +4,10 @@ approved checks unchanged.
     .venv/bin/python -m datasentry.final approved/<run>/approval.json yellow-2025-02
 
 It refuses, and scores nothing, unless:
-  - the record is an approval (not a refusal or deferral), and gate.verify finds nothing changed since it;
+  - the record is an approval (not a refusal or deferral) that the gate made: it is in approved/gate-log.jsonl, its run
+    met the pass line, and the view it says was shown is there unchanged (a record written by hand with the right
+    hashes would pass gate.verify, so verify alone is not enough);
+  - gate.verify finds nothing changed since the approval;
   - the set is one scored only after approval (yellow October is scored by the run, before the gate);
   - the checks were approved for this table (the set has the same columns);
   - the set's files are exactly the ones frozen in heldout/MANIFEST.json;
@@ -51,6 +54,20 @@ def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, man
     rec = json.loads(Path(approval_file).read_text())
     if rec.get("decision") != "approve":
         raise Refused(f"refused: this record is not an approval (it is a {rec.get('decision')!r}); nothing was scored")
+    # gate.verify says nothing changed since the approval; these say the gate made it
+    log = Path(approved_dir) / "gate-log.jsonl"
+    if not log.exists() or rec not in [json.loads(l) for l in log.read_text().splitlines() if l.strip()]:
+        raise Refused("refused: this approval is not in the gate's log (approved/gate-log.jsonl), so the gate did not "
+                      "make it; nothing was scored")
+    run_dir = Path(rec["run_dir"]) if Path(rec["run_dir"]).is_absolute() else gate.ROOT / rec["run_dir"]
+    stopped = json.loads((run_dir / "state.json").read_text()).get("stop_reason")
+    if stopped != "pass line met":
+        raise Refused(f"refused: the run did not meet the pass line (it stopped with '{stopped}'), so there was "
+                      f"nothing to approve; nothing was scored")
+    view = Path(rec.get("view_file") or "")
+    view = view if view.is_absolute() else gate.ROOT / view
+    if not view.is_file() or _sha(view) != rec.get("view_sha256"):
+        raise Refused("refused: the view this approval says was shown is missing or different; nothing was scored")
     changed = gate.verify(rec, dev_clean=dev_clean, heldout_dir=heldout_dir, contract=contract,
                           approved_dir=approved_dir, manifest=manifest)
     if changed:
