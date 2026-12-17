@@ -78,3 +78,17 @@ where the address still is.
 - **The defer:** for the 14 entries outside my review budget (including E7 and E9, known false accepts), the
   `defer` command couldn't name them. It recorded only the reviewed batch's keys. `--entries` was added,
   tests first (`f57e0834`, `53e09130`), and I recorded the defer at 16:31:23Z, due 2026-12-19.
+
+## 2026-12-17 — Final project: held-out sample cut from 35 to 20 after the capture (draft by Claude Code for Nishant to edit)
+I first fixed the held-out sample at 35 postings (20 / up to 10 / 5; rules in `a0b00937`). The capture ran (5 GETs at
+23:46 UTC) and Claude Code built a 35-posting kit (`90cbaef2`). Before I looked at it, I decided 35 was too much
+labeling time and cut it to 20 (10 / up to 6 / 4, no top-ups).
+- **The problem:** the new sizes came after the capture, so the 20-posting rules can't claim to be "frozen before
+  capture". Claude Code had already built and scanned the 35-posting kit.
+- **What I did:** I reused the capture instead of fetching again, which would have returned almost the same data and
+  left the first capture in history. I recorded the change as a dated amendment in `heldout/RULES.md` (`91ed0a06`).
+  It says Claude Code had seen the 35-posting kit, and that the 20 were drawn by rule only: same seed, same pools,
+  smaller sizes, with no posting looked at or chosen by hand. The 35-posting kit is marked superseded and won't be
+  labeled.
+- **Unresolved:** a mechanical draw removes choice, but not the fact that the sizes were set after the data existed.
+  The evaluation has to say so.

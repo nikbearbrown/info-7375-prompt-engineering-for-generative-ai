@@ -84,3 +84,6 @@ Labels follow `RUBRIC.md`. Each label maps to one agent verdict:
     - These sizes were therefore fixed after the capture, not before it. They leave no choice in the draw: the same seed, the same pools and the same procedure, with smaller sizes.
     - The 35-posting kit is superseded and will never be labeled (`heldout/kit/SUPERSEDED.md`). Its sealed mapping, `heldout/sealed/mapping.json`, stays local and unopened.
     - Nothing was fetched again.
+  - **Recorded at Nishant U's request, 2026-12-17, before the 20-posting draw:**
+    - **Claude Code had already seen the 35-posting kit.** It wrote that kit's text itself when it built it. In the conversation it printed only counts, one skill phrase and link domains.
+    - **The 20 were drawn by rule only.** `heldout/kit.py` applied the seed 20261217, the pools above and the sizes 10/6/4. No posting was looked at, and no posting was chosen, kept out or swapped by hand. The draw is not a hand-picked subset of the 35-posting kit; it is a new run of the same procedure with smaller sizes. Anyone can repeat it from the committed captures, `pool_c.json`, `rules.json` and the code, and check the sealed mapping's hash.
