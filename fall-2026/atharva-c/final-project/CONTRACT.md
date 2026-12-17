@@ -148,6 +148,27 @@ It also reports **noise on clean held-out data**: tests that fail on unfaulted h
 - At least 2 cases are predicted to break the system.
 - The runner exits 1 if any case breaks.
 
+## MCP server (`sf/mcp_tools.py`, `sf/mcp_server.py`), added 2026-12-17, before its code
+
+**Purpose.** Let an AI agent (Claude Desktop, Claude Code, any MCP client) draft and score test suites, on dev data only, through the Model Context Protocol. Transport: stdio, `python -m sf.mcp_server`. SDK: `mcp==2.3.0` (its `MCPServer` class).
+
+**Exactly four tools:**
+
+- `list_faults()`: the dev fault catalogue (id, kind, column, why). Never a held-out fault.
+- `score_suite(suite_json)`: a suite as JSON text (a list of specs, or `{"tests": [...]}`). Refuses bad JSON, an empty suite, duplicate ids and any spec `sf.spec.validate` refuses. Scores each test on clean dev data and on each dev fault. Returns per-test clean failing rows and caught faults, dev faults caught X/8, and the noisy tests, labelled *dev only: not evidence of generalisation*.
+- `explain_fault(fault_id)`: one clean row, the faulted row and the oracle verdict, for a **dev** fault. A held-out id is refused.
+- `propose_suite(run_name)`: runs the heuristic loop into `out/mcp-<run_name>` and builds its proposal. Returns the exit, suite size, dev faults caught, the fingerprint, and the command **a person** runs to approve. `run_name` must match `[a-z0-9-]{1,40}`.
+
+**Never exposed:** approve, export, revise, any evaluation on held-out or reserve data, the claude proposer. A person runs those at the command line. An agent can draft and score; it cannot approve or ship.
+
+**Policy role `mcp`** (`sf/policy.py`): reads only `data/dev_clean.parquet`, `faults/catalogue.json` (filtered to dev faults), `faults/oracles.json` (filtered to dev fault ids), `budget.json` and `owners.json`, with the same resolve()-based allow-list as `loop`. Writes only `out/`.
+
+**Errors:** bad input returns `{"error": "..."}`. No traceback reaches the client, and nothing is written outside `out/`.
+
+**Why dev only:** an agent that could score suites against held-out faults could tune to them, and the held-out number would stop being evidence.
+
+**Tests** (`tests/test_mcp.py`, committed failing): the tool list is exactly these four; the `mcp` role cannot read held-out or reserve data (or a case variant) and cannot write `approvals/`, `dbt_project/` or `faults/`; `list_faults` returns the 8 dev faults; `score_suite` scores a valid suite and returns errors for bad JSON, an empty suite, duplicate ids, an unknown column and an injection; `explain_fault` works for D04 and refuses H01; `propose_suite` writes only under `out/mcp-<name>`, writes no approval, and refuses `../approvals`; neither module imports `sf.approve` or `sf.export`; one call goes through the MCP server end to end.
+
 ## What this contract does not promise
 
 - That a suite which catches all 16 seeded faults catches real faults. Seeded faults are the faults *we thought of*.
