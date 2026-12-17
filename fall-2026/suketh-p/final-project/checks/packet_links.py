@@ -2,7 +2,9 @@
 claim. Open every target and confirm it says what the link says." This check opens every
 link's target and confirms that it contains the phrase recorded for that link in
 packet/links.json. Claude Code wrote it for JS5 on 2026-12-10 (commit 41098bdf) and carried it
-here on 2026-12-17, changing only this docstring.
+here on 2026-12-17. After the read-only review that day (finding 7), Claude Code changed it in
+two ways: its git commands can no longer reach the network, and in a shallow clone a link
+pinned to a commit the clone does not hold is NOT OPENED rather than an issue.
 
 packet/links.json holds one entry per link, with the document and the target exactly as
 written in the Markdown:
@@ -17,7 +19,10 @@ How each target is opened:
   so those get commit-pinned URLs instead.
 - https://github.com/OWNER/REPO/blob/COMMIT/PATH is read with `git show COMMIT:PATH` from
   this clone. COMMIT must be a commit hash (7 to 40 hex characters), not a branch name, and
-  OWNER/REPO must be one of this clone's remotes.
+  OWNER/REPO must be one of this clone's remotes. git runs with GIT_ALLOW_PROTOCOL=file and
+  GIT_NO_LAZY_FETCH=1, so it never fetches. In a shallow clone, such as the README's
+  folder-only clone, a commit outside the clone's history is listed as NOT OPENED, to be
+  opened on GitHub or in a full clone; in a full clone it is an issue.
 - Any other web address is not opened, because this check uses no network. It is listed as
   NOT OPENED so a person can open it by hand.
 
@@ -29,6 +34,7 @@ Exit 0: every opened target contains its phrase. Exit 1: at least one issue. Exi
 error."""
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -45,36 +51,39 @@ def _squash(text):
 
 
 def _git(cwd, *args):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    env = {**os.environ, "GIT_ALLOW_PROTOCOL": "file", "GIT_NO_LAZY_FETCH": "1"}   # never the network
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, env=env)
 
 
 def _remotes(clone):
     return {f"{owner}/{repo}" for owner, repo in _REMOTE.findall(_git(clone, "remote", "-v").stdout)}
 
 
-def _open(document, target, root, clone, remotes):
-    """-> (text, problem). Both are None when the target is a web address this check skips."""
+def _open(document, target, root, clone, remotes, shallow=False):
+    """-> (text, problem, not_opened): not_opened says why a target this check skips was not opened."""
     if target.startswith("#"):
-        return document.read_text(encoding="utf-8"), None
+        return document.read_text(encoding="utf-8"), None, None
     github = _GITHUB.match(target)
     if github:
         owner, repo, ref, path = github.groups()
         if not _COMMIT.match(ref):
-            return None, "not pinned to a commit"
+            return None, "not pinned to a commit", None
         if f"{owner}/{repo}" not in remotes:
-            return None, "not a remote of this clone"
+            return None, "not a remote of this clone", None
         shown = _git(clone, "show", f"{ref}:{path}")
         if shown.returncode != 0:
-            return None, "not in this clone at that commit"
-        return shown.stdout, None
+            if shallow:
+                return None, None, "its commit is not in this shallow clone; open it on GitHub or in a full clone"
+            return None, "not in this clone at that commit", None
+        return shown.stdout, None, None
     if "://" in target:
-        return None, None
+        return None, None, "a web address outside GitHub; open it by hand"
     path = (document.parent / target.split("#")[0]).resolve()
     if not path.is_relative_to(root):
-        return None, "outside the assignment folder; link a commit-pinned URL instead"
+        return None, "outside the assignment folder; link a commit-pinned URL instead", None
     if not path.is_file():
-        return None, "missing"
-    return path.read_text(encoding="utf-8"), None
+        return None, "missing", None
+    return path.read_text(encoding="utf-8"), None, None
 
 
 def _usage(problem):
@@ -95,6 +104,7 @@ def main(argv):
     top = _git(packet, "rev-parse", "--show-toplevel")
     clone = top.stdout.strip() if top.returncode == 0 else None
     remotes = _remotes(clone) if clone else set()
+    shallow = bool(clone) and _git(clone, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
 
     linked = {}
     for document in sorted(packet.glob("*.md")):
@@ -118,12 +128,12 @@ def main(argv):
             lines.append(f"ISSUE {label}: empty phrase")
             issues += 1
             continue
-        text, problem = _open(linked[(doc, target)], target, packet.parent, clone, remotes)
+        text, problem, why_not = _open(linked[(doc, target)], target, packet.parent, clone, remotes, shallow)
         if problem:
             lines.append(f"ISSUE {label}: {problem}")
             issues += 1
         elif text is None:
-            lines.append(f"NOT OPENED {label}: a web address outside GitHub; open it by hand")
+            lines.append(f"NOT OPENED {label}: {why_not}")
             not_opened += 1
         elif _squash(says) not in _squash(text):
             lines.append(f"ISSUE {label}: phrase not found: {says!r}")

@@ -9,7 +9,7 @@ a person, count it as a miss. An accepted misquote, any unsupported clearance, m
 exclusion or any deliberate failure that goes uncaught fails the run."
 
 How each line is read (the plan's, Task 10):
-- scored: the split's rows the student did not label needs a person; required: ceil(0.9 x scored);
+- scored: the split's rows not labelled needs a person; required: ceil(0.9 x scored);
   agreed: Fine Print's decision equals the label. A posting Fine Print did not read is a miss.
 - accepted misquote: a quote of an accepted record that the independent recheck (fineprint/recheck.py)
   does not find in the saved posting.
@@ -62,7 +62,7 @@ def required_for(scored):
 # Labels --------------------------------------------------------------------------------------
 
 def load_labels(path, schema, conventions):
-    """{label_id: row} from the student's labels file, every row checked (labelfile.checked_rows). A
+    """{label_id: row} from the labels file, every row checked (labelfile.checked_rows). A
     value the schema does not name is refused (labelfile.LabelFileError), naming the row and the
     column. Rows hold the values as compared: normalized (labelfile.normal), except free-text cells
     such as reason, kept as written."""
@@ -206,8 +206,8 @@ def _lines(result):
     """Rule 10, line by line: {"name", "status" (pass, fail, not checked), "words"}."""
     lines = []
     scored, agreed, required = result["scored"], result["agreed"], result["required"]
-    words = (f"{agreed} of {scored} scored rows agree; {required} needed (90%, rounded up). Rows the student "
-             f"labelled needs a person, left out of the denominator: {result['excluded']}"
+    words = (f"{agreed} of {scored} scored rows agree; {required} needed (90%, rounded up). Rows labelled "
+             f"needs a person, left out of the denominator: {result['excluded']}"
              + (f" ({', '.join(result['excluded_ids'])})." if result["excluded_ids"] else "."))
     if result["misses"]:
         words += " Misses: " + "; ".join(f"{m['label_id']} (label {m['label']}, Fine Print "

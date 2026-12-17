@@ -4,7 +4,8 @@ Each link has an entry in packet/links.json with a phrase the target must contai
 runs the way a TA would run it (python3 -I, a separate process). These tests build a small
 git clone in a temporary folder (no network), so commit-pinned GitHub links can be opened
 with git, the way the real check opens commit-pinned links to earlier work. Carried from JS5
-(commit 41098bdf) on 2026-12-17, changing only this docstring."""
+(commit 41098bdf) on 2026-12-17 with only this docstring changed. After the read-only review
+that day, Claude Code added two imports and three tests, marked where they start."""
 
 import importlib.util
 import json
@@ -134,7 +135,9 @@ class PacketLinksTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn(f"ISSUE evidence.md -> {link}: not in this clone at that commit", out)
 
-    # The next three were added on 2026-12-17 after the read-only review (finding 7), failing first:
+    # The next three were added on 2026-12-17 after the read-only review (finding 7) and committed
+    # before the change. The first and third failed then; the second, which pins what must not change,
+    # passed. Why:
     # the README's clone is shallow, so it cannot hold the commits of earlier work, and git must not
     # reach the network to fetch them.
     def test_in_a_shallow_clone_a_commit_it_lacks_is_not_opened(self):
