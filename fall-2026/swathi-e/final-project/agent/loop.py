@@ -1,6 +1,8 @@
 # Written by Claude Code (Opus 5.5) on 2026-12-17 from packet/PLAN.md sections 1, 3, 4, 5, 8 and 9,
 # packet/ACTION-SURFACE.md sections 1, 2, 4 and 5, packet/GATES.md sections 1, 2 and 8.1, and tests/test_loop.py
 # (commit 53609c5d). Milestone 1: replay mode only.
+# Live mode wired by Claude Code (Opus 5.5) on 2026-12-17 from packet/PLAN.md sections 3, 8.9 and 8.15 and
+# tests/test_loop_live.py (commit 7aff12fd).
 """The agent loop: Observe, Retrieve, Decide, Check, Record, queue for human review, Stop.
 
 The loop never makes a gate decision: it only writes review proposals, which the owner reviews separately
@@ -15,6 +17,7 @@ Run directory (ACTION-SURFACE section 2), runs_root/run_id/:
     PAUSE       created by the owner to pause between employers (section 8.8)
 """
 
+import contextlib
 import csv
 import hashlib
 import io
@@ -26,8 +29,9 @@ from agent import checks, model, policy, retrieve, state
 from agent.formats import utc_now
 
 STOP_REASONS = ("all_processed", "budget_exhausted", "paused", "validation_failure")
-REQUIRED_KEYS = ("run_id", "runs_root", "mode", "inputs_path", "inputs_sha256", "slim_path", "slim_sha256",
-                 "responses_dir", "responses_manifest_sha256")
+REQUIRED_KEYS = ("run_id", "runs_root", "mode", "inputs_path", "inputs_sha256", "slim_path", "slim_sha256")
+MODE_KEYS = {"replay": ("responses_dir", "responses_manifest_sha256"),
+             "live": ("preflight_summary_path", "preflight_summary_sha256")}
 PAUSE_FILE = "PAUSE"
 INVALID_MODEL_RESPONSE = "invalid_model_response"
 CHECK_FAILED = "check_failed"
@@ -47,15 +51,13 @@ def _check_config(config):
     labelled = [key for key in config if "label" in str(key).casefold()]
     if labelled:
         raise RunRefused(f"reference labels are never given to the loop: {labelled}")
-    missing = [key for key in REQUIRED_KEYS if not config.get(key)]
+    if config.get("mode") not in policy.MODES:
+        raise RunRefused(f"unknown mode: {config.get('mode')!r}")
+    if config["mode"] == "live" and config.get("live") is not True:
+        raise RunRefused("live mode needs the owner's explicit --live flag (PLAN.md 8.9)")
+    missing = [key for key in REQUIRED_KEYS + MODE_KEYS[config["mode"]] if not config.get(key)]
     if missing:
         raise RunRefused(f"missing config keys: {missing}")
-    if config["mode"] not in policy.MODES:
-        raise RunRefused(f"unknown mode: {config['mode']!r}")
-    if config["mode"] == "live":
-        if config.get("live") is not True:
-            raise RunRefused("live mode needs the owner's explicit --live flag (PLAN.md 8.9)")
-        raise RunRefused("live mode is not implemented in milestone 1")
     if not _RUN_ID.match(str(config["run_id"])):
         raise RunRefused(f"invalid run_id: {config['run_id']!r}")
     if bool(config.get("seeded_expectations_path")) != bool(config.get("seeded_expectations_sha256")):
@@ -63,7 +65,9 @@ def _check_config(config):
 
 
 def _read_paths(config, run_dir):
-    paths = [config["inputs_path"], config["slim_path"], config["responses_dir"], run_dir]
+    paths = [config["inputs_path"], config["slim_path"], run_dir]
+    if config["mode"] == "replay":
+        paths.append(config["responses_dir"])
     if config.get("seeded_expectations_path"):
         paths.append(config["seeded_expectations_path"])
     return paths
@@ -88,8 +92,9 @@ def _parse_inputs(data):
 # ---- one run --------------------------------------------------------------------------------------
 
 class _Run:
-    def __init__(self, config, run_dir, pol, store, version, processed):
+    def __init__(self, config, run_dir, pol, store, version, processed, source=None):
         self.config, self.run_dir, self.pol, self.store = config, run_dir, pol, store
+        self.source = source
         self.version, self.processed = version, processed
         self.run_id = run_dir.name
 
@@ -125,7 +130,8 @@ class _Run:
         if c.get("seeded_expectations_path"):
             data = _read_verified(self.pol, c["seeded_expectations_path"], c["seeded_expectations_sha256"])
             self.expectations = json.loads(data)["expected_entities"]
-        self.source = model.ReplaySource(self.pol.check_read(c["responses_dir"]), c["responses_manifest_sha256"])
+        if self.source is None:  # replay; a live source is verified before the run starts
+            self.source = model.ReplaySource(self.pol.check_read(c["responses_dir"]), c["responses_manifest_sha256"])
         self.dataset = checks.load_dataset(self.slim)
         self.earlier = {}  # case number -> first input that cited it (PLAN.md 8.7)
         for input_id in self.processed:
@@ -236,15 +242,27 @@ class _Run:
                 self.process(input_id, employer, posting_title)
             except (policy.BudgetExceeded, policy.RunTimeExceeded) as error:
                 return self.finish("budget_exhausted", error)
-            except (policy.PolicyError, model.ReplayError, state.StateError, OSError, ValueError,
-                    KeyError) as error:
+            except (policy.PolicyError, model.ReplayError, model.LiveRefused, state.StateError, OSError,
+                    ValueError, KeyError) as error:
                 return self.finish("validation_failure", error)
         return self.finish("all_processed")
 
 
-def run(config, clock=None):
-    """Start a new run, or resume a paused one with config["resume"] = True; returns the run summary."""
+def run(config, clock=None, runner=None, settings_hashes=None):
+    """Start a new run, or resume a paused one with config["resume"] = True; returns the run summary.
+
+    Live mode: model.LiveSource checks the --live flag, the PASS pre-flight record, the settings hashes and the
+    CLI version before anything is created (PLAN.md 8.9); runner and settings_hashes are passed to it.
+    """
     _check_config(config)
+    source = None
+    if config["mode"] == "live":
+        try:
+            source = model.LiveSource(config.get("live"), config["preflight_summary_path"],
+                                      config["preflight_summary_sha256"], runner=runner,
+                                      settings_hashes=settings_hashes)
+        except model.LiveRefused as error:
+            raise RunRefused(str(error)) from None
     run_dir = pathlib.Path(config["runs_root"]) / config["run_id"]
     if run_dir.is_symlink() or (run_dir / "state").is_symlink():
         raise RunRefused("the run directory or its state/ folder is a symbolic link")
@@ -267,8 +285,8 @@ def run(config, clock=None):
     elif run_dir.exists():
         raise RunRefused(f"{run_dir} already exists; a paused run is continued only with resume=True")
     try:
-        pol = policy.Policy(config["mode"], run_dir, _read_paths(config, run_dir), limits=config.get("limits"),
-                            usage=usage, clock=clock)
+        pol = policy.Policy(config["mode"], run_dir, _read_paths(config, run_dir), live=config.get("live") is True,
+                            limits=config.get("limits"), usage=usage, clock=clock)
     except policy.PolicyError as error:
         raise RunRefused(str(error)) from None
     if config.get("resume") is True:
@@ -278,5 +296,7 @@ def run(config, clock=None):
             (run_dir / name).mkdir(parents=True, exist_ok=True)
         version = store.initialize(config["run_id"], config["mode"], config["inputs_sha256"],
                                    config["slim_sha256"])["version"]
-    with model.NetworkGuard():  # replay: no network or subprocess for the whole run (JS4 pattern)
-        return _Run(config, run_dir, pol, store, version, processed).execute()
+    # replay: no network or subprocess for the whole run (JS4 pattern); live: only LiveSource's runner is used
+    guard = model.NetworkGuard() if config["mode"] == "replay" else contextlib.nullcontext()
+    with guard:
+        return _Run(config, run_dir, pol, store, version, processed, source).execute()

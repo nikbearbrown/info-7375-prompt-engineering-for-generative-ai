@@ -119,3 +119,24 @@ and the milestone-2 tests (commits `320cb417`, `62a6794a`, `df42b850`); no test 
   environment with that file directly. Replay keeps NetworkGuard; live does not use it.
   No real claude -p call was made: tests use a fake runner, and a read-only check of the
   real PASS record (run 20261217T031005Z) used a stubbed --version. SHA-256: `ffc6f3b5f351107f084b601216a00e6dbc62d68f95c1ccd77a75702c52bf918b`.
+
+## Milestone 3 code (2026-12-17)
+
+Written by Claude Code (Opus 5.5) to packet/PLAN.md sections 3, 8.9, 8.10, 8.15 and 10.5,
+packet/DATA-BOUNDARY.md section 8 (commit `0363b858`) and the milestone-3 tests (commit `7aff12fd`);
+no test file was changed.
+
+- `config/manifest.json` is new: slim SHA-256 from DATA-BOUNDARY.md section 8, recomputed from the
+  file's bytes on 2026-12-17 and identical; dev.csv and heldout.csv SHA-256 from
+  evaluation/SPLIT-FREEZE.md. No reference labels. SHA-256: `842da4a3f7e8fb8009e77a3b7cfaf70ac590b3513a8d5bd99b48888aee9ac6cf`.
+  A read-only check hashed the real slim file and dev.csv against it (both match); heldout.csv
+  was not read.
+- `agent/manifest.py` is new (load, sha256_file, verify). SHA-256: `67e032a421ab43ce83a67ac2d723fa1f219b4bd00ad38cf65c8b4c9861139cf0`.
+- `tools/split_labels.py` is new (default columns company, posting_title, label, legal_entity;
+  --column mapping; prints counts and hashes only). It was run only on synthetic files in the
+  tests; the real LABELS.csv was never opened. SHA-256: `9020f23c79936dec6cfc1bccdac982d81ce34823f596379931994be2c8c79f52`.
+- `agent/loop.py`: live mode wired. Config keys per mode; model.LiveSource is verified before
+  the run directory is created (any refusal becomes RunRefused); NetworkGuard only in replay;
+  the policy counts live model calls as before; a LiveRefused during a run stops it with
+  validation_failure. No real claude -p call was made (fake runner in the tests).
+  SHA-256: `bb4eb7465514862cde2d717c2b688c0861b148ea74672486ad6b4ac24c5b6380`.
