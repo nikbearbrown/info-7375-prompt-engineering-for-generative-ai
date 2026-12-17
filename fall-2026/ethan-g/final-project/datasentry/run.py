@@ -33,6 +33,7 @@ from datasentry.feedback import clean_flags
 from datasentry.tools import TOOLS
 
 ROOT = Path(__file__).resolve().parent.parent
+DOCS_INDEX = ROOT / "docs_index" / "yellow" / "chunks.json"   # the clean docs every real run uses
 MODEL = {"planner": "claude-sonnet-5-5", "writer": "claude-opus-5-5"}
 MAX_ROUNDS = 3
 CALL_TIMEOUT = 900
@@ -279,7 +280,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
     from datasentry.score import score
     sess = session_fn or _session
     dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet")
-    docs_index = Path(docs_index or ROOT / "docs_index" / "yellow" / "chunks.json")
+    docs_index = Path(docs_index or DOCS_INDEX)
     stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
     run_dir = Path(runs_dir or ROOT / "runs") / (stamp + (f"_{label}" if label else "") + ("_ablation" if ablation else ""))
     run_dir.mkdir(parents=True)
@@ -358,11 +359,18 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
     return _stop(run_dir, state, "budget: writer rounds used")
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--label")
     ap.add_argument("--ablation", action="store_true")
     ap.add_argument("--rounds", type=int, default=MAX_ROUNDS,
                     help="writer rounds (the contract's budget is 3; fewer only for a labelled check such as wiring-check)")
-    a = ap.parse_args()
-    live(a.label, a.ablation, max_rounds=a.rounds)
+    ap.add_argument("--docs-index", help="another docs index, for a labelled run only (default: the clean yellow docs)")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    a = parse_args()
+    if a.docs_index and not a.label:
+        sys.exit("refused: a run with another docs index must have a --label")
+    live(a.label, a.ablation, docs_index=a.docs_index, max_rounds=a.rounds)
