@@ -1,30 +1,47 @@
 # Written by Claude Code (Opus 5.5) on 2026-12-17 from packet/PLAN.md sections 7.5-7.8 and 9.1,
 # packet/ACTION-SURFACE.md sections 1, 2 and 4, packet/GATES.md sections 5 and 8.5 and PREDICTIONS.md P1-P3,
 # before evaluation/score.py exists.
+# Updated by Claude Code (Opus 5.5) on 2026-12-17 to packet/PLAN.md section 10 (approved scoring rules,
+# commit fe27df60), before evaluation/score.py exists.
 """Separate scorer: scores sealed pre-gate classifications against labels and writes only its results folder.
 
 Interface these tests expect from evaluation/score.py:
 
     score.ScoreRefused       raised when scoring is refused; nothing is written
-    score.load_labels(path, sha256) -> {(company, title): "match" | "no match" | "ambiguous"}
-        CSV columns company, title, label; label compared case-insensitively; ScoreRefused on a hash mismatch or
-        an unknown label value
+    score.load_labels(path, sha256) -> {(company, posting_title): {"label", "legal_entity"}}
+        CSV columns company, posting_title, label, legal_entity (section 10.5). label is "match", "no match" or
+        "ambiguous" (compared case-insensitively). ScoreRefused on a hash mismatch, a missing column, an unknown
+        label value or an empty legal_entity.
     score.score_run(run_dir, labels_path, labels_sha256, results_root) -> result, also written (exclusive create)
         to results_root/<run_id>/score.json. Refused (ScoreRefused) when the run is not sealed: the run state is
         not "stopped", logs/stop.json is missing, a processed input has no evidence file, or a review proposal's
         evidence_sha256 differs from its evidence file. Also refused when a processed input has no label, or
         when results_root/<run_id>/score.json already exists (completed results are never modified).
-    result = {"run_id", "inputs_scored", "p1_correct", "p2_incorrect_matches", "p3_model_ambiguous",
+        Inputs are joined to labels on (company, posting_title). Only the given label file is read (10.5).
+    result = {"run_id", "inputs_scored", "p1_correct", "p2_incorrect_matches", "occupation_errors",
+              "match_on_ambiguous_label", "p3_model_ambiguous",
               "referrals": {"model_ambiguous", "check_failed", "invalid_model_response"},
-              "not_processed": [...], "per_input": [{"input_id", "pre_gate_classification",
-              "model_classification", "label", "correct"}], ...}
-        P1: pre-gate classification equal to the label. P2: pre-gate "match" where the label is not "match".
-        P3: the model's original "ambiguous" answers only (PLAN.md 9.1); referrals caused by failed checks and by
-        invalid responses are counted separately. Scores use pre-gate classifications; gate receipts are never
-        read (PLAN.md 7.7, GATES section 5).
+              "comparison": {"rows": {pre_gate: {label: count}}, "total": n},
+              "not_processed": [...],
+              "per_input": [{"input_id", "pre_gate_classification", "model_classification", "label",
+                             "legal_entity", "cited_entities", "correct", "p2", "occupation_error",
+                             "match_on_ambiguous_label"}], ...}
+    Rules (section 10), on pre-gate classifications:
+        P1 (10.1): pre-gate classification equal to the label, including ambiguous with ambiguous.
+        P2 (10.2): a pre-gate "match" with a cited filing whose legal entity differs from legal_entity (case and
+            punctuation ignored), or with legal_entity "none found". legal_entity "Unresolved" is reported as
+            match_on_ambiguous_label, not P2. The legal entity of a cited filing is its EMPLOYER_NAME in the
+            filings the evidence record shows were sent to the model.
+        Occupation error (10.3): a pre-gate "match" whose cited entities all equal legal_entity, with label
+            "no match"; reported separately from P2.
+        P3 (10.4): the model's original "ambiguous" answers only; check-failure and invalid-response referrals are
+            counted separately.
+        Comparison (10.6): 3x3 counts of pre-gate classification (rows) against label (columns), with the total.
+    Gate receipts are never read (PLAN.md 7.7, GATES section 5).
 
-Labels are SEEDED (evaluation/fixtures/synthetic_labels.csv), not reference labels. evaluation/score.py does not
-import the matcher (agent.retrieve, agent.model, agent.loop). Standard library only; no network.
+Labels are SEEDED (evaluation/fixtures/synthetic_dev_labels.csv, see its README), not reference labels.
+evaluation/score.py does not import the matcher (agent.retrieve, agent.model, agent.loop). Standard library
+only; no network.
 """
 
 import hashlib
@@ -43,9 +60,20 @@ except ImportError as error:
     score, IMPORT_ERROR = None, error
 gate, _ = load("gate")
 
-LABELS = PROJECT_ROOT / "evaluation" / "fixtures" / "synthetic_labels.csv"
-LABELS_SHA256 = "f61d31f58a593731f430357a10b2bc34cf481df49e8b4c79dfff423df452d77e"
+LABELS = PROJECT_ROOT / "evaluation" / "fixtures" / "synthetic_dev_labels.csv"
+LABELS_SHA256 = "47a102d61734ef438286dc9885afc8212e6e075804b66a2fb439751b6565d555"
 EXTRA_LABEL_COMPANY = "Seeded Extra Employer Not In Run"
+CLASSES = ("match", "no match", "ambiguous")
+EXPECTED_COMPARISON = {"rows": {"match": {"match": 1, "no match": 3, "ambiguous": 0},
+                                "no match": {"match": 0, "no match": 0, "ambiguous": 0},
+                                "ambiguous": {"match": 4, "no match": 3, "ambiguous": 1}},
+                       "total": 12}
+BRIGHTWATER_ROW = '"Brightwater Robotics, Inc.",Robotics Software Engineer,Match,"Brightwater Robotics, Inc."'
+LUMENFIELD_ROW = "Lumenfield,Data Engineer,Ambiguous,Unresolved"
+
+
+def per_input(result):
+    return {row["input_id"]: row for row in result["per_input"]}
 
 
 class ScoreCase(unittest.TestCase):
@@ -76,22 +104,94 @@ class ScoreCase(unittest.TestCase):
         with no_network_or_subprocess():
             return score.score_run(run_dir, labels, labels_sha256, results or self.results)
 
+    def labels_variant(self, name, old, new):
+        """A copy of the SEEDED labels with one row replaced."""
+        text = LABELS.read_text(encoding="utf-8")
+        self.assertEqual(text.count(old), 1, old)
+        path = self.root / name
+        path.write_text(text.replace(old, new), encoding="utf-8")
+        return path, hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def score_variant(self, name, old, new):
+        path, digest = self.labels_variant(name, old, new)
+        return self.score(self.sealed, results=self.root / f"results-{name}", labels=path, labels_sha256=digest)
+
 
 class ScoreTests(ScoreCase):
-    def test_known_p1_p2_p3_on_seeded_run(self):
-        """PREDICTIONS P1-P3 counted on the SEEDED run; P3 = the model's own ambiguous answers (PLAN.md 9.1)."""
+    def test_counts_on_seeded_run(self):
+        """Section 10 rules on the SEEDED run (see evaluation/fixtures/README.md)."""
         result = self.score(self.sealed)
         self.assertEqual((result["run_id"], result["inputs_scored"]), ("SEEDED-RUN-1", 12))
-        self.assertEqual((result["p1_correct"], result["p2_incorrect_matches"], result["p3_model_ambiguous"]),
-                         (4, 1, 1))
-        correct = sorted(r["input_id"] for r in result["per_input"] if r["correct"])
-        self.assertEqual(correct, ["001", "008", "009", "010"])
+        self.assertEqual((result["p1_correct"], result["p2_incorrect_matches"], result["occupation_errors"],
+                          result["match_on_ambiguous_label"], result["p3_model_ambiguous"]), (2, 2, 1, 0, 1))
+        rows = per_input(result)
+        self.assertEqual(sorted(i for i, r in rows.items() if r["correct"]), ["001", "009"])
+        self.assertEqual(sorted(i for i, r in rows.items() if r["p2"]), ["008", "010"])
+        self.assertEqual(sorted(i for i, r in rows.items() if r["occupation_error"]), ["006"])
         self.assertEqual(result["not_processed"], [])
 
-    def test_check_failure_referrals_reported_separately(self):
-        """PLAN.md 9.1: referrals caused by failed checks are reported separately from P3."""
+    def test_p1_counts_ambiguous_matching_ambiguous(self):
+        """Section 10.1."""
+        row = per_input(self.score(self.sealed))["009"]
+        self.assertEqual((row["pre_gate_classification"], row["label"], row["correct"]),
+                         ("ambiguous", "ambiguous", True))
+
+    def test_p2_different_legal_entity_ignores_case_and_punctuation(self):
+        """Section 10.2: 001 cites BRIGHTWATER ROBOTICS INC, labelled "Brightwater Robotics, Inc." (same entity);
+        010 cites HARBORVIEW LEDGER CO, labelled Harborview Ledger Holdings LLC (P2)."""
+        rows = per_input(self.score(self.sealed))
+        self.assertEqual(rows["001"]["cited_entities"], ["BRIGHTWATER ROBOTICS INC"])
+        self.assertFalse(rows["001"]["p2"])
+        self.assertTrue(rows["010"]["p2"])
+        other = self.score_variant("other-entity.csv", BRIGHTWATER_ROW,
+                                   '"Brightwater Robotics, Inc.",Robotics Software Engineer,Match,'
+                                   'Brightwater Robotics Holdings LLC')
+        self.assertTrue(per_input(other)["001"]["p2"])
+        self.assertEqual(other["p2_incorrect_matches"], 3)
+        spelled = self.score_variant("spelling.csv", BRIGHTWATER_ROW,
+                                     '"Brightwater Robotics, Inc.",Robotics Software Engineer,Match,'
+                                     'brightwater-robotics  INC.')
+        self.assertFalse(per_input(spelled)["001"]["p2"])
+
+    def test_p2_none_found(self):
+        """Section 10.2: legal_entity "none found" and a pre-gate match is P2 (input 008)."""
+        row = per_input(self.score(self.sealed))["008"]
+        self.assertEqual((row["pre_gate_classification"], row["legal_entity"], row["p2"]),
+                         ("match", "none found", True))
+        self.assertFalse(row["occupation_error"])
+
+    def test_unresolved_is_match_on_ambiguous_label_not_p2(self):
+        """Section 10.2: legal_entity "Unresolved" is reported as a match on an ambiguous label, not as P2."""
+        result = self.score_variant("unresolved.csv", BRIGHTWATER_ROW,
+                                    '"Brightwater Robotics, Inc.",Robotics Software Engineer,Ambiguous,Unresolved')
+        row = per_input(result)["001"]
+        self.assertEqual((row["p2"], row["match_on_ambiguous_label"], row["correct"]), (False, True, False))
+        self.assertEqual((result["p2_incorrect_matches"], result["match_on_ambiguous_label"], result["p1_correct"]),
+                         (2, 1, 1))
+
+    def test_occupation_error_reported_separately(self):
+        """Section 10.3: match, cited entity equal to legal_entity, label no match (input 006); not P2."""
+        row = per_input(self.score(self.sealed))["006"]
+        self.assertEqual((row["pre_gate_classification"], row["label"], row["cited_entities"]),
+                         ("match", "no match", ["OAKHAVEN FOODS INC"]))
+        self.assertEqual((row["occupation_error"], row["p2"], row["correct"]), (True, False, False))
+
+    def test_p3_and_check_failure_referrals_reported_separately(self):
+        """Section 10.4 (and 9.1)."""
         result = self.score(self.sealed)
+        self.assertEqual(result["p3_model_ambiguous"], 1)
         self.assertEqual(result["referrals"], {"model_ambiguous": 1, "check_failed": 6, "invalid_model_response": 1})
+
+    def test_three_by_three_comparison_with_total(self):
+        """Section 10.6: every disagreement is visible; the table adds up to the employers evaluated."""
+        result = self.score(self.sealed)
+        self.assertEqual(result["comparison"], EXPECTED_COMPARISON)
+        rows = result["comparison"]["rows"]
+        self.assertEqual(sorted(rows), sorted(CLASSES))
+        self.assertTrue(all(sorted(r) == sorted(CLASSES) for r in rows.values()))
+        self.assertEqual(sum(sum(r.values()) for r in rows.values()), result["comparison"]["total"])
+        self.assertEqual(result["comparison"]["total"], result["inputs_scored"])
+        self.assertEqual(sum(rows[c][c] for c in CLASSES), result["p1_correct"])
 
     def test_result_written_only_to_results_run_folder(self):
         """ACTION-SURFACE section 2: evaluation results go to evaluation-results/<run_id>/ only."""
@@ -107,7 +207,8 @@ class ScoreTests(ScoreCase):
     def test_labels_for_other_inputs_are_not_copied(self):
         """Only labels of this run's inputs appear in its results."""
         self.score(self.sealed)
-        self.assertNotIn(EXTRA_LABEL_COMPANY, (self.results / "SEEDED-RUN-1" / "score.json").read_text(encoding="utf-8"))
+        self.assertNotIn(EXTRA_LABEL_COMPANY,
+                         (self.results / "SEEDED-RUN-1" / "score.json").read_text(encoding="utf-8"))
 
     def test_completed_results_are_never_overwritten(self):
         self.score(self.sealed)
@@ -172,10 +273,21 @@ class RefusalTests(ScoreCase):
                            labels_sha256=hashlib.sha256(partial.read_bytes()).hexdigest())
 
     def test_unknown_label_value_refused(self):
-        bad = self.root / "labels-bad.csv"
-        bad.write_text(LABELS.read_text(encoding="utf-8").replace("Ambiguous", "Probably"), encoding="utf-8")
+        bad, digest = self.labels_variant("labels-bad.csv", LUMENFIELD_ROW, "Lumenfield,Data Engineer,Probably,Unresolved")
         with self.assertRaises(score.ScoreRefused):
-            score.load_labels(bad, hashlib.sha256(bad.read_bytes()).hexdigest())
+            score.load_labels(bad, digest)
+
+    def test_old_format_without_legal_entity_refused(self):
+        """Section 10.5: the scorer uses company, posting_title, label and legal_entity."""
+        old = self.root / "labels-old.csv"
+        old.write_text("company,title,label\nLumenfield,Data Engineer,Ambiguous\n", encoding="utf-8")
+        with self.assertRaises(score.ScoreRefused):
+            score.load_labels(old, hashlib.sha256(old.read_bytes()).hexdigest())
+
+    def test_empty_legal_entity_refused(self):
+        bad, digest = self.labels_variant("labels-empty-entity.csv", LUMENFIELD_ROW, "Lumenfield,Data Engineer,Ambiguous,")
+        with self.assertRaises(score.ScoreRefused):
+            score.load_labels(bad, digest)
 
 
 class BoundaryTests(unittest.TestCase):
