@@ -93,7 +93,7 @@ python3 -m sponsorsql ask --db data/fy2026q3.sqlite --qid D2 \
 
 You'll see the answer (40), the SQL, the matching rows, `answer 40 matches 40 matching rows`, and the view's SHA-256 (`713713b8…`), then `Approve, refuse, or defer this answer? [a/r/d]`. Type one letter and press Enter:
 - `a` (approve) writes a report to `outputs/answers/<run id>.md`
-- `r` (refuse) or `d` (defer) writes nothing
+- `r` (refuse) or `d` (defer) skips the answer report; the decision is still saved in the run record under `state/runs/`
 
 It then asks for an optional note; press Enter to skip. The last lines name the run and how it ended (for example `stop = approved_and_exported`), and the run is saved under `state/runs/`.
 
@@ -135,7 +135,7 @@ Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before 
 - **Did not run:**
   - a live `claude -p` call from inside the loop
   - a recount of the other 14 answers from the workbook
-- **In progress:** the stranger run by another person ([STRANGER-RUN.md](STRANGER-RUN.md), part A)
+- **Stranger run:** Aditya, who didn't help build it, followed the README on 2026-12-17 (revision `fc2dc9e9`) and completed every step: 43 tests, checksum match, 437,496 rows, held-out 5/5, failures 10/10, D2 = 40 at the gate (deferred) ([STRANGER-RUN.md](STRANGER-RUN.md), part A)
 
 ## The demo
 
