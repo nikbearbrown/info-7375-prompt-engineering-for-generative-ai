@@ -261,3 +261,24 @@ Every live step and every gate decision needs the student's approval, given in t
 - All 14 postings are open. The 11 Ashby postings are on their boards' listings. The 3 Greenhouse postings each answered 200 with their own job ID.
 - The answers were checked between 20:02:58 and 20:03:03 EST. By rule 11, every gate verdict must therefore come before 02:02:58 EST on 2026-12-16.
 - Record: `runs/2026-12-15-open-1/` (`open-status.json` and the five saved bodies) and `evidence/live/2026-12-15-open-1-console.txt`.
+
+**Gate:** no decision. The four pages (`proposals/2026-12-15-open-1-p1` to `-p4`, issued at 20:03:43 EST on 2026-12-15) expired at 20:03:43 EST on 2026-12-16 (24 hours, rule 11) with no decision in this project. Approvals had to come before 02:02:58 EST on 2026-12-16. The next check is L2.
+
+## 2026-12-17 · L2: the second open-status check, 2026-12-17-open-2
+
+**Asked.** Open-status check request L2 ([REQUEST-L2.md](REQUEST-L2.md)) was committed at 20:18 EST on 2026-12-16 as `9ae8d183`, after L1's pages expired. Its run ID was changed to `2026-12-17-open-2` at 12:03 EST on 2026-12-17 (`36bd98c2`), before any approval. The student sent their 14 gate verdicts first, received by 12:01:50 EST on 2026-12-17; they are recorded with the gate decisions. Claude Code's next message said the approval was still missing, quoted the student's L1 approval as an example, and listed what the new one must include: the run ID `2026-12-17-open-2`, when it may run ("for example now"), at most five read-only requests to the public Greenhouse and Ashby job-board addresses, and verdicts within six hours of the check.
+
+**The student's approval**, received by 12:08:48 EST on 2026-12-17, word for word:
+
+> I approve 2026-12-17-open-2 to run now with at most five read-only requests in total to the public Greenhouse and Ashby job-board addresses, and I’ll submit my gate verdicts within six hours of the check.
+
+**What the approval covers.**
+- **The check:** run ID `2026-12-17-open-2`, with at most five requests in total. Each is a read-only HTTPS GET to one of the public Greenhouse or Ashby job-board addresses in REQUEST-L2's table, the same five as L1.
+- **The command:** `python3 -B -m fineprint liveness --run-id 2026-12-17-open-2 --approve 2026-12-17-open-2:5 --results runs/2026-12-14-heldout-1`.
+- **When:** now. Claude Code's reading: right after this record is committed, on 2026-12-17.
+- **The gate:** the student submits the verdicts within six hours of the check, and `fineprint/gate.py` defers an approval made later (rule 11). The student runs `review` and `gate-decide` in their own terminal. Claude Code fills the student's verdicts into the commands and runs neither (REQUEST-L2, "After the check").
+- **Not part of the approval, because they send no request:** the four proposal pages, the review and the gate decisions.
+- It does not cover any of these:
+  - a third check or a rerun, which needs its own approval;
+  - any call to Claude;
+  - any change to a result, label, prompt or code.

@@ -74,4 +74,6 @@ python3 -B -m fineprint liveness --run-id 2026-12-17-open-2 --approve 2026-12-17
 
 ## The student's approval
 
-Not given yet.
+Received by 12:08:48 EST on 2026-12-17, word for word. [APPROVALS.md](APPROVALS.md) also has it, with the question it answers:
+
+> I approve 2026-12-17-open-2 to run now with at most five read-only requests in total to the public Greenhouse and Ashby job-board addresses, and I’ll submit my gate verdicts within six hours of the check.
