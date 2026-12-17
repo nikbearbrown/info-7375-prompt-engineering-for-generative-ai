@@ -8,7 +8,7 @@ This page lists what Fine Print is built from, what the student wrote and decide
 
 | Source | What it gave Fine Print | Where the record shows it |
 |---|---|---|
-| The student's JS5 folder, `fall-2026/suketh-p/js5-gate-register-run` at commit `41098bdf` | 24 files carried byte for byte: 13 in `jobwatch/` (the parser, filter v0.2, the quote check, the HTTPS GET), 9 test files, 1 variant and the JS5 persona `persona/alex_morgan.json` | [CARRIED.json](CARRIED.json); `scripts/check_carried.py` prints "24 of 24 checks passed" |
+| The student's JS5 folder, `fall-2026/suketh-p/js5-gate-register-run` at commit `41098bdf` | 24 files carried byte for byte: 13 in `jobwatch/` (the parser, filter v0.2, the quote check, the HTTPS GET), 9 test files, 1 variant and the JS5 persona `persona/alex_morgan.json`. On 2026-12-17, the two packet checks in `checks/` and their 2 test files, changed only in their docstrings | [CARRIED.json](CARRIED.json); `scripts/check_carried.py` prints "24 of 24 checks passed". The packet checks' docstrings name the JS5 commit |
 | The October pitch, "Fine Print" (`fall-2026/suketh-p/final-project-film/` at commit `74da159c`, branch `final-project-film-2`) | The project's idea and name | [PROJECT-BRIEF.md at 74da159c](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/74da159c/fall-2026/suketh-p/final-project-film/PROJECT-BRIEF.md); [packet/brief.md](packet/brief.md) |
 | The course: the assignment brief and Chapter 15 | The requirements, the ten packet documents, the three devices | `assignments/assignment-final-project.md` and `chapters/15-supervised-capstone.md` in the course repository |
 | Nine public job boards, each downloaded once on 2026-12-13 (run `2026-12-13-capture-1`) | The 60 sampled postings (30 development, 30 held-out) | [approvals/REQUEST-C1.md](approvals/REQUEST-C1.md); [eval/SAMPLE.md](eval/SAMPLE.md) |
@@ -44,7 +44,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 
 **Claude Code** (model `claude-opus-5-5`, in the Claude desktop app), 2026-12-12 to 2026-12-17. All 157 commits that touch this folder up to `2d2f2006` carry its `Co-Authored-By: Claude Opus 5.5` line, and so does the commit that adds this file (`git log -- fall-2026/suketh-p/final-project`).
 
-- **Code and tests.** Everything under `fineprint/` and `scripts/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 9 test files carried from JS5. It was written test-first from the plans in [design/](design/README.md). One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
+- **Code and tests.** Everything under `fineprint/`, `scripts/` and `checks/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 9 test files carried from JS5. It was written test-first from the plans in [design/](design/README.md), except one gate test added after the code on 2026-12-17 ([packet/gates.md](packet/gates.md), "The gate in code"). One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
 - **The reader's prompt.** `fineprint/prompt.py` and its two changes, fp-2 and fp-3. Claude Code proposed each change. It made each one after the student's answer ([eval/PROMPT-LOG.md](eval/PROMPT-LOG.md)).
 - **Readings that are Claude Code's.** Where the student's answers left a choice, the code follows a choice marked "Claude Code's reading" ([CONTRACT.md](CONTRACT.md), [INTERFACE.md](INTERFACE.md)). The student has not ruled on two of them, listed under "Frozen: fp-3" in [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md):
   - a met preference without rule 3's words changes nothing;
@@ -62,6 +62,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
   - Fresh-copy and fresh-clone runs of the README's commands.
   - The rechecks of saved records.
   - Link and privacy checks.
+  - The packet checks: each packet link's target holds its recorded phrase, and the ten documents are there ([evidence/packet/](evidence/packet/)).
   - The logs are in [evidence/](evidence/test-runs/README.md).
 
 **Claude** (`claude-opus-5-5`, through `claude -p`) read the postings in development runs `dev-2` to `dev-4` and in the held-out run. The single call in `dev-1` failed at sign-in. Its replies are saved in `runs/*/replies/`. Fine Print's code decides from those readings. The model's own view of the outcome is never read ([README.md](README.md)).

@@ -158,13 +158,13 @@ Two of Claude Code's readings have no ruling from the student (APPROVALS.md, D2 
 
 **The commands** ([fineprint/__main__.py](../fineprint/__main__.py)):
 1. `liveness` checks the open status of every held-out result that is not ruled out, inside an approval (G8, G9).
-2. `propose` makes pages of at most 8 postings. They are issued at the computer's time unless `--issued-at` names another, and expire 24 hours after issue. Both open-status checks' `propose` commands used the computer's time ([L2's console](../evidence/live/2026-12-17-open-2-propose-console.txt)).
+2. `propose` makes pages of at most 8 postings. They are issued at the computer's time unless `--issued-at` names another, and expire 24 hours after issue. Both open-status checks' `propose` commands used the computer's time ([L1's console](../evidence/live/2026-12-15-open-1-propose-console.txt), [L2's console](../evidence/live/2026-12-17-open-2-propose-console.txt)).
 3. `review` prints a page and its SHA-256, and writes nothing.
 4. `gate-decide` takes the page, the SHA-256, a verdict per posting, any acknowledgements and the approver's name. Its decision time is the computer's clock. There is no option to set it.
 
 **What a page shows**, per posting: the title, the verdict key, the location field, the address, the capture time, the text's SHA-256, the open status with its evidence file, how the reading ended, Fine Print's decision, code's reasons with their quotes, every flag and every "I cannot tell", and what the reader recorded. It does not show the posting's full text. The page also shows the SHA-256 of the whole proposal, so any change to the proposal changes the page and its fingerprint.
 
-**The rules and the tests that pin them.** The tests use SIMULATED postings ([tests/test_fp_gate.py](../tests/test_fp_gate.py), [tests/test_fp_gate_cli.py](../tests/test_fp_gate_cli.py), [tests/test_contract_student.py](../tests/test_contract_student.py)).
+**The rules and the tests that pin them.** Claude Code's two gate test files use SIMULATED postings ([tests/test_fp_gate.py](../tests/test_fp_gate.py), [tests/test_fp_gate_cli.py](../tests/test_fp_gate_cli.py)). The student's [tests/test_contract_student.py](../tests/test_contract_student.py) makes up its own posting, unlabelled, under the board name `greenhouse/anthropic`.
 
 | Rule 11, as code enforces it | Test |
 |---|---|
@@ -184,6 +184,7 @@ Two of Claude Code's readings have no ruling from the student (APPROVALS.md, D2 
 | Every decision is logged, never rewritten | `test_every_decision_is_logged_never_rewritten` |
 | The page shows what the decision rests on | `test_page_shows_what_the_decision_rests_on` |
 | The decision time is the computer's clock | `test_gate_decide_uses_the_wall_clock_and_prints_the_outcome` |
+| A decision time that cannot be read is not accepted | `test_unreadable_decision_time_is_not_accepted`, added on 2026-12-17 after the code; it passed on its first run ([log](../evidence/test-runs/2026-12-17-decision-time-test.txt)) |
 
 **Not accepted.** Nothing is shortlisted, and the decision is still logged, when:
 - the SHA-256 is not the page's;

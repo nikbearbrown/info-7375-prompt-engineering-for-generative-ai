@@ -65,7 +65,7 @@ git sparse-checkout set fall-2026/suketh-p/final-project
 cd fall-2026/suketh-p/final-project
 ```
 
-In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) and [at `2d2f2006`](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), each printed `exit=0`. The README says the folder's files are about 16 MB. The clone at `2d2f2006` measured `16M` with `du`, and the folder's 545 files hold 15.70 MB. The earlier clone measured `12M`.
+In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) and [at `2d2f2006`](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), each printed `exit=0`. The README says the folder's files are about 16 MB. The clone at `2d2f2006` measured `16M` with `du`, and the folder's 545 files hold 15.70 MB ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). The earlier clone measured `12M`.
 
 ### 2.4 Check it (no network, no Claude)
 
@@ -73,7 +73,7 @@ In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-
 python3 -B -m unittest
 ```
 
-The last line should be `OK`. In the two recorded clones, the line before it was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`.
+The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`.
 
 ```bash
 python3 -B -I scripts/check_carried.py
@@ -153,7 +153,7 @@ SHA-256 of this page: 9c04a445bce6ad9fe1fc3fdcc632b935cfb00852945ea84bca4918aac9
 
 That is the fingerprint recorded for this page in `proposals/decisions.jsonl`. Pages `-p2` to `-p4` work the same way.
 
-`gate-decide` is not part of a reproduction. It is the student's decision. On these four pages it would be refused as "already decided", and from 2026-12-18T17:10:00Z also as "proposal expired". [fineprint/gate.py](../fineprint/gate.py) appends every decision, refused or not, to `proposals/decisions.jsonl`.
+`gate-decide` is not part of a reproduction. It is the student's decision. On these four pages it would be refused as "already decided", and after 2026-12-18T17:10:00Z also as "proposal expired". [fineprint/gate.py](../fineprint/gate.py) appends every decision, refused or not, to `proposals/decisions.jsonl`.
 
 ### 2.7 What a fresh clone cannot repeat
 
@@ -162,6 +162,8 @@ That is the fingerprint recorded for this page in `proposals/decisions.jsonl`. P
 - **The labels and the student's decisions.** A GPT-based desktop workspace assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4). The approvals and the gate verdicts are the student's.
 
 ### 2.8 Fresh runs on record
+
+Where a log does not name its commit, its Python or the push before it, its row in [evidence/test-runs/README.md](../evidence/test-runs/README.md) does.
 
 | What | Commit | Python | Record |
 |---|---|---|---|
@@ -212,7 +214,7 @@ Where the code holds each part:
 - **Check who gave an approval.** A live command runs when its `--approve` value names the run and a limit. A gate decision is accepted when the approver's name matches as text. That the student gave each approval is recorded in [approvals/APPROVALS.md](../approvals/APPROVALS.md), not checked by code. The 15 December batch shows why that matters ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 - **Govern Claude's own connections.** The `claude` command connects on its own. `NetworkPolicy` does not cover it; only the call limits and the day cap bound it.
 - **Recheck postings after the open-status check.** The 14 postings were last found open between 12:09:32 and 12:09:38 on 2026-12-17 ([eval/LIMITS.md](../eval/LIMITS.md), point 9).
-- **Ask for a verdict on an exclusion.** A ruled-out posting appears on the page as "ruled out: no verdict needed". The student may defer it to move it to review, and an approve on it is refused ([casebook](../eval/controlled-failure/README.md), part 6).
+- **Ask for a verdict on an exclusion.** A ruled-out posting appears on the page as "ruled out: no verdict needed". The student may defer it to move it to review, and an approve on it is refused ([casebook](../eval/controlled-failure/README.md), part 6; [gates.md](gates.md), "The gate in code").
 - **Read for anyone but Alex** ([eval/LIMITS.md](../eval/LIMITS.md), point 5).
 - **Use lookups in any live run so far.** Every model run approved 0 lookups (each run's `RESULTS.md`).
 - **Run on a recorded Windows or Linux system.** The README names macOS as the tested system.

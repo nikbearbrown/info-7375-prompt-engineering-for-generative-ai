@@ -15,7 +15,7 @@ These existed before the build. All times are EST.
 | The October pitch, [PROJECT-BRIEF.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/8e244c3c/fall-2026/suketh-p/final-project-film/PROJECT-BRIEF.md) | Its header says Claude Code drafted it from the student's A3 record, and that §2's alternatives, §5's background rule and §7 are from the student's own answers | committed 2026-10-14 (`8e244c3c`) |
 | [design/DESIGN.md](../design/DESIGN.md) | Claude Code's. The student never approved it as a whole | first written by 11:58 on 2026-12-12 |
 | [The Phase 1 plan](../design/plans/2026-12-13-phase-1-foundation.md), 9 tasks | Claude Code's | 12:07 on 2026-12-13 |
-| The student's twelve rules and five test cases, [CONTRACT.md](../CONTRACT.md) | The student's | received 13:21:43 on 2026-12-13; committed 14:04 (`bdaab510`) |
+| The student's twelve rules and five test cases, [CONTRACT.md](../CONTRACT.md) | The student's | received 13:21:43 on 2026-12-13; the rules committed 14:04 (`bdaab510`), the test cases 14:07 (`f7454d36`) |
 | [Capture request C1](../approvals/REQUEST-C1.md) | Claude Code's | 13:20 on 2026-12-13 (`9687b998`) |
 | [The Phase 2 plan](../design/plans/2026-12-13-phase-2-agent.md), 14 tasks and a Runs section | Claude Code's, drafted by a background agent | 14:42 to 15:03 on 2026-12-13, updated at 15:30 |
 | [The premortem](pre-mortem.md) | The student's | received 13:21:43 on 2026-12-13; committed 15:28 (`5eb5ed34`) |
@@ -48,14 +48,14 @@ Each step names what it needed, its limits, its evidence and how it ended.
 |---|---|---|---|---|---|
 | 1 | Phase 1, the code and then request C1, 2026-12-13, 12:09 to 13:20 | DESIGN.md, the Phase 1 plan, the go-ahead taken at 12:07 | offline; each test committed before its code | `f30bed79` to `9687b998`; [test logs](../evidence/test-runs/README.md) | 9 tasks done |
 | 2 | Capture C1, 13:37:45 to 13:37:57 | step 1; G1 | 9 requests, 10 s each, 180 s in all | `2efae4e2`; [console](../evidence/live/2026-12-13-capture-1-console.txt) | 9 of 9 boards answered; 3,566 postings |
-| 3 | Seen list, sample and label page, 13:50 to 13:55 | step 2 | offline; seed `20261213` | `48a36e87`, `8fc3011f`, `35831f67`; [sample log](../evidence/sample/2026-12-13-sample.txt) | 60 postings: 30 development, 30 held-out |
+| 3 | Seen list, sample and label page, 13:50 to 13:55 | step 2 | offline; seed `20261213` | `48a36e87`, `8fc3011f`, `35831f67`; [sample log](../evidence/sample/2026-12-13-sample.txt) | 60 postings: 30 development, 30 held-out ([eval/SAMPLE.md](../eval/SAMPLE.md)) |
 | 4 | The student's contract, tests and premortem, 14:04 to 15:29 | the student's message of 13:21:43 | none | `bdaab510`, `f7454d36`, `80dfb316` ([5 failing tests](../evidence/test-runs/2026-12-13-contract-student-RED.txt)), `5eb5ed34`, `a04adb82`, `6103384c` | committed before any Phase 2 code |
 | 5 | Phase 2 code, Tasks 1 to 13, 15:45 to 21:30 | step 4 | offline; tests first | `ff2336b9` to `1dd7435b`; [test logs](../evidence/test-runs/README.md) | 13 tasks done |
 | 6 | A fresh review of Tasks 1 to 13, then its fixes, 21:52 to 23:02 | step 5 | tests first | [the Phase 2 plan's last section](../design/plans/2026-12-13-phase-2-agent.md); `5c779c6b` to `261f79b3` | 8 fixes and a follow-up to fix 4; Task 14 moved before the development run |
 | 7 | The controlled-failure command, 2026-12-14, 09:50 to 09:55 | step 5 | no model call, no request | `bb46cfa6`, `10b9b9f8` | done |
 | 8 | The labels, 10:07 | the label page (step 3) | filled by a GPT-based desktop workspace assistant at the student's request; committed before any run | `8d8d0366` (60 labels), `bfbf4076` (CF1) | done |
-| 9 | The controlled failure, the recovery and the control, 10:09 to 10:16 | steps 4, 7 and 8; G2 | PLANTED replies on a SYNTHETIC posting; no model call | [the casebook](../eval/controlled-failure/README.md) | caught by label CF1; rule 3 widened; the control still ruled Alex out |
-| 10 | D1, run `2026-12-14-dev-1`, 10:49:07 to 10:49:08 | steps 8 and 9; G3 | 120 calls; 150 calls a UTC day | `ec986d2a`; [console](../evidence/live/2026-12-14-dev-1-console.txt) | stopped at its first call: the `claude` sign-in had expired |
+| 9 | The controlled failure, the recovery and the control, 10:09 to 10:16 | steps 4, 7 and 8 | PLANTED replies on a SYNTHETIC posting; no model call | [the casebook](../eval/controlled-failure/README.md) | caught by label CF1; rule 3 widened, which the student accepted by 10:48 (G2); the control still ruled Alex out |
+| 10 | D1, run `2026-12-14-dev-1`, 10:49:07 to 10:49:08 | steps 8 and 9; G3 | 120 calls; 150 calls a UTC day | `ec986d2a`; [console](../evidence/live/2026-12-14-dev-1-console.txt); [approvals/APPROVALS.md](../approvals/APPROVALS.md), D1 | stopped at its first call: the `claude` sign-in had expired |
 | 11 | D1's rerun, `2026-12-14-dev-2`, 14:21:29 to 14:24:43 | the student's new sign-in; G4 | 119 calls | `648da2f8`; score `e453fe54`, [DEV-1.md](../eval/DEV-1.md) | FAIL: 13 of 18 agree (17 needed) |
 | 12 | Prompt fp-2, then D2, `2026-12-14-dev-3`, 16:00:46 to 16:03:50 | "Yes, make both"; G5 | 119 calls | `428c76e9`, `39baa947`; score `8b7fb03b`, [DEV-2.md](../eval/DEV-2.md) | FAIL: 16 of 18 |
 | 13 | Prompt fp-3, then D3, `2026-12-14-dev-4`, 17:35:09 to 17:38:19 | "Build it"; G6 | 89 calls | `948c7d9b`, `98516a40`; score `9fe4f9a3`, [DEV-3.md](../eval/DEV-3.md) | 17 of 18, the 17 needed |
@@ -63,7 +63,7 @@ Each step names what it needed, its limits, its evidence and how it ended.
 | 15 | The six deliberate cases, picked and run at 18:12 | G7 | PLANTED replies; no model call | `dbeb2826`; the run committed as `7d7f4fcc` | 6 of 6 planted faults caught |
 | 16 | H1, `2026-12-14-heldout-1`, 2026-12-15, 09:43:55 to 09:47:21 | steps 14 and 15; G7 | 120 calls; each posting read once | `7f6fe283`; score `216d4e85`, [REPORT.md](../eval/REPORT.md) | FAIL: 17 of 19 agree (18 needed). The result stands |
 | 17 | The replay on four Pythons, 09:50 | step 16 | no model call, no request | `f0caa376`; [log](../evidence/test-runs/2026-12-15-replay-fresh-copies.txt) | the same 30 decisions on 3.10, 3.12, 3.13 and 3.14 |
-| 18 | The README's commands in a fresh copy, 10:03 to 10:13 | step 17 | none | `3819abd2`, `a51971bb`, `63844bc8`, `05df278d`, `b6b8149d`; [fresh clone](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) | one failing test found and fixed; the README corrected |
+| 18 | The README's commands in a fresh copy, 10:03 to 10:13 | step 17 | none | `3819abd2`, `a51971bb`, `63844bc8`, `05df278d`, `b6b8149d`; [first fresh copy](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-1.txt), [fresh clone](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) | one failing test found and fixed; the README corrected |
 | 19 | L1, `2026-12-15-open-1`, 20:02:57 to 20:03:04; its four pages at 20:03:43 | step 16; G8 | 5 requests | `65ff5e8c`, `2bf3207a` | all 14 postings open. The pages expired at 20:03:43 on 2026-12-16 with no decision in this project |
 | 20 | The stranger run: the classmate's session, scheduled for 1 p.m. on 2026-12-15. The walkthrough sent that evening came from the student's GPT-based desktop workspace assistant | step 18 | a clean local copy at `2232bbc2` | `44bedb13`; [STRANGER-RUN.md](../STRANGER-RUN.md) | the README gained a retry value beside three commands. What the classmate ran is unconfirmed |
 | 21 | L2, `2026-12-17-open-2`, 12:09:31 to 12:09:38; its four pages at 12:10:00 | G9 | 5 requests | `c2b2427e`, `a335d1fa` | all 14 postings open |
@@ -125,7 +125,7 @@ Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` 
 
 **The score** fails a run by the student's rule 10 ([CONTRACT.md](../CONTRACT.md)). It failed dev-2, dev-3 and the held-out run.
 
-**The gate** accepts a decision only when every rule 11 check holds. [gates.md](gates.md) lists each refusal and the test that pins it.
+**The gate** accepts a decision only when its checks on the whole page pass: the page's SHA-256, the sole approver, the 24 hours, one decision per page, a readable decision time, and verdicts on postings the page holds. Inside an accepted decision, a posting whose open status is stale, or whose sponsorship unknown is not acknowledged, is deferred, not shortlisted. [gates.md](gates.md) lists each refusal and the test that pins it.
 
 **Never.** There is no code path to apply, email, message or log in ([action-surface-map.md](action-surface-map.md)).
 

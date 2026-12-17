@@ -42,7 +42,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - The run's limits have tests too: `test_call_limit_stops_with_budget_exhausted`, `test_day_cap` and `test_time_limit_stops_incomplete` ([tests/test_fp_run.py](../tests/test_fp_run.py)).
   - In live use, dev-1's first posting ended call-failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
 - **Check.** All 383 tests passed on Python 3.10, 3.12, 3.13 and 3.14 ([log](../evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)).
-- **Decision owner.** The student, who set each run's call limit in their approval ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
+- **Decision owner.** The student, who approved each run and its call limit. Claude Code proposed each limit in its request ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
 - **Residual gap.** Four live runs finished: dev-2, dev-3, dev-4 and the held-out run. In all of them, each of the 120 postings ended resolved after one call, with no refusal and no lookup (each run's `RESULTS.md` and `results.json`). So escalated, budget-exhausted, model-error and refused were reached only in tests and PLANTED runs. Only call-failed happened live, once, in dev-1.
 
 ### 1.2 The tool policy is enforced in code
@@ -79,7 +79,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Residual gap.**
   - The labels are a GPT-based assistant's readings, not a person's. What Fine Print agreed with is, in the student's words, "the committed assisted labels" ([transfer-reflection.md](transfer-reflection.md)). No person labelled the postings ([eval/LIMITS.md](../eval/LIMITS.md), points 7 and 8).
   - The generated files are not in the repository. The byte-for-byte match is the student's statement.
-  - The timestamps show when the labels were fixed, not how. What the assistant was given beyond what the student names is not recorded. The student had seen the sample's overall counts, and no Fine Print output existed yet ([README.md](../README.md), "Labels").
+  - The timestamps show when the labels were fixed, not how. What the assistant was given beyond what the student names is not recorded. The student had seen the sample's overall counts, and no Fine Print output existed yet ([README.md](../README.md), the "Labels." point under "Where it stands").
   - Claude Code had seen all 60 labels, held-out included, when it drafted the prompt changes ([eval/LIMITS.md](../eval/LIMITS.md), point 8).
 
 ### 1.4 The held-out run fails rule 10: 17 of 19 scored rows agree, with 18 needed
@@ -197,8 +197,8 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Mechanism.** The README's commands, run exactly as written.
 - **Evidence.**
   - The [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt), at `05df278d`, with Python 3.12.7: every command printed `exit=0`.
-  - The [second fresh-clone log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), at `2d2f2006` after the push of 12:25 on 2026-12-17, with Python 3.12.7: every command printed `exit=0` again.
-  - The [fresh-copy log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt), at `63844bc8`.
+  - The [second fresh-clone log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), at `2d2f2006` after the push of 12:25 on 2026-12-17 ([evidence/test-runs/README.md](../evidence/test-runs/README.md)), with Python 3.12.7: every command printed `exit=0` again.
+  - The [fresh-copy log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt). The log does not name its commit; its row in [evidence/test-runs/README.md](../evidence/test-runs/README.md) gives `63844bc8` and Python 3.12.7.
   - The walkthrough in [STRANGER-RUN.md](../STRANGER-RUN.md), received in the student's message by 20:22 on 2026-12-15, from a clean-copy check at `2232bbc2` with Python 3.13.3. The student's GPT-based desktop workspace assistant ran it, through `exec_command` (the student, 2026-12-17). It says 383 tests passed, all 24 checks passed, the replay reproduced the 30 decisions, the score printed the expected FAIL, and all 6 planted faults were caught. On 2026-12-17 the student placed it here, with the reproducibility evidence, and not under 1.13.
 - **Check.** The line each command printed, against the line the README says to expect.
 - **Decision owner.** None named in the record. Claude Code ran the three logged checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)), and the student's GPT-based desktop workspace assistant ran the clean-copy check.
@@ -207,7 +207,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - The last recorded clone is at `2d2f2006`. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
   - The README names macOS as the tested system. No run on Windows or Linux is recorded. The Windows lines rest on tests run on macOS (`tests/test_fp_portable.py`, [log](../evidence/test-runs/2026-12-13-windows-GREEN.txt)).
 
-### 1.13 A classmate ran Fine Print from the README
+### 1.13 A classmate's session with Fine Print
 
 - **Mechanism.** A stranger run by a classmate who did not help build Fine Print ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 - **Evidence.**
@@ -313,7 +313,7 @@ gate-decide 2026-12-17-open-2-p1: accepted at 2026-12-17T17:11:29Z by Suketh Red
 
 Claude Code ran the three network commands above on the student's machine, each after the student's approval was committed.
 
-Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../approvals/APPROVALS.md). Each named a model that does not exist, so no model output was possible. They ran by 10:52 and at 11:40:29 and 11:41:56 on 2026-12-14, and at 09:43:48 on 2026-12-15. No log of them is in the repository.
+Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../approvals/APPROVALS.md). The checks by 10:52 and at 11:40:29 and 11:41:56 on 2026-12-14 named a model that does not exist, so no model output was possible. APPROVALS.md calls the one at 09:43:48 on 2026-12-15 "a zero-cost sign-in probe"; Claude Code's working notes, which are not in the repository, record that it was answered with a 404 at no cost. No log of them is in the repository.
 
 ## Still open
 

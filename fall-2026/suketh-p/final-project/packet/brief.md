@@ -29,7 +29,7 @@ The student must confirm that these lines still state the need, or correct them.
 
 ### What changed since October
 
-The README's section "What changed since the October pitch" has the full list ([README.md](../README.md)). In short:
+The README's section "What changed since the October pitch" has the full list ([README.md](../README.md)). In short, with the bar, which that list does not name:
 - **Alex.** The pitch already planned "a fictional profile". On 2026-12-13 the student asked for a made-up background in place of details from their résumé ([design/DESIGN.md](../design/DESIGN.md), section 5.2). Their Frictional entry 1 says: "I asked for a fictional background for Alex." ([FRICTIONAL.md](../FRICTIONAL.md)). The file is [persona/alex_background.json](../persona/alex_background.json). Two values in it, the degree and the location, are the student's own, kept only in a common form, because the student's rules are written around them (the file's `sources`).
 - **Claude chooses, code decides.** The student chose "Option 2: Claude chooses" on 2026-12-12 ([design/DESIGN.md](../design/DESIGN.md), section 4).
 - **Boards.** The pitch named Greenhouse, Lever and Ashby. The build reads Greenhouse and Ashby only (`ALLOWED_HOSTS` in [fineprint/policy.py](../fineprint/policy.py)). Nine boards were captured once, on 2026-12-13.
@@ -42,7 +42,7 @@ The README's section "What changed since the October pitch" has the full list ([
 - **The owner is the student**, Suketh Reddy Produtoor. The need is theirs (the pitch's §7). So are the rules ([CONTRACT.md](../CONTRACT.md)), every live approval and every gate verdict ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). The 60 labels were committed as the file the student gave in the chat (`8d8d0366`, 10:07 EST on 2026-12-14). A GPT-based desktop workspace assistant filled them at the student's request ([SOURCES.md](../SOURCES.md), section 4).
 - **The gate accepts one approver**, the student: rule 11 says "I’m the sole approver.", and [fineprint/gate.py](../fineprint/gate.py) refuses any other name (`SOLE_APPROVER`).
 - **Consent.** The student chose this project on 2026-12-12; [design/DESIGN.md](../design/DESIGN.md), section 1, names the choice "Fine Print, finished". Each live step ran only after a reply from the student approving it, recorded word for word in [approvals/APPROVALS.md](../approvals/APPROVALS.md): the capture (C1), five model runs (D1, D1's rerun, D2, D3 and H1) and two open-status checks (L1 and L2). That file says: "An approval covers what it names and nothing more." Claude Code ran each of those steps on the student's machine, after the approval was committed ([action-surface-map.md](action-surface-map.md)).
-- **Who built it.** Claude Code wrote the prompt, most documents, and all the code except the student's tests. The parts that are the student's alone are listed in [design/DESIGN.md](../design/DESIGN.md), section 5.12, "Who writes what".
+- **Who built it.** Claude Code wrote the prompt, most documents, and all the code except the student's tests. What the student wrote and decided is listed in [SOURCES.md](../SOURCES.md), section 2. The design's plan for the split is [design/DESIGN.md](../design/DESIGN.md), section 5.12, "Who writes what". The record departs from that plan: an assistant filled the labels ([SOURCES.md](../SOURCES.md), section 4), and Claude Code assembled [STRANGER-RUN.md](../STRANGER-RUN.md).
 
 ## Who is affected
 
@@ -78,7 +78,7 @@ Two more conditions come from the contract: nothing is shortlisted without the s
 
 - **Applying, emailing, messaging or logging in.** The pitch's §5 says "it will never apply, email, message or log in", and rule 12 forbids each.
 - **Advice on work authorization or visas.** The pitch's §5: "no legal advice, no visa predictions".
-- **Claims beyond the sample**, such as other boards or other applicants ([eval/LIMITS.md](../eval/LIMITS.md), points 4 and 5). The 60 postings come from five boards, mostly OpenAI's, and every one passed the filter's role and level rules ([eval/SAMPLE.md](../eval/SAMPLE.md)).
+- **Claims beyond the sample**, such as other boards or other applicants ([eval/LIMITS.md](../eval/LIMITS.md), points 4 and 5). The 60 postings come from five boards, mostly OpenAI's (point 4), and every one passed the filter's role and level rules ([eval/SAMPLE.md](../eval/SAMPLE.md)).
 - **Reading sites other than the two public job-board APIs.** [design/DESIGN.md](../design/DESIGN.md), section 3: "no LinkedIn, no scraping of HTML pages".
 - **Training or fine-tuning a model** (the same section).
 

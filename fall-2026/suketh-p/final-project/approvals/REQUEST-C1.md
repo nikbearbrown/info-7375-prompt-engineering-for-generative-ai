@@ -72,3 +72,5 @@ python3 -B -m fineprint collect --run-id 2026-12-13-capture-1 --approve 2026-12-
 ## The student's approval
 
 (The student's words, with the date and time they were received.)
+
+Added by Claude Code on 2026-12-17: this section was never filled in. The student's approval of C1 is in [APPROVALS.md](APPROVALS.md), "C1: one download of nine public job boards", word for word. It was committed at 13:30:57 EST on 2026-12-13, before the run started at 13:37:45.

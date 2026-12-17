@@ -337,3 +337,18 @@ What this changes, and what it does not (Claude Code):
 - The gate's own records stay as written. `proposals/decisions.jsonl` and `shortlist/shortlist.json` still show L01 approved and shortlisted at 12:11:29 EST on 2026-12-17. The gate accepts one decision per page ("already decided"), so the correction sits beside the receipt, not in it.
 - The working shortlist is the gate's 9 minus L01: 8 postings ([shortlist/README.md](../shortlist/README.md)).
 - The labels and the score do not change. The held-out run still scores 17 of 19 against the labels committed on 2026-12-14.
+
+
+## 2026-12-15 to 2026-12-17 · Pushes to GitHub
+
+Recorded by Claude Code on 2026-12-17 from its working notes, which are not in the repository. Each push sent the branch `final-project` to the student's fork on GitHub, and only after the student's go-ahead: a reply button they clicked in the chat. Each push after the first moved the branch forward from the one before; none was forced. Claude Code's notes record no other push.
+
+| Pushed (EST) | Commits | The student's go-ahead |
+|---|---|---|
+| 2026-12-15, 10:12:06 | the new branch, at `05df278d` | "Push it" |
+| 2026-12-15, 10:47:24 | `05df278d..b6b8149d` | "Push it" |
+| 2026-12-15, 12:32:35 | `b6b8149d..2232bbc2` | "Push it" |
+| 2026-12-17, 12:25:16 | `2232bbc2..2d2f2006` | "Push it" |
+| 2026-12-17, 13:43:03 | `2d2f2006..ee94435c` | "Push them" |
+
+A later push is not in this table. The final commit named in Canvas is the one GitHub holds at submission.

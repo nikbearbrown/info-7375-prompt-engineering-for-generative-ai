@@ -1,6 +1,6 @@
 # Transfer reflection
 
-The student's reflection, received by 13:21:04 EST on 2026-12-17 and copied word for word. It replaces their first version, received by 12:49:52 EST that day (commit `088ca966`). Claude Code added only this note, and changed the target of the first link: in the same message the student asked for evidence row 1.3 to be updated, and its heading changed. The student says an assistant helped draft their 17 December responses ([SOURCES.md](../SOURCES.md), section 4).
+The student's reflection, received by 13:21:04 EST on 2026-12-17 and copied word for word. It replaces their first version, received by 12:49:52 EST that day (commit `088ca966`). Claude Code added only this note, and changed the target of the "Rows 1.3 and 1.4" link: in the same message the student asked for evidence row 1.3 to be updated, and its heading changed. The student says an assistant helped draft their 17 December responses ([SOURCES.md](../SOURCES.md), section 4).
 
 ## What Claude produced
 
