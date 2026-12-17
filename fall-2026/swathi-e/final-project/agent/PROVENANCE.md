@@ -27,3 +27,23 @@ they are left unchanged here. Adaptation to packet/GATES.md happens in later com
   `a6f5b30d3263779c7641be21e2fa85d04a0e582411294682b86a736dda1d1fb3`. The unchanged copy is in commit `5d8e47f1`.
 - `agent/js3/__init__.py` and `agent/js3/descriptions.py` were deleted: the
   adapted gate.py no longer imports them. They remain in commit `5d8e47f1`.
+
+## JS4 files copied unchanged (2026-12-17)
+
+Copied unchanged on 2026-12-17 from branch `js4-plan-evidence-memory-swathi-e`,
+commit `07bf7f9a75a7af3095df42b7bf2f8b67fe0f9e7f`, folder
+`fall-2026/swathi-e/js4-plan-evidence-memory/`, with `git show <commit>:<path>`.
+Each copy was checked byte-identical to the source with `cmp`.
+
+| File here | Source path | SHA-256 before (source) | SHA-256 after (copy) |
+|---|---|---|---|
+| `agent/policy.py` | `agent/policy.py` | `cc756d46844e5b5d43b914e20bd02eeb283a82a4d51ab3a09c305f88730506ed` | `cc756d46844e5b5d43b914e20bd02eeb283a82a4d51ab3a09c305f88730506ed` |
+| `agent/memory.py` | `agent/memory.py` | `4c85bcab1c6f6fc43f6501b835049df403f8602d05f918db46b76b746d268b2c` | `4c85bcab1c6f6fc43f6501b835049df403f8602d05f918db46b76b746d268b2c` |
+| `agent/formats.py` | `agent/formats.py` | `b43d8e8f53f4624bb2bce2937c299a3113ee240a648584822c51aa4dc4546225` | `b43d8e8f53f4624bb2bce2937c299a3113ee240a648584822c51aa4dc4546225` |
+
+`agent/formats.py` is copied because `policy.py` and `memory.py` import it. The
+docstrings inside the copied files still describe JS4; they are left unchanged
+here. Adaptation to packet/PLAN.md and packet/ACTION-SURFACE.md happens in later
+commits, after the milestone-1 tests (packet/PLAN.md section 8). Only the
+NetworkGuard pattern from JS4 `agent/run.py` will be reused; `run.py` itself is
+not copied (packet/PLAN.md section 8, decision 14).
