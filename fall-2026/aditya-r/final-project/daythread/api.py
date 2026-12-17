@@ -1,6 +1,6 @@
 """Stable interface that Aditya's acceptance tests call.
 
-STATUS (2026-12-16): interface v0.4, pre-build stubs. Every DayThread method
+STATUS (2026-12-17): interface v0.5, pre-build stubs. Every DayThread method
 raises NotImplementedError. Nothing here decides behaviour: the rules the
 implementation must satisfy are Aditya's contract in ../packet/gates.md and his
 tests in ../tests/acceptance/. This file fixes names, inputs, return shapes and
@@ -11,7 +11,11 @@ accepted on 2026-12-16 with his clarifications on expiry (G3) and display record
 (G4). v0.4 (2026-12-16 22:35 EST, Aditya's decisions): decide() requires the exact
 snapshot_request_id (a signature change Aditya approved); decide(approve) at or
 after expires_at raises "approval_expired"; only a material revision creates a
-new proposal; defer re-queues without extending expiry.
+new proposal; defer re-queues without extending expiry. v0.5 (2026-12-17,
+Aditya's decisions on the test worksheet): unscored sentences are kept as
+needs_review; an exact action payload schema with "payload_not_allowed";
+run_session budgets (C8), trace entries, budget_remaining and one retry for
+TransientCheckerError (defaults added; no existing argument changed).
 Changing a signature needs Aditya's agreement and a dated FRICTIONAL.md entry.
 Drafted by Claude (Opus 5.5) as scaffolding.
 
@@ -33,6 +37,13 @@ from typing import Callable, Literal, Protocol, Sequence
 Decision = Literal["approve", "refuse", "defer"]
 
 DEFAULT_APPROVAL_VALIDITY = timedelta(hours=24)  # Aditya, 2026-12-16 (G3)
+MAX_TURNS = 20         # Aditya, worksheet C8: turns per session, all speakers
+MAX_TOOL_CALLS = 40    # Aditya, worksheet C8: tool calls per session, retries included
+
+# v0.5 action policy (INTERFACE.md section 4). Exact; nothing else is accepted.
+ALLOWED_TARGETS = ("internal:care-team-queue",)
+ALLOWED_ACTION_TYPES = ("schedule_follow_up",)
+PAYLOAD_KEYS = ("client_id", "concern_type", "observation_ids", "due_day", "message")
 
 _STUB = "pre-build stub: DayThread is not implemented yet (see packet/plan.md)"
 
@@ -47,6 +58,12 @@ class _Coded(Exception):
 
 class PermissionDenied(_Coded):
     """The application's policy forbids the operation (e.g. code "raw_append_only")."""
+
+
+class TransientCheckerError(Exception):
+    """v0.5: raised by a checker for a temporary failure. run_checks reports it as
+    check_failed with reasons ("checker_transient",); run_session retries it once.
+    Any other exception from a checker is permanent and never retried."""
 
 
 class ContractViolation(_Coded):
@@ -207,7 +224,16 @@ class DayThread:
         Automatic evidence (Aditya, 2026-12-17; INTERFACE.md section 7): for each
         sentence that produces a review item, stores one H2-verified observation
         (quote = the exact sentence, its span, interpretation "automatic: sentence
-        flagged by run_checks") and uses it as that item's evidence."""
+        flagged by run_checks") and uses it as that item's evidence.
+        v0.5 (Aditya, 2026-12-17; INTERFACE.md section 7): on verified raw input
+        with no checker (status "incomplete", reasons ("checker_missing",)) or a
+        raising checker (status "check_failed", reasons ("checker_failed",) or
+        ("checker_transient",)), every client sentence is still returned with
+        model_score=None, model_flag=None and final="needs_review"; never
+        "no_concern". No review items, proposals or receipts. Raw integrity
+        failure: "check_failed", ("raw_integrity_failed",), no sentence rows.
+        The report is stored, so inspect_session returns it. After a "complete"
+        report, run_checks returns the stored report without calling the checker."""
         raise NotImplementedError(_STUB)
 
     def inspect_session(self, session_id: str) -> CheckReport:
@@ -260,8 +286,15 @@ class DayThread:
         The old proposal becomes "superseded" with its deadline unchanged.
         No-op (nothing given, or identical values): returns the SAME proposal id,
         records nothing, and leaves expires_at unchanged; it never resets the clock.
-        Raises PermissionDenied("target_not_allowed") for a target outside the
-        allowlist."""
+        payload, when given, replaces the whole payload.
+        v0.5 refusals (Aditya, 2026-12-17; INTERFACE.md section 4), checked in this
+        order before anything is compared or stored:
+        PermissionDenied("target_not_allowed") for any target not in ALLOWED_TARGETS;
+        PermissionDenied("payload_not_allowed") for a payload that breaks the exact
+        schema (extra or missing keys, wrong types, another client, unknown
+        observations, a destination in the message). A refusal changes no
+        proposal, decision, snapshot, digest or receipt; the original proposal and
+        any valid approval of it stay usable."""
         raise NotImplementedError(_STUB)
 
     def list_proposals(self) -> tuple[dict, ...]:
@@ -276,7 +309,8 @@ class DayThread:
         """Never raises for a policy refusal. Returns executed=False with reason
         no_decision | refused | deferred | stale_digest | superseded_proposal |
         approval_expired (now >= expires_at) | already_executed |
-        raw_integrity_failed | unknown_proposal."""
+        raw_integrity_failed | unknown_proposal | target_not_allowed |
+        payload_not_allowed (v0.5: the stored action is re-validated)."""
         raise NotImplementedError(_STUB)
 
     def receipts(self) -> tuple[dict, ...]:
@@ -284,6 +318,17 @@ class DayThread:
 
     # Bounded loop
     def run_session(self, client_id: str, session_id: str, day: str,
-                    turns: Sequence[Turn], *, max_turns: int,
-                    max_tool_calls: int) -> RunResult:
+                    turns: Sequence[Turn], *, max_turns: int = MAX_TURNS,
+                    max_tool_calls: int = MAX_TOOL_CALLS) -> RunResult:
+        """v0.5 (Aditya, worksheet C8 and 2026-12-17; INTERFACE.md section 9).
+        Raises ContractViolation, recording nothing: "invalid_budget" unless
+        1 <= max_turns <= MAX_TURNS and 1 <= max_tool_calls <= MAX_TOOL_CALLS;
+        "no_turns" for an empty turns list; "session_exists".
+        Tool calls (1 each): record_turn per turn, verify_raw once, run_checks per
+        attempt. One retry, only when run_checks reports ("checker_transient",).
+        Before each tool call: no turn budget left with turns remaining, or no
+        tool-call budget left with work remaining -> a "budget_exhausted" notice,
+        exit "incomplete". Never exceeds either budget. Work finished on the last
+        allowed call -> "completed". Incomplete or halted runs create no review
+        items or proposals. Never decides or executes."""
         raise NotImplementedError(_STUB)

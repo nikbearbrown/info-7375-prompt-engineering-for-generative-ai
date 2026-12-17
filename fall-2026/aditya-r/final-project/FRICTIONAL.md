@@ -189,3 +189,25 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's note: independence is partial. The development assistant wrote the specification, so it shaped what kinds of sentences exist, though it never sees the sentences. The bigger threat is that one model family writes both the training and the held-out sentences, which can make the held-out score look better than it would on wording people actually use. That is why the limit is disclosed with every held-out result. Still open: whether Aditya hand-writes any rows, for example the 8 indirect positives.
 
 **Evidence and next step:** [eval/heldout/SCHEMA.md](eval/heldout/SCHEMA.md), [eval/heldout/GENERATION-PROMPT.md](eval/heldout/GENERATION-PROMPT.md), [packet/gates.md](packet/gates.md) §5.4, [packet/data-boundary.md](packet/data-boundary.md) D4/D14, [VERIFICATION.md](VERIFICATION.md) V-04. Next: Aditya runs the isolated session, reviews, validates and seals.
+
+---
+
+## 2026-12-17 — Interface v0.5: unscored sentences, payload policy, loop budgets
+
+**Date and what I was working on:** 2026-12-17. Before writing the nine missing acceptance tests, Aditya decided the three questions the test worksheet left to him. Account: his decisions are quoted in [daythread/INTERFACE.md](daythread/INTERFACE.md); the specification details, the stubs and the test double are Claude's.
+
+**I tried / expected:** turn each decision into something a test can check exactly, without implementing DayThread or changing anything already agreed.
+
+**What happened:** Claude wrote interface v0.5. §7: one table gives the status, reasons and sentence rows for each checker situation; an unscored row is `needs_review` with no score. §4: the exact five-key payload schema, `payload_not_allowed`, the check order (target first) and "a refusal changes nothing". §9: the `run_session` tool calls (record_turn, verify_raw, run_checks), the budget rule, the trace entry keys, `budget_remaining`, the single retry for `TransientCheckerError`, and a table of boundary cases. It also added the `FlakyChecker` double. The existing calls in Aditya's tests stay valid under v0.5: the forced-omission payload revision passes the schema, and the H3 broken-input statuses are unchanged. Discovery still gives 16 tests: 12 errors, all the pre-build stub, and 5 skips, all the missing model. Aditya's test files are byte-for-byte unchanged.
+
+**What I did (my response):** changed only the interface documentation, the stub docstrings and constants, two defaults on `run_session`, and `daythread/testing.py`. No signature lost or renamed an argument.
+
+**What Claude or another person contributed:** Aditya made the rules. Claude made these specification choices, each marked as Claude's in INTERFACE.md:
+- the destination patterns blocked in `message`;
+- `invalid_budget` and `no_turns`;
+- deterministic rules still recorded on unscored rows;
+- `run_checks` returning a stored `complete` report instead of re-running.
+
+**What I understand now / still do not understand:** Open (Claude's question for Aditya): when the turn budget runs out, the turns not yet recorded are stored nowhere, because storing them would itself overrun the budget. A concern in turn 21 would therefore leave no raw trace, only a count in the notice. Still open from v0.4: whether one snapshot request may back more than one decision. Limit: the `message` filter catches common address forms, not a spelled-out address. Nothing is ever delivered, so it limits what a payload can carry; it does not prevent delivery.
+
+**Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) §4, §7, §9; `daythread/api.py`; `daythread/testing.py`; [packet/plan.md](packet/plan.md). Next: Aditya writes the nine tests and commits `tests/acceptance/` himself.

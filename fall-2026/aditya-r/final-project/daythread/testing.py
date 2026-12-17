@@ -6,6 +6,9 @@ These helpers never encode an expected outcome for a particular sentence.
 - RecordingChecker (G7) is a ConstantChecker that also records every list of
   sentences it receives.
 - FailingChecker raises, to exercise the check-failed path.
+- FlakyChecker (v0.5) raises TransientCheckerError on its first `failures`
+  calls (default 1) and then scores like ConstantChecker, to exercise the
+  single retry in run_session deterministically.
 - load_trained_checker_or_skip loads the real fine-tuned checker when its
   weights are present locally, and otherwise skips the calling test with a
   visible reason (it never substitutes rules or saved predictions).
@@ -18,6 +21,8 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 from typing import Sequence
+
+from daythread.api import TransientCheckerError
 
 
 class ConstantChecker:
@@ -54,6 +59,26 @@ class FailingChecker:
 
     def score(self, sentences: Sequence[str]) -> list[float]:
         raise RuntimeError("checker unavailable (test double)")
+
+
+class FlakyChecker(ConstantChecker):
+    """v0.5: fails transiently `failures` times (default once), then succeeds.
+
+    Every call, failed or not, is recorded in `.calls`, so a test can assert the
+    number of attempts: len(checker.calls).
+    """
+
+    def __init__(self, score: float = 0.0, failures: int = 1, threshold: float = 0.5,
+                 model_revision: str = "test-double:flaky") -> None:
+        super().__init__(score, threshold, model_revision)
+        self.failures = failures
+        self.calls: list[list[str]] = []
+
+    def score(self, sentences: Sequence[str]) -> list[float]:
+        self.calls.append(list(sentences))
+        if len(self.calls) <= self.failures:
+            raise TransientCheckerError("transient checker failure (test double)")
+        return super().score(sentences)
 
 
 def load_trained_checker_or_skip(test: unittest.TestCase):

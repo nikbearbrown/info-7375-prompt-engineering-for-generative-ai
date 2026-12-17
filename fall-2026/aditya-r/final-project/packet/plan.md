@@ -1,7 +1,7 @@
 # 4. Plan
 
 Status: pre-build draft, 2026-12-16 (Claude, Opus 5.5), from Film 2's order of work
-([APPENDIX §7](../../final-project-film-2/APPENDIX.md)). Budget values and the contract are OPEN.
+([APPENDIX §7](../../final-project-film-2/APPENDIX.md)). Budget values are set (C8, 2026-12-17); the contract table is OPEN until the worksheet is transcribed.
 Links: [brief](brief.md) · [gates](gates.md) · [pre-mortem](pre-mortem.md) ·
 [action-surface-map](action-surface-map.md).
 
@@ -37,10 +37,13 @@ Links: [brief](brief.md) · [gates](gates.md) · [pre-mortem](pre-mortem.md) ·
 
 Observe the next raw turn or state, decide with a small explicit policy plus the checker's signal,
 act through one allowlisted tool, record the trace, then stop or continue.
-- Exits: **completed** (explicit end of input), **halted** (an invalid handoff), **incomplete**
-  (budget exhausted, or a decision deferred). Model text can never end the run.
-- **OPEN (Aditya):** turn budget and tool-call budget values, and whether an exhausted budget must
-  create a review item.
+- Exits: **completed** (explicit end of input), **halted** (an invalid handoff or a permanent
+  checker failure), **incomplete** (budget exhausted, or no checker). Model text can never end the
+  run.
+- **Budgets (Aditya, worksheet C8; mechanics in [INTERFACE.md §9](../daythread/INTERFACE.md), v0.5,
+  2026-12-17):** 20 turns across all speakers and 40 tool calls per session; one retry, only for a
+  transient checker failure, charged to the budget; no overrun; unfinished work at the limit is
+  incomplete, with a non-actionable notice, no client concern and nothing executable.
 
 ## Refusal, recovery and replanning
 

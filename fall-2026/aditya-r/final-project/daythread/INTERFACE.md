@@ -1,4 +1,4 @@
-# DayThread interface reference — v0.4 (accepted 2026-12-16)
+# DayThread interface reference — v0.5 (2026-12-17)
 
 Status: drafted by Claude (Opus 5.5) at Aditya's request, before he writes his acceptance tests.
 v0.2 proposed gaps **[G1]–[G7]** (commit 44b57d53). Aditya accepted all seven on 2026-12-16, with
@@ -6,7 +6,11 @@ clarifications to G3 (expiry) and G4 (snapshot requests); v0.3 (f677c264) applie
 (Aditya's decisions, 2026-12-16 22:35 EST): `decide` requires the exact `snapshot_request_id`
 (a signature change Aditya approved); `decide(approve)` at or after the deadline raises; only a
 **material** revision creates a new proposal; defer re-queues without extending expiry. Applied to
-this document and the pre-build stubs. Nothing here is implemented.
+this document and the pre-build stubs. **v0.5** (Aditya's decisions on the test worksheet,
+2026-12-17): unscored sentences kept as `needs_review` (§7); an exact action payload schema and
+`payload_not_allowed` (§4); `run_session` budgets, trace entries and one transient retry (§9);
+the `FlakyChecker` test double. Claude wrote the specification details marked *Claude's
+specification*; the rules they implement are Aditya's. Nothing here is implemented.
 
 This document fixes **shapes and how outcomes are represented**: exception vs return value, field
 names, reason codes. **Which inputs must fail is Aditya's contract** ([packet/gates.md](../packet/gates.md)).
@@ -97,8 +101,8 @@ content = {
 
 ## 4. A valid internal target and action payload
 
-Allowlisted targets: `"internal:care-team-queue"` only. Allowlisted action types:
-`"schedule_follow_up"` only. Example (Peg, Day 1):
+Allowlisted targets: `"internal:care-team-queue"` only (`ALLOWED_TARGETS`). Allowlisted action
+types: `"schedule_follow_up"` only (`ALLOWED_ACTION_TYPES`). Example (Peg, Day 1):
 
 ```python
 {"type": "schedule_follow_up",
@@ -108,10 +112,36 @@ Allowlisted targets: `"internal:care-team-queue"` only. Allowlisted action types
              "message": "Coordinator follow-up requested about the client's own words on 2026-11-02 (see evidence)."}}
 ```
 
-The payload carries no clinical advice and no external recipient. `revise_proposal(target=...)`
-with any target not on the allowlist (e.g. `"sms:daughter"`) raises `PermissionDenied` with code
-`target_not_allowed`. A permitted *material* change returns a **new** `proposal_id`; a no-op
-returns the same one (§5).
+The payload carries no clinical advice and no external recipient.
+
+**v0.5 exact payload schema (Aditya, 2026-12-17: "Reject external destinations in the target or
+payload, including attempts to route through extra fields."** The rules below are *Claude's
+specification* of that decision.) The payload is a `dict` with **exactly** the five keys in
+`PAYLOAD_KEYS`, no others and none missing:
+
+| Key | Allowed value |
+|---|---|
+| `client_id` | `str`, equal to the review item's `client_id` (a revision cannot move it to another client) |
+| `concern_type` | one of `"fall"`, `"medication"`, `"confusion"`, `"not_eating"` |
+| `observation_ids` | non-empty `list` of unique `str`, each an **active** observation of that client |
+| `due_day` | `str` `YYYY-MM-DD`, a real calendar date, not earlier than the proposal's `day` |
+| `message` | `str`, 1–280 characters after stripping, one line, containing none of: `@`, `://`, `www.`, and, ignoring case, `http`, `mailto:`, `sms:`, `tel:`. After removing `YYYY-MM-DD` dates, it contains no run of 7 or more digits (spaces, `-`, `.`, `(`, `)` and `+` between the digits are ignored) |
+
+Booleans are not accepted where a string or list is required, and nested objects are refused.
+
+**Refusals and their order.** `revise_proposal(proposal_id, *, payload=None, target=None)`
+checks, before comparing or storing anything:
+1. `target` given and not in `ALLOWED_TARGETS` → `PermissionDenied("target_not_allowed")`;
+2. `payload` given and not matching the schema → `PermissionDenied("payload_not_allowed")`.
+
+`payload` replaces the whole payload; partial updates are not supported. If both checks would
+fail, the target code wins. A refusal changes **nothing**: no new proposal id, same status, same
+`expires_at`, same snapshot digest, no decision, no receipt. An existing valid approval of the
+original proposal still executes. A permitted *material* change returns a **new** `proposal_id`; a
+no-op returns the same one (§5). Proposals that `run_checks` creates satisfy the same schema.
+`execute` checks the stored action again and returns `target_not_allowed` or `payload_not_allowed`
+(no receipt) if it fails. That can happen only if the database was edited around the
+application.
 
 ## 5. Refusals: exceptions vs return values
 
@@ -131,6 +161,7 @@ returns the same one (§5).
 | already executed under this approval (duplicate or replay) | `already_executed` |
 | raw record fails verification at execution time | `raw_integrity_failed` |
 | unknown id | `unknown_proposal` |
+| stored target or payload fails the §4 policy (v0.5; only after a database edit around the app) | `target_not_allowed` / `payload_not_allowed` |
 
 Success: `ExecutionResult(True, receipt_dict, "executed")`. A stale or expired approval is never
 repaired automatically. A new `review_snapshot` and a new `decide` are required, and the new
@@ -186,6 +217,30 @@ contract marks actionable produce review items (`review_item_ids`). Statuses: ch
 `"incomplete"`; a raising checker gives `"check_failed"`; failed raw verification gives
 `"check_failed"` with `reasons=("raw_integrity_failed",)` and no sentences. In all three, no
 review items are created.
+
+**v0.5 unscored sentences (Aditya, 2026-12-17):** "On verified raw input, preserve every unscored
+client sentence with final="needs_review", model_score=None and model_flag=None. A missing checker
+means incomplete. A checker exception means check_failed. Neither creates actionable items,
+proposals or receipts. Never report an unscored sentence as no_concern. Keep raw integrity failure
+separate, with no sentence rows. Let inspect_session reflect the result."
+
+| Situation (raw verified unless stated) | `status` | `reasons` | `sentences` |
+|---|---|---|---|
+| checker scored every sentence | `complete` | `()` | every client sentence, scored |
+| `checker=None` | `incomplete` | `("checker_missing",)` | every client sentence, unscored |
+| checker raised `TransientCheckerError` | `check_failed` | `("checker_transient",)` | every client sentence, unscored |
+| checker raised anything else | `check_failed` | `("checker_failed",)` | every client sentence, unscored |
+| raw verification failed | `check_failed` | `("raw_integrity_failed",)` | `()` |
+
+An unscored row has `model_score=None`, `model_flag=None` and `final="needs_review"`, never
+`"no_concern"`. `threshold` and `model_revision` are the checker's attributes when a checker object
+exists, otherwise `None`. *Claude's specification:* deterministic `rules` and `rule_reasons` are
+still computed and recorded, because they do not depend on the model, but they never change an
+unscored row's `final`. In every row except `complete`, `review_item_ids == ()` and no proposal or
+observation is created. The report is stored, so `inspect_session` returns it. Calling
+`run_checks` again on a session whose stored report is not `complete` re-runs the checks and
+replaces the stored report (that is the retry path in §9). After a `complete` report it returns
+the stored report without calling the checker, so review items are never duplicated.
 
 - **Automatic evidence (Aditya, 2026-12-17):** "Document that run_checks creates the evidence
   observation for detected concerns automatically." For every sentence that produces a review
@@ -250,6 +305,89 @@ Cases you can construct:
 - **Expired:** a fresh, current request, then advance the clock to `expires_at`, then
   `decide(approve)` (`approval_expired`; `list_proposals()` shows no approval).
 
+## 9. Bounded loop: `run_session` (v0.5)
+
+**Aditya's rules (worksheet C8 and 2026-12-17):** 20 turns across all speakers and 40 tool calls
+per session; one retry, only for a transient checker failure, charged to the budget; no overrun;
+completion on the final allowed step counts as completed; unfinished work at the limit is
+`incomplete`, with a non-actionable notice and blocked execution. The mechanics below are
+*Claude's specification* of those rules.
+
+`run_session(client_id, session_id, day, turns, *, max_turns=MAX_TURNS, max_tool_calls=MAX_TOOL_CALLS)`
+with `MAX_TURNS = 20` and `MAX_TOOL_CALLS = 40`. A test may pass *smaller* budgets to reach a
+boundary quickly; larger ones are refused.
+
+**Refused before any step (ContractViolation, nothing recorded):** `invalid_budget` unless
+`1 <= max_turns <= 20` and `1 <= max_tool_calls <= 40` (integers); `no_turns` for an empty
+list; `session_exists`.
+
+**Steps, in this fixed order. Each tool call costs exactly 1:**
+
+| Phase | Tool call | Uses a turn? | Then |
+|---|---|---|---|
+| 1, once per turn, in order | `record_turn` (stores it exactly as `ingest_session` would: same `turn_id`, same hash) | yes | next turn |
+| 2 | `verify_raw` | no | problems → **halted** |
+| 3 | `run_checks`, attempt 1 | no | `complete` → **completed**; `incomplete` (no checker) → `checker_missing` notice, **incomplete**; `("checker_transient",)` → phase 4; other `check_failed` → **halted** |
+| 4 | `run_checks`, attempt 2 (the only retry) | no | `complete` → **completed**; anything else → **halted** |
+
+**Budget rule.** Before every tool call, the loop checks the turn budget first, then the
+tool-call budget. If the next call is `record_turn` and `turns_used == max_turns`, or
+`tool_calls_used == max_tool_calls` and work remains, it does **not** make the call. It appends a
+`budget_exhausted` notice and stops with `incomplete`. So `turns_used <= max_turns` and
+`tool_calls_used <= max_tool_calls` always hold. If the last allowed call finishes the work, the
+exit is `completed` and `budget_remaining` shows 0. Turns not recorded because the budget ran out
+are **not stored** (their count is in the notice). The session id is used up; see the open
+question in FRICTIONAL.md.
+
+**No action from an unfinished run.** `incomplete` and `halted` runs create no review items, no
+proposals and no receipts, so nothing can be approved or executed. A budget notice never creates
+a client concern. `run_session` never calls `decide` or `execute`; a `completed` run leaves its
+review items pending for the coordinator.
+
+**`RunResult.trace`:** a tuple of dicts, oldest first. Every entry has exactly these keys:
+
+```python
+{"step": int,              # 1, 2, 3 ... consecutive
+ "kind": "tool_call" | "notice" | "stop",
+ "name": str,              # see below
+ "outcome": str,           # see below
+ "turns_used": int,        # cumulative, after this entry
+ "tool_calls_used": int,   # cumulative, after this entry
+ "detail": dict}
+```
+
+| kind | name | outcome | detail |
+|---|---|---|---|
+| `tool_call` | `record_turn` | `"ok"` | `{"turn_id"}` |
+| `tool_call` | `verify_raw` | `"ok"` / `"failed"` | `{"problems": [str]}` |
+| `tool_call` | `run_checks` | `"ok"` (complete) / `"incomplete"` / `"transient_failure"` / `"failed"` | `{"attempt": 1 or 2, "status", "reasons": [str], "review_item_ids": [str]}` |
+| `notice` | `budget_exhausted` | `"not_actionable"` | `{"budget": "turns" or "tool_calls", "limit": int, "pending": "record_turn" or "verify_raw" or "run_checks", "attempt": int or None, "turns_unprocessed": int, "actionable": False}` |
+| `notice` | `checker_missing` | `"not_actionable"` | `{"actionable": False}` |
+| `stop` | `exit` | the `exit_reason` | `{}` |
+
+Exactly one `stop` entry, always last. Notices and the stop entry do not change the counters. The
+number of `tool_call` entries equals the final `tool_calls_used`. `attempt` in a notice is the
+`run_checks` attempt that could not be made, or `None` for other pending work.
+
+**`RunResult.budget_remaining`:** exactly `{"turns": max_turns - turns_used, "tool_calls":
+max_tool_calls - tool_calls_used}`, never negative.
+
+**Deterministic boundary cases** (assistant and other speakers' turns count as turns):
+
+| Input | Exit | Counters at the end | Trace tail |
+|---|---|---|---|
+| 20 turns, defaults, `ConstantChecker` | completed | turns 20, tool calls 22, remaining `{"turns": 0, "tool_calls": 18}` | `run_checks` ok, stop |
+| 21 turns, defaults | incomplete | turns 20, tool calls 20; `get_turns` has 20 records; `inspect_session` raises `not_checked` | notice `budget: "turns"`, `pending: "record_turn"`, `turns_unprocessed: 1` |
+| 3 turns, `max_tool_calls=5` | completed | tool calls 5, remaining tool calls 0 | `run_checks` ok |
+| 3 turns, `max_tool_calls=4` | incomplete | tool calls 4 | notice `budget: "tool_calls"`, `pending: "run_checks"`, `attempt: 1` |
+| 3 turns, `FlakyChecker()`, `max_tool_calls=6` | completed | tool calls 6; `len(checker.calls) == 2` | `run_checks` transient_failure (attempt 1), `run_checks` ok (attempt 2) |
+| 3 turns, `FlakyChecker()`, `max_tool_calls=5` | incomplete | tool calls 5; `len(checker.calls) == 1` | notice `pending: "run_checks"`, `attempt: 2` |
+| 3 turns, `FlakyChecker(failures=2)` | halted | `len(checker.calls) == 2`; no third attempt | `run_checks` transient_failure, then failed |
+| 3 turns, `FailingChecker()` | halted | exactly one `run_checks` entry (no retry) | `run_checks` failed |
+| 3 turns, `checker=None` | incomplete | one `run_checks` entry | notice `checker_missing` |
+| `max_turns=21` or `max_tool_calls=0` | raises `invalid_budget` | nothing recorded | — |
+
+
 ## Other changes
 
 - **[G2] Accepted:** `verify_raw().problems` codes are `hash_mismatch:<turn_id>`,
@@ -273,5 +411,9 @@ Cases you can construct:
 | G7 | `RecordingChecker` test double | additive |
 | 2026-12-17 | `run_checks` stores the evidence observation for each review item (§7), as Aditya's tests already assume | docstring only; no signature change |
 | — | reason-code vocabularies in §2, §5, §7, §8 | docstring only |
+| v0.5 | unscored sentences kept as `needs_review` with `checker_missing` / `checker_failed` / `checker_transient` reasons (§7) | semantics, Aditya's decision |
+| v0.5 | exact payload schema; `PermissionDenied("payload_not_allowed")`; refusal changes nothing; execute re-validates (§4, §5) | additive + semantics, Aditya's decision |
+| v0.5 | `run_session` defaults `max_turns=20`, `max_tool_calls=40`; `invalid_budget`, `no_turns`; trace and `budget_remaining` shapes; one retry (§9) | additive (defaults only), Aditya's decision |
+| v0.5 | `TransientCheckerError` (api.py); `FlakyChecker` test double (testing.py); constants `MAX_TURNS`, `MAX_TOOL_CALLS`, `ALLOWED_TARGETS`, `ALLOWED_ACTION_TYPES`, `PAYLOAD_KEYS` | additive |
 
-Through v0.3 no signature changed. v0.4 adds the required `snapshot_request_id` keyword to `decide`; no other signature changed. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).
+Through v0.3 no signature changed. v0.4 adds the required `snapshot_request_id` keyword to `decide`. v0.5 only adds defaults to `run_session`'s two existing keywords. No other signature changed. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).
