@@ -139,6 +139,620 @@ def write_json(path, obj):
         handle.write("\n")
 
 
+# ------------------------------------------------------- context budget: both arms
+
+#: The safety factor handed to ``agent.model.prompt_char_budget``. ``None`` means
+#: "whatever that function's own default is" — which is what the agent arm uses
+#: (agent/loop.py calls it with no safety argument). eval/ does not keep a competing
+#: default, because a second number here is exactly how the two arms would end up with
+#: different budgets while every file still said they were matched.
+#:
+#: NOTE ON THE NAME: in agent/model.py ``safety`` is the FRACTION OF THE BUDGET KEPT
+#: (default 0.80), not a margin removed. 0.05 there would mean a budget of five
+#: percent, not a five percent haircut.
+CONTEXT_SAFETY_DEFAULT = None
+
+#: The functions in agent/model.py that OWN the context arithmetic. Neither this module
+#: nor eval/baseline.py re-derives any of it; see ``context_budget``.
+MODEL_BUDGET_FUNCTIONS = ("input_token_ceiling", "prompt_char_budget")
+
+
+class ContextBudgetUnavailable(RuntimeError):
+    """agent/model.py does not expose the shared context arithmetic.
+
+    Raised, not worked around. A budget computed locally would be a *second*
+    implementation of the ceiling arithmetic, and the moment the two disagreed the two
+    evaluation arms would no longer be comparable while still looking it.
+    """
+
+
+def load_model_module(project_root=PROJECT_ROOT):
+    """Return ``(module, error)``. Never raises; agent/ is another workstream's file."""
+    if project_root not in sys.path:
+        sys.path.insert(0, project_root)
+    try:
+        from agent import model  # noqa: WPS433  (deliberately lazy)
+    except ImportError as exc:
+        return None, (
+            "could not import agent.model (%s). The context ceiling and the character "
+            "budget are owned by that module and are not re-derived here." % exc
+        )
+    return model, None
+
+
+def context_budget(config, safety=CONTEXT_SAFETY_DEFAULT, project_root=PROJECT_ROOT,
+                   model_module=None):
+    """The single place either arm learns its input-token ceiling and char budget.
+
+    Both the agent arm and the single-prompt baseline call THIS, which calls
+    ``agent.model.input_token_ceiling(config)`` and
+    ``agent.model.prompt_char_budget(config, safety=...)``. Because the arithmetic has
+    exactly one implementation, changing the ceiling in agent/model.py moves both arms
+    together — which is the property tests/test_harness.py asserts rather than assumes.
+
+    Raises ``ContextBudgetUnavailable`` if those functions are not there. That is
+    deliberate: a silent fallback would produce a plausible number nobody could trace.
+    """
+    module = model_module
+    if module is None:
+        module, error = load_model_module(project_root)
+        if module is None:
+            raise ContextBudgetUnavailable(error)
+    missing = [
+        name for name in MODEL_BUDGET_FUNCTIONS
+        if not callable(getattr(module, name, None))
+    ]
+    if missing:
+        raise ContextBudgetUnavailable(
+            "agent/model.py defines no %s. Both evaluation arms take their context "
+            "ceiling and character budget from those functions, and eval/ deliberately "
+            "does NOT keep its own copy of the arithmetic. Nothing was computed and no "
+            "budget was guessed."
+            % " or ".join("model.%s()" % name for name in missing)
+        )
+    ceiling = module.input_token_ceiling(config)
+    # safety=None means "the function's own default", which is what agent/loop.py
+    # uses. Passing None through explicitly would override that default with None.
+    if safety is None:
+        budget = module.prompt_char_budget(config)
+        effective_safety = getattr(module, "DEFAULT_PROMPT_SAFETY", None)
+    else:
+        budget = module.prompt_char_budget(config, safety=safety)
+        effective_safety = safety
+    num_ctx = config.get("num_ctx") if isinstance(config, dict) else None
+    return {
+        "source": ("agent.model.input_token_ceiling() and "
+                   "agent.model.prompt_char_budget(); eval/ holds no second copy"),
+        "num_ctx": num_ctx,
+        "input_token_ceiling": ceiling,
+        "prompt_char_budget": budget,
+        "safety_requested": safety,
+        "safety_effective": effective_safety,
+        "chars_per_token_assumed": getattr(module, "BUDGET_CHARS_PER_TOKEN", None),
+        "chars_per_token_measured": getattr(module, "MEASURED_CHARS_PER_TOKEN", None),
+    }
+
+
+def context_budget_for_num_ctx(num_ctx, safety=CONTEXT_SAFETY_DEFAULT,
+                               project_root=PROJECT_ROOT, model_module=None):
+    """``context_budget`` for a bare ``num_ctx``, resolved through the adapter's config.
+
+    The config is built by ``agent.model.ollama_config`` so that the number the budget
+    is derived from is the number that will actually be sent to the provider, not a
+    second opinion about it.
+    """
+    module = model_module
+    if module is None:
+        module, error = load_model_module(project_root)
+        if module is None:
+            raise ContextBudgetUnavailable(error)
+    builder = getattr(module, "ollama_config", None)
+    config = builder(num_ctx=num_ctx) if callable(builder) else {"num_ctx": num_ctx}
+    return context_budget(config, safety=safety, project_root=project_root,
+                          model_module=module)
+
+
+# ----------------------------------------------------------- context telemetry
+
+#: Written by the loop beside manifest.json. Absent from any run recorded before the
+#: telemetry landed, which is read as "not recorded", never as zero.
+STEPS_FILE = "steps.json"
+RUN_CONFIG_FILE = "run-config.json"
+
+#: Per-step telemetry durations that are summed across a run.
+TELEMETRY_DURATIONS = (
+    "latency_s",
+    "load_duration_s",
+    "prompt_eval_duration_s",
+    "eval_duration_s",
+    "total_duration_s",
+)
+
+#: Keys of run-config.json (the run-level configuration both arms record).
+RUN_CONFIG_KEYS = (
+    "adapter", "model_requested", "model_reported", "num_ctx",
+    "input_token_ceiling", "prompt_char_budget", "chars_per_token_assumed",
+    "temperature", "seed", "num_predict", "step_budget", "time_budget_s",
+    "per_call_timeout_s", "min_evidence", "max_tool_errors",
+)
+
+#: The three truncation states. ``unknown`` is NOT ``none``: a run whose steps never
+#: recorded whether they were truncated has not been shown to be clean, and the
+#: difference is the whole point of this module's most important rule.
+TRUNCATION_NONE = "none"
+TRUNCATION_TRUNCATED = "truncated"
+TRUNCATION_UNKNOWN = "unknown"
+
+
+def _finite_number(value):
+    """The value if it is a real number, else None. ``True`` is not a token count."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value
+
+
+def _sum_present(values):
+    """Sum the values that were actually recorded, or None if none were.
+
+    None, not 0.0. "No step reported a load duration" and "every step loaded
+    instantly" are different facts and collapsing them would turn a run that measured
+    nothing into a run that looks fast.
+    """
+    present = [value for value in values if value is not None]
+    if not present:
+        return None
+    total = sum(present)
+    return round(total, 6) if isinstance(total, float) else total
+
+
+def _mean_present(values):
+    present = [value for value in values if value is not None]
+    if not present:
+        return None
+    return round(float(sum(present)) / len(present), 3)
+
+
+def telemetry_of(step):
+    """The telemetry object on one step entry, or None. Never raises."""
+    if not isinstance(step, dict):
+        return None
+    telemetry = step.get("telemetry")
+    return telemetry if isinstance(telemetry, dict) else None
+
+
+def step_truncation(telemetry, fallback_ceiling=None):
+    """``(state, basis)`` for one step.
+
+    The recorded ``truncated`` flag is believed first. When it is absent the state is
+    DERIVED from ``prompt_tokens >= input_token_ceiling`` if both numbers are there —
+    a missing flag must not be able to launder a truncated step into a clean one.
+    Otherwise: unknown.
+    """
+    flag = telemetry.get("truncated")
+    if isinstance(flag, bool):
+        return (TRUNCATION_TRUNCATED if flag else TRUNCATION_NONE), "recorded flag"
+    tokens = _finite_number(telemetry.get("prompt_tokens"))
+    ceiling = _finite_number(telemetry.get("input_token_ceiling"))
+    if ceiling is None:
+        ceiling = _finite_number(fallback_ceiling)
+    if tokens is None or ceiling is None:
+        return TRUNCATION_UNKNOWN, "not recorded"
+    state = TRUNCATION_TRUNCATED if tokens >= ceiling else TRUNCATION_NONE
+    return state, "derived from prompt_tokens >= input_token_ceiling"
+
+
+def summarise_telemetry(steps, run_config=None, run_id=None):
+    """Aggregate one run's per-step telemetry into a run-level summary.
+
+    Tolerant at every level: ``steps`` may be None, a non-list, a list of steps with no
+    telemetry at all (an older run), or a mix. A field that nothing recorded comes back
+    None and is reported as "unknown"; it never comes back 0.
+
+    THE RULE THIS FUNCTION EXISTS FOR: if any step was truncated, the run is flagged
+    ``reportable_as_clean: False``. A truncated step means the provider silently stopped
+    reading the prompt, so the run's numbers describe a prompt the model never saw.
+    """
+    problems = []
+    raw_steps = steps if isinstance(steps, list) else []
+    step_dicts = [step for step in raw_steps if isinstance(step, dict)]
+    if isinstance(steps, list) and len(step_dicts) != len(raw_steps):
+        problems.append("%s: %d entry in steps.json is not an object and was ignored"
+                        % (run_id or "run", len(raw_steps) - len(step_dicts)))
+
+    config = dict(run_config) if isinstance(run_config, dict) else None
+    fallback_ceiling = (config or {}).get("input_token_ceiling")
+    # agent/loop.py also writes a run-level verdict. It is believed when it says
+    # TRUE and never when it says False: this function's own per-step scan is the
+    # stricter of the two (a run where only some steps counted tokens is "unknown"
+    # here and "False" there), and the stricter reading is the one that cannot
+    # launder a run into looking clean.
+    recorded_any_truncated = (config or {}).get("any_step_truncated")
+    if not isinstance(recorded_any_truncated, bool):
+        recorded_any_truncated = None
+
+    entries = []
+    for index, step in enumerate(step_dicts):
+        telemetry = telemetry_of(step)
+        if telemetry is None:
+            continue
+        number = step.get("step")
+        entries.append((number if isinstance(number, int) else index + 1, telemetry))
+
+    summary = {
+        "run_id": run_id,
+        "steps_recorded": len(step_dicts),
+        "steps_with_telemetry": len(entries),
+        "telemetry_present": bool(entries),
+        "run_config_present": config is not None,
+        "run_config": config,
+        "any_step_truncated_recorded": recorded_any_truncated,
+        "num_ctx": (config or {}).get("num_ctx"),
+        "input_token_ceiling": fallback_ceiling,
+        "prompt_char_budget": (config or {}).get("prompt_char_budget"),
+        # Truncation. Three states, and ``unknown`` is not ``none``.
+        "truncation_status": TRUNCATION_UNKNOWN,
+        "any_step_truncated": None,
+        "truncated_steps": [],
+        "truncation_basis": [],
+        "reportable_as_clean": False,
+        "not_reportable_reason": None,
+        # Tokens.
+        "prompt_tokens_max": None,
+        "prompt_tokens_mean": None,
+        "prompt_tokens_total": None,
+        "prompt_tokens_steps": 0,
+        "completion_tokens_total": None,
+        "completion_tokens_steps": 0,
+        # Prompt size.
+        "prompt_chars_max": None,
+        "prompt_chars_total": None,
+        "prompt_char_budget_exceeded_steps": [],
+        # Latency and the provider's own durations.
+        "latency_s_total": None,
+        "latency_s_per_step": [],
+        "load_duration_s_total": None,
+        "prompt_eval_duration_s_total": None,
+        "eval_duration_s_total": None,
+        "total_duration_s_total": None,
+        # Evidence accounting.
+        "evidence_total_max": None,
+        "evidence_included_full_total": None,
+        "evidence_included_ref_total": None,
+        "evidence_omitted_total": None,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        # Provenance and failures.
+        "served_by": [],
+        "model_errors": [],
+        "problems": problems,
+    }
+
+    if not entries:
+        summary["truncation_status"] = TRUNCATION_UNKNOWN
+        summary["not_reportable_reason"] = (
+            "no step in this run recorded context telemetry, so whether the prompt was "
+            "truncated is UNKNOWN. Unknown is not clean: this run contributes nothing "
+            "to the clean aggregate and none of its context fields are reported as 0."
+        )
+        return summary
+
+    truncated_steps, states, bases = [], [], set()
+    prompt_tokens, completion_tokens, prompt_chars = [], [], []
+    durations = dict((name, []) for name in TELEMETRY_DURATIONS)
+    evidence_total, included_full, included_ref, omitted = [], [], [], []
+    omitted_ids, duplicates, served_by, model_errors = [], [], [], []
+    budget_exceeded = []
+
+    for number, telemetry in entries:
+        state, basis = step_truncation(telemetry, fallback_ceiling)
+        states.append(state)
+        bases.add(basis)
+        if state == TRUNCATION_TRUNCATED:
+            truncated_steps.append(number)
+
+        tokens = _finite_number(telemetry.get("prompt_tokens"))
+        prompt_tokens.append(tokens)
+        completion_tokens.append(_finite_number(telemetry.get("completion_tokens")))
+
+        chars = _finite_number(telemetry.get("prompt_chars"))
+        prompt_chars.append(chars)
+        budget = _finite_number(telemetry.get("prompt_char_budget"))
+        if budget is None:
+            budget = _finite_number((config or {}).get("prompt_char_budget"))
+        if chars is not None and budget is not None and chars > budget:
+            budget_exceeded.append(number)
+
+        for name in TELEMETRY_DURATIONS:
+            durations[name].append(_finite_number(telemetry.get(name)))
+        summary["latency_s_per_step"].append(
+            {"step": number, "latency_s": _finite_number(telemetry.get("latency_s"))}
+        )
+
+        evidence_total.append(_finite_number(telemetry.get("evidence_total")))
+        included_full.append(_finite_number(telemetry.get("evidence_included_full")))
+        included_ref.append(_finite_number(telemetry.get("evidence_included_ref")))
+        omitted.append(_finite_number(telemetry.get("evidence_omitted")))
+        for key, sink in (("evidence_omitted_ids", omitted_ids),
+                          ("evidence_duplicates_dropped", duplicates)):
+            value = telemetry.get(key)
+            if isinstance(value, list):
+                sink.extend(str(item) for item in value)
+
+        served = telemetry.get("served_by")
+        if served is not None:
+            served_by.append(str(served))
+        error = telemetry.get("model_error")
+        if error:
+            model_errors.append("step %s: %s" % (number, error))
+
+    if TRUNCATION_TRUNCATED in states or recorded_any_truncated is True:
+        if TRUNCATION_TRUNCATED not in states and recorded_any_truncated is True:
+            problems.append(
+                "%s: run-config.json records any_step_truncated=true but no step's "
+                "telemetry says which one. The run is treated as TRUNCATED anyway."
+                % (run_id or "run"))
+        summary["truncation_status"] = TRUNCATION_TRUNCATED
+        summary["any_step_truncated"] = True
+    elif all(state == TRUNCATION_NONE for state in states):
+        summary["truncation_status"] = TRUNCATION_NONE
+        summary["any_step_truncated"] = False
+    else:
+        summary["truncation_status"] = TRUNCATION_UNKNOWN
+        summary["any_step_truncated"] = None
+
+    summary["truncated_steps"] = truncated_steps
+    summary["truncation_basis"] = sorted(bases)
+    if summary["truncation_status"] == TRUNCATION_TRUNCATED and not truncated_steps:
+        summary["truncation_basis"] = sorted(
+            bases | {"run-config.json any_step_truncated"})
+    summary["reportable_as_clean"] = summary["truncation_status"] == TRUNCATION_NONE
+    if summary["truncation_status"] == TRUNCATION_TRUNCATED:
+        summary["not_reportable_reason"] = (
+            "step(s) %s were TRUNCATED: the prompt reached the provider's input-token "
+            "ceiling and was silently cut, so the model did not read the evidence this "
+            "run claims to have given it. The run's numbers describe a prompt that was "
+            "never fully seen and are NOT a clean result. It is excluded from the clean "
+            "aggregate and reported on its own."
+            % (", ".join(str(number) for number in truncated_steps)
+               or "(not identified; run-config.json recorded the truncation)")
+        )
+        problems.append(
+            "%s: NOT REPORTABLE AS A CLEAN RESULT — %s"
+            % (run_id or "run", summary["not_reportable_reason"])
+        )
+    elif summary["truncation_status"] == TRUNCATION_UNKNOWN:
+        unknown = sum(1 for state in states if state == TRUNCATION_UNKNOWN)
+        summary["not_reportable_reason"] = (
+            "%d of %d step(s) did not record whether the prompt was truncated, so this "
+            "run has not been SHOWN to be clean. Unknown is not clean; it is held out "
+            "of the clean aggregate rather than averaged in."
+            % (unknown, len(entries))
+        )
+
+    summary["prompt_tokens_steps"] = sum(1 for value in prompt_tokens if value is not None)
+    summary["completion_tokens_steps"] = sum(
+        1 for value in completion_tokens if value is not None)
+    present_tokens = [value for value in prompt_tokens if value is not None]
+    summary["prompt_tokens_max"] = max(present_tokens) if present_tokens else None
+    summary["prompt_tokens_mean"] = _mean_present(prompt_tokens)
+    summary["prompt_tokens_total"] = _sum_present(prompt_tokens)
+    summary["completion_tokens_total"] = _sum_present(completion_tokens)
+
+    present_chars = [value for value in prompt_chars if value is not None]
+    summary["prompt_chars_max"] = max(present_chars) if present_chars else None
+    summary["prompt_chars_total"] = _sum_present(prompt_chars)
+    summary["prompt_char_budget_exceeded_steps"] = budget_exceeded
+
+    summary["latency_s_total"] = _sum_present(durations["latency_s"])
+    summary["load_duration_s_total"] = _sum_present(durations["load_duration_s"])
+    summary["prompt_eval_duration_s_total"] = _sum_present(
+        durations["prompt_eval_duration_s"])
+    summary["eval_duration_s_total"] = _sum_present(durations["eval_duration_s"])
+    summary["total_duration_s_total"] = _sum_present(durations["total_duration_s"])
+
+    present_evidence = [value for value in evidence_total if value is not None]
+    summary["evidence_total_max"] = max(present_evidence) if present_evidence else None
+    summary["evidence_included_full_total"] = _sum_present(included_full)
+    summary["evidence_included_ref_total"] = _sum_present(included_ref)
+    summary["evidence_omitted_total"] = _sum_present(omitted)
+    summary["evidence_omitted_ids"] = sorted(set(omitted_ids))
+    summary["evidence_duplicates_dropped"] = sorted(set(duplicates))
+    summary["served_by"] = sorted(set(served_by))
+    summary["model_errors"] = model_errors
+    return summary
+
+
+def load_run_telemetry(run_dir, run_id=None):
+    """Read ``steps.json`` and ``run-config.json`` from a run folder and summarise.
+
+    Both files are optional. A run recorded before the telemetry existed simply has
+    neither, and that is reported as "not recorded" — it is not an error and it is not
+    zero. A file that EXISTS but will not parse is a problem, because something wrote
+    it and we cannot read it.
+    """
+    problems = []
+    steps_path = os.path.join(run_dir, STEPS_FILE)
+    config_path = os.path.join(run_dir, RUN_CONFIG_FILE)
+
+    steps = []
+    if os.path.exists(steps_path):
+        obj, error = read_json(steps_path)
+        if error:
+            problems.append(error)
+        elif isinstance(obj, list):
+            steps = obj
+        elif isinstance(obj, dict) and isinstance(obj.get("steps"), list):
+            steps = obj["steps"]
+        else:
+            problems.append(
+                "%s: steps.json is neither a list of steps nor an object with a "
+                "'steps' list; no context telemetry read from it" % steps_path)
+
+    config = None
+    if os.path.exists(config_path):
+        obj, error = read_json(config_path)
+        if error:
+            problems.append(error)
+        elif isinstance(obj, dict):
+            config = obj
+        else:
+            problems.append("%s: run-config.json is not an object" % config_path)
+
+    summary = summarise_telemetry(steps, run_config=config, run_id=run_id)
+    problems.extend(summary["problems"])
+    summary["problems"] = problems
+    summary["sources"] = {
+        "steps": steps_path if os.path.exists(steps_path) else None,
+        "run_config": config_path if os.path.exists(config_path) else None,
+    }
+    return summary, problems
+
+
+def _aggregate_over(summaries, label):
+    """Pool a set of run summaries. Empty in means None out, never 0."""
+    if not summaries:
+        return {
+            "label": label,
+            "runs": 0,
+            "run_ids": [],
+            "prompt_tokens_max": None,
+            "prompt_tokens_mean": None,
+            "prompt_tokens_total": None,
+            "completion_tokens_total": None,
+            "prompt_chars_max": None,
+            "latency_s_total": None,
+            "latency_s_mean_per_run": None,
+            "load_duration_s_total": None,
+            "prompt_eval_duration_s_total": None,
+            "eval_duration_s_total": None,
+            "total_duration_s_total": None,
+            "evidence_omitted_total": None,
+            "evidence_omitted_ids": [],
+            "steps_with_telemetry": 0,
+            "note": "no run qualifies; every field is unknown, not zero",
+        }
+    maxes = [item["prompt_tokens_max"] for item in summaries
+             if item["prompt_tokens_max"] is not None]
+    token_total = _sum_present([item["prompt_tokens_total"] for item in summaries])
+    token_steps = sum(item["prompt_tokens_steps"] for item in summaries)
+    char_maxes = [item["prompt_chars_max"] for item in summaries
+                  if item["prompt_chars_max"] is not None]
+    latency_total = _sum_present([item["latency_s_total"] for item in summaries])
+    omitted_ids = set()
+    for item in summaries:
+        omitted_ids.update(item["evidence_omitted_ids"])
+    return {
+        "label": label,
+        "runs": len(summaries),
+        "run_ids": [item["run_id"] for item in summaries],
+        "prompt_tokens_max": max(maxes) if maxes else None,
+        # Pooled over STEPS, not over run means: a 2-step run and a 9-step run do not
+        # carry the same weight and pretending they do would flatter the short one.
+        "prompt_tokens_mean": (
+            None if not token_steps or token_total is None
+            else round(float(token_total) / token_steps, 3)
+        ),
+        "prompt_tokens_total": token_total,
+        "completion_tokens_total": _sum_present(
+            [item["completion_tokens_total"] for item in summaries]),
+        "prompt_chars_max": max(char_maxes) if char_maxes else None,
+        "latency_s_total": latency_total,
+        "latency_s_mean_per_run": (
+            None if latency_total is None else round(latency_total / len(summaries), 3)),
+        "load_duration_s_total": _sum_present(
+            [item["load_duration_s_total"] for item in summaries]),
+        "prompt_eval_duration_s_total": _sum_present(
+            [item["prompt_eval_duration_s_total"] for item in summaries]),
+        "eval_duration_s_total": _sum_present(
+            [item["eval_duration_s_total"] for item in summaries]),
+        "total_duration_s_total": _sum_present(
+            [item["total_duration_s_total"] for item in summaries]),
+        "evidence_omitted_total": _sum_present(
+            [item["evidence_omitted_total"] for item in summaries]),
+        "evidence_omitted_ids": sorted(omitted_ids),
+        "steps_with_telemetry": sum(item["steps_with_telemetry"] for item in summaries),
+        "note": "a field nothing recorded is null (unknown), never 0",
+    }
+
+
+def aggregate_arm_telemetry(summaries):
+    """Arm-level context telemetry, with flagged runs held OUT of the clean aggregate.
+
+    ``clean_aggregate`` contains ONLY runs whose every step was recorded as not
+    truncated. A truncated run, and a run that never said, are both excluded from it
+    and listed by name. ``including_flagged_aggregate`` exists so the flagged runs are
+    still visible — it is explicitly not a result and is labelled as such.
+    """
+    summaries = [item for item in summaries if isinstance(item, dict)]
+    with_telemetry = [item for item in summaries if item.get("telemetry_present")]
+    clean = [item for item in with_telemetry
+             if item.get("truncation_status") == TRUNCATION_NONE]
+    truncated = [item for item in with_telemetry
+                 if item.get("truncation_status") == TRUNCATION_TRUNCATED]
+    unknown = [item for item in with_telemetry
+               if item.get("truncation_status") == TRUNCATION_UNKNOWN]
+    no_telemetry = [item for item in summaries if not item.get("telemetry_present")]
+
+    flagged = [
+        {
+            "run_id": item.get("run_id"),
+            "truncation_status": item.get("truncation_status"),
+            "truncated_steps": item.get("truncated_steps", []),
+            "reason": item.get("not_reportable_reason"),
+        }
+        for item in truncated + unknown
+    ]
+
+    problems = []
+    for item in truncated:
+        problems.append(
+            "%s: TRUNCATED at step(s) %s — excluded from the clean aggregate and NOT "
+            "reportable as a clean result"
+            % (item.get("run_id"),
+               ", ".join(str(number) for number in item.get("truncated_steps", []))))
+
+    return {
+        "runs_considered": len(summaries),
+        "runs_with_telemetry": len(with_telemetry),
+        "runs_without_telemetry": len(no_telemetry),
+        "runs_without_telemetry_ids": [item.get("run_id") for item in no_telemetry],
+        "runs_clean": len(clean),
+        "runs_truncated": len(truncated),
+        "runs_truncation_unknown": len(unknown),
+        "truncated_run_ids": [item.get("run_id") for item in truncated],
+        "truncation_unknown_run_ids": [item.get("run_id") for item in unknown],
+        "flagged_runs": flagged,
+        "arm_reportable_as_clean": not truncated and not unknown and bool(clean),
+        "clean_aggregate": _aggregate_over(clean, "clean runs only"),
+        "including_flagged_aggregate": _aggregate_over(
+            with_telemetry, "ALL runs with telemetry, flagged ones INCLUDED — not a result"),
+        "per_run": [
+            {
+                "run_id": item.get("run_id"),
+                "truncation_status": item.get("truncation_status"),
+                "reportable_as_clean": item.get("reportable_as_clean"),
+                "steps_with_telemetry": item.get("steps_with_telemetry"),
+                "prompt_tokens_max": item.get("prompt_tokens_max"),
+                "prompt_tokens_mean": item.get("prompt_tokens_mean"),
+                "input_token_ceiling": item.get("input_token_ceiling"),
+                "prompt_char_budget": item.get("prompt_char_budget"),
+                "prompt_chars_max": item.get("prompt_chars_max"),
+                "latency_s_total": item.get("latency_s_total"),
+                "evidence_omitted_total": item.get("evidence_omitted_total"),
+                "model_errors": item.get("model_errors", []),
+            }
+            for item in summaries
+        ],
+        "how_to_read": (
+            "clean_aggregate holds only runs in which NO step was truncated. A "
+            "truncated run is never averaged into it. including_flagged_aggregate is "
+            "diagnostic only and must not be quoted as a result. A null field means "
+            "nothing recorded it; it does not mean zero."
+        ),
+        "problems": problems,
+    }
+
+
 # -------------------------------------------------------------------- catalogue
 
 
@@ -399,6 +1013,12 @@ def load_agent_run(run_dir, use_checker=True):
     tool_calls = tool_calls if isinstance(tool_calls, list) else []
     refused = [call for call in tool_calls if isinstance(call, dict) and call.get("allowed") is False]
 
+    # Context telemetry from steps.json + run-config.json. Both are optional: a run
+    # recorded before the telemetry existed reports "unknown", not zero, and does not
+    # stop the harness.
+    telemetry, telemetry_problems = load_run_telemetry(run_dir, run_id=run_id)
+    problems.extend(telemetry_problems)
+
     record = {
         "arm": "agent",
         "run_id": run_id,
@@ -421,6 +1041,7 @@ def load_agent_run(run_dir, use_checker=True):
         "refused_tool_names": sorted(
             {str(call.get("tool")) for call in refused if call.get("tool") is not None}
         ),
+        "telemetry": telemetry,
         "problems": problems,
     }
     return record, problems
@@ -464,6 +1085,24 @@ def load_baseline_runs(baseline_dir):
             problems.append("%s: baseline record is not an object" % path)
             continue
         claims = obj.get("claims")
+        # The baseline records the SAME telemetry object, once per model call, on each
+        # entry of model_calls. Reshaped into step entries so both arms go through one
+        # summariser and neither can be aggregated by a different rule than the other.
+        calls = obj.get("model_calls")
+        calls = calls if isinstance(calls, list) else []
+        pseudo_steps = [
+            {"step": index + 1, "telemetry": call.get("telemetry")}
+            for index, call in enumerate(calls)
+            if isinstance(call, dict)
+        ]
+        run_config = obj.get("run_config")
+        telemetry = summarise_telemetry(
+            pseudo_steps,
+            run_config=run_config if isinstance(run_config, dict) else None,
+            run_id=obj.get("run_id") or os.path.splitext(name)[0],
+        )
+        telemetry["sources"] = {"steps": path, "run_config": path}
+        problems.extend(telemetry["problems"])
         runs.append(
             {
                 "arm": "baseline",
@@ -489,6 +1128,7 @@ def load_baseline_runs(baseline_dir):
                 "tool_calls_total": 0,
                 "tool_calls_refused": 0,
                 "refused_tool_names": [],
+                "telemetry": telemetry,
                 "problems": [],
             }
         )
@@ -857,6 +1497,8 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
     runs_refused = 0
     runs_found = 0
     label_files_used = set()
+    telemetry_summaries = []
+    not_clean = []
 
     for scenario in scenarios:
         run = runs_by_scenario.get(scenario["scenario_id"])
@@ -916,6 +1558,39 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
         entry["model_adapter"] = run.get("model_adapter")
         entry["refused_tool_calls"] = run.get("tool_calls_refused", 0)
 
+        # Context telemetry. A truncated run is flagged HERE, next to its three
+        # numbers, so a reader cannot see the score without seeing that the model
+        # never read the whole prompt it was scored on.
+        telemetry = run.get("telemetry")
+        if isinstance(telemetry, dict):
+            telemetry = dict(telemetry)
+            telemetry.setdefault("run_id", run.get("run_id"))
+            telemetry_summaries.append(telemetry)
+            entry["context_telemetry"] = {
+                "truncation_status": telemetry.get("truncation_status"),
+                "reportable_as_clean": telemetry.get("reportable_as_clean"),
+                "truncated_steps": telemetry.get("truncated_steps", []),
+                "prompt_tokens_max": telemetry.get("prompt_tokens_max"),
+                "prompt_tokens_mean": telemetry.get("prompt_tokens_mean"),
+                "input_token_ceiling": telemetry.get("input_token_ceiling"),
+                "prompt_chars_max": telemetry.get("prompt_chars_max"),
+                "prompt_char_budget": telemetry.get("prompt_char_budget"),
+                "latency_s_total": telemetry.get("latency_s_total"),
+                "evidence_omitted_total": telemetry.get("evidence_omitted_total"),
+                "note": telemetry.get("not_reportable_reason"),
+            }
+            if telemetry.get("truncation_status") == TRUNCATION_TRUNCATED:
+                entry["NOT_REPORTABLE_AS_A_CLEAN_RESULT"] = True
+                not_clean.append({
+                    "scenario_id": scenario["scenario_id"],
+                    "run_id": run.get("run_id"),
+                    "truncation_status": TRUNCATION_TRUNCATED,
+                    "truncated_steps": telemetry.get("truncated_steps", []),
+                    "reason": telemetry.get("not_reportable_reason"),
+                })
+        else:
+            entry["context_telemetry"] = None
+
         if isinstance(run.get("steps_used"), int):
             steps.append(run["steps_used"])
         if run.get("stop_reason") in ("step_budget", "time_budget"):
@@ -926,6 +1601,19 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
             runs_refused += 1
 
         per_scenario.append(entry)
+
+    context_telemetry = aggregate_arm_telemetry(telemetry_summaries)
+    context_telemetry["scenarios_not_cleanly_reportable"] = not_clean
+    problems.extend(context_telemetry["problems"])
+    if not_clean:
+        problems.append(
+            "%s arm: %d of %d run(s) hit the input-token ceiling and were TRUNCATED "
+            "(%s). The three numbers below still cover every scenario — the sample is "
+            "NOT reduced — but those runs were scored on a prompt the model did not "
+            "finish reading, and they are excluded from the clean context aggregate. "
+            "Do not quote this arm as a clean result until they are re-run."
+            % (arm, len(not_clean), runs_found,
+               ", ".join(str(item["scenario_id"]) for item in not_clean)))
 
     citation_totals["status_sources"] = sorted(status_sources)
     citation_totals["verified_over_all_claims"] = (
@@ -986,6 +1674,9 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
                 for item in per_scenario
             ],
         },
+        "context_telemetry": context_telemetry,
+        "reportable_as_clean": not not_clean,
+        "not_cleanly_reportable_scenarios": [item["scenario_id"] for item in not_clean],
         "per_scenario": per_scenario,
         "problems": problems,
     }, problems
@@ -1168,6 +1859,26 @@ def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, i
         "problems": catalogue_problems + io_problems + agent_problems + baseline_problems + arm_problems,
     }
 
+    flagged = {
+        name: arm.get("not_cleanly_reportable_scenarios") or []
+        for name, arm in arms.items()
+        if arm.get("not_cleanly_reportable_scenarios")
+    }
+    if flagged:
+        report["caveats"].insert(0, (
+            "NOT A CLEAN RESULT. %s. Those runs reached the provider's input-token "
+            "ceiling and the prompt was silently cut, so the model was scored on "
+            "evidence it never finished reading. Every scenario is still counted "
+            "below — the sample is not reduced — but no number in this report may be "
+            "quoted as a clean result for an affected arm."
+            % "; ".join(
+                "%s arm: %d scenario(s) truncated (%s)"
+                % (name, len(ids), ", ".join(str(item) for item in ids))
+                for name, ids in sorted(flagged.items()))
+        ))
+    report["reportable_as_clean"] = not flagged
+    report["not_cleanly_reportable"] = flagged
+
     groups, ungrouped, group_problems = build_groups(
         scenarios, agent_index, baseline_index, labels, manifests or {})
     if groups:
@@ -1325,6 +2036,95 @@ def render_text(report):
     return "\n".join(lines)
 
 
+def _unknown(value, fmt="%s"):
+    """Render a recorded value, or the word 'unknown'. NEVER 0 for 'not recorded'."""
+    return "unknown (not recorded)" if value is None else fmt % (value,)
+
+
+def _render_context_telemetry(arm, out):
+    """The context block. The truncation flag is printed FIRST and in capitals.
+
+    A reader who skims this report must not be able to reach the numbers without
+    passing the sentence that says they are not clean.
+    """
+    telemetry = arm.get("context_telemetry")
+    if not telemetry:
+        return
+    out("")
+    out("4. CONTEXT  (prompt size, input tokens, truncation, latency, omitted evidence)")
+    if telemetry["runs_with_telemetry"] == 0:
+        out("   NO CONTEXT TELEMETRY RECORDED for any run in this arm.")
+        out("   Every field below is UNKNOWN, which is not the same as zero. Runs")
+        out("   recorded before the telemetry landed look exactly like this.")
+        out("   runs with no telemetry        : %d" % telemetry["runs_without_telemetry"])
+        return
+
+    if telemetry["runs_truncated"]:
+        out("   *** %d RUN(S) TRUNCATED — NOT REPORTABLE AS A CLEAN RESULT ***"
+            % telemetry["runs_truncated"])
+        out("   %s" % ", ".join(str(name) for name in telemetry["truncated_run_ids"]))
+        out("   The prompt hit the input-token ceiling and was silently cut. These")
+        out("   runs are EXCLUDED from the clean aggregate below and are not averaged")
+        out("   into it. They are not a result; re-run them under a budget that fits.")
+    if telemetry["runs_truncation_unknown"]:
+        out("   %d run(s) never recorded whether they were truncated: %s"
+            % (telemetry["runs_truncation_unknown"],
+               ", ".join(str(name) for name in telemetry["truncation_unknown_run_ids"])))
+        out("   UNKNOWN IS NOT CLEAN. Held out of the clean aggregate as well.")
+    if telemetry["runs_without_telemetry"]:
+        out("   %d run(s) carry no telemetry at all (an older run): %s"
+            % (telemetry["runs_without_telemetry"],
+               ", ".join(str(name) for name in telemetry["runs_without_telemetry_ids"])))
+
+    out("   runs clean / truncated / unknown : %d / %d / %d"
+        % (telemetry["runs_clean"], telemetry["runs_truncated"],
+           telemetry["runs_truncation_unknown"]))
+
+    clean = telemetry["clean_aggregate"]
+    out("")
+    out("   CLEAN AGGREGATE — %d run(s), truncated and unknown runs EXCLUDED"
+        % clean["runs"])
+    out("     input tokens, max            : %s" % _unknown(clean["prompt_tokens_max"]))
+    out("     input tokens, mean per step  : %s" % _unknown(clean["prompt_tokens_mean"]))
+    out("     input tokens, total          : %s" % _unknown(clean["prompt_tokens_total"]))
+    out("     completion tokens, total     : %s"
+        % _unknown(clean["completion_tokens_total"]))
+    out("     prompt chars, max            : %s" % _unknown(clean["prompt_chars_max"]))
+    out("     latency, total               : %s" % _unknown(clean["latency_s_total"], "%.3fs"))
+    out("     latency, mean per run        : %s"
+        % _unknown(clean["latency_s_mean_per_run"], "%.3fs"))
+    out("     load_duration, summed        : %s"
+        % _unknown(clean["load_duration_s_total"], "%.3fs"))
+    out("     prompt_eval_duration, summed : %s"
+        % _unknown(clean["prompt_eval_duration_s_total"], "%.3fs"))
+    out("     eval_duration, summed        : %s"
+        % _unknown(clean["eval_duration_s_total"], "%.3fs"))
+    out("     evidence records omitted     : %s"
+        % _unknown(clean["evidence_omitted_total"]))
+
+    out("")
+    out("   PER RUN (per-step latency is in the JSON report, not here)")
+    for item in telemetry["per_run"]:
+        if not item.get("steps_with_telemetry"):
+            flag = "no telemetry recorded (an older run) - everything below is unknown"
+        else:
+            flag = {
+                TRUNCATION_TRUNCATED: "TRUNCATED - NOT CLEAN",
+                TRUNCATION_UNKNOWN: "truncation unknown - NOT shown to be clean",
+                TRUNCATION_NONE: "clean",
+            }.get(item["truncation_status"], str(item["truncation_status"]))
+        out("     %-34s %s" % (str(item["run_id"])[:34], flag))
+        out("        input tokens max/mean %s / %s   ceiling %s"
+            % (_unknown(item["prompt_tokens_max"]), _unknown(item["prompt_tokens_mean"]),
+               _unknown(item["input_token_ceiling"])))
+        out("        prompt chars max %s   budget %s   latency %s   omitted %s"
+            % (_unknown(item["prompt_chars_max"]), _unknown(item["prompt_char_budget"]),
+               _unknown(item["latency_s_total"], "%.3fs"),
+               _unknown(item["evidence_omitted_total"])))
+        for error in item.get("model_errors", []):
+            out("        model error: %s" % error)
+
+
 def _render_arms(arms, out):
     for arm_name in ("agent", "baseline"):
         arm = arms.get(arm_name)
@@ -1382,6 +2182,8 @@ def _render_arms(arms, out):
             % diagnosis["parse_failure"])
         out("   unscored (no human verdict)   : %d" % diagnosis["unscored"])
         out("   no run for the scenario       : %d" % diagnosis["no_run"])
+
+        _render_context_telemetry(arm, out)
 
         out("")
         out("ALSO RECORDED")

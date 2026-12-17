@@ -1119,5 +1119,342 @@ class TestEmitLabels(HarnessTestCase):
         self.assertEqual(3, code)
 
 
+# ------------------------------------------------------------ context telemetry
+
+
+def telemetry(prompt_tokens=1000, truncated=False, latency_s=1.0, omitted=0,
+              ceiling=4096, **overrides):
+    """One step's telemetry object, in the schema agent/loop.py writes."""
+    record = {
+        "prompt_chars": 6000,
+        "prompt_char_budget": 6553,
+        "prompt_tokens": prompt_tokens,
+        "input_token_ceiling": ceiling,
+        "truncated": truncated,
+        "completion_tokens": 50,
+        "latency_s": latency_s,
+        "load_duration_s": 0.4,
+        "prompt_eval_duration_s": 1.1,
+        "eval_duration_s": 0.8,
+        "total_duration_s": 2.3,
+        "served_by": "ollama",
+        "call_deadline_s": 60.0,
+        "evidence_total": 20,
+        "evidence_included_full": 14,
+        "evidence_included_ref": 4,
+        "evidence_omitted": omitted,
+        "evidence_omitted_ids": ["ev-%04d" % (20 - i) for i in range(omitted)],
+        "evidence_duplicates_dropped": [],
+        "model_error": None,
+    }
+    record.update(overrides)
+    return record
+
+
+def add_telemetry(run_dir, steps, run_config=None):
+    """Write steps.json (and optionally run-config.json) into an existing run folder."""
+    write_json(os.path.join(run_dir, "steps.json"),
+               [{"step": index + 1, "at": "2026-12-14T18:30:0%dZ" % index,
+                 "telemetry": item}
+                for index, item in enumerate(steps)])
+    if run_config is not None:
+        write_json(os.path.join(run_dir, "run-config.json"), run_config)
+
+
+DEFAULT_RUN_CONFIG = {
+    "adapter_requested": "ollama",
+    "adapter_resolved": "ollama",
+    "num_ctx": 8192,
+    "input_token_ceiling": 4096,
+    "prompt_char_budget": 6553,
+    "chars_per_token_assumed": 2.0,
+    "step_budget": 12,
+}
+
+
+class TestTruncationFlagsTheRun(HarnessTestCase):
+    """The single most important rule: a truncated run is never a clean result."""
+
+    def test_a_truncated_step_flags_the_whole_run(self):
+        summary = harness.summarise_telemetry(
+            [{"step": 1, "telemetry": telemetry(prompt_tokens=1000, truncated=False)},
+             {"step": 2, "telemetry": telemetry(prompt_tokens=4200, truncated=True)}],
+            run_config=DEFAULT_RUN_CONFIG, run_id="r1")
+        self.assertEqual("truncated", summary["truncation_status"])
+        self.assertTrue(summary["any_step_truncated"])
+        self.assertEqual([2], summary["truncated_steps"])
+        self.assertFalse(summary["reportable_as_clean"])
+        self.assertIn("TRUNCATED", summary["not_reportable_reason"])
+        self.assertTrue(any("NOT REPORTABLE" in problem for problem in summary["problems"]))
+
+    def test_a_missing_truncated_flag_is_derived_not_assumed_false(self):
+        """A step that recorded tokens and a ceiling but no flag is still caught."""
+        summary = harness.summarise_telemetry(
+            [{"step": 1, "telemetry": telemetry(prompt_tokens=4096, truncated=None)}],
+            run_config=DEFAULT_RUN_CONFIG, run_id="r1")
+        self.assertEqual("truncated", summary["truncation_status"])
+        self.assertIn("derived from prompt_tokens >= input_token_ceiling",
+                      summary["truncation_basis"])
+
+    def test_a_run_level_truncation_verdict_is_believed_when_it_says_yes(self):
+        summary = harness.summarise_telemetry(
+            [{"step": 1, "telemetry": telemetry(prompt_tokens=100, truncated=False)}],
+            run_config=dict(DEFAULT_RUN_CONFIG, any_step_truncated=True), run_id="r1")
+        self.assertEqual("truncated", summary["truncation_status"])
+        self.assertFalse(summary["reportable_as_clean"])
+
+    def test_a_run_level_false_cannot_clear_a_truncated_step(self):
+        summary = harness.summarise_telemetry(
+            [{"step": 1, "telemetry": telemetry(prompt_tokens=4200, truncated=True)}],
+            run_config=dict(DEFAULT_RUN_CONFIG, any_step_truncated=False), run_id="r1")
+        self.assertEqual("truncated", summary["truncation_status"])
+
+    def test_partial_telemetry_is_unknown_and_unknown_is_not_clean(self):
+        summary = harness.summarise_telemetry(
+            [{"step": 1, "telemetry": telemetry(truncated=False)},
+             {"step": 2, "telemetry": {"prompt_chars": 10, "truncated": None}}],
+            run_config=None, run_id="r1")
+        self.assertEqual("unknown", summary["truncation_status"])
+        self.assertIsNone(summary["any_step_truncated"])
+        self.assertFalse(summary["reportable_as_clean"])
+
+    def test_the_arm_and_the_report_both_say_not_cleanly_reportable(self):
+        claims = [claim("c-0001")]
+        clean = make_run(self.root, "r1", "stale-cache-01", claims=claims)
+        add_telemetry(clean, [telemetry(1000), telemetry(2000)], DEFAULT_RUN_CONFIG)
+        dirty = make_run(self.root, "r2", "no-signal-01", claims=claims)
+        add_telemetry(dirty, [telemetry(1000), telemetry(4200, truncated=True)],
+                      dict(DEFAULT_RUN_CONFIG, any_step_truncated=True))
+
+        code, report = self.run_harness()
+        self.assertIn(code, (0, 1))
+        arm = report["arms"]["agent"]
+        self.assertFalse(arm["reportable_as_clean"])
+        self.assertEqual(["no-signal-01"], arm["not_cleanly_reportable_scenarios"])
+        self.assertFalse(report["reportable_as_clean"])
+        self.assertTrue(any("NOT A CLEAN RESULT" in text for text in report["caveats"]),
+                        report["caveats"])
+        flagged = [entry for entry in arm["per_scenario"]
+                   if entry.get("NOT_REPORTABLE_AS_A_CLEAN_RESULT")]
+        self.assertEqual(["no-signal-01"], [entry["scenario_id"] for entry in flagged])
+
+    def test_the_text_report_shouts_about_truncation(self):
+        claims = [claim("c-0001")]
+        dirty = make_run(self.root, "r2", "no-signal-01", claims=claims)
+        add_telemetry(dirty, [telemetry(4200, truncated=True)],
+                      dict(DEFAULT_RUN_CONFIG, any_step_truncated=True))
+        _, report = self.run_harness()
+        text = harness.render_text(report)
+        self.assertIn("NOT REPORTABLE AS A CLEAN RESULT", text)
+        self.assertIn("NOT A CLEAN RESULT", text)
+
+
+class TestAnOldRunWithoutTelemetry(HarnessTestCase):
+    """Absent telemetry is unknown. Never zero, and never a crash."""
+
+    def test_no_steps_file_at_all_does_not_crash(self):
+        make_run(self.root, "r1", "stale-cache-01", claims=[claim("c-0001")])
+        code, report = self.run_harness()
+        self.assertIn(code, (0, 1))
+        telemetry_block = report["arms"]["agent"]["context_telemetry"]
+        self.assertEqual(1, telemetry_block["runs_without_telemetry"])
+        self.assertEqual(0, telemetry_block["runs_with_telemetry"])
+
+    def test_steps_without_telemetry_report_unknown_not_zero(self):
+        run_dir = make_run(self.root, "r1", "stale-cache-01", claims=[claim("c-0001")])
+        write_json(os.path.join(run_dir, "steps.json"),
+                   [{"step": 1, "kind": "tool_call", "tool": "read_logs"},
+                    {"step": 2, "kind": "conclude"}])
+        code, report = self.run_harness()
+        self.assertIn(code, (0, 1))
+        arm = report["arms"]["agent"]
+        entry = [item for item in arm["per_scenario"]
+                 if item["scenario_id"] == "stale-cache-01"][0]
+        self.assertIsNone(entry["context_telemetry"]["prompt_tokens_max"])
+
+        clean = arm["context_telemetry"]["clean_aggregate"]
+        for field in ("prompt_tokens_max", "prompt_tokens_mean", "prompt_tokens_total",
+                      "completion_tokens_total", "latency_s_total",
+                      "load_duration_s_total", "prompt_eval_duration_s_total",
+                      "eval_duration_s_total", "evidence_omitted_total"):
+            self.assertIsNone(clean[field], "%s became a number out of nothing" % field)
+            self.assertNotEqual(0, clean[field])
+
+    def test_summarise_tolerates_junk(self):
+        for payload in (None, [], {}, "not a list", [None, 3, "x"],
+                        [{"step": 1}], [{"step": 1, "telemetry": "no"}]):
+            summary = harness.summarise_telemetry(payload, run_config=None, run_id="r")
+            self.assertFalse(summary["telemetry_present"])
+            self.assertEqual("unknown", summary["truncation_status"])
+            self.assertIsNone(summary["prompt_tokens_max"])
+            self.assertIsNone(summary["latency_s_total"])
+
+    def test_a_broken_steps_file_is_a_problem_not_a_crash(self):
+        run_dir = make_run(self.root, "r1", "stale-cache-01", claims=[claim("c-0001")])
+        with open(os.path.join(run_dir, "steps.json"), "w", encoding="utf-8") as handle:
+            handle.write("{not json")
+        code, report = self.run_harness()
+        self.assertIn(code, (0, 1))
+        self.assertTrue(any("steps.json" in problem for problem in report["problems"]))
+
+    def test_the_text_report_prints_unknown_rather_than_zero(self):
+        run_dir = make_run(self.root, "r1", "stale-cache-01", claims=[claim("c-0001")])
+        write_json(os.path.join(run_dir, "steps.json"), [{"step": 1, "kind": "tool_call"}])
+        _, report = self.run_harness()
+        text = harness.render_text(report)
+        self.assertIn("UNKNOWN", text.upper())
+
+
+class TestFlaggedRunsAreNeverAveragedIn(HarnessTestCase):
+    """A truncated run must not reach the clean aggregate by any route."""
+
+    def summaries(self):
+        return [
+            harness.summarise_telemetry(
+                [{"step": 1, "telemetry": telemetry(1000, latency_s=1.0, omitted=1)},
+                 {"step": 2, "telemetry": telemetry(2000, latency_s=1.0, omitted=1)}],
+                run_config=DEFAULT_RUN_CONFIG, run_id="clean"),
+            harness.summarise_telemetry(
+                [{"step": 1, "telemetry": telemetry(4096, truncated=True,
+                                                    latency_s=50.0, omitted=9)}],
+                run_config=DEFAULT_RUN_CONFIG, run_id="dirty"),
+            harness.summarise_telemetry(
+                [{"step": 1, "telemetry": telemetry(3000, truncated=None,
+                                                    latency_s=7.0, omitted=5,
+                                                    input_token_ceiling=None)}],
+                run_config=None, run_id="murky"),
+        ]
+
+    def test_the_clean_aggregate_holds_only_the_clean_run(self):
+        aggregate = harness.aggregate_arm_telemetry(self.summaries())
+        clean = aggregate["clean_aggregate"]
+        self.assertEqual(["clean"], clean["run_ids"])
+        self.assertEqual(1, clean["runs"])
+        # The clean run's own numbers, untouched by the other two.
+        self.assertEqual(2000, clean["prompt_tokens_max"])
+        self.assertEqual(3000, clean["prompt_tokens_total"])
+        self.assertEqual(1500.0, clean["prompt_tokens_mean"])
+        self.assertEqual(2.0, clean["latency_s_total"])
+        self.assertEqual(2, clean["evidence_omitted_total"])
+
+    def test_the_truncated_run_is_named_and_counted_separately(self):
+        aggregate = harness.aggregate_arm_telemetry(self.summaries())
+        self.assertEqual(1, aggregate["runs_clean"])
+        self.assertEqual(1, aggregate["runs_truncated"])
+        self.assertEqual(1, aggregate["runs_truncation_unknown"])
+        self.assertEqual(["dirty"], aggregate["truncated_run_ids"])
+        self.assertEqual(["murky"], aggregate["truncation_unknown_run_ids"])
+        self.assertFalse(aggregate["arm_reportable_as_clean"])
+        self.assertTrue(any("TRUNCATED" in problem for problem in aggregate["problems"]))
+
+    def test_a_truncated_run_cannot_move_the_clean_mean(self):
+        """Delete the truncated run and the clean aggregate must not change at all."""
+        everything = harness.aggregate_arm_telemetry(self.summaries())
+        clean_only = harness.aggregate_arm_telemetry(
+            [item for item in self.summaries() if item["run_id"] == "clean"])
+        self.assertEqual(clean_only["clean_aggregate"]["prompt_tokens_mean"],
+                         everything["clean_aggregate"]["prompt_tokens_mean"])
+        self.assertEqual(clean_only["clean_aggregate"], everything["clean_aggregate"])
+
+    def test_the_diagnostic_aggregate_is_labelled_as_not_a_result(self):
+        aggregate = harness.aggregate_arm_telemetry(self.summaries())
+        combined = aggregate["including_flagged_aggregate"]
+        self.assertEqual(3, combined["runs"])
+        self.assertIn("not a result", combined["label"])
+        # It differs from the clean one, which is the point of keeping them apart.
+        self.assertNotEqual(combined["prompt_tokens_mean"],
+                            aggregate["clean_aggregate"]["prompt_tokens_mean"])
+
+    def test_an_arm_of_only_flagged_runs_has_an_empty_clean_aggregate(self):
+        flagged = [item for item in self.summaries() if item["run_id"] != "clean"]
+        aggregate = harness.aggregate_arm_telemetry(flagged)
+        clean = aggregate["clean_aggregate"]
+        self.assertEqual(0, clean["runs"])
+        self.assertIsNone(clean["prompt_tokens_mean"])
+        self.assertIsNone(clean["latency_s_total"])
+        self.assertFalse(aggregate["arm_reportable_as_clean"])
+
+
+class TestBothArmsShareOneContextBudget(unittest.TestCase):
+    """The ceiling has ONE implementation. Move it and both arms move together."""
+
+    def setUp(self):
+        if PROJECT_ROOT not in sys.path:
+            sys.path.insert(0, PROJECT_ROOT)
+        try:
+            from agent import model as model_module
+            from agent import loop as loop_module
+        except ImportError as exc:  # pragma: no cover - agent/ is another workstream
+            self.skipTest("agent package not importable: %s" % exc)
+        self.model = model_module
+        self.loop = loop_module
+        self.baseline = _load("baseline_parity", os.path.join("eval", "baseline.py"))
+
+    def patch_ceiling(self, value):
+        original = self.model.input_token_ceiling
+        self.model.input_token_ceiling = lambda config=None: value
+        self.addCleanup(setattr, self.model, "input_token_ceiling", original)
+
+    def test_the_agent_arm_and_the_baseline_read_the_same_module(self):
+        # agent/loop.py binds the module itself, so there is one object, not a copy.
+        self.assertIs(self.model, self.loop.model_module)
+
+    def test_moving_the_ceiling_moves_both_arms_by_the_same_amount(self):
+        config = self.model.ollama_config(num_ctx=8192)
+        before_agent = self.loop.model_module.prompt_char_budget(config)
+        before_baseline = self.baseline.prompt_char_budget(8192)
+        self.assertEqual(before_agent, before_baseline)
+
+        self.patch_ceiling(9999)
+        after_agent = self.loop.model_module.prompt_char_budget(config)
+        after_baseline = self.baseline.prompt_char_budget(8192)
+        self.assertEqual(after_agent, after_baseline)
+        self.assertNotEqual(before_agent, after_agent)
+        self.assertNotEqual(before_baseline, after_baseline)
+
+    def test_the_harness_accessor_returns_what_agent_model_returns(self):
+        for num_ctx in (2048, 8192, 32768):
+            config = self.model.ollama_config(num_ctx=num_ctx)
+            shared = harness.context_budget(config)
+            self.assertEqual(self.model.input_token_ceiling(config),
+                             shared["input_token_ceiling"])
+            self.assertEqual(self.model.prompt_char_budget(config),
+                             shared["prompt_char_budget"])
+            self.assertEqual(shared["input_token_ceiling"],
+                             self.baseline.context_ceiling_tokens(num_ctx))
+
+    def test_the_selection_budget_tracks_the_ceiling_too(self):
+        before = self.baseline.derive_budget_chars(8192)
+        self.patch_ceiling(9999)
+        self.assertNotEqual(before, self.baseline.derive_budget_chars(8192))
+
+    def test_eval_does_not_keep_its_own_copy_of_the_arithmetic(self):
+        """A second implementation in eval/ is how the arms would silently diverge."""
+        with open(os.path.join(PROJECT_ROOT, "eval", "baseline.py"),
+                  encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertNotIn("num_ctx) // 2", source)
+        self.assertNotIn("int(num_ctx) // 2", source)
+        self.assertIn("harness.context_budget_for_num_ctx", source)
+
+    def test_a_model_without_the_functions_raises_rather_than_guessing(self):
+        stub = types.ModuleType("stub_model")
+        with self.assertRaises(harness.ContextBudgetUnavailable) as caught:
+            harness.context_budget({"num_ctx": 8192}, model_module=stub)
+        self.assertIn("input_token_ceiling", str(caught.exception))
+
+        stub.input_token_ceiling = lambda config=None: 4096
+        with self.assertRaises(harness.ContextBudgetUnavailable) as caught:
+            harness.context_budget({"num_ctx": 8192}, model_module=stub)
+        self.assertIn("prompt_char_budget", str(caught.exception))
+
+    def test_the_safety_factor_defaults_to_the_models_own(self):
+        """eval/ must not carry a competing default; the agent arm passes none."""
+        self.assertIsNone(harness.CONTEXT_SAFETY_DEFAULT)
+        config = self.model.ollama_config(num_ctx=8192)
+        self.assertEqual(self.model.prompt_char_budget(config),
+                         harness.context_budget(config)["prompt_char_budget"])
+
+
 if __name__ == "__main__":
     unittest.main()

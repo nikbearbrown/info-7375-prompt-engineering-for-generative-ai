@@ -487,39 +487,66 @@ def build_prompt(bundle, max_chars=DEFAULT_MAX_CHARS, inventory=None):
     ``inventory`` is rendered before the evidence when given. It must have been derived
     from THIS bundle — for experiment B, from the matched subset.
     """
-    parts = [PROMPT_HEADER]
+    parts = []
+    # (unit_id, end offset in the body) for every addressable piece of evidence, so
+    # that a prompt cut short can say WHICH records the model never saw rather than
+    # only how many characters went missing. A unit whose text straddles the cut is
+    # counted as omitted: half a log line is not evidence.
+    units = []
+    spent = [0]
+
+    def emit(text, unit_id=None):
+        parts.append(text)
+        spent[0] += len(text)
+        if unit_id is not None:
+            units.append((unit_id, spent[0]))
+
+    emit(PROMPT_HEADER)
     if inventory is not None:
-        parts.append(render_inventory(inventory))
-    parts.append("\n=== LOGS ===\n")
+        emit(render_inventory(inventory))
+    emit("\n=== LOGS ===\n")
     for entry in bundle["logs"]:
-        parts.append("\n--- %s ---\n" % entry["file"])
+        emit("\n--- %s ---\n" % entry["file"])
         for number, line in enumerate(entry["lines"], start=1):
-            parts.append("%d: %s\n" % (number, line))
+            emit("%d: %s\n" % (number, line), "logs/%s:%d" % (entry["file"], number))
     if not bundle["logs"]:
-        parts.append("(no log files in this bundle)\n")
+        emit("(no log files in this bundle)\n")
 
-    parts.append("\n=== TRACES ===\n")
+    emit("\n=== TRACES ===\n")
     for trace in bundle["traces"]:
-        parts.append("\n--- %s ---\n%s\n" % (trace["file"], trace["text"]))
+        emit("\n--- %s ---\n%s\n" % (trace["file"], trace["text"]),
+             "traces/%s" % trace["file"])
     if not bundle["traces"]:
-        parts.append("(no trace files in this bundle)\n")
+        emit("(no trace files in this bundle)\n")
 
-    parts.append("\n=== DEPLOY HISTORY ===\n")
+    emit("\n=== DEPLOY HISTORY ===\n")
     if bundle["deploys"]:
-        parts.append("\n--- %s ---\n%s\n" % (bundle["deploys"]["file"], bundle["deploys"]["text"]))
+        emit("\n--- %s ---\n%s\n"
+             % (bundle["deploys"]["file"], bundle["deploys"]["text"]),
+             "deploys/%s" % bundle["deploys"]["file"])
     else:
-        parts.append("(no deploy history in this bundle)\n")
+        emit("(no deploy history in this bundle)\n")
 
     body = "".join(parts)
     truncated = False
     dropped = 0
+    keep = len(body)
     if max_chars and len(body) + len(PROMPT_FOOTER) > max_chars:
         keep = max(0, max_chars - len(PROMPT_FOOTER))
         dropped = len(body) - keep
         body = body[:keep] + "\n[TRUNCATED: %d characters of evidence were dropped]\n" % dropped
         truncated = True
     prompt = body + PROMPT_FOOTER
-    return prompt, {"truncated": truncated, "characters_dropped": dropped, "prompt_chars": len(prompt)}
+    omitted_ids = [unit_id for unit_id, end in units if end > keep]
+    return prompt, {
+        "truncated": truncated,
+        "characters_dropped": dropped,
+        "prompt_chars": len(prompt),
+        "evidence_total": len(units),
+        "evidence_included_full": len(units) - len(omitted_ids),
+        "evidence_omitted": len(omitted_ids),
+        "evidence_omitted_ids": omitted_ids,
+    }
 
 
 # ---------------------------------------------------------------- the one call
@@ -765,45 +792,72 @@ OPTION_PARAMETERS = {
 #: Ollama, about 7B models, or about tokenizers in general, and nothing here may
 #: generalise it.
 CHARS_PER_TOKEN_MEASURED = 2.26
-#: The lowest density measured. Used wherever the SAFE direction is to assume a prompt
-#: costs more tokens than typical.
+#: The lowest density measured. RETAINED FOR REFERENCE ONLY -- the budget no longer
+#: uses it. ``agent.model.BUDGET_CHARS_PER_TOKEN`` (2.0, denser still) is what both
+#: arms budget against now, and this module must not grow a second opinion about it.
+#: See eval/ARM-PARITY.md §1.2.
 CHARS_PER_TOKEN_WORST_CASE = 2.22
 #: Below this fraction of the derived token count, assume the provider dropped evidence.
+#: Used by the legacy ``context_check`` estimate, NOT by the truncation verdict, which
+#: comes from ``agent.model.was_truncated`` and the provider's own token count.
 TRUNCATION_RATIO = 0.6
 
 #: MEASURED across all 18 scenario bundles: a rendered prompt is about 1.20x the
 #: characters of the evidence selected into it (line-number prefixes, file headers,
-#: section banners, header and footer).
+#: section banners, header and footer). This is a property of THIS file's prompt
+#: format, not of the model, which is why it stays here while the ceiling arithmetic
+#: does not.
 PROMPT_RENDER_OVERHEAD = 1.20
-#: Headroom beyond the measured density range, since density varies with content.
+#: UNUSED since the budget moved to agent.model, whose ``safety`` factor (a fraction
+#: KEPT, default 0.80) plays this role for both arms. Left as a tombstone so nobody
+#: reintroduces a second margin here: eval/ARM-PARITY.md §1.2 explains why that would
+#: silently un-match the arms.
 BUDGET_SAFETY_MARGIN = 0.05
 
 
 def context_ceiling_tokens(num_ctx):
     """Tokens a prompt may occupy before the provider starts dropping evidence.
 
-    C-007, corrected: a prompt is read IN FULL until it reaches a ceiling at
-    ``num_ctx / 2``, and only then is it truncated. It is **not** halved
-    unconditionally — that was an earlier, withdrawn reading of three data points that
-    all happened to sit above the ceiling.
+    DELEGATES to ``agent.model.input_token_ceiling`` through ``harness.context_budget``.
+    This module used to compute the ceiling itself, as half of the configured context
+    length. It no longer does, and must not again: the agent arm derives its ceiling
+    from that function (agent/loop.py), so
+    a second implementation here would let the two arms run under different ceilings
+    while every document still described them as matched. See eval/ARM-PARITY.md.
+
+    Raises ``harness.ContextBudgetUnavailable`` if agent/model.py does not expose it.
     """
-    return int(num_ctx) // 2
+    return harness.context_budget_for_num_ctx(num_ctx)["input_token_ceiling"]
 
 
-def derive_budget_chars(num_ctx, density=CHARS_PER_TOKEN_WORST_CASE,
-                        overhead=PROMPT_RENDER_OVERHEAD, margin=BUDGET_SAFETY_MARGIN):
-    """The experiment-B character budget, derived rather than chosen.
+def prompt_char_budget(num_ctx):
+    """Characters the WHOLE PROMPT may occupy. The same number the agent arm uses.
 
-    The budget governs **evidence characters selected by rule MS-1**, not the size of
-    the finished prompt. Those differ by the rendering overhead, and getting that
-    backwards would push the prompt past the ceiling — truncating the matched subset
-    and silently reintroducing the asymmetry experiment B exists to remove.
-
-    See eval/SELECTION-RULE.md §3a for the derivation in prose.
+    From ``agent.model.prompt_char_budget`` via ``harness.context_budget``, with no
+    safety argument, exactly as agent/loop.py calls it — so the two arms get the same
+    value by construction rather than by two people remembering the same number.
     """
-    ceiling = context_ceiling_tokens(num_ctx)
-    prompt_chars = ceiling * density * (1.0 - margin)
-    return int(prompt_chars / overhead)
+    return harness.context_budget_for_num_ctx(num_ctx)["prompt_char_budget"]
+
+
+def derive_budget_chars(num_ctx, overhead=PROMPT_RENDER_OVERHEAD):
+    """The experiment-B character budget rule MS-1 selects within.
+
+    MS-1's budget governs **evidence characters read off disk**, not the size of the
+    finished prompt; those differ by this module's own rendering overhead (line-number
+    prefixes, file headers, section banners, header and footer), measured at 1.20x
+    across all 18 bundles. The ceiling arithmetic is NOT redone here — only the
+    conversion from "characters the prompt may occupy" to "characters of evidence that
+    will fit in it", which is a property of this file's prompt format and of nothing
+    else. The agent arm does the equivalent conversion by measuring its own fixed
+    prompt text exactly (agent/loop.py ``build_prompt_planned``); the two conversions
+    differ because the two prompts differ, and eval/ARM-PARITY.md says so.
+
+    The resulting prompt is ALSO capped at ``prompt_char_budget`` when it is built, so
+    an overhead estimate that turns out to be optimistic shows up as a recorded
+    truncation rather than as a silently over-long prompt.
+    """
+    return int(prompt_char_budget(num_ctx) / float(overhead))
 
 
 def context_check(record):
@@ -862,16 +916,100 @@ def context_check(record):
     return out
 
 
+#: Exactly the keys agent/loop.py writes into a step's ``telemetry`` object. Listed so
+#: a drift between the two arms' telemetry is a test failure and not a surprise in a
+#: results table six weeks later.
+TELEMETRY_KEYS = (
+    "prompt_chars", "prompt_char_budget", "prompt_tokens", "input_token_ceiling",
+    "truncated", "completion_tokens", "latency_s", "load_duration_s",
+    "prompt_eval_duration_s", "eval_duration_s", "total_duration_s", "served_by",
+    "call_deadline_s", "evidence_total", "evidence_included_full",
+    "evidence_included_ref", "evidence_omitted", "evidence_omitted_ids",
+    "evidence_duplicates_dropped", "model_error",
+)
+
+
+def _ns_seconds(response, field):
+    """``timings_s[field]`` if the provider reported it, else None. Never 0.0."""
+    timings = response.get("timings_s")
+    if not isinstance(timings, dict):
+        return None
+    value = timings.get(field)
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def model_telemetry(record, response, prompt_info=None, budget=None,
+                    deadline_s=None, model_module=None):
+    """The per-call telemetry object, in EXACTLY the schema agent/loop.py writes.
+
+    One shape for both arms, so the harness aggregates them with one code path and
+    cannot be reading a different field for each. Every field is optional-safe: a
+    replayed call reports nulls, and a null here means "nobody measured it", never 0.
+
+    ``truncated`` is decided by ``agent.model.was_truncated`` when that function is
+    there, for the same reason the budget is: one implementation, both arms.
+    """
+    prompt_info = prompt_info or {}
+    budget = budget or {}
+    response = response if isinstance(response, dict) else {}
+    tokens = record.get("tokens") or {}
+    prompt_tokens = tokens.get("input")
+    ceiling = budget.get("input_token_ceiling")
+
+    truncated = None
+    was_truncated = getattr(model_module, "was_truncated", None) if model_module else None
+    if callable(was_truncated) and budget.get("config") is not None:
+        truncated = was_truncated(prompt_tokens, budget["config"])
+    elif prompt_tokens is not None and ceiling is not None:
+        truncated = int(prompt_tokens) >= int(ceiling)
+
+    failure = record.get("failure") or {}
+    model_error = (
+        "%s: %s" % (failure.get("type"), failure.get("message")) if failure else None
+    )
+
+    return {
+        "prompt_chars": record.get("prompt_chars"),
+        "prompt_char_budget": budget.get("prompt_char_budget"),
+        "prompt_tokens": prompt_tokens,
+        "input_token_ceiling": ceiling,
+        "truncated": truncated,
+        "completion_tokens": tokens.get("output"),
+        "latency_s": record.get("runtime_seconds"),
+        "load_duration_s": _ns_seconds(response, "load_duration"),
+        "prompt_eval_duration_s": _ns_seconds(response, "prompt_eval_duration"),
+        "eval_duration_s": _ns_seconds(response, "eval_duration"),
+        "total_duration_s": _ns_seconds(response, "total_duration"),
+        # The adapter that ACTUALLY served the call, never the one requested.
+        "served_by": record.get("adapter_served"),
+        "call_deadline_s": deadline_s,
+        # For the baseline an "evidence record" is one addressable unit of the bundle
+        # -- a numbered log line, a trace file, the deploy file -- NOT an agent
+        # EvidenceRecord. The counts are comparable in kind, not in unit; see
+        # eval/ARM-PARITY.md.
+        "evidence_total": prompt_info.get("evidence_total"),
+        "evidence_included_full": prompt_info.get("evidence_included_full"),
+        # The baseline quotes everything that fits in full: it has no reference tier
+        # and no dedupe pass, so these are structurally 0 for this arm, not unknown.
+        "evidence_included_ref": 0,
+        "evidence_omitted": prompt_info.get("evidence_omitted"),
+        "evidence_omitted_ids": list(prompt_info.get("evidence_omitted_ids") or []),
+        "evidence_duplicates_dropped": [],
+        "model_error": model_error,
+    }
+
+
 def timing_breakdown(record, response):
     """Separate generation from everything that is not generation.
 
-    Ashwin wants cold start and inference kept apart. The ollama adapter surfaces
-    ``total_duration`` and ``eval_duration`` but not ``load_duration`` or
-    ``prompt_eval_duration``, so model load cannot be isolated from prompt evaluation
-    from what we are given. What CAN be stated exactly is generation time; the rest is
-    reported as one bucket under a name that says what is in it, rather than being
-    silently called "load". The warm-up call (see ``warm_up``) is what actually keeps a
-    cold start out of a scenario's number.
+    Ashwin wants cold start and inference kept apart. This function predates the
+    adapter reporting ``load_duration`` and ``prompt_eval_duration`` separately; it
+    still reports the combined bucket it always did, so older call logs stay readable
+    and comparable. The SEPARATED durations are in the ``telemetry`` object on the same
+    record (``load_duration_s``, ``prompt_eval_duration_s``), which is where a reader
+    should go for them. ``load_seconds`` below stays null: it is not zero, it is not
+    computed here. The warm-up call (see ``warm_up``) is what actually keeps a cold
+    start out of a scenario's number.
     """
     usage = response.get("usage") if isinstance(response.get("usage"), dict) else {}
     total_ns = usage.get("total_duration_ns")
@@ -920,7 +1058,8 @@ WARM_UP_PROMPT = 'Reply with the JSON object {"ok": true} and nothing else.'
 
 
 def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
-               clock=time.monotonic, now=None):
+               clock=time.monotonic, now=None, prompt_info=None, budget=None,
+               deadline_s=None, model_module=None):
     """Make one model call and record everything a reader needs to reproduce it.
 
     Returns ``(response, call_record)``. A failure is data: the exception is recorded and
@@ -978,6 +1117,9 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
         "live_calls_reported": None,
         "retries": [],
         "failure": None,
+        # Filled in below, on BOTH the failure and the success path. The same object
+        # the agent arm writes per step (see ``model_telemetry``).
+        "telemetry": None,
     }
 
     started = clock()
@@ -991,6 +1133,12 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
             "traceback": traceback.format_exc(),
         }
         record["ended_at"] = _utc(now)
+        # A failed call still gets telemetry: the prompt size and the budget it was
+        # built against are facts, and losing them would hide whether the call failed
+        # because the prompt was too big.
+        record["telemetry"] = model_telemetry(
+            record, {}, prompt_info=prompt_info, budget=budget,
+            deadline_s=deadline_s, model_module=model_module)
         if strict:
             raise StrictModeError(
                 "strict mode: the model call failed (%s: %s). Nothing is recorded as a "
@@ -1036,6 +1184,9 @@ def call_model(complete_fn, prompt, adapter, parameters=None, strict=False,
         record["tokens_raw"] = dict(usage)
 
     record["context"] = context_check(record)
+    record["telemetry"] = model_telemetry(
+        record, response, prompt_info=prompt_info, budget=budget,
+        deadline_s=deadline_s, model_module=model_module)
 
     # Whatever the adapter module last failed at, even when it swallowed the error and
     # degraded. CONTRACT §3.1 lets complete() never raise; that must not hide anything.
@@ -1071,10 +1222,37 @@ def _adapter_last_error():
     return None if value is None else str(value)
 
 
+def resolve_context_budget(num_ctx=None, model_module=None):
+    """``(budget, problem)``. Never raises; exactly one of the two is None.
+
+    ``budget`` carries the ceiling and the character budget **as agent/model.py
+    computes them**, plus the resolved adapter config they were computed from, so the
+    recorded run-config can be checked against the agent arm's byte for byte.
+    """
+    module = model_module
+    if module is None:
+        module, error = harness.load_model_module()
+        if module is None:
+            return None, error
+    try:
+        config = module.ollama_config(num_ctx=num_ctx)
+        budget = harness.context_budget(config, model_module=module)
+    except harness.ContextBudgetUnavailable as exc:
+        return None, str(exc)
+    except Exception as exc:  # noqa: BLE001 -- a budget is never guessed
+        return None, ("agent.model could not produce a context budget (%s: %s). "
+                      "No budget was invented." % (type(exc).__name__, exc))
+    budget = dict(budget)
+    budget["config"] = config
+    budget["model_module"] = module
+    return budget, None
+
+
 def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="replay",
                  max_chars=DEFAULT_MAX_CHARS, max_tokens=1024, now=None,
                  forbidden_terms=(), strict=False, parameters=None, clock=time.monotonic,
-                 freeze=None, experiment="A", budget_chars=None, with_inventory=True):
+                 freeze=None, experiment="A", budget_chars=None, with_inventory=True,
+                 context_budget=None, enforce_prompt_budget=None):
     """Build the prompt, make EXACTLY ONE model call, and return the baseline record.
 
     ``experiment`` is "A" (full bundle, as much as fits — CONTRACT-CHANGES C-007) or "B"
@@ -1087,10 +1265,37 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         if not budget_chars:
             raise ValueError("experiment B needs a declared budget_chars")
         bundle, subset_manifest = select_subset(bundle, budget_chars)
+
+    # The context ceiling and character budget, from agent/model.py, by the same call
+    # the agent arm makes. Resolved even on the replay adapter: a replayed run that
+    # recorded a different budget from a live one would not be a rehearsal of anything.
+    budget_problem = None
+    if context_budget is None:
+        context_budget, budget_problem = resolve_context_budget(
+            (parameters or {}).get("context_length"))
+    if budget_problem:
+        problems.append(
+            "CONTEXT BUDGET UNAVAILABLE: %s. This run's prompt was NOT held to the "
+            "ceiling the agent arm uses, and its telemetry cannot say whether the "
+            "prompt was truncated. It is not comparable with an agent run."
+            % budget_problem)
+    context_budget = context_budget or {}
+
+    # Experiment B exists to put both arms under the same limit, so there the prompt
+    # is capped at the shared budget. In experiment A the baseline is deliberately
+    # given the whole bundle and is EXPECTED to overrun — that overrun is C-007's
+    # finding, not a bug, and engineering it away would delete the measurement.
+    if enforce_prompt_budget is None:
+        enforce_prompt_budget = experiment == "B"
+    prompt_cap = max_chars
+    if enforce_prompt_budget and context_budget.get("prompt_char_budget"):
+        prompt_cap = min(max_chars or context_budget["prompt_char_budget"],
+                         context_budget["prompt_char_budget"])
+
     # Derived from `bundle`, which IS the matched subset in experiment B. Never from
     # the full bundle there: see build_inventory.
     inventory = build_inventory(bundle) if with_inventory else None
-    prompt, prompt_info = build_prompt(bundle, max_chars=max_chars, inventory=inventory)
+    prompt, prompt_info = build_prompt(bundle, max_chars=prompt_cap, inventory=inventory)
 
     # Answer leakage is checked BEFORE the call. A prompt that names the scenario, its
     # family or its ground truth measures nothing, so the run is abandoned, not recorded.
@@ -1106,6 +1311,8 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
     response, call_record = call_model(
         guarded, prompt, adapter,
         parameters=call_parameters, strict=strict, clock=clock, now=now,
+        prompt_info=prompt_info, budget=context_budget,
+        model_module=context_budget.get("model_module"),
     )
     if response is None:
         response = {}
@@ -1141,6 +1348,53 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         parse_failure = None
 
     base_run_id = run_id or ("%s-baseline" % os.path.basename(os.path.normpath(bundle_dir)))
+
+    telemetry = call_record.get("telemetry") or {}
+    if telemetry.get("truncated") is True:
+        problems.append(
+            "TRUNCATED: the provider counted %s input tokens against a ceiling of %s, "
+            "so the prompt was silently cut and the model did not read all the "
+            "evidence this run was given. This run is NOT a clean result and the "
+            "harness flags it as such."
+            % (telemetry.get("prompt_tokens"), telemetry.get("input_token_ceiling")))
+    if prompt_info.get("evidence_omitted"):
+        problems.append(
+            "%d of %d evidence unit(s) did not fit the prompt and were dropped before "
+            "the call: %s"
+            % (prompt_info["evidence_omitted"], prompt_info["evidence_total"],
+               ", ".join(prompt_info["evidence_omitted_ids"][:5])
+               + (" ..." if prompt_info["evidence_omitted"] > 5 else "")))
+
+    effective = call_record.get("parameters_effective") or {}
+    run_config = {
+        # Same keys as the agent arm's run-config.json, so the two are diffable.
+        "adapter_requested": adapter,
+        "adapter_resolved": call_record["adapter_served"] or adapter,
+        "strict": bool(strict),
+        "model_requested": (parameters or {}).get("model") or effective.get("model"),
+        "model_reported": call_record["model_name"],
+        "num_ctx": context_budget.get("num_ctx"),
+        "num_predict": effective.get("num_predict"),
+        "temperature": effective.get("temperature", (parameters or {}).get("temperature")),
+        "seed": effective.get("seed", (parameters or {}).get("seed")),
+        "input_token_ceiling": context_budget.get("input_token_ceiling"),
+        "prompt_char_budget": context_budget.get("prompt_char_budget"),
+        "chars_per_token_assumed": context_budget.get("chars_per_token_assumed"),
+        "chars_per_token_measured": context_budget.get("chars_per_token_measured"),
+        # The baseline is one prompt by construction (CONTRACT §5), so these are 1,
+        # not unknown.
+        "step_budget": 1,
+        "time_budget_s": None,
+        "per_call_timeout_s": None,
+        "min_evidence": None,
+        "max_tool_errors": None,
+        "any_step_truncated": telemetry.get("truncated"),
+        "budget_source": context_budget.get("source"),
+        "budget_enforced_on_prompt": bool(enforce_prompt_budget),
+        "prompt_cap_applied_chars": prompt_cap,
+        "selection_budget_chars": budget_chars if experiment == "B" else None,
+        "budget_unavailable_reason": budget_problem,
+    }
 
     return {
         "baseline_record_version": BASELINE_RECORD_VERSION,
@@ -1179,6 +1433,7 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
             "note": "the prompt was searched for these strings before the call; none occurred",
         },
         "freeze": freeze,
+        "run_config": run_config,
         "adapter_requested": adapter,
         # The adapter that ACTUALLY served the call, never the one that was asked for.
         "model_adapter": call_record["adapter_served"] or adapter,
@@ -1360,15 +1615,20 @@ def main(argv=None):
                   "from. An undeclared budget is not a rule (eval/SELECTION-RULE.md §5).",
                   file=sys.stderr)
             return 2
-        args.budget_chars = derive_budget_chars(args.context_length)
+        try:
+            shared = harness.context_budget_for_num_ctx(args.context_length)
+        except harness.ContextBudgetUnavailable as exc:
+            print("cannot derive a budget: %s" % exc, file=sys.stderr)
+            return 3
+        args.budget_chars = int(shared["prompt_char_budget"] / PROMPT_RENDER_OVERHEAD)
         if not args.quiet:
-            print("budget derived from num_ctx %d: %d evidence chars "
-                  "(ceiling %d tokens, density %.2f worst case, render overhead %.2fx, "
-                  "margin %.0f%%) — SELECTION-RULE §3a"
-                  % (args.context_length, args.budget_chars,
-                     context_ceiling_tokens(args.context_length),
-                     CHARS_PER_TOKEN_WORST_CASE, PROMPT_RENDER_OVERHEAD,
-                     BUDGET_SAFETY_MARGIN * 100))
+            print("budget from agent.model (the SAME functions the agent arm calls): "
+                  "num_ctx %d -> ceiling %d input tokens -> prompt budget %d chars -> "
+                  "%d evidence chars after this prompt's measured %.2fx render overhead "
+                  "— eval/ARM-PARITY.md, SELECTION-RULE §3a"
+                  % (args.context_length, shared["input_token_ceiling"],
+                     shared["prompt_char_budget"], args.budget_chars,
+                     PROMPT_RENDER_OVERHEAD))
 
     # Pay the model-load cost before any scenario is timed, so a cold start is never
     # folded into a scenario's runtime.
@@ -1457,6 +1717,18 @@ def main(argv=None):
                      record["model_version"] or "",
                      record["prompt_chars"],
                      "  [TRUNCATED]" if record["prompt_truncated"] else ""))
+            telemetry = (record["model_calls"][0] or {}).get("telemetry") or {}
+            if telemetry.get("truncated") is True:
+                print("   *** TRUNCATED: %s input tokens >= ceiling %s. NOT A CLEAN "
+                      "RESULT. ***" % (telemetry.get("prompt_tokens"),
+                                       telemetry.get("input_token_ceiling")))
+            elif telemetry.get("truncated") is None:
+                print("   truncation: UNKNOWN (no input token count was reported) — "
+                      "unknown is not clean")
+            else:
+                print("   truncation: none (%s input tokens, ceiling %s)"
+                      % (telemetry.get("prompt_tokens"),
+                         telemetry.get("input_token_ceiling")))
             print("   leakage check: %d term(s) searched, none found"
                   % len(record["leakage_check"]["terms_checked"]))
             print("   diagnosis: %s" % (record["diagnosis"] or "(none extracted)"))

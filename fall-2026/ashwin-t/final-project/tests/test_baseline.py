@@ -814,5 +814,183 @@ class TestRecordFeedsTheHarness(BaselineTestCase):
         self.assertNotEqual(record["run_id"], os.path.basename(self.bundle))
 
 
+# ---------------------------------------------------- telemetry and arm parity
+
+
+class TimedModel(object):
+    """A fake adapter that reports everything the ollama adapter reports."""
+
+    def __init__(self, prompt_tokens=100, text=None, timings=True):
+        self.prompt_tokens = prompt_tokens
+        self.text = text or FakeModel.DEFAULT
+        self.timings = timings
+        self.calls = []
+
+    def __call__(self, prompt, adapter="replay", max_tokens=1024, **kwargs):
+        self.calls.append(prompt)
+        reply = {
+            "text": self.text,
+            "adapter": adapter,
+            "calls": 1,
+            "model_reported": "qwen2.5:7b",
+            "params": {"num_ctx": 8192, "temperature": 0.0, "seed": 0,
+                       "num_predict": 1024},
+            "runtime_s": 1.25,
+            "usage": {"prompt_tokens": self.prompt_tokens, "completion_tokens": 40},
+        }
+        if self.timings:
+            reply["timings_s"] = {
+                "load_duration": 0.5, "prompt_eval_duration": 2.0,
+                "eval_duration": 1.0, "total_duration": 3.5,
+            }
+        return reply
+
+
+class TestBaselineRecordsTheSameTelemetry(BaselineTestCase):
+    """The baseline writes the SAME telemetry object the agent writes per step."""
+
+    def run_one(self, model, **kwargs):
+        kwargs.setdefault("parameters", {"context_length": 8192})
+        kwargs.setdefault("now", "2026-12-14T19:00:00Z")
+        return baseline.run_baseline(self.bundle, "stale-cache-01", model,
+                                     adapter="ollama", **kwargs)
+
+    def test_every_schema_key_is_present(self):
+        record = self.run_one(TimedModel())
+        telemetry = record["model_calls"][0]["telemetry"]
+        self.assertEqual(sorted(baseline.TELEMETRY_KEYS), sorted(telemetry))
+
+    def test_the_four_provider_durations_and_the_token_counts_are_exposed(self):
+        telemetry = self.run_one(TimedModel())["model_calls"][0]["telemetry"]
+        self.assertEqual(0.5, telemetry["load_duration_s"])
+        self.assertEqual(2.0, telemetry["prompt_eval_duration_s"])
+        self.assertEqual(1.0, telemetry["eval_duration_s"])
+        self.assertEqual(3.5, telemetry["total_duration_s"])
+        self.assertEqual(100, telemetry["prompt_tokens"])
+        self.assertEqual(40, telemetry["completion_tokens"])
+        self.assertIsNotNone(telemetry["latency_s"])
+
+    def test_a_duration_the_provider_omits_is_null_not_zero(self):
+        telemetry = self.run_one(TimedModel(timings=False))["model_calls"][0]["telemetry"]
+        for field in ("load_duration_s", "prompt_eval_duration_s", "eval_duration_s",
+                      "total_duration_s"):
+            self.assertIsNone(telemetry[field], field)
+
+    def test_served_by_is_the_adapter_that_actually_answered(self):
+        telemetry = self.run_one(TimedModel())["model_calls"][0]["telemetry"]
+        self.assertEqual("ollama", telemetry["served_by"])
+
+    def test_prompt_size_and_budget_are_both_recorded(self):
+        model = TimedModel()
+        record = self.run_one(model)
+        telemetry = record["model_calls"][0]["telemetry"]
+        shared = harness.context_budget_for_num_ctx(8192)
+        self.assertEqual(len(model.calls[0]), telemetry["prompt_chars"])
+        self.assertEqual(record["prompt_chars"], telemetry["prompt_chars"])
+        self.assertEqual(shared["prompt_char_budget"], telemetry["prompt_char_budget"])
+        self.assertEqual(shared["input_token_ceiling"], telemetry["input_token_ceiling"])
+
+    def test_a_prompt_over_the_ceiling_is_recorded_as_truncated(self):
+        ceiling = harness.context_budget_for_num_ctx(8192)["input_token_ceiling"]
+        record = self.run_one(TimedModel(prompt_tokens=ceiling))
+        telemetry = record["model_calls"][0]["telemetry"]
+        self.assertTrue(telemetry["truncated"])
+        self.assertTrue(any("TRUNCATED" in problem for problem in record["problems"]))
+
+    def test_no_token_count_means_unknown_not_untruncated(self):
+        model = TimedModel()
+        model.prompt_tokens = None
+        telemetry = self.run_one(model)["model_calls"][0]["telemetry"]
+        self.assertIsNone(telemetry["truncated"])
+
+    def test_a_failed_call_still_carries_telemetry(self):
+        def explode(prompt, adapter="replay", **kwargs):
+            raise RuntimeError("the daemon is not running")
+
+        record = self.run_one(explode)
+        telemetry = record["model_calls"][0]["telemetry"]
+        self.assertIsNotNone(telemetry["prompt_chars"])
+        self.assertIn("the daemon is not running", telemetry["model_error"])
+
+    def test_the_harness_reads_the_baseline_telemetry_through_one_code_path(self):
+        record = self.run_one(TimedModel())
+        out_dir = os.path.join(self.root, "results", "baseline")
+        harness.write_json(os.path.join(out_dir, "%s.json" % record["run_id"]), record)
+        runs, problems = harness.load_baseline_runs(out_dir)
+        self.assertEqual(1, len(runs))
+        telemetry = runs[0]["telemetry"]
+        self.assertTrue(telemetry["telemetry_present"])
+        self.assertEqual("none", telemetry["truncation_status"])
+        self.assertTrue(telemetry["reportable_as_clean"])
+        self.assertEqual(100, telemetry["prompt_tokens_max"])
+        self.assertEqual(0.5, telemetry["load_duration_s_total"])
+
+    def test_a_truncated_baseline_run_is_flagged_by_the_harness(self):
+        ceiling = harness.context_budget_for_num_ctx(8192)["input_token_ceiling"]
+        record = self.run_one(TimedModel(prompt_tokens=ceiling + 10))
+        out_dir = os.path.join(self.root, "results", "baseline")
+        harness.write_json(os.path.join(out_dir, "%s.json" % record["run_id"]), record)
+        runs, _ = harness.load_baseline_runs(out_dir)
+        aggregate = harness.aggregate_arm_telemetry([runs[0]["telemetry"]])
+        self.assertEqual(1, aggregate["runs_truncated"])
+        self.assertEqual(0, aggregate["clean_aggregate"]["runs"])
+        self.assertIsNone(aggregate["clean_aggregate"]["prompt_tokens_mean"])
+
+
+class TestRunConfigIsRecorded(BaselineTestCase):
+    def test_the_run_config_names_the_shared_ceiling_and_budget(self):
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01", TimedModel(), adapter="ollama",
+            parameters={"context_length": 8192}, now="2026-12-14T19:00:00Z")
+        shared = harness.context_budget_for_num_ctx(8192)
+        config = record["run_config"]
+        self.assertEqual(8192, config["num_ctx"])
+        self.assertEqual(shared["input_token_ceiling"], config["input_token_ceiling"])
+        self.assertEqual(shared["prompt_char_budget"], config["prompt_char_budget"])
+        self.assertIn("agent.model", config["budget_source"])
+        self.assertEqual(1, config["step_budget"])
+
+    def test_the_record_is_json_serialisable(self):
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01", TimedModel(), adapter="ollama",
+            parameters={"context_length": 8192}, now="2026-12-14T19:00:00Z")
+        json.dumps(record)  # a module object leaking into the record would raise
+
+
+class TestArmParityOfTheCharBudget(BaselineTestCase):
+    """Experiment B holds the prompt to the shared budget; A deliberately does not."""
+
+    def test_experiment_b_caps_the_prompt_at_the_shared_budget(self):
+        budget = harness.context_budget_for_num_ctx(8192)["prompt_char_budget"]
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01", TimedModel(), adapter="ollama",
+            experiment="B", budget_chars=baseline.derive_budget_chars(8192),
+            parameters={"context_length": 8192}, now="2026-12-14T19:00:00Z")
+        self.assertTrue(record["run_config"]["budget_enforced_on_prompt"])
+        self.assertLessEqual(record["prompt_chars"], budget)
+
+    def test_experiment_a_is_not_capped_and_says_so(self):
+        record = baseline.run_baseline(
+            self.bundle, "stale-cache-01", TimedModel(), adapter="ollama",
+            experiment="A", parameters={"context_length": 8192},
+            now="2026-12-14T19:00:00Z")
+        self.assertFalse(record["run_config"]["budget_enforced_on_prompt"])
+
+    def test_evidence_that_did_not_fit_is_named_not_just_counted(self):
+        bundle, _ = baseline.read_bundle(self.bundle)
+        _, info = baseline.build_prompt(bundle, max_chars=900)
+        self.assertTrue(info["truncated"])
+        self.assertGreater(info["evidence_omitted"], 0)
+        self.assertEqual(info["evidence_omitted"], len(info["evidence_omitted_ids"]))
+        self.assertEqual(info["evidence_total"],
+                         info["evidence_included_full"] + info["evidence_omitted"])
+
+    def test_nothing_is_omitted_when_everything_fits(self):
+        bundle, _ = baseline.read_bundle(self.bundle)
+        _, info = baseline.build_prompt(bundle, max_chars=0)
+        self.assertEqual(0, info["evidence_omitted"])
+        self.assertEqual([], info["evidence_omitted_ids"])
+
+
 if __name__ == "__main__":
     unittest.main()

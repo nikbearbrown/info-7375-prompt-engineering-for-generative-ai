@@ -151,6 +151,74 @@ The budget itself must be set from the supervisor's measured context behaviour f
 build actually in use. 65,000 characters is the figure these numbers were measured at; it is not a
 recommendation, and the measured coverage above will move if the budget moves.
 
+## 4b. Re-measured 2026-12-17, after the budget moved — still before any experiment-B run
+
+§4a ended by saying the measured coverage would move if the budget moved. It moved, by a factor of
+twelve, and the consequences are bad enough that they get their own section rather than an edit to
+the old numbers. **No experiment-B run has happened.** The rule itself is untouched — same id, same
+tiers, same stride, same code path — and the figures below were produced by the same measurement
+against the same eighteen bundles.
+
+**Why it moved.** C-010 tied both arms to one context ceiling derived from the model configuration
+actually in use (`model.input_token_ceiling`). At `num_ctx` 8192 that is 4,096 input tokens, which
+after the character budget and this file's 1.20× rendering overhead leaves **5,460 characters of
+evidence**, not 65,000. The 65,000 figure was never a recommendation; it was the number the first
+measurement happened to be taken at.
+
+| | at 65,000 chars (§4a) | at 5,460 chars (now) |
+|---|---|---|
+| Log-line retention | 29.5% – 57.7% | **1.4% – 4.5%** |
+| Tier-1 (`error`) lines kept | 311 of 311 | **119 of 311** |
+| Scenarios losing at least one tier-1 line | 0 of 18 | **7 of 18** |
+| Scenarios with zero tier-1 lines | 10 of 18 | 10 of 18 (unchanged) |
+
+The seven scenarios that now lose error-level lines: `bad-config-deploy-02`,
+`dependency-timeout-01`, `exhausted-connection-pool-01`, `exhausted-connection-pool-02`,
+`exhausted-connection-pool-03`, `queue-backlog-01`, `stale-cache-02`.
+
+### What this does to §4a's conclusions — both of them reverse
+
+§4a concluded that the severity-correlation worry (§4.5) was *smaller* than feared, because the
+budget was large enough to keep every tier-1 line. **That is no longer true.** Tier 1 is now doing
+real selection work in eleven scenarios and dropping some of it in seven, so promotion by severity
+is materially shaping what both arms see.
+
+And the blind spot of §4.1 is now much larger than §4a estimated. At 1.4%–4.5% retention, experiment
+B shows both arms roughly one log line in thirty. For the ten scenarios with no error lines at all,
+that is a uniform stride sample of undifferentiated `info` lines at a stride of about twenty-five:
+whether the decisive line survives is very nearly a coin toss on stride arithmetic. `stale-cache-01`
+remains the clearest case — its decisive line is an ordinary `cache hit` with an old `written_at`,
+and nothing marks it out for any tier.
+
+### The honest reading, stated before the run rather than after it
+
+**At this budget, experiment B is a weak test.** Both arms are given about three percent of the
+evidence, matched, and asked to diagnose from it. A low score for either arm in B would be mostly
+evidence about the sampling, not about the arm. A *difference* between the arms in B remains
+meaningful — they see byte-identical evidence — but the absolute numbers do not support a claim
+about whether either arm can diagnose these faults.
+
+This is a property of running a 7B model at `num_ctx` 8192 on a laptop, and it is reported as such.
+It is recorded here, before any B run, so that it cannot later be presented as a discovered nuance.
+
+**Budget as a function of context window**, for whoever sets it:
+
+| `num_ctx` | evidence characters MS-1 selects within |
+|---|---|
+| 8,192 | 5,460 |
+| 16,384 | 10,922 |
+| 32,768 | 21,845 |
+| 98,304 | 65,535 — roughly the §4a figure |
+
+Recovering §4a's coverage needs a context window twelve times the current one. That is within
+qwen2.5:7b's declared limit and nowhere near practical on this machine's CPU within the time left.
+
+**Open, for the supervisor.** Which budget experiment B runs at is his call, not a tuning decision to
+be made here: §5 of this file exists precisely to make that distinction checkable. Whatever is chosen,
+these measurements stand as the record of what was known before any B result existed.
+
+---
+
 ## 5. How an adversary could make this look better than it is
 
 Named so a reader can check whether any of it happened.
