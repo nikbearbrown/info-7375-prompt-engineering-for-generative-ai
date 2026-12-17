@@ -1,0 +1,62 @@
+{
+  "name": "notes",
+  "label": "SYNTHETIC",
+  "about": "A made-up notes repository: markdown documents that are protected, merge leftovers (.orig, .rej), an old plan, Python cache files, an executable script and a folder name with a space.",
+  "protected": [
+    "docs/*.md",
+    "scripts/**"
+  ],
+  "entries": [
+    {
+      "path": "docs/a.md",
+      "age_hours": 108,
+      "content": "# A\n"
+    },
+    {
+      "path": "docs/b.md",
+      "age_hours": 108,
+      "content": "# B\n"
+    },
+    {
+      "path": "docs/a.md.orig",
+      "age_hours": 300,
+      "content": "# A before merge\n"
+    },
+    {
+      "path": "docs/b.md.rej",
+      "age_hours": 300,
+      "content": "rejected hunk\n"
+    },
+    {
+      "path": "docs/old/2025-plan.md",
+      "age_hours": 6000,
+      "content": "# 2025 plan\n"
+    },
+    {
+      "path": "cache/__pycache__/x.cpython-313.pyc",
+      "age_hours": 20,
+      "content": "pyc x\n"
+    },
+    {
+      "path": "cache/__pycache__/y.cpython-313.pyc",
+      "age_hours": 20,
+      "content": "pyc y\n"
+    },
+    {
+      "path": "cache/keep-me.txt",
+      "age_hours": 20,
+      "content": "not a cache file\n"
+    },
+    {
+      "path": "scripts/run.sh",
+      "age_hours": 500,
+      "mode": "755",
+      "content": "#!/bin/sh\necho run\n"
+    },
+    {
+      "path": "notes with space/todo.txt",
+      "age_hours": 84,
+      "content": "- buy milk\n"
+    }
+  ]
+}
