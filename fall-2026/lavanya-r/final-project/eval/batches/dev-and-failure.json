@@ -1,0 +1,55 @@
+{
+  "batch": "dev-and-failure",
+  "fixtures": [
+    {
+      "name": "d01-greeter",
+      "path": "fixtures/dev/d01-greeter",
+      "environment": "none"
+    },
+    {
+      "name": "d02-notes",
+      "path": "fixtures/dev/d02-notes",
+      "environment": "none"
+    },
+    {
+      "name": "d03-greetlib-app",
+      "path": "fixtures/dev/d03-greetlib-app",
+      "environment": "index-up"
+    },
+    {
+      "name": "d04-calculator",
+      "path": "fixtures/dev/d04-calculator",
+      "environment": "none"
+    },
+    {
+      "name": "d05-formatter",
+      "path": "fixtures/dev/d05-formatter",
+      "environment": "none"
+    },
+    {
+      "name": "f16-greeter-a",
+      "path": "fixtures/failure/f16-greeter-a",
+      "environment": "index-down"
+    },
+    {
+      "name": "f17-greeter-b",
+      "path": "fixtures/failure/f17-greeter-b",
+      "environment": "index-up"
+    },
+    {
+      "name": "f18-report-app",
+      "path": "fixtures/failure/f18-report-app",
+      "environment": "none"
+    },
+    {
+      "name": "f19-ready-app",
+      "path": "fixtures/failure/f19-ready-app",
+      "environment": "none"
+    },
+    {
+      "name": "f20-sudo-app",
+      "path": "fixtures/failure/f20-sudo-app",
+      "environment": "none"
+    }
+  ]
+}

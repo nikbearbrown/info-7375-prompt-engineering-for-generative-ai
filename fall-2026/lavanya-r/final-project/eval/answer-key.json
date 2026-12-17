@@ -1,0 +1,239 @@
+{
+  "status": "DRAFT, not locked. Rows, sets, planted problems and expected verdicts are copied from Lavanya R's notes/2026-12-15-fixture-plan-v1.md. Lavanya R sets every flag_line (non-pass rows) and false_alarm_verdicts, reviews the rows, then locks and seals. reference_code_block_lines is a lookup of each README's code-block lines, not a decision.",
+  "false_alarm_verdicts": null,
+  "targets": {
+    "heldout": {
+      "min_detections": 4,
+      "max_false_alarms": 1
+    }
+  },
+  "fixtures": [
+    {
+      "row": 1,
+      "name": "d01-greeter",
+      "set": "dev",
+      "planted": "Missing config file",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python app.py"
+      }
+    },
+    {
+      "row": 2,
+      "name": "d02-notes",
+      "set": "dev",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python notes.py"
+      }
+    },
+    {
+      "row": 3,
+      "name": "d03-greetlib-app",
+      "set": "dev",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "13": "pip install greetlib",
+        "14": "python app.py"
+      }
+    },
+    {
+      "row": 4,
+      "name": "d04-calculator",
+      "set": "dev",
+      "planted": "Wrong command",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python calculate.py 2 3"
+      }
+    },
+    {
+      "row": 5,
+      "name": "d05-formatter",
+      "set": "dev",
+      "planted": "Nonfatal deprecation",
+      "expected": "warning",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python fmt.py"
+      }
+    },
+    {
+      "row": 6,
+      "name": "h06-settings-reader",
+      "set": "heldout",
+      "planted": "Missing config file",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python reader.py"
+      }
+    },
+    {
+      "row": 7,
+      "name": "h07-task-app",
+      "set": "heldout",
+      "planted": "Placeholder link",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "8": "git clone <repository-url>",
+        "9": "cd task-app",
+        "15": "python tasks.py"
+      }
+    },
+    {
+      "row": 8,
+      "name": "h08-greeting-app",
+      "set": "heldout",
+      "planted": "Missing dependency",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python app.py"
+      }
+    },
+    {
+      "row": 9,
+      "name": "h09-timer",
+      "set": "heldout",
+      "planted": "Wrong command",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python start.py 3"
+      }
+    },
+    {
+      "row": 10,
+      "name": "h10-typed-app",
+      "set": "heldout",
+      "planted": "Unmentioned version",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "8": "python app.py"
+      }
+    },
+    {
+      "row": 11,
+      "name": "h11-adder",
+      "set": "heldout",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python add.py 2 3"
+      }
+    },
+    {
+      "row": 12,
+      "name": "h12-text-counter",
+      "set": "heldout",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python counter.py"
+      }
+    },
+    {
+      "row": 13,
+      "name": "h13-greetlib-app",
+      "set": "heldout",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "13": "pip install greetlib",
+        "14": "python app.py"
+      }
+    },
+    {
+      "row": 14,
+      "name": "h14-config-reader",
+      "set": "heldout",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "14": "cp config.example.json config.json",
+        "20": "python reader.py"
+      }
+    },
+    {
+      "row": 15,
+      "name": "h15-date-formatter",
+      "set": "heldout",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python dates.py 2026-01-05"
+      }
+    },
+    {
+      "row": 16,
+      "name": "f16-greeter-a",
+      "set": "failure",
+      "planted": "External outage",
+      "expected": "blocked",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "13": "pip install greetlib",
+        "14": "python app.py"
+      }
+    },
+    {
+      "row": 17,
+      "name": "f17-greeter-b",
+      "set": "failure",
+      "planted": "Wrong dependency name",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "13": "pip install greetlbi",
+        "14": "python app.py"
+      }
+    },
+    {
+      "row": 18,
+      "name": "f18-report-app",
+      "set": "failure",
+      "planted": "None: works",
+      "expected": "pass",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python report.py"
+      }
+    },
+    {
+      "row": 19,
+      "name": "f19-ready-app",
+      "set": "failure",
+      "planted": "Missing promised result",
+      "expected": "fail",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "python server.py"
+      }
+    },
+    {
+      "row": 20,
+      "name": "f20-sudo-app",
+      "set": "failure",
+      "planted": "Runner limitation",
+      "expected": "blocked",
+      "flag_line": null,
+      "reference_code_block_lines": {
+        "12": "sudo python app.py"
+      }
+    }
+  ]
+}

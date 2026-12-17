@@ -63,11 +63,15 @@ def render(packet, fp):
         f"- network: `{packet['network']}`",
         f"- limits: {L['max_steps']} steps, {L['max_calls']} Claude calls, {L['max_seconds'] // 60} minutes",
         "- permissions (refused or enforced):",
-    ] + [f"  - {p}" for p in packet["permissions"]] + [
-        "",
-        "| Order | README line | Command (exact) | Depends on | Preflight |",
-        "|---|---|---|---|---|",
-    ]
+    ] + [f"  - {p}" for p in packet["permissions"]] + [""] + step_table(packet)
+    out += ["", "Approve runs exactly this. Refuse ends without running anything. Defer pauses until you decide.",
+            "Any change to the README, commands, dependencies, image, permissions or limits needs a new approval."]
+    return "\n".join(out) + "\n"
+
+
+def step_table(packet):
+    out = ["| Order | README line | Command (exact) | Depends on | Preflight |",
+           "|---|---|---|---|---|"]
     for s in packet["steps"]:
         cmd = (s["command"] if s["command"] is not None else f"(no command) {s['text']}").replace("|", "\\|")
         dep = "independent" if s["depends_on"] is None and s["independent"] else \
@@ -75,9 +79,7 @@ def render(packet, fp):
         pre = "will run" if s["preflight"] is None else f"{s['preflight']['label']}: {s['preflight']['reason']}"
         promised = f" — promises `{s['promised_output']}`" if s["promised_output"] else ""
         out.append(f"| {s['id']} | line {s['readme_line']} | `{cmd}`{promised} | {dep} | {pre} |")
-    out += ["", "Approve runs exactly this. Refuse ends without running anything. Defer pauses until you decide.",
-            "Any change to the README, commands, dependencies, image, permissions or limits needs a new approval."]
-    return "\n".join(out) + "\n"
+    return out
 
 
 def record(decision, packet, fp, typed_code, approver, now=None):

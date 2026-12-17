@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_batch_gate (unittest.loader._FailedTest.test_batch_gate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_batch_gate
+Traceback (most recent call last):
+  File "/Users/lavanyarajesh/anaconda3/lib/python3.11/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lavanyarajesh/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_batch_gate.py", line 12, in <module>
+    from checker.batch import (ENVIRONMENTS, batch_fingerprint, build_batch, check_fixture_before_run,
+ModuleNotFoundError: No module named 'checker.batch'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,16 @@
+Environment check by Claude, 2026-12-16 (not a fixture run): a plain `pip install greetlib`,
+as a README would write it, in python:3.11-slim (pip 24.0) with the local index up.
+
+exit code: 0
+--- stdout ---
+Looking in indexes: http://pypi.local:8080/simple/
+Collecting greetlib
+  Downloading http://pypi.local:8080/simple/greetlib/greetlib-1.0.0-py3-none-any.whl (1.1 kB)
+Installing collected packages: greetlib
+Successfully installed greetlib-1.0.0
+
+--- stderr ---
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+find_warning_signal -> WARNING
+find_network_signal -> None
