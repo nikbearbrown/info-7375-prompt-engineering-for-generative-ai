@@ -262,33 +262,46 @@ def _stop(run_dir, state, reason):
         t = f.read_text()
         if str(Path.home()) in t:
             f.write_text(_redact(t))
-    print(f"stopped: {reason}\nrecord: {Path(run_dir).relative_to(ROOT)}/")
+    print(f"stopped: {reason}\nrecord: {run_dir}/")
     return state
 
 
-def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds=MAX_ROUNDS):
+def _prompt(run_dir, role, rnd, text):
+    d = Path(run_dir) / "prompts"
+    d.mkdir(exist_ok=True)
+    (d / f"{role}-round{rnd}.md").write_text(text + "\n")
+    return text
+
+
+def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds=MAX_ROUNDS, session_fn=None,
+         mode="live", replay_from=None, runs_dir=None, heldout_dir=None):
+    """One run. session_fn replaces the Claude call (fixture replay); everything else is the same code."""
     from datasentry.score import score
+    sess = session_fn or _session
     dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet")
     docs_index = Path(docs_index or ROOT / "docs_index" / "yellow" / "chunks.json")
     stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
-    run_dir = ROOT / "runs" / (stamp + (f"_{label}" if label else "") + ("_ablation" if ablation else ""))
+    run_dir = Path(runs_dir or ROOT / "runs") / (stamp + (f"_{label}" if label else "") + ("_ablation" if ablation else ""))
     run_dir.mkdir(parents=True)
     schema = {c: str(t) for c, t in pd.read_parquet(dev_clean).dtypes.items()}
     started = time.time()
-    state = {"run_id": run_dir.name, "started": dt.datetime.now().isoformat(timespec="seconds"), "ablation": ablation,
+    state = {"run_id": run_dir.name, "mode": mode, "replayed_from": replay_from,
+             "started": dt.datetime.now().isoformat(timespec="seconds"), "ablation": ablation,
              "models": MODEL, "contract_sha256": _sha(ROOT / "CONTRACT.md"),
-             "dev_clean_sha256": _sha(dev_clean), "docs_index": str(docs_index) if docs_index.is_file() else None,
+             "dev_clean_sha256": _sha(dev_clean), "docs_index": (str(docs_index.resolve().relative_to(ROOT)) if docs_index.resolve().is_relative_to(ROOT)
+                            else str(docs_index)) if docs_index.is_file() else None,
              "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
     _save(run_dir, state)
 
-    _session(run_dir, "planner", planner_prompt(schema), 0, dev_clean, docs_index, None, ablation, state)
+    sess(run_dir, "planner", _prompt(run_dir, "planner", 0, planner_prompt(schema)), 0, dev_clean, docs_index, None,
+         ablation, state)
     why = plan_outcome(run_dir)
     if why:
         return _stop(run_dir, state, why)
     plan = json.loads((run_dir / "exam" / "plan.json").read_text())
     sp = write_stop_point(run_dir, plan)
     state["plan_sha256"] = plan_sha(plan)
-    print(f"stop point: {sp.relative_to(ROOT)}  (create {Path(run_dir).relative_to(ROOT)}/STOP to stop the run)")
+    print(f"stop point: {sp}  (create STOP in {run_dir} to stop the run)")
     clean_df = pd.read_parquet(dev_clean)
     for seed in SEEDS:
         exam.plant(clean_df, plan, seed, run_dir / "exam" / f"planted-{seed}")
@@ -302,7 +315,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
         if out_of_time(started, time.time()):
             return _stop(run_dir, state, "budget: the 60-minute wall clock is used up")
         prompt = writer_prompt(schema) if rnd == 1 else round_prompt(rnd, flags)
-        session, timed_out = _session(run_dir, "writer", prompt, rnd, dev_clean, docs_index, session, ablation, state)
+        session, timed_out = sess(run_dir, "writer", _prompt(run_dir, "writer", rnd, prompt), rnd, dev_clean, docs_index,
+                                  session, ablation, state)
         rdir = run_dir / f"round{rnd}"
         rec = {"round": rnd}
         if timed_out:
@@ -332,7 +346,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
         _save(run_dir, state)
         if stop:
             if why == "pass line met":
-                h = ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
+                h = Path(heldout_dir) if heldout_dir else ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
                 hs = score(rdir / "checks.py", h / "clean.parquet", h / "planted")
                 (run_dir / f"heldout-{HELDOUT_BEFORE_GATE}.json").write_text(json.dumps(hs, indent=1, default=str) + "\n")
                 state["heldout_before_gate"] = {"set": HELDOUT_BEFORE_GATE, "caught": f"{hs['caught']}/{hs['total']}",
