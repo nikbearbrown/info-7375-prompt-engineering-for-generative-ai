@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from datasentry import exam
+from datasentry import cite, exam
 from datasentry.feedback import clean_flags
 from datasentry.tools import TOOLS
 
@@ -338,9 +338,11 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
             (rdir / f"harness-score-{seed}.json").write_text(json.dumps(s[seed], indent=1, default=str) + "\n")
         flags = clean_flags(rdir / "checks.py", dev_clean)
         (rdir / "harness-clean-flags.json").write_text(json.dumps(flags, indent=1) + "\n")
+        cites = cite.for_round(run_dir, rnd, dev_clean, docs_index)
         rec.update(caught={str(k): f"{v['caught']}/{v['total']}" for k, v in s.items()},
                    clean_pass={str(k): v["clean"]["pass"] for k, v in s.items()},
-                   clean_rows_flagged=flags["distinct_rows_flagged"])
+                   clean_rows_flagged=flags["distinct_rows_flagged"],
+                   citations={"untraced": len(cites["untraced"]), "problems": len(cites.get("problems", []))})
         state["rounds"].append(rec)
         stop, why = decide(rnd, max_rounds, s[25], s[99], flags)
         _save(run_dir, state)

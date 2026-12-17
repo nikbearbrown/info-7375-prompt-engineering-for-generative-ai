@@ -66,6 +66,24 @@ def rank(chunks, query, k=5):
              "score": round(float(scores[i]), 3)} for i in best if scores[i] > 0]
 
 
+def profile(df, name):
+    """profile_column's result; datasentry/cite.py recomputes what the writer received with this same function."""
+    if name not in df.columns:
+        raise ToolRefused(f"column {name!r} is not in the schema")
+    s = df[name]
+    p = {"column": name, "type": str(s.dtype), "rows_in_sample": int(len(s)), "nulls": int(s.isna().sum()),
+         "distinct": int(s.nunique())}
+    if pdt.is_numeric_dtype(s) or pdt.is_datetime64_any_dtype(s):
+        q = s.dropna().quantile([0.0, 0.01, 0.25, 0.5, 0.75, 0.99, 1.0])
+        fmt = (lambda v: str(v)) if pdt.is_datetime64_any_dtype(s) else (lambda v: round(float(v), 4))
+        p.update(min=fmt(q.iloc[0]), max=fmt(q.iloc[-1]),
+                 quantiles={str(k): fmt(v) for k, v in q.iloc[1:-1].items()})
+    else:
+        p.update(min=None, max=None, quantiles={})
+    p["top_values"] = [{"value": str(v), "count": int(n)} for v, n in s.value_counts().head(5).items()]
+    return p
+
+
 class Tools:
     def __init__(self, cfg):
         self.cfg = dict(cfg)
@@ -120,21 +138,7 @@ class Tools:
         return {c: str(t) for c, t in self._dev().dtypes.items()}
 
     def _profile_column(self, name):
-        df = self._dev()
-        if name not in df.columns:
-            raise ToolRefused(f"column {name!r} is not in the schema")
-        s = df[name]
-        p = {"column": name, "type": str(s.dtype), "rows_in_sample": int(len(s)), "nulls": int(s.isna().sum()),
-             "distinct": int(s.nunique())}
-        if pdt.is_numeric_dtype(s) or pdt.is_datetime64_any_dtype(s):
-            q = s.dropna().quantile([0.0, 0.01, 0.25, 0.5, 0.75, 0.99, 1.0])
-            fmt = (lambda v: str(v)) if pdt.is_datetime64_any_dtype(s) else (lambda v: round(float(v), 4))
-            p.update(min=fmt(q.iloc[0]), max=fmt(q.iloc[-1]),
-                     quantiles={str(k): fmt(v) for k, v in q.iloc[1:-1].items()})
-        else:
-            p.update(min=None, max=None, quantiles={})
-        p["top_values"] = [{"value": str(v), "count": int(n)} for v, n in s.value_counts().head(5).items()]
-        return p
+        return profile(self._dev(), name)
 
     def _search_docs(self, query, k=5):
         if not isinstance(k, int) or not 1 <= k <= 5:
