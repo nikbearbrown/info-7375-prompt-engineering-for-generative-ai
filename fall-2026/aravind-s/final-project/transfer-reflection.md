@@ -8,7 +8,7 @@ In Aravind's words, written on 2026-12-16. The evidence line under each part is 
 
 I would hand off implementation work once I have made the main design decisions and defined what the code and tests should accomplish. An agent can help turn those decisions into working code, write supporting tests, and handle repetitive implementation tasks. This lets me spend more time checking the results and deciding whether they actually meet the requirements.
 
-- Evidence: [SOURCES.md](SOURCES.md), sections 2 and 3, on who did what. One example: on 2026-10-19 he chose the rollback as the one write action and `make approve` in his own terminal ([DECISIONS.md](klaxon/docs/DECISIONS.md#L406), lines 406 and 407; recorded in `9003f14` at 09:34 UTC), and the gate's code came 27 minutes later (`cc4951a`, 10:01 UTC: "the approval gate, the rollback action, and the deploy log").
+- Evidence: [SOURCES.md](SOURCES.md), sections 2 and 3, on who did what. One example: on 2026-10-19 he chose the rollback as the one write action and `make approve` in his own terminal ([DECISIONS.md](klaxon/docs/DECISIONS.md#L406), lines 406 and 407; recorded in `89f0695` at 09:34 UTC), and the gate's code came 27 minutes later (`85cf80c`, 10:01 UTC: "the approval gate, the rollback action, and the deploy log").
 
 ## 2. What I'll keep practicing
 

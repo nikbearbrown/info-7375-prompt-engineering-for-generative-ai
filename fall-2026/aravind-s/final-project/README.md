@@ -4,6 +4,38 @@ INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
 
 Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is to review it. He made its two calls on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license.
 
+## The outcome, first
+
+- **The controlled failure** (2026-12-03), run live and gated after his dated prediction: the money alert fired while latency, errors and lag looked healthy. Claude's diagnosis named the deploy behind it, and he approved the rollback. Verification passed but said "The money is not right" ($3,553.82 ahead). Code proved a repair on a copy of the ledger, he applied it, and `make check` then passed all 5 invariants ([evidence.md](evidence.md), section 4).
+- **Every approval request on file:** 20, from 2026-10-21 to 2026-12-13. 13 were approved before they expired, 12 by Aravind and 1 by a script the coding agent ran at his request; 6 expired and 1 was denied, and none of those 7 ran. The money was still wrong after 9 of the 13 rollbacks, and each of those 9 runs said so ([gates.md](gates.md), section 3).
+- **Evaluation:** on the eight development cases, the plain loop got 24 of 24 by settled verdict. On the two faults Aravind wrote and held out, 0 of 6 runs named the cause, and 5 of the 6 ended on a reply refused for its length ([evidence.md](evidence.md), sections 6 and 8).
+- **The outside review** of 2026-12-15 found nine problems. He judged all nine genuine, two of them already disclosed. What changed after each is in [audit-note.md](audit-note.md), section 2; his Gap Account and sign-off are in sections 7 and 8.
+- **His decision: narrow** ([transfer-reflection.md](transfer-reflection.md)).
+
+**Check it in three commands,** from `klaxon/` in this folder (added at the freeze): Python 3.12 as `python3.12` and GNU Make. No Docker, no Claude, no key and no git; the first command downloads the Python packages.
+
+```bash
+make venv
+make test
+make replay-run RUN=evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery
+```
+
+The second runs the tests (4,354 passed in under a minute). The third replays the demo run's recorded replies through the loop and prints "Reproduced" only if the prompts, replies, decisions, tool results and stop all match. A replay covers the model's part only. The output of all three, on a copy of Klaxon made the same way, is saved in [checks/](checks/README.md).
+
+**Start here: one incident in seven files.** The controlled failure of 2026-12-03, from his prediction to the repair:
+
+| To see | Open |
+|---|---|
+| His prediction, typed and committed before the run, checked part by part | [pre-mortem.md](pre-mortem.md), section 2 |
+| The run step by step, against the plan's budgets and stops | [plan.md](plan.md), section 3 |
+| What the gate showed him and when he typed, with the damage clock | [gates.md](gates.md), section 3 |
+| Each result, labeled by kind | [evidence.md](evidence.md), section 4 |
+| The casebook entry | [audit-note.md](audit-note.md), section 4 |
+| His log for those days | [FRICTIONAL.md](FRICTIONAL.md), the entry for Dec 2 to 4 |
+| The run's own files: its trace, the gate's request and his decision, the damage clock, the repair plan and its log | [the run's folder](klaxon/evidence/week9/controlled-failure/2026-12-03T222631Z_gated-run_duplicate-delivery) |
+
+**Commit IDs.** Seven-character IDs, such as `eb8ac19`, are Klaxon's, and each opens at `https://github.com/AravindKumar2504/klaxon/commit/<id>`. Eight-character ones, such as `5fa3bacb`, are this course repository's. On 2026-12-15, at his decision, the wording of 65 of Klaxon's commit messages was changed, which gave every commit but the first two a new ID; files, authors and dates did not change. This packet keeps the IDs its records were written with, so a commit from before that day appears by its old ID, as saved runs name it. All 54 such IDs cited here still open on GitHub (checked 2026-12-17, [checks/](checks/README.md)), and [HISTORY.md](klaxon/docs/HISTORY.md), "2026-12-15: commit messages reworded", maps each to its new one. Four places give a new ID, each said so: finding 8 in his words and his terminal output of 2026-12-16 (audit-note.md, sections 2 and 8); the commit the freeze tag names today (evidence.md, check (d)); and `2e41816`, the run of 2026-12-13, first pushed after the rewording.
+
 ## 1. What it is
 
 Klaxon is an AI on-call engineer for a payments system. Here, that system is one demo stack on Aravind's Mac, with synthetic traffic, a simulated provider and no real money. When an alert fires, Claude, through Claude Code, investigates with eight read-only tools inside a budget. It writes a diagnosis that cites its tool calls. Klaxon may then ask for one write action, a rollback of a deploy. The rollback runs only after Aravind types the request's id in his own terminal. Then code, not the model, checks that the system is healthy and the money is right. If the books are still wrong, code proves a repair on a copy of the ledger, and Aravind applies it ([brief.md](brief.md), sections 3 and 4).
@@ -94,7 +126,7 @@ Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the stranger run of 2026-12-16)
 
 **Style guide.** ruff for Python, and `gofmt` with `go vet` for Go ([SOURCES.md](SOURCES.md), section 6).
 
-**AI use.** His decisions came first, and Claude Code wrote the code and the tests to fit them. [SOURCES.md](SOURCES.md) says what Claude contributed.
+**AI use.** His decisions came first, and Claude Code wrote the code and the tests to fit them. Where this packet says "the assistant" or "the coding agent", it means Claude Code; "the agent" alone is Klaxon's. [SOURCES.md](SOURCES.md) says what Claude contributed.
 
 ---
 

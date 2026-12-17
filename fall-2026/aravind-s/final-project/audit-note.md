@@ -317,7 +317,7 @@ The sign-off is Aravind's, as he sent it on 2026-12-16, in the chapter's templat
 - 17:53, `make test`: exit 0, "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 47.45s".
 - 17:56, `make replay-run` on [the demo run](klaxon/evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery) and on [the controlled failure](klaxon/evidence/week9/controlled-failure/2026-12-03T222631Z_gated-run_duplicate-delivery): each exit 0, "Reproduced: the same prompts, replies, decisions, tool results and stop as the recorded run."
 - 18:01, the break attempt he chose: the demo run copied outside the clone, one amount in its `tool-results.jsonl` changed by a cent (246.74 to 246.75), and the copy replayed: "Not reproduced", from step 1 ("step 1 differs in: came_back"); it stopped on `model_error` after 2 of the recorded 5 steps, exit code 2.
-- About 18:15, `git log -S` with his Mac user name, in the same clone: two commits, `2a793e5` (2026-10-09), which added it, and `cc860e3` (2026-12-08), which took it out (section 7, gap 1).
+- About 18:15, `git log -S` with his Mac user name, in the same clone: two commits, `2a793e5` (2026-10-09), which added it, and `cc860e3` (2026-12-08; `72c4421` before the rewording), which took it out (section 7, gap 1).
 
 **Checked:** The December 16 offline checks on a fresh clone of public main at eb8ac19: make test (4,354 passed, 2 skipped, 117 deselected, 10 xfailed); replay of the December 7 demo and December 3 controlled failure (both reported “Reproduced”); and the one-cent tamper test (reported “Not reproduced”, exit code 2), for section 5's rows 5 and 17. I also checked public Git history on main at approximately 18:15 UTC, reviewed documents 1 to 4 on December 13, labeled the runs, and evaluated all nine reviewer findings.
 

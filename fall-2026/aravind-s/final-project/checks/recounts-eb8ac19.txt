@@ -1,0 +1,48 @@
+# Run by the assistant on Aravind's Mac, 2026-12-17 (UTC), read-only.
+# Recounts at eb8ac19 (UTC 2026-12-17T02:08:05Z), on the same copy, with the file list from: git ls-tree -r --name-only eb8ac19
+# The commands are evidence.md's checks (a) to (c), section 2, with that file list in place of git ls-files.
+
+## (a) gate logs: 186 files
+  13 "event": "approved"
+  14 "event": "decision taken"
+   1 "event": "denied"
+  13 "event": "done"
+   6 "event": "expired"
+  50 "event": "no action"
+ 116 "event": "not asked"
+  20 "event": "requested"
+  13 "event": "running"
+
+## (b)
+actions run: 13 | without an approval made before expiry: 0
+
+## (c)
+   9 verdict passed | money right False | says the money is not right True
+   4 verdict passed | money right True | says the money is not right False
+
+## (d) the agent's code since the freeze tag (in Klaxon's own repository)
+$ git rev-parse heldout-freeze^{commit}
+28a83cb0c3fd7869a1fc6ceda552fa67baaee7d3
+$ git ls-remote origin refs/tags/heldout-freeze^{}
+28a83cb0c3fd7869a1fc6ceda552fa67baaee7d3
+$ git diff --stat heldout-freeze eb8ac19 -- src/klaxon/agent
+ src/klaxon/agent/mcp_server.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git diff -U0 heldout-freeze eb8ac19 -- src/klaxon/agent | grep '^[-+][^-+]'
+-It speaks MCP revision 2025-11-25, the last with the `initialize` handshake, as the INFO 7375 lesson's
++It speaks MCP revision 2025-11-25, the last with the `initialize` handshake, as the hand-written
+$ git rev-parse heldout-freeze:src/klaxon/agent | cut -c1-7
+75ae511
+$ git rev-parse eb8ac19:src/klaxon/agent | cut -c1-7
+cbdcbf8
+
+## (f) private data in the tree at eb8ac19
+$ git grep -I -l "/Users/" eb8ac19
+docs/DECISIONS.md
+$ git grep -I -l -i -e "$USER" eb8ac19 | wc -l      (the Mac user name; the name itself is not printed)
+0
+$ git grep -I -h -o -E "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" eb8ac19 | sort | uniq -c | sort -rn
+  12 openhands@all-hands.dev
+   2 x@db.example.com
+   2 ops@evil.example
+   1 p@db.example
