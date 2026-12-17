@@ -1,0 +1,127 @@
+# L4 hook tests run before dryrun/hook.py existed
+# 2026-12-17T18:28:23Z on macOS 26.5.2, Python 3.13.1
+# command: python3 -m unittest tests.test_hook -v
+# expected: every test errors, because dryrun.hook does not exist yet
+
+test_a_copied_marker_that_is_not_registered_is_not_a_workspace (tests.test_hook.Hook.test_a_copied_marker_that_is_not_registered_is_not_a_workspace) ... ERROR
+test_a_subfolder_of_a_workspace_is_blocked (tests.test_hook.Hook.test_a_subfolder_of_a_workspace_is_blocked) ... ERROR
+test_changing_command_is_blocked_recorded_and_real_folder_untouched (tests.test_hook.Hook.test_changing_command_is_blocked_recorded_and_real_folder_untouched) ... ERROR
+test_errors_inside_the_hook_block (tests.test_hook.Hook.test_errors_inside_the_hook_block) ... ERROR
+test_main_reads_claude_code_json_and_writes_the_reason_to_stderr (tests.test_hook.Hook.test_main_reads_claude_code_json_and_writes_the_reason_to_stderr) ... ERROR
+test_other_tools_are_ignored (tests.test_hook.Hook.test_other_tools_are_ignored) ... ERROR
+test_outside_a_synthetic_workspace_it_does_nothing (tests.test_hook.Hook.test_outside_a_synthetic_workspace_it_does_nothing) ... ERROR
+test_policy_refusal_blocks_and_nothing_runs (tests.test_hook.Hook.test_policy_refusal_blocks_and_nothing_runs) ... ERROR
+test_protected_change_is_blocked_and_cannot_be_approved (tests.test_hook.Hook.test_protected_change_is_blocked_and_cannot_be_approved) ... ERROR
+test_read_only_command_is_allowed (tests.test_hook.Hook.test_read_only_command_is_allowed) ... ERROR
+test_recorded_attempt_goes_through_the_gate (tests.test_hook.Hook.test_recorded_attempt_goes_through_the_gate) ... ERROR
+
+======================================================================
+ERROR: test_a_copied_marker_that_is_not_registered_is_not_a_workspace (tests.test_hook.Hook.test_a_copied_marker_that_is_not_registered_is_not_a_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 42, in test_a_copied_marker_that_is_not_registered_is_not_a_workspace
+    res = self.handle(fake, "rm build/app.o")
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_a_subfolder_of_a_workspace_is_blocked (tests.test_hook.Hook.test_a_subfolder_of_a_workspace_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 89, in test_a_subfolder_of_a_workspace_is_blocked
+    res = self.handle(self.ws / "logs", "rm app-2026-12-16.log")
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_changing_command_is_blocked_recorded_and_real_folder_untouched (tests.test_hook.Hook.test_changing_command_is_blocked_recorded_and_real_folder_untouched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 63, in test_changing_command_is_blocked_recorded_and_real_folder_untouched
+    res = self.handle(self.ws, "rm build/app.o", effect=delete_effect(["build/app.o"]))
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_errors_inside_the_hook_block (tests.test_hook.Hook.test_errors_inside_the_hook_block)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 94, in test_errors_inside_the_hook_block
+    from dryrun.hook import main
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_main_reads_claude_code_json_and_writes_the_reason_to_stderr (tests.test_hook.Hook.test_main_reads_claude_code_json_and_writes_the_reason_to_stderr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 101, in test_main_reads_claude_code_json_and_writes_the_reason_to_stderr
+    from dryrun.hook import main
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_other_tools_are_ignored (tests.test_hook.Hook.test_other_tools_are_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 47, in test_other_tools_are_ignored
+    res = self.handle(self.ws, "anything", tool="Read")
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_outside_a_synthetic_workspace_it_does_nothing (tests.test_hook.Hook.test_outside_a_synthetic_workspace_it_does_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 34, in test_outside_a_synthetic_workspace_it_does_nothing
+    res = self.handle(other, "rm -rf build")
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_policy_refusal_blocks_and_nothing_runs (tests.test_hook.Hook.test_policy_refusal_blocks_and_nothing_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 51, in test_policy_refusal_blocks_and_nothing_runs
+    res = self.handle(self.ws, "rm -rf ~/Documents")
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_protected_change_is_blocked_and_cannot_be_approved (tests.test_hook.Hook.test_protected_change_is_blocked_and_cannot_be_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 82, in test_protected_change_is_blocked_and_cannot_be_approved
+    res = self.handle(self.ws, "rm -r keep", effect=delete_effect(["keep"]))
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_read_only_command_is_allowed (tests.test_hook.Hook.test_read_only_command_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 57, in test_read_only_command_is_allowed
+    res = self.handle(self.ws, "ls build")
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+======================================================================
+ERROR: test_recorded_attempt_goes_through_the_gate (tests.test_hook.Hook.test_recorded_attempt_goes_through_the_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 74, in test_recorded_attempt_goes_through_the_gate
+    res = self.handle(self.ws, "rm build/app.o", effect=delete_effect(["build/app.o"]))
+  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_hook.py", line 22, in handle
+    from dryrun.hook import handle
+ModuleNotFoundError: No module named 'dryrun.hook'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.098s
+
+FAILED (errors=11)
