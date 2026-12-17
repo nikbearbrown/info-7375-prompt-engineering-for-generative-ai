@@ -171,3 +171,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's note: because the development assistant has seen these sentences, they can never be the held-out set. Their remaining risk is leakage into the train/dev data that Claude will later generate. That is why the check runs before every training run, not only at the end.
 
 **Evidence and next step:** [packet/data-boundary.md](packet/data-boundary.md) D13; [packet/gates.md](packet/gates.md) §5.4. Next: Aditya commits his acceptance tests and writes and seals the held-out set.
+
+---
+
+## 2026-12-17 — Held-out protocol changed to isolated generation, before any held-out row exists
+
+**Date and what I was working on:** 2026-12-17. Aditya asked whether the course actually requires a hand-written held-out set, because typing 40 sentences is slow. Account: Aditya's decisions are quoted from his messages; the research, the edits and the checks are Claude's.
+
+**I tried / expected:** Claude checked the requirements PDF, the AI policy, Chapter 15 and the professor's feedback. None of them requires the held-out set to be written by hand. They require cases set aside before tuning (PDF p.2), synthetic data (p.3), labelled simulations and no invented results (p.4), and AI contributions named in SOURCES.md (pp.3–4). The hand-written rule came from this project's own protocol. Claude proposed a separate Claude Code session in an empty folder, with label review by Aditya, honest `written_by` values and a disclosed same-model-family limit.
+
+**What happened:** Aditya: "HELD-OUT: isolated. I approve the isolated synthetic held-out generation approach you proposed, with transparent AI attribution, independent generation, human label review and disclosure of the same-model-family limitation." Claude recorded the change in data-boundary D4 (new row D14 for the generation session), gates §5.4, plan, pre-mortem (PM-10), SCHEMA.md and the worksheet addenda, keeping the original wording in each place. It wrote GENERATION-PROMPT.md, which quotes Aditya's D1 and D2 and contains no example sentences. It also added a `validate` command to the seal script. Nothing was generated, sealed or trained.
+
+**What I did (my response):** Kept the distribution, metrics, pass mark, predictions, leakage checks and the single final evaluation unchanged. Restricted `written_by` to three values, so generated wording cannot be recorded as Aditya's. Tested the validator on mechanical placeholder files only (V-04).
+
+**What Claude or another person contributed:** Claude did the requirements reading, the proposal, the prompt, the validator and the edits. The family-pairing rule (20 `ho_` families, each with one positive and one negative, and all four negative types per topic) is Claude's specification, modelled on Aditya's practice set. The decision and the labeling rules are Aditya's.
+
+**What I understand now / still do not understand:** Claude's note: independence is partial. The development assistant wrote the specification, so it shaped what kinds of sentences exist, though it never sees the sentences. The bigger threat is that one model family writes both the training and the held-out sentences, which can make the held-out score look better than it would on wording people actually use. That is why the limit is disclosed with every held-out result. Still open: whether Aditya hand-writes any rows, for example the 8 indirect positives.
+
+**Evidence and next step:** [eval/heldout/SCHEMA.md](eval/heldout/SCHEMA.md), [eval/heldout/GENERATION-PROMPT.md](eval/heldout/GENERATION-PROMPT.md), [packet/gates.md](packet/gates.md) §5.4, [packet/data-boundary.md](packet/data-boundary.md) D4/D14, [VERIFICATION.md](VERIFICATION.md) V-04. Next: Aditya runs the isolated session, reviews, validates and seals.

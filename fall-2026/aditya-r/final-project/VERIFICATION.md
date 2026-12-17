@@ -94,3 +94,37 @@ template. Related: [FRICTIONAL.md](FRICTIONAL.md) · [packet/](packet/brief.md).
 **Reviewer or automated checker:** automated test run by Claude. Aditya has not reviewed it.
 
 **Handoff owner:** Aditya.
+
+---
+
+## V-04 — The held-out validator enforces the frozen protocol and never prints text (2026-12-17)
+
+**Claim:** `eval/seal_heldout.py validate` (and the same checks inside `seal`) accepts a file that follows the held-out protocol in `eval/heldout/SCHEMA.md` and rejects each kind of violation, printing only counts, line numbers and item numbers, never sentence text.
+
+**Candidate revision or content identifier:** `eval/seal_heldout.py` as committed with this entry (see Git history).
+
+**Input sources / fixtures:** 18 generated JSONL files of mechanical placeholder rows (a marker word plus numbered tokens; no realistic sentences), in a temporary scratch folder outside the repo. Not the held-out set, which does not exist yet, and not the practice set.
+
+**Environment and exact commands:** Python 3.12. A fixture script loaded the module with its manifest path redirected to the scratch folder and called `main()` once per file. After every call it asserted that the marker word and the placeholder tokens were absent from the output.
+
+**Acceptance criteria:** valid files exit 0; each violation exits 1 with its own message; no text in any output; `seal` sets mode 0440 and records `written_by` counts; `verify` gives MATCH, then MISMATCH after a change; an in-repo path is refused.
+
+**Expected result:** 17 validate cases behave as expected; seal 0, verify 0, verify-after-change 1, in-repo 2.
+
+**Observed result:** all 17 validate cases passed:
+- exit 0: valid; valid with mixed `written_by` values; "peggy" not mistaken for excluded item 12; a near-duplicate pair (exit 0, with a Jaccard warning); a within-topic swap that keeps type coverage;
+- exit 1: unknown `written_by`; a normalized duplicate; excluded phrase 3 written with a curly apostrophe; excluded phrase 10; a distribution off by one; an unpaired family; a family without the `ho_` prefix; a non-client speaker; 39 rows; a negative with a concern type; an extra field; a topic missing a negative type.
+
+Seal 0 (mode 0440, entry includes `By written_by` and `Protocol checks: passed`), verify 0 (MATCH), after change 1 (MISMATCH), in-repo 2 (refused). No text in any output.
+
+**Checks that failed and subsequent revision:** the first draft reported a topic's missing negative case types only when no other problem had been found. Claude removed that condition before the run above.
+
+**Shared assumptions:** the protocol checks test structure only. They cannot tell whether a label is right, whether a sentence is natural, or whether wording overlaps the training data or the practice set. Labels are Aditya's review; overlap is checked in the final evaluation.
+
+**Remaining limits:** the excluded-phrase list catches exact words, not paraphrases of the development challenges. The development assistant never runs `validate` on the real file, so its output on that file is Aditya's to record.
+
+**What would falsify the claim:** any sentence text in the output; a protocol-violating file exiting 0; a valid file exiting 1.
+
+**Reviewer or automated checker:** automated fixture run by Claude. Aditya has not reviewed it.
+
+**Handoff owner:** Aditya.
