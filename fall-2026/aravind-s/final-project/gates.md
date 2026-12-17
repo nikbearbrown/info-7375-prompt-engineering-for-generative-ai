@@ -35,6 +35,18 @@ One it missed at first: a rollback proposal that named no action, so nobody was 
 
 **What this build may claim.** His October brief set the bound: "A reviewer could fairly conclude that I can build a gated agent, check its claims and measure where it fails; not that it could run a real company's on-call." (section 4). The result is local and recorded: one demo stack on his Mac, synthetic traffic, a simulated provider, no real money, and 19 decisions at the gate (section 3). It cannot claim that he read what was shown, that the gate stops a process running as Aravind (section 4), or that a new live run would act the same. On the two held-out faults, 0 of 6 runs named the cause, with his label first ([DECISIONS.md](klaxon/docs/DECISIONS.md#L1325), [report.md](klaxon/evidence/heldout/report.md)).
 
+**Decided before built.** Each decision below is on record before the code or the run it decided:
+
+| What | Decided, and recorded | Built or run |
+|---|---|---|
+| The approval gate: his four decisions of 2026-10-19 ([DECISIONS.md](klaxon/docs/DECISIONS.md#L404), lines 404 to 407), among them `make approve` in his own terminal | `89f0695`, 2026-10-19 09:34:14 UTC | the gate's code, with its tests, `85cf80c`, 10:01:11 UTC |
+| The money repair, among what Klaxon adds by Dec 20: "Yes, go with it" (2026-11-26, [L1093](klaxon/docs/DECISIONS.md#L1093)) | `90a9a7d`, 2026-11-27 04:51:08 UTC | `make repair-apply` and `make repair-undo`, with their tests, `2edd598`, 2026-11-29 02:27:47 UTC |
+| The held-out faults, fixed by the SHA-256 of his file | `6248b74`, 2026-11-29 01:55:45 UTC | the faults built from his file, with their rubric, `f1c571b`, 2026-12-04 07:55:25 UTC; the runs, from 10:42:46 UTC |
+| His prediction for the controlled failure | `19d2f28`, 2026-12-03 22:21:09 UTC | the run, from 22:26:30 UTC |
+| His prediction for the demo run | `75ec1f7`, 2026-12-07 22:56:52 UTC | the run, from 23:01:02 UTC |
+
+Not every record came first. His way of labeling, "Blind, one run at a time" ([L732](klaxon/docs/DECISIONS.md#L732)), is in DECISIONS from `c3cc309` (2026-11-05 21:37:32 UTC), after `make label` was built (`bec1afb`, 02:01:54 UTC that day). And the tests came with the code, in the same commits, as in the three named above.
+
 ## 2. The gates
 
 | Gate | What it binds to | Who decides | What is shown at decision time | Effect if approved | Rollback and its limits | Expiry | While pending |
