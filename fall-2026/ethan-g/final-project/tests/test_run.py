@@ -132,5 +132,48 @@ class TestWhenARunStops(unittest.TestCase):
         self.assertTrue(run.out_of_time(started=1000.0, now=1000.0 + 61 * 60))
 
 
+class TestTheModelCallLimit(unittest.TestCase):
+    """CONTRACT.md section 10: 4 model calls per run, 1 planner and 3 writer; checked before every call."""
+
+    def test_the_limit_is_four_and_counts_calls_already_made(self):
+        self.assertEqual(run.MAX_MODEL_CALLS, 4)
+        self.assertEqual(run.model_calls_left({"usage": {"model_calls": 0}}), 4)
+        self.assertEqual(run.model_calls_left({"usage": {"model_calls": 4}}), 0)
+        self.assertEqual(run.model_calls_left({"usage": {"model_calls": 6}}), 0)
+
+    def test_more_writer_rounds_than_the_contract_allows_is_refused_before_anything_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(ValueError) as e:
+                run.live(max_rounds=run.MAX_ROUNDS + 1, runs_dir=d, session_fn=lambda *a: ("x", False))
+            self.assertIn("3 writer rounds", str(e.exception))
+            self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_fewer_rounds_are_still_allowed_for_a_labelled_check(self):
+        self.assertEqual(run.parse_args(["--label", "wiring-check", "--rounds", "1"]).rounds, 1)
+
+    def test_a_run_stops_on_budget_before_a_call_that_would_go_over_the_limit(self):
+        sys.path.insert(0, str(ROOT / "tests"))
+        from test_exam import TestScorer, full_plan, table
+        from test_replay import make_recorded
+        from datasentry import replay
+        df = table().astype({"tpep_pickup_datetime": "datetime64[us]", "tpep_dropoff_datetime": "datetime64[us]"})
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            df.to_parquet(d / "clean.parquet", index=False)
+            inner = replay.session_from(make_recorded(d / "recorded", full_plan(), TestScorer.CHECKS))
+            asked = []
+
+            def greedy(run_dir, role, prompt, rnd, dev_clean, docs_index, session, ablation, state):
+                asked.append(role)                        # as if the planner's call had used up all four
+                state["usage"]["model_calls"] += 4
+                return inner(run_dir, role, prompt, rnd, dev_clean, docs_index, session, ablation, state)
+
+            state = run.live(dev_clean=d / "clean.parquet", runs_dir=d / "runs", session_fn=greedy)
+            out = d / "runs" / state["run_id"]
+            self.assertEqual(asked, ["planner"])
+            self.assertEqual(state["stop_reason"], "budget: the 4 model calls per run are used up")
+            self.assertFalse((out / "round1").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
