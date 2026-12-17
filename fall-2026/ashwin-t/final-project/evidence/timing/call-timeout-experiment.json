@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "measured_on": "2026-12-17",
+    "host_os": "Darwin 25.6.0 (macOS, Apple silicon)",
+    "ollama_endpoint": "http://localhost:11434/api/generate",
+    "model": "qwen2.5:7b (Q4_K_M, 7.6B)",
+    "python": "3.15.3 (stdlib only, -I)",
+    "model_thermal_state": "WARM for every call below. load_duration was 5.34 s on the first call of the session and 0.00-3.92 s thereafter; it was never near the 55.1 s cold-from-disk figure, so no measurement here includes a cold model load.",
+    "all_calls": "stream:false, temperature 0, seed 0, unless stated"
+  },
+  "run_under_study": "evidence/runs/dev-stale-cache-01-live-02",
+  "step_timing_derived_from_run_artifacts": {
+    "note": "steps.json `at` is stamped at the START of a step (agent/loop.py: step_record = {'step': steps_used, 'at': now()} before build_prompt). manifest.json tool_calls `at` is stamped AFTER the model reply is parsed. The two together bracket each model call.",
+    "per_step_wall_s": {
+      "1": 9,
+      "2": 6,
+      "3": 8,
+      "4": 9,
+      "5": 11,
+      "6": 16,
+      "7": 2904,
+      "8": 884,
+      "9": 64,
+      "10": 71,
+      "11": 62
+    },
+    "CORRECTION": "The 2904 s gap belongs to step 7, not step 8. Step 7 started at 2026-12-16T23:54:08Z and its tool_call (read_logs api, since/until) is stamped 2026-12-17T00:42:32Z, so the 2904 s was step 7 model call, which SUCCEEDED and returned a valid tool call. The first noop (step 8) took 884 s.",
+    "model_call_bounds_utc": {
+      "step7": [
+        "2026-12-16T23:54:08Z",
+        "2026-12-17T00:42:32Z"
+      ],
+      "step8": [
+        "2026-12-17T00:42:32Z",
+        "2026-12-17T00:57:16Z"
+      ]
+    }
+  },
+  "q1_does_urlopen_timeout_fire": [
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "prompt_chars": 59,
+      "timeout_requested_s": 1800,
+      "wall_s": 30.683,
+      "exception": null,
+      "response_text": "Certainly! Here is a numbered list of 40 short facts about TCP sockets:\n\n1. TCP stands for Transmission Control Protocol.\n2. TCP sockets are used for reliable, ordered, and error-checked delivery of data.\n3. A TCP socket is a software endpoint for sending and receiving data.\n4. Each TCP socket is uniquely identified by a 4-tuple: IP address, port number, protocol, and destination IP address.\n5. TCP uses a three-way handshake to establish a connection.\n6. The three-way handshake involves SYN, SYN-ACK, and ACK messages.\n7. TCP is a connection-oriented protocol.\n8. TCP guarantees that data will be delivered in the order it was sent.\n9. TCP can handle multiple simultaneous connections.\n10. TCP uses sequence numbers to ensure data is delivered in order.\n11. TCP uses acknowledgment numbers to confirm receipt of data.\n12. TCP can handle data loss by retransmitting lost packets.\n13. TCP uses a sliding window mechanism for flow control.\n14. The maximum segment size (MSS) is the largest size of a TCP segment.\n15. TCP can handle congestion control to prevent network congestion.\n16. TCP uses checksums to detect errors in data transmission.\n17. TCP can handle out-of-order data by buffering it.\n18. TCP can handle multiple streams of data simultaneously.\n19. TCP can handle data corruption by retransmitting corrupted packets.\n20. TCP can handle data fragmentation and reassembly.\n21. TCP can handle data compression to improve efficiency.\n22. TCP can handle data encryption for security.\n23. TCP can handle data prioritization for real-time applications.\n24. TCP can handle data compression to reduce bandwidth usage.\n25. TCP can handle data prioritization for time-sensitive applications.\n26. TCP can handle data encryption for secure communication.\n27. TCP can handle data compression to improve performance.\n28. TCP can handle data prioritization for applications requiring low latency.\n29. TCP can handle data encryption to protect sensitive information.\n30. TCP can handle data compression to reduce network load.\n31. TCP can handle data prioritization for applications requiring high reliability.\n32. TCP can handle data encryption to prevent eavesdropping.\n33. TCP can handle data compression to improve user experience.\n34. TCP can handle data prioritization for applications requiring high throughput.\n35. TCP can handle data encryption to ensure data integrity.\n36. TCP can handle data compression to reduce transmission time.\n37. TCP can handle data prioritization for applications requiring low jitter.\n38. TCP can handle data encryption to protect against man-in-the-middle attacks.\n39. TCP can handle data compression to reduce power consumption.\n40. TCP can handle data prioritization for applications requiring high availability.\n\nThese facts cover various aspects of TCP sockets, including their functionality, mechanisms, and applications.",
+      "prompt_eval_count": 43,
+      "eval_count": 601,
+      "done_reason": "stop",
+      "load_duration_s": 0.007527916,
+      "prompt_eval_duration_s": 0.057236,
+      "eval_duration_s": 30.577062,
+      "total_duration_s": 30.6494845,
+      "label": "baseline_short_np1024"
+    },
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "prompt_chars": 59,
+      "timeout_requested_s": 15,
+      "wall_s": 15.016,
+      "exception": "TimeoutError: timed out",
+      "response_text": null,
+      "label": "q1_urlopen_timeout_15s_on_~30s_call"
+    }
+  ],
+  "q2_first_response_byte": {
+    "total_wall_s": 30.828,
+    "first_byte_s": 30.828,
+    "n_chunks": 2,
+    "total_bytes": 6279,
+    "max_inter_chunk_gap_s": 0.0,
+    "first_response_bytes": "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nDate: Thu, 17 Dec 2026 14:44:42 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n17e4\r\n{\"model\":\"qwen2.5:7b\",\"created_at\":\"2026-12-17T14:44:42.722703Z\",\"response\":\"Certainly! Here is a numbered list of 40 short facts about TCP sock",
+    "chunk_timeline": [
+      {
+        "t": 30.828,
+        "n": 6279
+      },
+      {
+        "t": 30.828,
+        "n": 0,
+        "note": "EOF"
+      }
+    ]
+  },
+  "q3_size_sweep_ctx32768_np1024": [
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "prompt_chars": 5000,
+      "timeout_requested_s": 3600,
+      "wall_s": 14.219,
+      "exception": null,
+      "response_text": "{\"thought\": \"To start the investigation, I need to understand the timeline of deployments and any related logs to identify potential issues. The first step is to review the deploy history to see if any recent changes could be related to the failure.\", \"action\": {\"tool\": \"read_deploys\", \"args\": {}}}",
+      "prompt_eval_count": 1896,
+      "eval_count": 65,
+      "done_reason": "stop",
+      "load_duration_s": 2.884839792,
+      "prompt_eval_duration_s": 8.047835,
+      "eval_duration_s": 3.176952,
+      "total_duration_s": 14.134886459,
+      "n_evidence_records_basis": 15,
+      "label": "q3_ctx32768_np1024_5000chars"
+    },
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "prompt_chars": 20000,
+      "timeout_requested_s": 3600,
+      "wall_s": 43.685,
+      "exception": null,
+      "response_text": "{\"thought\": \"I need to understand the context of the failure. Let's start by examining the traces to see if there are any anomalies or errors.\", \"action\": {\"tool\": \"query_traces\", \"args\": {\"trace_id\": \"531f17a640ff5bbe\"}}}",
+      "prompt_eval_count": 8440,
+      "eval_count": 66,
+      "done_reason": "stop",
+      "load_duration_s": 0.018477958,
+      "prompt_eval_duration_s": 40.233134,
+      "eval_duration_s": 3.325723,
+      "total_duration_s": 43.619895041,
+      "n_evidence_records_basis": 74,
+      "label": "q3_ctx32768_np1024_20000chars"
+    },
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "prompt_chars": 40000,
+      "timeout_requested_s": 3600,
+      "wall_s": 107.974,
+      "exception": null,
+      "response_text": "```json\n{\"thought\": \"I need to understand the context of the failure. Let's start by examining the logs and traces to see if there are any anomalies or errors that could indicate the cause of the failure.\", \"action\": {\"tool\": \"read_logs\", \"args\": {\"service\": \"api\"}}}\n```",
+      "prompt_eval_count": 17116,
+      "eval_count": 66,
+      "done_reason": "stop",
+      "load_duration_s": 0.009359416,
+      "prompt_eval_duration_s": 103.478399,
+      "eval_duration_s": 4.25575,
+      "total_duration_s": 107.916681416,
+      "n_evidence_records_basis": 116,
+      "label": "q3_ctx32768_np1024_40000chars"
+    },
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "prompt_chars": 70000,
+      "timeout_requested_s": 3600,
+      "wall_s": 131.113,
+      "exception": null,
+      "response_text": "```json\n{\n  \"thought\": \"I need to understand the current state of the system and identify any recent changes that might have caused the failure. I will start by examining the logs and traces to see if there are any unusual patterns or errors.\",\n  \"action\": {\n    \"tool\": \"read_logs\",\n    \"args\": {\n      \"service\": \"api\"\n    }\n  }\n}\n```",
+      "prompt_eval_count": 30142,
+      "eval_count": 83,
+      "done_reason": "stop",
+      "load_duration_s": 0.005487375,
+      "prompt_eval_duration_s": 125.293997,
+      "eval_duration_s": 5.626376,
+      "total_duration_s": 130.987152375,
+      "n_evidence_records_basis": 116,
+      "label": "q3_ctx32768_np1024_70000chars"
+    }
+  ],
+  "q3_reproduction_of_the_real_step7_call": [
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "prompt_chars": 18304,
+      "timeout_requested_s": 3600,
+      "wall_s": 45.828,
+      "exception": null,
+      "response_text": "{\"thought\": \"I need to understand the recent changes and their impact on the service. The most recent changes are related to the API service, so I will start by examining the logs and traces around the time of the latest deploy event.\", \"action\": {\"tool\": \"read_logs\", \"args\": {\"service\": \"api\", \"since\": \"2026-11-03T09:02:00Z\", \"until\": \"2026-11-03T09:04:00Z\"}}}",
+      "prompt_eval_count": 7623,
+      "eval_count": 119,
+      "done_reason": "stop",
+      "load_duration_s": 0.000455708,
+      "prompt_eval_duration_s": 39.188701,
+      "eval_duration_s": 6.584663,
+      "total_duration_s": 45.798615875,
+      "case": "step7",
+      "num_ctx": 8192,
+      "n_evidence": 66,
+      "journal": [
+        "step 1 read_deploys returned 3 records",
+        "step 2 read_deploys returned 3 records",
+        "step 3 read_deploys returned 3 records",
+        "step 4 read_deploys returned 3 records",
+        "step 5 query_traces returned 4 records",
+        "step 6 read_logs returned 50 records"
+      ],
+      "classification": {
+        "kind": "tool_call",
+        "tool": "read_logs",
+        "args": {
+          "service": "api",
+          "since": "2026-11-03T09:02:00Z",
+          "until": "2026-11-03T09:04:00Z"
+        },
+        "thought": "I need to understand the recent changes and their impact on the service. The most recent changes are related to the API service, so I will start by examining the logs and traces around the time of the latest deploy event."
+      },
+      "label": "step7_ctx8192"
+    }
+  ],
+  "warmup": [
+    {
+      "options": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 256
+      },
+      "prompt_chars": 59,
+      "timeout_requested_s": 1800,
+      "wall_s": 19.192,
+      "exception": null,
+      "response_text": "Certainly! Here is a numbered list of 40 short facts about TCP sockets:\n\n1. TCP stands for Transmission Control Protocol.\n2. TCP sockets are used for reliable, ordered, and error-checked delivery of data.\n3. A TCP socket is a software endpoint for sending and receiving data.\n4. Each TCP socket is uniquely identified by a 4-tuple: IP address, port number, protocol, and destination IP address.\n5. TCP uses a three-way handshake to establish a connection.\n6. The three-way handshake involves SYN, SYN-ACK, and ACK messages.\n7. TCP is a connection-oriented protocol.\n8. TCP guarantees that data will be delivered in the order it was sent.\n9. TCP can handle multiple simultaneous connections.\n10. TCP uses sequence numbers to ensure data is delivered in order.\n11. TCP uses acknowledgment numbers to confirm receipt of data.\n12. TCP can handle data loss by retransmitting lost packets.\n13. TCP uses a sliding window mechanism for flow control.\n14. The maximum segment size (MSS) is the largest size of a TCP segment.\n15. TCP can handle congestion control to prevent network congestion.\n16. TCP uses checksums to detect errors in data transmission.\n1",
+      "prompt_eval_count": 43,
+      "eval_count": 256,
+      "done_reason": "length",
+      "load_duration_s": 5.336889209,
+      "prompt_eval_duration_s": 0.294074,
+      "eval_duration_s": 13.475852,
+      "total_duration_s": 19.126152,
+      "label": "warmup_short_np256"
+    }
+  ],
+  "clock_measurement": {
+    "what": "Python time.monotonic() vs wall clock elapsed since kern.boottime on this Mac.",
+    "kern_boottime_epoch_s": 1792683416,
+    "wall_clock_since_boot_s": 4836572.2,
+    "time_monotonic_s": 1879257.1,
+    "monotonic_behind_wall_s": 2957315.2,
+    "monotonic_behind_wall_h": 821.48,
+    "interpretation": "MEASURED: monotonic time on Darwin does not advance while the system is asleep. Python enforces socket timeouts against this clock."
+  },
+  "power_management_log_during_the_live_run": {
+    "window_local": "2026-12-16 18:53:09 to 20:01:29 EST (= the run's 23:53:09Z-01:01:29Z)",
+    "source": "pmset -g log",
+    "lines": [
+      "2026-12-16 19:05:04 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wif",
+      "2026-12-16 19:05:52 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wif",
+      "2026-12-16 19:24:24 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/",
+      "2026-12-16 19:42:19 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/",
+      "2026-12-16 19:42:31 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wif",
+      "2026-12-16 19:54:45 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wif",
+      "2026-12-16 19:55:38 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wif",
+      "2026-12-16 19:56:27 -0500 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wif",
+      "2026-12-16 19:57:04 -0500 Wake                \tDarkWake to FullWake from Deep Idle [CDNVA] : due to UserActivity Asserti"
+    ]
+  }
+}

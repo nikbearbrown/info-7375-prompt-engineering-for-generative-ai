@@ -601,3 +601,112 @@ read. The prompt now tells it not to. The checker does not stop it. Left as it i
 The omission summary was appended *outside* the budget it reports on, overrunning by 48 characters at
 `num_ctx` 4096. And a prompt whose fixed sections alone exceed the budget used to overrun in silence.
 Both are now tested. A budget module that overruns its own budget would have been a poor joke.
+
+---
+
+## C-011 — the clock was stopped, the ceiling was in the wrong place, and the prompt's end is what the model reads
+
+**Raised by:** the experiments Ashwin asked for rather than accepted on argument, 2026-12-17.
+Measurements in `evidence/timing/call-timeout-experiment.md`,
+`evidence/context/truncation-experiment.md`, `evidence/context/ceiling-measurement-realdensity.json`.
+
+Three of my own claims were wrong. Each is corrected here against a measurement, and each had already
+been written into the code before anyone checked it.
+
+### 1. The 2904-second step was step 7, and step 7 succeeded
+
+`steps.json` stamps `at` at a step's **start**, so the gap after step 7's timestamp is step 7's
+duration, not step 8's. I read the table off by one and reported, twice, that a 48-minute step had
+produced a `noop`. Step 7 called `read_logs` and returned 50 records. The first `noop`, step 8, took
+884 s.
+
+### 2. The timeout never failed. The clock was stopped.
+
+`urlopen(timeout=T)` **does** abort a longer call — measured: a 30.683 s call aborted at 15.016 s
+under `timeout=15`. And ollama with `stream:false` sends nothing until it is done, first byte at
+30.828 s of a 30.828 s call, so there is no trickle of bytes resetting the deadline either. Both of
+my proposed mechanisms were wrong.
+
+What is true: **`time.monotonic()` does not advance while the machine is asleep.** Measured on this
+machine: uptime by wall clock 4,836,754 s against `time.monotonic()` of 1,879,439 s — the monotonic
+clock **821 hours behind**. On macOS it comes from `mach_absolute_time()`, and Python enforces socket
+timeouts against exactly that clock. `pmset -g log` puts the Mac in Deep Idle on battery across the
+run, waking at 19:42:19; step 7 completed at 19:42:32, thirteen seconds later. Re-sent, that prompt
+takes 45.8 s. **About 46 seconds of compute and roughly 2,858 seconds of sleep.**
+
+So no socket-timeout value would have helped, and the wall-clock deadline I had just added was
+measured against the same stopped clock. Both the deadline and the loop's time budget now take the
+larger of monotonic and wall-clock elapsed: wall catches sleep, monotonic keeps the protection against
+an NTP step backwards, neither is trusted alone.
+
+### 3. The ceiling was `num_ctx`, not `num_ctx/2` — and the obvious truncation check reads backwards
+
+Measured at `num_ctx` 8192, on this project's own evidence text, with a nonce on the first line:
+
+| prompt | `prompt_eval_count` | first line visible |
+|---|---|---|
+| 17,140 chars | 7,554 | yes |
+| 18,640 chars | **8,188** | yes |
+| 19,640 chars | **4,098** | **no** |
+| 26,140 chars | 4,098 | no |
+
+A prompt is read **in full** up to `num_ctx`. Past it there is no degradation — it **collapses to the
+last `num_ctx/2` tokens and the head is discarded**. `num_ctx/2` is what a prompt collapses *to*, not
+a limit to stay under. C-010 treated half the window as the ceiling: safe, and it threw away half a
+window this project is short of (eval/SELECTION-RULE.md §4b). Corrected, the budget goes from 6,553 to
+12,185 characters.
+
+**It is a cliff, not a slope:** 8,188 tokens is fine, 8,189 loses the entire instruction block. That
+is why the margin stays generous rather than creeping to the edge.
+
+**And a collapsed prompt reports a LOW token count** — 4,098, comfortably under any ceiling. A check
+asking "did the count reach the limit" calls the worst case clean. `was_truncated` is therefore
+written against the collapse signature: a provider count at `num_ctx/2` **on a prompt whose own length
+implies more than the whole window**. Both halves are needed; a short prompt that happens to tokenise
+near `num_ctx/2` has not been cut, and the tests assert that it is not flagged.
+
+### 4. The early repeated calls were NOT truncation, which is the part I asserted without testing
+
+Steps 1–4 ran on prompts of 2,737–3,891 characters with the journal fully visible and nothing cut. Re-sent,
+the model reproduced its replies verbatim. The cause is mundane: the prompt never forbade repeating a
+tool, **its first worked example is literally `read_deploys{}`**, and temperature 0 with a fixed seed
+makes a near-identical prompt a fixed point. Those repeats inflated the evidence list, which is what
+later pushed the prompt over `num_ctx`. Truncation was a *consequence* of the repeats, not their cause.
+C-009's correction note stands.
+
+### 5. Position in the prompt decides whether the model acts on an instruction
+
+The first clean run (`dev-stale-cache-01-live-03`) spent all eight steps gathering and never concluded.
+Adding a step-pressure block in the **middle** of the prompt changed nothing (`-live-04`). Same state,
+same model, temperature 0, differing only in where the block sits:
+
+| | reply |
+|---|---|
+| pressure mid-prompt | `{"action": {"tool": "query_traces"}}` |
+| pressure at the very end | `{"abstain": {...}}` |
+
+Content identical. **Position, not content.** Consistent with §3: when a prompt overruns, the head is
+what goes — the end of the prompt is where this model is looking. The block now goes last.
+
+### 6. A conclusion must carry a grounded action, and the prompt has to say so
+
+`-live-05` concluded with `"action": {}` and a thought reading `"why I am concluding"` — the literal
+placeholder from the prompt's own example, the same defect as the `service_name` failure. The gate
+refused it correctly (`action name None is not in ACTION_TARGET_KIND`, C-008). The prompt now states
+that an action is mandatory, and names the permitted actions by **reading the gate's own
+`ACTION_TARGET_KIND`** rather than restating them, so the two cannot drift.
+
+### What this bought
+
+| | before | after |
+|---|---|---|
+| One scenario, wall clock | 68.3 min | **43.6 s – 2.4 min** |
+| Any step truncated | yes, unrecorded | **no, and recorded either way** |
+| Duplicate records collected | 59 of 116 | 1–3 repeats suppressed per run |
+| Outcome | step budget, no proposal | **supported, exit 0, both citations verified** |
+
+`dev-stale-cache-01-live-06` is the first run to reach a gate-ready proposal: `revert_deploy dp-0002`,
+fingerprint `1840cf23…`, `gate show` exit 0, both claims `verified` by the checker.
+
+**All of §5 and §6 are prompt changes made during the development phase, which is what that phase is
+for.** They are recorded here, before the freeze, and none of them was made in response to a score.

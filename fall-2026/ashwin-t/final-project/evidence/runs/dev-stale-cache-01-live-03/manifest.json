@@ -1,0 +1,78 @@
+{
+  "run_id": "dev-stale-cache-01-live-03",
+  "scenario_id": "dev-stale-cache-01",
+  "started_at": "2026-12-17T15:17:53Z",
+  "ended_at": "2026-12-17T15:20:15Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 8,
+  "steps_used": 8,
+  "step_budget": 8,
+  "stop_reason": "step_budget",
+  "tool_calls": [
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-17T15:18:02Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-17T15:18:08Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:18:14Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api",
+        "limit": 50
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:18:37Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "531f17a640ff5bbe"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:19:01Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "531f17a640ff5bbe"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:19:26Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "1b8ac38921af7b96"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:19:51Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api",
+        "limit": 50
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:20:15Z"
+    }
+  ],
+  "evidence_count": 107,
+  "proposal_id": null,
+  "exit_code": 1
+}

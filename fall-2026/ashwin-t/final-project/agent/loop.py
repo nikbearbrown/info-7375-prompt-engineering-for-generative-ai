@@ -32,6 +32,7 @@ import time
 
 from . import canon
 from . import context as context_module
+from . import gate as gate_module
 from . import model as model_module
 from . import policy
 from . import tools as tools_pkg
@@ -349,21 +350,37 @@ def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
             % trace_ids[0]
         )
     cite = evidence[0]["evidence_id"] if evidence else "ev-0001"
+    # The action vocabulary, read from the gate's OWN declaration rather than
+    # restated here, so the two cannot drift. An action outside this list is
+    # refused by gate.show as unclassifiable (C-008), and an agent that is
+    # never told the list can only discover it by being refused.
+    action_names = ", ".join(sorted(gate_module.ACTION_TARGET_KIND))
     lines += [
-        '  {"thought": "why I am concluding", "conclude": {',
+        '  {"thought": "the cache TTL change in the last deploy fits the',
+        '      symptom and the timing", "conclude": {',
         '     "diagnosis": "one sentence naming the cause",',
         '     "claims": [{"text": "one assertion", "cites": ["%s"]}],' % cite,
-        '     "action": {"name": "revert_deploy", "target": "an id you have seen",',
-        '                "params": {}}}}',
-        '  {"thought": "why I cannot tell", "abstain": {"reason": "what is missing"}}',
+        '     "action": {"name": "revert_deploy", "target": "a real id from',
+        '                the evidence above", "params": {}}}}',
+        '  {"thought": "nothing here links any deploy to the symptom",',
+        '      "abstain": {"reason": "what is missing"}}',
+        "",
+        "A conclusion MUST carry an action. `action` may not be empty, and",
+        "its `name` must be one of: %s." % action_names,
+        "Its `target` must be an id or service name that appears in the",
+        "evidence you have read. A conclusion with no action, or with an",
+        "action nobody has declared a rule for, is refused at the gate and",
+        "the run ends with nothing.",
         "",
         "Every claim must cite evidence_ids you have actually been shown, from",
         "the list below. A conclusion whose citations do not check out is",
         "rejected and you keep investigating. Abstain if the evidence does not",
         "identify a cause.",
         "",
+        "",
         "Evidence collected so far (%d records):" % len(evidence),
     ]
+
 
     # The journal is laid out FIRST, before any evidence is chosen, because it
     # is not negotiable: an agent that has forgotten what it already did will
@@ -373,6 +390,40 @@ def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
         tail.append("  - " + entry)
     if not journal:
         tail.append("  (nothing yet)")
+
+    # STEP PRESSURE, AND IT GOES LAST. MEASURED, not a style preference.
+    #
+    # The first clean live run (dev-stale-cache-01-live-03) spent all eight
+    # steps gathering and never concluded: no truncation, no repeats left
+    # unsuppressed, 107 records, no proposal. Adding this block in the
+    # MIDDLE of the prompt (dev-stale-cache-01-live-04) changed nothing --
+    # the model read it and called another tool anyway.
+    #
+    # The same state, same model, temperature 0, differing only in where
+    # this block sits:
+    #     pressure mid-prompt  -> {"action": {"tool": "query_traces"}}
+    #     pressure at the end  -> {"abstain": {...}}
+    # Position, not content. Which fits what else we know about this
+    # model's attention to its prompt: when a prompt overruns num_ctx it is
+    # the HEAD that is discarded and the tail that survives. The end of the
+    # prompt is where this model is looking.
+    #
+    # It says nothing about the scenario, the fault, or the answer. It
+    # states the budget the run is already under. A deadline the agent
+    # cannot act on is not a deadline.
+    remaining = max(step_budget - step, 0)
+    if remaining <= 2:
+        tail += [
+            "",
+            "YOU HAVE %d STEP%s LEFT."
+            % (remaining, "" if remaining == 1 else "S"),
+            "Collecting more evidence now is wasted: there will be no turn in",
+            "which to use it, and this run would end with no proposal at all,",
+            "which is worse than an honest abstention.",
+            "Reply with EITHER a conclude object naming a cause and citing",
+            "evidence ids you have actually read, OR an abstain object saying",
+            "what is missing. Do not reply with an action.",
+        ]
 
     if char_budget is None:
         # LEGACY RENDERING, kept deliberately and only for two purposes:
@@ -476,7 +527,7 @@ def run(
     appears only when the run reached a supported conclusion. All of them live
     under evidence/, as section 7 requires.
     """
-    clock = clock or time.monotonic
+    clock = clock or make_clock()
     now = now or tools_pkg.utc_now_iso
 
     # The manifest must say which adapter RAN. Resolve once, up front, so that
@@ -612,7 +663,13 @@ def run(
             "prompt_char_budget": prompt_char_budget,
             "prompt_tokens": prompt_tokens,
             "input_token_ceiling": input_ceiling,
-            "truncated": model_module.was_truncated(prompt_tokens, model_config),
+            # prompt_chars is NOT optional here: a collapsed prompt reports a
+            # LOW token count, so the length of what we sent is half the
+            # signature. Without it the check cannot tell a collapse from a
+            # genuinely short prompt.
+            "truncated": model_module.was_truncated(
+                prompt_tokens, model_config, len(prompt)
+            ),
             "completion_tokens": usage.get("completion_tokens"),
             "latency_s": latency_s,
             "load_duration_s": timings.get("load_duration"),
@@ -930,6 +987,27 @@ def _any_truncated(steps):
         if value:
             return True
     return False if seen else None
+
+
+def make_clock():
+    """An elapsed-seconds clock that does not stop when the machine sleeps.
+
+    The loop's time budget used `time.monotonic` directly, which on this
+    machine is 821 hours behind the wall clock because it does not advance
+    across system sleep. A budget measured against a stopped clock is not a
+    budget -- see agent/model.py's `elapsed_seconds` for the measurement and
+    for the sleep log that explains the 2904-second step.
+
+    Returns seconds since the moment it was created, so the loop's
+    `clock() - started_clock` arithmetic is unchanged and an injected
+    FakeClock still works exactly as before.
+    """
+    mono0, wall0 = time.monotonic(), time.time()
+
+    def clock():
+        return model_module.elapsed_seconds(mono0, wall0)
+
+    return clock
 
 
 def _records_digest(records):

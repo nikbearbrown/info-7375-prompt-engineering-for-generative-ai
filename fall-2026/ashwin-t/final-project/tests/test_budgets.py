@@ -278,6 +278,60 @@ class TestTheCallDeadlineIsReal(unittest.TestCase):
             model_module._http_post_json = real
 
 
+class TestTheClockDoesNotStopWhenTheMachineSleeps(unittest.TestCase):
+    """The real cause of the 2904-second step, and it is not a timeout bug.
+
+    time.monotonic() on macOS derives from mach_absolute_time(), which does
+    not advance across system sleep, and Python enforces socket timeouts
+    against exactly that clock. Measured on the build machine 2026-12-17:
+    uptime by wall clock 4,836,754 s against time.monotonic() of 1,879,439 s
+    -- the monotonic clock 821 hours behind. The 300-second timeout never
+    failed; it was counting against a clock that was stopped. pmset puts the
+    machine in Deep Idle across that window, waking at 19:42:19, and the
+    step completed at 19:42:32. Re-sent, the same prompt takes 45.8 s.
+    """
+
+    def test_a_frozen_monotonic_clock_does_not_freeze_the_deadline(self):
+        """Monotonic says no time passed. The wall clock says 100 s did."""
+        mono0 = time.monotonic()
+        wall0 = time.time() - 100.0
+        self.assertGreaterEqual(model_module.elapsed_seconds(mono0, wall0), 99.0)
+
+    def test_a_wall_clock_stepped_backwards_cannot_rewind_the_deadline(self):
+        """NTP moving the wall clock back is why monotonic exists. Taking the
+        larger of the two keeps that protection while catching sleep."""
+        mono0 = time.monotonic()
+        wall0 = time.time() + 1000.0
+        elapsed = model_module.elapsed_seconds(mono0, wall0)
+        self.assertGreaterEqual(elapsed, 0.0)
+        self.assertLess(elapsed, 1.0)
+
+    def test_normally_the_two_clocks_agree(self):
+        mono0, wall0 = time.monotonic(), time.time()
+        time.sleep(0.05)
+        elapsed = model_module.elapsed_seconds(mono0, wall0)
+        self.assertGreater(elapsed, 0.04)
+        self.assertLess(elapsed, 2.0)
+
+    def test_the_loops_default_clock_is_sleep_aware_too(self):
+        """The loop's time budget had the same defect as the socket timeout."""
+        clock = loop_module.make_clock()
+        first = clock()
+        time.sleep(0.05)
+        second = clock()
+        self.assertGreaterEqual(first, 0.0)
+        self.assertGreater(second, first)
+
+    def test_the_loop_no_longer_defaults_to_bare_monotonic(self):
+        """Structural: a future edit that puts time.monotonic back here
+        reintroduces a budget that stops counting when the lid closes."""
+        import inspect
+
+        source = inspect.getsource(loop_module.run)
+        self.assertIn("make_clock()", source)
+        self.assertNotIn("clock or time.monotonic", source)
+
+
 class TestTheDeadlineFollowsTheRemainingBudget(unittest.TestCase):
     def _deadlines(self, **overrides):
         seen = []

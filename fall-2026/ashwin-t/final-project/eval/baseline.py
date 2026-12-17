@@ -959,7 +959,14 @@ def model_telemetry(record, response, prompt_info=None, budget=None,
     truncated = None
     was_truncated = getattr(model_module, "was_truncated", None) if model_module else None
     if callable(was_truncated) and budget.get("config") is not None:
-        truncated = was_truncated(prompt_tokens, budget["config"])
+        # prompt_chars is load-bearing, not a nicety. A prompt that overran
+        # the window collapses to num_ctx/2 tokens and so reports a count
+        # BELOW the ceiling; the length of what was sent is what tells a
+        # collapse apart from a genuinely short prompt. Passing it is the
+        # difference between catching the worst case and calling it clean.
+        truncated = was_truncated(
+            prompt_tokens, budget["config"], record.get("prompt_chars")
+        )
     elif prompt_tokens is not None and ceiling is not None:
         truncated = int(prompt_tokens) >= int(ceiling)
 

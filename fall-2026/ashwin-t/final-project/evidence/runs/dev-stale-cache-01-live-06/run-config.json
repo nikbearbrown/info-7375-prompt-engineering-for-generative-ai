@@ -1,0 +1,27 @@
+{
+  "adapter_requested": "ollama",
+  "adapter_resolved": "ollama",
+  "strict": true,
+  "model_requested": "qwen2.5:7b",
+  "num_ctx": 8192,
+  "num_predict": 1024,
+  "temperature": 0.0,
+  "seed": 0,
+  "input_token_ceiling": 7168,
+  "prompt_char_budget": 12185,
+  "chars_per_token_assumed": 2.0,
+  "chars_per_token_measured": 2.26,
+  "step_budget": 8,
+  "time_budget_s": 900.0,
+  "per_call_timeout_s": 240.0,
+  "min_evidence": 2,
+  "max_tool_errors": 2,
+  "model_errors": 0,
+  "served_by": {
+    "ollama": 6
+  },
+  "degraded_steps": 0,
+  "repeats_suppressed": 1,
+  "any_step_truncated": false,
+  "any_step_over_budget": false
+}

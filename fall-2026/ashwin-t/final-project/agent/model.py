@@ -84,72 +84,143 @@ OLLAMA_DEFAULTS = {
     "num_ctx": 8192,
     "num_predict": 1024,
 }
-#: --- the input ceiling, measured rather than assumed --------------------
+#: --- the input ceiling, measured twice because the first model was wrong --
 #:
-#: MEASURED, at a fixed num_ctx of 8192, by sending prompts of known length
-#: and reading back the provider's own prompt_eval_count:
+#: MEASURED 2026-12-17 at num_ctx 8192, on this project's own evidence text,
+#: by sending prompts of known length with a nonce in the FIRST line and
+#: reading back the provider's own prompt_eval_count:
 #:
-#:      2,006 chars ->   885 tokens   read whole
-#:      8,113 chars -> 3,490 tokens   read whole
-#:     20,400 chars -> 4,098 tokens   CAPPED
-#:     65,437 chars -> 4,098 tokens   CAPPED
+#:     14,140 chars ->  6,225 tokens   read whole, head visible
+#:     17,140 chars ->  7,554 tokens   read whole, head visible
+#:     18,640 chars ->  8,188 tokens   read whole, head visible
+#:     19,640 chars ->  4,098 tokens   COLLAPSED, head GONE
+#:     21,140 chars ->  4,098 tokens   COLLAPSED, head GONE
+#:     26,140 chars ->  4,098 tokens   COLLAPSED, head GONE
 #:
-#: So ollama reads a prompt IN FULL up to a ceiling at num_ctx/2 input
-#: tokens and silently caps there. It does not error, it does not warn, and
-#: nothing in the reply says the prompt was cut. An earlier note in this
-#: project claimed ollama "truncates at half the window" generally; that was
-#: wrong, inferred from three points at one prompt size, and is corrected
-#: here: the half-window figure is a CEILING, not a ratio applied to every
-#: prompt. See docs/CONTRACT-CHANGES.md C-007 and C-009.
-INPUT_CEILING_FRACTION = 0.5
+#: THE RULE, and the earlier version of this comment had it wrong:
+#:
+#:   A prompt is read IN FULL while its token count stays at or below
+#:   num_ctx. The moment it goes past num_ctx it does not degrade -- it
+#:   COLLAPSES to the LAST num_ctx/2 tokens, and the head is discarded.
+#:
+#: num_ctx/2 is therefore what a prompt collapses TO, not the limit it has
+#: to stay under. The previous constant here treated half the window as the
+#: ceiling, which was safe but threw away half of a window this project is
+#: short of (see eval/SELECTION-RULE.md 4b for what that cost).
+#:
+#: TWO CONSEQUENCES, both of which matter more than the extra room:
+#:
+#: 1. IT IS A CLIFF, NOT A SLOPE. 8,188 tokens is fine and 8,189 loses the
+#:    entire instruction block. There is no partial degradation to notice in
+#:    a reply that is merely a bit worse. That is why the budget below keeps
+#:    a real margin rather than creeping up to the edge.
+#:
+#: 2. A COLLAPSED PROMPT REPORTS A *LOW* TOKEN COUNT. prompt_eval_count
+#:    comes back as 4,098 -- well under any ceiling -- so a detector that
+#:    asks "did the count reach the limit" calls the worst case clean. See
+#:    `was_truncated`, which is written against the collapse signature
+#:    instead, because the obvious detector here is exactly backwards.
+#:
+#: The head being what is discarded is also measured, not inferred: a nonce
+#: on the first line disappears from the reply at the collapse point while a
+#: nonce on the last line survives. That is why the five noop steps in
+#: evidence/runs/dev-stale-cache-01-live-02/ happened -- the instruction
+#: block telling the model to emit an action was the part thrown away.
+
+#: What a prompt collapses to, as a fraction of num_ctx. Measured, exact.
+COLLAPSE_FRACTION = 0.5
+
+#: Tokens the generation needs, held back from the input so a long prompt
+#: cannot crowd out the reply. num_predict from the config, not a constant.
+DEFAULT_NUM_PREDICT_RESERVE = 1024
 
 #: Density slices measured on this project's own prompts:
 #:      4,000 chars ->  1,800 tokens  (2.22 chars/token)
 #:     12,000 chars ->  5,239 tokens  (2.29)
 #:     30,000 chars -> 13,226 tokens  (2.27)
-#: An earlier 4-chars-per-token estimate underestimated the token count by
-#: 42%, which is how a prompt five times over the ceiling was mistaken for a
-#: reasoning failure.
+#: and again in the sweep above at 2.27, 2.27 and 2.28. An earlier estimate
+#: of 4 chars/token underestimated the token count by 42%, which is how a
+#: prompt over the ceiling was first mistaken for a reasoning failure.
+#: Prose runs much thinner -- the same sweep on filler text measured 4.5
+#: chars/token -- so this figure is specific to the JSON evidence these
+#: prompts carry and must not be reused for other text.
 MEASURED_CHARS_PER_TOKEN = 2.26
 
-#: What the BUDGET assumes, which is deliberately NOT the measured mean.
-#: Budgeting at the mean means half of all prompts overrun it. These prompts
-#: carry JSON, which is denser in tokens (fewer chars per token) than the
-#: prose the mean is dominated by, so the budget assumes a denser prompt than
-#: was measured and buys itself the difference.
+#: What the BUDGET assumes, deliberately NOT the measured mean. Budgeting at
+#: the mean means half of all prompts overrun it, and overrunning this
+#: particular limit costs the instruction block.
 BUDGET_CHARS_PER_TOKEN = 2.0
 
-#: And then 80% of that, because being under the ceiling is the whole point
-#: and the cost of being under it by a margin is a few evidence records.
-DEFAULT_PROMPT_SAFETY = 0.80
+#: And then 85% of what is left after the generation reserve. With a cliff
+#: rather than a slope on the other side, the margin is the whole defence.
+DEFAULT_PROMPT_SAFETY = 0.85
 
 
 def input_token_ceiling(config=None):
-    """Input tokens this configuration will actually read. Above it, silence.
+    """Input tokens a prompt may use before the window collapses on it.
 
-    The number every caller must budget against. Both evaluation arms derive
-    their limit from THIS function so that a change to the ceiling moves both
-    at once -- tests/test_context.py asserts exactly that, because two arms
-    with silently different context limits are not a comparison.
+    num_ctx less the room the reply needs. NOT num_ctx/2 -- that is the size
+    a prompt is cut down to once it goes over, which is a different number
+    with a different meaning, and confusing the two cost this project half
+    its usable context (see the comment block above).
+
+    Both evaluation arms derive their limit from THIS function so a change
+    here moves both at once; tests/test_context.py asserts that, because two
+    arms under silently different context limits are not a comparison.
     """
     config = config if config is not None else ollama_config()
-    return int(int(config["num_ctx"]) * INPUT_CEILING_FRACTION)
+    num_ctx = int(config["num_ctx"])
+    reserve = int(config.get("num_predict") or DEFAULT_NUM_PREDICT_RESERVE)
+    return max(num_ctx - reserve, int(num_ctx * COLLAPSE_FRACTION))
+
+
+def collapse_token_count(config=None):
+    """What prompt_eval_count reads when a prompt HAS been collapsed."""
+    config = config if config is not None else ollama_config()
+    return int(int(config["num_ctx"]) * COLLAPSE_FRACTION)
 
 
 def prompt_char_budget(config=None, safety=DEFAULT_PROMPT_SAFETY):
-    """Characters a prompt may use before it risks being silently capped."""
+    """Characters a prompt may use before it risks losing its head."""
     return int(input_token_ceiling(config) * BUDGET_CHARS_PER_TOKEN * float(safety))
 
 
-def was_truncated(prompt_tokens, config=None):
-    """True when the provider's own input count reached the ceiling.
+def was_truncated(prompt_tokens, config=None, prompt_chars=None):
+    """True / False / None. Written against the COLLAPSE SIGNATURE.
 
-    None in, None out: "nobody counted" is not "it was fine", and a run that
-    cannot tell the difference must not report either.
+    The obvious detector -- "did prompt_eval_count reach the ceiling" -- is
+    exactly wrong here, and quietly so. A collapsed prompt reports num_ctx/2
+    tokens, which is comfortably UNDER the ceiling, so the obvious detector
+    reports the worst case as clean. This project has already shipped one
+    placeholder that wore a verdict's clothes (C-005); it is not shipping a
+    truncation check that reads backwards.
+
+    What is actually diagnostic is a provider count of almost exactly
+    num_ctx/2 on a prompt whose own length implies far more than that. Both
+    halves are needed: a short prompt that happens to tokenise to num_ctx/2
+    is not truncated, and a long prompt counted in full is not either.
+
+    None in, None out. "Nobody counted" is not "it was fine", and only the
+    second licenses reporting a run as a result.
     """
     if prompt_tokens is None:
         return None
-    return int(prompt_tokens) >= input_token_ceiling(config)
+    prompt_tokens = int(prompt_tokens)
+    collapse = collapse_token_count(config)
+    # A couple of tokens of slack: the measured collapse count was 4098
+    # against a nominal 4096, the difference being tokens the server adds.
+    at_collapse = collapse <= prompt_tokens <= collapse + 8
+    if prompt_chars is None:
+        # Without the prompt's length the signature cannot be confirmed, so
+        # fall back to the one thing that is unambiguous on its own.
+        return prompt_tokens > collapse + 8
+    # The physics: a prompt collapses if and only if its token count went
+    # PAST num_ctx. So the second half of the signature is not "longer than
+    # the collapse size" but "longer than the whole window", with a margin
+    # for the density estimate being an estimate.
+    num_ctx = int((config if config is not None else ollama_config())["num_ctx"])
+    implied = float(prompt_chars) / MEASURED_CHARS_PER_TOKEN
+    return bool(at_collapse and implied > num_ctx * 0.9)
 
 
 #: A 7B model on CPU can take tens of seconds on a long prompt, so the
@@ -611,6 +682,40 @@ def _classify_transport_error(exc):
     return "connection_refused", "%s: %s" % (type(exc).__name__, exc)
 
 
+#: How often a waiting caller re-checks its deadline.
+_DEADLINE_POLL_S = 1.0
+
+
+def elapsed_seconds(mono0, wall0):
+    """Seconds since a baseline, by whichever clock has advanced more.
+
+    BECAUSE time.monotonic() STOPS WHEN THE MACHINE SLEEPS, AND THIS IS NOT
+    A HYPOTHETICAL.
+
+    Measured on the build machine, 2026-12-17: uptime by wall clock
+    4,836,754 s against time.monotonic() of 1,879,439 s. The monotonic clock
+    is **821 hours behind**. On macOS it derives from mach_absolute_time(),
+    which does not advance across system sleep, and Python enforces socket
+    timeouts against exactly that clock.
+
+    That is the real explanation for the 2904-second step in
+    evidence/runs/dev-stale-cache-01-live-02/. The 300-second socket timeout
+    did not fail: it was measured against a clock that was stopped. `pmset -g
+    log` puts the Mac in Deep Idle on battery across that window, waking at
+    19:42:19 -- and the step completed at 19:42:32, thirteen seconds later.
+    Re-sent, that same prompt takes 45.8 s. About 46 seconds of compute and
+    roughly 2,858 seconds of sleep.
+
+    So a deadline that only consults the monotonic clock is not a deadline on
+    a laptop that sleeps. Taking the larger of the two elapsed values catches
+    sleep (wall advances, monotonic does not) while leaving the monotonic
+    reading in charge if the wall clock is stepped backwards by NTP, which is
+    the failure the monotonic clock exists to prevent. Neither clock is
+    trusted alone.
+    """
+    return max(time.monotonic() - mono0, time.time() - wall0)
+
+
 class DeadlineExceeded(Exception):
     """A call ran past its WALL-CLOCK deadline.
 
@@ -706,10 +811,17 @@ def _post_json_within_deadline(url, body, deadline_s):
         finally:
             _INFLIGHT.pop(threading.get_ident(), None)
 
-    started = time.monotonic()
+    mono0, wall0 = time.monotonic(), time.time()
     worker = threading.Thread(target=work, name="ollama-call", daemon=True)
     worker.start()
-    worker.join(float(deadline_s))
+    # Polled rather than one join(deadline), and against BOTH clocks. See
+    # elapsed_seconds below: a single join on this machine would have waited
+    # out a 48-minute system sleep without noticing a second of it.
+    while worker.is_alive():
+        remaining = float(deadline_s) - elapsed_seconds(mono0, wall0)
+        if remaining <= 0:
+            break
+        worker.join(min(remaining, _DEADLINE_POLL_S))
     if worker.is_alive():
         response = box.get("response")
         if response is not None:
@@ -717,7 +829,9 @@ def _post_json_within_deadline(url, body, deadline_s):
                 response.close()
             except Exception:  # noqa: BLE001 -- best effort; we are already late
                 pass
-        raise DeadlineExceeded(deadline_s, round(time.monotonic() - started, 3))
+        raise DeadlineExceeded(
+            deadline_s, round(elapsed_seconds(mono0, wall0), 3)
+        )
     if "exc" in box:
         raise box["exc"]
     return box["raw"]

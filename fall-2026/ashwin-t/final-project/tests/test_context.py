@@ -75,9 +75,13 @@ class TestTheOverflowIsRealAndIsFixed(unittest.TestCase):
         )
         self.assertGreater(
             len(legacy),
-            budget * 4,
+            budget * 2,
             "the preserved overflow should be several times the budget",
         )
+        # And over the real cliff: at 2.26 chars/token this is well past the
+        # 8,192-token point where the head is discarded.
+        implied = len(legacy) / model_module.MEASURED_CHARS_PER_TOKEN
+        self.assertGreater(implied, 8192)
 
     def test_the_budgeted_renderer_fits(self):
         evidence = preserved_evidence()
@@ -341,10 +345,34 @@ class TestPriorityRule(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class TestTheCeilingIsOneDefinition(unittest.TestCase):
-    def test_the_ceiling_is_half_the_window(self):
+    def test_the_ceiling_is_the_window_less_the_reply(self):
+        """MEASURED 2026-12-17, correcting an earlier wrong model.
+
+        At num_ctx 8192 a prompt of 8,188 tokens is read whole with its first
+        line intact; 8,189 collapses to 4,098 with the head gone. So the
+        ceiling is num_ctx, less the room the reply needs -- not num_ctx/2,
+        which is what a prompt collapses TO once it goes over.
+        """
         self.assertEqual(
-            model_module.input_token_ceiling({"num_ctx": 8192}), 4096
+            model_module.input_token_ceiling({"num_ctx": 8192, "num_predict": 1024}),
+            7168,
         )
+
+    def test_half_the_window_is_the_collapse_size_not_the_ceiling(self):
+        config = {"num_ctx": 8192, "num_predict": 1024}
+        self.assertEqual(model_module.collapse_token_count(config), 4096)
+        self.assertLess(
+            model_module.collapse_token_count(config),
+            model_module.input_token_ceiling(config),
+        )
+
+    def test_the_reply_always_gets_room(self):
+        """A prompt filling the whole window leaves nothing to answer with."""
+        for num_predict in (256, 1024, 2048):
+            config = {"num_ctx": 8192, "num_predict": num_predict}
+            self.assertLessEqual(
+                model_module.input_token_ceiling(config), 8192 - num_predict
+            )
 
     def test_the_budget_is_below_the_ceiling_with_room(self):
         for num_ctx in (4096, 8192, 32768):
@@ -364,16 +392,43 @@ class TestTheCeilingIsOneDefinition(unittest.TestCase):
 
     def test_truncation_is_three_valued(self):
         """None means nobody counted, and must never read as False."""
-        self.assertIsNone(model_module.was_truncated(None, {"num_ctx": 8192}))
-        self.assertFalse(model_module.was_truncated(10, {"num_ctx": 8192}))
-        self.assertTrue(model_module.was_truncated(4096, {"num_ctx": 8192}))
+        config = {"num_ctx": 8192, "num_predict": 1024}
+        self.assertIsNone(model_module.was_truncated(None, config, 50000))
+        self.assertFalse(model_module.was_truncated(10, config, 100))
+
+    def test_a_collapsed_prompt_is_caught_even_though_its_count_is_low(self):
+        """The whole point, and the obvious detector gets it backwards.
+
+        Measured: 19,640 characters came back as prompt_eval_count 4,098 --
+        well UNDER any ceiling. A check for "did the count reach the limit"
+        calls that clean. It is the worst case there is: the head, and with
+        it the entire instruction block, was thrown away.
+        """
+        config = {"num_ctx": 8192, "num_predict": 1024}
+        self.assertTrue(model_module.was_truncated(4098, config, 19640))
+        self.assertLess(4098, model_module.input_token_ceiling(config))
+
+    def test_a_prompt_read_whole_just_under_the_cliff_is_clean(self):
+        """8,188 tokens from 18,640 characters, head visible. Measured."""
+        config = {"num_ctx": 8192, "num_predict": 1024}
+        self.assertFalse(model_module.was_truncated(8188, config, 18640))
+
+    def test_a_genuinely_short_prompt_is_not_a_collapse(self):
+        """Both halves of the signature are needed. A short prompt that
+        happens to tokenise near num_ctx/2 has not been cut."""
+        config = {"num_ctx": 8192, "num_predict": 1024}
+        self.assertFalse(model_module.was_truncated(4098, config, 9000))
 
     def test_moving_the_ceiling_moves_the_budget(self):
-        small = model_module.prompt_char_budget({"num_ctx": 4096})
-        large = model_module.prompt_char_budget({"num_ctx": 32768})
-        # Proportional, within integer truncation. Exact equality would be
-        # asserting the rounding, not the relationship.
-        self.assertAlmostEqual(large / float(small), 8.0, places=2)
+        budgets = [
+            model_module.prompt_char_budget({"num_ctx": n, "num_predict": 1024})
+            for n in (8192, 16384, 32768)
+        ]
+        self.assertEqual(budgets, sorted(budgets))
+        self.assertLess(budgets[0], budgets[-1])
+        # Not proportional any more: the reply's reserve is a fixed cost, so
+        # a small window loses a larger share of itself to it.
+        self.assertGreater(budgets[-1] / float(budgets[0]), 3.0)
 
 
 if __name__ == "__main__":

@@ -855,6 +855,27 @@ class TestBaselineRecordsTheSameTelemetry(BaselineTestCase):
         return baseline.run_baseline(self.bundle, "stale-cache-01", model,
                                      adapter="ollama", **kwargs)
 
+    def long_bundle(self):
+        """A bundle whose prompt is long enough that it COULD have collapsed.
+
+        Needed because the truncation check has two halves: a provider count
+        at the collapse size AND a prompt whose own length implies more than
+        the whole window. A short prompt reporting num_ctx/2 tokens has not
+        been cut -- it is just short -- and the check correctly says so. A
+        test that fed a short prompt and expected "truncated" would be
+        asserting a false positive.
+        """
+        import shutil
+
+        big = os.path.join(self.root, "bundle-long")
+        shutil.copytree(self.bundle, big)
+        path = os.path.join(big, "logs", "api.log")
+        with open(path) as handle:
+            lines = handle.read()
+        with open(path, "w") as handle:
+            handle.write(lines * 200)
+        return big
+
     def test_every_schema_key_is_present(self):
         record = self.run_one(TimedModel())
         telemetry = record["model_calls"][0]["telemetry"]
@@ -890,12 +911,34 @@ class TestBaselineRecordsTheSameTelemetry(BaselineTestCase):
         self.assertEqual(shared["prompt_char_budget"], telemetry["prompt_char_budget"])
         self.assertEqual(shared["input_token_ceiling"], telemetry["input_token_ceiling"])
 
-    def test_a_prompt_over_the_ceiling_is_recorded_as_truncated(self):
-        ceiling = harness.context_budget_for_num_ctx(8192)["input_token_ceiling"]
-        record = self.run_one(TimedModel(prompt_tokens=ceiling))
+    def test_a_collapsed_prompt_is_recorded_as_truncated(self):
+        """Simulates the COLLAPSE SIGNATURE, not a count at the ceiling.
+
+        Measured 2026-12-17: a prompt over num_ctx does not report a count at
+        or above the ceiling. It collapses to num_ctx/2 and reports THAT --
+        4,098 at num_ctx 8192, which is well under the 7,168-token ceiling.
+        An earlier version of this test fed in prompt_tokens == ceiling,
+        which under the corrected model is simply a prompt that used its
+        budget, and is not truncation at all.
+        """
+        collapse = harness.context_budget_for_num_ctx(8192)["collapse_token_count"]
+        record = baseline.run_baseline(
+            self.long_bundle(), "stale-cache-01",
+            TimedModel(prompt_tokens=collapse + 2), adapter="ollama",
+            parameters={"context_length": 8192}, now="2026-12-14T19:00:00Z",
+            budget_chars=10 ** 7,
+        )
         telemetry = record["model_calls"][0]["telemetry"]
+        self.assertGreater(telemetry["prompt_chars"], 8192 * 2.26)
         self.assertTrue(telemetry["truncated"])
         self.assertTrue(any("TRUNCATED" in problem for problem in record["problems"]))
+
+    def test_a_count_at_the_ceiling_is_a_full_budget_not_a_truncation(self):
+        ceiling = harness.context_budget_for_num_ctx(8192)["input_token_ceiling"]
+        telemetry = self.run_one(
+            TimedModel(prompt_tokens=ceiling)
+        )["model_calls"][0]["telemetry"]
+        self.assertFalse(telemetry["truncated"])
 
     def test_no_token_count_means_unknown_not_untruncated(self):
         model = TimedModel()
@@ -926,8 +969,13 @@ class TestBaselineRecordsTheSameTelemetry(BaselineTestCase):
         self.assertEqual(0.5, telemetry["load_duration_s_total"])
 
     def test_a_truncated_baseline_run_is_flagged_by_the_harness(self):
-        ceiling = harness.context_budget_for_num_ctx(8192)["input_token_ceiling"]
-        record = self.run_one(TimedModel(prompt_tokens=ceiling + 10))
+        collapse = harness.context_budget_for_num_ctx(8192)["collapse_token_count"]
+        record = baseline.run_baseline(
+            self.long_bundle(), "stale-cache-01",
+            TimedModel(prompt_tokens=collapse + 2), adapter="ollama",
+            parameters={"context_length": 8192}, now="2026-12-14T19:00:00Z",
+            budget_chars=10 ** 7,
+        )
         out_dir = os.path.join(self.root, "results", "baseline")
         harness.write_json(os.path.join(out_dir, "%s.json" % record["run_id"]), record)
         runs, _ = harness.load_baseline_runs(out_dir)

@@ -225,6 +225,15 @@ def context_budget(config, safety=CONTEXT_SAFETY_DEFAULT, project_root=PROJECT_R
                    "agent.model.prompt_char_budget(); eval/ holds no second copy"),
         "num_ctx": num_ctx,
         "input_token_ceiling": ceiling,
+        # What prompt_eval_count reads when a prompt HAS been cut. Carried
+        # here because it is NOT the ceiling and the two are easy to
+        # confuse: a collapsed prompt reports this number, which is well
+        # BELOW the ceiling, so anything checking "did the count reach the
+        # limit" calls the worst case clean (agent/model.py was_truncated).
+        "collapse_token_count": (
+            module.collapse_token_count(config)
+            if callable(getattr(module, "collapse_token_count", None)) else None
+        ),
         "prompt_char_budget": budget,
         "safety_requested": safety,
         "safety_effective": effective_safety,
