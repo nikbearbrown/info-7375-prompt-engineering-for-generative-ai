@@ -38,6 +38,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from agent import gate  # noqa: E402
+from tests import runfixture  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(HERE)
@@ -83,7 +84,11 @@ class EvidenceIsReadOnly(unittest.TestCase):
             self.skipTest("the gate-demonstration run %s is not present" % REAL_RUN)
         self.runs = os.path.join(self.tmp, "evidence", "runs")
         os.makedirs(self.runs)
-        shutil.copytree(source, os.path.join(self.runs, REAL_RUN))
+        # Un-planted on the way in: while the CONTRACT 6 controlled failure
+        # is live in the real tree, this run's cited span does not match its
+        # recorded sha256, and gate.show below would refuse for a reason that
+        # has nothing to do with what these tests check.
+        runfixture.copy_run(source, os.path.join(self.runs, REAL_RUN), REAL_RUN)
         self.approvals = os.path.join(self.tmp, "evidence", "approvals")
         os.makedirs(self.approvals)
         self.log = os.path.join(self.approvals, "gate-log.jsonl")
@@ -263,7 +268,7 @@ class EvidenceWorksOnARefusedProposal(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         runs = os.path.join(self.tmp, "evidence", "runs")
         os.makedirs(runs)
-        shutil.copytree(source, os.path.join(runs, self.run))
+        runfixture.copy_run(source, os.path.join(runs, self.run), self.run)
 
     def test_a_refused_proposal_is_still_inspectable(self):
         with self.assertRaises(gate.GateRefused):

@@ -1,0 +1,220 @@
+"""Where every number came from, attached to the number.
+
+The interface this feeds shows figures that look alike and are not alike: a
+citation count computed by code, a claim-support score that no human has
+given yet, a fault that was injected on purpose, a latency measured against a
+7B model running locally, and a wall clock that once contained an hour of
+machine sleep.  Rendered without their origin they read as one kind of thing.
+
+So origin travels with the payload rather than being inferred in the client.
+Nothing here guesses: every label is derived from a file on disk, and when a
+file cannot say, the label is ``unknown`` rather than a default that happens
+to look reasonable.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Mapping, Optional, Sequence
+
+#: Adapters, and what a reader should understand by each.
+ADAPTERS = {
+    "replay": {
+        "label": "replay",
+        "live": False,
+        "means": "a recorded transcript from evidence/transcripts/; no model was called",
+    },
+    "ollama": {
+        "label": "live",
+        "live": True,
+        "means": "a model was called over HTTP at localhost and answered in real time",
+    },
+    "anthropic": {
+        "label": "live",
+        "live": True,
+        "means": "a model was called over the network and answered in real time",
+    },
+}
+
+UNSCORED = "unscored"
+NOT_RUN = "not_run"
+
+#: Gate-log entries carrying a correction that the entry itself cannot state.
+#: Keyed by (at, event, run_id).  Declared here, as data, rather than detected,
+#: because the thing being recorded is *who wrote it and why* -- which no field
+#: in the entry holds.  Nothing is removed from the log on the strength of
+#: this; the annotation sits beside the entry.
+ANNOTATED_ENTRIES = {
+    ("2026-12-17T16:40:07Z", "show", "dev-stale-cache-01-live-06"): {
+        "kind": "machine_written",
+        "note": (
+            "Written by a `gate evidence` test run, not by a person. It rebuilt "
+            "proposal.json and so restarted the 30-minute approval window, "
+            "extending it by 2m24s past the 16:37:43Z show that a person did "
+            "perform. The cause is fixed (gate evidence is now read-only); the "
+            "entry stays."
+        ),
+        "see": "docs/CONTRACT-CHANGES.md C-012",
+    },
+}
+
+
+def adapter_provenance(adapter: Optional[str], model: Optional[str] = None) -> Dict[str, Any]:
+    """How a run's output was produced."""
+    known = ADAPTERS.get(adapter or "")
+    if known is None:
+        return {
+            "adapter": adapter,
+            "label": "unknown",
+            "live": None,
+            "model": model,
+            "means": "the run manifest does not name an adapter this build knows",
+        }
+    return {
+        "adapter": adapter,
+        "label": known["label"],
+        "live": known["live"],
+        "model": model,
+        "means": known["means"],
+    }
+
+
+def scenario_provenance(scenario: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
+    """Every incident in this project is injected on purpose.  Say so."""
+    if scenario is None:
+        return {"synthetic": None, "note": "no catalogue entry for this scenario"}
+    return {
+        "synthetic": True,
+        "injector": scenario.get("injector"),
+        "split": scenario.get("split"),
+        "answerable": scenario.get("answerable"),
+        "deliberate_failure": scenario.get("deliberate_failure"),
+        "note": (
+            "A fault injected from faults/catalogue.json. Not a real incident, "
+            "and the ground truth is known in advance."
+        ),
+    }
+
+
+def duration_provenance(
+    wall_seconds: Optional[float], model_seconds: Optional[float]
+) -> Dict[str, Any]:
+    """Wall clock and model time, never collapsed into one figure.
+
+    C-011 exists because they were collapsed once: a run was reported as 68
+    minutes when roughly 61 of those were the machine asleep between two
+    blocking calls.  ``time.monotonic()`` stops during macOS sleep and the
+    wall clock does not, so the two numbers genuinely disagree and the
+    disagreement is the interesting part.
+    """
+    gap = None
+    if wall_seconds is not None and model_seconds is not None:
+        gap = round(wall_seconds - model_seconds, 3)
+
+    if model_seconds is None:
+        note = (
+            "Model time was not recorded for this run: it predates per-step "
+            "telemetry. Only the wall clock is known, and the wall clock is "
+            "not a measure of how long the model worked."
+        )
+    elif gap is not None and gap > 1.0:
+        note = (
+            "Wall clock includes time the machine spent asleep or idle between "
+            "model calls. Model time is the sum of measured call latencies. "
+            "Reporting only the first overstates how long the work took."
+        )
+    else:
+        note = None
+
+    return {
+        "wall_s": wall_seconds,
+        "model_s": model_seconds,
+        "unaccounted_s": gap,
+        "telemetry_recorded": model_seconds is not None,
+        "note": note,
+    }
+
+
+def score_provenance(value: Any, source: str) -> Dict[str, Any]:
+    """A number, or an honest statement that there is no number.
+
+    ``source`` is one of ``code``, ``human`` or ``ground_truth``.  The three
+    are never merged (CONTRACT 3.3, 4.2), so they are never returned in a
+    shape that would let a client average them: each carries its own
+    ``scored`` flag and the client renders unscored as a state, not a zero.
+    """
+    return {
+        "value": value,
+        "source": source,
+        "scored": value is not None,
+        "note": None if value is not None else "no one has scored this; it is not a pass",
+    }
+
+
+def annotate_gate_log(entries: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    """Flag entries that were not appended in real time, and known corrections.
+
+    An append-only log written by a running system has non-decreasing
+    timestamps.  An entry stamped earlier than the one before it was therefore
+    written by something holding a fixed clock -- a test.  That is a property
+    of the data rather than a hard-coded list of suspects, which matters: it
+    will catch the next one too.
+
+    Three entries fail this check (C-012), written into the real log by a test
+    whose ``root`` pointed at the repository.  They are flagged, never removed.
+    Deleting entries from an append-only audit log because they are
+    embarrassing is the exact move the log exists to prevent.
+    """
+    out: List[Dict[str, Any]] = []
+    high_water = None
+    for index, entry in enumerate(entries):
+        item = dict(entry)
+        at = entry.get("at")
+        out_of_order = bool(high_water is not None and isinstance(at, str) and at < high_water)
+        if isinstance(at, str) and (high_water is None or at > high_water):
+            high_water = at
+        item["_index"] = index
+        item["_out_of_order"] = out_of_order
+        item["_annotation"] = None
+        if out_of_order:
+            item["_annotation"] = {
+                "kind": "machine_written",
+                "note": (
+                    "Timestamp precedes an earlier entry, so this was not appended "
+                    "in real time. Written into the real log by a test run with a "
+                    "fixed clock. Retained because the log is append-only."
+                ),
+                "see": "docs/CONTRACT-CHANGES.md C-012",
+            }
+        known = ANNOTATED_ENTRIES.get((at, entry.get("event"), entry.get("run_id")))
+        if known is not None:
+            item["_annotation"] = dict(known)
+        out.append(item)
+    return out
+
+
+def evaluation_provenance(report: Optional[Mapping[str, Any]], path: Optional[str]) -> Dict[str, Any]:
+    """Whether there is a report at all, and how stale it is allowed to be."""
+    if report is None:
+        return {
+            "state": NOT_RUN,
+            "path": path,
+            "note": (
+                "No frozen harness report on disk. The adapter does not run the "
+                "harness: it has no write path (C-014). Generate one with "
+                "`python3 -m eval.harness --split dev --experiment A "
+                "--run-manifest eval/RUN-MANIFEST.json --out results/<name>.json`."
+            ),
+        }
+    return {
+        "state": "frozen_report",
+        "path": path,
+        "generated_at": report.get("generated_at"),
+        "freeze_id": (report.get("freeze") or {}).get("freeze_id"),
+        "freeze_fingerprint": (report.get("freeze") or {}).get("fingerprint"),
+        "harness_version": report.get("harness_version"),
+        "rubric_version": report.get("rubric_version"),
+        "note": (
+            "Read from a file the CLI wrote. It is exactly as fresh as the last "
+            "harness run and does not update on its own."
+        ),
+    }

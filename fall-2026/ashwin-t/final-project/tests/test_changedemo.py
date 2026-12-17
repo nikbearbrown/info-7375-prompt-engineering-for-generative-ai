@@ -27,6 +27,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from agent import checker, gate  # noqa: E402
+from tests import runfixture  # noqa: E402
 from tracecase import changedemo  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +40,18 @@ T0 = datetime(2026, 12, 14, 18, 31, 0, tzinfo=timezone.utc)
 #: log line at all, which is exactly why the fallback branch exists.
 LIVE_RUN = "dev-stale-cache-01-live-06"
 LIVE_FIXTURE = os.path.join(PROJECT_ROOT, "evidence", "runs", LIVE_RUN)
+
+
+def _snapshot():
+    """The real tree as it stands at import time, before any test runs."""
+    store = os.path.join(PROJECT_ROOT, "evidence", "controlled-failure")
+    return {
+        "run_digest": tree_digest(LIVE_FIXTURE) if os.path.isdir(LIVE_FIXTURE) else None,
+        "store_digest": tree_digest(store) if os.path.isdir(store) else None,
+        "planted": os.path.exists(
+            os.path.join(store, LIVE_RUN, "plant.json")
+        ),
+    }
 
 
 class FakeTTY(io.StringIO):
@@ -64,6 +77,9 @@ def tree_digest(folder):
     return digest.hexdigest()
 
 
+_AT_IMPORT = _snapshot()
+
+
 class DemoCase(unittest.TestCase):
     source = FIXTURE
     run_id = RUN_ID
@@ -73,7 +89,7 @@ class DemoCase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, True)
         self.run = os.path.join(self.root, "evidence", "runs", self.run_id)
         os.makedirs(os.path.dirname(self.run))
-        shutil.copytree(self.source, self.run)
+        runfixture.copy_run(self.source, self.run, os.path.basename(self.source))
         self.out = io.StringIO()
         gate.show(self.run_id, root=self.root, now=T0)
 
@@ -367,23 +383,40 @@ class TheLiveRunHasNoCitedLogLine(DemoCase):
 
 
 class TheToolMustNotTouchTheRealTree(unittest.TestCase):
-    def test_the_repository_run_folder_is_unchanged_by_the_whole_suite(self):
-        if not os.path.isdir(LIVE_FIXTURE):
-            self.skipTest("preserved live run not present")
-        data = changedemo.status(LIVE_RUN, None)
-        self.assertTrue(data["matches"])
-        self.assertFalse(data["planted"])
+    """The suite must not change the repository, planted or not.
 
-    def test_no_controlled_failure_store_exists_in_the_repository(self):
+    The earlier version of this guard asserted an absolute state: no plant in
+    the tree, live-06's fingerprint matching. That was wrong, and the
+    controlled failure proved it -- a *deliberate* plant made by a person at a
+    terminal failed a test whose actual subject is whether the test suite
+    misbehaves. An absolute assertion about shared state cannot tell "the
+    suite did this" from "this was already true".
+
+    So the property is differential: whatever the tree looked like when this
+    module was imported, which is before any test in the run has executed, it
+    must look the same now.
+    """
+
+    def test_the_repository_run_folder_is_unchanged_by_the_suite(self):
+        if _AT_IMPORT["run_digest"] is None:
+            self.skipTest("preserved live run not present")
+        self.assertEqual(
+            _AT_IMPORT["run_digest"],
+            tree_digest(LIVE_FIXTURE),
+            "the suite changed evidence/runs/%s" % LIVE_RUN,
+        )
+
+    def test_the_suite_neither_plants_nor_restores_in_the_repository(self):
+        self.assertEqual(
+            _AT_IMPORT["planted"],
+            changedemo.is_planted(LIVE_RUN, None),
+            "the suite planted or restored a change in the real tree",
+        )
+
+    def test_the_pristine_store_is_unchanged_by_the_suite(self):
         store = os.path.join(PROJECT_ROOT, changedemo.STORE_DIR)
-        if not os.path.isdir(store):
-            return
-        for base, _dirs, files in os.walk(store):
-            self.assertNotIn(
-                changedemo.PLANT_FILE,
-                files,
-                "a plant is live in the repository tree: %s" % base,
-            )
+        current = tree_digest(store) if os.path.isdir(store) else None
+        self.assertEqual(_AT_IMPORT["store_digest"], current)
 
 
 # ---------------------------------------------------------------------------

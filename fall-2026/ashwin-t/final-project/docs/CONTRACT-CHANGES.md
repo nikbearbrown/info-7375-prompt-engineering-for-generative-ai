@@ -865,3 +865,53 @@ line would have made the demonstration a property of the sample rather than of t
 a fresh proposal and a fresh approval, all recorded". `--restore` is not that — it is a way to give
 the preserved run back its original bytes after the demonstration, so the artifact the human
 reviewed survives the demo. The recovery proper is still a fresh `agent run`.
+
+---
+
+## C-014 — a read-only HTTP adapter and a browser client, neither named in the contract
+
+**CONTRACT 2 names** the artifacts (`evidence/`, `results/`) and **CONTRACT 3** names the modules
+(`agent.tools`, `agent.loop`, `agent.checker`, `agent.gate`, `eval.harness`). It names no HTTP
+server and no user interface. Both are added here, declared before the first line of either lands.
+
+**What is added:** `api/` (Python, standard library only, read-only, bound to `127.0.0.1`) and
+`web/` (React + TypeScript + Vite, its own dependency tree, nothing of it imported by Python).
+
+**What is not changed:** `agent/`, `eval/`, `faults/`, `tracecase/`, the frozen prompts, the
+catalogue, the run manifest, and every byte under `evidence/`. The CLI and the offline workflow are
+unaffected: `python3 -m unittest` still passes on a clean checkout with no Node installed and no
+network.
+
+**The rule that makes this safe, and how it is enforced.** The adapter has **no write path at
+all** — not a disabled one, not a guarded one, none. Four tests hold that line:
+
+1. `api/` may not import any function that writes. `gate.show`, `gate.approve`, `gate.release`,
+   `changedemo.plant` and `changedemo.restore` are absent from the module namespace, asserted by
+   inspecting it rather than by convention. The read-only `gate._assemble` and `gate.evidence`
+   exist because C-012 extracted them for exactly this reason.
+2. Every non-GET method returns 405 before routing.
+3. The listener binds `127.0.0.1`, never `0.0.0.0`. An evidence browser answering the local
+   network is a threat model this project never reasoned about.
+4. A digest over the whole of `evidence/` is taken before and after exercising every endpoint and
+   asserted unchanged — the same check the suite already runs against the gate log.
+
+**Rejected alternative: let the adapter invoke `eval.harness` on request** so the evaluation screen
+is always current. Rejected because the harness writes its report, which would make rule 1 read
+"no write path except this one" — and a safety property with an exception is a different, weaker
+property. The screen reads a frozen report written by the CLI instead, and is honest about being
+only as fresh as the last run. Decided by Ashwin, 2026-12-17.
+
+**Rejected alternative: approve in the browser.** `gate.approve` refuses a non-tty on purpose
+(CONTRACT 3.4): the check is on the channel, because an unattended pipe cannot be told apart from
+the agent approving its own work. A local server with a button is exactly that pipe wearing a
+different hat. Approval stays at the terminal. A browser approval flow would need its own design
+review and its own entry here; this is not it.
+
+**Why a UI at all, stated plainly:** it is scope the contract did not ask for, added because the
+work is also a portfolio artifact. It earns its place only if it makes the project's actual claims
+*more* legible — the fingerprint invalidation, the three numbers that never merge, the four
+preserved failed runs, the unscored results — rather than dressing them up. Where the data is
+absent the interface renders the absence; `UNSCORED` is a visual state with no number in it, and
+the baseline arm reads `NOT RUN` rather than zero.
+
+Plan: [docs/FRONTEND-PLAN.md](FRONTEND-PLAN.md).

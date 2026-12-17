@@ -1,0 +1,762 @@
+"""Disk to JSON-able dicts.  Pure reads, no HTTP, no writing, no clock of its own.
+
+Split from ``server`` so the shapes the client depends on can be tested
+without binding a socket, and so that "does this write anything" is a
+question about one short module rather than about a request handler.
+
+Every function takes ``root`` and defaults it to the project root.  Nothing
+here caches: an evidence browser whose whole point is to show you what is on
+disk *now* must not serve you what was on disk a minute ago.  The files are
+4 MB in total and the reads are milliseconds.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Mapping, Optional, Tuple
+
+from agent import checker, gate, policy
+from api import API_VERSION, provenance
+
+PROJECT_ROOT = gate.PROJECT_ROOT
+
+RUNS_DIR = os.path.join("evidence", "runs")
+CATALOGUE = os.path.join("faults", "catalogue.json")
+GATE_LOG = os.path.join("evidence", "approvals", "gate-log.jsonl")
+RESULTS_DIR = "results"
+CONTROLLED_FAILURE_DIR = os.path.join("evidence", "controlled-failure")
+
+#: Bytes of a resolved locator we will send to a browser.  A log line is tens
+#: of bytes and a span is hundreds; anything far larger is a sign the locator
+#: resolved to something unexpected, and truncating is better than streaming a
+#: surprise into the client.
+MAX_RESOLVED_BYTES = 64 * 1024
+
+#: Lines of surrounding context returned with a cited log line, so a citation
+#: reads as a pointer into a file rather than as a quotation.
+CONTEXT_LINES = 4
+
+
+class NotFound(Exception):
+    """No such run, record or file.  The server turns this into a 404."""
+
+
+def _root(root: Any = None) -> str:
+    return str(root or PROJECT_ROOT)
+
+
+def _read_json(path: str, what: str) -> Any:
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except FileNotFoundError:
+        raise NotFound("no %s at %s" % (what, path)) from None
+    except ValueError as exc:
+        raise NotFound("%s is not valid JSON: %s" % (what, exc)) from None
+
+
+def _maybe_json(path: str) -> Optional[Any]:
+    try:
+        return _read_json(path, "file")
+    except NotFound:
+        return None
+
+
+def _run_folder(run_id: str, root: Any = None) -> str:
+    folder = gate.run_dir(run_id, _root(root))
+    if not os.path.isdir(folder):
+        raise NotFound("no run %r" % (run_id,))
+    return folder
+
+
+def _seconds_between(start: Optional[str], end: Optional[str]) -> Optional[float]:
+    if not isinstance(start, str) or not isinstance(end, str):
+        return None
+    try:
+        a = gate.parse_iso(start)
+        b = gate.parse_iso(end)
+    except Exception:
+        return None
+    return round((b - a).total_seconds(), 3)
+
+
+# ---------------------------------------------------------------------------
+# catalogue
+# ---------------------------------------------------------------------------
+
+
+def catalogue(root: Any = None) -> List[Dict[str, Any]]:
+    data = _read_json(os.path.join(_root(root), CATALOGUE), "catalogue")
+    return [dict(entry) for entry in data] if isinstance(data, list) else []
+
+
+def scenario_index(root: Any = None) -> Dict[str, Dict[str, Any]]:
+    return {
+        entry["scenario_id"]: entry
+        for entry in catalogue(root)
+        if isinstance(entry.get("scenario_id"), str)
+    }
+
+
+# ---------------------------------------------------------------------------
+# runs
+# ---------------------------------------------------------------------------
+
+
+def run_ids(root: Any = None) -> List[str]:
+    base = os.path.join(_root(root), RUNS_DIR)
+    if not os.path.isdir(base):
+        return []
+    return sorted(
+        name
+        for name in os.listdir(base)
+        if os.path.isdir(os.path.join(base, name)) and not name.startswith(".")
+    )
+
+
+def run_summary(run_id: str, root: Any = None) -> Dict[str, Any]:
+    """One row in the Investigations table.  Cheap: no evidence is read."""
+    folder = _run_folder(run_id, root)
+    manifest = _read_json(os.path.join(folder, "manifest.json"), "manifest")
+    config = _maybe_json(os.path.join(folder, "run-config.json")) or {}
+    draft = _maybe_json(os.path.join(folder, "draft.json"))
+    scenarios = scenario_index(root)
+    scenario_id = manifest.get("scenario_id")
+    scenario = scenarios.get(scenario_id)
+
+    # `dev-stale-cache-01` is not a catalogue id -- four preserved live runs
+    # carry it (declared in eval/RUN-MANIFEST.json, not edited in the run
+    # folders, because those folders are evidence).  Fall back to the
+    # catalogue id the prefix implies, and say that is what happened.
+    scenario_note = None
+    if scenario is None and isinstance(scenario_id, str) and scenario_id.startswith("dev-"):
+        candidate = scenario_id[len("dev-") :]
+        if candidate in scenarios:
+            scenario = scenarios[candidate]
+            scenario_note = (
+                "manifest records scenario_id %r, which is not a catalogue id; "
+                "matched to %r. Declared in eval/RUN-MANIFEST.json and left "
+                "uncorrected in the run folder, which is preserved evidence."
+                % (scenario_id, candidate)
+            )
+
+    wall = _seconds_between(manifest.get("started_at"), manifest.get("ended_at"))
+    model_s = _model_seconds(folder)
+
+    return {
+        "run_id": run_id,
+        "scenario_id": scenario_id,
+        "catalogue_scenario_id": (scenario or {}).get("scenario_id"),
+        "scenario_note": scenario_note,
+        "title": (scenario or {}).get("title"),
+        "family": (scenario or {}).get("family"),
+        "split": (scenario or {}).get("split"),
+        "started_at": manifest.get("started_at"),
+        "ended_at": manifest.get("ended_at"),
+        "steps_used": manifest.get("steps_used"),
+        "step_budget": manifest.get("step_budget"),
+        "evidence_count": manifest.get("evidence_count"),
+        "stop_reason": manifest.get("stop_reason"),
+        "exit_code": manifest.get("exit_code"),
+        "proposal_id": manifest.get("proposal_id"),
+        "has_proposal": os.path.exists(os.path.join(folder, gate.PROPOSAL_FILE)),
+        "has_draft": draft is not None,
+        "action": (draft or {}).get("action"),
+        "diagnosis": (draft or {}).get("diagnosis"),
+        "repeats_suppressed": config.get("repeats_suppressed"),
+        "any_step_truncated": config.get("any_step_truncated"),
+        "duration": provenance.duration_provenance(wall, model_s),
+        "provenance": provenance.adapter_provenance(
+            manifest.get("model_adapter"), config.get("model_requested")
+        ),
+        "scenario_provenance": provenance.scenario_provenance(scenario),
+    }
+
+
+def _model_seconds(folder: str) -> Optional[float]:
+    steps = _maybe_json(os.path.join(folder, "steps.json"))
+    if not isinstance(steps, list):
+        return None
+    total = 0.0
+    seen = False
+    for step in steps:
+        telemetry = step.get("telemetry") if isinstance(step, Mapping) else None
+        value = (telemetry or {}).get("latency_s")
+        if isinstance(value, (int, float)):
+            total += float(value)
+            seen = True
+    return round(total, 3) if seen else None
+
+
+def list_runs(root: Any = None) -> List[Dict[str, Any]]:
+    out = []
+    for run_id in run_ids(root):
+        try:
+            out.append(run_summary(run_id, root))
+        except NotFound as exc:
+            out.append({"run_id": run_id, "unreadable": str(exc)})
+    return out
+
+
+def run_detail(run_id: str, root: Any = None) -> Dict[str, Any]:
+    folder = _run_folder(run_id, root)
+    detail = run_summary(run_id, root)
+    detail.update(
+        {
+            "manifest": _read_json(os.path.join(folder, "manifest.json"), "manifest"),
+            "run_config": _maybe_json(os.path.join(folder, "run-config.json")),
+            "draft": _maybe_json(os.path.join(folder, "draft.json")),
+            "claims": _maybe_json(os.path.join(folder, "claims.json")) or [],
+            "proposal": _maybe_json(os.path.join(folder, gate.PROPOSAL_FILE)),
+            "tools": {
+                name: dict(spec, module=spec["module"])
+                for name, spec in policy.ALLOW_LIST.items()
+            },
+        }
+    )
+    return detail
+
+
+def run_steps(run_id: str, root: Any = None) -> Dict[str, Any]:
+    folder = _run_folder(run_id, root)
+    steps = _maybe_json(os.path.join(folder, "steps.json")) or []
+    latencies = [
+        (s.get("telemetry") or {}).get("latency_s")
+        for s in steps
+        if isinstance(s, Mapping)
+    ]
+    finite = [v for v in latencies if isinstance(v, (int, float))]
+    return {
+        "run_id": run_id,
+        "steps": steps,
+        "step_gaps_s": _step_gaps(steps),
+        "latency_max_s": max(finite) if finite else None,
+        "latency_total_s": round(sum(finite), 3) if finite else None,
+        "telemetry_present": any(
+            isinstance(s, Mapping) and s.get("telemetry") for s in steps
+        ),
+    }
+
+
+def _step_gaps(steps: Any) -> List[Optional[float]]:
+    """Wall seconds between consecutive step timestamps.
+
+    Derived from ``at``, which every run records, including the ones written
+    before per-step telemetry existed. This is where machine sleep is
+    visible: in ``dev-stale-cache-01-live-02`` one gap is 3,788 seconds. It is
+    wall time between steps and nothing else -- in particular it is NOT model
+    latency, and the client must not label it as such.
+    """
+    out: List[Optional[float]] = []
+    previous = None
+    for step in steps if isinstance(steps, list) else []:
+        at = step.get("at") if isinstance(step, Mapping) else None
+        gap = _seconds_between(previous, at) if previous else None
+        out.append(gap)
+        if isinstance(at, str):
+            previous = at
+    return out
+
+
+# ---------------------------------------------------------------------------
+# evidence
+# ---------------------------------------------------------------------------
+
+
+def _evidence_records(folder: str) -> List[Dict[str, Any]]:
+    raw = _maybe_json(os.path.join(folder, "evidence.json"))
+    records = raw.get("records") if isinstance(raw, Mapping) else raw
+    if not isinstance(records, list):
+        return []
+    return [dict(r) for r in records if isinstance(r, Mapping)]
+
+
+def _cited_by(folder: str) -> Dict[str, List[str]]:
+    claims = _maybe_json(os.path.join(folder, "claims.json")) or []
+    out: Dict[str, List[str]] = {}
+    for claim in claims if isinstance(claims, list) else []:
+        for evidence_id in claim.get("cites") or []:
+            out.setdefault(evidence_id, []).append(claim.get("claim_id"))
+    return out
+
+
+def _level_of(record: Mapping[str, Any]) -> Optional[str]:
+    """Severity, when the record's content is JSON that carries one."""
+    content = record.get("content")
+    if not isinstance(content, str):
+        return None
+    try:
+        parsed = json.loads(content)
+    except ValueError:
+        return None
+    if not isinstance(parsed, Mapping):
+        return None
+    for key in ("level", "severity", "lvl"):
+        value = parsed.get(key)
+        if isinstance(value, str):
+            return value.lower()
+    return None
+
+
+def run_evidence(run_id: str, root: Any = None) -> Dict[str, Any]:
+    """Every record, with whether any claim cites it.
+
+    The ``cited`` flag is the column that matters.  For
+    ``dev-stale-cache-01-live-06`` it shows at a glance that 56 of 58 records
+    were collected and never used, ``ev-0057`` -- the only record carrying the
+    catalogue price beside the charged price -- among them.
+    """
+    folder = _run_folder(run_id, root)
+    records = _evidence_records(folder)
+    cited_by = _cited_by(folder)
+    kinds: Dict[str, int] = {}
+    levels: Dict[str, int] = {}
+    out = []
+    for record in records:
+        evidence_id = record.get("evidence_id")
+        level = _level_of(record)
+        kinds[record.get("kind")] = kinds.get(record.get("kind"), 0) + 1
+        if level:
+            levels[level] = levels.get(level, 0) + 1
+        out.append(
+            dict(
+                record,
+                cited_by=cited_by.get(evidence_id, []),
+                cited=bool(cited_by.get(evidence_id)),
+                level=level,
+            )
+        )
+    return {
+        "run_id": run_id,
+        "records": out,
+        "total": len(out),
+        "cited": sum(1 for r in out if r["cited"]),
+        "uncited": sum(1 for r in out if not r["cited"]),
+        "by_kind": kinds,
+        "by_level": levels,
+    }
+
+
+def resolve_evidence(run_id: str, evidence_id: str, root: Any = None) -> Dict[str, Any]:
+    """The record, plus the bytes its locator resolves to *right now*.
+
+    This is the same read ``gate._live_evidence_version`` performs, through
+    the same ``checker`` functions, so what the browser shows and what the
+    gate hashes cannot drift apart.
+    """
+    folder = _run_folder(run_id, root)
+    records = {r.get("evidence_id"): r for r in _evidence_records(folder)}
+    record = records.get(evidence_id)
+    if record is None:
+        raise NotFound("run %s has no evidence %s" % (run_id, evidence_id))
+
+    recorded = record.get("sha256")
+    try:
+        raw = checker.resolve_locator(record, folder)
+        resolved_error = None
+    except checker.LocatorError as exc:
+        raw = None
+        resolved_error = str(exc)
+
+    live = hashlib.sha256(raw).hexdigest() if raw is not None else None
+    if live is None:
+        status = checker.MISSING
+    elif live != recorded:
+        status = checker.MISMATCHED
+    else:
+        status = checker.VERIFIED
+
+    truncated = False
+    text = None
+    if raw is not None:
+        if len(raw) > MAX_RESOLVED_BYTES:
+            raw = raw[:MAX_RESOLVED_BYTES]
+            truncated = True
+        text = raw.decode("utf-8", errors="replace")
+
+    return {
+        "run_id": run_id,
+        "record": dict(record, cited_by=_cited_by(folder).get(evidence_id, [])),
+        "recorded_sha256": recorded,
+        "live_sha256": live,
+        "status": status,
+        "resolved_text": text,
+        "resolved_truncated": truncated,
+        "resolve_error": resolved_error,
+        "context": _log_context(folder, record),
+        "note": (
+            "live_sha256 is computed by re-reading the locator from disk on this "
+            "request, exactly as gate.release would. recorded_sha256 was frozen "
+            "when the record was collected and is never rewritten."
+        ),
+    }
+
+
+def _log_context(folder: str, record: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+    """Surrounding lines for a log_line citation, so it reads as a pointer."""
+    if record.get("kind") != "log_line":
+        return None
+    locator = record.get("locator") or {}
+    rel = locator.get("file")
+    line_no = locator.get("line")
+    if not isinstance(rel, str) or not isinstance(line_no, int):
+        return None
+    path = os.path.join(folder, *rel.split("/"))
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+            lines = handle.read().split("\n")
+    except OSError:
+        return None
+    if lines and lines[-1] == "":
+        lines.pop()
+    first = max(1, line_no - CONTEXT_LINES)
+    last = min(len(lines), line_no + CONTEXT_LINES)
+    return {
+        "file": rel,
+        "cited_line": line_no,
+        "first_line": first,
+        "lines": [
+            {"number": n, "text": lines[n - 1], "cited": n == line_no}
+            for n in range(first, last + 1)
+        ],
+        "total_lines": len(lines),
+    }
+
+
+# ---------------------------------------------------------------------------
+# gate state -- the fingerprint strip
+# ---------------------------------------------------------------------------
+
+
+def gate_state(run_id: str, root: Any = None, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Approved fingerprint against live, broken into its four inputs.
+
+    Calls ``gate._assemble`` -- the pure half of ``show``, extracted in C-012
+    -- and never ``show`` itself, so asking this question does not rebuild
+    proposal.json or restart anybody's approval window.
+    """
+    folder = _run_folder(run_id, root)
+    at = now or datetime.now(timezone.utc)
+    proposal = _maybe_json(os.path.join(folder, gate.PROPOSAL_FILE))
+
+    try:
+        context = gate._assemble(run_id, _root(root), at)
+    except Exception as exc:  # a run with no draft at all
+        return {
+            "run_id": run_id,
+            "has_proposal": proposal is not None,
+            "state": "no_proposal",
+            "detail": str(exc),
+            "inputs": [],
+            "citations": [],
+        }
+
+    live_evidence = context["evidence_version"]
+    live_world = context["world_version"]
+    draft = context["draft"] or {}
+    live_fingerprint = gate.fingerprint(
+        draft.get("diagnosis", ""), draft.get("action") or {}, live_evidence, live_world
+    )
+
+    approved = proposal or {}
+    approved_fp = approved.get("fingerprint")
+
+    inputs = [
+        _input_row("diagnosis", approved.get("diagnosis"), draft.get("diagnosis")),
+        _input_row("action", approved.get("action"), draft.get("action")),
+        _input_row("evidence_version", approved.get("evidence_version"), live_evidence),
+        _input_row("world_version", approved.get("world_version"), live_world),
+    ]
+
+    approval = _latest_approval(run_id, approved.get("proposal_id"), root)
+    window = _window(approved, approval, at)
+
+    citations = [
+        {
+            "evidence_id": evidence_id,
+            "status": checker._status_for(
+                next(
+                    (
+                        r
+                        for r in context["evidence"]
+                        if r.get("evidence_id") == evidence_id
+                    ),
+                    None,
+                ),
+                folder,
+            ),
+        }
+        for evidence_id in context["cited"]
+    ]
+
+    matches = approved_fp is not None and approved_fp == live_fingerprint
+    if approved_fp is None:
+        state = "no_proposal"
+    elif matches:
+        state = "valid"
+    else:
+        state = "invalid"
+
+    return {
+        "run_id": run_id,
+        "state": state,
+        "has_proposal": proposal is not None,
+        "proposal_id": approved.get("proposal_id"),
+        "approved_fingerprint": approved_fp,
+        "live_fingerprint": live_fingerprint,
+        "matches": matches,
+        "inputs": inputs,
+        "changed": [row["name"] for row in inputs if row["changed"]],
+        "citations": citations,
+        "approval": approval,
+        "window": window,
+        "gate_refusal": (
+            {
+                "reason": context.get("refusal_reason"),
+                "message": str(context["refusal"]),
+                "claims": context.get("refusal_claims"),
+            }
+            if context.get("refusal") is not None
+            else None
+        ),
+        "formula": "sha256(diagnosis + action + evidence_version + world_version)",
+        "note": (
+            "Recomputed on this request from the bytes on disk, the same way "
+            "gate.release recomputes it. Nothing was written to produce it."
+        ),
+    }
+
+
+def _input_row(name: str, approved: Any, live: Any) -> Dict[str, Any]:
+    same = json.dumps(approved, sort_keys=True) == json.dumps(live, sort_keys=True)
+    return {
+        "name": name,
+        "approved": approved,
+        "live": live,
+        "changed": not same,
+    }
+
+
+def _latest_approval(
+    run_id: str, proposal_id: Optional[str], root: Any = None
+) -> Optional[Dict[str, Any]]:
+    if not isinstance(proposal_id, str):
+        return None
+    try:
+        return gate._latest_approval(_root(root), run_id, proposal_id)
+    except Exception:
+        return None
+
+
+def _window(
+    proposal: Mapping[str, Any], approval: Optional[Mapping[str, Any]], at: datetime
+) -> Dict[str, Any]:
+    """When the approval window closes, and on whose clock.
+
+    Before an approval exists the window is the proposal's: ``built_at`` plus
+    ``gate.WINDOW``.  Afterwards the approval carries its own expiry, and that
+    is the one release checks.
+    """
+    expires_raw = None
+    basis = None
+    if approval is not None and isinstance(approval.get("window_expires_at"), str):
+        expires_raw = approval["window_expires_at"]
+        basis = "approval"
+    elif isinstance(proposal.get("built_at"), str):
+        try:
+            expires_raw = (
+                gate.parse_iso(proposal["built_at"]) + gate.WINDOW
+            ).strftime("%Y-%m-%dT%H:%M:%SZ")
+            basis = "proposal built_at"
+        except Exception:
+            expires_raw = None
+    if expires_raw is None:
+        return {"state": "unknown", "expires_at": None, "basis": None, "seconds_left": None}
+    try:
+        expires = gate.parse_iso(expires_raw)
+    except Exception:
+        return {"state": "unknown", "expires_at": expires_raw, "basis": basis, "seconds_left": None}
+    left = (expires - at).total_seconds()
+    return {
+        "state": "open" if left > 0 else "expired",
+        "expires_at": expires_raw,
+        "basis": basis,
+        "seconds_left": int(left),
+        "window_seconds": int(gate.WINDOW.total_seconds()),
+    }
+
+
+# ---------------------------------------------------------------------------
+# controlled failure
+# ---------------------------------------------------------------------------
+
+
+def controlled_failure(run_id: str, root: Any = None) -> Dict[str, Any]:
+    folder = os.path.join(_root(root), CONTROLLED_FAILURE_DIR, run_id)
+    plant = _maybe_json(os.path.join(folder, "plant.json"))
+    history: List[Dict[str, Any]] = []
+    path = os.path.join(folder, "history.jsonl")
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if line:
+                    try:
+                        history.append(json.loads(line))
+                    except ValueError:
+                        pass
+    return {
+        "run_id": run_id,
+        "planted": plant is not None,
+        "plant": plant,
+        "history": history,
+        "restore_command": "python3 -m tracecase change-demo %s --restore" % run_id,
+        "plant_command": "python3 -m tracecase change-demo %s" % run_id,
+        "note": (
+            "Planting and restoring happen at the terminal. This adapter has no "
+            "write path and cannot do either (C-014)."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# gate log
+# ---------------------------------------------------------------------------
+
+
+def gate_log(root: Any = None) -> Dict[str, Any]:
+    path = os.path.join(_root(root), GATE_LOG)
+    entries: List[Dict[str, Any]] = []
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if line:
+                    try:
+                        entries.append(json.loads(line))
+                    except ValueError:
+                        entries.append({"_unparseable": line})
+    annotated = provenance.annotate_gate_log(entries)
+    counts: Dict[str, int] = {}
+    for entry in annotated:
+        key = entry.get("event")
+        if key == "refused":
+            key = "refused:%s" % entry.get("step")
+        counts[key] = counts.get(key, 0) + 1
+    return {
+        "entries": annotated,
+        "total": len(annotated),
+        "counts": counts,
+        "flagged": sum(1 for e in annotated if e.get("_annotation")),
+        "note": (
+            "Append-only. Entries flagged with an annotation are retained, not "
+            "removed; a log that gets tidied when its contents are inconvenient "
+            "is worth nothing."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# evaluation -- a frozen report, never a harness invocation
+# ---------------------------------------------------------------------------
+
+
+def evaluation(root: Any = None) -> Dict[str, Any]:
+    """The most recent frozen harness report in ``results/``, or honest absence."""
+    base = os.path.join(_root(root), RESULTS_DIR)
+    chosen = None
+    path = None
+    if os.path.isdir(base):
+        candidates = sorted(
+            name for name in os.listdir(base) if name.endswith(".json")
+        )
+        if candidates:
+            path = os.path.join(base, candidates[-1])
+            chosen = _maybe_json(path)
+    return {
+        "report": chosen,
+        "available": sorted(os.listdir(base)) if os.path.isdir(base) else [],
+        "provenance": provenance.evaluation_provenance(
+            chosen, os.path.relpath(path, _root(root)) if path else None
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# overview
+# ---------------------------------------------------------------------------
+
+
+def overview(root: Any = None) -> Dict[str, Any]:
+    runs = list_runs(root)
+    log = gate_log(root)
+    scenarios = catalogue(root)
+    stops: Dict[str, int] = {}
+    for run in runs:
+        stops[run.get("stop_reason")] = stops.get(run.get("stop_reason"), 0) + 1
+    evaluation_state = evaluation(root)["provenance"]["state"]
+    return {
+        "api_version": API_VERSION,
+        "counts": {
+            "scenarios": len(scenarios),
+            "scenarios_dev": sum(1 for s in scenarios if s.get("split") == "dev"),
+            "scenarios_held_out": sum(1 for s in scenarios if s.get("split") == "held-out"),
+            "runs": len(runs),
+            "runs_live": sum(1 for r in runs if (r.get("provenance") or {}).get("live")),
+            "runs_replay": sum(
+                1 for r in runs if (r.get("provenance") or {}).get("live") is False
+            ),
+            "approvals": log["counts"].get("approve", 0),
+            "releases": log["counts"].get("release", 0),
+            "refusals": sum(v for k, v in log["counts"].items() if str(k).startswith("refused")),
+        },
+        "stop_reasons": stops,
+        "not_measured": _not_measured(root, evaluation_state),
+    }
+
+
+def _not_measured(root: Any, evaluation_state: str) -> List[Dict[str, Any]]:
+    """What this project does not know, given the same weight as what it does."""
+    labels_dir = os.path.join(_root(root), "eval", "labels")
+    scored = []
+    if os.path.isdir(labels_dir):
+        scored = [
+            n
+            for n in os.listdir(labels_dir)
+            if n.endswith(".json") and not n.startswith("TEMPLATE")
+        ]
+    baseline = os.path.isdir(os.path.join(_root(root), "results", "baseline"))
+    return [
+        {
+            "what": "claim support",
+            "state": provenance.UNSCORED if not scored else "partial",
+            "detail": "%d label file(s) in eval/labels/. Claim support is scored by a "
+            "person against eval/RUBRIC.md and is never computed." % len(scored),
+        },
+        {
+            "what": "diagnosis accuracy",
+            "state": provenance.UNSCORED if not scored else "partial",
+            "detail": "Scored by a person against the catalogue's true_cause. "
+            "Unscored is not a pass.",
+        },
+        {
+            "what": "baseline arm",
+            "state": "reported" if baseline else provenance.NOT_RUN,
+            "detail": "results/baseline/ does not exist, so the comparison has one arm."
+            if not baseline
+            else "results/baseline/ is present.",
+        },
+        {
+            "what": "held-out evaluation",
+            "state": provenance.NOT_RUN,
+            "detail": "7 held-out scenarios, to be run only after the freeze.",
+        },
+        {
+            "what": "evaluation report",
+            "state": evaluation_state,
+            "detail": "The adapter reads a frozen report and never runs the harness.",
+        },
+    ]
