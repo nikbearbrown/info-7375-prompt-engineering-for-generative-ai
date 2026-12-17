@@ -285,3 +285,39 @@ Real runs will accept only receipts with decision_source
 "human". Test receipts cannot authorize real-run actions.
 A new test will verify that a "test" receipt is rejected
 in a real run.
+
+## 9. Test-planning clarifications (December 17, 2026)
+
+1. P3 will count the model's original ambiguous
+   classifications. Referrals caused by failed checks
+   will be reported separately.
+
+2. If the model response is still invalid after one retry,
+   the pre-gate classification will be ambiguous, with
+   the reason invalid_model_response, and it will enter
+   the review queue.
+
+3. Candidates will be ranked by exact normalized-name
+   match first, then total filing count in descending
+   order, then employer name alphabetically. Only the
+   first 10 will be retained.
+
+4. Occupational relevance is assessed by the model.
+   I will test the occupation mismatch using a replay
+   fixture and document the independent checker's
+   limitation in the Gap Account.
+
+5. Automated gate tests will use test receipts only.
+   Human receipt acceptance will be demonstrated
+   through my real-clock review.
+
+6. The independent checker will verify that cited filings
+   belong to retrieved candidate entities and are not
+   attributed to multiple employers. It cannot always
+   establish the correct legal entity independently.
+   I will document this limitation in the Gap Account.
+
+7. If a no-match classification is based on truncated
+   candidate evidence, the independent check will fail,
+   the result will become ambiguous and it will enter
+   the review queue. A test will verify this behavior.
