@@ -424,6 +424,29 @@ def _call_anthropic(prompt, max_tokens=1024, model=None, timeout=DEFAULT_TIMEOUT
 # ollama (live, local)
 # --------------------------------------------------------------------------
 
+#: Duration fields ollama reports, in nanoseconds.
+OLLAMA_DURATION_FIELDS = (
+    "load_duration",
+    "prompt_eval_duration",
+    "eval_duration",
+    "total_duration",
+)
+
+
+def _ns_to_seconds(payload):
+    """Derived convenience view of the provider's nanosecond durations.
+
+    A field the provider omitted stays None rather than becoming 0.0 -- "not
+    reported" and "took no time" are different facts, and a 0.0 would make a
+    cold load look instantaneous.
+    """
+    out = {}
+    for field in OLLAMA_DURATION_FIELDS:
+        value = payload.get(field)
+        out[field] = round(value / 1e9, 6) if isinstance(value, (int, float)) else None
+    return out
+
+
 def ollama_config(**overrides):
     """Resolve the ollama configuration and return exactly what will be used.
 
@@ -592,13 +615,31 @@ def call_ollama(prompt, config=None, timeout=None):
         "model_reported": payload.get("model"),
         "params": body["options"],
         "request": {"url": url, "model": body["model"], "stream": body["stream"]},
+        # Wall clock measured by US, around the whole request. Differs from
+        # total_duration because it includes connect and transfer.
         "runtime_s": runtime_s,
         "usage": {
             "prompt_tokens": payload.get("prompt_eval_count"),
             "completion_tokens": payload.get("eval_count"),
-            "total_duration_ns": payload.get("total_duration"),
+            # Every duration ollama reports, unmodified, in the provider's
+            # own nanoseconds and under the provider's own name.
+            #
+            # load_duration is the one that matters for reading a timing. The
+            # same call measured 55.1 s loading the model from disk and 7.0 s
+            # with it page-cached -- an eightfold difference in a number that
+            # has nothing to do with the agent. A single "cold start" figure
+            # is therefore meaningless; separating load from prompt
+            # evaluation from generation is what lets a reader tell which
+            # case they are looking at.
+            "load_duration_ns": payload.get("load_duration"),
+            "prompt_eval_duration_ns": payload.get("prompt_eval_duration"),
             "eval_duration_ns": payload.get("eval_duration"),
+            "total_duration_ns": payload.get("total_duration"),
         },
+        # The same four, in seconds. DERIVED, not reported: the provider's
+        # values above are the record; these exist so a reader does not have
+        # to divide by a billion in their head to see what happened.
+        "timings_s": _ns_to_seconds(payload),
         "finished_reason": payload.get("done_reason"),
         "created_at": payload.get("created_at"),
     }, None

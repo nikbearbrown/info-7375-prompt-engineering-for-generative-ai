@@ -169,3 +169,56 @@ def resolve_run_dir(run_dir):
         error.filename = path
         raise error
     return path
+
+
+def run_inventory(run_dir):
+    """What this run CONTAINS: service names, trace ids, deploy count.
+
+    A directory listing, not an answer. It is what an engineer sees on
+    arrival -- which log files exist, which traces were captured, how many
+    deploys there are -- and nothing about what went wrong. The first live
+    model run failed because the prompt withheld this: the model had to guess
+    a service name, guessed the placeholder "service_name", and the run died
+    on a tool error three steps later.
+
+    WHY IT CANNOT LEAK THE SCENARIO. Everything here comes from INSIDE the
+    run folder: the stems of logs/*.log (service names, per CONTRACT.md 2.6),
+    the stems of traces/*.json (trace ids), and the length of the deploy
+    list. The scenario id is the name of the run folder ITSELF, one level up,
+    and is never read. The caller scrubs the result as well, as a backstop.
+
+    Never raises: a missing or malformed run folder yields empty lists, and
+    the prompt simply says the run holds nothing. A failure to list the
+    directory must not be the thing that ends an investigation.
+    """
+    inventory = {"services": [], "trace_ids": [], "deploy_count": 0}
+    try:
+        root = resolve_run_dir(run_dir)
+    except (FileNotFoundError, TypeError, ValueError):
+        return inventory
+
+    logs_dir = os.path.join(root, "logs")
+    if os.path.isdir(logs_dir):
+        inventory["services"] = sorted(
+            os.path.splitext(name)[0]
+            for name in os.listdir(logs_dir)
+            if name.endswith(".log") and os.path.isfile(os.path.join(logs_dir, name))
+        )
+
+    traces_dir = os.path.join(root, "traces")
+    if os.path.isdir(traces_dir):
+        inventory["trace_ids"] = sorted(
+            os.path.splitext(name)[0]
+            for name in os.listdir(traces_dir)
+            if name.endswith(".json") and os.path.isfile(os.path.join(traces_dir, name))
+        )
+
+    deploys = os.path.join(root, "deploys", "deploys.json")
+    if os.path.isfile(deploys):
+        try:
+            with open(deploys, "r", encoding="utf-8") as handle:
+                events = json.load(handle)
+            inventory["deploy_count"] = len(events) if isinstance(events, list) else 0
+        except (ValueError, OSError):
+            inventory["deploy_count"] = 0
+    return inventory

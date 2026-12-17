@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from agent import loop as loop_module  # noqa: E402
 from agent import model as model_module  # noqa: E402
 from agent import policy  # noqa: E402
+from agent import tools as tools_pkg  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(HERE)
@@ -393,8 +394,16 @@ class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
         names = list(
             inspect.signature(loop_module.build_prompt).parameters
         )
-        self.assertEqual(names, ["evidence", "journal", "step", "step_budget"])
+        self.assertEqual(
+            names, ["evidence", "journal", "step", "step_budget", "inventory"]
+        )
+        # The point of the test: no parameter carries scenario identity.
+        # `inventory` is a directory listing of the run folder's contents,
+        # which is a different kind of thing -- see
+        # TestPromptNeverIdentifiesTheScenario.test_the_inventory_itself_leaks_nothing.
         self.assertNotIn("scenario_id", names)
+        self.assertNotIn("family", names)
+        self.assertNotIn("true_cause", names)
 
     def test_the_manifest_still_records_the_scenario_for_scoring(self):
         # Removing it from the prompt must not remove it from the record --
@@ -414,6 +423,41 @@ class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
         self.assertIn("cite", prompt)
         for name in policy.ALLOWED_TOOL_NAMES:
             self.assertIn(name, prompt)
+
+    def test_the_inventory_itself_leaks_nothing(self):
+        # The inventory is new prompt surface, so it needs the same guarantee
+        # as the rest: it may say what EXISTS, never what is wrong or which
+        # scenario this is.
+        for scenario in LEAKAGE_SCENARIOS:
+            with self.subTest(scenario=scenario["scenario_id"]):
+                run_dir = os.path.join(self.tmp, "inv-" + scenario["scenario_id"])
+                shutil.copytree(RUN_DIR, run_dir)
+                inventory = tools_pkg.run_inventory(run_dir)
+                rendered = loop_module.build_prompt([], [], 1, 12, inventory=inventory)
+
+                # It is genuinely populated -- otherwise this proves nothing.
+                self.assertIn("api", inventory["services"])
+                self.assertEqual(inventory["deploy_count"], 3)
+                self.assertIn("WHAT THIS RUN CONTAINS", rendered)
+
+                for needle in (
+                    scenario["scenario_id"],
+                    scenario["family"],
+                    run_dir,
+                    os.path.basename(run_dir),
+                ):
+                    self.assertNotIn(needle, rendered)
+                    self.assertNotIn(needle, json.dumps(inventory))
+
+    def test_the_inventory_never_reads_the_folder_name(self):
+        # The structural reason it cannot leak: every value comes from inside
+        # the run folder, and the scenario id is the folder itself.
+        run_dir = os.path.join(self.tmp, "bad-config-deploy-02")
+        shutil.copytree(RUN_DIR, run_dir)
+        inventory = tools_pkg.run_inventory(run_dir)
+        self.assertEqual(inventory["services"], ["api", "worker"])
+        self.assertEqual(inventory["trace_ids"], ["9f3a1c77d2b44e01"])
+        self.assertNotIn("bad-config-deploy-02", json.dumps(inventory))
 
 
 class TestLoopWritesNoVerdict(unittest.TestCase):
@@ -537,6 +581,149 @@ class TestLoopWritesNoVerdict(unittest.TestCase):
             self.assertIn(claim["citation_status"], loop_module.CITATION_VERDICTS)
             # And the checker still does not touch the human's field.
             self.assertIsNone(claim["support_label"])
+
+
+class TestPromptTeachesTheRealAffordances(unittest.TestCase):
+    """The first live run died because the prompt hid what the tools can do.
+
+    It called read_logs with service="service_name" -- a placeholder read as
+    a value -- and query_traces with "tp-0001", an id of a shape that does
+    not exist. Both were failures of the prompt, not of the model: the tools
+    always worked with no arguments, and the run always knew which services
+    and traces existed.
+    """
+
+    def setUp(self):
+        self.inventory = tools_pkg.run_inventory(RUN_DIR)
+        self.prompt = loop_module.build_prompt(
+            [], [], 1, 12, inventory=self.inventory
+        )
+
+    def test_the_inventory_lists_services_traces_and_the_deploy_count(self):
+        self.assertIn("services with logs: api, worker", self.prompt)
+        self.assertIn("traces captured:    9f3a1c77d2b44e01", self.prompt)
+        self.assertIn("deploy events:      3", self.prompt)
+
+    def test_every_tool_states_its_zero_argument_behaviour(self):
+        self.assertIn("EVERY ONE WORKS WITH NO ARGUMENTS", self.prompt)
+        self.assertIn("with {} it returns the entire deploy history", self.prompt)
+        self.assertIn("with {} it returns the spans of every trace", self.prompt)
+        self.assertIn("with {} it reads the 'api' service", self.prompt)
+
+    def test_every_tool_lists_its_optional_arguments(self):
+        for name in policy.ALLOWED_TOOL_NAMES:
+            for argument in policy.ALLOW_LIST[name]["optional_args"]:
+                self.assertIn(argument, self.prompt)
+
+    def test_no_placeholder_can_be_copied_as_a_value(self):
+        # The exact defect: a token that looks like a slot and parses as a
+        # string. "service_name" was copied verbatim into a tool call.
+        for placeholder in (
+            "service_name",
+            "<service>",
+            "<trace_id>",
+            "trace_id_here",
+            "your_service",
+            '"args": {...}',
+        ):
+            self.assertNotIn(placeholder, self.prompt)
+
+    def test_the_examples_use_real_values_from_this_run(self):
+        # Each example is runnable as written against this very run folder.
+        self.assertIn('{"tool": "read_deploys", "args": {}}', self.prompt)
+        self.assertIn('{"service": "api"}', self.prompt)
+        self.assertIn('{"trace_id": "9f3a1c77d2b44e01"}', self.prompt)
+
+    def test_the_model_is_told_not_to_invent_identifiers(self):
+        self.assertIn("Do not invent a", self.prompt)
+        self.assertIn("call", self.prompt)
+
+    def test_an_empty_run_falls_back_to_the_zero_argument_example(self):
+        # No inventory means no real values to show, so the only example left
+        # must still be valid rather than a placeholder.
+        prompt = loop_module.build_prompt([], [], 1, 12, inventory=None)
+        self.assertIn('{"tool": "read_deploys", "args": {}}', prompt)
+        self.assertIn("services with logs: (none)", prompt)
+        self.assertNotIn("service_name", prompt)
+
+    def test_the_cite_example_uses_a_real_evidence_id_once_there_is_one(self):
+        records = tools_pkg.dispatch(
+            "read_deploys", run_dir=RUN_DIR, observed_at="2026-12-14T18:30:00Z"
+        )
+        prompt = loop_module.build_prompt(
+            records, [], 2, 12, inventory=self.inventory
+        )
+        self.assertIn('"cites": ["%s"]' % records[0]["evidence_id"], prompt)
+
+    def test_the_tools_really_do_work_with_no_arguments(self):
+        # The prompt now promises this, so it had better be true.
+        for name in policy.ALLOWED_TOOL_NAMES:
+            with self.subTest(tool=name):
+                records = tools_pkg.dispatch(
+                    name, run_dir=RUN_DIR, observed_at="2026-12-14T18:30:00Z"
+                )
+                self.assertTrue(records, "%s returned nothing with no args" % name)
+
+    def test_the_loop_passes_the_inventory_through(self):
+        captured = []
+        real = loop_module.build_prompt
+
+        def recording(*args, **kwargs):
+            captured.append(kwargs.get("inventory"))
+            return real(*args, **kwargs)
+
+        loop_module.build_prompt = recording
+        try:
+            loop_module.run(
+                run_dir=RUN_DIR,
+                scenario_id="stale-cache-01",
+                adapter="replay",
+                transcript=transcript("abstain"),
+                now=fixed_now,
+                clock=FakeClock([0.0]),
+                write=False,
+            )
+        finally:
+            loop_module.build_prompt = real
+        self.assertTrue(captured)
+        self.assertEqual(captured[0]["services"], ["api", "worker"])
+        self.assertEqual(captured[0]["deploy_count"], 3)
+
+
+class TestRunInventory(unittest.TestCase):
+    def test_a_missing_run_folder_is_an_empty_inventory_not_an_error(self):
+        # A directory listing failing must not be what ends an investigation.
+        inventory = tools_pkg.run_inventory("/no/such/folder")
+        self.assertEqual(
+            inventory, {"services": [], "trace_ids": [], "deploy_count": 0}
+        )
+
+    def test_none_and_empty_are_tolerated(self):
+        for bad in (None, "", 0):
+            self.assertEqual(tools_pkg.run_inventory(bad)["deploy_count"], 0)
+
+    def test_a_malformed_deploy_file_counts_zero(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        os.makedirs(os.path.join(tmp, "deploys"))
+        with open(os.path.join(tmp, "deploys", "deploys.json"), "w") as handle:
+            handle.write("{not json")
+        self.assertEqual(tools_pkg.run_inventory(tmp)["deploy_count"], 0)
+
+    def test_it_reads_the_run_folder_and_nothing_above_it(self):
+        inventory = tools_pkg.run_inventory(RUN_DIR)
+        self.assertEqual(inventory["services"], ["api", "worker"])
+        self.assertEqual(inventory["trace_ids"], ["9f3a1c77d2b44e01"])
+        self.assertEqual(inventory["deploy_count"], 3)
+
+    def test_it_is_sorted_and_therefore_reproducible(self):
+        self.assertEqual(
+            tools_pkg.run_inventory(RUN_DIR), tools_pkg.run_inventory(RUN_DIR)
+        )
+        self.assertEqual(
+            tools_pkg.run_inventory(RUN_DIR)["services"],
+            sorted(tools_pkg.run_inventory(RUN_DIR)["services"]),
+        )
 
 
 class TestScrub(unittest.TestCase):
@@ -1115,6 +1302,51 @@ class TestOllamaHappyPath(OllamaTestCase):
         self.assertEqual(result["usage"]["total_duration_ns"], 4611686018)
         self.assertIsInstance(result["runtime_s"], float)
         self.assertGreaterEqual(result["runtime_s"], 0.0)
+
+    def test_every_provider_duration_is_surfaced(self):
+        # Without load_duration a reader cannot tell a 55 s cold start from a
+        # 7 s warm one -- the same call, varying eightfold for a reason that
+        # has nothing to do with the agent.
+        payload = dict(
+            OLLAMA_OK,
+            load_duration=51_000_000_000,
+            prompt_eval_duration=900_000_000,
+        )
+        self.install(body=payload)
+        usage = model_module.complete("p", adapter="ollama")["usage"]
+        self.assertEqual(usage["load_duration_ns"], 51_000_000_000)
+        self.assertEqual(usage["prompt_eval_duration_ns"], 900_000_000)
+        self.assertEqual(usage["eval_duration_ns"], 45496000)
+        self.assertEqual(usage["total_duration_ns"], 4611686018)
+        self.assertEqual(usage["prompt_tokens"], 34)
+        self.assertEqual(usage["completion_tokens"], 21)
+
+    def test_durations_are_also_offered_in_seconds(self):
+        payload = dict(OLLAMA_OK, load_duration=51_000_000_000)
+        self.install(body=payload)
+        timings = model_module.complete("p", adapter="ollama")["timings_s"]
+        self.assertEqual(timings["load_duration"], 51.0)
+        self.assertEqual(set(timings), set(model_module.OLLAMA_DURATION_FIELDS))
+
+    def test_a_duration_the_provider_omits_stays_none(self):
+        # "not reported" and "took no time" are different facts; a 0.0 would
+        # make a cold load look instantaneous.
+        payload = dict(OLLAMA_OK)
+        payload.pop("total_duration", None)
+        self.install(body=payload)
+        result = model_module.complete("p", adapter="ollama")
+        self.assertIsNone(result["usage"]["load_duration_ns"])
+        self.assertIsNone(result["timings_s"]["load_duration"])
+        self.assertIsNone(result["timings_s"]["total_duration"])
+
+    def test_wall_clock_runtime_is_separate_from_provider_timings(self):
+        # runtime_s is measured by us and includes connect and transfer, so
+        # it is not interchangeable with total_duration.
+        self.install(body=OLLAMA_OK)
+        result = model_module.complete("p", adapter="ollama")
+        self.assertIn("runtime_s", result)
+        self.assertIn("total_duration_ns", result["usage"])
+        self.assertIsInstance(result["runtime_s"], float)
 
     def test_the_recorded_parameters_are_the_parameters_sent(self):
         # The requirement that matters most for reproducibility: what the

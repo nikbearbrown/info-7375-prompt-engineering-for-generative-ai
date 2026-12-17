@@ -317,6 +317,22 @@ def select_subset(bundle, budget_chars):
             "line_numbers_kept": kept,
         }
 
+    # Tier composition of the ORIGINAL bundle and of what survived. The reporting
+    # groups are derived from these at report time rather than hard-coded, so a
+    # scenario that gains or loses error-level logs moves group automatically.
+    manifest["tier_counts"] = {
+        "tier1_error_total": sum(1 for item in candidates if item[3] == 1),
+        "tier2_warn_total": sum(1 for item in candidates if item[3] == 2),
+        "tier3_other_total": sum(1 for item in candidates if item[3] == 3),
+        "tier1_error_kept": sum(1 for item in candidates
+                                if item[3] == 1 and (item[0], item[1]) in chosen),
+        "tier2_warn_kept": sum(1 for item in candidates
+                               if item[3] == 2 and (item[0], item[1]) in chosen),
+        "tier3_other_kept": sum(1 for item in candidates
+                                if item[3] == 3 and (item[0], item[1]) in chosen),
+    }
+    manifest["has_error_level_logs"] = manifest["tier_counts"]["tier1_error_total"] > 0
+
     original = sum(len(line) + 1 for entry in bundle["logs"] for line in entry["lines"])
     manifest["log_chars_original"] = original
     manifest["log_chars_kept"] = used
@@ -324,6 +340,87 @@ def select_subset(bundle, budget_chars):
         None if not candidates else round(len(chosen) / float(len(candidates)), 3)
     )
     return subset, manifest
+
+
+#: Version of the inventory format. The agent arm must emit the SAME version from the
+#: SAME source file, or the two arms are not receiving equivalent information.
+INVENTORY_FORMAT_VERSION = "inv-1"
+
+
+def build_inventory(bundle):
+    """A read-only inventory of what is in a bundle: services, traces, deploys, counts.
+
+    **Derived only from the bundle it is handed.** For experiment B that is the matched
+    SUBSET, never the full bundle: an inventory naming a service whose every line was
+    sampled away would tell one arm about evidence its prompt does not contain, which is
+    exactly the asymmetry experiment B exists to remove.
+
+    Deterministic: sorted everywhere, no clock, no randomness.
+    """
+    services = set()
+    log_files = []
+    for entry in sorted(bundle["logs"], key=lambda item: item["file"]):
+        kept = 0
+        for line in entry["lines"]:
+            if line.startswith("..."):
+                continue  # an omission marker is not a log line
+            kept += 1
+            try:
+                obj = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(obj, dict) and isinstance(obj.get("service"), str):
+                services.add(obj["service"])
+        log_files.append({"file": entry["file"], "lines_present": kept})
+
+    traces = []
+    for trace in sorted(bundle["traces"], key=lambda item: item["file"]):
+        try:
+            obj = json.loads(trace["text"])
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            spans = obj.get("spans")
+            traces.append({
+                "trace_id": obj.get("trace_id"),
+                "file": trace["file"],
+                "span_count": len(spans) if isinstance(spans, list) else 0,
+            })
+
+    deploy_ids = []
+    if bundle["deploys"]:
+        try:
+            obj = json.loads(bundle["deploys"]["text"])
+        except ValueError:
+            obj = None
+        if isinstance(obj, list):
+            for item in obj:
+                if isinstance(item, dict) and item.get("deploy_id"):
+                    deploy_ids.append(item["deploy_id"])
+
+    return {
+        "inventory_format": INVENTORY_FORMAT_VERSION,
+        "services": sorted(services),
+        "log_files": log_files,
+        "traces": traces,
+        "deploy_count": len(deploy_ids),
+        "deploy_ids": sorted(deploy_ids),
+        "derived_from": "the evidence in this prompt only",
+        "note": (
+            "This inventory lists ONLY what is present in the evidence below. It is not "
+            "a catalogue of the service, and anything absent here is absent from the "
+            "evidence you have."
+        ),
+    }
+
+
+def render_inventory(inventory):
+    """The inventory as prompt text. Both arms render the same JSON the same way."""
+    return (
+        "\n=== INVENTORY (derived only from the evidence in this prompt) ===\n"
+        + json.dumps(inventory, indent=2, sort_keys=False)
+        + "\n"
+    )
 
 
 def write_subset(subset, manifest, out_dir, scenario_id=None):
@@ -362,8 +459,17 @@ def write_subset(subset, manifest, out_dir, scenario_id=None):
             handle.write(subset["deploys"]["text"])
         digest.update(subset["deploys"]["text"].encode("utf-8"))
 
+    # The inventory both arms read. Written as a file rather than recomputed by each
+    # arm, so "equivalent inventory" is identical bytes, not two implementations that
+    # are merely meant to agree.
+    inventory = build_inventory(subset)
+    harness.write_json(os.path.join(out_dir, "inventory.json"), inventory)
+
     stamped = dict(manifest)
     stamped["scenario_id"] = scenario_id
+    stamped["inventory_format"] = INVENTORY_FORMAT_VERSION
+    stamped["inventory_sha256"] = hashlib.sha256(
+        json.dumps(inventory, indent=2, sort_keys=False).encode("utf-8")).hexdigest()
     stamped["subset_sha256"] = digest.hexdigest()
     stamped["note"] = (
         "Selected by rule %s (eval/SELECTION-RULE.md) from the full bundle, without "
@@ -374,10 +480,17 @@ def write_subset(subset, manifest, out_dir, scenario_id=None):
     return stamped
 
 
-def build_prompt(bundle, max_chars=DEFAULT_MAX_CHARS):
+def build_prompt(bundle, max_chars=DEFAULT_MAX_CHARS, inventory=None):
     """One prompt holding the whole bundle. Log lines carry their 1-based numbers so the
-    baseline can point at evidence the same way the agent's locators do (CONTRACT §2.6)."""
-    parts = [PROMPT_HEADER, "\n=== LOGS ===\n"]
+    baseline can point at evidence the same way the agent's locators do (CONTRACT §2.6).
+
+    ``inventory`` is rendered before the evidence when given. It must have been derived
+    from THIS bundle — for experiment B, from the matched subset.
+    """
+    parts = [PROMPT_HEADER]
+    if inventory is not None:
+        parts.append(render_inventory(inventory))
+    parts.append("\n=== LOGS ===\n")
     for entry in bundle["logs"]:
         parts.append("\n--- %s ---\n" % entry["file"])
         for number, line in enumerate(entry["lines"], start=1):
@@ -643,11 +756,54 @@ OPTION_PARAMETERS = {
 }
 
 
-#: Rough characters-per-token for a size sanity check. Deliberately crude and only ever
-#: used to RAISE A QUESTION, never to adjust a number.
-CHARS_PER_TOKEN_ESTIMATE = 4
-#: Below this fraction of the estimate, assume the provider dropped evidence.
+#: Token density MEASURED on real scenario evidence for qwen2.5:7b under the Ollama
+#: build on the project machine, 2026-12-16 (docs/CONTRACT-CHANGES.md C-007): three
+#: slices gave 2.22, 2.29 and 2.27 chars/token. This replaces an earlier 4-chars-per-
+#: token guess that underestimated the token count by 42%.
+#:
+#: Scope: this model, that build, that machine, those dates. It is NOT a fact about
+#: Ollama, about 7B models, or about tokenizers in general, and nothing here may
+#: generalise it.
+CHARS_PER_TOKEN_MEASURED = 2.26
+#: The lowest density measured. Used wherever the SAFE direction is to assume a prompt
+#: costs more tokens than typical.
+CHARS_PER_TOKEN_WORST_CASE = 2.22
+#: Below this fraction of the derived token count, assume the provider dropped evidence.
 TRUNCATION_RATIO = 0.6
+
+#: MEASURED across all 18 scenario bundles: a rendered prompt is about 1.20x the
+#: characters of the evidence selected into it (line-number prefixes, file headers,
+#: section banners, header and footer).
+PROMPT_RENDER_OVERHEAD = 1.20
+#: Headroom beyond the measured density range, since density varies with content.
+BUDGET_SAFETY_MARGIN = 0.05
+
+
+def context_ceiling_tokens(num_ctx):
+    """Tokens a prompt may occupy before the provider starts dropping evidence.
+
+    C-007, corrected: a prompt is read IN FULL until it reaches a ceiling at
+    ``num_ctx / 2``, and only then is it truncated. It is **not** halved
+    unconditionally — that was an earlier, withdrawn reading of three data points that
+    all happened to sit above the ceiling.
+    """
+    return int(num_ctx) // 2
+
+
+def derive_budget_chars(num_ctx, density=CHARS_PER_TOKEN_WORST_CASE,
+                        overhead=PROMPT_RENDER_OVERHEAD, margin=BUDGET_SAFETY_MARGIN):
+    """The experiment-B character budget, derived rather than chosen.
+
+    The budget governs **evidence characters selected by rule MS-1**, not the size of
+    the finished prompt. Those differ by the rendering overhead, and getting that
+    backwards would push the prompt past the ceiling — truncating the matched subset
+    and silently reintroducing the asymmetry experiment B exists to remove.
+
+    See eval/SELECTION-RULE.md §3a for the derivation in prose.
+    """
+    ceiling = context_ceiling_tokens(num_ctx)
+    prompt_chars = ceiling * density * (1.0 - margin)
+    return int(prompt_chars / overhead)
 
 
 def context_check(record):
@@ -659,27 +815,31 @@ def context_check(record):
     unnoticed. The token estimate is crude by design and is labelled as an estimate.
     """
     measured = record.get("tokens", {}).get("input")
-    estimate = max(1, record["prompt_chars"] // CHARS_PER_TOKEN_ESTIMATE)
+    derived = max(1, int(record["prompt_chars"] / CHARS_PER_TOKEN_MEASURED))
     out = {
         # MEASURED: counted by this process or reported by the provider.
         "prompt_chars_measured": record["prompt_chars"],
         "input_tokens_measured": measured,
         "input_tokens_measured_source": "provider prompt_eval_count",
         "context_window_configured": None,
-        # ESTIMATED: derived from a heuristic. Never a token count.
-        "prompt_tokens_estimated": estimate,
-        "estimate_basis": (
-            "%d characters per token; a crude heuristic, not a tokenizer. Used only to "
-            "raise the question of coverage, never as a token count."
-            % CHARS_PER_TOKEN_ESTIMATE
+        "context_ceiling_tokens": None,
+        # DERIVED: from a density measured on this model and build. Not a token count,
+        # and not a general fact about tokenizers.
+        "prompt_tokens_derived": derived,
+        "derivation_basis": (
+            "prompt_chars / %.2f chars-per-token, a density MEASURED on real evidence "
+            "for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 "
+            "(C-007). Derived, not measured directly, and specific to that setup."
+            % CHARS_PER_TOKEN_MEASURED
         ),
-        "fraction_of_bundle_read_estimated": None,
+        "fraction_of_bundle_read_derived": None,
         "truncation_suspected": None,
     }
     effective = record.get("parameters_effective") or {}
     for key in ("num_ctx", "context_length", "n_ctx"):
         if isinstance(effective.get(key), int):
             out["context_window_configured"] = effective[key]
+            out["context_ceiling_tokens"] = context_ceiling_tokens(effective[key])
             break
     if measured is None:
         out["note"] = (
@@ -687,16 +847,17 @@ def context_check(record):
             "measured and truncation cannot be checked"
         )
         return out
-    out["fraction_of_bundle_read_estimated"] = round(float(measured) / estimate, 3)
-    out["truncation_suspected"] = measured < TRUNCATION_RATIO * estimate
+    out["fraction_of_bundle_read_derived"] = round(float(measured) / derived, 3)
+    out["truncation_suspected"] = measured < TRUNCATION_RATIO * derived
     if out["truncation_suspected"]:
         out["note"] = (
-            "the provider measured %d input tokens against an ESTIMATED ~%d in the "
-            "prompt, so an estimated %.0f%% of the bundle reached the model. This "
-            "baseline did not see the whole bundle; see CONTRACT-CHANGES C-007 for what "
-            "the full-bundle comparison does and does not measure. The shortfall is "
-            "measured; the bundle total is estimated."
-            % (measured, estimate, 100.0 * out["fraction_of_bundle_read_estimated"])
+            "the provider MEASURED %d input tokens against a DERIVED ~%d in the prompt, "
+            "so about %.0f%% of the prompt reached the model. The shortfall is measured; "
+            "the prompt's token total is derived from a measured density. A prompt is "
+            "read in full below the ceiling of num_ctx/2 and truncated above it "
+            "(C-007, corrected). See C-007 for what the full-bundle comparison does and "
+            "does not measure."
+            % (measured, derived, 100.0 * out["fraction_of_bundle_read_derived"])
         )
     return out
 
@@ -913,7 +1074,7 @@ def _adapter_last_error():
 def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="replay",
                  max_chars=DEFAULT_MAX_CHARS, max_tokens=1024, now=None,
                  forbidden_terms=(), strict=False, parameters=None, clock=time.monotonic,
-                 freeze=None, experiment="A", budget_chars=None):
+                 freeze=None, experiment="A", budget_chars=None, with_inventory=True):
     """Build the prompt, make EXACTLY ONE model call, and return the baseline record.
 
     ``experiment`` is "A" (full bundle, as much as fits — CONTRACT-CHANGES C-007) or "B"
@@ -926,7 +1087,10 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         if not budget_chars:
             raise ValueError("experiment B needs a declared budget_chars")
         bundle, subset_manifest = select_subset(bundle, budget_chars)
-    prompt, prompt_info = build_prompt(bundle, max_chars=max_chars)
+    # Derived from `bundle`, which IS the matched subset in experiment B. Never from
+    # the full bundle there: see build_inventory.
+    inventory = build_inventory(bundle) if with_inventory else None
+    prompt, prompt_info = build_prompt(bundle, max_chars=max_chars, inventory=inventory)
 
     # Answer leakage is checked BEFORE the call. A prompt that names the scenario, its
     # family or its ground truth measures nothing, so the run is abandoned, not recorded.
@@ -1001,6 +1165,13 @@ def run_baseline(bundle_dir, scenario_id, complete_fn, run_id=None, adapter="rep
         ),
         "selection_rule": SELECTION_RULE_ID if experiment == "B" else None,
         "subset_manifest": subset_manifest,
+        "inventory": inventory,
+        "inventory_basis": (
+            None if inventory is None else
+            ("the matched subset — identical to the agent arm's" if experiment == "B"
+             else "the full bundle; in experiment A the arms legitimately see "
+                  "different evidence, so their inventories differ (C-007)")
+        ),
         "evidence_bundle": count_bundle(bundle),
         "leakage_check": {
             "terms_checked": terms,
@@ -1124,8 +1295,11 @@ def build_parser():
                              "(eval/SELECTION-RULE.md). Reported separately, never merged."
                              % SELECTION_RULE_ID)
     parser.add_argument("--budget-chars", type=int, default=None,
-                        help="experiment B only: the character budget rule %s selects within"
+                        help="experiment B: the character budget rule %s selects within. "
+                             "Omit to derive it from --context-length (SELECTION-RULE §3a)."
                              % SELECTION_RULE_ID)
+    parser.add_argument("--no-inventory", dest="inventory", action="store_false",
+                        help="omit the read-only inventory from the prompt")
     parser.add_argument("--write-subset", default=None, metavar="DIR",
                         help="experiment B: materialise the selected subset under DIR so the "
                              "agent arm can be pointed at the same bytes")
@@ -1181,10 +1355,20 @@ def main(argv=None):
     }
 
     if args.experiment == "B" and not args.budget_chars:
-        print("experiment B needs --budget-chars: rule %s selects within a declared "
-              "budget, and an undeclared budget is not a rule (eval/SELECTION-RULE.md §5)."
-              % SELECTION_RULE_ID, file=sys.stderr)
-        return 2
+        if not args.context_length:
+            print("experiment B needs --budget-chars, or --context-length to derive it "
+                  "from. An undeclared budget is not a rule (eval/SELECTION-RULE.md §5).",
+                  file=sys.stderr)
+            return 2
+        args.budget_chars = derive_budget_chars(args.context_length)
+        if not args.quiet:
+            print("budget derived from num_ctx %d: %d evidence chars "
+                  "(ceiling %d tokens, density %.2f worst case, render overhead %.2fx, "
+                  "margin %.0f%%) — SELECTION-RULE §3a"
+                  % (args.context_length, args.budget_chars,
+                     context_ceiling_tokens(args.context_length),
+                     CHARS_PER_TOKEN_WORST_CASE, PROMPT_RENDER_OVERHEAD,
+                     BUDGET_SAFETY_MARGIN * 100))
 
     # Pay the model-load cost before any scenario is timed, so a cold start is never
     # folded into a scenario's runtime.
@@ -1223,7 +1407,7 @@ def main(argv=None):
                 max_tokens=args.max_tokens, now=args.now,
                 forbidden_terms=terms, strict=args.strict, parameters=parameters,
                 freeze=freeze, experiment=args.experiment,
-                budget_chars=args.budget_chars,
+                budget_chars=args.budget_chars, with_inventory=args.inventory,
             )
         except PromptLeakage as exc:
             print("ANSWER LEAKAGE in %s: %s" % (bundle_dir, exc), file=sys.stderr)

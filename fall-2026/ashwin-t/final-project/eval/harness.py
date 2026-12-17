@@ -991,6 +991,63 @@ def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
     }, problems
 
 
+def load_subset_manifests(subsets_dir):
+    """Read ``<scenario_id>/subset.json`` written by the experiment-B selector.
+
+    These are what the reporting groups are derived from, so that a scenario which
+    gains or loses error-level logs changes group on its own rather than because
+    somebody remembered to edit a list.
+    """
+    manifests, problems = {}, []
+    if not subsets_dir:
+        return manifests, problems
+    if not os.path.isdir(subsets_dir):
+        return manifests, ["subset directory not found: %s (no grouping applied)" % subsets_dir]
+    for name in sorted(os.listdir(subsets_dir)):
+        path = os.path.join(subsets_dir, name, "subset.json")
+        if not os.path.exists(path):
+            continue
+        obj, error = read_json(path)
+        if error:
+            problems.append(error)
+            continue
+        if isinstance(obj, dict):
+            manifests[obj.get("scenario_id") or name] = obj
+    return manifests, problems
+
+
+#: The four reporting groups. Ashwin: keep development and held-out separate, and
+#: report scenarios without error-level logs separately from the rest, so that
+#: difficult cases are not excluded merely because the selection rule does badly on
+#: them. These are NEVER averaged together.
+GROUP_ORDER = (
+    ("dev", "zero_error"),
+    ("dev", "has_error"),
+    ("held-out", "zero_error"),
+    ("held-out", "has_error"),
+)
+
+
+def group_for(scenario, manifest):
+    """``(split, error_class)`` for one scenario, or ``None`` when it cannot be decided.
+
+    ``has_error_level_logs`` comes from the subset manifest, which records the tier
+    composition of the original bundle. Without a manifest the error class is unknown
+    and the scenario is reported as ungrouped rather than guessed into a group.
+    """
+    split = scenario.get("split")
+    if split not in ("dev", "held-out") or not isinstance(manifest, dict):
+        return None
+    flag = manifest.get("has_error_level_logs")
+    if flag is None:
+        counts = manifest.get("tier_counts")
+        if isinstance(counts, dict) and counts.get("tier1_error_total") is not None:
+            flag = counts["tier1_error_total"] > 0
+    if flag is None:
+        return None
+    return (split, "has_error" if flag else "zero_error")
+
+
 def small_set_caveat(count):
     if count <= 0:
         return "The scenario set is empty; nothing here is a measurement."
@@ -1002,8 +1059,53 @@ def small_set_caveat(count):
     )
 
 
+def build_groups(scenarios, agent_index, baseline_index, labels, manifests):
+    """The four reporting groups, each scored on its own and never averaged together."""
+    buckets = {}
+    ungrouped = []
+    for scenario in scenarios:
+        key = group_for(scenario, manifests.get(scenario["scenario_id"]))
+        if key is None:
+            ungrouped.append(scenario["scenario_id"])
+            continue
+        buckets.setdefault(key, []).append(scenario)
+
+    groups = {}
+    problems = []
+    for key in GROUP_ORDER:
+        members = buckets.get(key)
+        if not members:
+            continue
+        name = "%s/%s" % key
+        arms = {}
+        agent_report, agent_problems = evaluate_arm("agent", members, agent_index, labels)
+        arms["agent"] = agent_report
+        problems.extend(agent_problems)
+        if baseline_index:
+            baseline_report, baseline_problems = evaluate_arm(
+                "baseline", members, baseline_index, labels)
+            arms["baseline"] = baseline_report
+            problems.extend(baseline_problems)
+        groups[name] = {
+            "split": key[0],
+            "error_class": key[1],
+            "scenarios": [item["scenario_id"] for item in members],
+            "scenario_count": len(members),
+            "caveat": small_set_caveat(len(members)),
+            "arms": arms,
+        }
+    if ungrouped:
+        problems.append(
+            "no subset manifest (or no split) for %d scenario(s): %s. They are in the "
+            "combined totals but in no reporting group."
+            % (len(ungrouped), ", ".join(sorted(ungrouped)))
+        )
+    return groups, ungrouped, problems
+
+
 def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, io_problems,
-             split, now=None, freeze=None, required_adapter=None):
+             split, now=None, freeze=None, required_adapter=None, manifests=None,
+             experiment=None):
     agent_index, agent_problems = index_runs_by_scenario(agent_runs)
     baseline_index, baseline_problems = index_runs_by_scenario(baseline_runs)
 
@@ -1024,6 +1126,7 @@ def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, i
         "split": split or "all",
         "freeze": freeze if freeze is not None else freeze_stamp(),
         "required_adapter": required_adapter,
+        "experiment": experiment,
         "scenario_set": [
             {
                 "scenario_id": scenario["scenario_id"],
@@ -1064,6 +1167,23 @@ def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, i
         "arms": arms,
         "problems": catalogue_problems + io_problems + agent_problems + baseline_problems + arm_problems,
     }
+
+    groups, ungrouped, group_problems = build_groups(
+        scenarios, agent_index, baseline_index, labels, manifests or {})
+    if groups:
+        report["groups"] = groups
+        report["group_rule"] = (
+            "split x error class, derived at report time from each scenario's subset "
+            "manifest (tier_counts.tier1_error_total), never hard-coded. These groups "
+            "are NEVER averaged together."
+        )
+        report["ungrouped_scenarios"] = ungrouped
+        report["caveats"].insert(0, (
+            "This set spans %d reporting groups. The per-arm totals below are a UNION "
+            "across groups and must not be quoted as a result — read 'groups'."
+            % len(groups)
+        ))
+    report["problems"].extend(group_problems)
     return report
 
 
@@ -1175,8 +1295,39 @@ def render_text(report):
         out("! " + caveat)
     out("")
 
+    _render_arms(report["arms"], out)
+
+    if report.get("groups"):
+        out("#" * 72)
+        out("REPORTING GROUPS — scored separately and NEVER averaged together")
+        out("%s" % report["group_rule"])
+        out("#" * 72)
+        for name, group in report["groups"].items():
+            out("")
+            out("@" * 72)
+            out("GROUP %s   (%d scenario(s): %s)"
+                % (name, group["scenario_count"], ", ".join(group["scenarios"])))
+            out("! " + group["caveat"])
+            out("@" * 72)
+            _render_arms(group["arms"], out)
+        if report.get("ungrouped_scenarios"):
+            out("Ungrouped (no subset manifest): %s"
+                % ", ".join(report["ungrouped_scenarios"]))
+        out("")
+
+    if report["problems"]:
+        out("PROBLEMS (%d) — things the harness could not read or had to interpret:" % len(report["problems"]))
+        for problem in report["problems"]:
+            out("   - %s" % problem)
+    else:
+        out("No problems reported.")
+    out("")
+    return "\n".join(lines)
+
+
+def _render_arms(arms, out):
     for arm_name in ("agent", "baseline"):
-        arm = report["arms"].get(arm_name)
+        arm = arms.get(arm_name)
         if arm is None:
             continue
         out("=" * 72)
@@ -1249,15 +1400,6 @@ def render_text(report):
         out("   runs that hit a budget        : %d" % steps["runs_that_hit_a_budget"])
         out("")
 
-    if report["problems"]:
-        out("PROBLEMS (%d) — things the harness could not read or had to interpret:" % len(report["problems"]))
-        for problem in report["problems"]:
-            out("   - %s" % problem)
-    else:
-        out("No problems reported.")
-    out("")
-    return "\n".join(lines)
-
 
 # ------------------------------------------------------------------------- cli
 
@@ -1282,6 +1424,11 @@ def build_parser():
                         help="write a blank label file per run into DIR and exit; never overwrites")
     parser.add_argument("--now", default=None, help="timestamp to record (kept out of the clock for tests)")
     parser.add_argument("--quiet", action="store_true", help="write the JSON report but print nothing")
+    parser.add_argument("--subsets", default=None, metavar="DIR",
+                        help="experiment B subset directories; the four reporting groups "
+                             "are derived from the subset manifests found here")
+    parser.add_argument("--experiment", default=None, choices=["A", "B"],
+                        help="label the report with the experiment it belongs to")
     parser.add_argument("--freeze-id", default=None,
                         help="human label for the freeze this result was produced under; the "
                              "fingerprint over the rubric and the code is recorded regardless")
@@ -1314,7 +1461,8 @@ def main(argv=None):
         return 0 if (written or skipped) else 3
 
     labels, label_problems = load_labels(args.labels)
-    io_problems = io_problems + label_problems
+    manifests, manifest_problems = load_subset_manifests(args.subsets)
+    io_problems = io_problems + label_problems + manifest_problems
 
     if not scenarios:
         message = (
@@ -1347,6 +1495,7 @@ def main(argv=None):
         scenarios, agent_runs, baseline_runs, labels,
         catalogue_problems, io_problems, args.split, now=args.now,
         freeze=freeze_stamp(args.freeze_id), required_adapter=args.require_adapter,
+        manifests=manifests, experiment=args.experiment,
     )
 
     out_path = args.out or os.path.join(PROJECT_ROOT, "results", "eval-%s.json" % (args.split or "all"))

@@ -235,50 +235,97 @@ def scrub(text, run_dir=None):
             tokens.append(token)
     return " ".join(tokens)
 
-def build_prompt(evidence, journal, step, step_budget):
+def build_prompt(evidence, journal, step, step_budget, inventory=None):
     """Render the state of the investigation as a prompt.
 
     The replay adapter ignores this entirely -- that is what makes replay
-    deterministic -- but it has to be real, because the `anthropic` adapter
-    reads it and because a prompt nobody can inspect is not reviewable.
+    deterministic -- but it has to be real, because the live adapters read it
+    and because a prompt nobody can inspect is not reviewable.
 
     NO SCENARIO IDENTITY MAY ENTER THIS FUNCTION. It takes no scenario_id, on
     purpose, so that the identity of the failure cannot be rendered here even
     by accident. Telling the model it is working on "stale-cache-01" hands it
     the answer family before it reads a single log line, and on a trap
     scenario -- where the alert deliberately names the wrong subsystem -- it
-    destroys the trap outright. Every number the evaluation produces would be
-    measuring the label, not the agent. The run still records scenario_id in
-    the manifest for scoring (CONTRACT.md 2.5); it simply never reaches a
-    prompt.
+    destroys the trap outright. The run still records scenario_id in the
+    manifest for scoring (CONTRACT.md 2.5); it simply never reaches a prompt.
+    A "sanitised" family label is no better: it leaks exactly as much.
 
-    The framing below is therefore deliberately neutral: it says what the job
-    is and what the rules are, and nothing about which failure this is. Note
-    that it must not be replaced with a "sanitised" label either -- a family
-    name like "cache problem" leaks exactly as much as the id does.
+    `inventory` is agent.tools.run_inventory output: which services have
+    logs, which traces exist, how many deploys there are. A directory
+    listing, not an answer. Withholding it is what broke the first live run
+    -- the model could not know what existed, invented "service_name" and
+    "tp-0001", and died on a tool error. Showing what is there is not the
+    same as showing what is wrong.
+
+    EVERY EXAMPLE BELOW USES A REAL VALUE OR NO VALUE AT ALL. No angle
+    brackets, no "service_name", nothing shaped like a slot to fill. That is
+    the specific defect this prompt is written against.
     """
+    inventory = inventory or {"services": [], "trace_ids": [], "deploy_count": 0}
+    services = list(inventory.get("services") or [])
+    trace_ids = list(inventory.get("trace_ids") or [])
+    deploy_count = int(inventory.get("deploy_count") or 0)
+
     lines = [
         "You are TraceCase. You are investigating a failure in a service.",
         "You do not know what the failure is or which part of the system is",
         "at fault. Work it out from the evidence, and cite what you rely on.",
         "Step %d of %d." % (step, step_budget),
         "",
-        "You may call only these read-only tools; anything else is refused:",
+        "WHAT THIS RUN CONTAINS (a directory listing, not an answer):",
+        "  services with logs: %s" % (", ".join(services) if services else "(none)"),
+        "  traces captured:    %s" % (", ".join(trace_ids) if trace_ids else "(none)"),
+        "  deploy events:      %d" % deploy_count,
+        "",
+        "TOOLS. All are read-only. EVERY ONE WORKS WITH NO ARGUMENTS:",
     ]
     for name in policy.ALLOWED_TOOL_NAMES:
-        lines.append("  - %s: %s" % (name, policy.ALLOW_LIST[name]["summary"]))
+        entry = policy.ALLOW_LIST[name]
+        lines.append("  - %s: %s" % (name, entry["summary"]))
+        lines.append('      with {} it %s.' % entry["no_args"])
+        lines.append("      optional: %s" % ", ".join(entry["optional_args"]))
     lines += [
+        "  Anything not named here is refused.",
         "",
-        "Reply with ONE JSON object, one of:",
-        '  {"thought": "...", "action": {"tool": "read_logs", "args": {...}}}',
-        '  {"thought": "...", "conclude": {"diagnosis": "...",',
-        '     "claims": [{"text": "...", "cites": ["ev-0001"]}],',
-        '     "action": {"name": "...", "target": "...", "params": {}}}}',
-        '  {"thought": "...", "abstain": {"reason": "..."}}',
+        "Use only values that appear in the listing above. Do not invent a",
+        "service name or a trace id. If you are unsure what to ask for, call",
+        "the tool with no arguments and look at what comes back.",
         "",
-        "Every claim must cite evidence_ids you have actually been shown.",
-        "A conclusion whose citations do not check out is rejected and you",
-        "keep investigating. Abstain if the evidence does not identify a cause.",
+        "Reply with ONE JSON object, in one of these forms:",
+    ]
+
+    # Concrete, runnable examples built from this run's own inventory. If the
+    # run turns out to be empty, fall back to the zero-argument call, which is
+    # valid for every tool and cannot be mis-copied.
+    lines.append(
+        '  {"thought": "why I am doing this",'
+        ' "action": {"tool": "read_deploys", "args": {}}}'
+    )
+    if services:
+        lines.append(
+            '  {"thought": "why I am doing this",'
+            ' "action": {"tool": "read_logs", "args": {"service": "%s"}}}' % services[0]
+        )
+    if trace_ids:
+        lines.append(
+            '  {"thought": "why I am doing this",'
+            ' "action": {"tool": "query_traces", "args": {"trace_id": "%s"}}}'
+            % trace_ids[0]
+        )
+    cite = evidence[0]["evidence_id"] if evidence else "ev-0001"
+    lines += [
+        '  {"thought": "why I am concluding", "conclude": {',
+        '     "diagnosis": "one sentence naming the cause",',
+        '     "claims": [{"text": "one assertion", "cites": ["%s"]}],' % cite,
+        '     "action": {"name": "revert_deploy", "target": "an id you have seen",',
+        '                "params": {}}}}',
+        '  {"thought": "why I cannot tell", "abstain": {"reason": "what is missing"}}',
+        "",
+        "Every claim must cite evidence_ids you have actually been shown, from",
+        "the list below. A conclusion whose citations do not check out is",
+        "rejected and you keep investigating. Abstain if the evidence does not",
+        "identify a cause.",
         "",
         "Evidence collected so far (%d records):" % len(evidence),
     ]
@@ -373,6 +420,18 @@ def run(
     if degrade_reason:
         journal.append(scrub("model adapter degraded to replay: %s" % degrade_reason, run_dir))
 
+    # The run inventory is read once: it is a directory listing and cannot
+    # change under us mid-run (the tools are read-only). Scrubbed as a
+    # backstop -- run_inventory only reads names from INSIDE the run folder,
+    # so it structurally cannot pick up the scenario id, but a value that
+    # somehow carried a path or the folder name must not reach a prompt.
+    inventory = tools_pkg.run_inventory(run_dir)
+    inventory = {
+        "services": [scrub(name, run_dir) for name in inventory["services"]],
+        "trace_ids": [scrub(tid, run_dir) for tid in inventory["trace_ids"]],
+        "deploy_count": inventory["deploy_count"],
+    }
+
     started_clock = clock()
     while True:
         # --- stop checks happen BEFORE the step is spent -------------------
@@ -387,7 +446,9 @@ def run(
         step_record = {"step": steps_used, "at": now()}
 
         # --- observe -------------------------------------------------------
-        prompt = build_prompt(evidence, journal, steps_used, step_budget)
+        prompt = build_prompt(
+            evidence, journal, steps_used, step_budget, inventory=inventory
+        )
 
         # --- decide --------------------------------------------------------
         reply = model_module.complete(

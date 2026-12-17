@@ -426,3 +426,57 @@ thought, and every new action name now needs a line in the mapping before it can
 is the price of the table being a declaration rather than a guess. The check is still existence and kind
 only: a well-typed, grounded, catastrophic action passes it, and the person at the gate is the control
 for that. The Gap Account says so.
+
+---
+
+## C-009 — the agent's own prompt outgrows the context window
+
+**Raised by:** the supervisor, 2026-12-17, from the second live run
+(`evidence/runs/dev-stale-cache-01-live-02`, preserved).
+**Status:** open. **This blocks the evaluation and must be settled before the freeze.**
+
+**What happened.** The second live run collected 116 evidence records, hit the step budget, and
+produced no proposal. Per-step wall times:
+
+| step | gap | |
+|---|---|---|
+| 1–7 | 6–16 s each | normal |
+| **8** | **2904 s** | **48 minutes for one step** |
+| 9 | 884 s | 15 minutes |
+| 10–12 | ~65 s each | |
+
+**Total 4,100 s — 68.3 minutes for one scenario.**
+
+**The cause.** `build_prompt` embeds every collected EvidenceRecord, truncated to 400 characters each.
+At 116 records that is ~46,000 characters of evidence alone. Measured density on this evidence is 2.26
+chars/token (C-007), so the prompt is ~20,000 tokens against a **4,096-token ceiling** at the agent
+arm's `num_ctx` of 8192 — about five times over.
+
+**This explains both failure modes in that run, which I had been treating as two problems:**
+
+1. **Five `noop` steps** — "no action in model reply". The instruction block telling the model to emit
+   an action was being truncated away. The model was not refusing to act; it never saw the request.
+2. **`read_deploys` four times, each thinking "To start the investigation…"** — the journal of what had
+   already been done was truncated away too. The model was not looping; at step 4 it genuinely was
+   starting, as far as it could see.
+
+Both looked like reasoning failures and were a context failure. That is the same mistake C-007
+describes on the baseline side, and I did not think to check whether the agent arm had it too.
+
+**Consequences for the evaluation, stated plainly.** At 68 minutes per scenario, 11 development
+scenarios is 12.5 hours and 18 scenarios across two arms is not achievable in the time remaining. Any
+plan that assumes otherwise is wishful.
+
+**Options, none yet chosen.**
+
+1. **Budget the agent's prompt.** Give `build_prompt` a character budget derived from the measured
+   ceiling, and decide what to drop when evidence exceeds it — oldest records, or a summary of them.
+   Dropping evidence from the prompt changes what the agent can reason over and must be declared.
+2. **Raise the agent arm's `num_ctx`.** 32768 buys a 16,384-token ceiling, but C-007 measured 99.7 s
+   per call at that size, so a 12-step run costs ~20 minutes before any truncation.
+3. **Reduce the step budget**, accepting shallower investigations.
+4. **Fewer scenarios**, reported honestly as a smaller evaluation.
+
+**What must not happen:** reporting results from runs whose prompts were silently truncated. Every
+number from the second live run is a number about a truncated prompt, and nothing in the manifest said
+so. Whatever option is taken, the prompt size and whether it fit must be recorded per step.

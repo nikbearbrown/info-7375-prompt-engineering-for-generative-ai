@@ -25,24 +25,40 @@ EXIT_CHECK_FAILED = 4  # the checker rejected the result
 # `read_only` is carried explicitly rather than assumed so that the dispatcher
 # can assert it at call time: a future tool that forgets to be read-only is
 # refused by the same code path that refuses an unknown name.
+# `summary`, `no_args` and `optional_args` are what the prompt renders. They
+# live here, as data, for the same reason the allow-list does: the description
+# of a tool should be reviewable next to the permission to call it.
+#
+# NOTE ON WORDING. The summaries used to read "logs/<service>.log" and
+# "traces/<trace_id>.json". That angle-bracket form is a substitution
+# template, and the first live model read it as one: it called read_logs with
+# service="service_name" -- a placeholder, not a service -- and the run died
+# with stop_reason tool_error after three steps. Nothing here may look like a
+# slot to fill. Concrete values come from the run inventory at prompt time.
 ALLOW_LIST = {
     "read_logs": {
         "module": "agent.tools.read_logs",
         "read_only": True,
         "kind": "log_line",
-        "summary": "Read JSONL log lines from logs/<service>.log in a run folder.",
+        "summary": "Read log lines emitted by one service.",
+        "no_args": "reads the 'api' service from the start",
+        "optional_args": ("service", "level", "contains", "start_line", "limit"),
     },
     "query_traces": {
         "module": "agent.tools.query_traces",
         "read_only": True,
         "kind": "trace_span",
-        "summary": "Read spans from traces/<trace_id>.json in a run folder.",
+        "summary": "Read spans from the request traces this run captured.",
+        "no_args": "returns the spans of every trace in the run",
+        "optional_args": ("trace_id", "name_contains", "min_duration_ms", "limit"),
     },
     "read_deploys": {
         "module": "agent.tools.read_deploys",
         "read_only": True,
         "kind": "deploy_event",
-        "summary": "Read deploy events from deploys/deploys.json in a run folder.",
+        "summary": "Read the deploy history for this run.",
+        "no_args": "returns the entire deploy history",
+        "optional_args": ("service", "since", "until", "limit"),
     },
 }
 
