@@ -1,4 +1,5 @@
-"""heldout.kit: the seeded draw and the blind labeling kit (heldout/RULES.md "The draw", "The kit").
+"""heldout.kit: the seeded draw and the blind labeling kit (heldout/RULES.md "The draw", "The kit", and the
+2026-12-17 amendment: 20 postings, 10/6/4, no top-ups, a three-column answer sheet, heldout/kit-20/).
 Written before the code. Uses constructed captures in a temp root; no network.
 """
 import csv
@@ -13,6 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261217
+SIZES = {"A": 10, "B": 6, "C": 4}
+KIT = "heldout/kit-20"
+SEALED = "heldout/sealed/mapping-20.json"
 
 
 def kit_mod():
@@ -99,10 +103,10 @@ class Base(unittest.TestCase):
         return self.k.build(self.root, self.C1_RUN, self.C2_RUN)
 
     def sealed(self):
-        return json.loads((self.root / "heldout/sealed/mapping.json").read_text(encoding="utf-8"))
+        return json.loads((self.root / SEALED).read_text(encoding="utf-8"))
 
     def kit_text(self):
-        return (self.root / "heldout/kit/KIT.md").read_text(encoding="utf-8")
+        return (self.root / KIT / "KIT.md").read_text(encoding="utf-8")
 
 
 class Draw(Base):
@@ -112,9 +116,9 @@ class Draw(Base):
         pool_b = sorted(k for k in listed if k not in self.memory["postings"])
         pool_c = sorted(k for k in self.pool_c if k in listed)
         rng = random.Random(SEED)
-        a = rng.sample(pool_a, min(20, len(pool_a)))
-        b = pool_b if len(pool_b) <= 10 else rng.sample(pool_b, 10)
-        c = rng.sample(pool_c, min(5, len(pool_c)))
+        a = rng.sample(pool_a, min(SIZES["A"], len(pool_a)))
+        b = pool_b if len(pool_b) <= SIZES["B"] else rng.sample(pool_b, SIZES["B"])
+        c = rng.sample(pool_c, min(SIZES["C"], len(pool_c)))
         kit = a + b + c
         rng.shuffle(kit)
         return kit, set(a), set(b), set(c)
@@ -131,7 +135,8 @@ class Draw(Base):
     def test_group_sizes(self):
         self.build()
         groups = [e["group"] for e in self.sealed()["kit"].values()]
-        self.assertEqual((groups.count("A"), groups.count("B"), groups.count("C")), (20, 10, 5))
+        self.assertEqual((groups.count("A"), groups.count("B"), groups.count("C")), (10, 6, 4))
+        self.assertEqual(self.sealed()["shortfall"], {})
 
     def test_known_postings_never_enter_b_and_unlisted_pool_keys_never_enter_c(self):
         self.build()
@@ -141,7 +146,7 @@ class Draw(Base):
             if e["group"] == "C":
                 self.assertIn(int(e["key"].rsplit(":", 1)[1]), range(100, 110))
 
-    def test_b_takes_all_when_ten_or_fewer(self):
+    def test_b_takes_all_when_six_or_fewer(self):
         self.c1[("greenhouse", "faire")] = [self.gh(i, "x") for i in range(900, 903)]
         self.c1[("ashby", "poshmark")] = []
         self.write_all()
@@ -153,16 +158,26 @@ class Draw(Base):
         self.write_all(statuses={"stitchfix": 503})
         self.build()
         a = [e["key"] for e in self.sealed()["kit"].values() if e["group"] == "A"]
-        self.assertEqual(len(a), 15)
+        self.assertEqual(len(a), 10)
         self.assertTrue(all(":renttherunway:" in k for k in a))
+
+    def test_a_short_group_is_recorded_and_never_topped_up(self):
+        self.c1[("greenhouse", "instacart")] = [self.gh(i, "x") for i in (100, 101, 120)]   # 2 pool keys listed
+        self.write_all()
+        self.build()
+        groups = [e["group"] for e in self.sealed()["kit"].values()]
+        self.assertEqual((groups.count("A"), groups.count("B"), groups.count("C")), (10, 6, 2))
+        self.assertEqual(self.sealed()["shortfall"], {"C": 2})
+        seal = json.loads((self.root / KIT / "SEAL.json").read_text(encoding="utf-8"))
+        self.assertEqual((seal["postings"], seal["shortfall_total"]), (18, 2))
 
     def test_the_build_is_deterministic(self):
         self.build()
-        first = (self.kit_text(), (self.root / "heldout/sealed/mapping.json").read_bytes())
-        shutil.rmtree(self.root / "heldout/kit")
-        shutil.rmtree(self.root / "heldout/sealed")
+        first = (self.kit_text(), (self.root / SEALED).read_bytes())
+        shutil.rmtree(self.root / KIT)
+        (self.root / SEALED).unlink()
         self.build()
-        self.assertEqual(first, (self.kit_text(), (self.root / "heldout/sealed/mapping.json").read_bytes()))
+        self.assertEqual(first, (self.kit_text(), (self.root / SEALED).read_bytes()))
 
 
 class Blindness(Base):
@@ -196,20 +211,21 @@ class Blindness(Base):
 
     def test_the_mapping_is_sealed_outside_git_and_only_its_hash_is_in_the_kit_folder(self):
         self.build()
-        seal = json.loads((self.root / "heldout/kit/SEAL.json").read_text(encoding="utf-8"))
-        mapping_bytes = (self.root / "heldout/sealed/mapping.json").read_bytes()
+        seal = json.loads((self.root / KIT / "SEAL.json").read_text(encoding="utf-8"))
+        mapping_bytes = (self.root / SEALED).read_bytes()
         self.assertEqual(seal["sealed_mapping_sha256"], sha(mapping_bytes))
-        for f in (self.root / "heldout/kit").iterdir():
+        self.assertEqual(seal["sealed_mapping_path"], SEALED)
+        for f in (self.root / KIT).iterdir():
             content = f.read_text(encoding="utf-8")
             for e in self.sealed()["kit"].values():
                 self.assertNotIn(e["key"], content)
-        ignored = subprocess.run(["git", "check-ignore", "-q", str(ROOT / "heldout/sealed/mapping.json")],
+        ignored = subprocess.run(["git", "check-ignore", "-q", str(ROOT / SEALED)],
                                  cwd=ROOT, capture_output=True)
         self.assertEqual(ignored.returncode, 0, "heldout/sealed/ must be git-ignored")
 
     def test_the_seal_does_not_reveal_group_sizes(self):
         self.build()
-        seal = (self.root / "heldout/kit/SEAL.json").read_text(encoding="utf-8").lower()
+        seal = (self.root / KIT / "SEAL.json").read_text(encoding="utf-8").lower()
         for word in ("group", "pool", '"a"', '"b"', '"c"'):
             self.assertNotIn(word, seal)
 
@@ -219,6 +235,13 @@ class Refusals(Base):
         self.build()
         with self.assertRaises(self.k.KitRefused):
             self.build()
+
+    def test_the_superseded_35_posting_kit_does_not_block_the_new_one(self):
+        (self.root / "heldout/kit").mkdir(parents=True)
+        (self.root / "heldout/sealed").mkdir(parents=True)
+        (self.root / "heldout/sealed/mapping.json").write_text("{}", encoding="utf-8")
+        self.build()
+        self.assertEqual((self.root / "heldout/sealed/mapping.json").read_text(encoding="utf-8"), "{}")
 
     def test_memory_other_than_the_baseline_is_refused(self):
         self.memory["postings"]["greenhouse:faire:900"] = {"title": "Ops"}
@@ -244,34 +267,34 @@ class Refusals(Base):
 
 class AnswerSheet(Base):
     def sheet(self):
-        return self.root / "heldout/kit/answers.csv"
+        return self.root / KIT / "answers.csv"
 
     def fill(self, rows):
         with self.sheet().open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["kit_id", "label", "rubric_line", "note"])
+            w.writerow(["kit_id", "label", "note"])
             w.writerows(rows)
 
-    def test_the_blank_sheet_lists_every_kit_id_once_with_empty_labels(self):
+    def test_the_blank_sheet_has_three_columns_and_every_kit_id_once(self):
         self.build()
         with self.sheet().open(encoding="utf-8", newline="") as f:
-            rows = list(csv.DictReader(f))
-        self.assertEqual([r["kit_id"] for r in rows], [f"K{n:02d}" for n in range(1, 36)])
-        self.assertTrue(all(r["label"] == "" for r in rows))
+            rows = list(csv.reader(f))
+        self.assertEqual(rows[0], ["kit_id", "label", "note"])
+        self.assertEqual([r[0] for r in rows[1:]], [f"K{n:02d}" for n in range(1, 21)])
+        self.assertTrue(all(r[1:] == ["", ""] for r in rows[1:]))
 
     def test_check_accepts_a_complete_sheet_and_counts_labels_only(self):
         self.build()
         labels = ["fit", "fit-sponsorship-not-stated", "not-fit", "unknown"]
-        self.fill([[f"K{n:02d}", labels[n % 4], "Fit", ""] for n in range(1, 36)])
+        self.fill([[f"K{n:02d}", labels[n % 4], "short note, with a comma"] for n in range(1, 21)])
         report = self.k.check(self.root)
         self.assertTrue(report["complete"])
-        self.assertEqual(sum(report["counts"].values()), 35)
+        self.assertEqual(sum(report["counts"].values()), 20)
 
     def test_check_reports_blanks_and_refuses_bad_labels_or_ids(self):
         self.build()
-        self.assertEqual(self.k.check(self.root)["blank"], 35)
-        for bad in ([["K01", "maybe", "", ""]], [["K01", "fit", "", ""], ["K01", "fit", "", ""]],
-                    [["K99", "fit", "", ""]]):
+        self.assertEqual(self.k.check(self.root)["blank"], 20)
+        for bad in ([["K01", "maybe", ""]], [["K01", "fit", ""], ["K01", "fit", ""]], [["K99", "fit", ""]]):
             with self.subTest(bad=bad):
                 self.fill(bad)
                 with self.assertRaises(self.k.KitRefused):
@@ -280,7 +303,7 @@ class AnswerSheet(Base):
     def test_check_never_opens_the_sealed_mapping(self):
         self.build()
         shutil.rmtree(self.root / "heldout/sealed")
-        self.assertEqual(self.k.check(self.root)["blank"], 35)
+        self.assertEqual(self.k.check(self.root)["blank"], 20)
 
     def test_the_kit_code_imports_no_filter_or_evaluation(self):
         source = (ROOT / "heldout" / "kit.py").read_text(encoding="utf-8")
