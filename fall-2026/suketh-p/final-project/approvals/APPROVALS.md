@@ -288,3 +288,39 @@ Every live step and every gate decision needs the student's approval, given in t
 - All 14 postings are open. The 11 Ashby postings are on their boards' listings. The 3 Greenhouse postings each answered 200 with their own job ID.
 - The answers were checked between 12:09:32 and 12:09:38 EST. By rule 11, every approval must therefore come before 18:09:32 EST on 2026-12-17.
 - Record: `runs/2026-12-17-open-2/` (`open-status.json` and the five saved bodies) and `evidence/live/2026-12-17-open-2-console.txt`.
+
+**Gate:** decided by the student on 2026-12-17, from 12:11:29 to 12:12:12 EST. All four pages were accepted, within six hours of the check.
+
+**The student's verdicts**, received by 12:01:50 EST on 2026-12-17, word for word. They came before L2 was approved and before its pages existed. They follow the format Claude Code's message asked for: one line per label, with "accept sponsorship unknown" on an approval whose sponsorship the page marks unknown.
+
+```text
+L01: approve, accept sponsorship unknown
+L07: refuse, at least 7 years of hands on experience required mentioned.
+L11: refuse, especially required at least 3+ years of experience in Mechanical Engineering experience, Visa sponsorship allowed, but still refuse.
+L21: approve, accept sponsorship unknown
+L23: approve, accept sponsorship unknown
+L27: approve, accept sponsorship unknown
+L33: refuse, at least 8 years of hands on experience required mentioned in the Job Description as a minimum requirement.
+L35: approve, accept sponsorship unknown
+L45: approve, accept sponsorship unknown
+L49: refuse, since android applications development is primary requirement for the role.
+L52: defer
+L53: approve, accept sponsorship unknown
+L58: approve, accept sponsorship unknown
+L59: approve, accept sponsorship unknown
+```
+
+**How they reached the gate.**
+- Claude Code filled the verdicts into one `review` and one `gate-decide` command per page. A script mapped each label to its posting through `eval/sample.json`, and read each page's verdict keys and SHA-256 from `review`. Before the check, the commands were tested in a throwaway copy of the project, against L1's expired pages with the clock set inside L1's window. That test decided nothing in this project.
+- The student ran `review` and then `gate-decide` for each page in their own terminal, and pasted the output into the chat. Claude Code ran neither command in this project.
+- Every approval acknowledged the posting's sponsorship unknown, as the verdicts say.
+
+**Result** (`proposals/decisions.jsonl`, four accepted decisions; `shortlist/shortlist.json`):
+- shortlisted (9): L01, L21, L23, L27, L35, L45, L53, L58, L59;
+- refused (4): L07, L11, L33, L49;
+- deferred (1): L52.
+
+**The console**, `evidence/live/2026-12-17-open-2-gate-console.txt`, was rebuilt by Claude Code from the student's paste, received by 12:14:17 EST:
+- Each shell prompt is shown as `$ `, because the prompt held the user and machine names. The last, empty prompt is left out.
+- Each review's output is the page as `review` prints it. It starts with the page's `.md` bytes and ends with the same two lines as the paste: the SHA-256 and "To decide".
+- Each `gate-decide` output equals the paste line for line. It also equals the command's own printing of the decision recorded in `proposals/decisions.jsonl`.

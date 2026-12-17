@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-15, 20:24 EST)
+## Where it stands (2026-12-17, 12:17 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14: 383 tests ([log](evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
@@ -31,12 +31,10 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt));
   - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)).
 - **Stranger run.** On 2026-12-15, a classmate who did not help build Fine Print followed this README from a clean copy at commit `2232bbc2` with Python 3.13.3. Every command printed what this README says. Running the replay again with the same run ID was refused, as designed, so the README now shows which value to change for a second run ([STRANGER-RUN.md](STRANGER-RUN.md)).
-- **Open-status check.** On 2026-12-15 at 20:03 EST, with the student's approval, 5 requests found all 14 postings that need a verdict still open ([runs/2026-12-15-open-1/open-status.json](runs/2026-12-15-open-1/open-status.json); the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md)). Fine Print then made the four review pages ([proposals/](proposals/)).
-
-**Not run yet:**
-- **The gate session.** The student's verdicts on the 14 postings: L45, the one that came out worth a look, and the 13 that came out needs a person.
-  - They must come before 02:02 EST on 2026-12-16, six hours after the check.
-  - 13 of the 14 carry a sponsorship unknown, which the student must acknowledge before that posting can be shortlisted.
+- **Open-status checks.** Two, each approved by the student and limited to 5 read-only requests ([approvals/APPROVALS.md](approvals/APPROVALS.md)):
+  - L1, on 2026-12-15 at 20:03 EST: all 14 postings that need a verdict were open ([runs/2026-12-15-open-1/open-status.json](runs/2026-12-15-open-1/open-status.json)). Its four review pages expired on 2026-12-16 at 20:03 EST with no decision.
+  - L2, on 2026-12-17 at 12:09 EST: all 14 were still open ([runs/2026-12-17-open-2/open-status.json](runs/2026-12-17-open-2/open-status.json)). Fine Print then made four new review pages ([proposals/](proposals/)).
+- **Gate session.** On 2026-12-17 the student gave a verdict on each of the 14 postings, then ran each page's `review` and `gate-decide` in their own terminal, from 12:11 to 12:12 EST. All four decisions were accepted: 9 postings shortlisted, 4 refused and 1 deferred ([shortlist/shortlist.json](shortlist/shortlist.json), [proposals/decisions.jsonl](proposals/decisions.jsonl)). Every shortlisted posting has a sponsorship unknown, which the student accepted. Their verdicts, word for word, and how they reached the gate are in [approvals/APPROVALS.md](approvals/APPROVALS.md).
 
 ## What changed since the October pitch
 
@@ -74,7 +72,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 
 ## Get it: this folder only
 
-The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 13 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
+The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 16 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print
@@ -165,13 +163,14 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `INTERFACE.md`: the interfaces, with dated change notes.
 - `persona/`: Alex.
 - `contract/field-rules.json` and `labels/conventions.json`: the student's answers, as data the code reads.
-- `runs/`: the capture, the controlled-failure runs, every live run with its saved replies, and the deliberate cases' run.
+- `runs/`: the capture, the controlled-failure runs, every live run with its saved replies, the deliberate cases' run and the two open-status checks.
 - `state/`: which postings each split has read, and the model calls made each day.
 - `eval/`: the sample, the controlled-failure casebook, the deliberate cases, the prompt log, the development scores (`DEV-1.md` to `DEV-3.md`), the frozen prompt, the held-out report (`REPORT.md`) and what the evaluation can and cannot show (`LIMITS.md`).
 - `design/`: Claude Code's design and the build plans that the code cites, copied in on 2026-12-15 ([design/README.md](design/README.md)).
 - `labels/`: the labelling page, the label template and the student's labels (`labels.tsv`).
 - `approvals/`: each request and the student's approval for each live step.
-- `proposals/`: the gate's review pages and, once the student decides, the log of every decision.
+- `proposals/`: the gate's review pages and the log of every decision (`decisions.jsonl`).
+- `shortlist/`: the postings the student approved at the gate (`shortlist.json`).
 - `STRANGER-RUN.md`: the stranger run, with the walkthrough word for word.
 - `evidence/test-runs/`: every test run's log.
 - `packet/`: the packet documents written so far.
