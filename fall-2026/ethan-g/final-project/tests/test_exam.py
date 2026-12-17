@@ -178,12 +178,13 @@ class TestPlanting(unittest.TestCase):
     def test_each_operation_breaks_what_it_says(self):
         df = table()
         with tempfile.TemporaryDirectory() as d:
-            plan = {"spec": SPEC, "not_applicable": [], "plantings": [
-                {"op": "negative_value", "columns": ["fare_amount"], "reason": "x"},
-                {"op": "order_violation", "columns": [P, D], "reason": "x"},
-                {"op": "missing_value", "columns": ["trip_distance"], "reason": "x"},
-                {"op": "out_of_range", "columns": ["trip_distance"], "reason": "x"}]}
-            key = {k["op"]: k for k in exam.plant(df, plan, seed=3, out=Path(d))["plantings"]}
+            plan = full_plan()                    # a partial plan would be refused by the plan check, as it should be
+            plan["plantings"].append({"op": "out_of_range", "columns": ["trip_distance"], "reason": "x"})
+            ks = exam.plant(df, plan, seed=3, out=Path(d))["plantings"]
+            key = {k["op"]: k for k in ks if k["columns"] in ([c] for c in ("fare_amount", "trip_distance"))
+                   or k["op"] == "order_violation"}
+            key["negative_value"] = next(k for k in ks if k["op"] == "negative_value" and k["columns"] == ["fare_amount"])
+            key["missing_value"] = next(k for k in ks if k["op"] == "missing_value" and k["columns"] == ["trip_distance"])
             neg = pd.read_parquet(Path(d) / key["negative_value"]["file"])
             self.assertTrue((neg.loc[key["negative_value"]["rows"], "fare_amount"] < 0).all())
             order = pd.read_parquet(Path(d) / key["order_violation"]["file"])
@@ -246,21 +247,16 @@ schema = pa.DataFrameSchema(
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             df.to_parquet(d / "clean.parquet", index=False)
-            plan = {"spec": SPEC, "not_applicable": [], "plantings": [
-                {"op": "negative_value", "columns": ["fare_amount"], "reason": "x"},
-                {"op": "order_violation", "columns": [P, D], "reason": "x"},
-                {"op": "missing_value", "columns": ["trip_distance"], "reason": "x"},
-                {"op": "duplicate_rows", "columns": [], "reason": "x"},
-                {"op": "wrong_type", "columns": ["fare_amount"], "reason": "x"},
-                {"op": "out_of_range", "columns": ["trip_distance"], "reason": "x"}]}
+            plan = full_plan()                    # the full baseline, plus one extra these checks have no rule for
+            plan["plantings"].append({"op": "out_of_range", "columns": ["trip_distance"], "reason": "x"})
             exam.plant(df, plan, 5, d / "planted")
             (d / "checks.py").write_text(self.CHECKS)
             res = score.score(d / "checks.py", d / "clean.parquet", d / "planted")
             self.assertTrue(res["clean"]["pass"])
-            v = {p["op"]: p["verdict"] for p in res["plantings"]}
-            for op in ("negative_value", "order_violation", "missing_value", "duplicate_rows", "wrong_type"):
-                self.assertEqual(v[op], "CAUGHT", op)
-            self.assertEqual(v["out_of_range"], "MISSED")       # no upper bound in these checks
+            for p in res["plantings"]:
+                want = "MISSED" if p["op"] == "out_of_range" else "CAUGHT"   # no upper bound in these checks
+                self.assertEqual(p["verdict"], want, (p["op"], p["columns"]))
+            self.assertEqual(res["total"], 16)
             self.assertFalse(res["all_caught"])
             self.assertNotIn("reason", json.dumps(res))          # nothing from the plan reaches the marking
 
@@ -270,8 +266,7 @@ schema = pa.DataFrameSchema(
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             df.to_parquet(d / "clean.parquet", index=False)
-            exam.plant(df, {"spec": SPEC, "not_applicable": [], "plantings": [
-                {"op": "negative_value", "columns": ["fare_amount"], "reason": "x"}]}, 5, d / "planted")
+            exam.plant(df, full_plan(), 5, d / "planted")
             (d / "checks.py").write_text("import pandera.pandas as pa\n"
                                          "schema = pa.DataFrameSchema({'fare_amount': pa.Column(float, "
                                          "pa.Check(lambda s: s.nonexistent() > 0))})\n")
