@@ -16,3 +16,6 @@ dbt_compare/.user.yml
 
 # planted copies are data (made from the development sample): the plan and answer key are kept, the copies are not
 runs/*/exam/planted-*/*.parquet
+
+# the source PDFs are downloaded by hand from nyc.gov (see docs_index/MANIFEST.json); the passages built from them are committed
+docs_source/
