@@ -5,7 +5,7 @@ runs the way a TA would run it (python3 -I, a separate process). These tests bui
 git clone in a temporary folder (no network), so commit-pinned GitHub links can be opened
 with git, the way the real check opens commit-pinned links to earlier work. Carried from JS5
 (commit 41098bdf) on 2026-12-17 with only this docstring changed. After the read-only review
-that day, Claude Code added two imports and three tests, marked where they start."""
+that day, Claude Code added two imports and four tests, marked where they start."""
 
 import importlib.util
 import json
@@ -202,6 +202,17 @@ class PacketLinksTest(unittest.TestCase):
         code, out, _ = self.check()
         self.assertEqual(code, 0, out)
         self.assertIn(f"NOT OPENED evidence.md -> {link}", out)
+
+    # Added on 2026-12-17 after the read-only review, failing first: the pull request page is on
+    # github.com, so the line must not call it a web address outside GitHub.
+    def test_a_github_page_that_is_not_a_pinned_file_is_not_called_outside_github(self):
+        link = "https://github.com/student/course/pull/83"
+        self.packet_with(f"See [the pull request]({link}).",
+                         [{"in": "evidence.md", "to": link, "says": "Final project"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"NOT OPENED evidence.md -> {link}: a web address, not a file pinned to a commit; "
+                      "this check uses no network, so open it by hand", out)
 
     def test_a_link_to_a_heading_in_the_same_document_reads_that_document(self):
         self.packet_with("See [the decision](#decision).\n\n## Decision\n\nNarrow the search.\n",
