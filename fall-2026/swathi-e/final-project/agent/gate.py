@@ -111,6 +111,12 @@ class ReceiptStore:
             raise ValueError("receipt index has an unexpected shape")
         return data["receipts"]
 
+    def _check_location(self, folder):
+        """OSError unless the run directory and folder are real folders (a link could redirect writes)."""
+        for path in (self.run_dir, folder):
+            if path.is_symlink() or not path.is_dir():
+                raise OSError(f"unsafe receipt location (symbolic link or not a folder): {path}")
+
     def _path(self, receipt_id):
         if not isinstance(receipt_id, str) or not RECEIPT_ID.match(receipt_id):
             raise GateRejected(f"invalid receipt_id: {receipt_id!r}")
@@ -119,6 +125,10 @@ class ReceiptStore:
     def save(self, receipt):
         """Write a new receipt file (exclusive create), then add it to the index. OSError propagates."""
         path = self._path(receipt.get("receipt_id"))
+        self._check_location(self.receipts_dir)
+        self._check_location(self.index_path.parent)
+        if path.is_symlink() or self.index_path.is_symlink():
+            raise OSError("unsafe receipt location: a receipt or the receipt index is a symbolic link")
         entries = self._index()
         if path.exists() or any(e.get("receipt_id") == receipt["receipt_id"] for e in entries):
             raise GateRejected(f"receipt {receipt['receipt_id']} already exists; receipts are never overwritten")
@@ -150,6 +160,9 @@ class ReceiptStore:
     def log_error(self, entry):
         """Best effort: append one JSON line to the run's gate error log; False if that also fails (8.3)."""
         try:
+            self._check_location(self.error_log.parent)
+            if self.error_log.is_symlink():
+                raise OSError("the gate error log is a symbolic link")
             with open(self.error_log, "a", encoding="utf-8") as f:
                 f.write(json.dumps(dict(entry, timestamp=_now()), sort_keys=True, ensure_ascii=False) + "\n")
             return True

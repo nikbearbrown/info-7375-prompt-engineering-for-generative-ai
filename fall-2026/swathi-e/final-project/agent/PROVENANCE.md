@@ -91,3 +91,31 @@ Written by Claude Code (Opus 5.5) to packet/PLAN.md sections 8 and 9 and the mil
   (PLAN.md section 8, Implementation and testing). `review_status` gained an optional
   `sources` argument (default: both sources, so earlier behaviour is unchanged).
   tests/test_gates.py is unchanged and passes. SHA-256 after this change: `e85108ce76498e7e6a075d3377b8f4d72fa46cedd97a8599bef7c3d2e4ebb4f1`.
+
+## Milestone 2 code (2026-12-17)
+
+Written by Claude Code (Opus 5.5) to packet/PLAN.md sections 8-11, packet/GATES.md, packet/ACTION-SURFACE.md
+and the milestone-2 tests (commits `320cb417`, `62a6794a`, `df42b850`); no test file was changed.
+
+- Symlink write fix (regression tests in tests/test_symlink_writes.py):
+  - `agent/policy.py`: `check_write` now checks the path as written and on disk; the run
+    directory, every folder below it and the target must not be symbolic links, and the
+    resolved path must stay inside the resolved subfolder. New `check_run_dir`.
+    Before the fix, a linked run subfolder let writes land outside the run directory.
+    SHA-256: `cbc9f834bc9c7e728a4fd064298ceab0409a573de8816b7563ea74d4c722a46a`.
+  - `agent/loop.py`: refuses a linked run directory or state/ folder before touching state;
+    stops with validation_failure when another run subfolder is a link; the stop record and
+    end-of-run check tolerate unreadable evidence. SHA-256: `95b56eeac9a92222a12f178c15378254e8c1fbdaa65b6173d87e2f5f31413d28`.
+  - `agent/gate.py`: `ReceiptStore.save` and `log_error` refuse linked folders or files
+    (the receipt write fails as an OSError, so record_decision blocks the decision).
+    tests/test_gates.py is unchanged and passes. SHA-256: `4886f4d1f2c49a1c1e96abe0d14c0093db2f7fd1de80751cb16631996742c56c`.
+- `agent/review_cli.py` is new (owner review: full fingerprint shown, typed fingerprint,
+  role owner, decision_source "human", no option to change either). SHA-256: `67f30f4b4625b09b253e356dd9d39a503497b4368c9d41dd297ced4c583c64b1`.
+- `evaluation/score.py` is new (PLAN.md sections 10 and 11, owner choices 11.1 option b and
+  11.5 option a; reads no gate receipts and no matcher code). SHA-256: `6b01c4b4b569782e4ebaca100ae01288fb480b3d038325cd395f0cd8a124ee98`.
+- `agent/model.py`: live mode (LiveSource, live_command, live_env). The launcher command,
+  environment keys, FIXED_ENV, system prompt, built-in allow lists and stream parsing follow
+  tools/preflight_isolation.py (commit `12c091d2`); tests compare the command and
+  environment with that file directly. Replay keeps NetworkGuard; live does not use it.
+  No real claude -p call was made: tests use a fake runner, and a read-only check of the
+  real PASS record (run 20261217T031005Z) used a stubbed --version. SHA-256: `ffc6f3b5f351107f084b601216a00e6dbc62d68f95c1ccd77a75702c52bf918b`.

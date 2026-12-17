@@ -103,8 +103,13 @@ class _Run:
             f.write(data)
 
     def _write_log(self, name, payload):
-        path = self.pol.check_write(self.run_dir / "logs" / name)
+        """Write a log record; skipped (returns False) when the policy refuses the location."""
+        try:
+            path = self.pol.check_write(self.run_dir / "logs" / name)
+        except policy.PolicyError:
+            return False
         path.write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        return True
 
     def _evidence(self, input_id):
         return json.loads((self.run_dir / "evidence" / f"{input_id}.json").read_text(encoding="utf-8"))
@@ -112,6 +117,7 @@ class _Run:
     def prepare(self):
         """Verify dataset, inputs, expectations and replay manifest (PLAN.md section 4); load the inputs."""
         c = self.config
+        self.pol.check_run_dir()  # no linked subfolder may redirect a write (ACTION-SURFACE section 2)
         self.inputs = _parse_inputs(_read_verified(self.pol, c["inputs_path"], c["inputs_sha256"]))
         self.pol.verify_sha256(c["slim_path"], c["slim_sha256"])
         self.slim = self.pol.check_read(c["slim_path"])
@@ -195,13 +201,16 @@ class _Run:
 
     def finish(self, stop_reason, error=None):
         """End-of-run duplicate check (not on pause), stop record and final state (PLAN.md section 5, Stop)."""
-        conflicts, blocked = [], []
-        if stop_reason != "paused":
-            citations = {i: self._evidence(i)["decide"]["case_numbers"] for i in self.processed}
-            conflicts = checks.check_run(citations)
+        conflicts, blocked, referred = [], [], []
+        try:
+            records = {i: self._evidence(i) for i in self.processed}
+        except (OSError, ValueError) as unreadable:  # e.g. evidence/ replaced by a link: the run stops anyway
+            records, error = {}, error or unreadable
+        if stop_reason != "paused" and len(records) == len(self.processed):
+            conflicts = checks.check_run({i: r["decide"]["case_numbers"] for i, r in records.items()})
             blocked = sorted({i for c in conflicts for i in c["input_ids"]})
             self._write_log("conflicts.json", conflicts)
-        referred = [i for i in self.processed if self._evidence(i)["referred"]]
+        referred = [i for i, r in records.items() if r["referred"]]
         usage = self.pol.usage()
         status = "paused" if stop_reason == "paused" else "stopped"
         self._write_log("stop.json", {"run_id": self.run_id, "status": status, "stop_reason": stop_reason,
@@ -237,6 +246,8 @@ def run(config, clock=None):
     """Start a new run, or resume a paused one with config["resume"] = True; returns the run summary."""
     _check_config(config)
     run_dir = pathlib.Path(config["runs_root"]) / config["run_id"]
+    if run_dir.is_symlink() or (run_dir / "state").is_symlink():
+        raise RunRefused("the run directory or its state/ folder is a symbolic link")
     store = state.RunState(run_dir)
     usage, processed = None, []
     if config.get("resume") is True:

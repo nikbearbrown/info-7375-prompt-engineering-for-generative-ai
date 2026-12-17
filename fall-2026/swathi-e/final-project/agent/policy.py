@@ -11,6 +11,7 @@ retry, request prioritization (the final project has no HTTP tool; Claude is rea
 
 import copy
 import hashlib
+import os
 import pathlib
 import time
 
@@ -63,6 +64,7 @@ class Policy:
         if mode == "live" and live is not True:
             raise PolicyError("live mode needs the owner's explicit --live flag")
         self.mode = mode
+        self.run_dir_given = pathlib.Path(os.path.abspath(run_dir))  # not resolved: links must stay visible
         self.run_dir = pathlib.Path(run_dir).resolve()
         self.read_paths = [pathlib.Path(p).resolve() for p in read_paths]
         self.limits = _check_limits(limits)
@@ -119,16 +121,41 @@ class Policy:
                 return resolved
         raise PolicyError(f"read outside the approved paths refused: {path}")
 
-    def check_write(self, path):
-        """Return the resolved path if it is inside run_dir/<RUN_SUBDIRS>/ and not a sealed file."""
-        path = pathlib.Path(path)
-        resolved = (path if path.is_absolute() else self.run_dir / path).resolve()
+    def check_run_dir(self):
+        """PolicyError unless the run directory and its existing subfolders are real folders, not links."""
+        if self.run_dir_given.is_symlink():
+            raise PolicyError(f"the run directory is a symbolic link: {self.run_dir_given}")
         for name in RUN_SUBDIRS:
-            if (self.run_dir / name).resolve() in resolved.parents:
-                if name == SEALED_SUBDIR and resolved.exists():
-                    raise PolicyError(f"sealed evidence cannot be overwritten: {path}")
-                return resolved
-        raise PolicyError(f"write outside the run directory refused: {path}")
+            folder = self.run_dir_given / name
+            if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+                raise PolicyError(f"run subfolder {name}/ is not a real folder")
+
+    def check_write(self, path):
+        """Return the resolved path if it is inside run_dir/<RUN_SUBDIRS>/ and not a sealed file.
+
+        The path is checked as written (no "..", first part one of RUN_SUBDIRS) and on disk: the run directory,
+        every folder below it and the target itself must not be symbolic links, and the resolved path must still
+        lie inside the resolved subfolder. A link can therefore never redirect a write outside the run directory.
+        """
+        given = pathlib.Path(path)
+        absolute = pathlib.Path(os.path.abspath(given if given.is_absolute() else self.run_dir_given / given))
+        try:
+            parts = absolute.relative_to(self.run_dir_given).parts
+        except ValueError:
+            raise PolicyError(f"write outside the run directory refused: {path}") from None
+        if len(parts) < 2 or parts[0] not in RUN_SUBDIRS or ".." in pathlib.Path(path).parts:
+            raise PolicyError(f"write outside the run directory refused: {path}")
+        current = self.run_dir_given
+        for part in ("",) + parts:
+            current = current / part if part else current
+            if current.is_symlink():
+                raise PolicyError(f"symbolic link in a write path refused: {current}")
+        resolved = absolute.resolve()
+        if (self.run_dir / parts[0]).resolve() not in resolved.parents:
+            raise PolicyError(f"write outside the run directory refused: {path}")
+        if parts[0] == SEALED_SUBDIR and resolved.exists():
+            raise PolicyError(f"sealed evidence cannot be overwritten: {path}")
+        return resolved
 
     def verify_sha256(self, path, expected):
         """PolicyError unless the (readable) file's SHA-256 equals expected exactly."""
