@@ -1,6 +1,8 @@
 """Step 1 — get the public data and make a clean 10,000-row sample.
 
-Source: NYC TLC yellow taxi trip records, January 2025 (public, no account).
+Source: NYC TLC yellow taxi trip records, September 2026 (public, no account): the development month.
+The project film used January 2025 (its runs stay in results/ and loop-runs/). The held-out months, frozen before
+any development run, are in heldout/MANIFEST.json and never used here.
 The clean copy keeps only rows that already pass the two sanity rules we test later
 (fare is not negative; drop-off is not before pick-up), so the clean copy is a fair control.
 It also reports how many rows in the REAL month already break those rules.
@@ -10,8 +12,9 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE / "data" / "raw" / "yellow_tripdata_2025-01.parquet"
-URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet"
+MONTH = "2026-09"
+RAW = HERE / "data" / "raw" / f"yellow_tripdata_{MONTH}.parquet"
+URL = f"https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{MONTH}.parquet"
 CLEAN = HERE / "data" / "clean.parquet"
 COLS = ["tpep_pickup_datetime", "tpep_dropoff_datetime", "passenger_count", "trip_distance", "fare_amount"]
 SEED = 7375          # the course number, so the sample is the same every run
