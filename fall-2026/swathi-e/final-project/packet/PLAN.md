@@ -358,3 +358,23 @@ These rules will be frozen before the held-out run.
    pre-gate classifications with my reference labels,
    including the total number of employers evaluated.
    This makes all classification disagreements visible.
+
+## 11. Scoring clarifications (December 17, 2026)
+
+1. I will identify the entity of each cited filing using
+   its EMPLOYER_NAME from the dataset.
+
+2. If any cited filing belongs to a different legal entity,
+   I will count it under P2 once per employer.
+
+3. For P1, a match is correct only when my reference label
+   is match and all cited filings belong to my labelled
+   legal_entity. For no match and ambiguous, the
+   classifications must agree with my reference label.
+
+4. If legal_entity is Unresolved but the label is not
+   ambiguous, the scorer will refuse it as a data error.
+
+5. The scorer will refuse a label file unless its
+   company and posting_title pairs exactly match the
+   inputs in the run.
