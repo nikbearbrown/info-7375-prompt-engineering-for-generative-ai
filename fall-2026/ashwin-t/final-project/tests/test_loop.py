@@ -395,8 +395,23 @@ class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
             inspect.signature(loop_module.build_prompt).parameters
         )
         self.assertEqual(
-            names, ["evidence", "journal", "step", "step_budget", "inventory"]
+            names,
+            ["evidence", "journal", "step", "step_budget", "inventory",
+             "char_budget"],
         )
+        # The planned form is the one the loop actually calls, so it is held
+        # to the same rule -- a parameter added there would never be caught
+        # by checking this function alone.
+        planned = list(
+            inspect.signature(loop_module.build_prompt_planned).parameters
+        )
+        self.assertEqual(
+            planned,
+            ["evidence", "journal", "step", "step_budget", "inventory",
+             "char_budget"],
+        )
+        for name in ("scenario_id", "family", "true_cause"):
+            self.assertNotIn(name, planned)
         # The point of the test: no parameter carries scenario identity.
         # `inventory` is a directory listing of the run folder's contents,
         # which is a different kind of thing -- see
@@ -666,13 +681,13 @@ class TestPromptTeachesTheRealAffordances(unittest.TestCase):
 
     def test_the_loop_passes_the_inventory_through(self):
         captured = []
-        real = loop_module.build_prompt
+        real = loop_module.build_prompt_planned
 
         def recording(*args, **kwargs):
             captured.append(kwargs.get("inventory"))
             return real(*args, **kwargs)
 
-        loop_module.build_prompt = recording
+        loop_module.build_prompt_planned = recording
         try:
             loop_module.run(
                 run_dir=RUN_DIR,
@@ -684,7 +699,7 @@ class TestPromptTeachesTheRealAffordances(unittest.TestCase):
                 write=False,
             )
         finally:
-            loop_module.build_prompt = real
+            loop_module.build_prompt_planned = real
         self.assertTrue(captured)
         self.assertEqual(captured[0]["services"], ["api", "worker"])
         self.assertEqual(captured[0]["deploy_count"], 3)
@@ -843,7 +858,7 @@ class TestRunFolderHandoff(unittest.TestCase):
         self.assertEqual(
             sorted(os.listdir(self.folder)),
             ["claims.json", "deploys", "draft.json", "evidence.json", "logs",
-             "manifest.json", "steps.json", "traces"],
+             "manifest.json", "run-config.json", "steps.json", "traces"],
         )
 
     def test_the_snapshot_is_a_faithful_copy(self):
@@ -990,7 +1005,14 @@ class TestStopReasons(unittest.TestCase):
     def test_time_budget_stops_the_run(self):
         # Scripted readings: start at 0, one cheap step, then the clock jumps
         # past the budget. No sleeping, no real time.
-        clock = FakeClock([0.0, 0.0, 0.5, 99.0])
+        #
+        # TWO readings per step, not one: the reading at the top of the
+        # iteration serves both the budget check and the deadline handed to
+        # the model, and a second is taken after the call returns so the step
+        # can record how long that call actually took. Timing every call is
+        # the point of C-009 -- a run where one call took 2904 seconds
+        # recorded nothing at all about it.
+        clock = FakeClock([0.0, 0.0, 0.1, 0.2, 0.5, 99.0])
         manifest = run_with(
             "premature-done", step_budget=12, time_budget_s=1.0, clock=clock
         )

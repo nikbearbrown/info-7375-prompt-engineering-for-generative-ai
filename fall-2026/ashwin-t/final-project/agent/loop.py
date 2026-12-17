@@ -30,6 +30,8 @@ import os
 import shutil
 import time
 
+from . import canon
+from . import context as context_module
 from . import model as model_module
 from . import policy
 from . import tools as tools_pkg
@@ -68,6 +70,11 @@ CLAIMS_FILE = "claims.json"
 EVIDENCE_FILE = "evidence.json"
 STEPS_FILE = "steps.json"
 MANIFEST_FILE = "manifest.json"
+#: The configuration a run actually ran under (docs/CONTRACT-CHANGES.md
+#: C-010). Separate from the manifest because CONTRACT.md 2.5 fixes the
+#: manifest's keys and their order, and a number nobody recorded is a number
+#: nobody can reproduce.
+RUN_CONFIG_FILE = "run-config.json"
 
 #: The proposal id the loop mints for a supported run.
 #:
@@ -78,8 +85,35 @@ MANIFEST_FILE = "manifest.json"
 #: gate._latest_approval filters on run_id for exactly that reason.
 DRAFT_PROPOSAL_ID = "pr-0001"
 
-DEFAULT_STEP_BUDGET = 12
-DEFAULT_TIME_BUDGET_S = 60.0
+#: Eight, down from twelve, and the reduction is a finding rather than a
+#: preference. The preserved run at evidence/runs/dev-stale-cache-01-live-02/
+#: spent twelve steps and 68 minutes to produce nothing: seven useful steps,
+#: four of them repeats of the same read_deploys call, then five dead ones.
+#: With duplicate calls suppressed and the prompt budgeted, the useful work in
+#: that run fits inside eight steps with room over, and eighteen scenarios
+#: across two arms have to finish on a laptop before a deadline.
+DEFAULT_STEP_BUDGET = 8
+DEFAULT_TIME_BUDGET_S = 900.0
+
+#: And a SECOND, independent bound on any one blocking model call.
+#:
+#: The overall budget above is checked between steps. That is necessary and it
+#: is not sufficient, which the preserved run proves: one step ran 2904
+#: seconds -- longer than this whole budget -- while the check that would have
+#: stopped it sat at the top of an iteration that had not begun. A loop budget
+#: cannot interrupt a call that is already blocking. So every call is given a
+#: deadline of its own, and the deadline handed to the model is the SMALLER of
+#: this cap and the time actually left in the run, which is what makes the
+#: overall budget true rather than aspirational.
+DEFAULT_PER_CALL_TIMEOUT_S = 240.0
+
+#: Journal entries shown. The journal is what stops the agent repeating
+#: itself, so it is never the thing that gets dropped to make room.
+JOURNAL_ENTRIES = 6
+
+#: Floor on the evidence section, so a misconfigured budget degrades into a
+#: short prompt rather than a prompt with no evidence and no explanation.
+MIN_EVIDENCE_CHARS = 400
 #: A conclusion backed by fewer records than this is not a conclusion, it is a
 #: guess. Two is the floor because a single record can only ever restate
 #: itself; a cause needs at least a symptom and a change.
@@ -235,7 +269,8 @@ def scrub(text, run_dir=None):
             tokens.append(token)
     return " ".join(tokens)
 
-def build_prompt(evidence, journal, step, step_budget, inventory=None):
+def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
+                         char_budget=None):
     """Render the state of the investigation as a prompt.
 
     The replay adapter ignores this entirely -- that is what makes replay
@@ -329,25 +364,73 @@ def build_prompt(evidence, journal, step, step_budget, inventory=None):
         "",
         "Evidence collected so far (%d records):" % len(evidence),
     ]
-    if not evidence:
-        lines.append("  (none yet)")
-    for record in evidence:
-        content = record["content"]
-        if len(content) > 400:
-            content = content[:400] + "...[truncated for the prompt]"
-        lines.append(
-            "  %s %s %s %s"
-            % (
-                record["evidence_id"],
-                record["kind"],
-                json.dumps(record["locator"], sort_keys=True),
-                content,
-            )
-        )
-    lines += ["", "Journal:"]
-    for entry in journal[-6:]:
-        lines.append("  - " + entry)
-    return "\n".join(lines)
+
+    # The journal is laid out FIRST, before any evidence is chosen, because it
+    # is not negotiable: an agent that has forgotten what it already did will
+    # do it again, which is exactly what the preserved run shows it doing.
+    tail = ["", "Journal:"]
+    for entry in journal[-JOURNAL_ENTRIES:]:
+        tail.append("  - " + entry)
+    if not journal:
+        tail.append("  (nothing yet)")
+
+    if char_budget is None:
+        # LEGACY RENDERING, kept deliberately and only for two purposes:
+        # reconstructing the prompts of runs made before the budget existed,
+        # and letting a test demonstrate the overflow on real preserved
+        # evidence. Nothing in a live run reaches this branch -- `run` below
+        # always passes a budget.
+        body = []
+        if not evidence:
+            body.append("  (none yet)")
+        for record in evidence:
+            body.append(context_module.render_full(record))
+        text = "\n".join(lines + body + tail)
+        return text, {
+            "lines": body, "chars": sum(len(b) + 1 for b in body),
+            "total": len(evidence), "unique": len(evidence),
+            "included_full": [r["evidence_id"] for r in evidence],
+            "included_ref": [], "omitted": [], "duplicates_dropped": [],
+            "budgeted": False, "fixed_chars": None, "char_budget": None,
+            "over_budget": None,
+        }
+
+    fixed_chars = sum(len(line) + 1 for line in lines + tail)
+    # A floor, so that a budget set absurdly low still produces a prompt a
+    # human can read rather than an empty evidence section with no
+    # explanation. If the fixed part alone busts the budget, that is a fact
+    # worth seeing in the telemetry, not one to paper over.
+    remaining = max(char_budget - fixed_chars, MIN_EVIDENCE_CHARS)
+    plan = context_module.plan(evidence, remaining)
+    plan["budgeted"] = True
+    text = "\n".join(lines + plan["lines"] + tail)
+
+    # The instructions, the tool list and the journal are not droppable, so at
+    # a small enough num_ctx the prompt can exceed its own budget before a
+    # single evidence record is quoted. That is a real condition -- it means
+    # this configuration cannot run the agent honestly -- and it is reported
+    # rather than hidden by clamping something that must not be clamped.
+    # At num_ctx 4096 the fixed sections alone overrun; 8192 is the smallest
+    # window this agent fits in, and tests/test_context.py pins both facts.
+    plan["fixed_chars"] = fixed_chars
+    plan["char_budget"] = char_budget
+    plan["over_budget"] = len(text) > char_budget
+    return text, plan
+
+
+def build_prompt(evidence, journal, step, step_budget, inventory=None,
+                 char_budget=None):
+    """The prompt text alone.
+
+    `build_prompt_planned` returns the same text plus the record of what was
+    quoted, referenced and omitted to produce it. This wrapper exists because
+    the text is what most callers want and because the signature predates the
+    budget; with `char_budget` left at None it renders exactly as it did
+    before C-009, overflow included.
+    """
+    return build_prompt_planned(evidence, journal, step, step_budget,
+                                inventory=inventory,
+                                char_budget=char_budget)[0]
 
 
 # ---------------------------------------------------------------------------
@@ -363,6 +446,9 @@ def run(
     transcript_dir=None,
     step_budget=DEFAULT_STEP_BUDGET,
     time_budget_s=DEFAULT_TIME_BUDGET_S,
+    per_call_timeout_s=DEFAULT_PER_CALL_TIMEOUT_S,
+    prompt_char_budget=None,
+    strict=None,
     evidence_root="evidence",
     min_evidence=DEFAULT_MIN_EVIDENCE,
     max_tool_errors=DEFAULT_MAX_TOOL_ERRORS,
@@ -432,10 +518,45 @@ def run(
         "deploy_count": inventory["deploy_count"],
     }
 
+    # --- the context budget, resolved once and recorded -------------------
+    #
+    # Derived from the model configuration even when the adapter is replay,
+    # and applied to every adapter. A replayed run that built a different
+    # prompt from a live one would not be a rehearsal of anything, and the two
+    # evaluation arms have to be under the same ceiling or the comparison
+    # between them is meaningless (eval/ARM-PARITY.md).
+    model_config = model_module.ollama_config()
+    input_ceiling = model_module.input_token_ceiling(model_config)
+    if prompt_char_budget is None:
+        prompt_char_budget = model_module.prompt_char_budget(model_config)
+    if strict is None:
+        # False, deliberately. A live adapter that cannot reach its model
+        # degrades to replay and the run completes, which is what makes this
+        # project runnable offline with no API key -- a non-negotiable, and
+        # tests/test_loop.py::test_a_run_with_no_key_still_completes pins it.
+        #
+        # The danger that creates is the one this project exists to catch: a
+        # run that degraded to replay and is then read as a live result. The
+        # answer is NOT to crash by default; it is to make the degradation
+        # impossible to miss. Every step records `served_by` -- the adapter
+        # that ACTUALLY produced its text, not the one that was asked for --
+        # and run-config.json totals them up. An evaluation passes
+        # strict=True and gets the loud behaviour.
+        strict = False
+
+    #: (tool, canonical args) -> what that call returned last time.
+    #: The basis of repeat suppression; see the tool branch below.
+    prior_calls = {}
+    model_errors = 0
+
     started_clock = clock()
     while True:
         # --- stop checks happen BEFORE the step is spent -------------------
-        if clock() - started_clock >= time_budget_s:
+        # ONE reading, reused for the budget check and for the deadline handed
+        # to the model below. Two readings here would let the budget pass and
+        # the deadline be computed from a later, different "now".
+        tick = clock()
+        if tick - started_clock >= time_budget_s:
             stop_reason = "time_budget"
             break
         if steps_used >= step_budget:
@@ -446,17 +567,84 @@ def run(
         step_record = {"step": steps_used, "at": now()}
 
         # --- observe -------------------------------------------------------
-        prompt = build_prompt(
-            evidence, journal, steps_used, step_budget, inventory=inventory
+        prompt, plan = build_prompt_planned(
+            evidence,
+            journal,
+            steps_used,
+            step_budget,
+            inventory=inventory,
+            char_budget=prompt_char_budget,
         )
 
         # --- decide --------------------------------------------------------
-        reply = model_module.complete(
-            prompt,
-            adapter=adapter,
-            transcript=transcript,
-            transcript_dir=transcript_dir,
-        )
+        #
+        # The deadline for THIS call is the smaller of the per-call cap and
+        # whatever is left of the run's budget. That second term is what makes
+        # the overall time budget enforceable: without it a call started with
+        # ten seconds left can run for an hour, which is what happened.
+        time_left = time_budget_s - (tick - started_clock)
+        call_deadline = max(1.0, min(float(per_call_timeout_s), time_left))
+
+        call_started = tick
+        reply = None
+        model_error = None
+        try:
+            reply = model_module.complete(
+                prompt,
+                adapter=adapter,
+                transcript=transcript,
+                transcript_dir=transcript_dir,
+                timeout=call_deadline,
+                strict=strict,
+            )
+        except model_module.ModelUnavailable as exc:
+            # Strict mode: the live model failed and we will NOT silently
+            # serve a replayed answer in its place and call the run live.
+            model_errors += 1
+            model_error = "%s: %s" % (exc.kind, exc.reason)
+        latency_s = round(clock() - call_started, 3)
+
+        usage = (reply or {}).get("usage") or {}
+        timings = (reply or {}).get("timings_s") or {}
+        prompt_tokens = usage.get("prompt_tokens")
+        step_record["telemetry"] = {
+            "prompt_chars": len(prompt),
+            "prompt_char_budget": prompt_char_budget,
+            "prompt_tokens": prompt_tokens,
+            "input_token_ceiling": input_ceiling,
+            "truncated": model_module.was_truncated(prompt_tokens, model_config),
+            "completion_tokens": usage.get("completion_tokens"),
+            "latency_s": latency_s,
+            "load_duration_s": timings.get("load_duration"),
+            "prompt_eval_duration_s": timings.get("prompt_eval_duration"),
+            "eval_duration_s": timings.get("eval_duration"),
+            "total_duration_s": timings.get("total_duration"),
+            "served_by": (reply or {}).get("adapter"),
+            "call_deadline_s": round(call_deadline, 3),
+            "evidence_total": plan["total"],
+            "evidence_included_full": len(plan["included_full"]),
+            "evidence_included_ref": len(plan["included_ref"]),
+            "evidence_omitted": len(plan["omitted"]),
+            "evidence_omitted_ids": list(plan["omitted"]),
+            "evidence_duplicates_dropped": list(plan["duplicates_dropped"]),
+            "prompt_over_budget": plan.get("over_budget"),
+            "model_error": model_error,
+        }
+
+        if reply is None:
+            # No reply at all. Costs a step, is recorded loudly, and the
+            # budget checks at the top of the next iteration decide whether
+            # the run continues -- which, after a deadline overrun, they
+            # usually will not.
+            step_record["kind"] = "model_error"
+            step_record["error"] = model_error
+            journal.append(
+                scrub("step %d model call failed: %s" % (steps_used, model_error),
+                      run_dir)
+            )
+            steps.append(step_record)
+            continue
+
         runtime_model_calls += reply.get("calls", 0)
         decision = parse_decision(reply.get("text", ""))
         step_record["thought"] = str(decision.get("thought", ""))[:500]
@@ -524,7 +712,56 @@ def run(
                     stop_reason = "tool_error"
                     break
                 continue
+            # --- repeat suppression -------------------------------------
+            #
+            # In the preserved run the agent called read_deploys four times
+            # in its first four steps, each time thinking "To start the
+            # investigation...", and collected the same three deploy events
+            # four times over. Fifty-nine of that run's 116 records were
+            # byte-identical duplicates of earlier ones.
+            #
+            # The test is not "have you asked this before" but "would the
+            # answer be any different", which is the honest form of the
+            # question and the one the user asked for. The tools are
+            # read-only and local, so asking again costs a few file reads;
+            # we ask, compare digests, and only suppress when the answer is
+            # genuinely unchanged. If it HAS changed, the new records are
+            # kept -- a run folder that changed under us is a fact, not a
+            # repeat.
+            key = (name, canon.canonical_json(args))
+            digest = _records_digest(records)
+            previous = prior_calls.get(key)
+            if previous is not None and previous["digest"] == digest:
+                step_record["kind"] = "repeat_suppressed"
+                step_record["repeat_of_step"] = previous["step"]
+                step_record["evidence_added"] = []
+                note = (
+                    "step %d: you already ran %s with exactly these arguments "
+                    "at step %d and the evidence has not changed (%d identical "
+                    "records, %s). Running it again tells you nothing new. Do "
+                    "something different: call another tool, call this one "
+                    "with different arguments, conclude and cite what you have, "
+                    "or abstain."
+                    % (
+                        steps_used,
+                        name,
+                        previous["step"],
+                        len(previous["evidence_ids"]),
+                        ", ".join(previous["evidence_ids"][:6])
+                        + ("..." if len(previous["evidence_ids"]) > 6 else ""),
+                    )
+                )
+                step_record["error"] = note
+                journal.append(scrub(note, run_dir))
+                steps.append(step_record)
+                continue
+
             evidence.extend(records)
+            prior_calls[key] = {
+                "digest": digest,
+                "step": steps_used,
+                "evidence_ids": [r["evidence_id"] for r in records],
+            }
             step_record["evidence_added"] = [r["evidence_id"] for r in records]
             journal.append(
                 scrub(
@@ -606,6 +843,48 @@ def run(
     assert tuple(manifest) == MANIFEST_KEYS, "RunManifest key order drifted"
     assert manifest["stop_reason"] in STOP_REASONS, "stop_reason outside CONTRACT 2.5"
 
+    run_config = {
+        "adapter_requested": adapter,
+        "adapter_resolved": resolved_adapter,
+        "strict": bool(strict),
+        "model_requested": model_config.get("model"),
+        "num_ctx": model_config.get("num_ctx"),
+        "num_predict": model_config.get("num_predict"),
+        "temperature": model_config.get("temperature"),
+        "seed": model_config.get("seed"),
+        "input_token_ceiling": input_ceiling,
+        "prompt_char_budget": prompt_char_budget,
+        "chars_per_token_assumed": model_module.BUDGET_CHARS_PER_TOKEN,
+        "chars_per_token_measured": model_module.MEASURED_CHARS_PER_TOKEN,
+        "step_budget": step_budget,
+        "time_budget_s": time_budget_s,
+        "per_call_timeout_s": per_call_timeout_s,
+        "min_evidence": min_evidence,
+        "max_tool_errors": max_tool_errors,
+        "model_errors": model_errors,
+        # Which adapters actually SERVED text, counted. A run asked for
+        # ollama that shows {"replay": 8} here is a replayed run wearing a
+        # live label, and no reader should have to infer that.
+        "served_by": _served_by_counts(steps),
+        "degraded_steps": sum(
+            1
+            for s in steps
+            if (s.get("telemetry") or {}).get("served_by") not in (None, resolved_adapter)
+        ),
+        "repeats_suppressed": sum(
+            1 for s in steps if s.get("kind") == "repeat_suppressed"
+        ),
+        # The single question a reader of this run must be able to answer
+        # without reading anything else: was any prompt in it silently cut?
+        # True, False, or None for "nothing counted the tokens, so nobody
+        # knows" -- which is NOT the same as False and must never be read
+        # as it.
+        "any_step_truncated": _any_truncated(steps),
+        "any_step_over_budget": any(
+            (s.get("telemetry") or {}).get("prompt_over_budget") for s in steps
+        ),
+    }
+
     if write:
         _write_run(
             evidence_root,
@@ -618,8 +897,55 @@ def run(
             proposed_action,
             run_dir=run_dir,
             snapshot_sources=snapshot_sources,
+            run_config=run_config,
         )
     return manifest
+
+
+def _served_by_counts(steps):
+    """adapter -> how many steps it actually served."""
+    counts = {}
+    for step in steps:
+        served = (step.get("telemetry") or {}).get("served_by")
+        if served is None:
+            continue
+        counts[served] = counts.get(served, 0) + 1
+    return counts
+
+
+def _any_truncated(steps):
+    """True / False / None over a run's steps.
+
+    None is returned when NO step recorded a token count, because "we did not
+    measure" and "we measured and it was fine" are different facts and the
+    second one is the only one that licenses reporting the run as a result.
+    A single truncated step makes the whole run True.
+    """
+    seen = False
+    for step in steps:
+        value = (step.get("telemetry") or {}).get("truncated")
+        if value is None:
+            continue
+        seen = True
+        if value:
+            return True
+    return False if seen else None
+
+
+def _records_digest(records):
+    """A digest of WHAT a tool call returned, independent of the ids minted.
+
+    Evidence ids are assigned from a running counter, so two identical calls
+    produce records that differ in id and in nothing else. Hashing kind and
+    content, and not the id, is what lets the loop tell "the same answer
+    again" from "a different answer".
+    """
+    import hashlib
+
+    payload = canon.canonical_json(
+        [[r.get("kind"), r.get("content")] for r in records]
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 #: The three verdicts CONTRACT.md 2.2 defines. The loop may write NONE of
@@ -702,6 +1028,7 @@ def _write_run(
     action,
     run_dir=None,
     snapshot_sources=True,
+    run_config=None,
 ):
     """Write the run folder (docs/CONTRACT-CHANGES.md C-002).
 
@@ -729,6 +1056,8 @@ def _write_run(
     _write_json(os.path.join(folder, EVIDENCE_FILE), evidence)
     _write_json(os.path.join(folder, CLAIMS_FILE), claims)
     _write_json(os.path.join(folder, STEPS_FILE), steps)
+    if run_config is not None:
+        _write_json(os.path.join(folder, RUN_CONFIG_FILE), run_config)
     if manifest["proposal_id"] is not None:
         # C-002 fixes the contents and the reader. `claims` is a list of claim
         # IDS, not Claim records: the gate cross-references them against

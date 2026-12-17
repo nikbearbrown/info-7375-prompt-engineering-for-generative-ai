@@ -84,6 +84,74 @@ OLLAMA_DEFAULTS = {
     "num_ctx": 8192,
     "num_predict": 1024,
 }
+#: --- the input ceiling, measured rather than assumed --------------------
+#:
+#: MEASURED, at a fixed num_ctx of 8192, by sending prompts of known length
+#: and reading back the provider's own prompt_eval_count:
+#:
+#:      2,006 chars ->   885 tokens   read whole
+#:      8,113 chars -> 3,490 tokens   read whole
+#:     20,400 chars -> 4,098 tokens   CAPPED
+#:     65,437 chars -> 4,098 tokens   CAPPED
+#:
+#: So ollama reads a prompt IN FULL up to a ceiling at num_ctx/2 input
+#: tokens and silently caps there. It does not error, it does not warn, and
+#: nothing in the reply says the prompt was cut. An earlier note in this
+#: project claimed ollama "truncates at half the window" generally; that was
+#: wrong, inferred from three points at one prompt size, and is corrected
+#: here: the half-window figure is a CEILING, not a ratio applied to every
+#: prompt. See docs/CONTRACT-CHANGES.md C-007 and C-009.
+INPUT_CEILING_FRACTION = 0.5
+
+#: Density slices measured on this project's own prompts:
+#:      4,000 chars ->  1,800 tokens  (2.22 chars/token)
+#:     12,000 chars ->  5,239 tokens  (2.29)
+#:     30,000 chars -> 13,226 tokens  (2.27)
+#: An earlier 4-chars-per-token estimate underestimated the token count by
+#: 42%, which is how a prompt five times over the ceiling was mistaken for a
+#: reasoning failure.
+MEASURED_CHARS_PER_TOKEN = 2.26
+
+#: What the BUDGET assumes, which is deliberately NOT the measured mean.
+#: Budgeting at the mean means half of all prompts overrun it. These prompts
+#: carry JSON, which is denser in tokens (fewer chars per token) than the
+#: prose the mean is dominated by, so the budget assumes a denser prompt than
+#: was measured and buys itself the difference.
+BUDGET_CHARS_PER_TOKEN = 2.0
+
+#: And then 80% of that, because being under the ceiling is the whole point
+#: and the cost of being under it by a margin is a few evidence records.
+DEFAULT_PROMPT_SAFETY = 0.80
+
+
+def input_token_ceiling(config=None):
+    """Input tokens this configuration will actually read. Above it, silence.
+
+    The number every caller must budget against. Both evaluation arms derive
+    their limit from THIS function so that a change to the ceiling moves both
+    at once -- tests/test_context.py asserts exactly that, because two arms
+    with silently different context limits are not a comparison.
+    """
+    config = config if config is not None else ollama_config()
+    return int(int(config["num_ctx"]) * INPUT_CEILING_FRACTION)
+
+
+def prompt_char_budget(config=None, safety=DEFAULT_PROMPT_SAFETY):
+    """Characters a prompt may use before it risks being silently capped."""
+    return int(input_token_ceiling(config) * BUDGET_CHARS_PER_TOKEN * float(safety))
+
+
+def was_truncated(prompt_tokens, config=None):
+    """True when the provider's own input count reached the ceiling.
+
+    None in, None out: "nobody counted" is not "it was fine", and a run that
+    cannot tell the difference must not report either.
+    """
+    if prompt_tokens is None:
+        return None
+    return int(prompt_tokens) >= input_token_ceiling(config)
+
+
 #: A 7B model on CPU can take tens of seconds on a long prompt, so the
 #: anthropic timeout is far too tight here. Generous, and configurable.
 OLLAMA_DEFAULT_TIMEOUT_S = 300.0
@@ -518,6 +586,12 @@ def _classify_transport_error(exc):
     import socket
     import urllib.error
 
+    # Our own wall-clock deadline, which is a different fact from a socket
+    # that went quiet; both are reported as "timeout" because for a caller
+    # deciding whether to keep going they mean the same thing, and the reason
+    # string says which one happened.
+    if isinstance(exc, DeadlineExceeded):
+        return "timeout", str(exc)
     if isinstance(exc, urllib.error.HTTPError):
         return "http_error", "HTTP %s from the ollama server" % exc.code
     if isinstance(exc, socket.timeout):
@@ -537,12 +611,43 @@ def _classify_transport_error(exc):
     return "connection_refused", "%s: %s" % (type(exc).__name__, exc)
 
 
+class DeadlineExceeded(Exception):
+    """A call ran past its WALL-CLOCK deadline.
+
+    Distinct from socket.timeout on purpose: a socket timeout means no byte
+    arrived for N seconds, which is a different claim from "this call took
+    longer than N seconds in total". The second is the one the time budget
+    needs, and the first does not imply it.
+    """
+
+    def __init__(self, deadline_s, waited_s=None):
+        self.deadline_s = deadline_s
+        self.waited_s = waited_s
+        super().__init__(
+            "the call exceeded its %.1fs wall-clock deadline" % float(deadline_s)
+        )
+
+
+#: thread ident -> a dict the live response object is parked in, so that a
+#: caller which has given up waiting can close the socket. A registry rather
+#: than a fourth parameter because every test in this project stubs
+#: `_http_post_json` with a three-argument function, and a transport seam
+#: that only works when nobody has stubbed it is not a seam.
+_INFLIGHT = {}
+
+
 def _http_post_json(url, body, timeout):
     """POST JSON, return the decoded body text. Imported lazily, like anthropic.
 
     Split out so tests can stub the transport without a running daemon and
     without monkeypatching urllib itself.
+
+    While it runs it parks the live response in `_INFLIGHT` under its own
+    thread id, so that `_post_json_within_deadline` can close the socket if it
+    stops waiting. A stub that does not do this simply leaves nothing to
+    close, which is correct: there is no socket.
     """
+    import threading
     import urllib.request
 
     request = urllib.request.Request(
@@ -551,10 +656,71 @@ def _http_post_json(url, body, timeout):
         method="POST",
         headers={"content-type": "application/json"},
     )
-    # An explicit timeout is what keeps the "never hang" promise; urlopen's
-    # own default is to wait forever.
+    # A socket timeout, which is necessary and NOT sufficient -- see
+    # _post_json_within_deadline below for why this line alone let a single
+    # call run for 2904 seconds under a 300-second setting.
     with urllib.request.urlopen(request, timeout=float(timeout)) as response:
+        box = _INFLIGHT.get(threading.get_ident())
+        if box is not None:
+            box["response"] = response
         return response.read().decode("utf-8")
+
+
+def _post_json_within_deadline(url, body, deadline_s):
+    """POST JSON and give up after `deadline_s` seconds of WALL CLOCK.
+
+    WHY THIS EXISTS, and it is not a nicety.
+
+    agent/model.py passed its timeout to urlopen and believed the call was
+    bounded. It was not. A socket timeout bounds each individual blocking
+    socket operation -- connect, and every recv -- and NOT the total duration
+    of the request. A server that sends its response headers promptly and
+    then thinks for an hour before sending the body resets that clock, and
+    urlopen waits. In the live run preserved at
+    evidence/runs/dev-stale-cache-01-live-02/ one step took 2904 seconds with
+    OLLAMA_DEFAULT_TIMEOUT_S set to 300, and the manifest's
+    runtime_model_calls of 12 for 12 steps proves no retry was involved. One
+    call. Ten times its own timeout. No error.
+
+    A time budget that only gets looked at between steps cannot catch that:
+    the loop checks the budget, starts a step, and the step outlasts the whole
+    budget while the check sits at the top of the next iteration that never
+    comes. So the deadline is enforced HERE, around the blocking call.
+
+    The worker is a daemon thread. If it overruns we stop waiting for it and
+    close the response out from under it; we do not pretend we can kill it,
+    and we do not let it hold up interpreter exit. The generation may well
+    continue to burn CPU on the ollama side after we have walked away -- that
+    is a real cost and it is written down rather than hidden.
+    """
+    import threading
+
+    box = {}
+
+    def work():
+        _INFLIGHT[threading.get_ident()] = box
+        try:
+            box["raw"] = _http_post_json(url, body, deadline_s)
+        except BaseException as exc:  # noqa: BLE001 -- re-raised on the caller's thread
+            box["exc"] = exc
+        finally:
+            _INFLIGHT.pop(threading.get_ident(), None)
+
+    started = time.monotonic()
+    worker = threading.Thread(target=work, name="ollama-call", daemon=True)
+    worker.start()
+    worker.join(float(deadline_s))
+    if worker.is_alive():
+        response = box.get("response")
+        if response is not None:
+            try:
+                response.close()
+            except Exception:  # noqa: BLE001 -- best effort; we are already late
+                pass
+        raise DeadlineExceeded(deadline_s, round(time.monotonic() - started, 3))
+    if "exc" in box:
+        raise box["exc"]
+    return box["raw"]
 
 
 def call_ollama(prompt, config=None, timeout=None):
@@ -580,7 +746,7 @@ def call_ollama(prompt, config=None, timeout=None):
 
     started = time.monotonic()
     try:
-        raw = _http_post_json(url, body, timeout)
+        raw = _post_json_within_deadline(url, body, timeout)
     except Exception as exc:  # noqa: BLE001 -- classified just below
         kind, reason = _classify_transport_error(exc)
         return None, failure(kind, reason, "%s: %s" % (type(exc).__name__, exc), started)

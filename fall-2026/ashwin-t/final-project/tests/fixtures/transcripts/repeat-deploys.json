@@ -1,0 +1,12 @@
+{
+  "transcript_id": "repeat-deploys",
+  "scenario_id": "unanswerable-01",
+  "recorded_at": "2026-12-17T10:00:00Z",
+  "note": "Calls read_deploys three times with identical arguments, then abstains. Transcribed from the behaviour of the preserved live run evidence/runs/dev-stale-cache-01-live-02/, whose first four steps were all read_deploys, each thinking 'To start the investigation...'. Used to prove repeat suppression (docs/CONTRACT-CHANGES.md C-010).",
+  "turns": [
+    {"text": "{\"thought\": \"To start the investigation, read the deploys.\", \"action\": {\"tool\": \"read_deploys\", \"args\": {}}}"},
+    {"text": "{\"thought\": \"To start the investigation, read the deploys.\", \"action\": {\"tool\": \"read_deploys\", \"args\": {}}}"},
+    {"text": "{\"thought\": \"To start the investigation, read the deploys.\", \"action\": {\"tool\": \"read_deploys\", \"args\": {}}}"},
+    {"text": "{\"thought\": \"Nothing here identifies a cause.\", \"abstain\": {\"reason\": \"no log or trace links any deploy to the symptom\"}}"}
+  ]
+}
