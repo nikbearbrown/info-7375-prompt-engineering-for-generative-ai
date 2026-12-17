@@ -129,7 +129,7 @@ Every reply and lookup answer in that run is PLANTED. No model call is made.
 - the score: `--run runs/my-replay-2` and `--out eval/my-report-2.md`;
 - the deliberate cases: `--run-id my-deliberate-2`.
 
-A name that already exists is refused. The classmate hit this refusal in the stranger run ([STRANGER-RUN.md](../STRANGER-RUN.md)).
+A name that already exists is refused. The separate clean-copy run hit this refusal ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 
 **After the three commands**, `git status --short` in both recorded clones listed only the new outputs:
 
@@ -159,7 +159,7 @@ That is the fingerprint recorded for this page in `proposals/decisions.jsonl`. P
 
 - **Claude's readings.** The replay reuses the saved replies. A new live run would call Claude again. It needs a signed-in `claude` and an approval, and its readings may differ ([eval/LIMITS.md](../eval/LIMITS.md), point 6).
 - **The boards as captured.** The capture ran on 2026-12-13 at 13:37 EST. The live boards have changed since.
-- **The student's part.** The labels, the approvals and the gate verdicts.
+- **The labels and the student's decisions.** A separate desktop assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4). The approvals and the gate verdicts are the student's.
 
 ### 2.8 Fresh runs on record
 
@@ -168,7 +168,7 @@ That is the fingerprint recorded for this page in `proposals/decisions.jsonl`. P
 | The README's commands, in a fresh copy of the folder | `63844bc8` | 3.12.7 | [log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt) |
 | The README, followed from a fresh GitHub clone | `05df278d` | 3.12.7 | [log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) |
 | The same, after the push of 12:25 EST on 2026-12-17 | `2d2f2006` | 3.12.7 | [log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt) |
-| A classmate, from a clean copy | `2232bbc2` | 3.13.3 | [STRANGER-RUN.md](../STRANGER-RUN.md); no console log |
+| A separate clean-copy run; who ran it is not recorded | `2232bbc2` | 3.13.3 | [STRANGER-RUN.md](../STRANGER-RUN.md); no console log |
 
 Both clones printed the same lines. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
 
@@ -209,7 +209,7 @@ Where the code holds each part:
 
 **It also does not:**
 
-- **Check who gave an approval.** A live command runs when its `--approve` value names the run and a limit. A gate decision is accepted when the approver's name matches as text. That the student gave each approval is recorded in [approvals/APPROVALS.md](../approvals/APPROVALS.md), not checked by code.
+- **Check who gave an approval.** A live command runs when its `--approve` value names the run and a limit. A gate decision is accepted when the approver's name matches as text. That the student gave each approval is recorded in [approvals/APPROVALS.md](../approvals/APPROVALS.md), not checked by code. The 15 December batch shows why that matters ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 - **Govern Claude's own connections.** The `claude` command connects on its own. `NetworkPolicy` does not cover it; only the call limits and the day cap bound it.
 - **Recheck postings after the open-status check.** The 14 postings were last found open between 12:09:32 and 12:09:38 on 2026-12-17 ([eval/LIMITS.md](../eval/LIMITS.md), point 9).
 - **Ask for a verdict on an exclusion.** A ruled-out posting appears on the page as "ruled out: no verdict needed". The student may defer it to move it to review, and an approve on it is refused ([casebook](../eval/controlled-failure/README.md), part 6).

@@ -21,7 +21,7 @@ The student's rule 11, word for word ([CONTRACT.md](../CONTRACT.md)):
 
 > 11. Approval. Keep all five JS5 rules. I’m the sole approver. Each review covers at most eight postings and expires 24 hours after issue. The open-status check must be at most six hours old at publication. I must acknowledge every sponsorship unknown item. My decision applies to the SHA-256 of the exact review page I saw.
 
-- **The student is the sole approver.** `gate-decide` accepts a decision only when `--approver` is the name in `gate.SOLE_APPROVER` ([fineprint/gate.py](../fineprint/gate.py)). The check compares a typed name. It cannot tell who typed it.
+- **The student is the sole approver.** `gate-decide` accepts a decision only when `--approver` is the name in `gate.SOLE_APPROVER` ([fineprint/gate.py](../fineprint/gate.py)). The check compares a typed name. It cannot tell who typed it, as the 15 December batch shows ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 - **Every live step and every gate decision needs the student's approval, given in the chat before the step runs.** An approval covers what it names and nothing more (APPROVALS.md, opening paragraph).
 - **Claude Code** wrote each request, keeps this record, and filled the student's verdicts into the gate commands. For L2's pages, the student ran `review` and `gate-decide`, and Claude Code ran neither in this project (APPROVALS.md, L2).
 - **Who ran the live steps.** Claude Code ran each approved live command (C1, the four development runs, H1, L1 and L2) on the student's machine, and `propose` after each open-status check. Each live command began after the student's approval had been committed word for word. The student ran `review` and `gate-decide` for L2's pages.
@@ -245,7 +245,7 @@ In [the console](../evidence/live/2026-12-17-open-2-gate-console.txt), `review` 
 - **What the student read** before each approval. It shows only what was put in front of them.
 - **C1's full context.** The task list the student answered stays on their machine.
 - **Whether the student checked each page's open status** before running the commands, as REQUEST-L2's step 3 asks.
-- **Who typed the approver's name.** The gate checks the name, not the person.
+- **Who typed the approver's name.** The gate checks the name, not the person. On 2026-12-15 a separate assistant chose verdicts and supplied the student's name in a writable snapshot, not in the project checkout. The student's approval record is the four decisions of 2026-12-17 ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 - **Why L01 was approved.** Its committed label says ruled out: "The role asks for a full-time start right away, and Alex is available from 15 January 2027." ([labels/labels.tsv](../labels/labels.tsv)). The student's gate verdict approved it, and the record holds no reason for the approval. Later that day the student stood by the label and withdrew L01 from the working shortlist (above).
 - **Applying.** A shortlist entry is a local file. Nothing in Fine Print applies, emails, messages or logs in (rule 12; [action-surface-map.md](action-surface-map.md)).
 

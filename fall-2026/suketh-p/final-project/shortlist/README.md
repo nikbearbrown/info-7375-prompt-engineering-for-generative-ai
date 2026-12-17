@@ -2,7 +2,7 @@
 
 [shortlist.json](shortlist.json) is the gate's own output. It lists the postings the student approved at the gate on 2026-12-17, and it was written by the `gate-decide` commands they ran. Nothing in it is edited by hand. Every decision behind it is in [proposals/decisions.jsonl](../proposals/decisions.jsonl).
 
-**Audit correction, 2026-12-17.** The student withdrew L01 from the working shortlist. They stand by their original label, ruled out: the posting asks for a full-time start right away, and Alex can start on 15 January 2027. Their words are in [approvals/APPROVALS.md](../approvals/APPROVALS.md), section L2, "Audit correction". As the student asked, `shortlist.json` and `decisions.jsonl` still show the approval of 2026-12-17.
+**Audit correction, 2026-12-17.** The student withdrew L01 from the working shortlist. They stand by the original label, ruled out: the posting asks for a full-time start right away, and Alex can start on 15 January 2027. Their words are in [approvals/APPROVALS.md](../approvals/APPROVALS.md), section L2, "Audit correction". As the student asked, `shortlist.json` and `decisions.jsonl` still show the approval of 2026-12-17.
 
 | Label | Posting | Board | Gate page | At the gate (EST, 2026-12-17) | Working shortlist |
 |---|---|---|---|---|---|

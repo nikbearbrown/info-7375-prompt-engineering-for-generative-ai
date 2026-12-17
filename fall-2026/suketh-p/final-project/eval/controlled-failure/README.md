@@ -1,6 +1,6 @@
 # The controlled failure: the casebook
 
-Claude Code drafted this casebook on 2026-12-15 from the committed record. It replaces Claude Code's note of 2026-12-13, which listed these steps as still to come. The student's prediction, recovery and review are quoted word for word from the files linked. Every other line is Claude Code's summary of the file or commit named beside it.
+Claude Code drafted this casebook on 2026-12-15 from the committed record. It replaces Claude Code's note of 2026-12-13, which listed these steps as still to come. The student's prediction, recovery and review are quoted word for word from the files linked. Every other line is Claude Code's summary of the file or commit named beside it. On 2026-12-17 Claude Code corrected who filled label CF1, from the student's account ([SOURCES.md](../../SOURCES.md), section 4).
 
 **Labels.** Every run here is a PLANTED reply on a SYNTHETIC posting. No call to Claude and no network request was made. Fine Print's real code read the planted reply: the loop, the record check, decide and the scorer. So the runs show what that code does with this misreading. They do not show how often Claude makes it (part 8).
 
@@ -11,7 +11,7 @@ Claude Code drafted this casebook on 2026-12-15 from the committed record. It re
 | 2026-11-21 19:04 | The student's prediction, in their Frictional entry for the November film | linked from the premortem, point 1 |
 | 2026-12-13 13:21 | The student's premortem received, before any Phase 2 code existed; committed at 15:28 | `5eb5ed34`, [packet/pre-mortem.md](../../packet/pre-mortem.md) |
 | 2026-12-13 15:29 | The synthetic posting and its control | `6103384c` |
-| 2026-12-14 10:07 | The student's label CF1, before any planted reply existed | `bfbf4076` |
+| 2026-12-14 10:07 | Label CF1, filled by a separate desktop assistant at the student's request, before any planted reply existed | `bfbf4076` |
 | 10:09:08 | The planted reply | `4e838ede` |
 | 10:09:31 | Run cf-1: the failure | `2cbaf6ce` |
 | 10:13 | Rule 3's new words: the tests first, failing | `04a5928e` |
@@ -22,7 +22,7 @@ Claude Code drafted this casebook on 2026-12-15 from the committed record. It re
 
 ## 1. The prediction, written before the run
 
-The premortem's point 1, in the student's words: "Fine Print can copy a line about five years of experience word for word and still wrongly rule Alex out by reading it as a minimum." Point 2 sets the trigger, point 3 the independent check, and point 4 the fix the student would accept and its control ([packet/pre-mortem.md](../../packet/pre-mortem.md)).
+The premortem's point 1, in the student's words: "Fine Print can copy a line about five years of experience word for word and still wrongly rule Alex out by reading it as a minimum." Point 2 sets the trigger, point 3 the check meant to catch it, and point 4 the fix the student would accept and its control ([packet/pre-mortem.md](../../packet/pre-mortem.md)).
 
 ## 2. The input, exactly
 
@@ -47,11 +47,11 @@ From [runs/2026-12-14-cf-1/SUMMARY.md](../../runs/2026-12-14-cf-1/SUMMARY.md) an
 - Decision: **ruled out**. Reason: "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op".
 - The experience record had no flag. Rule 3 then named only the word "preferred" ([fineprint/checks.py](../../fineprint/checks.py)).
 
-## 5. What the independent check saw
+## 5. What the label check saw
 
-The student's label was given before the planted reply existed. It says **worth a look** and records the line as preferred. The scorer compared the two: "a miss (label worth a look, Fine Print ruled out); a false exclusion (label worth a look, Fine Print ruled out); a misread of experience (recorded required, label preferred)."
+Label CF1 was fixed before the planted reply existed. It says **worth a look** and records the line as preferred. The scorer compared the two: "a miss (label worth a look, Fine Print ruled out); a false exclusion (label worth a look, Fine Print ruled out); a misread of experience (recorded required, label preferred)."
 
-Why the label is independent, in the student's words (premortem, point 3): "My label comes directly from the posting and its heading, so it can catch an error even when the quote check passes." The commits show the order: the label at 10:07, the planted reply at 10:09:08, the run at 10:09:31.
+Why a label can catch it, in the student's words (premortem, point 3): "My label comes directly from the posting and its heading, so it can catch an error even when the quote check passes." The premortem planned the student's own label. CF1 was in fact filled by a separate desktop assistant at the student's request ([SOURCES.md](../../SOURCES.md), section 4). The commits show the order: the label at 10:07, the planted reply at 10:09:08, the run at 10:09:31.
 
 ## 6. The gap
 
@@ -92,13 +92,13 @@ The tests came first: 10 failures, as expected ([RED log](../../evidence/test-ru
 - **The reply was planted.** The runs show what the code does with this misreading, not how often Claude makes it. Rule 3's flag never fired on Claude's own replies: it appears nowhere in the results of the live runs dev-2, dev-3, dev-4 and the held-out run. It has fired only on planted replies: cf-2 and deliberate case 2 ([eval/deliberate/cases.json](../deliberate/cases.json)).
 - **Rule 3 names five wordings.** A preference worded another way, such as "Bonus" or "a plus", and recorded as required gets no flag. It can still rule Alex out. The check added after the development run covers only lines Claude records as preferred: such a line, without rule 3's words and not met by Alex, goes to a person.
 - **One posting, one line, one control.** The control shows that the change left one real minimum in force. It does not show that for other wordings.
-- **One reader.** The independent check is a single label, the student's.
+- **One reader.** The check is a single label, filled by a separate desktop assistant at the student's request, not by a person.
 - **The gate does not review exclusions.** As part 6 says, a false exclusion that rule 3 does not name reaches the student only as a "ruled out: no verdict needed" section on the review page.
 
 ## Files here
 
 - `posting.json`: the SYNTHETIC posting, with the line under "Nice to have".
 - `control-posting.json`: the same posting with that line under "Minimum qualifications".
-- `LABEL-POSTING.html` and `labels-template.tsv`: the posting as the student labels it, before any run, in the same columns as the 60 ([labels/schema.json](../../labels/schema.json)).
-- `student-label.tsv`: the student's label CF1.
+- `LABEL-POSTING.html` and `labels-template.tsv`: the posting as it was labelled, before any run, in the same columns as the 60 ([labels/schema.json](../../labels/schema.json)).
+- `student-label.tsv`: label CF1. The file keeps the name the plan gave it; a separate desktop assistant filled it at the student's request.
 - `planted-reply.json` and `control-reply.json`: the two PLANTED replies.

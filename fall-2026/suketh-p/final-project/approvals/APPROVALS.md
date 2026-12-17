@@ -2,6 +2,8 @@
 
 Every live step and every gate decision needs the student's approval, given in the chat before the step runs. An approval covers what it names and nothing more. This file quotes each request and each reply word for word, then records what ran under it. The approvals are the student's; Claude Code keeps this record.
 
+**Note, 2026-12-17.** Where this record calls a label the student's, or says the student labelled a posting, it means the committed label file. A separate desktop assistant filled the labels at the student's request ([SOURCES.md](../SOURCES.md), section 4).
+
 ## 2026-12-13 · C1: one download of nine public job boards
 
 **Asked.** Section 2 of the student's Sunday task list asked the student to approve nine boards, one public listing request each, with the role-and-level fallback. Claude Code wrote that list at 12:43 EST, and it stays on the student's machine. After Claude Code's 12:46 EST check of that list, the question box read: "Approve the nine job sites, and the fallback rule, as written?" Capture request C1 ([REQUEST-C1.md](REQUEST-C1.md)) was committed at 13:20 EST as `9687b998`. The question box then read: "Approve capture request C1: one read-only download from each of the nine job boards?"

@@ -19,7 +19,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 |---|---|---|
 | 1.1 | The loop has exits and a budget | code, fixture output, model output |
 | 1.2 | The tool policy is enforced in code | code, fixture output, external behaviour |
-| 1.3 | The labels were fixed before any model output existed | human observation, git |
+| 1.3 | The labels were fixed before Fine Print's first model call | human observation, git |
 | 1.4 | The held-out run fails rule 10: 17 of 19 | model output, scored by code |
 | 1.5 | No unsupported clearance, no false exclusion | model output, scored by code |
 | 1.6 | Every accepted quote was found again: 57 | fixture output on model output |
@@ -29,7 +29,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 | 1.10 | Each gate decision is bound to the page reviewed | code, fixture output, human observation |
 | 1.11 | The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8 | human observation |
 | 1.12 | The README works from a fresh clone | fixture output |
-| 1.13 | A classmate ran Fine Print from the README | human observation |
+| 1.13 | A classmate ran Fine Print from the README: not yet recorded | human observation |
 
 ### 1.1 The loop has exits and a budget
 
@@ -61,21 +61,24 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - No live reply asked for an action off the menu or for an early `finish`.
   - The `claude` command opens its own connections. `NetworkPolicy` does not govern them. Only the call limits and the day cap bound them.
 
-### 1.3 The labels were fixed before any model output existed
+### 1.3 The labels were fixed before Fine Print's first model call
 
 - **Mechanism.**
   - The labels were committed.
   - Each run records the labels file's SHA-256 before it reads a posting.
   - The scorer passes a run only with that same file ([fineprint/run.py](../fineprint/run.py), its opening note).
 - **Evidence.**
-  - `8d8d0366` added the 60 labels, and `bfbf4076` added the controlled-failure label. Both are dated 10:07:04 on 2026-12-14.
-  - The first model call started at 15:49:07Z (10:49:07 EST) that day, and it failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
+  - How they were made, in the student's words, received by 13:21:04 on 2026-12-17 ([SOURCES.md](../SOURCES.md), section 4): "I asked a separate desktop assistant to fill the 60 labels from the approved review page using my contract and Alex’s fictional background. The committed 60-row TSV and the separate CF1 label match the generated files byte for byte, and both were fixed before Fine Print’s first model call."
+  - `8d8d0366` added the 60 labels, and `bfbf4076` added the controlled-failure label CF1. Both are dated 10:07:04 on 2026-12-14.
+  - Fine Print's first model call started at 15:49:07Z (10:49:07 EST) that day, and it failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
+  - Neither file has changed since. On 2026-12-17 their SHA-256s are `fd6353b4…` (`labels/labels.tsv`) and `64cf25bf…` (`eval/controlled-failure/student-label.tsv`) (Claude Code's check).
   - The held-out report says "Labels: pass" ([eval/REPORT.md](../eval/REPORT.md)).
-- **Check.** The commit times in git. The same labels SHA-256 (`fd6353b4…`) appears in the `RESULTS.md` of all five model runs and in each score page.
-- **Decision owner.** The student, whose labels they are.
+- **Check.** The commit times in git. The same labels SHA-256 (`fd6353b4…`) appears in the `RESULTS.md` of all five model runs and in each score page. In the student's words, "The timestamps and hashes establish when the labels were fixed."
+- **Decision owner.** The student, who had the labels filled and gave the file in the chat. Rule 10 scores against it.
 - **Residual gap.**
-  - Before labelling, the student saw the sample's overall counts, but no model output ([README.md](../README.md), "Labels").
-  - How the labels were filled in is not yet recorded ([SOURCES.md](../SOURCES.md), section 4).
+  - The labels are a desktop assistant's readings, not a person's. What Fine Print agreed with is, in the student's words, "the committed assisted labels" ([transfer-reflection.md](transfer-reflection.md)). No person labelled the postings ([eval/LIMITS.md](../eval/LIMITS.md), points 7 and 8).
+  - The record does not name the assistant, and the generated files are not in the repository. The byte-for-byte match is the student's statement.
+  - The timestamps show when the labels were fixed, not how. What the assistant was given beyond what the student names is not recorded. The student had seen the sample's overall counts, and no Fine Print output existed yet ([README.md](../README.md), "Labels").
   - Claude Code had seen all 60 labels, held-out included, when it drafted the prompt changes ([eval/LIMITS.md](../eval/LIMITS.md), point 8).
 
 ### 1.4 The held-out run fails rule 10: 17 of 19 scored rows agree, with 18 needed
@@ -86,11 +89,11 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - Run H1 read the 30 held-out postings once. `score` then applied the student's rule 10.
 - **Evidence.** [eval/REPORT.md](../eval/REPORT.md), H1's [console](../evidence/live/2026-12-14-heldout-1-console.txt) and its [score console](../evidence/live/2026-12-14-heldout-1-score-console.txt).
 - **Check.** The scorer, against the labels. The replay (1.9) repeats the decisions.
-- **Decision owner.** The student, who wrote rule 10 and the labels.
+- **Decision owner.** The student, who wrote rule 10 and had the labels filled (1.3).
 - **Residual gap.**
-  - Only 19 rows are scored. The 11 rows the student labelled needs a person are left out ([eval/REPORT.md](../eval/REPORT.md)).
+  - Only 19 rows are scored. The 11 rows labelled needs a person are left out ([eval/REPORT.md](../eval/REPORT.md)).
   - With 19 rows, Claude Code's calculation puts a 95% interval at about 69% to 97% ([eval/LIMITS.md](../eval/LIMITS.md), point 2).
-  - One person labelled every row (point 7). Each posting was read once (point 6).
+  - A desktop assistant, not a person, labelled every row, and there is no second labeller (point 7). Each posting was read once (point 6).
 
 ### 1.5 No unsupported clearance and no false exclusion on the held-out postings
 
@@ -116,7 +119,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Evidence.**
   - [runs/2026-12-14-deliberate-1/DELIBERATE.md](../runs/2026-12-14-deliberate-1/DELIBERATE.md) and its [console](../evidence/live/2026-12-14-deliberate-1-console.txt).
   - The six picks are in [eval/deliberate/cases.json](../eval/deliberate/cases.json), committed as `dbeb2826` at 18:12:18 on 2026-12-14, before the held-out run.
-- **Check.** Each case names its own check: the record check, rule 3's flag, rule 5's sentence, the gate on a 404, or the scorer with the student's label.
+- **Check.** Each case names its own check: the record check, rule 3's flag, rule 5's sentence, the gate on a 404, or the scorer with the committed label.
 - **Decision owner.** The student, whose rule 10 needs every planted fault caught. Claude Code picked the cases (`written_by` in `cases.json`).
 - **Residual gap.**
   - A planted fault shows what the code does with that fault, not how often Claude makes it.
@@ -128,15 +131,15 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Mechanism.** `controlled-failure` sends one PLANTED reply on one SYNTHETIC posting through the real loop, the record check, `decide` and the scorer. Rule 3's new words came tests-first.
 - **Evidence.** The [casebook](../eval/controlled-failure/README.md) records each step:
   - the premortem, `5eb5ed34`, 15:28:03 on 2026-12-13;
-  - the student's label, `bfbf4076`, 10:07:04 on 2026-12-14;
+  - label CF1, `bfbf4076`, 10:07:04 on 2026-12-14, filled by a separate desktop assistant at the student's request (1.3);
   - the planted reply, `4e838ede`, 10:09:08;
   - run cf-1, `2cbaf6ce`, 10:09:31: ruled out, a false exclusion;
   - the failing tests, `04a5928e`, then the fix, `7ed4cfa5`;
   - run cf-2, `56840d58`: worth a look, with rule 3's flag;
   - the control, `21763988`: still ruled out;
   - the student's review, by 10:48.
-- **Check.** The student's label, committed before the planted reply existed.
-- **Decision owner.** The student, who made the prediction, the label, the choice of recovery and the review.
+- **Check.** Label CF1, committed before the planted reply existed.
+- **Decision owner.** The student, who made the prediction, had the label filled, chose the recovery and gave the review.
 - **Residual gap.**
   - The test used one SYNTHETIC posting, one line and one control.
   - Rule 3's flag never fired on Claude's own replies in the live runs (casebook, part 8).
@@ -169,7 +172,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Check.** The SHA-256 of each committed page, `proposals/2026-12-17-open-2-p1.md` to `-p4.md`, equals its recorded fingerprint. Anyone can recompute it with `shasum -a 256`, without Fine Print's code.
 - **Decision owner.** The student, the sole approver (rule 11, [CONTRACT.md](../CONTRACT.md)).
 - **Residual gap.**
-  - The approver is a typed name, compared as text. The gate cannot tell who typed it.
+  - The approver is a typed name, compared as text. The gate cannot tell who typed it. The 15 December batch shows this: a separate assistant chose verdicts and supplied the student's name in a writable snapshot, not in the project checkout ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
   - The verdicts were received by 12:01:50 on 2026-12-17, before L2 was approved and before its pages existed ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2).
   - In the student's terminal, each `review` printed its page before the matching `gate-decide` ran ([gate console](../evidence/live/2026-12-17-open-2-gate-console.txt)). What the student read on screen is not recorded.
 
@@ -195,21 +198,23 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - The [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt), at `05df278d`, with Python 3.12.7: every command printed `exit=0`.
   - The [second fresh-clone log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), at `2d2f2006` after the push of 12:25 on 2026-12-17, with Python 3.12.7: every command printed `exit=0` again.
   - The [fresh-copy log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt), at `63844bc8`.
+  - The walkthrough in [STRANGER-RUN.md](../STRANGER-RUN.md), from a separate clean-copy run at `2232bbc2` with Python 3.13.3, received in the student's message by 20:22 on 2026-12-15. It says 383 tests passed, all 24 checks passed, the replay reproduced the 30 decisions, the score printed the expected FAIL, and all 6 planted faults were caught. On 2026-12-17 the student placed it here, with the reproducibility evidence, and not under 1.13.
 - **Check.** The line each command printed, against the line the README says to expect.
-- **Decision owner.** None named in the record. Claude Code ran all three checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)).
+- **Decision owner.** None named in the record. Claude Code ran the three logged checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). Who ran the clean-copy run is not recorded.
 - **Residual gap.**
+  - The clean-copy run left no console log in the repository, and its walkthrough gives no time and no operating system.
   - The last recorded clone is at `2d2f2006`. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
   - The README names macOS as the tested system. No run on Windows or Linux is recorded. The Windows lines rest on tests run on macOS (`tests/test_fp_portable.py`, [log](../evidence/test-runs/2026-12-13-windows-GREEN.txt)).
 
 ### 1.13 A classmate ran Fine Print from the README
 
 - **Mechanism.** A stranger run by a classmate who did not help build Fine Print ([STRANGER-RUN.md](../STRANGER-RUN.md)).
-- **Evidence.** [STRANGER-RUN.md](../STRANGER-RUN.md) gives the walkthrough word for word, from the student's message, received by 20:22 on 2026-12-15. The classmate used a clean copy at `2232bbc2` and Python 3.13.3.
-- **Check.** Human observation: the classmate's report, passed on by the student.
+- **Evidence.** None recorded yet. On 2026-12-17 the student wrote that the walkthrough in STRANGER-RUN.md "came from the separate clean-copy run" (now under 1.12), and: "I’ll use row 1.13 for observations I can verify from the classmate’s session."
+- **Check.** The student's observations of that session, once recorded.
 - **Decision owner.** The student.
 - **Residual gap.**
-  - No console log of that run is in the repository.
-  - The walkthrough gives no time and no operating system.
+  - Nothing from the classmate's session is in the repository yet.
+  - The student has no record of the classmate's permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result").
 
 ## 2. Commands and observed results
 
@@ -278,11 +283,11 @@ Each live run called `claude -p` through the student's sign-in, within the appro
 | The student's contract | [CONTRACT.md](../CONTRACT.md), `bdaab510`, 14:04:27 on 2026-12-13 | Twelve rules. Rule 12 lists what Fine Print must never do |
 | The student's five tests | [tests/test_contract_student.py](../tests/test_contract_student.py), `80dfb316`, 14:17:28 on 2026-12-13 | Committed before the code they test: `decide` came at 15:57:40 (`c566ea67`), the gate at 21:09:08 (`6939cc01`) |
 | The student's premortem | [pre-mortem.md](pre-mortem.md), received at 13:21:43 on 2026-12-13, committed as `5eb5ed34` | Its header says it came before any Phase 2 code existed |
-| The student's labels | [labels/labels.tsv](../labels/labels.tsv), 60 rows, and label CF1, both committed at 10:07:04 on 2026-12-14 | How they were filled in is not yet recorded ([SOURCES.md](../SOURCES.md), section 4) |
+| How the labels were made | [labels/labels.tsv](../labels/labels.tsv), 60 rows, and label CF1, both committed at 10:07:04 on 2026-12-14; the student's account in [SOURCES.md](../SOURCES.md), section 4 | A separate desktop assistant filled them at the student's request. The labels are that assistant's output; the human observation is the student's account of how they were made (1.3) |
 | The student's approvals | [approvals/APPROVALS.md](../approvals/APPROVALS.md), word for word | C1, D1, the dev-2 rerun, D2, D3, the freeze of fp-3, H1, L1 (moved once at the student's request) and L2 |
 | The student's review of the recovery | [approvals/APPROVALS.md](../approvals/APPROVALS.md), received by 10:48 on 2026-12-14 | "I accept the Rule 3 fix." |
 | The student's gate session | [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2: verdicts received by 12:01:50, the terminal paste by 12:14:17, on 2026-12-17. [Gate console](../evidence/live/2026-12-17-open-2-gate-console.txt), rebuilt from the paste | Four `review` commands (console lines 1, 298, 586 and 880), each followed by a `gate-decide` (lines 282, 570, 864 and 1085). Each `gate-decide` printed `accepted`, from 17:11:29Z to 17:12:12Z |
-| The classmate's run | [STRANGER-RUN.md](../STRANGER-RUN.md), received by 20:22 on 2026-12-15 | 383 tests, 24 of 24, the replay, the expected FAIL and 6 of 6. A second replay with the same run ID was refused |
+| The separate clean-copy run | [STRANGER-RUN.md](../STRANGER-RUN.md), received by 20:22 on 2026-12-15. Who ran it is not recorded | 383 tests, 24 of 24, the replay, the expected FAIL and 6 of 6. A second replay with the same run ID was refused. The student's correction of 2026-12-17 says it is not the classmate's session (1.12, 1.13) |
 
 The first gate decision, as the console logs it (lines 282 and 283):
 
@@ -306,7 +311,7 @@ Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../ap
 
 ## Still open
 
-The student has not yet confirmed this page, and how the labels were filled in is still to be recorded in SOURCES.md.
+The student has not yet confirmed this page. Not yet recorded: which assistant filled the labels (1.3), who ran the separate clean-copy run (1.12), and the observations from the classmate's session (1.13).
 
 ## Related pages
 

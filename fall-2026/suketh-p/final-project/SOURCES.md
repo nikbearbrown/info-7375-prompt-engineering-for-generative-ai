@@ -1,6 +1,6 @@
 # Sources · Fine Print
 
-Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.** Section 4 holds the student's review of the job boards' terms and their decision about what stays public, which is **not yet carried out**. Two things are not yet recorded: how the labels were filled in, and the demo recording.
+Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.** Section 4 holds the student's review of the job boards' terms, their decision about what stays public, which is **not yet carried out**, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
 
 This page lists what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the third-party material with its licence. Each row names where the record shows it.
 
@@ -14,25 +14,30 @@ This page lists what Fine Print is built from, what the student wrote and decide
 | Nine public job boards, each downloaded once on 2026-12-13 (run `2026-12-13-capture-1`) | The 60 sampled postings (30 development, 30 held-out) | [approvals/REQUEST-C1.md](approvals/REQUEST-C1.md); [eval/SAMPLE.md](eval/SAMPLE.md) |
 | Five of those boards (Notion and OpenAI on Ashby; Anthropic, Figma and Stripe on Greenhouse), asked again about 14 held-out postings on 2026-12-15 (L1) and 2026-12-17 (L2) | Whether each posting was still open before the gate | [approvals/APPROVALS.md](approvals/APPROVALS.md) |
 | Alex, a fictional applicant | The background every rule compares a posting with | [persona/alex_background.json](persona/alex_background.json) |
+| A separate desktop assistant, which the record does not name | The 60 labels and label CF1, filled at the student's request before 10:07 EST on 2026-12-14 | Section 4; [labels/labels.tsv](labels/labels.tsv) |
 | Claude, model `claude-opus-5-5`, through Claude Code's `claude -p` (version 2.1.291) | The readings of the postings in the live runs | 121 saved replies in `runs/*/replies/`, each naming that model and version |
 
 ## 2. What the student wrote and decided
+
+The student says the OpenAI desktop workspace assistant helped draft their 17 December responses (section 4). Their words are recorded here as sent.
 
 | What | Where | Notes |
 |---|---|---|
 | The twelve rules and the five contract test cases | [CONTRACT.md](CONTRACT.md) | "The words are the student's", with the changes they approved, each dated |
 | The five contract tests, committed failing before the code they test | [tests/test_contract_student.py](tests/test_contract_student.py) | Commit `80dfb316`, 2026-12-13 14:17 EST |
 | The premortem | [packet/pre-mortem.md](packet/pre-mortem.md) | Commit `5eb5ed34`, before any Phase 2 code. "The words are the student's" |
-| The labels for the 60 postings and for the controlled-failure posting | [labels/labels.tsv](labels/labels.tsv); [eval/controlled-failure/student-label.tsv](eval/controlled-failure/student-label.tsv) | Commits `8d8d0366` and `bfbf4076`, 2026-12-14 10:07 EST, before any model call. How they were filled in: section 4 |
+| The request for the labels, for the 60 postings and for the controlled-failure posting | [labels/labels.tsv](labels/labels.tsv); [eval/controlled-failure/student-label.tsv](eval/controlled-failure/student-label.tsv) | A separate desktop assistant filled them at the student's request (section 4). Commits `8d8d0366` and `bfbf4076`, 2026-12-14 10:07 EST, before Fine Print's first model call |
 | Alex's assumptions: work setting, citizenship, clearance, F-1 with OPT dates, sponsorship, earliest start | [persona/alex_background.json](persona/alex_background.json) | Quoted in the student's words. The experience values were made up by Claude Code after the student chose "Make them up" (commit `07ad8d20`) |
 | Every approval of a live step, in their own words | [approvals/APPROVALS.md](approvals/APPROVALS.md) | Each recorded word for word |
 | The choices that changed the build: "Only ML and data", "Yes, cover them" (rule 3's words), "Yes, make both" (fp-2), "Try another fix" and "Build it" (fp-3), "Freeze fp-3" | [CONTRACT.md](CONTRACT.md); [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md); [approvals/APPROVALS.md](approvals/APPROVALS.md) | Each is the student's answer to a question Claude Code asked |
 | The 14 gate verdicts, 2026-12-17 | [approvals/APPROVALS.md](approvals/APPROVALS.md), section L2; [proposals/decisions.jsonl](proposals/decisions.jsonl) | Sent in the chat in their words. APPROVALS.md records that the student ran `review` and `gate-decide` in their own terminal and pasted the output, and that Claude Code ran neither command |
 | The audit correction of 2026-12-17: L01 withdrawn from the working shortlist, with the gate's own records left as written | [approvals/APPROVALS.md](approvals/APPROVALS.md), section L2; [shortlist/README.md](shortlist/README.md) | Sent in the chat, received by 12:49:52 EST, and recorded word for word |
 | The correction to Memo A: Alex's background is never sent to Claude | [packet/memo-a.md](packet/memo-a.md), section "Correction" | Sent in the same message. Claude Code checked it against the code before correcting the memo |
-| The decision, the weights for the nine criteria, and what the student keeps doing themselves | [packet/transfer-reflection.md](packet/transfer-reflection.md) | Sent in the same message, recorded word for word |
+| The decision, the weights for the nine criteria, and what the student keeps doing themselves | [packet/transfer-reflection.md](packet/transfer-reflection.md) | First sent in the same message. The student's second version, received by 13:21:04 EST, replaced it and is recorded word for word |
 | The review of the boards' terms and the decision about what stays public | Section 4 | Sent in the same message |
-| The stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) | The student found a classmate who did not help build Fine Print and sent their walkthrough. Claude Code assembled the page around it |
+| How someone affected can contest a result, and the classmate's consent | [packet/data-boundary.md](packet/data-boundary.md), "Whose data, consent, and contesting a result" | Received by 13:21:04 EST on 2026-12-17, recorded word for word |
+| The limit of the gate's name check, with the 15 December batch | [eval/LIMITS.md](eval/LIMITS.md), point 11 | The same message, word for word |
+| The stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) | The student found a classmate who did not help build Fine Print. On 2026-12-17 they corrected the record: the walkthrough they sent on 2026-12-15 came from a separate clean-copy run, not from the classmate's session. Observations from that session are not yet recorded |
 | Frictional | [FRICTIONAL.md](FRICTIONAL.md) | Entry 1 |
 
 ## 3. What Claude contributed
@@ -47,7 +52,7 @@ This page lists what Fine Print is built from, what the student wrote and decide
 - **The six deliberate failure cases.** Claude Code picked them and wrote their PLANTED replies, following three patterns named in the October film's brief (commit `dbeb2826`, [eval/deliberate/cases.json](eval/deliberate/cases.json)).
 - **Documents.**
   - Main files: [README.md](README.md), [INTERFACE.md](INTERFACE.md), [design/](design/README.md) and the approval requests ([approvals/](approvals/APPROVALS.md)).
-  - Text around the student's words in CONTRACT.md, APPROVALS.md, STRANGER-RUN.md, [shortlist/README.md](shortlist/README.md) and [packet/transfer-reflection.md](packet/transfer-reflection.md).
+  - Text around the student's words in CONTRACT.md, APPROVALS.md, STRANGER-RUN.md, [shortlist/README.md](shortlist/README.md), [packet/transfer-reflection.md](packet/transfer-reflection.md), [packet/data-boundary.md](packet/data-boundary.md) and [eval/LIMITS.md](eval/LIMITS.md).
   - Evaluation pages: [eval/LIMITS.md](eval/LIMITS.md), [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md) and the [controlled-failure casebook](eval/controlled-failure/README.md).
   - Pages written by Fine Print's own commands, which say "nothing here is typed by hand": [eval/SAMPLE.md](eval/SAMPLE.md), the score pages `eval/DEV-1.md` to `DEV-3.md` and [eval/REPORT.md](eval/REPORT.md), and each run's results page.
   - Test material: the SYNTHETIC controlled-failure posting and every PLANTED reply.
@@ -63,22 +68,27 @@ This page lists what Fine Print is built from, what the student wrote and decide
 
 **Not Claude:**
 - the boards' answers;
-- the labels (section 4);
-- the approvals and the gate verdicts, which are the student's.
+- the approvals and the gate verdicts, which are the student's;
+- the OpenAI desktop workspace assistant, which the student says helped draft their 17 December responses (section 4).
 
-## 4. Terms of use, and what is not yet recorded
+**Not recorded:** which assistant filled the labels. The student calls it "a separate desktop assistant" (section 4).
+
+## 4. Terms of use, other assistants, and what is not yet recorded
 
 ### The boards' terms of use
 
-The student reviewed them and sent this on 2026-12-17 (received by 12:49:52 EST). It is copied word for word, including the address at the end of its first paragraph:
+The student reviewed them and sent this on 2026-12-17 (received by 12:49:52 EST). It is copied word for word, including the address at the end of its first paragraph, which the student says came from the Greenhouse citation (below):
 
 > I’d keep the 8.5 MB of raw responses, the full-text labelling page, and any saved prompts that contain complete postings out of the public release. Greenhouse documents job-listing reads without authentication. Ashby documents its API for an employer’s own careers page and says it does not support tools that aggregate postings through that endpoint. The guidance and customer terms I reviewed gave me no express permission to republish other employers’ full posting text in this repository. docs.greenhouse.io
 >
 > The public version can carry the code, synthetic examples, aggregate results, and source links and hashes. I’d keep the original evidence for instructor review through an agreed private channel. That decision also needs to account for earlier published commits containing the raw captures.
 
-**Claude Code's note, 2026-12-17.** Claude Code read the two boards' API pages:
+**Claude Code's note, 2026-12-17.** Claude Code read the three pages the student names below:
 - Greenhouse's job board API page, `docs.greenhouse.io/job-board.html`, says only that submitting an application needs authentication. Claude Code found nothing on it about reusing or republishing postings.
-- Ashby's public job posting API page, `developers.ashbyhq.com/docs/public-job-posting-api` (updated 2026-10-23), says a company that hosts its own careers page can use the data to fill that page. Claude Code did not find the statement about tools that aggregate postings on that page, nor anything about republishing. The record does not name the other guidance or customer terms the student reviewed.
+- Ashby's public job posting API page, `developers.ashbyhq.com/docs/public-job-posting-api` (updated 2026-10-23), says a company that hosts its own careers page can use the data to fill that page. It says nothing about republishing.
+- Ashby's integration partner page, `developers.ashbyhq.com/docs/integration-partners` (updated 2026-12-11), holds the statement the student cites: "We don’t support tools that aggregate postings from our Job Postings API." It points job boards to Ashby's dedicated partner job feeds instead. It says nothing about republishing or storing postings.
+
+The customer terms the student's review mentions are not named.
 
 **Status: decided, not yet carried out.** Complete posting text sits in three places in this folder:
 - the boards' raw answers, `runs/*/raw/`: 19 files, about 8.5 MB, from the capture and the two open-status checks;
@@ -87,12 +97,28 @@ The student reviewed them and sent this on 2026-12-17 (received by 12:49:52 EST)
 
 All three are in commits already pushed to the student's public fork and in the open pull request to the course repository. The README's replay reads the raw capture and the saved replies, so removing them stops the replay from running as written. Shorter quotes from the postings also appear in the results, the review pages and the reports. The decision as sent does not cover those. No file has been removed and no history rewritten. Claude Code will do neither without the student's go-ahead.
 
+### Other assistants the student used
+
+The student's words, received by 13:21:04 EST on 2026-12-17, copied word for word.
+
+**The labels:**
+
+> I asked a separate desktop assistant to fill the 60 labels from the approved review page using my contract and Alex’s fictional background. The committed 60-row TSV and the separate CF1 label match the generated files byte for byte, and both were fixed before Fine Print’s first model call.
+
+**Their 17 December responses:**
+
+> I used the OpenAI desktop workspace assistant to help draft my 17 December responses. Its web-search tool checked the [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board.html?utm_source=chatgpt.com), the [Ashby Job Postings API documentation](https://developers.ashbyhq.com/docs/public-job-posting-api?utm_source=chatgpt.com) and [Ashby’s integration partner guidance](https://developers.ashbyhq.com/docs/integration-partners?utm_source=chatgpt.com). The docs.greenhouse.io text in my reply came from the Greenhouse citation.
+
+What the record shows (Claude Code, 2026-12-17):
+- **The labels.** `8d8d0366` (the 60) and `bfbf4076` (CF1) are both dated 10:07:04 EST on 2026-12-14, and Fine Print's first model call started at 10:49:07 that day. Neither file has changed since: SHA-256 `fd6353b4…` and `64cf25bf…`. The student attached the 60 in the chat, so Claude Code saw every row before the commit ([eval/LIMITS.md](eval/LIMITS.md), point 8). The generated files are not in the repository, so the byte-for-byte match is the student's statement.
+- **The review page**, by Claude Code's reading, is the labelling page, [labels/LABEL-POSTINGS.html](labels/LABEL-POSTINGS.html): it is the only page built to show the 60 postings for review by 10:07 on 2026-12-14. CF1's posting has its own page, [eval/controlled-failure/LABEL-POSTING.html](eval/controlled-failure/LABEL-POSTING.html). The student does not say what CF1 was filled from.
+- **The 17 December responses.** Which of the student's messages that day the assistant helped draft is not itemised. This folder records each as the student sent it.
+- **The 15 December batch.** A separate assistant chose gate verdicts and supplied the student's name in a writable snapshot, not in the project checkout. The student's account is [eval/LIMITS.md](eval/LIMITS.md), point 11. None of its decisions is in [proposals/decisions.jsonl](proposals/decisions.jsonl).
+
 ### Not yet recorded
 
-- **How the labels were filled in.**
-  - The record shows when the label files were committed.
-  - It shows that the student attached them in the chat, so Claude Code saw every row before the commit ([eval/LIMITS.md](eval/LIMITS.md), point 8).
-  - It does not say how the labels were made. The student's answer goes here.
+- **Which assistant filled the labels.**
+- **Who ran the separate clean-copy run** whose walkthrough is in [STRANGER-RUN.md](STRANGER-RUN.md), and **the observations from the classmate's session** ([packet/evidence.md](packet/evidence.md), rows 1.12 and 1.13).
 - **The demo recording.** Not made yet. Its tool, file name and SHA-256 will be added here and in the README.
 
 ## 5. Third-party material and licences

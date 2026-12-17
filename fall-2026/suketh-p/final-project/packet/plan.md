@@ -42,7 +42,7 @@ flowchart TD
 
 Each step names what it needed, its limits, its evidence and how it ended.
 
-**Who ran the live steps.** Claude Code ran each live step (2, 10 to 13, 16, 19 and 21) on the student's machine. Each began after the student's approval had been committed word for word ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). The student ran the gate's `review` and `gate-decide` themselves (step 22), and a classmate ran the stranger run (step 20).
+**Who ran the live steps.** Claude Code ran each live step (2, 10 to 13, 16, 19 and 21) on the student's machine. Each began after the student's approval had been committed word for word ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). The student ran the gate's `review` and `gate-decide` themselves (step 22). Step 20's walkthrough came from a separate clean-copy run, not from the classmate's session (the student's correction, 2026-12-17); who ran it is not recorded.
 
 | # | Step (EST) | Needed | Limits | Evidence | Ended |
 |---|---|---|---|---|---|
@@ -53,8 +53,8 @@ Each step names what it needed, its limits, its evidence and how it ended.
 | 5 | Phase 2 code, Tasks 1 to 13, 15:45 to 21:30 | step 4 | offline; tests first | `ff2336b9` to `1dd7435b`; [test logs](../evidence/test-runs/README.md) | 13 tasks done |
 | 6 | A fresh review of Tasks 1 to 13, then its fixes, 21:52 to 23:02 | step 5 | tests first | [the Phase 2 plan's last section](../design/plans/2026-12-13-phase-2-agent.md); `5c779c6b` to `261f79b3` | 8 fixes and a follow-up to fix 4; Task 14 moved before the development run |
 | 7 | The controlled-failure command, 2026-12-14, 09:50 to 09:55 | step 5 | no model call, no request | `bb46cfa6`, `10b9b9f8` | done |
-| 8 | The labels, 10:07 | the label page (step 3) | committed before any run | `8d8d0366` (60 labels), `bfbf4076` (CF1) | done |
-| 9 | The controlled failure, the recovery and the control, 10:09 to 10:16 | steps 4, 7 and 8; G2 | PLANTED replies on a SYNTHETIC posting; no model call | [the casebook](../eval/controlled-failure/README.md) | caught by the student's label; rule 3 widened; the control still ruled Alex out |
+| 8 | The labels, 10:07 | the label page (step 3) | filled by a separate desktop assistant at the student's request; committed before any run | `8d8d0366` (60 labels), `bfbf4076` (CF1) | done |
+| 9 | The controlled failure, the recovery and the control, 10:09 to 10:16 | steps 4, 7 and 8; G2 | PLANTED replies on a SYNTHETIC posting; no model call | [the casebook](../eval/controlled-failure/README.md) | caught by label CF1; rule 3 widened; the control still ruled Alex out |
 | 10 | D1, run `2026-12-14-dev-1`, 10:49:07 to 10:49:08 | steps 8 and 9; G3 | 120 calls; 150 calls a UTC day | `ec986d2a`; [console](../evidence/live/2026-12-14-dev-1-console.txt) | stopped at its first call: the `claude` sign-in had expired |
 | 11 | D1's rerun, `2026-12-14-dev-2`, 14:21:29 to 14:24:43 | the student's new sign-in; G4 | 119 calls | `648da2f8`; score `e453fe54`, [DEV-1.md](../eval/DEV-1.md) | FAIL: 13 of 18 agree (17 needed) |
 | 12 | Prompt fp-2, then D2, `2026-12-14-dev-3`, 16:00:46 to 16:03:50 | "Yes, make both"; G5 | 119 calls | `428c76e9`, `39baa947`; score `8b7fb03b`, [DEV-2.md](../eval/DEV-2.md) | FAIL: 16 of 18 |
@@ -65,7 +65,7 @@ Each step names what it needed, its limits, its evidence and how it ended.
 | 17 | The replay on four Pythons, 09:50 | step 16 | no model call, no request | `f0caa376`; [log](../evidence/test-runs/2026-12-15-replay-fresh-copies.txt) | the same 30 decisions on 3.10, 3.12, 3.13 and 3.14 |
 | 18 | The README's commands in a fresh copy, 10:03 to 10:13 | step 17 | none | `3819abd2`, `a51971bb`, `63844bc8`, `05df278d`, `b6b8149d`; [fresh clone](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) | one failing test found and fixed; the README corrected |
 | 19 | L1, `2026-12-15-open-1`, 20:02:57 to 20:03:04; its four pages at 20:03:43 | step 16; G8 | 5 requests | `65ff5e8c`, `2bf3207a` | all 14 postings open. The pages expired at 20:03:43 on 2026-12-16 with no decision in this project |
-| 20 | The stranger run, on 2026-12-15 | step 18 | a clean local copy at `2232bbc2` | `44bedb13`; [STRANGER-RUN.md](../STRANGER-RUN.md) | the README gained a retry value beside three commands |
+| 20 | The stranger run. Its walkthrough of 2026-12-15 came from a separate clean-copy run | step 18 | a clean local copy at `2232bbc2` | `44bedb13`; [STRANGER-RUN.md](../STRANGER-RUN.md) | the README gained a retry value beside three commands. The classmate's observations are not yet recorded |
 | 21 | L2, `2026-12-17-open-2`, 12:09:31 to 12:09:38; its four pages at 12:10:00 | G9 | 5 requests | `c2b2427e`, `a335d1fa` | all 14 postings open |
 | 22 | The student's gate session, 2026-12-17, 12:11:29 to 12:12:12 | step 21; G10 | the gate's rules ([gates.md](gates.md)) | `8ea82968` | 9 shortlisted, 4 refused, 1 deferred. Later that day the student withdrew L01 from the working shortlist by an audit correction, which leaves 8 ([shortlist/README.md](../shortlist/README.md)) |
 
@@ -119,7 +119,7 @@ The state counted 91 calls on the UTC day 2026-12-14 and 30 on 2026-12-15.
 Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` (the approval's limit, the day cap or 60 postings) or `error` (a failed call, or two postings in a row ending `model-error`). Seen in the record:
 - dev-1 ended `error`;
 - the other four live runs ended `finished`;
-- in the stranger run, a replay under a run ID already used was refused ([STRANGER-RUN.md](../STRANGER-RUN.md)).
+- in the clean-copy run, a replay under a run ID already used was refused ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 
 **Network runs** (the capture and the two checks) send a request only under an approval that names the run and a limit, only as an HTTPS GET to the two board hosts, and write only inside their own folder ([fineprint/policy.py](../fineprint/policy.py)). All three finished within their limits.
 
@@ -139,8 +139,8 @@ Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` 
 6. **The held-out run failed**, 17 of 19. Nothing changed. The held-out postings are read once ([REQUEST-H1.md](../approvals/REQUEST-H1.md)), and the result stands.
 7. **The README's fresh-copy check** found a test that had failed since `dbeb2826`. It was fixed in `a51971bb`, and the README was corrected in `63844bc8`.
 8. **L1 moved.** At 13:04 on 2026-12-15 the student moved it from 2 pm to after 8 pm, in their own words ([APPROVALS.md](../approvals/APPROVALS.md)).
-9. **L1's pages expired** at 20:03:43 on 2026-12-16 with no decision in this project. Request L2 followed ([REQUEST-L2.md](../approvals/REQUEST-L2.md)).
-10. **The classmate's suggestion** in the stranger run put a retry value beside three README commands.
+9. **L1's pages expired** at 20:03:43 on 2026-12-16 with no decision in this project. Request L2 followed ([REQUEST-L2.md](../approvals/REQUEST-L2.md)). On 2026-12-15 a separate assistant had run the gate commands on those pages in a writable snapshot, outside this project ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
+10. **The clean-copy run's suggestion** put a retry value beside three README commands. It was first credited to the classmate; the student corrected that on 2026-12-17 ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 11. **The audit correction.** After the gate session, the student stood by L01's label, ruled out, and withdrew L01 from the working shortlist. The gate's own records still show the approval ([APPROVALS.md](../approvals/APPROVALS.md), L2, "Audit correction").
 
 ## Where the build departed from the written plans

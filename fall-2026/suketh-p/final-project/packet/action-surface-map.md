@@ -23,7 +23,7 @@ Rule 12, in the student's words:
 
 Capability is what the code can do. Authority is who must allow it, and where that is recorded. The code checks the form of an authority, not the person who gave it:
 - **`--approve RUN_ID:MAX`** is text on the command line. The code checks that it names this run and a limit (`NetworkApproval.parse` and `NetworkPolicy.check_approval` in [fineprint/policy.py](../fineprint/policy.py); `_check_mode` in [fineprint/run.py](../fineprint/run.py)). It cannot check that the student approved. The authority is the student's reply, recorded word for word in [approvals/APPROVALS.md](../approvals/APPROVALS.md).
-- **`--approver`** is a name typed on the command line. `decide` in [fineprint/gate.py](../fineprint/gate.py) refuses any name but `SOLE_APPROVER`. It cannot check who typed the name. The record says the student ran `review` and `gate-decide` in their own terminal (APPROVALS.md, L2).
+- **`--approver`** is a name typed on the command line. `decide` in [fineprint/gate.py](../fineprint/gate.py) refuses any name but `SOLE_APPROVER`. It cannot check who typed the name. The record says the student ran `review` and `gate-decide` in their own terminal (APPROVALS.md, L2). On 2026-12-15 a separate assistant supplied the student's name in a writable snapshot, not in the project checkout ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 
 ## The map
 
