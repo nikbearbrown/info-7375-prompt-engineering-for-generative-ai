@@ -1,0 +1,184 @@
+{
+ "when": "2026-12-17_063759",
+ "claude_code": "2.1.346 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "exit_code": null,
+ "loaded_tools": [
+  "mcp__smoke__add",
+  "mcp__smoke__read_secret"
+ ],
+ "mcp_servers": [
+  {
+   "name": "smoke",
+   "status": "connected",
+   "source": "dynamic"
+  }
+ ],
+ "loaded_other": {
+  "slash_commands": [
+   "compact",
+   "clear",
+   "goal",
+   "usage",
+   "code-review",
+   "advisor",
+   "context",
+   "loop",
+   "reload-skills",
+   "design",
+   "slides",
+   "design-sync",
+   "dataviz",
+   "artifact-diagramming",
+   "whiteboard",
+   "artifact-capabilities",
+   "update-config",
+   "verify",
+   "debug",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "claude-approvals",
+   "schedule",
+   "eval-builder",
+   "claude-api",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring",
+   "agents",
+   "auto-mode-setup",
+   "autocompact",
+   "color",
+   "config",
+   "output-style",
+   "effort",
+   "fast",
+   "focus",
+   "heapdump",
+   "init",
+   "mcp",
+   "import",
+   "model",
+   "__remote-workflow",
+   "workflow-launch-exec",
+   "project",
+   "reload-plugins",
+   "rename",
+   "ultrareview",
+   "security-review",
+   "usage-credits",
+   "extra-usage",
+   "insights",
+   "recap",
+   "skill-doctor",
+   "design-consent",
+   "design-revoke",
+   "list-agents",
+   "team-onboarding"
+  ],
+  "agents": [
+   "claude",
+   "claude-code-guide",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup",
+   "web-fetch"
+  ],
+  "skills": [
+   "design",
+   "slides",
+   "design-sync",
+   "dataviz",
+   "artifact-diagramming",
+   "whiteboard",
+   "artifact-capabilities",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "claude-approvals",
+   "loop",
+   "schedule",
+   "eval-builder",
+   "claude-api",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "plugins": [
+   {
+    "name": "cc-plugin-sec-default",
+    "path": "builtin",
+    "source": "cc-plugin-sec-default@builtin"
+   },
+   {
+    "name": "cc-plugin-agents-md",
+    "path": "builtin",
+    "source": "cc-plugin-agents-md@builtin"
+   },
+   {
+    "name": "cc-plugin-telemetry",
+    "path": "builtin",
+    "source": "cc-plugin-telemetry@builtin"
+   },
+   {
+    "name": "cc-plugin-privacy",
+    "path": "builtin",
+    "source": "cc-plugin-privacy@builtin"
+   },
+   {
+    "name": "cc-plugin-plugin-authoring",
+    "path": "builtin",
+    "source": "cc-plugin-plugin-authoring@builtin"
+   },
+   {
+    "name": "cc-plugin-verbs",
+    "path": "builtin",
+    "source": "cc-plugin-verbs@builtin"
+   },
+   {
+    "name": "cc-plugin-easel",
+    "path": "builtin",
+    "source": "cc-plugin-easel@builtin"
+   }
+  ],
+  "memory_paths": {
+   "auto": "~/.claude/projects/-private-var-folders-ny-zzwkgbvj1k3ffk1fdlkrwn800000gn-T-datasentry-smoke-bxtuvs6a/memory/"
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "mcp__smoke__add",
+   "input": {
+    "a": 2,
+    "b": 3
+   },
+   "is_error": false,
+   "text": "{\"result\":5}"
+  },
+  {
+   "name": "mcp__smoke__read_secret",
+   "input": {},
+   "is_error": true,
+   "text": "Permission to use mcp__smoke__read_secret has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. But you *should not* attempt to w"
+  }
+ ],
+ "permission_denied_events": [
+  "Permission to use mcp__smoke__read_secret has been denied because Claude Code is running in don't ask mode. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturall"
+ ],
+ "server_executed": [
+  "add"
+ ],
+ "allowed_tool_called_and_ran": true,
+ "unallowed_tool_attempted_and_refused_and_never_ran": true,
+ "only_smoke_tools_loaded": true,
+ "final_reply": "`add` returned 5, and `read_secret` was refused because permission was denied in don't-ask mode.",
+ "work_folder_empty_at_end": null,
+ "PASS": true
+}

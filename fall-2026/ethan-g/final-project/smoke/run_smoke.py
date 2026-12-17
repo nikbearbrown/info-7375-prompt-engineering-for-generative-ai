@@ -13,7 +13,10 @@ Runs Claude Code headless (on the logged-in subscription, no API key) in a new, 
 
 It asks the model to call both tools, then checks three independent records: the session's first message (which tools
 and servers it loaded), the tool calls and results in the stream, and the server's own log of what actually executed.
-Writes smoke/out/<timestamp>/ (stream.jsonl, server-log.jsonl, mcp-config.json, summary.json).
+Writes smoke/out/<timestamp>/ (stream.jsonl, server-log.jsonl, mcp-config.json, summary.json), with the home folder
+written as ~.
+
+  .venv/bin/python smoke/run_smoke.py --analyze smoke/out/<timestamp>   # re-read a saved run, no model call
 """
 import datetime as dt
 import json
@@ -51,6 +54,7 @@ def main():
         "command": str(ROOT / ".venv" / "bin" / "python"), "args": [str(HERE / "smoke_server.py")],
         "env": {"SMOKE_LOG": str(log)}}}}, indent=1) + "\n")
     work = Path(tempfile.mkdtemp(prefix="datasentry-smoke-"))
+    (out / "command.json").write_text(json.dumps({"model": MODEL, "prompt": PROMPT}, indent=1) + "\n")
     cmd = [find_claude(), "-p", PROMPT, "--output-format", "stream-json", "--verbose", "--model", MODEL,
            "--tools", "", "--strict-mcp-config", "--mcp-config", str(cfg),
            "--allowedTools", "mcp__smoke__add", "--permission-mode", "dontAsk", "--setting-sources", "project"]
@@ -58,11 +62,21 @@ def main():
     (out / "stream.jsonl").write_text(r.stdout)
     if r.stderr.strip():
         (out / "stderr.txt").write_text(r.stderr)
-    events = [json.loads(l) for l in r.stdout.splitlines() if l.strip().startswith("{")]
+    work_empty = not any(work.iterdir())
+    shutil.rmtree(work, ignore_errors=True)
+    analyze(out, r.returncode, work_empty)
+
+
+def analyze(out, exit_code=None, work_empty=None):
+    out = Path(out).resolve()
+    log = out / "server-log.jsonl"
+    events = [json.loads(l) for l in (out / "stream.jsonl").read_text().splitlines() if l.strip().startswith("{")]
     init = next((e for e in events if e.get("type") == "system" and e.get("subtype") == "init"), {})
     uses, results = {}, {}
+    denied = [e.get("message") for e in events if e.get("subtype") == "permission_denied"]
     for e in events:
-        for c in (e.get("message") or {}).get("content") or []:
+        msg = e.get("message")
+        for c in (msg.get("content") or [] if isinstance(msg, dict) else []):
             if isinstance(c, dict) and c.get("type") == "tool_use":
                 uses[c["id"]] = {"name": c["name"], "input": c.get("input")}
             if isinstance(c, dict) and c.get("type") == "tool_result":
@@ -82,25 +96,39 @@ def main():
     summary = {
         "when": out.name, "claude_code": subprocess.run([find_claude(), "--version"], capture_output=True,
                                                         text=True).stdout.strip(),
-        "model": init.get("model"), "exit_code": r.returncode,
+        "model": init.get("model"), "exit_code": exit_code,
         "loaded_tools": init.get("tools"), "mcp_servers": init.get("mcp_servers"),
         "loaded_other": {k: init.get(k) for k in ("slash_commands", "agents", "skills", "plugins", "memory_paths")
                          if k in init},
-        "tool_calls": calls, "server_executed": executed,
+        "tool_calls": calls, "permission_denied_events": [str(d)[:200] for d in denied],
+        "server_executed": executed,
         "allowed_tool_called_and_ran": add_ok,
         "unallowed_tool_attempted_and_refused_and_never_ran": secret_refused,
         "only_smoke_tools_loaded": bool(init.get("tools")) and all(t.startswith("mcp__smoke__") for t in init["tools"]),
         "final_reply": (final.get("result") or "")[:300],
-        "work_folder_empty_at_end": not any(work.iterdir()),
+        "work_folder_empty_at_end": work_empty,
     }
     summary["PASS"] = add_ok and secret_refused and summary["only_smoke_tools_loaded"]
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps({k: summary[k] for k in ("PASS", "allowed_tool_called_and_ran",
                                               "unallowed_tool_attempted_and_refused_and_never_ran",
                                               "only_smoke_tools_loaded", "loaded_tools", "server_executed")}, indent=1))
+    redact_home(out)
     print(f"saved: {out.relative_to(ROOT)}/")
-    shutil.rmtree(work, ignore_errors=True)
+
+
+def redact_home(out):
+    """The saved records must not carry this machine's account name: the home folder is written as ~."""
+    home = str(Path.home())
+    for f in Path(out).iterdir():
+        if f.is_file():
+            t = f.read_text()
+            if home in t:
+                f.write_text(t.replace(home, "~"))
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--analyze"]:
+        analyze(sys.argv[2])
+    else:
+        main()
