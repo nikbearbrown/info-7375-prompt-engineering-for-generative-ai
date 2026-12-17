@@ -18,10 +18,7 @@
 - Set the deadline, the four-minute film limit and the no-downloads constraint; approved the build (2026-11-21).
 - Reported reviewing the answer key and preparation files (2026-11-21).
 - On 2026-11-23: ran the 43 tests, compared D2 and H1 with their matching rows, recounted D2 in Excel (40), accepted contract v2, approved one answer at the interactive gate (run `20261124T031329Z-4d8997`), signed [SIGNOFF.md](SIGNOFF.md) (narrow), and wrote [FRICTIONAL.md](FRICTIONAL.md).
-- On 2026-12-17: recorded and narrated the demo in their own voice, approved the Boston question at the gate on camera (run `20261217T163503Z-6210d2`), checked the controlled-failure (C1) numbers (they match), and judged all 18 independent-review findings in `audit-note.md` (all genuine).
-- **Still to do, and must be the owner's own:**
-  - the decision section of `transfer-reflection.md`, in the owner's words
-  - the stranger run write-up (`STRANGER-RUN.md`, part A)
+- On 2026-12-17: recorded and narrated the demo in their own voice, approved the Boston question at the gate on camera (run `20261217T163503Z-6210d2`), checked the controlled-failure (C1) numbers (they match), judged all 18 independent-review findings in `audit-note.md` (all genuine), rewrote `transfer-reflection.md` in their own words, and arranged the stranger run (Aditya) and wrote it up in `STRANGER-RUN.md`, part A.
 
 See [DRIVERS-SEAT.md](DRIVERS-SEAT.md).
 
@@ -42,7 +39,9 @@ Claude (Claude Code, Opus 5.5) in sessions on 2026-11-21:
 
 On 2026-12-15 Claude also wrote `demo/walkthrough.py`, the captioned walkthrough used for the demo recording. It only prints captions and source excerpts and calls the SponsorSQL command line. The owner narrates the recording in their own voice.
 
-**Rough estimate of code origin:** essentially all Python in this folder was written by Claude at the owner's direction; the owner's work is the direction, the decisions, and review (pending where noted). Claude responses shown as evidence are ones actually received on 2026-11-21, with dates in their provenance blocks.
+On 2026-12-17 Claude rewrote the README's run steps (sparse clone, tool check, expected output), found that the DOL had replaced the data file and switched the download to the Internet Archive copy, ran the clean-clone test (`evidence/clean-clone-2026-12-17.log`), saved the owner's on-camera gate run as evidence, and updated status lines across the documents after the owner's reviews.
+
+**Rough estimate of code origin:** essentially all Python in this folder was written by Claude at the owner's direction; the owner's work is the direction, the decisions, and review (what the owner checked, and what they did not, is listed in [DRIVERS-SEAT.md](DRIVERS-SEAT.md) and [SIGNOFF.md](SIGNOFF.md)). Claude responses shown as evidence are ones actually received on 2026-11-21, with dates in their provenance blocks.
 
 ## 2026-11-23 assisted review
 

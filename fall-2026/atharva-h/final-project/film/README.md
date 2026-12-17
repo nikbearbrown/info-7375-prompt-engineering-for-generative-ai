@@ -34,7 +34,7 @@ This animated film came before the graded demo. The graded demo is the owner's n
 - **The model's SQL** shown or scored was a real Claude reply from 2026-11-21, replayed. No live CLI call is shown or claimed.
 - **The gate prompt** is shown as the text the interactive mode prints. No approval by the owner is shown or claimed.
 - **The narration** is a synthetic voice (Kokoro `am_onyx`) reading a first-person script. Claude drafted it; the owner reviewed it and directed the edits in the second version. The closing line credits "Written by Atharva Hambir with Claude" (the owner's wording). The synthetic voice is disclosed here, not in the narration, at the owner's choice.
-- **B11 says "I've reviewed it since"** about contract v2. That is the owner's own statement (2026-11-23), not yet recorded elsewhere in the project. Until the owner records the review, `gates.md` still says v2 was scored before owner review.
+- **B11 says "I've reviewed it since"** about contract v2. That is the owner's own statement (2026-11-23). The review is now recorded in [SIGNOFF.md](../SIGNOFF.md) (v2 accepted 2026-11-23); `gates.md` still says, correctly, that v2 was scored before that review.
 - **The decision** (ship, narrow, defer or stop) isn't in the film. It belongs in `SIGNOFF.md` and `transfer-reflection.md`.
 
 ## Quality checks run

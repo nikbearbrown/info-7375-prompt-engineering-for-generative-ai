@@ -118,7 +118,7 @@ Every command, the toolchain, and where each agentic part lives in the code: [ar
 9. [audit-note.md](audit-note.md): predictions, reviewer findings, failed cases, Gap Account
 10. [transfer-reflection.md](transfer-reflection.md): the decision (owner)
 
-Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before code) · [SIGNOFF.md](SIGNOFF.md) (the sign-off: signed 2026-11-23, decision **narrow**) · [DRIVERS-SEAT.md](DRIVERS-SEAT.md) (the driver's seat) · [STRANGER-RUN.md](STRANGER-RUN.md) · [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md)
+Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before code) · [SIGNOFF.md](SIGNOFF.md) (the sign-off: signed 2026-12-17, first signed 2026-11-23; decision **narrow**) · [DRIVERS-SEAT.md](DRIVERS-SEAT.md) (the driver's seat) · [STRANGER-RUN.md](STRANGER-RUN.md) · [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md)
 
 ## What ran, and what did not
 
@@ -129,8 +129,8 @@ Course devices: [CONTRACT.md](CONTRACT.md) (the gate: contract and tests before 
   - three evaluation runs on recorded Claude replies
   - ten deliberate failure cases
   - the controlled failure
-  - a clean-checkout run (see [STRANGER-RUN.md](STRANGER-RUN.md))
-  - the owner's own gate decision on the real data: approved, run `20261124T031329Z-4d8997` (2026-11-23, [SIGNOFF.md](SIGNOFF.md))
+  - clean-checkout runs on 2026-11-21 and a full clean-clone run on 2026-12-17 (see [STRANGER-RUN.md](STRANGER-RUN.md))
+  - the owner's own gate decisions on the real data: approved, run `20261124T031329Z-4d8997` (2026-11-23), and again on camera in the demo, run `20261217T163503Z-6210d2` (2026-12-17) ([SIGNOFF.md](SIGNOFF.md))
   - the owner's Excel recount of one answer (D2, Boston: 40, matching SponsorSQL)
 - **Did not run:**
   - a live `claude -p` call from inside the loop

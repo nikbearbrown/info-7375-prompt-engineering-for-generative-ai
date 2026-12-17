@@ -8,7 +8,7 @@ Every source and file the system touches, labelled **public**, **synthetic**, **
 
 | Source | Label | Where it lives | In GitHub? | Retention and deletion |
 |---|---|---|---|---|
-| DOL OFLC LCA disclosure workbook FY2026 Q3, `LCA_Disclosure_Data_FY2026_Q3.xlsx`, 251,850,891 bytes, SHA-256 `f8ca8448…bd28b3` | **Public** (U.S. government disclosure data) | Owner's machine, outside the repository | No: over GitHub's 100 MB limit. Anyone can download it from the DOL page (README has the command). | Kept for the course. Delete the file to remove it; the loader re-verifies the checksum on any new copy. |
+| DOL OFLC LCA disclosure workbook FY2026 Q3, `LCA_Disclosure_Data_FY2026_Q3.xlsx`, 251,850,891 bytes, SHA-256 `f8ca8448…bd28b3` | **Public** (U.S. government disclosure data) | Owner's machine, outside the repository | No: over GitHub's 100 MB limit. The DOL replaced the file at its address on 2026-11-12, so the README downloads the identical original from the Internet Archive's 2026-10-14 copy. | Kept for the course. Delete the file to remove it; the loader re-verifies the checksum on any new copy. |
 | SQLite copy, `data/fy2026q3.sqlite` (about 86 MB) | **Public** (18 columns derived from the workbook) | `data/` (gitignored) | No | Rebuilt any time by `python3 -m sponsorsql load`. Delete freely. |
 | Columns **not** loaded: employer contacts, attorneys, preparers, addresses, phones, emails, attorney bar fields (80 of 98 columns) | Public in the workbook, but **personal** in character (named people, emails, phones) | Never copied by this system | No | Not retained. `load.py` keeps only the 18 fields in `config.FIELDS`. |
 | The 18 kept fields: case number and status, dates, visa class, job title, SOC code and title, worker count, employer name, trade name, employer ID (`EMPLOYER_FEIN`), worksite city and state, filed wage range and unit, prevailing-wage level, worksite count | **Public** | `data/fy2026q3.sqlite` | No (the database); yes, as small excerpts inside `evals/` results (employer names, case numbers, titles) | Excerpts are kept as evidence. The employer ID is used only to check spellings and is never shown in the film. |
@@ -29,4 +29,4 @@ No source is labelled **unknown**.
 
 ## Terms of use
 
-The data is public U.S. government information. SponsorSQL downloads it once, by hand, from the DOL page. It doesn't scrape any site.
+The data is public U.S. government information. It was downloaded once, by hand, from the DOL page on 2026-10-24; a fresh clone downloads the same file once from the Internet Archive's public copy. SponsorSQL itself never downloads anything and doesn't scrape any site.

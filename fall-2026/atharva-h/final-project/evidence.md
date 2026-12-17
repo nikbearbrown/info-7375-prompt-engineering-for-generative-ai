@@ -2,7 +2,7 @@
 
 Packet document 7 of 10. Previous: [pre-mortem.md](pre-mortem.md) · Next: [artifact.md](artifact.md)
 
-Exact commands and observed results, all from 2026-11-21 on the owner's Mac (macOS, Python 3.14.7 and 3.9.6, SQLite 3.53.4). They are sorted by **what kind of evidence** each one is. Raw outputs are in `evidence/` and `evals/results/`. Every command is run from `fall-2026/atharva-h/final-project/`.
+Exact commands and observed results from 2026-11-21 on the owner's Mac, unless a row gives a later date (macOS, Python 3.14.7 and 3.9.6, SQLite 3.53.4). They are sorted by **what kind of evidence** each one is. Raw outputs are in `evidence/` and `evals/results/`. Every command is run from `fall-2026/atharva-h/final-project/`.
 
 ## A. Code inspection (what the code does, read from the source)
 
@@ -30,6 +30,7 @@ Exact commands and observed results, all from 2026-11-21 on the owner's Mac (mac
 | `python3 -m sponsorsql load .../LCA_Disclosure_Data_FY2026_Q3.xlsx data/fy2026q3.sqlite` | Checksum verified; **437,496** populated rows loaded in 70 s (`evidence/load.log`). Blank rows 437,498–1,032,736 dropped. |
 | `python3 evals/build_answer_key.py data/fy2026q3.sqlite /tmp/key-recheck.json` | Byte-identical to the frozen development key: both SHA-256 `db93d4dc65f6e54523fb46383c24770b212755d8873818654f97053f9eb47da0` |
 | `python3 evals/build_heldout_key.py data/fy2026q3.sqlite evals/heldout-key.json` | Held-out key frozen **before** any model proposal for those questions. SHA-256 values in `evals/FREEZE.md`, committed in `dfbbb73`, before round 1 (`b65b725`). |
+| Clean-clone test of every README step (2026-12-17, by Claude, not a stranger run) | From a sparse GitHub clone, with the workbook downloaded from the Internet Archive copy: checksum `f8ca8448…bd28b3` matched, 437,496 rows loaded in 82 s, 43 tests, development 9/10, held-out 5/5, failures 10/10, D2 = 40 at the gate (deferred). `evidence/clean-clone-2026-12-17.log` |
 | `evals/verify_boston_source.py` (2026-11-21, earlier session) | A direct XLSX scan without SQLite found the same 40 Boston case numbers as the key (`evals/boston-source-check.json`) |
 
 ## D. Model output (real Claude replies, replayed)
@@ -59,7 +60,7 @@ Full per-question detail: [evals/FAILURE-LOG.md](evals/FAILURE-LOG.md).
 | Owner recounts an answer from the workbook | Done 2026-11-23 for D2 only: an Excel `COUNTIFS` on Certified, H-1B, titles containing "Data Analyst", Boston, MA returned **40**, matching SponsorSQL. It uses a substring title test, not the whole-phrase rule. |
 | Owner reviews contract v2 | **Accepted** on 2026-11-23 ([SIGNOFF.md](SIGNOFF.md)), after it had already been used for scoring |
 | Owner reviews the controlled-failure recovery | **Done 2026-12-17.** The owner checked the C1 table on 2026-12-17 (as run in the demo recording) and confirmed the numbers: the October query misses the key at levels I–III, and the recovery matches the key exactly. |
-| A stranger runs the README on a clean machine | In progress ([STRANGER-RUN.md](STRANGER-RUN.md), part A) |
+| A stranger runs the README on a clean machine | **Done 2026-12-17.** Aditya, who didn't help build it, followed the README on 2026-12-17 (revision `fc2dc9e9`) and completed every step: 43 tests, checksum match, 437,496 rows, held-out 5/5, failures 10/10, D2 = 40 at the gate (deferred). ([STRANGER-RUN.md](STRANGER-RUN.md), part A) |
 
 ## Process problems found by the independent review
 

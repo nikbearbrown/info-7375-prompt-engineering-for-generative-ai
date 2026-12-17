@@ -24,5 +24,5 @@ Every number or factual claim on screen or in the narration, with its source in 
 | F18 | An independent reviewer found 18 findings; code fixed where it could be; three limits remain | B11 | `audit-note.md`; `evidence/independent-review-2026-11-21.md` |
 | F20 | Permission policy: a list, in code, of what the tool may do (read one table); anything else is blocked before it runs | B05 | `sponsorsql/policy.py` (`authorizer`, `check_text`, `open_readonly`) |
 | F21 | "The final version of Claude's instructions was tested before I reviewed it" | B11 | `gates.md`; `evals/PROMPT-CONTRACT-v2.md` (scored before owner review) |
-| F22 | "I've reviewed it since" | B11 | **The owner's own statement, given in chat on 2026-11-23 when choosing this wording. Not yet recorded in the project's documents; the owner records it.** |
+| F22 | "I've reviewed it since" | B11 | **The owner's own statement, given in chat on 2026-11-23 when choosing this wording. Now recorded in `SIGNOFF.md` (v2 accepted 2026-11-23).** |
 | F23 | Credit: "Written by Atharva Hambir with Claude" (wording chosen by the owner, 2026-11-23). The synthetic voice is disclosed in the project's `film/README.md`, not in the narration | B12 | owner's instruction, 2026-11-23 |

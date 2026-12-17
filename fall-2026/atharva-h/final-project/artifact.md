@@ -8,7 +8,7 @@ The system is the Python package [`sponsorsql/`](sponsorsql/) plus its tests in 
 
 | Tool | Version checked | Needed for |
 |---|---|---|
-| Python | 3.9.6 (macOS `/usr/bin/python3`) and 3.14.7 (Homebrew), 2026-11-21 | everything |
+| Python | 3.9.6 (macOS `/usr/bin/python3`) and 3.14.7 (Homebrew), 2026-11-21; re-checked 2026-12-17 (clean clone on 3.9.6, stranger run on 3.14.7) | everything |
 | SQLite (bundled with Python) | 3.53.4 | queries, authorizer |
 | `curl`, `shasum` | macOS built-ins | downloading and checking the public workbook |
 | Claude Code CLI (`claude`) | 2.1.330, bundled with the Claude desktop app | **optional**, only for live model calls (`--adapter claude-cli`). It reported "Not logged in" on 2026-11-21. |
