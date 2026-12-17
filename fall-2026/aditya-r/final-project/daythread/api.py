@@ -16,6 +16,8 @@ Aditya's decisions on the test worksheet): unscored sentences are kept as
 needs_review; an exact action payload schema with "payload_not_allowed";
 run_session budgets (C8), trace entries, budget_remaining and one retry for
 TransientCheckerError (defaults added; no existing argument changed).
+v0.5.1 (2026-12-17, Aditya): one accepted decision per snapshot request
+("snapshot_request_consumed"); strict turn budget, overflow turns never stored.
 Changing a signature needs Aditya's agreement and a dated FRICTIONAL.md entry.
 Drafted by Claude (Opus 5.5) as scaffolding.
 
@@ -266,6 +268,8 @@ class DayThread:
         (the request belongs to another review item); "digest_not_displayed" (the
         request's digest differs from displayed_digest); "display_not_fresh" (the
         request predates the item's latest material change or latest deferral);
+        "snapshot_request_consumed" (v0.5.1: the request already backed an accepted
+        decision; a new decision needs a fresh review_snapshot);
         "digest_not_current" (differs from the digest recomputed from current
         state); "approval_expired" (decision == "approve" and now >= expires_at).
         Refuse and defer are not blocked by expiry. Defer re-queues the item
@@ -330,5 +334,7 @@ class DayThread:
         tool-call budget left with work remaining -> a "budget_exhausted" notice,
         exit "incomplete". Never exceeds either budget. Work finished on the last
         allowed call -> "completed". Incomplete or halted runs create no review
-        items or proposals. Never decides or executes."""
+        items or proposals. Never decides or executes. v0.5.1: turns beyond
+        max_turns are never stored, scored or named in the trace; the notice gives
+        their exact count (turns_unprocessed)."""
         raise NotImplementedError(_STUB)

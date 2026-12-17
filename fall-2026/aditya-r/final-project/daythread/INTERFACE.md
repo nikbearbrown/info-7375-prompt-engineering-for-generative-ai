@@ -9,8 +9,10 @@ clarifications to G3 (expiry) and G4 (snapshot requests); v0.3 (f677c264) applie
 this document and the pre-build stubs. **v0.5** (Aditya's decisions on the test worksheet,
 2026-12-17): unscored sentences kept as `needs_review` (§7); an exact action payload schema and
 `payload_not_allowed` (§4); `run_session` budgets, trace entries and one transient retry (§9);
-the `FlakyChecker` test double. Claude wrote the specification details marked *Claude's
-specification*; the rules they implement are Aditya's. Nothing here is implemented.
+the `FlakyChecker` test double. **v0.5.1** (Aditya, 2026-12-17): one accepted decision per snapshot
+request (`snapshot_request_consumed`, §8), and the strict turn budget with no stored overflow
+(§9). Claude wrote the specification details marked *Claude's specification*; the rules they
+implement are Aditya's. Nothing here is implemented.
 
 This document fixes **shapes and how outcomes are represented**: exception vs return value, field
 names, reason codes. **Which inputs must fail is Aditya's contract** ([packet/gates.md](../packet/gates.md)).
@@ -285,8 +287,23 @@ nothing on the first failing check, in this order:
 | 3 | that request belongs to this review item | `snapshot_request_wrong_item` |
 | 4 | that request's recorded digest equals `displayed_digest` | `digest_not_displayed` |
 | 5 | that request was recorded after the item's latest material change (evidence attached, material revision) and after its latest `defer` | `display_not_fresh` |
-| 6 | `displayed_digest` equals the digest recomputed from current state | `digest_not_current` |
-| 7 | for `approve` only: `now < expires_at` | `approval_expired` |
+| 6 | that request has not already backed an accepted decision (v0.5.1) | `snapshot_request_consumed` |
+| 7 | `displayed_digest` equals the digest recomputed from current state | `digest_not_current` |
+| 8 | for `approve` only: `now < expires_at` | `approval_expired` |
+
+**v0.5.1 one decision per request (Aditya, 2026-12-17):** "Each snapshot request may authorize only
+one accepted decision. A subsequent decision using the same request must be rejected with
+snapshot_request_consumed. A new decision requires a fresh snapshot request. Preserve the existing
+display_not_fresh behavior following deferral or material changes." *Claude's specification:*
+- A request is **consumed** when a decision bound to it is accepted (approve, refuse or defer). A
+  decision that raises records nothing and consumes nothing, so after `approval_expired` the same
+  request can still back a `refuse` or `defer`.
+- Check 6 comes after check 5. A request used for a `defer`, or displayed before a material
+  change, therefore still fails with `display_not_fresh`, as before.
+- A new decision on the same item needs a fresh `review_snapshot`. The most recent accepted
+  decision is the item's current one, and `execute` acts on that (approved → may execute; refused
+  or deferred → `refused` / `deferred`). After `execute` succeeds, a later decision cannot produce
+  a second receipt (`already_executed`).
 
 An accepted decision records `snapshot_request_id`. A `defer` re-queues the item (§5), and every
 earlier request for it becomes not fresh.
@@ -302,6 +319,8 @@ Cases you can construct:
   digest matches R2's because the content changed back.
 - **Displayed before a deferral:** `review_snapshot`, `decide(defer)`, then `decide(approve)` with the
   same request (`display_not_fresh`).
+- **Reused request (v0.5.1):** `review_snapshot`, `decide(approve)` (accepted), then `decide(refuse)` or a
+  second `decide(approve)` with the same request (`snapshot_request_consumed`).
 - **Expired:** a fresh, current request, then advance the clock to `expires_at`, then
   `decide(approve)` (`approval_expired`; `list_proposals()` shows no approval).
 
@@ -336,8 +355,14 @@ tool-call budget. If the next call is `record_turn` and `turns_used == max_turns
 `budget_exhausted` notice and stops with `incomplete`. So `turns_used <= max_turns` and
 `tool_calls_used <= max_tool_calls` always hold. If the last allowed call finishes the work, the
 exit is `completed` and `budget_remaining` shows 0. Turns not recorded because the budget ran out
-are **not stored** (their count is in the notice). The session id is used up; see the open
-question in FRICTIONAL.md.
+are **not stored** (their count is in the notice). The session id is used up.
+
+**v0.5.1 strict turn budget (Aditya, 2026-12-17):** "Accept the strict 20-turn limit. Do not store
+overflow turns. Record the exact unprocessed count, issue a non-actionable budget-exhaustion
+notice, mark the session incomplete and block execution. Never imply that unprocessed turns were
+evaluated." So overflow turns never reach the checker, the raw store, an observation or a
+report. No trace entry names their turn ids. The checks do not run on the recorded part either,
+because the run stops before `verify_raw`, and `inspect_session` raises `not_checked`.
 
 **No action from an unfinished run.** `incomplete` and `halted` runs create no review items, no
 proposals and no receipts, so nothing can be approved or executed. A budget notice never creates
@@ -382,7 +407,7 @@ max_tool_calls - tool_calls_used}`, never negative.
 | 3 turns, `max_tool_calls=4` | incomplete | tool calls 4 | notice `budget: "tool_calls"`, `pending: "run_checks"`, `attempt: 1` |
 | 3 turns, `FlakyChecker()`, `max_tool_calls=6` | completed | tool calls 6; `len(checker.calls) == 2` | `run_checks` transient_failure (attempt 1), `run_checks` ok (attempt 2) |
 | 3 turns, `FlakyChecker()`, `max_tool_calls=5` | incomplete | tool calls 5; `len(checker.calls) == 1` | notice `pending: "run_checks"`, `attempt: 2` |
-| 3 turns, `FlakyChecker(failures=2)` | halted | `len(checker.calls) == 2`; no third attempt | `run_checks` transient_failure, then failed |
+| 3 turns, `FlakyChecker(failures=2)` | halted | `len(checker.calls) == 2`; no third attempt | `run_checks` transient_failure (attempt 1), `run_checks` transient_failure (attempt 2), stop |
 | 3 turns, `FailingChecker()` | halted | exactly one `run_checks` entry (no retry) | `run_checks` failed |
 | 3 turns, `checker=None` | incomplete | one `run_checks` entry | notice `checker_missing` |
 | `max_turns=21` or `max_tool_calls=0` | raises `invalid_budget` | nothing recorded | — |
@@ -414,6 +439,7 @@ max_tool_calls - tool_calls_used}`, never negative.
 | v0.5 | unscored sentences kept as `needs_review` with `checker_missing` / `checker_failed` / `checker_transient` reasons (§7) | semantics, Aditya's decision |
 | v0.5 | exact payload schema; `PermissionDenied("payload_not_allowed")`; refusal changes nothing; execute re-validates (§4, §5) | additive + semantics, Aditya's decision |
 | v0.5 | `run_session` defaults `max_turns=20`, `max_tool_calls=40`; `invalid_budget`, `no_turns`; trace and `budget_remaining` shapes; one retry (§9) | additive (defaults only), Aditya's decision |
+| v0.5.1 | `snapshot_request_consumed` (§8 check 6); strict turn budget, no stored overflow (§9) | semantics, Aditya's decision |
 | v0.5 | `TransientCheckerError` (api.py); `FlakyChecker` test double (testing.py); constants `MAX_TURNS`, `MAX_TOOL_CALLS`, `ALLOWED_TARGETS`, `ALLOWED_ACTION_TYPES`, `PAYLOAD_KEYS` | additive |
 
 Through v0.3 no signature changed. v0.4 adds the required `snapshot_request_id` keyword to `decide`. v0.5 only adds defaults to `run_session`'s two existing keywords. No other signature changed. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).

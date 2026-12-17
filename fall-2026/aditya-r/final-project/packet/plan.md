@@ -44,6 +44,10 @@ act through one allowlisted tool, record the trace, then stop or continue.
   2026-12-17):** 20 turns across all speakers and 40 tool calls per session; one retry, only for a
   transient checker failure, charged to the budget; no overrun; unfinished work at the limit is
   incomplete, with a non-actionable notice, no client concern and nothing executable.
+- **Strict turn budget (Aditya, 2026-12-17):** "Accept the strict 20-turn limit. Do not store
+  overflow turns. Record the exact unprocessed count, issue a non-actionable budget-exhaustion
+  notice, mark the session incomplete and block execution. Never imply that unprocessed turns were
+  evaluated."
 
 ## Refusal, recovery and replanning
 
