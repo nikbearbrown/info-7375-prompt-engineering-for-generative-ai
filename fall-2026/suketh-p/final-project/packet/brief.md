@@ -1,6 +1,6 @@
 # Brief
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. **The student has not yet confirmed it.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
 
 Chapter 15 puts the brief among the six documents written before Claude executes anything. This one was written after every run. It draws on these earlier records:
 
@@ -33,9 +33,10 @@ The README's section "What changed since the October pitch" has the full list ([
 - **Alex.** The pitch already planned "a fictional profile". On 2026-12-13 the student asked for a made-up background in place of details from their résumé ([design/DESIGN.md](../design/DESIGN.md), section 5.2). Their Frictional entry 1 says: "I asked for a fictional background for Alex." ([FRICTIONAL.md](../FRICTIONAL.md)). The file is [persona/alex_background.json](../persona/alex_background.json). Two values in it, the degree and the location, are the student's own, kept only in a common form, because the student's rules are written around them (the file's `sources`).
 - **Claude chooses, code decides.** The student chose "Option 2: Claude chooses" on 2026-12-12 ([design/DESIGN.md](../design/DESIGN.md), section 4).
 - **Boards.** The pitch named Greenhouse, Lever and Ashby. The build reads Greenhouse and Ashby only (`ALLOWED_HOSTS` in [fineprint/policy.py](../fineprint/policy.py)). Nine boards were captured once, on 2026-12-13.
-- **The bar.** The November film's bar, 27 of 30 held-out decisions, became rule 10: rows the student labels needs a person are left out, and 90% of the rest must agree, rounded up ([CONTRACT.md](../CONTRACT.md)).
+- **Labels.** The pitch planned "a hand-labelled evaluation set of real public postings", and the November film's appendix, section 8, had the controlled failure "caught by an independent check, the student's hand label". Instead, at the student's request, a GPT-based desktop workspace assistant filled all 60 labels and the controlled failure's label CF1, which the student submitted ([SOURCES.md](../SOURCES.md), section 4). Agreement therefore shows how far Fine Print matches those assisted labels, not how far it matches the student's reading or any person's ([eval/LIMITS.md](../eval/LIMITS.md), point 7).
+- **The bar.** The November film's bar, 27 of 30 held-out decisions, became rule 10: rows labelled needs a person are left out, and 90% of the rest must agree, rounded up ([CONTRACT.md](../CONTRACT.md)).
 - **The controlled failure** is planted on a SYNTHETIC posting, as the premortem's point 2 sets out ([pre-mortem.md](pre-mortem.md)).
-- **The gate** binds each verdict to the SHA-256 of the page the student read (rule 11).
+- **The gate** accepts a decision only when it names the SHA-256 of the page it applies to (rule 11). That ties the decision to the page's bytes, not to what the student read. At the one gate session, the student chose the 14 verdicts before the pages existed ([gates.md](gates.md)).
 
 ## Who owns it
 
@@ -65,14 +66,14 @@ The README's section "What changed since the October pitch" has the full list ([
 
 Rule 10 grew from the bar set for the November film: at least 27 of 30 held-out decisions matching the student's labels, and every deliberate failure caught (the film's appendix, section 8, [final-project-film-2/APPENDIX.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/74da159c/fall-2026/suketh-p/final-project-film-2/APPENDIX.md), at commit `74da159c`).
 
-Two more conditions come from the contract: nothing is shortlisted without the student's approval on the exact page they read (rule 11), and Fine Print never does what rule 12 forbids.
+Two more conditions come from the contract: nothing is shortlisted without the student's approval, given for one review page named by its SHA-256 (rule 11), and Fine Print never does what rule 12 forbids.
 
 **What the held-out run showed** ([eval/REPORT.md](../eval/REPORT.md); the commands and results are in [evidence.md](evidence.md)):
 - **FAIL by rule 10, on agreement alone.** 17 of 19 scored rows agree, and 18 were needed. Both misses went to a person.
-- **The other four lines pass.** The recheck found all 57 accepted quotes in the saved postings. There was no unsupported clearance and no false exclusion, and all 6 planted faults were caught.
-- **What that can and cannot show** is in [eval/LIMITS.md](../eval/LIMITS.md), also Claude Code's draft and not yet confirmed by the student. For example, "no wrong exclusion" rests on 2 postings.
+- **The other four lines pass.** The recheck found all 57 accepted quotes in the saved postings. There was no unsupported clearance and no false exclusion, and all 6 planted faults were caught. The real readings of those six postings handled 3 of the patterns, missed 1, and for 2 it is not known ([DELIBERATE.md](../runs/2026-12-14-deliberate-1/DELIBERATE.md)).
+- **What that can and cannot show** is in [eval/LIMITS.md](../eval/LIMITS.md), also Claude Code's draft, corrected as the student asked on 2026-12-17 and not yet confirmed by them. For example, "no wrong exclusion" rests on 2 postings.
 
-**The gate ran** on 2026-12-17. The student decided all 14 postings that needed a verdict: 9 shortlisted, 4 refused and 1 deferred ([shortlist/shortlist.json](../shortlist/shortlist.json); the approvals are in [gates.md](gates.md)). Later that day, on the student's word received by 12:49:52 EST, a dated audit correction withdrew L01 from the working shortlist, leaving 8. The gate's own records still show 9 ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2, "Audit correction"; [shortlist/README.md](../shortlist/README.md)).
+**The gate ran** on 2026-12-17. The student's 14 verdicts were received by 12:01:50 EST, before the four pages were made at 12:10:00, and the student ran the four decisions from 12:11:29 to 12:12:12: 9 shortlisted, 4 refused and 1 deferred ([shortlist/shortlist.json](../shortlist/shortlist.json); the approvals are in [gates.md](gates.md)). Later that day, on the student's word received by 12:49:52 EST, a dated audit correction withdrew L01 from the working shortlist, leaving 8. The gate's own records still show 9 ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2, "Audit correction"; [shortlist/README.md](../shortlist/README.md)).
 
 ## What it is not for
 
@@ -85,7 +86,7 @@ Two more conditions come from the contract: nothing is shortlisted without the s
 ## Decision scope
 
 - **Fine Print decides** one outcome per posting: worth a look, ruled out or needs a person. Code decides it, by the student's rules 2 to 9 (`decide.decide` in [fineprint/decide.py](../fineprint/decide.py)). Claude only proposes actions from a fixed menu: record, abstain, lookup, escalate or finish. Rule 12: "Only code can mark a requirement as met against Alex’s documented facts."
-- **The student decides** at the gate: approve, refuse or defer each posting that is not ruled out. Nothing reaches the shortlist without their approval on the exact page they read. The page must also be at most 24 hours old, the posting's open-status check at most 6 hours old, and each sponsorship unknown acknowledged ([gates.md](gates.md)).
+- **The student decides** at the gate: approve, refuse or defer each posting that is not ruled out. Nothing reaches the shortlist without their approval, and each decision must name the SHA-256 of the page it applies to. The page must also be at most 24 hours old, the posting's open-status check at most 6 hours old, and each sponsorship unknown acknowledged ([gates.md](gates.md)).
 - **Outside Fine Print**, whether to apply is the student's decision alone. Fine Print has no way to apply ([action-surface-map.md](action-surface-map.md)).
 
 ## What would make it inappropriate

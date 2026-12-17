@@ -17,6 +17,11 @@
   },
   {
    "in": "action-surface-map.md",
+   "to": "../checks/packet_links.py",
+   "says": "\"GIT_ALLOW_PROTOCOL\": \"file\", \"GIT_NO_LAZY_FETCH\": \"1\""
+  },
+  {
+   "in": "action-surface-map.md",
    "to": "../design/DESIGN.md",
    "says": "### 5.8 What it must never do, enforced in code and tested"
   },
@@ -472,8 +477,13 @@
   },
   {
    "in": "artifact.md",
+   "to": "../tests/test_fp_run.py",
+   "says": "def test_existing_run_id_refused(self):"
+  },
+  {
+   "in": "artifact.md",
    "to": "evidence.md",
-   "says": "`net.https_get`, called for collect, lookups and liveness; and `git ls-tree` in `check_carried.py`"
+   "says": "`git rev-parse`, `git remote -v` and `git show COMMIT:PATH` in `packet_links.py`"
   },
   {
    "in": "artifact.md",
@@ -574,6 +584,11 @@
    "in": "brief.md",
    "to": "../persona/alex_background.json",
    "says": "kept only in a common form, because the student's rules are written around it"
+  },
+  {
+   "in": "brief.md",
+   "to": "../runs/2026-12-14-deliberate-1/DELIBERATE.md",
+   "says": "Handled by the real reading: 3 yes, 1 no, 2 not known."
   },
   {
    "in": "brief.md",
@@ -728,7 +743,7 @@
   {
    "in": "data-boundary.md",
    "to": "evidence.md",
-   "says": "### 1.12 The README works from a fresh clone"
+   "says": "### 1.12 The README worked from fresh clones, at the commits logged"
   },
   {
    "in": "data-boundary.md",
@@ -744,11 +759,6 @@
    "in": "evidence.md",
    "to": "../CONTRACT.md",
    "says": "12. What Fine Print must never do."
-  },
-  {
-   "in": "evidence.md",
-   "to": "../README.md",
-   "says": "Before the labels were filled, the student had seen the sample's overall counts, and no Fine Print output existed."
   },
   {
    "in": "evidence.md",
@@ -932,8 +942,18 @@
   },
   {
    "in": "evidence.md",
+   "to": "../evidence/test-runs/2026-12-17-decision-time-test.txt",
+   "says": "test_unreadable_decision_time_is_not_accepted (tests.test_fp_gate.ProposalLevelTest.test_unreadable_decision_time_is_not_accepted) ... ok"
+  },
+  {
+   "in": "evidence.md",
    "to": "../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt",
    "says": "$ git log -1 --format='%H %s' 2d2f20064abe0518df69b6c7b709a02068d89904"
+  },
+  {
+   "in": "evidence.md",
+   "to": "../evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt",
+   "says": "Ran 418 tests"
   },
   {
    "in": "evidence.md",
@@ -1057,6 +1077,11 @@
   },
   {
    "in": "evidence.md",
+   "to": "audit-note.md",
+   "says": "Withheld, 17 December 2026."
+  },
+  {
+   "in": "evidence.md",
    "to": "data-boundary.md",
    "says": "The student has no record of their permission to publish a direct quote, so none is published"
   },
@@ -1064,6 +1089,11 @@
    "in": "evidence.md",
    "to": "gates.md",
    "says": "Claude Code ran each approved live command (C1, the four development runs, H1, L1 and L2) on the student's machine"
+  },
+  {
+   "in": "evidence.md",
+   "to": "plan.md",
+   "says": "**Deliberate case 2, DC2, is a posting from outside the 60, with no label.**"
   },
   {
    "in": "evidence.md",
@@ -1353,7 +1383,7 @@
   {
    "in": "memo-a.md",
    "to": "brief.md",
-   "says": "Nothing reaches the shortlist without their approval on the exact page they read."
+   "says": "Nothing reaches the shortlist without their approval, and each decision must name the SHA-256 of the page it applies to."
   },
   {
    "in": "memo-a.md",
@@ -1482,6 +1512,16 @@
   },
   {
    "in": "plan.md",
+   "to": "../evidence/packet/2026-12-17-packet-checks.txt",
+   "says": "(lines about this folder: 0)"
+  },
+  {
+   "in": "plan.md",
+   "to": "../evidence/packet/2026-12-17-review-reply.txt",
+   "says": "Review of fall-2026/suketh-p/final-project at HEAD fc396cbf"
+  },
+  {
+   "in": "plan.md",
    "to": "../evidence/sample/2026-12-13-sample.txt",
    "says": "drew 60 postings (keep 8, fill 22, reject 30)"
   },
@@ -1532,8 +1572,18 @@
   },
   {
    "in": "plan.md",
+   "to": "../tests/test_fp_run.py",
+   "says": "def test_existing_run_id_refused(self):"
+  },
+  {
+   "in": "plan.md",
    "to": "action-surface-map.md",
    "says": "No code path publishes, applies, emails, messages or logs in"
+  },
+  {
+   "in": "plan.md",
+   "to": "audit-note.md",
+   "says": "Withheld, 17 December 2026."
   },
   {
    "in": "plan.md",

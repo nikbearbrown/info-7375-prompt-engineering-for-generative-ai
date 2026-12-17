@@ -1,6 +1,6 @@
 # Evidence
 
-Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.**
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
 
 This page has two parts:
 
@@ -9,7 +9,7 @@ This page has two parts:
 
 Nothing was run for this page. Every fact comes from a file in this folder or from git.
 
-The residual gaps in section 1 are raw material for the sign-off's "Not checked" line. That sign-off is the student's, in packet/audit-note.md, which is not written yet.
+The residual gaps in section 1 are raw material for the sign-off's "Not checked" line. That sign-off is the student's, in [audit-note.md](audit-note.md): on 17 December 2026 they withheld it.
 
 Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made to be caught. SYNTHETIC marks a posting written for a test. SIMULATED marks a test's own stand-in input.
 
@@ -23,12 +23,12 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 | 1.4 | The held-out run fails rule 10: 17 of 19 | model output, scored by code |
 | 1.5 | No unsupported clearance, no false exclusion | model output, scored by code |
 | 1.6 | Every accepted quote was found again: 57 | fixture output on model output |
-| 1.7 | Six PLANTED deliberate faults were all caught | fixture output |
+| 1.7 | Six PLANTED deliberate faults were all caught; the real readings handled 3, missed 1, 2 not known | fixture output, model output |
 | 1.8 | The controlled failure was predicted, triggered, caught and recovered | human observation, fixture output |
 | 1.9 | The replay repeats the held-out decisions | fixture output |
-| 1.10 | Each gate decision is bound to the page reviewed | code, fixture output, human observation |
+| 1.10 | Each gate decision is bound to its page's bytes | code, fixture output, human observation |
 | 1.11 | The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8 | human observation |
-| 1.12 | The README works from a fresh clone | fixture output |
+| 1.12 | The README worked from fresh clones, at the commits logged | fixture output |
 | 1.13 | A classmate ran Fine Print from the README: the session is confirmed, what they ran is not | human observation |
 
 ### 1.1 The loop has exits and a budget
@@ -41,7 +41,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - Tests drive each exit with SIMULATED replies, among them `test_budget_exhausted_leaves_unresolved`, `test_two_bad_replies_in_a_row_is_model_error`, `test_two_fully_refused_turns_is_refused` and `test_lookup_gone_escalates` ([tests/test_fp_loop.py](../tests/test_fp_loop.py)).
   - The run's limits have tests too: `test_call_limit_stops_with_budget_exhausted`, `test_day_cap` and `test_time_limit_stops_incomplete` ([tests/test_fp_run.py](../tests/test_fp_run.py)).
   - In live use, dev-1's first posting ended call-failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
-- **Check.** All 383 tests passed on Python 3.10, 3.12, 3.13 and 3.14 ([log](../evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt)).
+- **Check.** All 418 tests passed on Python 3.10, 3.12, 3.13 and 3.14, on macOS, on 2026-12-17 ([log](../evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt)).
 - **Decision owner.** The student, who approved each run and its call limit. Claude Code proposed each limit in its request ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
 - **Residual gap.** Four live runs finished: dev-2, dev-3, dev-4 and the held-out run. In all of them, each of the 120 postings ended resolved after one call, with no refusal and no lookup (each run's `RESULTS.md` and `results.json`). So escalated, budget-exhausted, model-error and refused were reached only in tests and PLANTED runs. Only call-failed happened live, once, in dev-1.
 
@@ -79,7 +79,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Residual gap.**
   - The labels are a GPT-based assistant's readings, not a person's. What Fine Print agreed with is, in the student's words, "the committed assisted labels" ([transfer-reflection.md](transfer-reflection.md)). No person labelled the postings ([eval/LIMITS.md](../eval/LIMITS.md), points 7 and 8).
   - The generated files are not in the repository. The byte-for-byte match is the student's statement.
-  - The timestamps show when the labels were fixed, not how. What the assistant was given beyond what the student names is not recorded. The student had seen the sample's overall counts, and no Fine Print output existed yet ([README.md](../README.md), the "Labels." point under "Where it stands").
+  - The timestamps show when the labels were fixed, not how. What the assistant was given beyond what the student names is not recorded. No Fine Print output existed yet: the labels were committed at 10:07:04 and the first model call came at 10:49:07 (above).
   - Claude Code had seen all 60 labels, held-out included, when it drafted the prompt changes ([eval/LIMITS.md](../eval/LIMITS.md), point 8).
 
 ### 1.4 The held-out run fails rule 10: 17 of 19 scored rows agree, with 18 needed
@@ -114,7 +114,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Decision owner.** The student, whose rule 10 fails a run on any accepted misquote.
 - **Residual gap.** A quote that is found was not necessarily read correctly. The controlled failure's quote was exact, and only its strength was wrong (1.8).
 
-### 1.7 Six PLANTED deliberate faults were all caught
+### 1.7 Six PLANTED deliberate faults were all caught; the real readings handled 3, missed 1, 2 not known
 
 - **Mechanism.** `deliberate` sends PLANTED replies and lookup answers through the real code, with no model call.
 - **Evidence.**
@@ -126,6 +126,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - A planted fault shows what the code does with that fault, not how often Claude makes it.
   - Case 3 was handled "NO": in dev-4, the real reading recorded L30's education line as required, and the label says either_or.
   - Cases 2 and 5 name no real reading, so how one would handle them is not known.
+  - Case 2's posting, DC2, is from outside the 60 and has no label. REQUEST-H1 allowed an outside posting only as one "that the student then labels", so this departs from the approved procedure. It is a planted guard check, not evidence about agreement ([plan.md](plan.md), "Where the build departed from the written plans").
 
 ### 1.8 The controlled failure was predicted, triggered, caught and recovered
 
@@ -153,7 +154,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Decision owner.** None named in the record. Claude Code ran the replays ([evidence/test-runs/README.md](../evidence/test-runs/README.md)).
 - **Residual gap.** The replay repeats the code, not Claude ([eval/LIMITS.md](../eval/LIMITS.md), point 6).
 
-### 1.10 Each gate decision is bound to the page the student reviewed
+### 1.10 Each gate decision is bound to its page's bytes
 
 - **Mechanism.** `review_page` in [fineprint/gate.py](../fineprint/gate.py) hashes the page's bytes with SHA-256. `decide` accepts nothing unless all of these hold:
   - the fingerprint matches;
@@ -169,13 +170,14 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   Every decision, accepted or not, is appended to the decision log.
 - **Evidence.**
   - [proposals/decisions.jsonl](../proposals/decisions.jsonl) holds 4 accepted decisions. Each one's `fingerprint` equals its `page_sha256`.
-  - [tests/test_fp_gate.py](../tests/test_fp_gate.py) has 18 tests.
+  - [tests/test_fp_gate.py](../tests/test_fp_gate.py) has 19 tests. One of them, `test_unreadable_decision_time_is_not_accepted`, was added on 2026-12-17, after the code, and passed on its first run ([log](../evidence/test-runs/2026-12-17-decision-time-test.txt)).
 - **Check.** The SHA-256 of each committed page, `proposals/2026-12-17-open-2-p1.md` to `-p4.md`, equals its recorded fingerprint. Anyone can recompute it with `shasum -a 256`, without Fine Print's code.
 - **Decision owner.** The student, the sole approver (rule 11, [CONTRACT.md](../CONTRACT.md)).
 - **Residual gap.**
   - The approver is a typed name, compared as text. The gate cannot tell who typed it. The 15 December batch shows this: a separate assistant chose verdicts and supplied the student's name in a writable snapshot, not in the project checkout ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
   - The verdicts were received by 12:01:50 on 2026-12-17, before L2 was approved and before its pages existed ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2).
   - In the student's terminal, each `review` printed its page before the matching `gate-decide` ran ([gate console](../evidence/live/2026-12-17-open-2-gate-console.txt)). What the student read on screen is not recorded.
+  - The student's ruling on the review's finding 1: "I chose the verdicts before the L2 pages existed. The receipts match the page bytes, and the reconstructed console shows the sequence of commands. Claims about what I read need separate evidence." ([audit-note.md](audit-note.md))
 
 ### 1.11 The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8
 
@@ -192,7 +194,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - The postings were last found open between 12:09:32 and 12:09:38 on 2026-12-17. Nothing has checked them since ([eval/LIMITS.md](../eval/LIMITS.md), point 9).
   - After the gate, the student withdrew L01 from the working shortlist in a dated audit correction, received by 12:49:52 on 2026-12-17 ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). `shortlist.json` and `decisions.jsonl` still list L01. [shortlist/README.md](../shortlist/README.md) gives the working shortlist of 8.
 
-### 1.12 The README works from a fresh clone
+### 1.12 The README worked from fresh clones, at the commits logged
 
 - **Mechanism.** The README's commands, run exactly as written.
 - **Evidence.**
@@ -204,8 +206,9 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Decision owner.** None named in the record. Claude Code ran the three logged checks ([evidence/test-runs/README.md](../evidence/test-runs/README.md)), and the student's GPT-based desktop workspace assistant ran the clean-copy check.
 - **Residual gap.**
   - The clean-copy check left no console log in the repository, and its walkthrough gives no time and no operating system. It is an assistant's report, not a person's.
-  - The last recorded clone is at `2d2f2006`. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
-  - The README names macOS as the tested system. No run on Windows or Linux is recorded. The Windows lines rest on tests run on macOS (`tests/test_fp_portable.py`, [log](../evidence/test-runs/2026-12-13-windows-GREEN.txt)).
+  - The last clone from GitHub on record is at `2d2f2006`. When this page was first committed (`088ca966`), that commit changed no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands. That no longer holds: `checks/`, its two test files and the README's two packet-check commands came in `fc396cbf`, and `fineprint/score.py` and `checks/packet_links.py` changed after the review (`f1056d9f`, `d2924488`). No logged GitHub clone ran the packet checks.
+  - On 2026-12-17 Claude Code ran the README's clone commands against a local copy of the repository, not GitHub, with git's network transports turned off, then the README's four checks (the log, `evidence/test-runs/2026-12-17-folder-clone-offline.txt`). A clone of the release commit from GitHub is not yet recorded.
+  - Every logged run was on macOS. The README names macOS as the tested system. No run on Windows or Linux is recorded. The Windows lines rest on tests run on macOS (`tests/test_fp_portable.py`, [log](../evidence/test-runs/2026-12-13-windows-GREEN.txt)).
 
 ### 1.13 A classmate's session with Fine Print
 
@@ -219,12 +222,13 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Residual gap.**
   - The revision and Python version the classmate used, the commands they ran, what printed and where they needed help are unconfirmed. So the record shows that the session took place, not that the README worked for them.
   - The student has no record of the classmate's permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result").
+  - If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately (the student, 2026-12-17). Its output is not here yet.
 
 ## 2. Commands and observed results
 
 ### 2.1 Code inspection
 
-Claude Code read these at commit `2d2f2006` on 2026-12-17.
+Claude Code read these at commit `2d2f2006` on 2026-12-17, and `checks/packet_links.py` again at `d2924488`.
 
 | What | Where | What the code says |
 |---|---|---|
@@ -236,7 +240,7 @@ Claude Code read these at commit `2d2f2006` on 2026-12-17.
 | Who sets the outcome | [fineprint/decide.py](../fineprint/decide.py): `decide` | Only code. It reads a record's fields, "never the claim Claude wrote" |
 | Gate limits | [fineprint/gate.py](../fineprint/gate.py): `SOLE_APPROVER`, `MAX_POSTINGS`, `EXPIRY`, `OPEN_STATUS_MAX_AGE` | One approver, 8 postings per page, 24 hours, 6 hours. `_proposal_problems` compares the approver as text |
 | Quote recheck | [fineprint/recheck.py](../fineprint/recheck.py) | Imports nothing from `fineprint` or `jobwatch` |
-| Every way out of the program | `fineprint/transport.py`, `fineprint/__main__.py`, `jobwatch/net.py`, `scripts/check_carried.py` | A search for subprocess and connection calls finds only: `claude` (`ClaudeCode`, and `claude --version` in `_cli_version`); `net.https_get`, called for collect, lookups and liveness; and `git ls-tree` in `check_carried.py` |
+| Every way out of the program | `fineprint/transport.py`, `fineprint/__main__.py`, `jobwatch/net.py`, `scripts/check_carried.py`, `checks/packet_links.py` | A search for subprocess and connection calls finds, in Fine Print at run time: `claude` (`ClaudeCode`, and `claude --version` in `_cli_version`), and `net.https_get`, called for collect, lookups and liveness. In the repository checks a reader runs by hand, which Fine Print never calls: `git ls-tree` in `check_carried.py`, and `git rev-parse`, `git remote -v` and `git show COMMIT:PATH` in `packet_links.py`, which runs git with `GIT_ALLOW_PROTOCOL=file` and `GIT_NO_LAZY_FETCH=1` |
 
 ### 2.2 Deterministic fixture output
 
@@ -244,6 +248,7 @@ Claude Code read these at commit `2d2f2006` on 2026-12-17.
 |---|---|---|
 | `python3 -B -W error -m unittest`, `python3.10 -B -W error -m unittest`, `python3.13 -B -W error -m unittest`, `python3.14 -B -W error -m unittest` | [committed-cases-test-GREEN](../evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt) | `Ran 383 tests` and `OK` on each |
 | `python3 -B -I scripts/check_carried.py` | the same log | `24 of 24 checks passed` |
+| The same five commands on 2026-12-17, after the review's code fixes | [not-opened-wording-GREEN](../evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt) | `Ran 418 tests` and `OK` on each; `24 of 24 checks passed` |
 | `python3 -B -W error -m unittest tests.test_contract_student`, the student's tests, before `decide` and `gate` existed | [contract-student-RED](../evidence/test-runs/2026-12-13-contract-student-RED.txt) | `FAILED (errors=5)` |
 | `python3 -B -W error -m unittest -v tests.test_contract_student`, after the gate | [gate-GREEN](../evidence/test-runs/2026-12-13-gate-GREEN.txt) | `Ran 5 tests` and `OK` |
 | `python3 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level` | [2026-12-13-sample.txt](../evidence/sample/2026-12-13-sample.txt) | `drew 60 postings (keep 8, fill 22, reject 30)`. Drawn again on 3.10 and 3.14: `sample.json identical` |
@@ -317,7 +322,7 @@ Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../ap
 
 ## Still open
 
-The student has not yet confirmed this page. Unconfirmed: what the classmate ran and saw in their session (1.13).
+The student has not yet confirmed the corrected page. Unconfirmed: what the classmate ran and saw in their session (1.13). Not yet recorded: a clone of the release commit from GitHub (1.12).
 
 ## Related pages
 

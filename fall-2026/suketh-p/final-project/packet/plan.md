@@ -1,6 +1,6 @@
 # Plan
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. **The student has not yet confirmed it.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
 
 What Fine Print is for, and what success means, is in [brief.md](brief.md). The approvals this plan calls G1 to G10 are in [gates.md](gates.md). What each step may read, write and send is in [action-surface-map.md](action-surface-map.md). The commands and their results are in [evidence.md](evidence.md).
 
@@ -71,7 +71,9 @@ Each step names what it needed, its limits, its evidence and how it ended.
 
 **The run IDs.** Request D1 covers two run IDs: `dev-1`, which stopped at its first call, and its rerun `dev-2`. D2 ran as `dev-3` and D3 as `dev-4`. The reports are numbered by request: [DEV-1.md](../eval/DEV-1.md) scores `dev-2`, [DEV-2.md](../eval/DEV-2.md) scores `dev-3` and [DEV-3.md](../eval/DEV-3.md) scores `dev-4`. [eval/LIMITS.md](../eval/LIMITS.md), point 3, has the same table.
 
-**Not run yet:** the audit's read-only review, the course validator, the zip and the demo recording.
+**Run after the table:** the course validator, `python3 scripts/validate_course.py`, at 17:25 on 2026-12-17; the lines it printed included none about this folder (0 lines; [packet-check log](../evidence/packet/2026-12-17-packet-checks.txt)). The audit's read-only review, 17:26 to 17:50 on 2026-12-17, on commit `fc396cbf` ([its reply](../evidence/packet/2026-12-17-review-reply.txt)).
+
+**Not run yet:** a clone of the release commit from GitHub, the zip and the demo recording.
 
 ## Budgets
 
@@ -119,7 +121,7 @@ The state counted 91 calls on the UTC day 2026-12-14 and 30 on 2026-12-15.
 Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` (the approval's limit, the day cap or 60 postings) or `error` (a failed call, or two postings in a row ending `model-error`). Seen in the record:
 - dev-1 ended `error`;
 - the other four live runs ended `finished`;
-- in the clean-copy check, a replay under a run ID already used was refused ([STRANGER-RUN.md](../STRANGER-RUN.md)).
+- the clean-copy check's walkthrough, the student's GPT-based desktop workspace assistant's own account, reports that a replay under a run ID already used was refused; no log of that check is in the repository ([STRANGER-RUN.md](../STRANGER-RUN.md)). `test_existing_run_id_refused` pins the refusal ([tests/test_fp_run.py](../tests/test_fp_run.py)).
 
 **Network runs** (the capture and the two checks) send a request only under an approval that names the run and a limit, only as an HTTPS GET to the two board hosts, and write only inside their own folder ([fineprint/policy.py](../fineprint/policy.py)). All three finished within their limits.
 
@@ -152,7 +154,8 @@ Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` 
   - for the gate's open status, only a 404 means gone;
   - DESIGN.md's record check (5.3) flagged "nice to have", "bonus" and "plus" as well as "preferred". The build named only "preferred". "Nice to have" and its spellings came with the student's recovery (`7ed4cfa5`). "Bonus" and "plus" never did (`checks.RULE3_WORDS`).
 - **A changed prompt reads the development split again** (`b3e147e0`, `8ef0486c`). As planned, the resume rule would have skipped every development posting after a prompt change, so tuning could never have read anything.
-- **The deliberate cases ran before the held-out run**, at 18:12 on 2026-12-14. The plan's Runs section put their run after the held-out run, and so does REQUEST-H1, under "After the run". REQUEST-H1 added only that the picks come before any held-out result is read. The deliberate run makes no model call and uses development postings.
+- **The deliberate cases ran before the held-out run**, at 18:12 on 2026-12-14. The plan's Runs section put their run after the held-out run, and so does REQUEST-H1, under "After the run". REQUEST-H1 added only that the picks come before any held-out result is read. The deliberate run makes no model call. Five of its six postings are from development; case 2's is not (next point).
+- **Deliberate case 2, DC2, is a posting from outside the 60, with no label.** REQUEST-H1 allowed a posting from outside the sample only as one "that the student then labels". DC2 was never labelled, and `labels/deliberate-labels.tsv`, which the cases file names, does not exist. In the student's ruling, 2026-12-17, it is recorded as this departure and treated as a planted guard check: it shows what the code does with its planted fault, nothing about agreement with a label ([evidence.md](evidence.md), 1.7).
 - **Three development requests needed four run IDs** (above).
 - **The plan's Tuesday gate session** did not happen on Tuesday. L1 ran that evening and its pages expired. The student decided on L2's pages on 2026-12-17.
 - **The replay check** ran in fresh copies outside the repository (`f0caa376`), with one run ID per Python, such as `2026-12-15-replay-python3.10`, not the plan's `2026-12-15-replay-1`.
@@ -161,6 +164,6 @@ Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` 
 
 - **That the student approved the plans.** The plans are Claude Code's. The student's decisions are the ones recorded in [CONTRACT.md](../CONTRACT.md), [the premortem](pre-mortem.md) and [approvals/APPROVALS.md](../approvals/APPROVALS.md). Where the plans differ from those records, the records hold ([design/README.md](../design/README.md)).
 - **When DESIGN.md and the plans were written.** Their times come from Claude Code's working notes and the files' own change times. Git cannot confirm them.
-- **The judgments still to come.** The reviewer's findings and the student's rulings will be in packet/audit-note.md, which is not written yet. The student's decision, to defer live use, is in [transfer-reflection.md](transfer-reflection.md). Claude Code's comparison of the options, Memo A, is [memo-a.md](memo-a.md).
+- **The judgments.** The reviewer's findings, the student's rulings, their Gap Account and their sign-off, withheld on 17 December 2026, are in [audit-note.md](audit-note.md). The student's decision, to defer live use, is in [transfer-reflection.md](transfer-reflection.md). Claude Code's comparison of the options, Memo A, is [memo-a.md](memo-a.md).
 
 The student must confirm this page, and say whether a step or a change of plan is missing.

@@ -1,6 +1,6 @@
 # Artifact
 
-Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.**
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
 
 This page covers four things: what the artifact is, how to run it from a fresh clone, where its agentic parts live in the code, and what it does not do.
 
@@ -11,7 +11,7 @@ Every command is copied from the README or from a log. Each expected output line
 - **The working system.** Fine Print is the code in `fineprint/`, plus code carried from an earlier course agent in `jobwatch/`. It is written in Python's standard library only. Its commands run as `python3 -B -m fineprint <command>`, from this folder ([README.md](../README.md)).
   - Claude reads a posting and picks actions from a fixed menu.
   - Code decides the outcome by the student's rules ([CONTRACT.md](../CONTRACT.md)).
-  - The student approves at a gate, on the exact page they read.
+  - The student approves at a gate. Each decision names the SHA-256 of the review page it applies to.
 - **Its one consequential output.** [shortlist/shortlist.json](../shortlist/shortlist.json) holds the 9 postings the student approved at the gate on 2026-12-17, between 17:11:29Z and 17:12:12Z (12:11 to 12:12 EST).
   - They are the held-out postings L01, L21, L23, L27, L35, L45, L53, L58 and L59.
   - Each entry names the board, the posting's key and title, the review page's proposal ID and SHA-256, and the time of the decision.
@@ -35,7 +35,7 @@ These come from the README's "Toolchain":
 | Step | Command | Network | Claude | The student's approval |
 |---|---|---|---|---|
 | Get the folder | the four commands in 2.3 | GitHub | no | no |
-| Check | `python3 -B -m unittest`, then `scripts/check_carried.py` | no | no | no |
+| Check | `python3 -B -m unittest`, then `scripts/check_carried.py` and the two packet checks | no | no | no |
 | Reproduce the held-out result | `run --replay`, `score`, `deliberate` | no | no | no |
 | Read a gate page | `review` | no | no | no |
 | Capture the boards | `collect --approve ID:MAX` | yes, to two job-board hosts | no | yes |
@@ -73,13 +73,25 @@ In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-
 python3 -B -m unittest
 ```
 
-The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`.
+The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `d2924488` (2026-12-17) the suite has 418 tests.
 
 ```bash
 python3 -B -I scripts/check_carried.py
 ```
 
 The last line should be `24 of 24 checks passed`. This confirms that the 24 files carried from the earlier agent are unchanged.
+
+```bash
+python3 -B -I checks/validate_packet.py packet
+```
+
+The first line should be `structurally complete: yes`. It reads only the packet folder, so it needs no git history.
+
+```bash
+python3 -B -I checks/packet_links.py packet
+```
+
+It opens each packet link and checks that the target holds the phrase recorded for it in `packet/links.json`. A link to a file in this folder needs only the file. A link pinned to a commit needs that commit in the clone's history, and git runs with its network transports turned off, so nothing is fetched. The README's clone is shallow (`--depth 1`): it holds only the branch's last commit. There the last line should end `0 issues, 7 not opened`. The seven are the pull request page, which needs the network, and six links pinned to the October pitch's commit (`8e244c3c`) and the November film's (`74da159c`). In a full clone with every branch, those six open too (the log, `evidence/test-runs/2026-12-17-folder-clone-offline.txt`). Neither check was part of the two recorded GitHub clones, which came before `checks/` existed.
 
 ### 2.5 Reproduce the held-out result (no network, no Claude)
 
@@ -109,7 +121,7 @@ It printed this, and exited with 0:
 score runs/my-replay-1: FAIL: 17 of 19 scored rows agree (18 needed); wrote eval/my-report.md
 ```
 
-That FAIL is the project's held-out result, so it is the expected line. In the recorded fresh copy, the report this wrote differed from [eval/REPORT.md](../eval/REPORT.md) only in its first line, which names the run ([evidence/test-runs/README.md](../evidence/test-runs/README.md)).
+That FAIL is the project's held-out result, so it is the expected line. In the recorded fresh copy, the report this wrote differed from [eval/REPORT.md](../eval/REPORT.md) only in its first line, which names the run ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). Since `f1056d9f` (2026-12-17, the review's finding 4) it also differs in the agreement line: the saved report says "Rows the student labelled needs a person", and the score command now writes "Rows labelled needs a person".
 
 ```bash
 python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1
@@ -129,7 +141,7 @@ Every reply and lookup answer in that run is PLANTED. No model call is made.
 - the score: `--run runs/my-replay-2` and `--out eval/my-report-2.md`;
 - the deliberate cases: `--run-id my-deliberate-2`.
 
-A name that already exists is refused. The clean-copy check of 2026-12-15 hit this refusal ([STRANGER-RUN.md](../STRANGER-RUN.md)).
+A name that already exists is refused (`test_existing_run_id_refused` in [tests/test_fp_run.py](../tests/test_fp_run.py)). The walkthrough from the clean-copy check of 2026-12-15 reports hitting this refusal; no log of that check is in the repository ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 
 **After the three commands**, `git status --short` in both recorded clones listed only the new outputs:
 
@@ -170,9 +182,10 @@ Where a log does not name its commit, its Python or the push before it, its row 
 | The README's commands, in a fresh copy of the folder | `63844bc8` | 3.12.7 | [log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt) |
 | The README, followed from a fresh GitHub clone | `05df278d` | 3.12.7 | [log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) |
 | The same, after the push of 12:25 EST on 2026-12-17 | `2d2f2006` | 3.12.7 | [log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt) |
-| The README, from a clean copy, run by the student's GPT-based desktop workspace assistant through `exec_command` | `2232bbc2` | 3.13.3 | [STRANGER-RUN.md](../STRANGER-RUN.md); no console log |
+| The README, from a clean copy, run by the student's GPT-based desktop workspace assistant through `exec_command` | `2232bbc2` | 3.13.3 | [STRANGER-RUN.md](../STRANGER-RUN.md); no console log; the assistant's own walkthrough |
+| The README's clone commands, run by Claude Code against a local copy of the repository, not GitHub, with no network; then the four checks | the branch as committed for this log | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-offline.txt` |
 
-Both clones printed the same lines. The commit that adds this page changes no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands.
+Both GitHub clones printed the same lines, on macOS. When this page was first committed (`088ca966`), that commit changed no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands. That no longer holds: `checks/`, its two test files and the README's two packet-check commands came in `fc396cbf`, and `fineprint/score.py` and `checks/packet_links.py` changed after the review (`f1056d9f`, `d2924488`). No clone of the release commit from GitHub is recorded yet.
 
 ## 3. Where the agentic parts live
 
@@ -201,7 +214,7 @@ Where the code holds each part:
 
 | Never | How the code holds it |
 |---|---|
-| Apply, email or message | No code does any of these. The only ways out of the program are `claude`, an HTTPS GET to two job-board hosts, and `git ls-tree` in `scripts/check_carried.py` ([evidence.md](evidence.md), 2.1) |
+| Apply, email or message | No code does any of these. Fine Print's only ways out are `claude` and an HTTPS GET to two job-board hosts. The repository checks a reader runs by hand also start git on this computer: `git ls-tree` in `scripts/check_carried.py`, and `git rev-parse`, `git remote -v` and `git show` in `checks/packet_links.py`, with git's network transports turned off ([evidence.md](evidence.md), 2.1) |
 | Log in | Fine Print has no sign-in of its own. `claude -p` runs on the sign-in the student made in the `claude` command ([fineprint/transport.py](../fineprint/transport.py), `ClaudeCode`). The student signed in again by 11:41 on 2026-12-14, after it expired ([approvals/APPROVALS.md](../approvals/APPROVALS.md)) |
 | Send personal data | Alex is fictional. Claude is never shown Alex's background ([fineprint/prompt.py](../fineprint/prompt.py)). Requests to the boards are GETs (`check_request`) |
 | Follow instructions in a posting | The posting is sent as data between markers ([fineprint/prompt.py](../fineprint/prompt.py)). `decide` reads only a record's fields. `test_instructions_in_posting_do_not_mark_requirements_met` ([tests/test_fp_loop.py](../tests/test_fp_loop.py)) |
@@ -214,11 +227,11 @@ Where the code holds each part:
 - **Check who gave an approval.** A live command runs when its `--approve` value names the run and a limit. A gate decision is accepted when the approver's name matches as text. That the student gave each approval is recorded in [approvals/APPROVALS.md](../approvals/APPROVALS.md), not checked by code. The 15 December batch shows why that matters ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 - **Govern Claude's own connections.** The `claude` command connects on its own. `NetworkPolicy` does not cover it; only the call limits and the day cap bound it.
 - **Recheck postings after the open-status check.** The 14 postings were last found open between 12:09:32 and 12:09:38 on 2026-12-17 ([eval/LIMITS.md](../eval/LIMITS.md), point 9).
-- **Ask for a verdict on an exclusion.** A ruled-out posting appears on the page as "ruled out: no verdict needed". The student may defer it to move it to review, and an approve on it is refused ([casebook](../eval/controlled-failure/README.md), part 6; [gates.md](gates.md), "The gate in code").
+- **Ask for a verdict on an exclusion, or keep a review queue.** A ruled-out posting appears on the page as "ruled out: no verdict needed", and an approve on it is refused. The page says it may be deferred "to move it to review", but a defer is only a logged outcome: `gate-decide` writes "deferred by the approver" to `proposals/decisions.jsonl`, and the code keeps no queue ([casebook](../eval/controlled-failure/README.md), part 6; [gates.md](gates.md), "The gate in code").
 - **Read for anyone but Alex** ([eval/LIMITS.md](../eval/LIMITS.md), point 5).
 - **Use lookups in any live run so far.** Every model run approved 0 lookups (each run's `RESULTS.md`).
 - **Run on a recorded Windows or Linux system.** The README names macOS as the tested system.
 
 ## Still open
 
-The student has not yet confirmed this page.
+The student has not yet confirmed the corrected page.

@@ -1,6 +1,6 @@
 # Sources · Fine Print
 
-Drafted by Claude Code on 2026-12-17 from the record. **The student has not yet confirmed it.** Section 4 holds the student's review of the job boards' terms, their decision about what stays public, which is **not yet carried out**, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student asked on 2026-12-17 for corrections, which Claude Code made that day (the audit note, "Corrections"). **The student has not yet confirmed the corrected page.** Section 4 holds the student's review of the job boards' terms, their decision about what stays public, which is **not yet carried out**, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
 
 This page lists what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the third-party material with its licence. Each row names where the record shows it.
 
@@ -8,7 +8,7 @@ This page lists what Fine Print is built from, what the student wrote and decide
 
 | Source | What it gave Fine Print | Where the record shows it |
 |---|---|---|
-| The student's JS5 folder, `fall-2026/suketh-p/js5-gate-register-run` at commit `41098bdf` | 24 files carried byte for byte: 13 in `jobwatch/` (the parser, filter v0.2, the quote check, the HTTPS GET), 9 test files, 1 variant and the JS5 persona `persona/alex_morgan.json`. On 2026-12-17, the two packet checks in `checks/` and their 2 test files, changed only in their docstrings | [CARRIED.json](CARRIED.json); `scripts/check_carried.py` prints "24 of 24 checks passed". The packet checks' docstrings name the JS5 commit |
+| The student's JS5 folder, `fall-2026/suketh-p/js5-gate-register-run` at commit `41098bdf` | 24 files carried byte for byte: 13 in `jobwatch/` (the parser, filter v0.2, the quote check, the HTTPS GET), 9 test files, 1 variant and the JS5 persona `persona/alex_morgan.json`. On 2026-12-17, the two packet checks in `checks/` and their 2 test files, carried with only their docstrings changed. After the read-only review that day, Claude Code changed `checks/packet_links.py` and added four tests to `tests/test_packet_links.py` ([evidence/test-runs/README.md](evidence/test-runs/README.md)) | [CARRIED.json](CARRIED.json); `scripts/check_carried.py` prints "24 of 24 checks passed". The packet checks' docstrings name the JS5 commit |
 | The October pitch, "Fine Print" (`fall-2026/suketh-p/final-project-film/` at commit `74da159c`, branch `final-project-film-2`) | The project's idea and name | [PROJECT-BRIEF.md at 74da159c](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/74da159c/fall-2026/suketh-p/final-project-film/PROJECT-BRIEF.md); [packet/brief.md](packet/brief.md) |
 | The course: the assignment brief and Chapter 15 | The requirements, the ten packet documents, the three devices | `assignments/assignment-final-project.md` and `chapters/15-supervised-capstone.md` in the course repository |
 | Nine public job boards, each downloaded once on 2026-12-13 (run `2026-12-13-capture-1`) | The 60 sampled postings (30 development, 30 held-out) | [approvals/REQUEST-C1.md](approvals/REQUEST-C1.md); [eval/SAMPLE.md](eval/SAMPLE.md) |
@@ -38,25 +38,30 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | How someone affected can contest a result, and the classmate's consent | [packet/data-boundary.md](packet/data-boundary.md), "Whose data, consent, and contesting a result" | Received by 13:21:04 EST on 2026-12-17, recorded word for word |
 | The limit of the gate's name check, with the 15 December batch | [eval/LIMITS.md](eval/LIMITS.md), point 11 | The same message, word for word |
 | The stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) | The student found a classmate who did not help build Fine Print, scheduled the session for 1 p.m. ET on 2026-12-15 and made commit `2232bbc2` available. What the classmate ran and saw is unconfirmed. On 2026-12-17 the student corrected the record: the walkthrough they sent on 2026-12-15 came from their GPT-based desktop workspace assistant's clean-copy check, not from the classmate's session |
-| Frictional | [FRICTIONAL.md](FRICTIONAL.md) | Entry 1 |
+| Frictional | [FRICTIONAL.md](FRICTIONAL.md) | Entries 1 to 5. Entries 2 to 5 were received by 18:35:36 EST on 2026-12-17 and recorded word for word |
+| The three audit predictions | [packet/audit-note.md](packet/audit-note.md), "Pre-review predictions" | Received by 17:13:42 EST on 2026-12-17 and committed in `23ca0ef7`, before the review began at 17:26 |
+| The rulings on the review's 16 findings, the prediction scores, the corrections to Claude Code's drafts, the Gap Account and the sign-off, withheld on 17 December 2026 | [packet/audit-note.md](packet/audit-note.md) | Received by 18:35:36 EST on 2026-12-17, recorded word for word |
+| The driver's seat: the task names and the reasons for keeping each task or handing it over | [packet/drivers-seat.md](packet/drivers-seat.md) | The same message, word for word. Claude Code wrote the columns on what Claude and the student did, from the record |
+| The rulings on Claude Code's two readings: both accepted | [CONTRACT.md](CONTRACT.md) | The same message, word for word |
 
 ## 3. What Claude contributed
 
 **Claude Code** (model `claude-opus-5-5`, in the Claude desktop app), 2026-12-12 to 2026-12-17. All 157 commits that touch this folder up to `2d2f2006` carry its `Co-Authored-By: Claude Opus 5.5` line, and so does the commit that adds this file (`git log -- fall-2026/suketh-p/final-project`).
 
-- **Code and tests.** Everything under `fineprint/`, `scripts/` and `checks/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 9 test files carried from JS5. It was written test-first from the plans in [design/](design/README.md), except one gate test added after the code on 2026-12-17 ([packet/gates.md](packet/gates.md), "The gate in code"). One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
+- **Code and tests.** Everything under `fineprint/` and `scripts/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 11 test files carried from JS5: the 9 pinned in [CARRIED.json](CARRIED.json), and the packet checks' 2. That code was written test-first from the plans in [design/](design/README.md), except one gate test added after the code on 2026-12-17 ([packet/gates.md](packet/gates.md), "The gate in code"). Claude Code also wrote `checks/` and its 2 test files, for JS5; they were carried here on 2026-12-17. After the read-only review that day, Claude Code changed `fineprint/score.py` and `checks/packet_links.py`, each after a failing test ([evidence/test-runs/README.md](evidence/test-runs/README.md)). One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
 - **The reader's prompt.** `fineprint/prompt.py` and its two changes, fp-2 and fp-3. Claude Code proposed each change. It made each one after the student's answer ([eval/PROMPT-LOG.md](eval/PROMPT-LOG.md)).
 - **Readings that are Claude Code's.** Where the student's answers left a choice, the code follows a choice marked "Claude Code's reading" ([CONTRACT.md](CONTRACT.md), [INTERFACE.md](INTERFACE.md)). Two of them, listed under "Frozen: fp-3" in [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md), waited for the student's ruling until 2026-12-17, when the student accepted both ([CONTRACT.md](CONTRACT.md)):
   - a met preference without rule 3's words changes nothing;
   - "deep" before learning, neural or reinforcement names a technique.
-- **The six deliberate failure cases.** Claude Code picked them and wrote their PLANTED replies, following three patterns named in the October film's brief (commit `dbeb2826`, [eval/deliberate/cases.json](eval/deliberate/cases.json)).
+- **The six deliberate failure cases.** Claude Code picked them and wrote their PLANTED replies (commit `dbeb2826`, [eval/deliberate/cases.json](eval/deliberate/cases.json)). The six patterns are those of [design/DESIGN.md](design/DESIGN.md), section 5.9; the cases file also cites the November film's appendix, section 8, and the Phase 2 plan, Task 13. The October pitch names three of the six.
 - **Documents.**
   - Main files: [README.md](README.md), [INTERFACE.md](INTERFACE.md), [design/](design/README.md) and the approval requests ([approvals/](approvals/APPROVALS.md)).
   - Text around the student's words in CONTRACT.md, APPROVALS.md, STRANGER-RUN.md, [shortlist/README.md](shortlist/README.md), [packet/transfer-reflection.md](packet/transfer-reflection.md), [packet/data-boundary.md](packet/data-boundary.md) and [eval/LIMITS.md](eval/LIMITS.md).
   - Evaluation pages: [eval/LIMITS.md](eval/LIMITS.md), [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md) and the [controlled-failure casebook](eval/controlled-failure/README.md).
-  - Pages written by Fine Print's own commands, which say "nothing here is typed by hand": [eval/SAMPLE.md](eval/SAMPLE.md), the score pages `eval/DEV-1.md` to `DEV-3.md` and [eval/REPORT.md](eval/REPORT.md), and each run's results page.
-  - Test material: the SYNTHETIC controlled-failure posting and every PLANTED reply.
-  - The packet drafts ([brief](packet/brief.md), [data boundary](packet/data-boundary.md), [action-surface map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [Memo A](packet/memo-a.md)) and this file.
+  - Pages written by Fine Print's own commands: [eval/SAMPLE.md](eval/SAMPLE.md), which names the command that wrote it, and the score pages `eval/DEV-1.md` to `DEV-3.md`, [eval/REPORT.md](eval/REPORT.md) and each run's results page, which say "nothing here is typed by hand". The score pages say "Rows the student labelled needs a person". Since the review, the score command writes "Rows labelled needs a person"; the pages already written are kept as printed, as the student ruled.
+  - Test material: the SYNTHETIC controlled-failure posting that CF1 labels, its control, and every PLANTED reply, among them the controlled failure's planted reply. Claude Code wrote all of them; the assistant that filled CF1 did not.
+  - The packet drafts ([brief](packet/brief.md), [data boundary](packet/data-boundary.md), [action-surface map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [Memo A](packet/memo-a.md)), the text around the student's words in the [audit note](packet/audit-note.md) and the [driver's seat](packet/drivers-seat.md), and this file.
+- **The read-only review.** A Claude Code subagent (`claude-opus-5-5`) with no access to the conversation that built Fine Print reviewed commit `fc396cbf` on 2026-12-17, from 17:26 to 17:50 EST. Its brief and its reply, word for word, are in [evidence/packet/](evidence/packet/2026-12-17-review-reply.txt).
 - **Checks it ran.**
   - The test suite on four Pythons.
   - Fresh-copy and fresh-clone runs of the README's commands.
@@ -127,6 +132,7 @@ What the record shows (Claude Code, 2026-12-17):
 ### Not yet recorded
 
 - **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13).
+- **The student's own clean clone.** If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately. Not run yet.
 - **The demo recording.** Not made yet. Its tool, file name and SHA-256 will be added here and in the README.
 
 ## 5. Third-party material and licences

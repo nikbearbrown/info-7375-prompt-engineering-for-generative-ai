@@ -16,11 +16,16 @@ The student's words, received by 13:47:05 EST on 2026-12-17:
 - `2232bbc2` was on GitHub from 12:32 EST that day ([approvals/APPROVALS.md](approvals/APPROVALS.md), L1).
 - [packet/evidence.md](packet/evidence.md), row 1.13, carries this. What the classmate ran and saw is not shown.
 
+## The student's own clean clone
+
+Not run yet. If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and their account of it will be recorded here, apart from the classmate's session and the assistant's check.
+
 ## The separate clean-copy check
 
 - **Who ran it:** the student's GPT-based desktop workspace assistant, through `exec_command`. In the student's words, received by 13:47:05 EST: "It used commit `2232bbc2` and Python 3.13.3. The 383 passing tests and replay results came from that run." It is reproducibility evidence, under [packet/evidence.md](packet/evidence.md), row 1.12, not a stranger run.
 - **What it used:** a clean local copy at commit `2232bbc2`, this folder's README, and Python 3.13.3, as the walkthrough says.
 - **When:** on 2026-12-15. The walkthrough gives no time. `2232bbc2` reached GitHub at 12:32 EST, and the student's message came at 20:22 EST.
+- **Record:** no console log of the check is in this folder. What it ran and printed rests on the assistant's own walkthrough, below, which the student passed on. It started from a clean local copy, not from the README's clone commands.
 
 ### The walkthrough, word for word
 

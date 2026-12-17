@@ -1,6 +1,6 @@
 # Gates
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. **The student has not yet confirmed it.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
 
 Every approval here is quoted from [approvals/APPROVALS.md](../approvals/APPROVALS.md), which keeps each request and each reply word for word. The steps each approval opened are in [plan.md](plan.md). What each action can reach is in [action-surface-map.md](action-surface-map.md). The commands and their results are in [evidence.md](evidence.md). All times are EST.
 
@@ -204,7 +204,7 @@ Two of Claude Code's readings have no ruling from the student (APPROVALS.md, D2 
 
 **Effects and undo.** An accepted decision writes only two local files: `shortlist/shortlist.json` and a line in `proposals/decisions.jsonl`. Nothing leaves the computer. There is no command to undo a decision. The log is never rewritten, a page is decided once, and the code only adds entries to the shortlist.
 
-**A deferred or refused posting** stays in the log and off the shortlist. The code keeps no queue of them. New pages, made after a new open-status check under a new approval, would list all 30 held-out postings again.
+**A deferred or refused posting** stays in the log and off the shortlist. The code keeps no queue of them. A defer is a logged outcome: `gate-decide` writes "deferred by the approver" into `proposals/decisions.jsonl`, and nothing else follows. Each page says a ruled-out posting may be deferred "to move it to review", but there is no review to move it to. That sentence is printed by `review_page` in [fineprint/gate.py](../fineprint/gate.py) and is part of every page's bytes. Claude Code left it unchanged on 2026-12-17: changing it would change the SHA-256 that `review` prints for the four decided pages, which would then no longer match their receipts. The student has not yet ruled on that. New pages, made after a new open-status check under a new approval, would list all 30 held-out postings again.
 
 ## The gate session on L2's pages
 
@@ -219,7 +219,7 @@ The four pages were issued at 12:10:00 on 2026-12-17 and expire at 12:10:00 on 2
 
 The 16 ruled-out postings needed no verdict. Each approved posting carried a sponsorship unknown, and the student acknowledged each one (the `acknowledged` list on each line of decisions.jsonl).
 
-**What each decision is bound to.** In [proposals/decisions.jsonl](../proposals/decisions.jsonl), the SHA-256 the student gave equals the page's SHA-256 on all four lines:
+**What each decision is bound to: its page's bytes.** In [proposals/decisions.jsonl](../proposals/decisions.jsonl), the SHA-256 given with each decision equals the SHA-256 of its page's bytes on all four lines. These receipts tie each decision to a page. They do not show what the student read:
 
 ```text
 9c04a445bce6ad9fe1fc3fdcc632b935cfb00852945ea84bca4918aac96d0b65  2026-12-17-open-2-p1
@@ -228,9 +228,11 @@ bfc91912861ccf5b4f19e0fc027ed532b96f334599624656eb51e308f5d0e748  2026-12-17-ope
 81434c40ee935d2be9f0fdf254c5defa55f5922e2b4504900e08fa4b23a9e640  2026-12-17-open-2-p4
 ```
 
-In [the console](../evidence/live/2026-12-17-open-2-gate-console.txt), `review` printed each page before its `gate-decide` ran. Claude Code rebuilt that console from the student's paste, received by 12:14:17. APPROVALS.md, L2, says how.
+[The console](../evidence/live/2026-12-17-open-2-gate-console.txt) shows the sequence of commands: `review` printed each page before its `gate-decide` ran. Claude Code rebuilt it from the student's paste, received by 12:14:17; APPROVALS.md, L2, says how. It does not show what the student read on screen.
 
 **When the verdicts were written.** The student's 14 verdicts were received by 12:01:50, before L2 was approved and before its pages existed (APPROVALS.md quotes them). L1's four pages from 2026-12-15 were still in `proposals/`. L2's pages differ from them only in the proposal ID, the issue and expiry times, the proposal's SHA-256 and the open-status lines (Claude Code's `diff`, 2026-12-17). The record does not say what the student read before sending the verdicts.
+
+The student's ruling on the review's finding 1, 2026-12-17: "I chose the verdicts before the L2 pages existed. The receipts match the page bytes, and the reconstructed console shows the sequence of commands. Claims about what I read need separate evidence."
 
 **How the verdicts reached the gate** (APPROVALS.md, L2):
 - A script of Claude Code's mapped each label to its posting through `eval/sample.json`, and read each page's verdict keys and SHA-256 from `review`.
