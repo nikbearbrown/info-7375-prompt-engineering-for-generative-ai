@@ -22,6 +22,14 @@ Rule 3 as first written is in commit `bdaab510`.
 - How code applies it: a required or preferred experience record needs years or a field (`fineprint/tools.py`). A record with a field and no years is compared on its field alone, by the student's answer 2c when Alex's background does not name the field. A record compared on a field with no years, whose quote has "deep", "significant", "strong", "extensive" or "proven" (`checks.AMOUNT_WORDS`), gets `checks.FLAG_UNSTATED_AMOUNT`, and decide calls that category unclear (rule 9): the posting needs a person, unless another category rules Alex out. Prompt fp-3 tells Claude to leave years out for a kind of experience, and to abstain on an amount without a number.
 - Claude Code's readings: "or" in an experience field means any one part is enough (`decide.field_alternatives`: split at a standalone "or", and at commas in such a list), as the proposal said. "deep" before "learning", "neural" or "reinforcement" names a technique, not an amount (`checks.DEEP_TECHNIQUES`); the proposal did not mention this.
 
+**The student's rulings on Claude Code's two readings.** The student's words, received by 18:35:36 EST on 2026-12-17:
+
+> 1. “Deep” can name the technique. I accept it in phrases such as “deep learning”, “deep neural networks” and “deep reinforcement learning”. “Deep experience with machine learning” asks for a level of experience. If the posting gives no measurable threshold, that line needs a person.
+> 2. A met preference without Rule 3 wording leaves the decision as it was. Keep the flag and compare the requirement against Alex’s background. If Alex meets it, that line alone does not send the posting to review. If Alex falls short or the comparison is unclear, send it to a person unless a separate hard requirement already rules Alex out.
+> These rulings confirm how to use the existing checks. The frozen H1 evaluation remains the historical result.
+
+Claude Code: both rulings match what the code already does (`checks.DEEP_TECHNIQUES` and `checks.AMOUNT_WORDS`; `checks.FLAG_UNWORDED_PREFERENCE` with `decide.decide`) and what its tests check (`tests/test_fp_checks.py`), so no code changed.
+
 ## My rules for Fine Print
 
 1. What can rule Alex out. Use explicit requirements for relevant experience, degree or field of study, graduation window, work authorisation, citizenship, clearance, sponsorship, location and start date.
