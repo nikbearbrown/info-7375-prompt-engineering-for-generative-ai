@@ -116,3 +116,62 @@ I will personally make at least one APPROVE, one REFUSE and one DEFER decision u
 All three decisions must produce persistent receipts with their real timestamps.
 
 Automated test decisions will be distinguished from my actual human decisions.
+
+## 8. Clarifications (December 16, 2026, after test planning)
+
+These clarify how the contract will be tested. The original
+sections 1-7 and the G1-G12 expected results are unchanged.
+
+1. G5 (owner only): I will test that non-owner roles are
+   rejected. Once the agent loop is implemented, I will
+   also test that it cannot invoke the owner decision
+   function. Checking a role alone does not prove that
+   a real person made the decision.
+
+2. G6 (receipt integrity): Each receipt will contain a
+   SHA-256 calculated from its contents, excluding the
+   integrity field itself. A persistent receipt index
+   in the run state will record which receipts should
+   exist and their expected hashes. This allows missing
+   or edited receipts to be detected. However, it does
+   not protect against someone deliberately modifying
+   both the receipt and its integrity records. I will
+   record this limitation in the Gap Account.
+
+3. G8 (error recording): If receipt persistence fails,
+   the system will attempt to record the error in the
+   authorized run logs and report the error to the owner.
+   Even if error logging also fails, the proposed action
+   must remain blocked.
+
+4. G10 (restart): I will simulate a restart by creating
+   fresh ReceiptStore objects that read the same
+   persistent run directory. The pending proposal and
+   previous receipt must remain available after reopening.
+
+5. G11 (score unchanged): The gate test will verify
+   that the sealed pre-gate prediction file remains
+   byte-identical after a human decision. Once the scorer
+   is implemented, a separate test will verify that
+   gate decisions do not change the evaluation score.
+
+6. Test vs human decisions: Every receipt will contain
+   a decision_source field with either "human" or "test".
+   Automated tests will use "test", while my actual
+   decisions during the demonstration will use "human".
+   Automated test receipts will not count as evidence
+   of actual human approval.
+
+7. JS5 features removed: I will remove the 24-hour
+   approval expiry, 48-hour data-age rule, REVOKE,
+   ESCALATE and simulated-clock behavior during adaptation.
+   These features are not part of my current gate contract.
+   The data-age rule would also be inappropriate for
+   historical DOL filings. The final project will use
+   APPROVE, REFUSE and DEFER with actual system timestamps.
+
+8. Extra rule tests: In addition to G1-G12, I will
+   include tests for actual system timestamps, prevention
+   of silent receipt overwriting or deletion through
+   the gate, and display of the full proposal fingerprint
+   before an owner makes a decision.
