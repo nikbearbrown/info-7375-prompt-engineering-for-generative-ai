@@ -242,21 +242,21 @@ class TestWhatIsShown(unittest.TestCase):
 class TestTheAgreementReport(unittest.TestCase):
     def test_both_saying_not_a_defect_plus_a_frozen_miss_on_that_column_is_a_warning(self):
         e = Env(plan=na_fare_plan(), checks=NO_FARE_RULE)
-        a = gate.agreement(e.run, e.clean, e.held)
+        a = gate.agreement(e.run, e.clean)
         u = [x for x in a["units"] if x["op"] == "negative_value" and x["columns"] == ["fare_amount"]][0]
         self.assertEqual((u["planner"], u["writer"], u["agree"]), ("not a defect", "allows it", True))
         self.assertIn("fare_amount", [w["column"] for w in a["warnings"]])
 
     def test_the_writer_catching_what_the_planner_called_not_applicable_is_a_disagreement_not_a_warning(self):
         e = Env(plan=na_fare_plan())
-        a = gate.agreement(e.run, e.clean, e.held)
+        a = gate.agreement(e.run, e.clean)
         u = [x for x in a["units"] if x["op"] == "negative_value" and x["columns"] == ["fare_amount"]][0]
         self.assertEqual((u["planner"], u["writer"], u["agree"]), ("not a defect", "flags it", False))
         self.assertEqual(a["warnings"], [])
 
     def test_planted_units_use_the_harness_score_and_probes_are_kept_apart_from_the_exam(self):
         e = Env()
-        a = gate.agreement(e.run, e.clean, e.held)
+        a = gate.agreement(e.run, e.clean)
         planted = [x for x in a["units"] if x["planner"] == "a defect"]
         self.assertTrue(planted and all(x["writer"] == "flags it" and x["agree"] for x in planted))
         self.assertFalse(any(p.name.startswith("probe") for p in (e.run / "exam").iterdir()))
