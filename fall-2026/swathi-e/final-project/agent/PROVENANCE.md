@@ -47,3 +47,27 @@ here. Adaptation to packet/PLAN.md and packet/ACTION-SURFACE.md happens in later
 commits, after the milestone-1 tests (packet/PLAN.md section 8). Only the
 NetworkGuard pattern from JS4 `agent/run.py` will be reused; `run.py` itself is
 not copied (packet/PLAN.md section 8, decision 14).
+
+## Changes after copying the JS4 files (2026-12-17, milestone 1 batch 1)
+
+Adapted by Claude Code (Opus 5.5) to packet/PLAN.md sections 3, 8 and 9, packet/ACTION-SURFACE.md
+and the milestone-1 tests (commit `53609c5d`); no test file was changed.
+
+- `agent/policy.py` was rewritten. Reused from JS4: PolicyError / BudgetExceeded /
+  RunTimeExceeded, integer limit validation, the injectable monotonic clock read once
+  at construction, the rule that exactly the time limit is allowed, counting only
+  authorized operations, and resolved-path write checks. Removed: Greenhouse and Ashby
+  hosts, the terms-of-use gate, HTTP fetch and retry, and request prioritization.
+  Added: replay/live modes (live needs the owner's flag), PLAN.md section 3 limits,
+  read allow-list, writes only under runs/<run_id>/{state,evidence,review,receipts,logs},
+  sealed evidence, SHA-256 checks, and usage carried across resume. SHA-256 after
+  adaptation: `0758ec50e6f015b25c6ce25991423c8bb13ac17f2aa06607633f1ad38802802b`. The unchanged copy is in commit `69a908b1`.
+- `agent/memory.py` was replaced by `agent/state.py` (run state for pause and resume).
+  Reused from JS4 memory.py: the exclusive file lock, atomic replace through a temporary
+  file, fsync'd append-only history and rejection logs, and compare-and-swap on the
+  version. Replaced: the js4-memory/1 posting and board schema and prepare_proposal.
+  `agent/memory.py` was deleted; nothing imports it. The unchanged copy is in commit
+  `69a908b1`. SHA-256 of state.py: `6f166c936dfd3d089023b7bfb93d9fe7a713b99ff4f4809bb502f23b16c0d4fa`.
+- `agent/formats.py` is unchanged; state.py uses its `utc_now`.
+- `agent/retrieve.py` is new (not copied). Its newest-first order is the one in
+  tools/search_dol.py (`newest_first`). SHA-256: `bb8c2520849f7bcaf3f57ed4dd1b01615f3ab086b5053899ee2e8fa1bc46096f`.
