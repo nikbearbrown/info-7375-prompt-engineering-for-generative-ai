@@ -321,3 +321,40 @@ in a real run.
    candidate evidence, the independent check will fail,
    the result will become ambiguous and it will enter
    the review queue. A test will verify this behavior.
+
+## 10. Scoring rules (December 17, 2026)
+
+These rules will be frozen before the held-out run.
+
+1. P1 (correct): I will count a classification as correct
+   when the pre-gate result matches my reference label,
+   including ambiguous matching ambiguous.
+
+2. P2 (incorrect match): I will count a match under P2
+   when a cited filing belongs to a different legal entity
+   from my labelled legal_entity. Case and punctuation
+   differences will be ignored.
+
+   If my legal_entity is "none found", a match will count
+   under P2. If it is "Unresolved", I will report it as
+   a match on an ambiguous label, not as P2.
+
+3. Occupation error: I will report this separately when
+   the pre-gate result is match, the cited entity matches
+   my labelled legal_entity, and my label is no match.
+   This is an indicator of occupation mismatch, not
+   independent proof of its cause.
+
+4. P3 (ambiguity): I will count only the model's original
+   ambiguous answers. Failed checks and invalid-response
+   referrals will be reported separately.
+
+5. Label files: I will keep separate dev and held-out
+   label files without changing the original frozen labels.
+   Dev scoring will only read dev labels. The scorer
+   will use company, posting_title, label and legal_entity.
+
+6. Full comparison: I will report a 3x3 table comparing
+   pre-gate classifications with my reference labels,
+   including the total number of employers evaluated.
+   This makes all classification disagreements visible.
