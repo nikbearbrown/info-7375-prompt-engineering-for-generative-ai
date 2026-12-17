@@ -157,11 +157,17 @@ def plant(df, plan, seed, out):
     reasons = check_plan(plan, column_kinds(df))
     if reasons:
         raise PlanRefused(reasons)
+    return plant_units(df, plan["plantings"], seed, out, plan_sha256(plan))
+
+
+def plant_units(df, plantings, seed, out, plan_sha=None):
+    """The planting itself, with no plan check: plant() after its check, and the gate's probes of units the plan did
+    not plant (the agreement report). A probe's key has plan_sha256 None."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(int(seed))
     n, key = len(df), []
-    for i, p in enumerate(plan["plantings"], 1):
+    for i, p in enumerate(plantings, 1):
         op, cols = p["op"], p["columns"]
         pid = f"p{i:02d}_{op}__{'__'.join(cols) or 'table'}"
         k = {"id": pid, "op": op, "columns": list(cols), "file": f"{pid}.parquet"}
@@ -201,7 +207,7 @@ def plant(df, plan, seed, out):
             k["rows"] = "whole column"
         b.to_parquet(out / k["file"], index=False)
         key.append(k)
-    answer = {"seed": int(seed), "rows_per_planting": ROWS, "plan_sha256": plan_sha256(plan), "plantings": key}
+    answer = {"seed": int(seed), "rows_per_planting": ROWS, "plan_sha256": plan_sha, "plantings": key}
     (out / "answer_key.json").write_text(json.dumps(answer, indent=1) + "\n")
     return answer
 
