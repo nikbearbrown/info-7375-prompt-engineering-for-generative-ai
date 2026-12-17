@@ -20,7 +20,7 @@ It did not cover four things. The friend's run will cover two:
 
 It will leave two:
 - **A machine that is not Aravind's.** Python 3.12 and Docker Desktop are already installed on his Mac, and the stack has run there before. So the setup a new machine needs will not be tested. Pip's cache will be off for the run, so `make venv` will download every package.
-- **A live gated run.** On his Mac it would run on his Claude sign-in, and only Aravind approves a write action on his demo system ([DECISIONS.md](klaxon/docs/DECISIONS.md#L619)). The friend could not run it alone, so it is left out. The live path is on record from the demo run of 2026-12-07 ([evidence.md](evidence.md), section 5).
+- **A live gated run.** On his Mac it would run on his Claude sign-in, and by the project's rule only Aravind approves a write action on his demo system ([DECISIONS.md](klaxon/docs/DECISIONS.md#L619)). The friend could not run it alone, so it is left out. The live path is on record from the demo run of 2026-12-07 ([evidence.md](evidence.md), section 5).
 
 ## 3. The sheet
 
@@ -117,13 +117,9 @@ The gate demo's exit code is from her notes: its `echo $?` line had scrolled out
 
 **What she did not run, and why.** The live gated run (section 2).
 
-## 5. If nobody can run it
+## 5. If nobody could run it
 
-Aravind will run a clean clone himself, from the README, typing each command. The first line of this file will then say that it was him, not a stranger. Two limits will apply:
-- His pip cache is warm, so `make venv` will not show a first download ([artifact.md](artifact.md), section 5).
-- On his Mac, every checkout drives the same stack ([README.md](klaxon/README.md#L129)). A `make reset` in the new clone deletes the stack's data for his main checkout too.
-
-The clean-clone test of 2026-12-08 does not count as his run. It was the assistant's.
+Not needed: the friend ran it on 2026-12-16 (section 4). The fallback was for Aravind to run a clean clone himself, from the README, and to say so in this file's first line. The clean-clone test of 2026-12-08 was never counted as a stranger's run: it was the assistant's ([artifact.md](artifact.md), section 5).
 
 ---
 

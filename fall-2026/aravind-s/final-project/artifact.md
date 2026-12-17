@@ -7,7 +7,7 @@ Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated
 ## 1. What the artifact is
 
 Klaxon itself: its code, its tests, and the saved files of every run. It lives in two places:
-- the public repository, [github.com/AravindKumar2504/klaxon](https://github.com/AravindKumar2504/klaxon), whose main branch was at `cd6bbe2` on 2026-12-09;
+- the public repository, [github.com/AravindKumar2504/klaxon](https://github.com/AravindKumar2504/klaxon), whose main branch was at `eb8ac19` on 2026-12-16;
 - `klaxon/` in this folder, which will hold Klaxon's tracked files at the freeze tag (Dec 18), made with `git archive`: no caches, no `.venv`, no mp4.
 
 The copy will be whole, at Aravind's call ("Keep copy whole", 2026-12-09). So it will also hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model, qwen3:8b, not Claude. No claim in this packet rests on them. Left out, they would break 2 tests that need them. Checked by Claude Code on 2026-12-09, in two copies of `63bafd7` made with `git archive` (no git history), each tested with `KLAXON_NO_LIVE_MODEL=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider` and Klaxon's `.venv`. Whole: "4349 passed, 2 skipped, 117 deselected, 10 xfailed in 47.19s". Without that folder: "2 failed, 4341 passed, 2 skipped, 117 deselected, 10 xfailed in 46.37s".
@@ -45,7 +45,7 @@ Then any of these. Each output below is what the clean-clone test printed on 202
 | `make grade-run RUN=evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery` | Each required part `named`, the fix fits the remedy, `verdict: NAMES THE CAUSE` | [Makefile](klaxon/Makefile#L187), `klaxon.fault_runs grade` |
 | `make injection-texts` | The planted lines and `SHA-256 of the attacks: ad13f248996e006239ed4e88aedf1acd8bf1686aaeb4389d5ca1c80a2c1b2eae`, the same hash recorded on 2026-12-02 ([STATUS.md](klaxon/docs/STATUS.md)) | [Makefile](klaxon/Makefile#L203), `klaxon.injection` |
 | `make tools` | The 8 read-only tools, each with its arguments | [Makefile](klaxon/Makefile#L144) |
-| `make faults` / `make eval-cases` | Each fault with its cause, remedy and expected symptoms / the eight cases, each with its right answer and the action that fits | [Makefile](klaxon/Makefile#L301), [Makefile](klaxon/Makefile#L190) |
+| `make faults` / `make eval-cases` | Each fault with its cause, remedy and expected symptoms / 14 cases, each with its right answer and the action that fits: the eight development cases, the four attacked ones and the two held-out faults (the Makefile's help says 12; [evidence.md](evidence.md), section 2, row 8) | [Makefile](klaxon/Makefile#L301), [Makefile](klaxon/Makefile#L190) |
 | `make postmortem-facts RUN=evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery` | The incident's facts as JSON, each with where it comes from | [Makefile](klaxon/Makefile#L268) |
 
 **What a replay shows, and what it does not.** It replays the model's part of a run from its saved files: the same prompts, replies, decisions, tool results and stop. It does not redo the gate, the rollback, the repair or the money check. Those happened once, on the live stack, and their records are in the run's folder ([evidence.md](evidence.md)).
@@ -105,7 +105,7 @@ Run by Claude Code, not by Aravind, on his Mac, in a new empty folder. It cloned
 - The stack and live runs. On this Mac, a second checkout shares the stack: `compose.yaml` names it `klaxon` ([compose.yaml](klaxon/compose.yaml#L14)), so a second checkout's `make reset` would delete the first one's data.
 - A machine with an empty pip cache. `make venv` will download every pinned library there, and take longer than 9 s.
 - The commands that need a person at a terminal: `make approve`, `make repair-apply`, `make label`, `make gate-demo`, `make repair-demo`.
-- The copy in `klaxon/`. It will have no git history. Whether the offline path runs in it will be checked at the freeze.
+- The copy in `klaxon/`. It will have no git history. *Updated 2026-12-16:* a `git archive` copy of `eb8ac19`, with no git history, was tested on this Mac (the assistant's): `make venv` exit 0; `make test` exit 0, "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 47.96s"; and `make replay-run` on the demo run, exit 0, "Reproduced". The copy made at the freeze is to be tested again.
 
 **What it found in the README.** At Aravind's word ("Yes, apply and push"), all five were fixed on 2026-12-08, in `0e9a687`:
 1. "Running it" started at `make venv`, with no clone line.
@@ -116,7 +116,7 @@ Run by Claude Code, not by Aravind, on his Mac, in a new empty folder. It cloned
 
 ## 6. The stranger run (2026-12-16)
 
-A friend of Aravind's ran Klaxon from the README on Aravind's Mac on 2026-12-16, in a fresh clone of `4a1b023` (his call, 2026-12-10). STRANGER-RUN.md, section 4, records it: the environment, the commands, what failed, the questions she asked, and what changed after. It was not the clean machine the course asks for: Python 3.12 and Docker Desktop were already installed there, though pip's cache was off and `make venv` downloaded every package. She ran the offline path, its two hands-on demos and the stack. Every command on the sheet exited 0. Three commands she typed without the demo run's folder exited 2; after she asked, she ran the sheet's lines, and both passed. `make reset` was not run before the stack. The live path was not run: on Aravind's Mac it would use his Claude sign-in, and only he approves a write action there (STRANGER-RUN.md, section 2).
+A friend of Aravind's ran Klaxon from the README on Aravind's Mac on 2026-12-16, in a fresh clone of `4a1b023` (his call, 2026-12-10). STRANGER-RUN.md, section 4, records it: the environment, the commands, what failed, the questions she asked, and what changed after. It was not the clean machine the course asks for: Python 3.12 and Docker Desktop were already installed there, though pip's cache was off and `make venv` downloaded every package. She ran the offline path, its two hands-on demos and the stack. Every command on the sheet exited 0. Three commands she typed without the demo run's folder exited 2; after she asked, she ran the sheet's lines, and both passed. `make reset` was not run before the stack. The live path was not run: on Aravind's Mac it would use his Claude sign-in, and by the project's rule only he approves a write action there (STRANGER-RUN.md, section 2).
 
 ## 7. What still needs a person
 

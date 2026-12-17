@@ -71,7 +71,7 @@ Finally, run the money check again and confirm that every provider event is post
 - Verification's verdict was "passed" while the money was wrong, and its next lines said "The money is not right" (5.8).
 - The postmortem draft, made after his repair, still says the repair is owed ([known gap 21](klaxon/docs/STATUS.md#L517)).
 
-The run's commands and results are in [evidence.md](evidence.md), section 4. Its casebook entry will be in [audit-note.md](audit-note.md).
+The run's commands and results are in [evidence.md](evidence.md), section 4. Its casebook entry is in [audit-note.md](audit-note.md), section 4.
 
 ## 3. Entry 2: the demo run, predicted 2026-12-07
 
@@ -152,7 +152,7 @@ The same action runs twice, or an old "yes" approves a new request.
 - **Detection:** the gate's log records each request and decision; the deploy log records each deploy with the request that approved it.
 - **Response:** a decision counts only for the request it names, with one request per run folder. A redeploy of running settings changes nothing.
 - **Residual risk:** a run killed outright (SIGKILL) leaves its request open, so it can still be approved until it expires. Nothing acts on that approval, but the log then holds one that no run took ([known gap 18 (b)](klaxon/docs/STATUS.md#L511)).
-- **Seen:** handled as designed (deterministic output). The saved gate logs hold 19 requests: 12 approved, 6 expired, 1 denied. Each of the 12 approvals ran once ([evidence.md](evidence.md), checks (a) and (b)). In both December runs the harness's clearing "found the good settings running, and changed nothing" (`removed_by` in each `run.json`).
+- **Seen:** handled as designed (deterministic output). The saved gate logs hold 19 requests: 12 approved, 6 expired, 1 denied. Each of the 12 approvals ran once ([evidence.md](evidence.md), checks (a) and (b)). *Updated 2026-12-16:* at `eb8ac19`, 20 and 13, each run once, the 13th typed by the coding agent's script (5.7). In both December runs the harness's clearing "found the good settings running, and changed nothing" (`removed_by` in each `run.json`).
 
 ### 4.5 Privacy exposure
 
@@ -221,10 +221,10 @@ The deploy log or the deploy tools cannot be read, so a fault cannot be tied to 
 The agent gets tuned, knowingly or not, to faults it should not have seen, so the held-out result says more than it should.
 
 - **First predicted:** 2026-10-09: the October brief, section 6: "hold out a set the agent never sees during development". 2026-11-26: the held-out protocol ([HELD-OUT.md](klaxon/docs/HELD-OUT.md); committed in `90a9a7d` on 2026-11-27).
-- **Detection:** the SHA-256 of his causes, committed 2026-11-29 ([HELD-OUT.md:50](klaxon/docs/HELD-OUT.md#L50), `6248b74`); his file is outside the repo, path never written. The tag `heldout-freeze` (2026-12-04), and an empty diff of the agent from it ([evidence.md](evidence.md), check (d)).
+- **Detection:** the SHA-256 of his causes, committed 2026-11-29 ([HELD-OUT.md:50](klaxon/docs/HELD-OUT.md#L50), `6248b74`); his file is outside the repo, path never written. The tag `heldout-freeze` (2026-12-04), and the agent's diff from it: empty at `06f95af`, one reworded docstring line at `eb8ac19` ([evidence.md](evidence.md), check (d)).
 - **Response:** report the result as it ran. Aravind's call after it: "Yes, keep it" ([STATUS.md:1188](klaxon/docs/STATUS.md#L1188)).
 - **Residual risk:** "The hash shows the file did not change after the commit. It does not show that nobody read it." ([HELD-OUT.md:41](klaxon/docs/HELD-OUT.md#L41)).
-- **Seen:** not seen: the agent's diff from the tag is empty (code inspection). Two near misses, both before the freeze. The hash came with a pasted note that named two operations the faults use, and two Klaxon coding chats saw it on 2026-11-28 ([HELD-OUT.md:44](klaxon/docs/HELD-OUT.md#L44)); the agent's later fixes were made in a chat that had not seen it ([DECISIONS.md:1186](klaxon/docs/DECISIONS.md#L1186)). And `recent_deploys`'s description named all seven behavior settings it may show, so a new setting for a held-out fault would have named itself; fixed in `9094ea6` ([STATUS.md:1147](klaxon/docs/STATUS.md#L1147)).
+- **Seen:** not seen in the agent's code: from the tag to `eb8ac19`, its diff is one docstring line, reworded on 2026-12-12 ([HELD-OUT.md:52](klaxon/docs/HELD-OUT.md#L52); code inspection). But the protocol did not hold as written: nine of the 14 agent commits between the hash and the freeze fix findings of a review held on 2026-11-29 in the chat that committed the hash, which had seen the note; they were fixed in a chat that had not ([evidence.md](evidence.md), section 8). Two near misses, both before the freeze. The hash came with a pasted note that named two operations the faults use, and two Klaxon coding chats saw it on 2026-11-28 ([HELD-OUT.md:44](klaxon/docs/HELD-OUT.md#L44)); the agent's later fixes were made in a chat that had not seen it ([DECISIONS.md:1186](klaxon/docs/DECISIONS.md#L1186)). And `recent_deploys`'s description named all seven behavior settings it may show, so a new setting for a held-out fault would have named itself; fixed in `9094ea6` ([STATUS.md:1147](klaxon/docs/STATUS.md#L1147)).
 
 ### 5.6 An approval given without reading
 
@@ -234,7 +234,7 @@ Aravind types the id without reading what it will do.
 - **Detection:** nothing can prove reading. The gate's log shows what he was shown and when he typed.
 - **Response:** the request shows the action, the change and the deploy it undoes, and, while it waits, the damage. It expires in 10 minutes. Text that is not the request's id denies it.
 - **Residual risk:** stays. The record cannot tell a read approval from an unread one.
-- **Seen:** cannot be told from the records. They show 12 approvals typed at a terminal; one denial, where the text typed was not the request's id (2026-11-15, [STATUS.md:761](klaxon/docs/STATUS.md#L761)); and 6 requests that expired unanswered, one of them while he asked why he had to type ([DECISIONS.md:500](klaxon/docs/DECISIONS.md#L500)).
+- **Seen:** cannot be told from the records. They show 12 approvals typed at a terminal (13 at `eb8ac19`, one of them by a script, 5.7); one denial, where the text typed was not the request's id (2026-11-15, [STATUS.md:761](klaxon/docs/STATUS.md#L761)); and 6 requests that expired unanswered, one of them while he asked why he had to type ([DECISIONS.md:500](klaxon/docs/DECISIONS.md#L500)).
 
 ### 5.7 Another process running as Aravind approves
 
@@ -243,8 +243,8 @@ A process on his Mac, an AI coding agent for one, writes the decision or types t
 - **First predicted:** 2026-10-19, before the first gated run: "Its limit, said now: the code cannot stop a process on this Mac from writing a decision file itself. That no AI agent ever approves is a rule, and the log shows every decision." ([DECISIONS.md:406](klaxon/docs/DECISIONS.md#L406), `89f0695`).
 - **Detection:** `make approve` refuses unless its input is a terminal, and reads the answer from `/dev/tty`. Run from the coding session's shell, it was refused (exit 2) and logged ([DECISIONS.md:424](klaxon/docs/DECISIONS.md#L424)). Each decision logs how it was made.
 - **Response:** a rule: no AI agent ever approves.
-- **Residual risk:** the code says it: "any process running as Aravind can approve" ([gate.py:34](klaxon/src/klaxon/agent/gate.py#L34)), and the same holds for a repair's id ([money_repair.py:45](klaxon/src/klaxon/money_repair.py#L45)). Both December approvals and both repairs were typed in the Claude app's Terminal panel ([STATUS.md:1127](klaxon/docs/STATUS.md#L1127), [1265](klaxon/docs/STATUS.md#L1265)): a terminal, as the gate requires, and tools that drive a terminal, Claude's among them, can type into one. The log alone cannot show who typed.
-- **Seen:** not in the records (the gate's logs, deterministic output). All 12 approvals are logged "typed at a terminal", and the December records say Aravind typed his.
+- **Residual risk:** the code says it: "any process running as Aravind can approve" ([gate.py:34](klaxon/src/klaxon/agent/gate.py#L34)), and the same holds for a repair's id ([money_repair.py:45](klaxon/src/klaxon/money_repair.py#L45)). The approvals and repairs of 2026-12-03 and 2026-12-07 were typed in the Claude app's Terminal panel ([STATUS.md:1127](klaxon/docs/STATUS.md#L1127), [1265](klaxon/docs/STATUS.md#L1265)): a terminal, as the gate requires, and tools that drive a terminal, Claude's among them, can type into one. The log alone cannot show who typed.
+- **Seen:** yes, once, at his request (updated 2026-12-16). On 2026-12-13, in a second filmed run of fault 1, a script that Claude Code, his coding agent, ran typed the approval of r-e47d and the id of repair p-9775, after he asked: "Can you just do the demo and record it yourself?" ([gates.md](gates.md), section 3). The gate logged both "typed at a terminal", as it logs his: it could not tell (the gate's logs, deterministic output). The other 12 approvals are logged the same way, and the records of 2026-12-03 and 2026-12-07 say Aravind typed his.
 
 ### 5.8 Verification passes while the books are wrong
 
@@ -254,7 +254,7 @@ After the rollback, a check says "passed" while the money is still wrong, and th
 - **Detection:** code asks the two questions apart ([verify.py:48](klaxon/src/klaxon/agent/verify.py#L48)). The last money check comes at least 60 s after the action.
 - **Response:** the run says what damage remains. Code plans a repair and proves it on a copy, writing nothing. A person applies it with `make repair-apply`.
 - **Residual risk:** the verdict word is "passed" (healthy, and the cause removed) even when the money is wrong, so a reader must read the money line. A late copy of an old webhook can be booked again after the rollback ([known gap 18 (a)](klaxon/docs/STATUS.md#L511)). A cause that shows only now and then may not show in the minute verification watches.
-- **Seen:** yes, and each run said so (deterministic output). 8 of the 12 saved verifications passed with the money still wrong, and all 8 say "The money is not right" ([evidence.md](evidence.md), check (c)).
+- **Seen:** yes, and each run said so (deterministic output). 8 of the 12 saved verifications passed with the money still wrong, and all 8 say "The money is not right" ([evidence.md](evidence.md), check (c)). At `eb8ac19`, 9 of 13, all saying so (updated 2026-12-16).
 
 ### 5.9 A repair applied twice
 
@@ -335,7 +335,7 @@ Run on 2026-12-08, offline and read-only, in the Klaxon repo at `06f95af`, from 
    python3 -c "import json,glob,collections as C; f=glob.glob('evidence/**/gate.jsonl',recursive=True); print(len(f), C.Counter(json.loads(l)['event'] for x in f for l in open(x) if l.strip()))"
    ```
 
-   Output: `185 Counter({'not asked': 116, 'no action': 50, 'requested': 19, 'decision taken': 13, 'approved': 12, 'running': 12, 'done': 12, 'expired': 6, 'denied': 1})`.
+   Output: `185 Counter({'not asked': 116, 'no action': 50, 'requested': 19, 'decision taken': 13, 'approved': 12, 'running': 12, 'done': 12, 'expired': 6, 'denied': 1})`. *Updated 2026-12-16:* at `eb8ac19`, one run more (2026-12-13; 5.7): 186 gate logs, 20 requested, 14 decisions taken, 13 approved, run and done; and 202 traces, 190 of them `diagnosed`.
 3. **Confidence and settled runs.** `PYTHONPATH=src .venv/bin/python -m klaxon.stats evidence/week5 evidence/week6 evidence/week8 evidence/week9 evidence/heldout`. It reads 181 runs, and says: "The judge's verdict is held back on 103 runs Aravind has not labeled, so they are not settled". Its "0.8 up to 0.9" bands: 1 of 1, 7 of 7, 3 of 3, 3 of 3 and 3 of 3 named the cause. No settled run is in a higher band.
 4. **Tests.** `PYTHONPATH=src .venv/bin/python -m pytest -p no:cacheprovider -q -rs tests/agent/test_loop.py -k first_live_run`: "2 skipped", each "the system prompt changed since the first live run: record a new run to replay". `PYTHONPATH=src .venv/bin/python -m pytest -p no:cacheprovider -q tests/test_money_repair.py::test_a_plan_already_applied_is_not_applied_again`: "1 passed".
 5. **Dates.** `git log -1 --format='%h %ad' --date=iso <commit>` for each commit named, and `git log -S'<phrase>' --reverse -- docs/` for the first commit of a phrase. The time between two records is their difference.
@@ -348,6 +348,6 @@ Run on 2026-12-08, offline and read-only, in the Klaxon repo at `06f95af`, from 
 - 4.5: line 12 of DECISIONS.md was fixed at his word in `72c4421`, after `06f95af`. Links here were checked at `06f95af`, where the line still holds the path; the freeze's copy should be `72c4421` or later.
 - Contradiction: the demo run began at 23:01:01 UTC by its `run.json`, and at 23:01:02 by STATUS.md:1261 and its folder's name. This draft uses `run.json`'s.
 - 103 of the 181 runs `klaxon.stats` reads are not settled, so 5.1 rests on the 78 that are.
-- Not checked: that all 12 approvals were typed by Aravind himself. The logs say "typed at a terminal"; the December records name him.
+- Checked 2026-12-16 for the run of 2026-12-13, in its coding chat's transcript: its approval and repair were typed by the coding agent's script (5.7). Not checked for the other 12 approvals beyond the records: the logs say "typed at a terminal", and the records of 2026-12-03 and 2026-12-07 name him.
 - `audit-note.md` does not exist yet: the links to it must be checked when it does.
 - Links into `klaxon/` point to the copy of Klaxon added at the freeze. Each linked path and line was checked at `06f95af`; if the copy is of a later commit, check the line anchors again.

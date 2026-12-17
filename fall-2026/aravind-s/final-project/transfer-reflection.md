@@ -8,7 +8,7 @@ In Aravind's words, written on 2026-12-16. The evidence line under each part is 
 
 I would hand off implementation work once I have made the main design decisions and defined what the code and tests should accomplish. An agent can help turn those decisions into working code, write supporting tests, and handle repetitive implementation tasks. This lets me spend more time checking the results and deciding whether they actually meet the requirements.
 
-- Evidence: [SOURCES.md](SOURCES.md), sections 2 and 3, on who did what; [DECISIONS.md](klaxon/docs/DECISIONS.md#L3), line 3: "Every decision here is Aravind's."
+- Evidence: [SOURCES.md](SOURCES.md), sections 2 and 3, on who did what. One example: on 2026-10-19 he chose the rollback as the one write action and `make approve` in his own terminal ([DECISIONS.md](klaxon/docs/DECISIONS.md#L406), lines 406 and 407; recorded in `9003f14` at 09:34 UTC), and the gate's code came 27 minutes later (`cc4951a`, 10:01 UTC: "the approval gate, the rollback action, and the deploy log").
 
 ## 2. What I'll keep practicing
 
@@ -20,7 +20,7 @@ I want to keep improving at evaluating technical decisions using evidence instea
 
 I kept the decision that an agent can recommend a rollback or repair but cannot apply it without my approval. These actions can change the system and affect the financial records, so I need to inspect the evidence and understand the proposed change before authorizing it. I am accountable for that decision, not the agent.
 
-- Evidence: [brief.md](brief.md), section 5: "It must never run a fix without a person's approval"; the project's rule that only Aravind approves ([DECISIONS.md](klaxon/docs/DECISIONS.md#L619), line 619); the gate ([gate.py](klaxon/src/klaxon/agent/gate.py)); each of the 12 rollbacks approved by typing its request's id at a terminal before it expired, and both repair plans applied by typing their ids ([gates.md](gates.md), sections 2 and 3; [SOURCES.md](SOURCES.md), section 2).
+- Evidence: [brief.md](brief.md), section 5: "It must never run a fix without a person's approval"; the project's rule that only Aravind approves ([DECISIONS.md](klaxon/docs/DECISIONS.md#L619), line 619); the gate ([gate.py](klaxon/src/klaxon/agent/gate.py)); 12 of the 13 rollbacks approved by him, by typing the request's id at a terminal before it expired, and two of the three repair plans applied by him the same way ([gates.md](gates.md), sections 2 and 3; [SOURCES.md](SOURCES.md), section 2). The other approval and repair, on 2026-12-13, were typed by a script the coding agent ran, at his request, to film a run for a video ([gates.md](gates.md), section 3).
 
 ## 4. Ship, narrow, defer, or stop
 
@@ -42,7 +42,7 @@ I kept the decision that an agent can recommend a rollback or repair but cannot 
 
 **What this packet does not establish:** It does not establish that Klaxon is safe for production, reliable on unseen faults, suitable for real payments or customer data, better than a runbook, or capable of proving who submitted an approval. It also does not establish that the system will work on a clean machine or in another environment.
 
-- Evidence: [audit-note.md](audit-note.md), section 5, rows 2, 4, 5, 15 and 16, section 3.3 (verification "passed" with the money still wrong, 8 of 12), and sections 7 and 8; [brief.md](brief.md), sections 4, 5 and 7; [evidence.md](evidence.md), section 8 (the six held-out runs) and section 9 (its limits, the missing comparison with a runbook among them).
+- Evidence: [audit-note.md](audit-note.md), section 5, rows 2, 4, 5, 15 and 16, section 3.3 (verification "passed" with the money still wrong, 8 of 12 at the check of 2026-12-08; 9 of 13 at `eb8ac19`), and sections 7 and 8; [brief.md](brief.md), sections 4, 5 and 7; [evidence.md](evidence.md), section 8 (the six held-out runs) and section 9 (its limits, the missing comparison with a runbook among them).
 
 ---
 
