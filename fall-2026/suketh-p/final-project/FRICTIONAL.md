@@ -11,3 +11,51 @@ I asked to bring the November film back into the discussion when we were decidin
 I asked for a fictional background for Alex. The profile uses 24 months of full-time experience and a 12-month co-op. The first case I want to check is a posting that asks for three years. If it asks for full-time experience, Alex falls a year short. If it explicitly counts relevant co-op work, Alex meets the minimum. I’ll check that wording before I decide how to label the role.
 
 [November film appendix](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/74da159cf3f157d6f205bc64d2b01b55ce7ad5fd/fall-2026/suketh-p/final-project-film-2/APPENDIX.md#4-data) · [11 December filter results](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/41098bdfd5a5b753fa2d41f9b0010b7e46e67e6f/fall-2026/suketh-p/js5-gate-register-run/evidence/filter/2026-12-11-screen-live-1-v0.2.txt)
+
+## Entry 2. The quote was right, but the decision was wrong
+
+*Received by 18:35:36 EST on 2026-12-17, with entries 3 to 5, in one message. The student introduced them: “These are drafts based on the recorded decisions and results. The dates distinguish when the work happened from when the entry was written.”*
+
+Written 17 December about 13–14 December.
+
+I agreed to move the five-year production ML requirement under “Nice to have”. Rule 3 already covered “Preferred qualifications”, so the original heading would have skipped the failure I wanted to see. In cf-1, Fine Print found the exact quote, treated it as mandatory and ruled Alex out. The frozen CF1 label said “worth a look”.
+
+I accepted the fix after checking both outcomes. The same planted reply under “Nice to have” was flagged and Alex stayed in. Under “Minimum qualifications”, the same five years still ruled Alex out. That control mattered because I wanted to fix how the system read the heading without weakening a genuine minimum. CF1 was an assisted label. The experiment tells me how the code handles this planted mistake. Its frequency in live readings is still open.
+
+Record in eval/controlled-failure/README.md and commits 2cbaf6ce, 04a5928e, 56840d58 and 21763988.
+
+## Entry 3. I froze the prompt and kept the failed result
+
+*Received in the same message as entry 2.*
+
+Written 17 December about 14–15 December.
+
+With fp-1, Fine Print agreed on 13 of 18 scored development rows and incorrectly cleared three postings against the reference labels. I approved the prompt change and the code check for requirements marked preferred without the wording in Rule 3. With fp-2, agreement went up to 16 of 18. The bar was 17, so I asked for another fix.
+
+I approved fp-3 because asking for a kind of experience is different from asking for an amount. A posting can ask for backend experience without specifying a number of years. After fp-3 reached 17 of 18 on development, I froze it. On the held-out run, it got 17 of 19 against the assisted labels, one short of the bar. L01 and L53 both went to a person. I kept that result as a fail. Sending a difficult case to a person can be the right operational choice and still count as a miss under the scoring rule I set.
+
+Record in eval/PROMPT-LOG.md, eval/REPORT.md and commits 428c76e9, 948c7d9b and 216d4e85.
+
+## Entry 4. I withdrew L01 and kept the receipt
+
+*Received in the same message as entry 2.*
+
+Written 17 December about the 15 and 17 December gate sessions.
+
+On 15 December, a separate assistant chose verdicts and ran the gate in a writable copy with my name as the approver argument. Those receipts showed what the software accepted. I excluded that batch from my human approval record.
+
+On 17 December, I chose the 14 verdicts and ran the page commands in my terminal. I had sent the verdicts before the new pages were created. That timing matters because a matching fingerprint confirms the page attached to the submitted verdict, while what I read needs its own account. I approved L01 and later withdrew it. The posting asked for an immediate start, and Alex could start on 15 January. The open-status check answered whether the job was open. It gave me no basis to assume the employer could wait. I kept the original receipt and recorded the withdrawal against the working shortlist, which went from nine to eight.
+
+Record in approvals/APPROVALS.md under L2, eval/LIMITS.md point 11 and shortlist/README.md under Audit correction.
+
+## Entry 5. The evidence behind replay also creates a release problem
+
+*Received in the same message as entry 2.*
+
+Written 17 December.
+
+The saved posting text and replies let me reproduce the decisions without another live model call. I decided to keep full posting text out of the public release, including copies inside the labelling page and saved prompts. That decision affects the README because replay currently rebuilds its inputs from those files.
+
+I’m keeping the internal reconstruction and the public release decision separate. The older public commits still carry the captured material, and I need to settle how that history is handled before approving another push. This is also a documentation change. The public README has to say exactly which checks a grader can run with the files they receive.
+
+Record in packet/data-boundary.md under Retention and deletion, SOURCES.md §4 and the review’s finding 2.
