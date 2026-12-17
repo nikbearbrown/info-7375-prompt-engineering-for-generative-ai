@@ -3,6 +3,7 @@ copy, and how many, plus column-level failures and crashes. Counts only, never r
 defects. The same content explain_clean.py gave the November runs, for any clean copy.
 """
 import importlib.util
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -10,6 +11,13 @@ from pandera.errors import SchemaErrors
 
 
 def clean_flags(checks, clean):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from loop import check_policy
+    broken = check_policy(Path(checks).read_text())
+    if broken:                                   # never run code that breaks the code policy (CONTRACT.md section 15)
+        return {"distinct_rows_flagged": 0, "per_rule": [],
+                "column_level": [{"column": "-", "check": "the code policy",
+                                  "failure": "not run: " + "; ".join(broken)[:200]}]}
     try:
         spec = importlib.util.spec_from_file_location("checks_under_test", str(checks))
         mod = importlib.util.module_from_spec(spec)

@@ -41,6 +41,12 @@ CALL_TIMEOUT = 900
 WALL_CLOCK = 60 * 60
 SEEDS = (25, 99)
 HELDOUT_BEFORE_GATE = "yellow-2026-10"
+# Ethan's, never an agent's (CONTRACT.md section 15): the contract, the scorer, the code policy, the pass line and budget
+# (this file and tools.py), the plan check and its thresholds (exam.py), and the frozen sets' manifest. Their hashes are
+# taken when a run starts and again when it stops; any change makes the run an error.
+PROTECTED = ("CONTRACT.md", "datasentry/score.py", "score_checks.py", "loop.py", "datasentry/exam.py",
+             "datasentry/run.py", "datasentry/tools.py", "datasentry/feedback.py", "datasentry/server.py",
+             "datasentry/cite.py", "heldout/MANIFEST.json")
 
 
 # ───────────────────────── the pure parts (tests/test_run.py) ─────────────────────────
@@ -256,11 +262,38 @@ def _session(run_dir, role, prompt, rnd, dev_clean, docs_index, session, ablatio
     return sid, timed_out
 
 
+def _set_files(d):
+    d = Path(d)
+    files = ([d / "clean.parquet"] if (d / "clean.parquet").exists() else []) + \
+        (sorted(f for f in (d / "planted").rglob("*") if f.is_file()) if (d / "planted").exists() else [])
+    return {f: (str(f.relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else "heldout_dir/" + str(f.relative_to(d)))
+            for f in files}
+
+
+def protected(dev_clean, docs_index, heldout_dir):
+    """{name: sha256} of everything an agent must never change: the PROTECTED files, the development data, the docs
+    index, and every frozen held-out set (its clean copy and plantings; the downloaded month is left out)."""
+    out = {name: _sha(ROOT / name) for name in PROTECTED if (ROOT / name).exists()}
+    out["dev_clean"] = _sha(dev_clean)
+    out["docs_index"] = _sha(docs_index) if Path(docs_index).is_file() else None
+    sets = sorted((ROOT / "data" / "heldout").glob("*/")) if (ROOT / "data" / "heldout").exists() else []
+    for d in {*map(Path.resolve, sets), Path(heldout_dir).resolve()}:
+        out.update({name: _sha(f) for f, name in _set_files(d).items()})
+    return out
+
+
 def _save(run_dir, state):
     (Path(run_dir) / "state.json").write_text(json.dumps(state, indent=1, default=str) + "\n")
 
 
-def _stop(run_dir, state, reason):
+def _stop(run_dir, state, reason, now=None):
+    if now is not None:
+        was = state.get("protected_sha256") or {}
+        changed = sorted(k for k in set(was) | set(now) if was.get(k) != now.get(k))
+        if changed:
+            state["changed_during_run"] = changed
+            reason = (f"error: {', '.join(changed)} changed during the run, so the run counts for nothing "
+                      f"(it would have stopped with: {reason})")
     state["stop_reason"] = reason
     state["ended"] = dt.datetime.now().isoformat(timespec="seconds")
     _save(run_dir, state)
@@ -299,15 +332,18 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
              "dev_clean_sha256": _sha(dev_clean), "docs_index": (str(docs_index.resolve().relative_to(ROOT)) if docs_index.resolve().is_relative_to(ROOT)
                             else str(docs_index)) if docs_index.is_file() else None,
              "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
+    heldout = Path(heldout_dir) if heldout_dir else ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
+    state["protected_sha256"] = protected(dev_clean, docs_index, heldout)
+    finish = lambda reason: _stop(run_dir, state, reason, protected(dev_clean, docs_index, heldout))
     _save(run_dir, state)
 
     if not model_calls_left(state):
-        return _stop(run_dir, state, f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
+        return finish(f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
     sess(run_dir, "planner", _prompt(run_dir, "planner", 0, planner_prompt(schema)), 0, dev_clean, docs_index, None,
          ablation, state)
     why = plan_outcome(run_dir)
     if why:
-        return _stop(run_dir, state, why)
+        return finish(why)
     plan = json.loads((run_dir / "exam" / "plan.json").read_text())
     sp = write_stop_point(run_dir, plan)
     state["plan_sha256"] = plan_sha(plan)
@@ -321,11 +357,11 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
     for rnd in range(1, max_rounds + 1):
         me = stopped_by_me(run_dir)
         if me:
-            return _stop(run_dir, state, f"stopped by me: {me}")
+            return finish(f"stopped by me: {me}")
         if out_of_time(started, time.time()):
-            return _stop(run_dir, state, "budget: the 60-minute wall clock is used up")
+            return finish("budget: the 60-minute wall clock is used up")
         if not model_calls_left(state):
-            return _stop(run_dir, state, f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
+            return finish(f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
         prompt = writer_prompt(schema) if rnd == 1 else round_prompt(rnd, flags)
         session, timed_out = sess(run_dir, "writer", _prompt(run_dir, "writer", rnd, prompt), rnd, dev_clean, docs_index,
                                   session, ablation, state)
@@ -333,13 +369,13 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
         rec = {"round": rnd}
         if timed_out:
             state["rounds"].append(rec)
-            return _stop(run_dir, state, f"budget: the {CALL_TIMEOUT}-second limit per model call was reached")
+            return finish(f"budget: the {CALL_TIMEOUT}-second limit per model call was reached")
         if not (rdir / "checks.py").exists():
             trace = [json.loads(l) for l in (run_dir / "trace.jsonl").read_text().splitlines()]
             pol = [e for e in trace if e["round"] == rnd and e["tool"] == "write_checks" and e["decision"] == "refused"
                    and "code policy" in (e.get("reason") or "")]
             state["rounds"].append(rec)
-            return _stop(run_dir, state, "a policy refusal: no checks file passed the code policy" if pol
+            return finish("a policy refusal: no checks file passed the code policy" if pol
                          else "the writer's reply is refused: no checks were written")
         if not (rdir / "frozen.json").exists():
             (rdir / "frozen.json").write_text(json.dumps({"checks_sha256": _sha(rdir / "checks.py"),
@@ -360,14 +396,13 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
         _save(run_dir, state)
         if stop:
             if why == "pass line met":
-                h = Path(heldout_dir) if heldout_dir else ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
-                hs = score(rdir / "checks.py", h / "clean.parquet", h / "planted")
+                hs = score(rdir / "checks.py", heldout / "clean.parquet", heldout / "planted")
                 (run_dir / f"heldout-{HELDOUT_BEFORE_GATE}.json").write_text(json.dumps(hs, indent=1, default=str) + "\n")
                 state["heldout_before_gate"] = {"set": HELDOUT_BEFORE_GATE, "caught": f"{hs['caught']}/{hs['total']}",
                                                 "clean_pass": hs["clean"]["pass"]}
             state["final_round"] = rnd
-            return _stop(run_dir, state, why)
-    return _stop(run_dir, state, "budget: writer rounds used")
+            return finish(why)
+    return finish("budget: writer rounds used")
 
 
 def parse_args(argv=None):

@@ -90,7 +90,8 @@ class Tools:
         self.role = cfg["role"]
         if self.role not in TOOLS:
             raise ValueError(f"unknown role {self.role!r}")
-        self.limits = {**LIMITS[self.role], **(cfg.get("limits") or {})}
+        lower = cfg.get("limits") or {}              # a configuration may tighten the contract's budget, never raise it
+        self.limits = {k: min(v, lower.get(k, v)) for k, v in LIMITS[self.role].items()}
         self.run_dir = Path(cfg["run_dir"])
         rnd = cfg.get("round", 0)
         self.usage_file = self.run_dir / (f"usage-writer-round{rnd}.json" if self.role == "writer" else "usage-planner.json")

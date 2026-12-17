@@ -38,7 +38,7 @@ CONTRACT = ROOT / "CONTRACT.md"
 APPROVED = ROOT / "approved"
 DEV_CLEAN = ROOT / "data" / "clean.parquet"
 HELDOUT = ROOT / "data" / "heldout" / run.HELDOUT_BEFORE_GATE
-SCORER_FILES = ("datasentry/score.py", "score_checks.py", "datasentry/exam.py")
+SCORER_FILES = ("datasentry/score.py", "score_checks.py", "datasentry/exam.py", "loop.py")
 DECISIONS = ("approve", "refuse", "defer")
 PROBE_SEED = 25
 TRIES = 3
@@ -78,8 +78,8 @@ def _final_round(state):
 
 
 def scorer_version():
-    """(commit, problem). The scorer is the three files that decide a verdict: score.py, score_checks.py, and exam.py
-    (the answer-key loader)."""
+    """(commit, problem). The scorer is the four files that decide a verdict: score.py, score_checks.py, exam.py
+    (the answer-key loader) and loop.py (the code policy, which the scorer applies before running any checks)."""
     try:
         git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
         dirty = git("status", "--porcelain", "--", *SCORER_FILES)
