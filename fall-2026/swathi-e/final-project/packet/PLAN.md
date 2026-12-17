@@ -208,3 +208,80 @@ between synthetic demonstration and real evaluation.
 11. Complete the audit, evidence, limitations and final
     sign-off without changing frozen reference labels or
     improving scores through held-out tuning.
+
+## 8. Build decisions (December 17, 2026)
+
+1. One tool call means one retrieval query against the
+   slim DOL dataset. Model calls are counted separately.
+
+2. Python will generate a maximum of five search terms
+   using the employer name and normalized variants.
+   Searches will include both employer names and DBA names.
+
+3. Only filings with the exact status Certified will
+   count as positive evidence. All other statuses will
+   still be included in the filing counts.
+
+4. Ambiguous classifications and failed independent
+   checks will enter the human review queue. P3 will
+   count ambiguous classifications, not all referrals.
+
+5. If an independent check fails, the classification
+   will be scored as ambiguous. The original model
+   classification and failure reason will be preserved.
+   A failed check cannot be overridden by approval.
+
+6. checks.py will read the source dataset independently
+   without importing retrieve.py, model.py or loop.py.
+
+7. Duplicate case numbers attributed to different employers
+   will be checked during processing and again at the end
+   of the run. Late conflicts will be recorded separately
+   and affected results blocked from release. Previously
+   sealed records will not be modified.
+
+8. I will use a PAUSE file inside the run directory
+   to pause processing between employers. Resuming will
+   preserve the existing state and budget counters.
+
+9. Live execution requires my explicit --live flag and
+   matching approved pre-flight version and settings.
+   The data-access boundary must also be verified before
+   using real evaluation data.
+
+10. Dataset and split hashes will be stored in
+    config/manifest.json. Reference labels will not
+    be included.
+
+11. Run outputs and evaluation results will stay under
+    ~/INFO7375/data/final-project/, outside the repository.
+    Reference labels will remain separately in my notes folder.
+
+12. PLAN.md section 6 governs fresh-clone execution.
+    Synthetic fixtures and replay will be used, and
+    DATA-BOUNDARY.md will be updated accordingly.
+
+13. The five deliberate failure cases are defined in
+    evaluation/SELECTION-RULE.md section 5.
+
+14. I will reuse the JS4 NetworkGuard pattern without
+    copying the entire JS4 run.py. Its provenance
+    will be documented.
+
+15. Real model responses may be committed for replay
+    only after screening for personal information and
+    evaluation data leakage. They will be identified
+    as actual model responses with their date.
+
+### Implementation and testing
+
+I will commit all milestone-1 tests before implementing
+the policy, state, retrieval, independent checker,
+replay model and loop. The first milestone will use
+only synthetic fixtures and offline replay.
+
+The existing 19 gate tests must remain unchanged.
+Real runs will accept only receipts with decision_source
+"human". Test receipts cannot authorize real-run actions.
+A new test will verify that a "test" receipt is rejected
+in a real run.
