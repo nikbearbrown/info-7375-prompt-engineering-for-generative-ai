@@ -122,6 +122,8 @@ All three waited until the run had ended, so each run's record shows the books a
 | 2026-12-09 | "Yes, commit and push" | `main` from `63bafd7` to `cd6bbe2`: his calls on the packet's findings, and the seven push records written late | [DECISIONS.md](klaxon/docs/DECISIONS.md), "the calls' notes, pushed" |
 | 2026-12-12 | "Yes, commit and push" | `main` from `cd6bbe2` to `9ce6d80`: the notes on the committed drafts, and Klaxon described as "a project for Northeastern University" | [L1456](klaxon/docs/DECISIONS.md#L1456) |
 
+**The push records written late.** The seven are the pushes of `ed97276`, at his call ("Add it, dated late"); of `6b8b031`, `b3708f0`, `15e6823` and `212ffbf`, found in CI's push runs (`gh run list --branch main --limit 14`), at his word ("Yes, add them"); and of `01ee06e` and `051c5ff`, found when all of CI's push runs since 2026-11-26 were read (`--limit 80`), at his word ("Yes, add both"). Each row gives his words from its session's transcript, and all seven records were committed in `cd6bbe2` (audit-note.md, section 6). After them, each push to `main` from 2026-11-26 to 2026-12-09 had a line in DECISIONS and a row above: the 19 in CI's push runs on 2026-12-09, then `cd6bbe2`. One OK above is not recorded in his words: fault 5's rerun on 2026-11-01, which DECISIONS gives as "at his word" only ([L594](klaxon/docs/DECISIONS.md#L594)).
+
 ## 4. Limits
 
 From the code's own words:
@@ -148,10 +150,7 @@ From the book. Chapter 13 says a matching digest "says the record was written ag
 
 **Draft notes (removed before the freeze):**
 - Aravind's review: on 2026-12-16 he said he had read all of it earlier ("i read it earlier").
-- Not recorded in his words: the OK for fault 5's rerun on 2026-11-01 (DECISIONS says "at his word" only, [L594](klaxon/docs/DECISIONS.md#L594)).
-- The push that put `ed97276` on `main` had no line in DECISIONS. At his call ("Add it, dated late", 2026-12-09), DECISIONS records it late, from that session's transcript: his "Yes, push" at 2026-12-07 01:21 UTC. It was committed in `cd6bbe2`.
-- CI's push runs on `main` (`gh run list --branch main --limit 14`) showed four more pushes since 2026-12-03 with no line in DECISIONS: `6b8b031`, `b3708f0`, `15e6823` and `212ffbf`. At his word ("Yes, add them", 2026-12-09), DECISIONS records them late, each checked against its session's transcript. They were committed in `cd6bbe2`.
-- Over all of CI's push runs on `main` since 2026-11-26 (`gh run list --branch main --limit 80`), two more had no line in DECISIONS: `01ee06e` and `051c5ff`. At his word ("Yes, add both", 2026-12-09), DECISIONS records them late too. Each push to `main` since 2026-11-26 now has a line in DECISIONS and a row above: the 19 in CI's runs on 2026-12-09, then `cd6bbe2`, which committed these records.
+- The push records written late, and the one OK not in his words, are now in section 3, after the table.
 - `06f95af` is "the commit that adds this line" in DECISIONS line 1372: `git -C <klaxon> log -1 --format=%h -S'We push something today' -- docs/DECISIONS.md` printed `06f95af`.
 - The course asks for one dated sentence before the run. His prediction is 31 lines ([STATUS.md](klaxon/docs/STATUS.md#L1121)); two of its sentences are quoted.
 - Not verifiable from any record: whether he read each screen before typing (section 4).

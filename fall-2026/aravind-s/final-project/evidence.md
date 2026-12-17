@@ -6,6 +6,8 @@ Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated
 
 This document holds the results behind the success criteria in [brief.md](brief.md), section 6. Each claim points to a saved record or to a command that can be run again, and to a check that could have disagreed with it.
 
+**In this document:** [1](#1-how-to-read-it) the five labels of kind; [2](#2-commands-rerun-on-2026-12-08-offline-by-the-assistant) the commands rerun offline, and the counts rerun since; [3](#3-the-briefs-success-criteria-checked) the brief's success criteria, each checked; [4](#4-the-controlled-failure-of-2026-12-03) the controlled failure; [5](#5-the-demo-run-of-2026-12-07) the demo run, filmed; [6](#6-the-eight-development-cases) the eight development cases; [7](#7-deliberate-failure-cases) the deliberate failure cases; [8](#8-the-six-held-out-runs) the held-out runs; [9](#9-limits) the limits.
+
 ## 1. How to read it
 
 Each result carries one of five labels, after chapter 15's kinds of evidence:

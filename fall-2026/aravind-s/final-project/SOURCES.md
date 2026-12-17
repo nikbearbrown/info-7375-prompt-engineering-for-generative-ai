@@ -55,6 +55,14 @@ His decisions came first, and Claude Code wrote the code and the tests to fit th
 
 Counted on 2026-12-10 at `cd6bbe2`, over the 390 `*-recording.jsonl` files in `evidence/`, with `evidence/week8/openhands/` left out. Each file names one model id. They hold replies received from 2026-10-18 to 2026-12-07 UTC, through Claude Code 2.1.299 to 2.1.335. The first live call, on 2026-10-17, is saved apart ([README.md](klaxon/README.md#L211)). Every Claude response the packet shows is one actually received, saved with its date and model id. *Updated 2026-12-16:* at `eb8ac19`, one more: the diagnosing loop's recording of the run of 2026-12-13 (`claude-opus-5-5`), so 172 in that row and 391 files in all.
 
+**Separate review sessions.** Each was told to change no file.
+
+| What | When (UTC) | Record |
+|---|---|---|
+| The outside review the course asks for, of a frozen copy: the packet at `c73a2495`, Klaxon at `9ce6d80`, his prompt. Claude Code 2.1.345, `claude-opus-5-5`, with three read-only tools | 2026-12-15, 05:16 to 05:22 | [audit-note.md](audit-note.md), section 2; its reply, word for word, in [review-response.md](review-response.md) |
+| A check of the packet at `6e01cadf` and Klaxon at `eb8ac19` against the assignment's rubric: 14 findings, among them the run of 2026-12-13 missing from the counts, and the agent's reworded docstring line | 2026-12-17, about 01:28 to 01:42 (Dec 16 in the evening, Boston time) | the changes it led to, in this folder's commits from `5fa3bacb` |
+| A reading of the two classmates' final-project folders posted in this course repository by then, for ideas on making this packet easier to use and check. No text or code was taken from them | 2026-12-17, the same hours | the same commits |
+
 ## 4. Third-party licenses
 
 Read on 2026-12-10 UTC. Direct dependencies only: what Klaxon names or imports itself, not what those bring in.
