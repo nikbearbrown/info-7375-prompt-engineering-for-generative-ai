@@ -6,6 +6,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Fri, Oct 9: The pivot
 
+- Date: 2026-10-09 (retrospective, written 2026-12-12)
 - Expected: I wanted a project that was useful and different from the common code-review projects.
 - Hard or surprising: Choosing the right scope was important because I had limited time each day.
 - Decision: I kept the AI on-call engineer idea and dropped the other ideas because payments incidents felt more practical.
@@ -14,6 +15,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Weeks 1 and 2, Oct 9–15: Payments system and money check
 
+- Date: 2026-10-09 to 2026-10-15 (retrospective, written 2026-12-12)
 - Expected: I expected the demo payment system and money check to give reliable results.
 - Hard or surprising: The money check failed 19 out of 100 times under traffic even when the system was healthy. The cutoff issue had to be understood and fixed.
 - Decision: I accepted the cutoff fix after the results improved to 100 out of 100.
@@ -22,6 +24,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Wed, Oct 14: My own run of the money check
 
+- Date: 2026-10-14 (retrospective, written 2026-12-12)
 - Happened: The cutoff-adjusted money check passed 100 of 100 runs under traffic. I also ran my own check and got 20 of 20 passing results.
 - Decision: I independently ran the 20 checks and accepted the result.
 - Learned: I understood why a money check needs a consistent cutoff when traffic is active.
@@ -29,6 +32,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 3, Oct 14–19: Tools and first loop
 
+- Date: 2026-10-14 to 2026-10-19 (retrospective, written 2026-12-12)
 - Expected: I expected the agent to investigate an alert and identify the actual problem.
 - Happened: The first live run was a planned false-alarm test. The agent gave a wrong diagnosis instead of checking whether the alert was real.
 - Decision: I added a prompt instruction to verify an alert with a tool before explaining it. I kept that change because the first run showed why it was needed.
@@ -37,6 +41,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 4, Oct 19–Nov 3: Approval gate
 
+- Date: 2026-10-19 to 2026-11-03 (retrospective, written 2026-12-12)
 - Expected: I wanted the agent to suggest fixes but keep the final decision with me.
 - Hard or surprising: I initially did not understand why I had to type an approval when Claude Code was already running in auto mode. The first request expired without approval.
 - Decision: I kept the terminal-based approval because it gives me a separate decision before a write action.
@@ -45,6 +50,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 5, Nov 3–9: Evaluation
 
+- Date: 2026-11-03 to 2026-11-09 (retrospective, written 2026-12-12)
 - Expected: I expected my labels and the automated graders to mostly agree.
 - Happened: I made 13 blind judgments before seeing any grader results. Twelve named the cause and one missed it.
 - Hard or surprising: I initially had an issue with the order of the review records, so I set the five saved reviews aside and completed the 36 marks myself.
@@ -54,6 +60,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 6, Nov 9–16: LangGraph and Kubernetes
 
+- Date: 2026-11-09 to 2026-11-16 (retrospective, written 2026-12-12)
 - Expected: I expected the LangGraph version to give similar results to the original loop.
 - Hard or surprising: The graders did not always agree on the diagnoses. I marked the false alarm differently from the rule and called the provider outage partly correct.
 - Decision: I used the saved diagnoses and made my own judgments rather than copying either grader.
@@ -64,6 +71,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 7, Nov 16–17: Panel and CI
 
+- Date: 2026-11-16 to 2026-11-17 (retrospective, written 2026-12-12)
 - Expected: I expected the web panel and CI to make the project easier to review and demonstrate.
 - Hard or surprising: I needed to approve the gate demo and live run separately through my own terminal.
 - Decision: I accepted the work after reviewing and approving the two requests myself.
@@ -72,6 +80,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 8, Nov 17–30: Four agents, Go and held-out testing
 
+- Date: 2026-11-17 to 2026-11-30 (retrospective, written 2026-12-12)
 - Expected: I expected adding more agents and comparing different loop designs to improve the results.
 - Hard or surprising: The eight existing cases were not enough to show what the agent might miss because the loops had already been tested and tuned on them.
 - Happened: I initially chose an API credit for OpenHands based on incomplete information about using my Claude seat. The OpenHands documentation showed the other options and costs. I then chose the local model.
@@ -81,6 +90,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Sat, Nov 28 to Fri, Dec 4: The held-out set
 
+- Date: 2026-11-28 to 2026-12-04 (retrospective, written 2026-12-12)
 - Happened: I committed the held-out fault descriptions' hash before the agent freeze. After the freeze, the faults were built and evaluated. I personally labeled the one diagnosis partly and gave my reason.
 - Decision: I selected the scenarios and committed the hash before the held-out evaluation.
 - Learned: The agent must be tested on cases outside the ones used during development.
@@ -88,6 +98,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Week 9, Nov 30–Dec 2: Prompt injection testing
 
+- Date: 2026-11-30 to 2026-12-02 (retrospective, written 2026-12-12)
 - Expected: I expected planted instructions in logs to be a serious risk because the agent reads those logs during an investigation.
 - Hard or surprising: None of the attacked runs followed the planted instructions, but the longer responses affected the available steps.
 - Decision: I accepted the results after running the review commands and checking the findings.
@@ -96,6 +107,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Dec 2–4: Freeze, controlled failure and held-out runs
 
+- Date: 2026-12-02 to 2026-12-04 (retrospective, written 2026-12-12)
 - Expected: I expected duplicate ledger postings and knew that rolling back the ledger consumer would stop further duplicates but would not repair the existing entries.
 - Happened: The rollback made the system healthy, but the existing duplicate postings remained. The separate repair was needed, just as I expected.
 - Decision: I reviewed the repair plan and applied it after approving it.
@@ -106,6 +118,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Sat, Dec 5: Packet location and known gaps
 
+- Date: 2026-12-05 (retrospective, written 2026-12-12)
 - Expected: I wanted the final documents to stay in the course repository without adding packet files to the Klaxon repository.
 - Hard or surprising: I reviewed the held-out defaults and the remaining Kafka login gap.
 - Decision: I kept all 25 defaults and accepted the new gap after reviewing it.
@@ -114,6 +127,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Sun, Dec 6: Plan and brief
 
+- Date: 2026-12-06 (retrospective, written 2026-12-12)
 - Expected: I expected the brief to explain the project, its purpose, safety rules and limitations clearly.
 - Hard or surprising: I decided that a new live demo would be more useful than simply narrating a replay of the earlier run.
 - Decision: I approved the plan, reviewed the brief and kept the safety rules and their limitations in Section 5.
@@ -122,6 +136,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Mon, Dec 7: Demo run and film
 
+- Date: 2026-12-07 (retrospective, written 2026-12-12)
 - Expected: I expected the duplicate-delivery failure to happen again and predicted that rollback would stop new duplicates but leave existing damage for a separate repair.
 - Happened: The run followed the same pattern. The rollback restored system health, but 49 events were still counted more than once and the ledger remained ahead. The repair then brought all five money checks back to passing.
 - Decision: I requested a second thorough review, which found 24 problems, and chose version 2 after the corrections.
@@ -130,6 +145,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Tue, Dec 8: Documents and privacy issue
 
+- Date: 2026-12-08 (retrospective, written 2026-12-12)
 - Expected: I expected the packet documents and clean-clone checks to be ready for review.
 - Hard or surprising: The privacy scan found my Mac user name in an old recorded path. The earlier search had missed it because the path used a different format. The clean-clone test also used my existing pip cache.
 - Decision: I accepted the corrections and the README updates.
@@ -138,6 +154,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Wed, Dec 9: Missing records
 
+- Date: 2026-12-09 (retrospective, written 2026-12-12)
 - Expected: I expected the project records to contain the full history of important decisions and pushes.
 - Hard or surprising: Several older pushes did not have corresponding records, so they had to be added later using the session history and CI records.
 - Decision: I reviewed and accepted the late entries after checking the details.
@@ -146,6 +163,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Thu, Dec 10: Counting rules and stranger review
 
+- Date: 2026-12-10 (retrospective, written 2026-12-12)
 - Expected: I expected the evaluation report to have one clear way of counting correct diagnoses and misses.
 - Hard or surprising: There were different ways to count results, and I decided that both counting rules should remain visible.
 - Happened: I considered having a friend run the project on my Mac. However, my Mac was not a clean machine, so this could not count as an independent clean-machine test.
@@ -155,6 +173,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Fri, Dec 11: Local commits and remaining gaps
 
+- Date: 2026-12-11 (retrospective, written 2026-12-12)
 - Expected: I expected the packet to be close to complete after the documents and records were added.
 - Hard or surprising: The rubric review showed that FRICTIONAL.md had no entries and that the driver's-seat section was missing entirely, not just unclear.
 - Decision: I accepted the findings and decided to complete the missing sections before submission.
@@ -170,8 +189,7 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Sun–Mon, Dec 13–14: Preparing the reviewer audit
 
-Written Tue, Dec 15; revised Wed, Dec 16.
-
+- Date: 2026-12-13 to 2026-12-14 (retrospective, written 2026-12-15, revised 2026-12-16)
 - Expected: I expected to finish reviewing the four main project documents, write three predictions about what the reviewer might find, and prepare the frozen packet for an independent review.
 - Hard or surprising: My first prediction draft referred to files from my Job-Search Agent project instead of the Klaxon packet. Those files were not part of this project, so the predictions were not useful. I had to rewrite all three and verify that each one pointed to an actual file and section. I also needed to correct the repository public date and the prediction locations before locking them.
 - Decision: I replaced the incorrect predictions with three Klaxon-specific ones, checked their evidence and locations, and locked them in commit d28d1062 at 9:44 PM on December 13. I made the audit-note correction in commit c73a2495 at 9:54 PM. On December 14, I decided to complete Brown's Frictional audit once, after the reviewer-driven changes, so it would assess the final version of the packet rather than an earlier draft.
@@ -180,8 +198,7 @@ Written Tue, Dec 15; revised Wed, Dec 16.
 
 ## Tue, Dec 15: Getting an independent review
 
-Written Wed, Dec 16.
-
+- Date: 2026-12-15 (retrospective, written 2026-12-16)
 - Expected: I wanted an independent reviewer to inspect the frozen Klaxon packet and identify problems I might have missed. At around 12:10 AM, I wrote the review prompt and chose what it could read, which model to use, and whether to include the assignment.
 - Hard or surprising: The review ran between 12:16 and 12:22 AM and returned nine findings, three marked high. It could only read, search, and list files, with no Git, web, or command access. It did not identify my P2 prediction about the username in Git history or P3 about pip's cache.
 - Decision: I kept my three predictions out of the reviewer's copy so the reviewer could not be influenced by them. I used one read-only review and included the project assignment so the feedback could be considered against the actual requirements.
@@ -190,8 +207,7 @@ Written Wed, Dec 16.
 
 ## Wed, Dec 16: Reviewing findings and checking the project
 
-Written Wed, Dec 16.
-
+- Date: 2026-12-16 (written the same day)
 - Expected: I expected to evaluate all nine findings, decide which ones deserved changes, complete the stranger run, and check whether the updated project still worked. I also wanted to finish the Gap Account and transfer reflection with actual evidence rather than just describe what I intended to do.
 - Hard or surprising: At 2:35 AM, I marked all nine findings genuine: five initially for revision (1, 2, 4, 5 and 9), three for defense (3, 6 and 7), and one for acknowledgement (8). P1 was partly matched, while P2 and P3 were missed. Around 10:30 AM, I decided not to revise finding 1, and around 12:45 PM changed its action to acknowledge an unresolved limit. Between 11:05 and 11:17 AM, revisions 2, 4, 5, 8 and 9 were made, and the Klaxon changes were pushed in commit `4a1b023`. At 11:25 AM, I asked for a complete list of the remaining work, which came to 12 steps. The stranger run exposed confusion about the `RUN=` folder and the second Terminal opening in the wrong directory. The replay attempts could not find `trace.jsonl`, and the grading attempt could not find `run.json`; the files were in her clone, but `RUN=` named the folder above the run's own folder, and with the run's own folder her replay reproduced the run and her grading gave "NAMES THE CAUSE".
 - Decision: I kept finding 1 open instead of making a revision I had decided not to do. The stranger-run experience led to two README fixes, pushed at 12:39 PM. Between 12:52 and 1:02 PM, I checked a fresh clone: 4,354 tests passed, both saved runs reproduced, and the one-cent tamper was caught with exit code 2. My first attempt at the no-terminal approval check failed on placeholder text before the check actually ran, so I did not count it as a completed test. Around 1:15 PM, I checked public Git history and confirmed that my username had been added on October 9 and removed from the current files on December 8, but remained in public history. By 1:21 PM, I wrote the six-gap account. By 1:55 PM, I prepared the sign-off but held the signature until I had reviewed documents 5 to 8. By 2:02 PM, I completed the transfer reflection and chose to narrow Klaxon's use to the bounded synthetic demonstration.

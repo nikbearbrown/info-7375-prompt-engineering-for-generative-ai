@@ -160,7 +160,7 @@ OpenHands' Software Agent SDK 1.60.1 and its sandbox image ([requirements.txt](k
 
 ## 5. Klaxon's own license
 
-MIT, at my call on 2026-12-12. Klaxon went public on 2026-10-11 with no license, at my call. Without one, people could read the code but had no right to reuse it ([DECISIONS.md](klaxon/docs/DECISIONS.md#L57)). Under MIT, anyone may reuse it if they keep my copyright line. The LICENSE file has been in Klaxon since 2026-12-15 (`23a7669`), so the copy in `klaxon/` carries it.
+MIT, at my call on 2026-12-12. Klaxon went public on 2026-10-11 with no license, at my call. Without one, people could read the code but had no right to reuse it ([DECISIONS.md](klaxon/docs/DECISIONS.md#L57)). Under MIT, anyone may reuse it if they keep my copyright line. The LICENSE file has been in Klaxon since 2026-12-15 (`23a7669`), so the copy in `klaxon/` carries it. Since 2026-12-18 the same file, with the same copyright line, is also at the top of this folder: [LICENSE](LICENSE).
 
 This course repository has an MIT license at its root, held by someone else. GitHub's terms say that content added to a repository with a license notice is licensed under the same terms ([GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), section D, "Contributions Under Repository License", read 2026-12-12). So the copy here is MIT either way.
 

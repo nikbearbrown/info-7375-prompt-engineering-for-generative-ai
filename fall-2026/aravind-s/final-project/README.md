@@ -65,13 +65,25 @@ The pitch's brief is dated 2026-10-09 ([PROJECT-BRIEF.md](https://github.com/nik
 
 Klaxon is written in Python 3.12. Its webhook receiver is written in Go (`go 1.27.0`, [go.mod](klaxon/go/receiver/go.mod#L3)) and built inside the official golang image, so no Go install is needed. The offline path needs git, GNU Make, and Python 3.12 as `python3.12`. The stack needs Docker Desktop. A live model run needs Claude Code, signed in with your own Claude subscription. No key or sign-in is in the repo ([artifact.md](artifact.md), section 2).
 
-The offline path, with no Docker, no Claude and no key:
+The offline path needs no Docker, no Claude and no key.
+
+### Install
 
 ```bash
 git clone https://github.com/AravindKumar2504/klaxon.git
 cd klaxon
 make venv
+```
+
+### Test
+
+```bash
 make test
+```
+
+### Run
+
+```bash
 make replay-run RUN=evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery
 ```
 
@@ -109,7 +121,7 @@ Kinds, as [evidence.md](evidence.md) section 1 defines them: [fixture] offline o
 9. [audit-note.md](audit-note.md): the failed cases on record, the casebook entry for 2026-12-03, and each claim beside its evidence. My three predictions are in section 1, and the review of 2026-12-15 in section 2, its reply word for word in [review-response.md](review-response.md), with my verdict on each finding and my predictions scored. My Gap Account is in section 7, and my sign-off in section 8, signed on 2026-12-16.
 10. [transfer-reflection.md](transfer-reflection.md): my reflection, in my words (2026-12-16): what I would hand to an agent more readily, what I will keep practicing, the decision I kept, and my decision to ship, narrow, defer or stop: narrow.
 
-Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the stranger run of 2026-12-16), [SOURCES.md](SOURCES.md), and [FRICTIONAL.md](FRICTIONAL.md), my own log. And `klaxon/`: Klaxon's tracked files at its tag `final-freeze` (`eb8ac19`), copied with `git archive` on 2026-12-18 UTC, with no git history. The copy is whole, at my call ("Keep copy whole", 2026-12-09): all 2,213 files. So it holds `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
+Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the stranger run of 2026-12-16), [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md), my own log, [FRICTIONAL-RESPONSES.md](FRICTIONAL-RESPONSES.md), what I did about the course's Frictional audit, and [LICENSE](LICENSE). And `klaxon/`: Klaxon's tracked files at its tag `final-freeze` (`eb8ac19`), copied with `git archive` on 2026-12-18 UTC, with no git history. The copy is whole, at my call ("Keep copy whole", 2026-12-09): all 2,213 files. So it holds `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model (qwen3:8b), not Claude. No claim in this packet rests on them.
 
 ## 7. The demo recording
 
@@ -122,7 +134,7 @@ Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the stranger run of 2026-12-16)
 
 ## 8. License and AI use
 
-**License.** MIT, at my call (2026-12-12). The LICENSE file has been in Klaxon since 2026-12-15 (`23a7669`), so `klaxon/` carries it. This course repository is MIT too, so the copy here is MIT either way ([SOURCES.md](SOURCES.md), section 5).
+**License.** MIT, at my call (2026-12-12). The LICENSE file has been in Klaxon since 2026-12-15 (`23a7669`), so `klaxon/` carries it, and since 2026-12-18 the same file is at the top of this folder: [LICENSE](LICENSE). This course repository is MIT too, so the copy here is MIT either way ([SOURCES.md](SOURCES.md), section 5).
 
 **Style guide.** ruff for Python, and `gofmt` with `go vet` for Go ([SOURCES.md](SOURCES.md), section 6).
 
