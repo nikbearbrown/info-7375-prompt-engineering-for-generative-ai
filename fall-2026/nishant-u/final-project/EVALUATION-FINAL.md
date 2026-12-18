@@ -24,6 +24,12 @@ By group: A 10/10 agree; B 6/6 agree; C 4/4 agree (A = the two new boards, the t
 
 Which check produced each verdict (the first check that skipped it; FILTER rule in brackets):
 
+*Revised 2026-12-18 (final audit B10, Nishant U's verdict: genuine, revise) B10: FILTER v2 is computed first, but its verdict is reported as the last skip check: the checks run in the
+order liveness → authorization → location → keyword → filter (`agent5/evaluate.py` `ORDER`), all are recorded,
+and "the first check" means the first in that order. So a row can show `location` while FILTER also rejected
+it. The intro's "FILTER v2, then the evaluate skip checks" describes the computing order, not the reporting
+order.*
+
 | Group | Check | FILTER v2 | Postings |
 |---|---|---|---:|
 | A | filter | reject (F1) | 10 |
@@ -44,7 +50,46 @@ None.
 Before the run, Nishant U guessed 2 of 20 disagreements, "mostly borderline roles with overlapping AI/ML skills" (CONTRACT-FINAL.md item 4). Actual: **0 of 20**.
 Disagreement titles: none.
 
-## Genuine fits — development and known cases, NOT held-out evidence
+## Known cases relabelled by RUBRIC.md — development and known cases, NOT held-out evidence
+
+*Revised 2026-12-18 (final audit A2, Nishant U's verdict: genuine, revise): the table below this one labelled these postings "genuine fits" from JS3's `my_relevant=yes`, an older
+and different standard. Here they are relabelled by RUBRIC.md's rules, applied mechanically by Claude Code: the years
+sentences are the ones the review page shows (`agent5.review_page.essentials` on the saved text of run
+`2026-12-12-r7-live`, or of `2026-11-29-r0-replay` where marked); "more than 3 years" and "3–5 years" are not fit, up
+to 3 years is fit; every row is a data/ML title the agent placed in the US; no people-management wording was found by
+a regex. Two rows state no years, and RUBRIC leaves those to the role: they are left open for Nishant U. Nishant U
+refused faire 8396231002, faire 8660923002 and instacart 7778693 on 2026-12-18 as "more than 3 years", and approved
+faire 8618124002 and instacart 7793089 (CONTROLLED-FAILURE-FINAL.md), consistent with the rows below.*
+
+| Posting | Years stated | Label by RUBRIC.md rules | Agent | Agent vs that label |
+|---|---|---|---|---|
+| `greenhouse:faire:8396231002` | 8+ years | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:faire:8610263002` | 5+ years (text from r0, 2026-11-29) | not fit (more than 3 years) | skip (dead) | skipped, for liveness |
+| `greenhouse:faire:8618124002` | 3+ years | fit (up to 3 years) | keep | keep |
+| `greenhouse:faire:8660923002` | 5+ years; 3+ years in search | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:faire:8801507002` | 3+ years | fit (up to 3 years) | keep | keep |
+| `greenhouse:faire:8804205002` | 4+ years | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:faire:8806617002` | none stated (text from r0) | **open: no years stated; RUBRIC says "depending on the role" (Nishant U to decide)** | skip (unconfirmed) | — |
+| `greenhouse:faire:8828560002` | 5+ years | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:faire:8831888002` | 3+ years | fit (up to 3 years) | keep | keep |
+| `greenhouse:faire:8832899002` | 3+ years | fit (up to 3 years) | keep | keep |
+| `greenhouse:faire:8833031002` | 4+ years | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:faire:8845103002` | 3+ years | fit (up to 3 years) | keep | keep |
+| `greenhouse:faire:8856357002` | 5+ years; 3+ years in search | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:faire:8923085002` | 8+ years | not fit (more than 3 years) | skip (F1) | skipped, by the title filter |
+| `greenhouse:instacart:7778693` | 10+ years | not fit (more than 3 years) | keep | wrong keep |
+| `greenhouse:instacart:7793089` | 3+ years | fit (up to 3 years) | keep | keep |
+| `greenhouse:instacart:8234282` | 3+ years; 5+ years (text from r0) | not fit (more than 3 years) | skip (unconfirmed) | skipped, for liveness |
+| `greenhouse:instacart:8302177` | none stated (text from r0) | **open: no years stated; RUBRIC says "depending on the role" (Nishant U to decide)** | skip (unconfirmed) | — |
+| `greenhouse:faire:9003` (F4, CONSTRUCTED) | 2+ years | fit (RUBRIC's own example) | keep | keep |
+
+By these rules: 7 fit, all 7 kept; 10 not fit, 7 of them **kept** (wrong keeps), 3 skipped for liveness or the title
+filter, not for seniority; 2 open. These are development cases: they show the agent's known lack of a seniority rule
+(DELIBERATE-FAILURES F6, F8), not a held-out rate.
+
+### Before: the table as rendered on 2026-12-18 (kept as written)
+
+#### Genuine fits — development and known cases, NOT held-out evidence (original heading)
 
 These postings were used while building the agent, or constructed for testing. They show how it treats postings judged as fits. They are **not** held-out results and are not counted above.
 
@@ -81,6 +126,9 @@ These postings were used while building the agent, or constructed for testing. T
 - **Liveness at capture time only.** Postings listed on 2026-12-17 count as live; no per-job check was made.
 - **Known gaps going in.** DELIBERATE-FAILURES.md showed before this run that the agent has no seniority rule, and reads people-manager words in titles only.
 - **No tuning after this run.** Any change to the agent from here is development, not held-out.
+- **Re-derivable since 2026-12-18** (final audit D6): the sealed mappings are committed (`80c905c0`), their
+  sha256 equal to `heldout/kit-20/SEAL.json` and `heldout/kit/SEAL.json`. `evaluate_final` still refuses to
+  overwrite this file; a reviewer re-derives in a copy without the two outputs (STRANGER-RUN.md).
 
 ---
 

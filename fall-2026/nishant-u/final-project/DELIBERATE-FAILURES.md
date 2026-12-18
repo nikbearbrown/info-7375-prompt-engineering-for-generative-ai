@@ -4,7 +4,7 @@ Ten cases chosen to make the agent fail or refuse in the ways that matter: nine 
 
 **Expected results were written and committed before any case was run.** Each expectation comes from `RUBRIC.md` or `CONTRACT-FINAL.md`, not from what the code does. Where the code has no rule that could produce the expected result, the table says so before the run ("predicted"). Those are failures we expect to see, and they are not hidden.
 
-The agent is `agent5.final_judge`: FILTER v2, then the skip checks of `agent5.evaluate`. Case F10 runs `python -m agent5 apply` with its live re-check served from a replay.
+The agent is `agent5.final_judge`: FILTER v2, then the skip checks of `agent5.evaluate`. *(Revised 2026-12-18 (final audit B10, Nishant U's verdict: genuine, revise) B10: FILTER v2 is computed first but reported as the last check, in the order liveness → authorization → location → keyword → filter; "first check" means the first in that order.)* Case F10 runs `python -m agent5 apply` with its live re-check served from a replay.
 
 | Case | Label | What | Expected | Why |
 |---|---|---|---|---|
