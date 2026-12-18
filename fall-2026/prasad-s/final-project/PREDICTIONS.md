@@ -254,3 +254,33 @@ My peer reviews a constructed packet without being told which
   but my original failure criterion stated that I was wrong
   if any build ended with a failing test. The earlier
   Python 3.11 failure makes that criterion false.
+
+  ## Before: document audit, evidence and links (2026-12-18)
+The remaining packet documents will bring together claims and
+evidence from several builds and evaluations.
+- Expected: the reviewer finds at least one reference that is
+  missing, outdated, or does not fully support the claim it
+  accompanies.
+- Confidence: 75%
+- I'm wrong if: the reviewer finds no such reference problem.
+
+## Before: document audit, strength of claims (2026-12-18)
+The project demonstrates several controls, but its held-out
+evaluation and independent human review are limited.
+- Expected: the reviewer identifies at least one sentence whose
+  conclusion is stronger than the available evidence.
+- Confidence: 65%
+- I'm wrong if: the reviewer finds no unsupported or overstated
+  conclusion.
+
+## Before: document audit, human authority (2026-12-18)
+WorthLoop separates the agent's decisions from human approval
+and local handoff.
+- Expected: the reviewer finds that the documented authority
+  boundary is consistent across the packet documents, with no
+  claim that the agent independently approves or submits
+  applications.
+- Confidence: 85%
+- I'm wrong if: the reviewer identifies a contradictory
+  statement about who can approve, release or submit an
+  application.
