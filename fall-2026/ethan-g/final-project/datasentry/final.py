@@ -111,7 +111,8 @@ def score_after_approval(approval_file, set_name, heldout_root=None, manifests=N
             if f.is_file() and (f.name == "clean.parquet" or f.parent.name == "planted")}
     bad = sorted(k for k in set(want) | set(have) if want.get(k) != have.get(k))
     if bad:
-        raise Refused(f"refused: {set_name} differs from its manifest: {', '.join(bad)}")
+        raise Refused(f"refused: {set_name} differs from "
+                      f"{run.VERSIONS[want_v]['manifest'].relative_to(gate.ROOT)}: {', '.join(bad)}")
     d = Path(approved_dir) / rec["run_id"]
     result_file = d / f"heldout-{set_name}.json"
     done = sorted(Path(approved_dir).glob(f"*/heldout-{set_name}.json"))     # once overall, across every approval

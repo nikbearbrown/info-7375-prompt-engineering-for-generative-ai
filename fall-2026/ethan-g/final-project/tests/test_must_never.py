@@ -372,7 +372,8 @@ class TestNothingOfEthansChangesDuringARun(unittest.TestCase):
                 change(d, held)                          # as if an agent had reached one of Ethan's files
             return out
 
-        state = run.live(dev_clean=d / "clean.parquet", runs_dir=d / "runs", session_fn=session, heldout_dir=held)
+        state = run.live(dev_clean=d / "clean.parquet", runs_dir=d / "runs", session_fn=session, heldout_dir=held,
+                         version=1)      # a version 1 recording: version 2's rules aren't this test's subject
         return state, d / "runs" / state["run_id"]
 
     def test_development_data_changed_during_a_run_makes_it_an_error(self):

@@ -476,8 +476,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
     before = tables[table]["heldout_before_gate"]
     heldout = Path(heldout_dir).absolute() if heldout_dir else \
         VERSIONS[version]["heldout_root"] / (before or HELDOUT_BEFORE_GATE)
-    if mode == "live" and pause_fn is None and version >= 2:
-        pause_fn = pause                            # live runs only: replays and tests don't wait
+    if mode == "live" and session_fn is None and pause_fn is None and version >= 2:
+        pause_fn = pause                            # live runs with real sessions only: replays and tests don't wait
     state["protected_sha256"] = protected(dev_clean, docs_index, heldout)
     finish = lambda reason: _stop(run_dir, state, reason, protected(dev_clean, docs_index, heldout))
     _save(run_dir, state)

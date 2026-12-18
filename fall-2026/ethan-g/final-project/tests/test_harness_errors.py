@@ -116,7 +116,8 @@ class TestARunWithAToolErrorStopsAsAHarnessError(unittest.TestCase):
                     "profile_column", {"name": "fare_amount"})
             return inner(run_dir, role, prompt, rnd, dev_clean, docs_index, s, ablation, state)
 
-        return run.live(dev_clean=d / "clean.parquet", runs_dir=d / "runs", session_fn=session, heldout_dir=d / "held")
+        return run.live(dev_clean=d / "clean.parquet", runs_dir=d / "runs", session_fn=session, heldout_dir=d / "held",
+                        version=1)      # a harness test, on a version 1 recording: version 2's rules aren't its subject
 
     def test_a_tool_error_in_the_planners_session(self):
         state = self._run("planner")
