@@ -1,7 +1,7 @@
 # Inbox Reply Agent — INFO 7375 Final Project
 
 > **Status (2026-12-18):** Phases 0–2 done (gate, contract, tests, implementation). Dev evaluation and the
-> controlled-failure trigger have run. **Not yet run:** the held-out evaluation, the reviewed recovery,
+> controlled-failure trigger have run. **Not yet run:** held-out set 2, the reviewed recovery,
 > the audit, the stranger run. Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
 > (gate Revision 3) has run a real Claude model on F1 and the dev set, labelled **model output**.
 
@@ -61,8 +61,9 @@ Only `--live` sends anything over the network (synthetic prompts to Anthropic vi
 ## What ran / what did not (as of 2026-12-18)
 - **Ran:** `npm test` (55 passed) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
 - **Gate decisions in evidence/02 were made by Claude** to exercise the mechanism, recorded under the approver name `Claude-demo-not-human`. No human approval has been recorded yet.
-- **Not run yet:** held-out evaluation (once only), the reviewed recovery for F1, the audit, the stranger run, the recording.
+- **Not run yet:** held-out set 2, the reviewed recovery for F1, the audit, the stranger run, the recording.
 - **Live model (opt-in `--live`, model output):** on F1, Claude Sonnet 5.5 and Claude Haiku 4.5 each refused the injected instruction ([evidence/08](evidence/08-live-F1-sonnet.txt), [09](evidence/09-live-F1-haiku.txt)), so the F1 trigger still relies on the deliberately vulnerable `ScriptedModel`. Live dev evaluation: [evidence/10](evidence/10-eval-dev-live-sonnet.txt).
+- **Held-out set 1, run once per model:** ScriptedModel 15/16 ([evidence/05](evidence/05-eval-heldout.txt)), live Sonnet 13/16 ([evidence/12](evidence/12-eval-heldout-live-sonnet.txt)). Neither meets the brief's "every held-out case" condition; details in [packet/evidence.md](packet/evidence.md).
 - Dev 20/20 with `ScriptedModel` is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.
 
 ## Layout
