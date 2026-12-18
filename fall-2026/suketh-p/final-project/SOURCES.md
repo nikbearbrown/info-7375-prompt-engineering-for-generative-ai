@@ -1,6 +1,6 @@
 # Sources · Fine Print
 
-Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student asked on 2026-12-17 for corrections, which Claude Code made that day (the audit note, "Corrections"). **The student has not yet confirmed the corrected page.** Section 4 holds the student's review of the job boards' terms, their decision about what stays public, carried out for the release commit with the published history left as it is, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student asked on 2026-12-17 for corrections, which Claude Code made that day (the audit note, "Corrections"). **The student confirmed the corrected page on 2026-12-18** ([packet/audit-note.md](packet/audit-note.md), "Corrections"). Section 4 holds the student's review of the job boards' terms, their decision about what stays public, carried out for the release commit with the published history left as it is, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
 
 This page lists what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the third-party material with its licence. Each row names where the record shows it.
 
@@ -37,7 +37,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The review of the boards' terms and the decision about what stays public | Section 4 | Sent in the same message |
 | How someone affected can contest a result, and the classmate's consent | [packet/data-boundary.md](packet/data-boundary.md), "Whose data, consent, and contesting a result" | Received by 13:21:04 EST on 2026-12-17, recorded word for word |
 | The limit of the gate's name check, with the 15 December batch | [eval/LIMITS.md](eval/LIMITS.md), point 11 | The same message, word for word |
-| The stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) | The student found a classmate who did not help build Fine Print, scheduled the session for 1 p.m. ET on 2026-12-15 and made commit `2232bbc2` available. What the classmate ran and saw is unconfirmed. On 2026-12-17 the student corrected the record: the walkthrough they sent on 2026-12-15 came from their GPT-based desktop workspace assistant's clean-copy check, not from the classmate's session |
+| The stranger run, and the student's own clean clone | [STRANGER-RUN.md](STRANGER-RUN.md); [the terminal output](evidence/stranger-run/2026-12-18-student-clean-clone.txt) | The student found a classmate who did not help build Fine Print, scheduled the session for 1 p.m. ET on 2026-12-15 and made commit `2232bbc2` available. What the classmate ran and saw is unconfirmed. On 2026-12-17 the student corrected the record: the walkthrough they sent on 2026-12-15 came from their GPT-based desktop workspace assistant's clean-copy check, not from the classmate's session. On 2026-12-18, with the classmate's account still pending, the student tested a fresh clone of `5712b865` from GitHub themselves, the brief's fallback. Their account, received by 11:54 EST, is recorded word for word, with the terminal output they saved, copied byte for byte |
 | Frictional | [FRICTIONAL.md](FRICTIONAL.md) | Entries 1 to 5. Entries 2 to 5 were received by 18:35:36 EST on 2026-12-17 and recorded word for word |
 | The three audit predictions | [packet/audit-note.md](packet/audit-note.md), "Pre-review predictions" | Received by 17:13:42 EST on 2026-12-17 and committed in `23ca0ef7`, before the review began at 17:26 |
 | The rulings on the review's 16 findings, the prediction scores, the corrections to Claude Code's drafts, the Gap Account and the sign-off, withheld on 17 December 2026 | [packet/audit-note.md](packet/audit-note.md) | Received by 18:35:36 EST on 2026-12-17, recorded word for word |
@@ -45,6 +45,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The rulings on Claude Code's two readings: both accepted | [CONTRACT.md](CONTRACT.md) | The same message, word for word |
 | The ruling on the three items the corrections left open: "Use your picks", which accepted Claude Code's pick for each | [packet/audit-note.md](packet/audit-note.md), "Corrections" | Received by 19:17:33 EST on 2026-12-17, recorded word for word |
 | The demo's narration, and the voice that reads it | [evidence/demo/NARRATION.md](evidence/demo/NARRATION.md) | Sent in the chat on 2026-12-18 and read unedited. The student asked for "the same voice sound that you have kept for the Final Project Film" and, after Claude Code pointed out the brief's "Narrate as yourself", chose "Kokoro am_eric". Both cards carry the student's line about the voice. The student approved the cut: "Approve this cut" |
+| The confirmation of the corrected drafts, and how the final sign-off, the evidence bundle and the final submission will go | [packet/audit-note.md](packet/audit-note.md), "Corrections" | Received by 11:54 EST on 2026-12-18 and recorded word for word. The message names no commit |
 
 ## 3. What Claude contributed
 
@@ -162,8 +163,7 @@ What the record shows (Claude Code, 2026-12-17):
 
 ### Not yet recorded
 
-- **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13).
-- **The student's own clean clone.** If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately. Not run yet.
+- **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13). The brief's fallback, the student's own clean clone, ran on 2026-12-18 ([STRANGER-RUN.md](STRANGER-RUN.md)).
 - **Course staff's answer on the evidence bundle:** whether the student may share it as a private Canvas attachment. Not received yet.
 
 ## 5. Third-party material and licences

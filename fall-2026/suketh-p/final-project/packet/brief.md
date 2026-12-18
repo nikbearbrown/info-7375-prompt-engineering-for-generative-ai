@@ -1,6 +1,6 @@
 # Brief
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student confirmed the corrected page on 2026-12-18.**
 
 Chapter 15 puts the brief among the six documents written before Claude executes anything. This one was written after every run. It draws on these earlier records:
 
@@ -71,7 +71,7 @@ Two more conditions come from the contract: nothing is shortlisted without the s
 **What the held-out run showed** ([eval/REPORT.md](../eval/REPORT.md); the commands and results are in [evidence.md](evidence.md)):
 - **FAIL by rule 10, on agreement alone.** 17 of 19 scored rows agree, and 18 were needed. Both misses went to a person.
 - **The other four lines pass.** The recheck found all 57 accepted quotes in the saved postings. There was no unsupported clearance and no false exclusion, and all 6 planted faults were caught. The real readings of those six postings handled 3 of the patterns, missed 1, and for 2 it is not known ([DELIBERATE.md](../runs/2026-12-14-deliberate-1/DELIBERATE.md)).
-- **What that can and cannot show** is in [eval/LIMITS.md](../eval/LIMITS.md), also Claude Code's draft, corrected as the student asked on 2026-12-17 and not yet confirmed by them. For example, "no wrong exclusion" rests on 2 postings.
+- **What that can and cannot show** is in [eval/LIMITS.md](../eval/LIMITS.md), also Claude Code's draft, corrected as the student asked on 2026-12-17 and confirmed by them on 2026-12-18. For example, "no wrong exclusion" rests on 2 postings.
 
 **The gate ran** on 2026-12-17. The student's 14 verdicts were received by 12:01:50 EST, before the four pages were made at 12:10:00, and the student ran the four decisions from 12:11:29 to 12:12:12: 9 shortlisted, 4 refused and 1 deferred ([shortlist/shortlist.json](../shortlist/shortlist.json); the approvals are in [gates.md](gates.md)). Later that day, on the student's word received by 12:49:52 EST, a dated audit correction withdrew L01 from the working shortlist, leaving 8. The gate's own records still show 9 ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L2, "Audit correction"; [shortlist/README.md](../shortlist/README.md)).
 

@@ -1,6 +1,6 @@
 # Memo A · ship, narrow, defer or stop, compared on the record
 
-Drafted by Claude Code on 2026-12-17 from the record. The student read it, decided, and after the review asked for the corrections listed at the end. **The student has not yet confirmed the corrected memo.**
+Drafted by Claude Code on 2026-12-17 from the record. The student read it, decided, and after the review asked for the corrections listed at the end. **The student confirmed the corrected memo on 2026-12-18** (the audit note, "Corrections").
 
 This is Memo A in Chapter 15's sense: Claude Code's assembly of the evidence, and its comparison of the four options against the same criteria. **It recommends none of them.** The criteria's weights and the decision are the student's. They are in the [transfer reflection](transfer-reflection.md), which the student sent after reading this memo. The corrections the student asked for are listed at the end. Dated notes there also say what changed after the student read it: read rows E9 and E15 through them.
 

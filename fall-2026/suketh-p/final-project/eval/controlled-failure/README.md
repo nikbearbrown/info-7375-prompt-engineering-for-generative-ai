@@ -1,6 +1,6 @@
 # The controlled failure: the casebook
 
-Claude Code drafted this casebook on 2026-12-15 from the committed record. It replaces Claude Code's note of 2026-12-13, which listed these steps as still to come. The student's prediction, recovery and review are quoted word for word from the files linked. Every other line is Claude Code's summary of the file or commit named beside it. On 2026-12-17 Claude Code corrected who filled label CF1, from the student's account ([SOURCES.md](../../SOURCES.md), section 4).
+Claude Code drafted this casebook on 2026-12-15 from the committed record. It replaces Claude Code's note of 2026-12-13, which listed these steps as still to come. The student's prediction, recovery and review are quoted word for word from the files linked. Every other line is Claude Code's summary of the file or commit named beside it. On 2026-12-17 Claude Code corrected who filled label CF1, from the student's account ([SOURCES.md](../../SOURCES.md), section 4). The student confirmed this casebook on 2026-12-18 ([packet/audit-note.md](../../packet/audit-note.md), "Corrections").
 
 **Labels.** Every run here is a PLANTED reply on a SYNTHETIC posting. No call to Claude and no network request was made. Fine Print's real code read the planted reply: the loop, the record check, decide and the scorer. So the runs show what that code does with this misreading. They do not show how often Claude makes it (part 8).
 

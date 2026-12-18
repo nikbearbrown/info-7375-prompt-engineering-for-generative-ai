@@ -1,6 +1,6 @@
 # Gates
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student confirmed the corrected page on 2026-12-18.**
 
 Every approval here is quoted from [approvals/APPROVALS.md](../approvals/APPROVALS.md), which keeps each request and each reply word for word. The steps each approval opened are in [plan.md](plan.md). What each action can reach is in [action-surface-map.md](action-surface-map.md). The commands and their results are in [evidence.md](evidence.md). All times are EST.
 

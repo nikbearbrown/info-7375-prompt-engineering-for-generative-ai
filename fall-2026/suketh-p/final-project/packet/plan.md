@@ -1,6 +1,6 @@
 # Plan
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student confirmed the corrected page on 2026-12-18.**
 
 What Fine Print is for, and what success means, is in [brief.md](brief.md). The approvals this plan calls G1 to G10 are in [gates.md](gates.md). What each step may read, write and send is in [action-surface-map.md](action-surface-map.md). The commands and their results are in [evidence.md](evidence.md).
 
@@ -42,7 +42,7 @@ flowchart TD
 
 Each step names what it needed, its limits, its evidence and how it ended.
 
-**Who ran the live steps.** Claude Code ran each live step (2, 10 to 13, 16, 19 and 21) on the student's machine. Each began after the student's approval had been committed word for word ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). The student ran the gate's `review` and `gate-decide` themselves (step 22). Step 20's walkthrough came from a clean-copy check that the student's GPT-based desktop workspace assistant ran through `exec_command`, not from the classmate's session (the student, 2026-12-17).
+**Who ran the live steps.** Claude Code ran each live step (2, 10 to 13, 16, 19 and 21) on the student's machine. Each began after the student's approval had been committed word for word ([approvals/APPROVALS.md](../approvals/APPROVALS.md)). The student ran the gate's `review` and `gate-decide` themselves (step 22). Step 20's walkthrough came from a clean-copy check that the student's GPT-based desktop workspace assistant ran through `exec_command`, not from the classmate's session (the student, 2026-12-17). Step 23, the brief's fallback, is the student's own clean clone: in their words, "I tested Fine Print myself from a fresh GitHub clone".
 
 | # | Step (EST) | Needed | Limits | Evidence | Ended |
 |---|---|---|---|---|---|
@@ -68,6 +68,7 @@ Each step names what it needed, its limits, its evidence and how it ended.
 | 20 | The stranger run: the classmate's session, scheduled for 1 p.m. on 2026-12-15. The walkthrough sent that evening came from the student's GPT-based desktop workspace assistant | step 18 | a clean local copy at `2232bbc2` | `44bedb13`; [STRANGER-RUN.md](../STRANGER-RUN.md) | the README gained a retry value beside three commands. What the classmate ran is unconfirmed |
 | 21 | L2, `2026-12-17-open-2`, 12:09:31 to 12:09:38; its four pages at 12:10:00 | G9 | 5 requests | `c2b2427e`, `a335d1fa` | all 14 postings open |
 | 22 | The student's gate session, 2026-12-17, 12:11:29 to 12:12:12 | step 21; G10 | the gate's rules ([gates.md](gates.md)) | `8ea82968` | 9 shortlisted, 4 refused, 1 deferred. Later that day the student withdrew L01 from the working shortlist by an audit correction, which leaves 8 ([shortlist/README.md](../shortlist/README.md)) |
+| 23 | The student's own clean clone, the brief's fallback, 2026-12-18, 11:45 | the push of `5712b865` (09:48); the classmate's account still pending | a fresh clone of `5712b865` from GitHub; Python 3.12.7 on macOS 27.0.1 | [STRANGER-RUN.md](../STRANGER-RUN.md); [terminal output](../evidence/stranger-run/2026-12-18-student-clean-clone.txt) | each command printed the line the README gives; no command needed changing. Two of the six checks are not in the log (evidence.md, 1.14) |
 
 **The run IDs.** Request D1 covers two run IDs: `dev-1`, which stopped at its first call, and its rerun `dev-2`. D2 ran as `dev-3` and D3 as `dev-4`. The reports are numbered by request: [DEV-1.md](../eval/DEV-1.md) scores `dev-2`, [DEV-2.md](../eval/DEV-2.md) scores `dev-3` and [DEV-3.md](../eval/DEV-3.md) scores `dev-4`. [eval/LIMITS.md](../eval/LIMITS.md), point 3, has the same table.
 

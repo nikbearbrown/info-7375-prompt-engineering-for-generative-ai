@@ -1,6 +1,6 @@
 # Action-surface map
 
-Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
+Drafted by Claude Code on 2026-12-17 from the record, after the build. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student confirmed the corrected page on 2026-12-18.**
 
 Chapter 15 puts the action-surface map among the six documents written before Claude executes anything. This one was written after every run. These earlier records set the limits:
 

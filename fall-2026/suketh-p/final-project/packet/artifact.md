@@ -1,6 +1,6 @@
 # Artifact
 
-Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student confirmed the corrected page on 2026-12-18.**
 
 This page covers four things: what the artifact is, how to run it from a fresh clone, where its agentic parts live in the code, and what it does not do.
 
@@ -268,4 +268,4 @@ Where the code holds each part:
 
 ## Still open
 
-The student has not yet confirmed the corrected page.
+The student's final sign-off, which they will add after reviewing the exact submission commit, and the classmate's account of their session (README.md, "Not done yet").

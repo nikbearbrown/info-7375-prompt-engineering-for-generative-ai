@@ -1,6 +1,6 @@
 # Audit note
 
-The student's predictions come first, copied word for word from their message received by 17:13:42 EST on 2026-12-17, before any review ran. The rulings, the prediction scores, the corrections to the drafts, the Gap Account and the sign-off are the student's, copied word for word from their message received by 18:35:36 EST on 2026-12-17. Claude Code wrote this note, the sections on the review, the failed cases and the corrections, and the heading and table marks.
+The student's predictions come first, copied word for word from their message received by 17:13:42 EST on 2026-12-17, before any review ran. The rulings, the prediction scores, the corrections to the drafts, the Gap Account and the sign-off are the student's, copied word for word from their message received by 18:35:36 EST on 2026-12-17. Their confirmation of the corrected pages, under "Corrections", is copied word for word from their message received by 11:54 EST on 2026-12-18. Claude Code wrote this note, the sections on the review, the failed cases and the corrections, and the heading and table marks.
 
 ## Pre-review predictions
 
@@ -114,7 +114,13 @@ Claude Code, from the record:
 
 ## Corrections
 
-Claude Code made the corrections the student ruled on, on 2026-12-17, in the commits below. Code changed only after a test failed on the old behaviour; each test log has a row in `evidence/test-runs/README.md`. The student has not yet confirmed the corrected pages.
+Claude Code made the corrections the student ruled on, on 2026-12-17, in the commits below. Code changed only after a test failed on the old behaviour; each test log has a row in `evidence/test-runs/README.md`. The student confirmed the corrected pages on 2026-12-18, in a message received by 11:54 EST that names no commit. Their words, as sent:
+
+> Drafts and sign-off. I confirm the corrected packet drafts, Memo A, evaluation limits, source notes and CF1 casebook. I’ve approved the 3:19 demo, and the verified Drive copy matches the approved MP4 byte for byte. The held-out result was 17 out of 19, with 18 needed, so Fine Print stays an offline course prototype. I’ll add my final sign-off once the stranger-run evidence is recorded and I’ve reviewed the exact submission commit.
+>
+> Evidence bundle. I’ll keep the full bundle on my computer. I’ll share it separately as a private Canvas attachment only if course staff confirm that’s allowed.
+>
+> Final submission. I’ll approve the final push by its full commit hash. Once that commit is on GitHub, I’ll build the submission zip from its git archive plus the verified MP4, add the same hash to the Canvas draft and upload the zip.
 
 | Commit | Time (EST) | What it holds |
 |---|---|---|
@@ -139,12 +145,13 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `ad650859` | 23:41 | The fresh clones of `e8d1c030`, without and with the evidence bundle, and the inventory, refreshed |
 | `5712b865` | 23:50 | Found in the check of `ad650859`: SOURCES.md and data-boundary row 5 said that, before the release, only dev-1's session ID was public. The saved replies in the commits already on GitHub, up to `ee94435c`, hold the session IDs, UUIDs and costs of all 121 |
 | `09135020` | 10:01 | On 2026-12-18, after the student's "Push 5712b865": the push's row in APPROVALS.md, the logs of two fresh clones of `5712b865` from GitHub, and the pages that waited on the push |
-| The commit that adds this row | | On 2026-12-18, after the student's "Approve this cut": the demo's record in `evidence/demo/`, the recording's file name, SHA-256 and link in README.md and SOURCES.md, and the inventory's row 22 |
+| `cdc24285` | 11:21 | On 2026-12-18, after the student's "Approve this cut": the demo's record in `evidence/demo/`, the recording's file name, SHA-256 and link in README.md and SOURCES.md, and the inventory's row 22 |
+| The commit that adds this row | | On 2026-12-18, after the student's message received by 11:54 EST: their own clean clone, the brief's fallback, with its terminal output (STRANGER-RUN.md, `evidence/stranger-run/`, evidence row 1.14 and plan step 23); their confirmation of the corrected pages, above, which each page now records; and the inventory's row 11 |
 
 By finding:
 
 1. **What the gate binds.** README.md, brief.md, gates.md, artifact.md and evidence row 1.10 now say a decision is bound to its page's bytes, through the page's SHA-256 in the receipt. They say the student's verdicts were received by 12:01:50, before the four L2 pages were made at 12:10:00, and that the reconstructed console shows the order of the commands. README.md and gates.md quote the student: "Claims about what I read need separate evidence." APPROVALS.md is a record and is unchanged.
-2. **Status.** README.md's "Not done yet" names what still needs evidence: the stranger run (the classmate's account, or the student's own clean clone), the demo (done since: recorded and approved on 2026-12-18; README.md, "Where it stands"), the student's confirmation and final sign-off, the release work (done since: "The forward-only release", below), and the push the student approves by its hash. Each corrected page says the student has not yet confirmed it. STRANGER-RUN.md has a section for the student's own clean clone, not run yet. FRICTIONAL.md holds the student's entries 2 to 5 (`ba653c08`).
+2. **Status.** README.md's "Not done yet" names what still needs evidence: the stranger run (the classmate's account, or the student's own clean clone; the clean clone done since: run on 2026-12-18, STRANGER-RUN.md), the demo (done since: recorded and approved on 2026-12-18; README.md, "Where it stands"), the student's confirmation (done since: 2026-12-18, above) and final sign-off, the release work (done since: "The forward-only release", below), and the push the student approves by its hash. Each corrected page said the student had not yet confirmed it; since the confirmation, each says the student confirmed it on 2026-12-18. STRANGER-RUN.md had a section for the student's own clean clone, not run yet; it now holds their account and their terminal output. FRICTIONAL.md holds the student's entries 2 to 5 (`ba653c08`).
 3. **Assisted labels.** README.md ("Assisted labels, not hand labels") and brief.md ("Labels") quote the pitch's plan and the film appendix at their commits. They say the assistant filled all 60 labels and CF1, so agreement shows how far Fine Print matches those assisted labels, not the student's reading or any person's.
 4. **Who labelled.** The score command now writes "Rows labelled needs a person" (`fineprint/score.py`). brief.md, memo-a.md (E3, E7, E9 and "Against stop", with a dated entry), SOURCES.md and the controlled-failure casebook were corrected; the casebook now says "the assisted CF1 label the student submitted". As the student ruled, the score pages (`eval/REPORT.md`, `eval/DEV-1.md` to `DEV-3.md`) and the label files are kept as the record. A new report therefore differs from `eval/REPORT.md` in its agreement line as well as its title, and, since item 5's change, in its deliberate line.
 5. **Both deliberate results.** README.md, brief.md and eval/LIMITS.md now put 6 of 6 planted faults caught beside the real readings: 3 handled, 1 missed and 2 not known. DELIBERATE.md already gave both. On the student's ruling below, the score command's deliberate line now also gives the real readings' count, marked as not part of rule 10 (`493949c3`, then `3582bd3b`). `eval/REPORT.md` is kept as printed.
@@ -157,8 +164,8 @@ By finding:
 12. **The course validator.** plan.md now says it ran at 17:25 and printed no line about this folder. It ran again at 19:11 with the same result (`evidence/packet/2026-12-17-packet-checks-2.txt`).
 13. **The gate tests.** Evidence row 1.10 counts 19 gate tests. It says the test for an unreadable decision time was added after the code and passed on its first run.
 14. **SOURCES.md.** The SAMPLE.md quote is corrected, DESIGN.md section 5.9 is cited for all six deliberate patterns, and the two carried packet checks and their two test files are counted.
-15. **The inventory.** data-boundary.md counts every file tracked at the commit that adds its latest version, now in 22 rows, and keeps the dated 545 for `2d2f2006`. It was refreshed for the release commit, `5712b865` (598 files), and again for the commit that adds the logs of its clones from GitHub (600), and for the commit that adds the demo's record (614).
-16. **What was observed.** README.md says every recorded run was on macOS, and scopes each run to its logged commit. README.md, plan.md and STRANGER-RUN.md attribute the clean-copy walkthrough to the student's GPT-based desktop workspace assistant. The student's own clone is not run yet.
+15. **The inventory.** data-boundary.md counts every file tracked at the commit that adds its latest version, now in 22 rows, and keeps the dated 545 for `2d2f2006`. It was refreshed for the release commit, `5712b865` (598 files), and again for the commit that adds the logs of its clones from GitHub (600), for the commit that adds the demo's record, `cdc24285` (614), and for the commit that adds the terminal output of the student's own clean clone (615).
+16. **What was observed.** README.md says every recorded run was on macOS, and scopes each run to its logged commit. README.md, plan.md and STRANGER-RUN.md attribute the clean-copy walkthrough to the student's GPT-based desktop workspace assistant. The student's own clean clone ran on 2026-12-18, on macOS 27.0.1, by their account and their saved terminal output (STRANGER-RUN.md).
 
 **Found while correcting.** The link check called the pull request page, on github.com, "a web address outside GitHub". It now says "a web address, not a file pinned to a commit" (`28693316`, then `d2924488`).
 

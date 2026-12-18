@@ -1,6 +1,6 @@
 # Evidence
 
-Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student has not yet confirmed the corrected page.**
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student sent corrections on 2026-12-17, and Claude Code made them that day; each is listed in the audit note, under "Corrections". **The student confirmed the corrected page on 2026-12-18.**
 
 This page has two parts:
 
@@ -30,6 +30,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 | 1.11 | The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8 | human observation |
 | 1.12 | The README worked from fresh clones, at the commits logged | fixture output |
 | 1.13 | A classmate ran Fine Print from the README: the session is confirmed, what they ran is not | human observation |
+| 1.14 | The student's own clean clone, the brief's fallback: the README's commands ran as written from a fresh clone of GitHub | human observation, fixture output |
 
 ### 1.1 The loop has exits and a budget
 
@@ -227,7 +228,20 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Residual gap.**
   - The revision and Python version the classmate used, the commands they ran, what printed and where they needed help are unconfirmed. So the record shows that the session took place, not that the README worked for them.
   - The student has no record of the classmate's permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result").
-  - If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately (the student, 2026-12-17). Its output is not here yet.
+  - With the classmate's account still pending, the student ran the brief's fallback themselves on 2026-12-18: their own clean clone, row 1.14. It is not an observation of the classmate's session.
+
+### 1.14 The student's own clean clone, the brief's fallback
+
+- **Mechanism.** The brief's fallback for a stranger run: with the classmate's account still pending, the student tested Fine Print themselves from a fresh clone of GitHub ([STRANGER-RUN.md](../STRANGER-RUN.md), "The student's own clean clone").
+- **Evidence.**
+  - The student's account, received by 11:54 on 2026-12-18, recorded word for word in STRANGER-RUN.md: a fresh GitHub clone on 2026-12-18 at 11:45 a.m. EST, with macOS 27.0.1, Python 3.12.7 and commit `5712b865ebaf16e13a0be58bb2b9c8d4a868da68`. In their words: "I got through the commands without needing to change them and saved the full terminal output."
+  - That terminal output, copied byte for byte ([the log](../evidence/stranger-run/2026-12-18-student-clean-clone.txt)): a shell trace of the README's clone commands, as written, and of the commands after them. What each printed is in section 2.2.
+- **Check.** Claude Code compared each number in the student's account with the log, and what each command printed with the line the README says to expect. All match.
+- **Decision owner.** The student.
+- **Residual gap.**
+  - The student helped build Fine Print, so this is not a stranger run. It shows that the README's commands work as written from a fresh clone, not that someone new to Fine Print can follow them.
+  - The log holds four of the six checks under "Check it". The other two, of the redacted replies and of the SIMULATED fixture, are not in it. The bundle's extraction ran with the trace off, so its command is not shown; the bundle check after it printed `bundle: 141 of 141 files in place and matching`.
+  - One run, on macOS 27.0.1 with Python 3.12.7.
 
 ## 2. Commands and observed results
 
@@ -264,6 +278,7 @@ Claude Code read these at commit `2d2f2006` on 2026-12-17, and `checks/packet_li
 | A second such clone, with the evidence bundle extracted by the README's command; the bundle check, the redacted replies' check, the suite, the three reproduce commands, and the held-out replay on the other three Pythons | [release-clone-with-bundle](../evidence/test-runs/2026-12-17-release-clone-with-bundle.txt) | `bundle: 141 of 141 files in place and matching`; `121 compared with the saved replies`; `Ran 454 tests`; `same decisions: yes` four times; `FAIL: 17 of 19 scored rows agree (18 needed)`; `6 of 6 planted faults caught` |
 | The README's "Get it" commands from GitHub, exactly as written, after the push of `5712b865` on 2026-12-18; then the same steps as the first `e8d1c030` clone above, without the evidence bundle | [github-clone-public](../evidence/test-runs/2026-12-18-github-clone-public.txt) | `Ran 454 tests` and `OK` on each; `links: 342 confirmed, 0 issues, 7 not opened`; `0 compared with the saved replies, which are in the evidence bundle`; `simulated fixture: 17 of 17 files match what the script makes`; `replay of runs/simulated-1: same decisions: yes` four times; the held-out replay stops: `nothing was read` |
 | A second clone of `5712b865` from GitHub, with the evidence bundle extracted; the same steps as the second `e8d1c030` clone above | [github-clone-with-bundle](../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt) | `bundle: 141 of 141 files in place and matching`; `121 compared with the saved replies`; `Ran 454 tests`; `same decisions: yes` four times; `FAIL: 17 of 19 scored rows agree (18 needed)`; `6 of 6 planted faults caught` |
+| The student's own clean clone of `5712b865` from GitHub, on 2026-12-18 at 11:45, with Python 3.12.7: the README's "Get it" commands as written, four of the six checks and the SIMULATED replay; then, with the evidence bundle extracted, the bundle check and the three reproduce commands | [the student's terminal output](../evidence/stranger-run/2026-12-18-student-clean-clone.txt) | `Ran 454 tests` and `OK`; `24 of 24 checks passed`; `structurally complete: yes`; `links: 342 confirmed, 0 issues, 7 not opened`; the SIMULATED replay `same decisions: yes`; `bundle: 141 of 141 files in place and matching`; the held-out replay `same decisions: yes`; `FAIL: 17 of 19 scored rows agree (18 needed)`; `6 of 6 planted faults caught; handled by the real reading: 3 yes, 1 no, 2 not known` |
 | `python3 -B -W error -m unittest tests.test_contract_student`, the student's tests, before `decide` and `gate` existed | [contract-student-RED](../evidence/test-runs/2026-12-13-contract-student-RED.txt) | `FAILED (errors=5)` |
 | `python3 -B -W error -m unittest -v tests.test_contract_student`, after the gate | [gate-GREEN](../evidence/test-runs/2026-12-13-gate-GREEN.txt) | `Ran 5 tests` and `OK` |
 | `python3 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level` | [2026-12-13-sample.txt](../evidence/sample/2026-12-13-sample.txt) | `drew 60 postings (keep 8, fill 22, reject 30)`. Drawn again on 3.10 and 3.14: `sample.json identical` |
@@ -314,6 +329,7 @@ Each live run called `claude -p` through the student's sign-in, within the appro
 | The student's review of the recovery | [approvals/APPROVALS.md](../approvals/APPROVALS.md), received by 10:48 on 2026-12-14 | "I accept the Rule 3 fix." |
 | The student's gate session | [approvals/APPROVALS.md](../approvals/APPROVALS.md), L2: verdicts received by 12:01:50, the terminal paste by 12:14:17, on 2026-12-17. [Gate console](../evidence/live/2026-12-17-open-2-gate-console.txt), rebuilt from the paste | Four `review` commands (console lines 1, 298, 586 and 880), each followed by a `gate-decide` (lines 282, 570, 864 and 1085). Each `gate-decide` printed `accepted`, from 17:11:29Z to 17:12:12Z |
 | The classmate's session | The student's account, received by 13:47:05 on 2026-12-17 (1.13) | A classmate with no role in building Fine Print took part on 2026-12-15. The student scheduled it for 1 p.m. and made `2232bbc2` available. Nothing else about it is confirmed |
+| The student's own clean clone, the brief's fallback | The student's account, received by 11:54 on 2026-12-18, in [STRANGER-RUN.md](../STRANGER-RUN.md) (1.14) | They tested Fine Print themselves from a fresh GitHub clone of `5712b865` on 2026-12-18 at 11:45. In their words: "I got through the commands without needing to change them" |
 
 The first gate decision, as the console logs it (lines 282 and 283):
 
@@ -337,7 +353,7 @@ Claude Code's sign-in checks are reported only in [approvals/APPROVALS.md](../ap
 
 ## Still open
 
-The student has not yet confirmed the corrected page. Unconfirmed: what the classmate ran and saw in their session (1.13).
+Unconfirmed: what the classmate ran and saw in their session (1.13). The brief's fallback, the student's own clean clone, is row 1.14.
 
 ## Related pages
 
