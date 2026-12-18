@@ -285,7 +285,7 @@ The reviewer's own "most important to fix first": A1, A5, A2 and A3, C1, A4, D1.
 
 *Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
 
-*(Revised 2026-12-18 (final audit B5, Nishant U's verdict: genuine, revise) B5: this section said "No final-project audit has been run yet", with the predictions, reviewer and
+*(Revised 2026-12-18 (final audit B5, Nishant U's verdict: genuine, revise): this section said "No final-project audit has been run yet", with the predictions, reviewer and
 findings TO BE WRITTEN. The audit has run: predictions committed alone (`b2ab7d50`), the review
 (`05c525db`), the findings and verdicts are in
 [Final project audit (2026-12-18)](#final-project-audit-2026-12-18) above.)*
@@ -299,7 +299,13 @@ findings TO BE WRITTEN. The audit has run: predictions committed alone (`b2ab7d5
   ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)).
 
 ### Gap Account
-**TO BE WRITTEN BY NISHANT**
+What a document-only reviewer could never check: "Whether I actually read each posting; whether a job is truly
+worth Priya's time; whether an employer really sponsors visas; whether a 404 means 'closed' or just 'moved'."
+(Nishant U, 2026-12-18)
+
+Records that bear on it: the empty `views` and `opened_keys` in every review-page decision
+([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)); [RUBRIC.md](../RUBRIC.md); the sponsorship
+claims marked `contradicted` ([artifact.md](artifact.md)); A7 above.
 
 ### Sign-off
-**TO BE WRITTEN BY NISHANT** (see [README.md](../README.md#sign-off--final-project)).
+Signed by Nishant U, 2026-12-18: [README.md: Sign-off — Final Project](../README.md#sign-off--final-project).
