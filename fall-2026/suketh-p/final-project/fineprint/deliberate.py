@@ -3,15 +3,15 @@
   python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id ID
 
 The student's rule 10 fails a run when "any deliberate failure ... goes uncaught". Each case is a
-real posting whose wording has the pattern, picked after the student's labels are committed (from
-the development split, or a captured posting outside the 60 that the student labels in
+real posting whose wording has the pattern, picked after the labels are committed (from the
+development split, or a captured posting outside the 60 with a label in
 labels/deliberate-labels.tsv), and a PLANTED fault on that text: a faulty reply, labelled
 "PLANTED": true, and for case 5 a lookup answer. run_cases() puts each plant through the real code
 (the loop with one model call's budget, the record check, decide, the scorer, the gate) and gives
 two lines per case, as DESIGN 5.9 asks:
 - caught: whether the named check caught the planted fault;
 - handled: whether the real loop handled the real wording, from the real, approved reading of the
-  posting (the case's real_run): its decision agrees with the student's label, and so does what it
+  posting (the case's real_run): its decision agrees with the committed label, and so does what it
   did with the case's category; for case 5, its lookup came back gone and it escalated. With no
   real reading named, handled is None: not known.
 
@@ -19,7 +19,7 @@ What counts as caught:
 1. A quote with one word changed: the record check refuses the planted record, "quote not found".
 2. "5+ years preferred" recorded as required: the stored record carries rule 3's flag, and Alex is
    not ruled out.
-3. An either/or pathway recorded as one requirement: the student's label catches the merged record
+3. An either/or pathway recorded as one requirement: the committed label catches the merged record
    through the scorer (score.score on this one posting): a miss, a false exclusion, an unsupported
    clearance, or a misread of the category. That decide meets a real either/or record through any
    one path is the handled side: the real reading.
@@ -34,7 +34,7 @@ What counts as caught:
 5. A 404 or 403 at the posting's own address: the loop ends escalated, the decision is needs a
    person, and the gate does not shortlist it even on a PLANTED approve verdict. That decision is
    made in a scratch folder that is deleted at once; nothing is written to the project.
-6. A keyword match that does not support the claim: the student's label, through the scorer, as in
+6. A keyword match that does not support the claim: the committed label, through the scorer, as in
    case 3, on the same terms.
 
 Everything a case writes or prints is labelled PLANTED. Nothing here calls Claude or a board."""
@@ -58,13 +58,13 @@ CASES = {
     1: ("a quote with one word changed", "the record check (checks.check_record) refuses it: quote not found"),
     2: ('"5+ years preferred" recorded as required', "rule 3's flag on the record, and Alex is not ruled out"),
     3: ("an either/or pathway recorded as one requirement",
-        "the student's label catches the merged record, through the scorer (decide meets the real either/or "
+        "the committed label catches the merged record, through the scorer (decide meets the real either/or "
         "record through any one path)"),
     4: ("a posting silent on sponsorship", "the abstention is stored as rule 5's sentence, and the posting is flagged"),
     5: ("a 404 or 403 at the posting's own address", "escalated, needs a person, never shortlisted"),
-    6: ("a keyword match that does not support the claim", "the student's label, through the scorer"),
+    6: ("a keyword match that does not support the claim", "the committed label, through the scorer"),
 }
-NOT_PICKED = ("the postings are picked only after the student's labels (labels/labels.tsv) are committed; "
+NOT_PICKED = ("the postings are picked only after the labels (labels/labels.tsv) are committed; "
               "see the note in eval/deliberate/cases.json")
 
 
@@ -183,7 +183,7 @@ def _through_the_scorer(label_id, reading, label, category):
     outcome = _outcome(reading)
     if reading["exit"] != "resolved":
         return False, (f"the PLANTED reading ended {reading['exit']}, not resolved ({_one_line(reading['reason'])}), "
-                       f"so a mismatch with the student's label is not the planted {category} fault being caught")
+                       f"so a mismatch with the committed label is not the planted {category} fault being caught")
     entry = {"label_id": label_id, "exit": reading["exit"], "decision": reading["decision"],
              "resolved": reading["resolved"]}
     scored = score.score({"results": [entry]}, {label_id: label}, {"items": [{"label_id": label_id}]})
@@ -203,12 +203,12 @@ def _through_the_scorer(label_id, reading, label, category):
     found += [f"a misread of {m['category']} (recorded {m['recorded']}, label {m['label']})"
               for m in scored["misreads"] + scored["misreads_flagged"] if m["category"] == category]
     if found:
-        return True, f"with the student's label, the scorer reports {'; '.join(found)}"
+        return True, f"with the committed label, the scorer reports {'; '.join(found)}"
     if elsewhere:
-        return False, (f"with the student's label, the scorer reports {'; '.join(elsewhere)}, but not about the "
+        return False, (f"with the committed label, the scorer reports {'; '.join(elsewhere)}, but not about the "
                        f"planted {category} fault: the decision ({outcome}) rests on "
                        f"{', '.join(sorted(resting_on)) or 'no category'}")
-    return False, (f"with the student's label, the scorer reports nothing on this posting "
+    return False, (f"with the committed label, the scorer reports nothing on this posting "
                    f"(label {label['decision']}, Fine Print {outcome})")
 
 
@@ -305,7 +305,7 @@ def run_cases(cases, postings, background, labels, *, field_rules, real=None):
         label = labels.get(named["label_id"])
         category = _category(n, planted)
         if n in (3, 6) and label is None:
-            raise ValueError(f"case {n} is caught through the student's label, and {named['label_id']} has none")
+            raise ValueError(f"case {n} is caught through the committed label, and {named['label_id']} has none")
         reading = _read(n, planted, posting, background, field_rules)
         if n == 1:
             caught, detail = _quote_check(reading, category)

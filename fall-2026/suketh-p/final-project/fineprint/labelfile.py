@@ -1,4 +1,4 @@
-"""The student's labels file: the filled label template, read as a spreadsheet saves it (Phase 2
+"""The labels file: the filled label template, read as a spreadsheet saves it (Phase 2
 plan, Tasks 9 and 10).
 
   labels/labels.tsv   the columns of labels/labels-template.tsv, one row per label ID

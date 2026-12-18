@@ -19,6 +19,8 @@ How each line is read (the plan's, Task 10):
   recorded it. Both kinds count on every row of the split, excluded rows included.
 - false exclusion: the label says worth a look, Fine Print says ruled out.
 - deliberate: a case of the deliberate run (fineprint/deliberate.py) whose planted fault was not caught.
+  The line also gives how the real readings of the same postings handled the patterns; that count is
+  not part of rule 10.
 A line that was not checked (no recheck, no deliberate run) is reported as not checked, and the run
 does not pass until it is.
 
@@ -153,6 +155,8 @@ def score(run, labels, sample, *, deliberate=None, recheck=None, conventions=Non
     required = required_for(scored)
     accepted_misquotes = None if recheck is None else [q for q in recheck if not q.get("found")]
     uncaught = None if deliberate is None else [case.get("case") for case in deliberate if not case.get("caught")]
+    handled = None if deliberate is None else [case.get("handled") for case in deliberate]
+    yes, no = (None, None) if handled is None else (sum(h is True for h in handled), sum(h is False for h in handled))
     recorded = run.get("labels") if isinstance(run.get("labels"), dict) else None
     recorded_labels = (recorded or {}).get("sha256")
     result = {
@@ -167,6 +171,7 @@ def score(run, labels, sample, *, deliberate=None, recheck=None, conventions=Non
         "misreads": misreads, "misreads_flagged": misreads_flagged, "abstentions": abstentions,
         "escalations": escalations, "needs_a_person": needs_a_person, "by_stratum": by_stratum,
         "deliberate_uncaught": uncaught, "deliberate_cases": None if deliberate is None else len(deliberate),
+        "deliberate_handled": None if handled is None else {"yes": yes, "no": no, "unknown": len(handled) - yes - no},
         "conventions": _conventions(conventions)}
     result["lines"] = _lines(result)
     result["labels_line"] = _labels_line(result)
@@ -242,15 +247,18 @@ def _lines(result):
                            + "; at most one is allowed."})
 
     uncaught = result["deliberate_uncaught"]
+    counts = result.get("deliberate_handled")
+    readings = "" if counts is None else (f" Not part of rule 10: the real readings of the same postings handled "
+                                          f"{counts['yes']}, missed {counts['no']} and left {counts['unknown']} unknown.")
     if uncaught is None:
         lines.append({"name": "deliberate", "status": "not checked",
                       "words": "No deliberate run was given (--deliberate)."})
     elif uncaught:
         lines.append({"name": "deliberate", "status": "fail",
-                      "words": f"Uncaught: {', '.join(str(case) for case in uncaught)}."})
+                      "words": f"Uncaught: {', '.join(str(case) for case in uncaught)}." + readings})
     else:
         lines.append({"name": "deliberate", "status": "pass",
-                      "words": f"Every planted fault was caught ({result['deliberate_cases']} cases)."})
+                      "words": f"Every planted fault was caught ({result['deliberate_cases']} cases)." + readings})
     return lines
 
 

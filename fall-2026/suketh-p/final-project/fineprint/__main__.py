@@ -758,7 +758,7 @@ def _parser():
     go.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
     go.set_defaults(handler=_run)
 
-    mark = commands.add_parser("score", help="score a run against the student's labels by rule 10")
+    mark = commands.add_parser("score", help="score a run against the committed labels by the student's rule 10")
     mark.add_argument("--run", required=True, help="the run's folder, for example runs/ID")
     mark.add_argument("--labels", default="labels/labels.tsv", help="the student's committed labels")
     mark.add_argument("--deliberate", metavar="runs/DID", help="the deliberate run whose cases count (rule 10)")
@@ -821,7 +821,7 @@ def _parser():
     fail.add_argument("--reply", required=True, metavar="PATH",
                       help='the reply, {"PLANTED": true, "reply": {"actions": [...]}}')
     scoring = fail.add_mutually_exclusive_group(required=True)
-    scoring.add_argument("--label", metavar="PATH", help="the student's label file, one row, to score against")
+    scoring.add_argument("--label", metavar="PATH", help="the committed label file, one row, to score against")
     scoring.add_argument("--unlabelled", action="store_true", help="report the decision without scoring it")
     fail.set_defaults(handler=_controlled_failure)
     return parser

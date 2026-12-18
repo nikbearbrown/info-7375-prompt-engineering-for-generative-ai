@@ -138,7 +138,7 @@ def _findings(found):
 
 
 def score_against(label_id, label, reading):
-    """{"score", "findings"}: the scorer (score.score) on this one posting against the student's label
+    """{"score", "findings"}: the scorer (score.score) on this one posting against the committed label
     row, as deliberate scores its cases 3 and 6. Only what concerns one posting is kept: rule 10's
     bar (27 of 30) and its other lines are about a whole run."""
     entry = {"label_id": label_id, "exit": reading["exit"], "decision": reading["decision"],
