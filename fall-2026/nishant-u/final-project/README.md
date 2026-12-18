@@ -64,7 +64,9 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 - **Language:** Python 3.12 (tested on 3.12.10), **standard library only**. Nothing to install.
 - **Tests:** `unittest`.
 - **Git:** any recent version. Some saved paths are long, so clone with `core.longpaths=true` on Windows.
-- **Platform tested:** Windows 11, Git Bash. The commands are POSIX shell.
+- **Platform tested:** Windows 11, Git Bash. The commands are POSIX shell. Not tested on macOS or Linux;
+  there, `python` may be called `python3`.
+- **Clone size:** the whole course repository is cloned (2 min 40 s on the clean-clone test).
 - **Network:** only `python -m agent5 run --live`, `python -m agent5 apply --live` and
   `python -m heldout.capture --live`. Everything else is offline.
 - **Line endings:** `.gitattributes` keeps run evidence byte-exact (`-text`), so the sha256 values in the
@@ -75,6 +77,7 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 Tested from a clean clone by Claude Code on 2026-12-18 ([STRANGER-RUN.md](STRANGER-RUN.md)).
 
 ```bash
+# <repository URL>: the fork that holds the nishant-u-final branch, once it is pushed
 git clone -c core.longpaths=true --branch nishant-u-final <repository URL> info7375
 cd info7375/fall-2026/nishant-u/final-project
 
@@ -100,10 +103,11 @@ cp -r runs/2026-12-12-r7-live runs/scratch-final/runs/
 
 # 6. A proposal from the Dec 12 run, and its review batch (8 entries and the 12 characters to type)
 python -m agent5 --root runs/scratch-final propose --run-id 2026-12-12-r7-live
-python -m agent5 --root runs/scratch-final review --proposal runs/scratch-final/approved/proposals/<file printed above>
+P=$(ls -t runs/scratch-final/approved/proposals/*.json | head -1)     # the proposal just written
+python -m agent5 --root runs/scratch-final review --proposal "$P"
 
 # 7. The review page for that proposal (opens on 127.0.0.1; stop with Ctrl+C)
-python -m agent5 --root runs/scratch-final review-page --proposal runs/scratch-final/approved/proposals/<file>
+python -m agent5 --root runs/scratch-final review-page --proposal "$P"
 
 # 8. The JS5 records that re-run offline (read only)
 python runs/2026-12-12-d4-sandbox/demo.py
