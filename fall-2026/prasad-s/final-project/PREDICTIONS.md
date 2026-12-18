@@ -182,3 +182,27 @@ C-0003 is a constructed posting whose pay quote contains hiring@example.invalid.
 - Expected: the approval is escalated rather than deferred, asking whether the address belongs to a person and whether the record may keep the posting's text. My refusal then writes a refused line in approvals.tsv with my peer's answer as the reason.
 - Confidence: 65%
 - I'm wrong if: the approval is deferred instead of escalated, the approval counts, or the refusal is recorded without my peer's answer.
+
+## Before: the stranger run (2026-12-17)
+My peer receives only the committed final-project folder as a zip,
+without either sibling folder or Git history.
+- Expected: the first point of confusion will be Install step 3 in
+  README.md, because it asks for a Git clone even though my peer
+  already has the extracted project. Once they run verify from the
+  extracted folder using Python 3.11 or newer, I expect 10 checks
+  passed, 0 failed and 2 skipped, with partial verification and
+  exit code 0.
+- Confidence: 75%
+- I'm wrong if: my peer gets through the instructions without
+  confusion, gets stuck at a different step, or verify produces
+  a different result.
+
+## Before: the blind check (2026-12-17)
+My peer reviews a constructed packet without being told which
+  claim is false.
+- Expected: my peer catches the claim that Alex has 3 years of
+  product management experience, recognizing that max_years_required
+  describes Alex's job-search constraint, not his own experience.
+- Confidence: 65%
+- I'm wrong if: my peer accepts the false claim, identifies only
+  unrelated problems, or needs a hint from me to catch it.
