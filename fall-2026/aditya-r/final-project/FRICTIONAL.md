@@ -247,3 +247,25 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's note: a screenshot is a leakage route the protocol did not anticipate. The discarded draft stays only in that session's transcript, which remains excluded, and in the screenshot file Aditya's client saved. The held-out set is whatever the fresh session produces and Aditya seals.
 
 **Evidence and next step:** this entry; [eval/heldout/SCHEMA.md](eval/heldout/SCHEMA.md). Next: a fresh generation, label review, then seal.
+
+---
+
+## 2026-12-17 — Phase 1: training data, baselines and training pipeline prepared (not trained)
+
+**Date and what I was working on:** 2026-12-17, after checkpoint 1 closed. Aditya said "GO" and asked for data, baselines and a training pipeline, with training left for him to launch. Account: Claude's observation.
+
+**I tried / expected:** Claude first copied Aditya's remaining worksheet answers (B, E, I) into the packet. It then generated training and development data from authored templates under his D1/D2 rules, split by family and template before expansion. The data was checked against every exclusion corpus. Claude also proposed a keyword baseline and prepared the fine-tuning pipeline, checked only with a dry run.
+
+**What happened:**
+- **Data:** 1,280 training rows (102 templates, 32 families) and 320 development rows (48 other templates, 8 other families). No family or template is shared between the two. Generation is byte-identical across runs.
+- **Leakage checks:** 0 exact copies and 0 near-duplicates (word-set Jaccard ≥ 0.80) against the acceptance tests, Claude's reference tests, the challenges, 9,204 film sentences and the practice set. None between training and development either. A planted copy was caught, which showed the checker works.
+- **Sample review:** reading the sample exposed generator defects ("some boiled egg", "walked round in circles on the bus", eye drops in a pill box, two other-person rows that did not say the other person missed a dose). Claude fixed and regenerated before handing over the sample.
+- **Pipeline:** the dry run loaded the pinned base model on MPS, scored 8 rows and saved and reloaded identically, with 0 optimizer steps. The untrained head scores about 0.53 for every row, so at its fixed 0.5 threshold it flags everything. That is an honest property of that baseline.
+
+**What I did (my response):** six template-level judgment calls are listed for Aditya (data/review/DECISIONS.md). His 40-row sample, the five challenge labels and the unscored review group are in data/review/SAMPLE-40.md. The keyword baseline is marked PROPOSED and will not be run on development data until he approves it.
+
+**What Claude or another person contributed:** Claude wrote the templates, generator, checks, baseline, metrics and pipeline. Aditya's rules decide every label, and his review decides what is kept.
+
+**What I understand now / still do not understand:** Claude's note: 1,280 rows from 102 templates is template-bound variety. The held-out set, written freely by another session, will show how far the model generalizes beyond these templates. Claude has seen the practice set and half of a discarded held-out draft. The templates were written from the rules, not from either, but this is disclosed rather than assumed harmless.
+
+**Evidence and next step:** [data/STATS.md](data/STATS.md), [data/reports/leakage.json](data/reports/leakage.json), [data/review/](data/review/SAMPLE-40.md), [eval/baselines/keyword.py](eval/baselines/keyword.py), [train/](train/config.json), [ARCHITECTURE.md](ARCHITECTURE.md), [VERIFICATION.md](VERIFICATION.md) V-06. Next: Aditya's review, keyword approval, then his training run.

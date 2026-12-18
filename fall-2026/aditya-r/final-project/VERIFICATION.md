@@ -158,3 +158,33 @@ Seal 0 (mode 0440, entry includes `By written_by` and `Protocol checks: passed`)
 **Reviewer or automated checker:** automated run by Claude. Aditya has not reviewed it.
 
 **Handoff owner:** Aditya.
+
+---
+
+## V-06 — Training/development data is deterministic and leakage-free under the frozen checks; the pipeline loads without training (2026-12-17)
+
+**Claim:** `data/generate.py` reproduces the same files byte for byte. The generated rows contain no normalized exact copy, no excluded phrase and no near-duplicate (Jaccard ≥ 0.80) of any exclusion corpus or across splits. `train/finetune.py --dry-run` loads the pinned base model, scores rows and survives a save/reload, without any optimizer step.
+
+**Candidate revision or content identifier:** the commit with this entry; file hashes in `data/MANIFEST.json`.
+
+**Input sources / fixtures:** `data/templates.py`. The exclusion corpora are string literals in `tests/acceptance` (57) and `tests/claude` (93), the 5 challenges, 9,204 sentences from both film folders, and the private practice set (40, read in place). The sealed held-out set was not read.
+
+**Environment and exact commands:** `.venv` (Python 3.12.13 arm64, torch 2.15.0, transformers 5.27.1); `python -B -m data.generate` twice; `python -B -m data.check_leakage`; a planted-copy test of the checker; `python -B -m train.finetune --dry-run`; a CPU check that the untrained head is identical for the same seed and different for another seed; `python -B -m unittest discover -s tests/unit -t .`.
+
+**Acceptance criteria:** identical hashes on re-run; checker exit 0 with all exact, phrase and duplicate counts at 0; the planted copy detected; dry-run save/reload difference < 1e-5 with 0 optimizer steps; unit tests pass.
+
+**Expected result:** as above.
+
+**Observed result:** identical aggregate SHA-256 across runs. Exact 0 and near 0 for every corpus. Cross-split near 0, with a maximum similarity of 0.75. Excluded phrases 0, duplicates 0. The planted copy was caught both as an exact match and as a near match (0.875). The dry run on MPS gave a save/reload difference of 0.0. The untrained head was identical for the same seed on CPU and different for seed 1. 12 unit tests passed.
+
+**Checks that failed and subsequent revision:** the first generation had meal/time mismatches and cells that fell short. After fixes, reading the sample showed grammar and labelling-precision defects; the templates were fixed and everything regenerated before this record.
+
+**Shared assumptions:** Jaccard over word sets catches copies and close paraphrases, not shared scenarios. Template-generated data has less variety than its row count suggests.
+
+**Remaining limits:** labels are Claude's application of Aditya's rules until he reviews the sample and the decisions. The keyword baseline is not frozen yet.
+
+**What would falsify the claim:** a different hash on re-run; any non-zero exact, phrase or duplicate count; a dry run that changes weights.
+
+**Reviewer or automated checker:** automated, run by Claude. Aditya has not reviewed it.
+
+**Handoff owner:** Aditya.
