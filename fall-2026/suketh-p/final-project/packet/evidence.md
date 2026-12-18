@@ -30,7 +30,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 | 1.11 | The gate's shortlist holds the 9 postings the student approved; the working shortlist is 8 | human observation |
 | 1.12 | The README worked from fresh clones, at the commits logged | fixture output |
 | 1.13 | A classmate ran Fine Print from the README: the session is confirmed, what they ran is not | human observation |
-| 1.14 | The student's own clean clone, the brief's fallback: the README's commands ran as written from a fresh clone of GitHub | human observation, fixture output |
+| 1.14 | The README commands recorded in the log ran as written from a fresh GitHub clone: the student's own clean clone, the brief's fallback | human observation, fixture output |
 
 ### 1.1 The loop has exits and a budget
 
@@ -239,7 +239,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Check.** Claude Code compared each number in the student's account with the log, and what each command printed with the line the README says to expect. All match.
 - **Decision owner.** The student.
 - **Residual gap.**
-  - The student helped build Fine Print, so this is not a stranger run. It shows that the README's commands work as written from a fresh clone, not that someone new to Fine Print can follow them.
+  - The student helped build Fine Print, so this is not a stranger run. The README commands recorded in the log ran as written from a fresh GitHub clone. That does not show that someone new to Fine Print can follow them.
   - The log holds four of the six checks under "Check it". The other two, of the redacted replies and of the SIMULATED fixture, are not in it. The bundle's extraction ran with the trace off, so its command is not shown; the bundle check after it printed `bundle: 141 of 141 files in place and matching`.
   - One run, on macOS 27.0.1 with Python 3.12.7.
 

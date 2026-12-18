@@ -46,6 +46,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The ruling on the three items the corrections left open: "Use your picks", which accepted Claude Code's pick for each | [packet/audit-note.md](packet/audit-note.md), "Corrections" | Received by 19:17:33 EST on 2026-12-17, recorded word for word |
 | The demo's narration, and the voice that reads it | [evidence/demo/NARRATION.md](evidence/demo/NARRATION.md) | Sent in the chat on 2026-12-18 and read unedited. The student asked for "the same voice sound that you have kept for the Final Project Film" and, after Claude Code pointed out the brief's "Narrate as yourself", chose "Kokoro am_eric". Both cards carry the student's line about the voice. The student approved the cut: "Approve this cut" |
 | The confirmation of the corrected drafts, and how the final sign-off, the evidence bundle and the final submission will go | [packet/audit-note.md](packet/audit-note.md), "Corrections" | Received by 11:54 EST on 2026-12-18 and recorded word for word. The message names no commit |
+| The review of `a1c1c729`: one wording change, for what the clean clone shows, and the answers on Claude Code's choices | [packet/audit-note.md](packet/audit-note.md), "Corrections" | Received by 12:43 EST on 2026-12-18 and recorded word for word. The sentence is quoted in [STRANGER-RUN.md](STRANGER-RUN.md) and used in [packet/evidence.md](packet/evidence.md), row 1.14 |
 
 ## 3. What Claude contributed
 

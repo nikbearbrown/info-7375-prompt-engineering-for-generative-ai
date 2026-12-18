@@ -1,6 +1,6 @@
 # Audit note
 
-The student's predictions come first, copied word for word from their message received by 17:13:42 EST on 2026-12-17, before any review ran. The rulings, the prediction scores, the corrections to the drafts, the Gap Account and the sign-off are the student's, copied word for word from their message received by 18:35:36 EST on 2026-12-17. Their confirmation of the corrected pages, under "Corrections", is copied word for word from their message received by 11:54 EST on 2026-12-18. Claude Code wrote this note, the sections on the review, the failed cases and the corrections, and the heading and table marks.
+The student's predictions come first, copied word for word from their message received by 17:13:42 EST on 2026-12-17, before any review ran. The rulings, the prediction scores, the corrections to the drafts, the Gap Account and the sign-off are the student's, copied word for word from their message received by 18:35:36 EST on 2026-12-17. Their confirmation of the corrected pages and their review of `a1c1c729`, under "Corrections", are copied word for word from their messages received by 11:54 and 12:43 EST on 2026-12-18. Claude Code wrote this note, the sections on the review, the failed cases and the corrections, and the heading and table marks.
 
 ## Pre-review predictions
 
@@ -122,6 +122,12 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 >
 > Final submission. I’ll approve the final push by its full commit hash. Once that commit is on GitHub, I’ll build the submission zip from its git archive plus the verified MP4, add the same hash to the Canvas draft and upload the zip.
 
+The first two paragraphs of the student's message received by 12:43 EST, their review of `a1c1c729`, as sent:
+
+> I’d make one wording change in STRANGER-RUN.md line 35 and in evidence row 1.14. Use “The README commands recorded in the log ran as written from a fresh GitHub clone.” That scopes the claim to what I ran, including four of the six README checks.
+>
+> Line 21 is accurate. Keep my clean clone in row 1.14 and the classmate’s session in row 1.13. I agree with classifying my written account as personal and the terminal log as internal. My 11:54 confirmation covered the corrected drafts and did not name a commit.
+
 | Commit | Time (EST) | What it holds |
 |---|---|---|
 | `8fafc9d0` | 18:40 | Failing tests for findings 4 and 7 |
@@ -146,7 +152,8 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `5712b865` | 23:50 | Found in the check of `ad650859`: SOURCES.md and data-boundary row 5 said that, before the release, only dev-1's session ID was public. The saved replies in the commits already on GitHub, up to `ee94435c`, hold the session IDs, UUIDs and costs of all 121 |
 | `09135020` | 10:01 | On 2026-12-18, after the student's "Push 5712b865": the push's row in APPROVALS.md, the logs of two fresh clones of `5712b865` from GitHub, and the pages that waited on the push |
 | `cdc24285` | 11:21 | On 2026-12-18, after the student's "Approve this cut": the demo's record in `evidence/demo/`, the recording's file name, SHA-256 and link in README.md and SOURCES.md, and the inventory's row 22 |
-| The commit that adds this row | | On 2026-12-18, after the student's message received by 11:54 EST: their own clean clone, the brief's fallback, with its terminal output (STRANGER-RUN.md, `evidence/stranger-run/`, evidence row 1.14 and plan step 23); their confirmation of the corrected pages, above, which each page now records; and the inventory's row 11 |
+| `a1c1c729` | 12:09 | On 2026-12-18, after the student's message received by 11:54 EST: their own clean clone, the brief's fallback, with its terminal output (STRANGER-RUN.md, `evidence/stranger-run/`, evidence row 1.14 and plan step 23); their confirmation of the corrected pages, above, which each page now records; and the inventory's row 11 |
+| The commit that adds this row | | On 2026-12-18, after the student's review of `a1c1c729`, above: their sentence for what the clean clone shows, quoted in STRANGER-RUN.md ("What it shows") and used in evidence row 1.14 (the claim table and the first residual gap); and their review, quoted above |
 
 By finding:
 
