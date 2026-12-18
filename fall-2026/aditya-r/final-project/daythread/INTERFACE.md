@@ -12,7 +12,8 @@ this document and the pre-build stubs. **v0.5** (Aditya's decisions on the test 
 the `FlakyChecker` test double. **v0.5.1** (Aditya, 2026-12-17): one accepted decision per snapshot
 request (`snapshot_request_consumed`, §8), and the strict turn budget with no stored overflow
 (§9). Claude wrote the specification details marked *Claude's specification*; the rules they
-implement are Aditya's. Nothing here is implemented.
+implement are Aditya's. **Implemented 2026-12-18** by Claude (Opus 5.5) with no signature, shape or
+reason-code change; the implementation choices the contract leaves open are in §10.
 
 This document fixes **shapes and how outcomes are represented**: exception vs return value, field
 names, reason codes. **Which inputs must fail is Aditya's contract** ([packet/gates.md](../packet/gates.md)).
@@ -443,3 +444,52 @@ max_tool_calls - tool_calls_used}`, never negative.
 | v0.5 | `TransientCheckerError` (api.py); `FlakyChecker` test double (testing.py); constants `MAX_TURNS`, `MAX_TOOL_CALLS`, `ALLOWED_TARGETS`, `ALLOWED_ACTION_TYPES`, `PAYLOAD_KEYS` | additive |
 
 Through v0.3 no signature changed. v0.4 adds the required `snapshot_request_id` keyword to `decide`. v0.5 only adds defaults to `run_session`'s two existing keywords. No other signature changed. Metric conventions and the pass mark are not interface. They are Aditya's evaluation gate ([gates §5.4](../packet/gates.md)).
+
+## 10. Implementation choices (Claude's specification, 2026-12-18)
+
+The contract leaves these open; Claude chose them while implementing. Each is reversible, and none
+changes a signature, a data shape or an existing reason code.
+
+**How model and rules combine in `run_checks`** ([daythread/rules.py](rules.py)):
+- The model alone decides whether a sentence is flagged (`score >= threshold`). Rules never
+  create a concern, so a model miss stays a miss: "A rule rescue is not a model hit."
+- A flagged sentence is suppressed (`final = "no_concern"`) when any suppression rule fires:
+  `negation`, `other_person`, `other_sense`, `remote_history`, `hypothetical` or `near_miss`
+  (Aditya's D1 negatives). `rules` always holds all six results; `rule_reasons` names the ones
+  that fired. The model's score and flag stay in the row, so a suppressed false alert is reported
+  as a rule correction.
+- A flagged, unsuppressed sentence is routed to one concern type by vocabulary. If no concern
+  vocabulary appears, it becomes `needs_review` with no review item. It stays visible in the
+  report but is not sent to the coordinator as an action.
+- On the development data, treating the true labels as the model, the rules suppressed 0 of 160
+  positives and 148 of 160 negatives. They were written knowing the training templates, so the
+  training-split figure is not evidence. The held-out run reports the rules' effect separately
+  from the model, as D4 and D6 require.
+- Sentences are split on `.`, `!` and `?` followed by whitespace, with a short abbreviation
+  list. Spans index the stored text exactly.
+
+**Codes the contract did not name** (all `ContractViolation` unless stated):
+- `run_checks` on a session that was never ingested: `unknown_session`.
+- `verify_raw` on a session that was never ingested: `ok=False` with
+  `("missing_session:<id>",)`.
+- `revise_proposal` on an unknown id: `unknown_proposal`. On a superseded proposal:
+  `superseded_proposal`. On an executed one: `already_executed`. These state checks come after
+  the target and payload refusals.
+- `attach_evidence` with an unknown observation, or one belonging to another client:
+  `unknown_observation`. Attaching an observation already in the evidence is a no-op.
+- `decide` with a decision other than approve, refuse or defer: `invalid_decision` (checked
+  first).
+- `propose_observation` requires a non-empty interpretation (`interpretation_missing`), because
+  Aditya's H2 condition stores the interpretation separately from the quote.
+
+**Audit log.** Every state change and every refused attempt is appended to an `events` table:
+- refused decisions, executions, revisions and edits;
+- rejected observations.
+
+A refused `decide` records no decision, consumes no request and changes no state. Only the attempt
+appears in the log. The dashboard's audit view reads this table.
+
+**Storage.** SQLite, opened per call, with writes in `BEGIN IMMEDIATE` transactions, so two
+instances racing on one approval produce one receipt (tested 30 times in a row). SQLite triggers
+also refuse UPDATE and DELETE on raw turns. `testing.corrupt_turn_text` drops the trigger, as only
+an administrator bypassing the application could.

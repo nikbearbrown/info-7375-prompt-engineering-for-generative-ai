@@ -13,11 +13,13 @@ These helpers never encode an expected outcome for a particular sentence.
   weights are present locally, and otherwise skips the calling test with a
   visible reason (it never substitutes rules or saved predictions).
 - corrupt_turn_text simulates a local database administrator bypassing the
-  application and editing SQLite directly. Stub until the schema exists.
+  application and editing SQLite directly (it drops and restores the
+  append-only trigger, which only an administrator could do).
 """
 
 from __future__ import annotations
 
+import sqlite3
 import unittest
 from pathlib import Path
 from typing import Sequence
@@ -82,10 +84,34 @@ class FlakyChecker(ConstantChecker):
 
 
 def load_trained_checker_or_skip(test: unittest.TestCase):
-    """Return the real fine-tuned checker, or skip `test` if it is not available."""
-    test.skipTest("trained checker not built yet (pre-build)")
+    """Return the real fine-tuned checker, or skip `test` if it is not available.
+
+    Looks for models/daythread-checker/checker.json (written by train/finetune.py), or the
+    directory named by the DAYTHREAD_CHECKER environment variable. Never substitutes rules,
+    another model or saved predictions.
+    """
+    from daythread.checker import default_model_dir, load_checker
+    model_dir = default_model_dir()
+    if not (model_dir / "checker.json").is_file():
+        test.skipTest(f"trained checker not built yet ({model_dir} has no checker.json)")
+    return load_checker(model_dir)
+
+
+_RESTORE_TRIGGER = ("CREATE TRIGGER turns_no_update BEFORE UPDATE ON turns "
+                    "BEGIN SELECT RAISE(ABORT, 'raw_append_only'); END")
 
 
 def corrupt_turn_text(db_path: str | Path, turn_id: str, new_text: str) -> None:
     """Edit a stored turn directly in SQLite, bypassing the application."""
-    raise NotImplementedError("pre-build stub: schema not implemented yet")
+    con = sqlite3.connect(str(db_path), isolation_level=None)
+    try:
+        con.execute("BEGIN IMMEDIATE")
+        con.execute("DROP TRIGGER IF EXISTS turns_no_update")
+        cur = con.execute("UPDATE turns SET text = ? WHERE turn_id = ?", (new_text, turn_id))
+        if cur.rowcount != 1:
+            con.execute("ROLLBACK")
+            raise KeyError(turn_id)
+        con.execute(_RESTORE_TRIGGER)
+        con.execute("COMMIT")
+    finally:
+        con.close()
