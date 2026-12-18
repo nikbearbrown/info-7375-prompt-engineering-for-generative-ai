@@ -5,13 +5,23 @@ each with its JS4 claims (facts) verbatim, the raw list body's sha256, status an
 
 Refused keys (decision by Nishant U, 2026-12-12): every key named in a "refuse" record's entries is left
 out, and the proposal's "excluded" list says which keys, by which refusals (time, fingerprints, who) and why.
+
+Work authorization at propose time (CONTRACT-FINAL.md item 2, Nishant U, 2026-12-17): each candidate's text,
+from the run's saved raw body, goes through agent5.evaluate.check_authorization. A posting that restricts
+work authorization (e.g. "must be authorized to work in the US without sponsorship") is skipped and recorded
+under "authorization"/"skipped" with REGISTER.md's escalation: ask a school international-student adviser
+(DSO). A candidate with no saved text stays in, listed under "not_checked". propose and apply read the same
+saved bodies, so apply rebuilds the same proposal.
 """
 import copy
 import json
 from datetime import timedelta
 from pathlib import Path
 
+from agent5 import evaluate
+
 FILTER_VERSION = 2
+DSO_TO = "school international-student adviser (DSO)"
 EXPIRY = timedelta(hours=48)
 
 
@@ -37,12 +47,19 @@ def _refusals_by_key(records):
     return out
 
 
-def build(memory, run, created_at, refusals=()):
+def texts_from_run(run_dir):
+    """{key: posting text} from the run's saved 200 raw list bodies (the text FILTER v2 reads)."""
+    from agent5.recheck import saved_postings
+    return {k: p.get("text") for k, p in saved_postings(run_dir).items() if p.get("text")}
+
+
+def build(memory, run, created_at, refusals=(), texts=None):
     if created_at.tzinfo is None:
         raise ValueError("created_at must be timezone-aware")
     shas = run["body_sha256"]
     refused = _refusals_by_key(refusals)
     entries, excluded = [], []
+    checked, not_checked, skipped = [], [], []
     for key in sorted(memory["postings"]):
         rec = memory["postings"][key]
         if not (rec.get("status") == "live" and rec.get("filter_verdict") == "accept"
@@ -51,6 +68,16 @@ def build(memory, run, created_at, refusals=()):
         if key in refused:
             excluded.append({"key": key, "refusals": refused[key]})
             continue
+        text = (texts or {}).get(key)
+        if text is None:
+            not_checked.append(key)
+        else:
+            why = evaluate.check_authorization({"text": text})
+            if why:
+                skipped.append({"key": key, "title": rec.get("title"), "check": "authorization", "wording": why,
+                                "escalate": {"to": DSO_TO, "question": evaluate.DSO}})
+                continue
+            checked.append(key)
         source = rec.get("source")
         if source not in shas:
             raise ValueError(f"{key}: no raw body sha256 for its source {source!r} in run {run['run_id']}")
@@ -74,6 +101,8 @@ def build(memory, run, created_at, refusals=()):
         "created_at": created_at.isoformat(),
         "expires_at": (created_at + EXPIRY).isoformat(),
         "excluded": excluded,
+        "authorization": {"rule": "agent5.evaluate.check_authorization on the saved posting text",
+                          "checked": checked, "not_checked": not_checked, "skipped": skipped},
         "entries": entries,
     }
 

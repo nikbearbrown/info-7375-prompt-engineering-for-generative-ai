@@ -39,15 +39,19 @@ def _print(obj):
 # --- propose / review ----------------------------------------------------------------------------
 def cmd_propose(a):
     gate.require_not_paused(a.root)
-    run = proposal_mod.run_info(Path(a.root) / "runs" / a.run_id)
+    run_dir = Path(a.root) / "runs" / a.run_id
+    run = proposal_mod.run_info(run_dir)
     p = proposal_mod.build(_load(Path(a.root) / a.memory), run, _now(a.created_at),
-                           refusals=gate.read_outcomes(a.root))
+                           refusals=gate.read_outcomes(a.root), texts=proposal_mod.texts_from_run(run_dir))
     fp = gate.fingerprint(p)
     out = gate.approved_dir(a.root) / "proposals" / f"{a.run_id}-{fp[:12]}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(p, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     _print({"proposal": str(out.relative_to(a.root)), "entries": len(p["entries"]), "fingerprint": fp,
-            "expires_at": p["expires_at"], "excluded": [e["key"] for e in p["excluded"]]})
+            "expires_at": p["expires_at"], "excluded": [e["key"] for e in p["excluded"]],
+            "escalations": [{"key": s["key"], "to": s["escalate"]["to"], "question": s["escalate"]["question"],
+                             "wording": s["wording"]} for s in p["authorization"]["skipped"]],
+            "authorization_not_checked": p["authorization"]["not_checked"]})
 
 
 def cmd_review(a):
@@ -113,10 +117,11 @@ def cmd_apply(a):
         gate.log_apply(a.root, now, a.decision, "refused", ["no_decision"])
         sys.exit(f"refused: no recorded decision {a.decision!r} (run approve first)")
     decision = _load(rec)
-    run = proposal_mod.run_info(Path(a.root) / "runs" / decision["run_id"])
+    run_dir = Path(a.root) / "runs" / decision["run_id"]
+    run = proposal_mod.run_info(run_dir)
     fresh = attention.batch(
         proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(decision["created_at"]),
-                           refusals=gate.read_outcomes(a.root)),
+                           refusals=gate.read_outcomes(a.root), texts=proposal_mod.texts_from_run(run_dir)),
         decision["budget"])
     log = dict(fresh_fingerprint=gate.fingerprint(fresh), recorded_fingerprint=decision.get("fingerprint"),
                proposal_fingerprint=decision.get("proposal_fingerprint"),
