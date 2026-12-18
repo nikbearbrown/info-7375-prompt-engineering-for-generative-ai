@@ -1,0 +1,174 @@
+# Final project: H-1B LCA employer match agent
+
+**Author:** Swathi Baba Eswarappa (INFO 7375, Fall 2026)
+
+## 1. What this is
+
+An agent that takes an employer name and a job posting title, searches a frozen
+extract of the U.S. Department of Labor FY2026 LCA disclosure data, asks Claude
+(through `claude -p`, with tools disabled) whether one of the candidate legal
+employers is the same employer with Certified filings for a relevant occupation,
+and then checks the cited filings independently in Python. Uncertain or failed
+results go to a persistent human-review queue, where the owner can APPROVE,
+REFUSE or DEFER each proposal with a receipt bound to its SHA-256 fingerprint.
+
+Honest limit: historical LCA filings do not establish that an employer sponsors
+visas today, that a job is open, or that any person is eligible for a visa. An
+approval only accepts the reviewed evidence for local use.
+
+## 2. Requirements
+
+- macOS (the run state uses `fcntl` file locks; Windows is not supported)
+- Python 3.9 or newer, **standard library only** (no `pip install`); verified with
+  Python 3.9.6 (`/usr/bin/python3` on macOS) and Python 3.12.2
+- git
+
+You do **not** need the Claude CLI, an API key, network access during the demo,
+or any of the author's private data for sections 4 to 6.
+
+## 3. Get the code
+
+The course repository is large (about 5 GB). Clone only this project folder:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse --branch final-project-swathi-e \
+    https://github.com/BESWATHI/info-7375-prompt-engineering-for-generative-ai.git fp-clone
+cd fp-clone
+git sparse-checkout set fall-2026/swathi-e/final-project
+cd fall-2026/swathi-e/final-project
+```
+
+All commands below are run from this `final-project` folder.
+
+## 4. Run the tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Expected: `Ran 204 tests` and `OK` in under a second. A few `usage: ... error:
+unrecognized arguments` lines appear while the tests run; they come from the test
+that checks the review CLI refuses `--role` and `--decision-source`, and are
+expected. Run the suite with `discover` as shown: a test file run by path cannot
+import the shared `tests/_support.py`.
+
+## 5. Run the SEEDED replay demo
+
+This runs the whole agent loop on the synthetic fixtures in `fixtures/synthetic/`
+(12 SEEDED inputs, 78 synthetic filings, hand-written FIXTURE answers instead of
+Claude) and writes the run to a new temporary folder. No model is called and no
+network or subprocess access is possible during the run.
+
+```bash
+DEMO=$(mktemp -d)
+python3 - "$DEMO" <<'EOF'
+import json, pathlib, sys
+from agent import loop
+F = pathlib.Path("fixtures/synthetic")
+m = json.loads((F / "manifest.json").read_text())
+summary = loop.run({
+    "run_id": "DEMO-1", "runs_root": sys.argv[1], "mode": "replay",
+    "inputs_path": str(F / "inputs.csv"), "inputs_sha256": m["inputs_sha256"],
+    "slim_path": str(F / "slim_synthetic.csv"), "slim_sha256": m["slim_sha256"],
+    "responses_dir": str(F / "responses"), "responses_manifest_sha256": m["responses_manifest_sha256"],
+    "seeded_expectations_path": str(F / "seeded_expectations.json"),
+    "seeded_expectations_sha256": m["seeded_expectations_sha256"],
+})
+print(json.dumps({k: summary[k] for k in ("stop_reason", "processed", "referred", "blocked", "conflicts")}, indent=2))
+EOF
+```
+
+Expected output (shortened):
+
+```text
+"stop_reason": "all_processed",
+"processed": ["001", ..., "012"],
+"referred":  ["002", "003", "004", "005", "007", "009", "011", "012"],
+"blocked":   ["002", "003"],
+"conflicts": [{"case_number": "SYN-NSG-0001", "input_ids": ["002", "003"]}]
+```
+
+Eight inputs are referred to the human-review queue: five because the independent
+check failed (002 wrong legal entity, 003 duplicate citation, 004 withdrawn filing
+used as evidence, 005 invented case number, 007 another company's filing, 012
+"no match" on truncated evidence), 009 because the answer was ambiguous, and 011
+because both answers were invalid. Input 006 (an occupation mismatch) is
+deliberately **not** caught: the checker cannot judge occupation (see
+`evaluation/FAILURE-CASES.md`). The run folder `$DEMO/DEMO-1/` contains
+`evidence/` (one sealed record per input), `review/` (one proposal per referral),
+`logs/` (`conflicts.json`, `stop.json`), `state/` and `receipts/`.
+
+## 6. Review a proposal
+
+List the queue:
+
+```bash
+python3 -m agent.review_cli --run-dir "$DEMO/DEMO-1"
+```
+
+You see `8 pending proposal(s)`, one line each, for example
+`DEMO-1-002  Northstar Analytics Inc. | Data Analyst | ambiguous | check_failed: SEEDED_UNEXPECTED_ENTITY`.
+
+Review one proposal:
+
+```bash
+python3 -m agent.review_cli --run-dir "$DEMO/DEMO-1" --proposal DEMO-1-002
+```
+
+The screen shows the whole proposal: employer, posting title, classification,
+candidate legal employers, filing counts, the cited filing, `Independent
+validation: FAILED; SEEDED_UNEXPECTED_ENTITY ...`, the uncertainty, the intended
+action and the full 64-character `Proposal fingerprint (SHA-256)`. The fingerprint
+is different on every demo run. Then you are asked three things:
+
+1. `Decision (APPROVE, REFUSE or DEFER; blank to skip):` type `REFUSE` or `DEFER`
+   (a blank line records nothing)
+2. `Reason:` type your reason
+3. `Type the full proposal fingerprint (SHA-256) to confirm:` copy the fingerprint
+   shown above it
+
+A matching fingerprint saves a receipt in `$DEMO/DEMO-1/receipts/` and prints
+`Recorded REFUSE for DEMO-1-002 at <UTC time>; status refused; receipt <id>.`
+(DEFER keeps the proposal pending.) A wrong fingerprint is rejected and nothing is
+saved. The receipt records you as the owner with `decision_source: "human"`, so
+make the decision yourself rather than piping input into the command.
+
+If you type `APPROVE` for DEMO-1-002, it is refused with
+`Rejected: validation_failed: a failed independent check cannot be approved` and
+`No decision recorded.`: a human cannot override a failed independent check
+(packet/GATES.md, G9). The rejected attempt is logged in
+`$DEMO/DEMO-1/logs/gate-errors.jsonl`.
+
+## 7. What you cannot run without the author's private data and the Claude CLI
+
+- **Live mode** (`mode: "live"`) calls `claude -p` and needs Claude Code CLI
+  version 2.1.308, the owner's explicit `--live` flag and the PASS pre-flight
+  isolation record (`tools/preflight_isolation.py`, run 20261217T031005Z), which
+  stays outside the repository. Without them the loop refuses live mode before
+  creating anything.
+- **The real development and held-out runs** need the slim DOL extract
+  (553,859 rows), the selection files `dev.csv` and `heldout.csv` and the reference
+  labels. These are kept outside the repository (packet/DATA-BOUNDARY.md section
+  8): the extract is labelled personal because employer names can be people's
+  names, the selection files stay outside during development and evaluation, and
+  the labels are private. `config/manifest.json` records their SHA-256 values, and the real runs
+  refuse any file that does not match.
+- **Rebuilding the extract** (`tools/build_slim.py`) needs the four raw DOL Excel
+  files, which must be downloaded by hand from dol.gov; **splitting the labels**
+  (`tools/split_labels.py`) needs the frozen `LABELS.csv`.
+
+## 8. Where the evidence is
+
+| File | What it records |
+|---|---|
+| `packet/BRIEF.md`, `packet/PREMORTEM.md`, `PREDICTIONS.md` | the brief, the predicted failure and the predictions with their recorded outcomes |
+| `packet/PLAN.md` | the plan, build decisions (section 8), test clarifications (9) and scoring rules (10, 11) |
+| `packet/ACTION-SURFACE.md`, `packet/GATES.md`, `packet/DATA-BOUNDARY.md` | what the agent may read, write and send; the gate contract; the data boundary |
+| `evaluation/SELECTION-RULE.md`, `evaluation/SPLIT-FREEZE.md` | how the 60 employers were chosen and split 20/40, with hashes |
+| `evaluation/LABELLING-GUIDE.md`, `evaluation/LABEL-FREEZE.md`, `evaluation/LABEL-SPLIT.md` | how labels were made, frozen and split (hashes only, no rows) |
+| `evaluation/DEV-1-RESULTS.md`, `evaluation/IMPLEMENTATION-FREEZE.md` | development results, the no-tuning decision and the frozen code hashes |
+| `evaluation/HELDOUT-1-RESULTS.md` | the single held-out run: scores and the 3x3 comparison |
+| `evaluation/GATE-DECISIONS.md` | the owner's real-clock APPROVE, DEFER and REFUSE receipts |
+| `evaluation/FAILURE-CASES.md` | the five failure cases and the controlled failure with recovery |
+| `agent/PROVENANCE.md` | which code was copied from earlier assignments and what changed |
+| `fixtures/synthetic/README.md`, `fixtures/synthetic-recovery/README.md`, `evaluation/fixtures/README.md` | the SEEDED test data |
