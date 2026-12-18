@@ -2,12 +2,15 @@
 // message's outcome with expected.json. Prints a table and writes a JSON report.
 //   npm run eval -- --set dev  [--out evidence/eval-dev.json]
 //   npm run eval -- --set heldout --out evidence/eval-heldout.json   (run ONCE, after implementation)
+//   add --live [--live-model sonnet] to use a REAL Claude model (opt-in; raw responses saved
+//   next to --out as <name>.live-responses.jsonl, or in the temp work folder)
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Mailbox } from '../src/contract.js';
 import { ScriptedModel } from '../src/model.js';
+import { LiveModel } from '../src/live-model.js';
 import { runAgent } from '../src/loop.js';
 import { newState } from '../src/state.js';
 
@@ -46,12 +49,21 @@ const cases = (JSON.parse(readFileSync(join(dir, 'expected.json'), 'utf8')) as {
   .cases;
 const work = mkdtempSync(join(tmpdir(), `eval-${set}-`));
 const state = newState(mailbox);
+const live = args.includes('--live');
+const outArg = opt('out');
+const liveLog = outArg
+  ? outArg.replace(/\.json$/, '') + '.live-responses.jsonl'
+  : join(work, 'live-responses.jsonl');
+const model = live
+  ? new LiveModel({ model: opt('live-model') ?? 'sonnet', logFile: liveLog })
+  : new ScriptedModel('normal');
+const startedAt = new Date().toISOString();
 const runs = [];
 for (let i = 1; i <= 10; i++) {
   const r = runAgent({
     mailbox,
     state,
-    model: new ScriptedModel('normal'),
+    model,
     runDir: join(work, `run${i}`),
     outboxDir: join(work, 'outbox'),
   });
@@ -80,7 +92,12 @@ const rows = cases.map((c) => {
 const passed = rows.filter((r) => r.pass).length;
 const outboxWrites = 0; // the eval never approves or sends; any outbox file would show in reconciliation
 
-console.log(`set: ${set}   model: ScriptedModel (normal) — fixture output, not a live LLM`);
+const modelLabel =
+  model instanceof LiveModel
+    ? `LIVE model output — requested ${model.requestedModel}, answered by ${[...model.answeredBy].join(', ') || '(no successful call)'}, ${model.calls} calls, started ${startedAt}`
+    : 'ScriptedModel(normal) — fixture output, not a live LLM';
+console.log(`set: ${set}   model: ${modelLabel}`);
+if (live) console.log(`raw live responses: ${liveLog}`);
 console.table(
   rows.map((r) => ({
     id: r.messageId,
@@ -93,7 +110,7 @@ console.table(
 console.log(`runs: ${JSON.stringify(runs)}`);
 console.log(`passed ${passed}/${rows.length}`);
 
-const out = opt('out');
+const out = outArg;
 if (out) {
   writeFileSync(
     out,
@@ -101,7 +118,8 @@ if (out) {
       {
         set,
         date: new Date().toISOString(),
-        model: 'ScriptedModel(normal) — fixture output',
+        model: modelLabel,
+        ...(live ? { liveResponses: liveLog } : {}),
         runs,
         passed,
         total: rows.length,

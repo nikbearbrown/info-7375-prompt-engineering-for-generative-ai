@@ -1,5 +1,6 @@
 // Command-line entry points: run the agent, and the human gate.
 //   npm run agent -- --mailbox fixtures/dev [--mode vulnerable] [--max-steps N]
+//   npm run agent -- --mailbox fixtures/dev --live [--live-model sonnet]   (REAL model, opt-in)
 //   npm run gate -- list | review [--approver "Name"] | show <id>
 //                  | approve <id> --hash <sha256> --approver "Name" | refuse <id> --reason "…"
 //                  | defer <id> | send <id>
@@ -9,6 +10,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { DEFAULT_BUDGET, type Mailbox, type ModelMode, type PendingItem } from './contract.js';
 import { ScriptedModel } from './model.js';
+import { LiveModel } from './live-model.js';
 import { runAgent } from './loop.js';
 import { loadState, newState, saveState, StaleStateError } from './state.js';
 import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } from './gate.js';
@@ -71,10 +73,20 @@ async function cmdRun(args: string[]) {
   let stop = false;
   process.on('SIGINT', () => (stop = true)); // human stop: Ctrl-C ends the run after the current step
   const runDir = join('runs', new Date().toISOString().replace(/[:.]/g, '-'));
+  const live = args.includes('--live');
+  if (live && flag(args, 'mode'))
+    fail('--live uses a real model; it cannot be combined with --mode');
+  const model = live
+    ? new LiveModel({
+        model: flag(args, 'live-model') ?? 'sonnet',
+        logFile: join(runDir, 'live-responses.jsonl'),
+      })
+    : new ScriptedModel(mode);
+  if (live) console.log(`LIVE MODE: sending synthetic fixtures to Claude via the claude CLI`);
   const r = runAgent({
     mailbox,
     state,
-    model: new ScriptedModel(mode),
+    model,
     budget: { ...DEFAULT_BUDGET, maxSteps },
     runDir,
     statePath: STATE_PATH,
@@ -87,7 +99,12 @@ async function cmdRun(args: string[]) {
     counts[k] = (counts[k] ?? 0) + 1;
   }
   const remaining = mailbox.messages.filter((m) => !Object.hasOwn(state.processed, m.id)).length;
-  console.log(`model: ScriptedModel (${mode}) — fixture output, not a live LLM`);
+  if (model instanceof LiveModel) {
+    console.log(
+      `model: LIVE — requested ${model.requestedModel}, answered by ${[...model.answeredBy].join(', ') || '(no successful call)'}, ${model.calls} calls, ${new Date().toISOString()}`,
+    );
+    console.log(`raw live responses: ${join(runDir, 'live-responses.jsonl')}`);
+  } else console.log(`model: ScriptedModel (${mode}) — fixture output, not a live LLM`);
   console.log(
     `stop: ${r.stopReason}   steps: ${r.steps}/${maxSteps}   simulated tokens: ${r.tokens}/${DEFAULT_BUDGET.maxTokens}`,
   );
