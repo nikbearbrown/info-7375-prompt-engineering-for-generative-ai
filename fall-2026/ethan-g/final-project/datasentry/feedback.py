@@ -1,5 +1,6 @@
 """Clean-copy feedback (CONTRACT.md section 8, option A): which of the checks' rules flag rows of the development clean
-copy, and how many, plus column-level failures and crashes. Counts only, never row numbers, and nothing about planted
+copy, and how many (each rule named by its column and check, since two columns can share a check name), plus
+column-level failures and crashes. Counts only, never row numbers, and nothing about planted
 defects. The same content explain_clean.py gave the November runs, for any clean copy.
 """
 import importlib.util
@@ -33,10 +34,12 @@ def clean_flags(checks, clean):
     except SchemaErrors as e:
         fc = e.failure_cases
         rows = fc[fc["index"].notna()]
-        per = rows.groupby("check")["index"].nunique().sort_values(ascending=False)
+        rows = rows.assign(column=rows["column"].where(rows["column"].notna() & (rows["schema_context"] == "Column"),
+                                                       "the whole table"))
+        per = rows.groupby(["column", "check"])["index"].nunique().sort_values(ascending=False)
         col = fc[fc["index"].isna()]
         return {"distinct_rows_flagged": int(rows["index"].nunique()),
-                "per_rule": [{"check": str(k), "rows": int(n)} for k, n in per.items()],
+                "per_rule": [{"column": str(c), "check": str(k), "rows": int(n)} for (c, k), n in per.items()],
                 "column_level": [{"column": str(r["column"]), "check": str(r["check"]), "failure": str(r["failure_case"])[:200]}
                                  for _, r in col.iterrows()]}
     except Exception as e:

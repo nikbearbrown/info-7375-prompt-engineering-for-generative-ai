@@ -159,7 +159,7 @@ def round_prompt(rnd, flags):
              f"known to be good."]
     if n:
         parts.append(f"Your checks rejected {n} of those normal rows. How many each rule rejected:\n" +
-                     "\n".join(f"- {r['check']}: {r['rows']}" for r in per))
+                     "\n".join(f"- {r['column'] + ': ' if r.get('column') else ''}{r['check']}: {r['rows']}" for r in per))
     if col:
         parts.append("These rules failed on the clean copy as a whole instead of returning a result:\n" +
                      "\n".join(f"- '{c['check']}' on {c['column']}: {c['failure']}" for c in col))
