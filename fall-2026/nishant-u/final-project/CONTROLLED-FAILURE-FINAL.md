@@ -1,7 +1,8 @@
 # CONTROLLED FAILURE (final project): an approved posting closes before apply
 
-**Status: prepared by Claude Code on 2026-12-18, NOT run.** Nobody has made a proposal, approval or live
-request for this yet. Every command below is for Nishant U to run. The JS5 controlled failure is a separate,
+**Status (2026-12-18 UTC): steps 1–3 done, the trigger (step 4) NOT run.** Steps prepared by Claude Code on
+2026-12-18. Nishant U reviewed on the page and approved a 2-posting batch as `d-2026-12-17-01`; Claude Code
+took the step-3 snapshot. No live request has been sent. Step 4 is for Nishant U to run. The JS5 controlled failure is a separate,
 earlier record ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)).
 
 The failure under test is [CONTRACT-FINAL.md](CONTRACT-FINAL.md) item 1, in Nishant U's words: "If an
@@ -52,30 +53,52 @@ typed in the copy only, apply without `--live`, and apply with a SIMULATED repla
   Dec 12 list's. If it differs, every Greenhouse posting would show `changed: text`, a false alarm. If
   that happens, record it as found; don't explain it away.
 
+## The batch under test (what actually happened before the trigger)
+
+| When (UTC) | What | Record |
+|---|---|---|
+| 2026-12-18 04:18:44 | Proposal `41ef3f46…`: 22 entries; the 8-entry batch above, fingerprint `3dcd4235…` | `approved/proposals/2026-12-12-r7-live-41ef3f465d52.json` |
+| 2026-12-18 04:38:56 | Nishant U refused 6 of those 8 on the review page: "Requires more than 3 years of experience (my rubric: more than 3 years is not fit)". Not refused: #4 `greenhouse:faire:8618124002`, #5 `greenhouse:instacart:7793089` | `approved/outcomes.jsonl` (commit `35ef599d`) |
+| 2026-12-18 04:39:28 | Proposal `9c1be03e…`: 16 entries (the 6 refusals and faire 8623235002 excluded). With `--budget 2` the batch is exactly #4 and #5, fingerprint `81f0f23c…` | `approved/proposals/2026-12-12-r7-live-9c1be03e8f90.json` |
+| 2026-12-18 04:42:28 | Nishant U approved that batch on the review page (port 5050) as `d-2026-12-17-01`, budget 2, typed prefix `81f0f23cb6d2`. The record's `opened_keys` and `views` are empty: the page logged no "Full posting text" opens | `approved/decisions/d-2026-12-17-01.json` |
+| 2026-12-18 04:43:15 | Step-3 snapshot in `runs/scratch-cf-fallback/` (git-ignored); decision, proposal, outcomes and memory byte-identical to the real ones; no `approved/d-2026-12-17-01.md` | sha256 below |
+
+Snapshot sha256 (same in the real root at snapshot time):
+`ee2e06c8…652d0f` decision, `1c37e4bf…f0479e` proposal `9c1be03e`, `c6ad80b3…f5138d` outcomes.jsonl,
+`6ce9b673…a23f2b` memory.json.
+
+**What this changes for the re-check:** both approved postings are Greenhouse, so the live re-check sends
+**2 per-job GETs and no Ashby list GET** (of W-GH's 6 checks and 1 retry). The dry-run figures above
+(8 entries, 7 requests) were for the 8-entry batch. With 2 postings instead of 8 there are fewer chances
+that one has closed; if neither has, step 6 is the labelled SIMULATED fallback. The per-job text caveat
+above still applies to both.
+
 ## Steps
 
 Run from `fall-2026/nishant-u/final-project` in Git Bash. Check that there is no `PAUSE` file and that
 `git status` shows nothing staged.
 
-**1. A fresh proposal from the Dec 12 data** (writes `approved/proposals/…json`; a proposal authorizes
+**1. A fresh proposal from the Dec 12 data** (done: `41ef3f46`, then `9c1be03e` after the refusals; writes `approved/proposals/…json`; a proposal authorizes
 nothing; it expires 48 hours after you create it):
 
 ```bash
 python -m agent5 propose --run-id 2026-12-12-r7-live
 ```
 
-**2. Review on the local page** (127.0.0.1 only; it prints its local URL and stops after one decision per
-session):
+**2. Review on the local page** (done: refusal of 6, then approval `d-2026-12-17-01`; 127.0.0.1 only; it
+prints its local URL and stops after one decision per session). Port 8765 is blocked on Nishant U's Windows
+machine, so 5050 was used:
 
 ```bash
-python -m agent5 review-page --proposal approved/proposals/2026-12-12-r7-live-<fp12>.json --port 8765
+python -m agent5 review-page --proposal approved/proposals/2026-12-12-r7-live-41ef3f465d52.json --port 5050
+python -m agent5 review-page --proposal approved/proposals/2026-12-12-r7-live-9c1be03e8f90.json --budget 2 --port 5050
 ```
 
 Or in the terminal instead: `python -m agent5 review --proposal <file>`, then
 `python -m agent5 approve --proposal <file> --decision-id d-2026-12-<DD>-01 --approver "Nishant U" --typed-prefix <12 chars>`.
 Approving, refusing or deferring is your decision.
 
-**3. Snapshot for the fallback, before any apply** (the folder is git-ignored; an apply consumes the
+**3. Snapshot for the fallback, before any apply** (done 2026-12-18 04:43:15 UTC; the folder is git-ignored; an apply consumes the
 decision, so the fallback needs an unconsumed copy):
 
 ```bash
@@ -84,22 +107,22 @@ cp -r memory approved data config PLAN.md runs/scratch-cf-fallback/
 cp -r runs/2026-12-12-r7-live runs/scratch-cf-fallback/runs/
 ```
 
-**4. The trigger: apply with the live re-check** (sends at most 7 GET requests; when to run it is your
-choice, within the 48 hours):
+**4. The trigger: apply with the live re-check** (sends 2 GET requests, at most 3 with the one retry; when
+to run it is your choice, before proposal `9c1be03e` expires at 2026-12-20 04:39 UTC):
 
 ```bash
-python -m agent5 apply --decision d-2026-12-<DD>-01 --live
+python -m agent5 apply --decision d-2026-12-17-01 --live
 ```
 
 | What apply prints | What it means |
 |---|---|
-| `refused by the live re-check`, `recheck_gone`, a key with `http_status` 404/410 (or missing from the Poshmark list) | An approved posting closed. The failure happened and the check caught it |
+| `refused by the live re-check`, `recheck_gone`, a key with `http_status` 404/410 | An approved posting closed. The failure happened and the check caught it |
 | `recheck_changed` | A posting's title, location or text differs from the approved entry (see the text caveat above) |
 | `recheck_unverified` | Something could not be confirmed (3xx, 403, 429, a 5xx after the one retry, or the budget) |
 | `approved/d-…md` written | Nothing closed or changed. The failure did not occur live; go to step 6 if you want the SIMULATED fallback |
 
 Every outcome is appended to `approved/outcomes.jsonl` with the re-check's per-posting results. Save the
-terminal output under `runs/2026-12-<DD>-controlled-failure/`.
+terminal output under `runs/2026-12-18-controlled-failure/` (the UTC date of the run; use the actual date).
 
 **5. Reviewed recovery** (only after a refusal). The refusal says "Require a fresh review and approval". One
 path, using existing commands: a new live run (up to 10 GETs; updates the real memory and notes), a new
@@ -108,7 +131,7 @@ proposal, a review, a decision, and `apply --live`:
 ```bash
 python -m agent5 run --live --run-id 2026-12-<DD>-r8-live --label "controlled-failure recovery"
 python -m agent5 propose --run-id 2026-12-<DD>-r8-live
-python -m agent5 review-page --proposal approved/proposals/2026-12-<DD>-r8-live-<fp12>.json --port 8765
+python -m agent5 review-page --proposal approved/proposals/2026-12-<DD>-r8-live-<fp12>.json --port 5050
 python -m agent5 apply --decision d-2026-12-<DD>-02 --live
 ```
 
@@ -121,14 +144,15 @@ the tool has no default.
 
 ```bash
 python -m agent5.replay_fallback --root runs/scratch-cf-fallback \
-  --proposal runs/scratch-cf-fallback/approved/proposals/2026-12-12-r7-live-<fp12>.json \
-  --gone <KEY CHOSEN BY NISHANT> --out runs/scratch-cf-fallback/replay-SIMULATED
-python -m agent5 --root runs/scratch-cf-fallback apply --decision d-2026-12-<DD>-01 \
+  --proposal runs/scratch-cf-fallback/approved/proposals/2026-12-12-r7-live-9c1be03e8f90.json --budget 2 \
+  --gone <KEY CHOSEN BY NISHANT: greenhouse:faire:8618124002 or greenhouse:instacart:7793089> \
+  --out runs/scratch-cf-fallback/replay-SIMULATED
+python -m agent5 --root runs/scratch-cf-fallback apply --decision d-2026-12-17-01 \
   --recheck-replay runs/scratch-cf-fallback/replay-SIMULATED/manifest.json
 ```
 
 Then copy `replay-SIMULATED/`, the last line of `runs/scratch-cf-fallback/approved/outcomes.jsonl` and the
-terminal output into `runs/2026-12-<DD>-controlled-failure-SIMULATED/`. A refusal there shows that the
+terminal output into `runs/2026-12-18-controlled-failure-SIMULATED/` (use the actual date). A refusal there shows that the
 check works on a replayed 404. It is not evidence that any posting closed.
 
 ## Results (written after the trigger)
