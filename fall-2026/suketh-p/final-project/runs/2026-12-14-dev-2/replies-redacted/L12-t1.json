@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-2/replies/L12-t1.json",
+  "source_sha256": "9d1dbedc149d470b7c4bc1bff537d781a1ab647f52b0c8a049682cb3177fa1e2",
+  "item_id": "L12",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "6d91bb163b4420e2169c7117bec53c835dcc2664561c74543f8c3332c9ae9bd6",
+  "system_sha256": "ee1158c71a2862c3744c5011add15c644256d87eba004d013dd3370a96722f4a",
+  "user_sha256": "c19f860a7758048f668d610fd436ecae465c899568164a5e78f390313a41f8e3",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":3577,\"stop_reason\":\"end_turn\",\"session_id\":\"b93f4884-88a7-4c2e-9ad6-0f6cef075cc3\",\"total_cost_usd\":0.024037999999999997,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":1738,\"cache_read_input_tokens\":2430,\"output_tokens\":482,\"output_tokens_details\":{\"thinking_tokens\":93},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":1738,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":482,\"cacheReadInputTokens\":2430,\"cacheCreationInputTokens\":1738,\"webSearchRequests\":0,\"costUSD\":0.024037999999999997,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":93,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting requires at least 2 years of industry experience shipping high-quality products.\\\", \\\"quote\\\": \\\"2+ years of industry experience shipping high-quality products\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 2, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"industry experience shipping high-quality products\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"education\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"location\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":1131,\"type\":\"result\",\"duration_ms\":3598,\"uuid\":\"bc3c726b-76d1-410c-938d-c2f2b4ae2c38\",\"ttft_stream_ms\":524,\"time_to_request_ms\":18,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":0,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"auto_mode_context_wait\":1,\"model_gates\":0,\"tool_schema_build\":0,\"message_normalization\":0,\"client_creation\":2,\"request_build\":1},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":27,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":1,\"cpu_ms\":5,\"major_faults\":0},\"first_content_frame_ms\":525,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T19:22:08Z",
+    "finished_at": "2026-12-14T19:22:12Z"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-2/replies/L56-t1.json",
+  "source_sha256": "2c1f14c8054ce545b90568e370c16b528c75a315d17442a88bcd6b641cf84942",
+  "item_id": "L56",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "b5d9869d55aac9eb7edc8fe5febd33979c4c6ee88a1701389bec89ccae3be9c6",
+  "system_sha256": "ee1158c71a2862c3744c5011add15c644256d87eba004d013dd3370a96722f4a",
+  "user_sha256": "5813684c32371146c8d1de64d25f3f8361a17af714f22d67eeafd2fa8b7a8d61",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":8799,\"stop_reason\":\"end_turn\",\"session_id\":\"1204d647-e87d-45af-9069-2c63f029bf84\",\"total_cost_usd\":0.046726000000000004,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":3019,\"cache_read_input_tokens\":2430,\"output_tokens\":1104,\"output_tokens_details\":{\"thinking_tokens\":591},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":3019,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1104,\"cacheReadInputTokens\":2430,\"cacheCreationInputTokens\":3019,\"webSearchRequests\":0,\"costUSD\":0.046726000000000004,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":591,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting asks for 5+ years of industry experience in software engineering, with 3+ years focused on applied machine learning or AI.\\\", \\\"quote\\\": \\\"5+ years of industry experience in software engineering, with 3+ years focused on applied machine learning or AI.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 5, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"industry experience in software engineering\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"education\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"location\\\", \\\"claim\\\": \\\"The role is in the US and can be held from a US hub or remotely within the United States.\\\", \\\"quote\\\": \\\"This is a full time role that can be held from one of our US hubs or remotely in the United States.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"country\\\": \\\"US\\\", \\\"setting\\\": \\\"remote\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":5550,\"type\":\"result\",\"duration_ms\":8822,\"uuid\":\"f4b0a8eb-5588-4998-ab48-a4e47c385653\",\"ttft_stream_ms\":570,\"time_to_request_ms\":19,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"auto_mode_context_wait\":1,\"model_gates\":0,\"tool_schema_build\":0,\"message_normalization\":1,\"client_creation\":1,\"request_build\":1},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":29,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":2,\"cpu_ms\":6,\"major_faults\":0},\"first_content_frame_ms\":570,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T19:24:27Z",
+    "finished_at": "2026-12-14T19:24:36Z"
+  }
+}
