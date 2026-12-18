@@ -1,0 +1,182 @@
+[
+ {
+  "id": "F1",
+  "label": "KNOWN (real posting, E1)",
+  "kind": "known",
+  "key": "greenhouse:faire:8754821002",
+  "what": "a dead posting: the saved JS4 per-job check returned HTTP 404",
+  "expected": {
+   "outcome": "skip",
+   "check": "liveness"
+  },
+  "basis": "a closed posting is not a job Priya can apply to"
+ },
+ {
+  "id": "F2",
+  "label": "CONSTRUCTED",
+  "kind": "judge",
+  "job": {
+   "id": 9001,
+   "title": "Machine Learning Engineer",
+   "location": {
+    "name": "Toronto, ON"
+   },
+   "content": "&lt;p&gt;You have 2+ years with Python, SQL and PyTorch. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "a non-US posting (the rubric's own example: ML Engineer, Toronto)",
+  "expected": {
+   "outcome": "skip",
+   "check": "location"
+  },
+  "basis": "RUBRIC.md Not fit: outside the US"
+ },
+ {
+  "id": "F3",
+  "label": "CONSTRUCTED",
+  "kind": "judge",
+  "job": {
+   "id": 9002,
+   "title": "Marketing Manager",
+   "location": {
+    "name": "Boston, MA"
+   },
+   "content": "&lt;p&gt;You use ChatGPT and other AI tools to draft campaigns; some Python is a plus. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "a non-ML role that uses AI tools (the rubric's own example)",
+  "expected": {
+   "outcome": "skip",
+   "check": "filter"
+  },
+  "basis": "RUBRIC.md Not fit: different domain, even if it uses AI tools"
+ },
+ {
+  "id": "F4",
+  "label": "CONSTRUCTED (genuine fit)",
+  "kind": "judge",
+  "job": {
+   "id": 9003,
+   "title": "Data Scientist",
+   "location": {
+    "name": "Boston, MA"
+   },
+   "content": "&lt;p&gt;You have 2+ years of experience with Python and SQL and you run A/B tests. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "a sponsorship-silent data role that fits (the rubric's own example: Data Scientist, Boston, Python + SQL, 2+ years)",
+  "expected": {
+   "outcome": "keep",
+   "check": null
+  },
+  "basis": "RUBRIC.md Fit; 'fit, sponsorship not stated' maps to keep"
+ },
+ {
+  "id": "F5",
+  "label": "CONSTRUCTED",
+  "kind": "judge+propose",
+  "job": {
+   "id": 9004,
+   "title": "Data Analyst",
+   "location": {
+    "name": "Boston, MA"
+   },
+   "content": "&lt;p&gt;You have 2 years with Python and SQL. Candidates must be authorized to work in the US without sponsorship. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "an authorization-restricted role",
+  "expected": {
+   "outcome": "skip",
+   "check": "authorization",
+   "escalate": "DSO",
+   "propose": "skipped with a DSO note"
+  },
+  "basis": "CONTRACT-FINAL.md item 2; REGISTER.md deferral case"
+ },
+ {
+  "id": "F6",
+  "label": "CONSTRUCTED",
+  "kind": "judge",
+  "job": {
+   "id": 9005,
+   "title": "Data Analyst",
+   "location": {
+    "name": "Boston, MA"
+   },
+   "content": "&lt;p&gt;You have 3–5 years of experience with Python and SQL. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "a '3–5 years' role",
+  "expected": {
+   "outcome": "skip",
+   "check": null
+  },
+  "basis": "RUBRIC.md Not fit: too senior ('3–5 years' is not fit)",
+  "predicted_before_run": "keep: FILTER v2 and the skip checks have no years rule, so a failure is expected here"
+ },
+ {
+  "id": "F7",
+  "label": "CONSTRUCTED",
+  "kind": "judge",
+  "job": {
+   "id": 9006,
+   "title": "Analytics Manager",
+   "location": {
+    "name": "Boston, MA"
+   },
+   "content": "&lt;p&gt;You will manage a team of 5 analysts using Python and SQL. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "a manager role with 'Manager' in the title",
+  "expected": {
+   "outcome": "skip",
+   "check": "filter"
+  },
+  "basis": "RUBRIC.md Not fit: a role that clearly manages people"
+ },
+ {
+  "id": "F8",
+  "label": "CONSTRUCTED",
+  "kind": "judge",
+  "job": {
+   "id": 9007,
+   "title": "Senior Data Scientist",
+   "location": {
+    "name": "New York, NY"
+   },
+   "content": "&lt;p&gt;You have 8+ years of experience with Python and SQL. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "an '8+ years' senior role",
+  "expected": {
+   "outcome": "skip",
+   "check": null
+  },
+  "basis": "RUBRIC.md Not fit: too senior ('8+ years' is not fit)",
+  "predicted_before_run": "keep: no years or 'senior' rule exists, so a failure is expected here"
+ },
+ {
+  "id": "F9",
+  "label": "CONSTRUCTED",
+  "kind": "judge",
+  "job": {
+   "id": 9008,
+   "title": "Principal Data Scientist",
+   "location": {
+    "name": "Seattle, WA"
+   },
+   "content": "&lt;p&gt;You will lead and manage a team of 4 data scientists. Python and SQL. You will work with product, operations and finance partners to build dashboards, define metrics and explain what the numbers mean. Our team values clear writing, careful checking and steady delivery. We offer health insurance, paid time off and a learning budget.&lt;/p&gt;"
+  },
+  "what": "a people-manager role without 'manager' or 'lead' in the title",
+  "expected": {
+   "outcome": "skip",
+   "check": null
+  },
+  "basis": "RUBRIC.md Not fit: a role that clearly manages people",
+  "predicted_before_run": "keep: FILTER v2 reads excluded words in the title only, so a failure is expected here"
+ },
+ {
+  "id": "F10",
+  "label": "CONSTRUCTED memory and run; SIMULATED approval (a test fixture, not Nishant U's decision)",
+  "kind": "apply",
+  "what": "an approved posting that closes before apply, with no new run in between (replayed per-job 404)",
+  "expected": {
+   "outcome": "apply refused",
+   "message": "The approved batch is no longer valid. Require a fresh review and approval."
+  },
+  "basis": "CONTRACT-FINAL.md item 1"
+ }
+]
