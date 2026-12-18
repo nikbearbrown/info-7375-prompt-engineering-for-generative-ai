@@ -1,6 +1,6 @@
 # STRANGER-RUN — Final Project (nishant-u)
 
-**Status: tested from a clean clone by Claude Code on 2026-12-18 (at `824aaa5a`, and again at `e7076fd7` after the final audit); stranger run TO BE DONE.**
+**Status: tested from a clean clone by Claude Code on 2026-12-18 (at `824aaa5a`, and again at `e7076fd7` after the final audit); no stranger run.**
 
 Claude Code helped build this project, so this test is not a stranger run. It checks that the README works
 from a fresh clone on one machine. It cannot show where a person new to the project gets stuck.
@@ -73,6 +73,5 @@ command, and any machine other than this one.
 
 ## The stranger run
 
-**TO BE DONE**: who ran it (a classmate, a friend or a TA who did not help build it), on what machine, what
-they did, where they got stuck, and what you changed. If nobody is available, say so here. The clean-clone
-test above is then the fallback the brief allows.
+"No stranger was available before the deadline; I relied on Claude Code's two clean-clone tests" (Nishant U,
+2026-12-18). The records of both tests are above.

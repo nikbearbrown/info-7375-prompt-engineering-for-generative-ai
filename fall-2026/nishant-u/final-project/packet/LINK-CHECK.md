@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:31:35Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:44:17Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-196 links: 196 ok, 0 broken
+200 links: 200 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -68,7 +68,10 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | audit-note.md:295 | `../DELIBERATE-FAILURES.md` | ok | file |
 | audit-note.md:297 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
 | audit-note.md:299 | `../EVALUATION-FINAL.md` | ok | file |
-| audit-note.md:305 | `../README.md#sign-off--final-project` | ok | section #sign-off--final-project |
+| audit-note.md:307 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| audit-note.md:307 | `../RUBRIC.md` | ok | file |
+| audit-note.md:308 | `artifact.md` | ok | file |
+| audit-note.md:311 | `../README.md#sign-off--final-project` | ok | section #sign-off--final-project |
 | brief.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | brief.md:7 | `LINK-CHECK.md` | ok | file |
 | brief.md:13 | `../REGISTER.md#data` | ok | section #data, 1 quoted text(s) found |
@@ -198,7 +201,8 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | transfer-reflection.md:29 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
 | transfer-reflection.md:29 | `../EVALUATION.md#disagreements-stated-plainly` | ok | section #disagreements-stated-plainly |
 | transfer-reflection.md:29 | `../CLAIMS.md#the-orphan-claim-removed-by-narrowing` | ok | section #the-orphan-claim-removed-by-narrowing |
+| transfer-reflection.md:44 | `../README.md#the-drivers-seat` | ok | section #the-drivers-seat |
 | transfer-reflection.md:48 | `../EVALUATION-FINAL.md` | ok | file |
-| transfer-reflection.md:51 | `../EVALUATION-FINAL.md` | ok | file |
-| transfer-reflection.md:52 | `../DELIBERATE-FAILURES.md` | ok | file |
-| transfer-reflection.md:52 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| transfer-reflection.md:53 | `../EVALUATION-FINAL.md` | ok | file |
+| transfer-reflection.md:54 | `../DELIBERATE-FAILURES.md` | ok | file |
+| transfer-reflection.md:54 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
