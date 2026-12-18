@@ -212,6 +212,28 @@ def log_apply(root, now, decision_id, result, reasons, fresh_fingerprint=None, r
     return rec
 
 
+# --- recording an approval decision (shared by `approve` and the review page) ---------------------------
+def record_approval(root, proposal, proposal_file, decision_id, approver, typed_prefix, budget, now, extra=None):
+    """Record a decision against the batch as reviewed: approved/decisions/<id>.json, bound to the batch
+    fingerprint shown and the prefix typed. Writes no approved/<id>.md (apply does). `extra` adds fields
+    (the review page: shown_on, page_fingerprint, views, opened_keys). Raises ValueError for an unsafe id
+    and FileExistsError if the id is already recorded."""
+    _aware(now)
+    if not safe_id(decision_id):
+        raise ValueError(f"decision_id {decision_id!r} is not a safe file name")
+    shown = attention.batch(proposal, budget)
+    decision = {"decision_id": decision_id, "approved": True, "approver": approver,
+                "typed_prefix": typed_prefix, "fingerprint": fingerprint(shown),
+                "proposal_fingerprint": fingerprint(proposal),
+                "recorded_at": now.isoformat(), "proposal_file": str(proposal_file),
+                "run_id": proposal["run_id"], "created_at": proposal["created_at"],
+                "budget": budget, "batch_keys": [e["key"] for e in shown["entries"]]}
+    decision.update(extra or {})
+    rec = approved_dir(root) / "decisions" / f"{decision_id}.json"
+    consume(rec, json.dumps(decision, indent=2, sort_keys=True) + "\n")
+    return rec, decision
+
+
 # --- the other outcomes --------------------------------------------------------------------------
 def _require_him(who):
     if not (isinstance(who, str) and who == APPROVER):

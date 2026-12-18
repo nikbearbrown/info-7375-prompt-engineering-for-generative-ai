@@ -78,20 +78,11 @@ def cmd_review(a):
 def cmd_approve(a):
     """Record my decision against the batch as I reviewed it: approved/decisions/<id>.json, bound to the
     batch fingerprint I was shown and the prefix I typed. Writes no approved/<id>.md; apply does that."""
-    if not gate.safe_id(a.decision_id):
-        sys.exit(f"not recorded: decision_id {a.decision_id!r} is not a safe file name")
-    shown_proposal = _load(a.proposal)
-    shown = attention.batch(shown_proposal, a.budget)
-    now = _now(a.now)
-    decision = {"decision_id": a.decision_id, "approved": True, "approver": a.approver,
-                "typed_prefix": a.typed_prefix, "fingerprint": gate.fingerprint(shown),
-                "proposal_fingerprint": gate.fingerprint(shown_proposal),
-                "recorded_at": now.isoformat(), "proposal_file": str(a.proposal),
-                "run_id": shown_proposal["run_id"], "created_at": shown_proposal["created_at"],
-                "budget": a.budget, "batch_keys": [e["key"] for e in shown["entries"]]}
-    rec = gate.approved_dir(a.root) / "decisions" / f"{a.decision_id}.json"
     try:
-        gate.consume(rec, json.dumps(decision, indent=2, sort_keys=True) + "\n")
+        rec, decision = gate.record_approval(a.root, _load(a.proposal), a.proposal, a.decision_id, a.approver,
+                                             a.typed_prefix, a.budget, _now(a.now))
+    except ValueError as e:
+        sys.exit(f"not recorded: {e}")
     except FileExistsError:
         sys.exit(f"not recorded: a decision {a.decision_id!r} is already recorded")
     _print({"outcome": "decision recorded (nothing applied yet)", "decision": str(rec.relative_to(a.root)),
@@ -159,6 +150,12 @@ def cmd_apply(a):
     gate.log_apply(a.root, now, a.decision, "approved", [], **log)
     _print({"outcome": "approved", "file": str(Path(path).relative_to(a.root)),
             "fingerprint": decision["fingerprint"], "at": now.isoformat(), "logged": "approved/outcomes.jsonl"})
+
+
+def cmd_review_page(a):
+    """CONTRACT-FINAL.md item 3: the local review page (agent5.review_page), 127.0.0.1 only."""
+    from agent5 import review_page
+    review_page.serve(a.root, a.proposal, a.budget, a.port)
 
 
 # --- refuse / defer / escalate / revoke ------------------------------------------------------------
@@ -284,6 +281,12 @@ def main(argv=None):
     p.add_argument("--proposal", required=True)
     p.add_argument("--budget", type=int, default=attention.BUDGET)
     p.set_defaults(fn=cmd_review)
+
+    p = sub.add_parser("review-page", help="serve the local review page for a proposal (127.0.0.1 only)")
+    p.add_argument("--proposal", required=True)
+    p.add_argument("--budget", type=int, default=attention.BUDGET)
+    p.add_argument("--port", type=int, default=0, help="0 picks a free port")
+    p.set_defaults(fn=cmd_review_page)
 
     p = sub.add_parser("approve", help="record my decision on the reviewed batch (writes no shortlist)")
     p.add_argument("--proposal", required=True)
