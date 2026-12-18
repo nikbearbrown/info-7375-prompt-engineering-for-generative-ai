@@ -147,6 +147,18 @@ class CommandLineTest(unittest.TestCase):
         self.assertIn("js3", printed)
         self.assertFalse((self.root / "eval").exists())
 
+    def test_a_capture_without_its_raw_answers_is_refused_and_nothing_is_written(self):
+        # Added by Claude Code on 2026-12-17: the public commit leaves the raw answers out (they are in
+        # the evidence bundle), so without them the command stops with a message, as sample does.
+        for raw in (self.root / "runs" / "R1" / "raw").iterdir():
+            raw.unlink()
+        code, printed = self.run_main("exposure", "--capture", "runs/R1", "--folder", f"js3={self.js3}",
+                                      "--commit", "js3=ae850602", "--out", "eval/seen-keys.json")
+        self.assertEqual(code, 1)
+        self.assertIn("an input could not be read", printed)
+        self.assertNotIn("Traceback", printed)
+        self.assertFalse((self.root / "eval" / "seen-keys.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
