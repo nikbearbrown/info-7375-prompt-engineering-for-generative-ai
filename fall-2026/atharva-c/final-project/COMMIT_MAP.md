@@ -54,3 +54,8 @@ The final project was built in a local repository and copied onto this branch (`
 | `1b2177d` | `edb4075d` | 2026-12-17 | MCP server: sf/mcp_tools.py (four dev-only tools), sf/mcp_server.py (MCPServer, stdio), policy role 'mcp' (reads dev data + fault files + budget; writes out/ only); 13/13 MCP tests and 78/78 overall pass |
 | `e95b46f` | `113489b8` | 2026-12-17 | MCP server docs and evidence: README (toolchain, step 9, what ran, what did not run), packets 02/03/04/05/07/08/10, SOURCES, SIGNOFF, DRIVERS_SEAT, session record, DEMO optional segment; scripted MCP client check saved; stale 'no approval yet' lines corrected. 78 links, 0 broken |
 | `fcaaaf0` | `5219954a` | 2026-12-17 | Fresh-clone dry run after the MCP server (Claude, Dec 17): new venv installs mcp 2.3.0; 78/78 tests; every README step as designed; recorded in STRANGER-RUN.md as before the stranger run |
+| `196668c` | `9051d616` | 2026-12-17 | COMMIT_MAP refreshed for the Dec 15-17 commits (MCP server, docs, dry run) |
+| `f91fe0d` | `6b97f17a` | 2026-12-17 | Frictional: Dec 17 entry (MCP decision) |
+| `27ca4c2` | `fb7a14d8` | 2026-12-17 | SIGNOFF (Claude's Not-checked and Not-claiming entries) brought up to date: approvals exist, reserve read once, fresh installs tested, MCP limits; review/PREDICTIONS.md round-1 TODO replaced by the recorded fact (none; see AUDIT_NOTE §1) |
+| `9892691` | `f85d27c2` | 2026-12-17 | SOURCES: my MCP cell |
+| `13836e3` | `72b2247c` | 2026-12-18 | README fixes from the Dec 18 AI-assisted check (not the stranger run): clone command, Python 3.10+, fresh-clone warning, what a fresh run gives with keep_redundant=true (35 tests, held-out 7/8, 6/35 noisy; reproduced, evidence saved); AI report saved unchanged; STRANGER-RUN records it |
