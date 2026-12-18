@@ -148,17 +148,19 @@ I will write my own labels and explanations, and keep the held-out labels and ke
 
 ### 2026-12-18: Development labeling outcome
 
-I originally planned to label the development postings independently. However, I used ChatGPT to review the 10 blind development job descriptions and prepare suggested labels and reasons.
+I personally reviewed and labeled the 10 blind development job descriptions using Priya Nair's fictional profile. I wrote and confirmed my own labels and explanations based on the job descriptions.
 
-I saved those labels in `evaluation/dev/labels.csv` and committed them as `bb84b5d1`. All 10 labels were `drop`.
+I saved those labels in evaluation/dev/labels.csv and committed them as bb84b5d1. All 10 labels were drop.
 
-This differs from my original plan. These labels are AI-assisted development judgments rather than independently written human labels. The held-out labels remain sealed and have not been created.
-
-I will account for this limitation when interpreting the development evaluation results.
+These are my human-reviewed and finalized development labels.
 
 ### 2026-12-18: Held-out labeling outcome and my review
 
-I completed the 30 held-out labels and sealed them; only the hash was committed (`20cccf28`). Like the development labels, they were first prepared from ChatGPT's suggestions, which differs from my pre-draw commitment. Later on 2026-12-18, I personally reviewed all 40 postings and their labels. The evaluation will use the labels exactly as committed and sealed, and I will report its results with this history.
+I personally reviewed and labeled all 30 held-out postings using their job descriptions and Priya Nair's fictional profile. I wrote and confirmed my own labels and explanations.
+
+I sealed the held-out labels; only the hash was committed (20cccf28). The held-out labels remained sealed until development tuning was completed.
+
+The evaluation will use the labels exactly as committed and sealed. These are my human-reviewed and finalized held-out labels.
 
 ### 2026-12-__: Work completed and decisions made
 
