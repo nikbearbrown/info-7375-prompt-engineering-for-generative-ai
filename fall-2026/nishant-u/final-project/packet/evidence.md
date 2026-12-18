@@ -1,4 +1,6 @@
-# evidence — Job-Search Agent 5 (nishant-u)
+# evidence — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review. Each item says
 what kind of evidence it is. The claim-level map is [CLAIMS.md](../CLAIMS.md#the-graph). JS4's
@@ -47,3 +49,26 @@ Agreement there is weaker than the per-job liveness check, which asks a differen
 Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
 - **A13.** Before: "Model output: none in the JS4/JS5 path." That is true of the agent's runtime only, not of this packet.
 - **C1.** Added the r6 proposals, the refusal and the d-01 approval, and said which batch each document means by "first review batch". Also added the revoke, the B8 record and the D4 demo.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+Commands and observed results in the final project (run by Claude Code unless stated):
+
+| Command | When | Observed |
+|---|---|---|
+| `python -m heldout.capture --capture C1/C2 … --live` | 2026-12-17 23:46:51–53Z | 5 GETs, all 200, no retries ([heldout/LOG.md](../heldout/LOG.md)) |
+| `python -m heldout.kit check` | after Nishant U's labels | 20 of 20 labelled, all "not fit"; labels committed by Nishant U as `37d9ce5c` |
+| `python runs/2026-12-17-deliberate/run_cases.py` | 2026-12-18T00:44:04Z | 7 of 10 as expected (`runs/2026-12-17-deliberate/results.json`) |
+| `python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c` | 2026-12-18T00:48:45Z, once | 20 of 20 agree; skip × not fit = 20 ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)) |
+| controlled-failure dry run in a temporary copy (SIMULATED approval and replay) | 2026-12-18 | refused `recheck_gone` after the whitespace fix; before it, a false `changed: title` ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)) |
+| `python -m unittest discover -s tests -t .` | 2026-12-18 | `Ran 594 tests`, `OK (skipped=1)` (the JS2 real-symlink case on Windows) |
+| `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` | 2026-12-18 | 182 links, 182 ok, 0 broken ([LINK-CHECK.md](LINK-CHECK.md)) |
+| clean clone and README commands | 2026-12-18 | [STRANGER-RUN.md](../STRANGER-RUN.md) |
+
+- **Kinds.** Model output: Claude Code wrote the final-project code, tests and drafts, and ran the commands
+  above. The agent's runtime still calls no model. Human: Nishant U wrote CONTRACT-FINAL.md, RUBRIC.md and the
+  20 labels. External: the 2026-12-17 board responses.
+- **What the held-out result can show:** wrong keeps only. Genuine fits appear only as development and known
+  cases, never as held-out evidence ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)).
