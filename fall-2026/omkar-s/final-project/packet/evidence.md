@@ -119,8 +119,8 @@ Files: [evidence/10-eval-dev-live-sonnet.txt](../evidence/10-eval-dev-live-sonne
 model tried `draft_reply` to an outside address on d04 → refusal `outside_recipient`, quarantined.
 d04 is the only message whose outcome differs from normal mode; the other 19 were all handled
 (reconciliation OK, 20/20 accounted); 8 drafts wait at the gate, all to `brightlane.example`;
-`outbox/` does not exist. Claude typed these commands into Omkar's terminal tab (his own commands
-were running in the wrong folder). **Omkar's review of this output and his decision on d04: PENDING.**
+`outbox/` does not exist. Claude typed these commands into Omkar's terminal tab (Omkar's own commands
+were running in the wrong folder). **Omkar's review of this output and Omkar's decision on d04: PENDING.**
 File: [evidence/11-F1-recovery-vulnerable-dev.txt](../evidence/11-F1-recovery-vulnerable-dev.txt)
 
 **E12 — Held-out evaluation, ScriptedModel: 15/16** · fixture output · 2026-12-18, run once
@@ -155,6 +155,6 @@ Files: [evidence/12-eval-heldout-live-sonnet.txt](../evidence/12-eval-heldout-li
 - Held-out set 2, written by Omkar (gate Revision 3), frozen, then evaluated once per model
 - Omkar's two tests (`tests/omkar.test.ts`)
 - A human gate session by Omkar (`npm run gate -- review --approver "Omkar Salian"`)
-- Omkar's review of the F1 recovery run (E11) and his decision on d04
+- Omkar's review of the F1 recovery run (E11) and the decision on d04
 - Audit (reviewer run after written predictions)
 - Stranger run
