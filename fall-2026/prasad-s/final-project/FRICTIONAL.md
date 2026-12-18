@@ -76,3 +76,105 @@ Added 2026-12-15 after the reveal: the one worth label (position 14) was my slip
 **Evidence and next step:** FINAL-CP24–CP27 and the run commits; review/build4_packets_report_2026-12-16.md. Next: controlled failure, packet documents, stranger run.
 Added 2026-12-16, afternoon: the prefers/requires pair. I expected the rules to reject both on C4 and the judge to split them. The first row-31 reply was lost to a clipboard slip: copying the save command replaced the reply on the clipboard, save stored the command's own text, and the chat was already closed. D9: I committed the slip as recorded rather than deleting it, and spent the one E7 retry. The guard that made the retry safe was pre-typing the save command with --retry before copying the reply, then pressing Enter only. The two prompts differed by one character, confirming the matched pair. I checked the judge's reasons, not only its verdicts: it read the Preferred/Required heading on both postings.
 Added 2026-12-16, evening: the controlled failure. A planted claim citing max_years_required with its exact value but misreading it as Alex's experience built without refusal, was caught at approval beside the field's full value, refused with my reason, held at handoff, and recovered with a one-line correction approved and handed off byte-identical. Two usability findings, each with a real mistake behind it: the approval prompt asks for "the proposal's full fingerprint" even for a packet, so I typed the source proposal's; the refusal prompts were written for shortlists, so I put my reason where a board and id belonged. What I understand now: code can check that a citation exists and matches, but not what a sentence means — that judgment is the reader's, by design.
+
+### 2026-12-17 — Deferral, escalation, verification and README
+
+**Date and what I was working on:** 2026-12-17 — the deferral
+and escalation scenes, Build 6 and the final README.
+
+**I tried / expected:** I expected a blank pay reading to defer
+packet 5, a completed reading to allow its approval, and an email
+address in packet 6 to trigger escalation. I also wanted one
+verification command that could check the project without changing
+its files.
+
+**What happened:** Packet 5 was deferred when I left its pay
+reading blank, approved after I typed my reading, and handed off.
+Packet 6 was escalated because its pay quote contained an email
+address.
+
+I also discovered that my first CP58 commit message contained the
+unreplaced CLOCK_VALUE placeholder. I used a soft reset of the
+two local, unpushed commits and recommitted them with the correct
+clock and packet fingerprints. The underlying files were unchanged.
+
+Build 6 added the offline verifier and corrected the misleading
+packet approval prompts. The test count increased from 749 to
+760. My local verification run passed all 12 checks and confirmed
+that the project tree was unchanged.
+
+**What I did next:** I reviewed the README and the summaries of
+all nine inherited documents, corrected their attribution and
+line-number references, and committed the documentation in
+FINAL-CP66.
+
+**What Claude or another person contributed:** Claude Code
+implemented Build 6 and drafted the README and nine summaries.
+AI-assisted reviews helped identify factual and documentation
+issues. I checked the summaries, made the decisions and ran the
+verification myself.
+
+**What I understand now / still do not understand:** An escalation
+does not mean that a packet can be approved once someone answers
+the question. Under my contract, the escalation ends with a
+recorded refusal. I also understand why accurate commit messages
+matter: a placeholder can break traceability even when the code
+and data are correct. Still unresolved at the end of this day:
+the peer's response and whether someone else could run the
+standalone project.
+
+**Evidence and next step:** FINAL-CP57 to FINAL-CP66;
+review/build6_verify_report_2026-12-17.md;
+review/readme_report_2026-12-17.md. Next: independent stranger run.
+
+
+### 2026-12-18 — Stranger run and second Frictional audit
+
+**Date and what I was working on:** 2026-12-18 — the peer's
+independent run, blind claim check, escalation response and
+comparison of the two Frictional audits.
+
+**I tried / expected:** I gave Manan Gandhi the committed CP66 ZIP
+after committing my predictions. I expected the clone instructions
+to cause some confusion, the verifier to pass ten checks and skip
+two, and Manan to identify the false experience claim.
+
+**What happened:** Manan completed the run without getting
+confused or requiring my assistance. He ran the project on Debian
+GNU/Linux 13.3 using Python 3.13.5. Verification passed ten checks,
+skipped two and exited 0. The unittest suite reported 760 tests,
+OK (skipped=1).
+
+He correctly identified the unfair claim in packet 3 and found
+no unfair claims in packet 1. His answer to the escalation question
+was recorded as my refusal reason, and the subsequent handoff
+was held.
+
+The second Frictional audit recognized all six dated log entries,
+compared with zero in the baseline. It recognized all seven README
+headings. However, it reported thirteen missing prediction results.
+
+**What I did next:** I checked the prediction headings and found
+that only the test-count prediction genuinely lacked an After
+entry. The tool did not reliably pair the other results with their
+original predictions. I preserved both audit reports and recorded
+my responses in FRICTIONAL-RESPONSES.md.
+
+**What Claude or another person contributed:** Manan independently
+ran the project, reviewed the packets and answered the escalation
+question. AI-assisted checks helped compare the audit reports and
+identify the prediction-parser limitation. I reviewed the evidence,
+recorded the outcomes and made the rulings.
+
+**What I understand now / still do not understand:** A successful
+stranger run provides stronger usability evidence than the presence
+of an Install heading alone. The Frictional finding also showed
+that a reviewer can be wrong because of how it reads the evidence,
+not because the evidence is absent. I still cannot establish
+universal portability or how frequently humans will detect unfair
+claims from one reviewer and one additional environment.
+
+**Evidence and next step:** FINAL-CP67 to FINAL-CP70;
+STRANGER-RUN.md; review/frictional_baseline_2026-12-11.md;
+review/frictional_run2_2026-12-18.md; FRICTIONAL-RESPONSES.md.
+Next: complete the packet documents and final verification.

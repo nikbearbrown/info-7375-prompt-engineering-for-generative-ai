@@ -242,3 +242,15 @@ My peer reviews a constructed packet without being told which
   prompts were declined. His written answers are recorded in
   FINAL-CP68.
 - Prediction held: yes.
+
+## After: tests after each build (2026-12-18)
+- Actual: the test count increased from 693 to 760.
+  Build 1 passed on Python 3.13 and 3.12, but one test still
+  failed on Python 3.11. This was subsequently fixed.
+  Build 6 passed all 760 tests on the four tested Python
+  versions, and my final local verification passed all
+  12 checks.
+- Prediction held: no. The test count increased as expected,
+  but my original failure criterion stated that I was wrong
+  if any build ended with a failing test. The earlier
+  Python 3.11 failure makes that criterion false.
