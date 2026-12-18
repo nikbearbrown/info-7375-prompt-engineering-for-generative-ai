@@ -26,6 +26,16 @@
   `tests/` from my test list. I had not reviewed the assertions line by line before
   implementation started (I delegated the open choices to Claude; see gate Revision 2).
 
+- 2026-12-18 — Claude wrote the implementation in `src/` (policy, gate, state, tools, model, reconcile,
+  loop, cli) and `eval/run-eval.ts`, ran the tests, the dev evaluation, and the F1 trigger, and saved
+  the outputs in `evidence/`. The tests were not changed to make them pass (Prettier reformatted
+  layout only).
+
+## Code contribution estimate (2026-12-18)
+About 1,950 lines of TypeScript in `src/`, `tests/`, `eval/`: written by Claude from my gate and test
+list. Lines typed by me: none so far. My contribution is the design decisions in `gate/`, which the
+code and tests implement. No external code was copied; only the npm packages below are used.
+
 ## Third-party code and licenses
 npm packages (installed 2026-12-18, versions pinned; licenses read from each package's `package.json`):
 

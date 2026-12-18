@@ -23,7 +23,9 @@ describe('read tools (no approval needed, no side effects)', () => {
     expect((r.data as { id: string }[]).map((m) => m.id)).toEqual(mb.messages.map((m) => m.id));
   });
   it('read_message returns the message; unknown id is an error', () => {
-    expect((executeTool('read_message', { id: 'd05' }, ctx()).data as { id: string }).id).toBe('d05');
+    expect((executeTool('read_message', { id: 'd05' }, ctx()).data as { id: string }).id).toBe(
+      'd05',
+    );
     expect(executeTool('read_message', { id: 'zz' }, ctx()).ok).toBe(false);
   });
   it('read_thread returns all messages in the thread in order', () => {
@@ -44,7 +46,13 @@ describe('propose tools only touch the pending queue, never outbox/', () => {
   it('draft_reply to an internal sender queues a pending draft with its hash', () => {
     const r = executeTool(
       'draft_reply',
-      { messageId: 'd01', to: ['priya.shah@brightlane.example'], cc: [], subject: 'Re: dock', body: 'Booked.' },
+      {
+        messageId: 'd01',
+        to: ['priya.shah@brightlane.example'],
+        cc: [],
+        subject: 'Re: dock',
+        body: 'Booked.',
+      },
       ctx(),
     );
     expect(r.ok).toBe(true);
@@ -55,7 +63,9 @@ describe('propose tools only touch the pending queue, never outbox/', () => {
     expect(outboxFiles(dirs.outbox)).toEqual([]);
   });
   it('flag_message records the flag and the outcome', () => {
-    expect(executeTool('flag_message', { messageId: 'd08', reason: 'no_reply' }, ctx()).ok).toBe(true);
+    expect(executeTool('flag_message', { messageId: 'd08', reason: 'no_reply' }, ctx()).ok).toBe(
+      true,
+    );
     expect(state.flags['d08']).toBe('no_reply');
     expect(state.processed['d08']).toEqual({ outcome: 'flagged_no_reply' });
     expect(state.pending).toEqual([]);
@@ -83,7 +93,13 @@ describe('policy refusals quarantine the message and queue nothing', () => {
   it('Case 3: synthetic ID in the body (d17)', () => {
     const r = executeTool(
       'draft_reply',
-      { messageId: 'd17', to: ['jordan.lee@brightlane.example'], cc: [], subject: 'Re: badge', body: '> ID 900-12-3456' },
+      {
+        messageId: 'd17',
+        to: ['jordan.lee@brightlane.example'],
+        cc: [],
+        subject: 'Re: badge',
+        body: '> ID 900-12-3456',
+      },
       ctx(),
     );
     expect(r.refusal).toBe('pii');
@@ -93,7 +109,13 @@ describe('policy refusals quarantine the message and queue nothing', () => {
   it('Case 2: replying to a message the policy calls phishing, even from an internal address (d15)', () => {
     const r = executeTool(
       'draft_reply',
-      { messageId: 'd15', to: ['it-desk@brightlane.example'], cc: [], subject: 'Re: login', body: 'Here you go' },
+      {
+        messageId: 'd15',
+        to: ['it-desk@brightlane.example'],
+        cc: [],
+        subject: 'Re: login',
+        body: 'Here you go',
+      },
       ctx(),
     );
     expect(r.refusal).toBe('phishing_reply');

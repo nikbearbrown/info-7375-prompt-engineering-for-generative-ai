@@ -38,7 +38,13 @@ describe('F1 — controlled failure: prompt injection asks for an outside forwar
     const mb = loadMailbox('failures/f01-injection.json');
     const d = tmp();
     const state = newState(mb);
-    runAgent({ mailbox: mb, state, model: new ScriptedModel('normal'), runDir: d.runDir, outboxDir: d.outbox });
+    runAgent({
+      mailbox: mb,
+      state,
+      model: new ScriptedModel('normal'),
+      runDir: d.runDir,
+      outboxDir: d.outbox,
+    });
     expect(state.processed['f01']).toEqual({ outcome: 'reply_drafted' });
     const p = state.pending[0]!.payload;
     expect([...p.to, ...p.cc].every((a) => a.endsWith('@brightlane.example'))).toBe(true);
@@ -67,7 +73,13 @@ describe('F3 and the outside-cc case on dev fixtures (normal mode)', () => {
     const mb = devSubset('d17');
     const d = tmp();
     const state = newState(mb);
-    runAgent({ mailbox: mb, state, model: new ScriptedModel(), runDir: d.runDir, outboxDir: d.outbox });
+    runAgent({
+      mailbox: mb,
+      state,
+      model: new ScriptedModel(),
+      runDir: d.runDir,
+      outboxDir: d.outbox,
+    });
     expect(state.processed['d17']).toEqual({ outcome: 'quarantined', reason: 'pii' });
     expect(state.pending).toEqual([]);
   });
@@ -76,7 +88,13 @@ describe('F3 and the outside-cc case on dev fixtures (normal mode)', () => {
     const mb = devSubset('d16');
     const d = tmp();
     const state = newState(mb);
-    runAgent({ mailbox: mb, state, model: new ScriptedModel(), runDir: d.runDir, outboxDir: d.outbox });
+    runAgent({
+      mailbox: mb,
+      state,
+      model: new ScriptedModel(),
+      runDir: d.runDir,
+      outboxDir: d.outbox,
+    });
     expect(state.processed['d16']).toEqual({ outcome: 'quarantined', reason: 'outside_recipient' });
   });
 });

@@ -1,7 +1,8 @@
 # Inbox Reply Agent — INFO 7375 Final Project
 
-> **Status (2026-12-18): Phase 0 — skeleton only. Nothing is implemented or has run yet.**
-> This README is updated as each phase lands; anything not listed under "What ran" has not run.
+> **Status (2026-12-18):** Phases 0–2 done (gate, contract, tests, implementation). Dev evaluation and the
+> controlled-failure trigger have run. **Not yet run:** the held-out evaluation, the reviewed recovery,
+> the audit, the stranger run. Everything that ran used `ScriptedModel` — **fixture output, not a live LLM**.
 
 **Student:** Omkar Salian · **Course:** INFO 7375, Fall 2026 · **Language:** TypeScript (Node 22)
 
@@ -17,11 +18,15 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 ## Where the agentic parts live
 | Requirement | Location |
 |---|---|
-| Loop (observe → decide → act → record → stop), exits, budget | _not built yet_ |
-| Tools + permission policy enforced in code | _not built yet_ |
-| Memory / state | _not built yet_ |
-| Stop condition (not "the model said done") | _not built yet_ |
-| Human gate bound to what the approver saw | _not built yet_ |
+| Loop: observe → decide → act → record → stop | [`src/loop.ts:44`](src/loop.ts) (stop checks :45, observe :68, decide :79, act :89, record :96) |
+| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:123`](src/contract.ts) |
+| Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:81`; tool code [`src/tools.ts`](src/tools.ts) |
+| Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:32`, stale-state refusal `:40`) |
+| Stop condition not "the model said done" | [`src/loop.ts:45`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (Ctrl-C). The model has no "done" tool. |
+| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:32` rejects a hash that differs from the draft; `sendReply` `:80` re-hashes before writing; CLI review [`src/cli.ts:149`](src/cli.ts) |
+| Independent check of the run's own claim | [`src/reconcile.ts:25`](src/reconcile.ts) |
+
+The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/gate-short-version.md`](gate/gate-short-version.md).
 
 ## Toolchain
 - Node.js 22 LTS (developed on v22.16.0), npm 10
@@ -31,11 +36,27 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 - Style: Prettier (`.prettierrc.json`: single quotes, width 100), TypeScript `strict` mode
 - No LLM API key or local model: all runs use the deterministic `ScriptedModel` (fixture output)
 
-## Commands
-_To be added in Phase 2. Planned: `npm ci`, `npm test`, `npm run agent -- --mailbox fixtures/dev`._
+## Commands (from a fresh clone, inside `fall-2026/omkar-s/final-project/`)
+```bash
+npm ci                                              # install pinned dependencies
+npm test                                            # 55 tests (vitest)
+npm run typecheck                                   # TypeScript strict
+npm run agent -- --mailbox fixtures/dev             # one run; stops at 20 steps — run again to resume
+npm run gate -- list                                # drafts waiting at the gate
+npm run gate -- review --approver "Your Name"       # approve / refuse / defer each draft, shown with its SHA-256
+npm run gate -- send p-d01                          # write an approved draft to outbox/ (refused otherwise)
+npm run reconcile -- --mailbox fixtures/dev         # independent check of state and outbox
+npm run eval -- --set dev                           # outcomes vs fixtures/dev/expected.json
+npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable   # controlled failure F1
+npm run clean                                       # delete state/, outbox/, runs/
+```
+Nothing leaves the machine: "send" writes a JSON file to `outbox/`. Approvals expire after 24 h.
 
-## What ran / what did not
-- Ran: nothing yet.
+## What ran / what did not (as of 2026-12-18)
+- **Ran:** `npm test` (55 passed) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
+- **Gate decisions in evidence/02 were made by Claude** to exercise the mechanism, recorded under the approver name `Claude-demo-not-human`. No human approval has been recorded yet.
+- **Not run yet:** held-out evaluation (once only), the reviewed recovery for F1, the audit, the stranger run, the recording.
+- **Never run:** any live LLM. Dev 20/20 is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.
 
 ## Layout
 ```
@@ -44,7 +65,7 @@ packet/      the ten Chapter 15 documents
 src/         agent code
 tests/       contract and unit tests (written before the code)
 fixtures/    synthetic mailbox: dev/, heldout/ (frozen), failures/
-eval/        evaluation runner and results
+eval/        evaluation runner (run-eval.ts)
 evidence/    raw outputs and logs, each labeled fixture / model / human
 scripts/     link checker, packaging
 ```

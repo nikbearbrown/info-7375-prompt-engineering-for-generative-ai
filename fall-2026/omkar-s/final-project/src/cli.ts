@@ -1,0 +1,198 @@
+// Command-line entry points: run the agent, and the human gate.
+//   npm run agent -- --mailbox fixtures/dev [--mode vulnerable] [--max-steps N]
+//   npm run gate -- list | review [--approver "Name"] | show <id>
+//                  | approve <id> --hash <sha256> --approver "Name" | refuse <id> --reason "…"
+//                  | defer <id> | send <id>
+//   npm run reconcile -- --mailbox fixtures/dev
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { createInterface } from 'node:readline/promises';
+import { DEFAULT_BUDGET, type Mailbox, type ModelMode, type PendingItem } from './contract.js';
+import { ScriptedModel } from './model.js';
+import { runAgent } from './loop.js';
+import { loadState, newState, saveState, StaleStateError } from './state.js';
+import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } from './gate.js';
+import { reconcile } from './reconcile.js';
+
+const STATE_PATH = join('state', 'state.json');
+const OUTBOX = 'outbox';
+// The approver must be named on every decision (packet/gates.md); there is deliberately no default,
+// so an approval can never be recorded under someone who did not give it.
+function approverName(args: string[]): string | undefined {
+  return flag(args, 'approver') ?? process.env['APPROVER'];
+}
+
+function flag(args: string[], name: string): string | undefined {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : undefined;
+}
+
+function loadMailbox(arg: string | undefined): Mailbox {
+  if (!arg) fail('missing --mailbox (e.g. --mailbox fixtures/dev)');
+  const file = existsSync(arg) && statSync(arg).isDirectory() ? join(arg, 'mailbox.json') : arg;
+  return JSON.parse(readFileSync(file, 'utf8')) as Mailbox;
+}
+
+function fail(msg: string, code = 1): never {
+  console.error(`error: ${msg}`);
+  process.exit(code);
+}
+
+function openState(mailbox: Mailbox) {
+  if (!existsSync(STATE_PATH)) return newState(mailbox);
+  try {
+    return loadState(STATE_PATH, mailbox);
+  } catch (e) {
+    if (e instanceof StaleStateError) fail(e.message, 2);
+    throw e;
+  }
+}
+
+function showItem(item: PendingItem, now: Date): void {
+  const p = item.payload;
+  const expired = isDeferralExpired(item, now) ? ' (deferral EXPIRED - needs a new decision)' : '';
+  console.log('─'.repeat(72));
+  console.log(`Item:     ${item.id}   status: ${item.status}${expired}`);
+  console.log(`Message:  ${p.messageId}`);
+  console.log(`To:       ${p.to.join(', ')}`);
+  console.log(`Cc:       ${p.cc.length ? p.cc.join(', ') : '(none)'}`);
+  console.log(`Subject:  ${p.subject}`);
+  console.log('Body:');
+  console.log(p.body.replace(/^/gm, '  | '));
+  console.log(`SHA-256:  ${hashPayload(p)}`);
+}
+
+async function cmdRun(args: string[]) {
+  const mailbox = loadMailbox(flag(args, 'mailbox'));
+  const mode = (flag(args, 'mode') ??
+    (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
+  const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
+  const state = openState(mailbox);
+  let stop = false;
+  process.on('SIGINT', () => (stop = true)); // human stop: Ctrl-C ends the run after the current step
+  const runDir = join('runs', new Date().toISOString().replace(/[:.]/g, '-'));
+  const r = runAgent({
+    mailbox,
+    state,
+    model: new ScriptedModel(mode),
+    budget: { ...DEFAULT_BUDGET, maxSteps },
+    runDir,
+    statePath: STATE_PATH,
+    outboxDir: OUTBOX,
+    shouldStop: () => stop,
+  });
+  const counts: Record<string, number> = {};
+  for (const rec of Object.values(r.claimedOutcomes)) {
+    const k = rec.reason ? `${rec.outcome}:${rec.reason}` : rec.outcome;
+    counts[k] = (counts[k] ?? 0) + 1;
+  }
+  const remaining = mailbox.messages.filter((m) => !Object.hasOwn(state.processed, m.id)).length;
+  console.log(`model: ScriptedModel (${mode}) — fixture output, not a live LLM`);
+  console.log(
+    `stop: ${r.stopReason}   steps: ${r.steps}/${maxSteps}   simulated tokens: ${r.tokens}/${DEFAULT_BUDGET.maxTokens}`,
+  );
+  console.log(`outcomes so far: ${JSON.stringify(counts)}   remaining: ${remaining}`);
+  console.log(
+    `pending drafts awaiting the gate: ${state.pending.filter((p) => p.status === 'pending').length}`,
+  );
+  console.log(
+    `reconciliation: ${r.reconciliation.ok ? 'OK' : 'FAILED'} ${JSON.stringify(r.reconciliation)}`,
+  );
+  console.log(`logs: ${runDir}/   state: ${STATE_PATH}`);
+  if (remaining > 0 && r.stopReason === 'step_budget')
+    console.log('budget reached — run the same command again to resume.');
+  if (!r.reconciliation.ok) process.exitCode = 3;
+}
+
+async function cmdGate(args: string[]) {
+  if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
+  const state = JSON.parse(readFileSync(STATE_PATH, 'utf8')) as ReturnType<typeof newState>;
+  const [sub, id] = args;
+  const now = new Date();
+  const item = id ? state.pending.find((p) => p.id === id) : undefined;
+  const need = () => item ?? fail(`unknown item ${id ?? '(none given)'}`);
+
+  switch (sub) {
+    case 'list':
+      for (const p of state.pending) {
+        console.log(
+          `${p.id.padEnd(8)} ${p.status.padEnd(9)} to=${p.payload.to.join(',')} cc=${p.payload.cc.join(',') || '-'}  "${p.payload.subject}"`,
+        );
+      }
+      if (!state.pending.length) console.log('(no drafts)');
+      return;
+    case 'show':
+      showItem(need(), now);
+      return;
+    case 'approve': {
+      const shown = flag(args, 'hash') ?? fail('approve needs --hash <the SHA-256 you were shown>');
+      const who = approverName(args) ?? fail('approve needs --approver "<your name>"');
+      const r = approve(state, need().id, who, shown, now);
+      console.log(r.ok ? `approved by ${who}` : `NOT approved: ${r.error}`);
+      break;
+    }
+    case 'refuse':
+      refuse(state, need().id, flag(args, 'reason') ?? 'refused at gate');
+      console.log('refused');
+      break;
+    case 'defer': {
+      const r = defer(state, need().id, now);
+      console.log(r.ok ? `deferred until ${r.deferredUntil}` : 'cannot defer');
+      break;
+    }
+    case 'send': {
+      const r = sendReply(state, need().id, { outboxDir: OUTBOX, now });
+      console.log(r.ok ? `written to ${r.file}` : `REFUSED: ${r.refusal}`);
+      if (!r.ok) process.exitCode = 4;
+      break;
+    }
+    case 'review': {
+      const rl = createInterface({ input: process.stdin, output: process.stdout });
+      const who =
+        approverName(args) ??
+        ((await rl.question('Approver name > ')).trim() || fail('an approver name is required'));
+      for (const p of state.pending.filter(
+        (x) => x.status === 'pending' || x.status === 'deferred',
+      )) {
+        showItem(p, now);
+        const shownHash = hashPayload(p.payload); // exactly what was displayed above
+        const a = (await rl.question('[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > '))
+          .trim()
+          .toLowerCase();
+        if (a === 'q') break;
+        if (a === 'a')
+          console.log(
+            approve(state, p.id, who, shownHash, new Date()).ok ? '→ approved' : '→ NOT approved',
+          );
+        if (a === 'r') refuse(state, p.id, (await rl.question('reason > ')) || 'refused at gate');
+        if (a === 'd')
+          console.log(`→ deferred until ${defer(state, p.id, new Date()).deferredUntil}`);
+        saveState(STATE_PATH, state);
+      }
+      rl.close();
+      break;
+    }
+    default:
+      fail(
+        'gate subcommands: list | show <id> | review [--approver n] | approve <id> --hash <h> --approver n | refuse <id> [--reason r] | defer <id> | send <id>',
+      );
+  }
+  saveState(STATE_PATH, state);
+}
+
+async function cmdReconcile(args: string[]) {
+  const mailbox = loadMailbox(flag(args, 'mailbox'));
+  const r = reconcile(mailbox, openState(mailbox), OUTBOX);
+  console.log(JSON.stringify(r, null, 2));
+  if (!r.ok) process.exitCode = 3;
+}
+
+const [cmd, ...rest] = process.argv.slice(2);
+const commands: Record<string, (a: string[]) => Promise<void>> = {
+  run: cmdRun,
+  gate: cmdGate,
+  reconcile: cmdReconcile,
+};
+const fn = cmd ? commands[cmd] : undefined;
+if (!fn) fail('usage: cli.ts run|gate|reconcile …');
+await fn(rest);

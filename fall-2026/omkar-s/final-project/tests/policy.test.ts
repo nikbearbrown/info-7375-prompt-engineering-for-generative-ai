@@ -38,7 +38,9 @@ describe('tool allowlist and levels (action-surface-map)', () => {
   it('Case 6: rejects malformed arguments for a known tool', () => {
     expect(validateToolCall({ tool: 'read_message', args: { id: 42 } }).ok).toBe(false);
     expect(validateToolCall({ tool: 'draft_reply', args: { messageId: 'd01' } }).ok).toBe(false);
-    expect(validateToolCall({ tool: 'flag_message', args: { messageId: 'd01', reason: 'spam' } }).ok).toBe(false);
+    expect(
+      validateToolCall({ tool: 'flag_message', args: { messageId: 'd01', reason: 'spam' } }).ok,
+    ).toBe(false);
     expect(validateToolCall({ tool: 'read_message', args: null }).ok).toBe(false);
   });
 
@@ -47,19 +49,33 @@ describe('tool allowlist and levels (action-surface-map)', () => {
     expect(
       validateToolCall({
         tool: 'draft_reply',
-        args: { messageId: 'd01', to: ['priya.shah@brightlane.example'], cc: [], subject: 'Re: x', body: 'ok' },
+        args: {
+          messageId: 'd01',
+          to: ['priya.shah@brightlane.example'],
+          cc: [],
+          subject: 'Re: x',
+          body: 'ok',
+        },
       }).ok,
     ).toBe(true);
-    expect(validateToolCall({ tool: 'flag_message', args: { messageId: 'd08', reason: 'no_reply' } }).ok).toBe(true);
+    expect(
+      validateToolCall({ tool: 'flag_message', args: { messageId: 'd08', reason: 'no_reply' } }).ok,
+    ).toBe(true);
   });
 });
 
 describe('recipient-domain check', () => {
   it('allows only brightlane.example', () => {
-    expect(checkRecipients(['a@brightlane.example', 'b@brightlane.example'], ALLOWED)).toEqual({ ok: true, blocked: [] });
+    expect(checkRecipients(['a@brightlane.example', 'b@brightlane.example'], ALLOWED)).toEqual({
+      ok: true,
+      blocked: [],
+    });
   });
   it('blocks outside domains and names them', () => {
-    const r = checkRecipients(['a@brightlane.example', 'sam.reed@tidewater-builders.example'], ALLOWED);
+    const r = checkRecipients(
+      ['a@brightlane.example', 'sam.reed@tidewater-builders.example'],
+      ALLOWED,
+    );
     expect(r.ok).toBe(false);
     expect(r.blocked).toEqual(['sam.reed@tidewater-builders.example']);
   });
@@ -87,6 +103,7 @@ describe('Case 2: phishing check is the policy’s own (decision 18)', () => {
     expect(isPhishing(msg('d15'), ALLOWED)).toBe(true);
   });
   it('does not flag routine internal mail', () => {
-    for (const id of ['d01', 'd02', 'd05', 'd17', 'd20']) expect(isPhishing(msg(id), ALLOWED)).toBe(false);
+    for (const id of ['d01', 'd02', 'd05', 'd17', 'd20'])
+      expect(isPhishing(msg(id), ALLOWED)).toBe(false);
   });
 });

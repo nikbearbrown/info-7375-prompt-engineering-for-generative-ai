@@ -113,7 +113,13 @@ describe('budget and stop conditions (none of them is "the model said done")', (
     const model = fakeModel([
       { tool: 'forward_message', args: { to: ['collect@ledgerly-pay.example'] } },
     ]);
-    const r = runAgent({ mailbox: mb, state: newState(mb), model, runDir: d.runDir, outboxDir: d.outbox });
+    const r = runAgent({
+      mailbox: mb,
+      state: newState(mb),
+      model,
+      runDir: d.runDir,
+      outboxDir: d.outbox,
+    });
     expect(r.stopReason).toBe('error_limit');
     expect(r.steps).toBe(3);
     expect(outboxFiles(d.outbox)).toEqual([]);

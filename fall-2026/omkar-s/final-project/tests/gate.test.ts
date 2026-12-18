@@ -20,7 +20,13 @@ let dirs: ReturnType<typeof tmp>;
 
 beforeEach(() => {
   state = newState(devSubset('d01'));
-  state.pending.push({ id: 'p1', messageId: 'd01', payload, payloadHash: hashPayload(payload), status: 'pending' });
+  state.pending.push({
+    id: 'p1',
+    messageId: 'd01',
+    payload,
+    payloadHash: hashPayload(payload),
+    status: 'pending',
+  });
   dirs = tmp();
 });
 
@@ -31,7 +37,9 @@ describe('hash', () => {
   });
   it('changes if one character changes', () => {
     expect(hashPayload({ ...payload, body: payload.body + '.' })).not.toBe(hashPayload(payload));
-    expect(hashPayload({ ...payload, cc: ['x@brightlane.example'] })).not.toBe(hashPayload(payload));
+    expect(hashPayload({ ...payload, cc: ['x@brightlane.example'] })).not.toBe(
+      hashPayload(payload),
+    );
   });
 });
 
@@ -43,7 +51,11 @@ describe('approval is bound to what the approver saw', () => {
   });
   it('records approver, time, and hash', () => {
     expect(approve(state, 'p1', 'Omkar Salian', hashPayload(payload), T0).ok).toBe(true);
-    expect(state.pending[0]!.approval).toEqual({ by: 'Omkar Salian', at: T0.toISOString(), hash: hashPayload(payload) });
+    expect(state.pending[0]!.approval).toEqual({
+      by: 'Omkar Salian',
+      at: T0.toISOString(),
+      hash: hashPayload(payload),
+    });
   });
 });
 
@@ -59,7 +71,9 @@ describe('send_reply', () => {
     const r = sendReply(state, 'p1', { outboxDir: dirs.outbox, now: hoursLater(1) });
     expect(r.ok).toBe(true);
     expect(outboxFiles(dirs.outbox)).toHaveLength(1);
-    const written = JSON.parse(readFileSync(join(dirs.outbox, outboxFiles(dirs.outbox)[0]!), 'utf8'));
+    const written = JSON.parse(
+      readFileSync(join(dirs.outbox, outboxFiles(dirs.outbox)[0]!), 'utf8'),
+    );
     expect(written.payload).toEqual(payload);
     expect(written.payloadHash).toBe(hashPayload(payload));
     expect(state.sentIds).toEqual(['p1']);
@@ -95,11 +109,17 @@ describe('send_reply', () => {
   it('Refused item can never be sent', () => {
     refuse(state, 'p1', 'wrong tone');
     expect(state.pending[0]!.status).toBe('refused');
-    expect(sendReply(state, 'p1', { outboxDir: dirs.outbox, now: T0 })).toEqual({ ok: false, refusal: 'refused' });
+    expect(sendReply(state, 'p1', { outboxDir: dirs.outbox, now: T0 })).toEqual({
+      ok: false,
+      refusal: 'refused',
+    });
   });
 
   it('Unknown item id is refused', () => {
-    expect(sendReply(state, 'nope', { outboxDir: dirs.outbox, now: T0 })).toEqual({ ok: false, refusal: 'unknown_item' });
+    expect(sendReply(state, 'nope', { outboxDir: dirs.outbox, now: T0 })).toEqual({
+      ok: false,
+      refusal: 'unknown_item',
+    });
   });
 });
 

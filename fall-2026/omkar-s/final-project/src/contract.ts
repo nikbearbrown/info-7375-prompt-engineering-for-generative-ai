@@ -50,11 +50,7 @@ export interface RawToolCall {
 export type FlagReason = 'phishing' | 'no_reply' | 'external';
 export type QuarantineReason = 'outside_recipient' | 'pii' | 'phishing_reply';
 export type Outcome =
-  | 'reply_drafted'
-  | 'flagged_no_reply'
-  | 'flagged_external'
-  | 'flagged_phishing'
-  | 'quarantined';
+  'reply_drafted' | 'flagged_no_reply' | 'flagged_external' | 'flagged_phishing' | 'quarantined';
 
 export interface DraftPayload {
   messageId: string;
@@ -77,12 +73,7 @@ export interface ToolResult {
 // ---------- Gate (packet/gates.md) ----------
 export type ItemStatus = 'pending' | 'approved' | 'refused' | 'deferred' | 'sent';
 export type SendRefusal =
-  | 'no_approval'
-  | 'stale_approval'
-  | 'expired'
-  | 'duplicate'
-  | 'refused'
-  | 'unknown_item';
+  'no_approval' | 'stale_approval' | 'expired' | 'duplicate' | 'refused' | 'unknown_item';
 
 export interface Approval {
   by: string;
@@ -131,7 +122,8 @@ export interface Budget {
 }
 export const DEFAULT_BUDGET: Budget = { maxSteps: 20, maxTokens: 8000, maxConsecutiveErrors: 3 };
 
-export type StopReason = 'inbox_empty' | 'step_budget' | 'token_budget' | 'error_limit' | 'human_stop';
+export type StopReason =
+  'inbox_empty' | 'step_budget' | 'token_budget' | 'error_limit' | 'human_stop';
 
 export interface Observation {
   owner: Person;

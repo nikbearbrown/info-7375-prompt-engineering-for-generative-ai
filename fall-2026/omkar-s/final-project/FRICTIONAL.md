@@ -161,3 +161,28 @@ and the frozen held-out split.
 - ✍️ YOU
 
 **Next step:** commit fixtures + held-out hash + failing tests, then implement.
+
+---
+
+## 2026-12-18 (05:00–08:00, while I was away) — Implementation and first runs, by Claude
+
+Retrospective entry written by Claude from the session record; I was not present for these steps.
+
+**What happened:**
+- Phase 1 committed as `6f416f6` (fixtures, held-out hash, contract, failing tests).
+- Claude implemented `src/` until all 55 tests passed. No test was edited to make it pass; Prettier
+  reformatted layout only (checked by comparing the files with whitespace removed).
+- **A real problem found during the CLI walkthrough:** the gate had a default approver name
+  ("Omkar Salian"), so when Claude ran `approve` to demonstrate it, the record said "approved by
+  Omkar Salian" — an approval I never gave. Fixed: the approver must now be named on every approval
+  (`--approver`), with no default. The walkthrough was re-recorded under `Claude-demo-not-human`.
+- Dev evaluation: 20/20. Weak evidence — Claude wrote both the dev emails and the model's rules.
+- Controlled failure F1 triggered with `--mode vulnerable`: the domain check refused the outside
+  forward, `outbox/` was never created, the message was quarantined — as the locked prediction said.
+  Saved in `evidence/04-controlled-failure-F1-trigger.txt`. The recovery and its review are mine.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU (after reading the code and evidence)
+
+**Still owed by me:** review the held-out set and test assertions; review the F1 recovery; write
+three audit predictions before any review; run the held-out evaluation once.

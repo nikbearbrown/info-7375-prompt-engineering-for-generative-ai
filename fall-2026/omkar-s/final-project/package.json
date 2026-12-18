@@ -8,9 +8,14 @@
     "node": ">=22"
   },
   "scripts": {
+    "agent": "tsx src/cli.ts run",
+    "gate": "tsx src/cli.ts gate",
+    "reconcile": "tsx src/cli.ts reconcile",
+    "eval": "tsx eval/run-eval.ts",
+    "clean": "rm -rf state outbox runs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"scripts/**/*.ts\""
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"eval/**/*.ts\""
   },
   "license": "MIT",
   "devDependencies": {
