@@ -167,4 +167,4 @@ Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` 
 - **When DESIGN.md and the plans were written.** Their times come from Claude Code's working notes and the files' own change times. Git cannot confirm them.
 - **The judgments.** The reviewer's findings, the student's rulings, their Gap Account and their sign-off, withheld on 17 December 2026, are in [audit-note.md](audit-note.md). The student's decision, to defer live use, is in [transfer-reflection.md](transfer-reflection.md). Claude Code's comparison of the options, Memo A, is [memo-a.md](memo-a.md).
 
-The student must confirm this page, and say whether a step or a change of plan is missing.
+The student confirmed this page on 2026-12-18, with the other corrected drafts (the audit note, "Corrections").

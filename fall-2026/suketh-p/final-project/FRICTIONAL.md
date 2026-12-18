@@ -59,3 +59,27 @@ The saved posting text and replies let me reproduce the decisions without anothe
 I’m keeping the internal reconstruction and the public release decision separate. The older public commits still carry the captured material, and I need to settle how that history is handled before approving another push. This is also a documentation change. The public README has to say exactly which checks a grader can run with the files they receive.
 
 Record in packet/data-boundary.md under Retention and deletion, SOURCES.md §4 and the review’s finding 2.
+
+## Entry 6. What my labels measure
+
+*Received by 13:31 EST on 2026-12-18, with entries 7 and 8, in one message.*
+
+Written 18 December 2026 about 14–17 December.
+
+I asked a separate desktop assistant to fill the 60 reference labels and CF1 using my contract and Alex’s background. The files were committed before the first model call in 8d8d0366 and bfbf4076. During the audit, I found that the report still referred to rows “the student labelled”. I accepted the wording fix in f1056d9f. The regression test_the_report_does_not_say_who_labelled_the_rows checks that the old attribution stays out of new reports. The 17 out of 19 result measures agreement with the assisted labels. Independent human validation remains open.
+
+## Entry 7. I changed the demo credit
+
+*Received in the same message as entry 6.*
+
+Written 18 December 2026.
+
+I chose Kokoro am_eric, the same synthesised voice I used for the film. The first card draft said “Narration written by” followed by my name. I asked to change both cards to credit Fine Print under my name and state that a synthesised voice reads the narration. The approved cut in cdc24285 runs 3:19. In the gate segment, test_fingerprint_differs shows the rejection of a mismatched fingerprint, and the saved receipts show my four accepted decisions. The disclosure and the terminal evidence are both visible in the recording.
+
+## Entry 8. I tried the README from a fresh clone
+
+*Received in the same message as entry 6.*
+
+Written 18 December 2026.
+
+With my classmate’s account still pending, I cloned 5712b865 from GitHub and ran the checks myself. All 454 tests passed. The public simulation reproduced three decisions, and the replay with the local bundle reproduced all 30 held-out decisions. test_the_replay_gives_the_same_decisions_with_no_model_call covers the public replay behaviour. I asked to narrow the summary because my log covered four of the six README checks. That wording is in d0a3b05a. The replay also reproduced the expected FAIL of 17 out of 19, with 18 needed.

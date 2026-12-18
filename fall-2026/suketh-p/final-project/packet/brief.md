@@ -25,7 +25,7 @@ In the pitch's §7, which the pitch says comes from the student's own answers:
 
 The pitch's §1, which it says Claude Code drafted from the student's Assignment 3 record, describes the system: "An agent that reads new-grad ML job postings for an F-1 student, quotes the exact sentence behind every requirement that could rule them out, compares it with the applicant's documented background, and stops for my approval before anything reaches my shortlist."
 
-The student must confirm that these lines still state the need, or correct them.
+The student confirmed that these lines still state the need on 2026-12-18, with the rest of this page.
 
 ### What changed since October
 
@@ -56,7 +56,7 @@ The README's section "What changed since the October pitch" has the full list ([
 | A classmate | The stranger run: a session on 2026-12-15 that the student scheduled for 1 p.m. ET. What they ran and saw is unconfirmed. The walkthrough once credited to them came from the student's GPT-based desktop workspace assistant ([STRANGER-RUN.md](../STRANGER-RUN.md)) | Recorded only as "a classmate". The student has no record of their permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md)) |
 | Anthropic | Fine Print made 121 calls through the student's Claude Code login. The first failed at sign-in, with no model output ([approvals/APPROVALS.md](../approvals/APPROVALS.md), D1). Claude Code's own sign-in checks are listed in [action-surface-map.md](action-surface-map.md) | Under the student's account. Its terms were not checked here |
 
-**How a result could be contested.** Each result keeps its quotes, and the saved posting is in this folder, so anyone can check a result against the text it rests on. On 2026-12-17 the student set the way to contest one: bring a posting ID or URL and the wording at issue, on the project's pull request or through the course channel. The student sets the result aside, checks it against the captured posting and the contract, and records the ruling in a dated audit entry ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result", in the student's words).
+**How a result could be contested.** Each result keeps its quotes, and the posting it rests on is saved, as the board returned it, in the evidence bundle, which the student keeps ([data-boundary.md](data-boundary.md), row 1). So the student, or anyone given the bundle, can check a result against the text it rests on. On 2026-12-17 the student set the way to contest one: bring a posting ID or URL and the wording at issue, on the project's pull request or through the course channel. The student sets the result aside, checks it against the captured posting and the contract, and records the ruling in a dated audit entry ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result", in the student's words).
 
 ## What success looks like
 
@@ -91,7 +91,7 @@ Two more conditions come from the contract: nothing is shortlisted without the s
 
 ## What would make it inappropriate
 
-This list is Claude Code's reading of the record. The student must confirm it or change it.
+This list is Claude Code's reading of the record. The student confirmed it on 2026-12-18, with the rest of this page.
 - **Using it for a real person.** It compares postings with one fictional background. A real person's data would need their consent, their own documented facts and a new data boundary (the course brief's privacy rule, set out in [data-boundary.md](data-boundary.md)).
 - **Treating an outcome as advice** on work authorization or visas.
 - **Removing the gate**, or adding any path that applies, sends or publishes.

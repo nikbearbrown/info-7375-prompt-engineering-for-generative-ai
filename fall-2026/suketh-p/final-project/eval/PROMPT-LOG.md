@@ -114,7 +114,7 @@ Nothing else in the prompt changed.
 **Known before the freeze, and carried into the held-out run:**
 - The L37 gap above.
 - L60's kind of posting ("Dublin", no country) goes to a person.
-- Two of Claude Code's readings that the student has not ruled on:
+- Two of Claude Code's readings that the student had not ruled on (they accepted both on 2026-12-17: [CONTRACT.md](../CONTRACT.md), "The student's rulings on Claude Code's two readings"):
   - fp-2's check: when Alex meets a record marked preferred without rule 3's words, nothing changes.
   - fp-3's check: "deep" before "learning", "neural" or "reinforcement" names a technique, not an amount.
 

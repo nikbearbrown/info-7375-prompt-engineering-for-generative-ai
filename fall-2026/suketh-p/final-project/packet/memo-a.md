@@ -2,7 +2,7 @@
 
 Drafted by Claude Code on 2026-12-17 from the record. The student read it, decided, and after the review asked for the corrections listed at the end. **The student confirmed the corrected memo on 2026-12-18** (the audit note, "Corrections").
 
-This is Memo A in Chapter 15's sense: Claude Code's assembly of the evidence, and its comparison of the four options against the same criteria. **It recommends none of them.** The criteria's weights and the decision are the student's. They are in the [transfer reflection](transfer-reflection.md), which the student sent after reading this memo. The corrections the student asked for are listed at the end. Dated notes there also say what changed after the student read it: read rows E9 and E15 through them.
+This is Memo A in Chapter 15's sense: Claude Code's assembly of the evidence, and its comparison of the four options against the same criteria. **It recommends none of them.** The criteria's weights and the decision are the student's. They are in the [transfer reflection](transfer-reflection.md), which the student sent after reading this memo. The corrections the student asked for are listed at the end. Dated notes there also say what changed after the student read it: read rows E9 and E15, and the last Defer condition, through them.
 
 ## Who chose the criteria
 
@@ -118,3 +118,5 @@ It compares the options on the record as it stands on 2026-12-17. It does not sh
 - **The gate's name check.** On 15 December a separate assistant chose verdicts and supplied the student's name in a writable snapshot. The student's approval record is the four decisions of 17 December, the ones E8 counts ([eval/LIMITS.md](../eval/LIMITS.md), point 11).
 
 **2026-12-17, evening.** The student's decision on the boards' terms was carried out for the release commit: the raw answers, the labelling page and the saved prompts left it, and each saved reply is in it redacted, with its prompts replaced by their SHA-256. The student chose a forward-only release, so the commits already published still hold the full posting text ([SOURCES.md](../SOURCES.md), section 4). E10's costs are still in the redacted replies.
+
+**2026-12-18, found by Claude Code in a rubric check.** The last Defer condition still reads as open. Both of its parts were met on 2026-12-17: the student ruled on L01 (the first note above) and, by 18:35:36 EST, accepted both of Claude Code's readings ([CONTRACT.md](../CONTRACT.md), "The student's rulings on Claude Code's two readings"). The body is left as the student confirmed it.

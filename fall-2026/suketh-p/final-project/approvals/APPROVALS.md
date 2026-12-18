@@ -133,7 +133,7 @@ Every live step and every gate decision needs the student's approval, given in t
   - a further prompt change;
   - the held-out postings;
   - any lookup.
-- It does not answer Claude Code's reading given in the same message: when Alex meets a line marked preferred without rule 3's words, the posting is not sent to a person for that line (`CONTRACT.md`). That reading stays Claude Code's until the student rules on it.
+- It does not answer Claude Code's reading given in the same message: when Alex meets a line marked preferred without rule 3's words, the posting is not sent to a person for that line (`CONTRACT.md`). That reading stays Claude Code's until the student rules on it. (The student accepted it on 2026-12-17: `CONTRACT.md`, "The student's rulings on Claude Code's two readings".)
 
 **Ran:** 2026-12-14, 16:00:46 to 16:03:50 EST, on commit `b022d205`, with the approved command. It finished: all 30 development postings read, with 30 of the 119 approved calls (one per posting), no lookups, in 184.0 s.
 - Decisions: worth a look 0, ruled out 16, needs a person 14.
@@ -164,7 +164,7 @@ Every live step and every gate decision needs the student's approval, given in t
   - a further prompt change;
   - the held-out postings;
   - any lookup.
-- It does not answer the "deep learning" reading, about which the same message said "tell me if you'd rather drop it". That reading stays Claude Code's until the student rules on it.
+- It does not answer the "deep learning" reading, about which the same message said "tell me if you'd rather drop it". That reading stays Claude Code's until the student rules on it. (The student accepted it on 2026-12-17: `CONTRACT.md`, "The student's rulings on Claude Code's two readings".)
 
 **Ran:** 2026-12-14, 17:35:09 to 17:38:19 EST, on commit `13dfb37a`, with the approved command. It finished: all 30 development postings read, with 30 of the 89 approved calls (one per posting), no lookups, in 190.8 s.
 - Decisions: worth a look 2, ruled out 16, needs a person 12.

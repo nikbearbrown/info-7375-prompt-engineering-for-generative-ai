@@ -82,7 +82,7 @@ The student's rule 11, word for word ([CONTRACT.md](../CONTRACT.md)):
   > yes proceed with the run
 
 - **It allowed:** the one run that question names, as APPROVALS.md reads a yes to it.
-- **It did not rule on** Claude Code's reading in the same message. That reading stays Claude Code's.
+- **It did not rule on** Claude Code's reading in the same message. The student accepted that reading on 2026-12-17 ([CONTRACT.md](../CONTRACT.md), "The student's rulings on Claude Code's two readings").
 - **Effect:** 16:00:46 to 16:03:50, 30 calls. Score: FAIL, 16 of 18 ([DEV-2.md](../eval/DEV-2.md)).
 
 ### G6 · D3: `2026-12-14-dev-4`
@@ -93,7 +93,7 @@ The student's rule 11, word for word ([CONTRACT.md](../CONTRACT.md)):
   > Yes I approve
 
 - **It allowed:** the one run that question names.
-- **It did not rule on** the "deep learning" reading. That reading stays Claude Code's.
+- **It did not rule on** the "deep learning" reading. The student accepted that reading on 2026-12-17 ([CONTRACT.md](../CONTRACT.md), "The student's rulings on Claude Code's two readings").
 - **Effect:** 17:35:09 to 17:38:19, 30 calls. Score: 17 of 18, the 17 needed ([DEV-3.md](../eval/DEV-3.md)). The report reads "not passed" only because the deliberate cases were not yet checked.
 
 ### G7 · H1: the held-out run, `2026-12-14-heldout-1`
@@ -152,7 +152,7 @@ These are not runs, but each changed what Fine Print decides. Where the record s
 | 2026-12-14, 17:14:09 | "Build it" | a button | prompt fp-3 (`948c7d9b`) | CONTRACT.md, "Experience without a number" |
 | 2026-12-14, by 17:47:49 | "Freeze fp-3" | not recorded | the prompt was frozen (`7dcebdf4`) | APPROVALS.md, H1 |
 
-Two of Claude Code's readings have no ruling from the student (APPROVALS.md, D2 and D3): when Alex meets a line marked preferred without rule 3's words, the posting is not sent to a person for that line (G5); and "deep" before "learning", "neural" or "reinforcement" names a technique (G6).
+Two of Claude Code's readings had no ruling from the student when those runs were approved (APPROVALS.md, D2 and D3): when Alex meets a line marked preferred without rule 3's words, the posting is not sent to a person for that line (G5); and "deep" before "learning", "neural" or "reinforcement" names a technique (G6). The student accepted both on 2026-12-17, by 18:35:36 EST ([CONTRACT.md](../CONTRACT.md), "The student's rulings on Claude Code's two readings").
 
 ## The gate in code
 
@@ -252,4 +252,4 @@ The student's ruling on the review's finding 1, 2026-12-17: "I chose the verdict
 - **Why L01 was approved.** Its committed label says ruled out: "The role asks for a full-time start right away, and Alex is available from 15 January 2027." ([labels/labels.tsv](../labels/labels.tsv)). The student's gate verdict approved it, and the record holds no reason for the approval. Later that day the student stood by the label and withdrew L01 from the working shortlist (above).
 - **Applying.** A shortlist entry is a local file. Nothing in Fine Print applies, emails, messages or logs in (rule 12; [action-surface-map.md](action-surface-map.md)).
 
-The student must confirm that this list of approvals is complete, and that each "put in front of the student" line matches what they were shown.
+The student confirmed this page on 2026-12-18, with the other corrected drafts (the audit note, "Corrections").

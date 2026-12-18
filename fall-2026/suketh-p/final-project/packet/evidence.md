@@ -201,11 +201,11 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 
 ### 1.12 The README worked from fresh clones, at the commits logged
 
-- **Mechanism.** The README's commands, run exactly as written.
+- **Mechanism.** The README's commands, in fresh clones and a fresh copy. Where a log's commands differ from the README's text, the evidence below says how.
 - **Evidence.**
   - The [fresh-clone log](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt), at `05df278d`, with Python 3.12.7: every command printed `exit=0`.
   - The [second fresh-clone log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), at `2d2f2006` after the push of 12:25 on 2026-12-17 ([evidence/test-runs/README.md](../evidence/test-runs/README.md)), with Python 3.12.7: every command printed `exit=0` again.
-  - Two fresh clones from GitHub at the release commit, `5712b865`, after the push of 09:48 on 2026-12-18, with Python 3.12.7, 3.10.19, 3.13.3 and 3.14.6: without the evidence bundle, the suite, the six checks and the SIMULATED replay ([log](../evidence/test-runs/2026-12-18-github-clone-public.txt)); with it extracted, the three reproduce commands ([log](../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt)). Each command printed the line the README says to expect. The commands that need the bundle stopped without it, as the README says.
+  - Two fresh clones from GitHub at the release commit, `5712b865`, after the push of 09:48 on 2026-12-18, with Python 3.12.7, 3.10.19, 3.13.3 and 3.14.6: without the evidence bundle, the suite, the six checks and the SIMULATED replay ([log](../evidence/test-runs/2026-12-18-github-clone-public.txt)); with it extracted, the three reproduce commands ([log](../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt)). Each command printed the line the README says to expect. The clone commands are the README's exactly; Claude Code cut the output of the tests, the carried-file check and the link check short with `| tail`, and each replay gives `--run-id` before `--split`. The commands that need the bundle stopped without it, as the README says.
   - The [fresh-copy log](../evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt). The log does not name its commit; its row in [evidence/test-runs/README.md](../evidence/test-runs/README.md) gives `63844bc8` and Python 3.12.7.
   - The walkthrough in [STRANGER-RUN.md](../STRANGER-RUN.md), received in the student's message by 20:22 on 2026-12-15, from a clean-copy check at `2232bbc2` with Python 3.13.3. The student's GPT-based desktop workspace assistant ran it, through `exec_command` (the student, 2026-12-17). It says 383 tests passed, all 24 checks passed, the replay reproduced the 30 decisions, the score printed the expected FAIL, and all 6 planted faults were caught. On 2026-12-17 the student placed it here, with the reproducibility evidence, and not under 1.13.
 - **Check.** The line each command printed, against the line the README says to expect.
@@ -221,13 +221,14 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 - **Mechanism.** A stranger run by a classmate who did not help build Fine Print ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 - **Evidence.**
   - The student's account, received by 13:47:05 on 2026-12-17: "I can confirm that a classmate who had no role in building Fine Print took part in the session on 15 December 2026. I scheduled it for 1 p.m. ET and made commit `2232bbc2` available. The revision they actually used, their Python version, the commands they ran, what printed and where they needed help are still unconfirmed."
+  - The student's status, received by 13:31 on 2026-12-18: "I can confirm that my classmate took part on 15 December. Their OS, Python version, checkout, commands, results and permission to paraphrase are still pending."
   - `2232bbc2` was on GitHub from 12:32 that day ([approvals/APPROVALS.md](../approvals/APPROVALS.md), L1).
   - The walkthrough once credited to the classmate came from the student's GPT-based desktop workspace assistant (1.12).
 - **Check.** The student's own observation that the session took place. Nothing from the session itself is in the repository.
 - **Decision owner.** The student.
 - **Residual gap.**
   - The revision and Python version the classmate used, the commands they ran, what printed and where they needed help are unconfirmed. So the record shows that the session took place, not that the README worked for them.
-  - The student has no record of the classmate's permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result").
+  - The student has no record of the classmate's permission to publish a direct quote, so none is published ([data-boundary.md](data-boundary.md), "Whose data, consent, and contesting a result"). Their permission to paraphrase is still pending too (the student, 2026-12-18), so nothing they said is paraphrased.
   - With the classmate's account still pending, the student ran the brief's fallback themselves on 2026-12-18: their own clean clone, row 1.14. It is not an observation of the classmate's session.
 
 ### 1.14 The student's own clean clone, the brief's fallback
