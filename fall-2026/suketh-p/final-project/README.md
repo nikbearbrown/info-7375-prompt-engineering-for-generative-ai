@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-17, 19:11 EST)
+## Where it stands (2026-12-17, 19:24 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 420 tests ([log](evidence/test-runs/2026-12-17-picks-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
@@ -30,7 +30,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 - **This README's commands, at the commits logged.** Run as written on macOS, each printed what the README of that commit said it should:
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt); the commit is in [its row](evidence/test-runs/README.md));
   - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)), and again at commit `2d2f2006` on 2026-12-17 ([log](evidence/test-runs/2026-12-17-fresh-clone-from-github.txt)).
-  - Those runs came before the two packet checks under "Check it" (added in `fc396cbf`) and before the changes made after the review (`f1056d9f`, `d2924488`). On 2026-12-17 Claude Code ran this README's clone commands against a local copy of the repository, not GitHub, with git's network transports turned off ([log](evidence/test-runs/2026-12-17-folder-clone-offline.txt)). A clone of the release commit from GitHub is not yet recorded.
+  - Those runs came before the two packet checks under "Check it" (added in `fc396cbf`) and before the changes made after the review (`f1056d9f`, `d2924488`, `3582bd3b`). On 2026-12-17 Claude Code ran this README's clone commands against a local copy of the repository, not GitHub, with git's network transports turned off: at `8feb22c1` ([log](evidence/test-runs/2026-12-17-folder-clone-offline.txt)), and again at `49a0aca1`, after the student's ruling on three open items ([log](evidence/test-runs/2026-12-17-folder-clone-offline-2.txt)). A clone of the release commit from GitHub is not yet recorded.
 - **Clean-copy check.** On 2026-12-15 the student's GPT-based desktop workspace assistant followed this README from a clean local copy at commit `2232bbc2` with Python 3.13.3, through `exec_command`. By its own walkthrough, which the student passed on, every command printed what the README says; no log of that run is in this folder. Running the replay again with the same run ID was refused, as designed, so the README now shows which value to change for a second run. Its walkthrough was first credited to the stranger run; the student corrected that on 2026-12-17 ([STRANGER-RUN.md](STRANGER-RUN.md)).
 - **Stranger run.** A classmate who did not help build Fine Print took part in a session on 2026-12-15, which the student scheduled for 1 p.m. ET with commit `2232bbc2` available. Which revision and Python they used, what they ran, what printed and where they needed help are unconfirmed ([STRANGER-RUN.md](STRANGER-RUN.md)). If that is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately.
 - **Open-status checks.** Two, each approved by the student and limited to 5 read-only requests ([approvals/APPROVALS.md](approvals/APPROVALS.md)):
