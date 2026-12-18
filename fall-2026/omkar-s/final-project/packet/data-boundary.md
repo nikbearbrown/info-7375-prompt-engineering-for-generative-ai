@@ -1,0 +1,23 @@
+# Data boundary
+
+> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18) is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
+
+Approved data: **only the synthetic files in `fixtures/`**. Nothing else enters the system. Where it comes from: synthetic JSON files in this repo. No network calls.
+
+| Source / file | Classification | Provenance | Access | Retention | Deletion |
+|---|---|---|---|---|---|
+| `fixtures/dev/` | synthetic | Written for this project by Claude (Claude Code), reviewed by me | Local repo; read-only to the agent | In Git | Remove from repo |
+| `fixtures/heldout/` | synthetic | Written by a separate Claude subagent; reviewed and frozen by me with SHA-256 before tuning | Local repo; read by the evaluator | In Git | Remove from repo |
+| `fixtures/failures/` | synthetic | Written for this project by Claude, reviewed by me | Local repo | In Git | Remove from repo |
+| `state/` (processed IDs, pending drafts, approvals + hashes, deferral expiry, budget counts) | synthetic (generated at runtime) | Written by the agent | Local; git-ignored | Until wiped | `rm -rf state outbox runs` |
+| `outbox/` (approved "sent" replies) | synthetic (generated at runtime) | Written only by an approved `send_reply` | Local; git-ignored | Until wiped | `rm -rf state outbox runs` |
+| `runs/` (per-run logs) | synthetic (generated at runtime) | Written by the agent | Local; git-ignored | Until wiped | `rm -rf state outbox runs` |
+| `evidence/` (saved logs and outputs) | synthetic (derived) | Copied from runs I chose to keep | Committed | Until the course is graded | May be deleted after grading |
+
+## Excluded
+Real emails, resumes, contacts, transcripts, API keys — excluded, none used. Full Claude Code conversation transcripts stay on my machine; only short dated excerpts appear in evidence.
+
+## Model note
+ScriptedModel runs offline, so nothing is sent to Anthropic or any other API. No Ollama runs in this build.
+
+This boundary limits what the tools can touch: [action-surface-map.md](action-surface-map.md).

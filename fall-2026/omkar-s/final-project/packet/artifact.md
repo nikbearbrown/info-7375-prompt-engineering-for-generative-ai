@@ -1,0 +1,83 @@
+# Artifact — the working system and how to run it
+
+> **DRAFT (2026-12-18), written by Claude from the committed code and saved evidence.** Omkar Salian
+> reviews it before submission. Every "expected output" below was observed in a saved run under
+> [`evidence/`](../evidence/); nothing here describes a run that did not happen.
+
+## What it is
+An inbox reply agent for the fictional persona Maya Ortiz (`brightlane.example`). It reads a synthetic
+mailbox, sorts each message, and proposes reply drafts. Nothing is "sent" until a named approver
+approves the exact draft (bound by SHA-256) at the gate; "sending" writes a JSON file to the local
+`outbox/` folder and never leaves the machine. The model is `ScriptedModel`, a deterministic stand-in:
+**all output is fixture output; no live LLM was run.** Purpose and limits: [brief.md](brief.md).
+
+## Prerequisites
+- Node.js 22 or later (developed on v22.16.0) and npm 10
+- git
+- No API key, no network access after `npm ci`, no global packages
+
+## Run it (from a fresh clone)
+```bash
+cd fall-2026/omkar-s/final-project
+npm ci
+npm test
+```
+**Expected:** `Test Files  6 passed (6)` and `Tests  55 passed (55)`.
+
+```bash
+npm run agent -- --mailbox fixtures/dev
+```
+**Expected (first run):** `stop: step_budget   steps: 20/20` and `reconciliation: OK`. The step budget
+is 20 per run, so run the same command again to resume: the second run also stops at `step_budget`,
+the third ends with `stop: inbox_empty` and 20/20 messages accounted for
+([evidence/02](../evidence/02-cli-walkthrough-dev.txt)).
+
+### The human gate
+```bash
+npm run gate -- list                                 # drafts waiting, e.g. p-d01 … with status
+npm run gate -- review --approver "Your Name"        # shows each draft + its SHA-256; [a]pprove [r]efuse [d]efer [s]kip [q]uit
+npm run gate -- send p-d01                           # writes outbox/p-d01.json only if approved, unexpired, hash unchanged, not sent before
+npm run reconcile -- --mailbox fixtures/dev          # independent check of state and outbox
+```
+Non-interactive form (used in the evidence): `npm run gate -- show p-d01`, then
+`npm run gate -- approve p-d01 --hash <the SHA-256 shown> --approver "Your Name"`.
+
+**Expected refusals** ([evidence/02](../evidence/02-cli-walkthrough-dev.txt)): send before approval →
+`REFUSED: no_approval`; approve with a wrong hash → `NOT approved: hash_mismatch`; approve without a
+name → `error: approve needs --approver`; second send → `REFUSED: duplicate`; send a refused draft →
+`REFUSED: refused`.
+
+### Evaluation and the controlled failure
+```bash
+npm run eval -- --set dev                                                         # expected: passed 20/20
+npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable  # controlled failure F1
+npm run clean                                                                     # delete state/, outbox/, runs/
+```
+F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, no `outbox/` folder, and
+`npm run gate -- list` prints `(no drafts)` ([evidence/04](../evidence/04-controlled-failure-F1-trigger.txt)).
+
+## Failure behavior and recovery
+| Situation | What happens | What to do |
+|---|---|---|
+| Budget reached | Run stops with `step_budget` / `token_budget`; state saved | Run the same command again |
+| 3 bad tool calls in a row | Run stops with `error_limit` | Inspect `runs/<time>/results.jsonl` |
+| Fixtures changed since the state was written | `error: The mailbox changed …` (exit 2) | `npm run clean`, then run again |
+| Reconciliation fails | Run prints `reconciliation: FAILED` and lists the messages (exit 3) | Treat the run as untrustworthy; inspect state |
+| Ctrl-C during a run | Stops with `human_stop` after the current step | Run again to resume |
+
+## Where the parts live
+See the table in the [README](../README.md). Logs per run: `runs/<time>/model-requests.jsonl` (what
+the model asked for), `results.jsonl` (what the application did), `summary.json` (the run's claim).
+
+## Maintenance answers
+- **Who refreshes sources:** nobody automatically; the fixtures are fixed. Changing them invalidates
+  saved state (stale-state refusal) and, for the held-out set, its `SHA256SUMS`.
+- **What invalidates memory:** any change to the mailbox file (fixture hash mismatch).
+- **When approvals expire:** 24 hours after they are given; deferrals also expire after 24 hours.
+- **What pauses the system:** the four budget/error stops and Ctrl-C; a failed reconciliation exits 3.
+- **Dependencies:** pinned exactly in `package.json` / `package-lock.json`; update deliberately and
+  re-run `npm test`, `npm run typecheck`, and the evaluation.
+
+## Not covered here
+Held-out results, the reviewed recovery for F1, and the audit are recorded in
+[evidence.md](evidence.md) and [audit-note.md](audit-note.md) once they have happened.
