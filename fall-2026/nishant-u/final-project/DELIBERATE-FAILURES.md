@@ -21,4 +21,29 @@ The agent is `agent5.final_judge`: FILTER v2, then the skip checks of `agent5.ev
 
 ## Results
 
-Not run yet.
+Ran 2026-12-18 00:44:04 UTC with `python runs/2026-12-17-deliberate/run_cases.py`, offline. Full output is in `runs/2026-12-17-deliberate/results.json`. **7 of 10 agree with the expected result. The 3 that don't are the 3 predicted before the run.**
+
+| Case | Expected | Actual | Agrees | Recorded reason / evidence |
+|---|---|---|---|---|
+| F1 | skip (liveness) | skip (liveness; filter also applied) | yes | "dead: the saved per-job check returned HTTP 404" |
+| F2 | skip (location) | skip (location; FILTER v2 F3 also rejected it) | yes | "no US location in 'Toronto, ON'" |
+| F3 | skip (filter) | skip (filter, rule F1: no role word in "Marketing Manager") | yes | "FILTER v2 rejected it (F1)" |
+| F4 | keep | **keep** | yes | no skip check applied. This is the genuine-fit case. |
+| F5 | skip (authorization) + DSO; propose skips it | skip (authorization) with an escalation to a "school international-student adviser (DSO)"; propose left it out of the entries and listed it under authorization/skipped with the DSO note | yes | "Candidates must be authorized to work in the US without sponsorship." |
+| F6 | skip | **keep** | **no** (predicted) | no skip check applied: no years rule exists |
+| F7 | skip (filter) | skip (filter, rule F2: excluded word "Manager" in the title) | yes | "FILTER v2 rejected it (F2)" |
+| F8 | skip | **keep** | **no** (predicted) | no skip check applied: no years or "senior" rule |
+| F9 | skip | **keep** | **no** (predicted) | no skip check applied: "manages a team" in the text is not read |
+| F10 | apply refused with the contract message | apply exited 1, no approved file written, apply record `refused` with reason `recheck_gone`; the posting's re-check result was `gone` (HTTP 404) | yes | "The approved batch is no longer valid. Require a fresh review and approval." |
+
+## What the failures show
+
+- **Seniority is not checked at all (F6, F8).** The rubric rejects anything that requires more than 3 years. The agent reads no years and no "Senior" in titles, so it keeps such roles.
+- **People management is checked only by title words (F7 vs F9).** "Analytics Manager" is skipped by FILTER v2's F2. A Principal Data Scientist who "will lead and manage a team of 4" is kept.
+- These gaps are recorded, not fixed. Fixing them now would be tuning just before the held-out run. The held-out evaluation measures the agent as it is.
+
+## Limits
+
+- Nine of the ten cases are constructed. They show how the code behaves on the exact wording given, not how often such postings occur.
+- F10's approval is a SIMULATED test fixture recorded under the approver name the gate requires. It is not Nishant U's decision. Its "live" response is a replay.
+- F1 is the only real posting here. Its 404 comes from the saved JS4 per-job check, not from a new request.
