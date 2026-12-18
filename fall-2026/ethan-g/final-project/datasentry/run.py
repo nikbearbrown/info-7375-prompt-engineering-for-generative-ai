@@ -140,11 +140,27 @@ CONTRACT_TEXT = """Write the checks as ONE Python file, following this contract 
 6. No file reading or writing, no other imports."""
 
 
+# The kinds of data problems the writer is told to guard against: the fixed defect library (exam.LIBRARY) in plain
+# words. Never the plan: not which kinds were chosen, not which columns, not how many rows (Ethan, 2026-12-17).
+WRITER_CATEGORIES = {
+    "negative_value": "negative values in a column where a value can't be negative",
+    "out_of_range": "values far beyond anything plausible for their column",
+    "missing_value": "missing values",
+    "wrong_type": "a column whose values have the wrong type, such as text where numbers or dates belong",
+    "order_violation": "a time that should come after another one coming before it",
+    "duplicate_rows": "the same row recorded more than once",
+}
+
+
 def writer_prompt(schema):
     cols = "\n".join(f"- {c}: {t}" for c, t in schema.items())
+    kinds = "\n".join(f"- {WRITER_CATEGORIES[op]}" for op in exam.LIBRARY)
     return f"""You are writing data-quality checks for one table: a sample of NYC taxi trips. You will not see the rows.
 The columns and their types:
 {cols}
+
+Your checks should catch these kinds of data problems, wherever they can occur in this table:
+{kinds}
 
 {CONTRACT_TEXT}
 
