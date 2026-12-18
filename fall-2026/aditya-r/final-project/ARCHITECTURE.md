@@ -1,4 +1,4 @@
-# DayThread application and dashboard architecture (plan)
+# DayThread application and dashboard architecture
 
 Status: plan written 2026-12-17 by Claude (Opus 5.5) from Aditya's dashboard requirements, approved
 by Aditya 2026-12-18 ("I approve the proposed fine-tuning configuration and dashboard
@@ -43,7 +43,8 @@ Node 22 is needed only to change the UI. One startup command, from `final-projec
 
 *Course note:* the course contributor guide (`AGENTS.md`) asks for Python-only implementations in
 course lessons. Aditya chose a React/TypeScript front end for this project on 2026-12-17; the final
-project brief allows any stack. The departure is recorded in the README, not hidden.
+project brief allows any stack. The departure is recorded in the README and in
+[docs/validator-conflict.md](docs/validator-conflict.md), not hidden.
 
 ## Core modules (implementing `daythread/api.py`)
 
@@ -128,3 +129,22 @@ by colour alone, and a responsive layout down to tablet width.
 If time runs short, P2 polish is cut first; correctness, tests and evidence are not. API tests use
 FastAPI's test client against a temporary database. The UI is checked with a type-check, a
 production build, and screenshots of real runs taken for the evidence file.
+
+## Themes (added 2026-12-18)
+
+The light and dark themes were added at Aditya's request on 2026-12-18. They are built as follows.
+
+- **Tokens:** all colours are semantic CSS variables in `web/src/index.css`, with one block for
+  light and one for dark. Tailwind utilities are generated from them through `@theme inline`:
+  `bg-card`, `text-muted-foreground`, `bg-success-surface`, `text-danger`, `bg-highlight` and so
+  on. Components never name a raw colour.
+- **Charts:** charts read `--chart-*` (ink, grid, axis, cursor) and `--series-*`. The series use
+  dataviz palette slots 1–3, with light and dark steps validated all-pairs, so charts follow the
+  theme without re-rendering.
+- **Choosing the theme:** an inline script in `index.html` applies the stored choice, or else the
+  OS preference, before first paint. `web/src/lib/theme.tsx` then keeps it in step with
+  localStorage, OS changes and other tabs.
+- **Switching:** the toggle (`web/src/components/ThemeToggle.tsx`) only flips a class on `<html>`.
+  No component remounts, and no API call is made.
+- **Checks:** `web/scripts/check_contrast.py` checks every token pair against WCAG AA. The
+  browser checks are in [VERIFICATION.md](VERIFICATION.md) V-10.

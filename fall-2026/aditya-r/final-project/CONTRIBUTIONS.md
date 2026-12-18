@@ -38,6 +38,15 @@ are recorded only when he gives them; until then they are marked pending. Relate
 - 2026-12-17, Aditya: "GO — Checkpoint 1 is complete." He asked Claude to prepare data, baselines and the training pipeline (training launched by him only), and to plan a React/TypeScript/FastAPI dashboard as the main interface. Claude transcribed his worksheet B, E and I, generated the data, proposed the keyword baseline, wrote the pipeline and [ARCHITECTURE.md](ARCHITECTURE.md). Pending his decisions: keyword baseline, review sample, data-quality calls J1–J6, challenge labels.
 - 2026-12-18, Aditya: "BASELINE: APPROVED", "U1: fixed-0.5", and approval of the fine-tuning configuration and dashboard architecture. His review decisions on the 40-row sample, J1–J7, the challenges and the review group are recorded in [data/review/round1/](data/review/round1/SAMPLE-40.md) exactly as he supplied them ("Both review files have been populated"). Claude applied them ([CHANGES-R1.md](data/review/CHANGES-R1.md)), rewrote 14 further templates by analogy (marked as Claude's), froze the reviewed split and the keyword baseline, and scored both baselines on development data. Training: not started; Aditya launches it.
 - 2026-12-18, Claude (under Aditya's approval of the architecture): implemented the DayThread core against interface v0.5.1 with no signature change, chose the implementation details the contract left open (INTERFACE.md section 10, including the suppression-only rules), and built the FastAPI server, the React dashboard and `start.sh`. Aditya has not yet used or reviewed the dashboard. His coordinator decisions in the demo and the controlled failure are his to make in the running page (worksheet A3).
+- 2026-12-18, Aditya: "Training has finished successfully using --max-dev-fpr 0.15." Recorded as his account: the run record shows only the operating-system user, an attached terminal and the arguments. His decisions: "I approve the development FPR cap of 0.15. Record this selection-rule change transparently" (recorded in the [packet/gates.md](packet/gates.md) selection-rule row); "I accept the 14 additional template revisions as Claude-authored changes"; "Retain the React dashboard" ([docs/validator-conflict.md](docs/validator-conflict.md)). He also asked for light and dark themes across the dashboard.
+- 2026-12-18, Claude:
+  - verified the training run and scored the fine-tuned model ([VERIFICATION.md](VERIFICATION.md) V-09);
+  - wrote the development-only shortcut diagnostics ([eval/diagnose_shortcuts.py](eval/diagnose_shortcuts.py));
+  - built the theme system, the contrast check and the trained-model views, and ran the browser checks (V-10);
+  - ran the first Frictional self-audit and wrote [FRICTIONAL-RESPONSES.md](FRICTIONAL-RESPONSES.md);
+  - rewrote the README;
+  - recorded the P-01 and P-03 observed results. The outcome marks are left to Aditya.
+  Claude did not retrain, change the threshold or read the held-out set. Aditya has not yet reviewed these changes.
 - His other judgments on the checkpoint-1 drafts: pending.
 
 **Other people:** none so far. The stranger run will name its tester here.

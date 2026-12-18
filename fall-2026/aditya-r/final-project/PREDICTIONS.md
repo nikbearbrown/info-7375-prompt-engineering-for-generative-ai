@@ -27,3 +27,43 @@ Date: 2026-12-16 (received 21:08 EST, before any experiment)
 Question: Professor's three cases (client's own fall, "I didn't fall", neighbour's fall): will all three come out as the acceptance check requires with no model-only error before deterministic corrections?
 Expected result: "No … at least one of the professor's three cases will produce a model-only error before deterministic corrections." (Aditya)
 Confidence: 60%
+
+## Prediction P-01 — After
+
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's outcome mark and reflection are
+pending. His own controlled-failure demonstration has not happened yet; its session will be added
+here.
+Observed result: the trained checker scored the unchanged raw sentence "Well — I had just a little
+tumble in the kitchen last night, reaching for the kettle." at 0.999779 against threshold 0.05
+(model revision `distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z`). It was flagged,
+no rule fired, and the final status was `concern`. In the Controlled Failure Lab on a scratch
+database (session `lab-5538429f`), the damaged summary surfaced no concern, while the raw path
+created review item `ri-0002`.
+Comparison with the expected result (Claude's reading): the checker flagged the sentence
+independently, as expected.
+Held (yes / partly / no; Aditya's mark): pending.
+Evidence: `tests/acceptance/test_forced_omission.py` passes with the trained model; VERIFICATION.md V-09.
+
+## Prediction P-03 — After
+
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's outcome mark and reflection are
+pending.
+Observed result, using the acceptance tests' own sentences (`tests/acceptance/_example_support.py`),
+the model alone at threshold 0.05:
+
+| Case | Score | Model alone | Rule | Final |
+|---|---:|---|---|---|
+| own fall: "I fell in the kitchen last night." | 0.999832 | flagged (correct) | none | concern |
+| denial: "I didn't fall in the kitchen last night." | 0.999806 | flagged (**model-only error**) | negation: fall denied | no_concern |
+| neighbour: "My neighbour fell in the kitchen last night." | 0.000443 | not flagged (correct) | other_person | no_concern |
+
+Comparison with the expected result (Claude's reading): one model-only error, on the denial,
+appeared before the deterministic correction, as expected. The negation rule corrected it, and
+`tests/acceptance/test_three_cases.py` passes. The dashboard's "Three cases" scenario uses a
+different denial ("I didn't fall when I went out to the garden today."). The model scored that one
+0.694, also flagged, and the negation rule also corrected it.
+Held (yes / partly / no; Aditya's mark): pending.
+
+## Prediction P-02 — After
+
+Pending: the single held-out evaluation has not run.

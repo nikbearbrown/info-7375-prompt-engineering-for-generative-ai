@@ -289,3 +289,72 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's note: passing leakage checks does not show that the split is the one that was reviewed; a frozen split file does. F2 rewards recall heavily, so it cannot by itself separate a useful checker from one that flags everything. The FPR condition carries that weight in D4, and the same is true at the selection step.
 
 **Evidence and next step:** [CHANGES-R1.md](data/review/CHANGES-R1.md), [data/SPLIT.json](data/SPLIT.json), [runs/eval/dev/](runs/eval/dev/), [eval/baselines/FROZEN.json](eval/baselines/FROZEN.json), [VERIFICATION.md](VERIFICATION.md) V-07. Next: Aditya chooses the selection rule and launches training.
+
+---
+
+## 2026-12-18 — The trained checker: strong development numbers, confident mistakes, shortcut signs (Claude's observation)
+
+**Date and what I was working on:** 2026-12-18, verifying Aditya's training run `20261218T193357Z` and scoring it. Account: Claude's observation. Aditya's statement: "Training has finished successfully using --max-dev-fpr 0.15."
+
+**I tried / expected:** Claude expected the selected threshold to sit mid-grid, and the saved model to reproduce the run's development scores.
+
+**What happened:**
+- **Selection:** epoch 2 at threshold 0.05, the lowest grid value. Development FPR was exactly at the cap (24/160), and `constraint_met` was true.
+- **Reproduction:** rescored on CPU, the saved model reproduced the epoch-2 confusion matrix (159/24/136/1). The largest score difference from the MPS run was 1.3e-5.
+- **Loss:** development loss was lowest after epoch 1 and rose afterwards.
+- **Where the false positives are:** all 24 are negations and hard negatives, for example "I fell in the bathroom last year", "I worry that I could fall", "no falls at all" and "the pill box is empty, so I've had my pills". 19 of them score at or above 0.9.
+- **Shortcut probes:** appending "I had nothing else." to 96 correctly cleared negatives from other topics flagged 36 of them.
+- **Phrase lists:** in training, "box" and "I didn't" occur only in positive rows.
+- **Challenges:** the model also flags CH-3 ("I didn't fall…") and CH-5 ("I fell asleep…").
+
+**What I did (my response):**
+- **Scorer:** ran the frozen scorer. The keyword and untrained result files were left as committed, because a CPU rescore differed only in the sixth decimal.
+- **Diagnostics:** wrote a development-only diagnostic script that never reads the held-out set, the practice set or the challenges. It reports the probes as stress tests, not as error rates.
+- **Prediction records:** recorded the P-01 and P-03 observed results, and left the outcome marks to Aditya.
+- **Selection-rule change:** recorded in [packet/gates.md](packet/gates.md).
+- **Not done:** retraining, and changing the threshold. Both are outside the instructions.
+
+**What Claude or another person contributed:** Aditya ran the training, by his account, and approved the cap (2026-12-18). Claude did the verification, wrote the diagnostics and wrote this entry.
+
+**What I understand now / still do not understand:**
+- **What the development numbers do and don't show:** they look strong (F2 0.966 against the keyword baseline's 0.601), but the threshold was chosen on the same set, and the errors are confident, not borderline.
+- **What is unknown:** whether the held-out set, written separately, contains the template wording the model may rely on.
+- **Open question for Aditya (FRICTIONAL-RESPONSES D-01):** whether to keep a cap with no margin.
+
+**Evidence and next step:** [runs/eval/dev/finetuned.json](runs/eval/dev/finetuned.json), [runs/eval/dev/shortcut_diagnostics.json](runs/eval/dev/shortcut_diagnostics.json), [VERIFICATION.md](VERIFICATION.md) V-09, commit `1ea8f945`. Next: Aditya's controlled-failure demonstration, then the freeze and the single held-out run.
+
+---
+
+## 2026-12-18 — Dark mode, a browser-found stale-page risk, and the first self-audit (Claude's observation)
+
+**Date and what I was working on:** 2026-12-18, Aditya's dashboard theme requirements, a browser walkthrough with the trained model, and the first Frictional self-audit. Account: Claude's observation.
+
+**I tried / expected:**
+- **Theme:** one set of semantic tokens for both themes, checked by a script, not by eye.
+- **Walkthrough:** both themes on all nine views, in an isolated browser profile with the OS set to dark.
+
+**What happened:**
+- **Contrast:** the first token draft failed 5 contrast pairs, all borders below 3:1 in dark mode. All passed after the fix.
+- **Walkthrough defects:**
+  - legend and tooltip items were sorted alphabetically, not in method order;
+  - a light outline appeared on the chart hover band;
+  - the "FPR (lower is better)" tick label disappeared at phone width;
+  - value labels collided at phone width;
+  - the scroll position carried over between views.
+- **Stale page:** after a rebuild, the browser reused a cached `index.html` that pointed at a deleted bundle.
+- **Self-audit:** Frictional found three items: a blank CONTRIBUTIONS field, no after-run notes in PREDICTIONS, and README sections it could not recognise.
+
+**What I did (my response):**
+- **Walkthrough defects:** fixed each and rebuilt.
+- **Stale page:** made the server send the page with `Cache-Control: no-cache`.
+- **State checks:** while a check-in request was running, switching theme did not interrupt it. A displayed review snapshot, a typed reviewer label and the simulator text all survived a switch, and the switch made 0 API calls.
+- **Self-audit:** rewrote the README for a stranger and recorded observed prediction results. The Aditya-only fields were left open.
+- **Validator:** documented the conflict with the brief, without editing or bypassing the validator.
+
+**What Claude or another person contributed:** Aditya set the requirements and kept React ("Retain the React dashboard"). Claude wrote the theme, ran the browser checks and the audit, and wrote this entry.
+
+**What I understand now / still do not understand:**
+- **What a contrast check covers:** it shows the token pairs pass. It does not show every rendered element uses a token. That was checked by a hard-coded-colour search, which found none outside the theme files, and by screenshots.
+- **What remains unknown:** whether the dashboard renders the same in Safari and Firefox. Only Chrome was used.
+
+**Evidence and next step:** [VERIFICATION.md](VERIFICATION.md) V-10, [FRICTIONAL-RESPONSES.md](FRICTIONAL-RESPONSES.md), [docs/validator-conflict.md](docs/validator-conflict.md), commit `34f22724`. Next: Aditya's own review of the dashboard and his demonstration.
