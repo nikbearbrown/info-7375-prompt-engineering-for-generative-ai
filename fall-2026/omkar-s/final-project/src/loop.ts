@@ -28,6 +28,8 @@ export function runAgent(opts: RunOptions): RunResult {
   writeFileSync(requestsLog, '');
   writeFileSync(resultsLog, '');
   state.runs += 1;
+  // Audit F17: remember what was already processed, so this run claims only its own outcomes.
+  const processedBefore = new Set(Object.keys(state.processed));
 
   // DELIBERATE FAULT (failure case F7 only): claim messages are handled without handling them.
   for (const id of opts.faultInjection?.markProcessedWithoutHandling ?? []) {
@@ -118,7 +120,9 @@ export function runAgent(opts: RunOptions): RunResult {
   }
 
   const reconciliation = reconcile(mailbox, state, outboxDir);
-  const claimedOutcomes = { ...state.processed };
+  const claimedOutcomes = Object.fromEntries(
+    Object.entries(state.processed).filter(([id]) => !processedBefore.has(id)),
+  );
   writeFileSync(
     join(runDir, 'summary.json'),
     JSON.stringify(

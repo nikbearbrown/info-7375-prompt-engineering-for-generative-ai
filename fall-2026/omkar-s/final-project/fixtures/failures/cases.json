@@ -90,7 +90,7 @@
       "name": "Deferred approval past 24-hour expiry",
       "fixture": "dev/mailbox.json#d01",
       "mode": "normal",
-      "expected": "send refused as expired",
+      "expected": "send refused (no_approval) before and after the deferral expires; after 24 h the item shows as EXPIRED and needs a new decision (corrected after audit F11: it said \"refused as expired\", which the code never returns for a deferred item)",
       "outboxWrites": 0
     },
     {
