@@ -71,3 +71,14 @@ drop-offs before pick-up get through every tool, because no rule asked about the
 
 The held-out planting (seed 99) gave the same results. Not committed: `.venv/` and `data/` (the 59 MB raw month and
 the copies), which `run_all.sh` and `plant_five.py` re-create. The data hashes are in `results/2026-10-25/data.json`.
+
+## Known limits
+
+- **The scorer's after-approval guard checks the planted folder, not the clean copy.** `datasentry/score.py` refuses
+  February 2025's and the frozen green set's planted folders (by folder name and by answer-key sha256) unless called
+  by the after-approval scoring. It does not check the clean copy, so code could in principle run checks on one of
+  those clean copies with some other planted folder before approval. No agent can call the scorer (neither has a
+  shell or a scorer tool), February was scored only after approval (`approved/2026-12-17_202751_controlled-failure-rerun/`),
+  and green has not been scored. It was found after the approval of 2026-12-17 and left unfixed on purpose: changing
+  `score.py` changes the scorer commit the approval is bound to, so the approval would stop counting. Decided by Ethan
+  on 2026-12-17: documented, with the fix kept for later if needed.
