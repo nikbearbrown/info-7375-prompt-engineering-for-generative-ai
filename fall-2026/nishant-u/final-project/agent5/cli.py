@@ -1,6 +1,9 @@
 """python -m agent5 propose | review | approve | apply | run | refuse | defer | escalate | revoke | evaluate
 
-Offline only: every command reads saved files and writes only under approved/ (or prints).
+Offline by default: every command reads saved files and writes only under approved/ (or prints). Two
+exceptions send GET requests, and only when asked: run --live, and apply --live (the re-check of every
+approved posting, CONTRACT-FINAL.md item 1). apply --recheck-replay <manifest> serves the re-check from
+saved responses instead; apply with neither refuses.
 Times default to the current UTC time read here, at the command, and are passed into the gate.
 """
 import argparse
@@ -10,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from agent5 import attention, evaluate, gate, proposal as proposal_mod
+from agent5 import recheck as recheck_mod
 from agent5 import run as run_mod
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,7 +98,12 @@ def cmd_apply(a):
     """At the effect boundary: rebuild the batch from CURRENT memory, the decision's run and the CURRENT
     refusals in outcomes.jsonl (so a key refused after approval voids it), then let the gate write
     approved/<id>.md or refuse with its reasons. Every attempt, approved or refused, is appended to
-    approved/outcomes.jsonl as one "apply" record (gate.log_apply)."""
+    approved/outcomes.jsonl as one "apply" record (gate.log_apply).
+
+    CONTRACT-FINAL.md item 1 (2026-12-17): only when the gate's conditions hold, every posting in the batch
+    is re-checked live (agent5.recheck); any gone, changed or unverified posting refuses the apply with
+    "The approved batch is no longer valid. Require a fresh review and approval." The gate runs first, so a
+    gate refusal sends no request. Without --live or --recheck-replay, apply refuses (recheck_required)."""
     now = _now(a.now)
     if not gate.safe_id(a.decision):
         gate.log_apply(a.root, now, a.decision, "refused", ["decision_id"])
@@ -112,6 +121,28 @@ def cmd_apply(a):
     log = dict(fresh_fingerprint=gate.fingerprint(fresh), recorded_fingerprint=decision.get("fingerprint"),
                proposal_fingerprint=decision.get("proposal_fingerprint"),
                fresh_batch_keys=[x["key"] for x in fresh["entries"]], approver=decision.get("approver"))
+    reasons = gate.check(fresh, decision, now, a.root)
+    if not reasons and not (a.live or a.recheck_replay):
+        gate.log_apply(a.root, now, a.decision, "refused", ["recheck_required"], **log)
+        sys.exit("refused: apply re-checks every approved posting live first; pass --live "
+                 "(or --recheck-replay <manifest> to serve the re-check from saved responses)")
+    if not reasons:
+        import time
+        if a.live:
+            from agent4.http import live_get as get
+        else:
+            from agent4.http import ReplayClient
+            get = ReplayClient(a.recheck_replay)
+        r = recheck_mod.recheck(a.root, fresh, Path(a.root) / "runs" / decision["run_id"], get, time.monotonic)
+        log["recheck"] = r
+        if not r["ok"]:
+            gate.log_apply(a.root, now, a.decision, "refused", r["reasons"], **log)
+            _print({"outcome": "refused by the live re-check", "message": r["message"], "reasons": r["reasons"],
+                    "entries": [{k: x.get(k) for k in ("key", "result", "http_status", "changed", "detail")}
+                                for x in r["entries"] if x["result"] != "same"],
+                    "decision": str(rec.relative_to(a.root)), "at": now.isoformat(),
+                    "logged": "approved/outcomes.jsonl"})
+            sys.exit(1)
     try:
         path = gate.write_approved(a.root, fresh, decision, now)
     except gate.GateRefused as e:
@@ -262,6 +293,9 @@ def main(argv=None):
     p.add_argument("--decision", required=True)
     p.add_argument("--memory", default="memory/memory.json")
     p.add_argument("--now")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--live", action="store_true", help="re-check every approved posting with live GET requests")
+    g.add_argument("--recheck-replay", help="serve the re-check from a saved-response manifest (tests, demos)")
     p.set_defaults(fn=cmd_apply)
 
     for name, fields in (("refuse", (("--reason", True), ("--entries", False))),

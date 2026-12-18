@@ -8,11 +8,17 @@
 
 Every test drives agent5.cli.main in a temporary folder with CONSTRUCTED memory, a CONSTRUCTED run and
 SIMULATED decisions; every time is passed in (2099), and nothing touches the network.
+
+Since CONTRACT-FINAL.md item 1 (2026-12-17), apply re-checks every approved posting live before it takes
+effect. These tests are about the gate, so apply() serves that re-check from a replay of the CONSTRUCTED
+postings, unchanged (replay_unchanged); the re-check itself is tested in test_final_apply_recheck.py.
 """
 import contextlib
 import io
 import json
+import shutil
 import unittest
+from pathlib import Path
 from datetime import timedelta
 
 from tests.js5_helpers import (BEFORE_EXPIRY, CREATED, EXPIRES, GH_FAIRE, gate, key, memory, mod, tmp)
@@ -37,8 +43,38 @@ def cli(root, *args):
         return code, text, msg
 
 
+FOLDER = Path(__file__).resolve().parents[1]
+
+
+def replay_unchanged(root):
+    """A re-check replay manifest serving every posting in the root's CURRENT memory, unchanged."""
+    m = json.loads((root / "memory" / "memory.json").read_text(encoding="utf-8"))
+    folder = root / "replay-unchanged"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir()
+    manifest, ashby = {}, {}
+    for n, (k, rec) in enumerate(sorted(m["postings"].items())):
+        system, board, jid = k.split(":", 2)
+        loc = next((f.get("value") for f in rec.get("facts") or [] if f.get("claim") == "location"), None)
+        if system == "greenhouse":
+            url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{jid}"
+            job = {"id": int(jid) if jid.isdigit() else jid, "title": rec.get("title"), "location": {"name": loc}}
+            (folder / f"{n}.body").write_text(json.dumps(job), encoding="utf-8")
+            manifest[url] = {"status": 200, "body": f"{n}.body"}
+        else:
+            ashby.setdefault(board, []).append({"id": jid, "title": rec.get("title"), "location": loc})
+    for board, jobs in ashby.items():
+        (folder / f"ashby-{board}.body").write_text(json.dumps({"jobs": jobs}), encoding="utf-8")
+        manifest[f"https://api.ashbyhq.com/posting-api/job-board/{board}"] = {"status": 200, "body": f"ashby-{board}.body"}
+    (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return folder / "manifest.json"
+
+
 def make_root(testcase):
     root = tmp(testcase)
+    for rel in ("config/budgets.json", "PLAN.md"):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(FOLDER / rel, root / rel)
     (root / "memory").mkdir()
     (root / "memory" / "memory.json").write_text(json.dumps(memory()), encoding="utf-8")
     raw = root / "runs" / RUN_ID / "W-GH" / "raw"
@@ -64,7 +100,8 @@ class Setup(unittest.TestCase):
                    "--now", now.isoformat())
 
     def apply(self, decision_id="d-0001", now=BEFORE_EXPIRY):
-        return cli(self.root, "apply", "--decision", decision_id, "--now", now.isoformat())
+        return cli(self.root, "apply", "--decision", decision_id, "--now", now.isoformat(),
+                   "--recheck-replay", str(replay_unchanged(self.root)))
 
     def approved_md(self, decision_id="d-0001"):
         return self.root / "approved" / f"{decision_id}.md"

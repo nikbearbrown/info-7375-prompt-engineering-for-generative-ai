@@ -196,7 +196,7 @@ def write_approved(root, proposal, decision, now):
 
 
 def log_apply(root, now, decision_id, result, reasons, fresh_fingerprint=None, recorded_fingerprint=None,
-              proposal_fingerprint=None, fresh_batch_keys=(), approver=None):
+              proposal_fingerprint=None, fresh_batch_keys=(), approver=None, recheck=None):
     """Append one "apply" record for every apply attempt, approved or refused (added 2026-12-12 after the
     controlled failure, whose refusal was only printed). Not a refusal of any key, not a revocation."""
     _aware(now)
@@ -206,6 +206,8 @@ def log_apply(root, now, decision_id, result, reasons, fresh_fingerprint=None, r
            "reasons": list(reasons), "fresh_fingerprint": fresh_fingerprint,
            "recorded_fingerprint": recorded_fingerprint, "proposal_fingerprint": proposal_fingerprint,
            "fresh_batch_keys": list(fresh_batch_keys), "approver": approver}
+    if recheck is not None:
+        rec["recheck"] = recheck           # CONTRACT-FINAL.md item 1: the live re-check, per posting
     _append(root, rec)
     return rec
 
