@@ -36,13 +36,13 @@ export default function LabView({ go }: { go: (r: string) => void }) {
             <p>“{out.raw_sentence}”</p>
             <p className="flex flex-wrap items-center gap-2">Report <StatusBadge status={out.raw.status} /> {out.raw.reasons.length ? <Mono>{out.raw.reasons.join(", ")}</Mono> : null}</p>
             {row && <p>Model score {score(row.model_score)} vs threshold {score(row.threshold)}: <b>{row.model_flag === null ? "unscored" : row.model_flag ? "model flagged it" : "model missed it"}</b>; rules fired: {row.rule_reasons.length ? row.rule_reasons.join("; ") : "none"}; final <StatusBadge status={row.final} /></p>}
-            {row?.model_revision && <p className="text-xs text-slate-500">Scored by <Mono>{row.model_revision}</Mono></p>}
-            <p className="text-xs text-slate-500">Session <Mono>{out.raw.session_id}</Mono></p>
+            {row?.model_revision && <p className="text-xs text-muted-foreground">Scored by <Mono>{row.model_revision}</Mono></p>}
+            <p className="text-xs text-muted-foreground">Session <Mono>{out.raw.session_id}</Mono></p>
             {out.raw.review_item_ids.length ? <Button size="sm" onClick={() => go(`review/${out.raw.review_item_ids[0]}`)}>Review {out.raw.review_item_ids[0]}</Button> : <p className="text-sm">No review item was created.</p>}
           </CardContent></Card>
         </div>
       )}
-      <p className="mt-6 text-xs text-slate-500">For the recovery step, open the review item, approve it, then make a material revision: the old approval must be refused by the executor (<Mono>superseded_proposal</Mono>) and the new proposal needs a fresh snapshot and decision.</p>
+      <p className="mt-6 text-xs text-muted-foreground">For the recovery step, open the review item, approve it, then make a material revision: the old approval must be refused by the executor (<Mono>superseded_proposal</Mono>) and the new proposal needs a fresh snapshot and decision.</p>
     </div>
   )
 }

@@ -258,9 +258,11 @@ def create_app(db_path: Path | None = None, checker=..., serve_ui: bool = True) 
             e["detail"].pop("trace", None)                         # shown in the agent view instead
         return ev
 
+    METHODS = ("keyword", "untrained", "finetuned")
+
     @app.get("/api/evaluation")
     def evaluation():
-        out = {"splits": {}, "final": None}
+        out = {"splits": {}, "final": None, "diagnostics": {}}
         texts = {}
         for split, data in (("dev", "data/dev.jsonl"), ("challenges", "data/challenges.jsonl")):
             path = FP / data
@@ -270,6 +272,9 @@ def create_app(db_path: Path | None = None, checker=..., serve_ui: bool = True) 
             methods = {}
             for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
                 res = _read_json(f)
+                if f.stem not in METHODS:                          # e.g. shortcut_diagnostics.json
+                    out["diagnostics"].setdefault(split, {})[f.stem] = res
+                    continue
                 if split == "dev":
                     res.pop("predictions", None)                   # 320 rows: summary only here
                 else:
@@ -310,6 +315,7 @@ def create_app(db_path: Path | None = None, checker=..., serve_ui: bool = True) 
             target = (root / path).resolve()
             if path and target.is_file() and root in target.parents:   # never outside web/dist
                 return FileResponse(target)
-            return FileResponse(root / "index.html")
+            # always revalidate the page so a rebuilt bundle is never paired with a stale index.html
+            return FileResponse(root / "index.html", headers={"Cache-Control": "no-cache"})
 
     return app

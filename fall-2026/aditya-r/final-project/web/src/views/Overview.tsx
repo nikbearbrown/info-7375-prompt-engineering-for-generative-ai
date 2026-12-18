@@ -1,9 +1,9 @@
-import { RefreshCw } from "lucide-react"
+import { CheckCircle2, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { EmptyState, ErrorNote, Field, Mono, PageHeader, StatusBadge } from "@/components/common"
-import { api } from "@/lib/api"
+import { EmptyState, ErrorNote, Field, Loading, Mono, PageHeader, StatusBadge, rate } from "@/components/common"
+import { api, type Metrics } from "@/lib/api"
 import { useApi } from "@/lib/useApi"
 
 type Overview = {
@@ -19,7 +19,7 @@ function Counts({ title, data }: { title: string; data: Record<string, number> }
     <Card>
       <CardHeader><CardTitle className="text-sm">{title}</CardTitle></CardHeader>
       <CardContent>
-        {entries.length === 0 ? <p className="text-sm text-slate-500">None yet.</p> : (
+        {entries.length === 0 ? <p className="text-sm text-muted-foreground">None yet.</p> : (
           <ul className="space-y-1.5">
             {entries.map(([k, v]) => (
               <li key={k} className="flex items-center justify-between gap-2"><StatusBadge status={k} /><span className="tabular-nums text-sm font-medium">{v}</span></li>
@@ -33,15 +33,19 @@ function Counts({ title, data }: { title: string; data: Record<string, number> }
 
 export default function OverviewView() {
   const { data, error, reload } = useApi<Overview>("/overview")
+  const { data: ev } = useApi<{ splits: Record<string, Record<string, { overall?: Metrics }>> }>("/evaluation")
+  const ft = ev?.splits.dev?.finetuned
+  const kw = ev?.splits.dev?.keyword
   const reloadChecker = async () => { await api.post("/checker/reload"); await reload() }
   if (error) return <ErrorNote error={error} />
-  if (!data) return <p className="text-sm text-slate-500">Loading…</p>
+  if (!data) return <Loading />
   return (
     <div>
       <PageHeader title="Overview">Live counts from the local SQLite database. Every action in this dashboard calls the DayThread backend; receipts are local simulations and nothing is ever sent.</PageHeader>
       {data.checker.loaded ? (
-        <Alert className="mb-4"><AlertTitle>Fine-tuned checker loaded</AlertTitle>
-          <AlertDescription>Revision <Mono>{data.checker.model_revision}</Mono>, threshold {data.checker.threshold}</AlertDescription></Alert>
+        <Alert className="mb-4 border-success-border bg-success-surface"><CheckCircle2 aria-hidden className="text-success" /><AlertTitle className="text-success">Fine-tuned checker loaded</AlertTitle>
+          <AlertDescription className="text-foreground">Revision <Mono>{data.checker.model_revision}</Mono>, threshold {data.checker.threshold}.
+            {ft?.overall && <> Development set: recall {rate(ft.overall.recall)}, FPR {rate(ft.overall.fpr)}, F2 {rate(ft.overall.f2)} (keyword baseline F2 {rate(kw?.overall?.f2)}). <a href="#/evaluation">Full comparison</a>.</>}</AlertDescription></Alert>
       ) : (
         <Alert variant="destructive" className="mb-4"><AlertTitle>No checker loaded: checks will be incomplete</AlertTitle>
           <AlertDescription>{data.checker.note}. Every client sentence is kept as <b>needs review</b> and no action can be proposed until Aditya's training run produces the model.
@@ -60,7 +64,7 @@ export default function OverviewView() {
           <Counts title="Proposals" data={data.proposals_by_status} />
         </div>
       )}
-      <p className="mt-6 text-xs text-slate-500">Database: <Mono>{data.database}</Mono></p>
+      <p className="mt-6 text-xs text-muted-foreground">Database: <Mono>{data.database}</Mono></p>
     </div>
   )
 }

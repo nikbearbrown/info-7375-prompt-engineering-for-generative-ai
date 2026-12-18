@@ -11,7 +11,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from daythread.testing import ConstantChecker
-from server.app import create_app
+from server.app import FP, create_app
 from server.scenarios import SCENARIOS
 
 
@@ -86,6 +86,9 @@ class Api(unittest.TestCase):
     def test_evaluation_and_training_read_saved_files(self):
         ev = self.client.get("/api/evaluation").json()
         self.assertIn("keyword", ev["splits"]["dev"])
+        self.assertTrue(set(ev["splits"]["dev"]) <= {"keyword", "untrained", "finetuned"})
+        if (FP / "runs" / "eval" / "dev" / "shortcut_diagnostics.json").is_file():
+            self.assertIn("shortcut_diagnostics", ev["diagnostics"]["dev"])
         self.assertIsNone(ev["final"])
         self.assertIn("runs", self.client.get("/api/training").json())
 

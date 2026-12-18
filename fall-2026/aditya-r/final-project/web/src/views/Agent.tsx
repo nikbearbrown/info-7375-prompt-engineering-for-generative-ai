@@ -30,18 +30,18 @@ export default function AgentView({ sessionId, go }: { sessionId?: string; go: (
         <>
           <ol className="mb-4 grid gap-2 md:grid-cols-5" aria-label="Handoffs">
             {steps.map((s) => (
-              <li key={s.h} className="rounded-lg border border-slate-200 bg-white p-3">
+              <li key={s.h} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-center justify-between"><span className="text-sm font-semibold">{s.h} · {s.label}</span></div>
-                <div className="my-1.5">{s.status ? <StatusBadge status={s.status} /> : <span className="text-xs text-slate-500">not reached</span>}</div>
-                <p className="text-xs text-slate-600">{s.note}</p>
+                <div className="my-1.5">{s.status ? <StatusBadge status={s.status} /> : <span className="text-xs text-muted-foreground">not reached</span>}</div>
+                <p className="text-xs text-muted-foreground">{s.note}</p>
               </li>))}
           </ol>
           {!run ? <EmptyState title="No loop trace for this session">It was ingested directly (for example by the Controlled Failure Lab), not through <Mono>run_session</Mono>.</EmptyState> : (
             <Card><CardHeader><CardTitle className="flex flex-wrap items-center gap-2 text-sm">Loop trace <StatusBadge status={run.exit_reason} />
-              <span className="font-normal text-slate-500">budgets {run.max_turns} turns / {run.max_tool_calls} tool calls · unprocessed turns {run.turns_unprocessed}</span></CardTitle></CardHeader>
+              <span className="font-normal text-muted-foreground">budgets {run.max_turns} turns / {run.max_tool_calls} tool calls · unprocessed turns {run.turns_unprocessed}</span></CardTitle></CardHeader>
               <CardContent className="overflow-x-auto"><Table><TableHeader><TableRow><TableHead className="text-right">Step</TableHead><TableHead>Kind</TableHead><TableHead>Name</TableHead><TableHead>Handoff</TableHead><TableHead>Outcome</TableHead><TableHead className="text-right">Turns left</TableHead><TableHead className="text-right">Calls left</TableHead><TableHead>Detail</TableHead></TableRow></TableHeader>
                 <TableBody>{run.trace.map((e) => (
-                  <TableRow key={e.step} className={e.kind === "notice" ? "bg-violet-50" : ""}>
+                  <TableRow key={e.step} className={e.kind === "notice" ? "bg-review-surface hover:bg-review-surface" : ""}>
                     <TableCell className="text-right tabular-nums">{e.step}</TableCell><TableCell>{e.kind}</TableCell><TableCell><Mono>{e.name}</Mono></TableCell>
                     <TableCell className="text-xs">{HANDOFF[e.name] ?? "—"}</TableCell><TableCell><StatusBadge status={e.outcome} /></TableCell>
                     <TableCell className="text-right tabular-nums">{run.max_turns - e.turns_used}</TableCell><TableCell className="text-right tabular-nums">{run.max_tool_calls - e.tool_calls_used}</TableCell>

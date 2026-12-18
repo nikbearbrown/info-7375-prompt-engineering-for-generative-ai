@@ -14,12 +14,12 @@ export default function AuditView() {
   return (
     <div>
       <PageHeader title="Audit trail">The append-only event log, newest first: raw records, checks, evidence, snapshot requests, decisions (including refused attempts with their codes), revisions and simulated receipts. Read-only.</PageHeader>
-      <label className="mb-3 flex w-fit flex-col text-xs font-medium text-slate-600">Event kind
+      <label className="mb-3 flex w-fit flex-col text-xs font-medium text-muted-foreground">Event kind
         <select className={selectCls} value={kind} onChange={(e) => setKind(e.target.value)}>{KINDS.map((k) => <option key={k} value={k}>{k || "all"}</option>)}</select></label>
       <ErrorNote error={error} />
       {data && !data.length ? <EmptyState title="No events yet" /> : (
         <Card><CardContent className="overflow-x-auto pt-4"><Table><TableHeader><TableRow><TableHead className="text-right">Seq</TableHead><TableHead>Time (UTC)</TableHead><TableHead>Kind</TableHead><TableHead>Ref</TableHead><TableHead>Detail</TableHead></TableRow></TableHeader>
-          <TableBody>{data?.map((e) => (<TableRow key={e.seq} className={/refused|rejected/.test(e.kind) ? "bg-rose-50" : ""}>
+          <TableBody>{data?.map((e) => (<TableRow key={e.seq} className={/refused|rejected/.test(e.kind) ? "bg-danger-surface hover:bg-danger-surface" : ""}>
             <TableCell className="text-right tabular-nums">{e.seq}</TableCell><TableCell className="text-xs">{e.at}</TableCell><TableCell><Mono>{e.kind}</Mono></TableCell><TableCell><Mono>{e.ref}</Mono></TableCell>
             <TableCell className="max-w-xl whitespace-normal"><Mono>{JSON.stringify(e.detail)}</Mono></TableCell></TableRow>))}</TableBody></Table></CardContent></Card>
       )}

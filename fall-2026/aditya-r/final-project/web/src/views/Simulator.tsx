@@ -37,20 +37,20 @@ export default function SimulatorView({ go }: { go: (route: string) => void }) {
     <div>
       <PageHeader title="Check-in simulator">Compose a fictional check-in or load a scenario, then run the real bounded loop (<Mono>run_session</Mono>): record each turn, verify the raw record, run the checks. Budgets are capped at 20 turns and 40 tool calls; larger values are refused by the backend.</PageHeader>
       <Card className="mb-4"><CardContent className="flex flex-wrap items-end gap-3 pt-4">
-        <label className="flex flex-col text-xs font-medium text-slate-600">Scenario
+        <label className="flex flex-col text-xs font-medium text-muted-foreground">Scenario
           <select className={selectCls} defaultValue="" onChange={(e) => load(e.target.value)} aria-label="Load scenario">
             <option value="" disabled>Load a scenario…</option>
             {scenarios?.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
           </select></label>
-        <label className="flex flex-col text-xs font-medium text-slate-600">Client alias<Input value={client} onChange={(e) => setClient(e.target.value)} className="w-40" /></label>
-        <label className="flex flex-col text-xs font-medium text-slate-600">Day (simulated)<Input value={day} onChange={(e) => setDay(e.target.value)} className="w-32" /></label>
-        <label className="flex flex-col text-xs font-medium text-slate-600">Max turns<Input type="number" value={maxTurns} onChange={(e) => setMaxTurns(Number(e.target.value))} className="w-24" /></label>
-        <label className="flex flex-col text-xs font-medium text-slate-600">Max tool calls<Input type="number" value={maxCalls} onChange={(e) => setMaxCalls(Number(e.target.value))} className="w-24" /></label>
+        <label className="flex flex-col text-xs font-medium text-muted-foreground">Client alias<Input value={client} onChange={(e) => setClient(e.target.value)} className="w-40" /></label>
+        <label className="flex flex-col text-xs font-medium text-muted-foreground">Day (simulated)<Input value={day} onChange={(e) => setDay(e.target.value)} className="w-32" /></label>
+        <label className="flex flex-col text-xs font-medium text-muted-foreground">Max turns<Input type="number" value={maxTurns} onChange={(e) => setMaxTurns(Number(e.target.value))} className="w-24" /></label>
+        <label className="flex flex-col text-xs font-medium text-muted-foreground">Max tool calls<Input type="number" value={maxCalls} onChange={(e) => setMaxCalls(Number(e.target.value))} className="w-24" /></label>
       </CardContent></Card>
       <Card className="mb-4"><CardHeader><CardTitle className="text-sm">Turns ({turns.length})</CardTitle></CardHeader><CardContent className="space-y-2">
         {turns.map((t, i) => (
           <div key={i} className="flex items-start gap-2">
-            <span className="w-6 pt-1.5 text-right text-xs tabular-nums text-slate-500">{i}</span>
+            <span className="w-6 pt-1.5 text-right text-xs tabular-nums text-muted-foreground">{i}</span>
             <select className={selectCls} value={t.speaker} aria-label={`Speaker of turn ${i}`} onChange={(e) => setTurns(turns.map((x, j) => j === i ? { ...x, speaker: e.target.value } : x))}>
               <option value="assistant">assistant</option><option value="client">client</option><option value="other:daughter">other:daughter</option>
             </select>
@@ -67,8 +67,8 @@ export default function SimulatorView({ go }: { go: (route: string) => void }) {
       {out && (
         <Card><CardContent className="flex flex-wrap items-center gap-3 pt-4 text-sm">
           <span>Session <Mono>{out.session_id}</Mono></span><StatusBadge status={out.exit_reason} />
-          <span className="text-slate-600">remaining: {out.budget_remaining.turns} turns, {out.budget_remaining.tool_calls} tool calls</span>
-          <Button size="sm" variant="outline" onClick={() => go(`analysis/${out.session_id}`)}>Sentence analysis</Button>
+          <span className="text-muted-foreground">remaining: {out.budget_remaining.turns} turns, {out.budget_remaining.tool_calls} tool calls</span>
+          <Button size="sm" variant="outline" onClick={() => go(`analysis/${out.session_id}`)}>AI analysis</Button>
           <Button size="sm" variant="outline" onClick={() => go(`agent/${out.session_id}`)}>Agent trace</Button>
           <Button size="sm" variant="outline" onClick={() => go("review")}>Review queue</Button>
         </CardContent></Card>

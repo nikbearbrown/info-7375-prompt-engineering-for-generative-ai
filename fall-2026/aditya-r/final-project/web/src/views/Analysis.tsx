@@ -11,8 +11,8 @@ function Highlighted({ text, rows }: { text: string; rows: SentenceRow[] }) {
   let at = 0
   rows.forEach((r, i) => {
     if (r.char_start > at) parts.push(text.slice(at, r.char_start))
-    const cls = r.final === "concern" ? "bg-amber-100 underline decoration-amber-700 decoration-2" : r.final === "needs_review" ? "bg-violet-100" : "bg-slate-100"
-    parts.push(<mark key={i} className={`${cls} rounded px-0.5 text-slate-900`} title={`${r.final} [${r.char_start}, ${r.char_end})`}>{text.slice(r.char_start, r.char_end)}</mark>)
+    const cls = r.final === "concern" ? "bg-highlight text-highlight-foreground underline decoration-highlight-decoration decoration-2 underline-offset-2" : r.final === "needs_review" ? "bg-mark-review text-foreground" : "bg-mark-inert text-foreground"
+    parts.push(<mark key={i} className={`${cls} rounded px-0.5`} title={`${r.final} [${r.char_start}, ${r.char_end})`}>{text.slice(r.char_start, r.char_end)}</mark>)
     at = r.char_end
   })
   parts.push(text.slice(at))
@@ -24,17 +24,17 @@ export default function AnalysisView({ sessionId, go }: { sessionId?: string; go
   const rows = data?.report.sentences ?? []
   return (
     <div>
-      <PageHeader title="Sentence analysis">Each client sentence with its exact span, the model score, threshold and revision, every deterministic rule result, and the final status. Rules can only suppress a model flag; they never create a concern. The keyword column shows what the frozen keyword baseline would have flagged, for comparison only.</PageHeader>
+      <PageHeader title="AI analysis">Each client sentence with its exact span, the model score, threshold and revision, every deterministic rule result, and the final status. Rules can only suppress a model flag; they never create a concern. The keyword column shows what the frozen keyword baseline would have flagged, for comparison only.</PageHeader>
       <div className="mb-4"><SessionPicker value={sessionId} onChange={(id) => go(`analysis/${id}`)} /></div>
       <ErrorNote error={error} />
       {!sessionId ? <EmptyState title="Choose a session">Sessions come from the simulator or the Controlled Failure Lab.</EmptyState> : data && (
         <>
           <Card className="mb-4"><CardHeader><CardTitle className="flex flex-wrap items-center gap-2 text-sm">Raw record {data.integrity.ok ? <StatusBadge status="ok" /> : <StatusBadge status="failed" />}
-            <span className="font-normal text-slate-500">{data.integrity.ok ? "SHA-256 of every turn verifies" : data.integrity.problems.join(", ")}</span></CardTitle></CardHeader>
+            <span className="font-normal text-muted-foreground">{data.integrity.ok ? "SHA-256 of every turn verifies" : data.integrity.problems.join(", ")}</span></CardTitle></CardHeader>
             <CardContent><ol className="space-y-1.5 text-sm">{data.turns.map((t) => (
-              <li key={t.turn_id} className="grid grid-cols-[11rem_7rem_1fr] gap-2">
-                <Mono>{t.turn_id}</Mono><span className="text-xs font-medium text-slate-600">{t.speaker}</span>
-                <span className="text-slate-900">{t.speaker === "client" ? <Highlighted text={t.text} rows={rows.filter((r) => r.turn_id === t.turn_id)} /> : t.text}</span>
+              <li key={t.turn_id} className="grid gap-x-2 gap-y-0.5 sm:grid-cols-[11rem_7rem_1fr]">
+                <Mono>{t.turn_id}</Mono><span className="text-xs font-medium text-muted-foreground">{t.speaker}</span>
+                <span className="text-foreground">{t.speaker === "client" ? <Highlighted text={t.text} rows={rows.filter((r) => r.turn_id === t.turn_id)} /> : t.text}</span>
               </li>))}</ol></CardContent></Card>
           {data.report.status === null ? <EmptyState title="Not checked">This session's checks never ran (<Mono>{data.report.not_checked}</Mono>), for example because the loop stopped at a budget limit.</EmptyState> : (
             <Card><CardHeader><CardTitle className="flex items-center gap-2 text-sm">Check report <StatusBadge status={data.report.status} /> {data.report.reasons?.length ? <Mono>{data.report.reasons.join(", ")}</Mono> : null}</CardTitle></CardHeader>
@@ -51,7 +51,7 @@ export default function AnalysisView({ sessionId, go }: { sessionId?: string; go
                   <TableCell className="text-xs">{r.keyword_baseline?.length ? r.keyword_baseline.join(", ") : "no hit"}</TableCell>
                   <TableCell><StatusBadge status={r.final} /></TableCell>
                 </TableRow>))}</TableBody></Table>
-                {rows[0]?.model_revision && <p className="mt-2 text-xs text-slate-500">Model revision <Mono>{rows[0].model_revision}</Mono></p>}
+                {rows[0]?.model_revision && <p className="mt-2 text-xs text-muted-foreground">Model revision <Mono>{rows[0].model_revision}</Mono></p>}
               </CardContent></Card>
           )}
         </>

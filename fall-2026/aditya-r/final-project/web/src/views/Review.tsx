@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import { EmptyState, ErrorNote, Field, Mono, PageHeader, StatusBadge, score } from "@/components/common"
+import { EmptyState, ErrorNote, Field, Mono, PageHeader, StatusBadge, codeCls, score } from "@/components/common"
 import { api, type ReviewItem, type Snapshot } from "@/lib/api"
 import { useApi } from "@/lib/useApi"
 
@@ -20,11 +20,11 @@ function SnapshotPanel({ snap }: { snap: Snapshot }) {
       </div>
       <section aria-label="Evidence"><h3 className="mb-1 font-semibold">Evidence: the client's exact words</h3>
         {c.evidence.map((e) => (
-          <div key={e.observation_id} className="mb-2 rounded-md border border-slate-200 p-3">
-            {e.context.before.map((t) => <p key={t.turn_id} className="text-slate-500"><span className="text-xs">{t.speaker}:</span> {t.text}</p>)}
-            <p className="my-1 rounded bg-amber-50 px-2 py-1"><span className="text-xs font-medium">{e.speaker} ({e.turn_id} [{e.char_start},{e.char_end})):</span> “<b>{e.quote}</b>”</p>
-            {e.context.after.map((t) => <p key={t.turn_id} className="text-slate-500"><span className="text-xs">{t.speaker}:</span> {t.text}</p>)}
-            <p className="mt-1 text-xs text-slate-600">Interpretation: {e.interpretation} · <Mono>{e.observation_id}</Mono> · turn SHA-256 <Mono>{e.turn_sha256.slice(0, 16)}…</Mono></p>
+          <div key={e.observation_id} className="mb-2 rounded-md border border-border p-3">
+            {e.context.before.map((t) => <p key={t.turn_id} className="text-muted-foreground"><span className="text-xs">{t.speaker}:</span> {t.text}</p>)}
+            <p className="my-1 rounded bg-highlight px-2 py-1 text-highlight-foreground"><span className="text-xs font-medium">{e.speaker} ({e.turn_id} [{e.char_start},{e.char_end})):</span> “<b>{e.quote}</b>”</p>
+            {e.context.after.map((t) => <p key={t.turn_id} className="text-muted-foreground"><span className="text-xs">{t.speaker}:</span> {t.text}</p>)}
+            <p className="mt-1 text-xs text-muted-foreground">Interpretation: {e.interpretation} · <Mono>{e.observation_id}</Mono> · turn SHA-256 <Mono>{e.turn_sha256.slice(0, 16)}…</Mono></p>
           </div>))}
       </section>
       <section aria-label="Checks"><h3 className="mb-1 font-semibold">Checks</h3>
@@ -32,8 +32,8 @@ function SnapshotPanel({ snap }: { snap: Snapshot }) {
           <p key={i}>Model score {score(k.model_score)} vs threshold {score(k.threshold)} ({k.model_flag ? "flagged" : "not flagged"}), revision <Mono>{k.model_revision}</Mono>; rules fired: {k.rule_reasons.length ? k.rule_reasons.join("; ") : "none"}; final <StatusBadge status={k.final} /></p>))}
       </section>
       <section aria-label="Proposed action"><h3 className="mb-1 font-semibold">Proposed action (exact)</h3>
-        <pre className="overflow-x-auto rounded-md bg-slate-900 p-3 text-xs text-slate-100">{JSON.stringify(c.proposed_action, null, 2)}</pre></section>
-      <p className="text-xs text-slate-600">Digest <Mono>{snap.digest}</Mono><br />Snapshot request <Mono>{snap.request_id}</Mono> at {snap.requested_at}. A request record shows the page asked for this snapshot; it does not prove anyone read it.</p>
+        <pre className={codeCls}>{JSON.stringify(c.proposed_action, null, 2)}</pre></section>
+      <p className="text-xs text-muted-foreground">Digest <Mono>{snap.digest}</Mono><br />Snapshot request <Mono>{snap.request_id}</Mono> at {snap.requested_at}. A request record shows the page asked for this snapshot; it does not prove anyone read it.</p>
     </div>
   )
 }
@@ -88,10 +88,10 @@ export default function ReviewView({ itemId, go }: { itemId?: string; go: (r: st
             {!items?.length && <EmptyState title="Nothing to review">Items appear when the checker flags a client's own concern.</EmptyState>}
             {items?.map((i) => (
               <button key={i.review_item_id} onClick={() => go(`review/${i.review_item_id}`)} aria-current={i.review_item_id === itemId}
-                className={`w-full rounded-md border p-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-sky-600 ${i.review_item_id === itemId ? "border-sky-600 bg-sky-50" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
+                className={`w-full rounded-md border p-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-ring ${i.review_item_id === itemId ? "border-info-border bg-info-surface" : "border-border bg-card hover:bg-accent"}`}>
                 <div className="flex items-center justify-between gap-2"><Mono>{i.review_item_id}</Mono><StatusBadge status={i.proposal?.status} /></div>
-                <p className="mt-1 line-clamp-2 text-slate-800">{i.concern_type}: “{i.sentence}”</p>
-                <p className="text-xs text-slate-500">{i.client_id} · {i.day} · <Mono>{i.session_id}</Mono></p>
+                <p className="mt-1 line-clamp-2 text-foreground">{i.concern_type}: “{i.sentence}”</p>
+                <p className="text-xs text-muted-foreground">{i.client_id} · {i.day} · <Mono>{i.session_id}</Mono></p>
               </button>))}
           </CardContent></Card>
         {!item ? <EmptyState title="Select an item" /> : (
@@ -103,13 +103,13 @@ export default function ReviewView({ itemId, go }: { itemId?: string; go: (r: st
                 {item.versions.filter((v) => v.proposal_id !== item.current_proposal_id).map((v) => (
                   <Button key={v.proposal_id} size="sm" variant="outline" onClick={() => execute(v.proposal_id)}><Send aria-hidden />Execute old {v.proposal_id}</Button>))}
               </div>
-              {msg && <p role="status" className={`rounded-md border p-2 text-sm ${msg.ok ? "border-emerald-600 bg-emerald-50 text-emerald-900" : "border-rose-600 bg-rose-50 text-rose-900"}`}>{msg.ok ? "✓ " : "✕ "}{msg.text}</p>}
+              {msg && <p role="status" className={`rounded-md border p-2 text-sm ${msg.ok ? "border-success-border bg-success-surface text-success" : "border-danger-border bg-danger-surface text-danger"}`}>{msg.ok ? "✓ " : "✕ "}{msg.text}</p>}
               <ErrorNote error={err} />
-              {snap ? <SnapshotPanel snap={snap} /> : <p className="text-sm text-slate-600">No snapshot displayed on this page yet. Decisions are disabled until one is.</p>}
+              {snap ? <SnapshotPanel snap={snap} /> : <p className="text-sm text-muted-foreground">No snapshot displayed on this page yet. Decisions are disabled until one is.</p>}
               <Separator />
               <div className="flex flex-wrap items-end gap-2">
-                <label className="flex flex-col text-xs font-medium text-slate-600">Reviewer (typed label, not authenticated)<Input value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="e.g. Aditya (fictional coordinator)" className="w-72" /></label>
-                <label className="flex flex-col text-xs font-medium text-slate-600">Note<Input value={note} onChange={(e) => setNote(e.target.value)} className="w-64" /></label>
+                <label className="flex flex-col text-xs font-medium text-muted-foreground">Reviewer (typed label, not authenticated)<Input value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="e.g. Aditya (fictional coordinator)" className="w-72 max-w-full" /></label>
+                <label className="flex flex-col text-xs font-medium text-muted-foreground">Note<Input value={note} onChange={(e) => setNote(e.target.value)} className="w-64 max-w-full" /></label>
                 <Button size="sm" disabled={!snap || !reviewer.trim()} onClick={() => decide("approve")}><Check aria-hidden />Approve</Button>
                 <Button size="sm" variant="destructive" disabled={!snap || !reviewer.trim()} onClick={() => decide("refuse")}><X aria-hidden />Refuse</Button>
                 <Button size="sm" variant="outline" disabled={!snap || !reviewer.trim()} onClick={() => decide("defer")}><Clock aria-hidden />Defer</Button>
@@ -117,12 +117,12 @@ export default function ReviewView({ itemId, go }: { itemId?: string; go: (r: st
               <Separator />
               <details><summary className="cursor-pointer text-sm font-medium">Revise the proposed action</summary>
                 <div className="mt-2 flex flex-wrap items-end gap-2">
-                  <label className="flex flex-col text-xs font-medium text-slate-600">Target<Input value={target} onChange={(e) => setTarget(e.target.value)} className="w-56" /></label>
-                  <label className="flex flex-col text-xs font-medium text-slate-600">Due day<Input value={dueDay} onChange={(e) => setDueDay(e.target.value)} className="w-32" /></label>
-                  <label className="flex flex-col text-xs font-medium text-slate-600">Message<Input value={message} onChange={(e) => setMessage(e.target.value)} className="w-96" /></label>
+                  <label className="flex flex-col text-xs font-medium text-muted-foreground">Target<Input value={target} onChange={(e) => setTarget(e.target.value)} className="w-56 max-w-full" /></label>
+                  <label className="flex flex-col text-xs font-medium text-muted-foreground">Due day<Input value={dueDay} onChange={(e) => setDueDay(e.target.value)} className="w-32" /></label>
+                  <label className="flex flex-col text-xs font-medium text-muted-foreground">Message<Input value={message} onChange={(e) => setMessage(e.target.value)} className="w-96 max-w-full" /></label>
                   <Button size="sm" variant="outline" onClick={revise}><Pencil aria-hidden />Submit revision</Button>
                 </div>
-                <p className="mt-1 text-xs text-slate-500">Only the internal care-team queue is allowed. External destinations in the target or message are refused and change nothing.</p></details>
+                <p className="mt-1 text-xs text-muted-foreground">Only the internal care-team queue is allowed. External destinations in the target or message are refused and change nothing.</p></details>
               <Separator />
               <section><h3 className="mb-1 text-sm font-semibold">History</h3>
                 <ul className="space-y-1 text-xs">

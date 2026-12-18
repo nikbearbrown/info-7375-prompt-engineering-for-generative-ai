@@ -4,28 +4,36 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 
 // Status is always text + icon, never colour alone (ARCHITECTURE.md accessibility rule).
+const TONE = {
+  success: "border-success-border bg-success-surface text-success",
+  warning: "border-warning-border bg-warning-surface text-warning",
+  danger: "border-danger-border bg-danger-surface text-danger",
+  info: "border-info-border bg-info-surface text-info",
+  review: "border-review-border bg-review-surface text-review",
+  inert: "border-inert-border bg-inert-surface text-inert",
+}
 const STATUS: Record<string, { icon: typeof Info; cls: string }> = {
-  concern: { icon: AlertTriangle, cls: "border-amber-600 text-amber-900 bg-amber-50" },
-  no_concern: { icon: CircleSlash, cls: "border-slate-400 text-slate-800 bg-slate-50" },
-  needs_review: { icon: CircleDashed, cls: "border-violet-600 text-violet-900 bg-violet-50" },
-  complete: { icon: CheckCircle2, cls: "border-emerald-700 text-emerald-900 bg-emerald-50" },
-  completed: { icon: CheckCircle2, cls: "border-emerald-700 text-emerald-900 bg-emerald-50" },
-  executed: { icon: CheckCircle2, cls: "border-emerald-700 text-emerald-900 bg-emerald-50" },
-  approved: { icon: CheckCircle2, cls: "border-emerald-700 text-emerald-900 bg-emerald-50" },
-  ok: { icon: CheckCircle2, cls: "border-emerald-700 text-emerald-900 bg-emerald-50" },
-  pending: { icon: Clock, cls: "border-sky-700 text-sky-900 bg-sky-50" },
-  deferred: { icon: Clock, cls: "border-sky-700 text-sky-900 bg-sky-50" },
-  incomplete: { icon: CircleDashed, cls: "border-violet-600 text-violet-900 bg-violet-50" },
-  superseded: { icon: CircleSlash, cls: "border-slate-400 text-slate-700 bg-slate-50" },
-  refused: { icon: XCircle, cls: "border-rose-700 text-rose-900 bg-rose-50" },
-  check_failed: { icon: XCircle, cls: "border-rose-700 text-rose-900 bg-rose-50" },
-  halted: { icon: XCircle, cls: "border-rose-700 text-rose-900 bg-rose-50" },
-  failed: { icon: XCircle, cls: "border-rose-700 text-rose-900 bg-rose-50" },
+  concern: { icon: AlertTriangle, cls: TONE.warning },
+  no_concern: { icon: CircleSlash, cls: TONE.inert },
+  needs_review: { icon: CircleDashed, cls: TONE.review },
+  complete: { icon: CheckCircle2, cls: TONE.success },
+  completed: { icon: CheckCircle2, cls: TONE.success },
+  executed: { icon: CheckCircle2, cls: TONE.success },
+  approved: { icon: CheckCircle2, cls: TONE.success },
+  ok: { icon: CheckCircle2, cls: TONE.success },
+  pending: { icon: Clock, cls: TONE.info },
+  deferred: { icon: Clock, cls: TONE.info },
+  incomplete: { icon: CircleDashed, cls: TONE.review },
+  superseded: { icon: CircleSlash, cls: TONE.inert },
+  refused: { icon: XCircle, cls: TONE.danger },
+  check_failed: { icon: XCircle, cls: TONE.danger },
+  halted: { icon: XCircle, cls: TONE.danger },
+  failed: { icon: XCircle, cls: TONE.danger },
 }
 
 export function StatusBadge({ status }: { status: string | null | undefined }) {
   const s = status ?? "unknown"
-  const spec = STATUS[s] ?? { icon: Info, cls: "border-slate-400 text-slate-800 bg-white" }
+  const spec = STATUS[s] ?? { icon: Info, cls: TONE.inert }
   const Icon = spec.icon
   return (
     <Badge variant="outline" className={`gap-1 font-medium ${spec.cls}`}>
@@ -38,16 +46,16 @@ export function StatusBadge({ status }: { status: string | null | undefined }) {
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <header className="mb-5">
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
-      {children && <div className="mt-1 max-w-3xl text-sm text-slate-600">{children}</div>}
+      <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+      {children && <div className="mt-1 max-w-3xl text-sm text-muted-foreground">{children}</div>}
     </header>
   )
 }
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">
-      <p className="font-medium text-slate-800">{title}</p>
+    <div className="rounded-lg border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
+      <p className="font-medium text-foreground">{title}</p>
       {children && <div className="mt-1">{children}</div>}
     </div>
   )
@@ -68,14 +76,14 @@ export function ErrorNote({ error }: { error: unknown }) {
 }
 
 export function Mono({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <code className={`break-all font-mono text-xs text-slate-700 ${className}`}>{children}</code>
+  return <code className={`break-all font-mono text-xs text-foreground ${className}`}>{children}</code>
 }
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</span>
-      <span className="text-sm text-slate-900">{children}</span>
+      <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
+      <span className="text-sm text-foreground">{children}</span>
     </div>
   )
 }
@@ -91,4 +99,16 @@ export function rate(r: { num: number; den: number; value: number | null } | und
 }
 
 export const selectCls =
-  "h-8 rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-sky-600"
+  "h-8 max-w-full rounded-lg border border-input bg-card px-2 text-sm text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring dark:bg-input/30"
+
+// Code / JSON viewer: its own surface in both themes (dark slate in light mode, darker than the
+// card in dark mode), so machine output never looks like prose.
+export const codeCls = "overflow-x-auto rounded-md border border-code-border bg-code p-3 font-mono text-xs leading-relaxed text-code-foreground"
+
+export function Loading({ what = "Loading" }: { what?: string }) {
+  return (
+    <p role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-muted-foreground">
+      <span aria-hidden className="size-3.5 rounded-full border-2 border-muted-foreground/40 border-t-muted-foreground motion-safe:animate-spin" />{what}…
+    </p>
+  )
+}
