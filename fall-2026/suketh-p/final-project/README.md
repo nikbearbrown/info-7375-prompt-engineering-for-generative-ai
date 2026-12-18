@@ -8,12 +8,12 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-17, 19:24 EST)
+## Where it stands (2026-12-17, 20:11 EST)
 
 **Ran:**
-- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 420 tests ([log](evidence/test-runs/2026-12-17-picks-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
+- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 430 tests ([log](evidence/test-runs/2026-12-17-exposure-no-bundle-GREEN.txt)). None of them needs the evidence bundle ("Full replay needs the evidence bundle"). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
   - One test failed from 18:12 EST on 2026-12-14 until 10:09 EST on 2026-12-15. It still expected the deliberate cases file to be unfilled, but the cases had been filled at 18:12. Running this README's commands in a fresh copy found it ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-1.txt)). The test was rewritten; nothing under `fineprint/` changed.
-- **Capture.** One approved capture of nine public job boards ran on 2026-12-13 at 13:37 EST: 9 requests, 3,566 postings. The data is in [runs/2026-12-13-capture-1/](runs/2026-12-13-capture-1/), and the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md).
+- **Capture.** One approved capture of nine public job boards ran on 2026-12-13 at 13:37 EST: 9 requests, 3,566 postings. Its record is in [runs/2026-12-13-capture-1/](runs/2026-12-13-capture-1/), and the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md). The boards' raw answers are in the evidence bundle.
 - **Sample.** 60 postings, drawn with a published seed (20261213) and split into 30 for development and 30 held out. Postings that earlier course work already names were left out. See [eval/SAMPLE.md](eval/SAMPLE.md).
 - **Labels.** At the student's request, a GPT-based desktop workspace assistant filled the labels for all 60 postings from the labelling page, the student's contract and Alex's background ([SOURCES.md](SOURCES.md), section 4). They were committed on 2026-12-14 at 10:07 EST, 42 minutes before Fine Print's first model call, and have not changed since ([labels/labels.tsv](labels/labels.tsv)). The scores below measure agreement with these assisted labels, not with a person ([eval/LIMITS.md](eval/LIMITS.md), points 7 and 8).
 - **Controlled failure.** The failure the premortem predicted was planted: a line under "Nice to have" recorded as required. Label CF1, fixed before the planted reply existed, caught the false exclusion. With the student's approval, rule 3 then gained "nice to have", and the same planted reply was flagged. See [eval/controlled-failure/](eval/controlled-failure/README.md).
@@ -26,7 +26,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - **FAIL** by rule 10, on agreement alone: 17 of 19 scored rows agree, with 18 needed. Both misses went to a person.
   - Every other line passes: no accepted misquote, no unsupported clearance, no false exclusion, and every planted fault caught ([eval/REPORT.md](eval/REPORT.md)).
   - What this result can and cannot show, including how few postings tested each line: [eval/LIMITS.md](eval/LIMITS.md), Claude Code's draft, corrected as the student asked on 2026-12-17 and not yet confirmed by them.
-- **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)).
+- **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)). The replay reads the saved replies and the raw capture, which are now in the evidence bundle.
 - **This README's commands, at the commits logged.** Run as written on macOS, each printed what the README of that commit said it should:
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt); the commit is in [its row](evidence/test-runs/README.md));
   - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)), and again at commit `2d2f2006` on 2026-12-17 ([log](evidence/test-runs/2026-12-17-fresh-clone-from-github.txt)).
@@ -45,7 +45,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - The driver's seat: for each task, what Claude did, what the student did, and the student's reason for keeping it or handing it over.
   - Two checks carried from the earlier agent (JS5) test the packet: each link's target holds the phrase recorded for it in `packet/links.json`, and the ten documents are there (see "Check it"). Neither judges whether a target supports its claim.
   - What Fine Print is built from, who wrote what, and the other assistants the student used: [SOURCES.md](SOURCES.md).
-- **Not done yet:** the stranger run (the classmate's account, or the student's own clean-clone run as the fallback); the demo recording; the student's confirmation of the corrected drafts and their final sign-off; carrying out the student's decision about what stays public (see "Data and privacy"); and the push of the release commit, which the student will approve by its hash.
+- **Not done yet:** the stranger run (the classmate's account, or the student's own clean-clone run as the fallback); the demo recording; the student's confirmation of the corrected drafts and their final sign-off; course staff's answer on sharing the evidence bundle; the student's decision about the published history, which still holds the bundle's files (see "Data and privacy"); and the push of the release commit, which the student will approve by its hash.
 
 ## What changed since the October pitch
 
@@ -84,7 +84,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 
 ## Get it: this folder only
 
-The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 16 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
+The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 5 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print
@@ -106,7 +106,7 @@ Every recorded run was on macOS. On Windows these commands should also work in P
 
 ## Check it (no network, no Claude)
 
-Use `python3` on macOS and Linux, and `py` on Windows.
+Use `python3` on macOS and Linux, and `py` on Windows. These four checks need only the files in the commit, not the evidence bundle.
 
 ```bash
 python3 -B -m unittest
@@ -132,9 +132,39 @@ python3 -B -I checks/packet_links.py packet
 
 This opens each link in the packet and checks that its target holds the phrase recorded for it in `packet/links.json`. It does not judge whether the target supports the claim; a person still has to. It uses no network: git runs with its network transports turned off. In the clone above, the last line should end `0 issues, 7 not opened`. The seven are the pull request page, and six links pinned to the commits of the October pitch and the November film, which this shallow clone does not hold; open those on GitHub. In a full clone of the repository, with every branch, it opens those six too, and the last line ends `0 issues, 1 not opened`.
 
+## Full replay needs the evidence bundle
+
+On 2026-12-17 the student decided to keep three kinds of files out of the public commit, because they hold the full text of other employers' job postings ([SOURCES.md](SOURCES.md), section 4):
+
+- the boards' raw answers, from the capture and the two open-status checks: `runs/*/raw/`, 19 files;
+- the saved prompts, each kept with Claude's reply, from the five live runs: `runs/*/replies/`, 121 files;
+- the labelling page, with the full text of all 60 sampled postings: `labels/LABEL-POSTINGS.html`.
+
+These 141 files, 11.2 MB, are the evidence bundle. The student keeps it, unchanged, on their own computer. [evidence/bundle/SHA256SUMS](evidence/bundle/SHA256SUMS) lists each file with its SHA-256, so any copy can be checked. The public files keep every run's record: each decision, its reason, and the quotes Claude cited, none longer than 209 characters.
+
+**Without the bundle.** Everything under "Check it" works, and so do `freeze-prompt`, `propose` and `review`. The replay, `score`, `deliberate`, `exposure`, `sample` and `label-page` read the capture, so they stop before writing anything. The replay, for example, prints `error: the capture runs/2026-12-13-capture-1 could not be read: ...; nothing was read`.
+
+**How to request it.** Course staff, and reviewers they authorise, can ask the student for it through Canvas. The student will share it only as a private Canvas attachment, and only after course staff confirm that this is allowed. The bundle is not in the commit, and it is not part of the Canvas submission zip. Earlier commits on GitHub still hold the same files (see "Data and privacy").
+
+**Where to place the files.** The bundle comes as one zip, `Produtoor_Suketh_INFO7375_FinalProject_evidence-bundle.zip`. Its paths start at this folder, so extract it into the folder that holds this README (`fall-2026/suketh-p/final-project/` in the clone above). Replace `PATH/TO/` with the folder where you saved the zip:
+
+```bash
+python3 -m zipfile -e PATH/TO/Produtoor_Suketh_INFO7375_FinalProject_evidence-bundle.zip .
+```
+
+Each file lands where Fine Print first saved it, for example `runs/2026-12-13-capture-1/raw/ashby-linear.body.gz`. In a git clone, `.gitignore` keeps these files out of `git status`.
+
+**Which command to run.** First check that every file is in place and unchanged:
+
+```bash
+python3 -B -I scripts/check_bundle.py
+```
+
+The last line should be `bundle: 141 of 141 files in place and matching`. If some files are missing or changed, the check names them. `shasum -a 256 -c evidence/bundle/SHA256SUMS` on macOS, or `sha256sum -c evidence/bundle/SHA256SUMS` on Linux, gives the same answer. Then run the three commands below.
+
 ### Reproduce the results
 
-These read only files in this folder: no network, no Claude. Each `--run-id` and `--out` must name something that does not exist yet, so pick a new name if you run them twice.
+These read only files in this folder, with the evidence bundle in place: no network, no Claude. Each `--run-id` and `--out` must name something that does not exist yet, so pick a new name if you run them twice.
 
 ```bash
 python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
@@ -161,16 +191,16 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 | Command | Needs | What it does |
 |---|---|---|
 | `collect` | the network, with an approval | one capture of the nine boards |
-| `exposure` | no network, no Claude | lists the captured postings that earlier work already names |
-| `sample` | no network, no Claude | draws the seeded sample and its development and held-out split |
-| `label-page` | no network, no Claude | builds the labelling page and the label template |
-| `run --approve` | Claude, with an approval | reads one split live |
-| `run --replay` | no network, no Claude | replays a run from its saved replies |
-| `score` | no network, no Claude | scores a run against the committed labels |
+| `exposure` | no network, no Claude; the evidence bundle | lists the captured postings that earlier work already names |
+| `sample` | no network, no Claude; the evidence bundle | draws the seeded sample and its development and held-out split |
+| `label-page` | no network, no Claude; the evidence bundle | builds the labelling page and the label template |
+| `run --approve` | Claude, with an approval; the evidence bundle | reads one split live |
+| `run --replay` | no network, no Claude; the evidence bundle | replays a run from its saved replies |
+| `score` | no network, no Claude; the evidence bundle | scores a run against the committed labels |
 | `freeze-prompt` | no network, no Claude | records the prompt's version and SHA-256 before the held-out run |
 | `liveness` | the network, with an approval | checks that the postings awaiting a verdict are still open |
 | `propose`, `review`, `gate-decide` | no network, no Claude | the human gate |
-| `deliberate` | no network, no Claude | the six deliberate failure cases, with PLANTED replies |
+| `deliberate` | no network, no Claude; the evidence bundle | the six deliberate failure cases, with PLANTED replies |
 
 ## Data and privacy
 
@@ -179,7 +209,7 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - Fine Print never applies, emails, messages or signs in anywhere.
 - **What Claude is sent:** the posting's text, with Fine Print's instructions and what is settled so far. Alex's background is never sent; code compares the extracted requirements with it on this computer ([packet/data-boundary.md](packet/data-boundary.md)).
 - **What other assistants were given:** to fill the labels, a GPT-based desktop workspace assistant was given the labelling page, the student's contract and Alex's background ([SOURCES.md](SOURCES.md), section 4; [packet/data-boundary.md](packet/data-boundary.md)).
-- **What stays public: decided, not yet carried out.** On 2026-12-17 the student decided to keep three things out of the public release: the boards' raw answers, the full-text labelling page, and the saved prompts that hold complete postings. Their reasons, and what the change would touch, are in [SOURCES.md](SOURCES.md), section 4. Those files are still in this folder and in the branch's history.
+- **What stays public.** On 2026-12-17 the student decided to keep three things out of the public release: the boards' raw answers, the full-text labelling page, and the saved prompts that hold complete postings. Their reasons are in [SOURCES.md](SOURCES.md), section 4. On their go-ahead that evening, these files left the commit and became the evidence bundle ("Full replay needs the evidence bundle"). Commits already on GitHub still hold them: the branch's history up to `ee94435c`, which the open pull request to the course repository also shows. Taking them out of that history would mean rewriting it, and the student has not decided that.
 - **The release limit.** The documents say which of Alex's details are the student's own (above), next to the student's name. Six commits from 2026-12-13 hold test logs with the full home path, which names the computer's user account; later commits show it as `~`, but those six are in the pushed history ([evidence/test-runs/README.md](evidence/test-runs/README.md)). The student's ruling, 2026-12-17: "Review the release copy and the already published history together." ([packet/audit-note.md](packet/audit-note.md), finding 6)
 
 ## Folder map
@@ -191,17 +221,18 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `INTERFACE.md`: the interfaces, with dated change notes.
 - `persona/`: Alex.
 - `contract/field-rules.json` and `labels/conventions.json`: the student's answers, as data the code reads.
-- `runs/`: the capture, the controlled-failure runs, every live run with its saved replies, the deliberate cases' run and the two open-status checks.
+- `runs/`: the records of the capture, the controlled-failure runs, every live run, the deliberate cases' run and the two open-status checks. The boards' raw answers and the saved replies are in the evidence bundle.
 - `state/`: which postings each split has read, and the model calls made each day.
 - `eval/`: the sample, the controlled-failure casebook, the deliberate cases, the prompt log, the development scores (`DEV-1.md` to `DEV-3.md`), the frozen prompt, the held-out report (`REPORT.md`) and what the evaluation can and cannot show (`LIMITS.md`).
 - `design/`: Claude Code's design and the build plans that the code cites, copied in on 2026-12-15 ([design/README.md](design/README.md)).
-- `labels/`: the labelling page, the label template and the labels (`labels.tsv`), which a GPT-based desktop workspace assistant filled at the student's request.
+- `labels/`: the label template and the labels (`labels.tsv`), which a GPT-based desktop workspace assistant filled at the student's request. The labelling page is in the evidence bundle.
 - `approvals/`: each request and the student's approval for each live step.
 - `proposals/`: the gate's review pages and the log of every decision (`decisions.jsonl`).
 - `shortlist/`: the postings the student approved at the gate (`shortlist.json`), and the working shortlist after the audit correction ([shortlist/README.md](shortlist/README.md)).
 - `STRANGER-RUN.md`: the stranger run: what the student confirms about the classmate's session, and the walkthrough from the GPT-based assistant's clean-copy check, word for word.
 - `evidence/test-runs/`: every test run's log.
 - `evidence/packet/`: the packet checks' logs, and the read-only review's brief and reply.
+- `evidence/bundle/`: `SHA256SUMS`, the evidence bundle's 141 files with their SHA-256. `scripts/check_bundle.py` checks a copy against it.
 - `checks/`: the two packet checks carried from the earlier agent (JS5), `validate_packet.py` and `packet_links.py`. After the review on 2026-12-17, `packet_links.py` was changed so git cannot reach the network and a commit a shallow clone lacks is listed as not opened. The phrases it checks are in `packet/links.json`.
 - `packet/`: the Chapter 15 packet. The audit note holds the student's predictions, the read-only review, the student's rulings, Gap Account and sign-off (withheld on 2026-12-17). The driver's seat is `drivers-seat.md`.
 - `SOURCES.md`: what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the licences.

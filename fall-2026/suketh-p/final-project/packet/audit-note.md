@@ -125,7 +125,10 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `cba37202` | 19:12 | The refreshed inventory, the clone log for finding 7, this list and a second packet-check log |
 | `493949c3`, then `3582bd3b` | 19:19, 19:21 | On the student's ruling below: failing tests, then the code, for the deliberate line and the label wording |
 | `49a0aca1` | 19:22 | The documents for that ruling |
-| The commit that adds this row | | A second offline clone test, at `49a0aca1`, and the inventory, refreshed |
+| `3738c07e` | 19:24 | A second offline clone test, at `49a0aca1`, and the inventory, refreshed |
+| `688c83c3`, then `0adc2583` | 20:07 | On the student's release decision (below): the evidence bundle leaves the commit, with a failing test for its check, then the check |
+| `ec0c0e28`, then `b21064f9` | 20:07 | A failing test, then the fix: `exposure` stops with a message without the bundle |
+| The commit that adds this row | | The documents for the release decision |
 
 By finding:
 
@@ -149,6 +152,8 @@ By finding:
 **Found while correcting.** The link check called the pull request page, on github.com, "a web address outside GitHub". It now says "a web address, not a file pinned to a commit" (`28693316`, then `d2924488`).
 
 **The student's ruling on the three items left open.** Claude Code's message listed the gate page's line (item 9), the score command's deliberate line (item 5) and the code's own wording "the student's label", with its pick for each, and asked whether to go with its picks. The student's answer, as sent: "Use your picks" (received by 19:17:33 EST on 2026-12-17). The picks: keep the gate page's line, so the four decided pages still match their receipts; give the real readings' count in the deliberate line, marked as not part of rule 10; and say "the committed label" in the code's wording, keeping the saved DELIBERATE.md as written. The last two were made test-first (`493949c3`, then `3582bd3b`; 420 tests pass on four Pythons). "The student's label conventions" stays: those are the student's answers (`labels/conventions.json`).
+
+**The release scope.** The student's message, as sent (received by 19:52:32 EST on 2026-12-17): "I'll leave the raw posting text, the labelling page and the saved prompts out of the public commit, and keep the full evidence bundle locally until course staff confirm that I can share it through a private Canvas attachment. The README should explain that full replay requires that bundle and tell authorised reviewers how to request it, where to place the files and which command to run." Claude Code took the 141 files out of the commit, listed each with its SHA-256 in `evidence/bundle/SHA256SUMS`, built the bundle as one zip that the student keeps, and wrote the README's "Full replay needs the evidence bundle" (SOURCES.md, section 4). Found while doing it: without the bundle, `exposure` ended in a traceback; it now stops with a message. Not done: the review of the release copy together with the published history, which the student's ruling on finding 6 asks for. The commits already on GitHub still hold these files, and the six early logs with the full home path.
 
 ## Gap Account
 

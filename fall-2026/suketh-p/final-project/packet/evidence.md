@@ -41,7 +41,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - Tests drive each exit with SIMULATED replies, among them `test_budget_exhausted_leaves_unresolved`, `test_two_bad_replies_in_a_row_is_model_error`, `test_two_fully_refused_turns_is_refused` and `test_lookup_gone_escalates` ([tests/test_fp_loop.py](../tests/test_fp_loop.py)).
   - The run's limits have tests too: `test_call_limit_stops_with_budget_exhausted`, `test_day_cap` and `test_time_limit_stops_incomplete` ([tests/test_fp_run.py](../tests/test_fp_run.py)).
   - In live use, dev-1's first posting ended call-failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
-- **Check.** All 420 tests passed on Python 3.10, 3.12, 3.13 and 3.14, on macOS, on 2026-12-17 ([log](../evidence/test-runs/2026-12-17-picks-GREEN.txt)).
+- **Check.** All 430 tests passed on Python 3.10, 3.12, 3.13 and 3.14, on macOS, on 2026-12-17 ([log](../evidence/test-runs/2026-12-17-exposure-no-bundle-GREEN.txt)).
 - **Decision owner.** The student, who approved each run and its call limit. Claude Code proposed each limit in its request ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
 - **Residual gap.** Four live runs finished: dev-2, dev-3, dev-4 and the held-out run. In all of them, each of the 120 postings ended resolved after one call, with no refusal and no lookup (each run's `RESULTS.md` and `results.json`). So escalated, budget-exhausted, model-error and refused were reached only in tests and PLANTED runs. Only call-failed happened live, once, in dev-1.
 
@@ -148,7 +148,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
 
 ### 1.9 The replay repeats the held-out decisions
 
-- **Mechanism.** `run --replay` reads the saved replies. It makes no model call and no request.
+- **Mechanism.** `run --replay` reads the saved replies. It makes no model call and no request. The saved replies and the raw capture it reads are in the evidence bundle, which the public commit leaves out (README.md, "Full replay needs the evidence bundle").
 - **Evidence.** The [replay log](../evidence/test-runs/2026-12-15-replay-fresh-copies.txt): `same decisions: yes` on Python 3.12.7, 3.10.19, 3.13.3 and 3.14.6, each in a fresh copy of the folder at `216d4e85`.
 - **Check.** Each replayed decision is compared with the original run's.
 - **Decision owner.** None named in the record. Claude Code ran the replays ([evidence/test-runs/README.md](../evidence/test-runs/README.md)).
@@ -250,6 +250,7 @@ Claude Code read these at commit `2d2f2006` on 2026-12-17, and `checks/packet_li
 | `python3 -B -I scripts/check_carried.py` | the same log | `24 of 24 checks passed` |
 | The same five commands on 2026-12-17, after the review's code fixes | [not-opened-wording-GREEN](../evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt) | `Ran 418 tests` and `OK` on each; `24 of 24 checks passed` |
 | The same five commands later that day, after the student's ruling on the three items the corrections left open | [picks-GREEN](../evidence/test-runs/2026-12-17-picks-GREEN.txt) | `Ran 420 tests` and `OK` on each; `24 of 24 checks passed` |
+| The same five commands that evening, after the evidence bundle left the commit and `exposure` was made to stop with a message without it; then `python3 -B -I scripts/check_bundle.py` | [exposure-no-bundle-GREEN](../evidence/test-runs/2026-12-17-exposure-no-bundle-GREEN.txt) | `Ran 430 tests` and `OK` on each; `24 of 24 checks passed`; `bundle: 141 of 141 files in place and matching` |
 | `python3 -B -W error -m unittest tests.test_contract_student`, the student's tests, before `decide` and `gate` existed | [contract-student-RED](../evidence/test-runs/2026-12-13-contract-student-RED.txt) | `FAILED (errors=5)` |
 | `python3 -B -W error -m unittest -v tests.test_contract_student`, after the gate | [gate-GREEN](../evidence/test-runs/2026-12-13-gate-GREEN.txt) | `Ran 5 tests` and `OK` |
 | `python3 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level` | [2026-12-13-sample.txt](../evidence/sample/2026-12-13-sample.txt) | `drew 60 postings (keep 8, fill 22, reject 30)`. Drawn again on 3.10 and 3.14: `sample.json identical` |
@@ -315,7 +316,7 @@ gate-decide 2026-12-17-open-2-p1: accepted at 2026-12-17T17:11:29Z by Suketh Red
 | `python3 -B -m fineprint collect --run-id 2026-12-13-capture-1 --approve 2026-12-13-capture-1:9` | [capture console](../evidence/live/2026-12-13-capture-1-console.txt) | All nine boards answered `HTTP 200`: 3,566 postings in all. `used 9 of 9 approved requests, 12.06 s`. Ran 13:37:45 to 13:37:57 on 2026-12-13 |
 | `python3 -B -m fineprint liveness --run-id 2026-12-15-open-1 --approve 2026-12-15-open-1:5 --results runs/2026-12-14-heldout-1` | [L1 console](../evidence/live/2026-12-15-open-1-console.txt) | All 14 open: 11 listed on their Ashby board, and 3 Greenhouse postings whose own address answered with their ID. `used 5 of 5 approved requests` |
 | `python3 -B -m fineprint liveness --run-id 2026-12-17-open-2 --approve 2026-12-17-open-2:5 --results runs/2026-12-14-heldout-1` | [L2 console](../evidence/live/2026-12-17-open-2-console.txt) | The same 14 open, the same way. `used 5 of 5 approved requests` |
-| dev-1's one call to `claude -p` | the saved reply, [runs/2026-12-14-dev-1/replies/L02-t1.json](../runs/2026-12-14-dev-1/replies/L02-t1.json) | Return code 1. "Failed to authenticate. API Error: 401 OAuth access token has expired. Re-authenticate to continue." Cost 0 |
+| dev-1's one call to `claude -p` | [dev-1 console](../evidence/live/2026-12-14-dev-1-console.txt); the saved reply, `runs/2026-12-14-dev-1/replies/L02-t1.json`, is in the evidence bundle (README.md, "Full replay needs the evidence bundle") | Return code 1, `"total_cost_usd":0`. The saved reply reads "Failed to authenticate. API Error: 401 OAuth access token has expired. Re-authenticate to continue." |
 
 Claude Code ran the three network commands above on the student's machine, each after the student's approval was committed.
 

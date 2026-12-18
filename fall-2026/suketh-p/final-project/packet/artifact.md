@@ -36,14 +36,14 @@ These come from the README's "Toolchain":
 |---|---|---|---|---|
 | Get the folder | the four commands in 2.3 | GitHub | no | no |
 | Check | `python3 -B -m unittest`, then `scripts/check_carried.py` and the two packet checks | no | no | no |
-| Reproduce the held-out result | `run --replay`, `score`, `deliberate` | no | no | no |
+| Reproduce the held-out result, with the evidence bundle in place (2.5) | `run --replay`, `score`, `deliberate` | no | no | no |
 | Read a gate page | `review` | no | no | no |
 | Capture the boards | `collect --approve ID:MAX` | yes, to two job-board hosts | no | yes |
 | Read a split live | `run --approve ID:MAX_CALLS` | only through `claude`, plus a posting's own address if `--lookups N` is given | yes | yes |
 | Check open status | `liveness --approve ID:MAX` | yes, to two job-board hosts | no | yes |
 | Decide at the gate | `gate-decide` | no | no | it is the student's decision |
 
-This follows the README's "Commands" table and the usage note at the top of [fineprint/__main__.py](../fineprint/__main__.py). The other commands need no network and no Claude: `exposure`, `sample`, `label-page`, `freeze-prompt`, `propose` and `controlled-failure`.
+This follows the README's "Commands" table and the usage note at the top of [fineprint/__main__.py](../fineprint/__main__.py). The other commands need no network and no Claude: `exposure`, `sample`, `label-page`, `freeze-prompt`, `propose` and `controlled-failure`. Like the replay, `score`, `deliberate` and a live run, `exposure`, `sample` and `label-page` read the capture, so they need the evidence bundle.
 
 ### 2.3 Get it (network: GitHub)
 
@@ -65,7 +65,7 @@ git sparse-checkout set fall-2026/suketh-p/final-project
 cd fall-2026/suketh-p/final-project
 ```
 
-In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) and [at `2d2f2006`](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), each printed `exit=0`. The README says the folder's files are about 16 MB. The clone at `2d2f2006` measured `16M` with `du`, and the folder's 545 files hold 15.70 MB ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). The earlier clone measured `12M`.
+In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) and [at `2d2f2006`](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), each printed `exit=0`. The README said then that the folder's files were about 16 MB. The clone at `2d2f2006` measured `16M` with `du`, and the folder's 545 files hold 15.70 MB ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). The earlier clone measured `12M`. Since the evidence bundle's 11.2 MB left the commit on 2026-12-17, the README says about 5 MB.
 
 ### 2.4 Check it (no network, no Claude)
 
@@ -73,7 +73,7 @@ In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-
 python3 -B -m unittest
 ```
 
-The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite has 420 tests.
+The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite had 420 tests. At `b21064f9`, the same evening, it has 430, and none of them needs the evidence bundle.
 
 ```bash
 python3 -B -I scripts/check_carried.py
@@ -93,9 +93,9 @@ python3 -B -I checks/packet_links.py packet
 
 It opens each packet link and checks that the target holds the phrase recorded for it in `packet/links.json`. A link to a file in this folder needs only the file. A link pinned to a commit needs that commit in the clone's history, and git runs with its network transports turned off, so nothing is fetched. The README's clone is shallow (`--depth 1`): it holds only the branch's last commit. There the last line should end `0 issues, 7 not opened`. The seven are the pull request page, which needs the network, and six links pinned to the October pitch's commit (`8e244c3c`) and the November film's (`74da159c`). In a full clone with every branch, those six open too (the logs, `evidence/test-runs/2026-12-17-folder-clone-offline.txt` and `evidence/test-runs/2026-12-17-folder-clone-offline-2.txt`). Neither check was part of the two recorded GitHub clones, which came before `checks/` existed.
 
-### 2.5 Reproduce the held-out result (no network, no Claude)
+### 2.5 Reproduce the held-out result (no network, no Claude; the evidence bundle)
 
-Each `--run-id` and `--out` must name something that does not exist yet ([README.md](../README.md)).
+These three read the evidence bundle, which the public commit leaves out on the student's decision ([SOURCES.md](../SOURCES.md), section 4). Without it, each stops before writing anything; the replay prints `error: the capture runs/2026-12-13-capture-1 could not be read: ...; nothing was read`. How to request the bundle, where to place its files and how to check them are in the README's "Full replay needs the evidence bundle". Each `--run-id` and `--out` must name something that does not exist yet ([README.md](../README.md)).
 
 ```bash
 python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv

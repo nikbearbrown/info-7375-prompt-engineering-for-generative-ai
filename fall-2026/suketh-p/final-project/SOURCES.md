@@ -71,7 +71,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
   - The packet checks: each packet link's target holds its recorded phrase, and the ten documents are there ([evidence/packet/](evidence/packet/)).
   - The logs are in [evidence/](evidence/test-runs/README.md).
 
-**Claude** (`claude-opus-5-5`, through `claude -p`) read the postings in development runs `dev-2` to `dev-4` and in the held-out run. The single call in `dev-1` failed at sign-in. Its replies are saved in `runs/*/replies/`. Fine Print's code decides from those readings. The model's own view of the outcome is never read ([README.md](README.md)).
+**Claude** (`claude-opus-5-5`, through `claude -p`) read the postings in development runs `dev-2` to `dev-4` and in the held-out run. The single call in `dev-1` failed at sign-in. Its replies are saved in `runs/*/replies/`, now in the evidence bundle. Fine Print's code decides from those readings. The model's own view of the outcome is never read ([README.md](README.md)).
 
 **Not Claude:**
 - the boards' answers;
@@ -96,12 +96,25 @@ The student reviewed them and sent this on 2026-12-17 (received by 12:49:52 EST)
 
 The customer terms the student's review mentions are not named.
 
-**Status: decided, not yet carried out.** Complete posting text sits in three places in this folder:
+**Status: carried out for the release commit, 2026-12-17.** Complete posting text sat in three places in this folder:
 - the boards' raw answers, `runs/*/raw/`: 19 files, about 8.5 MB, from the capture and the two open-status checks;
-- the labelling page, [labels/LABEL-POSTINGS.html](labels/LABEL-POSTINGS.html), about 0.4 MB;
+- the labelling page, `labels/LABEL-POSTINGS.html`, about 0.4 MB;
 - the saved prompts: each of the 121 files in `runs/*/replies/` keeps the prompt sent to Claude, which holds the whole posting (about 2.5 MB in all).
 
-All three are in commits already pushed to the student's public fork and in the open pull request to the course repository. The README's replay reads the raw capture and the saved replies, so removing them stops the replay from running as written. Shorter quotes from the postings also appear in the results, the review pages and the reports. The decision as sent does not cover those. No file has been removed and no history rewritten. Claude Code will do neither without the student's go-ahead.
+All three are in commits already pushed to the student's public fork and in the open pull request to the course repository. Shorter quotes from the postings also appear in the results, the review pages and the reports, none longer than 209 characters. The decision as sent does not cover those.
+
+The student's go-ahead, as sent (received by 19:52:32 EST on 2026-12-17):
+
+> I'll leave the raw posting text, the labelling page and the saved prompts out of the public commit, and keep the full evidence bundle locally until course staff confirm that I can share it through a private Canvas attachment. The README should explain that full replay requires that bundle and tell authorised reviewers how to request it, where to place the files and which command to run.
+
+What Claude Code did, on 2026-12-17:
+- took the 141 files out of the commit (`688c83c3`) and left them on the student's computer, where `.gitignore` keeps them out of later commits;
+- listed each with its SHA-256 in [evidence/bundle/SHA256SUMS](evidence/bundle/SHA256SUMS), and wrote `scripts/check_bundle.py`, which checks a copy against that list (`0adc2583`);
+- built the evidence bundle: one zip of the 141 files, 9,444,188 bytes, SHA-256 `1d0d48a883417a6d5b9fd512a4f8e287d2475e6aa5b30e1e647d19616250fc4d`, which the student keeps outside the repository;
+- made `exposure` stop with a message, not a traceback, when the capture's raw answers are missing (`ec0c0e28`, then `b21064f9`);
+- wrote the README's "Full replay needs the evidence bundle": what the bundle holds, how to request it, where to place its files and which command to run.
+
+Not done: the published history. The commits already on GitHub, up to `ee94435c`, still hold all 141 files, and so does the open pull request. Removing them would mean rewriting that history and force-pushing; even then, copies already cloned and the pull request's record of its earlier commits may keep them. The student has not asked for that, and Claude Code has not done it.
 
 ### Other assistants the student used
 
@@ -125,7 +138,7 @@ By Claude Code's reading, "this chat" is the student's chat with that assistant.
 
 What the record shows (Claude Code, 2026-12-17):
 - **The labels.** `8d8d0366` (the 60) and `bfbf4076` (CF1) are both dated 10:07:04 EST on 2026-12-14, and Fine Print's first model call started at 10:49:07 that day. Neither file has changed since: SHA-256 `fd6353b4…` and `64cf25bf…`. The student attached the 60 in the chat, so Claude Code saw every row before the commit ([eval/LIMITS.md](eval/LIMITS.md), point 8). The generated files are not in the repository, so the byte-for-byte match is the student's statement. The record fits the student's account of CF1: its SYNTHETIC posting was committed at 15:29:11 EST on 2026-12-13 (`6103384c`), the day before the label.
-- **The review page**, by Claude Code's reading, is the labelling page, [labels/LABEL-POSTINGS.html](labels/LABEL-POSTINGS.html): it is the only page built to show the 60 postings for review by 10:07 on 2026-12-14. CF1's posting has its own page, [eval/controlled-failure/LABEL-POSTING.html](eval/controlled-failure/LABEL-POSTING.html). The student does not say what CF1 was filled from.
+- **The review page**, by Claude Code's reading, is the labelling page, `labels/LABEL-POSTINGS.html`, now in the evidence bundle (README.md, "Full replay needs the evidence bundle"): it is the only page built to show the 60 postings for review by 10:07 on 2026-12-14. CF1's posting has its own page, [eval/controlled-failure/LABEL-POSTING.html](eval/controlled-failure/LABEL-POSTING.html). The student does not say what CF1 was filled from.
 - **The clean-copy check.** No log of it is in the repository. Its walkthrough, received in the student's message by 20:22 EST on 2026-12-15, is in [STRANGER-RUN.md](STRANGER-RUN.md), and evidence row 1.12 cites it. `2232bbc2` was on GitHub from 12:32 EST that day.
 - **The 17 December responses.** Which of the student's messages that day the assistant helped draft is not itemised. This folder records each as the student sent it.
 - **The 15 December batch.** A separate assistant chose gate verdicts and supplied the student's name in a writable snapshot, not in the project checkout. The student's account is [eval/LIMITS.md](eval/LIMITS.md), point 11. None of its decisions is in [proposals/decisions.jsonl](proposals/decisions.jsonl).
@@ -134,6 +147,8 @@ What the record shows (Claude Code, 2026-12-17):
 
 - **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13).
 - **The student's own clean clone.** If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately. Not run yet.
+- **Course staff's answer on the evidence bundle:** whether the student may share it as a private Canvas attachment. Not received yet.
+- **The published history.** The student's decision about the commits already on GitHub that still hold the bundle's files (section 4, "Status"). Not made yet.
 - **The demo recording.** Not made yet. Its tool, file name and SHA-256 will be added here and in the README.
 
 ## 5. Third-party material and licences
