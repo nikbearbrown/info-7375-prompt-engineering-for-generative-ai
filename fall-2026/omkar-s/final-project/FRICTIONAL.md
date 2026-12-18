@@ -246,3 +246,18 @@ three audit predictions before any review; run the held-out evaluation once.
 
 **Claude contributed / I accepted, changed, rejected:**
 - ✍️ YOU
+
+---
+
+## 2026-12-18 (night) — Audit findings worked through
+
+**What happened:**
+- I decided F1, F2 and F3 myself (all "revise"; I chose the options).
+- For F4–F17 I told Claude to "continue working and stop where you need me to write in my own
+  words". Claude chose an action for each (revise or acknowledge), wrote the tests first, made the
+  changes, and recorded them in `packet/audit-note.md` as its recommendations, not my judgments.
+- Result: 86 tests pass (2 todo are my own tests), dev evaluation still 20/20. Held-out results were
+  not re-run.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU
