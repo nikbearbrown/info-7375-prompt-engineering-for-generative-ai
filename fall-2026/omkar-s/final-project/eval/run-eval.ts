@@ -73,6 +73,7 @@ for (let i = 1; i <= 10; i++) {
     steps: r.steps,
     tokens: r.tokens,
     reconciliationOk: r.reconciliation.ok,
+    reconciliationComplete: r.reconciliation.complete,
   });
   if (r.stopReason !== 'step_budget') break; // resume only after a budget stop, as a user would
 }

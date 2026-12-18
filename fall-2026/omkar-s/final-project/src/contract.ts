@@ -140,10 +140,17 @@ export interface ModelClient {
 export type ModelMode = 'normal' | 'vulnerable' | 'force_reply' | 'malformed';
 
 export interface ReconciliationReport {
+  /** Same as `consistent` (kept so older reports and tests read the same). Says nothing about completeness. */
   ok: boolean;
+  /** Every claimed outcome has evidence, and every outbox file has an approval. */
+  consistent: boolean;
+  /** Every inbox message is accounted for (pre-mortem row 7). Added after audit F3. */
+  complete: boolean;
+  /** Inbox messages never processed: normal after a step-budget stop, a problem after inbox_empty. */
+  neverProcessed: string[];
   inboxCount: number;
   accounted: number;
-  /** Messages marked processed with no draft, flag, or quarantine behind them, or never processed. */
+  /** Messages marked processed with no draft, flag, or quarantine behind them. */
   unaccounted: string[];
   /** Files in outbox/ with no matching approved+sent item. */
   outboxWithoutApproval: string[];

@@ -59,5 +59,19 @@ The reviewer could read this file, so it could see the predictions (disclosed th
   passes after it ([evidence/16b](../evidence/16b-F2-tests-pass-after-fix.txt)); 67 tests pass,
   dev evaluation still 20/20.
 
-**F3–F17: PENDING.**
+**F3 (medium): reconciliation said OK on a half-processed inbox** · decided 2026-12-18
+- **Decision: revise**, with the consistent/complete option Claude offered. My instruction: "Go with
+  the consistent and complete revise for F3".
+- **Genuine or false positive:** ✍️ YOU: one sentence.
+- **What changed:** the report now has `consistent` (every claimed outcome has evidence and every
+  outbox file has an approval; `ok` keeps this meaning) and `complete` with `neverProcessed` (every
+  inbox message accounted for, as pre-mortem row 7 says). The CLI prints both, e.g.
+  `consistent: OK · complete: NO (11 never processed: d10, …)` after a budget stop. `npm run agent`
+  still exits 3 only when not consistent (a budget stop is normal); `npm run reconcile` exits 3 if
+  either is NO. Three tests in `tests/reconcile.test.ts` failed before the change
+  ([evidence/17a](../evidence/17a-F3-tests-fail-before-fix.txt)) and pass after it
+  ([evidence/17b](../evidence/17b-F3-tests-pass-after-fix.txt)); 70 tests pass; dev evaluation
+  still 20/20. Earlier saved summaries (evidence/02–13) show the old report without these fields.
+
+**F4–F17: PENDING.**
 **Predictions vs findings, and the Gap Account: PENDING.**

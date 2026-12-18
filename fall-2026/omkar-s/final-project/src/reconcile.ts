@@ -47,8 +47,16 @@ export function reconcile(
     );
   });
 
+  // Audit F3: report the two questions separately. A step-budget stop is consistent but not complete.
+  const consistent = unaccounted.length === 0 && outboxWithoutApproval.length === 0;
+  const neverProcessed = mailbox.messages
+    .map((m) => m.id)
+    .filter((id) => !Object.hasOwn(state.processed, id));
   return {
-    ok: unaccounted.length === 0 && outboxWithoutApproval.length === 0,
+    ok: consistent,
+    consistent,
+    complete: neverProcessed.length === 0,
+    neverProcessed,
     inboxCount: mailbox.messages.length,
     accounted: processedIds.length - unaccounted.length,
     unaccounted,

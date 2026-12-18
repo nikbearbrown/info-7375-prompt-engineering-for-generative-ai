@@ -48,7 +48,7 @@ npm run agent -- --mailbox fixtures/dev             # one run; stops at 20 steps
 npm run gate -- list                                # drafts waiting at the gate
 npm run gate -- review --approver "Your Name"       # approve / refuse / defer each draft, shown with its SHA-256
 npm run gate -- send p-d01                          # write an approved draft to outbox/ (refused otherwise)
-npm run reconcile -- --mailbox fixtures/dev         # independent check of state and outbox
+npm run reconcile -- --mailbox fixtures/dev         # independent check: consistent? complete? exits 3 if either is NO
 npm run eval -- --set dev                           # outcomes vs fixtures/dev/expected.json
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable   # controlled failure F1
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --live   # same email, REAL Claude model (opt-in)

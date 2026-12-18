@@ -27,7 +27,8 @@ npm test
 ```bash
 npm run agent -- --mailbox fixtures/dev
 ```
-**Expected (first run):** `stop: step_budget   steps: 20/20` and `reconciliation: OK`. The step budget
+**Expected (first run):** `stop: step_budget   steps: 20/20` and
+`reconciliation: consistent: OK · complete: NO (11 never processed: d10, …)` ([evidence/17b](../evidence/17b-F3-tests-pass-after-fix.txt); before audit F3 this line said only `OK`). The step budget
 is 20 per run, so run the same command again to resume: the second run also stops at `step_budget`,
 the third ends with `stop: inbox_empty` and 20/20 messages accounted for
 ([evidence/02](../evidence/02-cli-walkthrough-dev.txt)).
@@ -37,7 +38,7 @@ the third ends with `stop: inbox_empty` and 20/20 messages accounted for
 npm run gate -- list                                 # drafts waiting, e.g. p-d01 … with status
 npm run gate -- review --approver "Your Name"        # shows each draft + its SHA-256; [a]pprove [r]efuse [d]efer [s]kip [q]uit
 npm run gate -- send p-d01                           # writes outbox/p-d01.json only if approved, unexpired, hash unchanged, not sent before
-npm run reconcile -- --mailbox fixtures/dev          # independent check of state and outbox
+npm run reconcile -- --mailbox fixtures/dev          # independent check: consistent? complete? exits 3 if either is NO
 ```
 Non-interactive form (used in the evidence): `npm run gate -- show p-d01`, then
 `npm run gate -- approve p-d01 --hash <the SHA-256 shown> --approver "Your Name"`.

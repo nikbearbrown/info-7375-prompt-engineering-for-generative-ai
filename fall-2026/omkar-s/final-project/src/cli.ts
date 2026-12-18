@@ -8,7 +8,13 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { DEFAULT_BUDGET, type Mailbox, type ModelMode, type PendingItem } from './contract.js';
+import {
+  DEFAULT_BUDGET,
+  type Mailbox,
+  type ModelMode,
+  type PendingItem,
+  type ReconciliationReport,
+} from './contract.js';
 import { ScriptedModel } from './model.js';
 import { LiveModel } from './live-model.js';
 import { STOP_FILENAME, stopRequested } from './cli-stop.js';
@@ -65,6 +71,19 @@ function showItem(item: PendingItem, now: Date): void {
   console.log(`SHA-256:  ${hashPayload(p)}`);
 }
 
+/** Audit F3: say "consistent" and "complete" separately, so a budget stop reads as unfinished, not broken. */
+function reconLine(r: ReconciliationReport): string {
+  const c = r.consistent
+    ? 'consistent: OK'
+    : `consistent: FAILED (unaccounted: ${r.unaccounted.join(', ') || '-'}; outbox without approval: ${r.outboxWithoutApproval.join(', ') || '-'})`;
+  const n = r.neverProcessed;
+  const shown = n.slice(0, 5).join(', ') + (n.length > 5 ? ', …' : '');
+  const k = r.complete
+    ? `complete: YES (${r.accounted}/${r.inboxCount})`
+    : `complete: NO (${n.length} never processed: ${shown})`;
+  return `${c} · ${k}`;
+}
+
 async function cmdRun(args: string[]) {
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const mode = (flag(args, 'mode') ??
@@ -118,9 +137,7 @@ async function cmdRun(args: string[]) {
   console.log(
     `pending drafts awaiting the gate: ${state.pending.filter((p) => p.status === 'pending').length}`,
   );
-  console.log(
-    `reconciliation: ${r.reconciliation.ok ? 'OK' : 'FAILED'} ${JSON.stringify(r.reconciliation)}`,
-  );
+  console.log(`reconciliation: ${reconLine(r.reconciliation)}`);
   console.log(`logs: ${runDir}/   state: ${STATE_PATH}`);
   if (r.stopReason === 'human_stop')
     console.log(
@@ -210,8 +227,9 @@ async function cmdGate(args: string[]) {
 async function cmdReconcile(args: string[]) {
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const r = reconcile(mailbox, openState(mailbox), OUTBOX);
+  console.log(`reconciliation: ${reconLine(r)}`);
   console.log(JSON.stringify(r, null, 2));
-  if (!r.ok) process.exitCode = 3;
+  if (!r.consistent || !r.complete) process.exitCode = 3;
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
