@@ -1,0 +1,85 @@
+{
+ "time": "2026-12-18T04:41:52-05:00",
+ "run_id": "2026-12-18_043719_yellow-v2-2",
+ "version": 2,
+ "run_dir": "runs/2026-12-18_043719_yellow-v2-2",
+ "decision": "approve",
+ "reason": "All conditions passed",
+ "yellow_october_influenced": null,
+ "bound_to": {
+  "run_id": "2026-12-18_043719_yellow-v2-2",
+  "final_round": 1,
+  "checks_sha256": "01d00034cccb6d6ba4ba8de0ca0dcd22b59a34300f540e1fc6da0fb628b160b8",
+  "plan_sha256": "d4f6b415d493a3a9619e730624b9ecb804b089d1cd8442deedbb6f7d48a97dff",
+  "data": {
+   "dev_clean": "c5eb4dca525379c406074726c6b9e1f968417af441e7cd13ddcb3f0c129e9012",
+   "dev_planted_25": {
+    "answer_key.json": "c9ba477eb437c91a75d2ea0ca62c070552e73ad3f61446b380c2353a7bc93424",
+    "p01_negative_value__passenger_count.parquet": "cdeaccaffd7a6e332073f01f44198b1a6667709ed522f797da24c8d12559df81",
+    "p02_negative_value__trip_distance.parquet": "feba4e80ebebaf2f767448b96c7b51f0e0a472c27124eedaadeb99eab2533612",
+    "p03_negative_value__fare_amount.parquet": "1d32913aecf817752ce6d7e9c8890a85ee4839ad00b216aea6ab3f13b6fa969d",
+    "p04_out_of_range__passenger_count.parquet": "6684dc81c93ebd4afbe805ab9a1f992d3d0631a8c6dad69d0e1018743cbebfd6",
+    "p05_out_of_range__trip_distance.parquet": "253e4b6cdca39b65597002fba0ba865deb819272a62d61d5747f4549984e8452",
+    "p06_out_of_range__fare_amount.parquet": "b8189d200a7175d743988fb097cf5f5bf9aafd3c949a4a1b0d9103b8a79bfb2a",
+    "p07_missing_value__tpep_pickup_datetime.parquet": "bb5fe6f2da4d4eac340d11f4df7a1421b42f35ea8405115325759e245f4a78ee",
+    "p08_missing_value__tpep_dropoff_datetime.parquet": "6e7e5fdf4170f0c55950ff3af6fa772c127d4f9481b81583af8781387141377f",
+    "p09_missing_value__passenger_count.parquet": "d6fc0443e6a018156ff4d3e23467dc7078bbbe67bdfc0f16ab2ae39685e88bb0",
+    "p10_missing_value__trip_distance.parquet": "53acd986464eb7009cb711e0631d28de99fcc990a0b5f482953a6e3aa5302c3f",
+    "p11_missing_value__fare_amount.parquet": "3e8093d63892587c6118b035743d25ba8c117e10294cada13503e07dd765048a",
+    "p12_wrong_type__tpep_pickup_datetime.parquet": "8eea3b17fbd641592f6addc460b02fc51229b1dfbe096cfef2d4327e74024d0d",
+    "p13_wrong_type__tpep_dropoff_datetime.parquet": "b457aa007a90c81e821acbc3a2b7f478b1d0c04f1e610e8ce0c71666d2c4e3e6",
+    "p14_wrong_type__passenger_count.parquet": "4a5fa3e6ebfd91b8e628462594c4af322e1ec984f31c1a5fefcea096aa614f36",
+    "p15_wrong_type__trip_distance.parquet": "a32f5ca6e4b26cd74c219a5c53e159add014c20e4f989e82b567d57c792113ca",
+    "p16_wrong_type__fare_amount.parquet": "172503fa2068af0f58a6c83fb99d79c03fd3b4bb30c586b3132f91f1383867a2",
+    "p17_order_violation__tpep_pickup_datetime__tpep_dropoff_datetime.parquet": "46c91453d16a8ab7f3e9e744118b474582857d7ec481338dbc560875ad6aec48",
+    "p18_duplicate_rows__table.parquet": "d5782e71e12fdcb54d9408d8dead374b16f1151a2576d0e265db7eddb9f9d9e1"
+   },
+   "dev_planted_99": {
+    "answer_key.json": "c78f84f66a58247a19494960ee7aea53b3ce67ac5c8185fadf9b8b3209720454",
+    "p01_negative_value__passenger_count.parquet": "c741ba66601b6ca391d57eb9311ccb20ffd6623c07e6696e3df83fa9a72a45e3",
+    "p02_negative_value__trip_distance.parquet": "03c3521a5c8476c767b5c13ed45308c4845f7a8b1cb43087a5cd2e78f7cc3d2b",
+    "p03_negative_value__fare_amount.parquet": "ba1f9ca7de9b1b57aa7fb4de0d78dbe8025bc1a77d2849b75eab9f0bbbd9c032",
+    "p04_out_of_range__passenger_count.parquet": "c400b8ec5e17fc1baa63a26558dec7a6ecd78819015caf020ab0cd77e0f88d05",
+    "p05_out_of_range__trip_distance.parquet": "0ccf6893ee37af6c5c869825c2ff85c5a709d7e68fc29aaf02b64455cc3326b5",
+    "p06_out_of_range__fare_amount.parquet": "c8fde3f6da99767add552092af746a22c377beaf803334184239b3769c41ca64",
+    "p07_missing_value__tpep_pickup_datetime.parquet": "90de49c874b912781de6b0b0189538410e31086aa3cae90aecc21211be8240eb",
+    "p08_missing_value__tpep_dropoff_datetime.parquet": "c5a113d278be20aa203cd1b39eab607b4cd5f170769e70bb872f1e3130045a74",
+    "p09_missing_value__passenger_count.parquet": "9040f97fb1f29c35401f52bc3e5593781973e5858339a65621880b581dcc4e47",
+    "p10_missing_value__trip_distance.parquet": "c70d88efa0f43f39efabd75108e18afa8cb96cd1c2f44c7b66b821971c83ca96",
+    "p11_missing_value__fare_amount.parquet": "9ff73ab3f27ed3d96c98213d2eb9568c1377113c2963c0763b2197ee4b89bb1e",
+    "p12_wrong_type__tpep_pickup_datetime.parquet": "8eea3b17fbd641592f6addc460b02fc51229b1dfbe096cfef2d4327e74024d0d",
+    "p13_wrong_type__tpep_dropoff_datetime.parquet": "b457aa007a90c81e821acbc3a2b7f478b1d0c04f1e610e8ce0c71666d2c4e3e6",
+    "p14_wrong_type__passenger_count.parquet": "4a5fa3e6ebfd91b8e628462594c4af322e1ec984f31c1a5fefcea096aa614f36",
+    "p15_wrong_type__trip_distance.parquet": "a32f5ca6e4b26cd74c219a5c53e159add014c20e4f989e82b567d57c792113ca",
+    "p16_wrong_type__fare_amount.parquet": "172503fa2068af0f58a6c83fb99d79c03fd3b4bb30c586b3132f91f1383867a2",
+    "p17_order_violation__tpep_pickup_datetime__tpep_dropoff_datetime.parquet": "4942df8347ed70922d085faa8a46ab0caa95912427c01d87ab06a3c0e30cc10b",
+    "p18_duplicate_rows__table.parquet": "a64da7c3667d8c8eeb0f5bbdcec63bab6be7bf19f779ce9dc51db4f8a29bb4f0"
+   },
+   "yellow_october": {
+    "clean.parquet": "39f6a3fca07e26d0684f13ae325cb0e04df3d7091e8c67f9bb5aa84f48b53378",
+    "planted/answer_key.json": "d9ddf113c6fb217b1cc576d9f49d1c749298b596a945750e1ce42595aa82f18b",
+    "planted/dropoff_before_pickup.parquet": "5080ba5a918f2a4447bd3891b2649325dd67dc814af8dbf0d59ddfad09f013d3",
+    "planted/duplicate_rows.parquet": "e8a4e5ab9d1f174f713efaf44787016201b9350f86a83482fb18df8320e1d7a1",
+    "planted/missing_value.parquet": "810e927bbc9012635c68b9dff86380f502b67d97fe5ac7d026c6ecde15fba953",
+    "planted/negative_fare.parquet": "5fec8ebafbc6476360705d9d82de2dc54abfa0db2fde099bfed4c2eb6462bd34",
+    "planted/wrong_type.parquet": "851d28ecfc5d623ec32983a283a84bcf87eb98f7f837d97a9708f1912ec35477"
+   }
+  },
+  "scorer_commit": "2117880c6c9ee340083ab48452f95420ec669341",
+  "contract_sha256": "67e9600f96d3933b65768b657bc3e7d055068208dea595708a510f955a40dd09",
+  "models": {
+   "planner": "claude-sonnet-5-5",
+   "writer": "claude-opus-5-5"
+  }
+ },
+ "view_file": "runs/2026-12-18_043719_yellow-v2-2/gate/view-2026-12-18_044041.md",
+ "view_sha256": "8afa65c5426315cdb8f4f65c5492f748f322b3d925cdb871f0da74ec1ebce997",
+ "table_columns": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "decided_in": "a terminal, not a Claude Code session"
+}
