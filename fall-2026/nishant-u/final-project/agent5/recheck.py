@@ -66,11 +66,17 @@ def _get(get, url, worker, kind, budget):
             return status, body, attempts, error or f"HTTP {status}"
 
 
+def _norm(value):
+    """Whitespace-only differences are not changes: memory keeps the board's raw title (a trailing space,
+    say) while make_posting strips it (fix 2026-12-18). Case and every other character still count."""
+    return " ".join(value.split()) or None if isinstance(value, str) else value
+
+
 def _compare(entry, live, saved):
     changed = []
-    if (live.get("title") or None) != (entry.get("title") or None):
+    if _norm(live.get("title")) != _norm(entry.get("title")):
         changed.append("title")
-    if entry.get("location") is not None and live.get("location") != entry.get("location"):
+    if entry.get("location") is not None and _norm(live.get("location")) != _norm(entry.get("location")):
         changed.append("location")
     if saved is None:
         return changed, "text not compared (no saved raw body for this posting)"
