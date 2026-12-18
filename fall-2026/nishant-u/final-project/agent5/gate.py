@@ -154,7 +154,7 @@ def render(proposal, decision, now):
     lines = [
         f"# Approved shortlist {decision['decision_id']}",
         "",
-        "The shortlist Nishant U will act on himself. The agent never applies, emails, messages or logs in;",
+        "The shortlist for Nishant U to act on. The agent never applies, emails, messages or logs in;",
         "nothing here is sent by the agent.",
         "",
         f"- Approver: {decision['approver']}" + (" (SIMULATED decision, a test fixture)" if decision.get("simulated") else ""),
