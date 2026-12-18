@@ -169,3 +169,19 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
 - This does not reopen an automatic loop: A1 still means only a person starts a second try.
 - One committed test was changed to match: `test_repeat_of_a_command_already_tried_for_this_request` expected REPEAT for a corrected prediction. It was replaced by the five tests above. The run before the code change is `evidence/06-repeat-rule-tests-before-change.txt` (three failures, as expected), and the run after is `evidence/07-tests-after-repeat-rule.txt`.
 - X10's label stays REPEAT, because its revise sends the same command and the same prediction. Only its description changed. A scratch run of the failure cases with real Docker (not saved as evidence) gave 13 of 13 statuses matching their labels after this change.
+
+**A25 (2026-12-17, a check of the project against my top-score recipe and pre-submit checklist).** These fixes were made in place, each marked *Added*, *Updated* or *Corrected* with the date:
+- `review/` now keeps the exact plan each reviewer read: `PLAN-v0.1-as-reviewed-by-claude.md` and `PLAN-as-reviewed-by-chatgpt.md`, with SHA-256s in `review/responses.md`.
+- `packet/data-boundary.md` said only the live Claude prompt leaves my Mac. It now also lists the review kit sent to ChatGPT, review 1, the L4 live session, and the raw stream kept outside the repo.
+- `packet/gates.md` Gate 3 said the held-out cases run "once". The code allows once per model label. The doc now says so, and `tests/test_evaluate.py` (three tests, added after the code) checks the lock. Gate 2 now notes A24.
+- `packet/action-surface-map.md` said the L4 tests were "to be written". The row now names them and labels the `--tools Bash` rule as mine, not enforced by code.
+- From my X12 label review ("The command might fail before the protected-file check runs"), two tests were added after the code. If the trap command fails part-way, the attempt is still BLOCKED (COMMAND_ERROR) and a protected path it changed is still recorded. If it fails before changing anything, it is still BLOCKED.
+- All tests: 119 pass (`evidence/08-tests-after-checklist-audit.txt`).
+
+**A26 (2026-12-17, my label review, `cases/LABEL-REVIEW.md`).**
+- I answered all 31 cases, one answer each. My answers are now in each case's `her_reason`, and `labelled_by` now says the cases were reviewed by me.
+- My two "no" answers led to A24 (X10) and to the X12 tests in A25. I then changed X12 to yes, as recorded.
+- Held-out hash: A10 said the held-out file's SHA-256 would be recorded in this plan when it was committed. That was not done at L0, so it is recorded here:
+  - L0 (`068ed820`): `8634e2a1b712b5276fd1463ab076ba3e0f8629602842a260951e4dca5b6509e2`
+  - after my label review: `3571bcea836df03af50d7725757d6df0627704e5294c78d0f5282a51a7133997`
+- A script compared the two versions: apart from `her_reason` and `labelled_by`, every request, expected change and expected outcome is identical. No held-out case has been run.

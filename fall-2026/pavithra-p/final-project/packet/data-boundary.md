@@ -18,6 +18,10 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from the plan
 | `evidence/background/` (October Claude reply, mtime test) | internal | my pitch folder | reviewers | in the repo (already posted with the pitch) | in git | not deleted |
 | `GATE.md`, `PLAN.md`, `packet/`, `review/` | internal | me, Claude Code, two reviewers | reviewers | in the repo | in git | not deleted |
 | My name in documents | personal | me | reviewers | in the repo (required for the course) | in git | — |
+| *Added 2026-12-17:* plan review kit (`PLAN.md` v0.1 + A1–A12, `GATE.md`, cases, fixtures, `SCORING.md`, the brief, Chapter 15) | internal + synthetic | built by Claude Code for review 2 | ChatGPT | **yes, to OpenAI** (I uploaded it) | the plan copy in `review/` | not deleted |
+| *Added 2026-12-17:* review 1 (a fresh Claude Code subagent) | internal | `PLAN.md` v0.1 and `GATE.md` | Claude | **yes, to Anthropic** (within my Claude Code session) | `review/review-1-claude.md` | not deleted |
+| *Added 2026-12-17:* L4 live check (`evidence/05-hook-live-check.md`): the request, the synthetic `logs/` listing Claude read, the hook's messages | synthetic | one `claude -p` session in a built workspace | Claude | **yes, to Anthropic** | redacted events in `evidence/05-hook-live/` | not deleted |
+| *Added 2026-12-17:* raw stream of that session | internal (holds my local paths and session settings) | the Claude Code CLI | me | no | outside the repo: `Prompt eng/final-project-local-evidence/` | by me, after grading |
 
 ## Excluded
 
@@ -28,3 +32,10 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from the plan
 ## What leaves the machine
 
 Only the prompt for a live Claude run: a request I wrote, the file names and ages of a synthetic workspace, and the protected-path list. Anthropic's handling of it is outside this project; nothing personal is in it. Ollama runs locally. The sandbox has no network.
+
+*Corrected 2026-12-17 during the checklist audit:* the paragraph above is not the whole list. Also sent out:
+- the plan review kit, to OpenAI through ChatGPT;
+- review 1's reading of the plan, to Anthropic;
+- the L4 live check session, to Anthropic.
+
+These are the rows marked "Added" in the table. None of them contained personal data beyond my name in the documents.

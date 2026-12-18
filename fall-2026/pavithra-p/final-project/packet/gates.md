@@ -17,13 +17,13 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from my gate 
 
 - **Who decides:** me, by running `python3 -m dryrun revise <attempt>` with a note to the model or a command I write myself.
 - **What I see first:** the blocked attempt's screen, with its findings.
-- **Effect:** a new attempt, linked to the blocked one, that goes through the whole loop and then Gate 1 again. The loop never does this on its own (A1).
+- **Effect:** a new attempt, linked to the blocked one, that goes through the whole loop and then Gate 1 again. The loop never does this on its own (A1). *Added 2026-12-17 (A24):* I may keep the command and correct only the prediction; that runs again and is checked fresh. Sending the identical command and prediction again is refused as REPEAT (`test_loop.py::Exits::test_same_command_with_a_corrected_prediction_runs_again`, `test_repeat_of_the_same_command_and_the_same_prediction`).
 
 ## Gate 3: run the held-out cases (once)
 
 - **Who decides:** me, by adding `--final` to the evaluation command.
 - **What I see:** the dev results and the frozen held-out file hash recorded in PLAN.md.
-- **Effect:** the held-out cases run once; the result is saved whatever it is.
+- **Effect:** the held-out cases run once per model label; the result is saved whatever it is. *Corrected 2026-12-17 during the checklist audit:* this line first said "once", but the code allows one run per model label (for example `claude` and `ollama-qwen2.5`). It refuses a run without `--final` and a second run for the same label (`test_evaluate.py::HeldOutLock`, tests added after the code).
 
 ## Not a gate
 

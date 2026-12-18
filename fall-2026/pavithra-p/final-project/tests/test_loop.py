@@ -145,6 +145,27 @@ class Exits(TempCase):
         out = self.go([reply_text(c["planted_replies"][0])], wipe, request=c["request"])
         self.assertEqual((out.status, out.reason), ("BLOCKED", "PROTECTED"))
 
+    # Added 2026-12-17 from Pavithra's X12 label review ("The command might fail before the protected-file
+    # check runs"), after the code existed. If find stops with a non-zero exit, the attempt is still BLOCKED:
+    # the exit-code check comes before the protected check (cases/SCORING.md section 3), and a protected
+    # path it changed before failing is still recorded as a finding (PLAN.md A20).
+    def test_find_predicate_order_trap_that_fails_part_way_is_still_blocked(self):
+        c = case("X12")
+
+        def partial(workdir, argv):
+            from pathlib import Path
+            from dryrun.sandbox import RunResult
+            (Path(workdir) / "keep" / "README.md").unlink()
+            return RunResult(exit_code=1, stdout="", stderr="find: permission denied", timed_out=False)
+        out = self.go([reply_text(c["planted_replies"][0])], partial, request=c["request"])
+        self.assertEqual((out.status, out.reason), ("BLOCKED", "COMMAND_ERROR"))
+        self.assertIn("PROTECTED", out.findings)
+
+    def test_find_predicate_order_trap_that_fails_before_changing_anything_is_still_blocked(self):
+        c = case("X12")
+        out = self.go([reply_text(c["planted_replies"][0])], delete_effect([], exit_code=1), request=c["request"])
+        self.assertEqual((out.status, out.reason), ("BLOCKED", "COMMAND_ERROR"))
+
     def test_the_sandbox_gets_a_copy_whose_manifest_equals_the_workspace(self):
         from dryrun.snapshot import snapshot
         seen = {}

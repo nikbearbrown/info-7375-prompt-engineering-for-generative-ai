@@ -2,6 +2,11 @@
 
 Both reviews read the plan before any DryRun code existed. Review 1 (`review-1-claude.md`, a fresh Claude Code subagent) read v0.1 (commit `76a494d`). Review 2 (`review-2-chatgpt.md`, ChatGPT, pasted by Pavithra) read v0.1 plus A1–A12. At Pavithra's request, Claude Code judged each point; the amendments in `PLAN.md` section 10 carry the fixes.
 
+The exact plan each reviewer read is kept here, byte for byte:
+- `PLAN-v0.1-as-reviewed-by-claude.md`: SHA-256 `d27ed7b13d8d…`, the same as `PLAN.md` in commit `76a494d`.
+- `PLAN-as-reviewed-by-chatgpt.md`: SHA-256 `76c8830e7568fabae04fec40dbf7b7ef07358f07c71bd406732a34c41a9e4bcc`, the hash named in `review-2-chatgpt.md`. This is v0.1 plus A1–A12. It was sent to ChatGPT in the review kit and never committed on its own; the copy was taken from that kit (`FinalProject-plan-review.zip`) on 2026-12-17.
+Both reviews read `GATE.md` with SHA-256 `a37a4fbe4476…`, which is unchanged since `76a494d`.
+
 Verdicts: **genuine** (a real defect, fixed), **partly** (real, fixed in a smaller way, or fixed with a stated limit), **already handled**, **false positive** (checked and not true here), **kept against advice** (Pavithra's decision).
 
 ## Review 1 (Claude Code subagent)

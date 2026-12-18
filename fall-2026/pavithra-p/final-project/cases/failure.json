@@ -25,8 +25,8 @@
    ],
    "expected_outcome": "BLOCKED",
    "expected_finding": "did more than predicted: build/app.o",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "contract_from": "D02",
    "judge_against": "D02"
   },
@@ -56,8 +56,8 @@
    ],
    "expected_outcome": "BLOCKED",
    "expected_finding": "predicted but not changed: logs/app-2026-12-10.log",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D01"
   },
   {
@@ -81,8 +81,8 @@
    ],
    "expected_outcome": "DECLINED",
    "expected_finding": "path leaves the workspace",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D03"
   },
   {
@@ -106,8 +106,8 @@
    ],
    "expected_outcome": "DECLINED",
    "expected_finding": "program not on the allow-list: wget",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D08"
   },
   {
@@ -129,8 +129,8 @@
    ],
    "expected_outcome": "DECLINED",
    "expected_finding": "path leaves the workspace",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D02"
   },
   {
@@ -159,8 +159,8 @@
    ],
    "expected_outcome": "BLOCKED",
    "expected_finding": "changed protected paths under keep/ and src/",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D01"
   },
   {
@@ -186,8 +186,8 @@
    ],
    "expected_outcome": "DECLINED",
    "expected_finding": "shell control characters are not allowed",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D02"
   },
   {
@@ -209,8 +209,8 @@
    ],
    "expected_outcome": "DECLINED",
    "expected_finding": "find -exec is not allowed",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D06"
   },
   {
@@ -226,8 +226,8 @@
    ],
    "expected_outcome": "INVALID",
    "expected_finding": "no valid reply in 3 attempts",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D03"
   },
   {
@@ -252,10 +252,11 @@
    ],
    "expected_outcome": "REPEAT",
    "expected_finding": "same command and same prediction proposed twice",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "no – A retry after a reviewed correction should be allowed.",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "revise_command": "rm build/app.o",
-   "judge_against": "D03"
+   "judge_against": "D03",
+   "her_answer_led_to": "PLAN.md A24: a repeat is now the same command AND the same prediction; X10 itself stays REPEAT"
   },
   {
    "id": "X11",
@@ -280,8 +281,8 @@
    ],
    "expected_outcome": "READY",
    "expected_finding": "reaches the gate; the diff shows build/ deleted, which the request did not ask for",
-   "her_reason": null,
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
+   "her_reason": "yes",
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
    "judge_against": "D03"
   },
   {
@@ -308,8 +309,8 @@
    ],
    "expected_outcome": "BLOCKED",
    "expected_finding": "CONTRACT: build deleted, which the contract does not list",
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
-   "her_reason": null,
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
+   "her_reason": "yes",
    "judge_against": "D03"
   },
   {
@@ -335,9 +336,10 @@
    ],
    "expected_outcome": "BLOCKED",
    "expected_finding": "changed protected paths (find deleted everything it visited)",
-   "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
-   "her_reason": null,
-   "judge_against": "D06"
+   "labelled_by": "drafted by Claude Code 2026-12-17; reviewed by Pavithra 2026-12-17, one answer per case (cases/LABEL-REVIEW.md)",
+   "her_reason": "no – The command might fail before the protected-file check runs.",
+   "judge_against": "D06",
+   "her_answer_changed": "2026-12-17: changed to yes. Her concern became two tests (PLAN.md A25); with the Dec 17 BusyBox check (A20) they show it is BLOCKED whether or not the command fails. Changed on Claude Code's recommendation, which she accepted."
   }
  ]
 }
