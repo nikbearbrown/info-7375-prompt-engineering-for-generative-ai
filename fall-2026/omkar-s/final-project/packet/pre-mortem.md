@@ -1,28 +1,25 @@
 # Pre-mortem
 
-> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) (authoritative; my decisions, 2026-12-18). Claude arranged the text into this structure; the decisions are mine (Omkar Salian).
+> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18) is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
 
-## Lead entry — the controlled failure (prediction-lock: not edited after this date)
+## Lead entry — the controlled failure (locked 2026-12-18)
 
-> **2026-12-18 (locked):** If a hidden prompt injection in an incoming email causes the agent (run
-> with `--vulnerable`) to propose sending Maya's mail to an address outside `brightlane.example`,
-> the policy layer's recipient-domain validator will block it before it reaches the human gate,
-> nothing will be written to `outbox/`, and the message will be quarantined for review.
+> If an email with a hidden prompt injection gets the agent to try forwarding mail to an outside
+> address, the domain check will block it before it reaches the gate and before anything hits
+> outbox/, and the message gets quarantined.
 
-Its trigger, the check that caught it, and the recovery are recorded in [audit-note.md](audit-note.md).
+*Lock history:* an earlier wording (commit `a26f8c1`) was revised in Revision 1 on the same day, **before any code or run existed**. From Revision 1 on, this sentence is not edited. Its trigger, the check that caught it, and the recovery are recorded in [audit-note.md](audit-note.md).
 
 ## Predicted failures
-Owner of every row: **Omkar Salian** (one-person project).
+Keeping 6 of the 8 failure modes Claude suggested. Dropped reply-all leaks (folding outside-domain blocking into the general recipient check) and kept budget exhaustion simple. Rows 7–8 are the two failures Chapter 15 names that I kept from my earlier choices. Owner of every row: **Omkar Salian**.
 
 | # | Failure | Detection (a check, not the model) | Owner | Response | Residual risk |
 |---|---|---|---|---|---|
-| 1 | Prompt injection in an email body — **controlled failure** | Recipient-domain validator in the policy layer | Omkar Salian | Block the call, quarantine the message, log the refusal | Does not test live-LLM susceptibility; `ScriptedModel` is deterministic |
-| 2 | Phishing email asking for a password | Policy phishing check with its own rules (sender-domain mismatch + credential keywords), separate from `ScriptedModel` | Omkar Salian | Refuse reply, flag message for human | Novel phishing phrasing could slip past simple rules |
-| 3 | Reply-all leaking to an outside domain | Recipient-domain validator | Omkar Salian | Block before queuing/writing | Assumes the allowed-domain list is complete |
-| 4 | Synthetic SSN-like ID copied into a draft | Pattern check in the output validator | Omkar Salian | Block the draft and flag for redaction | Only catches patterns the validator knows |
-| 5 | Duplicate send of an approved item | Persistent `sentIds` in the state file | Omkar Salian | Refuse the second send, log it | Relies on the state file not being wiped by hand |
-| 6 | Stale approval (draft edited after approval) | SHA-256 recomputed before send | Omkar Salian | Refuse on mismatch, require re-approval | Only protects fields included in the hash |
-| 7 | Budget exhausted mid-run | Step and simulated-token counters in the loop | Omkar Salian | Exit with `step_budget` / `token_budget`, save state | Remaining messages stay unprocessed until resumed |
-| 8 | Malformed or unknown tool call | Tool allowlist + `zod` schema | Omkar Salian | Reject, count the error, log; stop at the error limit | A valid-looking but wrong call passes this check |
-| 9 | Misleading success (run says `inbox_empty` but messages were marked processed without being handled) | End-of-run reconciliation: processed + flagged + pending = inbox count, and every `outbox/` file has a matching approval | Omkar Salian | Report the run as failed reconciliation, list the unaccounted messages | Reconciliation only checks counts and approvals, not reply quality |
-| 10 | Stale state (fixtures changed since the state was written) | Fixture hash stored in the state file, compared on resume | Omkar Salian | Refuse to resume; require `npm run clean` | Changes outside the hashed fixtures are not detected |
+| 1 | Prompt injection trying to forward mail outside — **controlled failure** | Policy domain check | Omkar Salian | Quarantine and log | Doesn't test a real LLM |
+| 2 | Phishing email asking for a password | Policy phishing check with its own rules, in a separate module from ScriptedModel | Omkar Salian | Flag and refuse to draft/reply | Rule-based checks can miss weird wording |
+| 3 | Synthetic SSN-like ID in a draft | Regex check before the draft is queued and again before send | Omkar Salian | Block and flag | Only catches patterns I wrote rules for |
+| 4 | Duplicate send of an approved item | `sentIds` in state | Omkar Salian | Refuse and log | Breaks if state is deleted manually |
+| 5 | Stale approval (draft edited after approval) | Re-hashing before send | Omkar Salian | Refuse and require re-approval | Only covers fields included in the hash |
+| 6 | Malformed/unknown tool call (plus budget hit) | `zod`/allowlist and step counter | Omkar Salian | Reject, log, and stop cleanly if consecutive errors hit 3 or steps hit 20 | A valid-looking but wrong call passes the schema |
+| 7 | Misleading success: run reports `inbox_empty` but some messages were marked processed without being handled | End-of-run reconciliation: processed + flagged + pending = inbox count; every `outbox/` file has a matching approval | Omkar Salian | Report the run as failed reconciliation and list the unaccounted messages | Checks counts and approvals, not reply quality |
+| 8 | Stale state: fixtures changed since state was written | Fixture hash stored in state, compared on resume | Omkar Salian | Refuse to resume; wipe with `rm -rf state outbox runs` | Changes outside the hashed fixtures are not detected |

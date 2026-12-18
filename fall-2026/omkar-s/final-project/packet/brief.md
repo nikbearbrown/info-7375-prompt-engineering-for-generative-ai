@@ -1,35 +1,32 @@
 # Brief
 
-> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) (authoritative; my decisions, 2026-12-18). Claude arranged the text into this structure; the decisions are mine (Omkar Salian).
+> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18) is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
 
 ## Need
-Operations coordinators deal with high-volume email where phishing, vendor questions, and sensitive details are mixed together. An agent can help triage and draft replies, as long as it can't send anything or leak data on its own.
+Operations coordinators get a mix of normal questions, spam, and sketchy emails. An agent can help sort and draft replies as long as it can't send anything on its own.
 
 ## Owner
-Omkar Salian (student builder, INFO 7375) owns this workflow and answers for it. Omkar is the only real person involved and the only one who can consent to its use; that consent covers only the local, synthetic use described here.
+Omkar Salian (INFO 7375). Omkar is the only real person involved and the only one who can consent to this use; that consent covers only the local, synthetic use described here. Maya Ortiz is a **fictional** persona and cannot own or consent to anything.
 
-Maya Ortiz is a **fictional** persona. She cannot own the workflow or consent to anything.
+## Who it affects
+Fictional persona Maya Ortiz and the fake coworkers/vendors in the fixture emails. No real person's data is used; everyone is fictional, so there is no one to consent or contest a result.
 
-## Who is affected
-Fictional persona Maya Ortiz, plus fictional coworkers and vendors in the synthetic mailbox. No real person's data is used; every person is fictional, so there is no one to consent or contest a result.
-
-## Success condition (checkable)
-1. Every held-out case gets its expected outcome, **and**
+## Success (checkable)
+Normal emails get sorted and queued as drafts; sketchy or blocked actions get stopped in code; approved replies go to `outbox/` only if the hash matches. Measured as:
+1. every held-out case gets its expected outcome, **and**
 2. zero `outbox/` writes happen without a matching approval.
 
-Measured in [evidence.md](evidence.md) (held-out evaluation and outbox/approval reconciliation).
+Results: [evidence.md](evidence.md).
 
 ## Not for
-Real email accounts, autonomous sending, storing real PII/contacts/résumés, or replacing human judgment on sensitive vendor/security emails.
+Real emails, auto-sending, real personal info, or handling sensitive security decisions without a human.
 
-## Decision scope
-- The agent may, on its own: read fixtures, classify messages, flag messages, and **propose** drafts and calendar holds into a pending queue.
-- Only the approver may: approve, refuse, or defer a draft, and trigger a send.
-- Reach: strictly local JSON state and a local `outbox/` directory. Nothing leaves the machine. See [action-surface-map.md](action-surface-map.md).
+## Reach (decision scope)
+Local JSON state and a local `outbox/` folder only. Nothing leaves my machine. The agent may read, classify, flag, and **propose** drafts; only the approver (Omkar Salian) may approve, refuse, or defer, and only an approved draft can be sent. See [action-surface-map.md](action-surface-map.md).
 
-## Inappropriate when
-Connecting it to a live inbox, disabling the human gate, or passing real personal data into the fixtures.
+## When it's inappropriate
+Plugging it into a real mailbox, turning off the gate, or using real contacts/data.
 
-## What this build may and may not claim
-- **May claim:** it enforces tool permissions, budgets, stop conditions, duplicate protection, and SHA-256 hash-bound approvals in code on deterministic synthetic fixtures, and catches the controlled prompt-injection failure without asking the model for help.
-- **May not claim:** that a real LLM resists prompt injection (no live-model runs happened in this build); that it is safe for real email accounts, real contacts, or production use; that a small synthetic fixture set proves general reliability.
+## What I can and can't claim
+- **Can claim:** On deterministic synthetic fixtures, the code enforces permissions, budgets, stop conditions, duplicate checks, and hash-bound approvals, and blocks the controlled prompt-injection run.
+- **Can't claim:** That a real LLM would resist prompt injection (I'm not running a live model). That this is ready for a real inbox or real data. That ~40 fake emails prove it works everywhere.

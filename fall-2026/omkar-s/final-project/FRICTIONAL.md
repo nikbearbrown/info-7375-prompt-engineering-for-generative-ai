@@ -105,3 +105,30 @@ Where things stand right now:
 
 **Next step:** answer `gate/gate-short-version.md`, decide who writes the test code, then fixtures
 and the frozen held-out split.
+
+---
+
+## 2026-12-18 (later) — Gate written, then reopened as Revision 1 before any code
+
+**What happened:**
+- First gate answers + my choices on 19 open points (from options Claude listed) committed as
+  `add5a5e`; six packet docs built from them as `a26f8c1`.
+- I then rewrote my answers in my own words (Revision 1). My own changes vs. Claude's proposals:
+  cut all calendar tools and `lookup_contact`; budget 20 steps / 8,000 tokens / 3 errors (was
+  25 / 10,000 / 3); kept 6 of 8 failure modes, folding reply-all into the general recipient check.
+- Claude pointed out (twice) that my locked failure sentence said the **approval hash check**
+  would block the injection. It can't: the hash only catches edits made after approval, and the
+  forward is blocked by the domain check before the gate. I fixed A4 and A3 in Revision 1 and kept
+  the superseded wording in the gate file. This was before any code or run existed.
+- Reopening logged here per Chapter 15 ("a later finding can reopen an earlier decision").
+- Packet docs rebuilt from Revision 1 (commit below).
+
+**Claude contributed / I accepted, changed, rejected:**
+- Accepted: the hash-check correction; keeping misleading-success and stale-state pre-mortem rows.
+- Changed: tool set, budget, failure list (above).
+- ✍️ YOU: did any other AI tool help write either version of the gate answers?
+
+**Understand now / still don't:**
+- ✍️ YOU
+
+**Next step:** fixtures (dev, failures), held-out set from a separate subagent, failing tests.
