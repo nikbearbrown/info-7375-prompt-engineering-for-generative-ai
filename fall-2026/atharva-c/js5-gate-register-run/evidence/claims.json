@@ -1,0 +1,332 @@
+{
+  "_note": "Registry for agent/claimgraph.py. Each claim in packet/08-artifact.md, the record that supports it, and the check re-run against that record.",
+  "claims": {
+    "C1": {
+      "claim": "Dec 7 live run read 422 postings",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "skip.evaluated",
+          "equals": 422
+        },
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/report.json",
+          "path": "mode",
+          "equals": "live"
+        }
+      ]
+    },
+    "C2": {
+      "claim": "18 proposed in 3 batches",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "skip.in_batches",
+          "equals": 18
+        },
+        {
+          "type": "json_count",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "batches",
+          "where": {},
+          "count": 3
+        }
+      ]
+    },
+    "C3": {
+      "claim": "Dec 7 skip rate 95.7%",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "skip.skip_rate",
+          "equals": 0.9573
+        }
+      ]
+    },
+    "C4": {
+      "claim": "Nov 30 skip rate 96.5%",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/controlled-failure/proposal-nov30.json",
+          "path": "skip.skip_rate",
+          "equals": 0.9649
+        }
+      ]
+    },
+    "C5": {
+      "claim": "Two citizenship-restricted postings held ESCALATED on Dec 7",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "held.0.decision",
+          "equals": "ESCALATED"
+        },
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "held.1.decision",
+          "equals": "ESCALATED"
+        },
+        {
+          "type": "contains",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "text": "restricted to US citizens or lawful permanent residents"
+        }
+      ]
+    },
+    "C6": {
+      "claim": "Dec 7 run first WITHHELD",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/verify.json",
+          "path": "status",
+          "equals": "WITHHELD"
+        }
+      ]
+    },
+    "C7": {
+      "claim": "Nov 30 404 posting relisted Dec 7",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/diff.json",
+          "path": "relisted.0",
+          "equals": "affirm:8012584003"
+        },
+        {
+          "type": "jsonl",
+          "file": "out/run-20261130-044309Z/liveness.jsonl",
+          "where": {
+            "uid": "affirm:8012584003",
+            "result": "gone"
+          },
+          "count": 1
+        }
+      ]
+    },
+    "C8": {
+      "claim": "Re-verified 151/151 with v1.4",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261207-045410Z/reverify-v1.4.json",
+          "path": "status",
+          "equals": "verified"
+        }
+      ]
+    },
+    "C9": {
+      "claim": "Batch 1 recheck 8/8 live, unchanged",
+      "evidence": [
+        {
+          "type": "jsonl",
+          "file": "out/run-20261207-045410Z/recheck-20261207-045503Z.jsonl",
+          "where": {
+            "result": "live"
+          },
+          "count": 8
+        }
+      ]
+    },
+    "C10": {
+      "claim": "Nov 30 run still passes its own verification",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/run-20261130-044309Z/verify.json",
+          "path": "status",
+          "equals": "verified"
+        }
+      ]
+    },
+    "C11": {
+      "claim": "Nov 30 items 14/14 live at Dec 7 recheck",
+      "evidence": [
+        {
+          "type": "jsonl",
+          "file": "out/run-20261130-044309Z/recheck-20261207-045531Z.jsonl",
+          "where": {
+            "result": "live"
+          },
+          "count": 8
+        },
+        {
+          "type": "jsonl",
+          "file": "out/run-20261130-044309Z/recheck-20261207-045535Z.jsonl",
+          "where": {
+            "result": "live"
+          },
+          "count": 6
+        }
+      ]
+    },
+    "C12": {
+      "claim": "Nov 30 list refused on expiry",
+      "evidence": [
+        {
+          "type": "contains",
+          "file": "out/run-20261130-044309Z/gate-decisions.jsonl",
+          "text": "is at or past expiry 2026-12-01T04:43:09Z"
+        },
+        {
+          "type": "jsonl",
+          "file": "out/run-20261130-044309Z/gate-decisions.jsonl",
+          "where": {
+            "decision": "REFUSED",
+            "batch": 1
+          },
+          "count": 2
+        }
+      ]
+    },
+    "C13": {
+      "claim": "Old yes on today's batch refused, names affirm:8207833003",
+      "evidence": [
+        {
+          "type": "contains",
+          "file": "out/run-20261207-045410Z/gate-decisions.jsonl",
+          "text": "approver did not mark as reviewed: ['affirm:8207833003']"
+        }
+      ]
+    },
+    "C14": {
+      "claim": "Seeded demo: one planted edit -> REFUSED",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/gate-demo/result.json",
+          "path": "1_unchanged.decision",
+          "equals": "APPROVED"
+        },
+        {
+          "type": "json",
+          "file": "out/gate-demo/result.json",
+          "path": "2_one_posting_changed.decision",
+          "equals": "REFUSED"
+        },
+        {
+          "type": "json",
+          "file": "out/gate-demo/result.json",
+          "path": "2_one_posting_changed.changed_items.0",
+          "equals": "affirm:8016866003"
+        }
+      ]
+    },
+    "C16": {
+      "claim": "Eval set: JS4 79/85, gate 82/85",
+      "evidence": [
+        {
+          "type": "json",
+          "file": "out/evalset/result.json",
+          "path": "summary.js4_skipped",
+          "equals": 79
+        },
+        {
+          "type": "json",
+          "file": "out/evalset/result.json",
+          "path": "summary.js5_skipped",
+          "equals": 82
+        },
+        {
+          "type": "json",
+          "file": "out/evalset/result.json",
+          "path": "summary.rows",
+          "equals": 85
+        }
+      ]
+    },
+    "C17": {
+      "claim": "Screen tested on the real Robinhood wording",
+      "evidence": [
+        {
+          "type": "test",
+          "file": "tests/test_gate.py",
+          "name": "test_citizenship_restriction_escalates_when_authorization_not_stated"
+        },
+        {
+          "type": "contains",
+          "file": "tests/test_gate.py",
+          "text": "Position Restriction: This position is restricted to US citizens or lawful permanent residents"
+        }
+      ]
+    },
+    "C18": {
+      "claim": "108 tests passed on 2026-12-07",
+      "evidence": [
+        {
+          "type": "contains",
+          "file": "evidence/test-log-2026-12-07.txt",
+          "text": "Ran 108 tests"
+        },
+        {
+          "type": "contains",
+          "file": "evidence/test-log-2026-12-07.txt",
+          "text": "\nOK"
+        }
+      ]
+    },
+    "C19": {
+      "claim": "Batch 1 approved by me; gate APPROVED",
+      "evidence": [
+        {
+          "type": "jsonl",
+          "file": "approvals/approvals.jsonl",
+          "where": {
+            "fingerprint": "480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66",
+            "approver": "atharva",
+            "decision": "approve",
+            "simulated": false
+          },
+          "count": 1
+        },
+        {
+          "type": "jsonl",
+          "file": "out/run-20261207-045410Z/gate-decisions.jsonl",
+          "where": {
+            "decision": "APPROVED",
+            "fingerprint": "480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66"
+          },
+          "count": 1
+        },
+        {
+          "type": "contains",
+          "file": "approved/480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66.json",
+          "text": "\"decision\": \"APPROVED\""
+        }
+      ]
+    },
+    "C15": {
+      "claim": "14 of 18 live in the run, 4 not checked",
+      "evidence": [
+        {
+          "type": "json_count",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "items",
+          "where": {
+            "live": "live"
+          },
+          "count": 14
+        },
+        {
+          "type": "json_count",
+          "file": "out/run-20261207-045410Z/proposal.json",
+          "path": "items",
+          "where": {
+            "live": "not checked"
+          },
+          "count": 4
+        }
+      ]
+    }
+  },
+  "removed": [
+    "\"Every shortlisted job on Dec 7 was live when proposed\" (C15, draft `8305b85`): no record supports it. The run's liveness check covers 16 remembered postings plus a sample of dropped ones, so new postings get none, and the 4 new items in the proposal are 'not checked'. The recheck covered batch 1 only (8 of 18). Replaced by the narrower claim the records do support."
+  ]
+}
