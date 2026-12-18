@@ -98,7 +98,7 @@ It opens each packet link and checks that the target holds the phrase recorded f
 python3 -B -I scripts/redact_replies.py --check
 ```
 
-The README says the last line should be `redacted replies: 121 of 121 in place and matching; 0 compared with the saved replies, which are in the evidence bundle`. Every saved reply listed in `evidence/bundle/SHA256SUMS` must have its redacted copy, naming the saved file's SHA-256 and holding no prompt. With the bundle in place, each copy is also compared with what the script makes from its saved reply; on 2026-12-17 the line then ended `121 compared with the saved replies` ([log](../evidence/test-runs/2026-12-17-label-wording-GREEN.txt)).
+In a fresh clone of `e8d1c030` without the bundle, the last line was `redacted replies: 121 of 121 in place and matching; 0 compared with the saved replies, which are in the evidence bundle` ([log](../evidence/test-runs/2026-12-17-release-clone-public.txt)). Every saved reply listed in `evidence/bundle/SHA256SUMS` must have its redacted copy, naming the saved file's SHA-256 and holding no prompt. With the bundle in place, each copy is also compared with what the script makes from its saved reply; in a second fresh clone, with the bundle extracted, the line ended `121 compared with the saved replies` ([log](../evidence/test-runs/2026-12-17-release-clone-with-bundle.txt)).
 
 ```bash
 python3 -B -I scripts/make_simulated_replay.py --check
@@ -112,7 +112,17 @@ The last line should be `simulated fixture: 17 of 17 files match what the script
 python3 -B -m fineprint run --split development --run-id simulated-replay-1 --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
 ```
 
-Its README says it should end with `decisions: worth a look 1, ruled out 1, needs a person 1` and `replay of runs/simulated-1: same decisions: yes`, and `tests/test_simulated_replay.py` expects those lines from the same replay in a copy of the public files. It shows the replay working from the public files, not how well Fine Print reads.
+In a fresh clone of `e8d1c030` without the bundle, it printed ([log](../evidence/test-runs/2026-12-17-release-clone-public.txt)):
+
+```text
+run simulated-replay-1 (development, replay): finished: every posting of the split has a result
+  postings: 3 in the split: 3 replayed
+  decisions: worth a look 1, ruled out 1, needs a person 1
+  replay of runs/simulated-1: same decisions: yes
+  evidence: runs/simulated-replay-1/RESULTS.md, runs/simulated-replay-1/results.json, runs/simulated-replay-1/trace.jsonl
+```
+
+Run again with the same run ID, it was refused: `error: runs/simulated-replay-1 already exists; a run never replaces another run's evidence; nothing was read`. With `--run-id simulated-replay-2` to `-4`, on Python 3.10, 3.13 and 3.14, it gave the same decisions. It shows the replay working from the public files, not how well Fine Print reads.
 
 ### 2.5 Reproduce the held-out result (no network, no Claude; the evidence bundle)
 
@@ -122,7 +132,7 @@ These three read the evidence bundle, which the public commit leaves out on the 
 python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
 ```
 
-In both recorded clones, it printed:
+In both recorded GitHub clones, and in a fresh clone of `e8d1c030` with the bundle extracted ([log](../evidence/test-runs/2026-12-17-release-clone-with-bundle.txt)), it printed:
 
 ```text
 run my-replay-1 (held-out, replay): finished: every posting of the split has a result
@@ -206,6 +216,7 @@ Where a log does not name its commit, its Python or the push before it, its row 
 | The README, from a clean copy, run by the student's GPT-based desktop workspace assistant through `exec_command` | `2232bbc2` | 3.13.3 | [STRANGER-RUN.md](../STRANGER-RUN.md); no console log; the assistant's own walkthrough |
 | The README's clone commands, run by Claude Code against a local copy of the repository, not GitHub, with no network; then the four checks | `8feb22c1`, and `49a0aca1` after the student's ruling on three open items | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-offline.txt`; `evidence/test-runs/2026-12-17-folder-clone-offline-2.txt` |
 | The same clone, first without the evidence bundle, then with it extracted as the README says; the four checks, the bundle check and the three reproduce commands | `da15bd87`, after the bundle left the commit | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt` |
+| Two fresh clones made the same way: one without the evidence bundle (the suite and the SIMULATED replay on four Pythons, the six checks), one with it extracted (the bundle check, the three reproduce commands, the held-out replay on four Pythons) | `e8d1c030`, whose code and commands the release keeps | 3.12.7; also 3.10.19, 3.13.3 and 3.14.6 | `evidence/test-runs/2026-12-17-release-clone-public.txt`; `evidence/test-runs/2026-12-17-release-clone-with-bundle.txt` |
 
 Both GitHub clones printed the same lines, on macOS. When this page was first committed (`088ca966`), that commit changed no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands. That no longer holds: `checks/`, its two test files and the README's two packet-check commands came in `fc396cbf`, and `fineprint/score.py` and `checks/packet_links.py` changed after the review (`f1056d9f`, `d2924488`). No clone of the release commit from GitHub is recorded yet.
 

@@ -134,7 +134,9 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `8a177c3e`, then `bf264fd3` | 20:51, 20:52 | A failing test, then the SIMULATED replay fixture |
 | `9e2bad2b` | 20:55 | The course's own check, run on this checkout, and PR #83's CI |
 | `27ff6693`, then `2c54feb1` | 21:02, 21:03 | Found while correcting (below): a failing test, then the fix, for four strings that still called the labels the student's |
-| The commit that adds this row | | The documents for the forward-only release |
+| `26a08054` | 23:34 | The documents for the forward-only release |
+| `e8d1c030` | 23:36 | Found in the rubric pass: brief.md and Memo A no longer say the release decision waits |
+| The commit that adds this row | | The fresh clones of `e8d1c030`, without and with the evidence bundle, and the inventory, refreshed |
 
 By finding:
 
@@ -171,7 +173,7 @@ By finding:
 - **The run metadata, evaluation reports and gate receipts** were already in the commit.
 - **A SIMULATED fixture** replays from the public checkout (`8a177c3e`, then `bf264fd3`; README.md, "Replay from the public files").
 - **CI.** The course's own check finds nothing in this folder. The pull request's CI fails on files outside it, which this folder cannot change (`evidence/test-runs/2026-12-17-course-validator.txt`).
-- **The fresh checkouts** of both paths, and the rubric pass, are recorded in the commits after these documents.
+- **The fresh checkouts.** Two fresh clones of `e8d1c030`, from the local repository, not GitHub. Without the bundle, the six checks passed and the SIMULATED replay gave the same decisions on four Pythons (`evidence/test-runs/2026-12-17-release-clone-public.txt`). With it, the held-out replay gave the same decisions on four Pythons, and the score the expected FAIL, 17 of 19 (`evidence/test-runs/2026-12-17-release-clone-with-bundle.txt`). A clone from GitHub waits for the push.
 
 With this, the release copy is reviewed, as the ruling on finding 6 asks. The published history is left as it is.
 
