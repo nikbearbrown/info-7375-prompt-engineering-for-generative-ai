@@ -333,3 +333,26 @@ Revision 1, H, said I would before Phase 2); that review is still owed.
 | 5 | Approving requires the exact hash the approver was shown; a mismatch rejects the approval. |
 | 6 | The "wrong version" (A3, misleading success) is triggered by a deliberate fault option in the loop, off by default; reconciliation must catch it. |
 | 7 | `send_reply` works only from the gate CLI; if the model calls it during a run it is rejected. |
+
+---
+
+# Revision 3 — 2026-12-18 — fixing four weaknesses (before any new code)
+
+After my review of the 55 tests (five groups, all "ok", no changes), Claude listed four weaknesses
+in the build: no real language model ever ran; the 20/20 dev score is weak because Claude wrote
+both the dev emails and the model's rules; the held-out set was written by a Claude subagent (same
+model as the implementer); and my test review came after the code. Claude offered options and I
+chose these three (Claude's recommended options, chosen by me):
+
+| # | Choice |
+|---|---|
+| 1 | Add an **opt-in `--live` mode** that uses a real Claude model through my Claude Code CLI (`claude -p`). Only synthetic fixtures are sent. Default runs stay offline with ScriptedModel. Every live response is saved raw with the date and the model name; no live output is ever shown as fixture output or the other way round. The policy, gate and reconciliation do not change: a live model gets exactly the same checks. |
+| 2 | **I write held-out set 2 myself** (6–8 emails in `fixtures/heldout2/`). Claude does not read it before it is frozen with SHA-256; Claude may only run `shasum` and a validator that reports counts and errors, not content. It is evaluated once per model. |
+| 3 | **I write 2 tests myself**: one meaningful success outside the demo path, and one failure that matters. |
+
+The fourth weakness (my test review came after the code) cannot be undone; it stays disclosed in
+FRICTIONAL.md and evidence.
+
+**Live-mode limits, decided now:** the live model gets no Claude Code tools (it can only answer with
+text, which the loop parses as one tool call and sends through the same policy); the same 20-step /
+8,000-token / 3-error budget applies; a response that does not parse counts as an error.

@@ -186,3 +186,19 @@ Retrospective entry written by Claude from the session record; I was not present
 
 **Still owed by me:** review the held-out set and test assertions; review the F1 recovery; write
 three audit predictions before any review; run the held-out evaluation once.
+
+---
+
+## 2026-12-18 (after 08:00) — My review of the tests, and Revision 3
+
+**What happened:**
+- I reviewed all 55 tests in five groups with Claude explaining each group (policy; gate; state and
+  tools; loop; failures). I answered "ok" to every group and asked for no changes. This review came
+  after the code was written, not before as my Revision 1, H, planned.
+- Claude listed four weaknesses: no real model has run; dev 20/20 is weak because Claude wrote both
+  the emails and the model rules; the held-out set came from a Claude subagent; my test review came
+  late. I chose three fixes (gate Revision 3): an opt-in `--live` mode through my Claude Code CLI,
+  a second held-out set written by me, and two tests written by me.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU

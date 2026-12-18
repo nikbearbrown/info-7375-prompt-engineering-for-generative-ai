@@ -18,6 +18,14 @@ Approved data: **only the synthetic files in `fixtures/`**. Nothing else enters 
 Real emails, resumes, contacts, transcripts, API keys — excluded, none used. Full Claude Code conversation transcripts stay on my machine; only short dated excerpts appear in evidence.
 
 ## Model note
-ScriptedModel runs offline, so nothing is sent to Anthropic or any other API. No Ollama runs in this build.
+By default ScriptedModel runs offline, so nothing is sent to Anthropic or any other API. No Ollama runs in this build.
+
+**Live mode (opt-in, gate Revision 3).** With `--live`, each step's prompt (tool descriptions plus the
+synthetic fixture text the agent has read) is sent to Anthropic through my own Claude Code CLI
+(`claude -p`). Only synthetic data from `fixtures/` is sent, never anything else on my machine; the
+CLI is run with all its tools turned off and no session saved. Classification: synthetic. Raw
+responses are saved in `runs/` (git-ignored); the ones I keep as evidence are copied to
+`evidence/` with the date and model name. Anthropic's own retention of these requests follows my
+Claude account's terms, which I do not control.
 
 This boundary limits what the tools can touch: [action-surface-map.md](action-surface-map.md).
