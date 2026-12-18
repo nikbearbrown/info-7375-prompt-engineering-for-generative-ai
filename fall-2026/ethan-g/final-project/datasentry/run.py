@@ -40,7 +40,7 @@ MAX_MODEL_CALLS = 1 + MAX_ROUNDS                # 1 planner call and 3 writer ca
 CALL_TIMEOUT = 900
 WALL_CLOCK = 60 * 60
 SEEDS = (25, 99)
-SEARCH_VERSION = 1          # how search_docs splits words (tools.tokens); each run records the version it used
+SEARCH_VERSION = 2          # how search_docs splits words (tools.tokens); each run records the version it used
 HELDOUT_BEFORE_GATE = "yellow-2026-10"
 # Ethan's, never an agent's (CONTRACT.md section 15): the contract, the scorer, the code policy, the pass line and budget
 # (this file and tools.py), the plan check and its thresholds (exam.py), and the frozen sets' manifest. Their hashes are
