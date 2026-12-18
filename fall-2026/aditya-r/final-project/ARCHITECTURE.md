@@ -1,7 +1,8 @@
 # DayThread application and dashboard architecture (plan)
 
-Status: plan, 2026-12-17, written by Claude (Opus 5.5) from Aditya's dashboard requirements of the
-same day. Nothing in this file is built yet. The Python interface (`daythread/api.py`, v0.5.1), the
+Status: plan written 2026-12-17 by Claude (Opus 5.5) from Aditya's dashboard requirements, approved
+by Aditya 2026-12-18 ("I approve the proposed fine-tuning configuration and dashboard
+architecture"), **built 2026-12-18**. Differences from the plan are noted where they occur. The Python interface (`daythread/api.py`, v0.5.1), the
 acceptance tests, the gate rules, the evaluation protocol and the pass thresholds are unchanged by
 it. The dashboard is a client of that interface: it adds no behaviour of its own.
 
@@ -45,6 +46,11 @@ course lessons. Aditya chose a React/TypeScript front end for this project on 20
 project brief allows any stack. The departure is recorded in the README, not hidden.
 
 ## Core modules (implementing `daythread/api.py`)
+
+*As built (2026-12-18):* the planned split was collapsed into five files. `api.py` holds the
+`DayThread` methods (H1–H5 and the loop), `store.py` the SQLite schema and event log, `rules.py`
+the splitting, routing and suppression rules, `policy.py` the action policy and `checker.py` the
+trained-checker loader. The table below is the original plan.
 
 | Module | Handoff / role |
 |---|---|

@@ -231,3 +231,77 @@ Seal 0 (mode 0440, entry includes `By written_by` and `Protocol checks: passed`)
 **Reviewer or automated checker:** automated, run by Claude. Aditya has not reviewed this record.
 
 **Handoff owner:** Aditya.
+
+---
+
+## V-08 — Core, server and dashboard implemented against interface v0.5.1 (2026-12-18)
+
+**Claim:** the implementation passes every acceptance and reference test that does not need the
+trained model, with no signature change. The server reaches the real backend for every control.
+The dashboard builds and works end to end in a browser.
+
+**Environment and exact commands:** `.venv` as in V-06, plus httpx 0.29.0. Node 22.14.0 and npm
+10.9.2 were used for the front end (Vite 8.4.4, TypeScript 7, Tailwind 4.3.5, shadcn/ui 4.24.1,
+Recharts 3.11.3).
+- Tests: `python -B -m unittest discover -s tests/{acceptance,claude,unit,server} -t .`; the
+  c08 concurrency test run 30 times; pyflakes.
+- Front end: `npx tsc -b --noEmit`; `npx vite build`; `npx oxlint src`.
+- Model path: the trained-checker loader exercised with the scratch toy model
+  (`DAYTHREAD_CHECKER=…`).
+- Server: `./start.sh` against a scratch database, probed with curl, including `../` and
+  `%2e%2e` path-traversal attempts.
+- Browser: the dashboard driven against a scratch database with the `ConstantChecker` test double.
+
+**Acceptance criteria:**
+- All tests that do not need the model pass, and the model-dependent ones skip with a reason.
+- No receipt is ever delivered.
+- Refusals are shown with their backend code.
+- The SPA route never serves a file outside `web/dist`.
+- The built bundle makes no runtime network requests.
+
+**Observed result:**
+- **Test suites:** acceptance 14 pass, 5 skip (trained model). Claude reference 66 pass, 1 skip.
+  Unit 28 pass. Server 7 pass. c08 passed 30 of 30 runs. pyflakes is clean.
+- **Toy-model run:** the 3 model-dependent acceptance tests that need a hit ran and failed on
+  model assertions. A random 1-layer toy model was expected to fail them, which shows these tests
+  will really test the trained model.
+- **Front end:** tsc, the build and oxlint are clean. The only URLs in the bundle are XML
+  namespaces and library error-documentation links, and the fonts are bundled.
+- **Path traversal:** both probes returned `index.html`.
+- **Browser walkthrough:**
+  - simulator run, sentence analysis and agent trace work;
+  - review: snapshot request, then approval, then a second approval on the same request refused
+    `snapshot_request_consumed`, then a material revision, then executing the old proposal refused
+    `superseded_proposal`;
+  - the Controlled Failure Lab ran both paths;
+  - evaluation showed the saved dev and challenge scores, with an empty held-out panel.
+
+**Checks that failed and subsequent revision:**
+- **UI defects found in the browser:** an executor refusal appeared in a green success box; the
+  stale snapshot stayed on screen after a revision; one message implied the old proposal needed
+  nothing further; the Agent view said items were "decided by a person". All four were fixed
+  before the commit.
+- **Course validator (correction):** `python3 scripts/validate_course.py` exits 1. It already
+  failed before this project's front end existed, on other students' committed TypeScript files
+  and on broken links elsewhere in the course repository (458 lines). The React files in `web/`
+  add "Non-Python implementation" findings, and `web/node_modules` adds the rest because the
+  validator walks the file system. Earlier chat reports that the validator printed "OK" were a
+  misreading: its stdout ("OK") was flushed after its stderr failures when piped through `tail`.
+  No committed record relied on that reading.
+
+**Shared assumptions:** the test double exercises plumbing only. No screen from it is evidence of
+model behaviour.
+
+**Remaining limits:**
+- The trained model does not exist yet, so the 5 model tests, the real Controlled Failure Lab and
+  the evaluation of the fine-tuned model are pending.
+- Accessibility was checked by inspection (text and icon statuses, keyboard-reachable native
+  controls, labelled fields). No automated audit was run.
+
+**What would falsify the claim:** any listed suite failing on these files; a dashboard control
+that changes state without a backend call; a file outside `web/dist` served by the SPA route.
+
+**Reviewer or automated checker:** automated, run by Claude; the browser walkthrough was driven by
+Claude. Aditya has not reviewed it.
+
+**Handoff owner:** Aditya.
