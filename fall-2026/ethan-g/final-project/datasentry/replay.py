@@ -42,7 +42,8 @@ def session_from(recorded):
     def replay_session(run_dir, role, prompt, rnd, dev_clean, docs_index, session, ablation, state):
         f = recorded / f"{role}-round{rnd}-stream.jsonl"
         calls = extract_calls(f.read_text().splitlines(), role) if f.exists() else []
-        t = Tools(run.tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation, state.get("search_version", 1)))
+        t = Tools(run.tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation, state.get("search_version", 1),
+                                  state.get("plan_kind")))
         for tool, inp in calls:
             t.call(tool, inp)
         state["calls"].append({"role": role, "round": rnd, "mode": "fixture", "replayed_tool_calls": len(calls),

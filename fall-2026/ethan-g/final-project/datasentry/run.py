@@ -76,13 +76,16 @@ def claude_command(role, prompt, mcp_cfg, session=None, ablation=False):
     return cmd
 
 
-def tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation=False, search_version=SEARCH_VERSION):
+def tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation=False, search_version=SEARCH_VERSION,
+                plan_kind=None):
     # absolute paths: the tool server runs in an empty temporary folder, so a relative path would point nowhere
     run_dir, dev_clean, docs_index = Path(run_dir).absolute(), Path(dev_clean).absolute(), Path(docs_index).absolute()
     cfg = {"role": role, "run_dir": str(run_dir), "dev_clean": str(dev_clean), "docs_index": str(docs_index),
            "trace": str(run_dir / "trace.jsonl"), "round": rnd, "search_version": search_version}
     if role == "planner":
         cfg["exam_dir"] = str(run_dir / "exam")
+        if plan_kind:
+            cfg["plan_kind"] = plan_kind             # "extras": the planner's extras after approval (datasentry/extras.py)
     else:
         cfg["round_dir"] = str(run_dir / f"round{rnd}")
         if ablation:
@@ -263,7 +266,8 @@ def _sha(p):
 
 def _session(run_dir, role, prompt, rnd, dev_clean, docs_index, session, ablation, state):
     """One headless Claude Code call for one agent, through its own MCP server, in a new empty folder."""
-    cfg = tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation, state.get("search_version", SEARCH_VERSION))
+    cfg = tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation, state.get("search_version", SEARCH_VERSION),
+                      state.get("plan_kind"))
     cdir = Path(run_dir) / "config"
     cdir.mkdir(exist_ok=True)
     tcfg = cdir / f"{role}-round{rnd}-tools.json"

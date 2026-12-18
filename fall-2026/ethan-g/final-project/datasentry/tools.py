@@ -186,7 +186,11 @@ class Tools:
     def _submit_plan(self, plan):
         d = Path(self.cfg["exam_dir"])
         d.mkdir(parents=True, exist_ok=True)
-        reasons = exam.check_plan(plan, exam.column_kinds(self._dev()))
+        if self.cfg.get("plan_kind") == "extras":
+            from datasentry.extras import check_extras
+            reasons = check_extras(plan, exam.column_kinds(self._dev()))
+        else:
+            reasons = exam.check_plan(plan, exam.column_kinds(self._dev()))
         (d / "plan.json").write_text(json.dumps(plan, indent=1) + "\n")
         (d / "plan-check.json").write_text(json.dumps(
             {"accepted": not reasons, "reasons": reasons, "plan_sha256": exam.plan_sha256(plan)}, indent=1) + "\n")

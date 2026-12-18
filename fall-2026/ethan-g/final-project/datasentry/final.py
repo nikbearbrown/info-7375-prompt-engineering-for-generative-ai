@@ -46,13 +46,10 @@ def frozen_manifests():
             for s in sets if s["name"] in AFTER_APPROVAL}
 
 
-def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, manifests=None, out=print,
-                         dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT,
-                         approved_dir=gate.APPROVED):
-    if set_name not in AFTER_APPROVAL:
-        raise Refused(f"refused: {set_name} is not scored here; only {', '.join(AFTER_APPROVAL)} are scored after "
-                      f"approval (yellow October is scored by the run, before the gate)")
-    rec = json.loads(Path(approval_file).read_text())
+def approval_counts(rec, approved_dir=gate.APPROVED, dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None,
+                    contract=gate.CONTRACT):
+    """Raises Refused unless rec is an approval the gate made (in its log, for a run that met the pass line, with
+    the view that was shown) and nothing it is bound to has changed since (gate.verify)."""
     if rec.get("decision") != "approve":
         raise Refused(f"refused: this record is not an approval (it is a {rec.get('decision')!r}); nothing was scored")
     # gate.verify says nothing changed since the approval; these say the gate made it
@@ -73,6 +70,17 @@ def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, man
                           approved_dir=approved_dir, manifest=manifest)
     if changed:
         raise Refused("refused: the approval no longer counts, so nothing was scored:\n- " + "\n- ".join(changed))
+    return rec
+
+
+def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, manifests=None, out=print,
+                         dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT,
+                         approved_dir=gate.APPROVED):
+    if set_name not in AFTER_APPROVAL:
+        raise Refused(f"refused: {set_name} is not scored here; only {', '.join(AFTER_APPROVAL)} are scored after "
+                      f"approval (yellow October is scored by the run, before the gate)")
+    rec = approval_counts(json.loads(Path(approval_file).read_text()), approved_dir, dev_clean, heldout_dir,
+                          manifest, contract)
     h = Path(heldout_root) / set_name
     cols = list(pd.read_parquet(h / "clean.parquet").columns)
     if cols != rec["table_columns"]:
