@@ -21,7 +21,7 @@ approval only accepts the reviewed evidence for local use.
 - macOS (the run state uses `fcntl` file locks; Windows is not supported)
 - Python 3.9 or newer, **standard library only** (no `pip install`); verified with
   Python 3.9.6 (`/usr/bin/python3` on macOS) and Python 3.12.2
-- git
+- git 2.25 or newer (for sparse checkout); check with `git --version`
 
 You do **not** need the Claude CLI, an API key, network access during the demo,
 or any of the author's private data for sections 4 to 6.
@@ -54,6 +54,8 @@ import the shared `tests/_support.py`.
 
 ## 5. Run the SEEDED replay demo
 
+Run sections 5 and 6 in the same Terminal window: $DEMO only exists in that window.
+
 This runs the whole agent loop on the synthetic fixtures in `fixtures/synthetic/`
 (12 SEEDED inputs, 78 synthetic filings, hand-written FIXTURE answers instead of
 Claude) and writes the run to a new temporary folder. No model is called and no
@@ -61,6 +63,7 @@ network or subprocess access is possible during the run.
 
 ```bash
 DEMO=$(mktemp -d)
+echo "Demo folder: $DEMO"
 python3 - "$DEMO" <<'EOF'
 import json, pathlib, sys
 from agent import loop
@@ -77,6 +80,9 @@ summary = loop.run({
 print(json.dumps({k: summary[k] for k in ("stop_reason", "processed", "referred", "blocked", "conflicts")}, indent=2))
 EOF
 ```
+
+If the Terminal window was closed, set the variable again with the printed path,
+`DEMO=<that path>`, before running section 6.
 
 Expected output (shortened):
 
