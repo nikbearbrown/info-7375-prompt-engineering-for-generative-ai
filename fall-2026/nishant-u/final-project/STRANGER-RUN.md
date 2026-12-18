@@ -1,6 +1,8 @@
 # STRANGER-RUN — Final Project (nishant-u)
 
-**Status: tested from a clean clone by Claude Code on 2026-12-18 (at `824aaa5a`, and again at `e7076fd7` after the final audit); no stranger run.**
+**Status: no stranger was available, so Nishant U tested from a clean clone themself on 2026-12-18 (the brief's
+fallback), in addition to Claude Code's two earlier clean-clone tests (at `824aaa5a`, and at `e7076fd7` after
+the final audit). No stranger run.**
 
 Claude Code helped build this project, so this test is not a stranger run. It checks that the README works
 from a fresh clone on one machine. It cannot show where a person new to the project gets stuck.
@@ -55,6 +57,28 @@ sealed mappings despite their `-text` attribute, so their sha256 then differs fr
 `core.autocrlf=false`, or in a clone checkout as above, the bytes match. The README uses `git clone`, not
 `git archive`.
 
+## Clean-clone test by Nishant U (2026-12-18)
+
+Run and reported by Nishant U; Claude Code recorded the results as Nishant U gave them.
+
+- **Clone:** `git clone -c core.longpaths=true --branch nishant-u-final <local repo> ~/clean-test`, then the
+  README's steps in a new Git Bash window, from `fall-2026/nishant-u/final-project`.
+
+| Step | Observed (Nishant U) |
+|---|---|
+| tests | `Ran 610 tests`, `OK (skipped=1)` |
+| `python -m heldout.kit check` | `20 of 20 labeled, 0 blank; counts {'not fit': 20}` |
+| `evaluate_final` | refused: "the held-out evaluation already ran ...; it runs once" |
+| scratch root + `propose` | 16 entries, 7 excluded |
+| `review` | a batch of 8 of 16, prefix `b9d7bd56c29f` |
+| `mutants_report` | 6 of 6 wrong versions caught |
+| `linkcheck packet` | 200 links, 200 ok, 0 broken |
+| review page (step 7) | not run by Nishant U; shown in the demo recording instead |
+
+What confused me: "Nothing, it was clear." (Nishant U)
+
+Nishant U helped build this project, so this is not a stranger run either.
+
 ## What it found, and what changed (first test, `824aaa5a`)
 
 1. **Step 6 asked for "the file printed above".** `propose` prints a relative Windows path inside JSON
@@ -74,4 +98,5 @@ command, and any machine other than this one.
 ## The stranger run
 
 "No stranger was available before the deadline; I relied on Claude Code's two clean-clone tests" (Nishant U,
-2026-12-18). The records of both tests are above.
+2026-12-18). Nishant U then also ran a clean-clone test themself the same day (above). The records of all three
+tests are above.

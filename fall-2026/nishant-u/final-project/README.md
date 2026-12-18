@@ -88,7 +88,7 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 ## Commands from a fresh clone
 
 Tested from a clean clone by Claude Code on 2026-12-18, at `824aaa5a` and again at `e7076fd7` after the final
-audit ([STRANGER-RUN.md](STRANGER-RUN.md)). Not a stranger run.
+audit, and by Nishant U on 2026-12-18 ([STRANGER-RUN.md](STRANGER-RUN.md)). Not a stranger run.
 
 ```bash
 # <repository URL>: the fork that holds the nishant-u-final branch, once it is pushed
@@ -96,6 +96,8 @@ git clone -c core.longpaths=true --branch nishant-u-final <repository URL> info7
 cd info7375/fall-2026/nishant-u/final-project
 
 # 1. All tests (JS1 to final), offline
+#    The output prints some "usage: ... error:" lines; they come from tests that check wrong commands
+#    are refused, and are expected.
 python -m unittest discover -s tests -t .
 
 # 2. The held-out labels are complete (20 of 20 labelled; reads heldout/kit-20/answers.csv)
