@@ -9,7 +9,7 @@ This page has two parts:
 
 Nothing was run for this page. Every fact comes from a file in this folder or from git.
 
-The residual gaps in section 1 are raw material for the sign-off's "Not checked" line. That sign-off is the student's, in [audit-note.md](audit-note.md): on 17 December 2026 they withheld it.
+The residual gaps in section 1 are raw material for the sign-off's "Not checked" line. That sign-off is the student's, in [audit-note.md](audit-note.md): on 17 December 2026 they withheld it, and on 18 December 2026 they signed it for the offline course packet at `184f9d69`.
 
 Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made to be caught. SYNTHETIC marks a posting written for a test. SIMULATED marks a test's own stand-in input.
 

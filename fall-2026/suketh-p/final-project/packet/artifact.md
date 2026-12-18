@@ -268,4 +268,4 @@ Where the code holds each part:
 
 ## Still open
 
-The student's final sign-off, which they will add after reviewing the exact submission commit, and the classmate's account of their session (README.md, "Not done yet").
+The classmate's account of their session (README.md, "Not done yet"). The student signed off on 18 December 2026, naming `184f9d69` (audit-note.md, "Final sign-off — capstone packet").

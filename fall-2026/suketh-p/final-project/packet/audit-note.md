@@ -1,6 +1,6 @@
 # Audit note
 
-The student's predictions come first, copied word for word from their message received by 17:13:42 EST on 2026-12-17, before any review ran. The rulings, the prediction scores, the corrections to the drafts, the Gap Account and the sign-off are the student's, copied word for word from their message received by 18:35:36 EST on 2026-12-17. Their confirmation of the corrected pages, their review of `a1c1c729` and their go-ahead for the fixes that followed, under "Corrections", are copied word for word from their messages received by 11:54, 12:43 and 13:31 EST on 2026-12-18. Claude Code wrote this note, the sections on the review, the failed cases and the corrections, and the heading and table marks.
+The student's predictions come first, copied word for word from their message received by 17:13:42 EST on 2026-12-17, before any review ran. The rulings, the prediction scores, the corrections to the drafts, the Gap Account and the sign-off are the student's, copied word for word from their message received by 18:35:36 EST on 2026-12-17. Their confirmation of the corrected pages, their review of `a1c1c729` and their go-ahead for the fixes that followed, under "Corrections", are copied word for word from their messages received by 11:54, 12:43 and 13:31 EST on 2026-12-18. Their final sign-off, at the end, is copied word for word from their messages received by 15:40 and 15:54 EST on 2026-12-18. Claude Code wrote this note, the sections on the review, the failed cases and the corrections, and the heading and table marks.
 
 ## Pre-review predictions
 
@@ -161,12 +161,13 @@ The rest of that message is recorded where it belongs: the retention schedule in
 | `a1c1c729` | 12:09 | On 2026-12-18, after the student's message received by 11:54 EST: their own clean clone, the brief's fallback, with its terminal output (STRANGER-RUN.md, `evidence/stranger-run/`, evidence row 1.14 and plan step 23); their confirmation of the corrected pages, above, which each page now records; and the inventory's row 11 |
 | `d0a3b05a` | 12:45 | On 2026-12-18, after the student's review of `a1c1c729`, above: their sentence for what the clean clone shows, quoted in STRANGER-RUN.md ("What it shows") and used in evidence row 1.14 (the claim table and the first residual gap); and their review, quoted above |
 | `06f63a72` | 13:53 | On 2026-12-18, after the student's go-ahead received by 13:31 EST, above: the fixes from Claude Code's rubric check, all in Claude Code's own text. Five lines that still asked for the student's confirmation now give it (2026-12-18), and seven places that still called Claude Code's two readings unruled now record the student's rulings (2026-12-17). brief.md no longer places the saved postings in this folder. The published history that still holds the evidence bundle's files now runs to `3738c07e`, and data-boundary.md counts six pushes. The sentences on Claude Code's clone logs now say how far those logs ran the README's commands as written. README.md opens with a two-minute summary, gives its full status after the commands, and says where the loop's other exits ran. With them: the student's retention schedule (data-boundary.md, "Retention and deletion"), their status of the classmate's session (STRANGER-RUN.md; evidence row 1.13) and their Frictional entries 6 to 8 |
-| The commit that adds this row | | On 2026-12-18, after the student narrated the demo themselves and approved the new cut ("Approve this cut", by 15:10 EST): the demo's record in `evidence/demo/` for that cut, its file name, SHA-256 and link in README.md and SOURCES.md, course staff's reply as the student reported it (SOURCES.md), the plan's status line and the inventory's row 22 |
+| `184f9d69` | 15:31 | On 2026-12-18, after the student narrated the demo themselves and approved the new cut ("Approve this cut", by 15:10 EST): the demo's record in `evidence/demo/` for that cut, its file name, SHA-256 and link in README.md and SOURCES.md, course staff's reply as the student reported it (SOURCES.md), the plan's status line and the inventory's row 22 |
+| The commit that adds this row | | On 2026-12-18, after the student's final sign-off, below, which names `184f9d69`: the sign-off, word for word; a log of the suite and the public checks at `184f9d69` (`evidence/test-runs/2026-12-18-reviewed-commit-184f9d69.txt`); and the lines that still said the sign-off was to come, or only that it was withheld, in README.md, SOURCES.md, artifact.md, evidence.md, plan.md, drivers-seat.md, this note and data-boundary.md (rows 15 and 18, and the file count) |
 
 By finding:
 
 1. **What the gate binds.** README.md, brief.md, gates.md, artifact.md and evidence row 1.10 now say a decision is bound to its page's bytes, through the page's SHA-256 in the receipt. They say the student's verdicts were received by 12:01:50, before the four L2 pages were made at 12:10:00, and that the reconstructed console shows the order of the commands. README.md and gates.md quote the student: "Claims about what I read need separate evidence." APPROVALS.md is a record and is unchanged.
-2. **Status.** README.md's "Not done yet" names what still needs evidence: the stranger run (the classmate's account, or the student's own clean clone; the clean clone done since: run on 2026-12-18, STRANGER-RUN.md), the demo (done since: recorded and approved on 2026-12-18; README.md, "Where it stands"), the student's confirmation (done since: 2026-12-18, above) and final sign-off, the release work (done since: "The forward-only release", below), and the push the student approves by its hash. Each corrected page said the student had not yet confirmed it; since the confirmation, each says the student confirmed it on 2026-12-18. STRANGER-RUN.md had a section for the student's own clean clone, not run yet; it now holds their account and their terminal output. FRICTIONAL.md holds the student's entries 2 to 5 (`ba653c08`) and, since 2026-12-18, entries 6 to 8 (the table's last row).
+2. **Status.** README.md's "Not done yet" names what still needs evidence: the stranger run (the classmate's account, or the student's own clean clone; the clean clone done since: run on 2026-12-18, STRANGER-RUN.md), the demo (done since: recorded and approved on 2026-12-18; README.md, "Where it stands"), the student's confirmation (done since: 2026-12-18, above) and final sign-off (done since: 18 December 2026, "Final sign-off — capstone packet", below), the release work (done since: "The forward-only release", below), and the push the student approves by its hash. Each corrected page said the student had not yet confirmed it; since the confirmation, each says the student confirmed it on 2026-12-18. STRANGER-RUN.md had a section for the student's own clean clone, not run yet; it now holds their account and their terminal output. FRICTIONAL.md holds the student's entries 2 to 5 (`ba653c08`) and, since 2026-12-18, entries 6 to 8 (the table's last row).
 3. **Assisted labels.** README.md ("Assisted labels, not hand labels") and brief.md ("Labels") quote the pitch's plan and the film appendix at their commits. They say the assistant filled all 60 labels and CF1, so agreement shows how far Fine Print matches those assisted labels, not the student's reading or any person's.
 4. **Who labelled.** The score command now writes "Rows labelled needs a person" (`fineprint/score.py`). brief.md, memo-a.md (E3, E7, E9 and "Against stop", with a dated entry), SOURCES.md and the controlled-failure casebook were corrected; the casebook now says "the assisted CF1 label the student submitted". As the student ruled, the score pages (`eval/REPORT.md`, `eval/DEV-1.md` to `DEV-3.md`) and the label files are kept as the record. A new report therefore differs from `eval/REPORT.md` in its agreement line as well as its title, and, since item 5's change, in its deliberate line.
 5. **Both deliberate results.** README.md, brief.md and eval/LIMITS.md now put 6 of 6 planted faults caught beside the real readings: 3 handled, 1 missed and 2 not known. DELIBERATE.md already gave both. On the student's ruling below, the score command's deliberate line now also gives the real readings' count, marked as not part of rule 10 (`493949c3`, then `3582bd3b`). `eval/REPORT.md` is kept as printed.
@@ -241,3 +242,33 @@ Suketh Reddy Produtoor for the recorded run approvals, the 17 December verdicts,
 ### Signed or withheld
 
 Withheld, 17 December 2026. I can sign the offline course packet after I close or clearly bound the audit corrections, document my clean-clone fallback or the classmate’s account, verify the demo and confirm the exact release scope and commit. The live-use review stays scheduled for 15 January 2027.
+
+## Final sign-off — capstone packet
+
+The student's words, from two messages received on 2026-12-18: the first, by 15:40 EST, held "Checked", "How" and "Signed or withheld"; the second, by 15:54 EST, held "Not checked", "Not claiming" and "Cleared by". For "Not claiming" they wrote "Keep it.", so that section is their 17 December one, above, copied word for word. Claude Code added only the heading marks.
+
+### Checked
+
+I reviewed 184f9d69e8c365443464a2bc06c93c05b0296a5b. I checked the audit corrections, my clean-clone record, the 30-day retention schedule, the four gate receipts and the approved 3:55 demo in my own voice.
+
+### How
+
+I ran the fresh GitHub clone of 5712b865 myself. My log records 454 passing tests, 24 carried-file checks, three matching simulated decisions and verification of all 141 bundle files. The held-out replay reproduced all 30 decisions and the original result of 17 out of 19, with 18 needed.
+
+The local suite also passed all 454 tests at the reviewed commit. All four gate receipts matched their page hashes. The approved MP4 in demo/out-own/ matches the recorded Drive download by SHA-256.
+
+### Not checked
+
+My fresh clone covered four of the six README checks. I did not run the redacted-reply or simulated-fixture checks in that session, and the link checker left seven links unopened. My classmate’s observations and consent, Windows and Linux runs, independent human validation of the labels and repeat live readings remain open. The record leaves what I read before choosing the 14 verdicts unconfirmed. I’m still waiting for the professor’s permission to share the full bundle privately.
+
+### Not claiming
+
+A Rule 10 pass, human ground truth, authenticated approval, blind validation, cleared redistribution rights or readiness for live use.
+
+### Cleared by
+
+Suketh Reddy Produtoor for the recorded run approvals, the 17 December gate decisions and L01 withdrawal, the own-voice demo, the retention schedule and the decision to defer live use. I’ll approve the final push separately by its full commit hash.
+
+### Signed or withheld
+
+Signed, Suketh Reddy Produtoor, 18 December 2026. This sign-off covers the offline course packet at the commit named above. I’ll approve the push separately by the full hash of the commit that records this sign-off.

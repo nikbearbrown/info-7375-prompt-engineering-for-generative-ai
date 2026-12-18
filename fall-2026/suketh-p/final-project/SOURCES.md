@@ -52,6 +52,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The go-ahead for the fixes from Claude Code's rubric check: "Make all fixes" | [packet/audit-note.md](packet/audit-note.md), "Corrections" | The same message, word for word |
 | Course staff's reply, as the student reported it | [evidence/demo/README.md](evidence/demo/README.md), "The narration"; section 4, "Not yet recorded" | Received by 13:57 EST on 2026-12-18 and recorded word for word |
 | The demo in the student's own voice: their choice, their recording, their approval of the new cut and its link | [evidence/demo/README.md](evidence/demo/README.md); [evidence/demo/NARRATION.md](evidence/demo/NARRATION.md) | The student chose "Yes, re-voice it" by 14:02 EST and sent their recording by 14:28 EST, asking Claude Code to "fit it under 4 minutes, no errors, no mistakes". They answered "Approve this cut" for the new cut by 15:10 EST and sent its Google Drive link by 15:14 EST. Their words are quoted as sent. The recording stays with their files, outside this folder |
+| The final sign-off, naming `184f9d69` | [packet/audit-note.md](packet/audit-note.md), "Final sign-off — capstone packet" | Received in two messages, by 15:40 and 15:54 EST on 2026-12-18, and recorded word for word; for "Not claiming" the student wrote "Keep it.", so their 17 December section is copied there |
 
 ## 3. What Claude contributed
 

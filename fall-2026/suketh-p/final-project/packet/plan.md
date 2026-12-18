@@ -165,6 +165,6 @@ Once running, it ends `finished`, `incomplete` (60 minutes), `budget-exhausted` 
 
 - **That the student approved the plans.** The plans are Claude Code's. The student's decisions are the ones recorded in [CONTRACT.md](../CONTRACT.md), [the premortem](pre-mortem.md) and [approvals/APPROVALS.md](../approvals/APPROVALS.md). Where the plans differ from those records, the records hold ([design/README.md](../design/README.md)).
 - **When DESIGN.md and the plans were written.** Their times come from Claude Code's working notes and the files' own change times. Git cannot confirm them.
-- **The judgments.** The reviewer's findings, the student's rulings, their Gap Account and their sign-off, withheld on 17 December 2026, are in [audit-note.md](audit-note.md). The student's decision, to defer live use, is in [transfer-reflection.md](transfer-reflection.md). Claude Code's comparison of the options, Memo A, is [memo-a.md](memo-a.md).
+- **The judgments.** The reviewer's findings, the student's rulings, their Gap Account and their sign-off, withheld on 17 December 2026 and given on 18 December 2026, are in [audit-note.md](audit-note.md). The student's decision, to defer live use, is in [transfer-reflection.md](transfer-reflection.md). Claude Code's comparison of the options, Memo A, is [memo-a.md](memo-a.md).
 
 The student confirmed this page on 2026-12-18, with the other corrected drafts (the audit note, "Corrections").
