@@ -199,6 +199,16 @@ Not claiming: that any shortlisted job is open today; that any employer sponsors
 Signed or withheld: Signed: Nishant U, 2026-12-12
 ```
 
+## Final project audit (2026-12-18)
+
+### Predictions before the review (Nishant U)
+
+Written by Nishant U on 2026-12-18, committed alone before any review was run:
+
+- P1: The held-out test is weak: all 20 labels were "not fit", so it can't show the agent finding good jobs. I expect this to be fair.
+- P2: The controlled failure is only simulated: the real trigger didn't fail. I expect this to be unfair.
+- P3: The agent doesn't check seniority or people-manager roles. I expect this to be fair.
+
 ## Final project update (2026-12-18)
 
 *Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
