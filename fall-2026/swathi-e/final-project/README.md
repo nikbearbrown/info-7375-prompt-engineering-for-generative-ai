@@ -42,15 +42,18 @@ All commands below are run from this `final-project` folder.
 
 ## 4. Run the tests
 
+> **Note:** a few `usage: ... error: unrecognized arguments` lines appear while the
+> tests run. **These error lines are expected; the run succeeded if it ends with
+> `Ran 204 tests` and `OK`.** They come from the test that checks the review CLI
+> refuses `--role` and `--decision-source`.
+
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-Expected: `Ran 204 tests` and `OK` in under a second. A few `usage: ... error:
-unrecognized arguments` lines appear while the tests run; they come from the test
-that checks the review CLI refuses `--role` and `--decision-source`, and are
-expected. Run the suite with `discover` as shown: a test file run by path cannot
-import the shared `tests/_support.py`.
+Expected: `Ran 204 tests` and `OK` in under a second. Run the suite with
+`discover` as shown: a test file run by path cannot import the shared
+`tests/_support.py`.
 
 ## 5. Run the SEEDED replay demo
 
@@ -106,6 +109,18 @@ deliberately **not** caught: the checker cannot judge occupation (see
 
 ## 6. Review a proposal
 
+**Reviewing one proposal, DEMO-1-002, is enough.** You do not need to review the
+other seven.
+
+The three decisions, in plain words:
+
+- **APPROVE**: "I checked this evidence and accept it." It is only possible when the
+  independent check passed, so it is refused for DEMO-1-002.
+- **REFUSE**: "This proposal is wrong; do not use it." The proposal leaves the
+  pending queue.
+- **DEFER**: "I cannot decide yet." The decision is recorded, but the proposal stays
+  pending for a later review.
+
 List the queue:
 
 ```bash
@@ -129,15 +144,26 @@ is different on every demo run. Then you are asked three things:
 
 1. `Decision (APPROVE, REFUSE or DEFER; blank to skip):` type `REFUSE` or `DEFER`
    (a blank line records nothing)
-2. `Reason:` type your reason
+2. `Reason:` type your reason (it cannot be empty). Do not put quotation marks
+   around it: the reason is saved exactly as typed, quotation marks included.
+   Example reasons:
+   - REFUSE: `The cited filing belongs to a different legal entity than the employer in the posting.`
+   - DEFER: `I need to check which Northstar company posted this job before deciding.`
 3. `Type the full proposal fingerprint (SHA-256) to confirm:` copy the fingerprint
    shown above it
 
-A matching fingerprint saves a receipt in `$DEMO/DEMO-1/receipts/` and prints
+Why the full fingerprint: it binds your decision to exactly the proposal shown on
+the screen. If anything in the proposal had changed, its fingerprint would no
+longer match the one you typed, so the decision would be rejected and nothing
+saved. A mistyped fingerprint is rejected the same way.
+
+What happens after you confirm: a receipt is saved in `$DEMO/DEMO-1/receipts/` and
+the command prints
 `Recorded REFUSE for DEMO-1-002 at <UTC time>; status refused; receipt <id>.`
-(DEFER keeps the proposal pending.) A wrong fingerprint is rejected and nothing is
-saved. The receipt records you as the owner with `decision_source: "human"`, so
-make the decision yourself rather than piping input into the command.
+REFUSE ends the proposal: it no longer appears in the pending list. DEFER also saves
+a receipt, but keeps the proposal pending, so it still appears in the list. The
+receipt records you as the owner with `decision_source: "human"`, so make the
+decision yourself rather than piping input into the command.
 
 If you type `APPROVE` for DEMO-1-002, it is refused with
 `Rejected: validation_failed: a failed independent check cannot be approved` and
