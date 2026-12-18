@@ -1,0 +1,175 @@
+{
+ "round": 1,
+ "checks_sha256": "55148ed1b990f5db9282ad0cc72619c5f4a1f537c746a0396fc992732afd482c",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "yellow-dd-fare_amount",
+  "pandera-str_length",
+  "pandera-in_range",
+  "yellow-dd-tolls_amount",
+  "pandera-less_than_or_equal_to",
+  "yellow-dd-trip_distance",
+  "guide-06",
+  "guide-05",
+  "guide-01",
+  "yellow-dd-passenger_count",
+  "yellow-dd-total_amount",
+  "yellow-dd-tpep_pickup_datetime",
+  "yellow-dd-tpep_dropoff_datetime",
+  "guide-07",
+  "pandera-column-parameters",
+  "pandera-dataframeschema-parameters",
+  "guide-10",
+  "yellow-dd-vendorid"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 15,
+   "rule": "pa.Check.ge(0)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Negative passenger counts; a count can't be below 0 (profile min 0; passage yellow-dd-passenger_count: number of passengers).",
+   "cited": [
+    "yellow-dd-passenger_count"
+   ],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 17,
+   "rule": "pa.Check.le(9)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Implausibly many passengers; profile max is 6, bound of 9 leaves headroom for a large cab (profile, passage yellow-dd-passenger_count).",
+   "cited": [
+    "yellow-dd-passenger_count"
+   ],
+   "numbers": [
+    {
+     "value": 9,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 26,
+   "rule": "pa.Check.ge(0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Negative distances; a metered distance in miles can't be below 0 (profile min 0.0; passage yellow-dd-trip_distance).",
+   "cited": [
+    "yellow-dd-trip_distance"
+   ],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile trip_distance min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 28,
+   "rule": "pa.Check.le(250)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Implausibly long trips; profile max 100.26 mi, 0.99 quantile 19.8, so 250 mi is far beyond normal (profile).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 250,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 37,
+   "rule": "pa.Check.ge(0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Negative fares; the meter's time-and-distance fare can't be below 0 (profile min 0.0; passage yellow-dd-fare_amount).",
+   "cited": [
+    "yellow-dd-fare_amount"
+   ],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile fare_amount min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 39,
+   "rule": "pa.Check.le(1000)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Implausibly large fares; profile max 500.0, 0.99 quantile 84.9, so 1000 is far beyond normal (profile).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 1000,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 45,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Dropoff before pickup; meter disengages after it engages (passages yellow-dd-tpep_pickup_datetime, yellow-dd-tpep_dropoff_datetime).",
+   "cited": [
+    "yellow-dd-tpep_pickup_datetime",
+    "yellow-dd-tpep_dropoff_datetime"
+   ],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 17,
+   "rule": "pa.Check.le(9)",
+   "column": "passenger_count",
+   "value": 9
+  },
+  {
+   "line": 28,
+   "rule": "pa.Check.le(250)",
+   "column": "trip_distance",
+   "value": 250
+  },
+  {
+   "line": 39,
+   "rule": "pa.Check.le(1000)",
+   "column": "fare_amount",
+   "value": 1000
+  }
+ ],
+ "problems": []
+}
