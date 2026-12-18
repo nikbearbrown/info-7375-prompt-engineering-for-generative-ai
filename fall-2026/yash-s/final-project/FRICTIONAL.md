@@ -156,6 +156,10 @@ This differs from my original plan. These labels are AI-assisted development jud
 
 I will account for this limitation when interpreting the development evaluation results.
 
+### 2026-12-18: Held-out labeling outcome and my review
+
+I completed the 30 held-out labels and sealed them; only the hash was committed (`20cccf28`). Like the development labels, they were first prepared from ChatGPT's suggestions, which differs from my pre-draw commitment. Later on 2026-12-18, I personally reviewed all 40 postings and their labels. The evaluation will use the labels exactly as committed and sealed, and I will report its results with this history.
+
 ### 2026-12-__: Work completed and decisions made
 
 - **I tried / expected:**
