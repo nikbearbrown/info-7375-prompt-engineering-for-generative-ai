@@ -16,6 +16,10 @@ would break the seal, which is the point.
 Label file columns (section 3.5): case_id, label (keep | drop | needs_advice), reason (required, stored exactly as
 typed), main_factor (optional: role, location, experience, authorization, other), labeled_on (YYYY-MM-DD, today).
 Requests: the Host header must be this server; a POST must also carry this session's token and this page's Origin.
+Fixed on 2026-12-18 (Claude Code): the pages were sent with `Referrer-Policy: no-referrer`. Under that policy a browser
+sends `Origin: null` with a form POST (Fetch standard, "serialize a request origin"), so every label submitted from
+the page was refused ("This form did not come from this page"). The pages now send `Referrer-Policy: same-origin`:
+the form's POST carries this page's Origin, and no referrer is ever sent to another site. The checks are unchanged.
 """
 import argparse
 import csv
@@ -148,7 +152,7 @@ class Labeler:
     @staticmethod
     def _headers(content_type):
         return {"Content-Type": content_type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-                "Referrer-Policy": "no-referrer",
+                "Referrer-Policy": "same-origin",     # not no-referrer: that makes a browser send Origin: null
                 "Content-Security-Policy": "default-src 'none'; style-src 'self'; form-action 'self'; "
                                            "base-uri 'none'; frame-ancestors 'none'"}
 

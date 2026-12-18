@@ -22,6 +22,8 @@ WV42-WV56 are other checklist rows, WV57-WV64 the blind labeling tools, and WV65
 now names the decision. WV50 and WV64 are now caught by failed assertions, not by errors in the tests.
 WV84-WV91 are check_reuse.py and evaluation/evaluate.py. WV92-WV103 are the deliberate failure cases D1-D5
 (evaluation/failure_cases.py), classify's optional pattern pair, and the rewording tests (evaluation/rewording.py).
+WV104-WV105 are the labeling page's form submission, and WV106-WV107 the review page's (the Referrer-Policy
+fixes of 2026-12-18).
 """
 import ast
 import re
@@ -328,6 +330,22 @@ WRONG_VERSIONS = [
     ("WV103", "EVALUATION-DESIGN 5 and 3.3: `check` names the sealed folder, where Claude Code must not read",
      "evaluation/rewording.py",
      [("def check_report(evaluation_dir=HERE):", "def check_report(evaluation_dir=HERE, sealed_dir=SEALED_DIR):")]),
+    # ---- 2026-12-18: the labeling page's form submission (label.py)
+    ("WV104", "EVALUATION-DESIGN 3.4: the labeling pages are sent with Referrer-Policy no-referrer again, so a "
+     "browser's form POST carries Origin: null and every label is refused", "evaluation/label.py",
+     [("                \"Referrer-Policy\": \"same-origin\",", "                \"Referrer-Policy\": \"no-referrer\",")]),
+    ("WV105", "EVALUATION-DESIGN 3.4: the labeling tool accepts Origin: null, which a sandboxed frame or a data: page "
+     "can send", "evaluation/label.py",
+     [("        return headers.get(\"origin\") in {f\"http://127.0.0.1:{self.port}\", f\"http://localhost:{self.port}\"}",
+       "        return headers.get(\"origin\") in {f\"http://127.0.0.1:{self.port}\", f\"http://localhost:{self.port}\", \"null\"}")]),
+    # ---- 2026-12-18: the review page's form submission (app.py)
+    ("WV106", "C11.2: the review pages are sent with Referrer-Policy no-referrer again, so a browser's form POST "
+     "carries Origin: null and every decision, revocation and pause from the page is refused", "app.py",
+     [("\"Referrer-Policy\": \"same-origin\",     # not no-referrer", "\"Referrer-Policy\": \"no-referrer\",     # not no-referrer")]),
+    ("WV107", "C11.2: the review page accepts Origin: null, which a sandboxed frame or a data: page can send",
+     "app.py",
+     [("        return {f\"http://127.0.0.1:{self.port}\", f\"http://localhost:{self.port}\"}",
+       "        return {f\"http://127.0.0.1:{self.port}\", f\"http://localhost:{self.port}\", \"null\"}")]),
 ]
 
 KNOWN_GAPS = [

@@ -19,6 +19,11 @@ JSON moved to /api/). server.py runs it on 127.0.0.1.
   session's random token (C11.2). For decisions and revocations, the gate reports these failures in the C6.4
   order (after `paused`) and logs them. A POST answers with an HTML result page when the browser asks for HTML
   (Accept: text/html), and with JSON otherwise.
+
+Fixed 2026-12-18 (Claude Code, at Yash's request): the HTML pages were sent with Referrer-Policy: no-referrer.
+Under that policy a real browser sends `Origin: null` with a form POST, so the gate refused every form
+on the page as bad_origin. The pages now send Referrer-Policy: same-origin, so the browser sends this page's
+origin. The Host, Origin and token checks did not change, and `Origin: null` is still refused.
 """
 import hmac
 import json
@@ -67,7 +72,8 @@ class ReviewApp:
     @staticmethod
     def _html(status, data, extra=None):
         headers = {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-                   "Referrer-Policy": "no-referrer", "Content-Security-Policy": HTML_CSP}
+                   "Referrer-Policy": "same-origin",     # not no-referrer: that makes a browser send Origin: null
+                   "Content-Security-Policy": HTML_CSP}
         headers.update(extra or {})
         return status, headers, data
 

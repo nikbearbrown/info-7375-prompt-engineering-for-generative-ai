@@ -3,6 +3,8 @@
 WRITTEN BY CLAUDE CODE on 2026-12-17. Not Yash's tests. Every pool, posting and label below is SYNTHETIC: these tests
 never read the real pool, never draw the real sample, and never open the sealed folder. Expected values come from
 EVALUATION-DESIGN.md (sections 2, 3.2-3.5), which Yash wrote and selected.
+2026-12-18: three Labeling tests for the fix of the "This form did not come from this page" refusal (label.py's
+docstring). browser_origin() below states the browser rule that the earlier tests did not model.
 """
 import ast
 import csv
@@ -181,6 +183,15 @@ class Draw(unittest.TestCase):
         self.assertFalse((repo / "evaluation").exists())
 
 
+def browser_origin(referrer_policy, page_origin):
+    """The Origin header a browser sends with a form POST from a page to the SAME origin, given the page's
+    Referrer-Policy (Fetch standard, "serialize a request origin"): "null" under no-referrer, and the page's own
+    origin under every other policy, because a same-origin http request is neither cross-origin nor a downgrade.
+    Headless Chrome 159 behaved this way on 2026-12-18, on SYNTHETIC cases: Origin 'null' before the fix."""
+    policy = referrer_policy.split(",")[-1].strip().lower()
+    return "null" if policy == "no-referrer" else page_origin
+
+
 class Labeling(unittest.TestCase):
     PORT = 8766
 
@@ -235,6 +246,47 @@ class Labeling(unittest.TestCase):
         self.assertEqual(self.post(ok, host="another.example:8766")[0], 403)
         self.assertEqual(self.tool.handle("GET", "/label", {"Host": f"127.0.0.1:{self.PORT}"})[0], 404)
         self.assertFalse(self.labels.exists())
+
+    def test_a_browser_submission_from_the_case_page_is_saved(self):
+        """The fix of 2026-12-18: the Origin a browser would send, computed from the page's own Referrer-Policy."""
+        status, headers, page = self.get("/")
+        self.assertIn("<form method=post action=/label>", page.decode("utf-8"))            # a same-origin form
+        origin = browser_origin(headers["Referrer-Policy"], f"http://127.0.0.1:{self.PORT}")
+        status, answer, _ = self.post({"case_id": "B-01", "label": "keep", "reason": "SYNTHETIC reason",
+                                       "main_factor": ""}, origin=origin)
+        self.assertEqual((status, answer.get("Location")), (303, "/"))
+        self.assertEqual(self.tool.read_labels()["B-01"]["label"], "keep")
+
+    def test_unauthorized_submissions_are_still_refused_and_write_nothing(self):
+        mine = f"http://127.0.0.1:{self.PORT}"
+        base = {"Host": f"127.0.0.1:{self.PORT}", "Origin": mine, "Content-Type": LABEL.FORM_TYPE}
+        ok = {"case_id": "B-01", "label": "keep", "reason": "SYNTHETIC reason", "main_factor": ""}
+        body = urllib.parse.urlencode(dict(ok, token="T" * 20)).encode("utf-8")
+        refused = {
+            "Origin null (a no-referrer page, a sandboxed frame, a data: URL)": (dict(base, Origin="null"), 403),
+            "no Origin header": ({k: v for k, v in base.items() if k != "Origin"}, 403),
+            "another port on this computer": (dict(base, Origin=f"http://127.0.0.1:{self.PORT + 1}"), 403),
+            "https instead of http": (dict(base, Origin=f"https://127.0.0.1:{self.PORT}"), 403),
+            "another site": (dict(base, Origin="http://evil.example"), 403),
+            "a look-alike host": (dict(base, Origin=f"http://127.0.0.1.evil.example:{self.PORT}"), 403),
+            "a foreign Host": (dict(base, Host="evil.example"), 403),
+            "not sent as a form": (dict(base, **{"Content-Type": "application/json"}), 415),
+        }
+        for name, (headers, code) in refused.items():
+            with self.subTest(name):
+                self.assertEqual(self.tool.handle("POST", "/label", headers, body)[0], code)
+        for token in (None, "", "wrong", "T" * 19):
+            with self.subTest(token=token):
+                self.assertEqual(self.post(ok, token=token)[0], 403)
+        self.assertEqual(self.tool.handle("GET", "/label", base)[0], 404)
+        self.assertFalse(self.labels.exists())
+
+    def test_every_answer_sends_referrer_policy_same_origin(self):
+        """No referrer ever goes to another site, and a same-origin form POST carries this page's Origin."""
+        ok = {"case_id": "B-01", "label": "keep", "reason": "SYNTHETIC reason", "main_factor": ""}
+        answers = [self.get("/"), self.get("/style.css"), self.get("/case?id=B-02"), self.get("/nope"),
+                   self.get("/", host="another.example"), self.post(ok, token="wrong"), self.post(ok)]
+        self.assertEqual([h["Referrer-Policy"] for _, h, _ in answers], ["same-origin"] * len(answers))
 
     def test_invalid_labels_are_not_saved(self):
         for fields in ({"case_id": "B-01", "label": "maybe", "reason": "SYNTHETIC reason"},

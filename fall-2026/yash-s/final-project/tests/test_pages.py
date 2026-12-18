@@ -4,9 +4,15 @@ WRITTEN BY CLAUDE CODE on 2026-12-17. Not Yash's tests. Expected values come fro
 the URL as text), C3.3 (the 12-character hash), C4.2 (an empty reason box), C7.4 (status groups), C8.2 (deferred
 counts on every page), C10.4 (the SIMULATED banner), C11.1-C11.4 (127.0.0.1, POST only, nothing from outside,
 pause), and AM2 (a GET writes only the card snapshot). All data is SYNTHETIC; the network is blocked.
+
+BrowserForms was added on 2026-12-18 (Claude Code, at Yash's request). It sends the forms the way a real browser
+does: the Origin header comes from the page's own Referrer-Policy. Before this, the pages were sent with
+no-referrer, a browser sent `Origin: null`, and the gate refused every form. The tests above missed this because
+they set the Origin by hand.
 """
 import datetime
 import html.parser
+import json
 import pathlib
 import re
 import tempfile
@@ -14,7 +20,7 @@ import unittest
 import urllib.parse
 
 from regression_support import Project
-from gate_harness import START
+from gate_harness import APPROVER, START
 
 import agent as AGENT
 import pause as PAUSE
@@ -58,6 +64,84 @@ def get(p, path):
 
 def card_path(p, n, pid=None):
     return "/card?" + urllib.parse.urlencode({"proposal_id": pid or p.proposal_id, "key": p.keys[n]})
+
+
+LOCAL = "127.0.0.1:8765"
+BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+
+
+def browser_origin(referrer_policy, page_origin):
+    """The Origin header a browser sends with a form POST to the page's own origin (the Fetch standard,
+    "serialize a request origin"). It is `null` when the page holding the form was sent with
+    Referrer-Policy: no-referrer, and the page's own origin under any other policy. When the header lists
+    several policies, the last one counts."""
+    policy = referrer_policy.split(",")[-1].strip().lower()
+    return "null" if policy == "no-referrer" else page_origin
+
+
+class Forms(html.parser.HTMLParser):
+    """Every <form> on a page: its action and method, its hidden fields with their values, the radio choices,
+    and the names of the fields a person types into."""
+
+    def __init__(self):
+        super().__init__()
+        self.forms, self._open = [], None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "form":
+            self._open = {"action": a.get("action"), "method": (a.get("method") or "get").lower(),
+                          "hidden": {}, "typed": set(), "choices": {}}
+            self.forms.append(self._open)
+        elif self._open is not None and tag in ("input", "textarea") and a.get("name"):
+            kind = (a.get("type") or "text").lower()
+            if kind == "hidden":
+                self._open["hidden"][a["name"]] = a.get("value") or ""
+            elif kind == "radio":
+                self._open["choices"].setdefault(a["name"], []).append(a.get("value"))
+            else:
+                self._open["typed"].add(a["name"])
+
+    def handle_endtag(self, tag):
+        if tag == "form":
+            self._open = None
+
+
+def browser_form(p, page_path, action, typed, host=LOCAL, pick=None):
+    """What a browser does before it sends a form. It loads the page and finds the one POST form for `action`
+    (if `pick` is given, the form whose hidden fields match it). Then it fills in `typed`, which may only use
+    the fields and choices the form has. Returns (the Origin the browser will send, the form data)."""
+    status, headers, body = p.app.handle("GET", page_path, {"Host": host})
+    if status != 200:
+        raise AssertionError(f"GET {page_path} answered {status}")
+    parser = Forms()
+    parser.feed(body.decode("utf-8"))
+    found = [f for f in parser.forms if f["action"] == action and f["method"] == "post"
+             and all(f["hidden"].get(k) == v for k, v in (pick or {}).items())]
+    if len(found) != 1:
+        raise AssertionError(f"{page_path} has {len(found)} POST forms for {action} matching {pick}")
+    form = found[0]
+    for name, value in typed.items():
+        if name not in form["typed"] and value not in form["choices"].get(name, []):
+            raise AssertionError(f"the {action} form on {page_path} has no field {name!r} that takes {value!r}")
+    return browser_origin(headers["Referrer-Policy"], f"http://{host}"), dict(form["hidden"], **typed)
+
+
+def browser_post(p, page_path, action, typed, host=LOCAL, pick=None):
+    """Load the page, fill in its form, and send it as a browser does. Returns (origin sent, status, page)."""
+    origin, data = browser_form(p, page_path, action, typed, host, pick)
+    headers = {"Host": host, "Origin": origin, "Content-Type": "application/x-www-form-urlencoded",
+               "Accept": BROWSER_ACCEPT}
+    status, _, page = p.app.handle("POST", action, headers, urllib.parse.urlencode(data).encode("utf-8"))
+    return origin, status, page
+
+
+def result_of(page):
+    """(result, reason code) from the HTML result page."""
+    m = re.search(r"<b>Result:</b> (\w+)<br><b>Reason code:</b> (\w+)", page.decode("utf-8"))
+    if not m:
+        raise AssertionError(f"not a result page: {page[:200]!r}")
+    return m.groups()
 
 
 class EveryPage(unittest.TestCase):
@@ -237,6 +321,123 @@ class OtherPages(unittest.TestCase):
         self.assertIn("sealed: only their SHA-256 is committed", get(p, "/evaluation")[2].decode("utf-8"))
         for name in ("pages.py", "app.py", "server.py"):
             self.assertNotIn("info7375-final-sealed", (PROJECT / name).read_text(encoding="utf-8"))
+
+
+class BrowserForms(unittest.TestCase):
+    """2026-12-18: each form sent the way a browser sends it, with the Origin header that follows from the page's
+    own Referrer-Policy (browser_origin above). C11.2's checks must still refuse everything else."""
+
+    PAUSE_REASON = "SYNTHETIC test: paused from the review page."
+    BAD_ORIGINS = ["null", None, "http://127.0.0.1:9999", "https://127.0.0.1:8765", "http://evil.example",
+                   "http://127.0.0.1:8765.evil.example", "http://localhost.evil.example:8765"]
+    BAD_HOSTS = [None, "evil.example:8765", "127.0.0.1:9999", "127.0.0.1", "0.0.0.0:8765"]
+    BAD_TYPES = ["application/json", "text/plain", "multipart/form-data; boundary=x"]
+
+    def approve(self, p, n):
+        origin, status, page = browser_post(p, card_path(p, n), "/decide",
+                                            {"decision": "approve", "reason": GOOD, "approver": APPROVER})
+        self.assertEqual((origin, status, result_of(page)), ("http://127.0.0.1:8765", 200, ("added", "none")))
+
+    def test_an_approval_from_the_card_page_adds_the_posting(self):
+        p = make(self)
+        self.approve(p, 1)
+        self.assertIsNotNone(p.gate.shortlist_entry(p.keys[1]))
+        decision = [x for x in p.log_lines() if x["event"] == "decision"]
+        self.assertEqual([(x["decision"], x["posting_key"]) for x in decision], [("approve", p.keys[1])])
+        rec = json.loads((p.store / decision[0]["decision_file"]).read_text(encoding="utf-8"))
+        self.assertEqual(rec["request_checks"], {"host": True, "origin": True, "token": True})
+
+    def test_a_refusal_from_the_card_page_is_recorded_and_adds_nothing(self):
+        p = make(self)
+        origin, status, page = browser_post(p, card_path(p, 2), "/decide",
+                                            {"decision": "refuse", "reason": GOOD, "approver": APPROVER})
+        self.assertEqual((origin, status, result_of(page)), ("http://127.0.0.1:8765", 200, ("recorded", "none")))
+        decision = [x for x in p.log_lines() if x["event"] == "decision"]
+        self.assertEqual([(x["decision"], x["posting_key"]) for x in decision], [("refuse", p.keys[2])])
+        rec = json.loads((p.store / decision[0]["decision_file"]).read_text(encoding="utf-8"))
+        self.assertEqual((rec["decision"], rec["reason"]), ("refuse", GOOD))
+        self.assertEqual(p.gate.current_shortlist()["entries"], [])
+
+    def test_a_revocation_from_the_shortlist_page_removes_only_that_entry(self):
+        p = make(self)
+        self.approve(p, 1)
+        self.approve(p, 2)
+        origin, status, page = browser_post(p, "/shortlist", "/revoke", {"reason": GOOD, "approver": APPROVER},
+                                            pick={"posting_key": p.keys[1]})
+        self.assertEqual((origin, status, result_of(page)), ("http://127.0.0.1:8765", 200, ("removed", "none")))
+        self.assertIsNone(p.gate.shortlist_entry(p.keys[1]))
+        self.assertIsNotNone(p.gate.shortlist_entry(p.keys[2]))
+        removed = p.gate.current_shortlist()["removed"]
+        self.assertEqual([(r["key"], r["by"]) for r in removed], [(p.keys[1], "revocation")])
+
+    def test_a_pause_from_the_page_pauses_on_either_local_name(self):
+        for host in ("127.0.0.1:8765", "localhost:8765"):
+            with self.subTest(host=host):
+                p = make(self)
+                origin, status, page = browser_post(p, "/", "/pause", {"by": APPROVER, "reason": self.PAUSE_REASON},
+                                                    host=host)
+                self.assertEqual((origin, status, result_of(page)), (f"http://{host}", 200, ("recorded", "none")))
+                self.assertEqual(PAUSE.state(p.root)[0], "paused")
+                self.assertTrue((p.root / "config" / "PAUSED").exists())
+                self.assertIn("PAUSED", get(p, "/")[2].decode("utf-8"))
+
+    def test_requests_that_are_not_from_this_page_are_refused_and_change_nothing(self):
+        p = make(self)
+        self.approve(p, 1)                                       # an entry to try to revoke
+        forms = {"/decide": browser_form(p, card_path(p, 2), "/decide",
+                                         {"decision": "approve", "reason": GOOD, "approver": APPROVER})[1],
+                 "/revoke": browser_form(p, "/shortlist", "/revoke", {"reason": GOOD, "approver": APPROVER},
+                                         pick={"posting_key": p.keys[1]})[1],
+                 "/pause": browser_form(p, "/", "/pause", {"by": APPROVER, "reason": self.PAUSE_REASON})[1]}
+        token = p.app.session_token
+        cases = ([("origin", o, {"Origin": o}, None, 200, "bad_origin") for o in self.BAD_ORIGINS]
+                 + [("host", h, {"Host": h}, None, 200, "bad_host") for h in self.BAD_HOSTS]
+                 + [("token", t, {}, t, 200, "bad_token") for t in (None, "", "wrong", token + "x", token[:-1])]
+                 + [("content type", c, {"Content-Type": c}, None, 415, None) for c in self.BAD_TYPES])
+        log = "logs/gate-log.jsonl"
+        for action, honest in forms.items():
+            for what, value, header_change, token_change, want_status, want_code in cases:
+                with self.subTest(action=action, bad=what, value=value):
+                    headers = {"Host": LOCAL, "Origin": "http://127.0.0.1:8765",
+                               "Content-Type": "application/x-www-form-urlencoded", "Accept": BROWSER_ACCEPT}
+                    headers.update(header_change)
+                    headers = {k: v for k, v in headers.items() if v is not None}
+                    data = dict(honest)
+                    if what == "token":
+                        data.pop("token")
+                        if token_change is not None:
+                            data["token"] = token_change
+                    before, lines = p.files(), len(p.log_lines())
+                    status, _, page = p.app.handle("POST", action, headers, urllib.parse.urlencode(data).encode("utf-8"))
+                    self.assertEqual(status, want_status)
+                    after = p.files()
+                    changed = {k for k in set(before) | set(after) if before.get(k) != after.get(k)}
+                    if want_code is None or action == "/pause":          # refused before the gate, or a pause
+                        self.assertEqual(changed, set())
+                    else:                                                # the gate logs a refusal (C6.4) and only that
+                        self.assertEqual(changed, {log})
+                        self.assertEqual([(x["event"], x["reason_code"]) for x in p.log_lines()[lines:]],
+                                         [("refused", want_code)])
+                    if want_code is not None:
+                        self.assertEqual(result_of(page), ("refused", want_code))
+        self.assertEqual([e["key"] for e in p.gate.current_shortlist()["entries"]], [p.keys[1]])
+        self.assertEqual(PAUSE.state(p.root)[0], "running")
+
+    def test_every_html_answer_sends_referrer_policy_same_origin(self):
+        p = make(self)
+        self.approve(p, 1)
+        answers = {path: get(p, path) for path in PAGES + [f"/proposal?id={p.proposal_id}", card_path(p, 1),
+                                                           "/timeline?run=none", "/proposal?id=prop-none",
+                                                           "/card?proposal_id=prop-none&key=anthropic:1", "/nothing"]}
+        answers["POST /pause (refused)"] = p.app.handle(
+            "POST", "/pause", {"Host": LOCAL, "Origin": "null", "Content-Type": "application/x-www-form-urlencoded",
+                               "Accept": "text/html"}, b"by=x")
+        for name, (status, headers, _) in answers.items():
+            with self.subTest(name):
+                self.assertTrue(headers["Content-Type"].startswith("text/html"))
+                self.assertEqual(headers["Referrer-Policy"], "same-origin")
+                self.assertIn("form-action 'self'", headers["Content-Security-Policy"])
+        self.assertEqual(sorted({s for s, _, _ in answers.values()}), [200, 404])
 
 
 class Server(unittest.TestCase):
