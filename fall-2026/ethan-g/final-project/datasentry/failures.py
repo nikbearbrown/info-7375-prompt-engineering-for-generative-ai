@@ -209,7 +209,7 @@ def february_before_approval(out=None):
 
 
 def changed_after_approval(approval_file, out=None, heldout_root=final.HELDOUT_ROOT, manifests=None,
-                           dev_clean=gate.DEV_CLEAN, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT):
+                           dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT):
     """Case 7: one character changed in a COPY of an approved folder. The approval itself is never touched."""
     approval_file = Path(approval_file).resolve()
     out = Path(out or OUT / "changed-after-approval")

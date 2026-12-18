@@ -329,6 +329,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
     state = {"run_id": run_dir.name, "mode": mode, "replayed_from": replay_from,
              "started": dt.datetime.now().isoformat(timespec="seconds"), "ablation": ablation,
              "models": MODEL, "contract_sha256": _sha(ROOT / "CONTRACT.md"),
+             "dev_clean": (str(dev_clean.resolve().relative_to(ROOT)) if dev_clean.resolve().is_relative_to(ROOT)
+                           else str(dev_clean)),
              "dev_clean_sha256": _sha(dev_clean), "docs_index": (str(docs_index.resolve().relative_to(ROOT)) if docs_index.resolve().is_relative_to(ROOT)
                             else str(docs_index)) if docs_index.is_file() else None,
              "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
@@ -412,14 +414,16 @@ def parse_args(argv=None):
     ap.add_argument("--rounds", type=int, default=MAX_ROUNDS,
                     help="writer rounds (the contract's budget is 3; fewer only for a labelled check such as wiring-check)")
     ap.add_argument("--docs-index", help="another docs index, for a labelled run only (default: the clean yellow docs)")
+    ap.add_argument("--dev-clean", help="another development clean copy, for a labelled run only, such as the "
+                                        "controlled failure's (default: data/clean.parquet)")
     return ap.parse_args(argv)
 
 
 if __name__ == "__main__":
     a = parse_args()
-    if a.docs_index and not a.label:
-        sys.exit("refused: a run with another docs index must have a --label")
+    if (a.docs_index or a.dev_clean) and not a.label:
+        sys.exit("refused: a run with another docs index or clean copy must have a --label")
     try:
-        live(a.label, a.ablation, docs_index=a.docs_index, max_rounds=a.rounds)
+        live(a.label, a.ablation, dev_clean=a.dev_clean, docs_index=a.docs_index, max_rounds=a.rounds)
     except ValueError as e:
         sys.exit(f"refused: {e}")

@@ -55,7 +55,8 @@ def session_from(recorded):
 def replay(recorded, dev_clean=None, runs_dir=None, heldout_dir=None):
     recorded = Path(recorded).resolve()
     rec = json.loads((recorded / "state.json").read_text())
-    dev_clean = Path(dev_clean or run.ROOT / "data" / "clean.parquet")
+    recorded_clean = Path(rec["dev_clean"]) if rec.get("dev_clean") else Path("data") / "clean.parquet"
+    dev_clean = Path(dev_clean or (recorded_clean if recorded_clean.is_absolute() else run.ROOT / recorded_clean))
     if run._sha(dev_clean) != rec["dev_clean_sha256"]:
         sys.exit(f"refused: the development data differs from the recorded run's (sha256 {rec['dev_clean_sha256'][:12]}…); "
                  f"rebuild it with ./run_all.sh, which makes the same sample from the same public month")

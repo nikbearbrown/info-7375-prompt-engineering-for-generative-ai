@@ -46,7 +46,7 @@ def frozen_manifests():
 
 
 def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, manifests=None, out=print,
-                         dev_clean=gate.DEV_CLEAN, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT,
+                         dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT,
                          approved_dir=gate.APPROVED):
     if set_name not in AFTER_APPROVAL:
         raise Refused(f"refused: {set_name} is not scored here; only {', '.join(AFTER_APPROVAL)} are scored after "

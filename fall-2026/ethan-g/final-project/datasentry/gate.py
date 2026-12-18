@@ -53,8 +53,8 @@ def _sha(p):
 
 
 def _rel(p):
-    p = Path(p).resolve()
-    return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
+    r = Path(p).resolve()
+    return str(r.relative_to(ROOT)) if r.is_relative_to(ROOT) else str(p)
 
 
 def _files(d):
@@ -71,6 +71,16 @@ def _heldout_hashes(h):
 
 def _state(run_dir):
     return json.loads((Path(run_dir) / "state.json").read_text())
+
+
+def run_clean_copy(run_dir, given=None):
+    """The development clean copy to bind to: the one given, else the one the run recorded, else data/clean.parquet."""
+    if given:
+        return Path(given)
+    p = _state(run_dir).get("dev_clean")
+    if not p:
+        return DEV_CLEAN
+    return Path(p) if Path(p).is_absolute() else ROOT / p
 
 
 def _final_round(state):
@@ -403,7 +413,8 @@ def view(run_dir, dev_clean, heldout_dir, contract, approved_dir):
     b = bindings(run_dir, dev_clean, heldout_dir, contract)
     L = [f"# Gate: {state['run_id']}", "",
          f"Stopped: {state.get('stop_reason')}. Models: planner {state['models']['planner']}, writer "
-         f"{state['models']['writer']}. Final round: {rnd} of {state.get('max_writer_rounds')}.", ""]
+         f"{state['models']['writer']}. Final round: {rnd} of {state.get('max_writer_rounds')}.",
+         f"Development clean copy: {_rel(dev_clean)} (sha256 {b['data']['dev_clean'][:12]}…).", ""]
 
     L += ["## Scorecard", "", f"Development, round {rnd}:"]
     for seed in run.SEEDS:
@@ -489,7 +500,7 @@ def _ask(ask, prompt, ok):
     raise GateRefused(f"refused: no usable answer after {TRIES} tries; nothing was recorded")
 
 
-def open_gate(run_dir, ask, is_tty, env, out, dev_clean=DEV_CLEAN, heldout_dir=HELDOUT, manifest=None,
+def open_gate(run_dir, ask, is_tty, env, out, dev_clean=None, heldout_dir=HELDOUT, manifest=None,
               contract=CONTRACT, approved_dir=APPROVED):
     if not is_tty:
         raise GateRefused("refused: the gate runs only in your own terminal, typed by you (no terminal is attached)")
@@ -498,6 +509,7 @@ def open_gate(run_dir, ask, is_tty, env, out, dev_clean=DEV_CLEAN, heldout_dir=H
                           "agent can approve its own work")
     run_dir, approved_dir = Path(run_dir), Path(approved_dir)
     state = _state(run_dir)
+    dev_clean = run_clean_copy(run_dir, dev_clean)
     if state.get("stop_reason") != "pass line met":
         raise GateRefused(f"refused: nothing to approve: this run stopped with '{state.get('stop_reason')}'; the gate is "
                           f"only for a run that met the pass line")
@@ -552,7 +564,7 @@ def _flat(d, pre=""):
     return out
 
 
-def verify(record, dev_clean=DEV_CLEAN, heldout_dir=HELDOUT, contract=CONTRACT, approved_dir=APPROVED, manifest=None):
+def verify(record, dev_clean=None, heldout_dir=HELDOUT, contract=CONTRACT, approved_dir=APPROVED, manifest=None):
     """What has changed since this approval ([] = it still counts)."""
     if record.get("decision") != "approve":
         return ["this record is not an approval"]
@@ -561,7 +573,7 @@ def verify(record, dev_clean=DEV_CLEAN, heldout_dir=HELDOUT, contract=CONTRACT, 
     copy = Path(approved_dir) / record["run_id"] / "checks.py"
     if not copy.exists():
         return ["checks_sha256: the approved copy of the checks is missing"]
-    now = bindings(run_dir, dev_clean, heldout_dir, contract, checks_file=copy)
+    now = bindings(run_dir, run_clean_copy(run_dir, dev_clean), heldout_dir, contract, checks_file=copy)
     was, cur = _flat(b), _flat(now)
     short = lambda v: (v[:12] + "…") if isinstance(v, str) and len(v) > 12 else v
     changes = [f"{k}: approved with {short(was.get(k))}, now {short(cur.get(k))}"
