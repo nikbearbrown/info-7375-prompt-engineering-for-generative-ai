@@ -11,7 +11,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 import {
-  Activity,
   CheckSquare,
   Database,
   FlaskConical,
@@ -22,6 +21,7 @@ import {
   Search,
 } from "lucide-react";
 import { useHealth } from "../lib/api";
+import { Wordmark } from "./Logo";
 import { cx } from "./ui";
 
 const RAIL_KEY = "tracecase.rail.collapsed";
@@ -53,12 +53,12 @@ type Item = {
 };
 
 const ITEMS: Item[] = [
-  { to: "/", label: "Overview", icon: LayoutGrid, group: "", ready: false },
+  { to: "/", label: "Overview", icon: LayoutGrid, group: "", ready: true },
   { to: "/runs", label: "Investigations", icon: Search, group: "Investigate", ready: true },
-  { to: "/evidence", label: "Evidence explorer", icon: Database, group: "Investigate", ready: false },
-  { to: "/approvals", label: "Approval center", icon: CheckSquare, group: "Decide", ready: false },
-  { to: "/audit", label: "Audit history", icon: ScrollText, group: "Decide", ready: false },
-  { to: "/evaluation", label: "Evaluation", icon: FlaskConical, group: "Measure", ready: false },
+  { to: "/evidence", label: "Evidence", icon: Database, group: "Investigate", ready: true },
+  { to: "/approvals", label: "Approvals", icon: CheckSquare, group: "Decide", ready: true },
+  { to: "/audit", label: "Audit history", icon: ScrollText, group: "Decide", ready: true },
+  { to: "/evaluation", label: "Evaluation", icon: FlaskConical, group: "Measure", ready: true },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -104,33 +104,39 @@ function Rail({
       className={cx(
         "border-line bg-surface sticky top-0 flex h-screen shrink-0 flex-col border-r",
         "transition-[width] duration-200 ease-[var(--ease-out)]",
-        collapsed ? "w-[56px]" : "w-[224px]",
+        collapsed ? "w-[52px]" : "w-[216px]",
       )}
     >
-      <div className="border-line flex h-12 items-center gap-2 border-b px-3">
-        <Activity className="text-accent h-4 w-4 shrink-0" />
-        {!collapsed && (
-          <span className="mono text-fg text-[12.5px] font-medium tracking-tight">
-            TraceCase
-          </span>
+      <div
+        className={cx(
+          "border-line flex h-14 items-center border-b",
+          collapsed ? "justify-center px-0" : "gap-2 px-3",
         )}
-        {!locked ? (
+      >
+        <Wordmark collapsed={collapsed} />
+        {!locked && !collapsed ? (
           <button
             type="button"
             onClick={onToggle}
             aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
-            className="text-fg-faint hover:text-fg hover:bg-raised ml-auto rounded-sm p-1 transition-colors duration-100"
+            className="text-fg-faint hover:text-fg hover:bg-raised ml-auto rounded-sm p-1 transition-colors duration-120"
           >
-            {collapsed ? (
-              <PanelLeftOpen className="h-3.5 w-3.5" />
-            ) : (
-              <PanelLeftClose className="h-3.5 w-3.5" />
-            )}
+            <PanelLeftClose className="h-3.5 w-3.5" />
           </button>
         ) : null}
       </div>
+      {!locked && collapsed ? (
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label="Expand navigation"
+          className="text-fg-faint hover:text-fg hover:bg-raised mx-auto mt-2 rounded-sm p-1.5 transition-colors duration-120"
+        >
+          <PanelLeftOpen className="h-3.5 w-3.5" />
+        </button>
+      ) : null}
 
-      <div className="flex flex-1 flex-col gap-0.5 overflow-y-auto p-2">
+      <div className={cx("flex flex-1 flex-col gap-0.5 overflow-y-auto py-2", collapsed ? "px-1.5" : "px-2")}>
         {ITEMS.map((item) => {
           const showGroup = !collapsed && item.group && item.group !== lastGroup;
           lastGroup = item.group;
@@ -164,8 +170,11 @@ function RailLink({
   active: boolean;
 }) {
   const Icon = item.icon;
-  const base =
-    "group flex items-center gap-2.5 rounded px-2 py-1.5 text-[12.5px] transition-colors duration-100";
+  const base = cx(
+    "group relative flex items-center rounded text-[12.5px]",
+    "transition-colors duration-120 ease-[var(--ease-out)]",
+    collapsed ? "h-8 w-8 justify-center" : "gap-2.5 px-2 py-1.5",
+  );
 
   if (!item.ready) {
     return (
@@ -174,7 +183,7 @@ function RailLink({
         aria-disabled
         className={cx(base, "text-fg-faint/60 cursor-not-allowed")}
       >
-        <Icon className="h-3.5 w-3.5 shrink-0" />
+        <Icon className="h-[15px] w-[15px] shrink-0" />
         {!collapsed && (
           <>
             <span className="truncate">{item.label}</span>
@@ -194,11 +203,16 @@ function RailLink({
       className={cx(
         base,
         active
-          ? "bg-accent-bg text-accent"
+          ? "bg-accent-bg text-accent font-medium"
           : "text-fg-muted hover:bg-raised hover:text-fg",
       )}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" />
+      {/* A 2px edge marker, so the active destination is findable without
+          relying on the accent fill alone. */}
+      {active ? (
+        <span className="bg-accent absolute top-1/2 -left-2 h-4 w-[2px] -translate-y-1/2 rounded-r" />
+      ) : null}
+      <Icon className="h-[15px] w-[15px] shrink-0" />
       {!collapsed && <span className="truncate">{item.label}</span>}
     </NavLink>
   );

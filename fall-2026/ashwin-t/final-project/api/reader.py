@@ -25,6 +25,7 @@ PROJECT_ROOT = gate.PROJECT_ROOT
 
 RUNS_DIR = os.path.join("evidence", "runs")
 CATALOGUE = os.path.join("faults", "catalogue.json")
+RUN_MANIFEST = os.path.join("eval", "RUN-MANIFEST.json")
 GATE_LOG = os.path.join("evidence", "approvals", "gate-log.jsonl")
 RESULTS_DIR = "results"
 CONTROLLED_FAILURE_DIR = os.path.join("evidence", "controlled-failure")
@@ -106,6 +107,76 @@ def scenario_index(root: Any = None) -> Dict[str, Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+def run_selection(root: Any = None) -> Dict[str, Any]:
+    """Which runs were SELECTED for the evaluation, and which were not.
+
+    Read from eval/RUN-MANIFEST.json, which is the declaration, rather than
+    inferred from what happens to be on disk.  The distinction matters and is
+    easy to lose: there are eighteen run folders under evidence/runs/ and
+    eighteen scenarios in faults/catalogue.json, and those two eighteens are
+    NOT the same eighteen.  Eleven runs are selected (dev split, experiment A,
+    agent arm); seven are preserved development attempts, failures and the
+    gate demonstration, each excluded here with a stated reason.  Seven
+    held-out scenarios have no run at all.
+
+    A UI that shows the run list without this is showing a development log
+    labelled as an evaluation.
+    """
+    path = os.path.join(_root(root), RUN_MANIFEST)
+    data = _maybe_json(path)
+    if not isinstance(data, Mapping):
+        return {
+            "available": False,
+            "detail": "no %s; every run is shown as UNDECLARED" % RUN_MANIFEST,
+            "frozen": None,
+            "by_run": {},
+            "counts": {"selected": 0, "excluded": 0, "undeclared": 0},
+        }
+
+    by_run: Dict[str, Dict[str, Any]] = {}
+    for entry in data.get("entries") or []:
+        if not isinstance(entry, Mapping):
+            continue
+        run_id = entry.get("run_id")
+        if isinstance(run_id, str):
+            by_run[run_id] = {
+                "status": "selected",
+                "scenario_id": entry.get("scenario_id"),
+                "arm": entry.get("arm"),
+                "experiment": entry.get("experiment"),
+                "reason": None,
+            }
+    for entry in data.get("excluded") or []:
+        if not isinstance(entry, Mapping):
+            continue
+        run_id = entry.get("run_id")
+        if isinstance(run_id, str):
+            by_run[run_id] = {
+                "status": "excluded",
+                "scenario_id": entry.get("scenario_id"),
+                "arm": None,
+                "experiment": None,
+                "reason": entry.get("reason"),
+            }
+
+    on_disk = run_ids(root)
+    undeclared = [r for r in on_disk if r not in by_run]
+    return {
+        "available": True,
+        "manifest_version": data.get("manifest_version"),
+        "policy": data.get("policy"),
+        "frozen": data.get("frozen"),
+        "note": data.get("note"),
+        "by_run": by_run,
+        "undeclared": undeclared,
+        "counts": {
+            "selected": sum(1 for v in by_run.values() if v["status"] == "selected"),
+            "excluded": sum(1 for v in by_run.values() if v["status"] == "excluded"),
+            "undeclared": len(undeclared),
+        },
+    }
+
+
 def run_ids(root: Any = None) -> List[str]:
     base = os.path.join(_root(root), RUNS_DIR)
     if not os.path.isdir(base):
@@ -117,8 +188,15 @@ def run_ids(root: Any = None) -> List[str]:
     )
 
 
-def run_summary(run_id: str, root: Any = None) -> Dict[str, Any]:
-    """One row in the Investigations table.  Cheap: no evidence is read."""
+def run_summary(
+    run_id: str, root: Any = None, selection: Optional[Mapping[str, Any]] = None
+) -> Dict[str, Any]:
+    """One row in the Investigations table.  Cheap: no evidence is read.
+
+    ``selection`` is the index from :func:`run_selection`, passed in by
+    :func:`list_runs` so eighteen rows do not re-read one manifest eighteen
+    times.  Omitted, it is read here.
+    """
     folder = _run_folder(run_id, root)
     manifest = _read_json(os.path.join(folder, "manifest.json"), "manifest")
     config = _maybe_json(os.path.join(folder, "run-config.json")) or {}
@@ -177,7 +255,32 @@ def run_summary(run_id: str, root: Any = None) -> Dict[str, Any]:
             manifest.get("model_adapter"), config.get("model_requested")
         ),
         "scenario_provenance": provenance.scenario_provenance(scenario),
+        # Whether this run counts for the evaluation, declared not inferred.
+        # UNDECLARED is a real state and is shown as one: a run on disk that
+        # the manifest neither selects nor excludes is an unanswered question,
+        # not a selected run.
+        "selection": _selection_for(run_id, root, selection),
     }
+
+
+def _selection_for(
+    run_id: str, root: Any, selection: Optional[Mapping[str, Any]]
+) -> Dict[str, Any]:
+    index = selection if selection is not None else run_selection(root)
+    entry = (index.get("by_run") or {}).get(run_id)
+    if entry is None:
+        return {
+            "status": "undeclared",
+            "scenario_id": None,
+            "arm": None,
+            "experiment": None,
+            "reason": (
+                "not named in %s. A run on disk is not an evaluation result until "
+                "the manifest says which scenario it answers." % RUN_MANIFEST
+            ),
+            "counts_toward_evaluation": False,
+        }
+    return dict(entry, counts_toward_evaluation=entry["status"] == "selected")
 
 
 def _gate_refusal_reason(run_id: str, root: Any = None) -> Optional[str]:
@@ -209,10 +312,11 @@ def _model_seconds(folder: str) -> Optional[float]:
 
 
 def list_runs(root: Any = None) -> List[Dict[str, Any]]:
+    selection = run_selection(root)
     out = []
     for run_id in run_ids(root):
         try:
-            out.append(run_summary(run_id, root))
+            out.append(run_summary(run_id, root, selection))
         except NotFound as exc:
             out.append({"run_id": run_id, "unreadable": str(exc)})
     return out
@@ -354,6 +458,62 @@ def run_evidence(run_id: str, root: Any = None) -> Dict[str, Any]:
         "uncited": sum(1 for r in out if not r["cited"]),
         "by_kind": kinds,
         "by_level": levels,
+        # WHAT WAS THERE, beside what was taken.
+        #
+        # A reviewer of dev-stale-cache-01-live-06 observed that the agent
+        # "missed all 39 warning-level records". That is not visible from
+        # the collected evidence alone -- all 50 log records it collected
+        # are `info`, so the console would have shown "warnings: 0" and a
+        # reader would have concluded there were none. There are 39.
+        #
+        # So the run folder's own logs are counted too. The gap between the
+        # two columns is the agent's reading, and it is the kind of thing a
+        # console exists to make visible rather than leave to someone who
+        # thinks to grep.
+        "available": _available_levels(folder),
+    }
+
+
+def _available_levels(folder: str) -> Dict[str, Any]:
+    """Level histogram of the log files in the run folder, read fresh.
+
+    Counts lines on disk; it does not consult evidence.json. A record the
+    agent never collected is exactly what this is for.
+    """
+    logs_dir = os.path.join(folder, "logs")
+    levels: Dict[str, int] = {}
+    files = 0
+    total = 0
+    if os.path.isdir(logs_dir):
+        for name in sorted(os.listdir(logs_dir)):
+            if not name.endswith(".log"):
+                continue
+            files += 1
+            try:
+                with open(os.path.join(logs_dir, name), "r", encoding="utf-8") as handle:
+                    for line in handle:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        total += 1
+                        try:
+                            parsed = json.loads(line)
+                            level = parsed.get("level") if isinstance(parsed, Mapping) else None
+                        except ValueError:
+                            level = None
+                        key = str(level).lower() if isinstance(level, str) else "info"
+                        levels[key] = levels.get(key, 0) + 1
+            except OSError:
+                continue
+    return {
+        "log_files": files,
+        "log_lines": total,
+        "by_level": levels,
+        "note": (
+            "Log lines present in the run folder, counted from disk. The "
+            "agent chose which of these to collect; the difference between "
+            "this and by_level above is what it did not read."
+        ),
     }
 
 
@@ -677,6 +837,110 @@ def gate_log(root: Any = None) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# approvals -- every decision a person has made, and what became of it
+# ---------------------------------------------------------------------------
+
+
+def approvals(root: Any = None) -> Dict[str, Any]:
+    """Every approval in the gate log, with its current standing.
+
+    FOUR STANDINGS, and the fourth is the one this endpoint exists for:
+
+      live        approved, fingerprint still matches, window still open
+      expired     approved, but the window closed before release
+      invalidated approved, but the evidence moved; release refuses
+      spent       already refused at release for a changed fingerprint
+
+    ``spent`` is permanent (C-015).  Restoring the evidence puts the live
+    fingerprint back where it was and the approval STILL does not work,
+    because a signature is bound to the state it was given, and a person
+    looking again is the only thing that can replace a person looking.
+    A console that showed a spent approval as merely "invalidated" would
+    imply it could come back.
+
+    Read-only throughout: ``gate.approval_is_spent`` reads the append-only
+    log and ``gate._assemble`` returns a refusal rather than raising one, so
+    asking these questions writes nothing.
+    """
+    log = gate_log(root)
+    out: List[Dict[str, Any]] = []
+    for entry in log["entries"]:
+        if entry.get("event") != "approve":
+            continue
+        run_id = entry.get("run_id")
+        approval_id = entry.get("approval_id")
+        record: Dict[str, Any] = {
+            "approval_id": approval_id,
+            "run_id": run_id,
+            "proposal_id": entry.get("proposal_id"),
+            "approver": entry.get("approver"),
+            "statement": entry.get("statement"),
+            "at": entry.get("at"),
+            "fingerprint": entry.get("fingerprint"),
+        }
+        spent = False
+        if isinstance(run_id, str) and isinstance(approval_id, str):
+            try:
+                spent = bool(gate.approval_is_spent(run_id, approval_id, root=_root(root)))
+            except Exception:  # noqa: BLE001 -- an unreadable log is not a crash
+                spent = False
+        record["spent"] = spent
+
+        state = None
+        if isinstance(run_id, str):
+            try:
+                state = gate_state(run_id, root)
+            except Exception:  # noqa: BLE001
+                state = None
+        matches = None if state is None else state.get("matches")
+        window = (state or {}).get("window") or {}
+        # The person's own words live in the approval record, not the log
+        # line. They are the point of the whole mechanism and are shown
+        # verbatim, never summarised.
+        signed = (state or {}).get("approval") or {}
+        if signed.get("approval_id") == approval_id:
+            record["statement"] = signed.get("statement") or record["statement"]
+            record["approver"] = signed.get("approver") or record["approver"]
+        record["fingerprint_matches"] = matches
+        record["changed"] = (state or {}).get("changed") or []
+        record["window_state"] = window.get("state")
+        record["window_expires_at"] = window.get("expires_at")
+
+        if spent:
+            standing = "spent"
+        elif matches is False:
+            standing = "invalidated"
+        elif window.get("state") == "expired":
+            standing = "expired"
+        elif matches is True:
+            standing = "live"
+        else:
+            standing = "unknown"
+        record["standing"] = standing
+        record["permanent"] = standing == "spent"
+        out.append(record)
+
+    releases = [e for e in log["entries"] if e.get("event") == "release"]
+    refusals = [e for e in log["entries"] if e.get("event") == "refused"]
+    return {
+        "approvals": out,
+        "total": len(out),
+        "by_standing": {
+            key: sum(1 for a in out if a["standing"] == key)
+            for key in ("live", "invalidated", "spent", "expired", "unknown")
+        },
+        "releases": len(releases),
+        "refusals": len(refusals),
+        "refusal_reasons": sorted({str(e.get("step")) for e in refusals if e.get("step")}),
+        "note": (
+            "Approval happens in the terminal, never here. This adapter has no "
+            "write path: it reports decisions a person already made, read from "
+            "the append-only gate log."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
 # evaluation -- a frozen report, never a harness invocation
 # ---------------------------------------------------------------------------
 
@@ -711,17 +975,35 @@ def overview(root: Any = None) -> Dict[str, Any]:
     runs = list_runs(root)
     log = gate_log(root)
     scenarios = catalogue(root)
+    selection = run_selection(root)
     stops: Dict[str, int] = {}
     for run in runs:
         stops[run.get("stop_reason")] = stops.get(run.get("stop_reason"), 0) + 1
     evaluation_state = evaluation(root)["provenance"]["state"]
+    covered = {
+        (run.get("selection") or {}).get("scenario_id")
+        for run in runs
+        if (run.get("selection") or {}).get("status") == "selected"
+    }
+    covered.discard(None)
     return {
         "api_version": API_VERSION,
+        # THE TWO EIGHTEENS ARE DIFFERENT EIGHTEENS. There are 18 scenarios in
+        # the catalogue and 18 run folders on disk, and the coincidence has
+        # already misled one reader of this dashboard. `runs` counts folders.
+        # `runs_selected` counts the ones the manifest says answer a scenario.
+        # `scenarios_with_a_selected_run` counts scenarios, and is the only one
+        # of the three that may ever be read as evaluation coverage.
         "counts": {
             "scenarios": len(scenarios),
             "scenarios_dev": sum(1 for s in scenarios if s.get("split") == "dev"),
             "scenarios_held_out": sum(1 for s in scenarios if s.get("split") == "held-out"),
+            "scenarios_with_a_selected_run": len(covered),
+            "scenarios_with_no_run": len(scenarios) - len(covered),
             "runs": len(runs),
+            "runs_selected": selection["counts"]["selected"],
+            "runs_excluded": selection["counts"]["excluded"],
+            "runs_undeclared": selection["counts"]["undeclared"],
             "runs_live": sum(1 for r in runs if (r.get("provenance") or {}).get("live")),
             "runs_replay": sum(
                 1 for r in runs if (r.get("provenance") or {}).get("live") is False
@@ -731,6 +1013,26 @@ def overview(root: Any = None) -> Dict[str, Any]:
             "refusals": sum(v for k, v in log["counts"].items() if str(k).startswith("refused")),
         },
         "stop_reasons": stops,
+        "selection": {
+            "available": selection["available"],
+            "frozen": selection.get("frozen"),
+            "manifest": RUN_MANIFEST,
+            "policy": selection.get("policy"),
+            "note": (
+                "%d run folders on disk; %d selected as evaluation results, %d "
+                "preserved and excluded with a reason, %d undeclared. %d of %d "
+                "catalogue scenarios have a selected run. The run list is a "
+                "development history, not the evaluation set."
+                % (
+                    len(runs),
+                    selection["counts"]["selected"],
+                    selection["counts"]["excluded"],
+                    selection["counts"]["undeclared"],
+                    len(covered),
+                    len(scenarios),
+                )
+            ),
+        },
         "not_measured": _not_measured(root, evaluation_state),
     }
 

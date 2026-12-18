@@ -509,3 +509,141 @@ the suite had assumed away.
 byte-identical before and after the whole suite · production build 344 kB JS (107 kB gzipped).
 
 Screenshots in [docs/screenshots/](screenshots/).
+
+---
+
+## 11. As built — the refinement and Phase 2, 2026-12-17 (later)
+
+Written after the supervisor reviewed Phase 1 and asked for a distinctive, premium interface
+before the design went across every screen, plus the five remaining screens. Everything below is
+what shipped, including the places where his direction and the project's constraints pulled
+against each other.
+
+### The brand
+
+`web/src/components/Logo.tsx`. Three stacked bars read as a trace waterfall; the middle one is
+cut short, drawn in the accent colour, and carries a filled dot — one span, singled out, cited.
+Two brackets enclose it: the case. The whole product in one glyph, drawn on a 16-unit grid
+with 1.5-unit strokes so it holds at 16px, which is the only size that matters in a rail.
+
+It is drawn rather than borrowed. Nothing in it is another observability tool's mark with the
+colours changed, which was the specific failure mode worth avoiding given the named references.
+
+The wordmark is **TraceCase** in Geist 13.5px semibold with a tracked `console` beside it, and it
+appears in exactly one place.
+
+### What changed in the visual system
+
+| | before | after | why |
+|---|---|---|---|
+| surfaces | 4 steps | **5** — `sunken` added | raw payloads and log context needed a well, not another panel |
+| `--color-fg-muted` | `#9aa1a9` | **`#b0b6be`** | secondary text read as disabled; it is now a real second level |
+| `--color-fg-faint` | `#686e76` | **`#7b828b`** | reserved for labels and metadata, never for a sentence |
+| `--color-bg` | `#0a0b0d` | **`#08090b`** | one more step between the page and a panel |
+| accent | `#2e7dff` | **`#3b82f6`** | less purple under the raised foreground |
+| state colours | 3 | **4** — `spent` (`#a78bfa`) added | see below; spent needed a colour nothing else uses |
+| rail | 224 / 56 px | **216 / 52 px** | a little back for the content column |
+
+New component classes: `.well`, `.row` (hover by surface, never by movement — a dense list that
+shifts under the pointer is noise), `.stat-value`, `.tnum`, `.rise`, `.pulse-line`.
+
+### The outcome vocabulary, decided in one place
+
+`web/src/lib/outcome.ts`, and this is the part worth defending. The console shows a run's state
+in four places. If each read `stop_reason` and `has_proposal` for itself they would disagree
+within a week, and each would look reasonable alone. So one function decides, and
+`web/src/test/outcome.test.ts` pins the four distinctions that collapse most easily:
+
+- **concluded is not gate-ready.** The agent reaching a diagnosis and the gate accepting it are
+  different events. Three dev runs concluded and were then refused.
+- **abstained is not failed.** Three held-out scenarios are recorded unanswerable precisely so an
+  abstention can be correct. It is rendered in the verified colour, not a warning colour.
+- **invalidated is not spent.** C-015. "Invalidated" sounds temporary. Spent is permanent.
+- **a run folder is not an evaluation result.** See below.
+
+Status badges: Gate-ready · Refused by gate · Concluded · Abstained · Out of steps · Out of time ·
+Tool error, plus Evaluation run · Development record · Undeclared, plus Live · Invalidated ·
+Spent · Expired · Released on approvals.
+
+### The eighteen that are not the same eighteen
+
+The supervisor's correction: *"The 18 historical investigation records must not be presented as
+the 18 evaluation scenarios."* He was right and the fix is in the backend, not the styling —
+a label the UI invents is a label the UI can get wrong.
+
+`api/reader.run_selection()` reads `eval/RUN-MANIFEST.json` and gives every run one of three
+declared states. `run_summary` carries it on every row; `overview` reports `runs`,
+`runs_selected`, `runs_excluded`, `runs_undeclared` and `scenarios_with_a_selected_run` as
+separate counts and will not let them be confused. **Absence of the manifest marks every run
+`undeclared`, never `selected`** — the failure had to be safe in the right direction.
+
+Eleven selected, seven preserved development records each with its stated reason, seven
+catalogue scenarios with no run at all. Six tests in `tests/test_api.py` and four in
+`e2e/console.spec.ts` fail if any of that silently merges again.
+
+### Investigations, rebuilt
+
+Metrics strip of six figures in place of the summary sentence. Search over run id, scenario,
+title, family, diagnosis and action, focused with `/`. Two segmented filters: scope
+(all / evaluation / development) and result. Sort by start, steps, evidence or wall time.
+
+The table became a two-line list. **The outcome is now in the first 200 pixels**; the old table
+put it past the right edge where a reader had to scroll to learn whether the run worked. Scenario
+titles render in full — they were being clipped mid-clause. `e2e` asserts
+`scrollWidth - innerWidth <= 0` at 1440 so this cannot regress.
+
+### Evidence explorer, and a finding it is built around
+
+The supervisor observed that the agent *"missed all 39 warning-level records"*. The console as
+built could not have shown that: all 50 log records the agent collected are `info`, so a page
+reporting collected evidence would have said "warnings: 0" and a reader would have concluded
+there were none. There are 39.
+
+So `run_evidence` now returns `available` — the level histogram of the log files in the run
+folder, counted from disk, beside the histogram of what was collected. The page reads
+**"0 / 39 warning records read · 39 never collected"**. The gap between the two columns is the
+agent's reading, and it is the kind of thing a console exists to make visible rather than leave
+to somebody who thinks to grep.
+
+### Approvals
+
+`GET /api/approvals`, derived from the append-only log, with four standings and the fourth is
+why it exists: **spent**. It gets the purple nothing else uses, a sentence saying it can never be
+used again, and the reason — restoring the evidence puts the fingerprint back and the approval
+still fails, because a signature is bound to the state it was given.
+
+The page cannot approve anything and says so. Moving approval into a browser would mean
+reimplementing the gate's checks where a fetch could bypass them.
+
+The reviewer's statement is quoted verbatim, never summarised.
+
+### Audit history, Evaluation, Overview
+
+**Audit history** shows all 22 gate events, newest first, with the four flagged entries kept and
+their annotations and contract references shown. There is no delete affordance and the page says
+why: *a log that gets tidied when its contents are inconvenient is worth nothing.*
+
+**Evaluation** reads `results/dev-A.json`, generated today. Three panels that never touch: one
+real number (18/18 citations verified), two hatched `UNSCORED` chips with no digit anywhere near
+them. The missing baseline arm gets its own section stating it is the largest gap in the
+evaluation rather than being omitted. An e2e test asserts exactly two `span.unscored` on the page.
+
+**Overview** gives "Not measured" the same space as the figures, above the fold.
+
+### What I did not do
+
+- **No approval, release or restore button**, anywhere. The adapter still has zero write
+  endpoints and `tests/test_api.py` still asserts every non-GET verb returns 405 before routing.
+- **No change to evaluation logic, the frozen prompt, the rubric or any historical evidence.**
+  The only files under `evidence/` that changed are two measurement files I wrote in
+  `evidence/context/`; `evidence/runs/`, the gate log, the approvals and the controlled-failure
+  store are byte-identical, checked by subtree digest.
+- **No fabricated metric.** Every number on every screen comes from a file on disk.
+
+### Verified
+
+- `npx tsc -b --noEmit` clean · `npx vitest run` **37 passed** · `npx playwright test` **31 passed**
+- Full-page screenshots at **1440px and 1024px** for all seven screens in `docs/screenshots/`,
+  captured by `e2e/shots.spec.ts`, which also asserts no horizontal scroll at either width.
+- `python3 -m unittest` **916 passed** · `scripts/verify_suite.py` OK · `scripts/claimcheck.py`
+  0 broken links.

@@ -8,14 +8,18 @@
 
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import type {
+  ApprovalsPayload,
   ControlledFailure,
+  EvaluationPayload,
   EvidencePayload,
+  GateLogPayload,
   GatePayload,
   Health,
   Overview,
   ResolvedEvidence,
   RunDetail,
   RunSummary,
+  Scenario,
   StepsPayload,
 } from "./types";
 
@@ -131,5 +135,35 @@ export function useControlledFailure(runId: string | undefined, pollMs = 2000) {
     queryFn: () => get<ControlledFailure>(`/api/runs/${runId}/controlled-failure`),
     enabled: Boolean(runId),
     refetchInterval: pollMs,
+  });
+}
+
+export function useApprovals(pollMs = 4000) {
+  return useQuery<ApprovalsPayload, ApiError>({
+    queryKey: ["approvals"],
+    queryFn: () => get<ApprovalsPayload>("/api/approvals"),
+    refetchInterval: pollMs,
+  });
+}
+
+export function useGateLog() {
+  return useQuery<GateLogPayload, ApiError>({
+    queryKey: ["gate-log"],
+    queryFn: () => get<GateLogPayload>("/api/gate-log"),
+    refetchInterval: 4000,
+  });
+}
+
+export function useEvaluation() {
+  return useQuery<EvaluationPayload, ApiError>({
+    queryKey: ["evaluation"],
+    queryFn: () => get<EvaluationPayload>("/api/evaluation"),
+  });
+}
+
+export function useScenarios() {
+  return useQuery<{ scenarios: Scenario[] }, ApiError>({
+    queryKey: ["scenarios"],
+    queryFn: () => get<{ scenarios: Scenario[] }>("/api/scenarios"),
   });
 }

@@ -50,6 +50,17 @@ export interface Action {
   params?: Record<string, unknown>;
 }
 
+/** Whether a run counts for the evaluation. Declared in eval/RUN-MANIFEST.json. */
+export interface Selection {
+  status: "selected" | "excluded" | "undeclared";
+  scenario_id: string | null;
+  arm: string | null;
+  experiment: string | null;
+  /** Why an excluded run was excluded. Always present when status is excluded. */
+  reason: string | null;
+  counts_toward_evaluation: boolean;
+}
+
 export interface RunSummary {
   run_id: string;
   scenario_id: string | null;
@@ -79,6 +90,7 @@ export interface RunSummary {
   duration: Duration;
   provenance: AdapterProvenance;
   scenario_provenance: ScenarioProvenance;
+  selection: Selection;
   unreadable?: string;
 }
 
@@ -197,7 +209,15 @@ export interface EvidencePayload {
   cited: number;
   uncited: number;
   by_kind: Record<string, number>;
+  /** Levels among the records the agent COLLECTED. */
   by_level: Record<string, number>;
+  /** Levels among the log lines that were THERE. The gap is what it skipped. */
+  available: {
+    log_files: number;
+    log_lines: number;
+    by_level: Record<string, number>;
+    note: string;
+  };
 }
 
 export interface ResolvedEvidence {
@@ -284,6 +304,14 @@ export interface Overview {
   api_version: string;
   counts: Record<string, number>;
   stop_reasons: Record<string, number>;
+  /** The run list is a development history. This says so, in the payload. */
+  selection: {
+    available: boolean;
+    frozen: boolean | null;
+    manifest: string;
+    policy: string | null;
+    note: string;
+  };
   not_measured: { what: string; state: string; detail: string }[];
 }
 
@@ -294,4 +322,98 @@ export interface Health {
   project_root: string;
   runs: number;
   note: string;
+}
+
+/* ---------------------------------------------------------- phase 2 */
+
+export type Standing = "live" | "invalidated" | "spent" | "expired" | "unknown";
+
+export interface ApprovalRecord {
+  approval_id: string;
+  run_id: string;
+  proposal_id: string | null;
+  approver: string | null;
+  statement: string | null;
+  at: string | null;
+  fingerprint: string | null;
+  /** C-015: refused once at release for a changed fingerprint, permanently dead. */
+  spent: boolean;
+  fingerprint_matches: boolean | null;
+  changed: string[];
+  window_state: string | null;
+  window_expires_at: string | null;
+  standing: Standing;
+  permanent: boolean;
+}
+
+export interface ApprovalsPayload {
+  approvals: ApprovalRecord[];
+  total: number;
+  by_standing: Record<Standing, number>;
+  releases: number;
+  refusals: number;
+  refusal_reasons: string[];
+  note: string;
+}
+
+export interface GateLogEntry {
+  at?: string;
+  event?: string;
+  step?: string;
+  run_id?: string;
+  reason?: string;
+  [key: string]: unknown;
+  /** Kept, never removed. `see` points at the contract change that explains it. */
+  _annotation?: { kind: string; note: string; see?: string } | null;
+  _out_of_order?: boolean;
+}
+
+export interface GateLogPayload {
+  entries: GateLogEntry[];
+  total: number;
+  counts: Record<string, number>;
+  flagged: number;
+  note: string;
+}
+
+export interface Scenario {
+  scenario_id: string;
+  title: string;
+  family: string;
+  split: string;
+  answerable: boolean;
+  deliberate_failure: boolean;
+  true_cause?: string;
+  injector?: string;
+}
+
+export interface EvaluationPayload {
+  report: {
+    harness_version: string;
+    rubric_version: string;
+    split: string;
+    experiment: string;
+    freeze: Record<string, unknown>;
+    caveats: string[];
+    how_to_read: Record<string, unknown>;
+    problems: string[];
+    reportable_as_clean: boolean;
+    arms: Record<
+      string,
+      {
+        arm: string;
+        scenarios_in_set: number;
+        runs_found: number;
+        citation_validity: Record<string, unknown>;
+        claim_support: Record<string, unknown>;
+        diagnosis: Record<string, number>;
+        abstentions: Record<string, number>;
+        context_telemetry: Record<string, unknown>;
+        steps: Record<string, unknown>;
+        per_scenario: Record<string, unknown>[];
+      }
+    >;
+  } | null;
+  available: string[];
+  provenance: { state: string; path: string | null; note: string };
 }

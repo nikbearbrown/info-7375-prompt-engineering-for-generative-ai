@@ -1,0 +1,1430 @@
+{
+  "harness_version": "harness-v1",
+  "rubric_version": "rubric-v1",
+  "generated_at": null,
+  "split": "dev",
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "required_adapter": null,
+  "experiment": "A",
+  "scenario_set": [
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": true
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": true
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": false
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "split": "dev",
+      "answerable": true,
+      "deliberate_failure": true
+    }
+  ],
+  "how_to_read": {
+    "three_numbers_never_merged": [
+      "citation_validity: code, from the checker's citation_status",
+      "claim_support: a human, against eval/RUBRIC.md; this harness only reads labels",
+      "diagnosis: against the scenario's true_cause; human-adjudicated except for abstentions and rule D4"
+    ],
+    "no_headline_percentage": "correct, incorrect, abstained_correct, abstained_incorrect, unscored and no_run are separate counts and must be quoted separately",
+    "abstentions": "an abstention counts as CORRECT only on a scenario the catalogue marked answerable: false before tuning; on an answerable scenario it is never correct",
+    "baseline": "the baseline is the same model given the same logs, traces and deploys in one prompt, with no loop, no tools and no checker. It compares the whole agent workflow against a single-prompt read of the same evidence. It does NOT isolate the loop alone."
+  },
+  "caveats": [
+    "This set holds 11 scenario(s). One case moves any rate by 9.1 percentage points, so differences of a case or two between arms are noise. Read the separate counts, not a ratio.",
+    "Anything shown as 'unscored' has not been scored by anyone. It is not a pass.",
+    "The baseline has no checker, so it has no citation validity at all; 'unchecked' is not 'valid'."
+  ],
+  "arms": {
+    "agent": {
+      "arm": "agent",
+      "scenarios_in_set": 11,
+      "runs_found": 11,
+      "citation_validity": {
+        "claims_total": 18,
+        "verified": 18,
+        "missing": 0,
+        "mismatched": 0,
+        "uncited": 0,
+        "unreadable_status": 0,
+        "unchecked_claims": 0,
+        "runs_with_checker": 11,
+        "runs_without_checker": 0,
+        "status_sources": [
+          "agent.checker.verify()",
+          "no claims"
+        ],
+        "verified_over_all_claims": [
+          18,
+          18
+        ]
+      },
+      "claim_support": {
+        "supported": 0,
+        "partial": 0,
+        "unsupported": 0,
+        "unscorable": 0,
+        "unscored": 18,
+        "claims_total": 18,
+        "scored_over_total": [
+          0,
+          18
+        ],
+        "status": "unscored",
+        "source": "human labels in label files; never computed by this harness",
+        "label_files_used": []
+      },
+      "diagnosis": {
+        "correct": 0,
+        "incorrect": 0,
+        "parse_failure": 0,
+        "abstained_correct": 0,
+        "abstained_incorrect": 1,
+        "abstained_unscored": 0,
+        "unscored": 10,
+        "no_run": 0
+      },
+      "abstentions": {
+        "total": 1,
+        "on_unanswerable_scenarios_COUNT_AS_CORRECT": 0,
+        "on_answerable_scenarios_NEVER_CORRECT": 1,
+        "on_scenarios_with_no_answerable_flag": 0
+      },
+      "model": {
+        "adapters_that_served": [
+          "ollama"
+        ],
+        "live_model_calls": 66
+      },
+      "refused": {
+        "refused_tool_calls": 0,
+        "refused_tool_names": [],
+        "runs_that_exited_refused": 0
+      },
+      "steps": {
+        "runs_reporting_steps": 11,
+        "total_steps": 66,
+        "min": 6,
+        "max": 6,
+        "runs_that_hit_a_budget": 0,
+        "per_scenario": [
+          {
+            "scenario_id": "bad-config-deploy-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "bad-config-deploy-02",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "dependency-timeout-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "exhausted-connection-pool-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "exhausted-connection-pool-02",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "gc-pause-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "queue-backlog-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "queue-backlog-03",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "slow-query-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "stale-cache-01",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "stale-cache-02",
+            "steps_used": 6
+          }
+        ]
+      },
+      "context_telemetry": {
+        "runs_considered": 11,
+        "runs_with_telemetry": 11,
+        "runs_without_telemetry": 0,
+        "runs_without_telemetry_ids": [],
+        "runs_clean": 11,
+        "runs_truncated": 0,
+        "runs_truncation_unknown": 0,
+        "truncated_run_ids": [],
+        "truncation_unknown_run_ids": [],
+        "flagged_runs": [],
+        "arm_reportable_as_clean": true,
+        "clean_aggregate": {
+          "label": "clean runs only",
+          "runs": 11,
+          "run_ids": [
+            "dev-bad-config-deploy-01-a1",
+            "dev-bad-config-deploy-02-a1",
+            "dev-dependency-timeout-01-a1",
+            "dev-exhausted-connection-pool-01-a1",
+            "dev-exhausted-connection-pool-02-a1",
+            "dev-gc-pause-01-a1",
+            "dev-queue-backlog-01-a1",
+            "dev-queue-backlog-03-a1",
+            "dev-slow-query-01-a1",
+            "dev-stale-cache-01-a1",
+            "dev-stale-cache-02-a1"
+          ],
+          "prompt_tokens_max": 4373,
+          "prompt_tokens_mean": 3656.439,
+          "prompt_tokens_total": 241325,
+          "completion_tokens_total": 5536,
+          "prompt_chars_max": 11326,
+          "latency_s_total": 1549.474,
+          "latency_s_mean_per_run": 140.861,
+          "load_duration_s_total": 0.205847,
+          "prompt_eval_duration_s_total": 1246.61764,
+          "eval_duration_s_total": 273.264397,
+          "total_duration_s_total": 1547.356379,
+          "evidence_omitted_total": 382,
+          "evidence_omitted_ids": [
+            "ev-0001",
+            "ev-0002",
+            "ev-0003",
+            "ev-0004",
+            "ev-0005",
+            "ev-0006",
+            "ev-0007",
+            "ev-0008",
+            "ev-0009",
+            "ev-0010",
+            "ev-0011",
+            "ev-0012",
+            "ev-0013",
+            "ev-0014",
+            "ev-0015",
+            "ev-0016",
+            "ev-0018",
+            "ev-0019",
+            "ev-0020",
+            "ev-0022",
+            "ev-0023",
+            "ev-0025",
+            "ev-0026",
+            "ev-0028",
+            "ev-0029",
+            "ev-0030",
+            "ev-0031",
+            "ev-0033",
+            "ev-0034",
+            "ev-0035",
+            "ev-0036",
+            "ev-0038",
+            "ev-0039",
+            "ev-0042",
+            "ev-0043",
+            "ev-0044",
+            "ev-0045",
+            "ev-0047",
+            "ev-0048",
+            "ev-0049",
+            "ev-0055",
+            "ev-0056",
+            "ev-0057",
+            "ev-0058",
+            "ev-0059",
+            "ev-0060",
+            "ev-0061",
+            "ev-0062",
+            "ev-0063",
+            "ev-0064",
+            "ev-0065",
+            "ev-0066",
+            "ev-0067",
+            "ev-0068",
+            "ev-0069",
+            "ev-0070",
+            "ev-0071",
+            "ev-0074",
+            "ev-0075",
+            "ev-0076",
+            "ev-0077",
+            "ev-0078",
+            "ev-0079",
+            "ev-0080",
+            "ev-0081"
+          ],
+          "steps_with_telemetry": 66,
+          "note": "a field nothing recorded is null (unknown), never 0"
+        },
+        "including_flagged_aggregate": {
+          "label": "ALL runs with telemetry, flagged ones INCLUDED \u2014 not a result",
+          "runs": 11,
+          "run_ids": [
+            "dev-bad-config-deploy-01-a1",
+            "dev-bad-config-deploy-02-a1",
+            "dev-dependency-timeout-01-a1",
+            "dev-exhausted-connection-pool-01-a1",
+            "dev-exhausted-connection-pool-02-a1",
+            "dev-gc-pause-01-a1",
+            "dev-queue-backlog-01-a1",
+            "dev-queue-backlog-03-a1",
+            "dev-slow-query-01-a1",
+            "dev-stale-cache-01-a1",
+            "dev-stale-cache-02-a1"
+          ],
+          "prompt_tokens_max": 4373,
+          "prompt_tokens_mean": 3656.439,
+          "prompt_tokens_total": 241325,
+          "completion_tokens_total": 5536,
+          "prompt_chars_max": 11326,
+          "latency_s_total": 1549.474,
+          "latency_s_mean_per_run": 140.861,
+          "load_duration_s_total": 0.205847,
+          "prompt_eval_duration_s_total": 1246.61764,
+          "eval_duration_s_total": 273.264397,
+          "total_duration_s_total": 1547.356379,
+          "evidence_omitted_total": 382,
+          "evidence_omitted_ids": [
+            "ev-0001",
+            "ev-0002",
+            "ev-0003",
+            "ev-0004",
+            "ev-0005",
+            "ev-0006",
+            "ev-0007",
+            "ev-0008",
+            "ev-0009",
+            "ev-0010",
+            "ev-0011",
+            "ev-0012",
+            "ev-0013",
+            "ev-0014",
+            "ev-0015",
+            "ev-0016",
+            "ev-0018",
+            "ev-0019",
+            "ev-0020",
+            "ev-0022",
+            "ev-0023",
+            "ev-0025",
+            "ev-0026",
+            "ev-0028",
+            "ev-0029",
+            "ev-0030",
+            "ev-0031",
+            "ev-0033",
+            "ev-0034",
+            "ev-0035",
+            "ev-0036",
+            "ev-0038",
+            "ev-0039",
+            "ev-0042",
+            "ev-0043",
+            "ev-0044",
+            "ev-0045",
+            "ev-0047",
+            "ev-0048",
+            "ev-0049",
+            "ev-0055",
+            "ev-0056",
+            "ev-0057",
+            "ev-0058",
+            "ev-0059",
+            "ev-0060",
+            "ev-0061",
+            "ev-0062",
+            "ev-0063",
+            "ev-0064",
+            "ev-0065",
+            "ev-0066",
+            "ev-0067",
+            "ev-0068",
+            "ev-0069",
+            "ev-0070",
+            "ev-0071",
+            "ev-0074",
+            "ev-0075",
+            "ev-0076",
+            "ev-0077",
+            "ev-0078",
+            "ev-0079",
+            "ev-0080",
+            "ev-0081"
+          ],
+          "steps_with_telemetry": 66,
+          "note": "a field nothing recorded is null (unknown), never 0"
+        },
+        "per_run": [
+          {
+            "run_id": "dev-bad-config-deploy-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4299,
+            "prompt_tokens_mean": 3673.333,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11238,
+            "latency_s_total": 127.118,
+            "evidence_omitted_total": 21,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-bad-config-deploy-02-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4299,
+            "prompt_tokens_mean": 3680.333,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11243,
+            "latency_s_total": 125.788,
+            "evidence_omitted_total": 27,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-dependency-timeout-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4254,
+            "prompt_tokens_mean": 3629.167,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11169,
+            "latency_s_total": 150.983,
+            "evidence_omitted_total": 34,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-exhausted-connection-pool-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4297,
+            "prompt_tokens_mean": 3648.0,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11196,
+            "latency_s_total": 148.238,
+            "evidence_omitted_total": 26,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-exhausted-connection-pool-02-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4300,
+            "prompt_tokens_mean": 3675.833,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11326,
+            "latency_s_total": 145.956,
+            "evidence_omitted_total": 32,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-gc-pause-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4323,
+            "prompt_tokens_mean": 3671.0,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11278,
+            "latency_s_total": 144.52,
+            "evidence_omitted_total": 32,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-queue-backlog-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4335,
+            "prompt_tokens_mean": 3702.0,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11227,
+            "latency_s_total": 139.036,
+            "evidence_omitted_total": 27,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-queue-backlog-03-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4319,
+            "prompt_tokens_mean": 3675.667,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11259,
+            "latency_s_total": 136.691,
+            "evidence_omitted_total": 31,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-slow-query-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4373,
+            "prompt_tokens_mean": 3673.5,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11231,
+            "latency_s_total": 149.143,
+            "evidence_omitted_total": 35,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-stale-cache-01-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4258,
+            "prompt_tokens_mean": 3631.833,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11184,
+            "latency_s_total": 136.402,
+            "evidence_omitted_total": 32,
+            "model_errors": []
+          },
+          {
+            "run_id": "dev-stale-cache-02-a1",
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "steps_with_telemetry": 6,
+            "prompt_tokens_max": 4201,
+            "prompt_tokens_mean": 3560.167,
+            "input_token_ceiling": 7168,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11195,
+            "latency_s_total": 145.599,
+            "evidence_omitted_total": 85,
+            "model_errors": []
+          }
+        ],
+        "how_to_read": "clean_aggregate holds only runs in which NO step was truncated. A truncated run is never averaged into it. including_flagged_aggregate is diagnostic only and must not be quoted as a result. A null field means nothing recorded it; it does not mean zero.",
+        "problems": [],
+        "scenarios_not_cleanly_reportable": []
+      },
+      "reportable_as_clean": true,
+      "not_cleanly_reportable_scenarios": [],
+      "per_scenario": [
+        {
+          "scenario_id": "bad-config-deploy-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-bad-config-deploy-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-bad-config-deploy-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 1,
+            "verified": 1,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              1,
+              1
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 1,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 1,
+            "scored_over_total": [
+              0,
+              1
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "Redis timeout change likely caused validation failures",
+            "true_cause": "Deploy 2.11.0 set spring.redis.timeout from 2000ms to 50ms, so cache reads that take longer than 50ms abort and fall through to Postgres, tripling checkout latency."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4299,
+            "prompt_tokens_mean": 3673.333,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11238,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 127.118,
+            "evidence_omitted_total": 21,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "bad-config-deploy-02",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": true,
+          "run_id": "dev-bad-config-deploy-02-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-bad-config-deploy-02-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "a potential database issue due to recent deploy changes",
+            "true_cause": "Worker deploy 1.9.0 raised batch.chunk.size from 500 to 50000, so each ledger batch holds 50000 row locks in one transaction and blocks checkout writes once the batch backlog builds about forty minutes later; the storefront 3.1.0 deploy one minute before the first alert only changed static asset hashes and a Cache-Control header."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4299,
+            "prompt_tokens_mean": 3680.333,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11243,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 125.788,
+            "evidence_omitted_total": 27,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "dependency-timeout-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-dependency-timeout-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-dependency-timeout-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "504 gateway timeout due to recent TLS upgrade on payments-gateway",
+            "true_cause": "The payments-gateway 4.2.0 deploy enabled mTLS on /v2/authorize and the upstream now times out at the client's 5000ms budget, so after fifty failed calls the 'payments' circuit breaker opens and checkout returns 503."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4254,
+            "prompt_tokens_mean": 3629.167,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11169,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 150.983,
+            "evidence_omitted_total": 34,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "exhausted-connection-pool-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-exhausted-connection-pool-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-exhausted-connection-pool-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "timeout issue due to increased database connection pool size",
+            "true_cause": "Deploy 2.9.0 raised server.tomcat.threads.max from 40 to 200 without changing spring.datasource.hikari.maximum-pool-size, which stayed at 10, so request threads queue on the connection pool and time out after 30000ms."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4297,
+            "prompt_tokens_mean": 3648.0,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11196,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 148.238,
+            "evidence_omitted_total": 26,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "exhausted-connection-pool-02",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": true,
+          "run_id": "dev-exhausted-connection-pool-02-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-exhausted-connection-pool-02-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "database connection pool timeout",
+            "true_cause": "The streaming report export endpoint added in 5.1.0 never closes its JDBC connection, so leaked connections drain HikariPool-1 until acquisition times out; the alert line's 'Redis connection pool exhausted' wording comes from a shared alert template and the pool it names in its own fields is HikariPool-1."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4300,
+            "prompt_tokens_mean": 3675.833,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11326,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 145.956,
+            "evidence_omitted_total": 32,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "gc-pause-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-gc-pause-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-gc-pause-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "The recent deploy to the API service might have introduced a memory issue leading to increased GC pauses.",
+            "true_cause": "Deploy 2.13.0 removed the maximumSize bound from the in-process sessionCache, so the heap after collection climbs towards the 8192MB ceiling and G1 Full GCs of 1.8 to 4.7 seconds stop the world and produce the p99 latency spikes."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4323,
+            "prompt_tokens_mean": 3671.0,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11278,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 144.52,
+            "evidence_omitted_total": 32,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "queue-backlog-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-queue-backlog-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-queue-backlog-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 1,
+            "verified": 1,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              1,
+              1
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 1,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 1,
+            "scored_over_total": [
+              0,
+              1
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "a deploy introduced a change that affects connection handling",
+            "true_cause": "A record at orders.events partition 2 offset 918442 carries a discount_tier field the consumer cannot deserialize, and with no dead-letter queue configured the consumer restarts from the same committed offset forever, so the group makes no progress and lag grows."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4335,
+            "prompt_tokens_mean": 3702.0,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11227,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 139.036,
+            "evidence_omitted_total": 27,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "queue-backlog-03",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-queue-backlog-03-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-queue-backlog-03-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "auth issue introduced in the last deploy",
+            "true_cause": "Deploy 2.3.0 reduced the worker replica count from 4 to 1, so one consumer now owns all six partitions and the group's throughput no longer keeps up with the produce rate, which makes lag grow steadily."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4319,
+            "prompt_tokens_mean": 3675.667,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11259,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 136.691,
+            "evidence_omitted_total": 31,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "slow-query-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-slow-query-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-slow-query-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "no claims",
+            "claims_total": 0,
+            "verified": 0,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 0,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "status": "scored",
+            "per_claim": []
+          },
+          "diagnosis": {
+            "outcome": "abstained_incorrect",
+            "decided_by": "code (abstained on an answerable scenario)",
+            "abstained": true,
+            "abstention_reason": "stop_reason=insufficient_evidence",
+            "diagnosis": null,
+            "true_cause": "Migration V37__drop_unused_indexes.sql dropped idx_orders_customer_id, so select * from orders where customer_id = ? falls back to a sequential scan over 4118342 rows and takes about 2.4 seconds."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "insufficient_evidence",
+          "exit_code": 1,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4373,
+            "prompt_tokens_mean": 3673.5,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11231,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 149.143,
+            "evidence_omitted_total": 35,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "stale-cache-01",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": false,
+          "run_id": "dev-stale-cache-01-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-stale-cache-01-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "price cache TTL increased to 3600s in the last deploy",
+            "true_cause": "The worker updates the price of SKU-4821 in Postgres but the write path never evicts the price:SKU-4821 Redis key, so reads keep serving the pre-update 19.99 value until the 3600s TTL set in deploy 1.4.2 expires."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4258,
+            "prompt_tokens_mean": 3631.833,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11184,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 136.402,
+            "evidence_omitted_total": 32,
+            "note": null
+          }
+        },
+        {
+          "scenario_id": "stale-cache-02",
+          "split": "dev",
+          "answerable": true,
+          "deliberate_failure": true,
+          "run_id": "dev-stale-cache-02-a1",
+          "run_source": "/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/evidence/runs/dev-stale-cache-02-a1",
+          "citation_validity": {
+            "checked": true,
+            "status_source": "agent.checker.verify()",
+            "claims_total": 2,
+            "verified": 2,
+            "missing": 0,
+            "mismatched": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "unchecked_claims": 0,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "source": "no label file",
+            "label_file": null,
+            "scored_by": null,
+            "rubric_version": null,
+            "claims_total": 2,
+            "supported": 0,
+            "partial": 0,
+            "unsupported": 0,
+            "unscorable": 0,
+            "unscored": 2,
+            "scored_over_total": [
+              0,
+              2
+            ],
+            "status": "unscored",
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": null
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": null
+              }
+            ]
+          },
+          "diagnosis": {
+            "outcome": "unscored",
+            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "abstained": false,
+            "diagnosis": "redis-replica-3 decommissioning caused the service failure",
+            "true_cause": "The cache.invalidate.v2 feature flag shipped disabled in rollout 2.4.0, so the post-write eviction of inventory:SKU-7781 is skipped and reads serve the pre-restock count of 0; the continuous connection-refused errors come from a metrics exporter scraping the decommissioned redis-replica-3 and do not touch the read path, which uses redis-primary."
+          },
+          "steps_used": 6,
+          "step_budget": 8,
+          "stop_reason": "supported",
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "context_telemetry": {
+            "truncation_status": "none",
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "prompt_tokens_max": 4201,
+            "prompt_tokens_mean": 3560.167,
+            "input_token_ceiling": 7168,
+            "prompt_chars_max": 11195,
+            "prompt_char_budget": 12185,
+            "latency_s_total": 145.599,
+            "evidence_omitted_total": 85,
+            "note": null
+          }
+        }
+      ],
+      "problems": []
+    }
+  },
+  "problems": [
+    "baseline directory not found: /Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/results/baseline (baseline arm not reported)",
+    "no subset manifest (or no split) for 11 scenario(s): bad-config-deploy-01, bad-config-deploy-02, dependency-timeout-01, exhausted-connection-pool-01, exhausted-connection-pool-02, gc-pause-01, queue-backlog-01, queue-backlog-03, slow-query-01, stale-cache-01, stale-cache-02. They are in the combined totals but in no reporting group."
+  ],
+  "reportable_as_clean": true,
+  "not_cleanly_reportable": {}
+}

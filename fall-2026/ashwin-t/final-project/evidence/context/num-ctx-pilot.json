@@ -1,0 +1,572 @@
+{
+  "measured_at": "2026-12-17",
+  "purpose": "Does num_ctx 32768 run on this machine? The supervisor made it conditional on a development pilot. Every scenario here is in the dev split; no held-out scenario was run.",
+  "how": "TRACECASE_OLLAMA_NUM_CTX=<n> python3 -m agent run --run-dir faults/scenarios/<scenario> --adapter ollama --strict --evidence-root <a scratch directory>. Nothing was written into evidence/runs/; these are measurements, not evaluation results, and none of them is named in eval/RUN-MANIFEST.json.",
+  "peak_ollama_rss_bytes": {
+    "16384": 6276104192,
+    "32768": 6642073600
+  },
+  "memory_note": "Sampled with ps and /api/ps across runs 1 and 2. Memory is not the binding constraint at either context size.",
+  "unresolved": "Run 1 failed with three consecutive 240s deadline overruns and a fourth call reporting 1078s against a 240s deadline. Not reproduced in runs 3, 4 and 7. CPU starvation from other processes is the leading hypothesis and is NOT established. Recorded as unexplained.",
+  "runs": [
+    {
+      "n": "1",
+      "scenario_id": "stale-cache-02",
+      "num_ctx": 32768,
+      "input_token_ceiling": 31744,
+      "prompt_char_budget": 53964,
+      "per_call_timeout_s": 240.0,
+      "wall_s": 1609.5,
+      "stop_reason": "time_budget",
+      "exit_code": 1,
+      "steps": 4,
+      "model_errors": 3,
+      "any_step_truncated": false,
+      "model_s_sum": 1608.9,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 721,
+          "latency_s": 18.862,
+          "prompt_eval_s": 3.258527,
+          "eval_s": 10.249893,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "model_error",
+          "prompt_chars": 16308,
+          "prompt_tokens": null,
+          "latency_s": 271.359,
+          "prompt_eval_s": null,
+          "eval_s": null,
+          "call_deadline_s": 240.0,
+          "model_error": "timeout: the call exceeded its 240.0s wall-clock deadline"
+        },
+        {
+          "step": 3,
+          "tool": "model_error",
+          "prompt_chars": 16396,
+          "prompt_tokens": null,
+          "latency_s": 240.026,
+          "prompt_eval_s": null,
+          "eval_s": null,
+          "call_deadline_s": 240.0,
+          "model_error": "timeout: the call exceeded its 240.0s wall-clock deadline"
+        },
+        {
+          "step": 4,
+          "tool": "model_error",
+          "prompt_chars": 16484,
+          "prompt_tokens": null,
+          "latency_s": 1078.642,
+          "prompt_eval_s": null,
+          "eval_s": null,
+          "call_deadline_s": 240.0,
+          "model_error": "timeout: the call exceeded its 240.0s wall-clock deadline"
+        }
+      ]
+    },
+    {
+      "n": "2",
+      "scenario_id": "stale-cache-02",
+      "num_ctx": 16384,
+      "input_token_ceiling": 15360,
+      "prompt_char_budget": 26112,
+      "per_call_timeout_s": 240.0,
+      "wall_s": 216.43,
+      "stop_reason": "supported",
+      "exit_code": 0,
+      "steps": 6,
+      "model_errors": 0,
+      "any_step_truncated": false,
+      "model_s_sum": 216.1,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 721,
+          "latency_s": 8.584,
+          "prompt_eval_s": 3.149563,
+          "eval_s": 2.675806,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "read_deploys",
+          "prompt_chars": 16308,
+          "prompt_tokens": 6620,
+          "latency_s": 35.84,
+          "prompt_eval_s": 31.162901,
+          "eval_s": 4.627208,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 3,
+          "tool": "query_traces",
+          "prompt_chars": 16730,
+          "prompt_tokens": 6790,
+          "latency_s": 39.893,
+          "prompt_eval_s": 34.17203,
+          "eval_s": 5.582086,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 4,
+          "tool": "read_logs",
+          "prompt_chars": 17339,
+          "prompt_tokens": 7067,
+          "latency_s": 40.346,
+          "prompt_eval_s": 35.578549,
+          "eval_s": 4.533536,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 5,
+          "tool": "read_deploys",
+          "prompt_chars": 17698,
+          "prompt_tokens": 7176,
+          "latency_s": 45.436,
+          "prompt_eval_s": 40.171555,
+          "eval_s": 4.953883,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 6,
+          "tool": "conclude",
+          "prompt_chars": 18389,
+          "prompt_tokens": 7341,
+          "latency_s": 46.044,
+          "prompt_eval_s": 36.626231,
+          "eval_s": 9.233788,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        }
+      ]
+    },
+    {
+      "n": "3",
+      "scenario_id": "stale-cache-02",
+      "num_ctx": 32768,
+      "input_token_ceiling": 31744,
+      "prompt_char_budget": 53964,
+      "per_call_timeout_s": 1200.0,
+      "wall_s": 213.2,
+      "stop_reason": "supported",
+      "exit_code": 0,
+      "steps": 6,
+      "model_errors": 0,
+      "any_step_truncated": false,
+      "model_s_sum": 213.2,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 721,
+          "latency_s": 8.676,
+          "prompt_eval_s": 3.173167,
+          "eval_s": 2.545062,
+          "call_deadline_s": 1200.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "read_deploys",
+          "prompt_chars": 16308,
+          "prompt_tokens": 6620,
+          "latency_s": 38.387,
+          "prompt_eval_s": 32.546087,
+          "eval_s": 5.767064,
+          "call_deadline_s": 1200.0,
+          "model_error": null
+        },
+        {
+          "step": 3,
+          "tool": "query_traces",
+          "prompt_chars": 16730,
+          "prompt_tokens": 6790,
+          "latency_s": 39.994,
+          "prompt_eval_s": 34.072665,
+          "eval_s": 5.762491,
+          "call_deadline_s": 1200.0,
+          "model_error": null
+        },
+        {
+          "step": 4,
+          "tool": "read_logs",
+          "prompt_chars": 17339,
+          "prompt_tokens": 7067,
+          "latency_s": 39.19,
+          "prompt_eval_s": 35.279166,
+          "eval_s": 3.776626,
+          "call_deadline_s": 1200.0,
+          "model_error": null
+        },
+        {
+          "step": 5,
+          "tool": "read_deploys",
+          "prompt_chars": 17698,
+          "prompt_tokens": 7176,
+          "latency_s": 41.008,
+          "prompt_eval_s": 35.637225,
+          "eval_s": 5.064224,
+          "call_deadline_s": 1200.0,
+          "model_error": null
+        },
+        {
+          "step": 6,
+          "tool": "conclude",
+          "prompt_chars": 18389,
+          "prompt_tokens": 7341,
+          "latency_s": 45.978,
+          "prompt_eval_s": 36.952511,
+          "eval_s": 8.787829,
+          "call_deadline_s": 1200.0,
+          "model_error": null
+        }
+      ]
+    },
+    {
+      "n": "4",
+      "scenario_id": "stale-cache-02",
+      "num_ctx": 32768,
+      "input_token_ceiling": 31744,
+      "prompt_char_budget": 53964,
+      "per_call_timeout_s": 240.0,
+      "wall_s": 42.7,
+      "stop_reason": "supported",
+      "exit_code": 0,
+      "steps": 6,
+      "model_errors": 0,
+      "any_step_truncated": false,
+      "model_s_sum": 42.6,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 721,
+          "latency_s": 3.493,
+          "prompt_eval_s": 0.07441,
+          "eval_s": 2.680227,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "read_deploys",
+          "prompt_chars": 16308,
+          "prompt_tokens": 6620,
+          "latency_s": 6.753,
+          "prompt_eval_s": 0.062412,
+          "eval_s": 5.006557,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 3,
+          "tool": "query_traces",
+          "prompt_chars": 16730,
+          "prompt_tokens": 6790,
+          "latency_s": 7.522,
+          "prompt_eval_s": 0.063825,
+          "eval_s": 5.589445,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 4,
+          "tool": "read_logs",
+          "prompt_chars": 17339,
+          "prompt_tokens": 7067,
+          "latency_s": 5.889,
+          "prompt_eval_s": 0.064674,
+          "eval_s": 4.038032,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 5,
+          "tool": "read_deploys",
+          "prompt_chars": 17698,
+          "prompt_tokens": 7176,
+          "latency_s": 7.24,
+          "prompt_eval_s": 0.066693,
+          "eval_s": 4.82027,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 6,
+          "tool": "conclude",
+          "prompt_chars": 18389,
+          "prompt_tokens": 7341,
+          "latency_s": 11.695,
+          "prompt_eval_s": 0.060314,
+          "eval_s": 8.815177,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        }
+      ]
+    },
+    {
+      "n": "5",
+      "scenario_id": "queue-backlog-01",
+      "num_ctx": 32768,
+      "input_token_ceiling": 31744,
+      "prompt_char_budget": 53964,
+      "per_call_timeout_s": 240.0,
+      "wall_s": 208.9,
+      "stop_reason": "insufficient_evidence",
+      "exit_code": 1,
+      "steps": 6,
+      "model_errors": 0,
+      "any_step_truncated": false,
+      "model_s_sum": 208.7,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 718,
+          "latency_s": 5.521,
+          "prompt_eval_s": 2.953828,
+          "eval_s": 2.427973,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "query_traces",
+          "prompt_chars": 16663,
+          "prompt_tokens": 7028,
+          "latency_s": 39.868,
+          "prompt_eval_s": 35.479784,
+          "eval_s": 4.316545,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 3,
+          "tool": "query_traces",
+          "prompt_chars": 17268,
+          "prompt_tokens": 7279,
+          "latency_s": 39.804,
+          "prompt_eval_s": 36.179623,
+          "eval_s": 3.488896,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 4,
+          "tool": "query_traces",
+          "prompt_chars": 17590,
+          "prompt_tokens": 7359,
+          "latency_s": 40.922,
+          "prompt_eval_s": 36.499206,
+          "eval_s": 4.280947,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 5,
+          "tool": "read_deploys",
+          "prompt_chars": 17633,
+          "prompt_tokens": 7371,
+          "latency_s": 42.14,
+          "prompt_eval_s": 36.341405,
+          "eval_s": 5.514916,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 6,
+          "tool": "abstain",
+          "prompt_chars": 18398,
+          "prompt_tokens": 7623,
+          "latency_s": 40.443,
+          "prompt_eval_s": 37.806915,
+          "eval_s": 2.411657,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        }
+      ]
+    },
+    {
+      "n": "6",
+      "scenario_id": "queue-backlog-01",
+      "num_ctx": 16384,
+      "input_token_ceiling": 15360,
+      "prompt_char_budget": 26112,
+      "per_call_timeout_s": 240.0,
+      "wall_s": 215.1,
+      "stop_reason": "insufficient_evidence",
+      "exit_code": 1,
+      "steps": 6,
+      "model_errors": 0,
+      "any_step_truncated": false,
+      "model_s_sum": 214.9,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 718,
+          "latency_s": 8.873,
+          "prompt_eval_s": 3.339357,
+          "eval_s": 2.587535,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "query_traces",
+          "prompt_chars": 16663,
+          "prompt_tokens": 7028,
+          "latency_s": 39.564,
+          "prompt_eval_s": 35.135949,
+          "eval_s": 4.305249,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 3,
+          "tool": "query_traces",
+          "prompt_chars": 17268,
+          "prompt_tokens": 7279,
+          "latency_s": 41.059,
+          "prompt_eval_s": 37.184658,
+          "eval_s": 3.719694,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 4,
+          "tool": "query_traces",
+          "prompt_chars": 17590,
+          "prompt_tokens": 7359,
+          "latency_s": 41.961,
+          "prompt_eval_s": 37.365182,
+          "eval_s": 4.401959,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 5,
+          "tool": "read_deploys",
+          "prompt_chars": 17633,
+          "prompt_tokens": 7371,
+          "latency_s": 42.834,
+          "prompt_eval_s": 37.461582,
+          "eval_s": 5.207986,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 6,
+          "tool": "abstain",
+          "prompt_chars": 18398,
+          "prompt_tokens": 7623,
+          "latency_s": 40.617,
+          "prompt_eval_s": 38.244725,
+          "eval_s": 2.252927,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        }
+      ]
+    },
+    {
+      "n": "7",
+      "scenario_id": "stale-cache-02",
+      "num_ctx": 32768,
+      "input_token_ceiling": 31744,
+      "prompt_char_budget": 53964,
+      "per_call_timeout_s": 240.0,
+      "wall_s": 208.0,
+      "stop_reason": "supported",
+      "exit_code": 0,
+      "steps": 6,
+      "model_errors": 0,
+      "any_step_truncated": false,
+      "model_s_sum": 207.8,
+      "per_step": [
+        {
+          "step": 1,
+          "tool": "read_logs",
+          "prompt_chars": 2639,
+          "prompt_tokens": 721,
+          "latency_s": 8.23,
+          "prompt_eval_s": 3.191125,
+          "eval_s": 2.38956,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 2,
+          "tool": "read_deploys",
+          "prompt_chars": 16308,
+          "prompt_tokens": 6620,
+          "latency_s": 36.417,
+          "prompt_eval_s": 32.0824,
+          "eval_s": 4.307892,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 3,
+          "tool": "query_traces",
+          "prompt_chars": 16730,
+          "prompt_tokens": 6790,
+          "latency_s": 38.498,
+          "prompt_eval_s": 33.157548,
+          "eval_s": 5.146446,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 4,
+          "tool": "read_logs",
+          "prompt_chars": 17339,
+          "prompt_tokens": 7067,
+          "latency_s": 38.555,
+          "prompt_eval_s": 34.626072,
+          "eval_s": 3.775079,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 5,
+          "tool": "read_deploys",
+          "prompt_chars": 17698,
+          "prompt_tokens": 7176,
+          "latency_s": 39.898,
+          "prompt_eval_s": 35.096076,
+          "eval_s": 4.626163,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        },
+        {
+          "step": 6,
+          "tool": "conclude",
+          "prompt_chars": 18389,
+          "prompt_tokens": 7341,
+          "latency_s": 46.214,
+          "prompt_eval_s": 36.612579,
+          "eval_s": 9.287131,
+          "call_deadline_s": 240.0,
+          "model_error": null
+        }
+      ]
+    }
+  ]
+}

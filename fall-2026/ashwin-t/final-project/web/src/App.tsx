@@ -1,22 +1,32 @@
-import { Navigate, Route, Routes } from "react-router";
+import { Route, Routes } from "react-router";
 import { Shell } from "./components/Shell";
-import { Investigations } from "./pages/Investigations";
+import { Approvals } from "./pages/Approvals";
+import { AuditHistory } from "./pages/AuditHistory";
+import { Evaluation } from "./pages/Evaluation";
+import { Evidence } from "./pages/Evidence";
 import { Investigation } from "./pages/Investigation";
+import { Investigations } from "./pages/Investigations";
 import { NotBuilt } from "./pages/NotBuilt";
+import { Overview } from "./pages/Overview";
 
 export function App() {
   return (
     <Shell>
       <Routes>
-        <Route path="/" element={<Navigate to="/runs" replace />} />
+        <Route path="/" element={<Overview />} />
         <Route path="/runs" element={<Investigations />} />
         <Route path="/runs/:runId" element={<Investigation />} />
+        <Route path="/evidence" element={<Evidence />} />
+        <Route path="/evidence/:runId" element={<Evidence />} />
+        <Route path="/approvals" element={<Approvals />} />
+        <Route path="/audit" element={<AuditHistory />} />
+        <Route path="/evaluation" element={<Evaluation />} />
         <Route
           path="*"
           element={
             <NotBuilt
-              title="Not built yet"
-              detail="Phase 1 covers the investigations list and the investigation detail page. The evidence explorer, approval center, audit history, evaluation and overview are Phases 2 and 3."
+              title="No such page"
+              detail="The console has an overview, investigations, evidence, approvals, audit history and evaluation. Nothing else."
             />
           }
         />

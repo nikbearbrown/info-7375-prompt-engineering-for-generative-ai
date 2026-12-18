@@ -4,9 +4,19 @@ A read-only interface over the evidence this project already produces. Declared 
 [C-014](../docs/CONTRACT-CHANGES.md); the plan it was built from is
 [docs/FRONTEND-PLAN.md](../docs/FRONTEND-PLAN.md).
 
-**Phase 1 is what exists:** the investigations list and the investigation detail page. The
-evidence explorer, approval center, audit history, evaluation and overview are Phases 2 and 3,
-and the navigation shows them as not built rather than hiding them.
+**Seven screens, all built:** overview, investigations, investigation detail, evidence explorer,
+approvals, audit history and evaluation. Nothing in the navigation is a placeholder.
+
+Three things it will not do, by construction:
+
+- **It cannot write.** Zero write endpoints; every non-GET verb returns 405 before routing, and
+  the server refuses to bind anything but loopback. Approval and release are terminal commands
+  and stay there.
+- **It never runs the harness.** The evaluation screen reads a frozen JSON report from
+  `results/`. A number shown here was produced by a command somebody ran.
+- **It never invents a number.** Two of the project's three figures are human judgements nobody
+  has made; they render as a hatched `UNSCORED` chip with no digit anywhere near them, because
+  unscored is not a zero and not a pass.
 
 ## Running it
 
@@ -36,7 +46,9 @@ npm --prefix web run dev
 | `npm --prefix web run dev` | dev server on 5173, proxying `/api` |
 | `npm --prefix web run build` | typecheck and production build into `web/dist/` |
 | `npm --prefix web run typecheck` | TypeScript, strict, no emit |
-| `npm --prefix web test` | component tests (Vitest) |
+| `npm --prefix web test` | component and vocabulary tests (Vitest, 37) |
+| `npx --prefix web playwright test` | end-to-end against a live adapter (31) |
+| `npx --prefix web playwright test e2e/shots.spec.ts` | re-capture `docs/screenshots/` at 1440px and 1024px |
 
 The Python side is unaffected by all of it. `python3 -m unittest` passes with no Node installed.
 
@@ -53,6 +65,18 @@ pipe wearing a different hat. Same for `gate release` and for `tracecase change-
 
 The intended way to use this during the controlled failure is terminal on one side, browser on
 the other. The fingerprint strip polls every two seconds and reacts to what you type.
+
+## Four distinctions it exists to keep apart
+
+Decided once in `src/lib/outcome.ts` and pinned by `src/test/outcome.test.ts`, because four
+screens show a run's state and if each decided for itself they would disagree within a week:
+
+| | is not | because |
+|---|---|---|
+| **Concluded** | **Gate-ready** | the agent reaching a diagnosis and the gate accepting it are different events; three dev runs concluded and were refused |
+| **Abstained** | **Failed** | three held-out scenarios are recorded unanswerable so that an abstention can be the correct output |
+| **Invalidated** | **Spent** | invalidated sounds temporary; spent is permanent, and restoring the evidence does not revive it (C-015) |
+| **A run folder** | **An evaluation result** | eighteen folders, eighteen scenarios, eleven selected — three different numbers that look like one |
 
 ## What it refuses to render
 

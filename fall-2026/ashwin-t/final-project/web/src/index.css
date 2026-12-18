@@ -6,40 +6,53 @@
    offline; a UI that needed a CDN to render text would undercut it. */
 
 @theme {
-  /* Four surface steps. Depth comes from these, not from shadows. */
-  --color-bg: #0a0b0d;
-  --color-surface: #121316;
-  --color-raised: #17191d;
-  --color-overlay: #1c1f24;
-  --color-line: #24262b;
-  --color-line-strong: #31343a;
+  /* Five surface steps, each a real level in the hierarchy:
+       bg       the page
+       surface  a panel sitting on the page
+       raised   a row or control inside a panel
+       overlay  a drawer, a popover, a selected row
+       sunken   an inset well: code, log context, raw payloads
+     Depth comes from these and from one hairline. There are no shadows. */
+  --color-bg: #08090b;
+  --color-surface: #101114;
+  --color-raised: #16181c;
+  --color-overlay: #1b1e23;
+  --color-sunken: #0b0c0f;
+  --color-line: #212429;
+  --color-line-strong: #2f333a;
 
-  --color-fg: #e8eaed;
-  --color-fg-muted: #9aa1a9;
-  --color-fg-faint: #686e76;
+  /* Text. fg-muted was too close to fg-faint to carry a hierarchy, and
+     secondary text read as disabled. Both are raised; faint is now reserved
+     for labels and metadata, never for a sentence a reader has to read. */
+  --color-fg: #edeff2;
+  --color-fg-muted: #b0b6be;
+  --color-fg-faint: #7b828b;
 
   /* One accent. */
-  --color-accent: #2e7dff;
-  --color-accent-hover: #4c90ff;
-  --color-accent-bg: #2e7dff14;
-  --color-accent-line: #2e7dff40;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-bg: #3b82f614;
+  --color-accent-line: #3b82f645;
 
   /* State colours are earned: each means a thing the system computed. */
-  --color-verified: #2dd4a7;
-  --color-verified-bg: #2dd4a714;
-  --color-mismatch: #f0a020;
-  --color-mismatch-bg: #f0a02014;
-  --color-refused: #f0574e;
-  --color-refused-bg: #f0574e14;
+  --color-verified: #35d6a4;
+  --color-verified-bg: #35d6a414;
+  --color-mismatch: #f5a524;
+  --color-mismatch-bg: #f5a52414;
+  --color-refused: #f4635a;
+  --color-refused-bg: #f4635a14;
+  --color-spent: #a78bfa;
+  --color-spent-bg: #a78bfa14;
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 4px;
   --radius: 6px;
-  --radius-lg: 8px;
+  --radius-lg: 10px;
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.26, 0.64, 1);
 }
 
 @layer base {
@@ -54,8 +67,9 @@
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     font-feature-settings: "cv11", "ss01";
   }
   ::selection {
@@ -64,6 +78,7 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 1px;
+    border-radius: 3px;
   }
 
   /* Scrollbars that do not shout. */
@@ -76,20 +91,22 @@
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-line-strong);
-    border: 3px solid var(--color-bg);
+    border: 3px solid transparent;
+    background-clip: content-box;
     border-radius: 6px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-fg-faint);
+    background-clip: content-box;
   }
 }
 
 @layer components {
   /* A label above a block of data. 11px, uppercase, tracked. */
   .eyebrow {
-    font-size: 11px;
+    font-size: 10.5px;
     line-height: 1.2;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--color-fg-faint);
     font-weight: 500;
@@ -99,6 +116,14 @@
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
+  }
+
+  /* An inset well. Raw payloads, log context, prompt text — anything the
+     machine wrote that the reader is inspecting rather than reading. */
+  .well {
+    background: var(--color-sunken);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
   }
 
   /* UNSCORED is a visual state, never a number.
@@ -111,8 +136,8 @@
       -45deg,
       transparent,
       transparent 5px,
-      rgb(255 255 255 / 0.028) 5px,
-      rgb(255 255 255 / 0.028) 10px
+      rgb(255 255 255 / 0.03) 5px,
+      rgb(255 255 255 / 0.03) 10px
     );
     color: var(--color-fg-faint);
   }
@@ -121,6 +146,61 @@
     font-family: var(--font-mono);
     font-variant-ligatures: none;
     font-feature-settings: "zero" 1;
+    letter-spacing: -0.01em;
+  }
+
+  /* A row that responds to the pointer without moving. Movement on hover in
+     a dense table is noise; a surface change is enough. */
+  .row {
+    transition:
+      background-color 120ms var(--ease-out),
+      border-color 120ms var(--ease-out);
+  }
+  .row:hover {
+    background: var(--color-raised);
+  }
+
+  /* One number and its label. The metrics strip is built from these. */
+  .stat-value {
+    font-size: 21px;
+    line-height: 1.1;
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    color: var(--color-fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Used once, on the controlled-failure strip, to make a live mismatch
+     legible as movement rather than as a colour a reader has to decode. */
+  .pulse-line {
+    animation: pulse-line 2.4s var(--ease-out) infinite;
+  }
+  @keyframes pulse-line {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .rise {
+    animation: rise 220ms var(--ease-out) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 

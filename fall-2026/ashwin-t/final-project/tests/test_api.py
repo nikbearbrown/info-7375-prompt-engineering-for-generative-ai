@@ -534,5 +534,95 @@ class ProvenanceRules(unittest.TestCase):
         self.assertFalse(any(e["_out_of_order"] for e in provenance.annotate_gate_log(entries)))
 
 
+class TheTwoEighteensAreKeptApart(ServerCase):
+    """18 run folders and 18 catalogue scenarios are not the same 18.
+
+    A reader of the console asked, reasonably, whether the eighteen rows in
+    the run list were the eighteen evaluation scenarios.  They are not, and
+    nothing in the payload said so.  These tests fail if that becomes true
+    again.
+    """
+
+    def test_every_run_declares_whether_it_counts(self):
+        for run in self.get("/api/runs")["runs"]:
+            selection = run.get("selection")
+            self.assertIsNotNone(selection, run["run_id"])
+            self.assertIn(
+                selection["status"], {"selected", "excluded", "undeclared"}, run["run_id"]
+            )
+            self.assertIsInstance(selection["counts_toward_evaluation"], bool)
+
+    def test_an_excluded_run_says_why(self):
+        rows = {r["run_id"]: r for r in self.get("/api/runs")["runs"]}
+        excluded = [r for r in rows.values() if r["selection"]["status"] == "excluded"]
+        self.assertTrue(excluded, "the manifest excludes runs; none came through")
+        for run in excluded:
+            self.assertTrue(
+                (run["selection"]["reason"] or "").strip(),
+                "%s is excluded with no reason" % run["run_id"],
+            )
+            self.assertFalse(run["selection"]["counts_toward_evaluation"])
+
+    def test_the_gate_demonstration_run_is_not_an_evaluation_result(self):
+        """live-06 is the controlled-failure artifact. It must not be counted."""
+        run = self.get("/api/runs/" + LIVE_RUN)
+        self.assertEqual(run["selection"]["status"], "excluded")
+        self.assertFalse(run["selection"]["counts_toward_evaluation"])
+
+    def test_selected_runs_are_fewer_than_runs_on_disk(self):
+        counts = self.get("/api/overview")["counts"]
+        self.assertLess(counts["runs_selected"], counts["runs"])
+        self.assertEqual(
+            counts["runs"],
+            counts["runs_selected"] + counts["runs_excluded"] + counts["runs_undeclared"],
+        )
+
+    def test_scenario_coverage_is_counted_in_scenarios_not_runs(self):
+        counts = self.get("/api/overview")["counts"]
+        self.assertEqual(
+            counts["scenarios"],
+            counts["scenarios_with_a_selected_run"] + counts["scenarios_with_no_run"],
+        )
+        self.assertLessEqual(counts["scenarios_with_a_selected_run"], counts["scenarios"])
+
+    def test_held_out_scenarios_have_no_selected_run(self):
+        """If this ever fails, the held-out split has been run. It has not been."""
+        held = {
+            s["scenario_id"]
+            for s in self.get("/api/scenarios")["scenarios"]
+            if s.get("split") == "held-out"
+        }
+        selected = {
+            r["selection"]["scenario_id"]
+            for r in self.get("/api/runs")["runs"]
+            if r["selection"]["status"] == "selected"
+        }
+        self.assertEqual(held & selected, set())
+
+    def test_the_overview_says_the_run_list_is_not_the_evaluation_set(self):
+        note = self.get("/api/overview")["selection"]["note"]
+        self.assertIn("development history", note)
+        self.assertIn("not the evaluation set", note)
+
+
+class WithNoManifestNothingIsSelected(unittest.TestCase):
+    """Absence of the manifest must not read as 'everything counts'."""
+
+    def test_a_tree_without_a_manifest_marks_runs_undeclared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "evidence", "runs"))
+            index = reader.run_selection(tmp)
+            self.assertFalse(index["available"])
+            self.assertEqual(index["counts"]["selected"], 0)
+            self.assertIn("UNDECLARED", index["detail"])
+
+    def test_an_unlisted_run_is_undeclared_not_selected(self):
+        entry = reader._selection_for(
+            "some-run-nobody-declared", None, {"by_run": {}}
+        )
+        self.assertEqual(entry["status"], "undeclared")
+        self.assertFalse(entry["counts_toward_evaluation"])
+
+
 if __name__ == "__main__":
     unittest.main()

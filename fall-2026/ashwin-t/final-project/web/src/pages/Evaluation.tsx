@@ -1,0 +1,303 @@
+/**
+ * The frozen harness report, read from disk. Never run from here.
+ *
+ * THREE NUMBERS, NEVER MERGED. That rule is the whole design of this page:
+ *
+ *   citation validity   computed by agent.checker. A real number.
+ *   claim support       judged by a person against a frozen rubric.
+ *                       Nobody has judged these. It is UNSCORED, and
+ *                       unscored is not a pass.
+ *   diagnosis accuracy  judged against the catalogue's recorded cause.
+ *                       Also unscored, except the one abstention the
+ *                       harness can grade mechanically.
+ *
+ * Averaging them would produce a single impressive figure that means
+ * nothing, so they are three panels that never touch. The unscored two are
+ * rendered with a diagonal hatch and no digit anywhere, because a reader
+ * skimming must not be able to mistake an absence for a result.
+ *
+ * The baseline arm is absent. It is shown as absent rather than omitted.
+ */
+
+import { AlertTriangle, FileWarning, Terminal } from "lucide-react";
+import { useEvaluation } from "../lib/api";
+import { PageHeader } from "../components/Shell";
+import {
+  Badge,
+  Empty,
+  ErrorState,
+  Eyebrow,
+  Loading,
+  Note,
+  Panel,
+  SectionHead,
+  Unscored,
+  cx,
+} from "../components/ui";
+
+export function Evaluation() {
+  const { data, isLoading, error } = useEvaluation();
+
+  if (error) {
+    return (
+      <>
+        <PageHeader title="Evaluation" />
+        <div className="p-6">
+          <ErrorState error={error} what="the evaluation report" />
+        </div>
+      </>
+    );
+  }
+  if (isLoading) return <Loading what="the evaluation report" />;
+
+  const report = data?.report ?? null;
+
+  if (!report) {
+    return (
+      <>
+        <PageHeader title="Evaluation" subtitle="No frozen report on disk." />
+        <div className="p-6">
+          <Empty
+            title="Nothing has been measured yet"
+            icon={<FileWarning className="h-3.5 w-3.5" />}
+            detail={
+              <>
+                {data?.provenance.note}
+                <br />
+                <span className="text-fg-faint">
+                  This adapter cannot run the harness: it has no write path (C-014).
+                </span>
+              </>
+            }
+          />
+        </div>
+      </>
+    );
+  }
+
+  const agent = report.arms?.agent;
+  const baselinePresent = Boolean(report.arms?.baseline);
+  const citations = agent?.citation_validity as Record<string, number> | undefined;
+  const diagnosis = agent?.diagnosis;
+  const claims = agent?.claim_support as Record<string, unknown> | undefined;
+
+  return (
+    <>
+      <PageHeader
+        title="Evaluation"
+        subtitle={
+          <>
+            Split <span className="mono text-fg">{report.split}</span> · experiment{" "}
+            <span className="mono text-fg">{report.experiment}</span> ·{" "}
+            <span className="mono">{report.harness_version}</span> /{" "}
+            <span className="mono">{report.rubric_version}</span>
+          </>
+        }
+        right={
+          <code className="mono text-fg-faint text-[11.5px]">
+            {data?.provenance.path}
+          </code>
+        }
+      />
+
+      <div className="min-w-0 space-y-6 p-6">
+        {/* ---- the three numbers, side by side, never summed -------------- */}
+        <section>
+          <SectionHead
+            title="Three numbers, never merged"
+            note="One is computed, two are human judgements nobody has made. They are reported separately because an average of the three would be a figure with no meaning."
+          />
+          <div className="grid gap-3 lg:grid-cols-3">
+            <NumberPanel
+              title="Citation validity"
+              source="computed — agent.checker.verify()"
+              tone="verified"
+            >
+              {citations ? (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-verified text-[30px] leading-none font-light tracking-tight tabular-nums">
+                      {citations.verified}
+                    </span>
+                    <span className="text-fg-muted text-[14px] tabular-nums">
+                      / {citations.claims_total}
+                    </span>
+                  </div>
+                  <dl className="mono mt-3 space-y-1 text-[11.5px]">
+                    <Line label="missing" value={citations.missing} bad={(citations.missing ?? 0) > 0} />
+                    <Line
+                      label="mismatched"
+                      value={citations.mismatched}
+                      bad={(citations.mismatched ?? 0) > 0}
+                    />
+                    <Line label="unchecked" value={citations.unchecked_claims} bad={false} />
+                  </dl>
+                </>
+              ) : (
+                <span className="text-fg-faint text-[12px]">not reported</span>
+              )}
+            </NumberPanel>
+
+            <NumberPanel
+              title="Claim support"
+              source="a person, against eval/RUBRIC.md — never computed"
+              tone="faint"
+            >
+              <Unscored
+                label="unscored"
+                detail="No person has scored these claims against the rubric. This is not a zero and not a pass."
+              />
+              <p className="text-fg-muted mt-3 max-w-[40ch] text-[12px] leading-relaxed">
+                {String(claims?.claims_total ?? 0)} claims await a human label. The harness
+                refuses to compute this number; the file it would read is{" "}
+                <code className="mono text-fg-faint">eval/labels/</code>.
+              </p>
+            </NumberPanel>
+
+            <NumberPanel
+              title="Diagnosis accuracy"
+              source="a person, against the catalogue's recorded cause"
+              tone="faint"
+            >
+              <Unscored
+                label="unscored"
+                detail="Ten diagnoses await a human verdict. The one abstention below is the only thing the harness can grade on its own."
+              />
+              {diagnosis ? (
+                <dl className="mono mt-3 space-y-1 text-[11.5px]">
+                  <Line label="awaiting a verdict" value={diagnosis.unscored} bad={false} />
+                  <Line
+                    label="abstained, answerable"
+                    value={diagnosis.abstained_incorrect}
+                    bad={(diagnosis.abstained_incorrect ?? 0) > 0}
+                    title="The agent abstained on a scenario the catalogue records as answerable. The harness can grade that one mechanically, and it is not correct."
+                  />
+                  <Line
+                    label="abstained, unanswerable"
+                    value={diagnosis.abstained_correct}
+                    bad={false}
+                    title="An abstention on an unanswerable scenario is the correct output."
+                  />
+                </dl>
+              ) : null}
+            </NumberPanel>
+          </div>
+        </section>
+
+        {/* ---- the baseline arm, shown as absent -------------------------- */}
+        <section>
+          <SectionHead
+            title="Baseline arm"
+            note="The comparison this evaluation exists to make."
+          />
+          {baselinePresent ? (
+            <Panel>
+              <p className="text-fg-muted text-[12.5px]">Baseline arm reported.</p>
+            </Panel>
+          ) : (
+            <Panel className="border-mismatch/25">
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle className="text-mismatch mt-0.5 h-4 w-4 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-fg text-[12.5px] font-medium">
+                    NOT REPORTED — there is no baseline result to compare against.
+                  </p>
+                  <p className="text-fg-muted mt-1 max-w-[80ch] text-[12px]">
+                    The agent arm's figures above stand alone. A reader cannot tell from them
+                    whether the loop, the gate and the citations earned anything, because
+                    nothing has been measured without them. This is the largest gap in the
+                    evaluation and it is stated here rather than left to be noticed.
+                  </p>
+                  <code className="mono text-fg-faint mt-2 block text-[11.5px]">
+                    python3 -m eval.baseline --help
+                  </code>
+                </div>
+              </div>
+            </Panel>
+          )}
+        </section>
+
+        {/* ---- caveats and problems, in full ------------------------------ */}
+        {report.caveats?.length ? (
+          <section>
+            <SectionHead
+              title="Caveats"
+              note="Written into the report by the harness, before any result existed."
+            />
+            <ul className="space-y-2">
+              {report.caveats.map((caveat, index) => (
+                <li key={index}>
+                  <Note>{caveat}</Note>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {report.problems?.length ? (
+          <section>
+            <SectionHead
+              title="Problems the harness could not resolve"
+              right={<Badge tone="mismatch">{report.problems.length}</Badge>}
+            />
+            <ul className="space-y-2">
+              {report.problems.map((problem, index) => (
+                <li key={index}>
+                  <Note tone="mismatch">{problem}</Note>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <Note>
+          <Terminal className="mr-1.5 -mt-0.5 inline h-3.5 w-3.5" />
+          This page reads a frozen JSON report. It never invokes the harness — the adapter
+          has no write path, so a number shown here was produced by a command a person ran
+          and can run again.
+        </Note>
+      </div>
+    </>
+  );
+}
+
+function NumberPanel({
+  title,
+  source,
+  tone,
+  children,
+}: {
+  title: string;
+  source: string;
+  tone: "verified" | "faint";
+  children: React.ReactNode;
+}) {
+  return (
+    <Panel className={cx("flex flex-col", tone === "faint" && "unscored")}>
+      <Eyebrow>{title}</Eyebrow>
+      <div className="mt-3 flex-1">{children}</div>
+      <p className="text-fg-faint mt-4 text-[11px] italic">{source}</p>
+    </Panel>
+  );
+}
+
+function Line({
+  label,
+  value,
+  bad,
+  title,
+}: {
+  label: string;
+  value: number | undefined;
+  bad: boolean;
+  title?: string;
+}) {
+  return (
+    <div className="flex items-baseline justify-between gap-3" title={title}>
+      <dt className="text-fg-faint">{label}</dt>
+      <dd className={cx("tabular-nums", bad ? "text-mismatch" : "text-fg-muted")}>
+        {value ?? "—"}
+      </dd>
+    </div>
+  );
+}

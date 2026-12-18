@@ -80,6 +80,7 @@ def _routes(root: Any) -> List[Route]:
             lambda run_id: reader.controlled_failure(run_id, root),
         ),
         Route(r"/api/gate-log", lambda: reader.gate_log(root)),
+        Route(r"/api/approvals", lambda: reader.approvals(root)),
         Route(r"/api/evaluation", lambda: reader.evaluation(root)),
         Route(r"/api/provenance", lambda: _provenance_manifest(root)),
     ]

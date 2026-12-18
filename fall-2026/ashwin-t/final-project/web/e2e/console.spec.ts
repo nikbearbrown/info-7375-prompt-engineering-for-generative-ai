@@ -29,43 +29,96 @@ test.describe("investigations", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/runs");
     await expect(page.getByRole("heading", { name: "Investigations" })).toBeVisible();
-    await expect(page.getByText(/18 runs on disk/)).toBeVisible();
+    await expect(page.getByText("runs on disk")).toBeVisible();
 
-    // The four preserved live failures are in the table, not filtered out.
+    // The four preserved live failures are in the list, not filtered out.
     for (const runId of [
       "dev-stale-cache-01-live",
       "dev-stale-cache-01-live-02",
       "dev-stale-cache-01-live-03",
       "dev-stale-cache-01-live-04",
     ]) {
-      await expect(page.getByRole("link", { name: runId, exact: true })).toBeVisible();
+      await expect(page.getByText(runId, { exact: true }).first()).toBeVisible();
     }
     await shot(page, "investigations");
   });
 
-  test("the three outcomes are kept apart", async ({ page }) => {
+  test("the eighteen runs are not presented as the eighteen scenarios", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/runs");
-    const summary = await page.getByText(/18 runs on disk/).textContent();
-    expect(summary).toContain("13 concluded");
-    expect(summary).toContain("10 gate-ready");
-    expect(summary).toContain("3 refused by the gate");
+    // The counts are kept apart and the page says so in words.
+    await expect(page.getByText("runs on disk")).toBeVisible();
+    await expect(page.getByText("evaluation runs")).toBeVisible();
+    await expect(page.getByText("development records")).toBeVisible();
+    await expect(
+      page.getByText(/development history, not the evaluation set/),
+    ).toBeVisible();
   });
 
-  test("filtering to gate-refused shows only the refusals", async ({ page }) => {
+  test("the gate demonstration run is labelled as not an evaluation result", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/runs");
-    await page.getByRole("combobox").nth(1).selectOption("gate-refused");
-    const rows = page.locator("tbody tr");
+    const row = page
+      .getByRole("listitem")
+      .filter({ hasText: "dev-stale-cache-01-live-06" });
+    await expect(row.getByText("Development record", { exact: true })).toBeVisible();
+    await expect(row.getByText("Gate-ready", { exact: true })).toBeVisible();
+    await expect(row.getByText(/GATE DEMONSTRATION ARTIFACT/)).toBeVisible();
+  });
+
+  test("scoping to evaluation runs hides the development records", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/runs");
+    await expect(page.getByRole("listitem").first()).toBeVisible();
+    const all = await page.getByRole("listitem").count();
+    await page.getByRole("button", { name: /^Evaluation/ }).click();
+    await expect(page.getByText("Development record", { exact: true })).toHaveCount(0);
+    const selected = await page.getByRole("listitem").count();
+    expect(selected).toBeLessThan(all);
+  });
+
+  test("filtering to refused shows only the gate refusals", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/runs");
+    await page.getByRole("button", { name: /^Refused/ }).click();
+    const rows = page.getByRole("listitem");
     await expect(rows).toHaveCount(3);
-    await expect(page.getByText("action_not_grounded").first()).toBeVisible();
+    for (const row of await rows.all()) {
+      await expect(row.getByText("Refused by gate")).toBeVisible();
+    }
+  });
+
+  test("search narrows the list and can be cleared", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/runs");
+    await expect(page.getByRole("listitem").first()).toBeVisible();
+    const before = await page.getByRole("listitem").count();
+    await page.getByPlaceholder(/Search run/).fill("queue-backlog");
+    await expect(page.getByRole("listitem")).not.toHaveCount(before);
+    const after = await page.getByRole("listitem").count();
+    expect(after).toBeGreaterThan(0);
+    expect(after).toBeLessThan(before);
+    await page.getByRole("button", { name: "Clear search" }).click();
+    await expect(page.getByRole("listitem")).toHaveCount(before);
   });
 
   test("sorting by evidence reorders without losing rows", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/runs");
-    await page.getByRole("button", { name: /Evidence/ }).click();
-    await expect(page.locator("tbody tr")).toHaveCount(18);
+    await expect(page.getByRole("listitem").first()).toBeVisible();
+    const before = await page.getByRole("listitem").count();
+    await page.getByRole("button", { name: /^Evidence$/ }).click();
+    await expect(page.getByRole("listitem")).toHaveCount(before);
+  });
+
+  test("the list does not scroll sideways", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/runs");
+    await expect(page.getByRole("heading", { name: "Investigations" })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });
 
@@ -150,15 +203,15 @@ test.describe("responsive", () => {
   test("the rail collapses to icons below 1024", async ({ page }) => {
     await page.setViewportSize({ width: 900, height: 800 });
     await page.goto("/runs");
-    await expect(page.getByRole("navigation")).toHaveCSS("width", "56px");
+    await expect(page.getByRole("navigation")).toHaveCSS("width", "52px");
   });
 
   test("the rail can be expanded above 1024", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/runs");
-    await expect(page.getByRole("navigation")).toHaveCSS("width", "224px");
+    await expect(page.getByRole("navigation")).toHaveCSS("width", "216px");
     await page.getByRole("button", { name: /Collapse navigation/ }).click();
-    await expect(page.getByRole("navigation")).toHaveCSS("width", "56px");
+    await expect(page.getByRole("navigation")).toHaveCSS("width", "52px");
   });
 });
 
@@ -175,5 +228,116 @@ test.describe("the adapter is read-only, and the interface says so", () => {
         await expect(page.getByRole("button", { name: label })).toHaveCount(0);
       }
     }
+  });
+});
+
+/* ======================================================================
+   Phase 2 screens. Each test checks the one thing that screen exists to
+   say, not that it rendered.
+   ====================================================================== */
+
+test.describe("overview", () => {
+  test("keeps scenario coverage and run folders apart", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(page.getByText("with a selected run", { exact: true })).toBeVisible();
+    await expect(page.getByText("never run", { exact: true })).toBeVisible();
+    await expect(page.getByText(/development history, not the evaluation set/)).toBeVisible();
+    await shot(page, "overview");
+  });
+
+  test("gives what is not measured the same space as what is", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Not measured" })).toBeVisible();
+    // UNSCORED is rendered as a state, never as a number.
+    await expect(page.getByText("UNSCORED").first()).toBeVisible();
+    await expect(page.getByText("baseline arm")).toBeVisible();
+  });
+});
+
+test.describe("approvals", () => {
+  test("shows the spent approval as permanent, in the reviewer's own words", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto("/approvals");
+    await expect(page.getByRole("heading", { name: "Approvals" })).toBeVisible();
+    await expect(page.getByText("ap-0001")).toBeVisible();
+    await expect(page.getByText("Spent", { exact: true })).toBeVisible();
+    await expect(page.getByText(/can never be used again/)).toBeVisible();
+    await expect(page.getByText(/Restoring the evidence puts the fingerprint back/)).toBeVisible();
+    // The statement is quoted, not summarised.
+    await expect(page.getByText(/I approve reverting dp-0002 as a temporary mitigation/)).toBeVisible();
+    await shot(page, "approvals");
+  });
+
+  test("says approval cannot happen in the browser", async ({ page }) => {
+    await page.goto("/approvals");
+    await expect(page.getByText(/Approval happens in the terminal, never here/)).toBeVisible();
+  });
+});
+
+test.describe("evidence explorer", () => {
+  test("reports warnings taken against warnings available", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto(`/evidence/${LIVE}`);
+    await expect(page.getByRole("heading", { name: "Evidence" })).toBeVisible();
+    await expect(page.getByText("warning records read")).toBeVisible();
+    // 0 of 39: the console must not report "no warnings" when there are 39.
+    await expect(page.getByText("39 never collected")).toBeVisible();
+    await expect(
+      page.getByText(/warning-level log lines in this run folder were never/),
+    ).toBeVisible();
+    await shot(page, "evidence-explorer");
+  });
+
+  test("uncited records are a first-class filter", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto(`/evidence/${LIVE}`);
+    await expect(page.getByText("never cited", { exact: true })).toBeVisible();
+    await expect(page.getByRole("listitem").first()).toBeVisible();
+    await page.getByRole("button", { name: /^Cited/ }).click();
+    await expect(page.getByRole("listitem")).toHaveCount(2);
+  });
+});
+
+test.describe("audit history", () => {
+  test("keeps the flagged entries instead of removing them", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto("/audit");
+    await expect(page.getByRole("heading", { name: "Audit history" })).toBeVisible();
+    await expect(page.getByText("flagged, retained")).toBeVisible();
+    await expect(page.getByText(/a log that gets tidied/)).toBeVisible();
+    await expect(page.getByText("machine written").first()).toBeVisible();
+    await expect(page.getByText("out of order").first()).toBeVisible();
+    await shot(page, "audit-history");
+  });
+
+  test("the approval and the refusal that followed it are both present", async ({ page }) => {
+    await page.goto("/audit");
+    await expect(page.getByText("approve", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("refused:release").first()).toBeVisible();
+  });
+});
+
+test.describe("evaluation", () => {
+  test("shows three numbers and never merges them", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto("/evaluation");
+    await expect(page.getByRole("heading", { name: "Three numbers, never merged" })).toBeVisible();
+    await expect(page.getByText("Citation validity", { exact: true })).toBeVisible();
+    await expect(page.getByText("Claim support", { exact: true })).toBeVisible();
+    await expect(page.getByText("Diagnosis accuracy", { exact: true })).toBeVisible();
+    // Two of the three carry no digit of their own: the hatched UNSCORED
+    // chip, and nothing beside it that could be read as a score.
+    await expect(page.locator("span.unscored")).toHaveCount(2);
+    await shot(page, "evaluation");
+  });
+
+  test("states the missing baseline arm rather than omitting it", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await page.goto("/evaluation");
+    await expect(page.getByText(/NOT REPORTED/)).toBeVisible();
+    await expect(page.getByText(/largest gap in the\s+evaluation/)).toBeVisible();
   });
 });

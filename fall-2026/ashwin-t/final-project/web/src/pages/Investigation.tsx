@@ -17,7 +17,20 @@ import { FingerprintStrip } from "../components/FingerprintStrip";
 import { ProposalBlock } from "../components/ProposalBlock";
 import { StepDetail } from "../components/StepDetail";
 import { StepTimeline } from "../components/StepTimeline";
-import { Badge, Dot, ErrorState, Eyebrow, Loading, cx } from "../components/ui";
+import {
+  Badge,
+  ErrorState,
+  Eyebrow,
+  Loading,
+  StatusBadge,
+  cx,
+} from "../components/ui";
+import {
+  outcomeOf,
+  SELECTION_DETAIL,
+  SELECTION_LABEL,
+  SELECTION_TONE,
+} from "../lib/outcome";
 
 export function Investigation() {
   const { runId } = useParams<{ runId: string }>();
@@ -61,6 +74,8 @@ export function Investigation() {
   }
 
   const detail = run.data;
+  const outcome = outcomeOf(detail);
+  const selection = detail.selection?.status ?? "undeclared";
 
   return (
     <div className="flex h-screen flex-col">
@@ -71,7 +86,14 @@ export function Investigation() {
             <h1 className="text-fg max-w-[80ch] text-[17px] leading-snug font-medium tracking-tight">
               {detail.title ?? detail.scenario_id}
             </h1>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <StatusBadge outcome={outcome} />
+              <Badge
+                tone={SELECTION_TONE[selection]}
+                title={detail.selection?.reason ?? SELECTION_DETAIL[selection]}
+              >
+                {SELECTION_LABEL[selection]}
+              </Badge>
               <code className="mono text-fg-muted text-[12px]">{detail.run_id}</code>
               <Badge
                 tone={detail.provenance.live ? "accent" : "neutral"}
@@ -94,12 +116,7 @@ export function Investigation() {
           </div>
 
           <dl className="flex flex-wrap items-start gap-x-6 gap-y-2">
-            <HeadStat label="outcome">
-              <span className="flex items-center gap-1.5">
-                <Dot tone={detail.stop_reason === "supported" ? "verified" : "mismatch"} />
-                {detail.stop_reason}
-              </span>
-            </HeadStat>
+            <HeadStat label="stop reason">{detail.stop_reason ?? "—"}</HeadStat>
             <HeadStat label="exit">{detail.exit_code ?? "—"}</HeadStat>
             <HeadStat label="steps">
               {detail.steps_used}
@@ -115,6 +132,12 @@ export function Investigation() {
           </dl>
         </div>
 
+        {detail.selection?.status === "excluded" && detail.selection.reason ? (
+          <p className="text-fg-muted border-l-line-strong mt-2 max-w-[110ch] border-l-2 pl-2.5 text-[11.5px]">
+            <span className="text-fg-faint">Not an evaluation result. </span>
+            {detail.selection.reason}
+          </p>
+        ) : null}
         {detail.scenario_note ? (
           <p className="text-fg-faint mt-2 max-w-[100ch] text-[11.5px]">{detail.scenario_note}</p>
         ) : null}

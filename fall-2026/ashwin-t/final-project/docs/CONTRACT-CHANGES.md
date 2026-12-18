@@ -974,3 +974,64 @@ asserted the hole. It was written by me on 2026-12-17, passed, and was wrong. It
 its docstring rather than deleted.
 
 Reproduction and rules: `tests/test_spent_approvals.py`, 26 tests.
+
+---
+
+## C-016 — the adapter reports what a run did NOT read, and whether a run counts
+
+**Date:** 2026-12-17
+**Touches:** CONTRACT §7 (the read-only adapter, added by C-014). No change to the gate, the
+agent loop, the evaluation logic, the rubric, the frozen prompt or any historical evidence.
+
+Two read-only additions, both prompted by things a reviewer found that the console could not show.
+
+### 1. A run folder is not an evaluation result, and the payload now says which it is
+
+The console listed eighteen run folders. The catalogue holds eighteen scenarios. The two
+eighteens are different eighteens — eleven runs are named in `eval/RUN-MANIFEST.json` as the
+result for a scenario, seven are preserved development attempts excluded with stated reasons, and
+seven catalogue scenarios have no run at all — and nothing in the API said so, so the list read
+as an evaluation set.
+
+`reader.run_selection()` reads the manifest; every run summary carries
+`selection: {status, scenario_id, arm, experiment, reason, counts_toward_evaluation}` with
+`status` one of `selected`, `excluded`, `undeclared`. `reader.overview()` reports `runs`,
+`runs_selected`, `runs_excluded`, `runs_undeclared`, `scenarios_with_a_selected_run` and
+`scenarios_with_no_run` as six separate counts.
+
+**Failure direction.** With no manifest on disk every run is `undeclared`, never `selected`. The
+absence of a declaration can only ever subtract from what is claimed.
+
+**Rejected alternative:** inferring selection from the run id prefix, which is what the harness
+once did and which is how a preserved *failure* came to be resolved as the result for
+`stale-cache-01` because it sorted last. Alphabetical order is not a reason to prefer a result,
+and a label the UI invents is a label the UI can get wrong.
+
+### 2. `run_evidence` reports the levels that were available, not only those collected
+
+Ashwin's gate review of `dev-stale-cache-01-live-06` observed that the agent "missed all 39
+warning-level records". The console could not have shown that: all fifty log records the agent
+collected are `info`, so a page reporting collected evidence truthfully would have displayed
+"warnings: 0" and implied there were none. There are 39, in the run folder, unread.
+
+`run_evidence` now also returns `available`: the level histogram of the `.log` files in the run
+folder, counted from disk and never from `evidence.json`. The console renders the pair —
+**0 / 39 warning records read** — and the gap between the two columns is the agent's reading.
+
+**Rejected alternative:** leaving it to the evidence explorer to compute. The count has to come
+from the same read-only adapter that serves the records, or two sources of "what was there" exist
+and the interesting one is the one nobody maintains.
+
+### 3. `GET /api/approvals`
+
+Derives each approval's standing from the append-only log and `gate.approval_is_spent` (C-015):
+`live`, `invalidated`, `expired`, `spent`. Nothing is stored. The endpoint exists so that
+**spent** is visible as a distinct and permanent state rather than shown as "invalidated", which
+sounds recoverable and is not.
+
+**Still no write path.** Three new routes, all GET. `do_POST`/`PUT`/`PATCH`/`DELETE`/`CONNECT`/
+`TRACE` still return 405 before routing, `make_server` still refuses a non-loopback host, and
+`tests/test_api.py` still asserts all of it. Approval and release remain terminal commands.
+
+Tests: `tests/test_api.py` (66), `web/src/test/outcome.test.ts` (15),
+`web/e2e/console.spec.ts` (31).
