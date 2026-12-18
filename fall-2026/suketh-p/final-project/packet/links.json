@@ -147,6 +147,16 @@
   },
   {
    "in": "action-surface-map.md",
+   "to": "../evidence/test-runs/2026-12-18-github-clone-public.txt",
+   "says": "git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git"
+  },
+  {
+   "in": "action-surface-map.md",
+   "to": "../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt",
+   "says": "git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git"
+  },
+  {
+   "in": "action-surface-map.md",
    "to": "../evidence/test-runs/README.md",
    "says": "followed from GitHub on 2026-12-17, after the push of 12:25 EST: the four \"Get it\" commands as written (commit `2d2f2006`)"
   },
@@ -374,6 +384,11 @@
    "in": "artifact.md",
    "to": "../evidence/test-runs/2026-12-17-simulated-replay-GREEN.txt",
    "says": "simulated fixture: 17 of 17 files match what the script makes"
+  },
+  {
+   "in": "artifact.md",
+   "to": "../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt",
+   "says": "replay of runs/2026-12-14-heldout-1: same decisions: yes"
   },
   {
    "in": "artifact.md",
@@ -1024,6 +1039,16 @@
    "in": "evidence.md",
    "to": "../evidence/test-runs/2026-12-17-simulated-replay-GREEN.txt",
    "says": "simulated fixture: 17 of 17 files match what the script makes"
+  },
+  {
+   "in": "evidence.md",
+   "to": "../evidence/test-runs/2026-12-18-github-clone-public.txt",
+   "says": "$ git log -1 --format='%H %s' 5712b865ebaf16e13a0be58bb2b9c8d4a868da68"
+  },
+  {
+   "in": "evidence.md",
+   "to": "../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt",
+   "says": "FAIL: 17 of 19 scored rows agree (18 needed)"
   },
   {
    "in": "evidence.md",

@@ -137,7 +137,8 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `26a08054` | 23:34 | The documents for the forward-only release |
 | `e8d1c030` | 23:36 | Found in the rubric pass: brief.md and Memo A no longer say the release decision waits |
 | `ad650859` | 23:41 | The fresh clones of `e8d1c030`, without and with the evidence bundle, and the inventory, refreshed |
-| The commit that adds this row | | Found in the check of `ad650859`: SOURCES.md and data-boundary row 5 said that, before the release, only dev-1's session ID was public. The saved replies in the commits already on GitHub, up to `ee94435c`, hold the session IDs, UUIDs and costs of all 121 |
+| `5712b865` | 23:50 | Found in the check of `ad650859`: SOURCES.md and data-boundary row 5 said that, before the release, only dev-1's session ID was public. The saved replies in the commits already on GitHub, up to `ee94435c`, hold the session IDs, UUIDs and costs of all 121 |
+| The commit that adds this row | | On 2026-12-18, after the student's "Push 5712b865": the push's row in APPROVALS.md, the logs of two fresh clones of `5712b865` from GitHub, and the pages that waited on the push |
 
 By finding:
 
@@ -155,7 +156,7 @@ By finding:
 12. **The course validator.** plan.md now says it ran at 17:25 and printed no line about this folder. It ran again at 19:11 with the same result (`evidence/packet/2026-12-17-packet-checks-2.txt`).
 13. **The gate tests.** Evidence row 1.10 counts 19 gate tests. It says the test for an unreadable decision time was added after the code and passed on its first run.
 14. **SOURCES.md.** The SAMPLE.md quote is corrected, DESIGN.md section 5.9 is cited for all six deliberate patterns, and the two carried packet checks and their two test files are counted.
-15. **The inventory.** data-boundary.md counts every file tracked at the commit that adds its latest version, now in 21 rows, and keeps the dated 545 for `2d2f2006`. It is to be refreshed again at the release commit.
+15. **The inventory.** data-boundary.md counts every file tracked at the commit that adds its latest version, now in 21 rows, and keeps the dated 545 for `2d2f2006`. It was refreshed for the release commit, `5712b865` (598 files), and again for the commit that adds the logs of its clones from GitHub (600).
 16. **What was observed.** README.md says every recorded run was on macOS, and scopes each run to its logged commit. README.md, plan.md and STRANGER-RUN.md attribute the clean-copy walkthrough to the student's GPT-based desktop workspace assistant. The student's own clone is not run yet.
 
 **Found while correcting.** The link check called the pull request page, on github.com, "a web address outside GitHub". It now says "a web address, not a file pinned to a commit" (`28693316`, then `d2924488`).
@@ -174,7 +175,7 @@ By finding:
 - **The run metadata, evaluation reports and gate receipts** were already in the commit.
 - **A SIMULATED fixture** replays from the public checkout (`8a177c3e`, then `bf264fd3`; README.md, "Replay from the public files").
 - **CI.** The course's own check finds nothing in this folder. The pull request's CI fails on files outside it, which this folder cannot change (`evidence/test-runs/2026-12-17-course-validator.txt`).
-- **The fresh checkouts.** Two fresh clones of `e8d1c030`, from the local repository, not GitHub. Without the bundle, the six checks passed and the SIMULATED replay gave the same decisions on four Pythons (`evidence/test-runs/2026-12-17-release-clone-public.txt`). With it, the held-out replay gave the same decisions on four Pythons, and the score the expected FAIL, 17 of 19 (`evidence/test-runs/2026-12-17-release-clone-with-bundle.txt`). A clone from GitHub waits for the push.
+- **The fresh checkouts.** Two fresh clones of `e8d1c030`, from the local repository, not GitHub. Without the bundle, the six checks passed and the SIMULATED replay gave the same decisions on four Pythons (`evidence/test-runs/2026-12-17-release-clone-public.txt`). With it, the held-out replay gave the same decisions on four Pythons, and the score the expected FAIL, 17 of 19 (`evidence/test-runs/2026-12-17-release-clone-with-bundle.txt`). After the push of 2026-12-18, two fresh clones of the release commit, `5712b865`, from GitHub gave the same results (`evidence/test-runs/2026-12-18-github-clone-public.txt`, `evidence/test-runs/2026-12-18-github-clone-with-bundle.txt`).
 
 With this, the release copy is reviewed, as the ruling on finding 6 asks. The published history is left as it is.
 

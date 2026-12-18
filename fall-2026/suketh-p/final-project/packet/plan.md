@@ -73,7 +73,7 @@ Each step names what it needed, its limits, its evidence and how it ended.
 
 **Run after the table:** the course validator, `python3 scripts/validate_course.py`, at 17:25 on 2026-12-17; the lines it printed included none about this folder (0 lines; [packet-check log](../evidence/packet/2026-12-17-packet-checks.txt)). The audit's read-only review, 17:26 to 17:50 on 2026-12-17, on commit `fc396cbf` ([its reply](../evidence/packet/2026-12-17-review-reply.txt)).
 
-**Not run yet:** a clone of the release commit from GitHub, the zip and the demo recording.
+**Not run yet:** the zip and the demo recording. Two clones of the release commit, `5712b865`, from GitHub ran on 2026-12-18, after its push (evidence.md, 1.12).
 
 ## Budgets
 

@@ -132,7 +132,7 @@ These three read the evidence bundle, which the public commit leaves out on the 
 python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
 ```
 
-In both recorded GitHub clones, and in a fresh clone of `e8d1c030` with the bundle extracted ([log](../evidence/test-runs/2026-12-17-release-clone-with-bundle.txt)), it printed:
+In the first two recorded GitHub clones, in a fresh clone of `e8d1c030` with the bundle extracted ([log](../evidence/test-runs/2026-12-17-release-clone-with-bundle.txt)), and in a clone of the pushed release commit, `5712b865`, from GitHub with the bundle extracted ([log](../evidence/test-runs/2026-12-18-github-clone-with-bundle.txt)), it printed:
 
 ```text
 run my-replay-1 (held-out, replay): finished: every posting of the split has a result
@@ -217,8 +217,9 @@ Where a log does not name its commit, its Python or the push before it, its row 
 | The README's clone commands, run by Claude Code against a local copy of the repository, not GitHub, with no network; then the four checks | `8feb22c1`, and `49a0aca1` after the student's ruling on three open items | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-offline.txt`; `evidence/test-runs/2026-12-17-folder-clone-offline-2.txt` |
 | The same clone, first without the evidence bundle, then with it extracted as the README says; the four checks, the bundle check and the three reproduce commands | `da15bd87`, after the bundle left the commit | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt` |
 | Two fresh clones made the same way: one without the evidence bundle (the suite and the SIMULATED replay on four Pythons, the six checks), one with it extracted (the bundle check, the three reproduce commands, the held-out replay on four Pythons) | `e8d1c030`, whose code and commands the release keeps | 3.12.7; also 3.10.19, 3.13.3 and 3.14.6 | `evidence/test-runs/2026-12-17-release-clone-public.txt`; `evidence/test-runs/2026-12-17-release-clone-with-bundle.txt` |
+| The same two clones, from GitHub with the README's "Get it" commands exactly as written, after the push of 09:48 EST on 2026-12-18 | `5712b865`, the release commit | 3.12.7; also 3.10.19, 3.13.3 and 3.14.6 | `evidence/test-runs/2026-12-18-github-clone-public.txt`; `evidence/test-runs/2026-12-18-github-clone-with-bundle.txt` |
 
-Both GitHub clones printed the same lines, on macOS. When this page was first committed (`088ca966`), that commit changed no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands. That no longer holds: `checks/`, its two test files and the README's two packet-check commands came in `fc396cbf`, and `fineprint/score.py` and `checks/packet_links.py` changed after the review (`f1056d9f`, `d2924488`). No clone of the release commit from GitHub is recorded yet.
+The first two GitHub clones printed the same lines, on macOS. When this page was first committed (`088ca966`), that commit changed no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands. That no longer holds: `checks/`, its two test files and the README's two packet-check commands came in `fc396cbf`, and `fineprint/score.py` and `checks/packet_links.py` changed after the review (`f1056d9f`, `d2924488`). The GitHub clones of the release commit, `5712b865`, on 2026-12-18 ran the README as it now stands, the packet checks and both replays included.
 
 ## 3. Where the agentic parts live
 

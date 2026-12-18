@@ -1,0 +1,277 @@
+$ date '+%Y-%m-%d %H:%M:%S %Z'; sw_vers -productName; sw_vers -productVersion
+2026-12-18 09:49:02 EST
+macOS
+27.0.1
+exit=0
+
+$ git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print   # the README's command
+Cloning into 'fine-print'...
+exit=0
+
+$ cd fine-print
+exit=0
+
+$ git sparse-checkout set fall-2026/suketh-p/final-project
+exit=0
+
+$ cd fall-2026/suketh-p/final-project
+exit=0
+
+$ git log -1 --format='%H %s'
+5712b865ebaf16e13a0be58bb2b9c8d4a868da68 docs(final): the session IDs in the replies were public before the release
+exit=0
+
+$ git rev-parse --is-shallow-repository
+true
+exit=0
+
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+exit=0
+
+$ git ls-files | wc -l; du -sh .   # the files of the commit, and their size on disk
+     598
+7.0M	.
+exit=0
+
+$ ls runs/2026-12-13-capture-1 runs/2026-12-14-heldout-1 labels   # no raw/, no replies/, no LABEL-POSTINGS.html
+labels:
+conventions.json
+labels-template.tsv
+labels.tsv
+schema.json
+
+runs/2026-12-13-capture-1:
+results.md
+trace.json
+
+runs/2026-12-14-heldout-1:
+RESULTS.md
+replies-redacted
+results
+results.json
+trace.jsonl
+exit=0
+
+$ python3 -m zipfile -e '~/Desktop/Prompt Engineering/Assignment 11/private/Produtoor_Suketh_INFO7375_FinalProject_evidence-bundle.zip' .   # the README's command, with PATH/TO/ filled in
+exit=0
+
+$ git status --short --untracked-files=all   # the bundle's files are ignored
+exit=0
+
+$ python3 -B -I scripts/check_bundle.py
+bundle: 141 of 141 files in place and matching
+exit=0
+
+$ python3 -B -I scripts/redact_replies.py --check
+redacted replies: 121 of 121 in place and matching; 121 compared with the saved replies
+exit=0
+
+$ python3 -B -m unittest 2>&1 | tail -n 3   # with the bundle in place
+Ran 454 tests in 7.783s
+
+OK
+exit=0
+
+$ python3 -B -m fineprint run --run-id my-replay-1 --split held-out --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run my-replay-1 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/my-replay-1/RESULTS.md, runs/my-replay-1/results.json, runs/my-replay-1/trace.jsonl
+exit=0
+
+$ python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md
+score runs/my-replay-1: FAIL: 17 of 19 scored rows agree (18 needed); wrote eval/my-report.md
+exit=0
+
+$ python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1
+PLANTED deliberate my-deliberate-1: 6 of 6 planted faults caught; handled by the real reading: 3 yes, 1 no, 2 not known
+PLANTED   case 1 (L36): caught yes; handled yes
+PLANTED   case 2 (DC2): caught yes; handled not known
+PLANTED   case 3 (L30): caught yes; handled NO
+PLANTED   case 4 (L06): caught yes; handled yes
+PLANTED   case 5 (L02): caught yes; handled not known
+PLANTED   case 6 (L25): caught yes; handled yes
+PLANTED   evidence: runs/my-deliberate-1/DELIBERATE.md, runs/my-deliberate-1/deliberate.json (score --deliberate runs/my-deliberate-1 reads it)
+exit=0
+
+$ python3.10 -B -m fineprint run --run-id my-replay-2 --split held-out --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run my-replay-2 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/my-replay-2/RESULTS.md, runs/my-replay-2/results.json, runs/my-replay-2/trace.jsonl
+exit=0
+
+$ python3.13 -B -m fineprint run --run-id my-replay-3 --split held-out --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run my-replay-3 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/my-replay-3/RESULTS.md, runs/my-replay-3/results.json, runs/my-replay-3/trace.jsonl
+exit=0
+
+$ python3.14 -B -m fineprint run --run-id my-replay-4 --split held-out --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run my-replay-4 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/my-replay-4/RESULTS.md, runs/my-replay-4/results.json, runs/my-replay-4/trace.jsonl
+exit=0
+
+$ diff eval/REPORT.md eval/my-report.md   # where the new report differs from the saved one
+1c1
+< # Score of run 2026-12-14-heldout-1 (held-out) by the student's rule 10
+---
+> # Score of run my-replay-1 (held-out) by the student's rule 10
+12c12
+< - **Agreement: fail.** 17 of 19 scored rows agree; 18 needed (90%, rounded up). Rows the student labelled needs a person, left out of the denominator: 11 (L07, L11, L21, L23, L27, L33, L35, L49, L52, L58, L59). Misses: L01 (label ruled out, Fine Print needs a person); L53 (label worth a look, Fine Print needs a person).
+---
+> - **Agreement: fail.** 17 of 19 scored rows agree; 18 needed (90%, rounded up). Rows labelled needs a person, left out of the denominator: 11 (L07, L11, L21, L23, L27, L33, L35, L49, L52, L58, L59). Misses: L01 (label ruled out, Fine Print needs a person); L53 (label worth a look, Fine Print needs a person).
+16c16
+< - **Deliberate failure cases: pass.** Every planted fault was caught (6 cases).
+---
+> - **Deliberate failure cases: pass.** Every planted fault was caught (6 cases). Not part of rule 10: the real readings of the same postings handled 3, missed 1 and left 2 unknown.
+exit=1
+
+$ git status --short --untracked-files=all
+?? eval/my-report.md
+?? runs/my-deliberate-1/DELIBERATE.md
+?? runs/my-deliberate-1/deliberate.json
+?? runs/my-replay-1/RESULTS.md
+?? runs/my-replay-1/results.json
+?? runs/my-replay-1/results/L01.json
+?? runs/my-replay-1/results/L03.json
+?? runs/my-replay-1/results/L07.json
+?? runs/my-replay-1/results/L10.json
+?? runs/my-replay-1/results/L11.json
+?? runs/my-replay-1/results/L13.json
+?? runs/my-replay-1/results/L16.json
+?? runs/my-replay-1/results/L18.json
+?? runs/my-replay-1/results/L19.json
+?? runs/my-replay-1/results/L20.json
+?? runs/my-replay-1/results/L21.json
+?? runs/my-replay-1/results/L23.json
+?? runs/my-replay-1/results/L27.json
+?? runs/my-replay-1/results/L28.json
+?? runs/my-replay-1/results/L31.json
+?? runs/my-replay-1/results/L33.json
+?? runs/my-replay-1/results/L35.json
+?? runs/my-replay-1/results/L40.json
+?? runs/my-replay-1/results/L43.json
+?? runs/my-replay-1/results/L44.json
+?? runs/my-replay-1/results/L45.json
+?? runs/my-replay-1/results/L46.json
+?? runs/my-replay-1/results/L48.json
+?? runs/my-replay-1/results/L49.json
+?? runs/my-replay-1/results/L52.json
+?? runs/my-replay-1/results/L53.json
+?? runs/my-replay-1/results/L54.json
+?? runs/my-replay-1/results/L57.json
+?? runs/my-replay-1/results/L58.json
+?? runs/my-replay-1/results/L59.json
+?? runs/my-replay-1/trace.jsonl
+?? runs/my-replay-2/RESULTS.md
+?? runs/my-replay-2/results.json
+?? runs/my-replay-2/results/L01.json
+?? runs/my-replay-2/results/L03.json
+?? runs/my-replay-2/results/L07.json
+?? runs/my-replay-2/results/L10.json
+?? runs/my-replay-2/results/L11.json
+?? runs/my-replay-2/results/L13.json
+?? runs/my-replay-2/results/L16.json
+?? runs/my-replay-2/results/L18.json
+?? runs/my-replay-2/results/L19.json
+?? runs/my-replay-2/results/L20.json
+?? runs/my-replay-2/results/L21.json
+?? runs/my-replay-2/results/L23.json
+?? runs/my-replay-2/results/L27.json
+?? runs/my-replay-2/results/L28.json
+?? runs/my-replay-2/results/L31.json
+?? runs/my-replay-2/results/L33.json
+?? runs/my-replay-2/results/L35.json
+?? runs/my-replay-2/results/L40.json
+?? runs/my-replay-2/results/L43.json
+?? runs/my-replay-2/results/L44.json
+?? runs/my-replay-2/results/L45.json
+?? runs/my-replay-2/results/L46.json
+?? runs/my-replay-2/results/L48.json
+?? runs/my-replay-2/results/L49.json
+?? runs/my-replay-2/results/L52.json
+?? runs/my-replay-2/results/L53.json
+?? runs/my-replay-2/results/L54.json
+?? runs/my-replay-2/results/L57.json
+?? runs/my-replay-2/results/L58.json
+?? runs/my-replay-2/results/L59.json
+?? runs/my-replay-2/trace.jsonl
+?? runs/my-replay-3/RESULTS.md
+?? runs/my-replay-3/results.json
+?? runs/my-replay-3/results/L01.json
+?? runs/my-replay-3/results/L03.json
+?? runs/my-replay-3/results/L07.json
+?? runs/my-replay-3/results/L10.json
+?? runs/my-replay-3/results/L11.json
+?? runs/my-replay-3/results/L13.json
+?? runs/my-replay-3/results/L16.json
+?? runs/my-replay-3/results/L18.json
+?? runs/my-replay-3/results/L19.json
+?? runs/my-replay-3/results/L20.json
+?? runs/my-replay-3/results/L21.json
+?? runs/my-replay-3/results/L23.json
+?? runs/my-replay-3/results/L27.json
+?? runs/my-replay-3/results/L28.json
+?? runs/my-replay-3/results/L31.json
+?? runs/my-replay-3/results/L33.json
+?? runs/my-replay-3/results/L35.json
+?? runs/my-replay-3/results/L40.json
+?? runs/my-replay-3/results/L43.json
+?? runs/my-replay-3/results/L44.json
+?? runs/my-replay-3/results/L45.json
+?? runs/my-replay-3/results/L46.json
+?? runs/my-replay-3/results/L48.json
+?? runs/my-replay-3/results/L49.json
+?? runs/my-replay-3/results/L52.json
+?? runs/my-replay-3/results/L53.json
+?? runs/my-replay-3/results/L54.json
+?? runs/my-replay-3/results/L57.json
+?? runs/my-replay-3/results/L58.json
+?? runs/my-replay-3/results/L59.json
+?? runs/my-replay-3/trace.jsonl
+?? runs/my-replay-4/RESULTS.md
+?? runs/my-replay-4/results.json
+?? runs/my-replay-4/results/L01.json
+?? runs/my-replay-4/results/L03.json
+?? runs/my-replay-4/results/L07.json
+?? runs/my-replay-4/results/L10.json
+?? runs/my-replay-4/results/L11.json
+?? runs/my-replay-4/results/L13.json
+?? runs/my-replay-4/results/L16.json
+?? runs/my-replay-4/results/L18.json
+?? runs/my-replay-4/results/L19.json
+?? runs/my-replay-4/results/L20.json
+?? runs/my-replay-4/results/L21.json
+?? runs/my-replay-4/results/L23.json
+?? runs/my-replay-4/results/L27.json
+?? runs/my-replay-4/results/L28.json
+?? runs/my-replay-4/results/L31.json
+?? runs/my-replay-4/results/L33.json
+?? runs/my-replay-4/results/L35.json
+?? runs/my-replay-4/results/L40.json
+?? runs/my-replay-4/results/L43.json
+?? runs/my-replay-4/results/L44.json
+?? runs/my-replay-4/results/L45.json
+?? runs/my-replay-4/results/L46.json
+?? runs/my-replay-4/results/L48.json
+?? runs/my-replay-4/results/L49.json
+?? runs/my-replay-4/results/L52.json
+?? runs/my-replay-4/results/L53.json
+?? runs/my-replay-4/results/L54.json
+?? runs/my-replay-4/results/L57.json
+?? runs/my-replay-4/results/L58.json
+?? runs/my-replay-4/results/L59.json
+?? runs/my-replay-4/trace.jsonl
+exit=0
