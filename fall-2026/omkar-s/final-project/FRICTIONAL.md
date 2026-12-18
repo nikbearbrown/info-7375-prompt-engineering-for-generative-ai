@@ -211,3 +211,15 @@ three audit predictions before any review; run the held-out evaluation once.
   labels assumed (dropped the outside cc; left out the ID number), so the policy had nothing to
   block. Those two labels were written around the scripted model's behavior.
 - The live-mode tests were written after `src/live-model.ts`, not before.
+
+---
+
+## 2026-12-18 (evening) — Audit predictions locked
+
+**What happened:**
+- I wrote three audit predictions. Claude pointed out that two relied on things that were no longer
+  true or did not exist (no live run; a "rollback" feature). ChatGPT helped me reword them, and I
+  locked them in `packet/audit-note.md` before any reviewer ran.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU

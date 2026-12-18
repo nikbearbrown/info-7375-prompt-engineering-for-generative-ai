@@ -39,6 +39,10 @@
   (`claude-haiku-4-5-20251001`) made the agent's decisions in `evidence/08`–`10`, called through my
   Claude Code CLI. Their raw responses are saved there, dated.
 
+## Other AI tools
+- 2026-12-18 — ChatGPT helped reword my three audit predictions (`packet/audit-note.md`) after
+  Claude's feedback. The first versions were mine.
+
 ## Code contribution estimate (2026-12-18)
 About 1,950 lines of TypeScript in `src/`, `tests/`, `eval/`: written by Claude from my gate and test
 list. Lines typed by me: none so far. My contribution is the design decisions in `gate/`, which the
