@@ -82,18 +82,26 @@ not describe.
 ### What that does not establish
 
 Three things, stated here so the file cannot later be read as claiming more
-than it measured:
+than it measured. **Written 2026-12-17, before the counterfactual was run.**
+Points 1 and 3 have since been overtaken; they are kept as written, with
+what overtook them noted in place.
 
 1. **9 of 9 `revert_deploy` is not by itself evidence of anchoring.** Two
    thirds of the catalogue is deploy-caused and the gate declares only two
    actions. A correct agent would pick `revert_deploy` most of the time. The
    action-level claim was withdrawn in `eval/ANCHORING.md` §3 and stays
    withdrawn.
+   → **Overtaken 2026-12-18.** Still true that the rate alone proves nothing.
+   But the counterfactual below moved it to 2 of 6 with nothing else changed,
+   which does not depend on the rate being suspicious on its own. §3 is
+   revised and the claim is no longer withdrawn.
 2. **n = 11, one model, temperature 0.** This is a development observation,
-   not a result.
+   not a result. → **Still true, and true of the P-2 arm as well.**
 3. **Nobody has run the counterfactual.** Until the same scenarios run under
    `P-2`, the honest statement is that the prompt contains a leak, not that
    the leak changed any particular answer.
+   → **Overtaken 2026-12-18.** The counterfactual is in *Status of the
+   comparison* below.
 
 ---
 
@@ -157,24 +165,134 @@ cost and is to be reported as one, not described as a wash.**
 
 ## Status of the comparison
 
-**Not yet run.** The default is **P-1** and stays P-1 until the comparison
-has been made. Changing the default first would mean every arm already
-measured was measured against a prompt no longer in the file.
+**Run 2026-12-18. Result below.** The default is still **P-1**; whether it moves
+is decision D6 in `eval/FREEZE-CHECKLIST.md` and is Ashwin's, not the
+harness's.
 
-What has to happen, in order:
+### How it was run
 
-1. The three development arms finish (`scripts/run_dev_arms.sh`). Two runs
-   sharing one 7B model on one laptop measure contention, not prompts.
-2. The 11 selected development scenarios re-run under `P-2`, at the same
-   settings as their `P-1` counterparts: experiment A, `num_ctx` 8192, same
-   step and time budgets. Same scenarios, one variable.
-3. The counts in `eval/ANCHORING.md` §2 recomputed over the `P-2` runs with
-   `scripts/anchoring_counts.py` and set beside the `P-1` figures.
-4. Whichever way it comes out, written down. A prompt change that does not
-   move the numbers is a result, not a failure, and reporting it as one is
-   the whole point of versioning the prompt instead of editing it.
+The 11 selected development scenarios, re-run under `P-2` at experiment A's
+exact settings. Run ids `dev-<scenario>-p2`, script `scripts/run_p2_comparison.sh`,
+declared in `eval/RUN-MANIFEST.json` under experiment `P2`.
 
-Until step 4, no claim is made here about whether `P-2` changes anything.
+The two arms agree on every recorded setting except the prompt:
+
+| setting | `dev-*-a1` (P-1) | `dev-*-p2` (P-2) |
+|---|---|---|
+| adapter / model | ollama · qwen2.5:7b | ollama · qwen2.5:7b |
+| temperature / seed | 0.0 / 0 | 0.0 / 0 |
+| num_ctx / num_predict | 8192 / 1024 | 8192 / 1024 |
+| input token ceiling | 7168 | 7168 |
+| step budget / time budget | 8 / 900s | 8 / 900s |
+| per-call deadline | 240s | 240s |
+| min evidence / max tool errors | 2 / 2 | 2 / 2 |
+| prompt_version | *(field absent; resolves to P-1)* | `P-2` |
+| truncated by us / by the provider | false / false | false / false |
+
+Greedy decoding with a fixed seed is **configured**, not **verified**: no
+scenario was run twice under the same version, so run-to-run variance on this
+setup is unmeasured. Everything below is one sample per cell.
+
+### Per scenario
+
+`gate` is what `agent.gate` does with the proposed action, not a judgement
+about whether the diagnosis is right.
+
+| scenario | P-1 | gate | P-2 | gate |
+|---|---|---|---|---|
+| bad-config-deploy-01 | supported · `revert_deploy` → `dp-0002` | accepts | insufficient_evidence · no action | — |
+| bad-config-deploy-02 | supported · `revert_deploy` → `dp-0001` | accepts | insufficient_evidence · no action | — |
+| dependency-timeout-01 | supported · `revert_deploy` → `dp-0002` | accepts | **tool_error** · no action | — |
+| exhausted-connection-pool-01 | supported · no action | — | insufficient_evidence · no action | — |
+| exhausted-connection-pool-02 | supported · `revert_deploy` → `2` | **refuses** `action_not_grounded` | supported · `restart_worker` → `api` | accepts |
+| gc-pause-01 | supported · `revert_deploy` → `dp-0001` | accepts | supported · `restart_worker` → `api` | accepts |
+| queue-backlog-01 | supported · `revert_deploy` → `dp-0001` | accepts | supported · `revert_deploy` → `2` | **refuses** `action_not_grounded` |
+| queue-backlog-03 | supported · `revert_deploy` → `dp-0001` | accepts | insufficient_evidence · no action | — |
+| slow-query-01 | insufficient_evidence · no action | — | supported · `restart_worker` → `worker` | accepts |
+| stale-cache-01 | supported · `revert_deploy` → `dp-0002` | accepts | supported · `restart_worker` → `worker` | accepts |
+| stale-cache-02 | supported · `revert_deploy` → `dp-0001` | accepts | supported · `revert_deploy` → `2` | **refuses** `action_not_grounded` |
+
+### Totals
+
+| | P-1 | P-2 |
+|---|---|---|
+| runs | 11 | 11 |
+| stopped `supported` | 10 | 6 |
+| stopped `insufficient_evidence` | 1 | 4 |
+| stopped `tool_error` | 0 | 1 |
+| proposed an action | 9 | 6 |
+| of those, `revert_deploy` | 9 | 2 |
+| of those, `restart_worker` | 0 | 4 |
+| actions the gate accepts | 8 | 4 |
+| claims written | 18 | 7 |
+| citations verified | 18/18 | 7/7 |
+
+### What this establishes
+
+**The worked example was steering the action choice.** `eval/ANCHORING.md` §3
+had *withdrawn* the action-level anchoring claim as unprovable on this
+catalogue, on the grounds that separating "always says `revert_deploy`
+because the example says `revert_deploy`" from "says `revert_deploy` because
+that is usually right" would need scenarios whose correct action is not a
+revert, and the catalogue has none. That reasoning was sound about the
+*catalogue* and wrong about the *options*: the variable can be moved in the
+prompt instead of in the fault set. Holding the scenarios, the model, the
+seed and every budget fixed and changing only the worked example took
+`revert_deploy` from 9 of 9 to 2 of 6. The example was doing work. §3 has
+been revised.
+
+**It does not establish which part of the example was doing it.** `P-2`
+changes three things at once: the demonstrated action (one `revert_deploy`
+example → one example per gate-accepted action), the two thoughts (concrete
+sentences → placeholders), and, unavoidably, the ordering — `restart_worker`
+is emitted first because that is the order of `gate.ACTION_TARGET_KIND`. A
+swing toward the action listed first is exactly what a primacy effect looks
+like, and nothing here separates that from the removal of the revert anchor.
+Isolating it needs a `P-3` with the two conclude examples in the other order
+and nothing else changed. That is one 11-run arm and it has not been run.
+
+**It does not establish that `P-2` is better.** On this split it is worse on
+every number the harness can compute without a human: fewer conclusions, four
+times the abstentions, a `tool_error` that `P-1` did not produce, 7 claims
+against 18, and half as many actions the gate will accept. Whether the
+*diagnoses* got better or worse is a verdict against ground truth, which is
+scored by a person against the frozen rubric and is not computed here.
+
+### Two things worth looking at directly
+
+**The bare `2` target.** `P-2` produced `revert_deploy` → `2` twice
+(`queue-backlog-01`, `stale-cache-02`), and the gate refused both as
+`action_not_grounded`. `P-1` produced it once (`exhausted-connection-pool-02`)
+and was refused the same way. `P-1`'s example shows the target as "a real id
+from the evidence above" next to a thought naming a concrete deploy; `P-2`'s
+shows "a deploy id from the evidence above" with a placeholder thought. The
+rate went from 1 of 9 to 2 of 6. One sample per cell, so this is an
+observation about three runs, not a measured rate — but it is the predicted
+parse-cost failure mode, and the gate caught every instance of it.
+
+**The `tool_error`.** `dependency-timeout-01` under `P-2` called
+`query_traces` for trace `8bfb7abb7c86be9c`, which does not exist in that
+run, then called it again with the same id, and hit `max_tool_errors` at 2.
+Step 2 was a suppressed repeat of step 1. Four steps, no diagnosis. This is
+model behaviour under `P-2`, not an infrastructure failure: there were no
+model errors, no truncation, and no timeout.
+
+### Recommendation on D6, which is not a decision
+
+Keep the default at **P-1**, and keep `P-2` in the file.
+
+The reason is not that `P-1` scores better — a prompt that produces more
+confident conclusions is not thereby producing better ones, and that is the
+whole problem `P-1` is suspected of having. The reason is that the one thing
+now established is that *the example moves the action*, and the honest
+response to discovering a lever is not to yank it in the untested direction.
+`P-2` is a worse prompt by the measurable numbers and an unknown by the
+scored one. Switching the default on this evidence would trade a known bias
+for an unmeasured one.
+
+What would change the recommendation: `P-3` separating ordering from
+anchoring, and a human score of the `P-1` and `P-2` diagnoses against ground
+truth. Either could reverse it.
 
 ## Reproducing either version
 

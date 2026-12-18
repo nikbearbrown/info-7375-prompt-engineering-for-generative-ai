@@ -43,7 +43,12 @@ the spelling of a run id says which run is the one being reported.
    as a result nobody noticed was included.
 5. **An exclusion with no reason is a problem**, because an exclusion nobody justified cannot be told
    apart from one nobody noticed.
-6. **No sorting. Ever.** With no manifest and more than one candidate, the harness marks the scenario
+6. **An experiment label may be declared but not scored.** Experiment `P2` — the eleven
+   `dev-<scenario>-p2` prompt-comparison runs — is declared here so rule 4 is satisfied, but the
+   harness's `--experiment` accepts only `A` and `B` and no report is produced from `P2`. Declaring
+   a run is how it is accounted for; it is not a claim that it was scored. The two must not be
+   conflated: an undeclared run is a hole in the record, whereas an unscored one is a stated choice.
+7. **No sorting. Ever.** With no manifest and more than one candidate, the harness marks the scenario
    `ambiguous` and excludes it from every clean aggregate rather than picking.
 
 ## Unsuccessful attempts are preserved, separately

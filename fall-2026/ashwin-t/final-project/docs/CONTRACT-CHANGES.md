@@ -1192,3 +1192,39 @@ Tests: `tests/test_api.py` (85), `web/src/test/outcome.test.ts` (17),
 `web/e2e/console.spec.ts` (45). Four pre-existing e2e assertions pinned the planted world and were
 updated to the restored one rather than worked around; one pinned a fixed count of refused runs
 and now asserts the property instead, because experiment arms add run folders while tests run.
+
+---
+
+## C-019 — an evaluation label may be declared without being scored
+
+**Cause: a result that belonged to no experiment.** The eleven `dev-<scenario>-p2` runs are the
+`P-1` vs `P-2` prompt comparison (C-017.1, D5). They are real agent runs over the same eleven
+development scenarios, on disk in `evidence/runs/`, and they are not part of experiment A or
+experiment B. `eval/RUN-POLICY.md` rule 4 says every run folder on disk is either selected or
+explicitly excluded with a reason, so leaving them undeclared was not available. Declaring them
+under `A` or `B` would have been worse: it would fold a prompt-comparison run into a scored
+arm whose whole point is that one variable was held fixed.
+
+**What changed.** `eval/RUN-MANIFEST.json` gained eleven entries under a third experiment label,
+`P2`, and `eval/RUN-POLICY.md` gained rule 6: a label may be **declared but not scored**. The
+harness's `--experiment` still accepts only `A` and `B`, so no report can be generated from `P2`
+by accident. `select_runs` already scoped selection to one `(arm, experiment)` while checking
+accountedness across all entries, so no harness code changed.
+
+**Rejected alternative: excluding them, with "prompt comparison, not a scored run" as the
+reason.** It would have satisfied rule 4 in one line and no code would have moved. It was
+rejected because `excluded` is where failed, superseded and contaminated runs go, and the policy
+file says so. Eleven clean runs that answer the question D5 asks are not failures, and burying
+the only measurement of the prompt change in the same block as a truncated run and a mistyped
+scenario id would make the record harder to read in exactly the place it matters most.
+
+**Rejected alternative: adding `P2` to `--experiment`'s choices.** One line, and it would make
+the comparison scoreable by the same harness as everything else. Rejected because the harness's
+three numbers are built for the agent-versus-baseline comparison, and `P2` has no baseline arm —
+a report would print a comparison table with one side empty and invite exactly the merge that
+`eval/RUN-POLICY.md` and `eval/DEV-RESULTS.md` both forbid. The distinction the manifest now
+records is the point: an undeclared run is a hole in the record, an unscored one is a stated
+choice, and the two must not look alike.
+
+**Status:** accepted. `eval/RUN-POLICY.md` amended. Measurement in `docs/PROMPT-VERSIONS.md`;
+the claim it overturns is in `eval/ANCHORING.md` §3.

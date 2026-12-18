@@ -3,7 +3,7 @@
   "policy": "eval/RUN-POLICY.md",
   "created_at": "2026-12-17",
   "frozen": false,
-  "note": "Which run counts for which scenario, declared rather than inferred. Written because the harness previously resolved stale-cache-01 to the preserved FAILED run dev-stale-cache-01-live-02 purely because it sorts last. Alphabetical order is not a reason to prefer a result. Every run on disk is either an entry here or an exclusion with a reason; nothing is silently dropped and nothing is silently included. Experiment B added 2026-12-18: eleven agent runs over the MS-1 subsets written by the B baseline arm, so both arms of B read the same bytes for the same eleven scenarios. Experiment A and experiment B are scored separately and their numbers are never combined. The baseline arms are declared here too, for both experiments: the policy is that every run is either an entry or an exclusion, and a baseline run left undeclared is as unaccounted-for as an agent one.",
+  "note": "Which run counts for which scenario, declared rather than inferred. Written because the harness previously resolved stale-cache-01 to the preserved FAILED run dev-stale-cache-01-live-02 purely because it sorts last. Alphabetical order is not a reason to prefer a result. Every run on disk is either an entry here or an exclusion with a reason; nothing is silently dropped and nothing is silently included. Experiment B added 2026-12-18: eleven agent runs over the MS-1 subsets written by the B baseline arm, so both arms of B read the same bytes for the same eleven scenarios. Experiment A and experiment B are scored separately and their numbers are never combined. The baseline arms are declared here too, for both experiments: the policy is that every run is either an entry or an exclusion, and a baseline run left undeclared is as unaccounted-for as an agent one. Prompt comparison P-2 added 2026-12-18: eleven agent runs of the same dev scenarios under prompt version P-2, at experiment A's settings (num_ctx 8192, per-call deadline 240s, step budget 8, time budget 900s), so the only difference from the experiment-A agent runs is the worked example in the prompt. They carry experiment \"P2\" because they are a prompt-version comparison, not a third scored evaluation: no harness report is generated from them and their numbers are never combined with experiment A or experiment B. They are declared here because the policy is that every run folder on disk is either an entry or an exclusion, and a comparison run left undeclared is as unaccounted-for as a scored one. See docs/PROMPT-VERSIONS.md.",
   "entries": [
     {
       "scenario_id": "bad-config-deploy-01",
@@ -268,6 +268,72 @@
       "arm": "baseline",
       "experiment": "B",
       "run_id": "stale-cache-02-baseline-b"
+    },
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-bad-config-deploy-01-p2"
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-bad-config-deploy-02-p2"
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-dependency-timeout-01-p2"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-exhausted-connection-pool-01-p2"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-exhausted-connection-pool-02-p2"
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-gc-pause-01-p2"
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-queue-backlog-01-p2"
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-queue-backlog-03-p2"
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-slow-query-01-p2"
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-stale-cache-01-p2"
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-stale-cache-02-p2"
     }
   ],
   "excluded": [

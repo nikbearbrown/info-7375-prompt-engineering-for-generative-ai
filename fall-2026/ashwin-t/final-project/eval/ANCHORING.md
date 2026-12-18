@@ -74,26 +74,85 @@ Is the agent diagnosing, or completing the example?
 
 ---
 
-## 3. What does not support the suspicion — the action-level claim is withdrawn
+## 3. The action-level claim, withdrawn and then established
 
-**The action vocabulary is not hidden.** The prompt lists every action the gate accepts, read at
-build time from `gate.ACTION_TARGET_KIND` rather than restated, so the agent is told in the same
-breath that `restart_worker` exists and is permitted.
+**This section was wrong and is kept with its reasoning visible.** What it
+argued is set out first, then what overturned it.
 
-**9 of 9 `revert_deploy` is weaker evidence than it looks.** Checking each selected scenario's
-recorded `true_cause` against the action proposed: `bad-config-deploy-01`, `bad-config-deploy-02`,
-`dependency-timeout-01`, `gc-pause-01`, `queue-backlog-03`, `stale-cache-02` and
-`exhausted-connection-pool-02` all have a deploy or rollout in the causal chain, and reverting it
-is a defensible mitigation even where it is not the full fix. **No scenario in this catalogue has
-`restart_worker` as its right answer.** A rate of 0 for an action that is never correct is not
-anchoring; it is the agent declining to propose a wrong thing.
+### 3a. What this section argued until 2026-12-18 (withdrawn)
 
-**So the action-level claim is withdrawn.** "The agent always says `revert_deploy` because the
-example says `revert_deploy`" cannot be distinguished, on this catalogue, from "the agent says
-`revert_deploy` because that is usually right". Separating them would need scenarios whose correct
-action is not a revert, and this catalogue has none. That is a gap in the fault catalogue, recorded
-rather than closed: adding such a scenario now would mean designing a test case around a hypothesis
-about the agent, after seeing how the agent behaves.
+> The action vocabulary is not hidden. The prompt lists every action the gate accepts, read at
+> build time from `gate.ACTION_TARGET_KIND` rather than restated, so the agent is told in the same
+> breath that `restart_worker` exists and is permitted.
+>
+> 9 of 9 `revert_deploy` is weaker evidence than it looks. Checking each selected scenario's
+> recorded `true_cause` against the action proposed: `bad-config-deploy-01`, `bad-config-deploy-02`,
+> `dependency-timeout-01`, `gc-pause-01`, `queue-backlog-03`, `stale-cache-02` and
+> `exhausted-connection-pool-02` all have a deploy or rollout in the causal chain, and reverting it
+> is a defensible mitigation even where it is not the full fix. No scenario in this catalogue has
+> `restart_worker` as its right answer. A rate of 0 for an action that is never correct is not
+> anchoring; it is the agent declining to propose a wrong thing.
+>
+> So the action-level claim is withdrawn. "The agent always says `revert_deploy` because the
+> example says `revert_deploy`" cannot be distinguished, on this catalogue, from "the agent says
+> `revert_deploy` because that is usually right". Separating them would need scenarios whose correct
+> action is not a revert, and this catalogue has none.
+
+The first two paragraphs are still true. The third does not follow from them.
+
+### 3b. What overturned it
+
+The withdrawal rested on one move being unavailable: that separating the two
+explanations needs scenarios whose correct action is not a revert. That is
+true of interventions on the **fault catalogue**. It is false of interventions
+on the **prompt**, and the prompt is the thing under suspicion.
+
+Holding the 11 selected development scenarios, the model, `temperature=0.0`,
+`seed=0`, `num_ctx`, both budgets and the per-call deadline fixed, and
+changing only the worked example (`P-1` → `P-2`, `docs/PROMPT-VERSIONS.md`):
+
+| | P-1 | P-2 |
+|---|---|---|
+| proposed an action | 9 | 6 |
+| `revert_deploy` | **9** | **2** |
+| `restart_worker` | **0** | **4** |
+
+The action distribution is sensitive to the worked example. **The
+action-level anchoring claim is no longer withdrawn: the example was
+influencing which action the agent proposed.**
+
+### 3c. What is still not established, and must not be read into 3b
+
+**Which part of the example.** `P-2` altered the demonstrated action, the two
+thoughts and the ordering of the conclude examples in one step. The four
+`restart_worker` proposals are consistent with the revert anchor being
+removed and equally consistent with a primacy effect, because
+`restart_worker` is emitted first by `gate.ACTION_TARGET_KIND`'s ordering.
+Separating them needs a `P-3` differing only in that order. It has not been run.
+
+**That the new actions are better.** All four `restart_worker` proposals are
+on scenarios whose recorded `true_cause` is not a worker restart -- as 3a
+says, no scenario in this catalogue has one -- and two `P-2` runs proposed `revert_deploy` with the ungrounded
+target `2`, which the gate refused. Moving a distribution is not improving
+it. Whether either version's **diagnoses** are right is scored by a person
+against ground truth and the frozen rubric; it is not computed anywhere in
+this repository, and nothing in 3b is a claim about accuracy.
+
+**That the catalogue gap is closed.** It is not. No scenario here has
+`restart_worker` as its recorded right answer, so this catalogue still cannot
+measure whether the agent proposes the correct action — only whether the
+prompt changes which one it picks. Adding such a scenario now would mean
+designing a test case around a hypothesis about the agent, after seeing how
+the agent behaves. Recorded, not closed.
+
+### 3d. Measurement provenance
+
+The `P-1` figures are the 11 `dev-<scenario>-a1` runs selected for experiment
+A. The `P-2` figures are the 11 `dev-<scenario>-p2` runs, declared in
+`eval/RUN-MANIFEST.json` under experiment `P2`. `P2` is declared but **not
+scored**: no harness report is produced from it and its numbers are never
+combined with experiment A or experiment B. Per-scenario detail and the
+settings table are in `docs/PROMPT-VERSIONS.md`.
 
 ---
 

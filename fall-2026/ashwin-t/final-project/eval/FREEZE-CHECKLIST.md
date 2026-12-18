@@ -77,19 +77,29 @@ mine to tick · **[!]** blocked or in flight.
   conclusion with no action.
 - [x] **D2. Historical runs are separated from selected ones.** `live-06` is excluded from the
   scored evaluation and no count in `eval/ANCHORING.md` spans the two sets.
-- [x] **D3. The action-level claim is withdrawn in writing.** 12 of 18 catalogue causes are
-  deploy-caused and the gate declares two actions; 9-of-9 `revert_deploy` is not by itself
-  evidence of anchoring.
+- [x] **D3. The action-level claim was withdrawn in writing, and D5 then established it.**
+  12 of 18 catalogue causes are deploy-caused and the gate declares two actions, so 9-of-9
+  `revert_deploy` is not by itself evidence of anchoring — that part stands. But the withdrawal
+  also argued the claim was *untestable* on this catalogue, which was wrong: the variable can be
+  moved in the prompt instead of the fault set. `eval/ANCHORING.md` §3 now carries both the
+  withdrawn text and what overturned it.
 - [x] **D4. The leak is removed from the prompt and the change is versioned.** `P-1` → `P-2`,
   `docs/PROMPT-VERSIONS.md`, C-017.1.
-- [!] **D5. The `P-1` vs `P-2` comparison** on the 11 selected development scenarios, at `P-1`'s
+- [x] **D5. The `P-1` vs `P-2` comparison** on the 11 selected development scenarios, at `P-1`'s
   settings exactly — experiment A, `num_ctx` 8192, per-call 240s, step budget 8, time budget 900s.
-  In flight (`scripts/run_p2_comparison.sh`). The per-call deadline is deliberately 240s and not
-  experiment B's 600s: a kinder deadline would mean a P-2 run surviving a slow call that its P-1
-  counterpart was killed by, which is a difference in method masquerading as a difference in
-  prompt.
-- [ ] **D6. The default prompt version is decided** on the evidence from D5. It stays `P-1` until
-  then, on purpose.
+  Run 2026-12-18 (`scripts/run_p2_comparison.sh`); 11 runs `dev-<scenario>-p2`, declared in
+  `eval/RUN-MANIFEST.json` under experiment `P2`, declared but not scored. The per-call deadline
+  is deliberately 240s and not experiment B's 600s: a kinder deadline would mean a P-2 run
+  surviving a slow call that its P-1 counterpart was killed by, which is a difference in method
+  masquerading as a difference in prompt. **Result:** `revert_deploy` 9→2, `restart_worker` 0→4,
+  conclusions 10→6, abstentions 1→4, claims 18→7, gate-acceptable actions 8→4. Full table and
+  caveats in `docs/PROMPT-VERSIONS.md`.
+- [—] **D6. The default prompt version is decided** on the evidence from D5. It stays `P-1` until
+  then, on purpose. **Ashwin's call.** Claude's recommendation, which is not a decision: keep
+  `P-1`, keep `P-2` in the file. `P-2` is worse on every machine-computable number and an unknown
+  on the one that matters; and the thing D5 established is that the example is a lever, which is
+  a reason to measure it further rather than to pull it the other way. The reasoning, and the two
+  results that would reverse it, are in `docs/PROMPT-VERSIONS.md` under *Recommendation on D6*.
 - [x] **D7. A pre-registered prediction exists** for the three unanswerable held-out scenarios,
   written before they run (`eval/ANCHORING.md` §7).
 
@@ -144,9 +154,13 @@ mine to tick · **[!]** blocked or in flight.
 
 ## The gate on the gate
 
-Held-out may be run when **A, B, C, D and E are fully ticked** and G8 is given. D5 and D6 are the
-live ones: the prompt has been changed and the change has not yet been measured, so a held-out
-run today would be scored under a prompt whose behaviour is unknown on the development split.
+Held-out may be run when **A, B, C, D and E are fully ticked** and G8 is given.
 
-The cheapest wrong move available right now is to run held-out before D5, get a good number, and
-have no way to say whether it came from the agent or from the prompt edit.
+**D5 closed on 2026-12-18.** The prompt change has been measured on the development split: the
+worked example moves the action distribution, and `P-2` is worse than `P-1` on every number the
+harness computes without a person. **D6 is now the live one** and it is Ashwin's, not Claude's.
+
+The cheapest wrong move available right now is to run held-out before D6 is settled, get a good
+number, and have no way to say which prompt produced it. The default is still `P-1`, so a held-out
+run today would measure `P-1` — that is a coherent thing to measure, but only once it is a choice
+rather than an accident of what the default happened to be.

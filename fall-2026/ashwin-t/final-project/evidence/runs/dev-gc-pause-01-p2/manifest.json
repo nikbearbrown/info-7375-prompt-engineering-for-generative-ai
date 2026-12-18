@@ -1,0 +1,65 @@
+{
+  "run_id": "dev-gc-pause-01-p2",
+  "scenario_id": "gc-pause-01",
+  "started_at": "2026-12-18T02:14:32Z",
+  "ended_at": "2026-12-18T02:17:06Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 7,
+  "steps_used": 7,
+  "step_budget": 8,
+  "stop_reason": "supported",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:14:37Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "34fe9f8435905b85"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:15:01Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "34fe9f8435905b85"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:15:25Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "34fe9f8435905b85",
+        "name_contains": "jvm.gc.pause"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:15:51Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:16:14Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "34fe9f8435905b85"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:16:38Z"
+    }
+  ],
+  "evidence_count": 54,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}

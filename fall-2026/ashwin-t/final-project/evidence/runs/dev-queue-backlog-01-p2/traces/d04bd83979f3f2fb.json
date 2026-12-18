@@ -1,0 +1,30 @@
+{
+  "trace_id": "d04bd83979f3f2fb",
+  "spans": [
+    {
+      "span_id": "b5d15993",
+      "parent_id": null,
+      "name": "consumer.poll",
+      "start": "2026-12-02T14:20:00Z",
+      "duration_ms": 212,
+      "attrs": {
+        "service": "worker",
+        "topic": "orders.events",
+        "partition": 2
+      }
+    },
+    {
+      "span_id": "6b6d76f2",
+      "parent_id": "b5d15993",
+      "name": "record.deserialize",
+      "start": "2026-12-02T14:20:00Z",
+      "duration_ms": 4,
+      "attrs": {
+        "service": "worker",
+        "offset": 918442,
+        "outcome": "error",
+        "error.type": "UnrecognizedPropertyException"
+      }
+    }
+  ]
+}

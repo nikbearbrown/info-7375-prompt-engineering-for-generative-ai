@@ -91,6 +91,22 @@ comparison and it pays for it in conclusions.
 
 Two `tool_error` runs are not explained. They are not counted as abstentions anywhere.
 
+## The prompt comparison, which is neither experiment
+
+A third set of 11 runs exists on the same development scenarios:
+`dev-<scenario>-p2`, the same scenarios under prompt version `P-2` at
+experiment A's exact settings. It is **not** a third experiment and is not
+scored by the harness — it is declared in `eval/RUN-MANIFEST.json` under
+experiment `P2` only so that every run folder on disk is accounted for.
+
+Headline, with the caveats that belong to it in `docs/PROMPT-VERSIONS.md`:
+changing only the worked example took `revert_deploy` from 9 of 9 to 2 of 6
+and `restart_worker` from 0 to 4, while conclusions fell 10→6, abstentions
+rose 1→4 and claims fell 18→7. The example was steering the action; removing
+it made the outputs worse on this split. Both halves are the result.
+
+Its numbers are never combined with experiment A's or experiment B's.
+
 ## What these numbers do not establish
 
 1. **Claim support is unscored.** 18 claims in A and 6 in B have been checked for *citation
