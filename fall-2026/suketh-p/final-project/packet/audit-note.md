@@ -136,7 +136,8 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `27ff6693`, then `2c54feb1` | 21:02, 21:03 | Found while correcting (below): a failing test, then the fix, for four strings that still called the labels the student's |
 | `26a08054` | 23:34 | The documents for the forward-only release |
 | `e8d1c030` | 23:36 | Found in the rubric pass: brief.md and Memo A no longer say the release decision waits |
-| The commit that adds this row | | The fresh clones of `e8d1c030`, without and with the evidence bundle, and the inventory, refreshed |
+| `ad650859` | 23:41 | The fresh clones of `e8d1c030`, without and with the evidence bundle, and the inventory, refreshed |
+| The commit that adds this row | | Found in the check of `ad650859`: SOURCES.md and data-boundary row 5 said that, before the release, only dev-1's session ID was public. The saved replies in the commits already on GitHub, up to `ee94435c`, hold the session IDs, UUIDs and costs of all 121 |
 
 By finding:
 
