@@ -78,17 +78,25 @@ def cmd_show(a):
     print(render_screen(store(), a.attempt).decode("utf-8"), end="")
 
 
+def open_tty():
+    """The controlling terminal, as one handle to read and one to write. One "r+" handle does not
+    work: /dev/tty is not seekable, so Python refuses it on macOS (PLAN.md A28)."""
+    return open("/dev/tty", "r"), open("/dev/tty", "w")
+
+
 def cmd_review(a):
     st = store()
     screen = render_screen(st, a.attempt)
     try:
-        tty = open("/dev/tty", "r+")
-    except OSError:
-        sys.exit("review needs a real terminal (it reads /dev/tty). Run it in Terminal, not through a pipe or an agent.")
-    tty.write(screen.decode("utf-8"))
-    tty.write("\nType approve, refuse or defer, then Enter: ")
-    tty.flush()
-    answer = tty.readline().strip().lower()
+        tty_in, tty_out = open_tty()
+    except OSError as e:
+        sys.exit(f"review could not open the terminal (/dev/tty): {e}. "
+                 "Run it in Terminal, not through a pipe or an agent.")
+    with tty_in, tty_out:
+        tty_out.write(screen.decode("utf-8"))
+        tty_out.write("\nType approve, refuse or defer, then Enter: ")
+        tty_out.flush()
+        answer = tty_in.readline().strip().lower()
     try:
         rec = decide(st, a.attempt, answer)
     except (ValueError, PermissionError) as e:
