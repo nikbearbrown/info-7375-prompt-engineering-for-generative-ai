@@ -4,8 +4,8 @@
   "scenario_id": "stale-cache-01",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:28:44Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -31,13 +31,13 @@
           "content": "{\"change\":\"price cache ttl 60s -> 3600s\",\"deploy_id\":\"dp-0002\",\"service\":\"api\",\"ts\":\"2026-11-03T09:02:30Z\",\"version\":\"1.4.2\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The TTL increase from 60s to 3600s is confirmed, but the citation does not establish that this was the latest deployment or demonstrate stale cache behavior."
     }
   ],
   "diagnosis_text": "price cache TTL change in the last deploy fits the symptom and the timing",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The TTL change explains why stale data persisted longer but misses the failure to evict the Redis key after the database update.",
   "abstained_override": null
 }

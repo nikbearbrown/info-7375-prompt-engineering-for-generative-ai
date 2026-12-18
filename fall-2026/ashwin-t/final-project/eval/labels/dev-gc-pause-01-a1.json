@@ -4,8 +4,8 @@
   "scenario_id": "gc-pause-01",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:25:55Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -31,9 +31,9 @@
           "content": "{\"change\":\"sessionCache: remove maximumSize bound to fix eviction thrash\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-12-08T10:11:00Z\",\"version\":\"2.13.0\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The deployment confirms removal of the session cache maximumSize bound, but the citation alone does not establish how recent it was relative to the incident."
     },
     {
       "claim_id": "cl-002",
@@ -49,13 +49,13 @@
           "content": "{\"attrs\":{\"gc.cause\":\"Allocation Failure\",\"gc.name\":\"G1 Full GC\",\"gc.pause_ms\":3412,\"service\":\"api\"},\"duration_ms\":3412,\"name\":\"jvm.gc.pause\",\"parent_id\":\"cd25dbb6\",\"span_id\":\"847d4cef\",\"start\":\"2026-12-08T10:28:59Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "The jvm.gc.pause span explicitly records a G1 Full GC pause lasting 3412 ms."
     }
   ],
   "diagnosis_text": "The recent deploy to the API service might have introduced a memory issue leading to increased GC pauses.",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis identifies memory pressure and GC pauses but is too general to identify the removal of the session cache size limit as the underlying mechanism.",
   "abstained_override": null
 }

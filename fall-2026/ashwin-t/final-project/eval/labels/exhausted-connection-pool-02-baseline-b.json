@@ -4,8 +4,8 @@
   "scenario_id": "exhausted-connection-pool-02",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:29:40Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "Redis connection pool exhausted - no connections available",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis incorrectly identifies Redis as the exhausted pool. The actual cause was leaked JDBC connections from the streaming export endpoint exhausting HikariPool-1.",
   "abstained_override": null
 }

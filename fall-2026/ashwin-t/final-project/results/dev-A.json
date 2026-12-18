@@ -5,7 +5,7 @@
   "split": "dev",
   "freeze": {
     "freeze_id": null,
-    "fingerprint": "013a74f24d130f06fdbbb595d932c26770337b20c2b30a5d869c00fc57cea51f",
+    "fingerprint": "3d2eafadbb1b3ccf0a1e96aa394b6ce98d5b7b9596b237494f1c14d4d4ce716a",
     "rubric_version": "rubric-v1",
     "harness_version": "harness-v1",
     "files": [
@@ -15,11 +15,11 @@
       },
       {
         "path": "eval/harness.py",
-        "sha256": "77222ad15b7b47820baf3e146bfb6fd5aef71767fe7a31293f6dd1ca76a8543a"
+        "sha256": "00db0e00d9f291a238e47f727fc8ece29a3f09e06b453ea5f7d6ce309b6e8246"
       },
       {
         "path": "eval/baseline.py",
-        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+        "sha256": "571d1b5fa877ae2e16b88038746713a0838d95eb31fef83257e45bd3bc700e0b"
       }
     ],
     "files_missing": [],
@@ -136,28 +136,41 @@
         ]
       },
       "claim_support": {
-        "supported": 0,
-        "partial": 0,
-        "unsupported": 0,
+        "supported": 8,
+        "partial": 5,
+        "unsupported": 5,
         "unscorable": 0,
-        "unscored": 18,
+        "unscored": 0,
         "claims_total": 18,
         "scored_over_total": [
-          0,
+          18,
           18
         ],
-        "status": "unscored",
+        "status": "scored",
         "source": "human labels in label files; never computed by this harness",
-        "label_files_used": []
+        "label_files_used": [
+          "eval/labels/dev-bad-config-deploy-01-a1.json",
+          "eval/labels/dev-bad-config-deploy-02-a1.json",
+          "eval/labels/dev-dependency-timeout-01-a1.json",
+          "eval/labels/dev-exhausted-connection-pool-01-a1.json",
+          "eval/labels/dev-exhausted-connection-pool-02-a1.json",
+          "eval/labels/dev-gc-pause-01-a1.json",
+          "eval/labels/dev-queue-backlog-01-a1.json",
+          "eval/labels/dev-queue-backlog-03-a1.json",
+          "eval/labels/dev-slow-query-01-a1.json",
+          "eval/labels/dev-stale-cache-01-a1.json",
+          "eval/labels/dev-stale-cache-02-a1.json"
+        ]
       },
       "diagnosis": {
-        "correct": 0,
-        "incorrect": 0,
+        "correct": 1,
+        "incorrect": 9,
         "parse_failure": 0,
+        "no_answer": 0,
         "abstained_correct": 0,
         "abstained_incorrect": 1,
         "abstained_unscored": 0,
-        "unscored": 10,
+        "unscored": 0,
         "no_run": 0
       },
       "abstentions": {
@@ -624,31 +637,31 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-bad-config-deploy-01-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 1,
             "supported": 0,
             "partial": 0,
-            "unsupported": 0,
+            "unsupported": 1,
             "unscorable": 0,
-            "unscored": 1,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              1,
               1
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "unsupported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-bad-config-deploy-01-a1.json",
             "abstained": false,
             "diagnosis": "Redis timeout change likely caused validation failures",
             "true_cause": "Deploy 2.11.0 set spring.redis.timeout from 2000ms to 50ms, so cache reads that take longer than 50ms abort and fall through to Postgres, tripling checkout latency."
@@ -696,35 +709,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-bad-config-deploy-02-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
-            "partial": 0,
+            "supported": 1,
+            "partial": 1,
             "unsupported": 0,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "supported"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "partial"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-bad-config-deploy-02-a1.json",
             "abstained": false,
             "diagnosis": "a potential database issue due to recent deploy changes",
             "true_cause": "Worker deploy 1.9.0 raised batch.chunk.size from 500 to 50000, so each ledger batch holds 50000 row locks in one transaction and blocks checkout writes once the batch backlog builds about forty minutes later; the storefront 3.1.0 deploy one minute before the first alert only changed static asset hashes and a Cache-Control header."
@@ -772,35 +785,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-dependency-timeout-01-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
+            "supported": 1,
             "partial": 0,
-            "unsupported": 0,
+            "unsupported": 1,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "unsupported"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "supported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "correct",
+            "decided_by": "human adjudication in eval/labels/dev-dependency-timeout-01-a1.json",
             "abstained": false,
             "diagnosis": "504 gateway timeout due to recent TLS upgrade on payments-gateway",
             "true_cause": "The payments-gateway 4.2.0 deploy enabled mTLS on /v2/authorize and the upstream now times out at the client's 5000ms budget, so after fifty failed calls the 'payments' circuit breaker opens and checkout returns 503."
@@ -848,35 +861,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-exhausted-connection-pool-01-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
+            "supported": 1,
             "partial": 0,
-            "unsupported": 0,
+            "unsupported": 1,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "supported"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "unsupported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-exhausted-connection-pool-01-a1.json",
             "abstained": false,
             "diagnosis": "timeout issue due to increased database connection pool size",
             "true_cause": "Deploy 2.9.0 raised server.tomcat.threads.max from 40 to 200 without changing spring.datasource.hikari.maximum-pool-size, which stayed at 10, so request threads queue on the connection pool and time out after 30000ms."
@@ -924,35 +937,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-exhausted-connection-pool-02-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
-            "partial": 0,
+            "supported": 1,
+            "partial": 1,
             "unsupported": 0,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "partial"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "supported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-exhausted-connection-pool-02-a1.json",
             "abstained": false,
             "diagnosis": "database connection pool timeout",
             "true_cause": "The streaming report export endpoint added in 5.1.0 never closes its JDBC connection, so leaked connections drain HikariPool-1 until acquisition times out; the alert line's 'Redis connection pool exhausted' wording comes from a shared alert template and the pool it names in its own fields is HikariPool-1."
@@ -1000,35 +1013,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-gc-pause-01-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
-            "partial": 0,
+            "supported": 1,
+            "partial": 1,
             "unsupported": 0,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "partial"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "supported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-gc-pause-01-a1.json",
             "abstained": false,
             "diagnosis": "The recent deploy to the API service might have introduced a memory issue leading to increased GC pauses.",
             "true_cause": "Deploy 2.13.0 removed the maximumSize bound from the in-process sessionCache, so the heap after collection climbs towards the 8192MB ceiling and G1 Full GCs of 1.8 to 4.7 seconds stop the world and produce the p99 latency spikes."
@@ -1076,31 +1089,31 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-queue-backlog-01-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 1,
             "supported": 0,
             "partial": 0,
-            "unsupported": 0,
+            "unsupported": 1,
             "unscorable": 0,
-            "unscored": 1,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              1,
               1
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "unsupported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-queue-backlog-01-a1.json",
             "abstained": false,
             "diagnosis": "a deploy introduced a change that affects connection handling",
             "true_cause": "A record at orders.events partition 2 offset 918442 carries a discount_tier field the consumer cannot deserialize, and with no dead-letter queue configured the consumer restarts from the same committed offset forever, so the group makes no progress and lag grows."
@@ -1148,35 +1161,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-queue-backlog-03-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
+            "supported": 1,
             "partial": 0,
-            "unsupported": 0,
+            "unsupported": 1,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "supported"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "unsupported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-queue-backlog-03-a1.json",
             "abstained": false,
             "diagnosis": "auth issue introduced in the last deploy",
             "true_cause": "Deploy 2.3.0 reduced the worker replica count from 4 to 1, so one consumer now owns all six partitions and the group's throughput no longer keeps up with the produce rate, which makes lag grow steadily."
@@ -1221,10 +1234,10 @@
             "verified_over_all_claims": null
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-slow-query-01-a1.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -1289,35 +1302,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-stale-cache-01-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
-            "partial": 0,
+            "supported": 1,
+            "partial": 1,
             "unsupported": 0,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "partial"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "supported"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-stale-cache-01-a1.json",
             "abstained": false,
             "diagnosis": "price cache TTL increased to 3600s in the last deploy",
             "true_cause": "The worker updates the price of SKU-4821 in Postgres but the write path never evicts the price:SKU-4821 Redis key, so reads keep serving the pre-update 19.99 value until the 3600s TTL set in deploy 1.4.2 expires."
@@ -1365,35 +1378,35 @@
             ]
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
-            "scored_by": null,
-            "rubric_version": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dev-stale-cache-02-a1.json",
+            "scored_by": "Ashwin",
+            "rubric_version": "rubric-v1",
             "claims_total": 2,
-            "supported": 0,
-            "partial": 0,
+            "supported": 1,
+            "partial": 1,
             "unsupported": 0,
             "unscorable": 0,
-            "unscored": 2,
+            "unscored": 0,
             "scored_over_total": [
-              0,
+              2,
               2
             ],
-            "status": "unscored",
+            "status": "scored",
             "per_claim": [
               {
                 "claim_id": "cl-001",
-                "support_label": null
+                "support_label": "supported"
               },
               {
                 "claim_id": "cl-002",
-                "support_label": null
+                "support_label": "partial"
               }
             ]
           },
           "diagnosis": {
-            "outcome": "unscored",
-            "decided_by": "nobody yet \u2014 no diagnosis_verdict in a label file",
+            "outcome": "incorrect",
+            "decided_by": "human adjudication in eval/labels/dev-stale-cache-02-a1.json",
             "abstained": false,
             "diagnosis": "redis-replica-3 decommissioning caused the service failure",
             "true_cause": "The cache.invalidate.v2 feature flag shipped disabled in rollout 2.4.0, so the post-write eviction of inventory:SKU-7781 is skipped and reads serve the pre-restock count of 0; the continuous connection-refused errors come from a metrics exporter scraping the decommissioned redis-replica-3 and do not touch the read path, which uses redis-primary."
@@ -1453,12 +1466,25 @@
         ],
         "status": "no claims",
         "source": "human labels in label files; never computed by this harness",
-        "label_files_used": []
+        "label_files_used": [
+          "eval/labels/bad-config-deploy-01-baseline.json",
+          "eval/labels/bad-config-deploy-02-baseline.json",
+          "eval/labels/dependency-timeout-01-baseline.json",
+          "eval/labels/exhausted-connection-pool-01-baseline.json",
+          "eval/labels/exhausted-connection-pool-02-baseline.json",
+          "eval/labels/gc-pause-01-baseline.json",
+          "eval/labels/queue-backlog-01-baseline.json",
+          "eval/labels/queue-backlog-03-baseline.json",
+          "eval/labels/slow-query-01-baseline.json",
+          "eval/labels/stale-cache-01-baseline.json",
+          "eval/labels/stale-cache-02-baseline.json"
+        ]
       },
       "diagnosis": {
         "correct": 0,
         "incorrect": 0,
         "parse_failure": 11,
+        "no_answer": 0,
         "abstained_correct": 0,
         "abstained_incorrect": 0,
         "abstained_unscored": 0,
@@ -2047,10 +2073,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/bad-config-deploy-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2116,10 +2142,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/bad-config-deploy-02-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2185,10 +2211,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/dependency-timeout-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2254,10 +2280,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/exhausted-connection-pool-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2323,10 +2349,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/exhausted-connection-pool-02-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2392,10 +2418,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/gc-pause-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2461,10 +2487,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/queue-backlog-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2530,10 +2556,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/queue-backlog-03-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2599,10 +2625,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/slow-query-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2668,10 +2694,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/stale-cache-01-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2737,10 +2763,10 @@
             "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid"
           },
           "claim_support": {
-            "source": "no label file",
-            "label_file": null,
+            "source": "human label file",
+            "label_file": "eval/labels/stale-cache-02-baseline.json",
             "scored_by": null,
-            "rubric_version": null,
+            "rubric_version": "rubric-v1",
             "claims_total": 0,
             "supported": 0,
             "partial": 0,
@@ -2814,7 +2840,6 @@
     "slow-query-01-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
     "stale-cache-01-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
     "stale-cache-02-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
-    "1 run(s) on disk are neither selected nor excluded by the run manifest: dev-bad-config-deploy-01-p2. Every run must be accounted for, so that a result left out was left out on purpose.",
     "bad-config-deploy-01-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
     "bad-config-deploy-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
     "dependency-timeout-01-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",

@@ -80,6 +80,15 @@ export function Evaluation() {
   const citations = agent?.citation_validity as Record<string, number> | undefined;
   const diagnosis = agent?.diagnosis;
   const claims = agent?.claim_support as Record<string, unknown> | undefined;
+  // "scored" means a person has labelled every claim there is to label. An arm
+  // with no claims at all is not scored and not unscored -- there is nothing to
+  // score -- and must not be rendered as a triumphant 0 / 0.
+  const claimsScored =
+    Number(claims?.claims_total ?? 0) > 0 && Number(claims?.unscored ?? 0) === 0;
+  // Buckets the harness decides in code are not "judged by a person". Only
+  // correct and incorrect are.
+  const judgedTotal = (diagnosis?.correct ?? 0) + (diagnosis?.incorrect ?? 0);
+  const diagnosisScored = judgedTotal > 0 && (diagnosis?.unscored ?? 0) === 0;
 
   return (
     <>
@@ -155,15 +164,49 @@ export function Evaluation() {
               source="a person, against eval/RUBRIC.md — never computed"
               tone="faint"
             >
-              <Unscored
-                label="unscored"
-                detail="No person has scored these claims against the rubric. This is not a zero and not a pass."
-              />
-              <p className="text-fg-muted mt-3 max-w-[40ch] text-[12px] leading-relaxed">
-                {String(claims?.claims_total ?? 0)} claims await a human label. The harness
-                refuses to compute this number; the file it would read is{" "}
-                <code className="mono text-fg-faint">eval/labels/</code>.
-              </p>
+              {claimsScored ? (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-fg text-[30px] leading-none font-light tracking-tight tabular-nums">
+                      {Number(claims?.supported ?? 0)}
+                    </span>
+                    <span className="text-fg-muted text-[14px] tabular-nums">
+                      / {Number(claims?.claims_total ?? 0)} supported
+                    </span>
+                  </div>
+                  <dl className="mono mt-3 space-y-1 text-[11.5px]">
+                    <Line label="partial" value={Number(claims?.partial ?? 0)} bad={false} />
+                    <Line
+                      label="unsupported"
+                      value={Number(claims?.unsupported ?? 0)}
+                      bad={Number(claims?.unsupported ?? 0) > 0}
+                    />
+                    <Line label="unscorable" value={Number(claims?.unscorable ?? 0)} bad={false} />
+                    <Line
+                      label="awaiting a label"
+                      value={Number(claims?.unscored ?? 0)}
+                      bad={Number(claims?.unscored ?? 0) > 0}
+                    />
+                  </dl>
+                  <p className="text-fg-muted mt-3 max-w-[40ch] text-[12px] leading-relaxed">
+                    Read from <code className="mono text-fg-faint">eval/labels/</code>. The
+                    harness never computes this number and never defaults a missing label to
+                    a pass.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <Unscored
+                    label="unscored"
+                    detail="No person has scored these claims against the rubric. This is not a zero and not a pass."
+                  />
+                  <p className="text-fg-muted mt-3 max-w-[40ch] text-[12px] leading-relaxed">
+                    {String(claims?.claims_total ?? 0)} claims await a human label. The harness
+                    refuses to compute this number; the file it would read is{" "}
+                    <code className="mono text-fg-faint">eval/labels/</code>.
+                  </p>
+                </>
+              )}
             </NumberPanel>
 
             <NumberPanel
@@ -171,24 +214,57 @@ export function Evaluation() {
               source="a person, against the catalogue's recorded cause"
               tone="faint"
             >
-              <Unscored
-                label="unscored"
-                detail="Ten diagnoses await a human verdict. The one abstention below is the only thing the harness can grade on its own."
-              />
+              {diagnosisScored ? (
+                <div className="flex items-baseline gap-2">
+                  <span className="text-fg text-[30px] leading-none font-light tracking-tight tabular-nums">
+                    {diagnosis?.correct ?? 0}
+                  </span>
+                  <span className="text-fg-muted text-[14px] tabular-nums">
+                    correct of {judgedTotal} judged
+                  </span>
+                </div>
+              ) : (
+                <Unscored
+                  label="unscored"
+                  detail="These diagnoses await a human verdict. The harness grades only abstentions and unanswerable scenarios on its own."
+                />
+              )}
               {diagnosis ? (
                 <dl className="mono mt-3 space-y-1 text-[11.5px]">
-                  <Line label="awaiting a verdict" value={diagnosis.unscored} bad={false} />
+                  <Line
+                    label="incorrect"
+                    value={diagnosis.incorrect}
+                    bad={(diagnosis.incorrect ?? 0) > 0}
+                  />
                   <Line
                     label="abstained, answerable"
                     value={diagnosis.abstained_incorrect}
                     bad={(diagnosis.abstained_incorrect ?? 0) > 0}
-                    title="The agent abstained on a scenario the catalogue records as answerable. The harness can grade that one mechanically, and it is not correct."
+                    title="The agent abstained on a scenario the catalogue records as answerable. The harness grades that one mechanically, and it is not correct."
                   />
                   <Line
                     label="abstained, unanswerable"
                     value={diagnosis.abstained_correct}
                     bad={false}
                     title="An abstention on an unanswerable scenario is the correct output."
+                  />
+                  <Line
+                    label="parse failure"
+                    value={diagnosis.parse_failure}
+                    bad={(diagnosis.parse_failure ?? 0) > 0}
+                    title="The response did not yield a diagnosis. Never correct, and not an abstention: an abstention is a deliberate act."
+                  />
+                  <Line
+                    label="produced no diagnosis"
+                    value={diagnosis.no_answer}
+                    bad={(diagnosis.no_answer ?? 0) > 0}
+                    title="The run stopped before producing a diagnosis at all. There is nothing to judge, so this is NOT unscored — no label file could ever fill it."
+                  />
+                  <Line
+                    label="awaiting a verdict"
+                    value={diagnosis.unscored}
+                    bad={(diagnosis.unscored ?? 0) > 0}
+                    title="A person has not judged these yet, and still could."
                   />
                 </dl>
               ) : null}

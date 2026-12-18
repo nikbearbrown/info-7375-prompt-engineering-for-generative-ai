@@ -4,8 +4,8 @@
   "scenario_id": "queue-backlog-03",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:28:44Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -86,13 +86,13 @@
           "content": "{\"ts\": \"2026-12-06T18:15:06Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The logs confirm validation failures and 401 errors, but no deployment timestamp or earlier baseline is cited to establish an increase around deployment time."
     }
   ],
   "diagnosis_text": "a change in authentication or rate limiting might be causing the issue",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis attributes the issue to authentication or rate limiting, whereas reducing worker replicas from four to one caused the processing backlog.",
   "abstained_override": null
 }

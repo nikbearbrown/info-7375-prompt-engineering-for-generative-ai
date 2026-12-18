@@ -4,8 +4,8 @@
   "scenario_id": "stale-cache-02",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:30:47Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "redis-replica-3 is down",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The decommissioned Redis replica only affected the metrics exporter. The actual cause was the disabled cache.invalidate.v2 feature flag preventing inventory cache eviction after updates.",
   "abstained_override": null
 }

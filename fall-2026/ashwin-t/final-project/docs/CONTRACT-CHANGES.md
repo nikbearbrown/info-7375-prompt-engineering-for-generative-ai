@@ -1310,3 +1310,62 @@ number it qualifies is decoration.
 
 **Status:** accepted. No contract section amended — C-020.1 and C-020.3 are reporting
 corrections, C-020.2 is a diagnostic-message fix that leaves every scored value unchanged.
+
+---
+
+## C-021 — a run that produced no diagnosis is not "unscored"
+
+**Cause: finishing the scoring pass exposed it.** On 2026-12-18 Ashwin completed both human
+passes — 24 claim-support labels and 21 diagnosis verdicts, every one of them. The experiment-B
+agent arm still reported `unscored: 2`, with `decided_by: "nobody yet — no diagnosis_verdict in a
+label file"`.
+
+That was false. The two runs are `dev-dependency-timeout-01-b1` and
+`dev-exhausted-connection-pool-01-b1`, both `stop_reason: tool_error`, both with no `draft.json`
+and `diagnosis: null`. **There is no answer to compare against `true_cause`, and no label file
+will ever produce one.**
+
+**Why it matters more than a word.** `unscored` has a specific meaning in this project, repeated
+in the rubric, the harness output and the console: *a person has not judged this yet, and it is
+never a pass*. That warning exists to stop an unfinished pass being read as a result. Pointed at
+a run that cannot be judged, it does the opposite — it reports finished work as abandoned. The
+harness already got this right for parse failures, with a comment saying exactly why: *"The model
+did not decline and it did not answer: there is no diagnosis to judge."* A `tool_error` is the
+same situation arriving by a different route, and it fell through to the wrong bucket.
+
+### What changed
+
+`score_diagnosis` gained an outcome **`no_answer`**, checked after abstention and before the
+human verdict: the run produced no diagnosis, so it is never correct, never incorrect, never an
+abstention, and **not unscored**. `decided_by` names the `stop_reason`. A human verdict written
+against such a run does not rescue it — `tests/test_harness.py` pins that, because a label cannot
+conjure an answer the run never gave.
+
+The console's evaluation page showed the hard-coded sentences *"Ten diagnoses await a human
+verdict"* and *"{n} claims await a human label"*. Both were true when written and both were
+false the moment the pass completed. The page now renders the scored figures when every label is
+in, falls back to the `UNSCORED` chip when any is missing, and lists `produced no diagnosis` as
+its own line.
+
+Two end-to-end tests pinned the unscored state — one asserted *exactly two* `UNSCORED` chips,
+one was named *"claim support is still unscored"*. Both now assert the **property** instead of
+the state: an unjudged number is never drawn as a zero, and the diagnosis buckets must sum to the
+number of scenarios in the arm. A test that pins today's state makes tomorrow's correct result a
+failure.
+
+**No human judgement moved**, and no `correct`/`incorrect` count changed. Two runs moved out of
+`unscored` and into `no_answer`.
+
+**Rejected alternative: counting them as abstentions.** The arithmetic would have closed and the
+arm would have read 5 incorrect, 6 abstentions, 0 unscored. Rejected because an abstention is a
+deliberate act — the agent deciding it has not got enough to go on — and that is a *result* this
+project treats as good behaviour. A loop that crashed on its second tool error did not decide
+anything. Folding a failure into the abstention count would flatter the arm with the one outcome
+it is most important not to inflate.
+
+**Rejected alternative: leaving it and explaining it in the write-up.** The numbers are read from
+the console and the JSON far more often than from any prose, and a footnote does not travel with
+a screenshot.
+
+**Status:** accepted. No contract section amended; `DIAGNOSIS_OUTCOMES` gains a member and the
+counts still sum to the scenario count for every arm, which is now asserted.

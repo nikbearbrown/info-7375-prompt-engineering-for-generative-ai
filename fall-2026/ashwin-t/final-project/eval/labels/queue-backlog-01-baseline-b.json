@@ -4,8 +4,8 @@
   "scenario_id": "queue-backlog-01",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:29:40Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "worker service failed to deserialize records due to unrecognized field 'discount_tier'",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "correct",
+  "diagnosis_note": "The diagnosis correctly identifies the worker's inability to deserialize the unrecognized discount_tier field, despite omitting the subsequent retry loop and missing dead-letter queue.",
   "abstained_override": null
 }

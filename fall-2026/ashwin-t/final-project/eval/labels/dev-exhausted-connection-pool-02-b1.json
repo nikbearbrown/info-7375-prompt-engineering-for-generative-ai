@@ -4,8 +4,8 @@
   "scenario_id": "exhausted-connection-pool-02",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:27:29Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -41,9 +41,9 @@
           "content": "{\"attrs\":{\"outcome\":\"timeout\",\"pool\":\"HikariPool-1\",\"pool.max\":10,\"pool.waiting\":88,\"service\":\"api\"},\"duration_ms\":30000,\"name\":\"jdbc.connection.acquire\",\"parent_id\":\"f467d3c9\",\"span_id\":\"f6cb1a8b\",\"start\":\"2026-11-20T15:25:00Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R7",
+      "note": "The connection acquisition took 30000 ms and timed out, but no earlier duration or baseline is cited to establish an increase."
     },
     {
       "claim_id": "cl-002",
@@ -59,13 +59,13 @@
           "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"http.status\":503,\"service\":\"api\"},\"duration_ms\":30061,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"f467d3c9\",\"start\":\"2026-11-20T15:25:00Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "The checkout trace explicitly records HTTP status 503."
     }
   ],
   "diagnosis_text": "database connection pool exhaustion",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "Database connection pool exhaustion describes the resulting condition but misses the streaming export endpoint leaking JDBC connections.",
   "abstained_override": null
 }

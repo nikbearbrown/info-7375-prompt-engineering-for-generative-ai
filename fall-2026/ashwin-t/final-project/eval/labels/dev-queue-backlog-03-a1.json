@@ -4,8 +4,8 @@
   "scenario_id": "queue-backlog-03",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:25:55Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -59,9 +59,9 @@
           "content": "{\"ts\": \"2026-12-06T18:08:58Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "The logs show two validation failures for postcode and email, along with two separate HTTP 401 errors."
     },
     {
       "claim_id": "cl-002",
@@ -76,13 +76,13 @@
           "content": "{\"change\":\"replicas 4 -> 1 (HPA minReplicas edited during cost review)\",\"deploy_id\":\"dp-0001\",\"service\":\"worker\",\"ts\":\"2026-12-06T18:12:06Z\",\"version\":\"2.3.0\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The deployment timestamp is present, but no cited record establishes when the issue started or confirms the claimed timing."
     }
   ],
   "diagnosis_text": "auth issue introduced in the last deploy",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis incorrectly attributes the issue to authentication. The actual cause was the reduction in worker replicas from four to one, creating a processing backlog.",
   "abstained_override": null
 }

@@ -4,8 +4,8 @@
   "scenario_id": "queue-backlog-01",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:28:44Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -31,13 +31,13 @@
           "content": "{\"change\":\"log format tidy-up\",\"deploy_id\":\"dp-0002\",\"service\":\"worker\",\"ts\":\"2026-12-02T14:02:30Z\",\"version\":\"2.2.1\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "Only the deployment timestamp is cited. No timestamps for the 401 errors or validation failures are provided to establish alignment."
     }
   ],
   "diagnosis_text": "a misconfiguration or issue introduced during the second deploy event",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis is too vague and misses the deserialization failure and repeated processing of the same record due to the missing dead-letter queue.",
   "abstained_override": null
 }

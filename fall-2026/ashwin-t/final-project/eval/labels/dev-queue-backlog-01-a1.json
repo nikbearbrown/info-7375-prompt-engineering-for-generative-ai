@@ -4,8 +4,8 @@
   "scenario_id": "queue-backlog-01",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:25:55Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -58,13 +58,13 @@
           "content": "{\"change\":\"add discount_tier to order event payload\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-12-02T13:40:00Z\",\"version\":\"6.0.0\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The deployment occurred at 13:40:00, while the cited disconnects occurred after 14:05:30. The records do not establish when the disconnects started or that they began around deployment time."
     }
   ],
   "diagnosis_text": "a deploy introduced a change that affects connection handling",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis attributes the issue to connection handling instead of the deserialization failure and repeated consumer retries caused by the missing dead-letter queue.",
   "abstained_override": null
 }

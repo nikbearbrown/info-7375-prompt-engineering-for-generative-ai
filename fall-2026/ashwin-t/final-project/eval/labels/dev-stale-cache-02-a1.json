@@ -4,8 +4,8 @@
   "scenario_id": "stale-cache-02",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:27:29Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -104,9 +104,9 @@
           "content": "{\"ts\": \"2026-11-05T13:03:34Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 9, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "All nine log entries explicitly report connection refusals to redis-replica-3.internal:6379."
     },
     {
       "claim_id": "cl-002",
@@ -121,13 +121,13 @@
           "content": "{\"change\":\"decommission redis-replica-3\",\"deploy_id\":\"dp-0001\",\"service\":\"infra\",\"ts\":\"2026-11-05T11:40:00Z\",\"version\":\"n/a\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The deployment explicitly confirms decommissioning redis-replica-3, but the citation alone does not establish how recent it was relative to the incident."
     }
   ],
   "diagnosis_text": "redis-replica-3 decommissioning caused the service failure",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The decommissioned replica affected the metrics exporter. The actual failure was the disabled cache.invalidate.v2 flag preventing post-write cache eviction.",
   "abstained_override": null
 }

@@ -140,6 +140,17 @@ mine to tick · **[!]** blocked or in flight.
 - [x] **E11. The published diagnosis count for the experiment-B baseline is corrected.**
   Was 7, which counted an explicit abstention as a diagnosis. Correct figures: **6 substantive,
   1 abstention, 4 unparseable.**
+- [x] **E12. A run that produced no diagnosis is not reported as unscored.** C-021. `unscored`
+  means a person has not judged something they still could; two `tool_error` runs can never be
+  judged. New outcome `no_answer`, counted separately, never folded into abstentions. Diagnosis
+  buckets now sum to the scenario count in every arm, asserted in both the Python suite and the
+  end-to-end suite.
+- [x] **E13. The console shows the scored numbers, and stops claiming they are unscored.**
+  The evaluation page carried the hard-coded sentences *"Ten diagnoses await a human verdict"*
+  and *"{n} claims await a human label"* — true when written, false the moment the pass
+  completed. It now renders real figures when every label is in and falls back to the
+  `UNSCORED` chip when any is missing. Two e2e tests that pinned the unscored **state** were
+  rewritten to pin the **property**: an unjudged number is never drawn as a zero.
 
 ## F. The controlled failure stands as evidence
 
@@ -164,9 +175,11 @@ mine to tick · **[!]** blocked or in flight.
 ## G. Reserved for Ashwin — none of these may be filled in by me
 
 - [—] **G1.** The six audit rulings (`RULING: [ ]`).
-- [—] **G2.** Claim-support scoring against the frozen rubric. **24 claims**, prepared and
-  waiting — see section H.
-- [—] **G3.** Diagnosis verdicts against ground truth. **21 runs**, prepared and waiting.
+- [x] **G2.** Claim-support scoring against the frozen rubric. **Done by Ashwin 2026-12-18:
+  24 of 24.** 8 supported, 8 partial, 7 unsupported, 0 unscorable, 0 unscored. Rules cited:
+  R3 ×10, R5 ×9, R7 ×2, R4, R6, R8.
+- [x] **G3.** Diagnosis verdicts against ground truth. **Done by Ashwin 2026-12-18: 21 of 21.**
+  2 correct, 19 incorrect.
 - [—] **G4.** `FRICTIONAL.md` reflections.
 - [—] **G5.** Premortem confirmation.
 - [—] **G6.** The stranger run (`STRANGER-RUN.md` — not yet performed).
@@ -195,8 +208,17 @@ it may be filled in by me.
 - [x] **H5. The workflow is written down.** `eval/SCORING-WORKFLOW.md`: order, volume, the three
   ways pass 1 goes wrong, the two cases to expect in pass 2, and the commands to pick the
   numbers up.
-- [—] **H6. Pass 1 — claim support.** Ashwin's. 0 of 24.
-- [—] **H7. Pass 2 — diagnosis verdicts.** Ashwin's, after H6. 0 of 21.
+- [x] **H6. Pass 1 — claim support. 24 of 24, by Ashwin, 2026-12-18.** Scored in batches of
+  four against `rubric-v1` with `faults/catalogue.json` closed, as rule R2 requires. Every
+  label carries a rule id and a note naming the phrase relied on or the part that was missing.
+  Claude presented the claims and transcribed the judgements; it suggested no label and
+  prefilled nothing.
+- [x] **H7. Pass 2 — diagnosis verdicts. 21 of 21, by Ashwin, 2026-12-18**, after H6 closed and
+  only then with the catalogue open.
+- [x] **H8. `unscored` is 0 in every arm of both experiments**, and that is a fact about the
+  pass rather than a default. Finding it required C-021: two `tool_error` runs with no
+  diagnosis were being reported as awaiting a human verdict, which made a finished pass look
+  abandoned.
 
 ---
 
@@ -216,8 +238,7 @@ to be, and that was the whole reason for holding held-out behind D6.
 |---|---|---|
 | **A–F** | **complete** | — |
 | **H1–H5** | **complete** — the scoring pass is prepared | — |
-| **H6** | pass 1, claim support, 0 of 24 | Ashwin |
-| **H7** | pass 2, diagnosis verdicts, 0 of 21 | Ashwin |
+| **G2–G3, H6–H8** | **complete** — 24 claims, 21 verdicts, scored by Ashwin 2026-12-18 | — |
 | **F3b** | fresh review, approval, sandbox release | Ashwin |
 | **G1** | the six audit rulings | Ashwin |
 | **G4** | `FRICTIONAL.md` reflections | Ashwin |
@@ -226,7 +247,10 @@ to be, and that was the whole reason for holding held-out behind D6.
 | **G7** | ship / narrow / defer / stop, `SIGNOFF.md` | Ashwin |
 | **G8** | authorise held-out, and when | Ashwin |
 
-Nothing on that list is mine. **Held-out stays unrun until G8 is given**, and G8 should not be
-given before H6 and H7: a held-out number computed while the development split is still
-`unscored` would be the only scored number in the project, and the comparison it exists to make
-would have nothing to compare against.
+Nothing on that list is mine. **Held-out stays unrun until G8 is given.**
+
+The condition that held G8 back is now met: the development split is fully scored, so a held-out
+number would have something to be compared against. What remains before G8 is a judgement call
+rather than a missing measurement — G1, G4, G5, G6 and G7 are the parts of the submission that
+say what the numbers mean, and a held-out result arriving before them would be a number in
+search of a reading.

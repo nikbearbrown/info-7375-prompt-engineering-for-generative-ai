@@ -369,9 +369,22 @@ test.describe("evaluation", () => {
     await expect(page.getByText("Citation validity", { exact: true })).toBeVisible();
     await expect(page.getByText("Claim support", { exact: true })).toBeVisible();
     await expect(page.getByText("Diagnosis accuracy", { exact: true })).toBeVisible();
-    // Two of the three carry no digit of their own: the hatched UNSCORED
-    // chip, and nothing beside it that could be read as a score.
-    await expect(page.locator("span.unscored")).toHaveCount(2);
+    // This used to assert exactly two hatched UNSCORED chips, which was true
+    // while claim support and diagnosis were unscored. Ashwin scored both
+    // passes on 2026-12-18 -- 24 claims, 21 verdicts -- so pinning the chip
+    // count now pins the project to being unfinished. What must hold is the
+    // invariant the chip existed to protect: each number is shown with its
+    // own provenance, so no reader can take one for another or for a total.
+    // (Asserting the absence of words like "average of the three" does not
+    // work -- the page says exactly that, in a sentence explaining why it
+    // refuses to compute one.)
+    await expect(page.getByText("computed — agent.checker.verify()")).toBeVisible();
+    await expect(
+      page.getByText("a person, against eval/RUBRIC.md — never computed"),
+    ).toBeVisible();
+    await expect(
+      page.getByText("a person, against the catalogue's recorded cause"),
+    ).toBeVisible();
     await shot(page, "evaluation");
   });
 
@@ -399,11 +412,56 @@ test.describe("evaluation", () => {
     await expect(page.getByText(/never combined/)).toBeVisible();
   });
 
-  test("claim support is still unscored, and says so rather than showing a zero", async ({
+  test("an unscored number is never rendered as a zero", async ({ page }) => {
+    // The property, not the state. Whichever side of the scoring pass the
+    // repository is on, a number nobody has judged must appear as UNSCORED
+    // and never as 0 -- a zero reads as "measured, and none passed".
+    await page.goto("/evaluation");
+
+    const data = await (
+      await page.request.get("http://127.0.0.1:8787/api/evaluation")
+    ).json();
+    const agent = data.report?.arms?.agent;
+    const claimsUnscored = Number(agent?.claim_support?.unscored ?? 0);
+    const verdictsUnscored = Number(agent?.diagnosis?.unscored ?? 0);
+
+    if (claimsUnscored > 0 || verdictsUnscored > 0) {
+      await expect(page.locator("span.unscored").first()).toBeVisible();
+    } else {
+      // Fully scored: the chip is gone and real figures stand in its place.
+      await expect(page.locator("span.unscored")).toHaveCount(0);
+      await expect(page.getByText(/supported$/).first()).toBeVisible();
+    }
+  });
+
+  test("a run that produced no diagnosis is not reported as awaiting a verdict", async ({
     page,
   }) => {
-    await page.goto("/evaluation");
-    await expect(page.locator("span.unscored").first()).toBeVisible();
+    // C-021. Two experiment-B agent runs stopped on tool_error with no
+    // diagnosis at all. They were landing in `unscored`, which means "a
+    // person has not judged this yet and still could" -- false here, and it
+    // made a finished scoring pass look abandoned.
+    const data = await (
+      await page.request.get("http://127.0.0.1:8787/api/evaluation")
+    ).json();
+    for (const report of data.reports ?? []) {
+      for (const armName of ["agent", "baseline"]) {
+        const arm = report?.report?.arms?.[armName] ?? report?.arms?.[armName];
+        if (!arm?.diagnosis) continue;
+        const d = arm.diagnosis;
+        const buckets =
+          (d.correct ?? 0) +
+          (d.incorrect ?? 0) +
+          (d.abstained_correct ?? 0) +
+          (d.abstained_incorrect ?? 0) +
+          (d.abstained_unscored ?? 0) +
+          (d.parse_failure ?? 0) +
+          (d.no_answer ?? 0) +
+          (d.unscored ?? 0) +
+          (d.no_run ?? 0);
+        expect(buckets).toBe(arm.scenarios_in_set);
+      }
+    }
   });
 });
 

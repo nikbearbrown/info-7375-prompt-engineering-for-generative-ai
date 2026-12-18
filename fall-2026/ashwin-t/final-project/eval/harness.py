@@ -1581,6 +1581,25 @@ def score_diagnosis(scenario, run, label):
             "true_cause": scenario["true_cause"],
         }
 
+    # The run did not decline and did not answer: it stopped before producing a
+    # diagnosis at all (tool_error, a hit budget, a crash). Like a parse failure
+    # this is never correct, never incorrect and never an abstention -- and,
+    # crucially, it is NOT "unscored". Unscored means a person has not judged it
+    # yet and still could. Nothing here can ever be judged: there is no answer to
+    # compare against true_cause, and no label file will change that. Reporting
+    # it as unscored read as an unfinished scoring pass when the pass was
+    # complete. C-021.
+    if run.get("diagnosis") in (None, ""):
+        return {
+            "outcome": "no_answer",
+            "decided_by": "code (the run produced no diagnosis; stop_reason=%s)"
+                          % run.get("stop_reason"),
+            "abstained": False,
+            "stop_reason": run.get("stop_reason"),
+            "diagnosis": None,
+            "true_cause": scenario["true_cause"],
+        }
+
     verdict = label["diagnosis_verdict"] if label else None
     if verdict in DIAGNOSIS_VERDICTS:
         return {
@@ -1606,6 +1625,7 @@ DIAGNOSIS_OUTCOMES = (
     "correct",
     "incorrect",
     "parse_failure",
+    "no_answer",
     "abstained_correct",
     "abstained_incorrect",
     "abstained_unscored",
@@ -2340,6 +2360,10 @@ def _render_arms(arms, out):
             out("   abstained, 'answerable' absent: %d   <- cannot be judged" % diagnosis["abstained_unscored"])
         out("   parse failures (no answer)    : %d   <- never correct, NOT abstentions"
             % diagnosis["parse_failure"])
+        if diagnosis["no_answer"]:
+            out("   run produced no diagnosis     : %d   <- never correct, NOT an "
+                "abstention, and NOT unscored: there is nothing to judge"
+                % diagnosis["no_answer"])
         out("   unscored (no human verdict)   : %d" % diagnosis["unscored"])
         out("   no run for the scenario       : %d" % diagnosis["no_run"])
 

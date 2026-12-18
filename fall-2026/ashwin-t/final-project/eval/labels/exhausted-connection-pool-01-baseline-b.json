@@ -4,8 +4,8 @@
   "scenario_id": "exhausted-connection-pool-01",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:28:44Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "HikariCP connection pool exhausted",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "HikariCP exhaustion describes the symptom but misses the increase in Tomcat threads from 40 to 200 while the connection pool remained at 10.",
   "abstained_override": null
 }

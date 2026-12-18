@@ -143,6 +143,61 @@ it made the outputs worse on this split. Both halves are the result.
 
 Its numbers are never combined with experiment A's or experiment B's.
 
+## The three numbers, scored
+
+**Pass 1 and pass 2 completed by Ashwin on 2026-12-18**: 24 claim-support labels against
+`rubric-v1` with the catalogue closed, then 21 diagnosis verdicts with it open. `unscored` is
+**0** in every arm of both experiments. Every label carries a rule id and a note.
+
+### Experiment A — full evidence
+
+| | agent | baseline |
+|---|---|---|
+| runs | 11 | 11 |
+| **1 · citation validity** *(code)* | **18 / 18 verified** · 0 missing · 0 mismatched | n/a — no checker on this arm |
+| **2 · claim support** *(human)* | **8 supported · 5 partial · 5 unsupported** · 0 unscorable · 0 unscored | no claims |
+| **3 · diagnosis** *(human + code)* | **1 correct · 9 incorrect** · 1 abstained on an answerable scenario | **11 parse failures** — no diagnosis to judge |
+| reportable as clean | yes | **no** — 11 of 11 prompts hit the provider's input-token ceiling |
+
+### Experiment B — matched evidence
+
+| | agent | baseline |
+|---|---|---|
+| runs | 11 | 11 |
+| **1 · citation validity** *(code)* | **6 / 6 verified** · 0 missing · 0 mismatched | n/a — no checker on this arm |
+| **2 · claim support** *(human)* | **1 supported · 3 partial · 2 unsupported** · 0 unscored | no claims |
+| **3 · diagnosis** *(human + code)* | **0 correct · 5 incorrect** · 4 abstained on answerable scenarios · **2 produced no diagnosis** (`tool_error`) | **1 correct · 5 incorrect** · 1 abstention · 4 parse failures |
+| reportable as clean | yes | yes |
+
+Buckets sum to 11 in every arm. `produced no diagnosis` is **not** `unscored` and **not** an
+abstention — see C-021.
+
+### What the scoring actually showed
+
+**18 of 18 citations verified, and 5 of those 18 claims are unsupported.** That is the single
+most useful thing in this table. A verified citation means the record exists and the quoted span
+is in it; it says nothing about whether the record supports the sentence attached to it. The two
+numbers were always defined to mean different things, and the gap between 100% and 44%
+supported is the measurement of that difference rather than the assertion of it.
+
+**Experiment B is starker: 6 of 6 verified, 1 supported.** Every citation resolved; one claim in
+six was fully carried by what it cited.
+
+**Diagnosis accuracy is low in both arms, and the agent did not beat the baseline on it.**
+1 of 10 judged for agent A, 0 of 5 for agent B, 1 of 6 for baseline B. The project's claim was
+never that a 7B model diagnoses production incidents well — it is that an agent which cites,
+abstains and refuses to release without a human is safer than one that answers confidently. The
+scored numbers support the second claim and give no support at all to the first.
+
+**The agent's most common failure mode is naming a real deploy that is not the cause.** Nine of
+the ten experiment-A verdicts are `incorrect`, and the notes repeatedly say the diagnosis found
+a genuine change and attached the wrong mechanism to it. That is the same anchoring story as
+`eval/ANCHORING.md` §3, visible from a different direction.
+
+**The baseline's one correct diagnosis is `queue-backlog-01`** — it read the deserialization
+error straight out of the log and said so. The agent, given the same bytes, proposed a deploy.
+A single-prompt read of the evidence beat the loop on that scenario, and the table says so.
+
 ## What these numbers do not establish
 
 1. **Claim support is unscored.** 18 claims in A and 6 in B have been checked for *citation

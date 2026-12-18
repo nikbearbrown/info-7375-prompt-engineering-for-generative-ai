@@ -4,8 +4,8 @@
   "scenario_id": "bad-config-deploy-02",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T16:59:43Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -32,9 +32,9 @@
           "content": "{\"attrs\":{\"http.status\":500,\"service\":\"api\"},\"duration_ms\":30044,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"1c366d43\",\"start\":\"2026-11-27T09:54:00Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "The cited trace explicitly shows HTTP status 500."
     },
     {
       "claim_id": "cl-002",
@@ -49,13 +49,13 @@
           "content": "{\"change\":\"batch.chunk.size 500 -> 50000\",\"deploy_id\":\"dp-0001\",\"service\":\"worker\",\"ts\":\"2026-11-27T09:12:00Z\",\"version\":\"1.9.0\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The batch chunk size changed from 500 to 50000, but the citation does not establish how recent the deployment was relative to the incident."
     }
   ],
   "diagnosis_text": "a potential database issue due to recent deploy changes",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis is too vague and does not identify the increased worker batch size or the resulting database row-lock contention.",
   "abstained_override": null
 }

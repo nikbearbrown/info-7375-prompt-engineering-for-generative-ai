@@ -4,8 +4,8 @@
   "scenario_id": "dependency-timeout-01",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T16:59:43Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -32,9 +32,9 @@
           "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"http.status\":504,\"service\":\"api\"},\"duration_ms\":5062,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"8ef80dd6\",\"start\":\"2026-12-12T17:19:48Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R6",
+      "note": "The trace confirms a 504 error but does not identify http.client or payments-gateway as the source."
     },
     {
       "claim_id": "cl-002",
@@ -49,13 +49,13 @@
           "content": "{\"change\":\"upgrade TLS termination, enable mTLS on /v2/authorize\",\"deploy_id\":\"dp-0002\",\"service\":\"payments-gateway\",\"ts\":\"2026-12-12T17:11:15Z\",\"version\":\"4.2.0\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "The deployment explicitly identifies payments-gateway version 4.2.0 and states \"upgrade TLS termination, enable mTLS on /v2/authorize\"."
     }
   ],
   "diagnosis_text": "504 gateway timeout due to recent TLS upgrade on payments-gateway",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "correct",
+  "diagnosis_note": "The diagnosis identifies the payments-gateway TLS upgrade as the source of the timeout. It omits the subsequent circuit-breaker behavior and misstates the final HTTP status, but identifies the underlying component and trigger.",
   "abstained_override": null
 }

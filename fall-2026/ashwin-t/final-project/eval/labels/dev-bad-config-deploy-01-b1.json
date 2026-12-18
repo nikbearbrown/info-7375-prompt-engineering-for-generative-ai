@@ -4,8 +4,8 @@
   "scenario_id": "bad-config-deploy-01",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:27:29Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -148,13 +148,13 @@
           "content": "{\"ts\": \"2026-11-25T11:43:50Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R8",
+      "note": "All thirteen cited failures occurred after the deployment, but the records do not establish that no validation failures occurred before it."
     }
   ],
   "diagnosis_text": "The recent change to the Redis timeout might have caused validation failures.",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The Redis timeout change was identified, but the diagnosis incorrectly attributes validation failures to it instead of cache-read timeouts and fallback to Postgres.",
   "abstained_override": null
 }

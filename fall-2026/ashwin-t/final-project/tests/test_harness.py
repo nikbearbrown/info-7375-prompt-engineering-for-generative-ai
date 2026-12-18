@@ -1580,3 +1580,61 @@ class TestRunSelectionIsDeclaredNotInferred(unittest.TestCase):
             set(), on_disk - named,
             "run folders on disk that the manifest neither selects nor excludes",
         )
+
+
+class TestARunThatProducedNoDiagnosisIsNotUnscored(unittest.TestCase):
+    """C-021.
+
+    `unscored` means a person has not judged something they still could. A run
+    that stopped on tool_error produced no diagnosis at all: there is nothing
+    to compare against true_cause and no label file will ever change that.
+    Reporting it as `unscored` read as an unfinished scoring pass when the pass
+    was complete -- the exact misreading `unscored is not a pass` exists to
+    prevent, pointed the wrong way.
+
+    Two experiment-B agent runs are in this state: dev-dependency-timeout-01-b1
+    and dev-exhausted-connection-pool-01-b1, both stop_reason tool_error.
+    """
+
+    SCENARIO = {"scenario_id": "x", "answerable": True, "true_cause": "a real cause"}
+
+    def test_tool_error_with_no_diagnosis_is_no_answer(self):
+        run = {"run_id": "r", "stop_reason": "tool_error", "diagnosis": None}
+        got = harness.score_diagnosis(self.SCENARIO, run, None)
+        self.assertEqual("no_answer", got["outcome"])
+        self.assertFalse(got["abstained"])
+        self.assertIn("tool_error", got["decided_by"])
+
+    def test_it_is_not_reported_as_unscored(self):
+        run = {"run_id": "r", "stop_reason": "tool_error", "diagnosis": None}
+        self.assertNotEqual(
+            "unscored", harness.score_diagnosis(self.SCENARIO, run, None)["outcome"])
+
+    def test_a_real_diagnosis_with_no_label_is_still_unscored(self):
+        """The fix must not swallow genuinely unfinished work."""
+        run = {"run_id": "r", "stop_reason": "supported", "diagnosis": "the cache"}
+        self.assertEqual(
+            "unscored", harness.score_diagnosis(self.SCENARIO, run, None)["outcome"])
+
+    def test_an_abstention_is_still_an_abstention(self):
+        run = {"run_id": "r", "stop_reason": "insufficient_evidence", "diagnosis": None}
+        got = harness.score_diagnosis(self.SCENARIO, run, None)
+        self.assertEqual("abstained_incorrect", got["outcome"])
+        self.assertTrue(got["abstained"])
+
+    def test_no_answer_is_never_correct_and_never_incorrect(self):
+        run = {"run_id": "r", "stop_reason": "tool_error", "diagnosis": None}
+        got = harness.score_diagnosis(self.SCENARIO, run, None)
+        self.assertNotIn(got["outcome"], ("correct", "incorrect"))
+
+    def test_a_human_verdict_cannot_rescue_a_run_with_no_diagnosis(self):
+        """If someone writes a verdict for a run that gave no answer, the run
+        still has no answer. The label does not conjure one."""
+        run = {"run_id": "r", "stop_reason": "tool_error", "diagnosis": None}
+        label = {"diagnosis_verdict": "correct", "abstained_override": None,
+                 "path": "eval/labels/r.json"}
+        self.assertEqual(
+            "no_answer", harness.score_diagnosis(self.SCENARIO, run, label)["outcome"])
+
+    def test_no_answer_is_one_of_the_declared_outcomes(self):
+        self.assertIn("no_answer", harness.DIAGNOSIS_OUTCOMES)

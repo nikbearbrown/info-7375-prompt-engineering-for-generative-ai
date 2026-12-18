@@ -4,8 +4,8 @@
   "scenario_id": "exhausted-connection-pool-02",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:25:55Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -32,9 +32,9 @@
           "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"http.status\":503,\"service\":\"api\"},\"duration_ms\":30061,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"f467d3c9\",\"start\":\"2026-11-20T15:25:00Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R3",
+      "note": "HTTP status 503 is confirmed, but the cited evidence is a trace span rather than a log entry."
     },
     {
       "claim_id": "cl-002",
@@ -50,13 +50,13 @@
           "content": "{\"attrs\":{\"outcome\":\"timeout\",\"pool\":\"HikariPool-1\",\"pool.max\":10,\"pool.waiting\":88,\"service\":\"api\"},\"duration_ms\":30000,\"name\":\"jdbc.connection.acquire\",\"parent_id\":\"f467d3c9\",\"span_id\":\"f6cb1a8b\",\"start\":\"2026-11-20T15:25:00Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "The jdbc.connection.acquire span explicitly records outcome \"timeout\" with a duration of 30000 ms."
     }
   ],
   "diagnosis_text": "database connection pool timeout",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis identifies the connection pool timeout but misses the JDBC connection leak from the streaming export endpoint that exhausted the pool.",
   "abstained_override": null
 }
