@@ -18,6 +18,7 @@ The posting that plays "closed", `greenhouse:instacart:7793089`, was chosen by N
 | `fresh-check/fresh-check-SIMULATED.txt` | its output: run `2026-12-18-r8-SIMULATED`, 4 replayed requests, exit `incomplete` with "deferred checks: 57 unchecked" (the same exit reason as the real r7), memory 8 → 10 |
 | `fresh-check/r8-SIMULATED-report.md` | that run's report |
 | `fresh-check/propose-SIMULATED.txt`, `fresh-check/2026-12-18-r8-SIMULATED-44ede6c26069.json` | the proposal from it: 15 entries, instacart 7793089 not among them |
+| `recovery/d-2026-12-18-01-SIMULATED.json` | **SIMULATED recovery decision**, copied unchanged from the snapshot: Nishant U approved on the review page (snapshot root, `--budget 1`) the batch `greenhouse:faire:8618124002`, fingerprint `f6dbd340…`, at 2026-12-18T04:57:43Z. It is an approval inside the simulation, not a real shortlist decision |
 
 Not committed: `02-greenhouse-instacart-SIMULATED.body` (1.1 MB), the saved r7 Instacart list with job
 7793089 removed. `sim_fresh_check.py` regenerates it from `runs/2026-12-12-r7-live/W-GH/raw/02-greenhouse-instacart.body`.
