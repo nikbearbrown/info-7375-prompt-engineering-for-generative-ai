@@ -25,7 +25,9 @@ for an understanding however I typed it on my own".*
 *Provenance: pasted by Siddi at 18:32:59 ET, answering Claude's numbered
 questions 2–6 (committing, deferred postings, approval check, permissions,
 premortem). It arrived as pasted text; whether an assistant helped draft it:
-not yet stated. D6 is the premortem. It was written before any final-project
+not yet stated at that time. At 19:57:27 ET Siddi wrote (in D7, item 3): "Yes,
+ChatGPT helped me draft answers 2–6. I reviewed them and agreed with the
+decisions." D6 is the premortem. It was written before any final-project
 code changed: the only code in this folder is the unchanged JS5 baseline.*
 
 ### D2 · Committing
@@ -47,3 +49,33 @@ code changed: the only code in this folder is the unchanged JS5 baseline.*
 ### D6 · Premortem
 
 > I predict the agent might incorrectly reuse an old approval when a deferred posting becomes live again with changed requirements. I would catch this by independently comparing the current fingerprint, run ID, and evidence against the original approval. I want to deliberately test this scenario and make sure the agent requires fresh approval before release.
+
+## D7 · 2026-12-17, 19:57 ET · review of the contract, AI help, evaluation set
+
+*Provenance: pasted by Siddi at 19:57:27 ET, answering Claude's request to
+review the seven readings in CONTRACT.md and the test tables, whether an
+assistant helped draft D2–D6, and how the evaluation set should be built. It
+arrived as pasted text with no typed words around it; whether an assistant
+helped draft it: not yet stated. Item 1 changes reading 4 (unsigned revoke);
+item 2 withholds final approval of the tests until the complete tables are
+shown; item 4 sets the evaluation set's design.*
+
+> 1. Contract decisions
+> I agree with the seven interpretations. I especially like including the posting's text hash because job requirements can change even when the posting ID stays the same. An unsigned revocation should block release as a precaution, but I want a signed confirmation before treating it as a permanent revocation.
+> 2. Contract tests
+> Based on your summary, the tests align with my intentions. Please show me the complete test tables before I give my final approval for implementation.
+> 3. AI assistance
+> Yes, ChatGPT helped me draft answers 2–6. I reviewed them and agreed with the decisions. Please acknowledge this in SOURCES.md.
+> 4. Evaluation
+> I want 20 postings, split equally between development and held-out sets. I'll personally label each posting as keep or skip before implementation.
+> Jordan should keep relevant entry-level data science, data analytics, and machine learning roles that match the existing persona's skills, experience, and location requirements.
+> I want at least five deliberate failure cases in the held-out set, including:
+>
+> * Expired postings.
+> * Misleading job titles.
+> * Senior roles disguised as entry-level positions.
+> * Irrelevant roles containing matching keywords.
+> * Postings with unknown liveness.
+>
+> I also want genuine positive cases in both sets. One limitation of JS5 was that all five evaluation cases were supposed to be skipped. This time, I want to measure how well the agent identifies suitable opportunities and how often it incorrectly rejects them.
+> Please freeze both sets before implementation and keep the held-out cases separate from development and tuning.
