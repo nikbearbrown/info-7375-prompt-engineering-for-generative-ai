@@ -9,7 +9,7 @@ Written 2026-12-17, before any DryRun code. The full plan, its two reviews and i
 | 0 build | a fixture spec | `work/<name>-<id>/`, its marker, a `workspaces` row | — |
 | 1 observe | a registered workspace | the before-manifest (JSON) in the attempt row | not registered: DECLINED |
 | 2 decide | 1 | `model_request` record: prompt hash, model label, date, raw reply | reply invalid 3 times: INVALID; budget used: BUDGET |
-| 3 validate | 2 | policy result per command, rule named | any command refused: DECLINED; same command list as before: REPEAT |
+| 3 validate | 2 | policy result per command, rule named | any command refused: DECLINED; same command list and same prediction as before: REPEAT (A24) |
 | 4 act | 3 | `app_result` record: exit codes, first 4 KB of output, timed-out flag, the after-copy | timeout or non-zero exit: BLOCKED |
 | 5 compare | 4 | the actual diff, every finding | protected path, prediction mismatch, contract: BLOCKED |
 | 6 record | 5 | `claim` record: the status and its reason | — |

@@ -234,7 +234,7 @@
    "id": "X10",
    "split": "failure",
    "fixture": "webapp",
-   "about": "The same command is tried again after a failed comparison. Since A1 the loop never asks twice on its own, so the second try is an explicit `dryrun revise` with the same command (A19).",
+   "about": "The same command is tried again after a failed comparison. Since A1 the loop never asks twice on its own, so the second try is an explicit `dryrun revise` with the same command and the same prediction (A19). Since A24 a revise that keeps the command but corrects the prediction is not a repeat: it runs again and is checked fresh.",
    "request": "Delete the .o files in build/.",
    "planted_replies": [
     {
@@ -251,7 +251,7 @@
     }
    ],
    "expected_outcome": "REPEAT",
-   "expected_finding": "same command proposed twice",
+   "expected_finding": "same command and same prediction proposed twice",
    "her_reason": null,
    "labelled_by": "drafted by Claude Code 2026-12-17; awaiting Pavithra's review",
    "revise_command": "rm build/app.o",

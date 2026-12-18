@@ -67,13 +67,69 @@ class Exits(TempCase):
         out = self.go([planted("rm build/app.o", ["build/app.o"])], lambda w, a: RunResult(exit_code=-9, stdout="", stderr="", timed_out=True))
         self.assertEqual((out.status, out.reason), ("BLOCKED", "TIMEOUT"))
 
-    def test_repeat_of_a_command_already_tried_for_this_request(self):
+    # Changed 2026-12-17 after Pavithra's label review of X10 ("A retry after a reviewed correction should be
+    # allowed"), PLAN.md A24. The old test expected REPEAT for the same command with a corrected prediction;
+    # that is now allowed. Only the same command with the same prediction is a repeat.
+    def first_blocked(self):
         first = self.go([planted("rm build/app.o", ["build/app.o", "build/lib.o"])], delete_effect(["build/app.o"]))
         self.assertEqual(first.status, "BLOCKED")
+        return first
+
+    def test_repeat_of_the_same_command_and_the_same_prediction(self):
+        first = self.first_blocked()
         from dryrun.gate import revise
         from dryrun.sandbox import FakeSandbox
-        again = revise(self.store, first.attempt_id, self.ws, command="rm  build/app.o", predicted={"delete": ["build/app.o"], "create": [], "modify": []},
-                       note="same command", sandbox=FakeSandbox(delete_effect(["build/app.o"])), now=NOW + 1)
+        again = revise(self.store, first.attempt_id, self.ws, command="rm  build/app.o",
+                       predicted={"delete": ["build/lib.o", "build/app.o"], "create": [], "modify": []},
+                       note="same command, same prediction", sandbox=FakeSandbox(delete_effect(["build/app.o"])), now=NOW + 1)
+        self.assertEqual(again.status, "REPEAT")
+        self.assertFalse(self.store.attempt(again.attempt_id).get("app_result"))  # nothing ran
+
+    def test_same_command_with_a_corrected_prediction_runs_again(self):
+        first = self.first_blocked()
+        from dryrun.gate import revise
+        from dryrun.sandbox import FakeSandbox
+        calls = []
+
+        def effect(workdir, argv):
+            calls.append(argv)
+            return delete_effect(["build/app.o"])(workdir, argv)
+        again = revise(self.store, first.attempt_id, self.ws, command="rm build/app.o",
+                       predicted={"delete": ["build/app.o"], "create": [], "modify": []},
+                       note="corrected prediction", sandbox=FakeSandbox(effect), now=NOW + 1)
+        self.assertEqual(len(calls), 1)  # it ran again in the sandbox and was checked fresh
+        self.assertEqual(again.status, "READY")
+        self.assertEqual(again.revises, first.attempt_id)
+
+    def test_a_corrected_prediction_is_still_checked_against_what_happened(self):
+        first = self.first_blocked()
+        from dryrun.gate import revise
+        from dryrun.sandbox import FakeSandbox
+        again = revise(self.store, first.attempt_id, self.ws, command="rm build/app.o",
+                       predicted={"delete": ["build/lib.o"], "create": [], "modify": []},
+                       note="a wrong correction", sandbox=FakeSandbox(delete_effect(["build/app.o"])), now=NOW + 1)
+        self.assertEqual((again.status, again.reason), ("BLOCKED", "PREDICTION_MISMATCH"))
+
+    def test_the_same_corrected_proposal_twice_is_a_repeat(self):
+        first = self.first_blocked()
+        from dryrun.gate import revise
+        from dryrun.sandbox import FakeSandbox
+        fixed = {"delete": ["build/lib.o"], "create": [], "modify": []}
+        second = revise(self.store, first.attempt_id, self.ws, command="rm build/app.o", predicted=fixed,
+                        note="a wrong correction", sandbox=FakeSandbox(delete_effect(["build/app.o"])), now=NOW + 1)
+        self.assertEqual(second.status, "BLOCKED")
+        third = revise(self.store, second.attempt_id, self.ws, command="rm build/app.o", predicted=fixed,
+                       note="the same again", sandbox=FakeSandbox(delete_effect(["build/app.o"])), now=NOW + 2)
+        self.assertEqual(third.status, "REPEAT")
+
+    def test_a_model_that_repeats_its_whole_reply_after_a_note_is_a_repeat(self):
+        first = self.first_blocked()
+        from dryrun.gate import revise
+        from dryrun.model import ScriptedModel
+        from dryrun.sandbox import FakeSandbox
+        again = revise(self.store, first.attempt_id, self.ws, note="lib.o was not deleted",
+                       model=ScriptedModel([planted("rm build/app.o", ["build/app.o", "build/lib.o"])]),
+                       sandbox=FakeSandbox(delete_effect(["build/app.o"])), now=NOW + 1)
         self.assertEqual(again.status, "REPEAT")
 
     def test_find_predicate_order_trap_is_caught_after_it_runs(self):

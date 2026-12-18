@@ -29,7 +29,7 @@ After this expansion, the prediction **matches** only if each of the three lists
 |---|---|---|
 | 1 | The workspace has no `.dryrun-synthetic` marker, or its id is not registered for this path (A17) | DECLINED (not synthetic) |
 | 2 | The reply is not valid JSON in the schema, after at most 3 asks | INVALID |
-| 3 | The same command list (as shlex token tuples) was already tried for this task | REPEAT |
+| 3 | The same command list (as shlex token tuples) with the same prediction was already tried for this task. The same command with a prediction a person corrected runs again (PLAN.md A24) | REPEAT |
 | 4 | The policy refuses any command in the list (A15: one to three commands) | DECLINED (rule named) |
 | 5 | The container ran out of time | BLOCKED (TIMEOUT) |
 | 6 | A command's exit code is not 0 (the rest of the list does not run) | BLOCKED (COMMAND_ERROR) |

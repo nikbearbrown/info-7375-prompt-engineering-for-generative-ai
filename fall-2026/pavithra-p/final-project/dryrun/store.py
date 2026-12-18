@@ -17,6 +17,13 @@ CREATE TABLE IF NOT EXISTS applies (id INTEGER PRIMARY KEY AUTOINCREMENT, attemp
 """
 
 
+
+def prediction_key(predicted):
+    """A prediction in a fixed order, so two equal predictions compare equal."""
+    predicted = predicted or {}
+    return {k: sorted(predicted.get(k) or []) for k in ("delete", "create", "modify")}
+
+
 class Store:
     def __init__(self, path):
         self.path = Path(path)
@@ -62,13 +69,15 @@ class Store:
     def attempts(self):
         return [dict(r) for r in self.db.execute("SELECT id, workspace_id, request, created, revises, status FROM attempts ORDER BY id")]
 
-    def commands_tried(self, workspace_id, request, exclude=None):
-        rows = self.db.execute("SELECT id, commands FROM attempts WHERE workspace_id=? AND request=?",
+    def proposals_tried(self, workspace_id, request, exclude=None):
+        """[command tokens, prediction] pairs already tried for this request (PLAN.md A24)."""
+        rows = self.db.execute("SELECT id, data FROM attempts WHERE workspace_id=? AND request=?",
                                (workspace_id, request)).fetchall()
         out = []
         for r in rows:
-            if r["id"] != exclude and r["commands"] not in (None, "null"):
-                out.append(json.loads(r["commands"]))
+            d = json.loads(r["data"])
+            if r["id"] != exclude and d.get("commands_tokens") is not None:
+                out.append([d["commands_tokens"], prediction_key(d.get("predicted"))])
         return out
 
     # decisions

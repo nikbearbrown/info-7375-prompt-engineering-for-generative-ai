@@ -14,6 +14,7 @@ from dryrun.fixture import read_marker
 from dryrun.prompt import build_prompt
 from dryrun.reply import InvalidReply, commands_of, parse_reply
 from dryrun.snapshot import manifest_hash, snapshot
+from dryrun.store import prediction_key
 
 BLOCK_ORDER = ("TIMEOUT", "COMMAND_ERROR", "PROTECTED", "PREDICTION_MISMATCH", "CONTRACT")
 
@@ -114,9 +115,12 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
         toks = [list(policy.tokens(c)) for c in commands]
     except ValueError as e:
         return finish("DECLINED", str(e), predicted=predicted)
-    if toks in store.commands_tried(marker["id"], request, exclude=attempt_id):
+    # A24: a repeat is the same command list AND the same prediction. A person's corrected prediction
+    # (Pavithra's X10 label review: "A retry after a reviewed correction should be allowed") runs again.
+    if [toks, prediction_key(predicted)] in store.proposals_tried(marker["id"], request, exclude=attempt_id):
         rec["commands_tokens"] = toks
-        return finish("REPEAT", "this command was already tried for this request", predicted=predicted)
+        return finish("REPEAT", "this command with this same prediction was already tried for this request",
+                      predicted=predicted)
     rec["commands_tokens"] = toks
     argvs = []
     for c in commands:
