@@ -2,6 +2,8 @@
 
 ## 1. What it is for, and who owns what
 
+This contract is version 2, dated 2026-12-18. Version 1 is preserved at the git tag final-project-v1. All version 1 runs, approvals and results were carried out under that version, and I've left them exactly as recorded. The decisions I made for version 2 are written up in packet/version-2-decisions.md.
+
 DataSentry tests whether AI-written data checks hold up. An engineer supplies a table together with its description and documentation. So far I have shown it working only on NYC taxi tables, and getting a new table ready is still a manual step. One Claude agent works out what the columns mean and sets an exam of planted defects. Plain code plants them and writes the answer key. A second Claude agent writes pandera checks without ever seeing the exam, and an independent scorer marks the checks against the answer key alone.
 
 Some decisions are mine and never Claude's:
@@ -17,7 +19,7 @@ Inside the system, Claude plays two separate roles: the planner, which reads the
 
 ## 2. What an engineer provides
 
-The engineer provides three things: the table (a clean sample in Parquet), a short description of what it records, and its documentation, such as the data dictionary. The engineer does not write a table spec. I decided on 2026-12-17 that the planner works out what each column means, with a reason for each reading, and that I judge those readings at the stop point and at the gate.
+The engineer provides three things: the table (a clean sample in Parquet), a short description of what it records, and its documentation, such as the data dictionary. In version 2, I build every clean sample with my version 2 cleaning rules, which are set out in `packet/version-2-decisions.md`. The rules are applied to the full month first, and only then is a 10,000-row sample drawn, using seed 7375. The engineer does not write a table spec. I decided on 2026-12-17 that the planner works out what each column means, with a reason for each reading, and that I judge those readings at the stop point and at the gate.
 
 ## 3. The two agents, and how they are kept apart
 
@@ -30,7 +32,7 @@ The engineer provides three things: the table (a clean sample in Parquet), a sho
 
 **The writer runs on Opus (claude-opus-5-5, high effort).**
 
-- The writer's prompt gives it the column names and types. Through its own tools it can read the docs and the column profiles, and it sees the clean-copy results of its own checks. The prompt also describes, in plain words, the six kinds of defect in the library, so the writer knows what it should be guarding against. It is never told which of those kinds were actually planted, in which columns, or in how many rows. I made this decision on 2026-12-17, after the controlled failure. Given nothing but the column names and types in its prompt, the writer wrote no uniqueness rule and set no upper limit on trip distance or fare. The clean-copy feedback could not point out what it had left out.
+- The writer's prompt gives it the column names and types. Through its own tools it can read the docs and the column profiles, and it sees the clean-copy results of its own checks. The prompt also describes, in plain words, the six kinds of defect in the library, so the writer knows what it should be guarding against. It is never told which of those kinds were actually planted, in which columns, or in how many rows. I made this decision on 2026-12-17, after the controlled failure. Given nothing but the column names and types in its prompt, the writer wrote no uniqueness rule and set no upper limit on trip distance or fare. The clean-copy feedback could not point out what it had left out. The only exception is yellow-v2-no-categories, a labelled version 2 experiment whose writer prompt omits the six kinds of defect. It doesn't go through the gate, and it isn't scored on any after-approval set (section 16).
 - It never sees the plan, the inferred spec, the answer key, the planted copies or any held-out set.
 
 I chose different models so that their readings of the columns are less likely to share the same mistakes. Both are still Claude, and section 16 says so.
@@ -88,7 +90,7 @@ A refused plan stops the run before anything is planted. The reason is logged in
 
 ## 7. The stop point
 
-After the plan passes the plan check, and before the writer starts, the inferred spec and the plan are written to a file in the run folder with their sha256. At that point I can read every column reading and every "not applicable," and stop the run if the exam looks wrong. That ends the run with the reason "stopped by me." It isn't a gate, because nothing waits for me. If I don't stop it, the run continues.
+After the plan passes the plan check, and before the writer starts, the inferred spec and the plan are written to a file in the run folder with their sha256. At that point I can read every column reading and every "not applicable," and stop the run if the exam looks wrong. That ends the run with the reason "stopped by me." In version 2, the run pauses for me: 3 minutes before the writer's first round, and 1 minute before each round after that. While it pauses, the terminal shows the time remaining and how to stop the run. If I create a file named `STOP` in the run folder, the run stops and records the file's text as the reason. If I press Enter, it carries on before the time is up. With no terminal attached, it still pauses for the full time. Replays and the automated tests skip the pause, since no agent is working in them. This pause is still not a gate: if I don't stop the run, it carries on once the time runs out.
 
 If I see something wrong and let the run continue on purpose, as I will in the controlled failure, I record that I saw it and why I let it run.
 
@@ -157,7 +159,9 @@ Before any check runs, check_policy inspects the code's syntax tree and refuses 
 - it uses none of these names: open, exec, eval, compile, __import__, input, breakpoint, globals, locals, vars, getattr, setattr, delattr, exit, quit, or any dunder;
 - it reads and writes no files: no read_*, no to_* except to_datetime, to_numeric and to_timedelta, and no system, popen, remove, unlink, rmdir, rename, write, writelines or mkdir.
 
-Every rule also carries a comment saying what it protects against. Every threshold in a rule must come from a column profile or a cited doc passage. This is checked by code where it can be: the number must appear in a passage the rule cites, or in a profile result the writer received. Otherwise it is shown at the gate for me to judge, because code can't tell whether a number was actually reasoned from its source.
+Every rule also carries a comment saying what it protects against. In version 2, write_checks refuses a rule without one. Every threshold in a rule must come from a column profile or a cited doc passage. This is checked by code where it can be: the number must appear in a passage the rule cites, or in a profile result the writer received. Otherwise it is shown at the gate for me to judge, because code can't tell whether a number was actually reasoned from its source.
+
+**Headroom and date windows (version 2).** Any upper limit on a column, including the largest value in a list of allowed values, has to sit at least 25% above the largest value in the development clean copy. A date limit is only allowed if it falls at least 365 days before the earliest pick-up, or at least 365 days after the latest drop-off, in the development clean copy. Code doesn't look at limits inside custom checks; the gate shows them to me, and I judge them myself. The writer is told both rules, write_checks rejects any checks that break them, and the gate checks them once more.
 
 ## 13. When a run stops
 
@@ -181,12 +185,13 @@ There is one gate, at the end.
 
 **What I see:**
 
-- the scorecard: the development results, and the yellow October 2026 frozen result, scored before the gate. February 2025 and green taxi are not shown, because they are scored only after approval (section 16);
+- the scorecard: the development results, and the yellow October 2026 frozen result, scored before the gate. I don't see the after-approval sets (February 2025, yellow June 2026 and green October 2026) at the gate, because they're scored only once a run has been approved (section 16);
 - the checks' code, and the diff against the last approved checks;
 - the sources the checks cite, and any threshold code couldn't trace to a source (section 12);
 - the defect plan, summarised by defect type and column, with every "not applicable" listed first;
 - the agreement report;
 - every rule that was dropped or loosened during the run, with Claude's stated reason.
+- the gate refuses to open on checks that break the headroom rule or the date rule (section 12). It also shows a warnings section that lists every date limit, plus any upper limit that sits close to the development maximum.
 
 **What I can answer:** approve, refuse or defer, with a reason in my own words.
 
@@ -225,7 +230,7 @@ There is one gate, at the end.
 - let either agent change the scorer, the contract, the data, the pass line, the budget or the plan-check thresholds;
 - let an agent approve its own work, or count an approval for anything that has changed since;
 - let the scorer read the plan or the spec;
-- score February 2025 or the frozen green set before approval;
+- score any after-approval set (February 2025, yellow June 2026 or green October 2026) before a run has been approved, or score any of them more than once;
 - report a number that isn't in a recorded file;
 - push to GitHub without my say-so;
 - commit data, MP4s, caches, credentials or transcripts of my conversations with Claude Code.
@@ -240,12 +245,14 @@ There is one gate, at the end.
 
 The two yellow sets are scored at different times, and they mean different things:
 
-- **Yellow October 2026** is scored before the gate and shown there. It is used for the controlled failure and its rerun, so it is not unseen, and the final result must say so.
-- **February 2025** is scored once, only after approval, with the approved checks unchanged. It is the unseen final result and is reported as the headline, whatever it shows.
+- In version 1, **yellow October 2026** is scored before the gate and shown there. It is used for the controlled failure and its rerun, so it is not unseen, and the final result must say so.
+- In version 1, **February 2025** is scored once, only after approval, with the approved checks unchanged. It is the unseen final result and is reported as the headline, whatever it shows.
 
-**The planner's extras come second, reported separately.** Once the writer's final checks are approved, the planner proposes extra defects for each held-out table. It sees only the development profile and the docs, never the held-out data: the September 2026 profile for yellow, and the green development sample's profile for green. Code plants the extras into the already-frozen clean samples, with a new recorded seed and the plan's sha256. The result is labelled "chosen by Claude," because no independent party chose those defects. For February 2025 and green, this also happens only after approval.
+Before any version 2 run, I freeze version 2's held-out sets in the version 2 manifest. They keep the same five defect types and the same definition of success. Yellow October 2026 is rebuilt under the version 2 cleaning rules and scored before the gate, where I can see it, so it doesn't count as unseen. Yellow June 2026 is version 2's unseen result. It's scored once in total, only with the first version 2 yellow run I approve, and it's reported as version 2's headline result whatever it shows. Green October 2026, also rebuilt, is scored once, and only after I approve a version 2 green run.
 
-**The green-taxi transfer test is its own run.** Green taxi uses lpep_… columns, not tpep_…, so the yellow checks can't be reused. The whole system runs once, untuned, on green. It develops on a separate green development sample, never on the frozen October set. The green run's gate shows its development results only. After approval, its checks are scored once on the frozen green October 2026 planting, and the result is reported as it is, whether it passes or fails.
+**The planner's extras come second, reported separately.** Once the writer's final checks are approved, the planner proposes extra defects for each held-out table. It sees only the development profile and the docs, never the held-out data: the September 2026 profile for yellow, and the green development sample's profile for green. Code plants the extras into the already-frozen clean samples, with a new recorded seed and the plan's sha256. The result is labelled "chosen by Claude," because no independent party chose those defects. For February 2025 and green, this also happens only after approval. The extras are version 1 only.
+
+**The green-taxi transfer test is its own run.** Green taxi uses lpep_… columns, not tpep_…, so the yellow checks can't be reused. The whole system runs once, untuned, on green. It develops on a separate green development sample, never on the frozen October set. The green run's gate shows its development results only. After approval, its checks are scored once on the frozen green October 2026 planting, and the result is reported as it is, whether it passes or fails. In version 2, green gets one more run, untuned, on the version 2 green development sample. I've declared all the version 2 runs in advance, in section 4 of `packet/version-2-decisions.md`.
 
 **The agreement report is read together with the frozen results, never on its own.** Agreement between the planner's readings and the writer's rules is computed by code, not by a third model. What counts as worrying is high agreement on a column together with a frozen miss on that same column: that is evidence of a shared blind spot. High agreement with no misses is not, by itself, a success.
 
