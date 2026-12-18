@@ -70,21 +70,45 @@ prompt was trimmed by our own budget: 380 characters of 54,398, **0.70%**. Small
 difference: on that one scenario the matched-evidence premise does not hold, so it is reported
 separately below and not inside the matched comparison.
 
-### The ten fully comparable scenarios
+### The ten fully comparable scenarios — the matched comparison
 
-Identical bytes to both arms, nothing trimmed on either side.
+**This is the comparison experiment B exists to make.** Identical bytes to both arms, nothing
+trimmed on either side. `slow-query-01` is excluded and reported separately below, because the
+baseline's prompt there was trimmed and the two arms did not read the same evidence.
 
 | | agent (B) | baseline (B) |
 |---|---|---|
 | runs | 10 | 10 |
-| stopped `supported` / produced a substantive diagnosis | 5 | **6** |
-| explicit abstention | 3 `insufficient_evidence` | 1 (*"I don't know yet"*) |
-| `tool_error` | 2 | 0 |
-| response unparseable | 0 | **3** |
-| **L1** quotations (no identifier) | — *quotes by id* | **26 distinct** (202 emitted), in 10 of 10 responses; 25 found in the evidence, 1 not |
+| **L1** quotations (no identifier) | — *quotes by record id, so L1 and L2 coincide* | **26 distinct** (202 emitted), in 10 of 10 responses; 25 found in the evidence, 1 not |
 | **L2** structured citations | **6** | **0** |
-| **L3** verified citations | **6 / 6** | — *not applicable* |
-| **L4** human-assessed support | pending | pending |
+| **L3** verified citations *(code)* | **6 / 6** | — *not applicable, no checker on this arm* |
+| **L4** human-assessed support *(Ashwin, `rubric-v1`, 2026-12-18)* | **1 supported · 3 partial · 2 unsupported** · 0 unscorable · 0 unscored | *no claims to score* |
+| **diagnosis** *(Ashwin + code)* | 0 correct · **5 incorrect** · 3 abstained on answerable scenarios · 2 produced no diagnosis (`tool_error`) | **1 correct** · 5 incorrect · 1 abstention · **3 unparseable** |
+
+Both diagnosis columns sum to 10.
+
+**The matched comparison, in one line:** given byte-identical evidence, the agent produced six
+citations that all resolved and one of which fully carried its claim; the baseline produced
+twenty-six quotations that nothing could check, and got one more diagnosis right. Neither arm is
+good at diagnosis. Only one of them can be audited.
+
+### The eleven-run descriptive summary
+
+The same arms over all eleven scenarios, including `slow-query-01`. **This is description, not
+the matched comparison** — it is here because the arms ran eleven scenarios and dropping one
+from view would hide it.
+
+| | agent (B) | baseline (B) |
+|---|---|---|
+| runs | 11 | 11 |
+| **L1** quotations | — | **27 distinct** (454 emitted), in 11 of 11 responses; 26 found, 1 not |
+| **L2 / L3** | 6 / **6 verified** | 0 / — |
+| **L4** human-assessed support | 1 supported · 3 partial · 2 unsupported | *no claims* |
+| **diagnosis** | 0 correct · 5 incorrect · 4 abstentions · 2 no diagnosis | 1 correct · 5 incorrect · 1 abstention · 4 unparseable |
+
+The only figures that move between the two tables are the ones `slow-query-01` contributes: one
+agent abstention, one baseline parse failure, and one baseline quotation. **No claim-support or
+citation figure moves at all**, because that scenario produced no claims in either arm.
 
 ### `slow-query-01`, reported on its own
 
@@ -200,30 +224,45 @@ A single-prompt read of the evidence beat the loop on that scenario, and the tab
 
 ## What these numbers do not establish
 
-1. **Claim support is unscored.** 18 claims in A and 6 in B have been checked for *citation
-   validity* — the record exists and matches. Whether the claim is supported *by* the record is a
-   human judgement against `eval/RUBRIC.md` and has not been made.
-2. **Diagnosis accuracy is unscored.** No verdict has been entered against ground truth for any
-   run in either experiment.
-3. **n = 11, one model, temperature 0, one machine.** Development split, which the design has
-   already been shaped against. Nothing here is a held-out result.
-4. **The baseline is not an ablation of the loop.** It is the same model given the same evidence
+1. **n = 11, one model, temperature 0, one machine, one sample per cell.** Development split,
+   which the design has already been shaped against. Nothing here is a held-out result, and
+   run-to-run variance is unmeasured — nothing was run twice.
+2. **The baseline is not an ablation of the loop.** It is the same model given the same evidence
    in one prompt, with no loop, no tools and no checker. It does not isolate which of those three
    accounts for the difference.
-5. **P-1 only.** Both experiments ran under the original prompt. The P-1/P-2 comparison is
-   separate and in progress.
+3. **Claim support and diagnosis accuracy rest on one person's judgement**, made once, in
+   listed order, without a second scorer. There is no inter-rater agreement figure because there
+   was one rater. The rubric was frozen on 2026-12-14, before any run, and every label carries a
+   rule id and a note — that is a check on *consistency*, not on *correctness*.
+4. **Experiment A's baseline arm is not a clean result.** All eleven prompts hit the provider's
+   input-token ceiling and were silently cut. Its eleven parse failures describe a prompt the
+   model never finished reading, and the harness refuses to call that arm clean.
+5. **No baseline number exists above L1 in either experiment**, so citation validity and claim
+   support have nothing to be compared against. Only the agent arm has them, which is a fact
+   about what a single-prompt arm can produce, not a gap in the scoring.
+6. **Diagnosis accuracy is low in both arms, and the agent did not beat the baseline on it.**
+   Nothing here supports a claim that this agent diagnoses incidents well.
+7. **P-1 only.** Both experiments ran under the original prompt. The `P-1`/`P-2` comparison
+   **completed on 2026-12-18** and is reported separately in `docs/PROMPT-VERSIONS.md`; its runs
+   are declared under experiment `P2`, are not scored by the harness, and their numbers are
+   never combined with A or B. Ashwin closed D6 on 2026-12-18: `P-1` stays the default, on
+   operational reliability and consistency, explicitly not on accuracy.
 
 ## Reproducing
 
 ```bash
-python3 -m eval.harness --split dev --experiment A --run-manifest eval/RUN-MANIFEST.json --baseline results/baseline --out results/dev-A.json
+python3 -m eval.harness --split dev --experiment A --run-manifest eval/RUN-MANIFEST.json --baseline results/baseline --labels eval/labels --out results/dev-A.json
 ```
 
 ```bash
-python3 -m eval.harness --split dev --experiment B --run-manifest eval/RUN-MANIFEST.json --baseline results/baseline-B --subsets evidence/subsets/B --out results/dev-B.json
+python3 -m eval.harness --split dev --experiment B --run-manifest eval/RUN-MANIFEST.json --baseline results/baseline-B --subsets evidence/subsets/B --labels eval/labels --out results/dev-B.json
 ```
 
-Both exit 1 (partial). For experiment A that is correct and expected: a report containing eleven
-truncated baseline runs is not a clean result and the harness refuses to call it one.
+`--labels eval/labels` is what picks up the human scoring. Omit it and both reports come back
+with claim support and diagnosis `unscored` — correctly, since without it the harness has read
+nobody's judgement.
+
+Experiment A still reports problems: a report containing eleven truncated baseline runs is not a
+clean result and the harness refuses to call it one.
 
 The arms themselves: `scripts/run_dev_arms.sh [A|Bbase|Bagent]`.

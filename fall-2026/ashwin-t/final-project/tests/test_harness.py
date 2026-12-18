@@ -1044,10 +1044,37 @@ class TestFreezeStamp(HarnessTestCase):
         self.assertEqual(64, len(freeze["fingerprint"]))
         self.assertEqual(harness.RUBRIC_VERSION, freeze["rubric_version"])
         covered = {entry["path"] for entry in freeze["files"]}
-        self.assertEqual({os.path.join("eval", "RUBRIC.md"),
-                          os.path.join("eval", "harness.py"),
-                          os.path.join("eval", "baseline.py")}, covered)
+        self.assertEqual(set(harness.FROZEN_FILES), covered)
         self.assertEqual([], freeze["files_missing"])
+
+    def test_the_freeze_covers_the_prompt_and_the_model_configuration(self):
+        """C-022.
+
+        Until the 2026-12-18 freeze this covered the rubric and the two
+        evaluation programs only. That is enough to say two reports were
+        scored the same way, and not enough to say they were produced by the
+        same system: the prompt, the sampling parameters and the agent loop
+        were all outside it, so two runs under different prompts could carry
+        an identical fingerprint. The whole purpose of freezing before
+        held-out is that the held-out number came from the system the
+        development numbers came from.
+        """
+        covered = set(harness.FROZEN_FILES)
+        for required in (
+            os.path.join("agent", "loop.py"),       # P-1 and P-2, the worked example
+            os.path.join("agent", "model.py"),      # num_ctx, num_predict, temperature, seed
+            os.path.join("agent", "checker.py"),    # citation validity, number 1
+            os.path.join("agent", "gate.py"),       # the refusals
+            os.path.join("eval", "RUBRIC.md"),      # claim support, number 2
+            os.path.join("eval", "SELECTION-RULE.md"),  # MS-1
+            os.path.join("contracts", "CONTRACT.md"),
+        ):
+            self.assertIn(required, covered)
+
+    def test_every_frozen_file_is_on_disk(self):
+        freeze = harness.freeze_stamp(None)
+        self.assertEqual([], freeze["files_missing"],
+                         "the freeze names a file that does not exist")
 
     def test_fingerprint_is_stable_and_label_independent(self):
         first = harness.freeze_stamp("a")
@@ -1071,7 +1098,7 @@ class TestFreezeStamp(HarnessTestCase):
         empty = os.path.join(self.root, "empty-proj")
         os.makedirs(empty)
         freeze = harness.freeze_stamp(None, project_root=empty)
-        self.assertEqual(3, len(freeze["files_missing"]))
+        self.assertEqual(len(harness.FROZEN_FILES), len(freeze["files_missing"]))
         self.assertEqual([], freeze["files"])
 
     def test_freeze_appears_in_the_text_report(self):
@@ -1638,3 +1665,60 @@ class TestARunThatProducedNoDiagnosisIsNotUnscored(unittest.TestCase):
 
     def test_no_answer_is_one_of_the_declared_outcomes(self):
         self.assertIn("no_answer", harness.DIAGNOSIS_OUTCOMES)
+
+
+class TestTheFreezeIsVerifiableNotJustDeclared(unittest.TestCase):
+    """C-022. A freeze that is only written down is a promise, not a check."""
+
+    STAMP = os.path.join(PROJECT_ROOT, "eval", "freeze.json")
+
+    def stamp(self):
+        if not os.path.exists(self.STAMP):
+            self.skipTest("no freeze on record")
+        with open(self.STAMP, encoding="utf-8") as handle:
+            return json.load(handle)
+
+    def test_the_recorded_freeze_still_matches_the_files_on_disk(self):
+        """If this fails, something frozen moved. Do NOT re-stamp to fix it:
+        revert the change, or declare a new freeze and re-run everything
+        measured under the old one."""
+        recorded = self.stamp()
+        now = harness.freeze_stamp(None)
+        self.assertEqual(
+            recorded["fingerprint"], now["fingerprint"],
+            "frozen files have changed since %s; run "
+            "python3 scripts/verify_freeze.py for the file list"
+            % recorded.get("freeze_id"))
+
+    def test_the_stamp_names_every_file_and_its_hash(self):
+        recorded = self.stamp()
+        self.assertEqual(len(harness.FROZEN_FILES), len(recorded["files"]))
+        for entry in recorded["files"]:
+            self.assertEqual(64, len(entry["sha256"]))
+
+    def test_the_run_manifest_agrees_with_the_stamp(self):
+        """Two records of the same freeze that can drift apart are worse than
+        one, because a reader cannot tell which is current."""
+        path = os.path.join(PROJECT_ROOT, "eval", "RUN-MANIFEST.json")
+        if not os.path.exists(path):
+            self.skipTest("no run manifest")
+        with open(path, encoding="utf-8") as handle:
+            manifest = json.load(handle)
+        if not manifest.get("frozen"):
+            self.skipTest("the manifest is not frozen")
+        recorded = self.stamp()
+        self.assertEqual(recorded["fingerprint"], manifest["freeze"]["fingerprint"])
+        self.assertEqual(recorded["freeze_id"], manifest["freeze"]["freeze_id"])
+
+    def test_a_frozen_manifest_still_admits_held_out_entries(self):
+        """The freeze fixes the SYSTEM, not the number of rows. Held-out runs
+        are appended after it on purpose; freezing the file itself would make
+        the authorised next step impossible."""
+        path = os.path.join(PROJECT_ROOT, "eval", "RUN-MANIFEST.json")
+        if not os.path.exists(path):
+            self.skipTest("no run manifest")
+        with open(path, encoding="utf-8") as handle:
+            manifest = json.load(handle)
+        if not manifest.get("frozen"):
+            self.skipTest("the manifest is not frozen")
+        self.assertIn("held-out", manifest["freeze"]["what_frozen_means_here"])

@@ -1369,3 +1369,67 @@ a screenshot.
 
 **Status:** accepted. No contract section amended; `DIAGNOSIS_OUTCOMES` gains a member and the
 counts still sum to the scenario count for every arm, which is now asserted.
+
+---
+
+## C-022 — the freeze covers the system, not just the scoring
+
+**Cause: Ashwin authorised the held-out run, conditional on a freeze.** On 2026-12-18:
+
+> Once these corrections are verified, freeze the implementation, prompts, model configuration,
+> selection rules, scoring rubric and evaluation methodology in a dedicated commit. I authorize
+> running the seven held-out scenarios after that freeze.
+
+`freeze_stamp()` already existed and already fingerprinted three files: `eval/RUBRIC.md`,
+`eval/harness.py`, `eval/baseline.py`. That is enough to say two reports were **scored** the same
+way. It is not enough to say they were **produced by the same system**: the prompt, the sampling
+parameters, the agent loop, the gate and the checker were all outside it, so two runs under
+different prompts could have carried an identical fingerprint. Given that `P-2` exists in the
+tree and `TRACECASE_PROMPT_VERSION` can select it, that gap was reachable rather than theoretical.
+
+### What changed
+
+`FROZEN_FILES` went from 3 to **19**, grouped by what the authorisation named: the prompts
+(`agent/loop.py`, which holds `P-1`, `P-2` and both worked examples), model configuration
+(`agent/model.py`, `agent/context.py`), implementation (`checker`, `gate`, `fingerprint`, `canon`,
+`policy`, `__main__`, the three tools), the selection rule, the rubric, the evaluation programs
+and policy, and `contracts/CONTRACT.md`.
+
+The freeze is now **recorded and checkable** rather than asserted:
+
+- `eval/freeze.json` — the stamp: every path, its sha256, the combined fingerprint
+  `6984cef2b30e…`, the freeze id `freeze-1-2026-12-18`.
+- `scripts/verify_freeze.py` — recomputes and compares file by file. Exit 0 unchanged, exit 1
+  with the list of what moved.
+- `eval/FREEZE.md` — what is frozen, what is not and why, and what the freeze commits to.
+- `eval/RUN-MANIFEST.json` — `frozen: true` with the same fingerprint, so the two records cannot
+  drift apart silently. A test asserts they agree.
+
+Both development reports were regenerated under the freeze id, so every report in `results/`
+carries fingerprint `6984cef2b30e…` and a held-out report can be compared with them.
+
+### What is deliberately not frozen
+
+`faults/` (inputs, written before any run), run records and label files (outputs — held-out runs
+are *appended* after the freeze, which is the authorised next step), the console (it cannot change
+a number), and documentation (freezing prose would mean a corrected sentence invalidated a
+measurement).
+
+**Rejected alternative: freezing `faults/catalogue.json` too.** It would look more thorough.
+Rejected because the catalogue is the question, not the answer: freezing it alongside the system
+implies it was in play, when in fact every `true_cause` was written before any agent ran and the
+held-out seven have never been read by one.
+
+**Rejected alternative: making the manifest itself immutable.** `frozen: true` could have meant
+"this file may not change". Rejected because the authorised next step is to append seven held-out
+entries to it. The freeze fixes the **system**; the manifest records **which runs count**, and
+those are different things. `what_frozen_means_here` says so in the file, and a test pins it.
+
+**Rejected alternative: leaving `--write` out of the verifier.** Safer against misuse, and it
+would make declaring a second freeze a manual-editing job. Kept, with the docstring and the
+failure message both stating plainly that re-stamping to silence a warning turns the check into
+a decoration.
+
+**Status:** accepted. No contract section amended — the fingerprint widened, nothing about how
+results are produced or scored changed. Both development reports were re-emitted; **no number
+moved.**

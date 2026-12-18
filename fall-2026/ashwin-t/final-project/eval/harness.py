@@ -69,10 +69,42 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #: dev cases first, then FREEZE prompts, model configuration, scoring rules and
 #: implementation, and only then the held-out set. A result that cannot say what it was
 #: run against is not evidence, so every report carries a fingerprint over these.
+#:
+#: Widened at the 2026-12-18 freeze (C-022). The original three files covered the
+#: scoring rubric and the two evaluation programs, which is what a *harness* fingerprint
+#: needs. It did not cover the prompt, the model configuration, the agent loop or the
+#: gate -- so the same fingerprint could have been produced by two runs using different
+#: prompts. Since the whole point of the freeze is that a held-out number was produced
+#: by the same system as the development numbers, every input to that system is now in.
+#:
+#: Grouped by what Ashwin named when he authorised the freeze.
 FROZEN_FILES = (
+    # the scoring rubric
     os.path.join("eval", "RUBRIC.md"),
+    # the evaluation methodology
     os.path.join("eval", "harness.py"),
     os.path.join("eval", "baseline.py"),
+    os.path.join("eval", "RUN-POLICY.md"),
+    # the selection rule (MS-1)
+    os.path.join("eval", "SELECTION-RULE.md"),
+    # the prompts -- P-1 and P-2 both live here, and the worked example with them
+    os.path.join("agent", "loop.py"),
+    # the model configuration: adapters, num_ctx, num_predict, temperature, seed
+    os.path.join("agent", "model.py"),
+    os.path.join("agent", "context.py"),
+    # the implementation the three numbers depend on
+    os.path.join("agent", "checker.py"),
+    os.path.join("agent", "gate.py"),
+    os.path.join("agent", "fingerprint.py"),
+    os.path.join("agent", "canon.py"),
+    os.path.join("agent", "policy.py"),
+    os.path.join("agent", "__main__.py"),
+    os.path.join("agent", "tools", "__init__.py"),
+    os.path.join("agent", "tools", "read_logs.py"),
+    os.path.join("agent", "tools", "query_traces.py"),
+    os.path.join("agent", "tools", "read_deploys.py"),
+    # the contract the whole thing is measured against
+    os.path.join("contracts", "CONTRACT.md"),
 )
 
 
