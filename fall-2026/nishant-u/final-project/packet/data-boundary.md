@@ -59,11 +59,12 @@ New data in the final project, by the same policy:
 | `heldout/kit-20/answers.csv` | personal (Nishant U's labels), published by choice | written by Nishant U, commit `37d9ce5c` | laptop; fork once pushed | as above |
 | `heldout/sealed/mapping-20.json` (and the superseded `mapping.json`) | internal | written by `heldout.kit build` | committed 2026-12-18 after the evaluation (`80c905c0`); sha256 equal to SEAL.json; fork once pushed | as above *(Revised 2026-12-18, final audit D6. Before: "laptop only (git-ignored); only its sha256 is committed" / "delete with the local clone")* |
 | `EVALUATION-FINAL.md`, `heldout/evaluation-final.json` | public-derived plus Nishant U's labels | `python -m heldout.evaluate_final`, run once | laptop; fork once pushed | as above |
-| Review-page decision records (`views`, `opened_keys`) | personal (what Nishant U opened, and for how long) | written by `agent5/review_page.py`: the refusal of 6 (in `approved/outcomes.jsonl`, `35ef599d`), `d-2026-12-17-01` (`78008ab6`), and `d-2026-12-18-01-SIMULATED` (snapshot; copy committed `7d5f4304`); all with empty `views` and `opened_keys` | laptop; fork once pushed | as above *(Revised 2026-12-18 (final audit B4, Nishant U's verdict: genuine, revise) B4. Before: "none exists yet" / "laptop")* |
+| Review-page decision records (`views`, `opened_keys`) | personal (what Nishant U opened, and for how long) | written by `agent5/review_page.py`: the refusal of 6 (in `approved/outcomes.jsonl`, `35ef599d`), `d-2026-12-17-01` (`78008ab6`), and `d-2026-12-18-01-SIMULATED` (snapshot; copy committed `7d5f4304`); all with empty `views` and `opened_keys` | laptop; fork once pushed | as above *(Revised 2026-12-18 (final audit B4, Nishant U's verdict: genuine, revise). Before: "none exists yet" / "laptop")* |
 | `runs/scratch-*/` | copies of the above | README and controlled-failure commands | laptop only (git-ignored) | delete after use |
 
 - **Redaction.** The Faire employee's address was replaced in the 10 raw files that held it. Before and after
   hashes are in [REDACTION.md](../REDACTION.md). JS5's row above ("inside 10 verbatim raw files") describes the
   state before 2026-12-17. The address is still in the history of the js1–js5 branches, which are on the fork.
-- **Open items carried over:** the notes.jsonl reading and the scheduled deletion (above) are still open:
-  **TO BE WRITTEN BY NISHANT**.
+- **Retention:** "Keep the repo; delete only the raw job bodies after grades." (Nishant U, 2026-12-18)
+- **Open item carried over:** the notes.jsonl reading of the REGISTER (above) was not confirmed in the final
+  project; it stays open.
