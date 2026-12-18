@@ -52,10 +52,16 @@ def _live_row(d, st, log):
     flagged = DASH if not last or last.get("clean_rows_flagged") is None else last["clean_rows_flagged"]
     oct_cell = DASH
     hs = next(iter(sorted(d.glob("heldout-yellow-2026-10*.json"))), d / "heldout-yellow-2026-10.json")
+    exp = d / "experiment-october.json"          # the no-categories experiment, scored after its run for comparison
     if hs.exists():
         h = _json(hs)
         oct_cell = f"{h['caught']}/{h['total']} caught; good rows flagged: {h['clean']['flagged_rows']}"
         src.append(_rel(hs))
+    elif exp.exists():
+        h = _json(exp)
+        oct_cell = f"{h['caught']}/{h['total']} caught; good rows flagged: {h['clean']['flagged_rows']} " \
+                   f"(scored after the run, for comparison)"
+        src.append(_rel(exp))
     decisions = [r for r in log if r["run_id"] == d.name]
     gate = "; ".join(r["decision"] + ("; yellow October influenced: yes" if r.get("yellow_october_influenced") else "")
                      for r in decisions) or DASH
@@ -139,11 +145,13 @@ def build():
                          ", ".join(p["id"] for p in m["per_question"] if not p["rank"]) or "none"],
                "sources": [_rel(RECALL)]} for v, sets in rec["versions"].items() for name, m in sets.items()]
 
+    cols = ["run", "version", "table", "stop reason", "model calls", "final round", "development caught",
+            "good rows flagged (development)", "yellow October, before the gate", "gate decision"]
     return [
-        {"title": "Live runs (model calls)", "kind": "runs",
-         "columns": ["run", "version", "table", "stop reason", "model calls", "final round", "development caught",
-                     "good rows flagged (development)", "yellow October, before the gate", "gate decision"],
-         "rows": live},
+        {"title": "Live runs, version 2 (model calls)", "kind": "runs", "columns": cols,
+         "rows": [r for r in live if r["cells"][1] == 2]},
+        {"title": "Live runs, version 1 (model calls)", "kind": "runs", "columns": cols,
+         "rows": [r for r in live if r["cells"][1] != 2]},
         {"title": "The planner's extras runs (after approval)", "kind": "runs",
          "columns": ["run", "set", "result", "model calls"], "rows": extras},
         {"title": "Replays and scripted failure cases (no model calls)", "kind": "runs",
