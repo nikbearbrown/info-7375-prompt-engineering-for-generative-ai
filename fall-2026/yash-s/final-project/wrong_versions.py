@@ -20,7 +20,8 @@ all 14 gaps of 2026-12-16; they are WV13-WV26. WV27-WV41 are the amendments AM1-
 WV42-WV56 are other checklist rows, WV57-WV64 the blind labeling tools, and WV65-WV79 the agent loop and the review pages; WV80 was GAP16. WV5's text changed only because the AM9 branch came before it (`if` -> `elif`).
 2026-12-18 (Claude Code): WV81-WV83 are AM16 (issue 16) and T4. WV16's text changed only because the AM16 check
 now names the decision. WV50 and WV64 are now caught by failed assertions, not by errors in the tests.
-WV84-WV91 are check_reuse.py and evaluation/evaluate.py.
+WV84-WV91 are check_reuse.py and evaluation/evaluate.py. WV92-WV103 are the deliberate failure cases D1-D5
+(evaluation/failure_cases.py), classify's optional pattern pair, and the rewording tests (evaluation/rewording.py).
 """
 import ast
 import re
@@ -288,6 +289,45 @@ WRONG_VERSIONS = [
     ("WV91", "EVALUATION-DESIGN 3.3 step 6: label files that are not committed are accepted", "evaluation/evaluate.py",
      [("        if not ok:\n            raise Refused(f\"evaluation/{which}/{f.name}: {why}.",
        "        if False:\n            raise Refused(f\"evaluation/{which}/{f.name}: {why}.")]),
+    # ---- 2026-12-18: the failure cases D1-D5, classify's auth pair and the rewording tests
+    ("WV92", "EVALUATION-DESIGN 4: a case with a failed check is reported as met", "evaluation/failure_cases.py",
+     [("    if any(c[\"passed\"] is False for c in checks):\n        return \"NOT MET\"",
+       "    if False:\n        return \"NOT MET\"")]),
+    ("WV93", "EVALUATION-DESIGN 4, D1: the agent's listing URL stays pointed at the made-up board after D1",
+     "evaluation/failure_cases.py",
+     [("            LIVE.LISTING_URLS[\"anthropic\"] = real_url\n", "            pass\n")]),
+    ("WV94", "EVALUATION-DESIGN 4: the failure report passes although a posting used is in the pool, or the pool "
+     "check could not run", "evaluation/failure_cases.py",
+     [("    return 0 if ok and pool[\"checked\"] and not pool[\"in_pool\"] else 1",
+       "    return 0 if ok else 1")]),
+    ("WV95", "EVALUATION-DESIGN 4, D2: a verification that deletes a historical record still meets D2",
+     "evaluation/failure_cases.py",
+     [("added and not changed and bool(kept)))", "added and bool(kept)))")]),
+    ("WV96", "EVALUATION-DESIGN 4: the expected outcomes are restated (backticks dropped), not quoted as written",
+     "evaluation/failure_cases.py",
+     [("            cells = [c.strip() for c in m.group(2).split(\" | \")]",
+       "            cells = [c.strip().replace(\"`\", \"\") for c in m.group(2).split(\" | \")]")]),
+    ("WV97", "EVALUATION-DESIGN 5: classify ignores the pattern pair it is given, so 'before' equals 'after'",
+     "proposal.py",
+     [("    explicit_rx, uncertain_rx = auth or (AUTH_EXPLICIT, AUTH_UNCERTAIN)",
+       "    explicit_rx, uncertain_rx = (AUTH_EXPLICIT, AUTH_UNCERTAIN)")]),
+    ("WV98", "EVALUATION-DESIGN 5: held-out variants written by Claude Code are accepted", "evaluation/rewording.py",
+     [("AUTHORS = {\"dev\": (\"claude\", \"yash\"), \"heldout\": (\"yash\",)}",
+       "AUTHORS = {\"dev\": (\"claude\", \"yash\"), \"heldout\": (\"yash\", \"claude\")}")]),
+    ("WV99", "EVALUATION-DESIGN 5: a variant file or proposal.py that is not committed is accepted",
+     "evaluation/rewording.py",
+     [("        if not ok:\n            raise RewordingError(", "        if False:\n            raise RewordingError(")]),
+    ("WV100", "EVALUATION-DESIGN 5 and 3.3 step 7: the held-out rewording results can be computed again",
+     "evaluation/rewording.py",
+     [("        if (ev / \"results\" / \"rewording-heldout.json\").exists():", "        if False:")]),
+    ("WV101", "EVALUATION-DESIGN 5: 'before' uses the current patterns, not JS5's", "evaluation/rewording.py",
+     [("    return {\"before\": (JS5_AUTH_EXPLICIT, JS5_AUTH_UNCERTAIN),",
+       "    return {\"before\": (PROP.AUTH_EXPLICIT, PROP.AUTH_UNCERTAIN),")]),
+    ("WV102", "EVALUATION-DESIGN 5: a variant without Yash's expected outcome is run", "evaluation/rewording.py",
+     [("        elif not exp and require_expected:", "        elif False:")]),
+    ("WV103", "EVALUATION-DESIGN 5 and 3.3: `check` names the sealed folder, where Claude Code must not read",
+     "evaluation/rewording.py",
+     [("def check_report(evaluation_dir=HERE):", "def check_report(evaluation_dir=HERE, sealed_dir=SEALED_DIR):")]),
 ]
 
 KNOWN_GAPS = [
@@ -309,6 +349,9 @@ def copy_project(dest):
     for sub in ("rules", "persona", "fixtures/listings", "reuse"):   # the agent's inputs and the reuse pins
         shutil.copytree(HERE / sub, dest / sub)
     shutil.copy2(HERE / "fixtures" / "MANIFEST.json", dest / "fixtures" / "MANIFEST.json")
+    for name in ("EVALUATION-DESIGN.md", "rewording-dev.csv"):        # the design (D1-D5 quote it) and the open,
+        shutil.copy2(HERE / "evaluation" / name, dest / "evaluation" / name)   # SYNTHETIC development variants
+    shutil.copytree(HERE / "evaluation" / "fixtures", dest / "evaluation" / "fixtures")   # the SYNTHETIC D1 fixture
     shutil.copytree(HERE / "tests", dest / "tests", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(HERE / "config", dest / "config", ignore=shutil.ignore_patterns("PAUSED", "pause-log.jsonl"))
 

@@ -1,14 +1,11 @@
 --- a/js5-gate-register-run/proposal.py
 +++ b/final-project/proposal.py
-@@ -1,231 +1,198 @@
+@@ -1,231 +1,203 @@
 -#!/usr/bin/env python3
 -"""The proposal step (APPROVAL.md sections 1, 4 and 5; packet/plan.md step G6).
-+"""The proposal: what the agent puts forward for my review (CONTRACT.md C4.4, C7.1, section 11).
- 
+-
 -    python3 proposal.py --run-id <id>
-+ADAPTED from JS5 js5-gate-register-run/proposal.py (commit af2c3230, sha256 ac5b82785fb0...) by Claude Code:
-+assemble() on 2026-12-16, classify() and load_resolutions() on 2026-12-17 (for the agent loop, agent.py).
- 
+-
 -Reads one supervised run (runs/<id>/, written by run_js5.py) whose S12 check passed, and writes
 -proposals/prop-<id>.json, create-only. Every listed posting gets exactly ONE outcome:
 -  propose   JS3 v1.2 decision `confirmed` or `review`, no authorization problem found
@@ -16,18 +13,27 @@
 -  escalate  its text MAY exclude her (export-control eligibility, "no sponsorship", "U.S. person", ...)
 -Proposed items are ordered (confirmed first, then review; score high to low; board; id as text) and
 -put into batches of 10. Batch 1 is reviewed first; later batches form the deferred queue.
+-
+-The order of the checks is fixed: JS3 v1.2 first, then the authorization screen. A posting JS3
+-rejects (not a target role, outside the US, too senior) is skipped before its authorization wording
+-is read, because qualified human advice is a scarce, personal resource: it is spent only on roles I
+-would otherwise pursue. A role JS3 keeps, whose wording may exclude the assumed status, MUST be
+-escalated, never skipped and never proposed (review/IMPLEMENTATION-NOTES.md, note 1).
+-
+-A proposal approves nothing. This module never writes or reads decision records; a test checks
+-that its source has no path to them. Posting text is untrusted data: it is quoted, never followed.
++"""The proposal: what the agent puts forward for my review (CONTRACT.md C4.4, C7.1, section 11).
++
++ADAPTED from JS5 js5-gate-register-run/proposal.py (commit af2c3230, sha256 ac5b82785fb0...) by Claude Code:
++assemble() on 2026-12-16, classify() and load_resolutions() on 2026-12-17 (for the agent loop, agent.py).
++
 +classify(): every listed posting gets exactly ONE outcome, in JS5's fixed order:
 +  skip      JS3 v1.2 rejected it (rules/, copied from JS3 unchanged), or its text explicitly excludes Priya's
 +            assumed status (AUTH_EXPLICIT)
 +  escalate  JS3 keeps it, but its wording MAY exclude her (AUTH_UNCERTAIN, JS4 export-control or unclear
 +            sponsorship claims), and no advice is recorded for it in escalations/ (P4)
 +  propose   JS3 v1.2 says `confirmed` or `review`, and no authorization problem was found
- 
--The order of the checks is fixed: JS3 v1.2 first, then the authorization screen. A posting JS3
--rejects (not a target role, outside the US, too senior) is skipped before its authorization wording
--is read, because qualified human advice is a scarce, personal resource: it is spent only on roles I
--would otherwise pursue. A role JS3 keeps, whose wording may exclude the assumed status, MUST be
--escalated, never skipped and never proposed (review/IMPLEMENTATION-NOTES.md, note 1).
++
 +What changed from JS5, and why:
 +  * The text conversion is review_card.to_plain_text (CONTRACT C2.2 requires ONE fixed conversion), not JS5's
 +    regex-based plain(). The authorization screen reads that text with its line breaks collapsed to spaces, as
@@ -39,11 +45,11 @@
 +    built for them and the gate can refuse an approval of one with item_skipped or item_escalated (A7, N7).
 +  * The proposal records its data label (SYNTHETIC, HISTORICAL or LIVE; CONTRACT section 14) and the persona.
 +  * Deferred items use the CONTRACT reason code `attention_budget`.
++  * classify() takes an optional `auth` pattern pair (2026-12-18), so that evaluation/rewording.py can compute the
++    same posting's outcome with JS5's patterns and with the current ones. The default is this module's patterns.
 +The authorization patterns are JS5's, unchanged. Widening them is planned on the development set only
 +(REUSE-MAP.md; evaluation/EVALUATION-DESIGN.md).
- 
--A proposal approves nothing. This module never writes or reads decision records; a test checks
--that its source has no path to them. Posting text is untrusted data: it is quoted, never followed.
++
 +A proposal approves nothing. This module never writes or reads decision records.
  """
 -import argparse
@@ -55,7 +61,8 @@
 -import sys
  from pathlib import Path
 -from zoneinfo import ZoneInfo
- 
+-
++
 +import claims as CLAIMS
  import fingerprint as FP
 -import pause as PAUSE
@@ -139,9 +146,12 @@
  
 -def classify(job, board, i, doc, raw_file, raw_sha, run_id, mods, rules, resolutions):
 -    """One listed posting -> one outcome record. `mods` are JS4's/JS3's modules (reuse.js4())."""
-+def classify(job, board, i, doc, raw_file, raw_sha, run_id, rules, resolutions=None):
-+    """One listed posting -> one outcome record (JS5 classify, adapted). Pure: reads nothing from disk."""
++def classify(job, board, i, doc, raw_file, raw_sha, run_id, rules, resolutions=None, auth=None):
++    """One listed posting -> one outcome record (JS5 classify, adapted). Pure: reads nothing from disk.
++    auth: an (explicit, uncertain) pair of compiled patterns to use instead of AUTH_EXPLICIT and AUTH_UNCERTAIN.
++    Only evaluation/rewording.py passes it, for its "before" outcome with JS5's patterns; the agent never does."""
 +    resolutions = resolutions or {}
++    explicit_rx, uncertain_rx = auth or (AUTH_EXPLICIT, AUTH_UNCERTAIN)
      ats = ATS[board]
      key = f"{board}:{job['id']}"
 -    p = mods["js3_postings"].to_posting(BOARD_NAME[board], ats, job, run_id, raw_file)
@@ -158,9 +168,10 @@
          why = "; ".join(r["hard_exclusions"]) or "score below 65"
          return dict(base, outcome="skip", reason=f"JS3 v1.2 rejected: {why}")
 -    text = (job.get("title") or "") + " . " + plain(job.get("content") or job.get("descriptionHtml") or job.get("descriptionPlain"))
+-    m = AUTH_EXPLICIT.search(text)
 +    full = CARD.to_plain_text(job, board)
 +    text = (job.get("title") or "") + " . " + " ".join(full.split())
-     m = AUTH_EXPLICIT.search(text)
++    m = explicit_rx.search(text)
      if m:
          return dict(base, outcome="skip", reason=f"explicit authorization incompatibility with the assumed status: {around(text, m)!r}")
      uncertain = []
@@ -168,7 +179,8 @@
          uncertain.append("export-control eligibility wording")
      if claims.get("sponsorship", {}).get("status") == "unclear":
          uncertain.append("sponsorship unclear")
-     m = AUTH_UNCERTAIN.search(text)
+-    m = AUTH_UNCERTAIN.search(text)
++    m = uncertain_rx.search(text)
      if m:
          uncertain.append(f"wording that may exclude the assumed status: {around(text, m)!r}")
      if uncertain:

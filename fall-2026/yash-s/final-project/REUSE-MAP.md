@@ -26,7 +26,7 @@
 |---|---|---|
 | `policy.py` | JS2 `policy.py` | 2026-12-16 |
 | `pause.py` | JS5 `pause.py` (fixes F10; AM12 on 2026-12-17: pausing needs an approver) | 2026-12-16 |
-| `proposal.py` | JS5 `proposal.py`: `assemble()` on 2026-12-16; `classify()` on 2026-12-17, using the JS3 rules, unchanged | 2026-12-16 and 12-17 |
+| `proposal.py` | JS5 `proposal.py`: `assemble()` on 2026-12-16; `classify()` on 2026-12-17, using the JS3 rules, unchanged. On 2026-12-18 `classify()` gained an optional `auth` pattern pair, used only by `evaluation/rewording.py`; the authorization patterns themselves are still JS5's | 2026-12-16 to 12-18 |
 | `wrong_versions.py` | JS5 `wrong_versions.py`: the runner only; every wrong version is new | 2026-12-16 |
 | `agent.py` | JS5 `run_js5.py` and `js5_worker.py`, and the fetch-and-retry step (`s2_fetch`) of JS4 `watcher.py` | 2026-12-17 |
 | `evaluation/evaluate.py` | JS5 `evaluation_set.py` (`35e67247`): how an outcome is computed for one of JS5's 53 cases; everything else is new | 2026-12-18 |
@@ -46,7 +46,7 @@
   - **This departs from the plan.** The plan said the fixtures would be the evaluation-set postings. They are not. All 76 come from the 1,090 postings that are **excluded** from the held-out pool (EVALUATION-DESIGN.md §3.2): 36 JS5 proposals, 15 JS5 cases, 1 JS5 escalation and 24 JS5 skips. That way an offline run never computes an outcome for a posting that could be held out. `tests/test_agent.py` (`Fixtures`) checks that no fixture key is in the pool.
 - **`evaluation/build_pool.py`** reads the two raw files, JS5's proposal, JS5's `cases.json` and the JS3 v1.1 and v1.2 results, and refuses to run unless each file's SHA-256 matches its pinned value. It prints counts only.
 
-**New in this project:** `check_reuse.py`, `review_card.py`, `gate.py`, `reasons.py`, `liveness.py`, `app.py`, `pages.py`, `server.py`, `gate_cli.py`, `evaluation/build_pool.py`, `evaluation/draw_sample.py`, `evaluation/label.py`, `evaluation/seal.py`, `evaluation/js5_agreement.py`, `fixtures/build_fixtures.py`, and every file in `tests/` except the network guard.
+**New in this project:** `check_reuse.py`, `review_card.py`, `gate.py`, `reasons.py`, `liveness.py`, `app.py`, `pages.py`, `server.py`, `gate_cli.py`, `evaluation/build_pool.py`, `evaluation/draw_sample.py`, `evaluation/label.py`, `evaluation/seal.py`, `evaluation/js5_agreement.py`, `evaluation/failure_cases.py` and `evaluation/rewording.py` (2026-12-18; `rewording.py` holds a copy of JS5's two authorization patterns, as its "before", which `tests/test_rewording.py` checks against the JS5 side of `reuse/diffs/proposal.py.diff`), `fixtures/build_fixtures.py`, and every file in `tests/` except the network guard.
 
 **The rule:** this project is self-contained. Reused code is **copied** into this folder, never imported from the sibling folders. **The JS1–JS5 folders are not changed.** Each copy is traced to its source by path, commit and SHA-256.
 

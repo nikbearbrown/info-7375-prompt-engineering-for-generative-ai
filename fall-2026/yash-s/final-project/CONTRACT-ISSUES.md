@@ -2,7 +2,7 @@
 
 Prepared by Claude Code on 2026-12-16, after building the gate backend against the signed [CONTRACT.md](CONTRACT.md) (commit `7c1e2cd2`). **This file changes no rule.** Each item lists the rules involved, what the code does now, the evidence, and a recommendation. **The decisions are Yash's.** Any change to the contract is made only by Yash, as a dated entry in CONTRACT.md §15. No code will be changed for these items without his approval.
 
-> **Decided on 2026-12-17.** Yash decided all 15 items. His decisions are transcribed under each item, and recorded as amendments AM1–AM15 in [CONTRACT.md §15](CONTRACT.md). The code was changed only where a decision required it: items 1, 7, 9, 12 and 15. **Item 16 was found on 2026-12-17, after these decisions. Yash decided it on 2026-12-18 (AM16); the code changed for it.**
+> **Decided on 2026-12-17.** Yash decided all 15 items. His decisions are transcribed under each item, and recorded as amendments AM1–AM15 in [CONTRACT.md §15](CONTRACT.md). The code was changed only where a decision required it: items 1, 7, 9, 12 and 15. **Item 16 was found on 2026-12-17, after these decisions. Yash decided it on 2026-12-18 (AM16); the code changed for it. On the same day he confirmed the existing-entry reading under item 16 and accepted the T4 behavior; neither changed a rule or the code.**
 
 Evidence key:
 
@@ -329,7 +329,7 @@ A probe of repeated GETs found:
 - [pages.py](pages.py): a card whose text is unavailable no longer offers `approve`, and it says that the other three decisions can still be recorded.
 - Tests, written by Claude Code: three AM16 tests in [tests/test_gate_regressions.py](tests/test_gate_regressions.py), and the card-page test in [tests/test_pages.py](tests/test_pages.py). Planted wrong versions WV81 and WV82 check them.
 
-**Claude Code's reading of an existing entry, for Yash to confirm:**
+**Claude Code's reading of an existing entry (confirmed by Yash on 2026-12-18; see below):**
 
 - The decision says that none of these decisions may **add** the posting. It does not say what they do to an entry that is already on the shortlist from an earlier proposal.
 - The code leaves the earlier rules in force:
@@ -338,6 +338,12 @@ A probe of repeated GETs found:
   - a `defer` changes nothing (AM9).
 - None of these adds anything. The test `test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added` fixes this reading. If Yash wants such decisions to leave an existing entry untouched instead, that test and the code change together.
 - **N6** says the system must never "count a decision ... whose text was unavailable". Under AM16 such a decision is recorded, and under the reading above it can remove or mark an existing entry. It can never make an entry count as approved.
+
+**Yash's confirmation (2026-12-18), as he wrote it:** "I confirm the current Issue 16 behavior for previously approved shortlist entries: Refuse removes the entry. needs_advice marks it needs_re_review. Defer leaves it unchanged." No rule and no code changed: this confirms the reading above, which follows C6.3 and AM9.
+
+## Behavior Yash accepted on 2026-12-18 (no rule changed)
+
+**T4, a change only in whitespace.** The test `test_t4_only_whitespace_in_the_text_changes` in [tests/test_gate_regressions.py](tests/test_gate_regressions.py) shows that a change to the raw posting file that leaves the converted text identical (spaces the conversion removes) still changes the card's `raw_sha256`, so the card hash changes and an approval of the old card is refused with `card_changed` (C2.1, C3.2, C3.4). **Yash's acceptance (2026-12-18), as he wrote it:** "I also accept the T4 behavior where a raw-file byte change invalidates the review card, even if normalized visible text is identical." No rule and no code changed.
 
 ## Signed rules not yet implemented on 2026-12-16, and their status on 2026-12-17
 

@@ -21,6 +21,8 @@ What changed from JS5, and why:
     built for them and the gate can refuse an approval of one with item_skipped or item_escalated (A7, N7).
   * The proposal records its data label (SYNTHETIC, HISTORICAL or LIVE; CONTRACT section 14) and the persona.
   * Deferred items use the CONTRACT reason code `attention_budget`.
+  * classify() takes an optional `auth` pattern pair (2026-12-18), so that evaluation/rewording.py can compute the
+    same posting's outcome with JS5's patterns and with the current ones. The default is this module's patterns.
 The authorization patterns are JS5's, unchanged. Widening them is planned on the development set only
 (REUSE-MAP.md; evaluation/EVALUATION-DESIGN.md).
 
@@ -100,9 +102,12 @@ def around(text, m, width=60):
     return text[max(0, m.start() - width):m.end() + width]
 
 
-def classify(job, board, i, doc, raw_file, raw_sha, run_id, rules, resolutions=None):
-    """One listed posting -> one outcome record (JS5 classify, adapted). Pure: reads nothing from disk."""
+def classify(job, board, i, doc, raw_file, raw_sha, run_id, rules, resolutions=None, auth=None):
+    """One listed posting -> one outcome record (JS5 classify, adapted). Pure: reads nothing from disk.
+    auth: an (explicit, uncertain) pair of compiled patterns to use instead of AUTH_EXPLICIT and AUTH_UNCERTAIN.
+    Only evaluation/rewording.py passes it, for its "before" outcome with JS5's patterns; the agent never does."""
     resolutions = resolutions or {}
+    explicit_rx, uncertain_rx = auth or (AUTH_EXPLICIT, AUTH_UNCERTAIN)
     ats = ATS[board]
     key = f"{board}:{job['id']}"
     r = JF.evaluate(JS3_POSTINGS.to_posting(BOARD_NAME[board], ats, job, run_id, raw_file), rules)
@@ -117,7 +122,7 @@ def classify(job, board, i, doc, raw_file, raw_sha, run_id, rules, resolutions=N
         return dict(base, outcome="skip", reason=f"JS3 v1.2 rejected: {why}")
     full = CARD.to_plain_text(job, board)
     text = (job.get("title") or "") + " . " + " ".join(full.split())
-    m = AUTH_EXPLICIT.search(text)
+    m = explicit_rx.search(text)
     if m:
         return dict(base, outcome="skip", reason=f"explicit authorization incompatibility with the assumed status: {around(text, m)!r}")
     uncertain = []
@@ -125,7 +130,7 @@ def classify(job, board, i, doc, raw_file, raw_sha, run_id, rules, resolutions=N
         uncertain.append("export-control eligibility wording")
     if claims.get("sponsorship", {}).get("status") == "unclear":
         uncertain.append("sponsorship unclear")
-    m = AUTH_UNCERTAIN.search(text)
+    m = uncertain_rx.search(text)
     if m:
         uncertain.append(f"wording that may exclude the assumed status: {around(text, m)!r}")
     if uncertain:

@@ -306,8 +306,8 @@ class Amendments(unittest.TestCase):
         self.assertIsNone(p.shortlist_entry(1))
 
     def test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added(self):
-        """Claude Code's reading of AM16 together with C6.3 and AM9, for Yash to confirm (CONTRACT-ISSUES.md item 16):
-        a recorded refusal still removes an existing entry, and needs_advice still marks it. Neither adds anything."""
+        """Claude Code's reading of AM16 together with C6.3 and AM9, confirmed by Yash on 2026-12-18 (CONTRACT-ISSUES.md
+        item 16): a recorded refusal still removes an existing entry, and needs_advice still marks it. Neither adds anything."""
         p = make(self)
         self.assertEqual(p.submit(p.view_card(1), "approve", GOOD).result, "added")
         self.assertEqual(p.submit(p.view_card(2), "approve", GOOD).result, "added")
@@ -360,7 +360,8 @@ class KnownGaps(unittest.TestCase):
         """T4 (C3.1, C3.2, C3.4), written by Claude Code on 2026-12-18 at Yash's request. Expected values follow from
         the signed rules: the card holds the raw file's SHA-256 (C2.1), everything in C2.1 is inside the hash (C3.2),
         and a changed hash is refused with card_changed (C3.4). Case 1 also depends on Claude Code's conversion
-        function (C2.2: one fixed conversion), which collapses spaces inside a line and drops empty lines."""
+        function (C2.2: one fixed conversion), which collapses spaces inside a line and drops empty lines. Yash accepted
+        case 1 on 2026-12-18: a raw-file byte change invalidates the card even when the visible text is identical."""
         for case in ("spaces the conversion removes", "a line break the conversion keeps"):
             with self.subTest(case):
                 p = make(self)
