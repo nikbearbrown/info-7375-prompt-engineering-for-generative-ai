@@ -43,7 +43,7 @@ def make(raw=RAW, clean=CLEAN, out=OUT, n=N, seed=SEED):
     orig = pd.read_parquet(clean)
     if orig.isna().any().any() or (orig.fare_amount < 0).any() or \
             (orig.tpep_dropoff_datetime < orig.tpep_pickup_datetime).any():
-        raise ValueError("refused: the clean copy breaks its own cleaning rules; rebuild it with ./run_all.sh first")
+        raise ValueError("refused: the clean copy breaks its own cleaning rules; rebuild it with .venv/bin/python setup_data.py first")
     month = pd.read_parquet(raw, columns=COLS)
     only_fare = month[COLS].notna().all(axis=1) & (month.fare_amount < 0) & \
         (month.tpep_dropoff_datetime >= month.tpep_pickup_datetime)

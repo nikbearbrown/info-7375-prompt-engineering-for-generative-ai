@@ -60,7 +60,7 @@ def replay(recorded, dev_clean=None, runs_dir=None, heldout_dir=None):
     dev_clean = Path(dev_clean or (recorded_clean if recorded_clean.is_absolute() else run.ROOT / recorded_clean))
     if run._sha(dev_clean) != rec["dev_clean_sha256"]:
         sys.exit(f"refused: the development data differs from the recorded run's (sha256 {rec['dev_clean_sha256'][:12]}…); "
-                 f"rebuild it with ./run_all.sh, which makes the same sample from the same public month")
+                 f"rebuild it with .venv/bin/python setup_data.py, which makes the same sample from the same public month")
     docs = Path(rec["docs_index"]).expanduser() if rec.get("docs_index") else run.ROOT / "docs_index" / "none-recorded"
     if rec.get("docs_index") and not docs.is_absolute():
         docs = run.ROOT / docs
