@@ -201,7 +201,10 @@ def _exposure(args, *, root, **_):
     for label, folder in paths.items():
         if not folder.is_dir() or not exposure.document_paths(folder):
             raise Refused(f"{label}: no .md, .html or .tsv file in that folder; check the extraction")
-    items, _boards = corpus.load(capture_dir)
+    try:
+        items, _boards = corpus.load(capture_dir)
+    except (OSError, ValueError, KeyError, corpus.CorpusError) as error:
+        raise Refused(f"an input could not be read: {error}") from None
     keys = {(item.board, item.key) for item in items}
     trace_sha256 = hashlib.sha256((capture_dir / "trace.json").read_bytes()).hexdigest()
     document = exposure.seen_list(capture_rel, keys, paths, commits, trace_sha256)
