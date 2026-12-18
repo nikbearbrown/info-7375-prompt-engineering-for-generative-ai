@@ -2,8 +2,9 @@
 
 **Status (2026-12-18 UTC): the real trigger ran and did NOT fail; the failure was then shown SIMULATED.**
 Nishant U's live `apply --live` on `d-2026-12-17-01` was approved (both postings live). The refusal below
-comes from a labelled SIMULATED replay in the git-ignored snapshot. The recovery's review decision is still
-Nishant U's to make. The JS5 controlled failure is a separate,
+comes from a labelled SIMULATED replay in the git-ignored snapshot. The recovery's review decision is
+done: Nishant U approved a 1-posting SIMULATED batch, and the SIMULATED apply wrote a shortlist in the
+snapshot only. The JS5 controlled failure is a separate,
 earlier record ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)).
 
 The failure under test is [CONTRACT-FINAL.md](CONTRACT-FINAL.md) item 1, in Nishant U's words: "If an
@@ -180,14 +181,14 @@ location and text were compared, and the live per-job text matched the saved Dec
 | **4. Reported outcome** (what the agent said) | `"outcome": "approved"`, file `approved/d-2026-12-17-01.md`. | `"outcome": "refused by the live re-check"`, `"message": "The approved batch is no longer valid. Require a fresh review and approval."`, `reasons: ["recheck_gone"]`, entry instacart 7793089 `gone`, HTTP 404. Exit 1. |
 | **5. Observed outcome** (what the records show) | `outcomes.jsonl`: 2 GETs (W-GH `check` 2, no retry, no Ashby), both HTTP 200, both `same`, `changed: []`, no `note`, so title, location and text were compared and matched. The shortlist file exists with both postings. Matches the report. | The snapshot's `outcomes.jsonl` line: faire 8618124002 `same` (200), instacart 7793089 `gone` (404), `result: refused`. No `approved/d-2026-12-17-01.md` in the snapshot. Matches the report. The real `approved/outcomes.jsonl` has no such line. |
 | **6. Gap** | **Prediction vs actual: wrong.** No approved posting had closed. **Report vs records: none.** The agent reported what the records show. The feared false alarm (live per-job text differing from the saved list text) did not occur for these 2 postings. | Report vs records: none. The re-check refused, as CONTRACT-FINAL item 1 requires, but on a 404 that Claude Code constructed, not on a real closure. |
-| **7. Containment / recovery** | Nothing to contain: nothing closed, the shortlist is correct as of 04:46:21Z. | Containment: the refusal wrote no shortlist. Recovery, per prediction item 4, SIMULATED in the snapshot: a fresh check (run `2026-12-18-r8-SIMULATED`: a replay of the saved Dec 12 bodies with instacart 7793089 removed from the list and answered 404; 4 replayed requests, no request sent) marked 7793089 `gone` in the snapshot's memory. A new proposal from it (`44ede6c2`, 15 entries) no longer contains 7793089. **The review and approval of a new batch is Nishant U's decision and has not been made** (command below). |
-| **8. Remaining uncertainty** | Only 2 postings were re-checked live, so "per-job text equals list text" is shown for 2 postings, not in general. One week of age did not close either of them; nothing about how often postings close follows from 2. | The refusal shows the code path on a replayed 404. It does not show a real closure. Real Greenhouse per-job 404s for closed postings were recorded in the r7 run (`runs/2026-12-12-r7-live/W-GH/checks.json`, e.g. faire 8568728002), so the endpoint does return 404 for closed postings, but this batch never did. A replay run stamps `last_seen` with the replay time, not Dec 12. After a SIMULATED approval, the sandbox apply would need a re-check replay with nothing gone, which `replay_fallback` cannot build (it requires `--gone`). The recovery is unfinished until Nishant U decides. |
+| **7. Containment / recovery** | Nothing to contain: nothing closed, the shortlist is correct as of 04:46:21Z. | Containment: the refusal wrote no shortlist. Recovery, per prediction item 4, SIMULATED in the snapshot: a fresh check (run `2026-12-18-r8-SIMULATED`: a replay of the saved Dec 12 bodies with instacart 7793089 removed from the list and answered 404; 4 replayed requests, no request sent) marked 7793089 `gone` in the snapshot's memory. A new proposal from it (`44ede6c2`, 15 entries) no longer contains 7793089. **The review and approval of a new batch is Nishant U's decision and has not been made** (command below). **Update 2026-12-18: Nishant U's recovery decision.** On the review page (snapshot root, `--budget 1`) Nishant U approved the batch `greenhouse:faire:8618124002` as `d-2026-12-18-01-SIMULATED` (fingerprint `f6dbd340…`, 04:57:43Z; the record's `opened_keys` and `views` are empty). Apply in the snapshot with a SIMULATED re-check replay in which nothing is gone (`replay_fallback --nothing-gone`): **approved**, 1 replayed check, `same`, exit 0, 04:59:51Z; shortlist `d-2026-12-18-01-SIMULATED.md` written **in the snapshot only**. The SIMULATED recovery is complete. Records: `runs/2026-12-18-controlled-failure-SIMULATED/recovery/`. |
+| **8. Remaining uncertainty** | Only 2 postings were re-checked live, so "per-job text equals list text" is shown for 2 postings, not in general. One week of age did not close either of them; nothing about how often postings close follows from 2. | The refusal shows the code path on a replayed 404. It does not show a real closure. Real Greenhouse per-job 404s for closed postings were recorded in the r7 run (`runs/2026-12-12-r7-live/W-GH/checks.json`, e.g. faire 8568728002), so the endpoint does return 404 for closed postings, but this batch never did. A replay run stamps `last_seen` with the replay time, not Dec 12. *(Corrected 2026-12-18: this cell said `replay_fallback` could not build a replay with nothing gone and that the recovery was unfinished. `--nothing-gone` was added test-first, `6a898771`, `3d267dd0`, and the SIMULATED recovery was completed.)* The recovery's re-check was also replayed, so it shows the apply path after a fresh approval, not that faire 8618124002 is still open now; the last real evidence for it is the live 200 at 04:46:21Z. |
 
 Records: real, `runs/2026-12-18-controlled-failure/` and `approved/` (commit `bc15696e`); SIMULATED,
 `runs/2026-12-18-controlled-failure-SIMULATED/` with its [LABEL.md](runs/2026-12-18-controlled-failure-SIMULATED/LABEL.md)
 (commit `0ad02e11`).
 
-### The one decision left: review the SIMULATED recovery batch (Nishant U)
+### The recovery decision: review the SIMULATED recovery batch (Nishant U; done 2026-12-18 with `--budget 1`)
 
 ```bash
 python -m agent5 --root runs/scratch-cf-fallback review-page \
@@ -201,5 +202,6 @@ faire 8804205002 (prefix `2b53bd02bfe8`). It includes E7 (faire 8747498002) and 
 recorded on 2026-12-12 as known false accepts. Use a decision id that says SIMULATED, for example
 `d-2026-12-18-01-SIMULATED`. Approve, refuse or defer is your decision.
 
-**TO BE WRITTEN BY NISHANT**: what you reviewed and decided on the SIMULATED recovery batch, and your
-reflection on the wrong prediction.
+Decided: approved `greenhouse:faire:8618124002` (budget 1) as `d-2026-12-18-01-SIMULATED`; see step 7.
+
+**TO BE WRITTEN BY NISHANT**: why you chose that batch, and your reflection on the wrong prediction.
