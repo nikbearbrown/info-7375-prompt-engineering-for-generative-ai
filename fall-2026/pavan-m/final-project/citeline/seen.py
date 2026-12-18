@@ -1,5 +1,5 @@
-"""The seen check (CONTRACT_V2 section 4). STUB: not implemented yet."""
+"""The seen check (CONTRACT_V2 section 4): every cited line must be one the MCP server returned."""
 
 
-def check_seen(answer, seen):
-    raise NotImplementedError("seen check not implemented yet")
+def check_seen(answer: dict, seen) -> bool:
+    return set(answer["cited_lines"]) <= set(seen)
