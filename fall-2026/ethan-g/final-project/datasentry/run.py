@@ -77,7 +77,8 @@ def claude_command(role, prompt, mcp_cfg, session=None, ablation=False):
 
 
 def tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation=False, search_version=SEARCH_VERSION):
-    run_dir = Path(run_dir)
+    # absolute paths: the tool server runs in an empty temporary folder, so a relative path would point nowhere
+    run_dir, dev_clean, docs_index = Path(run_dir).absolute(), Path(dev_clean).absolute(), Path(docs_index).absolute()
     cfg = {"role": role, "run_dir": str(run_dir), "dev_clean": str(dev_clean), "docs_index": str(docs_index),
            "trace": str(run_dir / "trace.jsonl"), "round": rnd, "search_version": search_version}
     if role == "planner":
@@ -214,6 +215,18 @@ def plan_outcome(run_dir):
     return None
 
 
+def tool_errors(run_dir, role, rnd):
+    """Tool calls of this agent in this round that failed unexpectedly (decision "error" in the trace)."""
+    f = Path(run_dir) / "trace.jsonl"
+    trace = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+    return [e for e in trace if e.get("role") == role and e.get("round") == rnd and e.get("decision") == "error"]
+
+
+def harness_error(errors, who):
+    shown = "; ".join(f"{e['tool']} ({e['reason']})" for e in errors[:3])
+    return f"a harness error: {len(errors)} tool call(s) failed in {who}: {shown}"
+
+
 def model_calls_left(state):
     return max(0, MAX_MODEL_CALLS - state["usage"]["model_calls"])
 
@@ -320,10 +333,10 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
     if max_rounds > MAX_ROUNDS:
         raise ValueError(f"the contract allows at most {MAX_ROUNDS} writer rounds per run, not {max_rounds}")
     sess = session_fn or _session
-    dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet")
-    docs_index = Path(docs_index or DOCS_INDEX)
+    dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet").absolute()
+    docs_index = Path(docs_index or DOCS_INDEX).absolute()
     stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
-    run_dir = Path(runs_dir or ROOT / "runs") / (stamp + (f"_{label}" if label else "") + ("_ablation" if ablation else ""))
+    run_dir = Path(runs_dir or ROOT / "runs").absolute() / (stamp + (f"_{label}" if label else "") + ("_ablation" if ablation else ""))
     run_dir.mkdir(parents=True)
     schema = {c: str(t) for c, t in pd.read_parquet(dev_clean).dtypes.items()}
     started = time.time()
@@ -336,7 +349,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
                             else str(docs_index)) if docs_index.is_file() else None,
              "search_version": search_version or SEARCH_VERSION,
              "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
-    heldout = Path(heldout_dir) if heldout_dir else ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
+    heldout = Path(heldout_dir).absolute() if heldout_dir else ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
     state["protected_sha256"] = protected(dev_clean, docs_index, heldout)
     finish = lambda reason: _stop(run_dir, state, reason, protected(dev_clean, docs_index, heldout))
     _save(run_dir, state)
@@ -345,6 +358,9 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
         return finish(f"budget: the {MAX_MODEL_CALLS} model calls per run are used up")
     sess(run_dir, "planner", _prompt(run_dir, "planner", 0, planner_prompt(schema)), 0, dev_clean, docs_index, None,
          ablation, state)
+    errs = tool_errors(run_dir, "planner", 0)
+    if errs:
+        return finish(harness_error(errs, "the planner's session"))
     why = plan_outcome(run_dir)
     if why:
         return finish(why)
@@ -371,6 +387,10 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
                                   session, ablation, state)
         rdir = run_dir / f"round{rnd}"
         rec = {"round": rnd}
+        errs = tool_errors(run_dir, "writer", rnd)
+        if errs:
+            state["rounds"].append(rec)
+            return finish(harness_error(errs, f"writer round {rnd}"))
         if timed_out:
             state["rounds"].append(rec)
             return finish(f"budget: the {CALL_TIMEOUT}-second limit per model call was reached")

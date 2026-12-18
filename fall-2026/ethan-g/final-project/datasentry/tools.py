@@ -151,6 +151,13 @@ class Tools:
                 refused = str(e)
             except TypeError as e:
                 refused = f"bad arguments: {e}"
+            except Exception as e:                   # a harness error: recorded, counted, never hidden
+                error = f"{type(e).__name__}: {str(e)[:200]}"
+                entry.update(decision="error", reason=error, result_bytes=0)
+                with open(self.cfg["trace"], "a") as f:
+                    f.write(json.dumps(entry) + "\n")
+                return {"ok": False, "error": "the tool failed; the failure is recorded for the person running this "
+                                              "system"}
         entry.update(decision="refused" if refused else "allowed", reason=refused,
                      result_bytes=0 if refused else len(json.dumps(result, default=str)))
         with open(self.cfg["trace"], "a") as f:
