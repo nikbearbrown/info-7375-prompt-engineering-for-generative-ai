@@ -1,0 +1,37 @@
+{
+  "stop_reason": "completed",
+  "calls": 1,
+  "prompt_version": "v2",
+  "prompt_sha256": "058ae70ac25d2b67bd50a26cd0af55d78328a31feaed8343bd77e593b19f68d4",
+  "incidents": {
+    "dev-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            15,
+            24
+          ],
+          "reason": "The gateway reports the upstream api failing, so a dependency is failing."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": false,
+          "cause": false,
+          "abstention": null,
+          "passed": false,
+          "seen": true
+        }
+      }
+    ]
+  },
+  "review": {
+    "dev-02": [
+      "the checker failed a run"
+    ]
+  }
+}
