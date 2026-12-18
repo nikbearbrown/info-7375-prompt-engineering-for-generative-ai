@@ -44,14 +44,14 @@ All commands below are run from this `final-project` folder.
 
 > **Note:** a few `usage: ... error: unrecognized arguments` lines appear while the
 > tests run. **These error lines are expected; the run succeeded if it ends with
-> `Ran 204 tests` and `OK`.** They come from the test that checks the review CLI
+> `Ran 219 tests` and `OK`.** They come from the test that checks the review CLI
 > refuses the options `--role`, `--decision-source` and `--source`.
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-Expected: `Ran 204 tests` and `OK` in under a second. Run the suite with
+Expected: `Ran 219 tests` and `OK` in under a second. Run the suite with
 `discover` as shown: a test file run by path cannot import the shared
 `tests/_support.py`.
 
@@ -63,6 +63,12 @@ This runs the whole agent loop on the synthetic fixtures in `fixtures/synthetic/
 (12 SEEDED inputs, 78 synthetic filings, hand-written FIXTURE answers instead of
 Claude) and writes the run to a new temporary folder. No model is called and no
 network or subprocess access is possible during the run.
+
+The demo runs the current code, which includes the post-freeze change to
+`agent/loop.py` and `agent/gate.py` for audit finding 2
+(`evaluation/POST-FREEZE-CHANGES.md`). For this demo the output is the same as
+with the frozen code (`0ff90d73`): both inputs in its conflict already have review
+proposals.
 
 ```bash
 DEMO=$(mktemp -d)
@@ -172,6 +178,10 @@ If you type `APPROVE` for DEMO-1-002, it is refused with
 (packet/GATES.md, G9). The rejected attempt is logged in
 `$DEMO/DEMO-1/logs/gate-errors.jsonl`.
 
+For a proposal blocked by an end-of-run conflict whose independent check passed,
+an APPROVE may print `status approved`, but the proposal is never authorized for
+use (reason `duplicate_conflict`; see `evaluation/POST-FREEZE-CHANGES.md`).
+
 ## 7. What you cannot run without the author's private data and the Claude CLI
 
 - **Live mode** (`mode: "live"`) calls `claude -p` and needs Claude Code CLI
@@ -192,6 +202,11 @@ If you type `APPROVE` for DEMO-1-002, it is refused with
 
 ## 8. Where the evidence is
 
+> **Note:** the SMOKE-LIVE-20261217T214845Z, DEV-1, HELDOUT-1, FAILCASES-1 and
+> RECOVERY-1 results were produced with the frozen code (`0ff90d73`, `evaluation/IMPLEMENTATION-FREEZE.md`).
+> `agent/loop.py` and `agent/gate.py` changed afterwards for audit finding 2
+> (`evaluation/POST-FREEZE-CHANGES.md`).
+
 | File | What it records |
 |---|---|
 | `packet/BRIEF.md`, `packet/PREMORTEM.md`, `PREDICTIONS.md` | the brief, the predicted failure and the predictions with their recorded outcomes |
@@ -203,5 +218,9 @@ If you type `APPROVE` for DEMO-1-002, it is refused with
 | `evaluation/HELDOUT-1-RESULTS.md` | the single held-out run: scores and the 3x3 comparison |
 | `evaluation/GATE-DECISIONS.md` | the owner's real-clock APPROVE, DEFER and REFUSE receipts |
 | `evaluation/FAILURE-CASES.md` | the five failure cases and the controlled failure with recovery |
+| `evaluation/SMOKE-LIVE-RESULTS.md` | the first live run (synthetic inputs, 5 model calls) |
+| `evaluation/POST-FREEZE-CHANGES.md` | code changed after the freeze (audit finding 2), with old and new hashes |
+| `STRANGER-RUN.md` | the fresh-clone run by an outside participant and the README changes it led to |
+| `SOURCES.md` | data sources, licenses, reused code and AI assistance |
 | `agent/PROVENANCE.md` | which code was copied from earlier assignments and what changed |
 | `fixtures/synthetic/README.md`, `fixtures/synthetic-recovery/README.md`, `evaluation/fixtures/README.md` | the SEEDED test data |

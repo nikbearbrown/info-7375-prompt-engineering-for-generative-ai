@@ -44,14 +44,16 @@ release. Previously sealed records will not be modified."
 `tests/test_conflict_release.py`, commit `275c5668` (15 tests; 10 failed before the
 fix). After the fix all 219 tests pass; no existing test was changed.
 
-**SHA-256 of the changed implementation files**
+**SHA-256 of the changed frozen files**
 
 | File | Frozen (IMPLEMENTATION-FREEZE.md) | After this change |
 |---|---|---|
 | `agent/loop.py` | `bb4eb7465514862cde2d717c2b688c0861b148ea74672486ad6b4ac24c5b6380` | `f3073e666a9f68e29d3c8990ef6715991bf675a7dc6d4f8dd528bf184a1a2603` |
 | `agent/gate.py` | `4886f4d1f2c49a1c1e96abe0d14c0093db2f7fd1de80751cb16631996742c56c` | `204b27f57b3c82267756f5e6d9084e29318858d15421fd188ffb99a9c0f37e4e` |
+| `agent/PROVENANCE.md` | `5bdb12e19f8bf6501df422f991240469c3b3ef68b25f6d7184593563e0798884` | `db3a26cc82cc9ffdb71c22327902503a3f9318f1010a7f1edac4078cdf164520` |
 
-No other implementation file changed.
+`agent/PROVENANCE.md` changed only by a new section recording this change. The
+other 11 files listed in IMPLEMENTATION-FREEZE.md are unchanged.
 
 **Effect on recorded results**
 

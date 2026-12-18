@@ -63,7 +63,9 @@ Verified by parsing every import in `agent/`, `evaluation/`, `tools/` and `tests
   package metadata).
 
 No other package, model SDK or framework is used. Python versions used: 3.12.2
-for all runs; the test suite also passed on 3.9.6 (README.md).
+for all runs. The test suite also passed on Python 3.9.6 on December 18, 2026, in
+the independent audit re-run (**stated by Swathi**) and in the builder's re-check
+(verified: Claude Code ran all 219 tests with `/usr/bin/python3` 3.9.6, OK).
 
 ## 4. Claude model and CLI
 
