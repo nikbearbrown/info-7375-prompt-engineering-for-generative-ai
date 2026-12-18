@@ -1,37 +1,36 @@
-"""Prompt v2 (CONTRACT_V2 section 6): same task and answer format as v1, but the log is NOT included.
-Claude must look the log up with the three read-only MCP tools."""
+"""Prompt v2 (CONTRACT_V2 section 6). v1's wording (citeline/prompt.py) kept word for word wherever the task is
+the same; only what tools require changes: the log is NOT included, the tools are described, and cited lines
+must come from the tools. Written before any v2 run; any change must be logged, and never tuned on held-out."""
 import hashlib
 
 PROMPT_VERSION = "v2"
 
-PROMPT_V2 = """You are helping a backend engineer who is on call during an incident.
-One incident log is available to you ONLY through these read-only tools:
+INSTRUCTIONS = """You are diagnosing a backend incident from its log. You cannot see the log directly. It is available
+only through these read-only tools, which return numbered lines:
 - incident_info(): how many lines the log has and which services appear in it
-- read_lines(start, end): log lines start..end with their line numbers (at most 40 lines per call)
+- read_lines(start, end): log lines start to end, with their line numbers (at most 40 lines per call)
 - grep_log(pattern): up to 20 lines matching a regular expression, with their line numbers
-You have at most 10 tool calls. You cannot open files, run commands or browse.
-
-Find the most likely root cause. The loudest errors are often only symptoms, such as a gateway
-reporting that an upstream service failed. Look for the line that shows WHY things failed.
+You have at most 10 tool calls.
 
 Choose exactly one cause:
-- db_slow: the database itself is slow or blocked (locks, statement timeouts, slow queries)
-- bad_config: a configuration error, such as a wrong host name or a wrong password
-- dependency_failure: an external dependency the api calls (such as payments) fails or is slow
-- resource_exhaustion: a resource ran out, such as the database connection pool
-- insufficient_evidence: the log does not contain a line that shows the cause
+- db_slow: the database is slow or its queries time out
+- bad_config: a wrong configuration value (host, credentials, setting)
+- dependency_failure: an external service the app calls is failing
+- resource_exhaustion: a pool, memory, or disk limit is exhausted
+- insufficient_evidence: the log does not show the cause
 
-Cite only line numbers that a tool returned to you, at most 5, including at least one line that shows
-the cause itself, not only its symptoms. With insufficient_evidence, cited_lines may be empty.
+Cite the line numbers that show the cause itself, not only its symptoms (at most 5).
+Cite only lines that a tool returned to you.
+If the log does not show the cause, answer insufficient_evidence with an empty list. Do not guess.
 
-Reply with ONLY this JSON object and nothing else:
+Reply with only this JSON and nothing else:
 {"cause": "<one cause>", "cited_lines": [<line numbers>], "reason": "<one sentence>"}
 """
 
 
 def build_prompt_v2() -> str:
-    return PROMPT_V2
+    return INSTRUCTIONS
 
 
 def prompt_sha256() -> str:
-    return hashlib.sha256(PROMPT_V2.encode("utf-8")).hexdigest()
+    return hashlib.sha256(INSTRUCTIONS.encode("utf-8")).hexdigest()
