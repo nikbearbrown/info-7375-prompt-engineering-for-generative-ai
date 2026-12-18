@@ -66,6 +66,8 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 - **Git:** any recent version. Some saved paths are long, so clone with `core.longpaths=true` on Windows.
 - **Platform tested:** Windows 11, Git Bash. The commands are POSIX shell. Not tested on macOS or Linux;
   there, `python` may be called `python3`.
+- **Review-page port:** with no `--port`, the page picks a free port. On Nishant U's Windows machine port
+  8765 is blocked (found 2026-12-18), so pass another one, e.g. `--port 5050`.
 - **Clone size:** the whole course repository is cloned (2 min 40 s on the clean-clone test).
 - **Network:** only `python -m agent5 run --live`, `python -m agent5 apply --live` and
   `python -m heldout.capture --live`. Everything else is offline.

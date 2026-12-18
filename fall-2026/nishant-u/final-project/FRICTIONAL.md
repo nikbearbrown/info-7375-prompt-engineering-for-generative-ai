@@ -138,5 +138,11 @@ What you tried, what you checked, and what you accepted, changed or rejected are
   [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md).
 - **Reflection:** **TO BE WRITTEN BY NISHANT**
 
+## 2026-12-18 — Port 8765 was blocked on my Windows machine (stub)
+- **Facts:** the review-page command prepared in [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md)
+  used `--port 8765`, which is blocked on my Windows machine. The budget-2 review uses `--port 5050` instead. The README
+  now says to pass another port when 8765 is blocked.
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
 ## What I accepted, modified or rejected from Claude in the final project
 **TO BE WRITTEN BY NISHANT**
