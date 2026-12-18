@@ -1,0 +1,55 @@
+{
+  "corpora": {
+    "train": 1280,
+    "dev": 320,
+    "acceptance_tests": 57,
+    "claude_reference_tests": 93,
+    "challenges": 5,
+    "film_examples": 9204,
+    "practice_set": 40
+  },
+  "practice_set_present": true,
+  "exact": [],
+  "near": [],
+  "closest": {
+    "train": {
+      "jaccard": 0.6,
+      "row": "HO-012",
+      "source": "TR-1011"
+    },
+    "dev": {
+      "jaccard": 0.444,
+      "row": "HO-037",
+      "source": "DV-0048"
+    },
+    "acceptance_tests": {
+      "jaccard": 0.294,
+      "row": "HO-029",
+      "source": "acceptance/_example_support.py:12"
+    },
+    "claude_reference_tests": {
+      "jaccard": 0.333,
+      "row": "HO-002",
+      "source": "claude/_support.py:34"
+    },
+    "challenges": {
+      "jaccard": 0.316,
+      "row": "HO-029",
+      "source": "CH-2"
+    },
+    "film_examples": {
+      "jaccard": 0.267,
+      "row": "HO-031",
+      "source": "final-project-film/BUILD-PROMPT.md"
+    },
+    "practice_set": {
+      "jaccard": 0.474,
+      "row": "HO-006",
+      "source": "AI-DEMO-008"
+    }
+  },
+  "near_rows_in_stop_corpora": [],
+  "stop": false,
+  "stop_reason": null,
+  "stop_enforced": true
+}
