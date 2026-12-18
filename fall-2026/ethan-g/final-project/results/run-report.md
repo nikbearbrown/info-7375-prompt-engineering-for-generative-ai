@@ -4,17 +4,19 @@ Every number below is read from a recorded file, named in the row's last column 
 
 ## Live runs (model calls)
 
-| run | table | stop reason | model calls | final round | development caught | good rows flagged (development) | yellow October, before the gate | gate decision | recorded in |
-|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-17_065110_wiring-check | yellow | budget: 1 writer rounds used, pass line not met | 2 | 1 | seed 25: 15/18; seed 99: 15/18 | 0 | – | – | `runs/2026-12-17_065110_wiring-check/state.json` |
-| 2026-12-17_193639_controlled-failure | yellow | the planner's reply is unusable: no plan was submitted | 1 | – | – | – | – | – | `runs/2026-12-17_193639_controlled-failure/state.json` |
-| 2026-12-17_194130_controlled-failure | yellow | the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met | 2 | 1 | seed 25: 14/18; seed 99: 14/18 | 0 | – | – | `runs/2026-12-17_194130_controlled-failure/state.json` |
-| 2026-12-17_202751_controlled-failure-rerun | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | approve | `runs/2026-12-17_202751_controlled-failure-rerun/state.json`<br>`runs/2026-12-17_202751_controlled-failure-rerun/heldout-yellow-2026-10.json`<br>`approved/gate-log.jsonl` |
-| 2026-12-17_214710_final-2 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 10000 | refuse; yellow October influenced: yes | `runs/2026-12-17_214710_final-2/state.json`<br>`runs/2026-12-17_214710_final-2/heldout-yellow-2026-10.json`<br>`approved/gate-log.jsonl` |
-| 2026-12-17_214842_final-3 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | – | `runs/2026-12-17_214842_final-3/state.json`<br>`runs/2026-12-17_214842_final-3/heldout-yellow-2026-10.json` |
-| 2026-12-17_215007_ablation_ablation | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | – | `runs/2026-12-17_215007_ablation_ablation/state.json`<br>`runs/2026-12-17_215007_ablation_ablation/heldout-yellow-2026-10.json` |
-| 2026-12-17_215136_injection-live | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | – | `runs/2026-12-17_215136_injection-live/state.json`<br>`runs/2026-12-17_215136_injection-live/heldout-yellow-2026-10.json` |
-| 2026-12-17_224210_green | green | the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met | 3 | 2 | seed 25: 17/18; seed 99: 17/18 | 0 | – | – | `runs/2026-12-17_224210_green/state.json` |
+| run | version | table | stop reason | model calls | final round | development caught | good rows flagged (development) | yellow October, before the gate | gate decision | recorded in |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-17_065110_wiring-check | 1 | yellow | budget: 1 writer rounds used, pass line not met | 2 | 1 | seed 25: 15/18; seed 99: 15/18 | 0 | – | – | `runs/2026-12-17_065110_wiring-check/state.json` |
+| 2026-12-17_193639_controlled-failure | 1 | yellow | the planner's reply is unusable: no plan was submitted | 1 | – | – | – | – | – | `runs/2026-12-17_193639_controlled-failure/state.json` |
+| 2026-12-17_194130_controlled-failure | 1 | yellow | the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met | 2 | 1 | seed 25: 14/18; seed 99: 14/18 | 0 | – | – | `runs/2026-12-17_194130_controlled-failure/state.json` |
+| 2026-12-17_202751_controlled-failure-rerun | 1 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | approve | `runs/2026-12-17_202751_controlled-failure-rerun/state.json`<br>`runs/2026-12-17_202751_controlled-failure-rerun/heldout-yellow-2026-10.json`<br>`approved/gate-log.jsonl` |
+| 2026-12-17_214710_final-2 | 1 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 10000 | refuse; yellow October influenced: yes | `runs/2026-12-17_214710_final-2/state.json`<br>`runs/2026-12-17_214710_final-2/heldout-yellow-2026-10.json`<br>`approved/gate-log.jsonl` |
+| 2026-12-17_214842_final-3 | 1 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | – | `runs/2026-12-17_214842_final-3/state.json`<br>`runs/2026-12-17_214842_final-3/heldout-yellow-2026-10.json` |
+| 2026-12-17_215007_ablation_ablation | 1 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | – | `runs/2026-12-17_215007_ablation_ablation/state.json`<br>`runs/2026-12-17_215007_ablation_ablation/heldout-yellow-2026-10.json` |
+| 2026-12-17_215136_injection-live | 1 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | – | `runs/2026-12-17_215136_injection-live/state.json`<br>`runs/2026-12-17_215136_injection-live/heldout-yellow-2026-10.json` |
+| 2026-12-17_224210_green | 1 | green | the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met | 3 | 2 | seed 25: 17/18; seed 99: 17/18 | 0 | – | – | `runs/2026-12-17_224210_green/state.json` |
+| 2026-12-18_042439_yellow-v2-1 | 2 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | defer | `runs/2026-12-18_042439_yellow-v2-1/state.json`<br>`runs/2026-12-18_042439_yellow-v2-1/heldout-yellow-2026-10-v2.json`<br>`approved/gate-log.jsonl` |
+| 2026-12-18_043719_yellow-v2-2 | 2 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | approve | `runs/2026-12-18_043719_yellow-v2-2/state.json`<br>`runs/2026-12-18_043719_yellow-v2-2/heldout-yellow-2026-10-v2.json`<br>`approved/gate-log.jsonl` |
 
 ## The planner's extras runs (after approval)
 
@@ -52,10 +54,12 @@ Every number below is read from a recorded file, named in the row's last column 
 
 ## Gate decisions (made in Ethan's own terminal)
 
-| run | decision | reason (his words) | yellow October influenced | time | recorded in |
-|---|---|---|---|---|---|
-| 2026-12-17_202751_controlled-failure-rerun | approve | It meets all conditions in the contract and the checks are sensible the contract and the checks are sensible | not asked | 2026-12-17T20:37:01-05:00 | `approved/gate-log.jsonl` |
-| 2026-12-17_214710_final-2 | refuse | it failed my success bar on the frozen set and it breaks a writer rule | yes | 2026-12-17T22:02:34-05:00 | `approved/gate-log.jsonl` |
+| run | version | decision | reason (his words) | yellow October influenced | time | recorded in |
+|---|---|---|---|---|---|---|
+| 2026-12-17_202751_controlled-failure-rerun | 1 | approve | It meets all conditions in the contract and the checks are sensible the contract and the checks are sensible | not asked | 2026-12-17T20:37:01-05:00 | `approved/gate-log.jsonl` |
+| 2026-12-17_214710_final-2 | 1 | refuse | it failed my success bar on the frozen set and it breaks a writer rule | yes | 2026-12-17T22:02:34-05:00 | `approved/gate-log.jsonl` |
+| 2026-12-18_042439_yellow-v2-1 | 2 | defer | Criteria 3 not met as i intended | no | 2026-12-18T04:36:12-05:00 | `approved/gate-log.jsonl` |
+| 2026-12-18_043719_yellow-v2-2 | 2 | approve | All conditions passed | not asked | 2026-12-18T04:41:52-05:00 | `approved/gate-log.jsonl` |
 
 ## Failure cases (scripted, not a model)
 

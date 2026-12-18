@@ -51,7 +51,7 @@ def _live_row(d, st, log):
         "; ".join(f"seed {k}: {v}" for k, v in last["caught"].items())
     flagged = DASH if not last or last.get("clean_rows_flagged") is None else last["clean_rows_flagged"]
     oct_cell = DASH
-    hs = d / "heldout-yellow-2026-10.json"
+    hs = next(iter(sorted(d.glob("heldout-yellow-2026-10*.json"))), d / "heldout-yellow-2026-10.json")
     if hs.exists():
         h = _json(hs)
         oct_cell = f"{h['caught']}/{h['total']} caught; good rows flagged: {h['clean']['flagged_rows']}"
@@ -61,7 +61,7 @@ def _live_row(d, st, log):
                      for r in decisions) or DASH
     if decisions:
         src.append(_rel(APPROVED / "gate-log.jsonl"))
-    return {"cells": [d.name, st.get("table", "yellow"), _short(st["stop_reason"]), st["usage"]["model_calls"],
+    return {"cells": [d.name, st.get("version", 1), st.get("table", "yellow"), _short(st["stop_reason"]), st["usage"]["model_calls"],
                       last["round"] if last else DASH, dev, flagged, oct_cell, gate], "sources": src}
 
 
@@ -110,7 +110,7 @@ def build():
             after.append({"cells": [f"{r['set']} extras ({r['label']})", res, clean, f"proposed {r['proposed']}"],
                           "sources": [_rel(f)]})
 
-    gates = [{"cells": [r["run_id"], r["decision"], _short(r["reason"]),
+    gates = [{"cells": [r["run_id"], r.get("version", 1), r["decision"], _short(r["reason"]),
                         {True: "yes", False: "no", None: "not asked"}[r.get("yellow_october_influenced")], r["time"]],
               "sources": [_rel(APPROVED / "gate-log.jsonl")]} for r in log]
 
@@ -141,7 +141,7 @@ def build():
 
     return [
         {"title": "Live runs (model calls)", "kind": "runs",
-         "columns": ["run", "table", "stop reason", "model calls", "final round", "development caught",
+         "columns": ["run", "version", "table", "stop reason", "model calls", "final round", "development caught",
                      "good rows flagged (development)", "yellow October, before the gate", "gate decision"],
          "rows": live},
         {"title": "The planner's extras runs (after approval)", "kind": "runs",
@@ -153,7 +153,8 @@ def build():
         {"title": "After approval: frozen sets scored once, the diagnosis, the extras",
          "columns": ["what", "result", "good rows", "detail"], "rows": after},
         {"title": "Gate decisions (made in Ethan's own terminal)",
-         "columns": ["run", "decision", "reason (his words)", "yellow October influenced", "time"], "rows": gates},
+         "columns": ["run", "version", "decision", "reason (his words)", "yellow October influenced", "time"],
+         "rows": gates},
         {"title": "Failure cases (scripted, not a model)",
          "columns": ["case", "what happened", "model calls", "record"], "rows": fails},
         {"title": "Search recall (Ethan's questions; the agents' own ranking)",
