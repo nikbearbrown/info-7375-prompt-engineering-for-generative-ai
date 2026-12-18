@@ -1,0 +1,60 @@
+{
+  "schema": "fineprint-capture-trace/1",
+  "run_id": "simulated-capture",
+  "approval": "simulated-capture:2",
+  "budget": {
+    "request_seconds": 10.0,
+    "wait_seconds": 1.0,
+    "run_seconds": 180.0,
+    "max_requests": 2
+  },
+  "exit": "finished",
+  "reason": "every board was usable",
+  "started_at": "2000-01-01T00:00:00Z",
+  "ended_at": "2000-01-01T00:00:01Z",
+  "used": {
+    "requests": 2,
+    "seconds": 1.5
+  },
+  "events": [
+    {
+      "seq": 1,
+      "event": "request",
+      "board": "greenhouse/simulated",
+      "url": "https://boards-api.greenhouse.io/v1/boards/simulated/jobs?content=true",
+      "at": "2000-01-01T00:00:00Z",
+      "status": 200,
+      "outcome": "usable",
+      "count": 2,
+      "raw": "raw/greenhouse-simulated.body.gz",
+      "sha256": "9c959b1dd0450a11ffb8a8dba113bc42df56a5bf2035b047e14304909e861099",
+      "bytes": 1848,
+      "reason": null,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_s": 0.25
+    },
+    {
+      "seq": 2,
+      "event": "request",
+      "board": "ashby/simulated",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/simulated",
+      "at": "2000-01-01T00:00:01Z",
+      "status": 200,
+      "outcome": "usable",
+      "count": 1,
+      "raw": "raw/ashby-simulated.body.gz",
+      "sha256": "1aa40c3f17b0c4d5df6cee13f24c9dc57caecbf5c13053ced92242af14244286",
+      "bytes": 789,
+      "reason": null,
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_s": 0.25
+    },
+    {
+      "seq": 3,
+      "event": "exit",
+      "at": "2000-01-01T00:00:01Z",
+      "exit": "finished",
+      "reason": "every board was usable"
+    }
+  ]
+}

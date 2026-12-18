@@ -1,0 +1,257 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "simulated-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "S1",
+  "board": "greenhouse/simulated",
+  "key": "201",
+  "split": "development",
+  "stratum": "keep",
+  "status": "read",
+  "read_in": "simulated-1",
+  "posting": {
+    "board": "greenhouse/simulated",
+    "key": "201",
+    "title": "SIMULATED Machine Learning Engineer",
+    "location": "Boston, MA",
+    "captured_at": "2000-01-01T00:00:00Z",
+    "text_sha256": "d27acdbc3770037409a6b6ed50c5a0faed1ebdb2899c7a2b59a6161c28be53b4"
+  },
+  "approval": {
+    "run_id": "simulated-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 2,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "worth a look",
+    "reasons": [
+      "experience: meets: asks for 2 years (24 months); Alex has 24 months full time; the field 'production machine learning' is Alex's (production machine learning, data infrastructure) (quote: \"2 years of experience in production machine learning.\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "abstain",
+      "category": "location",
+      "reason": "not stated"
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    },
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "SIMULATED: two years of production machine learning",
+      "quote": "2 years of experience in production machine learning.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 2,
+        "basis": "any",
+        "field": "production machine learning"
+      },
+      "flags": []
+    }
+  },
+  "unresolved": [],
+  "refusals": [
+    {
+      "turn": 1,
+      "action": 1,
+      "kind": "record",
+      "category": "experience",
+      "rule": "record-check",
+      "reasons": [
+        "quote not found in the posting's description: copy the words exactly as the description has them"
+      ]
+    }
+  ],
+  "turns": 2,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "dabd449b9d65912a2cdbf7daaddecbad3da6456a3a58cf2e4a755dab8f78539f",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "SIMULATED: three years asked for, as this reply misreads it",
+          "quote": "3 years of experience in production machine learning.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 3,
+            "basis": "any",
+            "field": "production machine learning"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": false,
+          "reasons": [
+            "quote not found in the posting's description: copy the words exactly as the description has them"
+          ],
+          "flags": []
+        }
+      ],
+      "refusals": [
+        {
+          "turn": 1,
+          "action": 1,
+          "kind": "record",
+          "category": "experience",
+          "rule": "record-check",
+          "reasons": [
+            "quote not found in the posting's description: copy the words exactly as the description has them"
+          ]
+        }
+      ],
+      "lookups": [],
+      "resolved": [
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    },
+    {
+      "turn": 2,
+      "prompt_sha256": "de7032300c3d1ac15567ebc013089cabaaa9874442e84a893fce9e86f4b064bb",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "SIMULATED: two years of production machine learning",
+          "quote": "2 years of experience in production machine learning.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 2,
+            "basis": "any",
+            "field": "production machine learning"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 2,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

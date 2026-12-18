@@ -66,6 +66,7 @@ class CommittedFixtureTest(unittest.TestCase):
                 record = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(record["model"], NOT_A_MODEL)
                 self.assertEqual(record["cli_version"], run["cli_version"])
+                self.assertEqual(record["command"], ["SIMULATED: no command was run; a stand-in for claude -p answered"])
                 envelope = json.loads(record["reply"]["stdout"])
                 self.assertIn("SIMULATED", envelope["simulated"])
                 self.assertIn("SIMULATED", envelope["result"])
