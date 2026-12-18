@@ -26,7 +26,7 @@ const opt = (n: string) => {
 const set = opt('set') ?? 'dev';
 const dir = join('fixtures', set);
 
-if (set === 'heldout') {
+if (set.startsWith('heldout')) {
   // Refuse to evaluate if the frozen held-out files changed since their hashes were committed.
   for (const line of readFileSync(join(dir, 'SHA256SUMS'), 'utf8').trim().split('\n')) {
     const [hash, file] = line.split(/\s+/);
