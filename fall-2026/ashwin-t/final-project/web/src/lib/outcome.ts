@@ -166,7 +166,7 @@ export const DECISION: Record<DecisionKey, { label: string; tone: Tone; detail: 
     label: "Spent",
     tone: "spent",
     detail:
-      "This approval was already refused at release for a changed fingerprint. It is permanently dead: restoring the evidence does not revive it (C-015).",
+      "This approval was refused at release once and is permanently dead. It says nothing about where the evidence stands now: the evidence may since have been restored to the exact bytes that were approved, and the approval is still dead (C-015).",
   },
   released: {
     label: "Released",

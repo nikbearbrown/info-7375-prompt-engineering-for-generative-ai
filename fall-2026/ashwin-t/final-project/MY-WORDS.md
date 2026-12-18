@@ -187,6 +187,53 @@ Kept in full, with each finding checked against the run, in
 
 ---
 
+## 2026-12-18 — I ran the recovery sequence myself, and what it settled
+
+I restored the planted evidence at my own terminal and re-tested the gate. Claude supplied the
+commands in [docs/CONTROLLED-FAILURE-RECOVERY.md](docs/CONTROLLED-FAILURE-RECOVERY.md) and ran
+none of them.
+
+**My words:**
+
+> I personally completed the recovery sequence. All four files were restored, the original
+> fingerprint returned, and both citations verified again. The approval_is_spent check returned
+> True, and attempting release again correctly refused ap-0001 with exit code 2.
+>
+> My takeaway is that restoring the original evidence and restoring authorization are two separate
+> things. Once the system detects a change after approval, I want that approval to remain invalid
+> even if the original evidence is restored. Otherwise, the requirement for fresh human review
+> could be bypassed.
+
+**This is a requirement, not an observation.** It is the rule C-015 already implements, now stated
+by the person the rule exists to protect, after watching it hold. Recorded here so that if anyone
+later proposes making a spent approval recoverable — which would be the natural "fix" if someone
+met this behaviour without context and read it as a bug — the decision to refuse that is on the
+record with a reason attached.
+
+### What the run folder shows, checked against the above
+
+| | |
+|---|---|
+| files restored | 4 of 4, every `sha256` matching the pre-plant value, `mismatched: []` |
+| fingerprint after restore | `1840cf232a7c3086…` — identical to the approved one |
+| citations | `ev-0055` and `ev-0052` both `verified` again |
+| `ap-0001` standing | **`spent`**, `permanent: true`, with `fingerprint_matches: true` and `changed: []` |
+| refusal events | **two, both kept** — `fingerprint_changed` at 17:11:38Z, `approval_spent` at 01:38:11Z |
+
+The second refusal is the one that matters. Its reason is **not** `fingerprint_changed` — by then
+the fingerprint matched — it is `approval_spent`, and it names the timestamp of the first refusal
+as what spent it. The authorization was refused on its own history, not on the state of the files.
+
+This is also the first time `spent` and `fingerprint_matches: true` have been true together.
+Everywhere that pairing was previously impossible, the console was free to describe spent as "the
+evidence moved". It no longer is, and C-018 is that correction.
+
+Restoration history: `evidence/controlled-failure/dev-stale-cache-01-live-06/history.jsonl`
+(append-only, both the plant and the restore).
+Ruling: [evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md](evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md).
+
+---
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.

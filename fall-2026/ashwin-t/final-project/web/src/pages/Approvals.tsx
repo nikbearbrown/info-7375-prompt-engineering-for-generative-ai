@@ -203,10 +203,25 @@ function ApprovalCard({ approval }: { approval: ApprovalRecord }) {
       {approval.permanent ? (
         <p className="text-spent border-spent/25 bg-spent-bg border-b px-4 py-2 text-[12px]">
           <strong className="font-medium">This approval can never be used again.</strong>{" "}
-          It was presented at release once, the fingerprint had moved, and the gate refused
-          it. Restoring the evidence puts the fingerprint back and the approval still fails —
-          a signature is bound to the state it was given, and only a person looking again can
-          replace a person looking. (CONTRACT 2.4, change C-015.)
+          {approval.restored_after_spend ? (
+            <>
+              It was presented at release once, the fingerprint had moved, and the gate
+              refused it. <strong className="font-medium">The evidence has since been
+              restored</strong> — the live fingerprint matches the approved one again and
+              every cited record verifies — and this approval is still dead. Restoring the
+              evidence and restoring the authorization are two different things: a signature
+              is bound to the state it was given, and only a person looking again can replace
+              a person looking. (CONTRACT 2.4, change C-015.)
+            </>
+          ) : (
+            <>
+              It was presented at release once, the fingerprint had moved, and the gate
+              refused it. Restoring the evidence would put the fingerprint back and this
+              approval would still fail — a signature is bound to the state it was given, and
+              only a person looking again can replace a person looking. (CONTRACT 2.4, change
+              C-015.)
+            </>
+          )}
         </p>
       ) : null}
 
@@ -230,6 +245,43 @@ function ApprovalCard({ approval }: { approval: ApprovalRecord }) {
               </p>
             )}
           </div>
+
+          {approval.refusals.length ? (
+            <div>
+              <Eyebrow>
+                Refused {approval.refusals.length === 1 ? "once" : `${approval.refusals.length} times`}
+              </Eyebrow>
+              {/*
+                Every refusal, oldest first, never only the most recent. The
+                two against ap-0001 give DIFFERENT reasons and the difference
+                is the finding: the first names a changed fingerprint, the
+                second was made after the evidence was restored -- when the
+                fingerprint matched again -- and names the first refusal as
+                what killed the approval. Showing only the latest would hide
+                why it died; showing only the first would suggest it might
+                still work now.
+              */}
+              <ol className="mt-1 space-y-1.5">
+                {approval.refusals.map((refusal, index) => (
+                  <li
+                    key={`${refusal.at}-${index}`}
+                    className="well flex flex-wrap items-baseline gap-x-2 gap-y-1 p-2.5 text-[12px]"
+                  >
+                    <span className="mono text-fg-faint text-[11.5px]">{refusal.at}</span>
+                    <span className="text-fg-faint">{refusal.step}</span>
+                    <code className="mono text-refused text-[12px]">{refusal.reason}</code>
+                    {refusal.spent_by?.length ? (
+                      <span className="text-fg-faint basis-full text-[11.5px]">
+                        spent by the refusal at{" "}
+                        <span className="mono">{refusal.spent_by.join(", ")}</span>
+                        {" — the fingerprint matched when this one was written"}
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
         </div>
 
         <dl className="space-y-2.5">
@@ -238,6 +290,31 @@ function ApprovalCard({ approval }: { approval: ApprovalRecord }) {
               {shortHash(approval.fingerprint)}
             </code>
           </Row>
+          <Row label="evidence now">
+            <span
+              className={cx(
+                "text-[12px]",
+                approval.evidence_state === "moved"
+                  ? "text-refused"
+                  : approval.evidence_state === "matches"
+                    ? "text-verified"
+                    : "text-fg-faint",
+              )}
+            >
+              {approval.evidence_state === "matches"
+                ? approval.restored_after_spend
+                  ? "restored — matches"
+                  : "matches"
+                : approval.evidence_state === "moved"
+                  ? "moved"
+                  : "unknown"}
+            </span>
+          </Row>
+          {approval.permanent ? (
+            <Row label="authorization">
+              <span className="text-spent text-[12px]">dead, permanently</span>
+            </Row>
+          ) : null}
           <Row label="still matches">
             <span
               className={cx(

@@ -1121,3 +1121,74 @@ exiting 0.
 
 Tests: `tests/test_prompt_versions.py` (11), `tests/test_api.py` (73),
 `web/e2e/console.spec.ts` (41). Suite: 934.
+
+---
+
+## C-018 — restored evidence and restored authorization are reported as two different things
+
+**Cause: a state nobody had produced before.** On 2026-12-18 Ashwin restored the planted change in
+`dev-stale-cache-01-live-06` at his own terminal. All four files came back byte for byte, the live
+fingerprint returned to the approved `1840cf232a7c3086…`, and both cited records verified again.
+`gate release` refused anyway — correctly, and with a **different reason**:
+
+```
+entry 22  2026-12-17T17:11:38Z  refused  release  fingerprint_changed
+entry 23  2026-12-18T01:38:11Z  refused  release  approval_spent  spent_by: ["2026-12-17T17:11:38Z"]
+```
+
+His requirement, recorded in `MY-WORDS.md` and
+`evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md`:
+
+> Restoring the original evidence and restoring authorization are two separate things. Once the
+> system detects a change after approval, I want that approval to remain invalid even if the
+> original evidence is restored. Otherwise, the requirement for fresh human review could be
+> bypassed.
+
+**The gate was already right.** C-015 derives *spent* from the append-only log rather than storing
+it, so it cannot be undone by putting files back. Nothing in `agent/gate.py` changed.
+
+**The console was wrong, and had been wrong safely.** Until that restore, every spent approval in
+existence also had a mismatched fingerprint. The two facts had never disagreed, so the interface
+had quietly fused them: the approvals page explained a spent approval as *"The evidence moved
+after approval"*, and the investigation page drove its whole gate panel off the fingerprint. The
+moment the files came back, that page showed `VALID — inputs unchanged`, a signed approval with a
+green rule down the side, and no indication whatsoever that release would refuse.
+
+A description that is accurate only because a state is unreachable has not been tested. It was
+not a rendering bug; it was a claim nobody had ever been in a position to falsify.
+
+### What changed
+
+**`/api/runs/<id>/gate`** — the `approval` block now carries `spent`, `usable`, and `refusals`
+(every genuine refusal against that approval, oldest first).
+
+**`/api/approvals`** — each record now carries `evidence_state` (`matches` | `moved` | `unknown`),
+`restored_after_spend`, and the same `refusals` list. `evidence_state` and `standing` are
+reported separately and **neither may be derived from the other**; `restored_after_spend` marks
+the combination that proves the point.
+
+**The console** distinguishes the two everywhere it previously conflated them. The fingerprint
+strip reads `INPUTS UNCHANGED — but the approval is spent` rather than `VALID`, in the spent
+colour, with a lock. The investigation page's human-decision panel carries a spent banner naming
+both refusals. The approvals card says the evidence *has since been restored* and the approval is
+still dead, rather than speaking about restoration hypothetically.
+
+**Both refusals are shown, never just the latest.** The pair is the finding: the first names a
+changed fingerprint, the second — written when the fingerprint matched again — names the first.
+Showing only the newest would hide why the approval died; showing only the oldest would suggest
+it might work now.
+
+**Rejected alternative:** deriving "the evidence moved" from `standing === "spent"` in the client,
+which is what the old copy did implicitly. One boolean in the payload is cheaper than a sentence
+in the UI that is true until it isn't, and C-016 already settled that a label the UI invents is a
+label the UI can get wrong.
+
+**Rejected alternative:** re-planting the change so the old screenshots stay accurate. The restore
+is evidence and is not undone to protect a picture. The fourteen images taken while the change was
+live are preserved in `docs/screenshots/2026-12-17-planted/` with a README stating what they show
+and why that state is now unreachable; the current set shows the restored state.
+
+Tests: `tests/test_api.py` (85), `web/src/test/outcome.test.ts` (17),
+`web/e2e/console.spec.ts` (45). Four pre-existing e2e assertions pinned the planted world and were
+updated to the restored one rather than worked around; one pinned a fixed count of refused runs
+and now asserts the property instead, because experiment arms add run folders while tests run.

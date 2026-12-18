@@ -30,28 +30,42 @@ export function FingerprintStrip({ gate }: { gate: GatePayload }) {
   }
 
   const invalid = gate.state === "invalid";
+  // The inputs matching is a statement about the INPUTS. It is not a
+  // statement about whether the approval can be used, and conflating the two
+  // was safe only for as long as no spent approval ever had a matching
+  // fingerprint. One does now: the evidence was restored on 2026-12-18 and
+  // ap-0001 stayed dead. "VALID" on its own would be read as "ready to
+  // release", which is the opposite of the truth here.
+  const spent = Boolean(gate.approval?.spent);
+  const headline = invalid
+    ? "INVALID — approval no longer applies"
+    : spent
+      ? "INPUTS UNCHANGED — but the approval is spent"
+      : "VALID — inputs unchanged";
 
   return (
     <div
       className={cx(
         "bg-surface border-t-2 transition-colors duration-[400ms] ease-[var(--ease-out)]",
-        invalid ? "border-t-refused" : "border-t-verified",
+        invalid ? "border-t-refused" : spent ? "border-t-spent" : "border-t-verified",
       )}
     >
       <div className="flex flex-wrap items-center gap-x-7 gap-y-2 px-6 py-2">
         <div className="flex items-center gap-2">
           {invalid ? (
             <ShieldAlert className="text-refused h-4 w-4 shrink-0" />
+          ) : spent ? (
+            <Lock className="text-spent h-4 w-4 shrink-0" />
           ) : (
             <ShieldCheck className="text-verified h-4 w-4 shrink-0" />
           )}
           <span
             className={cx(
               "text-[12.5px] font-medium whitespace-nowrap",
-              invalid ? "text-refused" : "text-verified",
+              invalid ? "text-refused" : spent ? "text-spent" : "text-verified",
             )}
           >
-            {invalid ? "INVALID — approval no longer applies" : "VALID — inputs unchanged"}
+            {headline}
           </span>
         </div>
 
@@ -66,7 +80,7 @@ export function FingerprintStrip({ gate }: { gate: GatePayload }) {
           <HashRow
             label="live"
             value={gate.live_fingerprint}
-            tone={invalid ? "refused" : "verified"}
+            tone={invalid ? "refused" : spent ? "spent" : "verified"}
           />
         </div>
 
@@ -116,10 +130,16 @@ function HashRow({
 }: {
   label: string;
   value: string | null;
-  tone: "neutral" | "verified" | "refused";
+  tone: "neutral" | "verified" | "refused" | "spent";
 }) {
   const colour =
-    tone === "refused" ? "text-refused" : tone === "verified" ? "text-verified" : "text-fg-muted";
+    tone === "refused"
+      ? "text-refused"
+      : tone === "verified"
+        ? "text-verified"
+        : tone === "spent"
+          ? "text-spent"
+          : "text-fg-muted";
   return (
     <div className="flex items-baseline gap-2">
       <span className="eyebrow w-[68px] shrink-0 text-right">{label}</span>

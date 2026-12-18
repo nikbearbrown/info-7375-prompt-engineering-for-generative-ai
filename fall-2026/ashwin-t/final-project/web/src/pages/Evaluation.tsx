@@ -91,6 +91,18 @@ export function Evaluation() {
             <span className="mono text-fg">{report.experiment}</span> ·{" "}
             <span className="mono">{report.harness_version}</span> /{" "}
             <span className="mono">{report.rubric_version}</span>
+            {(data?.reports?.length ?? 0) > 1 ? (
+              <>
+                {" · "}
+                <span className="text-fg-muted">
+                  one of {data?.reports.length} reports —{" "}
+                  {data?.reports
+                    .map((r) => `experiment ${r.experiment} (${r.problems} problems)`)
+                    .join(", ")}
+                  . Scored separately; the numbers are never combined.
+                </span>
+              </>
+            ) : null}
           </>
         }
         right={

@@ -86,7 +86,22 @@ describe("invalidated is not spent", () => {
   });
 
   it("spent explains that restoring the evidence does not help", () => {
-    expect(DECISION.spent.detail).toMatch(/restoring the evidence does not revive it/i);
+    // The wording changed on 2026-12-18 and the requirement did not. Ashwin
+    // restored the planted evidence and ap-0001 stayed dead, so the copy can
+    // no longer speak of restoration as hypothetical -- but it must still say
+    // that restoration does not bring the approval back.
+    expect(DECISION.spent.detail).toMatch(/restored/i);
+    expect(DECISION.spent.detail).toMatch(/still dead|permanently dead/i);
+  });
+
+  it("spent does not claim anything about where the evidence stands now", () => {
+    // The bug this pins: until 2026-12-18 every spent approval also had a
+    // mismatched fingerprint, so "spent" and "the evidence moved" were
+    // interchangeable in the copy and nobody noticed. They are not the same
+    // claim, and ap-0001 is now the counterexample -- spent, with the
+    // evidence restored to the exact approved bytes.
+    expect(DECISION.spent.detail).not.toMatch(/the evidence (has )?moved/i);
+    expect(DECISION.spent.detail).not.toMatch(/no longer matches/i);
   });
 
   it("spent has a tone of its own, not shared with any other decision", () => {

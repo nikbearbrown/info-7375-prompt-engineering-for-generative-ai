@@ -239,6 +239,49 @@ Also: `dev-stale-cache-01-live-06` cites no log line at all. "A cited log line" 
 the contract months before any run existed to check it against, and the first real run it met does
 not have one.
 
+## 2026-12-18 — the recovery sequence, and the one state the console could not describe
+
+Ashwin restored the planted evidence at his own terminal and re-tested the gate. Claude wrote the
+command sheet (`docs/CONTROLLED-FAILURE-RECOVERY.md`) and ran none of it.
+
+All four files came back byte for byte — every `sha256` in
+`evidence/controlled-failure/dev-stale-cache-01-live-06/history.jsonl` matches its pre-plant value,
+`mismatched: []`. The live fingerprint returned to `1840cf232a7c3086…`, identical to the approved
+one, and `ev-0055` and `ev-0052` both verify again. Then `gate release` refused anyway, exit 2.
+
+**His words, kept in full in [MY-WORDS.md](MY-WORDS.md):**
+
+> My takeaway is that restoring the original evidence and restoring authorization are two separate
+> things. Once the system detects a change after approval, I want that approval to remain invalid
+> even if the original evidence is restored. Otherwise, the requirement for fresh human review
+> could be bypassed.
+
+### The two refusals are not the same refusal
+
+| entry | at | reason |
+|---|---|---|
+| 22 | 2026-12-17T17:11:38Z | `fingerprint_changed` |
+| 23 | 2026-12-18T01:38:11Z | `approval_spent`, `spent_by: ["2026-12-17T17:11:38Z"]` |
+
+Both are in the append-only log and both stay. The second one is the interesting one: by the time
+it was written the fingerprint matched, so `fingerprint_changed` was no longer true and the gate
+had to refuse on a different ground. It refused on the approval's own history — naming the
+timestamp of the first refusal as what killed it. C-015 is derived from the log, not stored, and
+this is the first evidence that the derivation holds when the evidence underneath it moves back.
+
+### What this exposed in the console
+
+Until tonight, `spent` and `fingerprint_matches: true` had never been true at the same time, and
+the console had quietly taken advantage of that. The approvals page described a spent approval as
+*"The evidence moved after approval"* — true of every spent approval that had ever existed, and
+false from 01:37:57Z onward. A sentence that was accurate for as long as a state was unreachable
+is not a sentence that was ever checked.
+
+Nothing about the gate was wrong. The description of it was, and only a state nobody had produced
+yet could show that. C-018.
+
+---
+
 ## Still unresolved, as of 2026-12-17
 
 - No live evaluation has run yet. Development scenarios first, then prompts, model config, scoring rules
@@ -247,7 +290,10 @@ not have one.
   on infrastructure before reaching the question.
 - A citation to an evidence record the agent collected but was never shown in any prompt still passes
   the checker. Declared in C-010, not fixed.
-- No human has approved or refused a real proposal. One `gate show` is recorded.
+- ~~No human has approved or refused a real proposal. One `gate show` is recorded.~~
+  Resolved 2026-12-17/18: `ap-0001` approved at a terminal, then two release refusals
+  driven by hand — `fingerprint_changed`, and after restoring the evidence,
+  `approval_spent`. Gate log entries 21, 22 and 23.
 - Every Redis path and the worker role have never executed — no Redis on the build machine.
 - ~~`python3 -m tracecase change-demo` is named in CONTRACT §6 and does not exist.~~ Built
   2026-12-17; the contract's wording had to be amended to build it honestly (C-013).

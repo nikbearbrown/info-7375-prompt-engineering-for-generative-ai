@@ -75,6 +75,10 @@ fi
 
 # ---------------------------------------------------------------- arm 2 of 3
 if wants Bbase; then
+# --write-subset takes the PARENT directory: eval/baseline.py appends the
+# scenario id itself (baseline.py, os.path.join(args.write_subset,
+# scenario_id)). Passing ".../B/$s" writes ".../B/$s/$s" and the agent arm
+# then finds nothing where it looks.
 log "B / baseline  (MS-1 subset, num_ctx ${B_CTX}) -- also writes the subsets"
 mkdir -p results/baseline-B evidence/subsets/B
 for s in $DEV; do
@@ -82,7 +86,7 @@ for s in $DEV; do
     --bundle "faults/scenarios/$s" --scenario-id "$s" \
     --adapter ollama --strict --experiment B \
     --context-length "$B_CTX" \
-    --write-subset "evidence/subsets/B/$s" \
+    --write-subset "evidence/subsets/B" \
     --run-id "$s-baseline-b" \
     --out-dir results/baseline-B \
     --call-log-dir evidence/model-calls/baseline-B \

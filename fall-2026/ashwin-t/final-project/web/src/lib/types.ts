@@ -83,6 +83,14 @@ export interface RunSummary {
   has_draft: boolean;
   /** Why the gate would refuse this draft, or null if it would not. */
   gate_refusal_reason: string | null;
+  /**
+   * Whether this run's latest approval is spent. `null` means there is no
+   * approval to ask about, which is NOT the same as `false`. Not derivable
+   * from `gate_refusal_reason`: that reports what the gate's show path
+   * objects to, and after the 2026-12-18 restore it objects to nothing on
+   * this run while release still refuses (C-018).
+   */
+  approval_spent: boolean | null;
   action: Action | null;
   diagnosis: string | null;
   repeats_suppressed: number | null;
@@ -255,6 +263,16 @@ export interface Approval {
   approved_at: string;
   window_expires_at: string;
   run_id: string;
+  /**
+   * Whether this approval has already been refused once at release and is
+   * therefore permanently dead (C-015). NOT derivable from the fingerprint:
+   * ap-0001 is spent while its fingerprint matches, because the evidence was
+   * restored and the authorization was not.
+   */
+  spent: boolean;
+  usable: boolean;
+  /** Every genuine refusal against it, oldest first. */
+  refusals: { at: string | null; step: string | null; reason: string | null }[];
 }
 
 export interface GatePayload {
@@ -344,6 +362,22 @@ export interface ApprovalRecord {
   window_expires_at: string | null;
   standing: Standing;
   permanent: boolean;
+  /**
+   * Where the EVIDENCE stands, reported separately from where the
+   * AUTHORIZATION stands. Never derive one from the other: as of
+   * 2026-12-18 `ap-0001` is `evidence_state: "matches"` and
+   * `standing: "spent"` at the same time.
+   */
+  evidence_state: "matches" | "moved" | "unknown";
+  /** Evidence restored to the approved bytes, approval still permanently dead. */
+  restored_after_spend: boolean;
+  /** Every genuine refusal against this approval, oldest first. Both are kept. */
+  refusals: {
+    at?: string | null;
+    step?: string | null;
+    reason?: string | null;
+    spent_by?: string[] | null;
+  }[];
 }
 
 export interface ApprovalsPayload {
@@ -427,6 +461,18 @@ export interface EvaluationPayload {
       }
     >;
   } | null;
+  /** Which report `report` is, and why that one. Never "the" evaluation. */
+  chosen_file: string | null;
+  chosen_experiment: string | null;
+  chosen_because: string | null;
+  /** Every frozen report on disk, one per experiment. Scored separately. */
+  reports: {
+    file: string;
+    experiment: string | null;
+    split: string | null;
+    modified_at: string | null;
+    problems: number;
+  }[];
   available: string[];
   provenance: { state: string; path: string | null; note: string };
 }

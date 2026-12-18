@@ -1224,6 +1224,17 @@ def select_runs(runs, manifest, arm, experiment):
     by_run_id = {str(run["run_id"]): run for run in runs}
     index, problems, unaccounted = {}, [], []
     selected, excluded = set(), set()
+    # Every run the manifest names ANYWHERE, regardless of arm or experiment.
+    # `selected` is deliberately scoped to this report; `declared` is not.
+    # Without the distinction, scoring experiment B reported all eleven
+    # experiment-A runs as "neither selected nor excluded" -- which was false,
+    # and worse, it was the exact wording used for a genuinely undeclared run.
+    # A warning that fires on correct states stops being read.
+    declared = {
+        str(entry.get("run_id"))
+        for entry in manifest.get("entries") or []
+        if entry.get("run_id")
+    }
 
     for entry in manifest.get("excluded") or []:
         excluded.add(str(entry.get("run_id")))
@@ -1272,7 +1283,7 @@ def select_runs(runs, manifest, arm, experiment):
 
     for run in runs:
         run_id = str(run["run_id"])
-        if run_id not in selected and run_id not in excluded:
+        if run_id not in declared and run_id not in excluded:
             unaccounted.append(run_id)
     if unaccounted:
         problems.append(

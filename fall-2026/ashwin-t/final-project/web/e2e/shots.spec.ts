@@ -21,7 +21,15 @@ const LIVE = "dev-stale-cache-01-live-06";
 const SCREENS: { name: string; url: string; settle: RegExp | string }[] = [
   { name: "overview", url: "/", settle: "Not measured" },
   { name: "investigations", url: "/runs", settle: "runs on disk" },
-  { name: "investigation-detail", url: `/runs/${LIVE}`, settle: /FRESH REVIEW REQUIRED/i },
+  // Settles on the fingerprint strip, which renders in every gate state.
+  // It used to wait for "FRESH REVIEW REQUIRED", wording that only appeared
+  // while the evidence was planted; after the 2026-12-18 restore the page
+  // never produced it and the capture hung instead of failing usefully.
+  {
+    name: "investigation-detail",
+    url: `/runs/${LIVE}`,
+    settle: /INVALID|VALID|INPUTS UNCHANGED/,
+  },
   { name: "evidence-explorer", url: `/evidence/${LIVE}`, settle: "warning records read" },
   { name: "approvals", url: "/approvals", settle: /can never be used again/ },
   { name: "audit-history", url: "/audit", settle: "flagged, retained" },

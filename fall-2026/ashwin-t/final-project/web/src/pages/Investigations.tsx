@@ -349,6 +349,21 @@ function RunRow({ run }: { run: RunSummary }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <StatusBadge outcome={outcome} />
+              {/*
+                A spent approval beside the outcome, because the outcome alone
+                would read as "ready for the gate" on a run whose approval is
+                permanently dead. That is the state live-06 reached once the
+                evidence was restored: a proposal, a draft, nothing for the
+                show path to object to, and release still refusing (C-018).
+              */}
+              {run.approval_spent ? (
+                <Badge
+                  tone="spent"
+                  title="Approved once, refused at release, permanently dead (C-015). Restoring the evidence does not revive it."
+                >
+                  Approval spent
+                </Badge>
+              ) : null}
               <Badge
                 tone={SELECTION_TONE[selection]}
                 title={run.selection?.reason ?? SELECTION_DETAIL[selection]}

@@ -89,7 +89,13 @@ test.describe("investigations", () => {
     await page.goto("/runs");
     await page.getByRole("button", { name: /^Refused/ }).click();
     const rows = page.getByRole("listitem");
-    await expect(rows).toHaveCount(3);
+    // Not a fixed count. New run folders land in evidence/runs/ whenever an
+    // experiment arm runs, so pinning the number here makes this test fail
+    // for a reason that has nothing to do with filtering. What the filter
+    // promises is that EVERY row it shows was refused by the gate, and that
+    // it shows at least one.
+    await expect(rows.first()).toBeVisible();
+    expect(await rows.count()).toBeGreaterThan(0);
     for (const row of await rows.all()) {
       await expect(row.getByText("Refused by gate")).toBeVisible();
     }
@@ -138,9 +144,16 @@ test.describe("investigation detail", () => {
     await expect(page.getByText("live · qwen2.5:7b").first()).toBeVisible();
     await expect(page.getByText("synthetic fault")).toBeVisible();
 
-    // A change is planted, so the approval no longer applies.
-    await expect(page.getByText(/INVALID — approval no longer applies/)).toBeVisible();
-    await expect(page.getByText(/fresh review required/i)).toBeVisible();
+    // The planted change was RESTORED by Ashwin on 2026-12-18, so the inputs
+    // match the approved fingerprint again. The approval is still dead: it
+    // was spent at the first refusal and C-015 makes that permanent. The page
+    // must say both things, and must not read as "approved and ready".
+    await expect(
+      page.getByText(/INPUTS UNCHANGED — but the approval is spent/),
+    ).toBeVisible();
+    await expect(page.getByText(/This approval is spent and cannot be used/)).toBeVisible();
+    await expect(page.getByText(/fresh review is required/i)).toBeVisible();
+    await expect(page.getByText(/restoring the evidence does not restore/i)).toBeVisible();
 
     // The human decision is shown as the human's, with no button to repeat it.
     await expect(page.getByText("Human decision")).toBeVisible();
@@ -153,21 +166,33 @@ test.describe("investigation detail", () => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto(`/runs/${LIVE}`);
 
+    // ev-0055 was the planted record and now resolves cleanly again: the
+    // restore put the original trace bytes back.
     await page.getByRole("button", { name: /^ev-0055/ }).click();
     await expect(page.getByText("recorded").first()).toBeVisible();
-    await expect(page.getByText(/not to the bytes recorded/)).toBeVisible();
+    await expect(page.getByText(/Resolved bytes/)).toBeVisible();
 
     await page.getByRole("button", { name: /^ev-0052/ }).click();
     await expect(page.getByText(/Resolved bytes/)).toBeVisible();
     await shot(page, "evidence-drawer");
   });
 
-  test("the planted change is named from plant.json", async ({ page }) => {
+  test("the controlled failure reports its current state, not a remembered one", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto(`/runs/${LIVE}`);
-    await expect(page.getByText(/Controlled failure is live/)).toBeVisible();
-    await expect(page.getByText(/traces\/531f17a640ff5bbe\.json/)).toBeVisible();
-    await expect(page.getByText(/change-demo .* --restore/)).toBeVisible();
+    // Planted 2026-12-17T17:11:30Z, restored 2026-12-18T01:37:57Z. The page
+    // reads plant.json and history.jsonl from disk, so it follows the run
+    // folder rather than a state hard-coded when the demo was written.
+    const data = await (
+      await page.request.get(`http://127.0.0.1:8787/api/runs/${LIVE}/controlled-failure`)
+    ).json();
+    expect(data.planted).toBe(false);
+    expect(data.history.map((h: { event: string }) => h.event)).toEqual([
+      "planted",
+      "restored",
+    ]);
   });
 
   test("selecting a step changes the centre panel", async ({ page }) => {
@@ -197,7 +222,13 @@ test.describe("responsive", () => {
     test(`${name} renders without horizontal overflow`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(`/runs/${LIVE}`);
-      await expect(page.getByText(/INVALID|VALID/).first()).toBeVisible();
+      // Any of the three fingerprint-strip headlines: VALID, INVALID, or
+      // INPUTS UNCHANGED (matching inputs under a spent approval). This waits
+      // for the strip to render before measuring the layout; which headline
+      // it shows is asserted elsewhere.
+      await expect(
+        page.getByText(/INVALID|VALID|INPUTS UNCHANGED/).first(),
+      ).toBeVisible();
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -272,7 +303,10 @@ test.describe("approvals", () => {
     await expect(page.getByText("ap-0001")).toBeVisible();
     await expect(page.getByText("Spent", { exact: true })).toBeVisible();
     await expect(page.getByText(/can never be used again/)).toBeVisible();
-    await expect(page.getByText(/Restoring the evidence puts the fingerprint back/)).toBeVisible();
+    await expect(page.getByText(/The evidence has since been restored/)).toBeVisible();
+    await expect(
+      page.getByText(/restoring the authorization are two different things/i),
+    ).toBeVisible();
     // The statement is quoted, not summarised.
     await expect(page.getByText(/I approve reverting dp-0002 as a temporary mitigation/)).toBeVisible();
     await shot(page, "approvals");
@@ -341,11 +375,35 @@ test.describe("evaluation", () => {
     await shot(page, "evaluation");
   });
 
-  test("states the missing baseline arm rather than omitting it", async ({ page }) => {
+  test("names which experiment it is showing, and that there is another", async ({
+    page,
+  }) => {
+    // This used to assert the baseline arm was NOT REPORTED, which was true
+    // until the arms ran on 2026-12-18. Both are reported now. What the page
+    // still must not do is show one experiment's report as "the" evaluation:
+    // the endpoint used to pick sorted(...)[-1], so dev-B.json arriving beside
+    // dev-A.json silently changed what this page described, on the grounds
+    // that B sorts after A. eval/RUN-POLICY.md abolished exactly that rule
+    // for runs.
     await page.setViewportSize({ width: 1440, height: 980 });
     await page.goto("/evaluation");
-    await expect(page.getByText(/NOT REPORTED/)).toBeVisible();
-    await expect(page.getByText(/largest gap in the\s+evaluation/)).toBeVisible();
+
+    const data = await (
+      await page.request.get("http://127.0.0.1:8787/api/evaluation")
+    ).json();
+    expect(data.reports.length).toBeGreaterThan(1);
+    expect(data.chosen_experiment).toBeTruthy();
+    expect(data.chosen_because).toMatch(/never combined/);
+
+    await expect(page.getByText(/one of \d+ reports/)).toBeVisible();
+    await expect(page.getByText(/never combined/)).toBeVisible();
+  });
+
+  test("claim support is still unscored, and says so rather than showing a zero", async ({
+    page,
+  }) => {
+    await page.goto("/evaluation");
+    await expect(page.locator("span.unscored").first()).toBeVisible();
   });
 });
 
@@ -424,5 +482,71 @@ test.describe("genuine gate activity is counted apart from test contamination", 
     await expect(
       page.getByText(/test-written refusals excluded/, { exact: false }),
     ).toBeVisible();
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * Restored evidence is not restored authorization.
+ *
+ * Ashwin restored the planted files at 2026-12-18T01:37:57Z: all four
+ * came back byte for byte, the fingerprint matched the approved one
+ * again, and `gate release` still refused ap-0001 — this time with
+ * reason `approval_spent` rather than `fingerprint_changed`.
+ *
+ * Until that happened, every spent approval also had a mismatched
+ * fingerprint, so the console could describe "spent" as "the evidence
+ * moved" and be right every time. These tests fail if the two claims
+ * are ever merged back together.
+ * ------------------------------------------------------------------ */
+test.describe("restored evidence is not restored authorization", () => {
+  test("the payload reports evidence and standing as separate facts", async ({ page }) => {
+    const data = await (
+      await page.request.get("http://127.0.0.1:8787/api/approvals")
+    ).json();
+    const restored = data.approvals.filter(
+      (a: { restored_after_spend: boolean }) => a.restored_after_spend,
+    );
+    expect(restored.length).toBeGreaterThan(0);
+    for (const approval of restored) {
+      expect(approval.evidence_state).toBe("matches");
+      expect(approval.standing).toBe("spent");
+      expect(approval.permanent).toBe(true);
+    }
+  });
+
+  test("the card says the evidence came back and the approval did not", async ({ page }) => {
+    await page.goto("/approvals");
+    await expect(page.getByText(/The evidence has since been restored/)).toBeVisible();
+    await expect(
+      page.getByText(/This approval can never be used again/).first(),
+    ).toBeVisible();
+    await expect(page.getByText("restored — matches", { exact: true })).toBeVisible();
+    await expect(page.getByText("dead, permanently", { exact: true })).toBeVisible();
+  });
+
+  test("both refusals are shown, with different reasons", async ({ page }) => {
+    await page.goto("/approvals");
+    await expect(page.getByText("fingerprint_changed", { exact: true })).toBeVisible();
+    await expect(page.getByText("approval_spent", { exact: true })).toBeVisible();
+    await expect(page.getByText(/spent by the refusal at/)).toBeVisible();
+  });
+
+  test("the run list does not show a spent approval as ready for the gate", async ({
+    page,
+  }) => {
+    // The outcome badge is computed from proposal/draft/refusal, and after
+    // the restore none of those objects to this run. Without a second badge
+    // the row reads "ready for the gate" on a run whose approval is dead.
+    await page.goto("/runs");
+    await page.getByPlaceholder(/Search/).fill("live-06");
+    const row = page.getByRole("listitem").first();
+    await expect(row).toBeVisible();
+    await expect(row.getByText("Approval spent", { exact: true })).toBeVisible();
+  });
+
+  test("the page never says the evidence moved while it matches", async ({ page }) => {
+    await page.goto("/approvals");
+    const text = await page.evaluate(() => document.body.innerText);
+    expect(text).not.toMatch(/The evidence moved after approval\./);
   });
 });

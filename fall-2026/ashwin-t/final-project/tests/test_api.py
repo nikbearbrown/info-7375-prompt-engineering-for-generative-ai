@@ -694,3 +694,113 @@ class TestWritingIsNotGateActivity(ServerCase):
         self.assertIn("C-012", log["note"])
         self.assertIn(str(log["flagged"]), log["note"])
         self.assertIn("none removed", log["note"])
+
+
+class RestoringEvidenceDoesNotRestoreAuthorization(ServerCase):
+    """Ashwin's requirement, 2026-12-18, after running the recovery himself.
+
+        "Restoring the original evidence and restoring authorization are two
+        separate things. Once the system detects a change after approval, I
+        want that approval to remain invalid even if the original evidence is
+        restored. Otherwise, the requirement for fresh human review could be
+        bypassed."
+
+    The gate already behaved this way (C-015).  What these tests pin is that
+    the ADAPTER reports the two separately, because until the restore they
+    always moved together: every spent approval also had a mismatched
+    fingerprint, so the console described "spent" as "the evidence moved" and
+    was right every time by accident.
+
+    `evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md`.
+    """
+
+    def spent_approvals(self):
+        return [a for a in self.get("/api/approvals")["approvals"] if a["spent"]]
+
+    def test_every_approval_reports_evidence_and_standing_separately(self):
+        for approval in self.get("/api/approvals")["approvals"]:
+            self.assertIn(approval["evidence_state"], {"matches", "moved", "unknown"})
+            self.assertIn(
+                approval["standing"],
+                {"live", "invalidated", "spent", "expired", "unknown"},
+            )
+            self.assertIsInstance(approval["restored_after_spend"], bool)
+
+    def test_a_spent_approval_stays_spent_when_the_evidence_matches(self):
+        restored = [a for a in self.spent_approvals() if a["evidence_state"] == "matches"]
+        self.assertTrue(
+            restored,
+            "no spent approval with matching evidence: the recovery evidence is gone",
+        )
+        for approval in restored:
+            self.assertEqual(approval["standing"], "spent")
+            self.assertTrue(approval["permanent"])
+            self.assertTrue(approval["restored_after_spend"])
+            # The bypass the requirement is about: if this ever became false,
+            # anyone able to revert a file could revive a refused approval.
+            self.assertTrue(approval["spent"])
+
+    def test_restored_after_spend_is_not_derivable_from_standing_alone(self):
+        # Two approvals can share a standing and differ here. Stated as a
+        # test so nobody "simplifies" the payload by dropping the field.
+        for approval in self.spent_approvals():
+            self.assertEqual(
+                approval["restored_after_spend"],
+                approval["evidence_state"] == "matches",
+            )
+
+    def test_both_refusals_are_reported_not_just_the_latest(self):
+        spent = self.spent_approvals()
+        self.assertTrue(spent)
+        for approval in spent:
+            reasons = [r["reason"] for r in approval["refusals"]]
+            self.assertIn("fingerprint_changed", reasons)
+            self.assertIn("approval_spent", reasons)
+            # Oldest first, and the fingerprint_changed one came first: the
+            # order is what shows that the second refusal happened AFTER the
+            # evidence was restored.
+            self.assertLess(
+                reasons.index("fingerprint_changed"), reasons.index("approval_spent")
+            )
+
+    def test_the_second_refusal_names_the_first_as_what_spent_it(self):
+        for approval in self.spent_approvals():
+            later = [r for r in approval["refusals"] if r["reason"] == "approval_spent"]
+            self.assertTrue(later)
+            for refusal in later:
+                self.assertTrue(
+                    refusal["spent_by"],
+                    "a spent refusal must name the refusal that spent it",
+                )
+
+    def test_the_refusal_list_excludes_test_written_entries(self):
+        flagged_times = {
+            e.get("at")
+            for e in self.get("/api/gate-log")["entries"]
+            if e.get("_annotation")
+        }
+        for approval in self.get("/api/approvals")["approvals"]:
+            for refusal in approval["refusals"]:
+                self.assertNotIn(refusal["at"], flagged_times)
+
+    def test_the_run_list_says_when_a_run_has_a_spent_approval(self):
+        # gate_refusal_reason reports what the SHOW path objects to. After the
+        # restore it objects to nothing on live-06, so a run list driven by it
+        # alone labels that run "ready for the gate" while release refuses.
+        rows = {r["run_id"]: r for r in self.get("/api/runs")["runs"]}
+        spent = [r for r in rows.values() if r.get("approval_spent")]
+        self.assertTrue(spent, "no run reports a spent approval")
+        for run in spent:
+            self.assertTrue(run["has_proposal"])
+            gate = self.get("/api/runs/%s/gate" % run["run_id"])
+            self.assertTrue(gate["approval"]["spent"])
+            self.assertFalse(gate["approval"]["usable"])
+
+    def test_a_run_with_no_approval_reports_none_not_false(self):
+        # None and False are different claims: "nobody approved this run" is
+        # not "this run's approval is intact". Most runs have no approval at
+        # all, and they must not come through as approval_spent: false.
+        rows = self.get("/api/runs")["runs"]
+        self.assertTrue(any(r.get("approval_spent") is None for r in rows))
+        for run in rows:
+            self.assertIn(type(run.get("approval_spent")), (bool, type(None)))

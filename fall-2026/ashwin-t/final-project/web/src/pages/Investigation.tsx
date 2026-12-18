@@ -264,10 +264,46 @@ function HumanDecision({
   return (
     <section className="border-line rounded border">
       <header className="border-line bg-raised/50 flex items-center gap-2 border-b px-3 py-2">
-        <UserCheck className="text-verified h-3.5 w-3.5" />
+        <UserCheck
+          className={cx("h-3.5 w-3.5", approval.spent ? "text-spent" : "text-verified")}
+        />
         <Eyebrow>Human decision</Eyebrow>
+        {approval.spent ? (
+          <span className="text-spent border-spent/30 bg-spent-bg rounded border px-1.5 py-0.5 text-[10.5px] font-medium tracking-wide uppercase">
+            spent
+          </span>
+        ) : null}
         <code className="mono text-fg-faint ml-auto text-[11px]">{approval.approval_id}</code>
       </header>
+      {/*
+        A spent approval must never read as a live one. This panel used to be
+        driven entirely by the fingerprint, which was safe only while every
+        spent approval also had a mismatched fingerprint. After the evidence
+        was restored on 2026-12-18 that stopped being true: the strip above
+        says VALID, the gate's show path has no objection, and release still
+        refuses. Without this banner the page would show the run as approved.
+      */}
+      {approval.spent ? (
+        <p className="text-spent border-spent/25 bg-spent-bg border-b px-4 py-2 text-[12px]">
+          <strong className="font-medium">This approval is spent and cannot be used.</strong>{" "}
+          It was refused at release once, which kills it permanently (C-015). The inputs may
+          now match the approved fingerprint again — restoring the evidence does not restore
+          the authorization — so release still refuses and a fresh review is required.
+          {approval.refusals.length ? (
+            <span className="mt-1 block">
+              Refused{" "}
+              {approval.refusals.map((refusal, index) => (
+                <span key={`${refusal.at}-${index}`}>
+                  {index ? ", then " : ""}
+                  <code className="mono">{refusal.reason}</code>
+                  <span className="text-fg-faint"> at {refusal.at}</span>
+                </span>
+              ))}
+              .
+            </span>
+          ) : null}
+        </p>
+      ) : null}
       <div className="flex flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <Field label="approver" value={approval.approver} />
@@ -276,7 +312,8 @@ function HumanDecision({
         </div>
         <blockquote
           className={cx(
-            "border-verified/40 text-fg border-l-2 pl-3 text-[12.5px] leading-relaxed",
+            "text-fg border-l-2 pl-3 text-[12.5px] leading-relaxed",
+            approval.spent ? "border-spent/50" : "border-verified/40",
           )}
         >
           {approval.statement}

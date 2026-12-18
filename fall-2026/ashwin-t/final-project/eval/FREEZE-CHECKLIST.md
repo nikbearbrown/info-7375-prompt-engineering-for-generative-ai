@@ -35,24 +35,40 @@ mine to tick · **[!]** blocked or in flight.
 - [x] **B2. Nothing is selected by accident.** With no manifest every run is `undeclared`, never
   `selected` (`tests/test_api.py::WithNoManifestNothingIsSelected`).
 - [x] **B3. The console does not present 18 run folders as 18 evaluation scenarios.** C-016.
-- [ ] **B4. The new arms are registered.** The baseline and experiment-B runs produced today are
-  not yet in the manifest. **Required before any harness report is called a result.**
+- [x] **B4. The new arms are registered.** 44 entries: agent and baseline, experiments A and B,
+  eleven scenarios each. Nothing on disk is undeclared except runs still in flight.
+- [x] **B5. A run declared for another experiment is not reported as undeclared.** `select_runs`
+  scoped its accounted-for set to the current arm, so scoring experiment B flagged all eleven
+  experiment-A runs with the same wording used for a genuinely undeclared run. A warning that
+  fires on correct states stops being read. Fixed; the unaccounted check now consults every
+  manifest entry while selection stays scoped.
 
 ## C. The development arms are complete
 
 - [x] **C1. A / baseline, 11 scenarios, `num_ctx` 8192.** Matches the settings of the
   experiment-A agent runs already on disk. All 11 exit 1 (partial): the full bundle truncates at
   8192, which is the finding experiment B exists to address, not a fault in the arm.
-- [!] **C2. B / baseline and B / agent, 11 scenarios each, `num_ctx` 32768.** In flight.
-  Restarted after the first attempt lost `bad-config-deploy-02` to the 300s per-call deadline —
-  and because the baseline arm is what writes the MS-1 subset, the agent arm would have skipped
-  the same scenario, leaving the two arms of a matched comparison covering different scenarios.
-  Per-call deadline now uniform at 600s across arms (C-017.4); overall investigation deadline
-  unchanged at 900s.
+- [x] **C2a. B / baseline, 11 scenarios, `num_ctx` 32768.** Complete; 7 of 11 clean results.
+  Restarted once after the first attempt lost `bad-config-deploy-02` to the 300s per-call
+  deadline. Per-call deadline now uniform at 600s across arms (C-017.4); overall investigation
+  deadline unchanged at 900s.
+- [x] **C2b. B / agent, 11 scenarios, same subset bytes.** Complete. The first attempt ran zero
+  scenarios: `--write-subset` appends the scenario id itself, so passing `.../B/$s` wrote
+  `.../B/$s/$s` and the agent arm found nothing where it looked. **The script caught this and
+  exited 1** rather than reporting eleven skips as a success — the guard added in C-017.4 doing
+  exactly what it was added for. No baseline work was lost; the path was corrected and the
+  existing subsets flattened.
 - [x] **C3. Both B arms read the same bytes.** `--write-subset` writes once; the agent arm is
   pointed at the same folder. A missing subset now fails the whole script rather than printing
   "SKIPPED" and exiting 0.
-- [ ] **C4. Every scenario appears in every arm, or the gap is stated.** Check after C2.
+- [x] **C4. Every scenario appears in every arm.** Four arms, eleven scenarios each, same set;
+  checked set-wise, not by count. Both experiment-B arms read the same bytes.
+- [x] **C5. The results are written up.** `eval/DEV-RESULTS.md`. Experiment A's comparison does
+  not hold — 11 of 11 baseline prompts were silently cut by the provider — and that is reported
+  as the finding rather than worked around. Experiment B's does hold: given identical bytes the
+  baseline produced seven diagnoses and **zero citations in any run**, the agent produced five
+  conclusions with 6/6 citations verified, and abstained four times. The cost of the matched
+  design is stated: the agent concludes less on the subset than on the full bundle.
 
 ## D. The anchoring question is settled, or declared open
 
@@ -66,8 +82,12 @@ mine to tick · **[!]** blocked or in flight.
   evidence of anchoring.
 - [x] **D4. The leak is removed from the prompt and the change is versioned.** `P-1` → `P-2`,
   `docs/PROMPT-VERSIONS.md`, C-017.1.
-- [ ] **D5. The `P-1` vs `P-2` comparison is run on the 11 selected development scenarios** at
-  `P-1`'s settings, and the result is written down whichever way it comes out. Queued behind C2.
+- [!] **D5. The `P-1` vs `P-2` comparison** on the 11 selected development scenarios, at `P-1`'s
+  settings exactly — experiment A, `num_ctx` 8192, per-call 240s, step budget 8, time budget 900s.
+  In flight (`scripts/run_p2_comparison.sh`). The per-call deadline is deliberately 240s and not
+  experiment B's 600s: a kinder deadline would mean a P-2 run surviving a slow call that its P-1
+  counterpart was killed by, which is a difference in method masquerading as a difference in
+  prompt.
 - [ ] **D6. The default prompt version is decided** on the evidence from D5. It stays `P-1` until
   then, on purpose.
 - [x] **D7. A pre-registered prediction exists** for the three unanswerable held-out scenarios,
@@ -91,11 +111,23 @@ mine to tick · **[!]** blocked or in flight.
 
 ## F. The controlled failure stands as evidence
 
-- [x] **F1. The planted change is still live** in `dev-stale-cache-01-live-06`. Not restored.
-- [x] **F2. The spent approval is spent** and derived from the log, not stored (C-015).
-- [—] **F3. Ashwin has personally verified** that the approval remains invalid after restoration,
-  and has performed a fresh review. Commands supplied separately; not run by me.
-- [x] **F4. The gate log is unmodified.** sha256 checked before and after every commit today.
+- [x] **F1. The planted change was live, and is now restored.** Restored by Ashwin at
+  2026-12-18T01:37:57Z. Both states are evidence: `history.jsonl` holds the plant and the restore,
+  and the screenshots taken while it was planted are preserved in
+  `docs/screenshots/2026-12-17-planted/`.
+- [x] **F2. The spent approval is spent** and derived from the log, not stored (C-015). Now
+  demonstrated rather than argued: `ap-0001` is spent **with its fingerprint matching**.
+- [x] **F3. Ashwin has personally verified** that the approval remains invalid after restoration.
+  Done 2026-12-18. Two refusals recorded, with different reasons — `fingerprint_changed`, then
+  `approval_spent` once the evidence was back. Ruling at
+  `evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md`.
+- [—] **F3b. The fresh review, approval and sandbox release.** Commands at
+  `docs/SANDBOX-RELEASE.md`; not run by me.
+- [x] **F4. The gate log is unmodified** — appended to, never edited. 22 entries → 23; both
+  refusals present and neither superseded.
+- [x] **F5. The console does not show a spent approval as a live one.** C-018. This was broken
+  until the restore exposed it, and no test could have caught it earlier because the state was
+  unreachable.
 
 ## G. Reserved for Ashwin — none of these may be filled in by me
 

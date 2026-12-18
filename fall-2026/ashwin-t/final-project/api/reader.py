@@ -64,6 +64,16 @@ def scrub_home(text: str) -> str:
     )
 
 
+def _iso(epoch_seconds: float) -> str:
+    """A filesystem mtime as UTC ISO-8601, to the second."""
+    return (
+        datetime.fromtimestamp(epoch_seconds, tz=timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+
+
 def display_path(path: Any) -> str:
     """A path fit to be shown to someone who is not the person who ran it.
 
@@ -192,7 +202,15 @@ def run_selection(root: Any = None) -> Dict[str, Any]:
             }
 
     on_disk = run_ids(root)
+    present = set(on_disk)
     undeclared = [r for r in on_disk if r not in by_run]
+    # Counted over RUN FOLDERS, not over manifest entries. The manifest also
+    # declares the baseline arms, whose records live in results/ and have no
+    # folder under evidence/runs/ -- 44 entries, 22 of which are baseline. A
+    # count of entries would report more "selected runs" than there are runs,
+    # which is how the console came to claim 44 selected out of 31 on disk.
+    # What the console is describing is the run list, so the run list is what
+    # gets counted.
     return {
         "available": True,
         "manifest_version": data.get("manifest_version"),
@@ -202,9 +220,22 @@ def run_selection(root: Any = None) -> Dict[str, Any]:
         "by_run": by_run,
         "undeclared": undeclared,
         "counts": {
-            "selected": sum(1 for v in by_run.values() if v["status"] == "selected"),
-            "excluded": sum(1 for v in by_run.values() if v["status"] == "excluded"),
+            "selected": sum(
+                1
+                for run_id, v in by_run.items()
+                if v["status"] == "selected" and run_id in present
+            ),
+            "excluded": sum(
+                1
+                for run_id, v in by_run.items()
+                if v["status"] == "excluded" and run_id in present
+            ),
             "undeclared": len(undeclared),
+            # Declared but with no folder under evidence/runs/: the baseline
+            # arms. Reported rather than dropped, so the two numbers reconcile.
+            "declared_without_a_run_folder": sum(
+                1 for run_id in by_run if run_id not in present
+            ),
         },
     }
 
@@ -278,6 +309,14 @@ def run_summary(
         "has_proposal": os.path.exists(os.path.join(folder, gate.PROPOSAL_FILE)),
         "has_draft": draft is not None,
         "gate_refusal_reason": _gate_refusal_reason(run_id, root) if draft else None,
+        # Whether this run's latest approval is spent, which `gate_refusal_reason`
+        # does NOT cover: that reports what the SHOW path objects to, and the
+        # show path has no objection to a run whose evidence matches. Release
+        # does. Without this field dev-stale-cache-01-live-06 appears in the
+        # run list as "ready for the gate" -- it has a proposal, a draft and
+        # no refusal -- when in fact its approval is permanently dead and
+        # release refuses (C-018).
+        "approval_spent": _approval_spent(run_id, root) if draft else None,
         "action": (draft or {}).get("action"),
         "diagnosis": (draft or {}).get("diagnosis"),
         "repeats_suppressed": config.get("repeats_suppressed"),
@@ -313,6 +352,22 @@ def _selection_for(
             "counts_toward_evaluation": False,
         }
     return dict(entry, counts_toward_evaluation=entry["status"] == "selected")
+
+
+def _approval_spent(run_id: str, root: Any = None) -> Optional[bool]:
+    """Whether the latest approval on this run has been spent (C-015).
+
+    None when there is no approval to ask about -- which is not False.  A run
+    nobody has approved is not a run whose approval is intact.
+    """
+    try:
+        state = gate_state(run_id, root)
+    except Exception:  # noqa: BLE001 -- an unassemblable gate is not a crash
+        return None
+    approval = state.get("approval")
+    if not approval:
+        return None
+    return bool(approval.get("spent"))
 
 
 def _gate_refusal_reason(run_id: str, root: Any = None) -> Optional[str]:
@@ -681,6 +736,32 @@ def gate_state(run_id: str, root: Any = None, now: Optional[datetime] = None) ->
     ]
 
     approval = _latest_approval(run_id, approved.get("proposal_id"), root)
+    # Whether that approval is still USABLE, which is not the same question as
+    # whether the fingerprint matches and must not be inferred from it. After
+    # Ashwin restored the planted evidence on 2026-12-18 this run's fingerprint
+    # matches again and `gate_refusal` is null -- the show path has nothing to
+    # object to -- while `gate release` still refuses, because the approval was
+    # spent at the first refusal. A page that rendered only the fingerprint
+    # would show this run as approved and valid.
+    if approval:
+        approval = dict(approval)
+        approval_id = approval.get("approval_id")
+        spent = False
+        if isinstance(approval_id, str):
+            try:
+                spent = bool(gate.approval_is_spent(run_id, approval_id, root=_root(root)))
+            except Exception:  # noqa: BLE001 -- an unreadable log is not a crash
+                spent = False
+        approval["spent"] = spent
+        approval["usable"] = not spent
+        log = gate_log(root)
+        approval["refusals"] = [
+            {"at": e.get("at"), "step": e.get("step"), "reason": e.get("reason")}
+            for e in log["entries"]
+            if e.get("event") == "refused"
+            and e.get("approval_id") == approval_id
+            and not e.get("_annotation")
+        ]
     window = _window(approved, approval, at)
 
     citations = [
@@ -898,7 +979,12 @@ def approvals(root: Any = None) -> Dict[str, Any]:
       live        approved, fingerprint still matches, window still open
       expired     approved, but the window closed before release
       invalidated approved, but the evidence moved; release refuses
-      spent       already refused at release for a changed fingerprint
+      spent       already refused at release once; permanently dead
+
+    ``evidence_state`` and ``standing`` are REPORTED SEPARATELY and a reader
+    must not derive either from the other.  ``restored_after_spend`` marks
+    the combination that proves the point: evidence ``matches``, standing
+    ``spent``.
 
     ``spent`` is permanent (C-015).  Restoring the evidence puts the live
     fingerprint back where it was and the approval STILL does not work,
@@ -967,6 +1053,38 @@ def approvals(root: Any = None) -> Dict[str, Any]:
             standing = "unknown"
         record["standing"] = standing
         record["permanent"] = standing == "spent"
+
+        # WHERE THE EVIDENCE STANDS, reported separately from where the
+        # AUTHORIZATION stands. Until 2026-12-18 these two always moved
+        # together -- every spent approval also had a mismatched fingerprint
+        # -- so the console was able to describe "spent" as "the evidence
+        # moved" and be right every time. Ashwin then restored the planted
+        # files and the pairing came apart: same bytes as were approved, and
+        # the approval still dead. One field each, so no reader has to infer
+        # one from the other again.
+        record["evidence_state"] = (
+            "matches" if matches is True else "moved" if matches is False else "unknown"
+        )
+        # The state the restoration produced: the evidence is back, the
+        # authorization is not coming back. This is the whole demonstration.
+        record["restored_after_spend"] = bool(spent and matches is True)
+
+        # Every refusal the log holds against THIS approval, in order. Both
+        # are kept: the first names a changed fingerprint, the second -- made
+        # after the restore, when the fingerprint matched again -- names the
+        # first. Showing only the latest would hide why the approval died.
+        record["refusals"] = [
+            {
+                "at": e.get("at"),
+                "step": e.get("step"),
+                "reason": e.get("reason"),
+                "spent_by": e.get("spent_by"),
+            }
+            for e in log["entries"]
+            if e.get("event") == "refused"
+            and e.get("approval_id") == approval_id
+            and not e.get("_annotation")
+        ]
         out.append(record)
 
     # Genuine only. Three of the refusals in the raw log were written by a
@@ -1008,22 +1126,62 @@ def approvals(root: Any = None) -> Dict[str, Any]:
 
 
 def evaluation(root: Any = None) -> Dict[str, Any]:
-    """The most recent frozen harness report in ``results/``, or honest absence."""
+    """The frozen harness reports in ``results/``, or honest absence.
+
+    There is more than one now -- one per experiment -- and WHICH ONE the
+    console shows is a question with a wrong answer.  This used to take
+    ``sorted(...)[-1]``, so the arrival of ``dev-B.json`` beside ``dev-A.json``
+    silently changed what the evaluation page was describing, on no better
+    grounds than B sorting after A.  That is the exact rule ``eval/RUN-POLICY.md``
+    was written to abolish for runs: "Alphabetical order is not a reason to
+    prefer one experimental result over another."  It is no better a reason
+    here.
+
+    So every report is returned, each labelled with its experiment, and the
+    one rendered first is chosen by modification time with the basis stated
+    in the payload.  A client is free to show them all; what it may not do is
+    show one and call it "the" evaluation.
+    """
     base = os.path.join(_root(root), RESULTS_DIR)
-    chosen = None
-    path = None
+    reports = []
     if os.path.isdir(base):
-        candidates = sorted(
-            name for name in os.listdir(base) if name.endswith(".json")
-        )
-        if candidates:
-            path = os.path.join(base, candidates[-1])
-            chosen = _maybe_json(path)
+        for name in sorted(n for n in os.listdir(base) if n.endswith(".json")):
+            full = os.path.join(base, name)
+            body = _maybe_json(full)
+            if body is None:
+                continue
+            reports.append(
+                {
+                    "file": os.path.relpath(full, _root(root)),
+                    "experiment": body.get("experiment"),
+                    "split": body.get("split"),
+                    "modified_at": _iso(os.path.getmtime(full)),
+                    "problems": len(body.get("problems") or []),
+                    "report": body,
+                }
+            )
+    reports.sort(key=lambda row: row["modified_at"] or "", reverse=True)
+    chosen = reports[0] if reports else None
     return {
-        "report": chosen,
+        # Kept for clients that want one. It is NOT "the" evaluation and the
+        # payload says so.
+        "report": chosen["report"] if chosen else None,
+        "chosen_file": chosen["file"] if chosen else None,
+        "chosen_experiment": chosen["experiment"] if chosen else None,
+        "chosen_because": (
+            "most recently written of %d reports in %s; experiments are scored "
+            "separately and their numbers are never combined"
+            % (len(reports), RESULTS_DIR)
+            if reports
+            else None
+        ),
+        "reports": [
+            {k: v for k, v in row.items() if k != "report"} for row in reports
+        ],
         "available": sorted(os.listdir(base)) if os.path.isdir(base) else [],
         "provenance": provenance.evaluation_provenance(
-            chosen, os.path.relpath(path, _root(root)) if path else None
+            chosen["report"] if chosen else None,
+            chosen["file"] if chosen else None,
         ),
     }
 
@@ -1135,7 +1293,9 @@ def _not_measured(root: Any, evaluation_state: str) -> List[Dict[str, Any]]:
             "state": "reported" if baseline else provenance.NOT_RUN,
             "detail": "results/baseline/ does not exist, so the comparison has one arm."
             if not baseline
-            else "results/baseline/ is present.",
+            else "results/baseline/ is present. Experiment A's baseline was "
+            "truncated on all 11 runs, so its comparison does not hold; "
+            "experiment B's does. See eval/DEV-RESULTS.md.",
         },
         {
             "what": "held-out evaluation",
