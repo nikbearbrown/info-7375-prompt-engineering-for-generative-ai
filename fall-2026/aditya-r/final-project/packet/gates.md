@@ -21,6 +21,10 @@ written before Claude implements anything.
 | Three cases (professor) | see *End-to-end workflow pass criteria* (D6) in §5.4 | `test_three_cases.py` | — | see D6 |
 | Controlled failure | see *End-to-end workflow pass criteria* (D6) in §5.4 | `test_forced_omission.py` | — | see D6 |
 
+**Authorship of three acceptance tests.** `test_h3_broken_unscored_rows` (C3), `test_h5_broken_refused`
+and `test_h5_broken_altered_evidence` (C5) were written by Claude (Opus 5.5) at Aditya's request on
+2026-12-17 and are marked "Added by Claude" in the files. The other acceptance tests are Aditya's.
+
 **Recorded test decision (Aditya, 2026-12-17).** `test_raw_checks_catch_tumble_independently`
 keeps its assertion that the raw-sentence check flags the tumble sentence with the trained model:
 "Keep the raw-model tumble assertion. I want the evaluation to be capable of failing honestly. A
