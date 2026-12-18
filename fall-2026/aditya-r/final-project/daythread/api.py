@@ -875,7 +875,8 @@ class DayThread:
             with store.write(self.db_path) as con:
                 store.event(con, _ts(self._now()), "run_session_finished", session_id,
                             {"exit_reason": exit_reason, "turns_used": used["turns"],
-                             "tool_calls_used": used["calls"], "turns_unprocessed": len(turns) - used["turns"]})
+                             "tool_calls_used": used["calls"], "turns_unprocessed": len(turns) - used["turns"],
+                             "max_turns": max_turns, "max_tool_calls": max_tool_calls, "trace": trace})
             return RunResult(exit_reason, tuple(trace),
                              {"turns": max_turns - used["turns"], "tool_calls": max_tool_calls - used["calls"]})
 
