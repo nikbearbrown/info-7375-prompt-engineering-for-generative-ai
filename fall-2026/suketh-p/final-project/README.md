@@ -11,7 +11,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 ## Where it stands (2026-12-17, 19:11 EST)
 
 **Ran:**
-- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 418 tests ([log](evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
+- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 420 tests ([log](evidence/test-runs/2026-12-17-picks-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
   - One test failed from 18:12 EST on 2026-12-14 until 10:09 EST on 2026-12-15. It still expected the deliberate cases file to be unfilled, but the cases had been filled at 18:12. Running this README's commands in a fresh copy found it ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-1.txt)). The test was rewritten; nothing under `fineprint/` changed.
 - **Capture.** One approved capture of nine public job boards ran on 2026-12-13 at 13:37 EST: 9 requests, 3,566 postings. The data is in [runs/2026-12-13-capture-1/](runs/2026-12-13-capture-1/), and the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md).
 - **Sample.** 60 postings, drawn with a published seed (20261213) and split into 30 for development and 30 held out. Postings that earlier course work already names were left out. See [eval/SAMPLE.md](eval/SAMPLE.md).
@@ -146,7 +146,7 @@ It should end with `same decisions: yes`: the 30 held-out decisions come out the
 python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md
 ```
 
-It should print `FAIL: 17 of 19 scored rows agree (18 needed)`, the result in [eval/REPORT.md](eval/REPORT.md). The report it writes differs from `eval/REPORT.md` in two lines: the first, which names the run, and the agreement line, where the saved report says "Rows the student labelled needs a person" and the score command now says "Rows labelled needs a person" (changed after the review; the saved reports are kept as printed). That FAIL is expected: it is this project's held-out result, so seeing it means the replay reproduced it. To score a second replay, change `--run` and `--out`, for example to `--run runs/my-replay-2` and `--out eval/my-report-2.md`. An existing report is never replaced.
+It should print `FAIL: 17 of 19 scored rows agree (18 needed)`, the result in [eval/REPORT.md](eval/REPORT.md). The report it writes differs from `eval/REPORT.md` in three lines: the first, which names the run; the agreement line, where the saved report says "Rows the student labelled needs a person" and the score command now says "Rows labelled needs a person"; and the deliberate line, which now also gives how the real readings handled the six patterns, marked as not part of rule 10. Both changed after the review; the saved reports are kept as printed. That FAIL is expected: it is this project's held-out result, so seeing it means the replay reproduced it. To score a second replay, change `--run` and `--out`, for example to `--run runs/my-replay-2` and `--out eval/my-report-2.md`. An existing report is never replaced.
 
 ```bash
 python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1

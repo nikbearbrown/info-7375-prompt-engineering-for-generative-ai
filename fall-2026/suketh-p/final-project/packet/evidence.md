@@ -41,7 +41,7 @@ Times are Eastern (EST) unless they end in Z (UTC). PLANTED marks a fault made t
   - Tests drive each exit with SIMULATED replies, among them `test_budget_exhausted_leaves_unresolved`, `test_two_bad_replies_in_a_row_is_model_error`, `test_two_fully_refused_turns_is_refused` and `test_lookup_gone_escalates` ([tests/test_fp_loop.py](../tests/test_fp_loop.py)).
   - The run's limits have tests too: `test_call_limit_stops_with_budget_exhausted`, `test_day_cap` and `test_time_limit_stops_incomplete` ([tests/test_fp_run.py](../tests/test_fp_run.py)).
   - In live use, dev-1's first posting ended call-failed ([runs/2026-12-14-dev-1/RESULTS.md](../runs/2026-12-14-dev-1/RESULTS.md)).
-- **Check.** All 418 tests passed on Python 3.10, 3.12, 3.13 and 3.14, on macOS, on 2026-12-17 ([log](../evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt)).
+- **Check.** All 420 tests passed on Python 3.10, 3.12, 3.13 and 3.14, on macOS, on 2026-12-17 ([log](../evidence/test-runs/2026-12-17-picks-GREEN.txt)).
 - **Decision owner.** The student, who approved each run and its call limit. Claude Code proposed each limit in its request ([approvals/APPROVALS.md](../approvals/APPROVALS.md)).
 - **Residual gap.** Four live runs finished: dev-2, dev-3, dev-4 and the held-out run. In all of them, each of the 120 postings ended resolved after one call, with no refusal and no lookup (each run's `RESULTS.md` and `results.json`). So escalated, budget-exhausted, model-error and refused were reached only in tests and PLANTED runs. Only call-failed happened live, once, in dev-1.
 
@@ -249,6 +249,7 @@ Claude Code read these at commit `2d2f2006` on 2026-12-17, and `checks/packet_li
 | `python3 -B -W error -m unittest`, `python3.10 -B -W error -m unittest`, `python3.13 -B -W error -m unittest`, `python3.14 -B -W error -m unittest` | [committed-cases-test-GREEN](../evidence/test-runs/2026-12-15-committed-cases-test-GREEN.txt) | `Ran 383 tests` and `OK` on each |
 | `python3 -B -I scripts/check_carried.py` | the same log | `24 of 24 checks passed` |
 | The same five commands on 2026-12-17, after the review's code fixes | [not-opened-wording-GREEN](../evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt) | `Ran 418 tests` and `OK` on each; `24 of 24 checks passed` |
+| The same five commands later that day, after the student's ruling on the three items the corrections left open | [picks-GREEN](../evidence/test-runs/2026-12-17-picks-GREEN.txt) | `Ran 420 tests` and `OK` on each; `24 of 24 checks passed` |
 | `python3 -B -W error -m unittest tests.test_contract_student`, the student's tests, before `decide` and `gate` existed | [contract-student-RED](../evidence/test-runs/2026-12-13-contract-student-RED.txt) | `FAILED (errors=5)` |
 | `python3 -B -W error -m unittest -v tests.test_contract_student`, after the gate | [gate-GREEN](../evidence/test-runs/2026-12-13-gate-GREEN.txt) | `Ran 5 tests` and `OK` |
 | `python3 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level` | [2026-12-13-sample.txt](../evidence/sample/2026-12-13-sample.txt) | `drew 60 postings (keep 8, fill 22, reject 30)`. Drawn again on 3.10 and 3.14: `sample.json identical` |

@@ -73,7 +73,7 @@ In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-
 python3 -B -m unittest
 ```
 
-The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `d2924488` (2026-12-17) the suite has 418 tests.
+The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite has 420 tests.
 
 ```bash
 python3 -B -I scripts/check_carried.py
@@ -121,7 +121,7 @@ It printed this, and exited with 0:
 score runs/my-replay-1: FAIL: 17 of 19 scored rows agree (18 needed); wrote eval/my-report.md
 ```
 
-That FAIL is the project's held-out result, so it is the expected line. In the recorded fresh copy, the report this wrote differed from [eval/REPORT.md](../eval/REPORT.md) only in its first line, which names the run ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). Since `f1056d9f` (2026-12-17, the review's finding 4) it also differs in the agreement line: the saved report says "Rows the student labelled needs a person", and the score command now writes "Rows labelled needs a person".
+That FAIL is the project's held-out result, so it is the expected line. In the recorded fresh copy, the report this wrote differed from [eval/REPORT.md](../eval/REPORT.md) only in its first line, which names the run ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). Since `f1056d9f` (2026-12-17, the review's finding 4) it also differs in the agreement line: the saved report says "Rows the student labelled needs a person", and the score command now writes "Rows labelled needs a person". Since `3582bd3b` (finding 5, on the student's ruling) it also differs in the deliberate line, which now also gives how the real readings handled the six patterns, marked as not part of rule 10.
 
 ```bash
 python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1
