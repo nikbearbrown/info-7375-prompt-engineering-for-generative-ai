@@ -11,7 +11,7 @@ It refuses, and scores nothing, unless:
   - the set is one scored only after approval (yellow October is scored by the run, before the gate);
   - the checks were approved for this table (the set has the same columns);
   - the set's files are exactly the ones frozen in heldout/MANIFEST.json;
-  - the set has not been scored for this approval before: it is scored once.
+  - the set has not been scored before, with these or any other approved checks: it is scored once.
 The result goes next to the approval, in approved/<run>/heldout-<set>.json, and is reported whatever it shows.
 This is the only caller allowed to unlock those sets in the scorer (tests/test_must_never.py checks that).
 """
@@ -85,8 +85,10 @@ def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, man
         raise Refused(f"refused: {set_name} differs from heldout/MANIFEST.json: {', '.join(bad)}")
     d = Path(approved_dir) / rec["run_id"]
     result_file = d / f"heldout-{set_name}.json"
-    if result_file.exists():
-        raise Refused(f"refused: {set_name} was already scored once for this approval ({result_file}); it is scored once")
+    done = sorted(Path(approved_dir).glob(f"*/heldout-{set_name}.json"))     # once overall, across every approval
+    if done:
+        raise Refused(f"refused: {set_name} was already scored once, with the checks approved for "
+                      f"{done[0].parent.name}; it is scored once, whichever checks are approved later")
 
     res = score(d / "checks.py", h / "clean.parquet", h / "planted", after_approval=True)
     res.update(scored=dt.datetime.now().astimezone().isoformat(timespec="seconds"),
