@@ -37,9 +37,13 @@ This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-pr
 
 ## Run it from a fresh clone
 
-From `fall-2026/atharva-c/final-project/`:
+**You need** git and **Python 3.10 or newer** (the `mcp` package requires 3.10+; this was built on 3.12.7). Check with `python3 --version`. Many Macs ship Apple's Python 3.9 as `python3`; if yours does, install a newer one (for example from python.org) and use that `python3`.
+
+**Use a fresh clone, never your working folder.** Steps 4–5 write to `approvals/approvals.jsonl`, `out/export-log.jsonl` and `dbt_project/`, which hold the recorded approvals and the exported suite. In a clone that does not matter; in the author's own folder it would overwrite the submission's evidence.
 
 ```bash
+git clone --branch atharva-final-project https://github.com/Arc-211/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai/fall-2026/atharva-c/final-project
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -54,6 +58,8 @@ pip install -r requirements.txt
    python -m sf.loop --proposer heuristic --run-id my-run
    ```
    It should end in `plateau` with 7/8 dev faults caught (D03 is never caught) and **exit code 1**. That is expected: the exit codes are complete 0, plateau 1, budget-exhausted 2, error 3, paused 4 (`EXIT_CODES` in [sf/loop.py](sf/loop.py)).
+
+   **Your suite will have 35 tests, not the 7 of the reported v2 run.** `budget.json` now has `"keep_redundant": true` (Atharva's recovery edit, `abec652`, Dec 13), so the loop keeps column tests that catch no new dev fault. The v2 run reported below was built on Dec 14 with `keep_redundant: false` (its `out/run-20261214-heuristic-v2/state.json` records it). Step 6 therefore gives different numbers from the v2 report; see the note there.
 3. **Build the proposal.** This writes `out/my-run/proposal.md`; read it.
    ```bash
    python -m sf.propose out/my-run
@@ -71,6 +77,8 @@ pip install -r requirements.txt
    python -m sf.evaluate out/my-run
    ```
    Add `--seeds 10` for the spread over 10 seeds per fault. Add `--baseline suites/atharva.json` to compare a person-written suite fault by fault ([suites/README.md](suites/README.md)).
+
+   **What a fresh run gives with the current budget** (Claude, 2026-12-18, fresh clone at `9892691`, saved in [out/evidence/fresh-run-20261218-heldout.md](out/evidence/fresh-run-20261218-heldout.md)): held-out faults on held-out data **7/8**, **6/35 tests noisy** on clean held-out data (both datetime ranges fail all 5,000 rows); targets: catch **met**, false alarms **NOT met** (17.1%), "no worse than the baseline" **met** (7/8 against 4/8). This suite was never reviewed or approved. To reproduce the reported v2 result (1/8, 3/7 noisy), set `"keep_redundant": false` in `budget.json` in your clone first.
 7. **Worked examples:** one clean row, the same row after the fault, and the check that fails, for each fault:
    ```bash
    python -m sf.explain out/my-run
@@ -121,14 +129,15 @@ Optional:
 | Film-feedback additions: detectability oracles, false-alarm rate, pitch targets, `--seeds`, `--baseline`, `sf.explain`; tests committed first | 44/44 tests; a bug the new tests found was fixed (`detectable()` reused an existing table) | `29efd5a` → `7e84694` |
 | `sf.evaluate out/run-20261214-heuristic-v2 --seeds 10` | all 16 faults detectable by their oracles; **pitch targets NOT met** (held-out 1/8 against ≥ 83%; false alarms 3/7 tests against ≤ 5%); the spread is flat (1/8 on all 10 seeds) | `out/run-20261214-heuristic-v2/eval/report.md` |
 | `sf.explain out/run-20261214-heuristic-v2` | 16 worked examples: clean row, faulted row, oracle counts, suite tests that catch it | `out/run-20261214-heuristic-v2/explain.md` |
-| Fresh heuristic run on the fixed code | identical suite and scores, fingerprint v2 `91c1a3372056`, evaluation 1/8 again | `out/run-20261214-heuristic-v2/` |
+| Fresh heuristic run on the fixed code (Dec 14, `keep_redundant: false`) | identical suite and scores, fingerprint v2 `91c1a3372056`, evaluation 1/8 again | `out/run-20261214-heuristic-v2/` |
+| Fresh run with the current budget (`keep_redundant: true`), Dec 18, after an AI-assisted check found the README's numbers did not match a fresh run | 35 tests; held-out 7/8, 6/35 noisy; never approved | [out/evidence/fresh-run-20261218-heldout.md](out/evidence/fresh-run-20261218-heldout.md) |
 
 ## What did not run, or is not done
 
 - **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
 - **The MCP server was checked by tests and a scripted MCP client only** (`out/evidence/mcp-e2e-20261217.txt`), not yet from Claude Desktop or Claude Code.
 - **No stranger run yet** ([STRANGER-RUN.md](STRANGER-RUN.md)). **No demo recording yet** ([DEMO.md](DEMO.md)).
-- Not tested on a machine other than this Mac, or on another Python version.
+- No other Mac yet. An AI-assisted check, run on Linux with Python 3.12.3 at the request of the friend doing the stranger run, followed this README on Dec 18 ([STRANGER-RUN.md](STRANGER-RUN.md)); it is not the stranger run.
 
 ## The packet
 
