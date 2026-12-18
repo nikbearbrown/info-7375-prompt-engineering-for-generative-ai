@@ -11,7 +11,9 @@ An agent watches three public job boards for a fictional data-analytics graduate
 It keeps a versioned memory of every posting, records every claim with the posting text behind it, and
 proposes a shortlist. One effect is possible: writing an approved shortlist, `approved/<id>.md`. That
 happens only after Nishant U approves the exact batch they reviewed, and only if every posting in it is
-still live and unchanged at that moment. The agent sends GET requests only, to allow-listed URLs. It
+still live and unchanged at that moment, by a live re-check. An apply whose re-check is served from a
+replay manifest (`--recheck-replay`) is labelled SIMULATED in its outcome and shortlist (final audit A5,
+2026-12-18). The agent sends GET requests only, to allow-listed URLs. It
 never applies, emails, messages or logs in, and its runtime path calls no model.
 
 ## Where each agentic part lives
@@ -31,7 +33,7 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 | The pitch said | What exists now |
 |---|---|
 | A recomputable rule verdict "beside Claude's judgment" | JS1 had a Claude judge (`agent/claude_judge.py`). The JS4/JS5/final runtime path calls **no model**: filter and claim checks are rule code. Claude Code built and documented the project. **Why it changed: TO BE WRITTEN BY NISHANT** |
-| Claims labelled supported / contradicted / insufficient | Claims carry the verdicts `verified` or `contradicted`, with a quote or trace reference. Memory holds 100 and 18. No claim in memory has the label "insufficient" |
+| Claims labelled supported / contradicted / insufficient | Claims carry the verdicts `verified` or `contradicted`, with a quote or trace reference. Memory (version 8) holds 100 `verified` and 18 `contradicted` claims, counted on 2026-12-18 with `python -c "import json,collections;m=json.load(open('memory/memory.json'));print(collections.Counter(f.get('verdict') for p in m['postings'].values() for f in p.get('facts',[])))"`. No claim in memory has the label "insufficient" *(Revised 2026-12-18 (final audit D8, Nishant U's verdict: genuine, revise) D8)* |
 | A hiring manager runs one command on saved data | No single command. The offline commands are listed below |
 | An MCP tool server | Built in JS3 (`mcp_server/`, [MCP-EVALUATION.md](MCP-EVALUATION.md)). The final agent does not use it |
 | A held-out evaluation with at least 5 deliberate failures | 20 held-out postings ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)) and 10 deliberate failure cases ([DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md)) |
@@ -44,18 +46,27 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 - **Redaction**: a Faire employee's email address was removed from the 10 raw files that held it
   ([REDACTION.md](REDACTION.md)). Older branches js1–js5 still contain it in their history.
 - **Contract before code**: [CONTRACT-FINAL.md](CONTRACT-FINAL.md), Nishant U's four expectations, committed
-  before any new code.
+  before the code for features A–E (the held-out capture and kit code and the redaction fix came earlier).
+  *(Revised 2026-12-18 (final audit A4, Nishant U's verdict: genuine, revise) A4. Before: "committed before any new code.")*
 - **A. Live re-check at apply** (`agent5/recheck.py`): any approved posting that is gone, changed or
   unverified refuses the apply with "The approved batch is no longer valid. Require a fresh review and
   approval." A whitespace bug in it was found and fixed on 2026-12-18 (commits `da8b26a1`, `a39506ca`).
-- **B. Authorization at propose**: postings that require US work authorization without sponsorship are
-  skipped, with a note to ask a school international-student adviser (DSO).
+- **B. Authorization at propose**: postings whose text matches one of 8 work-authorization wording patterns
+  (`agent5/evaluate.py` `AUTHORIZATION`) are skipped, with a note to ask a school international-student
+  adviser (DSO). At propose it is tested on one wording only, the contract's "must be authorized to work in
+  the US without sponsorship" (`tests/test_final_propose_authorization.py`, DELIBERATE-FAILURES F5); other
+  wordings are not shown. *(Revised 2026-12-18 (final audit C6, Nishant U's verdict: genuine, revise) C6. Before: "postings that require US work authorization without
+  sponsorship are skipped")*
 - **C. Local review page** (`python -m agent5 review-page`): 127.0.0.1 only. It shows location,
-  seniority/years, sponsorship text and skills for each posting, and records which postings were opened, as
-  information only.
+  seniority/years, sponsorship text and skills for each posting, and records which postings were opened and
+  for how long, as information only. Every real decision record so far has empty `views` and `opened_keys`,
+  so duration capture has not been shown on real use. *(Revised 2026-12-18 (final audit B7, Nishant U's verdict: genuine, revise) B7)*
 - **D. Deliberate failures**: 10 cases, expected results committed before running. 7 of 10 matched
   ([DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md)).
-- **E. Held-out evaluation**: 20 postings captured on 2026-12-17 and labelled blind by Nishant U
+- **E. Held-out evaluation**: 20 postings captured on 2026-12-17 and labelled by Nishant U without posting
+  ids, URLs or the agent's verdicts. Not hidden: each posting's company name; group C came from Instacart
+  postings in the development memory; Claude Code had built and scanned the superseded 35-posting kit that
+  contains the 20 *(Revised 2026-12-18 (final audit A8, Nishant U's verdict: genuine, revise) A8. Before: "labelled blind by Nishant U")*
   ([RUBRIC.md](RUBRIC.md)), then judged once: 20 of 20 agree. All 20 labels are "not fit", so this set
   can only measure wrong keeps, not missed fits ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)).
 
@@ -89,9 +100,11 @@ python -m unittest discover -s tests -t .
 # 2. The held-out labels are complete (20 of 20 labelled; reads heldout/kit-20/answers.csv)
 python -m heldout.kit check
 
-# 3. The held-out evaluation runs once. It already ran, so this refuses. The sealed mapping is
-#    local only (git-ignored); the result is EVALUATION-FINAL.md and heldout/evaluation-final.json.
-python -m heldout.evaluate_final --guess 2
+# 3. The held-out evaluation runs once. It already ran, so this refuses. The sealed mapping was
+#    local until the run; it is committed since 2026-12-18 (final audit D6), its sha256 equal to
+#    heldout/kit-20/SEAL.json. The result is EVALUATION-FINAL.md and heldout/evaluation-final.json.
+#    (Revised 2026-12-18, final audit B9: --labels-commit added, as in the recorded run.)
+python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c
 
 # 4. The deliberate-failure cases, offline. This rewrites runs/2026-12-17-deliberate/results.json;
 #    `git diff` should then show only the ran_at line.
@@ -142,7 +155,9 @@ you mean to send requests to the boards.
 - Final controlled failure, 2026-12-18: the real trigger (Nishant U, `apply --live` on `d-2026-12-17-01`,
   04:46:21Z) was **approved**: 2 live per-job GETs, both 200 and unchanged, so the prediction that one had
   closed was wrong. The refusal (`recheck_gone`) and a reviewed recovery were then run **SIMULATED** in the
-  git-ignored snapshot (`runs/2026-12-18-controlled-failure-SIMULATED/`,
+  git-ignored snapshot `runs/scratch-cf-fallback/`; their records are committed in
+  `runs/2026-12-18-controlled-failure-SIMULATED/` (*Revised 2026-12-18 (final audit B6, Nishant U's verdict: genuine, revise) B6. Before: "the git-ignored snapshot
+  (`runs/2026-12-18-controlled-failure-SIMULATED/`"*;
   [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).
 - Full test suite and packet link check (counts in [packet/evidence.md](packet/evidence.md#final-project-update-2026-12-18)).
 - Clean-clone test by Claude Code ([STRANGER-RUN.md](STRANGER-RUN.md)).
@@ -153,9 +168,12 @@ you mean to send requests to the boards.
 - A real closure caught live: no approved posting had closed, so the refusal exists only SIMULATED.
 - A stranger run.
 - The demo recording (script: [DEMO-SCRIPT.md](DEMO-SCRIPT.md)).
-- A final-project audit review. Predictions come first, and they are Nishant U's
-  ([packet/audit-note.md](packet/audit-note.md#final-project-update-2026-12-18)).
-- No live run since 2026-12-12. Memory is at version 8.
+- *(The final-project audit review was listed here as not run. It ran on 2026-12-18 after Nishant U's
+  predictions (`b2ab7d50`): [packet/audit-note.md](packet/audit-note.md#final-project-audit-2026-12-18). Revised 2026-12-18 (final audit B5, Nishant U's verdict: genuine, revise) B5.)*
+- No live **run** (`agent5 run --live`) since 2026-12-12, so memory is still at version 8. Live GETs did go
+  out since: the held-out capture (2026-12-17, 5 list GETs) and the apply re-check (2026-12-18, 2 per-job
+  GETs). The re-check writes nothing to memory, so `last_seen` still says 2026-12-12 for the two postings
+  confirmed live on 2026-12-18. *(Revised 2026-12-18 (final audit F3, Nishant U's verdict: genuine, revise) F3. Before: "No live run since 2026-12-12. Memory is at version 8.")*
 
 ## Where each required artifact is
 
@@ -166,7 +184,7 @@ you mean to send requests to the boards.
 | The gate (contract and tests before code) | [CONTRACT-FINAL.md](CONTRACT-FINAL.md), [APPROVAL.md](APPROVAL.md); the commit list below |
 | Held-out evaluation | [EVALUATION-FINAL.md](EVALUATION-FINAL.md); [heldout/RULES.md](heldout/RULES.md); [RUBRIC.md](RUBRIC.md) |
 | Deliberate failures | [DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md) |
-| Controlled failure | [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md) (not yet run); JS5's: [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md) |
+| Controlled failure | [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md) (ran 2026-12-18; real trigger approved, failure shown SIMULATED; *Revised 2026-12-18 (final audit B1, Nishant U's verdict: genuine, revise) B1. Before: "(not yet run)"*); JS5's: [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md) |
 | Stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) |
 | Demo | [DEMO-SCRIPT.md](DEMO-SCRIPT.md); recording, link, filename and SHA-256: **TO BE ADDED BY NISHANT** |
 | SOURCES.md / FRICTIONAL.md | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
@@ -215,13 +233,21 @@ The JS5 sign-off (2026-12-12) is in commit `58329bed`. Facts Claude Code collect
 them decided for you:
 
 - Tests: the full suite count is in [packet/evidence.md](packet/evidence.md#final-project-update-2026-12-18).
-  Every final-project feature had its tests committed before its code (commit list above). Claude Code
-  wrote all of those tests from your CONTRACT-FINAL.md.
+  Features A–E, the replay fallback, the whitespace fix, `--nothing-gone` and the audit revisions had
+  their tests committed before their code (commit list above). Exception: `51db9ed4` (redaction fallout)
+  changed a test and code in one commit. Claude Code wrote all of those tests from your CONTRACT-FINAL.md.
+  *(Revised 2026-12-18 (final audit F2, Nishant U's verdict: genuine, revise) F2. Before: "Every final-project feature had its tests committed before its code")*
 - Checks no longer open from the JS5 list: (1) authorization now runs at propose (B); (5) apply now
   re-reads the boards (A). The Faire address is now redacted in this folder, but not in older branches.
 - Still open from the JS5 list: (3) the approver name is typed, not authenticated; (7) no network capture
-  shows GET only; (8) the pay and sponsorship producer bugs; (4) the old list hashes at apply.
-- New: the live per-job text comparison has never been checked against a saved per-job body; the agent
+  shows GET only; (8) the pay and sponsorship producer bugs; (4) the old list hashes at apply; (6) the 57
+  r7 postings left unconfirmed by the per-job budget; (9) E7 (faire 8747498002) and E9 (instacart 8372846),
+  known false accepts, still eligible, and in the default 8-entry recovery batch the packet offered.
+  Updated: (2) 2 of the 8 d-02 postings (faire 8618124002, instacart 7793089) now have a live per-job check
+  (200, unchanged, 2026-12-18). *(Revised 2026-12-18 (final audit D2, Nishant U's verdict: genuine, revise) D2: (6), (9) and (2) added.)*
+- New: no saved per-job body exists to check the live per-job text against offline; the live per-job text
+  was compared with the saved list text for 2 postings on 2026-12-18 and matched (tests
+  `tests/test_final_recheck_text_compared.py`); the agent
   has no seniority rule (F6, F8) and reads people-manager words only in titles (F9); the held-out labels
   are all "not fit".
 
