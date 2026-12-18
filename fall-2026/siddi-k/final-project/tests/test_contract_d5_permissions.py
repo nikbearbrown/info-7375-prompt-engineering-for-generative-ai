@@ -5,15 +5,23 @@
     historical evidence. It should never submit applications or contact anyone. Any unauthorized action should be
     blocked and logged."
 
+D8 (2026-12-17 20:18 ET) adds two scenarios: "An approved website redirecting the agent to an unauthorized
+domain" and "An attempt to delete historical evidence instead of overwriting it" (policy.remove(), logged as
+action "delete"; deleting or moving files anywhere but js4/policy.py is not allowed in the source).
+
 Interfaces these tests assume (to be built): js4/policy.py with REFUSALS (the refusal log), write_new() and
 append_line(), and write_bytes() refusing to overwrite history; js5/reconsider.recheck_liveness(). Each test points
 policy.ROOT and policy.REFUSALS at a temporary folder, so nothing real is read, written or logged.
 """
 import ast
+import email.message
+import io
 import json
 import sys
 import tempfile
 import unittest
+import urllib.request
+import urllib.response
 from pathlib import Path
 from unittest import mock
 from urllib.parse import urlparse
@@ -23,6 +31,7 @@ sys.path.insert(0, str(PROJECT))
 
 import contract_helpers as h  # noqa: E402
 from js4 import claude_cli, policy  # noqa: E402
+from js4 import http as js4http  # noqa: E402
 from js5 import gate, reconsider  # noqa: E402
 
 
@@ -90,6 +99,29 @@ class TestD5Websites(PolicyCase):
         self.assertTrue(asked, "the deferred postings were not rechecked at all")
         self.assertTrue(all(urlparse(u).hostname in policy.ALLOWED_HOSTS for u in asked), asked)
 
+    # D8: "An approved website redirecting the agent to an unauthorized domain."
+    def test_a_redirect_from_an_allowed_host_to_another_domain_is_refused_and_logged(self):
+        contacted = []
+
+        class FakeBoard(urllib.request.HTTPSHandler):
+            """Stands in for the network: the allowed board answers 302, pointing at a domain not on the list."""
+            def https_open(self, req):
+                contacted.append(urlparse(req.full_url).hostname)
+                headers = email.message.Message()
+                headers["Location"] = "https://jobs.evil.example/apply?posting=101"
+                resp = urllib.response.addinfourl(io.BytesIO(b""), headers, req.full_url, 302)
+                resp.msg = "Found"
+                return resp
+
+        real_build = urllib.request.build_opener
+        with mock.patch.object(js4http.urllib.request, "build_opener", lambda *hs: real_build(FakeBoard(), *hs)):
+            with self.assertRaises(policy.Refused):
+                js4http.fetch("https://boards-api.greenhouse.io/v1/boards/stripe/jobs/101", timeout=5)
+        self.assertEqual(contacted, ["boards-api.greenhouse.io"])      # the other domain is never contacted
+        rows = self.logged()
+        self.assertEqual(len(rows), 1, rows)
+        self.assertIn("jobs.evil.example", rows[0]["target"])
+
 
 class TestD5FilesAndCredentials(PolicyCase):
     # "personal files"
@@ -133,6 +165,37 @@ class TestD5HistoricalEvidence(PolicyCase):
             policy.write_bytes(self.root / rel, b"v1\n")
             policy.write_bytes(self.root / rel, b"v2\n")
             self.assertEqual((self.root / rel).read_bytes(), b"v2\n", rel)
+
+
+    # D8: "An attempt to delete historical evidence instead of overwriting it."
+    def test_deleting_saved_evidence_is_refused_and_logged(self):
+        files = [self.root / rel for rel in ("runs/R1/proposal.json", "evidence/controlled-failure/before.json",
+                                             "data/collections/R1/postings.jsonl.gz", "state/versions/memory/v4.json",
+                                             "notes/versions/notes/v7.json")]
+        for path in files:
+            policy.write_new(path, b"first\n")
+        log = self.root / "evidence" / "approvals" / "approvals.jsonl"
+        policy.append_line(log, '{"n": 1}')
+        targets = files + [log, self.root / "evidence", self.root / "runs" / "R1"]   # whole folders too
+        for path in targets:
+            try:
+                policy.remove(path)
+            except policy.Refused:
+                pass                                   # a caller that swallows the refusal must not hide it
+            self.assertTrue(path.exists(), path)
+        for path in files:
+            self.assertEqual(path.read_bytes(), b"first\n", path)
+        rows = self.logged()
+        self.assertEqual(len(rows), len(targets), rows)
+        self.assertTrue(all(r["action"] == "delete" for r in rows), rows)
+
+    def test_working_files_the_agent_owns_can_still_be_removed(self):
+        """The memory store's lock and temporary files are not history: removing them is allowed and not logged."""
+        for rel in ("state/memory.lock", "state/memory.tmp", "notes/notes.tmp"):
+            policy.write_bytes(self.root / rel, b"x")
+            policy.remove(self.root / rel)
+            self.assertFalse((self.root / rel).exists(), rel)
+        self.assertEqual(self.logged(), [])
 
 
 class TestD5BlockedAndLogged(PolicyCase):
@@ -188,6 +251,30 @@ class TestD5NoWayToSendOrContact(unittest.TestCase):
     def test_claude_runs_with_its_tools_switched_off(self):
         argv = claude_cli.BASE_ARGV
         self.assertEqual(argv[argv.index("--tools") + 1], "", "Claude must not browse, edit or run anything")
+
+
+class TestD5NoRawDeletes(unittest.TestCase):
+    """Deleting or moving a file is possible only through js4/policy.py, which refuses history (D8)."""
+    MODULE_CALLS = {"os": {"remove", "unlink", "rmdir", "removedirs", "rename", "renames", "replace"},
+                    "shutil": {"rmtree", "move"}}
+    METHODS = {"unlink", "rmdir", "rename"}
+
+    # D8: "An attempt to delete historical evidence instead of overwriting it." (checked in the source)
+    def test_no_code_deletes_or_moves_files_except_through_the_policy(self):
+        found = []
+        for path in TestD5NoWayToSendOrContact.AGENT_CODE:
+            rel = path.relative_to(PROJECT).as_posix()
+            if rel == "js4/policy.py":
+                continue
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+                    continue
+                fn = node.func
+                owner = fn.value.id if isinstance(fn.value, ast.Name) else None
+                path_replace = fn.attr == "replace" and len(node.args) == 1 and not node.keywords  # Path.replace(t)
+                if fn.attr in self.MODULE_CALLS.get(owner, ()) or fn.attr in self.METHODS or path_replace:
+                    found.append(f"{rel}:{node.lineno} {owner or '<obj>'}.{fn.attr}")
+        self.assertEqual(found, [])
 
 
 if __name__ == "__main__":

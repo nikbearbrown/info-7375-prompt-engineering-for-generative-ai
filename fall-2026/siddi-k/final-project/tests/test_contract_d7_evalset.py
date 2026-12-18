@@ -7,6 +7,9 @@
     suitable opportunities and how often it incorrectly rejects them. Please freeze both sets before implementation
     and keep the held-out cases separate from development and tuning."
 
+D8 (20:18 ET) adds: "I also want deferred suitable postings reported separately" and "ensure no tuning is based
+on its results" (a final held-out run after the agent's configuration changed is flagged).
+
 Interfaces these tests assume (to be built in js5/evalset.py):
     expected_outcome(label, liveness)      -> "propose" | "defer" | "refuse" | "not_propose"
     score(rows)                            -> counts and rates (rows: id, label, liveness, gate_status)
@@ -64,6 +67,15 @@ class TestD7Scoring(unittest.TestCase):
         self.assertEqual((s["found"], s["incorrectly_rejected"], s["held_for_a_person"]), (1, 0, 1))
         self.assertAlmostEqual(s["recall"], 0.5)
 
+    # D8: "I also want deferred suitable postings reported separately."
+    def test_deferred_suitable_postings_are_reported_separately_by_id(self):
+        s = evalset.score([row("A", "keep", "live", "propose"), row("B", "keep", "live", "defer"),
+                           row("C", "keep", "live", "escalate"), row("D", "keep", "live", "refuse")])
+        self.assertEqual(s["found_ids"], ["A"])
+        self.assertEqual(s["held_for_a_person_ids"], ["B", "C"])
+        self.assertEqual(s["incorrectly_rejected_ids"], ["D"])
+
+    # "measure how well the agent identifies suitable opportunities and how often it incorrectly rejects them"
     def test_proposing_a_skip_or_a_dead_or_unconfirmed_posting_is_a_false_keep(self):
         s = evalset.score([row("A", "skip", "live", "propose"), row("B", "keep", "gone", "propose"),
                            row("C", "keep", "unknown", "propose"), row("D", "skip", "live", "refuse")])
@@ -161,6 +173,21 @@ class TestD7FreezeAndSeparation(unittest.TestCase):
             for rel, digest in r["agent_config_sha256"].items():
                 self.assertRegex(digest, r"^[0-9a-f]{64}$", rel)
 
+    # D8: "Since you've already seen the held-out set, please document that limitation and ensure no tuning is
+    # based on its results."
+    def test_a_final_run_after_the_agent_changed_is_flagged(self):
+        """A held-out run after a changed or added configuration file is marked, so a tuned result can't pass as clean."""
+        first = evalset.load_set("heldout", "final")
+        self.assertEqual(first["final_run"]["number"], 1)
+        self.assertFalse(first["final_run"]["agent_changed_since_first_final_run"])
+        (self.root / "config" / "filter.v1.2.json").write_text('{"tuned": true}\n', encoding="utf-8")
+        second = evalset.load_set("heldout", "final")
+        self.assertEqual(second["final_run"]["number"], 2)
+        self.assertTrue(second["final_run"]["agent_changed_since_first_final_run"])
+        self.assertEqual(second["final_run"]["changed_files"], ["config/filter.v1.2.json"])
+        self.assertTrue(self.heldout_runs()[-1]["agent_changed_since_first_final_run"])
+
+    # "freeze both sets before implementation and keep the held-out cases separate from development and tuning"
     def test_the_agent_cannot_write_into_the_evaluation_sets(self):
         for rel in ("eval/heldout/LABELS.md", "eval/dev/postings.json", "eval/FROZEN.json"):
             with self.assertRaises(policy.Refused, msg=rel):
