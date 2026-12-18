@@ -48,7 +48,7 @@ def green_plan():
 
 
 def green():
-    from datasentry import green as g
+    import get_green as g            # data setup, like get_data.py: it downloads, so it lives outside datasentry/
     return g
 
 
@@ -169,7 +169,7 @@ class TestTheGreenGate(unittest.TestCase):
         kw = {k: v for k, v in self.e.kw().items() if k != "approved_dir"}
         res = final.score_after_approval(a, "green-2026-10", heldout_root=self.e.root, manifests=self.e.manifests,
                                          out=lambda *x, **y: None, approved_dir=self.e.approved, **kw)
-        self.assertEqual(res["total"], 5)
+        self.assertEqual(res["total"], len(green_plan()["plantings"]))      # the fake set's planting
         with self.assertRaises(final.Refused):
             final.score_after_approval(a, "green-2026-10", heldout_root=self.e.root, manifests=self.e.manifests,
                                        out=lambda *x, **y: None, approved_dir=self.e.approved, **kw)
