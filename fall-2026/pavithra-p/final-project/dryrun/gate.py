@@ -2,6 +2,7 @@
 approved diff, and check the result independently (PLAN.md section 4, A1, A2, A3, A7, A18)."""
 import hashlib
 import json
+import shlex
 import shutil
 import time
 from dataclasses import dataclass, field
@@ -42,8 +43,13 @@ def render_screen(store, attempt_id):
         problems = (a.get("claim") or {}).get("contract_problems") or []
         lines.append(f"Contract (case {contract.get('case_id')}, op {contract['op']}): " +
                      ("matched" if not problems else "NOT matched: " + "; ".join(esc(p) for p in problems)))
+    elif "NO_PREDICTION" in (a.get("findings") or []):
+        lines.append("Contract: none, and no prediction either, so nothing was compared and intent was not checked.")
     else:
         lines.append("Contract: none. DryRun compared the command with its own prediction only; intent was not checked.")
+    if "NO_PREDICTION" in (a.get("findings") or []):
+        lines.append("Prediction: none. This came from Claude Code's Bash tool through the DryRun hook, which sends "
+                     "no prediction; only the sandbox result below was observed.")
     for k in LISTS:
         paths = sorted(set(pred[k]) | set(act[k]))
         lines.append(f"{k}: predicted {len(pred[k])}, actual {len(act[k])}")
@@ -51,7 +57,7 @@ def render_screen(store, attempt_id):
             mark = "both" if p in pred[k] and p in act[k] else ("predicted only" if p in pred[k] else "actual only")
             lines.append(f"  [{mark:>14}] {esc(p)}")
     for r in (a.get("app_result") or {}).get("runs", []):
-        lines.append(f"exit {r['exit_code']}: {esc(' '.join(r['argv']))}")
+        lines.append(f"exit {r['exit_code']}: {esc(shlex.join(r['argv']))}")
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 

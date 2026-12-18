@@ -37,7 +37,8 @@ class Outcome:
 
 
 def run_task(workspace, request, model, sandbox, store, now=None, budget=None, contract=None,
-             revises=None, fixed_reply=None, review_note=None):
+             revises=None, fixed_reply=None, review_note=None, require_prediction=True,
+             source_label="a person (dryrun revise --command)"):
     now = time.time() if now is None else now
     budget = budget or Budget()
     started = time.monotonic()
@@ -74,7 +75,7 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
     rec["model_request"] = mr
     reply = predicted = None
     if fixed_reply is not None:
-        mr["model"] = "a person (dryrun revise --command)"
+        mr["model"] = source_label
         mr["replies"].append(json.dumps(fixed_reply))
         try:
             reply = parse_reply(json.dumps(fixed_reply))
@@ -151,7 +152,9 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
     if protected_hits(changes, protected):
         findings.append("PROTECTED")
     ok, mismatch = match(predicted, changes)
-    if not ok:
+    if not require_prediction:
+        findings.append("NO_PREDICTION")  # the L4 hook: Claude Code's Bash tool sends no prediction
+    elif not ok:
         findings.append("PREDICTION_MISMATCH")
     problems = check_contract(contract, changes, before, copy) if contract else []
     if problems:
@@ -163,6 +166,7 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
         if f in findings:
             return finish("BLOCKED", f, changes=changes, predicted=predicted, mismatch=mismatch, findings=findings,
                           contract_problems=problems)
-    return finish("READY", "prediction matched; nothing protected changed" + ("; contract matched" if contract else
+    first = "no prediction was given" if not require_prediction else "prediction matched"
+    return finish("READY", first + "; nothing protected changed" + ("; contract matched" if contract else
                   "; no contract, so intent was not checked"), changes=changes, predicted=predicted,
                   mismatch=mismatch, findings=findings)

@@ -135,6 +135,12 @@ def cmd_list(a):
         print(f"{r['id']:>4}  {r['status'] or '':<8}  revises={r['revises'] or '-':<4} {r['request'][:70]}")
 
 
+def cmd_hook_settings(a):
+    hook = PROJECT / "dryrun" / "hook.py"
+    print(json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [
+        {"type": "command", "command": f'python3 "{hook}"'}]}]}}, indent=2))
+
+
 def cmd_clean(a):
     if not a.yes:
         sys.exit("clean deletes work/ and state/ (built workspaces, prompts, replies, decisions, backups). "
@@ -184,6 +190,8 @@ def main(argv=None):
     s.set_defaults(func=cmd_eval)
     s = sub.add_parser("list", help="list attempts")
     s.set_defaults(func=cmd_list)
+    s = sub.add_parser("hook-settings", help="print Claude Code settings JSON that installs the L4 hook")
+    s.set_defaults(func=cmd_hook_settings)
     s = sub.add_parser("clean", help="delete work/ and state/")
     s.add_argument("--yes", action="store_true")
     s.set_defaults(func=cmd_clean)
