@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:02:18Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:13:09Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-183 links: 183 ok, 0 broken
+188 links: 188 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -55,10 +55,15 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | audit-note.md:98 | `../runs/2026-12-12-eval/authorization-check-f915046f.json` | ok | file |
 | audit-note.md:107 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
 | audit-note.md:109 | `../EVALUATION.md#disagreements-stated-plainly` | ok | section #disagreements-stated-plainly |
-| audit-note.md:221 | `../DELIBERATE-FAILURES.md` | ok | file |
-| audit-note.md:223 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
-| audit-note.md:225 | `../EVALUATION-FINAL.md` | ok | file |
-| audit-note.md:231 | `../README.md#sign-off--final-project` | ok | section #sign-off--final-project |
+| audit-note.md:219 | `review-final/README.md` | ok | file |
+| audit-note.md:219 | `review-final/prompt.md` | ok | file |
+| audit-note.md:220 | `review-final/reply.md` | ok | file |
+| audit-note.md:220 | `review-final/reply-raw.json` | ok | file |
+| audit-note.md:225 | `review-final/reply.md` | ok | file |
+| audit-note.md:302 | `../DELIBERATE-FAILURES.md` | ok | file |
+| audit-note.md:304 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| audit-note.md:306 | `../EVALUATION-FINAL.md` | ok | file |
+| audit-note.md:312 | `../README.md#sign-off--final-project` | ok | section #sign-off--final-project |
 | brief.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | brief.md:7 | `LINK-CHECK.md` | ok | file |
 | brief.md:13 | `../REGISTER.md#data` | ok | section #data, 1 quoted text(s) found |

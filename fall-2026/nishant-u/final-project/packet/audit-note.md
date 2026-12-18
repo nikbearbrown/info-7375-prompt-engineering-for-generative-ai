@@ -209,6 +209,77 @@ Written by Nishant U on 2026-12-18, committed alone before any review was run:
 - P2: The controlled failure is only simulated: the real trigger didn't fail. I expect this to be unfair.
 - P3: The agent doesn't check seniority or people-manager roles. I expect this to be fair.
 
+### Reviewer and what they looked at
+A fresh Claude session (`claude-opus-5-5`, session id `f98c7f18-8207-4432-bbe9-5cdf7fa408a2`), run by Claude
+Code on 2026-12-18 05:08:56–05:12:04Z, exactly as in JS5: `claude -p --tools ""` from a new, empty temporary
+folder, one prompt, no tools and no repository access. The prompt was the JS5 instruction followed by the full
+text of 19 files as committed at `b2ab7d50` (README.md, the 10 packet documents, CONTRACT-FINAL.md, RUBRIC.md,
+EVALUATION-FINAL.md, DELIBERATE-FAILURES.md, CONTROLLED-FAILURE-FINAL.md, REDACTION.md, STRANGER-RUN.md,
+heldout/RULES.md). The reply says "17 files"; the prompt held 19. It could read the predictions above.
+Records: [review-final/README.md](review-final/README.md), [review-final/prompt.md](review-final/prompt.md),
+[review-final/reply.md](review-final/reply.md) (unedited), [review-final/reply-raw.json](review-final/reply-raw.json).
+
+### Findings
+The reviewer's 41 findings, in its order and with its labels (its section F had three unlabelled bullets,
+numbered F1–F3 here). The short wording is Claude Code's summary; the full text is in
+[review-final/reply.md](review-final/reply.md). None has been checked against the code or records yet. The
+last two columns are Nishant U's.
+
+| # | Finding (short) | Where | My verdict | What I'll do |
+|---|---|---|---|---|
+| A1 | Claude Code did approve and apply (dry run, SIMULATED fallback and recovery, F10 fixture), but the action map says it did not | packet/action-surface-map.md final update; CONTROLLED-FAILURE-FINAL.md; DELIBERATE-FAILURES F10 |  |  |
+| A2 | The "genuine fits" table lists postings Nishant U refused on 12-18 as more than 3 years; most rows are Senior/Staff, not fits under RUBRIC | EVALUATION-FINAL.md Genuine fits; CONTROLLED-FAILURE-FINAL.md batch table |  |  |
+| A3 | faire 8660923002 refused as too senior, but faire 8618124002 (same title) approved twice; no record of what the page showed; no opens | CONTROLLED-FAILURE-FINAL.md batch table, step 7 |  |  |
+| A4 | CONTRACT-FINAL was not "before any new code": capture, kit and redaction-fix code commits precede `0b41e182` | CONTRACT-FINAL.md header; README.md |  |  |
+| A5 | Real `apply` accepts `--recheck-replay`; with `--nothing-gone` the re-check passes with no live request; no guard stated | README.md What it is; packet/plan.md; packet/gates.md |  |  |
+| A6 | "Text was compared" is inferred from a missing `note`; no test shows `same` requires a text comparison | CONTROLLED-FAILURE-FINAL.md Results, step 5 |  |  |
+| A7 | "The endpoint returns 404 for closed postings" reverses JS5's open gap (404 = closed or moved?) | CONTROLLED-FAILURE-FINAL.md step 8 |  |  |
+| A8 | "Labelled blind" overstated: company names shown, group C from development memory, Claude saw the 35-kit, no transcript for RUBRIC's claude.ai claim | README.md item E; packet/plan.md H4 |  |  |
+| A9 | JS5 transfer reflection credits a per-job 404 check at apply; gates.md says it was a fingerprint mismatch; no correction note | packet/transfer-reflection.md The decision |  |  |
+| B1 | Controlled failure still called "not yet run" | README.md artifact table; packet/transfer-reflection.md Records |  |  |
+| B2 | Artifact page says no final-project shortlist approved; `approved/d-2026-12-17-01.md` exists | packet/artifact.md final update |  |  |
+| B3 | Gates says per-job text unconfirmed, then reports it matched; README sign-off omits the 2 live comparisons | packet/gates.md final update; README.md sign-off |  |  |
+| B4 | Data boundary says review-page records don't exist and stay on the laptop; three exist, two committed | packet/data-boundary.md final table |  |  |
+| B5 | Audit note has the predictions and also "Predictions: TO BE WRITTEN"; README lists them as not done; no hash | packet/audit-note.md; README.md |  |  |
+| B6 | README calls `runs/2026-12-18-controlled-failure-SIMULATED/` the git-ignored snapshot; it is committed | README.md What ran |  |  |
+| B7 | README drops "for how long" from the review page; every `views` field is empty, so duration capture is unshown | README.md item C; CONTRACT-FINAL item 3 |  |  |
+| B8 | Re-check ceiling "at most 7" for 6 GH + 2 Ashby ignores the retry (8) | packet/action-surface-map.md final |  |  |
+| B9 | Evaluation command differs: `--labels-commit 37d9ce5c` in evidence, absent in README and plan | packet/evidence.md; README.md step 3; packet/plan.md H5 |  |  |
+| B10 | Check order (FILTER first) contradicts rows attributed to `location` first and F1's liveness-first | EVALUATION-FINAL.md breakdown; DELIBERATE-FAILURES F1, F2 |  |  |
+| C1 | A default 8-entry, Greenhouse-heavy batch exceeds W-GH's 6 checks and is always refused `unverified`; the offered recovery batch was such a batch | packet/plan.md final; CONTROLLED-FAILURE-FINAL.md recovery decision |  |  |
+| C2 | Entries outside the chosen budget (14 of 16, 14 of 15) were not deferred; repeats JS5 B3 | CONTROLLED-FAILURE-FINAL.md |  |  |
+| C3 | The 48-hour expiry bounds proposal age, not data age (12-18 proposal on 12-12 data) | packet/plan.md; packet/gates.md |  |  |
+| C4 | `purpose="heldout-transfer"` and "one capture only" are conventions, not code controls | heldout/RULES.md; README.md |  |  |
+| C5 | No document says whether PAUSE stops the re-check, review-page or capture | packet/gates.md; README.md |  |  |
+| C6 | The propose-time authorization skip is tested on one exact phrase, presented as general | README.md item B; DELIBERATE-FAILURES F5 |  |  |
+| D1 | Whether the redacted address is still in this branch's history (ancestry of `58329bed`) is unshown | REDACTION.md; README.md |  |  |
+| D2 | "Still open from JS5" omits the 57 unconfirmed r7 postings and E7/E9 (both in the default recovery batch) | README.md sign-off facts |  |  |
+| D3 | Clean-clone test ran at `824aaa5a`, before the controlled-failure and `--nothing-gone` commits; step 6 now gives 16, not 22 | README.md; STRANGER-RUN.md |  |  |
+| D4 | The 600-test run and 183-link check carry no commit hash; repeats JS5 B5 | packet/evidence.md final table |  |  |
+| D5 | Dry-run evidence was deleted; the pre-fix false `changed: title` rests on Claude Code's account | CONTROLLED-FAILURE-FINAL.md dry run; packet/evidence.md |  |  |
+| D6 | Held-out verdicts can't be re-derived by a reviewer (sealed mapping local, evaluate refuses a rerun) | heldout/RULES.md; STRANGER-RUN.md |  |  |
+| D7 | Prediction says "the 8 approved jobs" before any approval; the test then ran on 2 postings chosen afterwards; narrowing not counted as a change | CONTROLLED-FAILURE-FINAL.md Prediction; README.md commit list |  |  |
+| D8 | "Memory holds 100 and 18" has no command or record behind it | README.md pitch table |  |  |
+| D9 | No final-project report for brief Success 2; Success 1 not rewritten for the re-check | packet/brief.md |  |  |
+| E1 | Held-out design could not test the guessed borderline AI/ML disagreements: 16 of 20 were title rejects; only the title filter was tested | EVALUATION-FINAL.md; CONTRACT-FINAL item 4; README.md item E; packet/brief.md |  |  |
+| E2 | No held-out posting tested seniority or people management, the known error modes (F6, F8, F9) | EVALUATION-FINAL.md; DELIBERATE-FAILURES.md |  |  |
+| E3 | The agent never defers; RUBRIC's "unknown" never used; JS5 B10 carried forward silently | EVALUATION-FINAL.md; RUBRIC.md |  |  |
+| E4 | Pre-mortem doesn't record the new unpredicted failure modes (A5, C1, A3) | packet/pre-mortem.md final |  |  |
+| F1 | Step 5 still asks "whether you take this path"; it never applied, so "not applicable" | CONTROLLED-FAILURE-FINAL.md step 5 |  |  |
+| F2 | "Every feature had its tests committed before its code", but `51db9ed4` changed test and code together | README.md sign-off |  |  |
+| F3 | "No live run since 2026-12-12" is ambiguous: live GETs on 12-17 and 12-18; re-check results not written to memory | README.md |  |  |
+
+The reviewer's own "most important to fix first": A1, A5, A2 and A3, C1, A4, D1.
+
+### Which of my predictions came up
+- **P1** (held-out test weak, all "not fit"): **came up**, as E1 (the design could test only the title
+  filter) and E2 (no held-out posting tested seniority or people management). A2 goes further: it says the
+  "genuine fits" table shown beside the held-out set is itself mostly not fits under the rubric.
+- **P2** (controlled failure only simulated): **did not come up as stated.** No finding objects that the
+  failure was SIMULATED. Related: D7 (the test was narrowed from 8 to 2 postings after the prediction), A5
+  (the replay path can satisfy the re-check), A1 (Claude Code ran the SIMULATED applies).
+- **P3** (no seniority or people-manager check): **came up**, as E2, and indirectly in A2 and A3.
+
 ## Final project update (2026-12-18)
 
 *Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
