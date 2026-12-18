@@ -26,7 +26,9 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 ## Toolchain
 - Node.js 22 LTS (developed on v22.16.0), npm 10
 - git
-- (planned) TypeScript, tsx, vitest, zod — pinned in `package.json` once added
+- Pinned in `package.json` / `package-lock.json`: typescript 7.1.2, tsx 4.23.16, vitest 5.1.2,
+  zod 4.6.7, prettier 3.10.3, @types/node 22.20.8
+- Style: Prettier (`.prettierrc.json`: single quotes, width 100), TypeScript `strict` mode
 - No LLM API key or local model: all runs use the deterministic `ScriptedModel` (fixture output)
 
 ## Commands
@@ -37,6 +39,7 @@ _To be added in Phase 2. Planned: `npm ci`, `npm test`, `npm run agent -- --mail
 
 ## Layout
 ```
+gate/        my short-version gate answers (written before any implementation)
 packet/      the ten Chapter 15 documents
 src/         agent code
 tests/       contract and unit tests (written before the code)

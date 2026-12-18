@@ -79,3 +79,29 @@ Where things stand right now:
   dev/held-out split, then the contract and failing tests, and commit before any code.
 - Still to do myself: set up my own GitHub repo and confirm I can push; ask
   someone to do the stranger run on Sunday 2026-12-20.
+
+---
+
+## 2026-12-18 (later) — Chapter 15 read in full; plan changed; toolchain set up
+
+**What happened:**
+- Claude downloaded and read the whole of `chapters/15-supervised-capstone.md` (the earlier fetch
+  had been cut off). It says the gate is the student's: "Claude can sharpen this gate, but it
+  cannot write it for you." The plan before this had Claude drafting the six gate documents.
+  **Changed:** I answer the gate questions in `gate/gate-short-version.md` in my own words; the
+  packet documents are built from my answers.
+- Claude listed where the sources disagree (transcripts stay local vs. "preserve the transcript";
+  Python in the lesson vs. any language in the brief; `pre-mortem` naming) and resolved each in
+  favor of the final-project brief.
+- Committed my FRICTIONAL/README text as `0dd5750`.
+- Toolchain installed (versions pinned): typescript 7.1.2, tsx 4.23.16, vitest 5.1.2, zod 4.6.7,
+  prettier 3.10.3, @types/node 22.20.8. No agent code yet.
+- Claude could not open the AI-policy video (YouTube returned only the page shell).
+  ✍️ YOU: when you watched it, and anything it added.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Claude wrote the gate **questions**; the answers are mine.
+- ✍️ YOU
+
+**Next step:** answer `gate/gate-short-version.md`, decide who writes the test code, then fixtures
+and the frozen held-out split.

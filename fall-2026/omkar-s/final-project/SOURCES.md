@@ -13,9 +13,23 @@
 - 2026-12-18 — Claude Code (model: Claude Opus 5.5): summarized the assignment and course
   pages into a requirements list; proposed project options, an ordering of the work, and
   the repo layout; drafted the factual parts of FRICTIONAL.md and these stubs.
+- 2026-12-18 — Claude Code (Opus 5.5): set up `package.json`, `tsconfig.json`, `.prettierrc.json`
+  and installed the dependencies above; wrote the **questions** in `gate/gate-short-version.md`
+  (the answers are mine).
 
 ## Third-party code and licenses
-None yet. (Dependencies and their licenses are listed here once added.)
+npm packages (installed 2026-12-18, versions pinned; licenses read from each package's `package.json`):
+
+| Package | Version | License | Use |
+|---|---|---|---|
+| zod | 4.6.7 | MIT | runtime schema validation of tool calls |
+| typescript | 7.1.2 | Apache-2.0 | type checking (dev) |
+| tsx | 4.23.16 | MIT | run TypeScript directly (dev) |
+| vitest | 5.1.2 | MIT | tests (dev) |
+| prettier | 3.10.3 | MIT | formatting (dev) |
+| @types/node | 22.20.8 | MIT | Node type definitions (dev) |
+
+This project's own code: MIT (see `package.json`).
 
 ## Data
 All mailbox, contact, and calendar data is synthetic and written for this project. No real
