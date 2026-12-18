@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:26:17Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:31:35Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-193 links: 193 ok, 0 broken
+196 links: 196 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -125,7 +125,10 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | evidence.md:67 | `../runs/2026-12-18-controlled-failure-SIMULATED/LABEL.md` | ok | file |
 | evidence.md:69 | `LINK-CHECK.md` | ok | file |
 | evidence.md:70 | `../STRANGER-RUN.md` | ok | file |
-| evidence.md:76 | `../EVALUATION-FINAL.md` | ok | file |
+| evidence.md:71 | `review-final/README.md` | ok | file |
+| evidence.md:71 | `audit-note.md#final-project-audit-2026-12-18` | ok | section #final-project-audit-2026-12-18 |
+| evidence.md:72 | `../runs/2026-12-18-audit-checks/output.txt` | ok | file |
+| evidence.md:80 | `../EVALUATION-FINAL.md` | ok | file |
 | gates.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | gates.md:6 | `../APPROVAL.md#approval--job-search-agent-5-nishant-u` | ok | section #approval--job-search-agent-5-nishant-u |
 | gates.md:11 | `../APPROVAL.md#amendments` | ok | section #amendments, 1 quoted text(s) found |

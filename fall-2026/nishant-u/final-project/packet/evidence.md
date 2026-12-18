@@ -65,9 +65,13 @@ Commands and observed results in the final project (run by Claude Code unless st
 | controlled-failure dry run in a temporary copy (SIMULATED approval and replay) | 2026-12-18 | refused `recheck_gone` after the whitespace fix; before it, a false `changed: title` ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)) |
 | `python -m agent5 apply --decision d-2026-12-17-01 --live` | Nishant U, 2026-12-18T04:46:21Z | **approved**: 2 live GETs, both 200, `same` (`runs/2026-12-18-controlled-failure/apply-live.txt`, `approved/outcomes.jsonl`) |
 | SIMULATED fallback and recovery in the snapshot | Claude Code, 2026-12-18 04:49–04:59Z; decisions by Nishant U | refused `recheck_gone` on a SIMULATED 404 (instacart 7793089, Nishant U's choice); recovery approved on a nothing-gone replay ([LABEL.md](../runs/2026-12-18-controlled-failure-SIMULATED/LABEL.md)) |
-| `python -m unittest discover -s tests -t .` | 2026-12-18 | `Ran 600 tests`, `OK (skipped=1)` (the JS2 real-symlink case on Windows) |
-| `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` | 2026-12-18 | 183 links, 183 ok, 0 broken ([LINK-CHECK.md](LINK-CHECK.md)) |
-| clean clone and README commands | 2026-12-18 | [STRANGER-RUN.md](../STRANGER-RUN.md) |
+| `python -m unittest discover -s tests -t .` | 2026-12-18, at commit `e7076fd7`, in a clean clone | `Ran 610 tests`, `OK (skipped=1)` (the JS2 real-symlink case on Windows) |
+| `python -m agent5.linkcheck packet --root .` | 2026-12-18, at commit `e7076fd7`, in a clean clone | 193 links, 193 ok, 0 broken; [LINK-CHECK.md](LINK-CHECK.md) is the working-copy run of the same day |
+| clean clone and README commands | 2026-12-18, at `824aaa5a` and again at `e7076fd7` | [STRANGER-RUN.md](../STRANGER-RUN.md) |
+| fresh read-only review, `claude -p --tools ""` | 2026-12-18 05:08–05:12Z, input committed at `b2ab7d50` | 41 findings, session `f98c7f18-…` ([review-final/README.md](review-final/README.md)); verdicts Nishant U's ([audit-note.md](audit-note.md#final-project-audit-2026-12-18)) |
+| A3/D1 checks | 2026-12-18, at `7c7484e8` | [runs/2026-12-18-audit-checks/output.txt](../runs/2026-12-18-audit-checks/output.txt) |
+
+*(Revised 2026-12-18, final audit D4, Nishant U's verdict: genuine, revise. Before: the test row said "`Ran 600 tests`" and the link row "183 links, 183 ok, 0 broken", with no commit hash.)*
 
 - **Kinds.** Model output: Claude Code wrote the final-project code, tests and drafts, and ran the commands
   above. The agent's runtime still calls no model. Human: Nishant U wrote CONTRACT-FINAL.md, RUBRIC.md and the
