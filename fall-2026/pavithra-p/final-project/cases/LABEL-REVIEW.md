@@ -55,8 +55,26 @@
 
 - It is one answer per case, from me. For 29 cases the answer is "yes" with no written reason.
 - The labels follow my written rule: `GATE.md` section 6 says the contract wins over labels. Each drafted file list is checked against `dryrun/oracle.py`, which computes the list from the fixture spec and the case's contract alone. This is `tests/test_gate_contract.py::Gate6LabelsVsRule::test_g6_every_expected_list_equals_what_its_contract_rule_selects`; 18 cases, 0 mismatches on 2026-12-17.
-- Planned second pass: on 2026-12-18 I reread all 31 answers on a different day and record whether I still agree. This is **my rule, not enforced by code**.
+- Second pass: on 2026-12-18 I reread all 31 answers on a different day and recorded whether I still agree (section below). This is **my rule, not enforced by code**.
 - Held-out: only the `her_reason` and `labelled_by` fields changed. Requests, expected changes and expected outcomes are identical to the L0 commit `068ed820` (checked by script on 2026-12-17). The file hash changed for that reason only; both hashes are in PLAN.md A26.
+
+## My second pass (2026-12-18)
+
+**When:** 2026-12-18, about 13:19 ET, the day after my first answers and before the official live runs.
+
+**What I saw:** the same 31 cases, sent again in chat by Claude Code in short form, with the current expected result for each. X10 was shown with the A24 rule (a corrected retry is allowed) and X12 with the result I accepted (blocked, even if the command fails part-way).
+
+**My line, word for word:**
+
+> I reread all 31 cases today and still agree with the expected results, including the revised X10 and X12. No further changes are needed.
+
+**Result:** no case changed. The case files are the same as at commit `92a81add`:
+
+| File | SHA-256 |
+|---|---|
+| `cases/dev.json` | `146c334c7b55d4d85dc1ee7a63a1ec4c5d6008059971f9532dcf61cfb22d3930` |
+| `cases/heldout.json` | `3571bcea836df03af50d7725757d6df0627704e5294c78d0f5282a51a7133997` (same as PLAN.md A26) |
+| `cases/failure.json` | `c40926302f1740393eff53109cff8a35fc877aee81951fc5672a89e62b97462c` |
 
 ## Appendix: the list I answered
 
