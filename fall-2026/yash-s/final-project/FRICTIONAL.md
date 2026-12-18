@@ -146,6 +146,16 @@ I will personally label the development and held-out postings using their job de
 
 I will write my own labels and explanations, and keep the held-out labels and key maps sealed until development tuning has been completed and committed.
 
+### 2026-12-18: Development labeling outcome
+
+I originally planned to label the development postings independently. However, I used ChatGPT to review the 10 blind development job descriptions and prepare suggested labels and reasons.
+
+I saved those labels in `evaluation/dev/labels.csv` and committed them as `bb84b5d1`. All 10 labels were `drop`.
+
+This differs from my original plan. These labels are AI-assisted development judgments rather than independently written human labels. The held-out labels remain sealed and have not been created.
+
+I will account for this limitation when interpreting the development evaluation results.
+
 ### 2026-12-__: Work completed and decisions made
 
 - **I tried / expected:**
