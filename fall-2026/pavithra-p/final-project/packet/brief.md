@@ -10,7 +10,7 @@ AI helpers suggest shell commands, and reading a command is not the same as know
 
 - *Mine (GATE.md §1):* "DryRun is for developers who use AI-generated shell commands without fully understanding their consequences."
 - Owner and decider: me. *Mine (GATE.md §1):* "I approve, refuse or defer the action."
-- Who else is affected: *[to be written by me]*
+- Who else is affected: *mine (2026-12-18):* "Other developers or teammates whose files or shared projects could be affected by incorrect commands."
 
 ## What success looks like
 
@@ -23,7 +23,7 @@ AI helpers suggest shell commands, and reading a command is not the same as know
 - From my October pitch brief: "Out: network calls, outside services, databases, remote servers." and "A reviewer could fairly conclude: I can build a checking layer around an AI and measure how often it is wrong. **Not:** that DryRun makes commands safe."
 - *Mine (GATE.md §5):* "It must never claim that a command is universally safe or that sandbox results guarantee identical host behavior."
 - Not for real folders: *mine (GATE.md §1)*, "Only synthetic files are allowed." Enforced in code (PLAN.md A17).
-- What else it is not for: *[to be written by me]*
+- *Mine (2026-12-18):* "DryRun is not for production systems, real personal files, or unrestricted command execution."
 
 ## Decision scope
 
@@ -31,7 +31,7 @@ DryRun decides nothing about the real folder by itself. Python decides whether a
 
 ## What would make it inappropriate
 
-*[to be written by me]*
+*Mine (2026-12-18):* "It would be a bad idea to use DryRun on sensitive data, critical systems, or when nobody can properly review the proposed changes."
 
 ## Changed since the pitch (October) and the film (November)
 
