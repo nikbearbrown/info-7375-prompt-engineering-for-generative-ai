@@ -149,11 +149,14 @@ def consume(path, text):
         f.write(text.encode("utf-8"))
 
 
-def render(proposal, decision, now):
+def render(proposal, decision, now, recheck_replay=None):
     fp = fingerprint(proposal)
+    sim = ([f"**SIMULATED: the re-check was served from the replay manifest `{recheck_replay}`, not a live re-check. "
+            "This is not a real shortlist.** (final audit A5, 2026-12-18)", ""] if recheck_replay else [])
     lines = [
-        f"# Approved shortlist {decision['decision_id']}",
+        f"# Approved shortlist {decision['decision_id']}" + (" (SIMULATED)" if recheck_replay else ""),
         "",
+        *sim,
         "The shortlist for Nishant U to act on. The agent never applies, emails, messages or logs in;",
         "nothing here is sent by the agent.",
         "",
@@ -175,8 +178,9 @@ def render(proposal, decision, now):
     return "\n".join(lines)
 
 
-def write_approved(root, proposal, decision, now):
-    """Write approved/<decision_id>.md once, only if check() returns nothing at this moment."""
+def write_approved(root, proposal, decision, now, recheck_replay=None):
+    """Write approved/<decision_id>.md once, only if check() returns nothing at this moment. With
+    recheck_replay (a manifest path), the file and its record are labelled SIMULATED (final audit A5)."""
     reasons = check(proposal, decision, now, root)
     if reasons:
         raise GateRefused(reasons)
@@ -186,17 +190,19 @@ def write_approved(root, proposal, decision, now):
     if path.resolve().parent != folder.resolve():
         raise GateRefused(["decision_id"])
     try:
-        consume(path, render(proposal, decision, now))
+        consume(path, render(proposal, decision, now, recheck_replay))
     except FileExistsError:
         raise GateRefused(["used"])
     _append(root, {"outcome": "approve", "at": now.isoformat(), "fingerprint": fingerprint(proposal),
                    "decision_id": decision["decision_id"], "approver": decision["approver"],
-                   "simulated": bool(decision.get("simulated")), "file": f"approved/{path.name}"})
+                   "simulated": bool(decision.get("simulated")) or bool(recheck_replay),
+                   "recheck_mode": "replay" if recheck_replay else "live", "file": f"approved/{path.name}"})
     return path
 
 
 def log_apply(root, now, decision_id, result, reasons, fresh_fingerprint=None, recorded_fingerprint=None,
-              proposal_fingerprint=None, fresh_batch_keys=(), approver=None, recheck=None):
+              proposal_fingerprint=None, fresh_batch_keys=(), approver=None, recheck=None,
+              simulated=False, recheck_mode=None):
     """Append one "apply" record for every apply attempt, approved or refused (added 2026-12-12 after the
     controlled failure, whose refusal was only printed). Not a refusal of any key, not a revocation."""
     _aware(now)
@@ -205,7 +211,8 @@ def log_apply(root, now, decision_id, result, reasons, fresh_fingerprint=None, r
     rec = {"outcome": "apply", "result": result, "at": now.isoformat(), "decision_id": decision_id,
            "reasons": list(reasons), "fresh_fingerprint": fresh_fingerprint,
            "recorded_fingerprint": recorded_fingerprint, "proposal_fingerprint": proposal_fingerprint,
-           "fresh_batch_keys": list(fresh_batch_keys), "approver": approver}
+           "fresh_batch_keys": list(fresh_batch_keys), "approver": approver,
+           "simulated": bool(simulated), "recheck_mode": recheck_mode}   # final audit A5: replay = SIMULATED
     if recheck is not None:
         rec["recheck"] = recheck           # CONTRACT-FINAL.md item 1: the live re-check, per posting
     _append(root, rec)

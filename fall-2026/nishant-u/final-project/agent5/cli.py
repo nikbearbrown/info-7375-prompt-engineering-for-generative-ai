@@ -100,12 +100,16 @@ def cmd_apply(a):
     "The approved batch is no longer valid. Require a fresh review and approval." The gate runs first, so a
     gate refusal sends no request. Without --live or --recheck-replay, apply refuses (recheck_required)."""
     now = _now(a.now)
+    # Final audit A5 (2026-12-18): a re-check served from a replay manifest is SIMULATED, and every record,
+    # printed result and shortlist of that apply says so. A live re-check is not labelled.
+    mode = "live" if a.live else ("replay" if a.recheck_replay else None)
+    sim = dict(simulated=mode == "replay", recheck_mode=mode)
     if not gate.safe_id(a.decision):
-        gate.log_apply(a.root, now, a.decision, "refused", ["decision_id"])
+        gate.log_apply(a.root, now, a.decision, "refused", ["decision_id"], **sim)
         sys.exit(f"refused: decision {a.decision!r} is not a safe file name")
     rec = gate.approved_dir(a.root) / "decisions" / f"{a.decision}.json"
     if not rec.is_file():
-        gate.log_apply(a.root, now, a.decision, "refused", ["no_decision"])
+        gate.log_apply(a.root, now, a.decision, "refused", ["no_decision"], **sim)
         sys.exit(f"refused: no recorded decision {a.decision!r} (run approve first)")
     decision = _load(rec)
     run_dir = Path(a.root) / "runs" / decision["run_id"]
@@ -116,7 +120,7 @@ def cmd_apply(a):
         decision["budget"])
     log = dict(fresh_fingerprint=gate.fingerprint(fresh), recorded_fingerprint=decision.get("fingerprint"),
                proposal_fingerprint=decision.get("proposal_fingerprint"),
-               fresh_batch_keys=[x["key"] for x in fresh["entries"]], approver=decision.get("approver"))
+               fresh_batch_keys=[x["key"] for x in fresh["entries"]], approver=decision.get("approver"), **sim)
     reasons = gate.check(fresh, decision, now, a.root)
     if not reasons and not (a.live or a.recheck_replay):
         gate.log_apply(a.root, now, a.decision, "refused", ["recheck_required"], **log)
@@ -133,22 +137,22 @@ def cmd_apply(a):
         log["recheck"] = r
         if not r["ok"]:
             gate.log_apply(a.root, now, a.decision, "refused", r["reasons"], **log)
-            _print({"outcome": "refused by the live re-check", "message": r["message"], "reasons": r["reasons"],
+            _print({"outcome": "refused by the live re-check", **sim, "message": r["message"], "reasons": r["reasons"],
                     "entries": [{k: x.get(k) for k in ("key", "result", "http_status", "changed", "detail")}
                                 for x in r["entries"] if x["result"] != "same"],
                     "decision": str(rec.relative_to(a.root)), "at": now.isoformat(),
                     "logged": "approved/outcomes.jsonl"})
             sys.exit(1)
     try:
-        path = gate.write_approved(a.root, fresh, decision, now)
+        path = gate.write_approved(a.root, fresh, decision, now, a.recheck_replay)
     except gate.GateRefused as e:
         gate.log_apply(a.root, now, a.decision, "refused", e.reasons, **log)
-        _print({"outcome": "refused by the gate", "reasons": e.reasons, "decision": str(rec.relative_to(a.root)),
+        _print({"outcome": "refused by the gate", **sim, "reasons": e.reasons, "decision": str(rec.relative_to(a.root)),
                 "fresh_fingerprint": log["fresh_fingerprint"], "recorded_fingerprint": log["recorded_fingerprint"],
                 "fresh_batch_keys": log["fresh_batch_keys"], "at": now.isoformat(), "logged": "approved/outcomes.jsonl"})
         sys.exit(1)
     gate.log_apply(a.root, now, a.decision, "approved", [], **log)
-    _print({"outcome": "approved", "file": str(Path(path).relative_to(a.root)),
+    _print({"outcome": "approved", **sim, "file": str(Path(path).relative_to(a.root)),
             "fingerprint": decision["fingerprint"], "at": now.isoformat(), "logged": "approved/outcomes.jsonl"})
 
 
