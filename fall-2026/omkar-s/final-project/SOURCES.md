@@ -16,6 +16,15 @@
 - 2026-12-18 — Claude Code (Opus 5.5): set up `package.json`, `tsconfig.json`, `.prettierrc.json`
   and installed the dependencies above; wrote the **questions** in `gate/gate-short-version.md`
   (the answers are mine).
+- 2026-12-18 — Gate: Claude listed options for the open design questions; I chose among them. Claude
+  pointed out that the approval hash check could not catch the injection; I fixed my prediction.
+- 2026-12-18 — Claude arranged my gate answers into the six packet documents (`packet/`).
+- 2026-12-18 — Claude wrote the dev and failure fixtures (`fixtures/dev`, `fixtures/failures`) and the
+  fixture format; a separate Claude subagent wrote the held-out set (`fixtures/heldout`), which the
+  implementing session did not read.
+- 2026-12-18 — Claude drafted `src/contract.ts` (types and signatures only) and the vitest tests in
+  `tests/` from my test list. I had not reviewed the assertions line by line before
+  implementation started (I delegated the open choices to Claude; see gate Revision 2).
 
 ## Third-party code and licenses
 npm packages (installed 2026-12-18, versions pinned; licenses read from each package's `package.json`):

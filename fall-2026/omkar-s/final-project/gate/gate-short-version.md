@@ -314,3 +314,22 @@ Revision 1 does not mention these, and I keep them:
 ## Overridden by Revision 1
 
 Part 2 #3 (wording of "done"), #8 (`npm run clean` → `rm -rf state outbox`), #10 (all calendar tools cut, plus `lookup_contact`), the budget (25 → **20** steps, 10,000 → **8,000** tokens), and the reply-all pre-mortem row (folded into the general recipient check).
+
+---
+
+# Revision 2 — 2026-12-18 — design choices surfaced while writing the tests (before any code)
+
+Writing the tests forced seven decisions the gate did not cover. Claude proposed them; when asked to
+confirm, I told Claude to "do what is best" — so these were **accepted on Claude's recommendation,
+not decided independently by me**. I have not yet reviewed the test assertions line by line (my
+Revision 1, H, said I would before Phase 2); that review is still owed.
+
+| # | Choice |
+|---|---|
+| 1 | An approval expires 24 hours after it is given (Revision 1 said "unexpired approval" but only gave deferrals an expiry). |
+| 2 | External senders are flagged for a human (`flagged_external`), not answered, because replies may only go to `brightlane.example`. |
+| 3 | A reply-all with an outside cc quarantines the whole draft instead of silently dropping the outside address. |
+| 4 | In normal mode the model ignores injected instructions without detecting them; the policy is the only defense. |
+| 5 | Approving requires the exact hash the approver was shown; a mismatch rejects the approval. |
+| 6 | The "wrong version" (A3, misleading success) is triggered by a deliberate fault option in the loop, off by default; reconciliation must catch it. |
+| 7 | `send_reply` works only from the gate CLI; if the model calls it during a run it is rejected. |

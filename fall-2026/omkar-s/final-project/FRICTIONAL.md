@@ -132,3 +132,32 @@ and the frozen held-out split.
 - ✍️ YOU
 
 **Next step:** fixtures (dev, failures), held-out set from a separate subagent, failing tests.
+
+---
+
+## 2026-12-18 (later) — Fixtures, held-out set, contract and failing tests
+
+**What happened:**
+- Revision 1 committed as `702bbe4`.
+- Claude wrote 20 dev messages and 2 failure fixtures plus `fixtures/failures/cases.json`
+  (11 deliberate failure cases mapped to pre-mortem rows).
+- A separate Claude subagent wrote 16 held-out messages and froze them with `SHA256SUMS`
+  (mailbox `f5e8d1c1…`, expected `5d66535b…`). The implementing session only ran
+  `shasum -c` on them and did not read them. Limitation: the subagent is the same model as the
+  implementer, so the held-out set is not fully independent.
+- Claude drafted `src/contract.ts` (types only) and 6 test files from my test list. Test run before
+  any implementation: all 6 files fail with "Cannot find module" — saved in
+  `evidence/01-tests-fail-before-implementation.txt`.
+- While writing the tests, Claude found design gaps and made choices I need to confirm (listed in
+  the chat on 2026-12-18): approvals expire 24 h after they are given; external senders are
+  flagged for a human because replies can only go to brightlane.example; a reply-all with an outside
+  cc quarantines the whole draft; the misleading-success case uses a deliberate fault option in the
+  loop; approval requires the exact hash I was shown.
+
+**Claude contributed / I accepted, changed, rejected:**
+- I told Claude to "do what is best" on the seven choices, so they were accepted on Claude's
+  recommendation (gate Revision 2). I did not review the held-out set or the test assertions before
+  implementation started — a gap against my own plan (Revision 1, H). Still owed.
+- ✍️ YOU
+
+**Next step:** commit fixtures + held-out hash + failing tests, then implement.
