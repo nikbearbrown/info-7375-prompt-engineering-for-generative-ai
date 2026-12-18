@@ -1,0 +1,20 @@
+{
+  "scope": "delivery candidates outside .git and runtime state",
+  "files_scanned": 271,
+  "patterns": [
+    "private_key",
+    "api_secret",
+    "aws_key",
+    "github_token"
+  ],
+  "credential_findings": [],
+  "excluded_by_packager": [
+    ".git",
+    "state",
+    "node_modules",
+    "__pycache__",
+    ".env*",
+    "symlinks"
+  ],
+  "personal_data_boundary": "fictional persona only; original attachment, real resume, contact tracker and conversation transcripts were not copied. Public employer descriptions are included. Pattern scan is not proof of absence of all personal data."
+}

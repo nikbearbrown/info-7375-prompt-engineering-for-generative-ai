@@ -1,0 +1,115 @@
+✖ an offer for another role, a negation or an ambiguous attribution cannot establish sponsorship here (1.977791ms)
+✖ the quoted sentence must itself establish the claimed meaning (0.386833ms)
+✖ gate refuses to approve malformed or missing evidence fields (6.468875ms)
+✖ explicit work-visa refusal survives unrelated conditional prose (0.268333ms)
+✖ owner sees every blocked posting and strongest outcome (0.164459ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.447291
+
+✖ failing tests:
+
+test at test/final-review.test.mjs:10:1
+✖ an offer for another role, a negation or an ambiguous attribution cannot establish sponsorship here (1.977791ms)
+  AssertionError [ERR_ASSERTION]: We never offer visa sponsorship for this role.
+      at TestContext.<anonymous> (file:///private[isolated JS5 directory]/test/final-review.test.mjs:16:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'supported',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/final-review.test.mjs:19:1
+✖ the quoted sentence must itself establish the claimed meaning (0.386833ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'supported'
+      at TestContext.<anonymous> (file:///private[isolated JS5 directory]/test/final-review.test.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'supported',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/final-review.test.mjs:25:1
+✖ gate refuses to approve malformed or missing evidence fields (6.468875ms)
+  AssertionError [ERR_ASSERTION]: {"evidence_ok":"false"}
+      at TestContext.<anonymous> (file:///private[isolated JS5 directory]/test/final-review.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'APPROVE',
+    expected: 'APPROVE',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/final-review.test.mjs:36:1
+✖ explicit work-visa refusal survives unrelated conditional prose (0.268333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ESCALATE'
+  - 'REFUSE'
+  
+      at TestContext.<anonymous> (file:///private[isolated JS5 directory]/test/final-review.test.mjs:43:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ESCALATE',
+    expected: 'REFUSE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/final-review.test.mjs:47:1
+✖ owner sees every blocked posting and strongest outcome (0.164459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'ESCALATE'
+  - 'REFUSE'
+  
+      at TestContext.<anonymous> (file:///private[isolated JS5 directory]/test/final-review.test.mjs:52:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ESCALATE',
+    expected: 'REFUSE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

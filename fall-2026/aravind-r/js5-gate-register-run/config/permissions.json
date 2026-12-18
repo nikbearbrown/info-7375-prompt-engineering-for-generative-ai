@@ -1,0 +1,9 @@
+{
+  "_owner": "Aravind R. Protected: the agent never writes this file.",
+  "hosts": ["boards-api.greenhouse.io", "api.lever.co"],
+  "methods": ["GET"],
+  "write_roots": ["evidence/runs/", "state/"],
+  "protected": ["budget.json", "plan.json", "config/", "PLAN.md", "PREMORTEM.md", "src/", "test/"],
+  "claude_allowed": true,
+  "never": ["apply", "email", "message", "log in", "send credentials"]
+}

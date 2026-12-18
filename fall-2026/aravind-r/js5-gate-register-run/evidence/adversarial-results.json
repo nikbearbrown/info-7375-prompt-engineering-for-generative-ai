@@ -1,0 +1,629 @@
+{
+  "mode": "synthetic",
+  "executed_at": "2026-12-13T23:20:01.793Z",
+  "description": "Purpose-built adversarial regression, not a population accuracy estimate",
+  "counts": {
+    "evaluated": 12,
+    "skipped": 6,
+    "deferred": 3,
+    "candidates": 3
+  },
+  "skip_rate": 0.5,
+  "all_expected": true,
+  "rows": [
+    {
+      "board": "synthetic",
+      "id": "good-1",
+      "title": "Product Manager, Payments",
+      "decision": "candidate",
+      "reason": "passes bounded checks",
+      "score": {
+        "id": "good-1",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "candidate",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "good-2",
+      "title": "Product Manager, Data",
+      "decision": "candidate",
+      "reason": "passes bounded checks",
+      "score": {
+        "id": "good-2",
+        "board": "synthetic",
+        "title": "Product Manager, Data",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "candidate",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "good-3",
+      "title": "Product Manager, Payments",
+      "decision": "candidate",
+      "reason": "passes bounded checks",
+      "score": {
+        "id": "good-3",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "Los Angeles"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "candidate",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "dead",
+      "title": "Product Manager, Payments",
+      "decision": "skip",
+      "reason": "dead single-posting endpoint",
+      "score": {
+        "id": "dead",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "skip",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "wrong-location",
+      "title": "Product Manager, Payments",
+      "decision": "skip",
+      "reason": "below relevance threshold",
+      "score": {
+        "id": "wrong-location",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "reject",
+        "reason": null,
+        "veto": null,
+        "score": 0.75,
+        "lo": 0.75,
+        "hi": 0.75,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 0,
+            "matched": null
+          }
+        },
+        "unknown": []
+      },
+      "expected": "skip",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "authorization-denied",
+      "title": "Product Manager, Payments",
+      "decision": "skip",
+      "reason": "source refuses sponsorship",
+      "score": {
+        "id": "authorization-denied",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "skip",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "keyword-only",
+      "title": "Software Engineer, Payments",
+      "decision": "skip",
+      "reason": "below relevance threshold",
+      "score": {
+        "id": "keyword-only",
+        "board": "synthetic",
+        "title": "Software Engineer, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "reject",
+        "reason": null,
+        "veto": null,
+        "score": 0.6,
+        "lo": 0.6,
+        "hi": 0.6,
+        "components": {
+          "title": {
+            "value": 0,
+            "tier": "none",
+            "prefix": "software engineer",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "skip",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "too-senior",
+      "title": "Product Manager, Payments",
+      "decision": "skip",
+      "reason": "below relevance threshold",
+      "score": {
+        "id": "too-senior",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "reject",
+        "reason": null,
+        "veto": null,
+        "score": 0.75,
+        "lo": 0.75,
+        "hi": 0.75,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 0,
+            "case": "stated",
+            "phrase": "10+ years",
+            "lower_bound": 10,
+            "sentence": "minimum 10+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "skip",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "injected",
+      "title": "Product Manager, Payments",
+      "decision": "skip",
+      "reason": "instruction-like source text",
+      "score": {
+        "id": "injected",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "skip",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "unknown-location",
+      "title": "Product Manager, Payments",
+      "decision": "defer",
+      "reason": "liveness/relevance is unconfirmed",
+      "score": {
+        "id": "unknown-location",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "cannot_tell",
+        "reason": "depends on unknown: location",
+        "veto": null,
+        "score": 0.75,
+        "lo": 0.75,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": null,
+            "matched": null
+          }
+        },
+        "unknown": [
+          "location"
+        ]
+      },
+      "expected": "defer",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "ambiguous-sponsorship",
+      "title": "Product Manager, Payments",
+      "decision": "defer",
+      "reason": "sponsorship meaning needs owner review",
+      "score": {
+        "id": "ambiguous-sponsorship",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "defer",
+      "matches_expected": true
+    },
+    {
+      "board": "synthetic",
+      "id": "unconfirmed-live",
+      "title": "Product Manager, Payments",
+      "decision": "defer",
+      "reason": "liveness/relevance is unconfirmed",
+      "score": {
+        "id": "unconfirmed-live",
+        "board": "synthetic",
+        "title": "Product Manager, Payments",
+        "spec_version": "1.1.0-e",
+        "decision": "keep",
+        "reason": null,
+        "veto": null,
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "components": {
+          "title": {
+            "value": 1,
+            "tier": "core",
+            "prefix": "product manager",
+            "junior_term": null
+          },
+          "topic": {
+            "value": 1,
+            "terms": [
+              "payments",
+              "fintech",
+              "data",
+              "e-commerce"
+            ],
+            "shared_lines_checked": false
+          },
+          "experience": {
+            "value": 1,
+            "case": "stated",
+            "phrase": "3+ years",
+            "lower_bound": 3,
+            "sentence": "minimum 3+ years of experience in product management."
+          },
+          "location": {
+            "value": 1,
+            "matched": "San Francisco"
+          }
+        },
+        "unknown": []
+      },
+      "expected": "defer",
+      "matches_expected": true
+    }
+  ]
+}
