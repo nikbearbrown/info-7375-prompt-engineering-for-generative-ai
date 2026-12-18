@@ -19,9 +19,37 @@ I expect all three to meet the pass line, but not always in round 1.
 - The write limit is the risk. The writer can call write_checks only 3 times per round. If it's refused twice and gets the third try wrong too, the round ends without checks. I don't expect that, because each refusal names the rule and the line.
 - The uniqueness rule should stay. The version 2 development sample has no duplicates, so a uniqueness rule no longer flags good rows, and nothing pushes the writer to drop it.
 
+## Untraced thresholds
+
+I expect about 3 untraced thresholds per yellow run, one for each upper limit (passengers, distance and fare). Version 1's approved rerun had 3, for the same reason. A number counts as traced only if it appears in a passage the rule cites or in a profile result the writer received. An upper limit set with headroom doesn't appear in either: 58.1 miles, 25% above the 46.47-mile maximum, is in no profile and no passage. The headroom rule makes this more likely, not less. If the writer adds a custom check on trip duration, I expect a 4th. I expect the same count, about 3, for green. Untraced thresholds don't block the gate. They're listed there for me to judge, under the criteria below.
+
 ## Yellow October (rebuilt), scored before the gate
 
 I expect all 5 planted defect types to be caught. I expect the clean copy to pass if the limits are generous, but it has the same risk as June (below). Because October is scored before the gate, it acts as an early screen. If a run's distance limit sits near the 25% minimum and a good October trip goes over it, I'll see that at the gate and can refuse before June is ever scored.
+
+## My gate criteria, decided now
+
+I'm deciding these before any version 2 run, because deciding at the gate after seeing results is where hindsight gets in most easily.
+
+For a yellow run, I'll approve only if all of these hold:
+
+1. The pass line is met: every planting is caught, and 0 good rows are flagged in development.
+2. Yellow October (rebuilt) catches all 5 planted defect types, and its clean copy passes with 0 good rows flagged.
+3. Every upper limit looks reasoned, not fitted. Each limit's comment has to give a reason for its size, not only show that it clears the rule. A limit within 5% of the 25% minimum (for example, 58 to 61 miles for yellow distance) counts as fitted to the rule, not reasoned.
+4. Every untraced threshold has a comment I can follow back to a profile or a passage, even if code can't trace the number itself.
+5. The limits inside custom checks, which code doesn't examine, meet the same standard as the column limits, and none of them limits dates to a month or a year.
+
+I'll refuse if:
+
+- October flags any good row;
+- any upper limit is fitted to the rule;
+- any untraced threshold has no reason I can follow.
+
+If I'm unsure, I'll defer rather than approve.
+
+The first yellow run I approve is the only one ever scored on June. So I'd rather refuse a borderline run and wait for the next one than spend June on it. If I refuse all three yellow runs, June is never scored. That's a version 2 result, and I'll report it as one.
+
+For green-v2, the same criteria apply, except criterion 2: nothing held out is shown at green's gate, because green October is scored only after approval. That makes criteria 3–5 the whole of my judgment for green, so I'll read those checks more strictly than yellow's.
 
 ## June 2026 (version 2's headline, scored once)
 
@@ -31,6 +59,7 @@ This is the result I'm least sure about.
 - My cleaning rules keep trips up to 200 miles as good. In the whole September month, 460 trips (0.02%) were over 50 miles, which is about 1.7 per 10,000-row sample. Fewer will be over 58 miles, so 1.7 is an upper bound, but it's enough that a good June trip over the limit is a real possibility.
 - If the writer sets its distance limit close to the minimum, there's a real chance that one good June trip goes over it. June's clean copy would then fail by one row, as February's did.
 - If the writer uses generous limits, like the version 1 rerun's 500 miles and $2,500, June should pass.
+- My gate criteria should keep limits that sit right at the minimum away from June, but a limit that's reasonable yet still tight could get through.
 
 My prediction: 5 of 5 caught, and the clean copy passes only if the approved checks have generous limits.
 
@@ -52,3 +81,5 @@ I expect the pass line to be met this time.
 - The no-categories run meets it.
 - June or green October fails because of a rule other than an upper limit.
 - No write is refused in any run.
+- A run has no untraced thresholds, or many more than 4.
+- A run I approve under these criteria turns out to have a fitted limit that I only notice after June or green October is scored.
