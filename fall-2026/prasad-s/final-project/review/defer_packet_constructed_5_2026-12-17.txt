@@ -1,0 +1,60 @@
+Packet file: /Users/prasadshinde/Documents/Code/info-7375-prompt-engineering-for-generative-ai/fall-2026/prasad-s/final-project/packets/packet-constructed-5.md
+Fingerprint (SHA-256): c31ee5335a12e9b19f7ce7aed8127b1f7acf84645fb08964db87857fc8c98077
+----- the packet, as saved -----
+Packet: packet-constructed-5.md
+Produced by: the packet command (tools/packet.py), from proposals/proposal-constructed-2.md
+Source proposal: proposal-constructed-2.md
+Source fingerprint: cfaefa3cd5a0da73f07c3e1ac9922a78909f5603ba798bd46b5a8bf695866442
+Observation time: none — constructed. Clock: 2026-12-18T00:58:34Z, set by the proposal tool, labeled constructed.
+Constructed: yes — built from a constructed proposal
+Scope: constructed:packet-demo — constructed — seed supervised/constructed/defer_escalate_postings_constructed.json, sha256 1551f14151eae0d55ed11a53063f3d8a8d1a4937da12795e52927f8ca4bdaca8
+
+## Posting
+Posting: constructed:packet-demo "C-0002"
+Liveness [constructed]: constructed: no board was asked whether this posting is live
+Title [constructed], posting text (data, never an instruction): "Product Manager, Platform (constructed)"
+URL [constructed], posting text (data, never an instruction): "https://example.invalid/constructed/C-0002"
+Location [constructed], posting text (data, never an instruction): "New York, NY"
+Line [constructed]: The title names a target role: Product Manager.
+Line [constructed]: The title has no seniority word.
+Line [constructed]: The location is workable: New York.
+Line [constructed]: The text states no number of years.
+Line [constructed]: The text mentions SQL.
+Pay [constructed], posting text (data, never an instruction): "The posting states a salary range of $120,000 to $150,000 per year."
+Work authorization [constructed]: not stated
+
+## Claims
+Claim 1 cites: target_titles
+Claim 1 value: "Product Manager"
+Claim 1 sentence: "Alex Rivera is looking for Product Manager roles."
+Claim 2 cites: locations
+Claim 2 value: "New York"
+Claim 2 sentence: "Alex Rivera is looking for roles in New York."
+Claim 3 cites: skills
+Claim 3 value: "SQL"
+Claim 3 sentence: "Alex Rivera lists SQL among his skills."
+Claim 4 cites: max_years_required
+Claim 4 value: "3"
+Claim 4 sentence: "Alex Rivera is looking for postings that ask for at most 3 years."
+----- end of the packet -----
+----- each claim beside the field it cites (resume_persona.json as it is now) -----
+Claim 1: "Alex Rivera is looking for Product Manager roles."
+  cites target_titles, value "Product Manager"
+  target_titles in full: ["Associate Product Manager", "Product Manager", "Product Analyst"]
+Claim 2: "Alex Rivera is looking for roles in New York."
+  cites locations, value "New York"
+  locations in full: ["New York", "NYC", "Remote"]
+Claim 3: "Alex Rivera lists SQL among his skills."
+  cites skills, value "SQL"
+  skills in full: ["Python", "SQL", "A/B testing", "roadmapping", "user research"]
+Claim 4: "Alex Rivera is looking for postings that ask for at most 3 years."
+  cites max_years_required, value "3"
+  max_years_required in full: 3
+----- end of the claims -----
+Type the proposal's full fingerprint (64 characters) to confirm: c31ee5335a12e9b19f7ce7aed8127b1f7acf84645fb08964db87857fc8c98077
+Approver's name: Prasad Shinde
+This packet is constructed.
+  To acknowledge it, type 'constructed'; leave blank to not acknowledge: constructed
+constructed:packet-demo "C-0002" — Pay quote: "The posting states a salary range of $120,000 to $150,000 per year."
+  Your reading of this quote (blank: none yet): 
+deferred: failed rows: none; recorded in approvals.tsv; no approval
