@@ -132,3 +132,35 @@ same run. Verify does not stop at the first failed check.
 - What would make me wrong: the command asks me to identify
   a posting in the packet, fails to record my reason, or creates
   an approved copy.
+
+## Amendment — 2026-12-17, before Build 6
+
+Following a factual review of the committed expected outcomes,
+the following corrections and clarifications apply:
+
+- V3: remove the ninth column, including its preceding tab,
+  from line 2 of outbox/receipts.tsv instead of line 1.
+  Line 2 is a held receipt with a non-empty ninth column.
+  Verify must name line 2 and report eight columns instead of nine.
+
+- V4: the extracted project must work without either sibling
+  folder and without a .git directory or enclosing Git repository,
+  matching the stranger's zip. Checks that require only local
+  files must still run. Missing Git history is not a failure.
+  The Git executable remains available for tests that create
+  their own temporary repositories.
+
+- V5: the command is `/usr/bin/python3 -B tools/verify.py`,
+  because the Mac's system Python is 3.9.6. The expected refusal
+  line and exit code remain unchanged. verify.py must be
+  readable by Python 3.9 and check the Python version before
+  importing any modules that require a newer version.
+
+- V6: when running outside a Git repository, compare the
+  directory listing and SHA-256 hashes without using git status.
+
+- V9: the help text must name both APPROVAL.md v2.6 and
+  FINAL_CONTRACT.md §3, since the approval rules and the
+  packet-specific rules live in separate documents.
+
+All other expected outcomes remain unchanged.
