@@ -87,6 +87,7 @@ MAP = {
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_an_approval_that_no_longer_counts_scores_nothing",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_a_valid_approval_scores_february_once_with_the_approved_checks",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_february_is_scored_once_only",
+        "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_february_is_scored_once_across_all_approvals",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_checks_approved_for_another_table_score_nothing",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_a_frozen_set_that_changed_scores_nothing",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_october_and_unknown_sets_are_not_scored_here",
@@ -305,6 +306,17 @@ class TestFebruaryAndGreenOnlyAfterApproval(unittest.TestCase):
             self.after(a, "yellow-2025-02")
         self.assertIn("once", str(r.exception))
         self.assertEqual(self.result_file("yellow-2025-02").read_bytes(), before)
+
+    def test_february_is_scored_once_across_all_approvals(self):
+        a = self.approve()
+        other = self.e.approved / "2026-12-18_000000_another-approved-run"
+        other.mkdir(parents=True)
+        (other / "heldout-yellow-2025-02.json").write_text("{}")      # February already scored with other checks
+        with self.assertRaises(self.final.Refused) as r:
+            self.after(a, "yellow-2025-02")
+        self.assertIn("another-approved-run", str(r.exception))
+        self.assertIn("once", str(r.exception))
+        self.assertFalse(self.result_file("yellow-2025-02").exists())
 
     def test_checks_approved_for_another_table_score_nothing(self):
         a = self.approve()
