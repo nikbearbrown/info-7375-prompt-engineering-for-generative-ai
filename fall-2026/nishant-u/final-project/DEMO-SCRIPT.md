@@ -95,7 +95,7 @@ section), then DELIBERATE-FAILURES.md.
 
 **Screen:** packet/transfer-reflection.md.
 
-> [YOUR DECISION: ship, narrow, defer or stop, and the one-sentence reason, in your own words.]
+> NARROW: use it only for watching boards; I check every posting myself.
 
 ---
 
