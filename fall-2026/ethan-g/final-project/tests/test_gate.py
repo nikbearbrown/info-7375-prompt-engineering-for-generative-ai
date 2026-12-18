@@ -37,7 +37,7 @@ def sha(p):
 class Env:
     """A finished run that met the pass line, with its own held-out set, contract copy and approved/ folder."""
 
-    def __init__(self, plan=None, checks=TestScorer.CHECKS):
+    def __init__(self, plan=None, checks=TestScorer.CHECKS, version=None, no_categories=False):
         self.d = Path(tempfile.mkdtemp())
         df = table().astype({"tpep_pickup_datetime": "datetime64[us]", "tpep_dropoff_datetime": "datetime64[us]"})
         self.clean = self.d / "clean.parquet"
@@ -48,8 +48,12 @@ class Env:
         exam.plant(df, full_plan(), 1026, self.held / "planted")
         self.manifest = {str(f.relative_to(self.held)): sha(f) for f in sorted(self.held.rglob("*")) if f.is_file()}
         rec = make_recorded(self.d / "recorded", plan or full_plan(), checks)
-        (rec / "state.json").write_text(json.dumps({"dev_clean_sha256": sha(self.clean), "docs_index": None,
-                                                    "max_writer_rounds": 3, "ablation": False}))
+        recorded = {"dev_clean_sha256": sha(self.clean), "docs_index": None, "max_writer_rounds": 3, "ablation": False}
+        if version:                                       # a recording without a version is a version 1 run
+            recorded["version"] = version
+        if no_categories:
+            recorded["no_categories"] = True
+        (rec / "state.json").write_text(json.dumps(recorded))
         self.state = replay.replay(rec, dev_clean=self.clean, runs_dir=self.d / "runs", heldout_dir=self.held)
         self.run = self.d / "runs" / self.state["run_id"]
         self.contract = self.d / "CONTRACT.md"
