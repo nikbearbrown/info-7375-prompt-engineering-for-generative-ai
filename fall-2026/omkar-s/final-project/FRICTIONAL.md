@@ -20,7 +20,6 @@ what Claude or others contributed · what I understand / don't · evidence and n
 - Claude fetched the four linked course pages (`ai-policy.md`, `frictional.md`,
   `github-submission.md`, `relative-quartile.md`) and Chapter 15 (`chapters/15-supervised-capstone.md`,
   `lessons/15-supervised-capstone/`).
-- ✍️ YOU: what you expected the project to look like before reading Chapter 15.
 
 **What happened:**
 - The Chapter 15 page was truncated when fetched (~39.9k of ~54.2k characters). The
@@ -37,7 +36,7 @@ what Claude or others contributed · what I understand / don't · evidence and n
 - Claude recommended Python; I chose **TypeScript / Node** instead.
 - I have no Anthropic API key, so the plan uses a deterministic **scripted model** for tests
   and the stranger run, with an optional free local model (Ollama) for real model runs.
-  Decision on Ollama: ✍️ YOU (pending).
+  Decision on Ollama: no — fixture-only for now (see "In my own words").
 - Toolchain check on my machine: Node v22.16.0, npm 10.9.2, git 2.15.0, Ollama not installed.
   No local clone of the course repo found.
 
@@ -49,20 +48,34 @@ what Claude or others contributed · what I understand / don't · evidence and n
 - Created the repo skeleton (`packet/ src/ tests/ fixtures/{dev,heldout,failures} eval/
   evidence/ scripts/`) and `.gitignore` (excludes `node_modules/`, `outbox/`, `state/`,
   `.env`, `*.mp4`).
-- ✍️ YOU: why the inbox reply agent over the other options, and how it differs from my
-  October pitch.
+- Committed the skeleton as `a6670df` (2026-12-18 03:40 -0500), already under
+  `fall-2026/omkar-s/final-project/` so the history carries into my GitHub repo.
 
 **Claude contributed / I accepted, changed, rejected:**
 - Accepted: requirement breakdown, ordering, repo layout, the scripted-model approach.
 - Rejected: Python (chose TypeScript); job-search agent (chose inbox agent).
-- ✍️ YOU: anything you're unsure about in the plan.
 
-**Understand now / still don't:**
-- ✍️ YOU
+**In my own words (2026-12-18):**
+
+My October pitch was a job-search agent, which is what the course mostly builds toward. When I sat down to plan the final project, I wanted to try something different instead of just extending that same idea. Claude gave me a few options, and I picked the inbox reply agent because email feels like a much more natural place to test strict boundaries—like keeping untrusted messages from triggering bad actions or sending anything before I actually approve it.
+I went with TypeScript on Node 22.16.0 (npm 10.9.2) instead of Python because that's what I wanted to build it in, and Claude suggested `zod`, `vitest`, and `tsx` to handle validation, testing, and running the scripts.
+A few things I'm still figuring out:
+
+* I'm keeping it offline with `ScriptedModel` so I don't need an API key or a local model download. That means all default runs are fixture outputs, which is honest and repeatable, though it won't show how a real LLM reacts to prompt injection.
+* I still need to read the rest of Chapter 15 directly since it got cut off—I want to double-check the exact wording for the sign-off and driver's seat parts before writing those.
+* Git on my machine is 2.15.0, which is pretty old, so I'm keeping an eye on that in case anything acts weird.
+* I want to trace through how the SHA-256 hash binding works in practice once we actually write the contract tests.
+
+Where things stand right now:
+
+* Ollama: Skipping it for now. Keeping everything fixture-only with `ScriptedModel`, and I'll be upfront about having no live-model runs in `data-boundary.md` and `evidence.md`.
+* GitHub repo: Putting this in my own GitHub repo under `fall-2026/omkar-s/final-project/` (not the course repo). I still need to double-check that everything is set up and I can push cleanly.
+* File names: `Salian_Omkar_INFO7375_FinalProject.zip` for Canvas and `fall-2026/omkar-s/final-project/` for GitHub.
+* Stranger run (Sunday afternoon): Nobody locked in yet. I'll ask a classmate or friend to run it from the README—if no one is free, I'll do a clean-clone run myself and document it honestly in `STRANGER-RUN.md`.
 
 **Evidence / next step:**
-- Evidence: first commit of this skeleton (hash recorded in the next entry).
+- Evidence: commit `a6670df` (skeleton).
 - Next: Phase 1 — write the six gate documents, then the fixtures with a frozen
   dev/held-out split, then the contract and failing tests, and commit before any code.
-- Still to do myself: confirm push access to the course repo's `fall-2026/` folder; ask
+- Still to do myself: set up my own GitHub repo and confirm I can push; ask
   someone to do the stranger run on Sunday 2026-12-20.
