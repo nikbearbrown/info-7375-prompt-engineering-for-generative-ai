@@ -24,7 +24,8 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Wed, Oct 14: My own run of the money check
 
-- Date: 2026-10-14 (retrospective, written 2026-12-12)
+- Date: 2026-10-14 (retrospective, written 2026-12-12; the Expected line added 2026-12-18)
+- Expected: I expected the cutoff fix to make the money check reliable under live traffic because the earlier tests had passed 100 out of 100 checks twice. I wanted to confirm the result in my own run before merging it.
 - Happened: The cutoff-adjusted money check passed 100 of 100 runs under traffic. I also ran my own check and got 20 of 20 passing results.
 - Decision: I independently ran the 20 checks and accepted the result.
 - Learned: I understood why a money check needs a consistent cutoff when traffic is active.
@@ -90,7 +91,8 @@ The entries up to Sat, Dec 12 were written on Sat, Dec 12, 2026, looking back, s
 
 ## Sat, Nov 28 to Fri, Dec 4: The held-out set
 
-- Date: 2026-11-28 to 2026-12-04 (retrospective, written 2026-12-12)
+- Date: 2026-11-28 to 2026-12-04 (retrospective, written 2026-12-12; the Expected line added 2026-12-18)
+- Expected: I expected the agent to diagnose at least some of the six held-out runs because it had already handled the known fault scenarios. I wanted to see whether it could identify unfamiliar faults using the available evidence and whether the decoy deployment would mislead it.
 - Happened: I committed the held-out fault descriptions' hash before the agent freeze. After the freeze, the faults were built and evaluated. I personally labeled the one diagnosis partly and gave my reason.
 - Decision: I selected the scenarios and committed the hash before the held-out evaluation.
 - Learned: The agent must be tested on cases outside the ones used during development.
