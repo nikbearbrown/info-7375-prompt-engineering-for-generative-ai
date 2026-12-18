@@ -285,6 +285,21 @@ def create_app(db_path: Path | None = None, checker=..., serve_ui: bool = True) 
         final = FP / "eval" / "results" / "final"
         if final.is_dir() and any(final.iterdir()):
             out["final"] = {f.name: _read_json(f) for f in sorted(final.glob("*.json"))}
+        posthoc = FP / "eval" / "results" / "posthoc"
+        out["posthoc"] = {f.name: _read_json(f) for f in sorted(posthoc.glob("*.json"))} if posthoc.is_dir() else {}
+        return out
+
+    @app.get("/api/demo-evidence")
+    def demo_evidence():
+        """Recorded demonstrations exported by eval/demo_evidence.py (read-only files)."""
+        out = []
+        for f in sorted((FP / "runs" / "demo").glob("*/evidence.json")):
+            d = _read_json(f)
+            out.append({"name": f.parent.name, "source_db_sha256": d.get("source_db_sha256"),
+                        "steps": d.get("steps", []), "digest_chain": d.get("digest_chain", []),
+                        "raw_integrity": d.get("raw_integrity", {}),
+                        "summary_reproduction": d.get("summary_reproduction"),
+                        "other_refusals": d.get("other_refusals", [])})
         return out
 
     @app.get("/api/training")

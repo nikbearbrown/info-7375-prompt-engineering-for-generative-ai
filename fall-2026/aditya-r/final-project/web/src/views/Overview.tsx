@@ -33,7 +33,10 @@ function Counts({ title, data }: { title: string; data: Record<string, number> }
 
 export default function OverviewView() {
   const { data, error, reload } = useApi<Overview>("/overview")
-  const { data: ev } = useApi<{ splits: Record<string, Record<string, { overall?: Metrics }>> }>("/evaluation")
+  const { data: ev } = useApi<{ splits: Record<string, Record<string, { overall?: Metrics }>>
+    final: { "summary.json"?: { verdicts: { d4_model_only: { pass: boolean }; d6_workflow: { pass_automated_parts: boolean } }
+      model_only: Record<string, { overall?: Metrics }>; workflow: { counts: Record<string, number> } } } | null }>("/evaluation")
+  const fin = ev?.final?.["summary.json"]
   const ft = ev?.splits.dev?.finetuned
   const kw = ev?.splits.dev?.keyword
   const reloadChecker = async () => { await api.post("/checker/reload"); await reload() }
@@ -45,7 +48,8 @@ export default function OverviewView() {
       {data.checker.loaded ? (
         <Alert className="mb-4 border-success-border bg-success-surface"><CheckCircle2 aria-hidden className="text-success" /><AlertTitle className="text-success">Fine-tuned checker loaded</AlertTitle>
           <AlertDescription className="text-foreground">Revision <Mono>{data.checker.model_revision}</Mono>, threshold {data.checker.threshold}.
-            {ft?.overall && <> Development set: recall {rate(ft.overall.recall)}, FPR {rate(ft.overall.fpr)}, F2 {rate(ft.overall.f2)} (keyword baseline F2 {rate(kw?.overall?.f2)}). <a href="#/evaluation">Full comparison</a>.</>}</AlertDescription></Alert>
+            {fin?.model_only.finetuned.overall && <> <b>Held-out (single run):</b> model alone recall {rate(fin.model_only.finetuned.overall.recall)}, FPR {rate(fin.model_only.finetuned.overall.fpr)}, F2 {rate(fin.model_only.finetuned.overall.f2)} vs keyword {rate(fin.model_only.keyword.overall?.f2)}: D4 <b>{fin.verdicts.d4_model_only.pass ? "pass" : "fail"}</b>. Workflow: {fin.workflow.counts.positives_reaching_review_attributed}/20 positives reached review (17 needed): D6 <b>{fin.verdicts.d6_workflow.pass_automated_parts ? "pass" : "fail"}</b>.</>}
+            {ft?.overall && <> Development set (used for selection): recall {rate(ft.overall.recall)}, FPR {rate(ft.overall.fpr)}, F2 {rate(ft.overall.f2)} (keyword F2 {rate(kw?.overall?.f2)}). <a href="#/evaluation">Full comparison</a>.</>}</AlertDescription></Alert>
       ) : (
         <Alert variant="destructive" className="mb-4"><AlertTitle>No checker loaded: checks will be incomplete</AlertTitle>
           <AlertDescription>{data.checker.note}. Every client sentence is kept as <b>needs review</b> and no action can be proposed until Aditya's training run produces the model.

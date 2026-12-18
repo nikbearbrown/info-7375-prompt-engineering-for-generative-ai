@@ -89,8 +89,31 @@ class Api(unittest.TestCase):
         self.assertTrue(set(ev["splits"]["dev"]) <= {"keyword", "untrained", "finetuned"})
         if (FP / "runs" / "eval" / "dev" / "shortcut_diagnostics.json").is_file():
             self.assertIn("shortcut_diagnostics", ev["diagnostics"]["dev"])
-        self.assertIsNone(ev["final"])
+        final = FP / "eval" / "results" / "final"
+        if (final / "summary.json").is_file():
+            self.assertEqual(set(ev["final"]), {f.name for f in final.glob("*.json")})
+            self.assertNoSentenceText(ev["final"])
+            self.assertNoSentenceText(ev["posthoc"])
+        else:
+            self.assertIsNone(ev["final"])
         self.assertIn("runs", self.client.get("/api/training").json())
+
+    def assertNoSentenceText(self, obj, path="final"):
+        """The held-out sentences stay private: no text-bearing field may reach the dashboard."""
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                self.assertNotIn(k, ("text", "sentence", "quote", "other"), f"{path}.{k}")
+                self.assertNoSentenceText(v, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                self.assertNoSentenceText(v, f"{path}[{i}]")
+
+    def test_demo_evidence_is_read_from_saved_files(self):
+        out = self.client.get("/api/demo-evidence").json()
+        names = sorted(f.parent.name for f in (FP / "runs" / "demo").glob("*/evidence.json"))
+        self.assertEqual([d["name"] for d in out], names)
+        for d in out:
+            self.assertEqual(len(d["steps"]), 8)
 
 
 if __name__ == "__main__":
