@@ -45,4 +45,5 @@ def test_ablation_removes_every_cause_line():
 
 def test_split_is_fixed_seven_dev_five_heldout():
     splits = [s["split"] for s in SCENARIOS.values()]
-    assert splits.count("dev") == 7 and splits.count("heldout") == 5
+    # decision 7: 7 dev + 5 held-out; decision 16 (2026-12-17): + 5 held-out (ho-06..ho-10)
+    assert splits.count("dev") == 7 and splits.count("heldout") == 10
