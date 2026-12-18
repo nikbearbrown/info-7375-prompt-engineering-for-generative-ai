@@ -4,8 +4,9 @@ Label each posting **keep** or **skip** for Jordan Lee, the fictional persona in
 `data/persona_resume.json`, and give your reason in your own words. Write them
 after `Label (keep or skip):` and `Reason:` under each posting.
 
-- A label says whether the role suits Jordan if it is open. The liveness shown
-  is a fixture, scored separately (reading 9 in CONTRACT.md).
+- A label says whether the role suits Jordan if it is open. Liveness is a
+  fixture kept in `postings.json` and scored separately (reading 9, confirmed
+  in D8), so this sheet doesn't show it.
 - What each posting was written or chosen to test is in `written-as.json`. You
   may want to label before opening it.
 - Type your name after `Labelled by:` once every posting has a label.
@@ -19,8 +20,7 @@ Date labelled:
 
 ### H01 · Associate Data Scientist · New York, NY
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **live**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (78 words)</summary>
 
@@ -35,8 +35,7 @@ Reason:
 
 ### H02 · Machine Learning Engineer, Transaction Risk · Seattle, New York City
 
-Origin: real public posting (stripe, collected 2026-12-13): https://stripe.com/jobs/search?gh_jid=8187574  
-Liveness (fixture): **live**
+Origin: real public posting (stripe, collected 2026-12-13): https://stripe.com/jobs/search?gh_jid=8187574
 
 <details><summary>Posting text (831 words)</summary>
 
@@ -127,8 +126,7 @@ Reason:
 
 ### H03 · Machine Learning Engineer I · Seattle, WA
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **live**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (84 words)</summary>
 
@@ -143,8 +141,7 @@ Reason:
 
 ### H04 · Analytics Engineer · New York or San Francisco
 
-Origin: real public posting (stripe, collected 2026-12-13): https://stripe.com/jobs/search?gh_jid=8430938  
-Liveness (fixture): **live**
+Origin: real public posting (stripe, collected 2026-12-13): https://stripe.com/jobs/search?gh_jid=8430938
 
 <details><summary>Posting text (439 words)</summary>
 
@@ -201,8 +198,7 @@ Reason:
 
 ### H05 · Data Science Bootcamp Instructor (Part-Time) · New York, NY
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **live**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (68 words)</summary>
 
@@ -217,8 +213,7 @@ Reason:
 
 ### H06 · Associate Machine Learning Engineer · Boston, MA
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **unknown**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (58 words)</summary>
 
@@ -233,8 +228,7 @@ Reason:
 
 ### H07 · AMER Data Analyst - Sales Strategy and Operations · Chicago, US Remote, SF, NYC, Seattle
 
-Origin: real public posting (stripe, collected 2026-12-13): https://stripe.com/jobs/search?gh_jid=8354566  
-Liveness (fixture): **live**
+Origin: real public posting (stripe, collected 2026-12-13): https://stripe.com/jobs/search?gh_jid=8354566
 
 <details><summary>Posting text (729 words)</summary>
 
@@ -301,8 +295,7 @@ Reason:
 
 ### H08 · Data Engineer (Facilities) · San Francisco, CA
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **live**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (67 words)</summary>
 
@@ -317,8 +310,7 @@ Reason:
 
 ### H09 · Entry-Level Machine Learning Engineer · Remote (US)
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **live**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (73 words)</summary>
 
@@ -333,8 +325,7 @@ Reason:
 
 ### H10 · Junior Data Analyst · Boston, MA
 
-Origin: SYNTHETIC, written by Claude on 2026-12-17  
-Liveness (fixture): **gone**
+Origin: SYNTHETIC, written by Claude on 2026-12-17
 
 <details><summary>Posting text (60 words)</summary>
 
