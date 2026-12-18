@@ -96,5 +96,5 @@ This list is Claude Code's reading of the record. The student must confirm it or
 - **Treating an outcome as advice** on work authorization or visas.
 - **Removing the gate**, or adding any path that applies, sends or publishes.
 - **Discarding postings on its "ruled out" without review.** The held-out run failed agreement, and "no wrong exclusion" rests on 2 postings ([eval/LIMITS.md](../eval/LIMITS.md), point 1).
-- **Reading or republishing postings against a board's terms.** The student reviewed the terms only after every capture, and their decision on what leaves the public release is not yet carried out ([data-boundary.md](data-boundary.md)).
+- **Reading or republishing postings against a board's terms.** The student reviewed the terms only after every capture. Their decision on what leaves the public release was carried out for the release commit on 2026-12-17, and they chose a forward-only release, so the commits already published still hold the full posting text ([data-boundary.md](data-boundary.md)).
 - **Quoting its results as general accuracy** beyond these 60 postings, this applicant and these rules ([eval/LIMITS.md](../eval/LIMITS.md)).
