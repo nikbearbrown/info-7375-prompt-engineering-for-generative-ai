@@ -85,5 +85,74 @@
    "answer": null,
    "note": "No passage in the corpus says. yellow-dd-fare_amount only describes the fare as \"the time-and-distance fare calculated by the meter,\" and yellow-dd-payment_type lists voided trips and disputes without saying anything about negative amounts."
   }
- ]
+ ],
+ "second_set": {
+  "written_by": "Ethan Gomes, 2026-12-17, after version 1 of search_docs was measured and before version 2 was built or run",
+  "questions": [
+   {
+    "id": "q17",
+    "question": "Which tips get filled into the tip column on their own, and which are left out?",
+    "answer": "yellow-dd-tip_amount"
+   },
+   {
+    "id": "q18",
+    "question": "What value does the rate code take when the rate wasn't recorded?",
+    "answer": "yellow-dd-ratecodeid"
+   },
+   {
+    "id": "q19",
+    "question": "What values can the flag take that shows a trip was saved in the cab before being uploaded?",
+    "answer": "yellow-dd-store_and_fwd_flag"
+   },
+   {
+    "id": "q20",
+    "question": "Does the airport charge apply to trips ending at an airport, or only to ones starting there?",
+    "answer": "yellow-dd-airport_fee"
+   },
+   {
+    "id": "q21",
+    "question": "How often does the TLC release new trip files, and how long after the period ends?",
+    "answer": "guide-04"
+   },
+   {
+    "id": "q22",
+    "question": "Do the pick-up and drop-off zones correspond to real neighbourhoods?",
+    "answer": "guide-11"
+   },
+   {
+    "id": "q23",
+    "question": "How are the published trip files divided up?",
+    "answer": "guide-03"
+   },
+   {
+    "id": "q24",
+    "question": "How do I limit a column to a fixed list of permitted codes?",
+    "answer": "pandera-isin"
+   },
+   {
+    "id": "q25",
+    "question": "How do I forbid a handful of specific placeholder values in a column?",
+    "answer": "pandera-notin"
+   },
+   {
+    "id": "q26",
+    "question": "How do I require each text value to begin with a given regex?",
+    "answer": "pandera-str_matches"
+   }
+  ],
+  "unanswerable": [
+   {
+    "id": "q27",
+    "question": "What is the largest number of riders a yellow cab may carry?",
+    "answer": null,
+    "note": "No passage gives a limit. yellow-dd-passenger_count only says \"the number of passengers in the vehicle.\""
+   },
+   {
+    "id": "q28",
+    "question": "Is a trip with a distance of zero valid?",
+    "answer": null,
+    "note": "yellow-dd-trip_distance gives only the unit and the source (\"miles reported by the taximeter\"), and no passage mentions zero."
+   }
+  ]
+ }
 }
