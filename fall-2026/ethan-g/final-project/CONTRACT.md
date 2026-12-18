@@ -2,7 +2,7 @@
 
 ## 1. What it is for, and who owns what
 
-DataSentry tests whether AI-written data checks hold up. An engineer drops in a table with its description and documentation. One Claude agent works out what the columns mean and sets an exam of planted defects. Plain code plants them and writes the answer key. A second Claude agent writes pandera checks without ever seeing the exam, and an independent scorer marks the checks against the answer key alone.
+DataSentry tests whether AI-written data checks hold up. An engineer supplies a table together with its description and documentation. So far I have shown it working only on NYC taxi tables, and getting a new table ready is still a manual step. One Claude agent works out what the columns mean and sets an exam of planted defects. Plain code plants them and writes the answer key. A second Claude agent writes pandera checks without ever seeing the exam, and an independent scorer marks the checks against the answer key alone.
 
 Some decisions are mine and never Claude's:
 
@@ -30,7 +30,7 @@ The engineer provides three things: the table (a clean sample in Parquet), a sho
 
 **The writer runs on Opus (claude-opus-5-5, high effort).**
 
-- It sees column names and types in its prompt, the docs and column profiles through its own tools, and the clean-copy results of its own checks.
+- The writer's prompt gives it the column names and types. Through its own tools it can read the docs and the column profiles, and it sees the clean-copy results of its own checks. The prompt also describes, in plain words, the six kinds of defect in the library, so the writer knows what it should be guarding against. It is never told which of those kinds were actually planted, in which columns, or in how many rows. I made this decision on 2026-12-17, after the controlled failure. Given nothing but the column names and types in its prompt, the writer wrote no uniqueness rule and set no upper limit on trip distance or fare. The clean-copy feedback could not point out what it had left out.
 - It never sees the plan, the inferred spec, the answer key, the planted copies or any held-out set.
 
 I chose different models so that their readings of the columns are less likely to share the same mistakes. Both are still Claude, and section 16 says so.
@@ -256,5 +256,6 @@ The two yellow sets are scored at different times, and they mean different thing
 - that the planner's readings are right; I judged them, and code didn't;
 - that the two agents are independent; both are Claude;
 - that a second run would give the same result; one run is one result unless I repeat it.
+- that the writer worked out the kinds of defect on its own; they are listed in its prompt, so a development pass is partly a result of being told.
 
-DataSentry tests checks. It doesn't clean data, and it doesn't decide what counts as a defect. I do.
+DataSentry tests checks. It doesn't clean data, and it doesn't decide what counts as a defect. I do. In this project, I treat any negative `fare_amount` as a defect. I made that decision on 2026-12-17, following the controlled failure.
