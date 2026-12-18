@@ -1,6 +1,6 @@
 # The demo's narration
 
-The text the student sent on 2026-12-18, beat by beat, as sent: nothing here is edited. Each line is read by a synthesized voice, Kokoro am_eric ([README.md](README.md), "How it was made").
+The text the student sent on 2026-12-18, beat by beat, as sent: nothing here is edited. The student recorded it in their own voice the same day, and the demo plays their recording; where it differs from this text is listed at the end ([README.md](README.md), "The narration").
 
 ## B0 · Fine Print · a demo
 
@@ -44,12 +44,44 @@ The student's line for both cards, as sent: "For the synthesised cut, replace th
 
 > Fine Print by Suketh Reddy Produtoor. Narration read by a synthesised voice (Kokoro am_eric).
 
-## Respelled for the voice only
+The first cut carried that line. The demo now plays the student's own recording, so both cards carry its first sentence only; the student sent no replacement for the second ([README.md](README.md), "The cards").
 
-The voice was given these spellings so that it says the words as written. The text above is unchanged ([voice.json](voice.json) lists each beat's changes).
+## Where the recording differs from this text
 
-| Written | Given to the voice | Why |
-|---|---|---|
-| `loop.py`, `Gate.py` | "loop dot pie", "Gate dot pie" | Otherwise the voice reads the dot as a full stop |
-| SHA-256 | "shah two fifty-six" | Otherwise "two hundred fifty six" |
-| 2027 | "twenty twenty-seven" | Otherwise "two thousand twenty seven" |
+Claude Code transcribed the student's recording with two speech models, `small.en` and `base`, and compared both transcripts with this text. Where they differ from it, it scored the text's wording against the alternatives with both models. The times are in the finished demo; [voice.json](voice.json) gives each cut's place in the recording.
+
+### Cut
+
+| Beat | The recording | The text | In the demo |
+|---|---|---|---|
+| B2 | "Each turn, the c-, the code builds" | "Each turn, the code builds" | "Each turn, the code builds" |
+| B3 | "and rejects finish by a category is unresolved." | "and rejects finish while a category is unresolved." | The clause is cut, so the sentence ends at "outside the menu". B2 already says the loop refuses finish while any category is unresolved |
+| B5 | "the labelling page and shared prompts with replies" | "the labelling page and saved prompts with replies" | "the labelling page and prompts with replies": "shared" would say the prompts were shared |
+| B5 | "Replay produce, reproduces" | "Replay reproduces" | "Replay reproduces" |
+| B8 | "The held-out run failed an agreement, I mean, failed on agreement." | "The held-out run failed on agreement." | "The held-out run failed on agreement." |
+
+### Left in
+
+Both models' wording scores favour the recording's words here, and at least one model's transcript has them. Each is inside a sentence that a cut would break.
+
+| Beat | At | The recording | The text |
+|---|---|---|---|
+| B1 | 0:08 | "for Alex Morgan, fictional F-1 student" | "for Alex Morgan, a fictional F-1 student" |
+| B2 | 0:46 | "passes the reply" | "parses the reply" |
+| B4 | 1:43 | "reproduces the decision" | "reproduces the decisions" |
+| B4 | 1:47 | "a deliberately wrong code" | "a deliberately wrong quote" |
+| B7 | 3:36 | "wrong approval name" | "wrong approver name" |
+| B8 | 3:46 | "I am deferring live use and keep Fine Print" | "I’m deferring live use and keeping Fine Print" |
+| B8 | 3:51 | "I will review" | "I’ll review" |
+
+### In doubt
+
+Here the two models disagree with each other:
+
+| Beat | At | The text | What the models hear |
+|---|---|---|---|
+| B5 | 2:26 | "needs a person" | "need a person" or "meet a person" |
+| B6 | 2:49 | "CF1, fixed beforehand, caught" | "CF1 fixer beforehand" or "CF1 fixture beforehand" |
+| B7 | 3:06 | "expires after 24 hours" | The scores favour 24 (`base`) and 25 (`small.en`); `small.en`'s transcript has "1 hours" |
+
+A speech model can write another word where a word is said in a way it is less used to: in B3, where the text says "must quote the posting", one model writes "quote" and the other "code". So some of these may be the text's word, said differently. Before approving the cut, the student was given the times of four of these places: "passes", "24 hours", "approval" and "keep".
