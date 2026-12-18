@@ -219,9 +219,17 @@ class Blindness(Base):
             content = f.read_text(encoding="utf-8")
             for e in self.sealed()["kit"].values():
                 self.assertNotIn(e["key"], content)
-        ignored = subprocess.run(["git", "check-ignore", "-q", str(ROOT / SEALED)],
-                                 cwd=ROOT, capture_output=True)
-        self.assertEqual(ignored.returncode, 0, "heldout/sealed/ must be git-ignored")
+        if (ROOT / "heldout" / "evaluation-final.json").exists():
+            # Changed 2026-12-18 (final audit D6, Nishant U's decision): after the one evaluation the sealed
+            # mappings are committed, so instead of "git-ignored" each must still equal its SEAL.json sha256.
+            for kit_dir, mapping in (("heldout/kit-20", "heldout/sealed/mapping-20.json"),
+                                     ("heldout/kit", "heldout/sealed/mapping.json")):
+                real = json.loads((ROOT / kit_dir / "SEAL.json").read_text(encoding="utf-8"))
+                self.assertEqual(real["sealed_mapping_sha256"], sha((ROOT / mapping).read_bytes()), mapping)
+        else:
+            ignored = subprocess.run(["git", "check-ignore", "-q", str(ROOT / SEALED)],
+                                     cwd=ROOT, capture_output=True)
+            self.assertEqual(ignored.returncode, 0, "heldout/sealed/ must be git-ignored before the evaluation")
 
     def test_the_seal_does_not_reveal_group_sizes(self):
         self.build()
