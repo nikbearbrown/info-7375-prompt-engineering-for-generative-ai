@@ -19,7 +19,7 @@ Every number below is read from a recorded file, named in the row's last column 
 | 2026-12-18_043719_yellow-v2-2 | 2 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | approve | `runs/2026-12-18_043719_yellow-v2-2/state.json`<br>`runs/2026-12-18_043719_yellow-v2-2/heldout-yellow-2026-10-v2.json`<br>`approved/gate-log.jsonl` |
 | 2026-12-18_044744_yellow-v2-3 | 2 | yellow | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | 5/5 caught; good rows flagged: 0 | defer | `runs/2026-12-18_044744_yellow-v2-3/state.json`<br>`runs/2026-12-18_044744_yellow-v2-3/heldout-yellow-2026-10-v2.json`<br>`approved/gate-log.jsonl` |
 | 2026-12-18_045154_yellow-v2-no-categories | 2 | yellow | the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met | 2 | 1 | seed 25: 17/18; seed 99: 17/18 | 0 | – | – | `runs/2026-12-18_045154_yellow-v2-no-categories/state.json` |
-| 2026-12-18_045416_green-v2 | 2 | green | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | – | – | `runs/2026-12-18_045416_green-v2/state.json` |
+| 2026-12-18_045416_green-v2 | 2 | green | pass line met | 2 | 1 | seed 25: 18/18; seed 99: 18/18 | 0 | – | refuse | `runs/2026-12-18_045416_green-v2/state.json`<br>`approved/gate-log.jsonl` |
 
 ## The planner's extras runs (after approval)
 
@@ -65,6 +65,7 @@ Every number below is read from a recorded file, named in the row's last column 
 | 2026-12-18_042439_yellow-v2-1 | 2 | defer | Criteria 3 not met as i intended | no | 2026-12-18T04:36:12-05:00 | `approved/gate-log.jsonl` |
 | 2026-12-18_043719_yellow-v2-2 | 2 | approve | All conditions passed | not asked | 2026-12-18T04:41:52-05:00 | `approved/gate-log.jsonl` |
 | 2026-12-18_044744_yellow-v2-3 | 2 | defer | Criterin 3 not met clearly | no | 2026-12-18T04:51:09-05:00 | `approved/gate-log.jsonl` |
+| 2026-12-18_045416_green-v2 | 2 | refuse | Criterion 3 not met | not asked | 2026-12-18T04:58:34-05:00 | `approved/gate-log.jsonl` |
 
 ## Failure cases (scripted, not a model)
 
