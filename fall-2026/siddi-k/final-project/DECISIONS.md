@@ -56,7 +56,8 @@ code changed: the only code in this folder is the unchanged JS5 baseline.*
 review the seven readings in CONTRACT.md and the test tables, whether an
 assistant helped draft D2–D6, and how the evaluation set should be built. It
 arrived as pasted text with no typed words around it; whether an assistant
-helped draft it: not yet stated. Item 1 changes reading 4 (unsigned revoke);
+helped draft it: asked by Claude, Siddi typed at 20:11:56 ET: "No not
+entirely no assistant helped me". Item 1 changes reading 4 (unsigned revoke);
 item 2 withholds final approval of the tests until the complete tables are
 shown; item 4 sets the evaluation set's design.*
 

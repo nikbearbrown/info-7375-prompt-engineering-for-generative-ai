@@ -11,7 +11,7 @@ Siddi's decisions are saved in [DECISIONS.md](DECISIONS.md).
 |---|---|
 | D1: which system to build, and why (18:27 ET) | At 18:32:59 ET: "D1 was initally made my chatgpt for an understanding however I typed it on my own" |
 | D2–D6: the contract and the premortem (18:32 ET) | At 19:57:27 ET: "Yes, ChatGPT helped me draft answers 2–6. I reviewed them and agreed with the decisions." |
-| D7: contract review, AI help, evaluation set (19:57 ET) | Not yet stated |
+| D7: contract review, AI help, evaluation set (19:57 ET) | At 20:11:56 ET: "No not entirely no assistant helped me" |
 
 ChatGPT was used by Siddi outside this repository and this Claude Code
 session. It is not part of the agent, and nothing in this folder calls it.
