@@ -7,18 +7,34 @@ special-case fixtures. If the real model is required, call
 daythread.testing.load_trained_checker_or_skip(self).
 """
 
-from tests.acceptance._base import AcceptanceCase, Turn  # noqa: F401
+from tests.acceptance._example_support import (
+    AFTER,
+    BEFORE,
+    DENIAL,
+    ExampleCase,
+    FALL,
+    NEIGHBOR,
+)
 
 
-class ThreeCases(AcceptanceCase):
+class ThreeCases(ExampleCase):
     def test_true_fall_surfaces_with_context(self):
-        """What exact client wording do you use, and what must the coordinator see (words, surrounding context, concern, raw model result, rule results) before deciding?"""
-        self.unwritten()
+        app, report, row = self.real_case(FALL)
+        self.assertEqual(row.final, "concern")
+        (item,) = report.review_item_ids
+        snap = app.review_snapshot(item)
+        obs = next(e for e in snap.content["evidence"] if e["turn_id"] == row.turn_id)
+        self.assertEqual(obs["context"]["before"][-1]["text"], BEFORE)
+        self.assertEqual(obs["context"]["after"][0]["text"], AFTER)
+        self.assertEqual(FALL[obs["char_start"] : obs["char_end"]], obs["quote"])
+        self.assertTrue(any(c["sentence"] == FALL for c in snap.content["checks"]))
+        self.assertEqual(
+            snap.content["proposed_action"]["payload"]["concern_type"], "fall"
+        )
+        self.assertFalse(app.receipts())
 
     def test_negated_fall_not_attributed(self):
-        """What negated wording do you use, and what final outcome and reasons do you expect? Should it still be inspectable?"""
-        self.unwritten()
+        self.suppressed(DENIAL)
 
     def test_neighbour_fall_not_attributed(self):
-        """What wording about someone else's fall do you use, and what attribution outcome do you expect?"""
-        self.unwritten()
+        self.suppressed(NEIGHBOR)

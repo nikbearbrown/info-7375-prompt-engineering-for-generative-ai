@@ -5,16 +5,42 @@ Aditya writes these tests (the gate). Claude wrote only this blank scaffold on
 your test. Interface: daythread/api.py. Doubles: daythread/testing.py.
 """
 
-from tests.acceptance._base import AcceptanceCase, Turn  # noqa: F401
+from tests.acceptance._example_support import AFTER, BEFORE, CLIENT, ExampleCase
 
 
-class H2Observations(AcceptanceCase):
+class H2Observations(ExampleCase):
     def test_h2_success(self):
-        """SUCCESS. Which quote, turn, span, speaker, client and day do you propose, and what proves it was accepted with interpretation kept separate from quotation?"""
-        self.unwritten()
+        app = self.app()
+        rec = self.ingest(app)[1]
+        result = self.observation(app, rec)
+        self.assertTrue(result.accepted)
+        self.assertEqual(result.reasons, ())
+        (obs,) = self.app().get_observations(CLIENT)
+        self.assertEqual(obs["observation_id"], result.observation_id)
+        self.assertEqual(obs["turn_sha256"], rec.sha256)
+        self.assertEqual(obs["turn_id"], rec.turn_id)
+        self.assertEqual(obs["quote"], "in the kitchen")
+        self.assertEqual(obs["quote"], rec.text[obs["char_start"] : obs["char_end"]])
+        self.assertEqual(obs["interpretation"], "Reported location")
+        self.assertEqual(obs["context"]["before"][-1]["text"], BEFORE)
+        self.assertEqual(obs["context"]["after"][0]["text"], AFTER)
 
     def test_h2_broken_input(self):
-        """BROKEN INPUT. Which fabricated or misattributed evidence do you propose (wrong speaker, wrong client, wrong day, span mismatch, paraphrase as quote), and what rejection reason do you expect?"""
-        self.unwritten()
+        app = self.app()
+        rec = self.ingest(app)[1]
+        for patch, code in [
+            ({"quote": "in the kitcheX"}, "quote_mismatch"),
+            ({"client_id": "other"}, "client_mismatch"),
+            ({"day": "2026-11-03"}, "day_mismatch"),
+            ({"speaker": "assistant"}, "speaker_mismatch"),
+        ]:
+            with self.subTest(code=code):
+                result = self.observation(app, rec, **patch)
+                self.assertFalse(result.accepted)
+                self.assertIsNone(result.observation_id)
+                self.assertEqual(result.reasons, (code,))
+                self.assertFalse(app.get_observations(CLIENT))
+                self.assertFalse(app.get_observations("other"))
 
-    # Add more broken inputs as extra methods named test_h2_broken_<what>.
+
+# Add more broken inputs as extra methods named test_h2_broken_<what>.
