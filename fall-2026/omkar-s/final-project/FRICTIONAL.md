@@ -223,3 +223,12 @@ three audit predictions before any review; run the held-out evaluation once.
 
 **Claude contributed / I accepted, changed, rejected:**
 - ✍️ YOU
+
+---
+
+## 2026-12-18 (evening) — Held-out set 1 checked
+
+**What happened:**
+- I opened `fixtures/heldout/mailbox.json` and `expected.json`, read the 16 emails and their
+  expected outcomes, and found nothing wrong: "held-out OK". This check came after the code was
+  written (planned for before), but before the held-out evaluation was run.

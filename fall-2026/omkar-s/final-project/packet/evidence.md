@@ -12,7 +12,7 @@
 | **Deterministic test output** | vitest runs over the code and fixtures | E1, E2 |
 | **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10 |
-| **Human observation** | Something Omkar did or saw first-hand and recorded | **None recorded yet** (gate review, recovery review, held-out check: PENDING) |
+| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL). Gate review and recovery review: PENDING |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
 All runs were made by Claude Code (Opus 5.5) on 2026-12-18 on the development machine. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
@@ -123,7 +123,6 @@ Files: [evidence/10-eval-dev-live-sonnet.txt](../evidence/10-eval-dev-live-sonne
 - Held-out evaluation, run once per model: `npm run eval -- --set heldout --out evidence/05-eval-heldout.json` (and `--live`)
 - Held-out set 2, written by Omkar (gate Revision 3), frozen, then evaluated once per model
 - Omkar's two tests (`tests/omkar.test.ts`)
-- Omkar's review of the held-out set and of the test assertions
 - A human gate session by Omkar (`npm run gate -- review --approver "Omkar Salian"`)
 - F1 recovery and its review
 - Audit (reviewer run after written predictions)
