@@ -71,6 +71,9 @@ human control, and trustworthy agent actions remained.
    ```bash
    cd info-7375-prompt-engineering-for-generative-ai/fall-2026/prasad-s/final-project
    ```
+**Using the standalone ZIP instead?** Skip the clone command,
+extract the archive and open a terminal in the extracted
+`final-project/` folder.
 
 4. **The sibling folders.** Two checks read the job-posting corpus from the folders next to this one: `../js1-contract-and-watch/` and `../js2-loop-tools-diff/` ([FINAL_CONTRACT.md](FINAL_CONTRACT.md) §7; [tools/verify.py](tools/verify.py)). A full clone includes both. If this folder is copied alone, for example as a zip, those two checks are skipped and reported as skipped. They are not counted as passed.
 
@@ -108,6 +111,11 @@ summary: 12 checks: 12 passed, 0 failed, 0 skipped. Full verification.
 ```text
 summary: 12 checks: 10 passed, 0 failed, 2 skipped. Partial verification: 2 checks skipped (sibling corpus folders not present); a skipped check did not run and is not counted as passed.
 ```
+**2026-12-18:** The standalone ZIP was independently tested
+by Manan Gandhi on Debian GNU/Linux 13.3 with Python 3.13.5.
+It produced the same partial-verification result and exited 0.
+The test suite reported 760 tests, OK (skipped=1).
+See [STRANGER-RUN.md](STRANGER-RUN.md).
 
 A failed check exits with code 1 and prints one indented line for each problem.
 
@@ -161,16 +169,15 @@ Each row below points to its record. My predictions were written before these ru
 | The prefers/requires pair | 2026-12-16 | FINAL-CP40 to FINAL-CP46 | [eval/pair/report.md](eval/pair/report.md) |
 | The controlled failure: predicted, triggered, caught, recovered | 2026-12-16 | prediction FINAL-CP48 2a775373; trigger CP49 e77cc094; caught CP50 92f1f9ce; handoff held CP51 ef9e1064; corrected claims CP52 855540f4; corrected packet CP53 584b693a; approval CP54 ba84e030; handoff CP55 f4f83d57 | [review/controlled_failure_catch_2026-12-16.txt](review/controlled_failure_catch_2026-12-16.txt), [review/controlled_failure_refusal_2026-12-16.txt](review/controlled_failure_refusal_2026-12-16.txt), [claims/controlled_failure_planted.tsv](claims/controlled_failure_planted.tsv), [claims/controlled_failure_corrected.tsv](claims/controlled_failure_corrected.tsv) |
 | A deferral, then approval and handoff | 2026-12-17 | FINAL-CP57 to FINAL-CP62 | [review/defer_packet_constructed_5_2026-12-17.txt](review/defer_packet_constructed_5_2026-12-17.txt), [review/approve_packet_constructed_5_2026-12-17.txt](review/approve_packet_constructed_5_2026-12-17.txt) |
-| An escalation | 2026-12-17 | FINAL-CP63 3c006e3b | [review/escalate_packet_constructed_6_2026-12-17.txt](review/escalate_packet_constructed_6_2026-12-17.txt) ends `escalated: failed rows: none; recorded in approvals.tsv; no approval` |
+| Escalation, peer review, refusal and held handoff | 2026-12-17 to 2026-12-18 | FINAL-CP63, FINAL-CP68, FINAL-CP69 | [Escalation session](review/escalate_packet_constructed_6_2026-12-17.txt), [peer's answer](review/peer_answers_2026-12-18.txt), [refusal session](review/refuse_packet_constructed_6_2026-12-18.txt). The handoff was held on the record row. |
 | The offline verify command | 2026-12-17 | FINAL-CP65 80381adf | [review/build6_verify_report_2026-12-17.md](review/build6_verify_report_2026-12-17.md) |
+| Stranger run and blind claim check | 2026-12-18 | FINAL-CP67 to FINAL-CP69 | [STRANGER-RUN.md](STRANGER-RUN.md); [saved verifier output](review/stranger_run_terminal_2026-12-18.txt); [peer's written answers](review/peer_answers_2026-12-18.txt). |
 
 ## What did not run, or is not written yet
 
-- **The escalated packet's answer.** `packets/packet-constructed-6.md` is escalated. No answer from the other person is on record.
 - **No real posting's packet has been handed off.** All three files in `outbox/` are constructed packets. [DECISIONS.md](DECISIONS.md) D7 states this limit and gives the reasons.
 - **Film item 6**, comparing one posting across approaches, did not run. [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §1 records why.
 - **Not written yet:**
-  - STRANGER-RUN.md
   - SOURCES.md
   - the demo recording
   - nine of the ten packet documents. Only [packet/premortem.md](packet/premortem.md) exists.
@@ -257,7 +264,7 @@ The rows are quoted word for word from the brief's "Implementation and explanati
 | **Control:** the human gate bound to what the approver saw, the data boundary, the action-surface map, ownership and the things it must never do | 30 | [tools/approve.py](tools/approve.py), [tools/gate.py](tools/gate.py), [tools/handoff.py](tools/handoff.py); [APPROVAL.md](APPROVAL.md); [GATE.md](GATE.md) §5; [REGISTER.md](REGISTER.md); [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §2–§3 and §8. The packet's data-boundary and action-surface map documents are not written yet. | verify checks 7 to 10 |
 | **The controlled failure and the audit:** predicted first, triggered, caught by an independent check, recovered with review; the audit note and the Gap Account | 20 | FINAL-CP48 to FINAL-CP55 under [What ran](#what-ran); [packet/premortem.md](packet/premortem.md). The audit note and the Gap Account are not written yet. | `git log --oneline -- .` shows the commit order |
 | **Packet integrity and the decision:** ten linked documents whose links hold, the sign-off with real "Not checked" entries, the driver's seat, and an evidence-based ship / narrow / defer / stop decision | 15 | Only [packet/premortem.md](packet/premortem.md) of the ten exists. The decision is Prasad's section under [Results](#results). | not yet checkable |
-| **The demo and the stranger run:** the recording shows what it claims; a README that survives a stranger | 15 | [Demo](#demo) (Prasad's section); STRANGER-RUN.md is not written yet | not yet checkable |
+| **The demo and the stranger run:** the recording shows what it claims; a README that survives a stranger | 15 | [STRANGER-RUN.md](STRANGER-RUN.md); [Demo](#demo), recording pending. | [Saved verifier output](review/stranger_run_terminal_2026-12-18.txt) |
 
 ## Agentic parts
 

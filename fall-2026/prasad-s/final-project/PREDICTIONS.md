@@ -206,3 +206,39 @@ My peer reviews a constructed packet without being told which
 - Confidence: 65%
 - I'm wrong if: my peer accepts the false claim, identifies only
   unrelated problems, or needs a hint from me to catch it.
+
+  ## After: the deferral scene (2026-12-17)
+- Actual: leaving the pay reading blank recorded a deferred line
+  (FINAL-CP60). Approving again with my reading typed recorded
+  an approved line containing my reading (FINAL-CP61).
+  The packet was then handed off (FINAL-CP62).
+- Prediction held: yes.
+
+## After: the escalation scene (2026-12-18)
+- Actual: C-0003 was escalated because its posting text contained
+  an email address (FINAL-CP63). Manan Gandhi judged the address
+  to be a fictional generic recruitment address and permitted
+  the record to retain the text. I refused the packet with his
+  answer recorded as the reason. The subsequent handoff was held
+  on the record row (FINAL-CP69).
+- Prediction held: yes.
+
+## After: the stranger run (2026-12-18)
+- Actual: Manan followed the README without getting confused or
+  requiring my assistance. He ran the CP66 zip on Debian GNU/Linux
+  13.3 with Python 3.13.5. Verify reported 10 checks passed,
+  0 failed and 2 skipped, with partial verification and exit
+  code 0. The evidence is recorded in FINAL-CP68.
+- Prediction held: partly. The verification result matched my
+  prediction exactly, but the predicted confusion at Install
+  step 3 did not occur.
+
+## After: the blind check (2026-12-18)
+- Actual: without a hint from me, Manan identified Claim 4 in
+  packet 3 as an incorrect interpretation of max_years_required.
+  He correctly distinguished a job's maximum experience requirement
+  from Alex's personal experience. He also identified no unfair
+  claims in packet 1, the clean comparison packet. Both fingerprint
+  prompts were declined. His written answers are recorded in
+  FINAL-CP68.
+- Prediction held: yes.
