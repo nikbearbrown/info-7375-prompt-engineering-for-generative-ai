@@ -138,6 +138,14 @@ Claude Code can assist with implementation, test infrastructure and documentatio
 
 *Add dated entries as the work progresses. Each entry should link to a commit, test, run or output where possible.*
 
+### 2026-12-18: Pre-draw blind-labeling commitment
+
+Before drawing the final evaluation sample, I confirm that I have not previously reviewed or labeled any of the 532 eligible postings in this project's evaluation pool.
+
+I will personally label the development and held-out postings using their job descriptions and Priya Nair's fictional profile. I will not check the agent's decisions, scores, or earlier JS project results while labeling.
+
+I will write my own labels and explanations, and keep the held-out labels and key maps sealed until development tuning has been completed and committed.
+
 ### 2026-12-__: Work completed and decisions made
 
 - **I tried / expected:**
