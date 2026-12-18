@@ -1,4 +1,6 @@
-# artifact — Job-Search Agent 5 (nishant-u)
+# artifact — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review.
 
@@ -43,3 +45,15 @@ faire:8396231002 under "SQL or Excel"
 Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
 - **C9.** Before: the limits named the duplicate titles and the sponsorship claims, not the JS3 weak-support cases, and did not say that every faire row has a known defect.
 - **B1.** Added APPROVAL's "or earlier" expiry clause.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+- **The usable output is still `approved/d-2026-12-12-02.md`, as a record.** It expired at
+  2026-12-14T15:34:29Z. No shortlist has been approved in the final project yet. The next one would come from
+  the controlled-failure steps ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)).
+- **How to run the system:** [README.md](../README.md#commands-from-a-fresh-clone), tested from a clean clone
+  ([STRANGER-RUN.md](../STRANGER-RUN.md)).
+- **Also usable:** the review page (`python -m agent5 review-page --proposal <file>`), and the held-out result
+  ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)).

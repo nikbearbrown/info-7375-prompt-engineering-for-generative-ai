@@ -1,4 +1,6 @@
-# plan — Job-Search Agent 5 (nishant-u)
+# plan — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review. The run itself
 follows JS4's plan unchanged ([PLAN.md v2](../PLAN.md#goal)). JS5 adds the steps after the run, and those
@@ -47,3 +49,27 @@ Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-ju
 - **B1.** Before: "a proposal expires 48 hours after creation". APPROVAL's "or earlier" clause was missing.
 - **B7.** Before: "PAUSE in the folder: run and apply refuse". It now matches the code and the REGISTER amendment.
 - **Link fix, 2026-12-12 (after the audit):** FRICTIONAL.md in this folder is now JS5's log, so the R6-backlog link points to JS4's FRICTIONAL.md at commit `fb983140` instead.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+Steps added in the final project:
+
+| Step | Command | Produces | Gate? |
+|---|---|---|---|
+| A4 apply (revised) | `python -m agent5 apply --decision <id> --live` | gate check → live re-check → `approved/<id>.md`; any failure is logged to `outcomes.jsonl` | **yes**, then the re-check |
+| H1 freeze rules | [heldout/RULES.md](../heldout/RULES.md), commit `a0b00937` (amended `91ed0a06`) | seed, groups, label → verdict map | no |
+| H2 capture | `python -m heldout.capture --live` | raw list bodies, `capture.json` | no |
+| H3 kit | `python -m heldout.kit build` / `check` | `heldout/kit-20/`, a sealed mapping | no |
+| H4 labels | Nishant U fills `answers.csv` | commit `37d9ce5c` | human step |
+| H5 unseal, judge once | `python -m heldout.evaluate_final --guess 2` | [EVALUATION-FINAL.md](../EVALUATION-FINAL.md) | refuses a second run |
+
+- **New refusal paths at apply:** `recheck_required` (neither `--live` nor a replay), `recheck_gone`,
+  `recheck_changed`, `recheck_unverified`. The replanning trigger for each is the same: a fresh run, a fresh
+  proposal and a fresh review. The decision is never retried.
+- **Re-check budget:** the same `config/budgets.json`: W-GH 6 per-job checks and 1 retry, W-ASHBY 1 list. An
+  8-entry batch with more than 6 Greenhouse postings cannot be fully re-checked and is refused as
+  `unverified` (`tests/test_final_apply_recheck.py`).
+- **"No tuning after this":** after the held-out run, any change to the judge is development. The whitespace
+  fix of 2026-12-18 is in `agent5/recheck.py`, which the held-out judge does not use.

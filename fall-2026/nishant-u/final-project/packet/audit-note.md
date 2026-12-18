@@ -1,4 +1,6 @@
-# audit-note — Job-Search Agent 5 (nishant-u)
+# audit-note — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Predictions, verdicts, the Gap Account and the sign-off are Nishant U's; the other sections were written by Claude from the records, for Nishant U to review.
 
@@ -150,7 +152,7 @@ Also open:
 - **Structural (no document-reader can reach it):** whether I actually read each posting (no record exists, and A1 shows my reviews leaned on summaries); whether a posting is worth Priya's time (seniority tolerance, her priorities); whether an employer really sponsors visas (no posting says, so it needs asking or a DSO); who was at the keyboard when "Nishant U" was typed; and whether a 404 means "closed" or just "moved."
 
 ## Sign-off — Job-Search Agent 5
-*Nishant U's sign-off, 2026-12-12. The same text is in [README.md](../README.md#sign-off--job-search-agent-5).*
+*Nishant U's sign-off, 2026-12-12. The same text was in README.md at commit `58329bed` (the JS5 README).*
 
 ```text
 Sign-off — Job-Search Agent 5
@@ -196,3 +198,34 @@ Not claiming: that any shortlisted job is open today; that any employer sponsors
               cases; that the gate authenticates a person; that I read every posting in full.
 Signed or withheld: Signed: Nishant U, 2026-12-12
 ```
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+**No final-project audit has been run yet.** The order is: predictions first, then a review, then
+verdicts.
+
+### Predictions before critique
+**TO BE WRITTEN BY NISHANT**
+
+### Reviewer and what they looked at
+Not run. If it follows the JS5 method above (a fresh `claude -p --tools ""` session, one prompt, no repository
+access), it would be run only after the predictions are committed.
+
+### Findings and my judgments
+**TO BE WRITTEN BY NISHANT** (after the review).
+
+### Failed cases (facts from the records)
+- DELIBERATE-FAILURES: F6 (3–5 years), F8 (8+ years) and F9 (people manager, no title word) were kept. All three
+  were predicted before the run ([DELIBERATE-FAILURES.md](../DELIBERATE-FAILURES.md)).
+- Re-check: a false `changed: title` from a trailing space, found by the dry run and fixed
+  ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)).
+- Held-out: no disagreement, but every label was "not fit", so missed fits could not be measured
+  ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)).
+
+### Gap Account
+**TO BE WRITTEN BY NISHANT**
+
+### Sign-off
+**TO BE WRITTEN BY NISHANT** (see [README.md](../README.md#sign-off--final-project)).

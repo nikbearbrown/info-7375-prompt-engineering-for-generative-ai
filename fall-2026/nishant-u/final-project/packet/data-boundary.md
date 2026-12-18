@@ -1,4 +1,6 @@
-# data-boundary — Job-Search Agent 5 (nishant-u)
+# data-boundary — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review. The inventory
 of record is the REGISTER data table ([REGISTER: Data](../REGISTER.md#data)). This page summarizes it and
@@ -43,3 +45,25 @@ Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-ju
 - **C4.** Before: the inventory listed only `runs/**/raw/*.body`, the derived files and `approved/`. It now adds `out/**/raw`, `runs/2026-10-2*`, `seeded/`, `out3/`, `audit/` and the label files, and the full deletion rule from REGISTER, and it says git history is not reached by deletion.
 - **A13.** Before: "no posting text goes to a model provider in the JS4/JS5 path". That is true of the runtime path only.
 - **C5.** Before: "Because the only external data is public and read-only, the action map has no 'send' or 'publish' column the agent can reach." That was circular with the action map. The guarantee rests on code.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+New data in the final project, by the same policy:
+
+| Source or file | Class | Provenance | Access | Kept / deleted |
+|---|---|---|---|---|
+| `runs/2026-12-17-heldout-c1/`, `-c2/` raw list bodies | public | 5 list GETs on 2026-12-17 ([heldout/LOG.md](../heldout/LOG.md)); 20 addresses in the Stitch Fix list replaced by `[email removed]` before saving, original bytes not kept | laptop; fork once pushed | as above |
+| `heldout/kit-20/KIT.md` | public-derived | built from those bodies; ids and URLs hidden | laptop; fork once pushed | as above |
+| `heldout/kit-20/answers.csv` | personal (Nishant U's labels), published by choice | written by Nishant U, commit `37d9ce5c` | laptop; fork once pushed | as above |
+| `heldout/sealed/mapping-20.json` | internal | written by `heldout.kit build` | **laptop only** (git-ignored); only its sha256 is committed | delete with the local clone |
+| `EVALUATION-FINAL.md`, `heldout/evaluation-final.json` | public-derived plus Nishant U's labels | `python -m heldout.evaluate_final`, run once | laptop; fork once pushed | as above |
+| Review-page decision records (`views`, `opened_keys`) | personal (what Nishant U opened, and for how long) | written by `agent5/review_page.py` when used; none exists yet | laptop | as above |
+| `runs/scratch-*/` | copies of the above | README and controlled-failure commands | laptop only (git-ignored) | delete after use |
+
+- **Redaction.** The Faire employee's address was replaced in the 10 raw files that held it. Before and after
+  hashes are in [REDACTION.md](../REDACTION.md). JS5's row above ("inside 10 verbatim raw files") describes the
+  state before 2026-12-17. The address is still in the history of the js1–js5 branches, which are on the fork.
+- **Open items carried over:** the notes.jsonl reading and the scheduled deletion (above) are still open:
+  **TO BE WRITTEN BY NISHANT**.

@@ -1,4 +1,6 @@
-# transfer-reflection — Job-Search Agent 5 (nishant-u)
+# transfer-reflection — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. *Nishant U's text, 2026-12-12; record links added by Claude.*
 
@@ -23,3 +25,27 @@ Records: `approved/outcomes.jsonl`, `approved/decisions/`; [gates.md](gates.md).
 I would rely on this agent tomorrow for watching boards and flagging what's new or gone, with evidence: the per-job 404 check caught a closed posting I had approved, and every claim carries a quote. I would not rely on it to decide which jobs are worth applying to. It kept a posting I had judged wrong (E7) and two weak ones (E9, E10), it never reached "defer" on its own, it can't see sponsorship (0 postings state it), and 8 of 8 shortlisted postings had no per-job check. Narrow means: the agent proposes and keeps evidence; I read every posting myself before it reaches my list.
 
 Records: [CONTROLLED-FAILURE: Results](../CONTROLLED-FAILURE.md#results-written-after-the-trigger) (faire:8610263002, 404); [EVALUATION: Disagreements](../EVALUATION.md#disagreements-stated-plainly); [CLAIMS: the orphan claim](../CLAIMS.md#the-orphan-claim-removed-by-narrowing) (8 of 8).
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+The JS5 text above is Nishant U's from 2026-12-12 and stays as written.
+
+### What I will hand to an agent more readily
+**TO BE WRITTEN BY NISHANT**
+
+### What I will keep practicing myself
+**TO BE WRITTEN BY NISHANT**
+
+### What decision remains human
+**TO BE WRITTEN BY NISHANT**
+
+### Transfer (the held-out boards)
+**TO BE WRITTEN BY NISHANT**. Facts: group A (Stitch Fix and Rent the Runway, 10 postings) agreed 10 of 10, all FILTER F1 rejects
+([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)).
+
+### The decision: ship, narrow, defer, or stop
+**TO BE WRITTEN BY NISHANT**. Records that bear on it: [EVALUATION-FINAL.md](../EVALUATION-FINAL.md),
+[DELIBERATE-FAILURES.md](../DELIBERATE-FAILURES.md), [CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)
+(not yet run).

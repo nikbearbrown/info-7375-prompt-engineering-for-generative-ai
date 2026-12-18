@@ -1,4 +1,6 @@
-# gates — Job-Search Agent 5 (nishant-u)
+# gates — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review. The gate of
 record is [APPROVAL.md](../APPROVAL.md#approval--job-search-agent-5-nishant-u), written by Nishant U
@@ -56,3 +58,23 @@ Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-ju
 - **B2.** Before: the batch fingerprint over run id, scope and times was attributed to APPROVAL's Fingerprint and Amendments sections, which say something else. The code and APPROVAL now appear separately.
 - **B1.** Before: "Expiry: 48 hours after the proposal is created." APPROVAL's "or earlier" clause was missing.
 - **A8.** Added that the gate has no check for new entries.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+What the final project changed at the gate:
+
+- **The live re-check at the effect boundary** (CONTRACT-FINAL item 1). After the gate's conditions pass,
+  `agent5/recheck.py` re-checks every approved posting live. It closes JS5's open item "apply rebuilds from
+  local memory and does not re-read the boards" (A2). It still compares against the approved entry and the
+  run's saved text, and nobody has yet confirmed that a live Greenhouse per-job body yields the same text
+  ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md#what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards)).
+- **What the approver saw** (CONTRACT-FINAL item 3). The review page shows each posting's location,
+  seniority words and years sentences, sponsorship sentences and skills, and it records `page_fingerprint`,
+  the views and the opened keys with the decision. Opening every posting is optional, by Nishant U's
+  contract. The record shows what was displayed and opened. It does not show what was read.
+- **One decision per session.** A changed proposal gets HTTP 409. The server stops after one decision.
+- **Still not enforced:** the approver name is typed, not authenticated.
+- **The final controlled failure** will test the re-check: prepared, not run
+  ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)).

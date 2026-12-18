@@ -1,4 +1,6 @@
-# action-surface-map — Job-Search Agent 5 (nishant-u)
+# action-surface-map — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review. Capability is
 what the code can do. Authority is who may make it happen.
@@ -36,3 +38,23 @@ No network capture of a live run has confirmed it.
 Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
 - **C6.** Added rows for `revoke`, `evaluate`, `linkcheck` and Claude Code's shell. The approve row now says the command accepts any name and the name is enforced at apply.
 - **C5 / A12.** Before: "The data boundary limits this map. The only external writes are GET requests, because the only external data is public and read-only." That was circular. GETs are not writes, and no network capture exists.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+New actions in the final project:
+
+| Action | Kind | Capability (code) | Authority | External or irreversible? |
+|---|---|---|---|---|
+| Re-check the approved batch at apply | read, external | `agent5/recheck.py`: a per-job GET for each Greenhouse posting, one list GET per Ashby board; `agent4.policy` (default purpose); `config/budgets.json` | runs only inside `apply --live`, which Nishant U starts; a gate refusal sends nothing | External GETs; at most 7 for an 8-entry batch of 6 Greenhouse + 2 Ashby postings |
+| Serve the review page | local HTTP server | `agent5/review_page.py`: binds 127.0.0.1 only, checks Host and a per-session token, body limit 64 KB | Nishant U starts it; records one decision per session | No external traffic |
+| Record a decision from the page | record | `gate.record_approval` with `shown_on`, `page_fingerprint`, `views`, `opened_keys` | Nishant U (typed name, as before) | No; revocable |
+| Capture held-out lists | read, external | `python -m heldout.capture --live`; `purpose="heldout-transfer"` allows Stitch Fix and Rent the Runway | run once by Claude Code on 2026-12-17 in Nishant U's session, on his instruction ([heldout/LOG.md](../heldout/LOG.md)) | External GETs (5) |
+| Build a SIMULATED replay | write, local | `python -m agent5.replay_fallback`; never overwrites; labels files SIMULATED | anyone; the closed key must be named on the command line | No |
+| Unseal and evaluate | read the sealed mapping, write the result | `python -m heldout.evaluate_final`; refuses a second run | ran once, 2026-12-18 | No |
+
+- The **no-send** guarantee is unchanged: no POST or send path in `agent4`/`agent5`/`heldout`. Still no network
+  capture of a live run.
+- **Claude Code's shell** row above still holds: in the final project, Claude Code ran the live held-out
+  capture on Nishant U's instruction. It did not approve, apply or push.

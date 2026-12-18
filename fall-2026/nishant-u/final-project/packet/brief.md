@@ -1,4 +1,6 @@
-# brief — Job-Search Agent 5 (nishant-u)
+# brief — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet (Chapter 15). Drafted by Claude on 2026-12-12 from earlier JS1–JS5 work, for
 Nishant U to review. The packet links to the earlier documents instead of copying them, and every link
@@ -58,3 +60,25 @@ Earlier scopes: JS1's contract ([CONTRACT](../CONTRACT.md#in)), JS4's goal ([PLA
 Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
 - **A11, Success 1.** Before: "`approved/<id>.md` exists only for a batch whose fingerprint Nishant U typed, and only while a batch rebuilt from current memory still has that fingerprint." The file is not withdrawn when memory changes, and a 12-character prefix is typed, not the fingerprint.
 - **A10, Decision scope.** Before: "Only Nishant U approves, refuses, defers, escalates or revokes, and the gate enforces it." The gate checks a typed name.
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+What changed for the final project, on top of the JS5 text above:
+
+- **Scope.** The same three boards and the same one effect, `approved/<id>.md`. Stitch Fix and Rent the Runway
+  were read once, on 2026-12-17, as list GETs for the held-out transfer test only
+  ([PLAN.md amendment 2026-12-17](../PLAN.md); [heldout/LOG.md](../heldout/LOG.md)).
+- **Success 1, revised by code.** `apply` now also re-checks every posting in the approved batch live before
+  writing. A gone, changed or unverified posting refuses: "The approved batch is no longer valid. Require
+  a fresh review and approval." ([CONTRACT-FINAL.md](../CONTRACT-FINAL.md), item 1; [gates.md](gates.md#final-project-update-2026-12-18)).
+- **The DSO question at propose.** A posting that says it requires authorization to work in the US without
+  sponsorship is skipped at propose time, with a note to ask a school international-student adviser (DSO)
+  ([CONTRACT-FINAL.md](../CONTRACT-FINAL.md), item 2).
+- **People affected.** The Faire employee's address is now redacted in this folder ([REDACTION.md](../REDACTION.md)).
+  The older branches js1–js5 still contain it. The Stitch Fix list held 20 addresses, which were replaced
+  before saving ([heldout/LOG.md](../heldout/LOG.md)).
+- **Evaluation.** 20 held-out postings, all labelled "not fit" by Nishant U, judged once: 20 of 20 agree.
+  The set can only measure wrong keeps, not missed fits ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)).
+- **Non-purpose and inappropriate uses:** unchanged from the JS5 text above.

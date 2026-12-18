@@ -1,4 +1,6 @@
-# pre-mortem — Job-Search Agent 5 (nishant-u)
+# pre-mortem — Final Project (nishant-u)
+
+*Final project: see [Final project update (2026-12-18)](#final-project-update-2026-12-18) at the end. The sections before it are the JS5 record of 2026-12-12, kept as committed.*
 
 Part of the ten-document packet. Drafted by Claude on 2026-12-12 for Nishant U to review. Two dated
 pre-mortems already exist and stay unedited: JS4's ([PREMORTEM.md](../PREMORTEM.md#premortem--job-search-agent-4-two-worker-run-chapter-12))
@@ -19,3 +21,17 @@ of predictions made earlier, not a new prediction.
 | Not predicted: an unlogged refusal | — | found while writing the Results | Nishant U | fixed: every apply is logged | d-01's refusal is not backfilled ([CLAIMS](../CLAIMS.md#the-graph), row C11) |
 
 The audit note will test these against what a reviewer finds ([audit-note.md](audit-note.md)).
+
+## Final project update (2026-12-18)
+
+*Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
+
+Predictions made before the final-project runs (this page indexes them; it was written afterwards):
+
+| Failure kind | Where it was predicted, and when | What happened |
+|---|---|---|
+| Stale state: an approved posting closes before apply | CONTRACT-FINAL item 1 (expected behaviour, 2026-12-17); controlled-failure prediction: **TO BE WRITTEN BY NISHANT** | not yet triggered ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)) |
+| Misleading success on the held-out set | CONTRACT-FINAL item 4: "the agent disagrees with me on 2 of 20" | 0 of 20; all labels "not fit", and 16 of 20 were F1 rejects ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)) |
+| Known gaps kept | [DELIBERATE-FAILURES.md](../DELIBERATE-FAILURES.md): F6, F8, F9 expected to be wrongly kept, before the run | kept, as expected (7 of 10 cases matched their expected result) |
+| Not predicted: a false "changed" at the re-check | none | found by the dry run on 2026-12-18 (trailing space in a title); fixed test-first (`da8b26a1`, `a39506ca`) |
+| Privacy exposure | REGISTER (JS5) | the Faire address is redacted in this folder; older branches still hold it ([REDACTION.md](../REDACTION.md)) |
