@@ -95,54 +95,88 @@ labeling time and cut it to 20 (10 / up to 6 / 4, no top-ups).
 
 ---
 
-The entries below are **stubs drafted by Claude Code on 2026-12-18**. Each one gives the facts and the records.
-What you tried, what you checked, and what you accepted, changed or rejected are yours to write.
+The entries below were drafted by Claude Code on 2026-12-18 from the records. Entries marked "fact entry" hold
+facts only; the three reflections are Nishant U's words, as marked.
 
-## 2026-12-17 — The redaction broke a test and two hash-pinned scripts (stub)
+## 2026-12-17 — The redaction broke a test and two hash-pinned scripts (fact entry)
 - **Facts:** replacing the Faire address changed the sha256 of 10 files. `tests/test_js5_notes_redaction.py`
   failed, and so did the hash checks in `experiment/hand_labels.py` and `experiment/make_split.py`. Fixed in
   `51db9ed4`: an old → new hash mapping citing [REDACTION.md](REDACTION.md), and a test that checks absence
   with a constructed address. 37 older records still name the old hashes.
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
 
-## 2026-12-17 — Four of the six new boards returned 404 (stub)
+## 2026-12-17 — Four of the six new boards returned 404 (fact entry)
 - **Facts:** etsy, warbyparker, whatnot (Ashby) and gopuff returned 404. Stitch Fix (10 jobs) and Rent the
   Runway (26) worked, and became held-out group A.
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
 
-## 2026-12-17 — The 35-kit commit went through when the tool showed it as rejected (stub)
+## 2026-12-17 — The 35-kit commit went through when the tool showed it as rejected (fact entry)
 - **Facts:** commit `90cbaef2` (capture and 35-kit) landed although the tool output showed a rejection. Claude
   Code reported it in the session. You chose to reuse the capture. See the entry above on the cut to 20.
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
 
-## 2026-12-17 — answers.csv was saved as Windows-1252 (stub)
+## 2026-12-17 — answers.csv was saved as Windows-1252 (fact entry)
 - **Facts:** `heldout.kit check` failed on byte 0x96 (an en dash). You chose to convert the file to UTF-8. Its
   hash went from `9f3442c7…` to `e638b077…`, and the check then passed with 20 of 20 labelled. Committed as
   `37d9ce5c`.
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
 
-## 2026-12-18 — Deliberate failures: 7 of 10 as expected (stub)
+## 2026-12-18 — Deliberate failures: 7 of 10 as expected (fact entry)
 - **Facts:** F6, F8 and F9 were kept, as predicted before the run (no seniority rule; people-manager words
   read only in titles). [DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md).
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
 
-## 2026-12-18 — Held-out: 0 of 20 disagreements against my guess of 2 (stub)
+## 2026-12-18 — Held-out: 0 of 20 disagreements against my guess of 2
 - **Facts:** all 20 labels were "not fit", and 16 of 20 were FILTER F1 rejects, so the set measured only wrong
   keeps. After the run, Claude Code changed the report's wording and added a breakdown by check, re-rendered
   from the saved JSON with no new judging ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)).
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
+- **Reflection:** "My held-out labels were all 'not fit', so the test was weaker than I planned." (Nishant U, 2026-12-18)
 
-## 2026-12-18 — The controlled-failure dry run found a false "changed" (stub)
+## 2026-12-18 — The controlled-failure dry run found a false "changed" (fact entry)
 - **Facts:** in a temporary copy, a SIMULATED replay reported Poshmark `cf124dba` as "changed: title", because
   of a trailing space in the stored title. Fixed test-first (`da8b26a1`, `a39506ca`).
   [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md).
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
 
-## 2026-12-18 — Port 8765 was blocked on my Windows machine (stub)
+## 2026-12-18 — Port 8765 was blocked on my Windows machine (fact entry)
 - **Facts:** the review-page command prepared in [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md)
   used `--port 8765`, which is blocked on my Windows machine. The budget-2 review uses `--port 5050` instead. The README
   now says to pass another port when 8765 is blocked.
-- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-18 — The review page's years row, and the refusal of 6
+- **Facts:** on the review page for proposal `41ef3f46`, Nishant U refused 6 of the 8-entry batch at 04:38:56Z:
+  "Requires more than 3 years of experience (my rubric: more than 3 years is not fit)" (`35ef599d`). The same 8
+  keys were the batch Nishant U approved in JS5 as `d-2026-12-12-02`. The page shows each posting's years
+  sentences (`agent5/review_page.py` `essentials`); #4 showed "3+ years", #7 "5+ years"
+  ([runs/2026-12-18-audit-checks/output.txt](runs/2026-12-18-audit-checks/output.txt)).
+- **Reflection:** "The review page showing years made me refuse 6 jobs I'd approved in JS5." (Nishant U, 2026-12-18)
+
+## 2026-12-18 — The controlled failure: my prediction was wrong
+- **Facts:** prediction committed alone before the trigger (`ce9e32eb`): at least one approved job will have
+  closed. The live `apply --live` on `d-2026-12-17-01` at 04:46:21Z was approved: both postings live and
+  unchanged (`bc15696e`). The refusal was then shown SIMULATED in the snapshot (`0ad02e11`)
+  ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).
+- **Reflection:** "My prediction was wrong, and the real failure had to be simulated." (Nishant U, 2026-12-18)
 
 ## What I accepted, modified or rejected from Claude in the final project
-**TO BE WRITTEN BY NISHANT**
+*Drafted by Claude Code on 2026-12-18 from the records, at Nishant U's request.*
+
+- **Accepted:**
+  - Tests-first code for every feature (test and code commit pairs in [README.md](README.md#final-project-commits-in-order)).
+  - The live re-check design at apply: a per-job GET for Greenhouse, one list GET for Ashby, run only after the
+    gate passes (`agent5/recheck.py`; CONTRACT-FINAL item 1 is Nishant U's expectation, the design is Claude Code's).
+  - Reusing the one capture instead of fetching again: the option Claude Code recommended ("Reuse capture
+    (Recommended)"), chosen by Nishant U on 2026-12-17; it kept the 35-posting kit in history, marked superseded.
+  - Converting `answers.csv` to UTF-8 ("Convert to UTF-8 (Recommended)"), chosen by Nishant U.
+  - The SIMULATED replay fallback and the snapshot step, used for the controlled failure; `--nothing-gone`.
+  - Labelling replayed applies SIMULATED (A5), one of the two options Nishant U allowed ("labeled … or refused").
+- **Modified:**
+  - The A2 relabelling: Claude Code applied RUBRIC.md's rules and left two no-years rows open; Nishant U
+    labelled them "fit" and confirmed the rest.
+  - The controlled-failure batch: prepared for 8 entries; Nishant U refused 6 on the page and approved 2, then a
+    1-posting SIMULATED recovery batch instead of the default 8 the steps offered.
+  - The review-page port: the prepared `--port 8765` was blocked; Nishant U used 5050.
+  - The shortlist template's wording ("act on himself" → neutral), at Nishant U's request.
+- **Rejected:**
+  - Final-audit findings A3 and D1 (from a fresh Claude session), judged false positives by Nishant U with the
+    evidence in [runs/2026-12-18-audit-checks/](runs/2026-12-18-audit-checks/output.txt).
+- **Not in the records** (examples Nishant U gave on 2026-12-18 that the session records do not show):
+  - "Claude Code's suggestion to re-capture": Claude Code recommended reusing the capture; re-capture was the
+    other option offered, not recommended.
+  - "deleting the 35-kit commit": no record shows Claude Code suggesting it; the recommended option kept the kit.
+  - "the held-out size from 35 to 20": both sizes were Nishant U's own decisions (35 on 2026-12-17, then 20),
+    not a Claude suggestion.

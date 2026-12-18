@@ -33,8 +33,6 @@ check. The JS5 SOURCES text (Nishant U's) is kept at the end as committed.*
   SIMULATED recovery batch), the predictions P1–P3 for the final audit, and the
   verdicts on its 41 findings (2026-12-18).
 - Chose how to fix the redaction fallout: a test that checks absence, and an old → new hash mapping.
-- **TO BE WRITTEN BY NISHANT**: anything missing here, and the controlled-failure prediction and decisions
-  once they happen.
 
 ## What Claude contributed
 
@@ -65,8 +63,7 @@ check. The JS5 SOURCES text (Nishant U's) is kept at the end as committed.*
 - **claude.ai**: helped Nishant U write RUBRIC.md, by asking questions one at a time (RUBRIC.md header).
 - **claude.ai** (2026-12-18): suggested a grouping of the verdicts on the 41 final-audit findings. Nishant U
   reviewed the grouping and decided every verdict (packet/audit-note.md).
-- **TO BE WRITTEN BY NISHANT**: any other Claude use (for example claude.ai drafts of CONTRACT-FINAL.md or
-  prompts), and what you accepted, modified or rejected.
+- What Nishant U accepted, modified or rejected from Claude: [FRICTIONAL.md](FRICTIONAL.md#what-i-accepted-modified-or-rejected-from-claude-in-the-final-project).
 
 ## Third-party code and licenses
 
