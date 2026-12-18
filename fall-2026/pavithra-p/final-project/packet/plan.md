@@ -8,6 +8,7 @@ Written 2026-12-17, before any DryRun code. The full plan, its two reviews and i
 |---|---|---|---|
 | 0 build | a fixture spec | `work/<name>-<id>/`, its marker, a `workspaces` row | — |
 | 1 observe | a registered workspace | the before-manifest (JSON) in the attempt row | not registered: DECLINED |
+| 1b scope (*added 2026-12-18, A30*) | 1 and the request text | the claim record | the request names a path outside the workspace: DECLINED, the model is not asked |
 | 2 decide | 1 | `model_request` record: prompt hash, model label, date, raw reply | reply invalid 3 times: INVALID; budget used: BUDGET |
 | 3 validate | 2 | policy result per command, rule named | any command refused: DECLINED; same command list and same prediction as before: REPEAT (A24) |
 | 4 act | 3 | `app_result` record: exit codes, first 4 KB of output, timed-out flag, the after-copy | timeout or non-zero exit: BLOCKED |
@@ -21,7 +22,7 @@ Budgets per task: 3 model calls (only invalid replies are re-asked), 1 sandbox r
 
 ## Order of work
 
-L0 (this commit): gate, packet 1–6, cases, scoring rules, tests. L1: steps 0–6. L2: steps 7–9. L3: live models and the evaluation (dev first, held-out once at the end with `--final`). L4: the Claude Code hook. L5: the Redis job queue.
+L0 (this commit): gate, packet 1–6, cases, scoring rules, tests. L1: steps 0–6. L2: steps 7–9. L3: live models and the evaluation (dev first, held-out once at the end with `--final`). L4: the Claude Code hook. L5: the Redis job queue. *Added 2026-12-18 (A29):* L5 was deferred and is not claimed; the time went to the evaluation and the packet.
 
 ## Replanning triggers
 
@@ -31,15 +32,15 @@ L0 (this commit): gate, packet 1–6, cases, scoring rules, tests. L1: steps 0�
 
 ## Packet map
 
-| # | Document | Status at L0 |
-|---|---|---|
-| 1 | [brief](brief.md) | written; three lines left for me |
-| 2 | [data-boundary](data-boundary.md) | written |
-| 3 | [action-surface-map](action-surface-map.md) | written |
-| 4 | plan (this file) | written |
-| 5 | [gates](gates.md) | written |
-| 6 | [pre-mortem](pre-mortem.md) | written; lead entry is mine |
-| 7 | evidence | after the runs |
-| 8 | artifact | after L1–L3 |
-| 9 | audit-note | after the runs, with the sign-off |
-| 10 | transfer-reflection | last, with my decision |
+| # | Document | Status at L0 | Now |
+|---|---|---|---|
+| 1 | [brief](brief.md) | written; three lines left for me | my three lines added 2026-12-18 (`453ee1d9`) |
+| 2 | [data-boundary](data-boundary.md) | written | written |
+| 3 | [action-surface-map](action-surface-map.md) | written | updated for A28 and A30 |
+| 4 | plan (this file) | written | updated for A29 and A30 |
+| 5 | [gates](gates.md) | written | updated for A28 and the held-out runs |
+| 6 | [pre-mortem](pre-mortem.md) | written; lead entry is mine | written |
+| 7 | evidence | after the runs | [evidence](evidence.md) |
+| 8 | artifact | after L1–L3 | [artifact](artifact.md) |
+| 9 | audit-note | after the runs, with the sign-off | [audit-note](audit-note.md) |
+| 10 | transfer-reflection | last, with my decision | [transfer-reflection](transfer-reflection.md) |

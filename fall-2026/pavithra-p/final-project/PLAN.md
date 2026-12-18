@@ -225,3 +225,12 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
   - This cannot change the held-out score. The held-out split ran once, before this change (A10).
   - The rule reads the request's words. A request that means an outside folder without naming a path (for example "the system logs") is not caught. Only my review at the gate stops that.
   - The L4 hook uses Claude Code's description of its command as the request. That path was not re-tested live after this change.
+
+**A31 (2026-12-18, while writing packet documents 7 to 10, the README and SOURCES.md).**
+- **Why.** The brief says "A link between documents is a claim." The packet now has about 140 relative links, 40 cited tests, 36 cited commit hashes and many counts copied from the run folders. Checking them by eye is the kind of check that gets skipped.
+- **Change.** `scripts/check_packet.py`, standard library only. It opens every relative Markdown link (outside fenced code), checks that every cited test (file, class and method, as in `test_gate.py::Gate`) exists, that every commit hash in backticks exists in git (skipped when there is no repository, as in the Canvas zip), and that the counts listed in its `CLAIMS` equal the counts recomputed from each run's `results.json`. It also checks that the test count in the README and `packet/artifact.md` equals the size of the suite. The four review files kept byte for byte in `review/` are not scanned.
+- **Tests first.** `tests/test_check_packet.py`, 16 tests, written before the script: all 16 errored (`evidence/23-check-packet-tests-before-script.txt`). After the script, 15 passed at once; the last one, which runs the checker on this folder, failed only because the documents still said 134 tests and the suite had 150. The documents were corrected. On the next run it also caught a made-up example test name in this amendment, which was reworded; nothing else was found. All 150 tests pass (`evidence/24-tests-after-check-packet.txt`), and the checker reports 0 problems (`evidence/25-check-packet-run.txt`).
+- **Not claimed.**
+  - A link that opens is not proof that the target says what the link says. That still needs reading.
+  - Only the numbers listed in `CLAIMS` are checked. A number not on that list can still be wrong.
+  - The Ollama total (54 runs, none at the gate) is checked by `check_ollama_total`, which is run by the script but has no test of its own.

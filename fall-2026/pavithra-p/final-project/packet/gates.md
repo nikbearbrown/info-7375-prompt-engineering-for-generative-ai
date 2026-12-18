@@ -4,7 +4,7 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from my gate 
 
 ## Gate 1: apply a proposal (the one that matters, GATE.md §1: "The most important action is `apply`, because it actually changes files.")
 
-- **Who decides:** me, at a real terminal (`python3 -m dryrun review <attempt>` reads `/dev/tty`).
+- **Who decides:** me, at a real terminal (`python3 -m dryrun review <attempt>` reads `/dev/tty`). *Added 2026-12-18 (A28):* `review` could not open the terminal on macOS until the controlled-failure drill found it; it was fixed tests-first, and its first real decisions are in [evidence/controlled-failure](../evidence/controlled-failure/casebook.md).
 - **What I see:** the request; the command or commands; the predicted change next to the actual change from the sandbox; the contract result, or "intent was not checked" when there is none; the scope line ("tracked: this workspace only; anything else is not modeled"). Every path is escaped, so a name cannot hide a line or move the cursor.
 - **What the decision is bound to:** SHA-256 over the exact screen bytes I saw, the workspace id, the before-manifest hash, the contract, the diff, the after-copy hash, the image digest, the policy version and the attempt id (A18).
 - **Choices:** approve, refuse, defer. Nothing else is accepted (`test_g1_a_person_decides_approve_refuse_or_defer_and_nothing_else`).
@@ -24,6 +24,8 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from my gate 
 - **Who decides:** me, by adding `--final` to the evaluation command.
 - **What I see:** the dev results and the frozen held-out file hash recorded in PLAN.md.
 - **Effect:** the held-out cases run once per model label; the result is saved whatever it is. *Corrected 2026-12-17 during the checklist audit:* this line first said "once", but the code allows one run per model label (for example `claude` and `ollama-qwen2.5`). It refuses a run without `--final` and a second run for the same label (`test_evaluate.py::HeldOutLock`, tests added after the code).
+
+*Added 2026-12-18:* the held-out split ran once for `claude` and once for `ollama`, both on 2026-12-18 ([evidence/18](../evidence/18-heldout-run-2026-12-18.md), [evidence/19](../evidence/19-ollama-runs-2026-12-18.md)).
 
 ## Not a gate
 
