@@ -46,11 +46,28 @@ def _is_check(call):
     return (isinstance(f, ast.Attribute) and f.attr == "Check") or (isinstance(f, ast.Name) and f.id == "Check")
 
 
-def _thresholds(call):
-    """Numbers (and date strings) written inside one rule; a rule's name or error text is not a threshold."""
-    vals = []
+def constants(tree):
+    """{name: value node} for top-level assignments (DATE_LOWER = pd.Timestamp("2025-01-01")), so a limit written as a
+    constant is read as if its value were written in the check (found in yellow-v2-2, 2026-12-18)."""
+    out = {}
+    for n in getattr(tree, "body", []):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            out[n.targets[0].id] = n.value
+        elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.value is not None:
+            out[n.target.id] = n.value
+    return out
+
+
+def _thresholds(call, consts=None):
+    """Numbers (and date strings) written inside one rule, or in a top-level constant it uses; a rule's name or error
+    text is not a threshold."""
+    vals, seen = [], set()
 
     def visit(n):
+        if isinstance(n, ast.Name) and consts and n.id in consts and n.id not in seen:
+            seen.add(n.id)
+            visit(consts[n.id])
+            return
         if isinstance(n, ast.keyword):
             if n.arg not in ("name", "error", "title", "description"):
                 visit(n.value)
@@ -139,6 +156,7 @@ def check(code, corpus, profiles, retrieved):
     known_id = re.compile("|".join(rf"(?<![\w-]){re.escape(i)}(?![\w-])" for i in ids_longest_first)) \
         if by_id else None
     comments, src_lines = _comments(code), code.splitlines()
+    consts = constants(tree)
 
     owner = {}                                          # a Check call inside a {"column": ...} entry belongs to it
     for d in ast.walk(tree):
@@ -174,7 +192,7 @@ def check(code, corpus, profiles, retrieved):
             if pid not in retrieved:
                 problems.append(f"cites {pid}, which the writer never retrieved")
         nums = []
-        for v in _thresholds(call):
+        for v in _thresholds(call, consts):
             t = _trace(v, cited, by_id, profiles, columns)
             nums.append({"value": v, "traced_by": t})
             if t is None:

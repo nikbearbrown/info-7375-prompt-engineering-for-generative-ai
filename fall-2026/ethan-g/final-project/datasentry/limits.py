@@ -14,18 +14,21 @@ import re
 
 import pandas as pd
 
-from datasentry.cite import _comment_for, _comments, _is_check
+from datasentry.cite import _comment_for, _comments, _is_check, constants
 
 FLOORS = {"ge", "gt", "greater_than", "greater_than_or_equal_to"}
 CEILINGS = {"le", "lt", "less_than", "less_than_or_equal_to"}
 SKIP_KW = {"name", "error", "title", "description", "ignore_na", "raise_warning", "element_wise"}
 
 
-def _lit(n):
+def _literal(n):
     try:
         return ast.literal_eval(n)
     except (ValueError, SyntaxError, TypeError):
         return ("code", ast.unparse(n))
+
+
+_lit = _literal                            # the gate's name for it
 
 
 def rules(code):
@@ -33,6 +36,11 @@ def rules(code):
     check, 'table' for whole-table ones); each column also gets its nullable and unique settings (pandera's defaults are
     False when not written)."""
     tree = ast.parse(code)
+    consts = constants(tree)              # a limit in a top-level constant counts as written in the check
+
+    def _lit(n):
+        return _literal(consts[n.id] if isinstance(n, ast.Name) and n.id in consts else n)
+
     owner, out = {}, {}
     for d in ast.walk(tree):
         if isinstance(d, ast.Dict):
