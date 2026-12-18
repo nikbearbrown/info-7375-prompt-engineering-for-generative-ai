@@ -447,3 +447,119 @@ Claude. Aditya has not reviewed it.
 **Reviewer or automated checker:** Claude, using browser automation and the contrast script. Aditya has not reviewed it yet.
 
 **Handoff owner:** Aditya.
+
+---
+
+## V-11 — Aditya's controlled-failure demonstration is recorded in the application database, step by step (2026-12-18)
+
+**Claim:** The database of the dashboard Aditya used records the raw-sentence detection, the original approval, the material revision, the `superseded_proposal` refusal, the fresh approval, one simulated receipt and the `already_executed` refusal, in that order. The record is internally consistent.
+
+**Candidate revision or content identifier:** `var/daythread.sqlite`, SHA-256 `c8226cbad10773335980ed17ea4d7cc785312dea269b443abe36cdcfde832b94` (94,208 bytes); export in commit `a0d225d0`.
+
+**Input sources / fixtures:** a byte-for-byte, read-only copy of that file (`_private/demo-evidence/`, not committed); the server's console log.
+
+**Environment and exact commands:** `cp -p var/daythread.sqlite <private>/…` then `shasum -a 256` (identical); `.venv/bin/python -B -m eval.demo_evidence --db <copy> --out runs/demo/controlled-failure-20261218`. The script opens a temporary copy of the copy.
+
+**Acceptance criteria:** each requested step is found as an event in the right order; `verify_raw` is ok; the digest recomputed from the stored state equals the approval's and the receipt's; the receipt says `simulated: true, delivered: false`. Anything not recorded is reported as missing.
+
+**Expected result:** 8 steps, of which the damaged summary is not stored (the endpoint returns it without storing it).
+
+**Observed result:** 7 of 8 steps found (events 1–14, no gaps); the damaged summary is not stored, as expected. Its computation, re-run afterwards with the same checker, gives full summary → `fall`, damaged → none (labelled a reproduction). Raw integrity ok. Digest chain equal (`016e61c2…0ddf`). One extra event was found and recorded: event 12, `decision_refused` `snapshot_request_consumed` (HTTP 409 in the log).
+
+**Checks that failed and subsequent revision:** the first copy, made with the SQLite backup API, had different bytes (and hash) from the live file. It was replaced by a byte copy whose hash matches.
+
+**Shared assumptions:** nobody wrote to the database between the demonstration (last event 17:10:09 EST) and the copy (18:05 EST). The main file's modification time equals the last event's time.
+
+**Remaining limits:** the records cannot show who clicked or whether they read the snapshot; the reviewer name is a typed label. Opening the live file read-only created empty `-wal`/`-shm` side files.
+
+**What would falsify the claim:** a missing or out-of-order event, a digest mismatch, or a receipt for `prop-0001`.
+
+---
+
+## V-12 — The single held-out evaluation ran once under a committed freeze, and its results are reported as produced (2026-12-18)
+
+**Claim:** The evaluation code, model and tokenizer files, thresholds, baselines, data, rules and command were hashed and committed before the held-out file was opened. The seal matched. The leakage checks ran before scoring. The run happened exactly once, and its raw output is committed without sentence text. Result: D4 pass (model only), D6 fail (workflow).
+
+**Candidate revision or content identifier:** freeze `c1149c92` ([eval/FREEZE.json](eval/FREEZE.json)); dry run `8c9f4291`; held-out run at head `8c9f4291`, results committed in `25b6c787`; post-hoc reading `dbb4601b`.
+
+**Input sources / fixtures:** `~/DayThread-sealed/heldout-v1.jsonl` (SHA-256 `89c4eb75…f422`, sealed 2026-12-17); `data/dev.jsonl` for the dry run.
+
+**Environment and exact commands:** macOS arm64, Python 3.12.13, torch 2.15.0, transformers 5.27.1, CPU.
+`.venv/bin/python -B -m eval.final freeze` → commit → `.venv/bin/python -B -m eval.final dry-run` → `python3 -B eval/seal_heldout.py verify ~/DayThread-sealed/heldout-v1.jsonl` → `.venv/bin/python -B -m eval.final run --heldout ~/DayThread-sealed/heldout-v1.jsonl`.
+
+**Acceptance criteria:** the freeze check passes with a clean tree; the dry run reproduces the committed development predictions; the seal gives `MATCH`; the leakage stop rule is evaluated before scoring; D4 and D6 are judged exactly as written in gates §5.4; a second `run` is refused; no held-out sentence appears in any committed file.
+
+**Expected result:** a pass or a fail on each criterion, whichever it is.
+
+**Observed result:**
+- **Preconditions:** dry run 0 prediction differences (untrained max score difference 1e-6). Seal `MATCH`. Protocol check 0 errors. Leakage: 0 exact matches, 0 pairs at Jaccard ≥ 0.80 (closest: training 0.6, practice set 0.474). Acceptance 19/19 inside the run.
+- **Model only:** fine-tuned 18/3/17/2, F2 90/101 = 0.891 vs keyword 50/98 = 0.510, recall 18/20, FPR 3/20 → **D4 pass**.
+- **Workflow:** 16/20 positives reached review → **D6 fail**. The other automated D6 checks passed: 2 negatives reached review, 0 silent skips, 0 operational failures, 20/20 negatives inspectable, 0 receipts.
+- **Guards:** a second `run` was refused ("an attempt already exists"). A string search of every public result file for each held-out sentence found 0 occurrences.
+
+**Checks that failed and subsequent revision:** the frozen script's outcome label for two workflow misses ("incorrect_suppression") does not match their stored rows (no rule fired; final `needs_review` because no concern type could be routed). The cause is corrected in a separate post-hoc file. The frozen output was not edited and the run was not repeated.
+
+**Shared assumptions:** the development assistant did not read the held-out file before this run; the record is its own account plus the commit order. The frozen pipeline was written by the same assistant that built the system.
+
+**Remaining limits:** same model family; 40 rows; FPR exactly at the D4 limit; the D6 judgment of "three professor cases with inspectable reasoning" and "an actual reviewed recovery" rests on the acceptance suite and V-11, not on this script.
+
+**What would falsify the claim:** a freeze hash that differs from the committed files at `8c9f4291`; a second attempt record; any held-out text in a committed file.
+
+---
+
+## V-13 — A fresh clone installs, takes the packaged model, passes every suite and serves the dashboard (2026-12-19)
+
+**Claim:** Following the README from a fresh clone of the branch gives a working system: with no model, tests skip and nothing is faked; with the packaged model, all suites pass and the dashboard works.
+
+**Candidate revision or content identifier:** commit `8e9fc192`; model archive `daythread-checker-20261218T193357Z.tar`, SHA-256 `e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1` (332,062,720 bytes; produced twice with the same hash).
+
+**Input sources / fixtures:** `git clone --no-checkout --branch aditya-r/final-project <local course-repo>` with a sparse checkout of this folder and the two film folders, into a scratch directory.
+
+**Environment and exact commands:** the same Mac. `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt`; the four `unittest discover` commands; `scripts/model_package.py install <archive> --sha256 <hash>`, then `verify`; the four suites again; `DAYTHREAD_PORT=8767 DAYTHREAD_DB=<scratch> ./start.sh`; `curl` on `/api/overview`, `/`, `/api/evaluation` and `POST /api/lab/forced-omission`.
+
+**Acceptance criteria:** without a model, the model tests skip and the others pass. The installer refuses a wrong hash and installs the right archive with every file matching FREEZE.json. With the model, all suites pass. The server reports the checker loaded, serves the page, shows the final results and runs the Lab.
+
+**Expected result:** as above.
+
+**Observed result:**
+- **No model:** acceptance 19 OK (5 skipped), claude 67 OK (1 skipped), unit 28 OK, server 8 OK.
+- **Installer:** `--sha256 0000` refused. The real archive was installed and verified.
+- **With the model:** 19/67/28/8 OK, 0 skipped.
+- **Server:** checker loaded with revision `…193357Z`, threshold 0.05; `/` 200; final D4 true, D6 false. Lab: damaged summary → none, raw 0.999779, `ri-0001`.
+- **Frozen pipeline in the clone:** `eval.final dry-run` stops with "freeze check failed: practice_set_sha256", because the private practice set is absent. That is intended.
+
+**Checks that failed and subsequent revision:** none.
+
+**Shared assumptions:** the uv package cache and the Hugging Face cache on this machine were reused, so download problems a stranger could hit were not exercised. The install took 1.3 s from the cache.
+
+**Remaining limits:** not a clean machine and not a stranger; macOS only.
+
+**What would falsify the claim:** any suite failing in a fresh clone with the documented steps, or the installer accepting a file that does not match FREEZE.json.
+
+---
+
+## V-14 — The dashboard shows the final results and the recorded demonstration without held-out text, in both themes (2026-12-19)
+
+**Claim:** The Evaluation view leads with the held-out result (D4 and D6 verdicts, model-only and workflow numbers, errors by id, limits). The Overview banner and the Controlled Failure Lab show the result and the recorded demonstration. No held-out sentence reaches the browser. All nine views render without clipping at 390 px in both themes.
+
+**Candidate revision or content identifier:** commit `6879c25b`, bundle `web/dist/assets/index-BB2ecPOw.js`.
+
+**Input sources / fixtures:** the live dashboard on Aditya's demonstration database (read-only browsing; event count unchanged at 14) and the committed result files.
+
+**Environment and exact commands:** `./start.sh` (restarted to load the new endpoint); Chrome via DevTools automation, isolated profile, 1440×900 and 390×844; `npx tsc -b`, `npx oxlint src`, `npm run build`, `python3 web/scripts/check_contrast.py`, `.venv/bin/python -B -m unittest discover -s tests/server -t .`.
+
+**Acceptance criteria:** the server test asserts that no `text`, `sentence`, `quote` or `other` field appears anywhere in the final or post-hoc payloads; no element extends past the viewport outside a scroll container on any view in either theme; no console errors; contrast pairs pass.
+
+**Expected result:** all met.
+
+**Observed result:** server 8/8; screenshots of the verdict panels, the charts, the error table and the Lab card in dark and light; 18 of 18 view-and-theme combinations with 0 clipped elements at 390 px; console clean; contrast "all pairs pass".
+
+**Checks that failed and subsequent revision:**
+- At 390 px, the four development shortcut-diagnostics sections were clipped by their card. This existed since `34f22724` and was missed by the V-10 walkthrough, which checked page overflow, not clipping. Fixed with `min-w-0` and a horizontal scroll per section.
+- Setting the theme through a navigation init script did not take effect, so the theme toggle was used instead. That is a test-harness issue, not an app defect.
+
+**Shared assumptions:** Chrome stands in for other browsers.
+
+**Remaining limits:** Safari, Firefox, screen readers and forced colours were not tested.
+
+**What would falsify the claim:** any held-out sentence in an API response, or a clipped element at 390 px.

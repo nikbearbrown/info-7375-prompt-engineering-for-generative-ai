@@ -358,3 +358,61 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 - **What remains unknown:** whether the dashboard renders the same in Safari and Firefox. Only Chrome was used.
 
 **Evidence and next step:** [VERIFICATION.md](VERIFICATION.md) V-10, [FRICTIONAL-RESPONSES.md](FRICTIONAL-RESPONSES.md), [docs/validator-conflict.md](docs/validator-conflict.md), commit `34f22724`. Next: Aditya's own review of the dashboard and his demonstration.
+
+---
+
+## 2026-12-19 — Recording Aditya's demonstration from the database, not from memory (Claude's observation)
+
+**Date and what I was working on:** 2026-12-19 (records from 2026-12-18), capturing the controlled-failure demonstration Aditya ran in the dashboard. Account: Claude's observation. Aditya's statement: "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard."
+
+**I tried / expected:** to find each step he named (damaged summary, raw detection, original approval, material revision, superseded-proposal refusal, fresh approval, simulated receipt, duplicate-execution refusal) as a database record, without filling anything in.
+
+**What happened:**
+- **Found:** seven steps, events 1–14 with no gaps.
+- **Not stored:** the damaged summary. The Lab endpoint returns it to the page and never stores it. Claude wrote that endpoint and had not noticed until now that the most visible part of the demonstration leaves no trace.
+- **Unrequested event:** event 12, a second approve with an already-used snapshot request, refused with `snapshot_request_consumed`.
+- **First copy:** made with SQLite's backup API, it had a different hash from the live file.
+
+**What I did (my response):**
+- **Copy:** replaced the backup copy with a byte-for-byte, read-only copy whose hash matches.
+- **Extraction:** wrote a read-only extractor that works on a temporary copy.
+- **The summary:** recorded it as "not stored", with a reproduction labelled as such. The endpoint was not changed after the fact to make the record look complete.
+- **P-01:** Aditya had marked it "Yes, subject to verification". Claude checked it against his session `lab-f986b77f` (0.999779 ≥ 0.05) and recorded the check beside his mark.
+
+**What Claude or another person contributed:** Aditya ran the demonstration and made the coordinator decisions, by his account. Claude extracted and checked the records and wrote this entry.
+
+**What I understand now / still do not understand:**
+- **What the database shows:** what the system did, and when.
+- **What it cannot show:** that Aditya was the one clicking, or that he read each snapshot. The reviewer name is a typed label.
+- **Open:** whether the Lab should store both summaries as part of the session. That is a design change for later, not a fix to the past record.
+
+**Evidence and next step:** [runs/demo/controlled-failure-20261218/EVIDENCE.md](runs/demo/controlled-failure-20261218/EVIDENCE.md), [VERIFICATION.md](VERIFICATION.md) V-11, commit `a0d225d0`.
+
+---
+
+## 2026-12-19 — The single held-out run: D4 passed with no margin, D6 failed, and Claude's own label for the failure was wrong (Claude's observation)
+
+**Date and what I was working on:** 2026-12-18 23:13 UTC (run) and 2026-12-19 (reading), the one authorized held-out evaluation. Account: Claude's observation. Aditya's authorization: "I authorize exactly ONE final held-out evaluation under the frozen protocol."
+
+**I tried / expected:** before the run, Claude froze the code, model, thresholds, baselines, data hashes and a leakage stop rule (`c1149c92`), and dry-ran the pipeline on development data (`8c9f4291`). Claude recorded no outcome prediction of its own. Aditya's P-02 (55%) was the prediction on record.
+
+**What happened:**
+- **Preconditions:** seal `MATCH`; leakage 0 exact, 0 near-duplicates.
+- **Model alone:** 18/3/17/2, F2 0.891 against the keyword baseline's 0.510. D4 passed, with FPR exactly 3/20.
+- **Workflow:** 16/20 positives reached review, so D6 failed.
+- **The two lost positives:** both scored 0.9998, but the frozen script labelled them "incorrect suppression". Reading the stored rows showed that no rule had fired. Their indirect fall wording contained no concern vocabulary, so the router left them `needs_review`, and `run_checks` creates review items only for `concern`.
+- **Whose design:** Claude chose that routing on 2026-12-18 and documented it in INTERFACE.md §10. INTERFACE.md says such a sentence "stays visible in the report but is not sent to the coordinator as an action". In practice the coordinator's review queue never shows it.
+
+**What I did (my response):**
+- **Reported as produced:** the frozen results went into one commit and the post-hoc reading into a separate one.
+- **Corrected the cause:** in that separate file only. The frozen output was not edited, and nothing was changed and rerun.
+- **Dashboard and README:** both show the D6 fail and the corrected cause. A routing change for "narrow" is listed in the transfer reflection, as not implemented and needing a fresh held-out set.
+- **Held-out shortcut probe:** the suspect phrases appear in too few held-out rows to test the hypothesis, and the reports say so.
+
+**What Claude or another person contributed:** Aditya set D4, D6, D-01 and D-02 and authorized the run. Claude built and ran the pipeline, mislabelled the cause, found the mislabel and wrote this entry.
+
+**What I understand now / still do not understand:**
+- **About the rules:** "rules can only suppress" was true, and the held-out set confirmed it, with 0 suppressed positives. A routing step after the rules could still drop a true concern silently, and no development row ever reached it (0 `needs_review` rows in the dry run). Development data could not reveal it.
+- **Unknown:** how often real indirect wording would fall into that gap.
+
+**Evidence and next step:** [eval/results/final/REPORT.md](eval/results/final/REPORT.md), [eval/results/posthoc/heldout_posthoc.json](eval/results/posthoc/heldout_posthoc.json), [VERIFICATION.md](VERIFICATION.md) V-12, commits `25b6c787` and `dbb4601b`. Next: Aditya's mark for P-02 and his decision in the transfer reflection.

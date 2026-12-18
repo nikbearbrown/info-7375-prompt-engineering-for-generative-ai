@@ -34,3 +34,18 @@ hash verification but cannot prevent it (H1). A digest binds a decision to conte
 prove who clicked, because there is no authentication in this build ([gates](gates.md)).
 
 - **Aditya (worksheet A3, written 2026-12-16; transcribed verbatim 2026-12-17):** "I’ll play the fictional coordinator in the demo and controlled-failure review. I’ll inspect the evidence in the running page and choose approve, refuse or defer myself. Automated decisions belong in the test results and must be labeled simulated." Deferral re-queues and never extends or creates an expiry (worksheet C7, quoted in [gates §5.2](gates.md)).
+
+## Checked against the code (Claude, 2026-12-19)
+
+The rows above were compared with `daythread/api.py`, `daythread/policy.py` and every write
+endpoint in `server/app.py`. The table is kept as written. The differences:
+
+| Row or gap | What the code does | Correction |
+|---|---|---|
+| "Create an internal review item + proposed action" (loop tool) | `run_checks` creates the review item and proposal automatically, for each sentence whose final status is `concern`. A flagged sentence with no routable concern type stays `needs_review` with **no** review item. That happened to 2 of 20 held-out positives ([audit note](audit-note.md) 9.3) | the row's component is `run_checks`, not a loop tool. The unroutable case is a gap in what reaches the gate |
+| "Propose an observation" | besides `propose_observation`, `run_checks` stores one H2-verified observation automatically per flagged sentence (Aditya's decision, INTERFACE.md §7) | add the automatic path |
+| Missing row: revise a proposal | `revise_proposal` (`POST /api/proposals/{id}/revise`): a material change creates a new proposal with its own 24-hour deadline and supersedes the old one. Authority: the coordinator, through the page. The old approval cannot execute (`superseded_proposal`) | added here |
+| Missing row: controlled-failure lab | `POST /api/lab/forced-omission` ingests one fixed synthetic session and runs `run_checks`, which can create an observation, a review item and a proposal exactly as above. It decides and executes nothing | added here |
+| Execute: allowed target and payload | `policy.py` allows one action type (`schedule_follow_up`) and one target (`internal:care-team-queue`), with an exact payload schema, and refuses addresses, links and phone-like strings in the message | consistent with the row |
+| Forbidden: "Writing outside the project's run folder" | the default database is `var/daythread.sqlite`, but `DAYTHREAD_DB` lets whoever starts the server choose any path | the operator chooses the location; the application itself writes nowhere else |
+| Forbidden: network requests at runtime | no HTTP client in `daythread/` or `server/`; the server binds 127.0.0.1 | consistent. Checked by reading the code, not by monitoring traffic |

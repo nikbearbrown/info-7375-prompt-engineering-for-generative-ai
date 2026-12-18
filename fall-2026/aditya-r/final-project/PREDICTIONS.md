@@ -45,8 +45,21 @@ Confidence: 55%
 
 ### After
 
-Actual result: pending. The single held-out evaluation has not run.
-Prediction held: pending.
+Recorded 2026-12-19 by Claude (Opus 5.5) from the committed result files. Aditya's mark and reflection are pending.
+
+Actual result: the single held-out evaluation ran once on 2026-12-18 at 23:13 UTC, under the freeze
+committed beforehand (`c1149c92`). The seal matched and the leakage check found 0 exact matches and 0
+near-duplicates. Fine-tuned model alone, before rules, at threshold 0.05: TP 18, FP 3, TN 17, FN 2.
+F2 90/101 = 0.891 against the frozen keyword baseline's 50/98 = 0.510. Recall 18/20; false alerts
+3/20. All three conditions of the prediction were met
+([eval/results/final/REPORT.md](eval/results/final/REPORT.md)).
+Difference (Claude's reading): none on the stated conditions. The false-alert condition held with no
+margin (3 allowed, 3 observed). Separately, the full workflow (model plus rules, judged by D6, not
+by this prediction) brought 16 of 20 positives to review, against 17 required.
+Prediction held: pending (Aditya's mark).
+Remaining uncertainty: 40 Claude-written sentences, the same model family as the training data;
+one more false alert would have reversed the outcome.
+Evidence: [eval/results/final/](eval/results/final/REPORT.md), [VERIFICATION.md](VERIFICATION.md) V-12, commit `25b6c787`.
 
 ## Prediction P-03 — Before
 

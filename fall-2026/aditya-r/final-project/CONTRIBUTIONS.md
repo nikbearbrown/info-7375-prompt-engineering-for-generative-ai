@@ -47,6 +47,22 @@ are recorded only when he gives them; until then they are marked pending. Relate
   - rewrote the README;
   - recorded the P-01 and P-03 observed results. The outcome marks are left to Aditya.
   Claude did not retrain, change the threshold or read the held-out set. Aditya has not yet reviewed these changes.
+- 2026-12-19, Aditya: "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard." His decisions:
+  - D-01: "Retain the existing 15% development FPR cap, epoch 2 and threshold 0.05. … I accept the lack of margin and want the held-out evaluation to disclose whether the model generalizes without retrospective optimization."
+  - D-02: "Report both the standalone fine-tuned model and the complete model-plus-rules workflow separately. Preserve the original model-only D4 pass criteria. Explicitly quantify rule rescues, incorrect suppressions, missed concerns and false positives by case type."
+  - P-01: "Yes, subject to verification of my actual demonstration."
+  - P-03: "Yes. The model made a negation error before deterministic correction."
+  - P-02: kept pending.
+  - Authorization: "exactly ONE final held-out evaluation under the frozen protocol", provided the prerequisites passed.
+  The coordinator decisions in the demonstration (approve, revise, approve) are his, by his account; the database records the typed label "Aditya Raj (fictional coordinator)".
+- 2026-12-19, Claude:
+  - extracted the demonstration from a byte copy of the database (V-11);
+  - wrote the frozen final pipeline and the freeze, dry-ran it on development data, verified the seal and ran the held-out evaluation once (V-12);
+  - corrected its own mislabel of the two workflow misses in a separate post-hoc file;
+  - added the results to the dashboard (V-14);
+  - packaged the weights and tested a fresh clone (V-13);
+  - drafted the evidence, artifact, audit note and transfer reflection documents, SOURCES.md and the STRANGER-RUN.md template.
+  Claude did not retrain, change a threshold or rule, drop a row or rerun the evaluation. The audit-note predictions and judgments, the sign-off, Memo B and the ship / narrow / defer / stop decision are left blank for Aditya.
 - His other judgments on the checkpoint-1 drafts: pending.
 
 **Other people:** none so far. The stranger run will name its tester here.
@@ -58,4 +74,4 @@ are recorded only when he gives them; until then they are marked pending. Relate
 
 **What I can explain / what remains unclear (Aditya):** pending.
 
-**Evidence links / commit references:** [packet/](packet/brief.md), [tests/acceptance/](tests/acceptance/README.md), [eval/seal_heldout.py](eval/seal_heldout.py), [VERIFICATION.md](VERIFICATION.md); commit hashes are added once the commits exist.
+**Evidence links / commit references:** [packet/](packet/brief.md), [tests/acceptance/](tests/acceptance/README.md) (`c70c8019`), [eval/heldout/SEAL.md](eval/heldout/SEAL.md) (`134a6429`), [eval/FREEZE.json](eval/FREEZE.json) (`c1149c92`), [eval/results/final/](eval/results/final/REPORT.md) (`25b6c787`), [runs/demo/](runs/demo/controlled-failure-20261218/EVIDENCE.md) (`a0d225d0`), [VERIFICATION.md](VERIFICATION.md), [SOURCES.md](SOURCES.md).

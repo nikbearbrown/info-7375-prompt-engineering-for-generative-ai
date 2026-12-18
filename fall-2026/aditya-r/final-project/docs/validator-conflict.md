@@ -18,7 +18,7 @@ The assignment text allows any language. The repository-wide rule and its valida
 instructor has not settled which one governs student final projects. This project follows the
 assignment brief, and the conflict stays visible here and in the [README](../README.md).
 
-## What the validator reports for this folder (2026-12-18)
+## What the validator reports for this folder (2026-12-18; rechecked 2026-12-19 at `8e9fc192`: still 32 tracked findings, all "Non-Python implementation", exit 1)
 
 Command: `python3 scripts/validate_course.py`, run from the repository root. It exits with code 1.
 
