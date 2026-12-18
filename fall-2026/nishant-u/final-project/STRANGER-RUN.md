@@ -1,6 +1,6 @@
 # STRANGER-RUN — Final Project (nishant-u)
 
-**Status: tested from a clean clone by Claude Code on 2026-12-18; stranger run TO BE DONE.**
+**Status: tested from a clean clone by Claude Code on 2026-12-18 (at `824aaa5a`, and again at `e7076fd7` after the final audit); stranger run TO BE DONE.**
 
 Claude Code helped build this project, so this test is not a stranger run. It checks that the README works
 from a fresh clone on one machine. It cannot show where a person new to the project gets stuck.
@@ -27,7 +27,35 @@ from a fresh clone on one machine. It cannot show where a person new to the proj
 | 9 | `python -m agent5.linkcheck packet --root .` | 175 links, 174 ok, 1 broken: the link to this file, which did not exist yet at `824aaa5a` |
 | clean up | `rm -rf runs/scratch-final` | afterwards `git status` was clean (after restoring results.json from step 4) |
 
-## What it found, and what changed
+## Re-run after the final audit (Claude Code, 2026-12-18, final audit D3)
+
+The first test ran at `824aaa5a`, before the controlled-failure commits and the audit revisions (finding D3,
+Nishant U's verdict: genuine, revise). Re-run the same way:
+
+- **Clone:** `git clone -q -c core.longpaths=true --single-branch --branch nishant-u-final file:///C:/Users/.../info-7375-prompt-engineering-for-generative-ai cc`,
+  started 2026-12-18T05:28:00Z, took 1 min 28 s. HEAD `e7076fd7`; `git status` clean after checkout.
+- **Commands:** README steps as committed at `e7076fd7`.
+
+| Step | Command | Observed |
+|---|---|---|
+| 1 | `python -m unittest discover -s tests -t .` | `Ran 610 tests`, `OK (skipped=1)` |
+| 2 | `python -m heldout.kit check` | `20 of 20 labeled, 0 blank; counts {'not fit': 20}`, exit 0 |
+| 3 | `python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c` | refused: "the held-out evaluation already ran …; it runs once", exit 1 |
+| 4 | `python runs/2026-12-17-deliberate/run_cases.py` | exit 0, F10 agrees. `git diff` on results.json showed `ran_at` **and two new fields on F10**, `"simulated": true` and `"recheck_mode": "replay"`: the A5 labelling, since F10's apply uses a replay. The README's "only the ran_at line" was out of date and is corrected |
+| 5–6 | scratch root, `propose`, `review` | **16 entries** (Nishant U's 6 refusals of 2026-12-18 are in the copied `approved/`), a batch of 8, prefix `a453818e67ef` |
+| 7 | `review-page --port 5051` | served on 127.0.0.1 (8 entries, budget 8, the prefix); stopped by its process id; no decision recorded |
+| 8 | the three JS5 record scripts | each exited 0; "6 of 6 wrong versions caught" |
+| 9 | `python -m agent5.linkcheck packet --root .` | 193 links, 193 ok, 0 broken |
+| D6 | sealed mappings | sha256 of `heldout/sealed/mapping-20.json` and `mapping.json` equal to `heldout/kit-20/SEAL.json` and `heldout/kit/SEAL.json` |
+| D6 | re-derive the held-out verdicts: a copy of the clone's folder without `EVALUATION-FINAL.md` and `heldout/evaluation-final.json`, then `python -m heldout.evaluate_final --root . --guess 2 --labels-commit 37d9ce5c` | exit 0, 20 of 20 agree; against the committed JSON only `ran_at` differs (rows, confusion and groups identical). The copy was deleted |
+| A3/D1 | `python runs/2026-12-18-audit-checks/check_a3_d1.py` | A3 part printed "3+ years" and "5+ years"; the D1 part exits 1 in this clone: it needs JS5 commit `58329bed`, which a single-branch clone does not contain (the script says so) |
+
+Found on the way: `git archive` of this folder with `core.autocrlf=true` converts the line endings of the
+sealed mappings despite their `-text` attribute, so their sha256 then differs from SEAL.json; with
+`core.autocrlf=false`, or in a clone checkout as above, the bytes match. The README uses `git clone`, not
+`git archive`.
+
+## What it found, and what changed (first test, `824aaa5a`)
 
 1. **Step 6 asked for "the file printed above".** `propose` prints a relative Windows path inside JSON
    (`approved\\proposals\\…`), without the scratch root. Changed: the README now sets

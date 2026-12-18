@@ -87,7 +87,8 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 
 ## Commands from a fresh clone
 
-Tested from a clean clone by Claude Code on 2026-12-18 ([STRANGER-RUN.md](STRANGER-RUN.md)).
+Tested from a clean clone by Claude Code on 2026-12-18, at `824aaa5a` and again at `e7076fd7` after the final
+audit ([STRANGER-RUN.md](STRANGER-RUN.md)). Not a stranger run.
 
 ```bash
 # <repository URL>: the fork that holds the nishant-u-final branch, once it is pushed
@@ -107,7 +108,8 @@ python -m heldout.kit check
 python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c
 
 # 4. The deliberate-failure cases, offline. This rewrites runs/2026-12-17-deliberate/results.json;
-#    `git diff` should then show only the ran_at line.
+#    `git diff` then shows the ran_at line and, on F10, "simulated": true and "recheck_mode": "replay"
+#    (added to replayed applies by final audit A5 after the recorded run). Restore with git checkout.
 python runs/2026-12-17-deliberate/run_cases.py
 git diff --stat -- runs/2026-12-17-deliberate/results.json
 
@@ -116,7 +118,8 @@ mkdir -p runs/scratch-final/runs
 cp -r memory approved data config PLAN.md runs/scratch-final/
 cp -r runs/2026-12-12-r7-live runs/scratch-final/runs/
 
-# 6. A proposal from the Dec 12 run, and its review batch (8 entries and the 12 characters to type)
+# 6. A proposal from the Dec 12 run (16 entries since Nishant U's refusals of 2026-12-18), and its review
+#    batch (8 entries and the 12 characters to type)
 python -m agent5 --root runs/scratch-final propose --run-id 2026-12-12-r7-live
 P=$(ls -t runs/scratch-final/approved/proposals/*.json | head -1)     # the proposal just written
 python -m agent5 --root runs/scratch-final review --proposal "$P"
