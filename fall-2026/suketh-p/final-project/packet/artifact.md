@@ -73,7 +73,7 @@ In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-
 python3 -B -m unittest
 ```
 
-The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite had 420 tests. At `b21064f9`, the same evening, it has 430, and none of them needs the evidence bundle.
+The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite had 420 tests. At `b21064f9`, the same evening, it has 430, and none of them needs the evidence bundle (a clone of `da15bd87` without it, `evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt`).
 
 ```bash
 python3 -B -I scripts/check_carried.py
@@ -184,6 +184,7 @@ Where a log does not name its commit, its Python or the push before it, its row 
 | The same, after the push of 12:25 EST on 2026-12-17 | `2d2f2006` | 3.12.7 | [log](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt) |
 | The README, from a clean copy, run by the student's GPT-based desktop workspace assistant through `exec_command` | `2232bbc2` | 3.13.3 | [STRANGER-RUN.md](../STRANGER-RUN.md); no console log; the assistant's own walkthrough |
 | The README's clone commands, run by Claude Code against a local copy of the repository, not GitHub, with no network; then the four checks | `8feb22c1`, and `49a0aca1` after the student's ruling on three open items | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-offline.txt`; `evidence/test-runs/2026-12-17-folder-clone-offline-2.txt` |
+| The same clone, first without the evidence bundle, then with it extracted as the README says; the four checks, the bundle check and the three reproduce commands | `da15bd87`, after the bundle left the commit | 3.12.7 | `evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt` |
 
 Both GitHub clones printed the same lines, on macOS. When this page was first committed (`088ca966`), that commit changed no file under `fineprint/`, `jobwatch/`, `scripts/` or `tests/`, and none of the README's commands. That no longer holds: `checks/`, its two test files and the README's two packet-check commands came in `fc396cbf`, and `fineprint/score.py` and `checks/packet_links.py` changed after the review (`f1056d9f`, `d2924488`). No clone of the release commit from GitHub is recorded yet.
 

@@ -128,7 +128,8 @@ Claude Code made the corrections the student ruled on, on 2026-12-17, in the com
 | `3738c07e` | 19:24 | A second offline clone test, at `49a0aca1`, and the inventory, refreshed |
 | `688c83c3`, then `0adc2583` | 20:07 | On the student's release decision (below): the evidence bundle leaves the commit, with a failing test for its check, then the check |
 | `ec0c0e28`, then `b21064f9` | 20:07 | A failing test, then the fix: `exposure` stops with a message without the bundle |
-| The commit that adds this row | | The documents for the release decision |
+| `da15bd87` | 20:12 | The documents for the release decision |
+| The commit that adds this row | | The clone test without and with the bundle, at `da15bd87`, and the inventory, refreshed |
 
 By finding:
 
