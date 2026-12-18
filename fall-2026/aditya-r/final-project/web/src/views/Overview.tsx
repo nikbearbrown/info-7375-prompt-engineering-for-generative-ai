@@ -1,0 +1,66 @@
+import { RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { EmptyState, ErrorNote, Field, Mono, PageHeader, StatusBadge } from "@/components/common"
+import { api } from "@/lib/api"
+import { useApi } from "@/lib/useApi"
+
+type Overview = {
+  checker: { loaded: boolean; note: string | null; model_revision: string | null; threshold: number | null }
+  sessions: number; receipts: number; events: number; database: string
+  reports_by_status: Record<string, number>; sentences_by_final: Record<string, number>
+  proposals_by_status: Record<string, number>; last_event: { at: string; kind: string; ref: string } | null
+}
+
+function Counts({ title, data }: { title: string; data: Record<string, number> }) {
+  const entries = Object.entries(data)
+  return (
+    <Card>
+      <CardHeader><CardTitle className="text-sm">{title}</CardTitle></CardHeader>
+      <CardContent>
+        {entries.length === 0 ? <p className="text-sm text-slate-500">None yet.</p> : (
+          <ul className="space-y-1.5">
+            {entries.map(([k, v]) => (
+              <li key={k} className="flex items-center justify-between gap-2"><StatusBadge status={k} /><span className="tabular-nums text-sm font-medium">{v}</span></li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
+export default function OverviewView() {
+  const { data, error, reload } = useApi<Overview>("/overview")
+  const reloadChecker = async () => { await api.post("/checker/reload"); await reload() }
+  if (error) return <ErrorNote error={error} />
+  if (!data) return <p className="text-sm text-slate-500">Loading…</p>
+  return (
+    <div>
+      <PageHeader title="Overview">Live counts from the local SQLite database. Every action in this dashboard calls the DayThread backend; receipts are local simulations and nothing is ever sent.</PageHeader>
+      {data.checker.loaded ? (
+        <Alert className="mb-4"><AlertTitle>Fine-tuned checker loaded</AlertTitle>
+          <AlertDescription>Revision <Mono>{data.checker.model_revision}</Mono>, threshold {data.checker.threshold}</AlertDescription></Alert>
+      ) : (
+        <Alert variant="destructive" className="mb-4"><AlertTitle>No checker loaded: checks will be incomplete</AlertTitle>
+          <AlertDescription>{data.checker.note}. Every client sentence is kept as <b>needs review</b> and no action can be proposed until Aditya's training run produces the model.
+            <div className="mt-2"><Button size="sm" variant="outline" onClick={reloadChecker}><RefreshCw aria-hidden />Reload checker</Button></div></AlertDescription></Alert>
+      )}
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[["Sessions", data.sessions], ["Simulated receipts", data.receipts], ["Audit events", data.events]].map(([k, v]) => (
+          <Card key={k as string}><CardContent className="pt-4"><Field label={k as string}><span className="text-2xl font-semibold tabular-nums">{v}</span></Field></CardContent></Card>
+        ))}
+        <Card><CardContent className="pt-4"><Field label="Last event">{data.last_event ? <span className="text-sm">{data.last_event.kind} · <Mono>{data.last_event.ref}</Mono></span> : "—"}</Field></CardContent></Card>
+      </div>
+      {data.sessions === 0 ? <EmptyState title="No check-ins yet">Run a scenario in the Check-in simulator, or the Controlled Failure Lab.</EmptyState> : (
+        <div className="grid gap-3 md:grid-cols-3">
+          <Counts title="Check reports" data={data.reports_by_status} />
+          <Counts title="Client sentences" data={data.sentences_by_final} />
+          <Counts title="Proposals" data={data.proposals_by_status} />
+        </div>
+      )}
+      <p className="mt-6 text-xs text-slate-500">Database: <Mono>{data.database}</Mono></p>
+    </div>
+  )
+}
