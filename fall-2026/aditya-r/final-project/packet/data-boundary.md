@@ -47,5 +47,4 @@ synthetic sentences. The original wording stays in the D4 row above and in Git h
 Exclusions: real client or patient records; Aditya's personal data, résumé or contacts; anything
 copied from a commercial product; the earlier films' MP4/MP3 files.
 
-- **OPEN (Aditya):** confirm or correct each classification, especially D2 (is recorded model output
-  "synthetic"?), D10 and D12, and state the retention you want for D7 run folders.
+- **Aditya (worksheet B5, written 2026-12-16; transcribed verbatim 2026-12-17):** "D2 is synthetic for the fictional content. I’ll preserve the historical Claude run dates, IDs and hashes as provenance and exclude identifying metadata. D10 is personal and stays private. D12 is personal because the recording includes my voice. I’ll keep the MP4 out of Git and use the Canvas ZIP and reviewer-accessible link. D7 is synthetic for disposable simulated runs and internal where it contains my decisions. I’ll keep selected sanitized evidence, then manually remove disposable folders within seven days of verifying the export. This excludes the seal, committed evidence and private audit reports. D6 weights are internal, derived from synthetic training data and public base weights. I accept the remaining classifications within their stated scope. Deleting a file in a later commit leaves earlier Git history intact."

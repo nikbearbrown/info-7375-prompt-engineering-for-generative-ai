@@ -1,7 +1,7 @@
 # 4. Plan
 
 Status: pre-build draft, 2026-12-16 (Claude, Opus 5.5), from Film 2's order of work
-([APPENDIX §7](../../final-project-film-2/APPENDIX.md)). Budget values are set (C8, 2026-12-17); the contract table is OPEN until the worksheet is transcribed.
+([APPENDIX §7](../../final-project-film-2/APPENDIX.md)). Budget values are set (C8, 2026-12-17); the contract is transcribed in [gates §5.1](gates.md).
 Links: [brief](brief.md) · [gates](gates.md) · [pre-mortem](pre-mortem.md) ·
 [action-surface-map](action-surface-map.md).
 
@@ -59,4 +59,4 @@ act through one allowlisted tool, record the trace, then stop or continue.
 - Replanning triggers: a broken acceptance test that shows a gap in the contract; a held-out loss
   to keywords (reported, not tuned away); a missing capability (for example no MPS), handled by
   falling back to CPU and recording it.
-- **OPEN (Aditya):** your recovery criteria for the controlled failure (what counts as recovered).
+- **Aditya (worksheet E5, written 2026-12-16; transcribed verbatim 2026-12-17):** "I’ll count recovery only if the raw model flags the correct sentence, the rules retain its attribution, the queue preserves context, and I personally review and correct the handoff in the UI. I’ll verify that the old approval cannot execute after a material change and that the corrected version needs a fresh decision. Only a valid fresh approval may produce one local receipt. If a rule alone rescues the case, record that separately."

@@ -33,5 +33,4 @@ A local database administrator can edit SQLite directly. The application detects
 hash verification but cannot prevent it (H1). A digest binds a decision to content. It does not
 prove who clicked, because there is no authentication in this build ([gates](gates.md)).
 
-- **OPEN (Aditya):** confirm the authority column, especially who may play the coordinator role in
-  the demo and whether "defer" should expire.
+- **Aditya (worksheet A3, written 2026-12-16; transcribed verbatim 2026-12-17):** "I’ll play the fictional coordinator in the demo and controlled-failure review. I’ll inspect the evidence in the running page and choose approve, refuse or defer myself. Automated decisions belong in the test results and must be labeled simulated." Deferral re-queues and never extends or creates an expiry (worksheet C7, quoted in [gates §5.2](gates.md)).

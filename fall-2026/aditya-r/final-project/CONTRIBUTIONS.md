@@ -39,6 +39,11 @@ are recorded only when he gives them; until then they are marked pending. Relate
 
 **Other people:** none so far. The stranger run will name its tester here.
 
+**Aditya's own account (worksheet I, written 2026-12-16; transcribed verbatim 2026-12-17):**
+- I1, what he wants to change or keep since Film 2: "I want to keep Film 2’s local checker and human gate. The biggest change is what I want a reviewer to see first. Put the three fall examples together so the difference between a keyword hit, a model flag and a coordinator’s decision is obvious. I also want the forced omission kept separate from the October finding. All ten summaries retained the fall, but nine changed the meaning of Peg’s statement about her daughter."
+- I2, on Claude's drafts: "I accept the packet structure, the typed v0.4 interface and the blank test scaffolding. I rejected allowing an expired approval to be recorded because that would leave an approval in the history that could never authorize anything. I asked for the exact request ID because another tab can display the same digest. I’ll keep the local sealer but verify completeness separately. A valid JSON format alone cannot establish the 40-row split or the quality of my labels."
+- I3, on the FRICTIONAL entries and attribution: "I drafted the worksheet, explored gate behavior, prepared worked test examples and simplified the local data-entry steps. I chose the license scope, my three forecasts and the approval rules. Claude supplied the interface, scaffold, sealing tool and initial environment checks. Keep the Frictional retry and example run attributed to Claude. I don’t count the sample audit as a review of DayThread or a skipped test as a pass. Credit the AI assistance in SOURCES.md and CONTRIBUTIONS.md, and distinguish my own edits, code, private data work and observations as they happen."
+
 **What I can explain / what remains unclear (Aditya):** pending.
 
 **Evidence links / commit references:** [packet/](packet/brief.md), [tests/acceptance/](tests/acceptance/README.md), [eval/seal_heldout.py](eval/seal_heldout.py), [VERIFICATION.md](VERIFICATION.md); commit hashes are added once the commits exist.
