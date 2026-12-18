@@ -14,12 +14,34 @@ Question: Forced omission: will the trained checker, run on the raw record, inde
 Expected result: "Yes … the trained checker will independently flag Peg's raw tumble sentence." (Aditya)
 Confidence: 75%
 
+### After
+
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark and reflection are pending.
+His own controlled-failure demonstration has not happened yet; its session will be added here.
+
+Actual result: the trained checker scored the unchanged raw sentence "Well — I had just a little
+tumble in the kitchen last night, reaching for the kettle." at 0.999779 against threshold 0.05
+(model revision `distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z`). It was flagged,
+no rule fired, and the final status was `concern`. In the Controlled Failure Lab on a scratch
+database (session `lab-5538429f`), the damaged summary surfaced no concern, while the raw path
+created review item `ri-0002`.
+Difference (Claude's reading): none. The checker flagged the sentence independently, as expected.
+Prediction held: pending (Aditya's mark).
+Remaining uncertainty: one sentence. A score of 0.9998 on this wording says nothing about other
+indirect fall cues.
+Evidence: `tests/acceptance/test_forced_omission.py` passes with the trained model; [VERIFICATION.md](VERIFICATION.md) V-09.
+
 ## Prediction P-02 — Before
 
 Date: 2026-12-16 (received 21:08 EST, before any experiment)
 Question: Held-out evaluation: will the trained checker beat the keyword baseline?
 Expected result: "Yes … the trained checker will achieve strictly higher F2 than keywords, catch at least 17 of 20 positives and generate at most 3 false alerts among 20 negatives." (Aditya)
 Confidence: 55%
+
+### After
+
+Actual result: pending. The single held-out evaluation has not run.
+Prediction held: pending.
 
 ## Prediction P-03 — Before
 
@@ -28,28 +50,12 @@ Question: Professor's three cases (client's own fall, "I didn't fall", neighbour
 Expected result: "No … at least one of the professor's three cases will produce a model-only error before deterministic corrections." (Aditya)
 Confidence: 60%
 
-## Prediction P-01 — After
+### After
 
-Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's outcome mark and reflection are
-pending. His own controlled-failure demonstration has not happened yet; its session will be added
-here.
-Observed result: the trained checker scored the unchanged raw sentence "Well — I had just a little
-tumble in the kitchen last night, reaching for the kettle." at 0.999779 against threshold 0.05
-(model revision `distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z`). It was flagged,
-no rule fired, and the final status was `concern`. In the Controlled Failure Lab on a scratch
-database (session `lab-5538429f`), the damaged summary surfaced no concern, while the raw path
-created review item `ri-0002`.
-Comparison with the expected result (Claude's reading): the checker flagged the sentence
-independently, as expected.
-Held (yes / partly / no; Aditya's mark): pending.
-Evidence: `tests/acceptance/test_forced_omission.py` passes with the trained model; VERIFICATION.md V-09.
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark and reflection are pending.
 
-## Prediction P-03 — After
-
-Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's outcome mark and reflection are
-pending.
-Observed result, using the acceptance tests' own sentences (`tests/acceptance/_example_support.py`),
-the model alone at threshold 0.05:
+Actual result: the acceptance tests' own sentences (`tests/acceptance/_example_support.py`),
+scored by the model alone at threshold 0.05:
 
 | Case | Score | Model alone | Rule | Final |
 |---|---:|---|---|---|
@@ -57,13 +63,11 @@ the model alone at threshold 0.05:
 | denial: "I didn't fall in the kitchen last night." | 0.999806 | flagged (**model-only error**) | negation: fall denied | no_concern |
 | neighbour: "My neighbour fell in the kitchen last night." | 0.000443 | not flagged (correct) | other_person | no_concern |
 
-Comparison with the expected result (Claude's reading): one model-only error, on the denial,
-appeared before the deterministic correction, as expected. The negation rule corrected it, and
+Difference (Claude's reading): none. One model-only error, on the denial, appeared before the
+deterministic correction, as expected. The negation rule corrected it, and
 `tests/acceptance/test_three_cases.py` passes. The dashboard's "Three cases" scenario uses a
 different denial ("I didn't fall when I went out to the garden today."). The model scored that one
 0.694, also flagged, and the negation rule also corrected it.
-Held (yes / partly / no; Aditya's mark): pending.
-
-## Prediction P-02 — After
-
-Pending: the single held-out evaluation has not run.
+Prediction held: pending (Aditya's mark).
+Remaining uncertainty: the correction depends on a rule written with these cases in view.
+Evidence: [VERIFICATION.md](VERIFICATION.md) V-09.

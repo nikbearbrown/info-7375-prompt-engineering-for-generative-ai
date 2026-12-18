@@ -8,7 +8,7 @@
 
 Everything here is local and synthetic. Nothing is sent anywhere.
 
-## What it is
+## Purpose: what it is
 
 DayThread is an agentic check-in workflow for a fictional home-care client. It works in four stages:
 
