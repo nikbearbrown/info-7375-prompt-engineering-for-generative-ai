@@ -27,8 +27,11 @@ check. The JS5 SOURCES text (Nishant U's) is kept at the end as committed.*
   recorded in [heldout/RULES.md](heldout/RULES.md) and the [PLAN.md](PLAN.md) amendment of 2026-12-17.
 - Labelled all 20 held-out postings blind (`heldout/kit-20/answers.csv`, commit `37d9ce5c`), and chose to
   convert the file from Windows-1252 to UTF-8.
-- Wrote [CONTRACT-FINAL.md](CONTRACT-FINAL.md), including the 2-of-20 guess, before any new code (commit
-  `0b41e182`).
+- Wrote [CONTRACT-FINAL.md](CONTRACT-FINAL.md), including the 2-of-20 guess, before the code for features
+  A–E (commit `0b41e182`). *(Revised 2026-12-18, final audit A4. Before: "before any new code".)*
+- Made the controlled-failure prediction and every decision in it (refusal of 6, `d-2026-12-17-01`, the
+  SIMULATED recovery batch), the predictions P1–P3 for the final audit, and the
+  verdicts on its 41 findings (2026-12-18).
 - Chose how to fix the redaction fallout: a test that checks absence, and an old → new hash mapping.
 - **TO BE WRITTEN BY NISHANT**: anything missing here, and the controlled-failure prediction and decisions
   once they happen.
@@ -36,7 +39,8 @@ check. The JS5 SOURCES text (Nishant U's) is kept at the end as committed.*
 ## What Claude contributed
 
 - **Claude Code** (model `claude-opus-5-5`), in this folder:
-  - Wrote all final-project code and tests, every test file committed before its code: `heldout/`
+  - Wrote all final-project code and tests, test files committed before their code, except `51db9ed4`
+    (test and code together) and the A6 tests, which characterise existing code: `heldout/`
     (`touched.py`, `capture.py`, `kit.py`, `evaluate_final.py`), `agent5/recheck.py`, the propose-time
     authorization in `agent5/proposal.py`, `agent5/review_page.py`, `agent5/final_judge.py`,
     `agent5/replay_fallback.py`, and the changes to `agent5/cli.py`, `agent5/gate.py` and `agent4/policy.py`.
@@ -45,7 +49,12 @@ check. The JS5 SOURCES text (Nishant U's) is kept at the end as committed.*
   - Ran the live held-out capture (5 GETs, 2026-12-17), built the kits, ran the deliberate-failure cases
     and ran the held-out evaluation once.
   - Ran the controlled-failure dry run in a temporary copy, which found the whitespace bug, then fixed it.
-  - Ran the clean-clone test.
+  - Ran the clean-clone test, twice (at `824aaa5a` and `e7076fd7`).
+  - For the final audit (2026-12-18): built the prompt and ran the one fresh read-only review
+    (`claude -p --tools ""`); checked the facts behind A3 and D1 before Nishant U's verdicts were entered;
+    made the revisions Nishant U chose (A5 labelling, A6 tests, the relabelling of the known cases by
+    RUBRIC.md's rules, committing the sealed mappings, the dated doc revisions). Its D6 commit (`80c905c0`)
+    broke a test, which it had not run first; fixed in `e22c6588`.
   - Drafted [DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md) (the cases and their expected results),
     [EVALUATION-FINAL.md](EVALUATION-FINAL.md), [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md),
     this README, the packet's final-project updates, [STRANGER-RUN.md](STRANGER-RUN.md),
@@ -54,6 +63,8 @@ check. The JS5 SOURCES text (Nishant U's) is kept at the end as committed.*
     tool showed it as rejected, which Claude Code reported in the session, and after the evaluation run it re-rendered the report's
     wording from the saved JSON (noted in EVALUATION-FINAL.md).
 - **claude.ai**: helped Nishant U write RUBRIC.md, by asking questions one at a time (RUBRIC.md header).
+- **claude.ai** (2026-12-18): suggested a grouping of the verdicts on the 41 final-audit findings. Nishant U
+  reviewed the grouping and decided every verdict (packet/audit-note.md).
 - **TO BE WRITTEN BY NISHANT**: any other Claude use (for example claude.ai drafts of CONTRACT-FINAL.md or
   prompts), and what you accepted, modified or rejected.
 
