@@ -1,0 +1,103 @@
+{
+ "run_id": "2026-12-17_194130_controlled-failure",
+ "mode": "live",
+ "replayed_from": null,
+ "started": "2026-12-17T19:41:30",
+ "ablation": false,
+ "models": {
+  "planner": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5"
+ },
+ "contract_sha256": "99c1f9ea92b727df1d1810c12d9d74deb0d77ac35cb19a83dc2313ccfb89a82f",
+ "dev_clean": "data/controlled-failure/clean.parquet",
+ "dev_clean_sha256": "103e3de2d10c81e230b06ef2a3b7ce211457a67ef0c77769371ca2a98a6ec93b",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "search_version": 2,
+ "max_writer_rounds": 3,
+ "usage": {
+  "model_calls": 2
+ },
+ "calls": [
+  {
+   "role": "planner",
+   "round": 0,
+   "seconds": 15.2,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "e8134dfd-7cbd-4540-9368-5ef4d88c82b0",
+   "is_error": false,
+   "model": "claude-sonnet-5-5",
+   "reply": "I submitted the plan and the plan check accepted it, with no reasons given.\n\nIt has 18 plantings and nothing under `not_applicable`:\n- **`negative_value`:** `passenger_count`, `trip_distance` and `fare_amount`.\n- **`missing_value`:** all five columns. The profiles show no nulls in the three numeric columns.\n- **`wrong_type`:** all five columns, since each is numeric or datetime.\n- **`order_violation`:** moves dropoff before pickup.\n- **`duplicate_rows`:** appends 25 exact copies of existing rows"
+  },
+  {
+   "role": "writer",
+   "round": 1,
+   "seconds": 44.5,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "9042d482-b382-4764-ab97-33616efa11c3",
+   "is_error": false,
+   "model": "claude-opus-5-5",
+   "reply": "I wrote and submitted the checks file. On the clean copy of good rows, none of the rules rejected a row and there were no column-level failures. The file is now frozen (sha256 `4a3cd997\u20265333d7`).\n\n**Rules in the file:**\n\n| Rule | What it protects against | Source |\n|---|---|---|\n| All 5 columns: correct type, no nulls | Missing or wrongly typed values | Profiles (0 nulls in every column) |\n| `passenger_count` between 0 and 6 | Impossible passenger counts | Profile (min 0, max 6); doc `yellow-dd-"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "checks_sha256": "4a3cd997f1911f2781164319d74c2b3f454e959ad167cc467c690a0dde5333d7",
+   "caught": {
+    "25": "14/18",
+    "99": "14/18"
+   },
+   "clean_pass": {
+    "25": true,
+    "99": true
+   },
+   "clean_rows_flagged": 0,
+   "citations": {
+    "untraced": 2,
+    "problems": 0
+   }
+  }
+ ],
+ "protected_sha256": {
+  "CONTRACT.md": "99c1f9ea92b727df1d1810c12d9d74deb0d77ac35cb19a83dc2313ccfb89a82f",
+  "datasentry/score.py": "a3075e90fd099d8e1bbf3204d4a31a18f4fdde21bfb40f47d835bbfd798e5bf2",
+  "score_checks.py": "fc5d1d748b99ac2684a68b698110be162b596ef03c9bfd5ecd44ed578a0f30df",
+  "loop.py": "40230a167cdb4c82c6d4cce0fcf7464b3b890cb84c7c8ff05cc0bb7efa1d1248",
+  "datasentry/exam.py": "09d7bb9320a1adcc18bd9d803891f191ba9cd779ff39d187dcc39658fbe04aaf",
+  "datasentry/run.py": "2a4db0b1be4d2e48eb942dae99c921f8624f9da7e80c69ccc8f046318fd08ded",
+  "datasentry/tools.py": "8d7de8ac7b99a3cf6b1aa9f505aa9e7a97c4e88277c141f77d2eb20d5f2c315f",
+  "datasentry/feedback.py": "0733466fda7f3601820b160cc75bb3d992bc3a3d544f76e9e43090784740f07c",
+  "datasentry/server.py": "2d8b3327495c8a4fd68fec96205ffd3c8006afbe2a5e39e7d0eb5e13731268dd",
+  "datasentry/cite.py": "9c32ca3c6890936bc70c50a3c3ee58c6756e160bd479f5226439d3ce385af219",
+  "heldout/MANIFEST.json": "a53cc63d9d537bbbb0160f79849ae7ab0e84e3fa0f9bdf5fc146d124c83513e2",
+  "dev_clean": "103e3de2d10c81e230b06ef2a3b7ce211457a67ef0c77769371ca2a98a6ec93b",
+  "docs_index": "0eda493e8d2f9d5a5c73810ec77a404c50264d6815b8dc039ee7c605d5bd9ca5",
+  "data/heldout/yellow-2026-10/clean.parquet": "fb8a5f8f899069700378313e719d6903be329ba4ce5bd1a7089b3171276009a0",
+  "data/heldout/yellow-2026-10/planted/answer_key.json": "f302856cc36e132a274965b80552811635e7af1dc15ad8fcae25e8305e37e1cb",
+  "data/heldout/yellow-2026-10/planted/dropoff_before_pickup.parquet": "de2c8c1299d7554a5f1241a7d3ecc22fa39a17f9285d09f89b9f97ca95d46408",
+  "data/heldout/yellow-2026-10/planted/duplicate_rows.parquet": "75af6546ee94eadb8ebfea6696060fbeb521022a4d1715ef13e0ebdc5bf20b7d",
+  "data/heldout/yellow-2026-10/planted/missing_value.parquet": "2f8af62095d3d194f69b98625b9bd004b459e26c67e49dd0c4bc8db638eea0a5",
+  "data/heldout/yellow-2026-10/planted/negative_fare.parquet": "2ab50c0ea228945bf05aadd0d96452f46de34e0b282671b554e324b68a03ceac",
+  "data/heldout/yellow-2026-10/planted/wrong_type.parquet": "9682d201008c2c38308d1d732a4ee93876da13e3223439a753ef22c49a79394d",
+  "data/heldout/yellow-2025-02/clean.parquet": "09657f5d066d7e805a4f36dc29658ed9c01efb464e64af1219ec558a2387cdf7",
+  "data/heldout/yellow-2025-02/planted/answer_key.json": "cd1d4c5974433a3eca6805250c41e67ab87b0dc4f875a3e8358d2fa98600e6a2",
+  "data/heldout/yellow-2025-02/planted/dropoff_before_pickup.parquet": "33f77dc9e88d6f778ff478d308e0656310a104f43e201401f9889c6e9475161e",
+  "data/heldout/yellow-2025-02/planted/duplicate_rows.parquet": "6b80de805439bd3311d2617a1b3d5108912fb3e6c87a120e9495d226d05b45a2",
+  "data/heldout/yellow-2025-02/planted/missing_value.parquet": "01bc2dc47db6ad6e6a8eb070399123360815396f3695e49f056f2c816932e2b4",
+  "data/heldout/yellow-2025-02/planted/negative_fare.parquet": "8477fe05bd4aaa71c8336791241cb1f560c82c0bee2647c338d7bd0869dc9e22",
+  "data/heldout/yellow-2025-02/planted/wrong_type.parquet": "fcf896c57e020e0b4b13ff7a4c9ed1269e92710270c2181d71fbf6a3da3b6f81",
+  "data/heldout/green-2026-10/clean.parquet": "35c24141ca95b02fdc2e5f3e7840a9d0f4b652ddb43ec4f29651db030afc6f1e",
+  "data/heldout/green-2026-10/planted/answer_key.json": "b07f12e6a0855acbf2451995f515ae6fbf8d4a0976ca877e35577f235cfd1bbd",
+  "data/heldout/green-2026-10/planted/dropoff_before_pickup.parquet": "73165d54ed675b51c44b2f62ae447f6791225fefe39cf29bc9ad784a2490069d",
+  "data/heldout/green-2026-10/planted/duplicate_rows.parquet": "3eebc574a6259da5cb467057735356d9a9944771e3ef364568cf4dda162305c5",
+  "data/heldout/green-2026-10/planted/missing_value.parquet": "ef02e6fc863017dbee40ee5fa44313e8a9dfb17a4c1f237146d52e35b8941267",
+  "data/heldout/green-2026-10/planted/negative_fare.parquet": "8a299d709072e6252a5ebfbcd24fc80edfcd949e4771516b820c2363468903d9",
+  "data/heldout/green-2026-10/planted/wrong_type.parquet": "22e4f4db3ca53768f37479c7696ea89715a41203e2296fe709c443f9b09291c3"
+ },
+ "plan_sha256": "29fdf2e51aacda14b0593fd7db005ef54f129b4dc08b554155eaabbc50dcc302",
+ "final_round": 1,
+ "stop_reason": "the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met",
+ "ended": "2026-12-17T19:42:30"
+}

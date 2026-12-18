@@ -1,0 +1,157 @@
+{
+ "spec": {
+  "tpep_pickup_datetime": {
+   "meaning": "Time the meter was engaged",
+   "invalid": "Missing, non-datetime text, or later than dropoff",
+   "reason": "TLC data dictionary; a trip must start before it ends"
+  },
+  "tpep_dropoff_datetime": {
+   "meaning": "Time the meter was disengaged",
+   "invalid": "Missing, text, or earlier than pickup",
+   "reason": "Dropoff cannot precede pickup"
+  },
+  "passenger_count": {
+   "meaning": "Driver-entered number of passengers in vehicle",
+   "invalid": "Negative, missing, text, or implausibly large (e.g. >6)",
+   "reason": "Profile: integer 0-6, 99% <=4; a count cannot be negative"
+  },
+  "trip_distance": {
+   "meaning": "Elapsed trip distance in miles from the taximeter",
+   "invalid": "Negative, missing, text, or extreme (far above ~100 miles)",
+   "reason": "Profile: min 0, max 100.26, p99 19.8; distance cannot be negative"
+  },
+  "fare_amount": {
+   "meaning": "Time-and-distance meter fare in dollars",
+   "invalid": "Negative, missing, text, or extremely large",
+   "reason": "Profile: p99 84.9, so huge values are implausible; negatives (min -74.1 exist in raw data) are not a valid meter fare"
+  }
+ },
+ "plantings": [
+  {
+   "op": "negative_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Passenger count cannot be negative"
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Distance cannot be negative; profile min 0"
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Fare should be non-negative; p01 is 4.4"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "Pickup time required; no nulls in profile"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Dropoff time required"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Profile shows 0 nulls"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Profile shows 0 nulls"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Profile shows 0 nulls"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "Must be datetime"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Must be datetime"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Must be integer"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Must be float"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Must be float"
+  },
+  {
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Dropoff must not precede pickup"
+  },
+  {
+   "op": "duplicate_rows",
+   "columns": [],
+   "reason": "Exact duplicate trip records are invalid"
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Max observed 6; far larger is implausible"
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "p99 19.8, max ~100"
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "p99 84.9"
+  }
+ ],
+ "not_applicable": []
+}

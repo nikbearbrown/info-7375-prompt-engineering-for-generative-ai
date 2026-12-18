@@ -1,0 +1,152 @@
+{
+ "round": 1,
+ "checks_sha256": "4a3cd997f1911f2781164319d74c2b3f454e959ad167cc467c690a0dde5333d7",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "yellow-dd-fare_amount",
+  "guide-05",
+  "yellow-dd-passenger_count",
+  "guide-06",
+  "yellow-dd-total_amount",
+  "yellow-dd-tpep_pickup_datetime",
+  "yellow-dd-tpep_dropoff_datetime",
+  "yellow-dd-pulocationid",
+  "yellow-dd-dolocationid",
+  "guide-07",
+  "yellow-dd-payment_type",
+  "yellow-dd-ratecodeid",
+  "yellow-dd-trip_distance",
+  "pandera-isin",
+  "guide-11",
+  "guide-10",
+  "guide-02",
+  "yellow-dd-store_and_fwd_flag"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 22,
+   "rule": "pa.Check.in_range(0, 6)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Protects against impossible/garbage passenger counts; range 0..6 from profile passenger_count (min 0, max 6), doc yellow-dd-passenger_count (number of passengers in vehicle).",
+   "cited": [
+    "yellow-dd-passenger_count"
+   ],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    },
+    {
+     "value": 6,
+     "traced_by": "profile passenger_count max"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 30,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against negative distances; profile trip_distance min 0.0, doc yellow-dd-trip_distance (elapsed miles reported by taximeter cannot be negative).",
+   "cited": [
+    "yellow-dd-trip_distance"
+   ],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 32,
+   "rule": "pa.Check(lambda s: np.isfinite(s), element_wise=False)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against infinite corrupt meter readings; doc yellow-dd-trip_distance (a real distance in miles).",
+   "cited": [
+    "yellow-dd-trip_distance"
+   ],
+   "numbers": [],
+   "problems": []
+  },
+  {
+   "line": 40,
+   "rule": "pa.Check(lambda s: np.isfinite(s), element_wise=False)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Protects against infinite corrupt fares; doc yellow-dd-fare_amount (meter-calculated fare). Negatives allowed per yellow-dd-payment_type (disputes/voided trips) and profile min -74.1.",
+   "cited": [
+    "yellow-dd-fare_amount",
+    "yellow-dd-payment_type"
+   ],
+   "numbers": [],
+   "problems": []
+  },
+  {
+   "line": 46,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against dropoff recorded before pickup; docs yellow-dd-tpep_pickup_datetime (meter engaged) and yellow-dd-tpep_dropoff_datetime (meter disengaged).",
+   "cited": [
+    "yellow-dd-tpep_pickup_datetime",
+    "yellow-dd-tpep_dropoff_datetime"
+   ],
+   "numbers": [],
+   "problems": []
+  },
+  {
+   "line": 51,
+   "rule": "pa.Check(\n            lambda df: (df[\"tpep_pickup_datetime\"].dt.year * 12 + df[\"tpep_pickup_datetime\"].dt.month).nunique() <= 1,\n            name=\"pickups_withi",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against stray records from other periods; profile tpep_pickup_datetime min/max both fall in one calendar month (monthly file).",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 12,
+     "traced_by": null
+    },
+    {
+     "value": 1,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 51,
+   "rule": "pa.Check(\n            lambda df: (df[\"tpep_pickup_datetime\"].dt.year * 12 + df[\"tpep_pickup_datetime\"].dt.month).nunique() <= 1,\n            name=\"pickups_withi",
+   "column": "tpep_pickup_datetime",
+   "value": 12
+  },
+  {
+   "line": 51,
+   "rule": "pa.Check(\n            lambda df: (df[\"tpep_pickup_datetime\"].dt.year * 12 + df[\"tpep_pickup_datetime\"].dt.month).nunique() <= 1,\n            name=\"pickups_withi",
+   "column": "tpep_pickup_datetime",
+   "value": 1
+  }
+ ],
+ "problems": []
+}
