@@ -44,10 +44,11 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 | The driver's seat: the task names and the reasons for keeping each task or handing it over | [packet/drivers-seat.md](packet/drivers-seat.md) | The same message, word for word. Claude Code wrote the columns on what Claude and the student did, from the record |
 | The rulings on Claude Code's two readings: both accepted | [CONTRACT.md](CONTRACT.md) | The same message, word for word |
 | The ruling on the three items the corrections left open: "Use your picks", which accepted Claude Code's pick for each | [packet/audit-note.md](packet/audit-note.md), "Corrections" | Received by 19:17:33 EST on 2026-12-17, recorded word for word |
+| The demo's narration, and the voice that reads it | [evidence/demo/NARRATION.md](evidence/demo/NARRATION.md) | Sent in the chat on 2026-12-18 and read unedited. The student asked for "the same voice sound that you have kept for the Final Project Film" and, after Claude Code pointed out the brief's "Narrate as yourself", chose "Kokoro am_eric". Both cards carry the student's line about the voice. The student approved the cut: "Approve this cut" |
 
 ## 3. What Claude contributed
 
-**Claude Code** (model `claude-opus-5-5`, in the Claude desktop app), 2026-12-12 to 2026-12-17. All 157 commits that touch this folder up to `2d2f2006` carry its `Co-Authored-By: Claude Opus 5.5` line, and so does the commit that adds this file (`git log -- fall-2026/suketh-p/final-project`).
+**Claude Code** (model `claude-opus-5-5`, in the Claude desktop app), 2026-12-12 to 2026-12-18. All 157 commits that touch this folder up to `2d2f2006` carry its `Co-Authored-By: Claude Opus 5.5` line, and so does the commit that adds this file (`git log -- fall-2026/suketh-p/final-project`).
 
 - **Code and tests.** Everything under `fineprint/` and `scripts/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 11 test files carried from JS5: the 9 pinned in [CARRIED.json](CARRIED.json), and the packet checks' 2. That code was written test-first from the plans in [design/](design/README.md), except one gate test added after the code on 2026-12-17 ([packet/gates.md](packet/gates.md), "The gate in code"). Claude Code also wrote `checks/` and its 2 test files, for JS5; they were carried here on 2026-12-17. After the read-only review that day, Claude Code changed `fineprint/score.py` and `checks/packet_links.py`, each after a failing test. On the student's ruling on the three items the corrections left open, it changed `fineprint/score.py` again and the wording of `fineprint/deliberate.py`, `__main__.py`, `controlled_failure.py` and `labelfile.py`, also after a failing test ([evidence/test-runs/README.md](evidence/test-runs/README.md)). For the release that evening, it wrote `scripts/check_bundle.py`, `scripts/redact_replies.py` and `scripts/make_simulated_replay.py`, made `exposure` stop with a message when the capture is missing, and changed four strings that still called the labels the student's, each after a failing test. One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
 - **The reader's prompt.** `fineprint/prompt.py` and its two changes, fp-2 and fp-3. Claude Code proposed each change. It made each one after the student's answer ([eval/PROMPT-LOG.md](eval/PROMPT-LOG.md)).
@@ -63,6 +64,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
   - Test material: the SYNTHETIC controlled-failure posting that CF1 labels, its control, and every PLANTED reply, among them the controlled failure's planted reply. Claude Code wrote all of them; the assistant that filled CF1 did not. The SIMULATED replay fixture (`examples/simulated/`, `runs/simulated-1/`): Claude Code wrote its three CONSTRUCTED postings and four CONSTRUCTED replies, and `scripts/make_simulated_replay.py` made them into a run with no model call, on the student's request of 2026-12-17.
   - The packet drafts ([brief](packet/brief.md), [data boundary](packet/data-boundary.md), [action-surface map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [Memo A](packet/memo-a.md)), the text around the student's words in the [audit note](packet/audit-note.md) and the [driver's seat](packet/drivers-seat.md), and this file.
 - **The read-only review.** A Claude Code subagent (`claude-opus-5-5`) with no access to the conversation that built Fine Print reviewed commit `fc396cbf` on 2026-12-17, from 17:26 to 17:50 EST. Its brief and its reply, word for word, are in [evidence/packet/](evidence/packet/2026-12-17-review-reply.txt).
+- **The demo recording.** On 2026-12-18 Claude Code recorded the demo's commands in a fresh clone of `5712b865` from GitHub, drew the frames and the two cards, voiced the student's narration and assembled `Produtoor_Suketh_INFO7375_FinalProject_demo.mp4`, SHA-256 `7fd2e807a6b52e9bf777fc83655ee6f30b674a2907efc18d57278a39e29f4d1e`, link <https://drive.google.com/file/d/1qx8PKV6XkuAFI_9OhZdrdP7RsEhInv5t/view?usp=sharing>. Its scripts are kept outside this folder. The MP4 is in the Canvas zip, not in GitHub ([evidence/demo/README.md](evidence/demo/README.md)).
 - **Checks it ran.**
   - The test suite on four Pythons.
   - Fresh-copy and fresh-clone runs of the README's commands.
@@ -163,7 +165,6 @@ What the record shows (Claude Code, 2026-12-17):
 - **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13).
 - **The student's own clean clone.** If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately. Not run yet.
 - **Course staff's answer on the evidence bundle:** whether the student may share it as a private Canvas attachment. Not received yet.
-- **The demo recording.** Not made yet. Its tool, file name and SHA-256 will be added here and in the README.
 
 ## 5. Third-party material and licences
 
@@ -174,5 +175,9 @@ What the record shows (Claude Code, 2026-12-17):
 | Claude Code (`claude`, version 2.1.291) and the model `claude-opus-5-5` | Building, and the live readings | Used under the student's Claude account and its terms, not reproduced here |
 | Postings from Anthropic, Databricks, Figma, HubSpot, Miro and Stripe (Greenhouse), and from Linear, Notion and OpenAI (Ashby) | The sample, the runs and the open-status checks | The text belongs to each company. No licence was granted. Terms: section 4 |
 | `jobwatch/` and the other files carried from JS5 | Parsing, the filter, the quote check, the HTTPS GET | The student's own earlier coursework in this repository |
+| Kokoro-82M v1.0, through `kokoro-onnx` 0.6.1, voice `am_eric` | The demo's narration, synthesized locally | Kokoro-82M: Apache-2.0; kokoro-onnx: MIT |
+| eSpeak NG 1.52.0, in `espeakng-loader` 0.2.4, which kokoro-onnx uses to turn the text into phonemes | The demo's narration | GPL version 3 or later, as the eSpeak NG project states; the installed package carries no licence file |
+| PT Mono (the terminal) and Inter (the labels and cards), from the student's Brutalist toolkit's `runtime/fonts/` | The demo's frames and cards | SIL Open Font License 1.1 (`runtime/fonts/PT_Mono/OFL.txt`, `runtime/fonts/Inter/OFL.txt`) |
+| FFmpeg 8.1; Pillow 12.3.0 and soundfile 0.14.0, imported by Claude Code's demo scripts, which are kept outside this folder | Encoding the demo; drawing its frames; writing the voice's audio | FFmpeg: LGPL/GPL; Pillow: MIT-CMU; soundfile: BSD 3-Clause |
 
-No other dataset, image, font or recording is used.
+No other dataset, image, font, voice or recording is used.
