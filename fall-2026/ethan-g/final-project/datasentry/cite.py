@@ -195,7 +195,7 @@ def received(trace, upto_round, role="writer"):
         if e.get("role") != role or e.get("decision") != "allowed" or e.get("round", 0) > upto_round \
                 or e.get("tool") not in ("profile_column", "search_docs"):
             continue
-        try:                                            # the trace shortens long arguments (plans, code), not these
+        try:                                            # older traces cut long arguments (plans, code), not these
             args = json.loads(e["args"]) if isinstance(e.get("args"), str) else (e.get("args") or {})
         except json.JSONDecodeError:
             continue

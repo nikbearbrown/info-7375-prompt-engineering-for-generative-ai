@@ -5,7 +5,8 @@ Every call passes the gate in this order, and is written to trace.jsonl either w
   1. the tool must be one of this agent's tools;
   2. it is counted (a refused call still counts) and refused once its own limit or the total is used up;
   3. no argument (other than a plan or checks code, which have their own checks) may name a held-out, planted,
-     answer-key or exam path, or a path outside the run;
+     answer-key or exam path, or a path outside the run; a word that is exactly one of the table's own column names is
+     not held against it (a column called planted_area is a column, not a path);
   4. the tool's own rule.
 The writer's configuration has no exam path, so no writer tool can reach the plan, the spec or the answer key.
 """
@@ -14,6 +15,7 @@ import json
 import re
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import pandas as pd
@@ -21,6 +23,10 @@ from pandas.api import types as pdt
 
 from datasentry import exam
 from datasentry.feedback import clean_flags
+
+# pandera's own deprecation notices (a pandas concat inside its error formatter) are noise in the run, gate and tool
+# processes, which all import this module. The scorer files never silence anything.
+warnings.filterwarnings("ignore", category=FutureWarning, module=r"pandera(\.|$)")
 
 TOOLS = {"planner": ("read_schema", "profile_column", "search_docs", "submit_plan"),
          "writer": ("profile_column", "search_docs", "write_checks", "run_dev_scorer", "read_dev_report",
@@ -47,9 +53,18 @@ def _strings(x):
             yield from _strings(v)
 
 
-def _short(args):
-    s = json.dumps(args, default=str)
-    return s if len(s) <= 300 else s[:300] + "…"
+def _args(args):
+    """Every argument, whole (the trace used to cut them at 300 characters)."""
+    return json.dumps(args, default=str)
+
+
+def _guarded(s, columns):
+    """Whether the guard words or paths appear in s once words that are exactly a column name are set aside.
+    columns is called only when a guard word appears."""
+    if not FORBIDDEN.search(s):
+        return False
+    cols = columns()
+    return bool(FORBIDDEN.search(" ".join(w for w in re.split(r"[\s,]+", s) if w not in cols)))
 
 
 def _sha(p):
@@ -126,7 +141,7 @@ class Tools:
     def call(self, tool, args=None):
         args = dict(args or {})
         entry = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "role": self.role, "round": self.cfg.get("round", 0),
-                 "tool": tool, "args": _short(args)}
+                 "tool": tool, "args": _args(args)}
         refused, result = None, None
         usage = json.loads(self.usage_file.read_text()) if self.usage_file.exists() else {}
         usage["_total"] = usage.get("_total", 0) + 1
@@ -140,7 +155,8 @@ class Tools:
                 refused = f"budget: {tool} may be called {self.limits[tool]} times, and that is used up"
             elif usage["_total"] > self.limits["_total"]:
                 refused = f"budget: the {self.limits['_total']} tool calls allowed are used up"
-            elif any(FORBIDDEN.search(s) for k, v in args.items() if k not in UNCHECKED_ARGS for s in _strings(v)):
+            elif any(_guarded(s, self._columns) for k, v in args.items() if k not in UNCHECKED_ARGS
+                     for s in _strings(v)):
                 refused = "forbidden: an argument names a held-out, planted, answer-key, exam or outside path"
         self.usage_file.parent.mkdir(parents=True, exist_ok=True)
         self.usage_file.write_text(json.dumps(usage) + "\n")
@@ -163,6 +179,16 @@ class Tools:
         with open(self.cfg["trace"], "a") as f:
             f.write(json.dumps(entry) + "\n")
         return {"ok": False, "refused": refused} if refused else {"ok": True, "result": result}
+
+    def _columns(self):
+        """The development table's column names, read from the file's schema only when the guard needs them."""
+        if not hasattr(self, "_cols"):
+            try:
+                import pyarrow.parquet as pq
+                self._cols = set(pq.read_schema(self.cfg["dev_clean"]).names)
+            except (KeyError, OSError):
+                self._cols = set()
+        return self._cols
 
     # shared reading tools
     def _dev(self):

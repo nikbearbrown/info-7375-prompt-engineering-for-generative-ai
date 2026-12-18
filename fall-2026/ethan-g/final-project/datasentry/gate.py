@@ -6,6 +6,8 @@
 What it shows: the scorecard (development, and yellow October 2026 scored before the gate), the checks and the diff
 against the last approved checks, the sources and untraced thresholds, the defect plan with "not applicable" first, the
 agreement report, and every rule dropped or loosened during the run with the writer's stated reason.
+Added after the runs (2026-12-18): warnings about date windows in the checks and upper limits with no headroom over
+the development maximum, the two ways the checks fitted the development month in final-2.
 
 What a decision is bound to: the checks' sha256, the plan's sha256, the data hashes (development clean copy and
 plantings, and the yellow October set), the scorer's git commit, the contract's sha256, the two model ids, the run id,
@@ -22,6 +24,7 @@ import difflib
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -341,6 +344,82 @@ def _change(a, b):
     return "changed"
 
 
+# ───────────────────────── fitted to the development month? ─────────────────────────
+
+HEADROOM = 0.05          # a ceiling less than 5% above the development maximum has no real headroom
+FITTED_DAYS = 31         # a date bound within a month of the development data's own dates is fitted to it
+RANGE = {"in_range", "between"}
+
+
+def _when(x):
+    """A date bound as a Timestamp: pd.Timestamp("..."), Timestamp("...") or a plain date string; else None."""
+    if isinstance(x, tuple) and x[:1] == ("code",):
+        m = re.search(r"Timestamp\(\s*['\"]([^'\"]+)['\"]", x[1])
+        x = m.group(1) if m else None
+    if not isinstance(x, str):
+        return None
+    try:
+        return pd.Timestamp(x)
+    except (ValueError, TypeError):
+        return None
+
+
+def _arg(r, pos, names):
+    return r["args"][pos] if len(r["args"]) > pos else next((r["kwargs"][n] for n in names if n in r["kwargs"]), None)
+
+
+def _limits(r):
+    """(floor, ceiling) of one rule, either one None."""
+    m = r["method"]
+    if m in RANGE:
+        return _arg(r, 0, ("min_value",)), _arg(r, 1, ("max_value",))
+    if m in FLOORS:
+        return _arg(r, 0, ("min_value", "value")), None
+    if m in CEILINGS:
+        return None, _arg(r, 0, ("max_value", "value"))
+    return None, None
+
+
+def fit_warnings(code, df):
+    """Two things in the checks that tie them to the development month, for the person at the gate to judge:
+    - a date window: any date bound on a date column (a later month's table falls outside it); called fitted when a
+      bound is within FITTED_DAYS of the development data's own first or last date;
+    - no headroom: an upper limit on a number column that is less than HEADROOM above the development maximum.
+    Custom checks are not examined. Unreadable code gives no warnings (the citation check reports it)."""
+    try:
+        found = rules(code)
+    except SyntaxError:
+        return []
+    out = []
+    for key, r in found.items():
+        col = key.split(": ", 1)[0]
+        if col not in df.columns or r["method"] == "custom":
+            continue
+        s = df[col].dropna()
+        lo, hi = _limits(r)
+        if pd.api.types.is_datetime64_any_dtype(s) and len(s):
+            a, b = _when(lo), _when(hi)
+            if a is None and b is None:
+                continue
+            first, last = s.min(), s.max()
+            gaps = ([(first - a).days] if a is not None else []) + ([(b - last).days] if b is not None else [])
+            fitted = any(g <= FITTED_DAYS for g in gaps)
+            window = f"{a.date() if a is not None else 'any time'} to {b.date() if b is not None else 'any time'}"
+            after = f"; a table from after {b.date()} will be flagged ({(b - last).days} days after the development " \
+                    f"data ends)" if b is not None else ""
+            out.append({"kind": "date window", "column": col, "rule": key, "fitted": fitted,
+                        "text": f"{key}: dates must fall from {window}; the development data runs {first} to {last}"
+                                f"{after}" + (". FITTED to the development month" if fitted else "")})
+        elif pd.api.types.is_numeric_dtype(s) and len(s) and _num(hi) is not None:
+            top = float(s.max())
+            if hi < top + HEADROOM * abs(top) or hi <= top:
+                out.append({"kind": "no headroom", "column": col, "rule": key, "limit": hi, "development_max": top,
+                            "text": f"{key}: the upper limit {hi} is {'below' if hi < top else 'at or just above'} the "
+                                    f"largest value in the development clean copy ({top}); a normal later month can "
+                                    f"go past it"})
+    return out
+
+
 def _reply(run_dir, rnd):
     f = Path(run_dir) / f"writer-round{rnd}-stream.jsonl"
     if f.exists():
@@ -463,6 +542,12 @@ def view(run_dir, dev_clean, heldout_dir, contract, approved_dir):
         L += [f"- problem: line {p['line']}: {p['problem']}" for p in c.get("problems", [])]
     else:
         L += ["- no citation record for this round"]
+
+    L += ["", "## Date windows and limits with no headroom (added after the runs)", "",
+          "Computed by code from the final checks and the development clean copy. A date window or a limit at the "
+          "development maximum fits this month and may flag a normal later month. Judge each one."]
+    L += [f"- WARNING: {w['text']}" for w in fit_warnings(code, pd.read_parquet(dev_clean))] or \
+         ["- none: no date bound and every upper limit has headroom"]
 
     L += ["", f"## The defect plan (sha256 {b['plan_sha256']})", "", f"### Not applicable ({len(plan.get('not_applicable', []))})"]
     L += [f"- {e['op']} on {', '.join(e['columns']) or 'the table'}: {e.get('reason')}" for e in plan.get("not_applicable", [])] \
