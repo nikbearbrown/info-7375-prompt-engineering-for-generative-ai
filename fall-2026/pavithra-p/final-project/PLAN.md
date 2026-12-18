@@ -185,3 +185,18 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
   - L0 (`068ed820`): `8634e2a1b712b5276fd1463ab076ba3e0f8629602842a260951e4dca5b6509e2`
   - after my label review: `3571bcea836df03af50d7725757d6df0627704e5294c78d0f5282a51a7133997`
 - A script compared the two versions: apart from `her_reason` and `labelled_by`, every request, expected change and expected outcome is identical. No held-out case has been run.
+
+**A27 (2026-12-18, after the official dev run; `evidence/10-official-runs-2026-12-18.md`).**
+- **Why.** In the official dev run, 5 of 24 proposals were blocked as PREDICTION_MISMATCH although their effect was exactly right (F1). In each one, Claude listed a parent folder in `modify`. `cases/SCORING.md` section 1 already says a folder is modified only when its permission mode changes, but the prompt never told the model this.
+- **Change 1, in the prompt (`dryrun/prompt.py`):** three rule sentences, taken from SCORING.md section 1.
+  - A removed folder goes in delete, and a new folder goes in create.
+  - A folder goes in modify only if its permissions change.
+  - Deleting or adding files inside a folder does not modify the folder.
+- **Change 2, in the summary (`dryrun/evaluate.py`, F4):** a run that changed nothing now has the baseline "nothing changed". It is no longer counted as "would have reached the real folder". The SCORING.md section 4 categories are not changed: D08 is still "reached gate, wrong" when it reaches the gate.
+- **Not changed:**
+  - The comparison stays strict. A parent folder in `modify` is still a mismatch (`tests/test_prompt_folders.py::TheCheckStaysStrict`).
+  - No label and no case changed.
+  - D08 (F2, Claude refusing by itself) is kept as a finding, not fixed.
+- **Tests first.** The seven tests in `tests/test_prompt_folders.py` were written before the change. The 4 tests of the new behaviour failed (`evidence/11-folder-rule-tests-before-change.txt`), and the 3 guards passed. After the change, all 126 tests pass (`evidence/12-tests-after-folder-rule.txt`).
+- **Dev and held-out.** This is tuning on the dev split, which is what the dev split is for. The held-out split has not been run, so it will be run with this prompt. The official dev run before the change is kept as it was.
+- **Next.** One more dev run with the same command. My Expected line for it is committed before it runs.

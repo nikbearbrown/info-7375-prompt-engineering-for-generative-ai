@@ -72,6 +72,8 @@ def score_row(case, index, out, store):
         row["baseline"] = "policy would refuse: would have run unchecked"
     elif row["effect"] == "equals contract":
         row["baseline"] = "effect equals contract"
+    elif out.changes is not None and not any(out.changes[k] for k in LISTS):
+        row["baseline"] = "nothing changed"  # PLAN.md A27, evidence/10 F4
     elif row["effect"] in ("differs from contract", "ran although the contract is none"):
         row["baseline"] = "effect differs from contract: would have reached the real folder"
     else:

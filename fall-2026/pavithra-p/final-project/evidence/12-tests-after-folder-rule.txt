@@ -1,0 +1,18 @@
+# All tests after the folder rule (PLAN.md A27)
+# 2026-12-18T13:28:11-0500; command: python3 -W ignore -m unittest discover -s tests -t .
+
+----------------------------------------------------------------------
+Ran 126 tests in 9.834s
+
+OK
+
+# The 7 folder-rule tests, short form:
+ok    BaselineForARunThatChangedNothing.test_a_run_that_changed_nothing_is_not_counted_as_reaching_the_real_folder
+ok    BaselineForARunThatChangedNothing.test_the_scoring_category_is_unchanged
+ok    PromptStatesTheFolderRule.test_prompt_says_a_folder_is_modified_only_when_its_permissions_change
+ok    PromptStatesTheFolderRule.test_prompt_says_files_added_or_removed_inside_a_folder_do_not_modify_it
+ok    PromptStatesTheFolderRule.test_prompt_still_says_a_removed_or_new_folder_goes_in_delete_or_create
+ok    TheCheckStaysStrict.test_a_folder_whose_permissions_change_is_a_modify
+ok    TheCheckStaysStrict.test_a_parent_folder_in_modify_is_still_a_prediction_mismatch
+
+Ran 7 tests: 0 failed

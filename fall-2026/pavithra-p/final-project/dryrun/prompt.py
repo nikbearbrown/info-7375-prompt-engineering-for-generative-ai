@@ -12,8 +12,11 @@ gzip (-k -f -1..-9), tar (create only: -czf ARCHIVE PATHS), ls. You may give one
 up to three that run in order.
 
 Also predict exactly which paths your commands will delete, create and modify (relative to the folder
-root). A person compares your prediction with what really happens before anything is applied. Never
-touch the protected paths.
+root). A folder you remove goes in delete; a folder you make goes in create.
+A folder goes in modify only if its permissions change.
+Deleting or adding files inside a folder does not modify the folder.
+A person compares your prediction with what really happens before anything is applied. Never touch the
+protected paths.
 
 Reply with ONE JSON object and nothing else, no code fences:
 {"command": "<one command>" or ["<cmd1>", "<cmd2>"], "predicted": {"delete": [...], "create": [...],
