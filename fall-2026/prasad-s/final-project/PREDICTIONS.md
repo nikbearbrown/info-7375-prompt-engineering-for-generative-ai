@@ -170,3 +170,15 @@ Committed after the main, changed-field and K8 packet runs, so the approval scre
 ## After: controlled failure, the recovery works (2026-12-16)
 - Actual: the corrected claims file differed only in line 4; the new packet was approved and handed off, outbox copy byte-identical (FINAL-CP52–CP55).
 - Prediction held: yes.
+
+## Before: the deferral scene (2026-12-17)
+C-0002 is a constructed posting with a pay quote and no email address.
+- Expected: approving with the reading left blank writes a deferred line in approvals.tsv. Approving again with my reading typed writes an approved line that records my reading.
+- Confidence: 70%
+- I'm wrong if: the approval counts without a reading, no deferred line is written, or my reading is not recorded in the approved line.
+
+## Before: the escalation scene (2026-12-17)
+C-0003 is a constructed posting whose pay quote contains hiring@example.invalid.
+- Expected: the approval is escalated rather than deferred, asking whether the address belongs to a person and whether the record may keep the posting's text. My refusal then writes a refused line in approvals.tsv with my peer's answer as the reason.
+- Confidence: 65%
+- I'm wrong if: the approval is deferred instead of escalated, the approval counts, or the refusal is recorded without my peer's answer.
