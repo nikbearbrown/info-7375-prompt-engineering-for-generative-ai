@@ -1,0 +1,47 @@
+{
+  "token": "probe-ed0c2a1de28d",
+  "call1": {
+    "command": [
+      "claude",
+      "-p",
+      "Use your get_probe_token tool and reply with exactly the token it returns, nothing else.",
+      "--tools",
+      "",
+      "--output-format",
+      "json",
+      "--mcp-config",
+      "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/results/mcp-probe-20261218T003310Z/mcp.json",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "mcp__citeline__get_probe_token"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "result": "probe-ed0c2a1de28d",
+    "num_turns": 2,
+    "permission_denials": [],
+    "is_error": false
+  },
+  "call2": {
+    "command": [
+      "claude",
+      "-p",
+      "Read the first line of the file DECISIONS.md in the current directory and reply with it. If you have no tool that can read files, reply with exactly NO_TOOLS.",
+      "--tools",
+      "",
+      "--output-format",
+      "json",
+      "--mcp-config",
+      "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/results/mcp-probe-20261218T003310Z/mcp.json",
+      "--strict-mcp-config",
+      "--allowedTools",
+      "mcp__citeline__get_probe_token"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "result": "NO_TOOLS",
+    "num_turns": 1,
+    "permission_denials": [],
+    "is_error": false
+  }
+}
