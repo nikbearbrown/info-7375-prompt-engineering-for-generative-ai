@@ -1,0 +1,219 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-heldout-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L10",
+  "board": "ashby/openai",
+  "key": "https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283",
+  "split": "held-out",
+  "stratum": "fill",
+  "status": "read",
+  "read_in": "2026-12-14-heldout-1",
+  "posting": {
+    "board": "ashby/openai",
+    "key": "https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283",
+    "title": "Forward Deployed Engineer - London",
+    "location": "London, UK",
+    "captured_at": "2026-12-13T18:37:55Z",
+    "text_sha256": "f495b685ee5b75bce60fd4f83523f22d8e445d11b0ebd0afaa8feb639f60d8bc"
+  },
+  "approval": {
+    "run_id": "2026-12-14-heldout-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"Bring 5+ years of engineering or technical deployment experience that includes customer-facing work\")",
+      "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"This role is based in London. We use a hybrid work model of 3 days in the office per week.\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+      "quote": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 5,
+        "basis": "unclear",
+        "field": "engineering or technical deployment experience that includes customer-facing work"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The role is based in London, UK, on a hybrid model of 3 days in the office per week.",
+      "quote": "This role is based in London. We use a hybrid work model of 3 days in the office per week.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "non-US",
+        "setting": "hybrid"
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "5b1249b4c254b4ee84399779dc52afc726e2d23a61b24c2427365678055a0e16",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+          "quote": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 5,
+            "basis": "unclear",
+            "field": "engineering or technical deployment experience that includes customer-facing work"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The role is based in London, UK, on a hybrid model of 3 days in the office per week.",
+          "quote": "This role is based in London. We use a hybrid work model of 3 days in the office per week.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "non-US",
+            "setting": "hybrid"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

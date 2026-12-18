@@ -1,0 +1,58 @@
+$ python3 -B -W error -m unittest tests.test_fp_loop
+..FFFFFF.......................
+======================================================================
+FAIL: test_data_science_and_analytics_titles_are_data_roles (tests.test_fp_loop.ActionTest.test_data_science_and_analytics_titles_are_data_roles) (title='Senior Data Scientist')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 290, in test_data_science_and_analytics_titles_are_data_roles
+    self.assertIs(ml_or_data_role(title), True)
+AssertionError: False is not True
+
+======================================================================
+FAIL: test_data_science_and_analytics_titles_are_data_roles (tests.test_fp_loop.ActionTest.test_data_science_and_analytics_titles_are_data_roles) (title='Data Analyst')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 290, in test_data_science_and_analytics_titles_are_data_roles
+    self.assertIs(ml_or_data_role(title), True)
+AssertionError: False is not True
+
+======================================================================
+FAIL: test_data_science_and_analytics_titles_are_data_roles (tests.test_fp_loop.ActionTest.test_data_science_and_analytics_titles_are_data_roles) (title='Analytics Engineer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 290, in test_data_science_and_analytics_titles_are_data_roles
+    self.assertIs(ml_or_data_role(title), True)
+AssertionError: False is not True
+
+======================================================================
+FAIL: test_data_science_and_analytics_titles_are_data_roles (tests.test_fp_loop.ActionTest.test_data_science_and_analytics_titles_are_data_roles) (title='Data Science Intern')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 290, in test_data_science_and_analytics_titles_are_data_roles
+    self.assertIs(ml_or_data_role(title), True)
+AssertionError: False is not True
+
+======================================================================
+FAIL: test_data_science_and_analytics_titles_are_data_roles (tests.test_fp_loop.ActionTest.test_data_science_and_analytics_titles_are_data_roles) (title='Manager, Data Analytics')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 290, in test_data_science_and_analytics_titles_are_data_roles
+    self.assertIs(ml_or_data_role(title), True)
+AssertionError: False is not True
+
+======================================================================
+FAIL: test_data_science_and_analytics_titles_are_data_roles (tests.test_fp_loop.ActionTest.test_data_science_and_analytics_titles_are_data_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 300, in test_data_science_and_analytics_titles_are_data_roles
+    self.assertEqual(result["decision"]["outcome"], "worth a look", result["decision"])
+AssertionError: 'needs a person' != 'worth a look'
+- needs a person
++ worth a look
+ : {'outcome': 'needs a person', 'reasons': ['education: unclear: the field \'Computer Science or a related field\' allows a related field, but the student\'s answer 2a covers ML and data roles, and this posting\'s title is not shown to be one (quote: "A degree in Computer Science or a related field.")'], 'flags': ['sponsorship: I cannot tell whether this role offers sponsorship.']}
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.014s
+
+FAILED (failures=6)
+exit=1

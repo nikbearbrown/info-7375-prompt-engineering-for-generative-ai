@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-2/replies/L30-t1.json",
+  "source_sha256": "69cb3d7e1d53362690c758f4769bbbce6a11a2199f9f1263d7775b6b112cbbcb",
+  "item_id": "L30",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "cb7c11f4c72b4abbd39349cb830c0f61324aeaf99ccbcdebd1309e3f2e02faa9",
+  "system_sha256": "ee1158c71a2862c3744c5011add15c644256d87eba004d013dd3370a96722f4a",
+  "user_sha256": "85560db29d77f7de3092437866a4f14c8c32a6d30bb22d39c1da885b8e5fbec3",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":8082,\"stop_reason\":\"end_turn\",\"session_id\":\"4956af19-5f7f-461c-98a0-ec8f136bd712\",\"total_cost_usd\":0.044034,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2900,\"cache_read_input_tokens\":2430,\"output_tokens\":1017,\"output_tokens_details\":{\"thinking_tokens\":317},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2900,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":1017,\"cacheReadInputTokens\":2430,\"cacheCreationInputTokens\":2900,\"webSearchRequests\":0,\"costUSD\":0.044034,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":317,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting prefers 8 or more years of experience in User Operations, Engineering, Support Engineering or similar technical roles.\\\", \\\"quote\\\": \\\"Have 8+ years of experience in User Operations, Engineering, Support Engineering or similar technical roles\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"preferred\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 8, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"User Operations, Engineering, Support Engineering or similar technical roles\\\"}}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"education\\\", \\\"claim\\\": \\\"The posting prefers a bachelor's degree in Computer Science, Computer Engineering or another relevant technical field, or equivalent practical experience.\\\", \\\"quote\\\": \\\"Bachelor’s degree in Computer Science, Computer Engineering, another relevant technical field, or equivalent practical experience.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"preferred\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"degree\\\": \\\"BS\\\", \\\"field\\\": \\\"Computer Science, Computer Engineering, another relevant technical field\\\", \\\"or_equivalent\\\": true}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"location\\\", \\\"claim\\\": \\\"The job is based in Singapore on a hybrid model of 3 days in the office per week.\\\", \\\"quote\\\": \\\"This role is based in Singapore. We use a hybrid work model of 3 days in the office per week\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"country\\\": \\\"non-US\\\", \\\"setting\\\": \\\"hybrid\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":3567,\"type\":\"result\",\"duration_ms\":8104,\"uuid\":\"05a1d047-2b91-4b91-b6e6-2f6c1e32aab9\",\"ttft_stream_ms\":1229,\"time_to_request_ms\":18,\"time_to_request_phases_ms\":{\"other\":3,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":1,\"auto_mode_context_wait\":0,\"model_gates\":0,\"tool_schema_build\":1,\"message_normalization\":0,\"client_creation\":1,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":28,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":2,\"cpu_ms\":5,\"major_faults\":0},\"first_content_frame_ms\":1229,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T19:23:02Z",
+    "finished_at": "2026-12-14T19:23:10Z"
+  }
+}

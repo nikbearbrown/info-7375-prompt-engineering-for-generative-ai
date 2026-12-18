@@ -1,0 +1,82 @@
+$ git archive --format=tar 184f9d69e8c365443464a2bc06c93c05b0296a5b fall-2026/suketh-p/final-project | tar -x -C COPY
+exit=0
+
+$ pwd; ls | wc -l; git rev-parse --is-inside-work-tree 2>&1 | head -1
+COPY/fall-2026/suketh-p/final-project
+      26
+fatal: not a git repository (or any of the parent directories): .git
+exit=0
+
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version; uname -sr
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+Darwin 27.0.0
+exit=0
+
+$ python3 -B -W error -m unittest
+......................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 454 tests in 7.411s
+
+OK
+exit=0
+
+$ python3.10 -B -W error -m unittest
+......................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 454 tests in 7.403s
+
+OK
+exit=0
+
+$ python3.13 -B -W error -m unittest
+......................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 454 tests in 7.428s
+
+OK
+exit=0
+
+$ python3.14 -B -W error -m unittest
+......................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 454 tests in 7.566s
+
+OK
+exit=0
+
+$ python3 -B -I scripts/check_carried.py | tail -n 1
+24 of 24 checks passed
+exit=0
+
+$ python3 -B -I checks/validate_packet.py packet
+structurally complete: yes
+human review: still required (the evidence, the authority behind each decision, and the understanding shown; Chapter 15)
+exit=0
+
+$ python3 -B -I scripts/redact_replies.py --check | tail -n 1
+redacted replies: 121 of 121 in place and matching; 0 compared with the saved replies, which are in the evidence bundle
+exit=0
+
+$ python3 -B -I scripts/make_simulated_replay.py --check | tail -n 1
+simulated fixture: 17 of 17 files match what the script makes
+exit=0
+
+$ python3 -B -m fineprint run --split development --run-id simulated-replay-1 --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
+run simulated-replay-1 (development, replay): finished: every posting of the split has a result
+  postings: 3 in the split: 3 replayed
+  decisions: worth a look 1, ruled out 1, needs a person 1
+  replay of runs/simulated-1: same decisions: yes
+  evidence: runs/simulated-replay-1/RESULTS.md, runs/simulated-replay-1/results.json, runs/simulated-replay-1/trace.jsonl
+exit=0
+
+$ git rev-parse HEAD; git status --porcelain -- . | wc -l
+184f9d69e8c365443464a2bc06c93c05b0296a5b
+       0
+exit=0
+
+$ python3 -B -I checks/packet_links.py packet | tail -n 1
+links: 357 confirmed, 0 issues, 1 not opened
+exit=0

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine Print: 1 posting to label</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+table.legend { border-collapse: collapse; margin: 8px 0 16px; }
+table.legend th, table.legend td { border: 1px solid #999; padding: 4px 8px; text-align: left; vertical-align: top; }
+nav { line-height: 2; }
+nav a { margin-right: 4px; }
+section { border: 1px solid #999; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+section h3 { margin: 0 0 8px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0 0 8px; }
+dt { opacity: 0.75; }
+dd { margin: 0; }
+.text p { margin: 4px 0; }
+.text .heading { font-weight: 700; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="top">Fine Print: 1 posting to label</h1>
+<p>Label each posting yourself, in <code>labels-template.tsv</code> next to this page: one row per label ID, one column per line of the table below, each value written exactly as shown. A spreadsheet program or a text editor can open it; save it as tab-separated text.</p>
+<p>For each posting this page shows its title, its location field, its board, when it was captured and its text, and nothing else. The text is the saved posting with its markup removed, one paragraph, list item or heading per line; headings are in bold.</p>
+<h2>The columns</h2>
+<p>Claude Code, 2026-12-13. The categories follow the student&#x27;s rule 1 (received 2026-12-13 13:21 EST; CONTRACT.md once committed); the other columns are the design&#x27;s default (DESIGN.md 5.2).</p>
+<table class="legend">
+<tr><th>Column</th><th>Write</th><th>What it records</th></tr>
+<tr><td><code>label_id</code></td><td>already in the template</td><td>This posting's ID on this page.</td></tr>
+<tr><td><code>decision</code></td><td><code>worth a look</code>, <code>ruled out</code>, <code>needs a person</code></td><td>Your decision for Alex on this posting.</td></tr>
+<tr><td><code>reason</code></td><td>your own words</td><td>One line: what decides it.</td></tr>
+<tr><td><code>experience_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>Years or kind of work experience asked for, and whether co-ops or internships count. How the posting states it.</td></tr>
+<tr><td><code>experience_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>Years or kind of work experience asked for, and whether co-ops or internships count. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>education_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>A degree or field of study asked for. How the posting states it.</td></tr>
+<tr><td><code>education_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>A degree or field of study asked for. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>graduation_window_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>When applicants must graduate, or which graduating classes are welcome. How the posting states it.</td></tr>
+<tr><td><code>graduation_window_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>When applicants must graduate, or which graduating classes are welcome. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>work_authorization_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>Authorization to work in the US, for example &quot;must be authorized to work in the US&quot;. How the posting states it.</td></tr>
+<tr><td><code>work_authorization_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>Authorization to work in the US, for example &quot;must be authorized to work in the US&quot;. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>citizenship_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>US citizenship or permanent residency. How the posting states it.</td></tr>
+<tr><td><code>citizenship_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>US citizenship or permanent residency. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>clearance_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>A security clearance. How the posting states it.</td></tr>
+<tr><td><code>clearance_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>A security clearance. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>sponsorship_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>Whether the employer sponsors a visa, now or later. How the posting states it.</td></tr>
+<tr><td><code>sponsorship_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>Whether the employer sponsors a visa, now or later. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>location_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>Where the work is done: country, city, and on-site, hybrid or remote. How the posting states it.</td></tr>
+<tr><td><code>location_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>Where the work is done: country, city, and on-site, hybrid or remote. Whether Alex&#x27;s documented background meets it.</td></tr>
+<tr><td><code>start_date_strength</code></td><td><code>required</code>, <code>preferred</code>, <code>either_or</code>, <code>not_stated</code></td><td>When the job starts. How the posting states it.</td></tr>
+<tr><td><code>start_date_alex_meets</code></td><td><code>yes</code>, <code>no</code>, <code>can&#x27;t tell</code></td><td>When the job starts. Whether Alex&#x27;s documented background meets it.</td></tr>
+</table>
+<h2>The postings</h2>
+<nav><a href="#CF1">CF1</a></nav>
+<section id="CF1">
+<h3>CF1 &middot; SYNTHETIC · Machine Learning Engineer, Data Platform</h3>
+<dl>
+<dt>Location field</dt><dd>Boston, MA (hybrid)</dd>
+<dt>Board</dt><dd>synthetic/fineprint</dd>
+<dt>Captured</dt><dd>2026-12-13T20:29:11Z</dd>
+</dl>
+<div class="text">
+<p class="heading">About the role</p>
+<p>SYNTHETIC posting, written for Fine Print&#x27;s controlled-failure test. It is not a real job.</p>
+<p>We are hiring a Machine Learning Engineer to build and run the models behind our data platform.</p>
+<p class="heading">What you&#x27;ll do</p>
+<p>Build, ship and monitor machine learning models in production.</p>
+<p>Design the data pipelines that feed them.</p>
+<p class="heading">Minimum qualifications</p>
+<p>A master&#x27;s degree in Information Systems, Computer Science, or a related field.</p>
+<p>Strong Python and SQL.</p>
+<p class="heading">Nice to have</p>
+<p>5 years of production ML experience</p>
+<p>Experience with Kubernetes.</p>
+<p class="heading">Location</p>
+<p>This role is hybrid, based in Boston, MA.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

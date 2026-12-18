@@ -1,0 +1,34 @@
+# The seen list for capture C1 (runs/2026-12-13-capture-1), made 2026-12-13 13:49 EST by Claude Code.
+# $EARLIER is an empty scratch folder outside the repository. Each earlier folder is a git archive
+# extraction of fall-2026/suketh-p/<folder> at its pinned commit (DESIGN.md 5.2; approvals/REQUEST-C1.md).
+# The extractions run from the fork root; the exposure command runs from fall-2026/suketh-p/final-project.
+$ mkdir "$EARLIER/js1" && git archive --format=tar 99a744371efeab8688ee120cdab3bac0144c7c48:fall-2026/suketh-p/js1-contract-and-watch | tar -x -C "$EARLIER/js1"
+exit=0
+$ mkdir "$EARLIER/js2" && git archive --format=tar 9c1db189e1d5bff23827971314e870ecd8fb1bc7:fall-2026/suketh-p/js2-loop-tools-diff | tar -x -C "$EARLIER/js2"
+exit=0
+$ mkdir "$EARLIER/film" && git archive --format=tar 74da159cf3f157d6f205bc64d2b01b55ce7ad5fd:fall-2026/suketh-p/final-project-film | tar -x -C "$EARLIER/film"
+exit=0
+$ mkdir "$EARLIER/film-2" && git archive --format=tar 74da159cf3f157d6f205bc64d2b01b55ce7ad5fd:fall-2026/suketh-p/final-project-film-2 | tar -x -C "$EARLIER/film-2"
+exit=0
+$ mkdir "$EARLIER/js3" && git archive --format=tar ae850602c36e548ef255c082acd3555a6c558498:fall-2026/suketh-p/js3-filter-tool-score | tar -x -C "$EARLIER/js3"
+exit=0
+$ mkdir "$EARLIER/js4" && git archive --format=tar 75a49e4abf6ee1857030f7c8749eea98b12ce3b9:fall-2026/suketh-p/js4-plan-evidence-memory | tar -x -C "$EARLIER/js4"
+exit=0
+$ mkdir "$EARLIER/js5" && git archive --format=tar 41098bdfd5a5b753fa2d41f9b0010b7e46e67e6f:fall-2026/suketh-p/js5-gate-register-run | tar -x -C "$EARLIER/js5"
+exit=0
+$ python3 -B -m fineprint exposure --capture runs/2026-12-13-capture-1 \
+  --folder js1="$EARLIER/js1" --commit js1=99a744371efeab8688ee120cdab3bac0144c7c48 \
+  --folder js2="$EARLIER/js2" --commit js2=9c1db189e1d5bff23827971314e870ecd8fb1bc7 \
+  --folder film="$EARLIER/film" --commit film=74da159cf3f157d6f205bc64d2b01b55ce7ad5fd \
+  --folder film-2="$EARLIER/film-2" --commit film-2=74da159cf3f157d6f205bc64d2b01b55ce7ad5fd \
+  --folder js3="$EARLIER/js3" --commit js3=ae850602c36e548ef255c082acd3555a6c558498 \
+  --folder js4="$EARLIER/js4" --commit js4=75a49e4abf6ee1857030f7c8749eea98b12ce3b9 \
+  --folder js5="$EARLIER/js5" --commit js5=41098bdfd5a5b753fa2d41f9b0010b7e46e67e6f \
+  --out eval/seen-keys.json
+exposure runs/2026-12-13-capture-1: 1530 of 3566 postings are named in 242 documents; wrote eval/seen-keys.json
+exit=0
+# A check, not part of the list: the other two items in fall-2026/suketh-p on this branch (README.md, and
+# week-01-video), extracted by git archive from HEAD into $OTHER/readme and $OTHER/week-01-video, name no posting.
+$ python3 -B -I -c "import sys, os, pathlib; sys.path.insert(0, \".\"); from jobwatch import corpus; from fineprint import exposure; items, _ = corpus.load(pathlib.Path(\"runs/2026-12-13-capture-1\")); keys = {(i.board, i.key) for i in items}; folders = {l: pathlib.Path(os.environ[\"OTHER\"], l) for l in (\"readme\", \"week-01-video\")}; print({l: len(exposure.document_paths(f)) for l, f in folders.items()}, \"documents;\", len(exposure.seen(folders, keys)), \"postings named\")"
+{'readme': 1, 'week-01-video': 12} documents; 0 postings named
+exit=0

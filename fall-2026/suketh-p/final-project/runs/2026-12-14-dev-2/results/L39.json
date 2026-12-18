@@ -1,0 +1,196 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-2",
+  "prompt": {
+    "version": "fp-1",
+    "sha256": "6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81"
+  },
+  "label_id": "L39",
+  "board": "ashby/openai",
+  "key": "https://jobs.ashbyhq.com/openai/8a86b02b-6063-4124-863f-7e41e9849e22",
+  "split": "development",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-dev-2",
+  "posting": {
+    "board": "ashby/openai",
+    "key": "https://jobs.ashbyhq.com/openai/8a86b02b-6063-4124-863f-7e41e9849e22",
+    "title": "Product Manufacturing Engineer - PCBA",
+    "location": "San Francisco",
+    "captured_at": "2026-12-13T18:37:55Z",
+    "text_sha256": "da14ca04b30064987b128423d6a2bc9888ac4d7f24ed73a766d146f0bae6a000"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-2",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the reader abstained: experience asked for as a preference, no number of years given (rule 9)",
+      "citizenship: unclear: the reader abstained: export control legal status requirements may apply, not specified (rule 9)",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week\")"
+    ],
+    "flags": [
+      "experience: experience asked for as a preference, no number of years given",
+      "citizenship: export control legal status requirements may apply, not specified",
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "abstain",
+      "category": "experience",
+      "reason": "experience asked for as a preference, no number of years given"
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "export control legal status requirements may apply, not specified"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The role is based in San Francisco, CA, on a hybrid model of 3 days in the office per week.",
+      "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": "hybrid"
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "b06fa11780947fc684db118a8ee48be3d166ed6f8be118cb34c2038dee318c62",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "abstain",
+          "category": "experience",
+          "reason": "experience asked for as a preference, no number of years given"
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "export control legal status requirements may apply, not specified"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The role is based in San Francisco, CA, on a hybrid model of 3 days in the office per week.",
+          "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": "hybrid"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

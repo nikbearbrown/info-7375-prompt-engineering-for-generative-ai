@@ -1,0 +1,33 @@
+$ python3 -B -W error -m unittest tests.test_fp_score tests.test_packet_links
+....F...................................F.F....
+======================================================================
+FAIL: test_the_report_does_not_say_who_labelled_the_rows (tests.test_fp_score.DenominatorTest.test_the_report_does_not_say_who_labelled_the_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 119, in test_the_report_does_not_say_who_labelled_the_rows
+    self.assertIn("Rows labelled needs a person, left out of the denominator: 2", words)
+AssertionError: 'Rows labelled needs a person, left out of the denominator: 2' not found in "28 of 28 scored rows agree; 26 needed (90%, rounded up). Rows the student labelled needs a person, left out of the denominator: 2 (L29, L30). The independent recheck found every accepted quote in the saved postings (0 rechecked). None. 0; at most one is allowed. Every planted fault was caught (6 cases).# Score of run R1 (held-out) by the student's rule 10\n\nWritten by `python3 -B -m fineprint score` (`fineprint/score.py`); nothing here is typed by hand.\n\n**Result: PASS.** Every line of rule 10 passes, with the labels the run recorded.\n\n- **Labels: pass.** `labels/labels.tsv` (SHA-256 `0caad600cd148192d1293165ccfa22a86d145ad2d3bd2c042fd61a047aca9561`) is the file the run recorded before it read any posting.\n\n## Rule 10, line by line\n\n- **Agreement: pass.** 28 of 28 scored rows agree; 26 needed (90%, rounded up). Rows the student labelled needs a person, left out of the denominator: 2 (L29, L30).\n- **Accepted misquotes: pass.** The independent recheck found every accepted quote in the saved postings (0 rechecked).\n- **Unsupported clearances: pass.** None.\n- **False exclusions: pass.** 0; at most one is allowed.\n- **Deliberate failure cases: pass.** Every planted fault was caught (6 cases).\n\n## Beside the bar (reported, not scored)\n\n- Escalations (the loop ended escalated): 0.\n- Fine Print's needs a person: 0 of 30.\n- Postings Fine Print did not read: 0.\n- Misreads (a record's strength differs from the label's): 0; with rule 3's flag, counted apart: 0.\n- Abstentions: 270; where the label states a requirement: 0.\n- Label conventions (the student's answer 3, labels/conventions.json): answered; the meets cells of not_stated rows were checked against them.\n\n| Stratum | Rows | Scored | Excluded (needs a person) | Agreed |\n|---|---|---|---|---|\n| keep | 30 | 28 | 2 | 28 |\n| fill | 0 | 0 | 0 | 0 |\n| reject | 0 | 0 | 0 | 0 |\n"
+
+======================================================================
+FAIL: test_git_is_never_allowed_to_reach_the_network (tests.test_packet_links.PacketLinksTest.test_git_is_never_allowed_to_reach_the_network)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_packet_links.py", line 178, in test_git_is_never_allowed_to_reach_the_network
+    self.assertEqual(seen[0].get("GIT_ALLOW_PROTOCOL"), "file")
+AssertionError: None != 'file'
+
+======================================================================
+FAIL: test_in_a_shallow_clone_a_commit_it_lacks_is_not_opened (tests.test_packet_links.PacketLinksTest.test_in_a_shallow_clone_a_commit_it_lacks_is_not_opened)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_packet_links.py", line 155, in test_in_a_shallow_clone_a_commit_it_lacks_is_not_opened
+    self.assertEqual(done.returncode, 0, done.stdout)
+AssertionError: 1 != 0 : ISSUE evidence.md -> https://github.com/student/course/blob/b2294fe8916bb110adc93df2f78e5adb2b80d1c6/old/PLAN.md: not in this clone at that commit
+links: 0 confirmed, 1 issues, 0 not opened
+
+
+----------------------------------------------------------------------
+Ran 47 tests in 2.056s
+
+FAILED (failures=3)
+exit=1

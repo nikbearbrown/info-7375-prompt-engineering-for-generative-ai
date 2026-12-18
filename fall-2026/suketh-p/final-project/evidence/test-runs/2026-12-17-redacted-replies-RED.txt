@@ -1,0 +1,238 @@
+$ python3 --version
+Python 3.12.7
+exit=0
+
+$ python3 -B -W error -m unittest tests.test_redact_replies
+FEEFEFFFFFFFEFEEEEE
+======================================================================
+ERROR: test_check_names_a_copy_whose_saved_file_sha256_is_not_the_manifest_s (tests.test_redact_replies.RedactCommandTest.test_check_names_a_copy_whose_saved_file_sha256_is_not_the_manifest_s)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 218, in test_check_names_a_copy_whose_saved_file_sha256_is_not_the_manifest_s
+    copy = json.loads(self.copy_path("L01").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmpdvrqs5a_/final-project/runs/r-1/replies-redacted/L01-t1.json'
+
+======================================================================
+ERROR: test_check_names_a_missing_copy_a_changed_copy_a_prompt_and_an_unlisted_copy (tests.test_redact_replies.RedactCommandTest.test_check_names_a_missing_copy_a_changed_copy_a_prompt_and_an_unlisted_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 201, in test_check_names_a_missing_copy_a_changed_copy_a_prompt_and_an_unlisted_copy
+    self.copy_path("L02").unlink()
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1342, in unlink
+    os.unlink(self)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmpzdoxhq8w/final-project/runs/r-1/replies-redacted/L02-t1.json'
+
+======================================================================
+ERROR: test_check_with_the_bundle_names_a_copy_whose_reply_was_edited (tests.test_redact_replies.RedactCommandTest.test_check_with_the_bundle_names_a_copy_whose_reply_was_edited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 228, in test_check_with_the_bundle_names_a_copy_whose_reply_was_edited
+    copy = json.loads(self.copy_path("L01").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmpdosj0mc7/final-project/runs/r-1/replies-redacted/L01-t1.json'
+
+======================================================================
+ERROR: test_writing_twice_gives_the_same_bytes (tests.test_redact_replies.RedactCommandTest.test_writing_twice_gives_the_same_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 159, in test_writing_twice_gives_the_same_bytes
+    first = self.copy_path("L01").read_bytes()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmp_24hn72m/final-project/runs/r-1/replies-redacted/L01-t1.json'
+
+======================================================================
+ERROR: test_a_record_with_a_key_the_script_does_not_know_is_refused (tests.test_redact_replies.RedactTest.test_a_record_with_a_key_the_script_does_not_know_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 71, in setUp
+    self.script = load_script()
+                  ^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 55, in load_script
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py'
+
+======================================================================
+ERROR: test_a_reply_whose_prompts_do_not_give_its_prompt_sha256_is_refused (tests.test_redact_replies.RedactTest.test_a_reply_whose_prompts_do_not_give_its_prompt_sha256_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 71, in setUp
+    self.script = load_script()
+                  ^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 55, in load_script
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py'
+
+======================================================================
+ERROR: test_the_longest_shared_run_is_found_anywhere_in_the_text (tests.test_redact_replies.RedactTest.test_the_longest_shared_run_is_found_anywhere_in_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 71, in setUp
+    self.script = load_script()
+                  ^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 55, in load_script
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py'
+
+======================================================================
+ERROR: test_the_prompt_hash_is_the_one_fineprint_saves (tests.test_redact_replies.RedactTest.test_the_prompt_hash_is_the_one_fineprint_saves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 71, in setUp
+    self.script = load_script()
+                  ^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 55, in load_script
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py'
+
+======================================================================
+ERROR: test_the_prompts_become_their_sha256_and_everything_else_is_kept (tests.test_redact_replies.RedactTest.test_the_prompts_become_their_sha256_and_everything_else_is_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 71, in setUp
+    self.script = load_script()
+                  ^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 55, in load_script
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py'
+
+======================================================================
+FAIL: test_every_listed_reply_has_its_committed_copy (tests.test_redact_replies.CommittedCopiesTest.test_every_listed_reply_has_its_committed_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 296, in test_every_listed_reply_has_its_committed_copy
+    self.assertEqual((code, err), (0, ""), out)
+AssertionError: Tuples differ: (2, "/opt/anaconda3/bin/python3: can't ope[163 chars]y\n") != (0, '')
+
+First differing element 0:
+2
+0
+
++ (0, '')
+- (2,
+-  "/opt/anaconda3/bin/python3: can't open file "
+-  "'~/Desktop/Prompt "
+-  "Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py': "
+-  '[Errno 2] No such file or directory\n') : []
+
+======================================================================
+FAIL: test_check_with_the_bundle_compares_each_copy_with_its_saved_reply (tests.test_redact_replies.RedactCommandTest.test_check_with_the_bundle_compares_each_copy_with_its_saved_reply)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 184, in test_check_with_the_bundle_compares_each_copy_with_its_saved_reply
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_check_without_the_bundle_passes_on_the_manifest_alone (tests.test_redact_replies.RedactCommandTest.test_check_without_the_bundle_passes_on_the_manifest_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 193, in test_check_without_the_bundle_passes_on_the_manifest_alone
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_scan_counts_names_from_a_private_list_without_printing_them (tests.test_redact_replies.RedactCommandTest.test_scan_counts_names_from_a_private_list_without_printing_them)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 273, in test_scan_counts_names_from_a_private_list_without_printing_them
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_scan_fails_on_a_long_copied_passage_and_on_personal_details (tests.test_redact_replies.RedactCommandTest.test_scan_fails_on_a_long_copied_passage_and_on_personal_details)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 255, in test_scan_fails_on_a_long_copied_passage_and_on_personal_details
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_scan_gives_the_longest_run_of_posting_text_and_finds_no_personal_details (tests.test_redact_replies.RedactCommandTest.test_scan_gives_the_longest_run_of_posting_text_and_finds_no_personal_details)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 241, in test_scan_gives_the_longest_run_of_posting_text_and_finds_no_personal_details
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_scan_with_no_bundle_says_where_to_get_it (tests.test_redact_replies.RedactCommandTest.test_scan_with_no_bundle_says_where_to_get_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 284, in test_scan_with_no_bundle_says_where_to_get_it
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_writing_gives_one_copy_per_saved_reply_and_no_prompt (tests.test_redact_replies.RedactCommandTest.test_writing_gives_one_copy_per_saved_reply_and_no_prompt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 143, in test_writing_gives_one_copy_per_saved_reply_and_no_prompt
+    self.assertEqual((code, err), (0, ""))
+AssertionError: Tuples differ: (2, "/opt/anaconda3/bin/python3: can't ope[163 chars]y\n") != (0, '')
+
+First differing element 0:
+2
+0
+
++ (0, '')
+- (2,
+-  "/opt/anaconda3/bin/python3: can't open file "
+-  "'~/Desktop/Prompt "
+-  "Engineering/fork/fall-2026/suketh-p/final-project/scripts/redact_replies.py': "
+-  '[Errno 2] No such file or directory\n')
+
+======================================================================
+FAIL: test_writing_refuses_when_a_saved_reply_is_missing_or_changed_and_writes_nothing (tests.test_redact_replies.RedactCommandTest.test_writing_refuses_when_a_saved_reply_is_missing_or_changed_and_writes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 167, in test_writing_refuses_when_a_saved_reply_is_missing_or_changed_and_writes_nothing
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_writing_with_no_bundle_says_where_to_get_it (tests.test_redact_replies.RedactCommandTest.test_writing_with_no_bundle_says_where_to_get_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_redact_replies.py", line 175, in test_writing_with_no_bundle_says_where_to_get_it
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.208s
+
+FAILED (failures=10, errors=9)
+exit=1

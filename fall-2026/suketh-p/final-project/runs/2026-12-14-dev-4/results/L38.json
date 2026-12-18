@@ -1,0 +1,254 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-4",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L38",
+  "board": "greenhouse/stripe",
+  "key": "8157838",
+  "split": "development",
+  "stratum": "fill",
+  "status": "read",
+  "read_in": "2026-12-14-dev-4",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "8157838",
+    "title": "Software Engineer, New Grad",
+    "location": "Toronto",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "c5d1ce43c40512ff358a176788a5f1764f8993048823ea3623d38b6329c87b7c"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-4",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"Toronto\")",
+      "experience: unclear: no path clearly meets, and path 1, 2 is unclear (rule 4) (quote: \"Experience from either previous internships or working collaboratively on multi-person coding projects (in a university or professional setting).\")",
+      "education: unclear: accepts equivalent experience without defining it: the student's answer 2d: needs a person (rule 9) (quote: \"A Bachelor’s or Master’s degree in computer science or a directly related field, obtained by summer 2027, or equivalent work experience\")",
+      "graduation_window: unclear: the reader abstained: degree obtained by summer 2027, no exact month given (rule 9)"
+    ],
+    "flags": [
+      "graduation_window: degree obtained by summer 2027, no exact month given",
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for experience from previous internships or from collaborative multi-person coding projects, either being enough.",
+      "quote": "Experience from either previous internships or working collaboratively on multi-person coding projects (in a university or professional setting).",
+      "source_field": "description",
+      "strength": "either_or",
+      "alternatives": [
+        {
+          "field": "previous internships"
+        },
+        {
+          "field": "working collaboratively on multi-person coding projects (in a university or professional setting)"
+        }
+      ],
+      "value": {},
+      "flags": []
+    },
+    "education": {
+      "kind": "record",
+      "category": "education",
+      "claim": "The posting requires a Bachelor's or Master's degree in computer science or a directly related field, or equivalent work experience.",
+      "quote": "A Bachelor’s or Master’s degree in computer science or a directly related field, obtained by summer 2027, or equivalent work experience",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "degree": "BS",
+        "field": "computer science or a directly related field",
+        "or_equivalent": true
+      },
+      "flags": []
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "degree obtained by summer 2027, no exact month given"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is located in Toronto, outside the US, with no on-site, hybrid or remote setting stated.",
+      "quote": "Toronto",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "non-US",
+        "setting": null
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "39c588b04170b2d8e749c813195c08afdd356660dbbda7dc83c3c16285edc7d6",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for experience from previous internships or from collaborative multi-person coding projects, either being enough.",
+          "quote": "Experience from either previous internships or working collaboratively on multi-person coding projects (in a university or professional setting).",
+          "source_field": "description",
+          "strength": "either_or",
+          "alternatives": [
+            {
+              "field": "previous internships"
+            },
+            {
+              "field": "working collaboratively on multi-person coding projects (in a university or professional setting)"
+            }
+          ],
+          "value": {}
+        },
+        {
+          "kind": "record",
+          "category": "education",
+          "claim": "The posting requires a Bachelor's or Master's degree in computer science or a directly related field, or equivalent work experience.",
+          "quote": "A Bachelor’s or Master’s degree in computer science or a directly related field, obtained by summer 2027, or equivalent work experience",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "degree": "BS",
+            "field": "computer science or a directly related field",
+            "or_equivalent": true
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "degree obtained by summer 2027, no exact month given"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is located in Toronto, outside the US, with no on-site, hybrid or remote setting stated.",
+          "quote": "Toronto",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "non-US",
+            "setting": null
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 2,
+          "category": "education",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

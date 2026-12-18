@@ -1,0 +1,90 @@
+$ git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print
+Cloning into 'fine-print'...
+exit=0
+
+$ cd fine-print
+exit=0
+
+$ git sparse-checkout set fall-2026/suketh-p/final-project
+exit=0
+
+$ cd fall-2026/suketh-p/final-project
+exit=0
+
+$ git log -1 --format='%H %s'
+2d2f20064abe0518df69b6c7b709a02068d89904 docs(final): LIMITS.md point 9: the open-status check has run twice
+exit=0
+
+$ du -sh . ../../../.git
+ 16M	.
+ 14M	../../../.git
+exit=0
+
+$ python3 --version
+Python 3.12.7
+exit=0
+
+$ python3 -B -m unittest
+...............................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 383 tests in 4.165s
+
+OK
+exit=0
+
+$ python3 -B -I scripts/check_carried.py
+identical        jobwatch/__init__.py
+identical        jobwatch/errors.py
+identical        jobwatch/normalize.py
+identical        jobwatch/board.py
+identical        jobwatch/ats.py
+identical        jobwatch/net.py
+identical        jobwatch/screen.py
+identical        jobwatch/experience.py
+identical        jobwatch/location.py
+identical        jobwatch/variants.py
+identical        jobwatch/corpus.py
+identical        jobwatch/evidence.py
+identical        jobwatch/data/iso3166.tab
+identical        variants/v0.2-experience-minimum.json
+identical        persona/alex_morgan.json
+identical        tests/__init__.py
+identical        tests/fakes.py
+identical        tests/helpers.py
+identical        tests/test_evidence.py
+identical        tests/test_net.py
+identical        tests/test_net_socket.py
+identical        tests/test_normalize.py
+identical        tests/test_screen.py
+identical        tests/test_variants.py
+24 of 24 checks passed
+exit=0
+
+$ python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv
+run my-replay-1 (held-out, replay): finished: every posting of the split has a result
+  postings: 30 in the split: 30 replayed
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  replay of runs/2026-12-14-heldout-1: same decisions: yes
+  evidence: runs/my-replay-1/RESULTS.md, runs/my-replay-1/results.json, runs/my-replay-1/trace.jsonl
+exit=0
+
+$ python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md
+score runs/my-replay-1: FAIL: 17 of 19 scored rows agree (18 needed); wrote eval/my-report.md
+exit=0
+
+$ python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1
+PLANTED deliberate my-deliberate-1: 6 of 6 planted faults caught; handled by the real reading: 3 yes, 1 no, 2 not known
+PLANTED   case 1 (L36): caught yes; handled yes
+PLANTED   case 2 (DC2): caught yes; handled not known
+PLANTED   case 3 (L30): caught yes; handled NO
+PLANTED   case 4 (L06): caught yes; handled yes
+PLANTED   case 5 (L02): caught yes; handled not known
+PLANTED   case 6 (L25): caught yes; handled yes
+PLANTED   evidence: runs/my-deliberate-1/DELIBERATE.md, runs/my-deliberate-1/deliberate.json (score --deliberate runs/my-deliberate-1 reads it)
+exit=0
+
+$ git status --short | head -5
+?? eval/my-report.md
+?? runs/my-deliberate-1/
+?? runs/my-replay-1/
+exit=0

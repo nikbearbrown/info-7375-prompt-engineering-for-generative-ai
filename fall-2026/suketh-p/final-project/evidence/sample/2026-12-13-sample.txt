@@ -1,0 +1,14 @@
+# The sample for capture C1, drawn 2026-12-13 13:51 EST by Claude Code on 48a36e87, from fall-2026/suketh-p/final-project.
+# Seed 20261213 fixed in approvals/REQUEST-C1.md before the download; fallback role-level approved by the student (approvals/APPROVALS.md).
+$ python3 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level
+sample runs/2026-12-13-capture-1: drew 60 postings (keep 8, fill 22, reject 30); wrote eval/sample.json and eval/SAMPLE.md
+exit=0
+# Check: the same draw on Python 3.10 and 3.14, into throwaway folders deleted afterwards, gives byte-identical files.
+$ python3.10 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level --out-dir eval/recheck-python3.10 && cmp eval/recheck-python3.10/sample.json eval/sample.json && echo sample.json identical
+sample runs/2026-12-13-capture-1: drew 60 postings (keep 8, fill 22, reject 30); wrote eval/recheck-python3.10/sample.json and eval/recheck-python3.10/SAMPLE.md
+sample.json identical
+exit=0
+$ python3.14 -B -m fineprint sample --capture runs/2026-12-13-capture-1 --seen eval/seen-keys.json --seed 20261213 --fallback role-level --out-dir eval/recheck-python3.14 && cmp eval/recheck-python3.14/sample.json eval/sample.json && echo sample.json identical
+sample runs/2026-12-13-capture-1: drew 60 postings (keep 8, fill 22, reject 30); wrote eval/recheck-python3.14/sample.json and eval/recheck-python3.14/SAMPLE.md
+sample.json identical
+exit=0

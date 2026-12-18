@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-2/replies/L32-t1.json",
+  "source_sha256": "2061797ac049d03dd3a26951dd3c4520d03498db10b30480fa89f11293ce4bf7",
+  "item_id": "L32",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "e1f3377c122fdf4f551c48ee5287f2b52a53288c84a6f34d4742c8966351b9ad",
+  "system_sha256": "ee1158c71a2862c3744c5011add15c644256d87eba004d013dd3370a96722f4a",
+  "user_sha256": "ea98494770666df940d6cd6b78c85f550f7ae2c49f9e4a584ad25a37674f0d5c",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":4461,\"stop_reason\":\"end_turn\",\"session_id\":\"0e2b0317-90b0-464c-8842-76dd5a9254c9\",\"total_cost_usd\":0.029086,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2189,\"cache_read_input_tokens\":2430,\"output_tokens\":554,\"output_tokens_details\":{\"thinking_tokens\":89},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2189,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":554,\"cacheReadInputTokens\":2430,\"cacheCreationInputTokens\":2189,\"webSearchRequests\":0,\"costUSD\":0.029086,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":89,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting requires 6+ years of experience in a software engineering or integration engineering role.\\\", \\\"quote\\\": \\\"6+ years' experience in a Software Engineering / Integration Engineering role.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 6, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"Software Engineering / Integration Engineering role\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"education\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"location\\\", \\\"claim\\\": \\\"The job is located in London, outside the US, with no work setting stated.\\\", \\\"quote\\\": \\\"London\\\", \\\"source_field\\\": \\\"location\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"country\\\": \\\"non-US\\\", \\\"setting\\\": null}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":1372,\"type\":\"result\",\"duration_ms\":4482,\"uuid\":\"ac42c25b-4413-4e78-81c2-a0998203fb62\",\"ttft_stream_ms\":809,\"time_to_request_ms\":18,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":0,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":0,\"query_setup\":1,\"auto_mode_context_wait\":0,\"model_gates\":1,\"tool_schema_build\":0,\"message_normalization\":0,\"client_creation\":2,\"request_build\":1},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":27,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":1,\"cpu_ms\":5,\"major_faults\":0},\"first_content_frame_ms\":809,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T19:23:10Z",
+    "finished_at": "2026-12-14T19:23:15Z"
+  }
+}

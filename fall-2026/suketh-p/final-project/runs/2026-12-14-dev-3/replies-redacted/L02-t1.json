@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-3/replies/L02-t1.json",
+  "source_sha256": "2097b3733154446c0417f12a05976a387d0624fdfb622659f63498ce205d18af",
+  "item_id": "L02",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "f3a0da729df326ce35e45587a10231afc346c968166b7a3b97cf013c38290d38",
+  "system_sha256": "57dacbd517d6862cffda9e065546af4ac166116635a4ddee0b9cdfe52a203a3e",
+  "user_sha256": "e81b11614e5d68b713e461dc3d9aa05096647bcc12adc8dca5f51d86f0085c30",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":4304,\"stop_reason\":\"end_turn\",\"session_id\":\"ceb398e8-c524-45f8-9e1f-5acfdc8bbc39\",\"total_cost_usd\":0.046619999999999995,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":4324,\"cache_read_input_tokens\":0,\"output_tokens\":601,\"output_tokens_details\":{\"thinking_tokens\":127},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":4324,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":601,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":4324,\"webSearchRequests\":0,\"costUSD\":0.046619999999999995,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":127,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting requires at least 2 years of software development experience with an emphasis on modern frontend technologies.\\\", \\\"quote\\\": \\\"2+ years of software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfaces.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 2, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfaces\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"education\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"location\\\", \\\"reason\\\": \\\"location field says N/A, no place given\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":1313,\"type\":\"result\",\"duration_ms\":4329,\"uuid\":\"056220e8-1283-48f9-b98a-bd21de4581ab\",\"ttft_stream_ms\":406,\"time_to_request_ms\":21,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":5,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":1,\"auto_mode_context_wait\":0,\"model_gates\":0,\"tool_schema_build\":0,\"message_normalization\":1,\"client_creation\":2,\"request_build\":1},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":31,\"time_to_request_major_faults\":1,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":2,\"cpu_ms\":5,\"major_faults\":1},\"first_content_frame_ms\":406,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T21:00:46Z",
+    "finished_at": "2026-12-14T21:00:50Z"
+  }
+}

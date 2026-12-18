@@ -1,0 +1,84 @@
+{
+ "note": "Claude Code, 2026-12-18: the demo's commands, as in BEATS.md. rec.py runs them.",
+ "beats": [
+  {
+   "id": "B0",
+   "label": "Fine Print · a demo",
+   "card": "title"
+  },
+  {
+   "id": "B1",
+   "label": "1 · A fresh clone from GitHub",
+   "commands": [
+    "date '+%Y-%m-%d %H:%M %Z'",
+    "git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print",
+    "cd fine-print",
+    "git sparse-checkout set fall-2026/suketh-p/final-project",
+    "cd fall-2026/suketh-p/final-project",
+    "git log -1 --format='%h %s'",
+    "python3 -B -m unittest 2>&1 | tail -n 3"
+   ]
+  },
+  {
+   "id": "B2",
+   "label": "2 · The loop · fineprint/loop.py",
+   "commands": [
+    "grep -n -E '^(DEFAULT_BUDGET|EXITS) ' fineprint/loop.py",
+    "sed -n '215,222p' fineprint/loop.py | nl -ba -v 215",
+    "sed -n '251,262p' fineprint/loop.py | nl -ba -v 251"
+   ]
+  },
+  {
+   "id": "B3",
+   "label": "3 · The tools and their policy · fineprint/tools.py, fineprint/policy.py",
+   "commands": [
+    "grep -n -E '^ACTIONS ' fineprint/tools.py",
+    "sed -n '20,23p' fineprint/tools.py | nl -ba -v 20",
+    "grep -n -o 'PolicyDenied(\"[a-z-]*\"' fineprint/policy.py"
+   ]
+  },
+  {
+   "id": "B4",
+   "label": "4 · Replay from the public files · SIMULATED",
+   "commands": [
+    "python3 -B -m fineprint run --split development --run-id simulated-replay-1 --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv",
+    "python3 -c 'import json; r=json.load(open(\"runs/simulated-replay-1/results/S1.json\")); [print(\"turn\", e[\"turn\"], [(c[\"category\"], \"ok\" if c[\"ok\"] else c[\"reasons\"][0][:44]) for c in e[\"checks\"]]) for e in r[\"trace\"]]'"
+   ]
+  },
+  {
+   "id": "B5",
+   "label": "5 · The held-out result · with the evidence bundle",
+   "commands": [
+    "python3 -m zipfile -e ~/\"Desktop/Prompt Engineering/Assignment 11/private/Produtoor_Suketh_INFO7375_FinalProject_evidence-bundle.zip\" .",
+    "python3 -B -I scripts/check_bundle.py | tail -n 1",
+    "python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv",
+    "python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md",
+    "python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1 | head -n 1"
+   ]
+  },
+  {
+   "id": "B6",
+   "label": "6 · The controlled failure · PLANTED",
+   "commands": [
+    "python3 -B -m fineprint controlled-failure --run-id my-cf-1 --posting eval/controlled-failure/posting.json --reply eval/controlled-failure/planted-reply.json --label eval/controlled-failure/student-label.tsv | grep -E 'Decision|Flag: pref|Scorer' | sed -E 's/ in eval[^)]*\\)//'",
+    "grep -E 'Decision|Scorer' runs/2026-12-14-cf-1/SUMMARY.md | sed -E 's/ in eval[^)]*\\)//'"
+   ]
+  },
+  {
+   "id": "B7",
+   "label": "7 · The human gate · fineprint/gate.py",
+   "commands": [
+    "grep -n -E '^(SOLE_APPROVER|MAX_POSTINGS|EXPIRY|OPEN_STATUS_MAX_AGE) ' fineprint/gate.py",
+    "python3 -B -m fineprint review --proposal proposals/2026-12-17-open-2-p1.json | grep '^SHA-256 of this page'",
+    "grep -h 'accepted at' evidence/live/2026-12-17-open-2-gate-console.txt",
+    "python3 -c 'import json; [print(d[\"proposal_id\"], d[\"fingerprint\"][:16], \"accepted:\", d[\"accepted\"]) for d in map(json.loads, open(\"proposals/decisions.jsonl\"))]'",
+    "python3 -B -m unittest -v tests.test_fp_gate 2>&1 | grep -E 'fingerprint_differs|wrong_approver|24_hours|^Ran|^OK' | sed -E 's/ \\(.*\\)//'"
+   ]
+  },
+  {
+   "id": "B8",
+   "label": "Fine Print · the end",
+   "card": "end"
+  }
+ ]
+}

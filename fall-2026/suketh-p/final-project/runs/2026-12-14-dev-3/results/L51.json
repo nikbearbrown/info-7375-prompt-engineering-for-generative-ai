@@ -1,0 +1,219 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-3",
+  "prompt": {
+    "version": "fp-2",
+    "sha256": "01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631"
+  },
+  "label_id": "L51",
+  "board": "greenhouse/stripe",
+  "key": "8209307",
+  "split": "development",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-dev-3",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "8209307",
+    "title": "Security Engineer, Bridge",
+    "location": "Luxembourg",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "7f0a5e59272eda82886dfb2ad051a53ec204c1e282ca1550216eb2ddc6b54875"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-3",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 8 years (96 months); Alex has 36 months even with the 12-month co-op (quote: \"8+ years of experience in Security engineering.\")",
+      "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"Luxembourg\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting requires 8 or more years of experience in security engineering.",
+      "quote": "8+ years of experience in Security engineering.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 8,
+        "basis": "unclear",
+        "field": "Security engineering"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is located in Luxembourg, with no on-site, hybrid or remote setting stated.",
+      "quote": "Luxembourg",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "non-US",
+        "setting": null
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "a05f80e3e430c88dfbac5c062dde5cf426583477ce0911b5ff659ea107b73cdb",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting requires 8 or more years of experience in security engineering.",
+          "quote": "8+ years of experience in Security engineering.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 8,
+            "basis": "unclear",
+            "field": "Security engineering"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is located in Luxembourg, with no on-site, hybrid or remote setting stated.",
+          "quote": "Luxembourg",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "non-US",
+            "setting": null
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

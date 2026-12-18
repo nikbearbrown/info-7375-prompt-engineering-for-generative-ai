@@ -1,0 +1,25 @@
+$ python3 -B -W error -m unittest tests.test_fp_score
+...F........................
+======================================================================
+FAIL: test_no_code_wording_calls_the_labels_the_students (tests.test_fp_score.DenominatorTest.test_no_code_wording_calls_the_labels_the_students)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 138, in test_no_code_wording_calls_the_labels_the_students
+    self.assertEqual(found, [])
+AssertionError: Lists differ: ['__main__.py, line 760', '__main__.py, li[61 chars]e 1'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'__main__.py, line 760'
+
++ []
+- ['__main__.py, line 760',
+-  '__main__.py, line 766',
+-  '__main__.py, line 813',
+-  'controlled_failure.py, line 1']
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.087s
+
+FAILED (failures=1)
+exit=1

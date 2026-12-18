@@ -1,0 +1,25 @@
+$ python3 -B -W error -m unittest tests.test_fp_run
+..........F............
+======================================================================
+FAIL: test_a_changed_prompt_reads_the_development_split_again (tests.test_fp_run.ReadingTest.test_a_changed_prompt_reads_the_development_split_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_run.py", line 352, in test_a_changed_prompt_reads_the_development_split_again
+    self.assertEqual(claude.titles, [TITLES[label_id] for label_id in DEVELOPMENT])
+AssertionError: Lists differ: [] != ['Machine Learning Engineer A', 'ML Engine[41 chars]r F']
+
+Second list contains 4 additional elements.
+First extra element 0:
+'Machine Learning Engineer A'
+
+- []
++ ['Machine Learning Engineer A',
++  'ML Engineer C',
++  'AI Engineer D',
++  'Software Engineer F']
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.244s
+
+FAILED (failures=1)
+exit=1

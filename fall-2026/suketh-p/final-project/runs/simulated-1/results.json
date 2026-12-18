@@ -1,0 +1,692 @@
+{
+  "schema": "fineprint-run/1",
+  "run_id": "simulated-1",
+  "split": "development",
+  "mode": "live",
+  "exit": "finished",
+  "reason": "every posting of the split has a result",
+  "approval": "simulated-1:4",
+  "lookups_approved": 0,
+  "started_at": "2000-01-01T00:00:01Z",
+  "ended_at": "2000-01-01T00:00:01Z",
+  "budget": {
+    "calls": 4,
+    "calls_per_run": 150,
+    "calls_per_day": 150,
+    "postings": 60,
+    "run_seconds": 3600.0,
+    "model_errors_in_a_row": 2,
+    "per_posting": {
+      "calls": 4,
+      "actions_per_call": 20,
+      "lookups": 1
+    }
+  },
+  "used": {
+    "calls": 4,
+    "lookups": 0,
+    "seconds": 0.0
+  },
+  "folder": "runs/simulated-1",
+  "model": "SIMULATED: no model was called",
+  "cli_version": "SIMULATED: a stand-in for claude -p (scripts/make_simulated_replay.py)",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "labels": {
+    "path": "examples/simulated/labels.tsv",
+    "sha256": "d7fe1549ba9569ba80675269dd8995a79ef8a0953d4818fb6de41639484f6c8b"
+  },
+  "capture": {
+    "folder": "examples/simulated/capture",
+    "trace_sha256": "64ae21e14511e1485f098f1edc5df6f41b03c47abfe5bc9754c0b473d62b8ae7"
+  },
+  "replay": null,
+  "counts": {
+    "postings": 3,
+    "status": {
+      "read": 3,
+      "carried": 0,
+      "replayed": 0,
+      "stopped": 0,
+      "not read": 0
+    },
+    "exit": {
+      "resolved": 3
+    },
+    "decision": {
+      "worth a look": 1,
+      "ruled out": 1,
+      "needs a person": 1
+    }
+  },
+  "results": [
+    {
+      "label_id": "S1",
+      "board": "greenhouse/simulated",
+      "key": "201",
+      "split": "development",
+      "stratum": "keep",
+      "status": "read",
+      "read_in": "simulated-1",
+      "posting": {
+        "board": "greenhouse/simulated",
+        "key": "201",
+        "title": "SIMULATED Machine Learning Engineer",
+        "location": "Boston, MA",
+        "captured_at": "2000-01-01T00:00:00Z",
+        "text_sha256": "d27acdbc3770037409a6b6ed50c5a0faed1ebdb2899c7a2b59a6161c28be53b4"
+      },
+      "approval": {
+        "run_id": "simulated-1",
+        "lookups": 0
+      },
+      "budget": {
+        "calls": 4,
+        "actions_per_call": 20,
+        "lookups": 1
+      },
+      "calls": 2,
+      "exit": "resolved",
+      "decision": {
+        "outcome": "worth a look",
+        "reasons": [
+          "experience: meets: asks for 2 years (24 months); Alex has 24 months full time; the field 'production machine learning' is Alex's (production machine learning, data infrastructure) (quote: \"2 years of experience in production machine learning.\")"
+        ],
+        "flags": [
+          "sponsorship: I cannot tell whether this role offers sponsorship."
+        ]
+      },
+      "resolved": {
+        "education": {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        "graduation_window": {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        "work_authorization": {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        "citizenship": {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        "clearance": {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        "sponsorship": {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        "location": {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "not stated"
+        },
+        "start_date": {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        },
+        "experience": {
+          "kind": "record",
+          "category": "experience",
+          "claim": "SIMULATED: two years of production machine learning",
+          "quote": "2 years of experience in production machine learning.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 2,
+            "basis": "any",
+            "field": "production machine learning"
+          },
+          "flags": []
+        }
+      },
+      "unresolved": [],
+      "refusals": [
+        {
+          "turn": 1,
+          "action": 1,
+          "kind": "record",
+          "category": "experience",
+          "rule": "record-check",
+          "reasons": [
+            "quote not found in the posting's description: copy the words exactly as the description has them"
+          ]
+        }
+      ],
+      "turns": 2,
+      "trace": [
+        {
+          "turn": 1,
+          "prompt_sha256": "dabd449b9d65912a2cdbf7daaddecbad3da6456a3a58cf2e4a755dab8f78539f",
+          "reply": "read",
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "SIMULATED: three years asked for, as this reply misreads it",
+              "quote": "3 years of experience in production machine learning.",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "years": 3,
+                "basis": "any",
+                "field": "production machine learning"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "location",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ],
+          "checks": [
+            {
+              "action": 1,
+              "category": "experience",
+              "ok": false,
+              "reasons": [
+                "quote not found in the posting's description: copy the words exactly as the description has them"
+              ],
+              "flags": []
+            }
+          ],
+          "refusals": [
+            {
+              "turn": 1,
+              "action": 1,
+              "kind": "record",
+              "category": "experience",
+              "rule": "record-check",
+              "reasons": [
+                "quote not found in the posting's description: copy the words exactly as the description has them"
+              ]
+            }
+          ],
+          "lookups": [],
+          "resolved": [
+            "education",
+            "graduation_window",
+            "work_authorization",
+            "citizenship",
+            "clearance",
+            "sponsorship",
+            "location",
+            "start_date"
+          ],
+          "not_run": [],
+          "budget_left": {
+            "calls": 3,
+            "lookups": 0
+          }
+        },
+        {
+          "turn": 2,
+          "prompt_sha256": "de7032300c3d1ac15567ebc013089cabaaa9874442e84a893fce9e86f4b064bb",
+          "reply": "read",
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "SIMULATED: two years of production machine learning",
+              "quote": "2 years of experience in production machine learning.",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "years": 2,
+                "basis": "any",
+                "field": "production machine learning"
+              }
+            }
+          ],
+          "checks": [
+            {
+              "action": 1,
+              "category": "experience",
+              "ok": true,
+              "reasons": [],
+              "flags": []
+            }
+          ],
+          "refusals": [],
+          "lookups": [],
+          "resolved": [
+            "experience"
+          ],
+          "not_run": [],
+          "budget_left": {
+            "calls": 2,
+            "lookups": 0
+          }
+        }
+      ],
+      "reason": "every category resolved"
+    },
+    {
+      "label_id": "S2",
+      "board": "greenhouse/simulated",
+      "key": "202",
+      "split": "development",
+      "stratum": "reject",
+      "status": "read",
+      "read_in": "simulated-1",
+      "posting": {
+        "board": "greenhouse/simulated",
+        "key": "202",
+        "title": "SIMULATED Data Engineer",
+        "location": "Austin, TX",
+        "captured_at": "2000-01-01T00:00:00Z",
+        "text_sha256": "6aa0862cc44a4559081a508df0de6d7e2f5ef501e1c0769408500c2006c3c5fa"
+      },
+      "approval": {
+        "run_id": "simulated-1",
+        "lookups": 0
+      },
+      "budget": {
+        "calls": 4,
+        "actions_per_call": 20,
+        "lookups": 1
+      },
+      "calls": 1,
+      "exit": "resolved",
+      "decision": {
+        "outcome": "ruled out",
+        "reasons": [
+          "citizenship: does not meet: requires US citizenship; Alex holds neither (rule 8) (quote: \"Applicants must be US citizens.\")"
+        ],
+        "flags": [
+          "sponsorship: I cannot tell whether this role offers sponsorship."
+        ]
+      },
+      "resolved": {
+        "citizenship": {
+          "kind": "record",
+          "category": "citizenship",
+          "claim": "SIMULATED: US citizens only",
+          "quote": "Applicants must be US citizens.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "requires": "us_citizen"
+          },
+          "flags": []
+        },
+        "experience": {
+          "kind": "abstain",
+          "category": "experience",
+          "reason": "not stated"
+        },
+        "education": {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        "graduation_window": {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        "work_authorization": {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        "clearance": {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        "sponsorship": {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        "location": {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "not stated"
+        },
+        "start_date": {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      },
+      "unresolved": [],
+      "refusals": [],
+      "turns": 1,
+      "trace": [
+        {
+          "turn": 1,
+          "prompt_sha256": "d812c09baaf11e76e126ec9325a1fdc7bef3f1d38c1e24334dad969a7fd2508a",
+          "reply": "read",
+          "actions": [
+            {
+              "kind": "record",
+              "category": "citizenship",
+              "claim": "SIMULATED: US citizens only",
+              "quote": "Applicants must be US citizens.",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "requires": "us_citizen"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "experience",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "location",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ],
+          "checks": [
+            {
+              "action": 1,
+              "category": "citizenship",
+              "ok": true,
+              "reasons": [],
+              "flags": []
+            }
+          ],
+          "refusals": [],
+          "lookups": [],
+          "resolved": [
+            "citizenship",
+            "experience",
+            "education",
+            "graduation_window",
+            "work_authorization",
+            "clearance",
+            "sponsorship",
+            "location",
+            "start_date"
+          ],
+          "not_run": [],
+          "budget_left": {
+            "calls": 3,
+            "lookups": 0
+          }
+        }
+      ],
+      "reason": "every category resolved"
+    },
+    {
+      "label_id": "S3",
+      "board": "ashby/simulated",
+      "key": "https://jobs.ashbyhq.com/simulated/5e1a3c2b-0d4f-4e6a-9b8c-7d6e5f4a3b2c",
+      "split": "development",
+      "stratum": "fill",
+      "status": "read",
+      "read_in": "simulated-1",
+      "posting": {
+        "board": "ashby/simulated",
+        "key": "https://jobs.ashbyhq.com/simulated/5e1a3c2b-0d4f-4e6a-9b8c-7d6e5f4a3b2c",
+        "title": "SIMULATED Platform Engineer",
+        "location": "Remote",
+        "captured_at": "2000-01-01T00:00:01Z",
+        "text_sha256": "d4027f239b27804b201c2a9c6564cca034e04beba0151208ddb85d9343c4a655"
+      },
+      "approval": {
+        "run_id": "simulated-1",
+        "lookups": 0
+      },
+      "budget": {
+        "calls": 4,
+        "actions_per_call": 20,
+        "lookups": 1
+      },
+      "calls": 1,
+      "exit": "resolved",
+      "decision": {
+        "outcome": "needs a person",
+        "reasons": [
+          "experience: unclear: asks for an amount of experience without a number, so the amount is the missing fact (rule 9); code's comparison alone says unclear: the field 'distributed systems' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"Strong experience with distributed systems.\")"
+        ],
+        "flags": [
+          "asks for an amount of experience without a number",
+          "sponsorship: I cannot tell whether this role offers sponsorship."
+        ]
+      },
+      "resolved": {
+        "experience": {
+          "kind": "record",
+          "category": "experience",
+          "claim": "SIMULATED: strong experience with distributed systems, no number of years",
+          "quote": "Strong experience with distributed systems.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "basis": "any",
+            "field": "distributed systems"
+          },
+          "flags": [
+            "asks for an amount of experience without a number"
+          ]
+        },
+        "education": {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        "graduation_window": {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        "work_authorization": {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        "citizenship": {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        "clearance": {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        "sponsorship": {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        "location": {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "not stated"
+        },
+        "start_date": {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      },
+      "unresolved": [],
+      "refusals": [],
+      "turns": 1,
+      "trace": [
+        {
+          "turn": 1,
+          "prompt_sha256": "dd59fa8ac845c48a07fb3eebb0624407445b0bcf33022bfcae40645f97dda2a4",
+          "reply": "read",
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "SIMULATED: strong experience with distributed systems, no number of years",
+              "quote": "Strong experience with distributed systems.",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "basis": "any",
+                "field": "distributed systems"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "location",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ],
+          "checks": [
+            {
+              "action": 1,
+              "category": "experience",
+              "ok": true,
+              "reasons": [],
+              "flags": [
+                "asks for an amount of experience without a number"
+              ]
+            }
+          ],
+          "refusals": [],
+          "lookups": [],
+          "resolved": [
+            "experience",
+            "education",
+            "graduation_window",
+            "work_authorization",
+            "citizenship",
+            "clearance",
+            "sponsorship",
+            "location",
+            "start_date"
+          ],
+          "not_run": [],
+          "budget_left": {
+            "calls": 3,
+            "lookups": 0
+          }
+        }
+      ],
+      "reason": "every category resolved"
+    }
+  ]
+}

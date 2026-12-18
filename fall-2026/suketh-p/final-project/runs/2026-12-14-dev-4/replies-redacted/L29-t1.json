@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-4/replies/L29-t1.json",
+  "source_sha256": "2c6202ec45df5fd4c83e992904d4a7956538c6698fb6c6109328b1b54f118ab5",
+  "item_id": "L29",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "813d3ca345553a0033a2e3d8685394954df894dce1dbf615088a3e84c7494146",
+  "system_sha256": "ac87da8ed900a4097bc0cc6b5966a6e453fa9455c422801e2bae6a77d96b38a5",
+  "user_sha256": "70332e9f4a0b8cc54f198cfa1b02a27215ad7f27198015202bea547c37f98558",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":6732,\"stop_reason\":\"end_turn\",\"session_id\":\"3a5ed53a-2eb5-4bf7-a9df-380a5be9cde4\",\"total_cost_usd\":0.0407332,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2921,\"cache_read_input_tokens\":2586,\"output_tokens\":842,\"output_tokens_details\":{\"thinking_tokens\":285},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2921,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":842,\"cacheReadInputTokens\":2586,\"cacheCreationInputTokens\":2921,\"webSearchRequests\":0,\"costUSD\":0.0407332,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":285,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting asks for 4+ years of software engineering or equivalent technical experience, including customer-facing delivery and ownership of production systems.\\\", \\\"quote\\\": \\\"Have 4+ years of software engineering or equivalent technical experience, including meaningful customer-facing delivery and ownership of production systems.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 4, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"software engineering or equivalent technical experience, including meaningful customer-facing delivery and ownership of production systems\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"education\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"location\\\", \\\"claim\\\": \\\"The role is based in San Francisco with a hybrid model of three days in the office per week.\\\", \\\"quote\\\": \\\"This role is based in San Francisco. We use a hybrid work model of three days in the office per week\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"country\\\": \\\"US\\\", \\\"setting\\\": \\\"hybrid\\\"}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":3205,\"type\":\"result\",\"duration_ms\":6756,\"uuid\":\"e8bb81ca-2bae-4986-9eab-1bfc442bd32a\",\"ttft_stream_ms\":1108,\"time_to_request_ms\":21,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":3,\"input_hooks\":1,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"auto_mode_context_wait\":1,\"model_gates\":0,\"tool_schema_build\":0,\"message_normalization\":1,\"client_creation\":1,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":36,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":2,\"cpu_ms\":7,\"major_faults\":0},\"first_content_frame_ms\":1108,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T22:36:33Z",
+    "finished_at": "2026-12-14T22:36:40Z"
+  }
+}

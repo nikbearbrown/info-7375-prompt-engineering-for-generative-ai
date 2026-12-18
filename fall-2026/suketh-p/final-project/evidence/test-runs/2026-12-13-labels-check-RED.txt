@@ -1,0 +1,91 @@
+$ python3 -B -W error -m unittest tests.test_fp_run tests.test_fp_score tests.test_fp_deliberate
+..FFFF.....................F............FFFF..............
+======================================================================
+FAIL: test_labels_must_be_complete_and_valid_before_reading (tests.test_fp_run.BeforeReadingTest.test_labels_must_be_complete_and_valid_before_reading) (changes={'L03': {'experience_strength': ''}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_run.py", line 254, in test_labels_must_be_complete_and_valid_before_reading
+    self.assertEqual(result["exit"], "error")
+AssertionError: 'finished' != 'error'
+- finished
++ error
+
+
+======================================================================
+FAIL: test_labels_must_be_complete_and_valid_before_reading (tests.test_fp_run.BeforeReadingTest.test_labels_must_be_complete_and_valid_before_reading) (changes={'L04': {'citizenship_strength': 'required'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_run.py", line 254, in test_labels_must_be_complete_and_valid_before_reading
+    self.assertEqual(result["exit"], "error")
+AssertionError: 'finished' != 'error'
+- finished
++ error
+
+
+======================================================================
+FAIL: test_labels_must_be_complete_and_valid_before_reading (tests.test_fp_run.BeforeReadingTest.test_labels_must_be_complete_and_valid_before_reading) (changes={'L06': {'education_alex_meets': 'yes'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_run.py", line 254, in test_labels_must_be_complete_and_valid_before_reading
+    self.assertEqual(result["exit"], "error")
+AssertionError: 'finished' != 'error'
+- finished
++ error
+
+
+======================================================================
+FAIL: test_labels_must_be_complete_and_valid_before_reading (tests.test_fp_run.BeforeReadingTest.test_labels_must_be_complete_and_valid_before_reading) (changes={'L01': {'location_strength': 'must'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_run.py", line 254, in test_labels_must_be_complete_and_valid_before_reading
+    self.assertEqual(result["exit"], "error")
+AssertionError: 'finished' != 'error'
+- finished
++ error
+
+
+======================================================================
+FAIL: test_score_command_writes_a_new_report (tests.test_fp_score.CommandLineTest.test_score_command_writes_a_new_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 421, in test_score_command_writes_a_new_report
+    self.assertIn("- **Labels: pass.**", report)
+AssertionError: '- **Labels: pass.**' not found in "# Score of run R1 (development) by the student's rule 10\n\nWritten by `python3 -B -m fineprint score` (`fineprint/score.py`); nothing here is typed by hand.\n\n**Result: not passed.** Not checked yet: Deliberate failure cases; the run passes only when every line is.\n\nLabels: `labels/labels.tsv`, SHA-256 `b80d4f99fd275d97442fc76ad965ef46ffa801831c2830f05841d4c5774cf1cf`: the same file the run recorded.\nPrompt: fp-1, SHA-256 `6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81`.\n\n## Rule 10, line by line\n\n- **Agreement: pass.** 4 of 4 scored rows agree; 4 needed (90%, rounded up). Rows the student labelled needs a person, left out of the denominator: 0.\n- **Accepted misquotes: pass.** The independent recheck found every accepted quote in the saved postings (1 rechecked).\n- **Unsupported clearances: pass.** None.\n- **False exclusions: pass.** 0; at most one is allowed.\n- **Deliberate failure cases: not checked.** No deliberate run was given (--deliberate).\n\n## Beside the bar (reported, not scored)\n\n- Escalations (the loop ended escalated): 0.\n- Fine Print's needs a person: 0 of 4.\n- Postings Fine Print did not read: 0.\n- Misreads (a record's strength differs from the label's): 0; with rule 3's flag, counted apart: 0.\n- Abstentions: 35; where the label states a requirement: 0.\n- Label conventions (the student's answer 3, labels/conventions.json): answered; the meets cells of not_stated rows were checked against them.\n\n| Stratum | Rows | Scored | Excluded (needs a person) | Agreed |\n|---|---|---|---|---|\n| keep | 2 | 2 | 0 | 2 |\n| fill | 0 | 0 | 0 | 0 |\n| reject | 2 | 2 | 0 | 2 |\n"
+
+======================================================================
+FAIL: test_a_run_that_recorded_no_labels_does_not_pass (tests.test_fp_score.LabelsFileTest.test_a_run_that_recorded_no_labels_does_not_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 228, in test_a_run_that_recorded_no_labels_does_not_pass
+    self.assertFalse(scored["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_labels_changed_after_the_run_do_not_pass (tests.test_fp_score.LabelsFileTest.test_labels_changed_after_the_run_do_not_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 216, in test_labels_changed_after_the_run_do_not_pass
+    self.assertFalse(scored["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_labels_not_named_are_not_checked (tests.test_fp_score.LabelsFileTest.test_labels_not_named_are_not_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 236, in test_labels_not_named_are_not_checked
+    self.assertFalse(scored["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_matching_labels_score_as_before (tests.test_fp_score.LabelsFileTest.test_matching_labels_score_as_before)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 212, in test_matching_labels_score_as_before
+    self.assertIn("- **Labels: pass.**", report)
+AssertionError: '- **Labels: pass.**' not found in "# Score of run R1 (held-out) by the student's rule 10\n\nWritten by `python3 -B -m fineprint score` (`fineprint/score.py`); nothing here is typed by hand.\n\n**Result: PASS.** Every line of rule 10 passes.\n\nLabels: `labels/labels.tsv`, SHA-256 `ae9d9c27a968d7d2d66aa460dfae5973c05a94b7103e81056664e1df715eb843`: the same file the run recorded.\n\n## Rule 10, line by line\n\n- **Agreement: pass.** 30 of 30 scored rows agree; 27 needed (90%, rounded up). Rows the student labelled needs a person, left out of the denominator: 0.\n- **Accepted misquotes: pass.** The independent recheck found every accepted quote in the saved postings (0 rechecked).\n- **Unsupported clearances: pass.** None.\n- **False exclusions: pass.** 0; at most one is allowed.\n- **Deliberate failure cases: pass.** Every planted fault was caught (6 cases).\n\n## Beside the bar (reported, not scored)\n\n- Escalations (the loop ended escalated): 0.\n- Fine Print's needs a person: 0 of 30.\n- Postings Fine Print did not read: 0.\n- Misreads (a record's strength differs from the label's): 0; with rule 3's flag, counted apart: 0.\n- Abstentions: 270; where the label states a requirement: 0.\n- Label conventions (the student's answer 3, labels/conventions.json): answered; the meets cells of not_stated rows were checked against them.\n\n| Stratum | Rows | Scored | Excluded (needs a person) | Agreed |\n|---|---|---|---|---|\n| keep | 30 | 30 | 0 | 30 |\n| fill | 0 | 0 | 0 | 0 |\n| reject | 0 | 0 | 0 | 0 |\n"
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.303s
+
+FAILED (failures=9)
+exit=1

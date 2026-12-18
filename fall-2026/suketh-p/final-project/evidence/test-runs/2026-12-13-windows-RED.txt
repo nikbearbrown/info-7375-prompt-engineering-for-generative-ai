@@ -1,0 +1,32 @@
+$ python3 -B -W error -m unittest tests.test_fp_portable
+FE
+======================================================================
+ERROR: test_non_ascii_output_on_a_cp1252_stream (tests.test_fp_portable.OutputTest.test_non_ascii_output_on_a_cp1252_stream)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_portable.py", line 49, in test_non_ascii_output_on_a_cp1252_stream
+    code = main(["review", "--proposal", "proposals/P1.json"], root=root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__main__.py", line 744, in main
+    return args.handler(args, root=root, get=get, clock=clock, sleep=sleep, wall=wall, transport=transport,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__main__.py", line 492, in _review
+    print(page)
+  File "/opt/anaconda3/lib/python3.12/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 762: character maps to <undefined>
+
+======================================================================
+FAIL: test_gitattributes_turns_off_line_end_conversion (tests.test_fp_portable.CheckoutTest.test_gitattributes_turns_off_line_end_conversion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_portable.py", line 31, in test_gitattributes_turns_off_line_end_conversion
+    self.assertTrue(path.is_file(), "final-project/.gitattributes is missing")
+AssertionError: False is not true : final-project/.gitattributes is missing
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=1, errors=1)
+exit=1

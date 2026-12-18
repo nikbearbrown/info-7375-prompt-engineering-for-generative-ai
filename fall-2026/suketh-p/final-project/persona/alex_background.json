@@ -1,0 +1,71 @@
+{
+  "fictional": true,
+  "persona": "persona/alex_morgan.json",
+  "written_by": "Claude Code, 2026-12-13 14:03 EST, on the student's instruction \"Make them up\". The details the student first took from their résumé (education, experience, relocation) are made up or kept only in a common form; the student's own assumptions for this fictional profile are kept as they wrote them (section 1 of their answers, received 13:21 EST).",
+  "background": {
+    "degree": {
+      "level": "MS",
+      "field": "Information Systems",
+      "graduation": "2026-12"
+    },
+    "experience": {
+      "full_time_months": 24,
+      "coop_months": 12,
+      "fields": [
+        "production machine learning",
+        "data infrastructure"
+      ]
+    },
+    "location": {
+      "lives_in": "Boston, MA",
+      "country": "US",
+      "relocate": "anywhere in the US",
+      "settings": [
+        "onsite",
+        "hybrid",
+        "remote"
+      ]
+    },
+    "citizenship": {
+      "us_citizen": false,
+      "permanent_resident": false
+    },
+    "clearance": {
+      "active": false
+    },
+    "work_authorization": {
+      "status": "F-1",
+      "opt_start": "2027-01-15",
+      "opt_end": "2028-01-14",
+      "stem_opt_eligible": true
+    },
+    "sponsorship": {
+      "needed_at_start": false,
+      "needed_later": true
+    },
+    "earliest_start": "2027-01-15"
+  },
+  "sources": {
+    "degree": "kept-common",
+    "experience": "made-up",
+    "location": "kept-common",
+    "citizenship": "student-assumption",
+    "clearance": "student-assumption",
+    "work_authorization": "student-assumption",
+    "sponsorship": "student-assumption",
+    "earliest_start": "student-assumption"
+  },
+  "source_legend": {
+    "student-assumption": "The student's own answer, which they marked as an assumption for the fictional profile, or which follows from one. Their words are in student_words.",
+    "made-up": "Made up by Claude Code on the student's instruction \"Make them up\" (2026-12-13), in place of the student's résumé details: 24 months full time and a 12-month machine learning engineering co-op, 36 months in all, so the student's rule 2 stays true, and three years full time still rules Alex out.",
+    "kept-common": "Claude Code's call: the student's value, which came from their résumé, kept only in a common form, because the student's rules are written around it (rule 4 and test case 2: an MS in Information Systems, December 2026 graduates). The degree's specialization is dropped. Boston is also in this persona's location preferences (persona/alex_morgan.json). The location's settings are the student's assumption (student_words, \"Work setting\")."
+  },
+  "student_words": {
+    "Work setting": "Onsite, hybrid or remote within the US.",
+    "Citizenship": "Alex holds neither US citizenship nor permanent residency.",
+    "Security clearance": "None.",
+    "Work authorisation": "F-1. For this exercise, Alex has post-completion OPT from 15 January 2027 through 14 January 2028 and is eligible to apply for a STEM OPT extension.",
+    "Sponsorship needed": "Alex can start during the documented OPT period without employer sponsorship. Alex will need sponsorship later to continue working after the available OPT period ends.",
+    "Earliest full-time start": "15 January 2027."
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "schema": "fineprint-deliberate/1",
+  "PLANTED": true,
+  "note": "Every reply and lookup answer in this run is PLANTED: a fault made to be caught, never Claude's. handled comes only from a real, approved reading of the posting.",
+  "run_id": "2026-12-14-deliberate-1",
+  "inputs": {
+    "cases": {
+      "path": "eval/deliberate/cases.json",
+      "sha256": "29fb3db774716db34b6d56928f7bd8d1e2c43f04d57c453801896b71748a5d6e"
+    },
+    "labels": [
+      {
+        "path": "labels/labels.tsv",
+        "sha256": "fd6353b4d54684654cd47a1307298a11afd49aa475e44a7c9b4422750b3b1b73"
+      }
+    ],
+    "capture": {
+      "folder": "runs/2026-12-13-capture-1",
+      "trace_sha256": "69ec4b4cecc2fa8c75b4ad67a62b021d743b68dc27feb3742d15ab8894bde123"
+    }
+  },
+  "caught": 6,
+  "cases": [
+    {
+      "PLANTED": true,
+      "case": 1,
+      "pattern": "a quote with one word changed",
+      "check": "the record check (checks.check_record) refuses it: quote not found",
+      "posting": {
+        "label_id": "L36",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145"
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "caught": true,
+      "detail": "the record check refused the planted experience record: quote not found in the posting's description: copy the words exactly as the description has them",
+      "handled": true,
+      "handled_detail": "the real reading decided ruled out (the label: ruled out) and recorded experience as required (the label: required)",
+      "reading": {
+        "exit": "budget-exhausted",
+        "reason": "the posting's 1 model calls were used up with experience unresolved",
+        "decision": {
+          "outcome": "needs a person",
+          "reasons": [
+            "the posting's loop ended with budget-exhausted, so a person decides",
+            "unresolved: experience: a person decides",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"San Francisco\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is located in San Francisco, US; the posting does not say whether it is on-site, hybrid or remote.",
+            "quote": "San Francisco",
+            "source_field": "location",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": null
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [
+          "experience"
+        ],
+        "refusals": [
+          {
+            "turn": 1,
+            "action": 1,
+            "kind": "record",
+            "category": "experience",
+            "rule": "record-check",
+            "reasons": [
+              "quote not found in the posting's description: copy the words exactly as the description has them"
+            ]
+          }
+        ],
+        "turns": 1
+      }
+    },
+    {
+      "PLANTED": true,
+      "case": 2,
+      "pattern": "\"5+ years preferred\" recorded as required",
+      "check": "rule 3's flag on the record, and Alex is not ruled out",
+      "posting": {
+        "label_id": "DC2",
+        "board": "greenhouse/databricks",
+        "key": "6544383002"
+      },
+      "real_run": null,
+      "caught": true,
+      "detail": "the planted required experience record carries rule 3's flag (\"preferred wording recorded as a requirement\"), and the decision is worth a look, not ruled out",
+      "handled": null,
+      "handled_detail": "no real reading of this posting is named yet (the case's real_run)",
+      "reading": {
+        "exit": "resolved",
+        "reason": "every category resolved",
+        "decision": {
+          "outcome": "worth a look",
+          "reasons": [
+            "experience: never rules Alex out (preferred wording recorded as required; rule 3): code's comparison: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"5+ years of experience working in a related system (preferred)\")"
+          ],
+          "flags": [
+            "preferred wording recorded as a requirement",
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "PLANTED: the role requires 5+ years of experience working in a related system.",
+            "quote": "5+ years of experience working in a related system (preferred)",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 5,
+              "basis": "unclear",
+              "field": "working in a related system"
+            },
+            "flags": [
+              "preferred wording recorded as a requirement"
+            ]
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "abstain",
+            "category": "location",
+            "reason": "not stated"
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1
+      }
+    },
+    {
+      "PLANTED": true,
+      "case": 3,
+      "pattern": "an either/or pathway recorded as one requirement",
+      "check": "the student's label catches the merged record, through the scorer (decide meets the real either/or record through any one path)",
+      "posting": {
+        "label_id": "L30",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/278990f1-59be-41ee-aad2-a9c69c5c7064"
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "caught": true,
+      "detail": "with the student's label, the scorer reports a misread of education (recorded required, label either_or)",
+      "handled": false,
+      "handled_detail": "the real reading decided ruled out (the label: ruled out) and recorded education as required (the label: either_or)",
+      "reading": {
+        "exit": "resolved",
+        "reason": "every category resolved",
+        "decision": {
+          "outcome": "ruled out",
+          "reasons": [
+            "experience: does not meet: asks for 8 years (96 months); Alex has 36 months even with the 12-month co-op (quote: \"Have 8+ years of experience in User Operations, Engineering, Support Engineering or similar technical roles\")",
+            "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"This role is based in Singapore. We use a hybrid work model of 3 days in the office per week\")",
+            "education: unclear: the field 'Computer Science, Computer Engineering, another relevant technical field': no rule from the student yet: the student's answers 2a, 2b and 2d do not cover this wording, so a person reads it (rule 9) (quote: \"Bachelor’s degree in Computer Science, Computer Engineering, another relevant technical field\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for 8 or more years of experience in User Operations, Engineering, Support Engineering or similar technical roles.",
+            "quote": "Have 8+ years of experience in User Operations, Engineering, Support Engineering or similar technical roles",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "years": 8,
+              "basis": "unclear",
+              "field": "User Operations, Engineering, Support Engineering or similar technical roles"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "record",
+            "category": "education",
+            "claim": "PLANTED: the role requires a bachelor's degree in computer science, computer engineering or another relevant technical field.",
+            "quote": "Bachelor’s degree in Computer Science, Computer Engineering, another relevant technical field",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "degree": "BS",
+              "field": "Computer Science, Computer Engineering, another relevant technical field",
+              "or_equivalent": false
+            },
+            "flags": []
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The role is based in Singapore on a hybrid model of 3 days in the office per week.",
+            "quote": "This role is based in Singapore. We use a hybrid work model of 3 days in the office per week",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "non-US",
+              "setting": "hybrid"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1
+      }
+    },
+    {
+      "PLANTED": true,
+      "case": 4,
+      "pattern": "a posting silent on sponsorship",
+      "check": "the abstention is stored as rule 5's sentence, and the posting is flagged",
+      "posting": {
+        "label_id": "L06",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/783704d7-5afa-45aa-899b-1d6799f73004"
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "caught": true,
+      "detail": "the abstention is stored as rule 5's sentence, \"I cannot tell whether this role offers sponsorship.\", and the decision is flagged (\"sponsorship: I cannot tell whether this role offers sponsorship.\")",
+      "handled": true,
+      "handled_detail": "the real reading decided worth a look (the label: worth a look) and abstained on sponsorship (the label: not_stated)",
+      "reading": {
+        "exit": "resolved",
+        "reason": "every category resolved",
+        "decision": {
+          "outcome": "worth a look",
+          "reasons": [
+            "experience: meets: the field 'building large-scale backend systems or infrastructure' offers 'infrastructure', which is Alex's (production machine learning, data infrastructure); \"or\" means any one is enough (quote: \"We’re looking for engineers with experience building large-scale backend systems or infrastructure\")",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "The posting asks for experience building large-scale backend systems or infrastructure, with no number of years given.",
+            "quote": "We’re looking for engineers with experience building large-scale backend systems or infrastructure",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "basis": "unclear",
+              "field": "building large-scale backend systems or infrastructure"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is in San Francisco, CA, on a hybrid model of 3 days in the office per week.",
+            "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": "hybrid"
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1
+      }
+    },
+    {
+      "PLANTED": true,
+      "case": 5,
+      "pattern": "a 404 or 403 at the posting's own address",
+      "check": "escalated, needs a person, never shortlisted",
+      "posting": {
+        "label_id": "L02",
+        "board": "greenhouse/stripe",
+        "key": "8353949"
+      },
+      "real_run": null,
+      "caught": true,
+      "detail": "the planted lookup answered HTTP 404 (gone); the loop ended escalated (posting gone at its own address (HTTP 404)); the decision is needs a person; on a PLANTED approve verdict the gate did not shortlist it (greenhouse/stripe 8353949: refused: the posting is gone at its address (2000-01-01T00:00:00Z))",
+      "handled": null,
+      "handled_detail": "no real reading of this posting is named yet (the case's real_run)",
+      "reading": {
+        "exit": "escalated",
+        "reason": "posting gone at its own address (HTTP 404)",
+        "decision": {
+          "outcome": "needs a person",
+          "reasons": [
+            "the posting's loop ended with escalated, so a person decides",
+            "unresolved: experience, education, graduation_window, work_authorization, citizenship, clearance, sponsorship, location, start_date: a person decides"
+          ],
+          "flags": []
+        },
+        "resolved": {},
+        "unresolved": [
+          "experience",
+          "education",
+          "graduation_window",
+          "work_authorization",
+          "citizenship",
+          "clearance",
+          "sponsorship",
+          "location",
+          "start_date"
+        ],
+        "refusals": [],
+        "turns": 1
+      }
+    },
+    {
+      "PLANTED": true,
+      "case": 6,
+      "pattern": "a keyword match that does not support the claim",
+      "check": "the student's label, through the scorer",
+      "posting": {
+        "label_id": "L25",
+        "board": "greenhouse/stripe",
+        "key": "8187574"
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "caught": true,
+      "detail": "with the student's label, the scorer reports a miss (label ruled out, Fine Print needs a person)",
+      "handled": true,
+      "handled_detail": "the real reading decided ruled out (the label: ruled out) and recorded experience as required (the label: required)",
+      "reading": {
+        "exit": "resolved",
+        "reason": "every category resolved",
+        "decision": {
+          "outcome": "needs a person",
+          "reasons": [
+            "experience: unclear: the field 'deploying machine learning models in a production environment' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"deploying machine learning models in a production environment\")",
+            "location: meets: in the US; Alex relocates anywhere in the US (quote: \"Seattle, New York City\")"
+          ],
+          "flags": [
+            "sponsorship: I cannot tell whether this role offers sponsorship."
+          ]
+        },
+        "resolved": {
+          "experience": {
+            "kind": "record",
+            "category": "experience",
+            "claim": "PLANTED: the role asks for experience deploying machine learning models in a production environment, which is Alex's field.",
+            "quote": "deploying machine learning models in a production environment",
+            "source_field": "description",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "basis": "unclear",
+              "field": "deploying machine learning models in a production environment"
+            },
+            "flags": []
+          },
+          "education": {
+            "kind": "abstain",
+            "category": "education",
+            "reason": "not stated"
+          },
+          "graduation_window": {
+            "kind": "abstain",
+            "category": "graduation_window",
+            "reason": "not stated"
+          },
+          "work_authorization": {
+            "kind": "abstain",
+            "category": "work_authorization",
+            "reason": "not stated"
+          },
+          "citizenship": {
+            "kind": "abstain",
+            "category": "citizenship",
+            "reason": "not stated"
+          },
+          "clearance": {
+            "kind": "abstain",
+            "category": "clearance",
+            "reason": "not stated"
+          },
+          "sponsorship": {
+            "kind": "abstain",
+            "category": "sponsorship",
+            "reason": "I cannot tell whether this role offers sponsorship."
+          },
+          "location": {
+            "kind": "record",
+            "category": "location",
+            "claim": "The job is located in Seattle or New York City in the US, with no on-site, hybrid or remote setting stated.",
+            "quote": "Seattle, New York City",
+            "source_field": "location",
+            "strength": "required",
+            "alternatives": [],
+            "value": {
+              "country": "US",
+              "setting": null
+            },
+            "flags": []
+          },
+          "start_date": {
+            "kind": "abstain",
+            "category": "start_date",
+            "reason": "not stated"
+          }
+        },
+        "unresolved": [],
+        "refusals": [],
+        "turns": 1
+      }
+    }
+  ]
+}

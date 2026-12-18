@@ -1,0 +1,33 @@
+{
+  "schema": "fineprint-field-rules/1",
+  "answered": "2026-12-13, received by 15:23 EST",
+  "source": "CONTRACT.md, section \"The student's answers on fields, label cells and clearance\"",
+  "written_by": "Claude Code, 2026-12-13. The answers are the student's; student_words copies them word for word from CONTRACT.md, and questions copies Claude Code's question 2's four wordings. decide.py reads degree and experience; the words are kept so a reader can check the mapping.",
+  "questions": {
+    "2a": "\"Computer Science, Engineering, or a related field.\"",
+    "2b": "\"Computer Science or Statistics\", with no \"related field\".",
+    "2c": "Years of experience in a field Alex's file doesn't name, such as \"software engineering\".",
+    "2d": "\"Computer Science or equivalent practical experience.\""
+  },
+  "student_words": {
+    "2a": "Meets. For ML and data roles, I’ll count Information Systems as a related field when the posting explicitly allows one.",
+    "2b": "Doesn’t meet. The posting limits the degree to Computer Science or Statistics. Alex’s degree is in Information Systems.",
+    "2c": "Needs a person. If the posting asks for experience in a field Alex’s profile doesn’t name, I’ll check whether the work Alex did and the time spent on it meet that requirement.",
+    "2d": "Needs a person. Alex can qualify through the practical experience route if the posting gives criteria that Alex meets. If it leaves “equivalent” undefined, send it to me."
+  },
+  "degree": {
+    "related_field": "meets",
+    "related_field_scope": "ml-and-data-roles",
+    "listed_fields_only": "does not meet",
+    "or_equivalent": "needs a person"
+  },
+  "experience": {
+    "unnamed_field": "needs a person"
+  },
+  "mapping": {
+    "2a": "degree.related_field, with related_field_scope (\"For ML and data roles\")",
+    "2b": "degree.listed_fields_only",
+    "2c": "experience.unnamed_field",
+    "2d": "degree.or_equivalent"
+  }
+}

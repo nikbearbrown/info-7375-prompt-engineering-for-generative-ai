@@ -1,0 +1,571 @@
+{
+  "schema": "fineprint-sample/1",
+  "inputs": {
+    "capture": {
+      "folder": "runs/2026-12-13-capture-1",
+      "trace": {
+        "path": "runs/2026-12-13-capture-1/trace.json",
+        "sha256": "69ec4b4cecc2fa8c75b4ad67a62b021d743b68dc27feb3742d15ab8894bde123"
+      },
+      "raw": [
+        {
+          "path": "runs/2026-12-13-capture-1/raw/greenhouse-anthropic.body.gz",
+          "sha256": "294c56436cc3ac257ea7f4749134ed67cb7e7e2ceb4294fd08f3d27e632a8813"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/greenhouse-databricks.body.gz",
+          "sha256": "224a0d37a9c049d1331286235bddbcf5bae72b632279395a8b80d3a5967fbdb7"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/ashby-linear.body.gz",
+          "sha256": "ab8804c2d87082e24451d9409a965127bd717513c58a71a045f6b03933e2721c"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/greenhouse-stripe.body.gz",
+          "sha256": "126708688c2b8f38e37ffab78fa2ceb88aff6d31012bbd6f57bb526132c428d4"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/greenhouse-figma.body.gz",
+          "sha256": "2361bca4c73d604868e0d65337add108891e4c8c52576d3a0005b0407268c08e"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/greenhouse-hubspotjobs.body.gz",
+          "sha256": "4500191ed2f37e6091aa2e6d90c922dac94c5b09f2036e5efc16326b7f191d69"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/greenhouse-realtimeboardglobal.body.gz",
+          "sha256": "e79f987bc91763c283c1843458e2765586693fb6a8bc8b6ce171fc7f2a1ee307"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/ashby-openai.body.gz",
+          "sha256": "d92aafeb2eb2ed535309697dfa84e0faf3c2eb0b70b390f8f83c86624ebace43"
+        },
+        {
+          "path": "runs/2026-12-13-capture-1/raw/ashby-notion.body.gz",
+          "sha256": "bb47f86dbc571d665436b73fd3ddf6ab0ff6718e873d1fbf38e6e7fbaad83236"
+        }
+      ]
+    },
+    "variant": {
+      "path": "variants/v0.2-experience-minimum.json",
+      "sha256": "0eed6aae0e5e7eb55184667ef22872c6aa35ac1fd7594982916e973b4cf106d5"
+    },
+    "seen": {
+      "path": "eval/seen-keys.json",
+      "sha256": "aa8f6916eb457f841b5abc5def05e8f7930f92fdbbfce373f616fa63b19252c2"
+    }
+  },
+  "seen_folders": [
+    {
+      "label": "film",
+      "commit": "74da159cf3f157d6f205bc64d2b01b55ce7ad5fd",
+      "documents": 20
+    },
+    {
+      "label": "film-2",
+      "commit": "74da159cf3f157d6f205bc64d2b01b55ce7ad5fd",
+      "documents": 37
+    },
+    {
+      "label": "js1",
+      "commit": "99a744371efeab8688ee120cdab3bac0144c7c48",
+      "documents": 19
+    },
+    {
+      "label": "js2",
+      "commit": "9c1db189e1d5bff23827971314e870ecd8fb1bc7",
+      "documents": 30
+    },
+    {
+      "label": "js3",
+      "commit": "ae850602c36e548ef255c082acd3555a6c558498",
+      "documents": 28
+    },
+    {
+      "label": "js4",
+      "commit": "75a49e4abf6ee1857030f7c8749eea98b12ce3b9",
+      "documents": 39
+    },
+    {
+      "label": "js5",
+      "commit": "41098bdfd5a5b753fa2d41f9b0010b7e46e67e6f",
+      "documents": 69
+    }
+  ],
+  "seed": "20261213",
+  "fallback": "role-level",
+  "keeps": 30,
+  "rejects": 30,
+  "rules": {
+    "keep_pool": "unseen postings the filter keeps (fate kept): they pass the full filter",
+    "fill_pool": "unseen postings that pass the filter's role and level rules but not the whole filter: sent to review, or rejected for reasons other than role and level",
+    "reject_pool": "unseen postings the filter rejects whose reasons include neither role nor level",
+    "twins": "postings on one board with the same text (the SHA-256 of the description as plain text) are one group; a group with any seen member is left out whole, and a group gives the sample at most one posting: a kept member if it has one, otherwise a member that passes the role and level rules, the one with the smallest selection hash",
+    "selection": "the postings with the smallest SHA-256 of \"<seed>:<board>:<key>\"",
+    "fill": "a keep shortfall is filled from the fill pool before the rejects are drawn (fallback role-level)",
+    "split": "within each stratum, in the order of SHA-256 of \"<seed>:split:<board>:<key>\", the first half is held-out; an odd stratum's extra posting goes to held-out, then development, alternating in the order keep, fill, reject",
+    "label_id": "L01, L02, ... in the order of SHA-256 of \"<seed>:label:<board>:<key>\""
+  },
+  "counts": {
+    "records": 3566,
+    "seen": 1530,
+    "seen_by_twin": 0,
+    "twins": {
+      "groups": 103,
+      "postings": 264
+    },
+    "pools": {
+      "keep": 8,
+      "fill": 456,
+      "reject": 402
+    },
+    "drawn": {
+      "keep": 8,
+      "fill": 22,
+      "reject": 30
+    },
+    "fill_from_review": 5,
+    "split": {
+      "keep": {
+        "held-out": 4,
+        "development": 4
+      },
+      "fill": {
+        "held-out": 11,
+        "development": 11
+      },
+      "reject": {
+        "held-out": 15,
+        "development": 15
+      }
+    },
+    "shortfall": {
+      "keep": 22,
+      "filled": 22,
+      "unfilled": 0,
+      "reject": 0
+    }
+  },
+  "items": [
+    {
+      "label_id": "L01",
+      "board": "ashby/notion",
+      "key": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+      "stratum": "keep",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L02",
+      "board": "greenhouse/stripe",
+      "key": "8353949",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L03",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L04",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/485cda77-5d8f-4aaa-bca5-916b011477e6",
+      "stratum": "keep",
+      "split": "development"
+    },
+    {
+      "label_id": "L05",
+      "board": "ashby/notion",
+      "key": "https://jobs.ashbyhq.com/notion/f6181a34-210c-4b75-b7db-97042b76a8da",
+      "stratum": "keep",
+      "split": "development"
+    },
+    {
+      "label_id": "L06",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/783704d7-5afa-45aa-899b-1d6799f73004",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L07",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/e14fc37c-7ae5-4a6b-ba0d-a36860cf9bb2",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L08",
+      "board": "greenhouse/stripe",
+      "key": "8368656",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L09",
+      "board": "greenhouse/stripe",
+      "key": "8144196",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L10",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L11",
+      "board": "greenhouse/anthropic",
+      "key": "5508496008",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L12",
+      "board": "greenhouse/stripe",
+      "key": "8214618",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L13",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/7b90b83c-ec28-4e65-a235-6675e37b91c3",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L14",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/1f99d5d3-4512-4247-aaba-3133a3dabf5a",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L15",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/8acfba11-707e-4d8e-a860-88643fae24ba",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L16",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/1f7c6071-ad3a-4903-9b05-4684f5c1a7c8",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L17",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/f8b84ae5-743b-41c9-8432-02dff9993d6b",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L18",
+      "board": "greenhouse/stripe",
+      "key": "7975725",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L19",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/3fefc615-6950-4a29-9214-eefdc4e659e3",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L20",
+      "board": "greenhouse/stripe",
+      "key": "8318506",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L21",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/e99105f1-0a15-4f25-9538-60312568f835",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L22",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/56aafd17-7db9-473a-b3b4-957b6d926cdf",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L23",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/3229b152-015f-49ad-9921-9c9de95570c8",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L24",
+      "board": "greenhouse/figma",
+      "key": "5829751004",
+      "stratum": "keep",
+      "split": "development"
+    },
+    {
+      "label_id": "L25",
+      "board": "greenhouse/stripe",
+      "key": "8187574",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L26",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/00207abc-49b7-465c-a219-f7c1140f8047",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L27",
+      "board": "greenhouse/figma",
+      "key": "5802956004",
+      "stratum": "keep",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L28",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/348ac6bf-a5c3-43d1-a14a-5f1a3c8d90fa",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L29",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/ee6b7ece-ffcb-4546-8b4c-ef755ec21c14",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L30",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/278990f1-59be-41ee-aad2-a9c69c5c7064",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L31",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/d4780eac-03ad-4dae-861f-99af22b4287e",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L32",
+      "board": "greenhouse/stripe",
+      "key": "8337955",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L33",
+      "board": "greenhouse/stripe",
+      "key": "8464634",
+      "stratum": "keep",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L34",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/7caed1e8-c6f6-4569-9d45-2d7a7a56a025",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L35",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/5e4ed6d1-2417-4bf5-bae0-905931c488e3",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L36",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L37",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/2b87bb06-ba33-4cab-b950-0df12ca85dcf",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L38",
+      "board": "greenhouse/stripe",
+      "key": "8157838",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L39",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/8a86b02b-6063-4124-863f-7e41e9849e22",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L40",
+      "board": "ashby/notion",
+      "key": "https://jobs.ashbyhq.com/notion/0421eae1-7c22-4cd0-a040-53bb021d89b6",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L41",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/c1316397-25bb-4add-9e9d-0e3ea8ba929a",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L42",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/1d386acc-5fe0-44ed-b288-a6b1b891c9a8",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L43",
+      "board": "greenhouse/stripe",
+      "key": "7208537",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L44",
+      "board": "greenhouse/figma",
+      "key": "5551730004",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L45",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/4acc3515-887f-4bc9-8c2a-00f36ae480c3",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L46",
+      "board": "greenhouse/stripe",
+      "key": "8203966",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L47",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/5ef10e09-2b3f-41de-b77c-829787302101",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L48",
+      "board": "greenhouse/stripe",
+      "key": "8226890",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L49",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/e6e5e4b6-a1d9-4a4e-beef-8d3befef08c0",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L50",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/71838fdf-4476-490c-81b6-4bf0746f6774",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L51",
+      "board": "greenhouse/stripe",
+      "key": "8209307",
+      "stratum": "reject",
+      "split": "development"
+    },
+    {
+      "label_id": "L52",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/9f78c41f-8d39-46c9-b9c3-c3b075905b24",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L53",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/f3f3ba4c-cc37-44fe-a8b1-5aa4553c3092",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L54",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/0b212a4a-6709-4da8-b59d-283a9bbf812e",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L55",
+      "board": "greenhouse/stripe",
+      "key": "6042172",
+      "stratum": "keep",
+      "split": "development"
+    },
+    {
+      "label_id": "L56",
+      "board": "greenhouse/figma",
+      "key": "5551532004",
+      "stratum": "fill",
+      "split": "development"
+    },
+    {
+      "label_id": "L57",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/d134caf2-907c-4c85-be2d-fad477d2b425",
+      "stratum": "reject",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L58",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/dbe79b89-e593-44b3-8aec-c667f7134445",
+      "stratum": "keep",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L59",
+      "board": "ashby/openai",
+      "key": "https://jobs.ashbyhq.com/openai/9d48e2e6-41a9-4a90-8b3b-6cc960e95c2f",
+      "stratum": "fill",
+      "split": "held-out"
+    },
+    {
+      "label_id": "L60",
+      "board": "greenhouse/stripe",
+      "key": "8175656",
+      "stratum": "fill",
+      "split": "development"
+    }
+  ]
+}

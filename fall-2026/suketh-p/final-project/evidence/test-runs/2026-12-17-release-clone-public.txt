@@ -1,0 +1,181 @@
+$ date '+%Y-%m-%d %H:%M:%S %Z'; sw_vers -productName; sw_vers -productVersion
+2026-12-17 23:37:32 EST
+macOS
+27.0.1
+exit=0
+
+$ export GIT_ALLOW_PROTOCOL=file   # git may read local copies only: no network
+exit=0
+
+$ git clone --depth 1 --filter=blob:none --sparse --branch final-project 'file://~/Desktop/Prompt Engineering/fork' fine-print   # the README's command, from the local repository instead of GitHub
+Cloning into 'fine-print'...
+warning: filtering not recognized by server, ignoring
+exit=0
+
+$ cd fine-print
+exit=0
+
+$ git sparse-checkout set fall-2026/suketh-p/final-project
+exit=0
+
+$ git remote set-url origin https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git   # the origin a GitHub clone has; packet_links matches links against it
+exit=0
+
+$ cd fall-2026/suketh-p/final-project
+exit=0
+
+$ git log -1 --format='%H %s'
+e8d1c030226e8b7b8b0ba474208894fbfdc24e02 docs(final): brief.md and Memo A no longer say the release decision waits
+exit=0
+
+$ git rev-parse --is-shallow-repository
+true
+exit=0
+
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+exit=0
+
+$ git ls-files | wc -l; du -sh .   # the files of the commit, and their size on disk
+     596
+7.0M	.
+exit=0
+
+$ ls runs/2026-12-13-capture-1 runs/2026-12-14-heldout-1 labels   # no raw/, no replies/, no LABEL-POSTINGS.html
+labels:
+conventions.json
+labels-template.tsv
+labels.tsv
+schema.json
+
+runs/2026-12-13-capture-1:
+results.md
+trace.json
+
+runs/2026-12-14-heldout-1:
+RESULTS.md
+replies-redacted
+results
+results.json
+trace.jsonl
+exit=0
+
+$ python3 -B -m unittest 2>&1 | tail -n 3
+Ran 454 tests in 7.483s
+
+OK
+exit=0
+
+$ python3.10 -B -m unittest 2>&1 | tail -n 3
+Ran 454 tests in 7.782s
+
+OK
+exit=0
+
+$ python3.13 -B -m unittest 2>&1 | tail -n 3
+Ran 454 tests in 7.795s
+
+OK
+exit=0
+
+$ python3.14 -B -m unittest 2>&1 | tail -n 3
+Ran 454 tests in 7.567s
+
+OK
+exit=0
+
+$ python3 -B -I scripts/check_carried.py | tail -n 1
+24 of 24 checks passed
+exit=0
+
+$ python3 -B -I checks/validate_packet.py packet
+structurally complete: yes
+human review: still required (the evidence, the authority behind each decision, and the understanding shown; Chapter 15)
+exit=0
+
+$ python3 -B -I checks/packet_links.py packet | tail -n 1
+links: 338 confirmed, 0 issues, 7 not opened
+exit=0
+
+$ python3 -B -I scripts/redact_replies.py --check
+redacted replies: 121 of 121 in place and matching; 0 compared with the saved replies, which are in the evidence bundle
+exit=0
+
+$ python3 -B -I scripts/make_simulated_replay.py --check
+simulated fixture: 17 of 17 files match what the script makes
+exit=0
+
+$ python3 -B -m fineprint run --run-id simulated-replay-1 --split development --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv   # README.md, "Replay from the public files (SIMULATED)"
+run simulated-replay-1 (development, replay): finished: every posting of the split has a result
+  postings: 3 in the split: 3 replayed
+  decisions: worth a look 1, ruled out 1, needs a person 1
+  replay of runs/simulated-1: same decisions: yes
+  evidence: runs/simulated-replay-1/RESULTS.md, runs/simulated-replay-1/results.json, runs/simulated-replay-1/trace.jsonl
+exit=0
+
+$ python3 -B -m fineprint run --run-id simulated-replay-1 --split development --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv   # the same run ID again: refused
+run simulated-replay-1 (development, replay): error: runs/simulated-replay-1 already exists; a run never replaces another run's evidence; nothing was read
+exit=1
+
+$ python3.10 -B -m fineprint run --run-id simulated-replay-2 --split development --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
+run simulated-replay-2 (development, replay): finished: every posting of the split has a result
+  postings: 3 in the split: 3 replayed
+  decisions: worth a look 1, ruled out 1, needs a person 1
+  replay of runs/simulated-1: same decisions: yes
+  evidence: runs/simulated-replay-2/RESULTS.md, runs/simulated-replay-2/results.json, runs/simulated-replay-2/trace.jsonl
+exit=0
+
+$ python3.13 -B -m fineprint run --run-id simulated-replay-3 --split development --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
+run simulated-replay-3 (development, replay): finished: every posting of the split has a result
+  postings: 3 in the split: 3 replayed
+  decisions: worth a look 1, ruled out 1, needs a person 1
+  replay of runs/simulated-1: same decisions: yes
+  evidence: runs/simulated-replay-3/RESULTS.md, runs/simulated-replay-3/results.json, runs/simulated-replay-3/trace.jsonl
+exit=0
+
+$ python3.14 -B -m fineprint run --run-id simulated-replay-4 --split development --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
+run simulated-replay-4 (development, replay): finished: every posting of the split has a result
+  postings: 3 in the split: 3 replayed
+  decisions: worth a look 1, ruled out 1, needs a person 1
+  replay of runs/simulated-1: same decisions: yes
+  evidence: runs/simulated-replay-4/RESULTS.md, runs/simulated-replay-4/results.json, runs/simulated-replay-4/trace.jsonl
+exit=0
+
+$ python3 -B -I scripts/check_bundle.py   # no bundle here
+bundle: 0 of 141 files in place and matching
+The evidence bundle is not in this folder. README.md, "Full replay needs the evidence bundle", says how to get it.
+exit=1
+
+$ python3 -B -m fineprint run --run-id my-replay-1 --split held-out --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv   # the real replay needs the bundle
+run my-replay-1 (held-out, replay): error: the capture runs/2026-12-13-capture-1 could not be read: [Errno 2] No such file or directory: '<project>/runs/2026-12-13-capture-1/raw/greenhouse-anthropic.body.gz'; nothing was read
+exit=1
+
+$ git status --short --untracked-files=all   # only the four SIMULATED replays' folders
+?? runs/simulated-replay-1/RESULTS.md
+?? runs/simulated-replay-1/results.json
+?? runs/simulated-replay-1/results/S1.json
+?? runs/simulated-replay-1/results/S2.json
+?? runs/simulated-replay-1/results/S3.json
+?? runs/simulated-replay-1/trace.jsonl
+?? runs/simulated-replay-2/RESULTS.md
+?? runs/simulated-replay-2/results.json
+?? runs/simulated-replay-2/results/S1.json
+?? runs/simulated-replay-2/results/S2.json
+?? runs/simulated-replay-2/results/S3.json
+?? runs/simulated-replay-2/trace.jsonl
+?? runs/simulated-replay-3/RESULTS.md
+?? runs/simulated-replay-3/results.json
+?? runs/simulated-replay-3/results/S1.json
+?? runs/simulated-replay-3/results/S2.json
+?? runs/simulated-replay-3/results/S3.json
+?? runs/simulated-replay-3/trace.jsonl
+?? runs/simulated-replay-4/RESULTS.md
+?? runs/simulated-replay-4/results.json
+?? runs/simulated-replay-4/results/S1.json
+?? runs/simulated-replay-4/results/S2.json
+?? runs/simulated-replay-4/results/S3.json
+?? runs/simulated-replay-4/trace.jsonl
+exit=0

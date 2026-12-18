@@ -1,0 +1,196 @@
+{
+ "cols": 118,
+ "rows": 29,
+ "type_s": 0.022,
+ "commands": [
+  {
+   "beat": "B1",
+   "command": "date '+%Y-%m-%d %H:%M %Z'",
+   "started": "2026-12-18 10:19:31 EST",
+   "exit": 0,
+   "seconds": 0.005
+  },
+  {
+   "beat": "B1",
+   "command": "git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print",
+   "started": "2026-12-18 10:19:31 EST",
+   "exit": 0,
+   "seconds": 0.643
+  },
+  {
+   "beat": "B1",
+   "command": "cd fine-print",
+   "started": "2026-12-18 10:19:31 EST",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "beat": "B1",
+   "command": "git sparse-checkout set fall-2026/suketh-p/final-project",
+   "started": "2026-12-18 10:19:31 EST",
+   "exit": 0,
+   "seconds": 0.488
+  },
+  {
+   "beat": "B1",
+   "command": "cd fall-2026/suketh-p/final-project",
+   "started": "2026-12-18 10:19:32 EST",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "beat": "B1",
+   "command": "git log -1 --format='%h %s'",
+   "started": "2026-12-18 10:19:32 EST",
+   "exit": 0,
+   "seconds": 0.014
+  },
+  {
+   "beat": "B1",
+   "command": "python3 -B -m unittest 2>&1 | tail -n 3",
+   "started": "2026-12-18 10:19:32 EST",
+   "exit": 0,
+   "seconds": 7.665
+  },
+  {
+   "beat": "B2",
+   "command": "grep -n -E '^(DEFAULT_BUDGET|EXITS) ' fineprint/loop.py",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.005
+  },
+  {
+   "beat": "B2",
+   "command": "sed -n '215,222p' fineprint/loop.py | nl -ba -v 215",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.005
+  },
+  {
+   "beat": "B2",
+   "command": "sed -n '251,262p' fineprint/loop.py | nl -ba -v 251",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.004
+  },
+  {
+   "beat": "B3",
+   "command": "grep -n -E '^ACTIONS ' fineprint/tools.py",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.004
+  },
+  {
+   "beat": "B3",
+   "command": "sed -n '20,23p' fineprint/tools.py | nl -ba -v 20",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.004
+  },
+  {
+   "beat": "B3",
+   "command": "grep -n -o 'PolicyDenied(\"[a-z-]*\"' fineprint/policy.py",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.003
+  },
+  {
+   "beat": "B4",
+   "command": "python3 -B -m fineprint run --split development --run-id simulated-replay-1 --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.097
+  },
+  {
+   "beat": "B4",
+   "command": "python3 -c 'import json; r=json.load(open(\"runs/simulated-replay-1/results/S1.json\")); [print(\"turn\", e[\"turn\"], [(c[\"category\"], \"ok\" if c[\"ok\"] else c[\"reasons\"][0][:44]) for c in e[\"checks\"]]) for e in r[\"trace\"]]'",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.016
+  },
+  {
+   "beat": "B5",
+   "command": "python3 -m zipfile -e ~/\"Desktop/Prompt Engineering/Assignment 11/private/Produtoor_Suketh_INFO7375_FinalProject_evidence-bundle.zip\" .",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.042
+  },
+  {
+   "beat": "B5",
+   "command": "python3 -B -I scripts/check_bundle.py | tail -n 1",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.028
+  },
+  {
+   "beat": "B5",
+   "command": "python3 -B -m fineprint run --split held-out --run-id my-replay-1 --replay runs/2026-12-14-heldout-1 --labels labels/labels.tsv",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.391
+  },
+  {
+   "beat": "B5",
+   "command": "python3 -B -m fineprint score --run runs/my-replay-1 --labels labels/labels.tsv --deliberate runs/2026-12-14-deliberate-1 --out eval/my-report.md",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.245
+  },
+  {
+   "beat": "B5",
+   "command": "python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id my-deliberate-1 | head -n 1",
+   "started": "2026-12-18 10:19:40 EST",
+   "exit": 0,
+   "seconds": 0.332
+  },
+  {
+   "beat": "B6",
+   "command": "python3 -B -m fineprint controlled-failure --run-id my-cf-1 --posting eval/controlled-failure/posting.json --reply eval/controlled-failure/planted-reply.json --label eval/controlled-failure/student-label.tsv | grep -E 'Decision|Flag: pref|Scorer' | sed -E 's/ in eval[^)]*\\)//'",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.095
+  },
+  {
+   "beat": "B6",
+   "command": "grep -E 'Decision|Scorer' runs/2026-12-14-cf-1/SUMMARY.md | sed -E 's/ in eval[^)]*\\)//'",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.005
+  },
+  {
+   "beat": "B7",
+   "command": "grep -n -E '^(SOLE_APPROVER|MAX_POSTINGS|EXPIRY|OPEN_STATUS_MAX_AGE) ' fineprint/gate.py",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.004
+  },
+  {
+   "beat": "B7",
+   "command": "python3 -B -m fineprint review --proposal proposals/2026-12-17-open-2-p1.json | grep '^SHA-256 of this page'",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.091
+  },
+  {
+   "beat": "B7",
+   "command": "grep -h 'accepted at' evidence/live/2026-12-17-open-2-gate-console.txt",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.005
+  },
+  {
+   "beat": "B7",
+   "command": "python3 -c 'import json; [print(d[\"proposal_id\"], d[\"fingerprint\"][:16], \"accepted:\", d[\"accepted\"]) for d in map(json.loads, open(\"proposals/decisions.jsonl\"))]'",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.015
+  },
+  {
+   "beat": "B7",
+   "command": "python3 -B -m unittest -v tests.test_fp_gate 2>&1 | grep -E 'fingerprint_differs|wrong_approver|24_hours|^Ran|^OK' | sed -E 's/ \\(.*\\)//'",
+   "started": "2026-12-18 10:19:41 EST",
+   "exit": 0,
+   "seconds": 0.066
+  }
+ ]
+}

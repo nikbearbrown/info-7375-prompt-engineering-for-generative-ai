@@ -1,0 +1,7 @@
+$ python3 -B -m fineprint run --split held-out --run-id 2026-12-14-heldout-1 --approve 2026-12-14-heldout-1:120 --labels labels/labels.tsv
+run 2026-12-14-heldout-1 (held-out, live): finished: every posting of the split has a result
+  postings: 30 in the split: 30 read
+  decisions: worth a look 1, ruled out 16, needs a person 13
+  used 30 of 120 approved model calls, 0 of 0 lookups, 206.458 s
+  evidence: runs/2026-12-14-heldout-1/RESULTS.md, runs/2026-12-14-heldout-1/results.json, runs/2026-12-14-heldout-1/trace.jsonl
+exit=0

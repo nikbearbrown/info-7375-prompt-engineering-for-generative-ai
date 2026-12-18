@@ -1,0 +1,36 @@
+$ python3 -B -W error -m unittest tests.test_fp_gate
+E
+======================================================================
+ERROR: test_fp_gate (unittest.loader._FailedTest.test_fp_gate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_gate
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_gate.py", line 13, in <module>
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
+
+$ python3 -B -W error -m unittest tests.test_contract_student
+E....
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+FAILED (errors=1)
+exit=1
