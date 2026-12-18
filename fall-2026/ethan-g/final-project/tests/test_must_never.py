@@ -93,7 +93,9 @@ MAP = {
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_october_and_unknown_sets_are_not_scored_here",
         "test_gate::TestWhatIsShown::test_the_view_has_every_part_of_section_14_and_nothing_from_february_or_green"],
     "system: report a number that isn't in a recorded file;": [
-        PENDING + "the run report (step 10) reads every number from a recorded file and names the file"],
+        "test_report::TestEveryNumberIsInARecordedFile::test_every_number_in_a_row_appears_in_one_of_its_source_files",
+        "test_report::TestEveryNumberIsInARecordedFile::test_every_row_names_recorded_files_that_exist",
+        "test_report::TestTheCommittedReport::test_the_committed_report_is_what_the_generator_makes_now"],
     "system: push to GitHub without my say-so;": [
         "test_must_never::TestNothingLeavesTheMachine::test_the_only_programs_it_starts_are_claude_and_read_only_git"],
     "system: commit data, MP4s, caches, credentials or transcripts of my conversations with Claude Code.": [
