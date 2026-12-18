@@ -232,3 +232,17 @@ three audit predictions before any review; run the held-out evaluation once.
 - I opened `fixtures/heldout/mailbox.json` and `expected.json`, read the 16 emails and their
   expected outcomes, and found nothing wrong: "held-out OK". This check came after the code was
   written (planned for before), but before the held-out evaluation was run.
+
+---
+
+## 2026-12-18 (evening) — Reviewer run
+
+**What happened:**
+- Claude started a separate read-only Claude agent as the reviewer. It returned 17 findings, one
+  rated high: a tool call for one message can act on a different message (F1). Saved unedited in
+  `evidence/14`.
+- Claude had told me the reviewer could not see my predictions. That was wrong: the reviewer could
+  read `packet/audit-note.md`, and two findings mention the predictions. Disclosed in evidence/14.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU

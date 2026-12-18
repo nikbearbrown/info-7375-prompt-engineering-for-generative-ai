@@ -16,6 +16,10 @@ them below.
 3. The reviewer will notice that if someone deletes the `state/` folder, `sentIds` is wiped out too.
    Without `sentIds`, the agent cannot stop duplicate sends.
 
-## Review — PENDING
-Read-only reviewer run, findings judged genuine or false positive, revise / defend / acknowledge,
-and the Gap Account: not done yet.
+## Review
+The read-only reviewer ran on 2026-12-18, after the predictions above were committed. Its raw
+report (17 findings) is [evidence/14-audit-reviewer-report.md](../evidence/14-audit-reviewer-report.md).
+The reviewer could read this file, so it could see the predictions (disclosed there).
+
+**My judgment of each finding (genuine / false positive; revise / defend / acknowledge): PENDING.**
+**Predictions vs findings, and the Gap Account: PENDING.**
