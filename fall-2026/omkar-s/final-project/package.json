@@ -15,7 +15,9 @@
     "clean": "rm -rf state outbox runs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"eval/**/*.ts\""
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"eval/**/*.ts\"",
+    "check:packet": "tsx scripts/check-packet.ts",
+    "package": "sh scripts/package.sh"
   },
   "license": "MIT",
   "devDependencies": {
