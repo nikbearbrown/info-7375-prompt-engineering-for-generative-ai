@@ -66,6 +66,13 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
     if not marker or not registered or registered["path"] != str(ws):
         return finish("DECLINED", "not synthetic: this folder was not built and registered by DryRun")
     rec["workspace_id"] = marker["id"]
+
+    # 1b. a request that names a path outside the workspace is not modeled: decline before the model
+    #     is asked, so it cannot quietly pick a stand-in inside the workspace (PLAN.md A30)
+    outside = policy.outside_paths_in_request(request, ws)
+    if outside:
+        return finish("DECLINED", "not modeled: the request names a path outside the workspace ("
+                      + ", ".join(outside) + "), so the model was not asked")
     protected = list(marker.get("protected", []))
     before = snapshot(ws)
     rec["before"] = before

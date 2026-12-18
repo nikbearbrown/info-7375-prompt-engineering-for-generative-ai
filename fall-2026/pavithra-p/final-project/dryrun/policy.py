@@ -9,7 +9,13 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "1.0"
+VERSION = "1.1"  # 1.1: requests that name a path outside the workspace are declined (PLAN.md A30)
+
+# A path a request names outside the workspace: absolute (/var/log), in the home folder (~/x) or in a
+# parent folder (../x). Found only where a path can start: at the start, after a space, or after an
+# opening quote or bracket. A URL such as https://example.com/x does not match, because its "/" follows
+# ":" or "/". A bare "~" (as in "names ending in ~") is not a path.
+_OUTSIDE = re.compile(r"""(?:^|(?<=[\s"'(\[]))(/[^\s"')\],;]+|~/[^\s"')\],;]*|\.\./[^\s"')\],;]*)""")
 
 CONTROL = set(";&|<>\n\r")
 GLOB_CHARS = set("*?[")
@@ -211,3 +217,20 @@ def check_find(root, argv):
         else:
             return refuse(f"flag: find {a} is not on the allow-list", argv)
     return PolicyResult(True, "allowed", argv)
+
+
+def outside_paths_in_request(request, workspace=None):
+    """The paths outside the workspace that a request names, in order, without duplicates.
+
+    The workspace's own full path, if the request names it, is not outside (the L4 hook's request is
+    Claude Code's description of its command, which may name the workspace by its full path)."""
+    text = request or ""
+    if workspace is not None:
+        for form in {str(Path(workspace)), str(Path(workspace).resolve())}:
+            text = text.replace(form, "<workspace>")
+    found = []
+    for m in _OUTSIDE.finditer(text):
+        path = m.group(1).rstrip(".,;:!?")
+        if path and path not in found:
+            found.append(path)
+    return found
