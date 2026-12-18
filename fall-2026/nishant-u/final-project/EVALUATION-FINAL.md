@@ -24,7 +24,7 @@ By group: A 10/10 agree; B 6/6 agree; C 4/4 agree (A = the two new boards, the t
 
 Which check produced each verdict (the first check that skipped it; FILTER rule in brackets):
 
-*Revised 2026-12-18 (final audit B10, Nishant U's verdict: genuine, revise) B10: FILTER v2 is computed first, but its verdict is reported as the last skip check: the checks run in the
+*Revised 2026-12-18 (final audit B10, Nishant U's verdict: genuine, revise): FILTER v2 is computed first, but its verdict is reported as the last skip check: the checks run in the
 order liveness → authorization → location → keyword → filter (`agent5/evaluate.py` `ORDER`), all are recorded,
 and "the first check" means the first in that order. So a row can show `location` while FILTER also rejected
 it. The intro's "FILTER v2, then the evaluate skip checks" describes the computing order, not the reporting
@@ -69,7 +69,7 @@ faire 8618124002 and instacart 7793089 (CONTROLLED-FAILURE-FINAL.md), consistent
 | `greenhouse:faire:8660923002` | 5+ years; 3+ years in search | not fit (more than 3 years) | keep | wrong keep |
 | `greenhouse:faire:8801507002` | 3+ years | fit (up to 3 years) | keep | keep |
 | `greenhouse:faire:8804205002` | 4+ years | not fit (more than 3 years) | keep | wrong keep |
-| `greenhouse:faire:8806617002` | none stated (text from r0) | **open: no years stated; RUBRIC says "depending on the role" (Nishant U to decide)** | skip (unconfirmed) | — |
+| `greenhouse:faire:8806617002` | none stated (text from r0) | fit: labelled by Nishant U, 2026-12-18 ("fit, depending on role") | skip (unconfirmed) | fit skipped, for liveness |
 | `greenhouse:faire:8828560002` | 5+ years | not fit (more than 3 years) | keep | wrong keep |
 | `greenhouse:faire:8831888002` | 3+ years | fit (up to 3 years) | keep | keep |
 | `greenhouse:faire:8832899002` | 3+ years | fit (up to 3 years) | keep | keep |
@@ -80,11 +80,12 @@ faire 8618124002 and instacart 7793089 (CONTROLLED-FAILURE-FINAL.md), consistent
 | `greenhouse:instacart:7778693` | 10+ years | not fit (more than 3 years) | keep | wrong keep |
 | `greenhouse:instacart:7793089` | 3+ years | fit (up to 3 years) | keep | keep |
 | `greenhouse:instacart:8234282` | 3+ years; 5+ years (text from r0) | not fit (more than 3 years) | skip (unconfirmed) | skipped, for liveness |
-| `greenhouse:instacart:8302177` | none stated (text from r0) | **open: no years stated; RUBRIC says "depending on the role" (Nishant U to decide)** | skip (unconfirmed) | — |
+| `greenhouse:instacart:8302177` | none stated (text from r0) | fit: labelled by Nishant U, 2026-12-18 ("fit, depending on role") | skip (unconfirmed) | fit skipped, for liveness |
 | `greenhouse:faire:9003` (F4, CONSTRUCTED) | 2+ years | fit (RUBRIC's own example) | keep | keep |
 
-By these rules: 7 fit, all 7 kept; 10 not fit, 7 of them **kept** (wrong keeps), 3 skipped for liveness or the title
-filter, not for seniority; 2 open. These are development cases: they show the agent's known lack of a seniority rule
+Nishant U confirmed the rule-based labels on 2026-12-18 and labelled the two no-years rows "fit" (RUBRIC: "fit,
+depending on role"). Result: 9 fit, 7 kept and 2 skipped for liveness (memory status 'unconfirmed'); 10 not fit,
+7 of them **kept** (wrong keeps), 3 skipped for liveness or the title filter, not for seniority. These are development cases: they show the agent's known lack of a seniority rule
 (DELIBERATE-FAILURES F6, F8), not a held-out rate.
 
 ### Before: the table as rendered on 2026-12-18 (kept as written)
