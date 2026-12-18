@@ -19,6 +19,10 @@ The posting that plays "closed", `greenhouse:instacart:7793089`, was chosen by N
 | `fresh-check/r8-SIMULATED-report.md` | that run's report |
 | `fresh-check/propose-SIMULATED.txt`, `fresh-check/2026-12-18-r8-SIMULATED-44ede6c26069.json` | the proposal from it: 15 entries, instacart 7793089 not among them |
 | `recovery/d-2026-12-18-01-SIMULATED.json` | **SIMULATED recovery decision**, copied unchanged from the snapshot: Nishant U approved on the review page (snapshot root, `--budget 1`) the batch `greenhouse:faire:8618124002`, fingerprint `f6dbd340…`, at 2026-12-18T04:57:43Z. It is an approval inside the simulation, not a real shortlist decision |
+| `recovery/recheck-replay/` | `python -m agent5.replay_fallback --budget 1 --nothing-gone` (added test-first, commits `6a898771`, `3d267dd0`): faire 8618124002 answered unchanged as a per-job 200. Its LABEL says "fetched 2026-12-18T04:50:44": that is when the SIMULATED replay run saved the body; the content is the 2026-12-12 Faire list |
+| `recovery/apply-recovery-SIMULATED.txt` | `python -m agent5 --root runs/scratch-cf-fallback apply --decision d-2026-12-18-01-SIMULATED --recheck-replay …`: **approved**, exit 0, at 04:59:51Z |
+| `recovery/outcomes-recovery-SIMULATED-last-line.jsonl` | the line that apply appended to the **snapshot's** `approved/outcomes.jsonl`: 1 replayed check, `same`, `ok: true` |
+| `recovery/d-2026-12-18-01-SIMULATED.md` | the shortlist that apply wrote **in the snapshot**, copied unchanged. **SIMULATED:** its text comes from the agent's template and does not itself say SIMULATED; it is not a real shortlist (the real one is `approved/d-2026-12-17-01.md`) |
 
 Not committed: `02-greenhouse-instacart-SIMULATED.body` (1.1 MB), the saved r7 Instacart list with job
 7793089 removed. `sim_fresh_check.py` regenerates it from `runs/2026-12-12-r7-live/W-GH/raw/02-greenhouse-instacart.body`.
