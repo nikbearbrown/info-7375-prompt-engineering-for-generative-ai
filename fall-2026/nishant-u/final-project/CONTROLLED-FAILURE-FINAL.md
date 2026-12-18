@@ -157,5 +157,14 @@ check works on a replayed 404. It is not evidence that any posting closed.
 
 ## Results (written after the trigger)
 
-**TO BE WRITTEN BY NISHANT** (with records Claude Code can help collect): what ran, what printed, which
-check caught it, prediction vs actual, and the recovery.
+### The real trigger (live, 2026-12-18 04:46:21Z)
+
+Nishant U ran `python -m agent5 apply --decision d-2026-12-17-01 --live` in Git Bash. **Outcome: `approved`.**
+Both postings were live, and `approved/d-2026-12-17-01.md` was written. **The prediction ("at least one will
+have closed") was wrong.** The live re-check worked on real data: 2 per-job GETs (W-GH `check` 2, no retry,
+no Ashby request, 0.344 s), both HTTP 200, both `result: same`, `changed: []`, no `note`. So the title,
+location and text were compared, and the live per-job text matched the saved Dec 12 text. No false
+"changed" alarm. Records (commit `bc15696e`): `runs/2026-12-18-controlled-failure/apply-live.txt`,
+`approved/d-2026-12-17-01.md`, the last line of `approved/outcomes.jsonl`.
+
+**The real trigger did not produce the failure.** Anything below that shows a refusal is SIMULATED.
