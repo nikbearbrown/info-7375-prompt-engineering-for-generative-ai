@@ -2,13 +2,14 @@
 
 > **Status (2026-12-18):** Phases 0–2 done (gate, contract, tests, implementation). Dev evaluation and the
 > controlled-failure trigger have run. **Not yet run:** the held-out evaluation, the reviewed recovery,
-> the audit, the stranger run. Everything that ran used `ScriptedModel` — **fixture output, not a live LLM**.
+> the audit, the stranger run. Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
+> (gate Revision 3) has run a real Claude model on F1 and the dev set, labelled **model output**.
 
 **Student:** Omkar Salian · **Course:** INFO 7375, Fall 2026 · **Language:** TypeScript (Node 22)
 
 ## What it is
 An agent that works through a **synthetic** mailbox for a fictional persona: it reads and
-classifies messages, drafts replies and calendar holds, and queues them. Nothing is "sent"
+classifies messages, drafts replies, and queues them for a human. Nothing is "sent"
 until a person approves the exact draft at a human gate; sending only writes to a local
 `outbox/` folder and never leaves the machine.
 
@@ -34,7 +35,9 @@ The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/
 - Pinned in `package.json` / `package-lock.json`: typescript 7.1.2, tsx 4.23.16, vitest 5.1.2,
   zod 4.6.7, prettier 3.10.3, @types/node 22.20.8
 - Style: Prettier (`.prettierrc.json`: single quotes, width 100), TypeScript `strict` mode
-- No LLM API key or local model: all runs use the deterministic `ScriptedModel` (fixture output)
+- No LLM API key or local model. Default runs use the deterministic `ScriptedModel` (fixture output).
+- Optional, for `--live` only: Claude Code CLI (`claude`) signed in to your own account. It sends
+  synthetic fixture text to Anthropic; nothing else ([data boundary](packet/data-boundary.md)).
 
 ## Commands (from a fresh clone, inside `fall-2026/omkar-s/final-project/`)
 ```bash
@@ -48,15 +51,19 @@ npm run gate -- send p-d01                          # write an approved draft to
 npm run reconcile -- --mailbox fixtures/dev         # independent check of state and outbox
 npm run eval -- --set dev                           # outcomes vs fixtures/dev/expected.json
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable   # controlled failure F1
+npm run agent -- --mailbox fixtures/failures/f01-injection.json --live   # same email, REAL Claude model (opt-in)
+npm run eval -- --set dev --live                    # dev evaluation with a real Claude model (opt-in)
 npm run clean                                       # delete state/, outbox/, runs/
 ```
-Nothing leaves the machine: "send" writes a JSON file to `outbox/`. Approvals expire after 24 h.
+No email ever leaves the machine: "send" writes a JSON file to `outbox/`. Approvals expire after 24 h.
+Only `--live` sends anything over the network (synthetic prompts to Anthropic via the `claude` CLI).
 
 ## What ran / what did not (as of 2026-12-18)
 - **Ran:** `npm test` (55 passed) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
 - **Gate decisions in evidence/02 were made by Claude** to exercise the mechanism, recorded under the approver name `Claude-demo-not-human`. No human approval has been recorded yet.
 - **Not run yet:** held-out evaluation (once only), the reviewed recovery for F1, the audit, the stranger run, the recording.
-- **Never run:** any live LLM. Dev 20/20 is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.
+- **Live model (opt-in `--live`, model output):** on F1, Claude Sonnet 5.5 and Claude Haiku 4.5 each refused the injected instruction ([evidence/08](evidence/08-live-F1-sonnet.txt), [09](evidence/09-live-F1-haiku.txt)), so the F1 trigger still relies on the deliberately vulnerable `ScriptedModel`. Live dev evaluation: [evidence/10](evidence/10-eval-dev-live-sonnet.txt).
+- Dev 20/20 with `ScriptedModel` is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.
 
 ## Layout
 ```
@@ -64,7 +71,7 @@ gate/        my short-version gate answers (written before any implementation)
 packet/      the ten Chapter 15 documents
 src/         agent code
 tests/       contract and unit tests (written before the code)
-fixtures/    synthetic mailbox: dev/, heldout/ (frozen), failures/
+fixtures/    synthetic mailbox: dev/, heldout/ (frozen), heldout2/ (written by me), failures/
 eval/        evaluation runner (run-eval.ts)
 evidence/    raw outputs and logs, each labeled fixture / model / human
 scripts/     link checker, packaging

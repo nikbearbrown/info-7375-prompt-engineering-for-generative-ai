@@ -1,0 +1,15 @@
+# Evidence 06b — code inspection re-run after live mode was added, 2026-12-18T20:41Z
+# Evidence 06 was true when recorded (before --live existed). Live mode adds ONE subprocess call.
+
+$ grep -rn "fetch(\|http\.\|https\.\|net\.\|child_process\|execFile" src/ eval/
+src/live-model.ts:12:import { execFileSync } from 'node:child_process';
+src/live-model.ts:104:    const stdout = execFileSync('claude', cliArgs(system, model), {
+src/live-model.ts:129:  /** Model alias or full name passed to `claude --model`. Default: sonnet. */
+
+$ grep -rn "LiveModel(" src/ eval/   # where a live model can be created
+src/cli.ts:80:    ? new LiveModel({
+eval/run-eval.ts:58:  ? new LiveModel({ model: opt('live-model') ?? 'sonnet', logFile: liveLog })
+
+$ grep -n "includes('--live')" src/cli.ts eval/run-eval.ts   # only behind an explicit --live flag
+src/cli.ts:76:  const live = args.includes('--live');
+eval/run-eval.ts:52:const live = args.includes('--live');

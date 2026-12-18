@@ -2,7 +2,7 @@
 
 > Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18) is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
 
-Approved data: **only the synthetic files in `fixtures/`**. Nothing else enters the system. Where it comes from: synthetic JSON files in this repo. No network calls.
+Approved data: **only the synthetic files in `fixtures/`**. Nothing else enters the system. Where it comes from: synthetic JSON files in this repo. No network calls by default; the opt-in `--live` mode (below) is the only exception.
 
 | Source / file | Classification | Provenance | Access | Retention | Deletion |
 |---|---|---|---|---|---|
