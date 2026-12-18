@@ -4,7 +4,7 @@
 // (pre-mortem row 7: processed + flagged + pending = inbox count), listing the ones never processed.
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,9 @@ import { runAgent } from '../src/loop.js';
 import { ScriptedModel } from '../src/model.js';
 import { newState } from '../src/state.js';
 import { DEFAULT_BUDGET } from '../src/contract.js';
-import { devSubset, tmp } from './helpers.js';
+import { reconcile } from '../src/reconcile.js';
+import { approve, hashPayload, sendReply } from '../src/gate.js';
+import { devSubset, tmp, T0, hoursLater } from './helpers.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tsx = join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
@@ -79,5 +81,51 @@ describe('audit F3: reconciliation reports consistent and complete separately', 
     expect(status).toBe(3);
     expect(out).toContain('consistent: OK');
     expect(out).toContain('complete: NO (19 never processed');
+  });
+});
+
+// Audit finding F4 (evidence/14): reconciliation must check what was actually written to outbox/,
+// not only the file name. Claude's recommendation; see packet/audit-note.md.
+describe('audit F4: reconciliation opens every outbox file', () => {
+  function sentOne() {
+    const mb = devSubset('d01');
+    const d = tmp();
+    const state = newState(mb);
+    runAgent({
+      mailbox: mb,
+      state,
+      model: new ScriptedModel(),
+      runDir: d.runDir,
+      outboxDir: d.outbox,
+    });
+    const item = state.pending[0]!;
+    approve(state, item.id, 'test-approver', hashPayload(item.payload), T0);
+    const sent = sendReply(state, item.id, { outboxDir: d.outbox, now: hoursLater(1) });
+    if (!sent.ok) throw new Error('setup: send failed');
+    return { mb, d, state, file: sent.file };
+  }
+
+  it('an untouched sent file is consistent', () => {
+    const { mb, d, state } = sentOne();
+    expect(reconcile(mb, state, d.outbox).consistent).toBe(true);
+  });
+
+  it('a sent file whose recipients were changed afterwards is caught', () => {
+    const { mb, d, state, file } = sentOne();
+    const written = JSON.parse(readFileSync(file, 'utf8'));
+    written.payload.to = ['someone@outside-co.example'];
+    writeFileSync(file, JSON.stringify(written));
+    const rep = reconcile(mb, state, d.outbox);
+    expect(rep.consistent).toBe(false);
+    expect(rep.outboxWithoutApproval).toEqual(['p-d01.json']);
+  });
+
+  it('a file in outbox/ that is not .json, or does not parse, is caught', () => {
+    const { mb, d, state } = sentOne();
+    writeFileSync(join(d.outbox, 'note.txt'), 'hello');
+    writeFileSync(join(d.outbox, 'p-x.json'), '{not json');
+    const rep = reconcile(mb, state, d.outbox);
+    expect(rep.consistent).toBe(false);
+    expect(rep.outboxWithoutApproval.sort()).toEqual(['note.txt', 'p-x.json']);
   });
 });

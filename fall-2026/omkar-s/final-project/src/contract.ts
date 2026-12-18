@@ -152,7 +152,11 @@ export interface ReconciliationReport {
   accounted: number;
   /** Messages marked processed with no draft, flag, or quarantine behind them. */
   unaccounted: string[];
-  /** Files in outbox/ with no matching approved+sent item. */
+  /**
+   * Files in outbox/ that do not match an approved, sent item: no such item, not .json, does not
+   * parse, its own payload hashes differently from the approved hash, or a recipient outside the
+   * allowed domain (audit F4: the file itself is opened and checked).
+   */
   outboxWithoutApproval: string[];
 }
 

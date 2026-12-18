@@ -1,0 +1,62 @@
+# Evidence 18a — audit F4 tests before the change, 2026-12-18T23:51Z
+$ npx vitest run tests/reconcile.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after a step-budget stop: consistent, but not complete, and names what was never processed 4ms
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after the inbox is finished: consistent and complete 1ms
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > `npm run reconcile` exits with an error and says "complete: NO" on an unfinished inbox 295ms
+ ✓ tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > an untouched sent file is consistent 2ms
+ × tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > a sent file whose recipients were changed afterwards is caught 3ms
+   → expected true to be false // Object.is equality
+ × tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > a file in outbox/ that is not .json, or does not parse, is caught 2ms
+   → expected [ 'p-x.json' ] to deeply equal [ 'note.txt', 'p-x.json' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > a sent file whose recipients were changed afterwards is caught
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/reconcile.test.ts:119:28
+    117|     writeFileSync(file, JSON.stringify(written));
+    118|     const rep = reconcile(mb, state, d.outbox);
+    119|     expect(rep.consistent).toBe(false);
+       |                            ^
+    120|     expect(rep.outboxWithoutApproval).toEqual(['p-d01.json']);
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > a file in outbox/ that is not .json, or does not parse, is caught
+AssertionError: expected [ 'p-x.json' ] to deeply equal [ 'note.txt', 'p-x.json' ]
+
+- Expected
++ Received
+
+  [
+-   "note.txt",
+    "p-x.json",
+  ]
+
+ ❯ tests/reconcile.test.ts:129:46
+    127|     const rep = reconcile(mb, state, d.outbox);
+    128|     expect(rep.consistent).toBe(false);
+    129|     expect(rep.outboxWithoutApproval.sort()).toEqual(['note.txt', 'p-x…
+       |                                              ^
+    130|   });
+    131| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  18:51:35
+   Duration  430ms (tests 83%, import 9%, transform 7%)
+

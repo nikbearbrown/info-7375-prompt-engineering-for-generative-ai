@@ -1,9 +1,11 @@
 // End-of-run reconciliation (pre-mortem row 7: misleading success). It does not trust the run's
 // claim: every processed outcome must have evidence of its own in state, and every outbox file
 // must match an approved, sent item whose hash still matches.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { checkRecipients } from './policy.js';
 import { hashPayload } from './gate.js';
-import type { AgentState, Mailbox, ReconciliationReport } from './contract.js';
+import type { AgentState, DraftPayload, Mailbox, ReconciliationReport } from './contract.js';
 
 function hasEvidence(state: AgentState, messageId: string): boolean {
   const rec = state.processed[messageId];
@@ -22,6 +24,32 @@ function hasEvidence(state: AgentState, messageId: string): boolean {
   }
 }
 
+function outboxFileMatchesApproval(
+  mailbox: Mailbox,
+  state: AgentState,
+  outboxDir: string,
+  file: string,
+): boolean {
+  if (!file.endsWith('.json')) return false;
+  const itemId = file.replace(/\.json$/, '');
+  const item = state.pending.find((p) => p.id === itemId);
+  if (!item || !state.sentIds.includes(itemId) || item.status !== 'sent' || !item.approval) {
+    return false;
+  }
+  let written: { itemId?: unknown; payload?: DraftPayload };
+  try {
+    written = JSON.parse(readFileSync(join(outboxDir, file), 'utf8')) as typeof written;
+  } catch {
+    return false;
+  }
+  const p = written.payload;
+  if (written.itemId !== itemId || !p || !Array.isArray(p.to) || !Array.isArray(p.cc)) return false;
+  return (
+    hashPayload(p) === item.approval.hash &&
+    checkRecipients([...p.to, ...p.cc], mailbox.allowedDomains).ok
+  );
+}
+
 export function reconcile(
   mailbox: Mailbox,
   state: AgentState,
@@ -32,20 +60,12 @@ export function reconcile(
     .filter((id) => Object.hasOwn(state.processed, id));
   const unaccounted = processedIds.filter((id) => !hasEvidence(state, id));
 
-  const files = existsSync(outboxDir)
-    ? readdirSync(outboxDir).filter((f) => f.endsWith('.json'))
-    : [];
-  const outboxWithoutApproval = files.filter((f) => {
-    const itemId = f.replace(/\.json$/, '');
-    const item = state.pending.find((p) => p.id === itemId);
-    return !(
-      item &&
-      state.sentIds.includes(itemId) &&
-      item.status === 'sent' &&
-      item.approval &&
-      item.approval.hash === hashPayload(item.payload)
-    );
-  });
+  // Audit F4: open every file in outbox/ and check what was actually written against what was
+  // approved: the hash is recomputed from the file's own payload, and its recipients are re-checked.
+  const files = existsSync(outboxDir) ? readdirSync(outboxDir) : [];
+  const outboxWithoutApproval = files.filter(
+    (f) => !outboxFileMatchesApproval(mailbox, state, outboxDir, f),
+  );
 
   // Audit F3: report the two questions separately. A step-budget stop is consistent but not complete.
   const consistent = unaccounted.length === 0 && outboxWithoutApproval.length === 0;
