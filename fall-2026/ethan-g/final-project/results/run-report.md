@@ -42,6 +42,7 @@ Every number below is read from a recorded file, named in the row's last column 
 |---|---|---|---|---|
 | 2026-12-17_214645_final-2 | yellow | interrupted: no stop reason recorded (see the commit that added it) | 0 | `runs/2026-12-17_214645_final-2/state.json` |
 | 2026-12-17_222151_green | green | interrupted: no stop reason recorded (see the commit that added it) | 1 | `runs/2026-12-17_222151_green/state.json` |
+| 2026-12-18_044744_yellow-v2-3 | yellow | interrupted: no stop reason recorded (see the commit that added it) | 0 | `runs/2026-12-18_044744_yellow-v2-3/state.json` |
 
 ## After approval: frozen sets scored once, the diagnosis, the extras
 
@@ -51,6 +52,7 @@ Every number below is read from a recorded file, named in the row's last column 
 | yellow-2025-02 diagnosis (after the score, not a new score) | row 2192 | trip_distance trip_distance_plausible_max (value 1702.33) | tpep_pickup_datetime 2025-02-04T11:13:17, tpep_dropoff_datetime 2025-02-04T11:42:33, passenger_count 1, trip_distance 1702.33, fare_amount 38.7 | `approved/2026-12-17_202751_controlled-failure-rerun/diagnosis-yellow-2025-02.json` |
 | yellow-2025-02 extras (chosen by Claude) | 16/16 caught | good rows flagged: 1 | proposed 2026-12-17T21:54:48-05:00 | `approved/2026-12-17_202751_controlled-failure-rerun/extras-yellow-2025-02.json` |
 | yellow-2026-10 extras (chosen by Claude) | 16/16 caught | good rows flagged: 0 | proposed 2026-12-17T21:53:26-05:00 | `approved/2026-12-17_202751_controlled-failure-rerun/extras-yellow-2026-10.json` |
+| yellow-2026-06-v2 (approved checks) | 5/5 caught | good rows flagged: 0 | scored 2026-12-18T04:47:22-05:00 | `approved/2026-12-18_043719_yellow-v2-2/heldout-yellow-2026-06-v2.json` |
 
 ## Gate decisions (made in Ethan's own terminal)
 
