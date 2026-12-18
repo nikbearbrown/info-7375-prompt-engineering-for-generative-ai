@@ -270,8 +270,102 @@ def scrub(text, run_dir=None):
             tokens.append(token)
     return " ".join(tokens)
 
+#: Which prompt a run was built with.  Versioned because the worked example
+#: below was changed for a measured reason, and the two versions have to stay
+#: comparable: a prompt edited in place makes every earlier run
+#: unreproducible and every comparison between them meaningless.
+#:
+#: P-1  the original.  Its conclude example carried a thought -- "the cache
+#:      TTL change in the last deploy fits the symptom and the timing" --
+#:      which is a plausible diagnosis for the cache family of scenarios and
+#:      names "the last deploy".  Its single action was revert_deploy.
+#: P-2  the example teaches SHAPE and nothing else.  Both thoughts are
+#:      content-free, and one conclude example is shown per declared action
+#:      so that no single action is the one the prompt demonstrates.
+#:
+#: See docs/PROMPT-VERSIONS.md.  The default stays P-1 until the comparison
+#: has been run: moving the default first would mean every arm already
+#: measured was measured against a prompt no longer in the file.
+PROMPT_VERSIONS = ("P-1", "P-2")
+DEFAULT_PROMPT_VERSION = "P-1"
+PROMPT_VERSION_ENV = "TRACECASE_PROMPT_VERSION"
+
+#: What a target looks like, per action kind.  The ACTION NAMES are read from
+#: the gate's own declaration (as the action vocabulary already is), so the
+#: example cannot come to show something the gate would refuse.
+TARGET_PHRASE = {
+    "deploy_id": "a deploy id from the evidence above",
+    "service": "a service name from the listing above",
+}
+
+
+def resolve_prompt_version(requested=None):
+    """Which worked example to build.  Explicit beats environment beats default."""
+    value = requested or os.environ.get(PROMPT_VERSION_ENV) or DEFAULT_PROMPT_VERSION
+    value = str(value).strip().upper()
+    if value not in PROMPT_VERSIONS:
+        raise ValueError(
+            "unknown prompt version %r; expected one of %s"
+            % (value, ", ".join(PROMPT_VERSIONS))
+        )
+    return value
+
+
+def _worked_example(cite, prompt_version):
+    """The conclude and abstain examples, for one prompt version.
+
+    P-1 is reproduced here character for character.  It is not kept out of
+    sentiment: nine of the eleven selected development runs were produced
+    under it, and a prompt version you cannot rebuild is a baseline you
+    cannot compare against.
+    """
+    if prompt_version == "P-1":
+        return [
+            '  {"thought": "the cache TTL change in the last deploy fits the',
+            '      symptom and the timing", "conclude": {',
+            '     "diagnosis": "one sentence naming the cause",',
+            '     "claims": [{"text": "one assertion", "cites": ["%s"]}],' % cite,
+            '     "action": {"name": "revert_deploy", "target": "a real id from',
+            '                the evidence above", "params": {}}}}',
+            '  {"thought": "nothing here links any deploy to the symptom",',
+            '      "abstain": {"reason": "what is missing"}}',
+        ]
+
+    # P-2.  Every slot in the example is a placeholder, the thought included.
+    # The thought is the slot that mattered: under P-1 it was the only field
+    # in the conclude example carrying content, and the content it carried
+    # was a diagnosis.
+    #
+    # One example per declared action, in the gate's own order, so the prompt
+    # demonstrates the vocabulary rather than a preferred member of it.  A
+    # placeholder in the `name` position was considered and rejected: the
+    # gate refuses an undeclared action name (C-008), so a model that copied
+    # the placeholder would end its run with nothing.  Showing both real
+    # names removes the anchor without inventing a new way to fail.
+    #
+    # The target phrases are per-kind, which the P-1 example could not be:
+    # with one action shown there was only one kind to describe.
+    out = []
+    for name in sorted(gate_module.ACTION_TARGET_KIND):
+        kind = gate_module.ACTION_TARGET_KIND[name]
+        phrase = TARGET_PHRASE.get(kind, "a real id from the evidence above")
+        out += [
+            '  {"thought": "why this cause and not the others I considered",',
+            '      "conclude": {',
+            '     "diagnosis": "one sentence naming the cause",',
+            '     "claims": [{"text": "one assertion", "cites": ["%s"]}],' % cite,
+            '     "action": {"name": "%s",' % name,
+            '                "target": "%s", "params": {}}}}' % phrase,
+        ]
+    out += [
+        '  {"thought": "what I would need to see, and have not",',
+        '      "abstain": {"reason": "what is missing"}}',
+    ]
+    return out
+
+
 def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
-                         char_budget=None):
+                         char_budget=None, prompt_version=None):
     """Render the state of the investigation as a prompt.
 
     The replay adapter ignores this entirely -- that is what makes replay
@@ -298,6 +392,7 @@ def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
     brackets, no "service_name", nothing shaped like a slot to fill. That is
     the specific defect this prompt is written against.
     """
+    prompt_version = resolve_prompt_version(prompt_version)
     inventory = inventory or {"services": [], "trace_ids": [], "deploy_count": 0}
     services = list(inventory.get("services") or [])
     trace_ids = list(inventory.get("trace_ids") or [])
@@ -355,15 +450,8 @@ def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
     # refused by gate.show as unclassifiable (C-008), and an agent that is
     # never told the list can only discover it by being refused.
     action_names = ", ".join(sorted(gate_module.ACTION_TARGET_KIND))
+    lines += _worked_example(cite, prompt_version)
     lines += [
-        '  {"thought": "the cache TTL change in the last deploy fits the',
-        '      symptom and the timing", "conclude": {',
-        '     "diagnosis": "one sentence naming the cause",',
-        '     "claims": [{"text": "one assertion", "cites": ["%s"]}],' % cite,
-        '     "action": {"name": "revert_deploy", "target": "a real id from',
-        '                the evidence above", "params": {}}}}',
-        '  {"thought": "nothing here links any deploy to the symptom",',
-        '      "abstain": {"reason": "what is missing"}}',
         "",
         "A conclusion MUST carry an action. `action` may not be empty, and",
         "its `name` must be one of: %s." % action_names,
@@ -470,7 +558,7 @@ def build_prompt_planned(evidence, journal, step, step_budget, inventory=None,
 
 
 def build_prompt(evidence, journal, step, step_budget, inventory=None,
-                 char_budget=None):
+                 char_budget=None, prompt_version=None):
     """The prompt text alone.
 
     `build_prompt_planned` returns the same text plus the record of what was
@@ -481,7 +569,8 @@ def build_prompt(evidence, journal, step, step_budget, inventory=None,
     """
     return build_prompt_planned(evidence, journal, step, step_budget,
                                 inventory=inventory,
-                                char_budget=char_budget)[0]
+                                char_budget=char_budget,
+                                prompt_version=prompt_version)[0]
 
 
 # ---------------------------------------------------------------------------
@@ -507,10 +596,14 @@ def run(
     now=None,
     write=True,
     snapshot_sources=True,
+    prompt_version=None,
 ):
     """Investigate one run folder and return its RunManifest dict.
 
     run_dir       the service run folder described in CONTRACT.md 2.6
+    prompt_version  which worked example the prompt carries ("P-1" or "P-2",
+                  see docs/PROMPT-VERSIONS.md); None takes TRACECASE_PROMPT_VERSION
+                  and then the default
     adapter       requested model adapter; model.resolve_adapter decides what
                   actually runs, and the manifest records that, not this
     clock         () -> float monotonic seconds, for the time budget
@@ -533,6 +626,10 @@ def run(
     # The manifest must say which adapter RAN. Resolve once, up front, so that
     # a missing key is visible in the manifest even if no call is ever made.
     resolved_adapter, degrade_reason = model_module.resolve_adapter(adapter)
+    # Resolved up front and recorded, for the same reason the adapter is: a
+    # run that does not say which prompt built it cannot be compared with
+    # one that does.
+    prompt_version = resolve_prompt_version(prompt_version)
     # Rewind replay so two runs in one process never share a cursor.
     model_module.reset_replay()
 
@@ -625,6 +722,7 @@ def run(
             step_budget,
             inventory=inventory,
             char_budget=prompt_char_budget,
+            prompt_version=prompt_version,
         )
 
         # --- decide --------------------------------------------------------
@@ -904,6 +1002,7 @@ def run(
         "adapter_requested": adapter,
         "adapter_resolved": resolved_adapter,
         "strict": bool(strict),
+        "prompt_version": prompt_version,
         "model_requested": model_config.get("model"),
         "num_ctx": model_config.get("num_ctx"),
         "num_predict": model_config.get("num_predict"),

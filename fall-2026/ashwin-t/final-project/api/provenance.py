@@ -199,6 +199,44 @@ def annotate_gate_log(entries: Sequence[Mapping[str, Any]]) -> List[Dict[str, An
     return out
 
 
+def partition_gate_log(
+    annotated: Sequence[Mapping[str, Any]]
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Split annotated gate-log entries into genuine gate activity and not.
+
+    The log is append-only and nothing is ever removed from it.  But a count
+    taken over the whole file is not a count of what the gate did: four of its
+    entries were written by test runs whose ``root`` pointed at the repository
+    (C-012), and three of those are refusals.  Reporting "8 refusals" counts
+    the test harness as if it were a reviewer.
+
+    An entry is genuine when ``annotate_gate_log`` attached no annotation to
+    it.  That is the only rule, and it lives here rather than at each call
+    site so the headline figure and the audit page cannot drift apart.
+    """
+    genuine: List[Dict[str, Any]] = []
+    flagged: List[Dict[str, Any]] = []
+    for entry in annotated:
+        (flagged if entry.get("_annotation") else genuine).append(dict(entry))
+    return {"genuine": genuine, "flagged": flagged}
+
+
+def gate_counts(entries: Sequence[Mapping[str, Any]]) -> Dict[str, int]:
+    """Events by kind, with refusals broken out by the step that refused."""
+    counts: Dict[str, int] = {}
+    for entry in entries:
+        key = entry.get("event")
+        if key == "refused":
+            key = "refused:%s" % entry.get("step")
+        counts[str(key)] = counts.get(str(key), 0) + 1
+    return counts
+
+
+def refusal_total(counts: Mapping[str, int]) -> int:
+    """How many refusals a ``gate_counts`` mapping holds."""
+    return sum(v for k, v in counts.items() if str(k).startswith("refused"))
+
+
 def evaluation_provenance(report: Optional[Mapping[str, Any]], path: Optional[str]) -> Dict[str, Any]:
     """Whether there is a report at all, and how stale it is allowed to be."""
     if report is None:

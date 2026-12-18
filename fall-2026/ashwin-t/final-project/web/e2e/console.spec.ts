@@ -8,7 +8,14 @@
  * changes, these tests should change with it -- that is the point of not
  * stubbing the API.
  *
- * Screenshots land in `docs/screenshots/` so they can be looked at later.
+ * Screenshots taken here land in `web/test-results/shots/`, NOT in
+ * `docs/screenshots/`. That directory is owned by `shots.spec.ts`, which
+ * captures one full-page image per screen at two widths under a stable
+ * naming scheme. This spec used to write bare-named files into the same
+ * directory, so every run left behind a second, half-page, differently-named
+ * set of the same screens -- deleted in one commit and recreated by the next
+ * test run. These are a debugging aid for a failing assertion, and they are
+ * ignored by git.
  */
 
 import { expect, test, type Page } from "@playwright/test";
@@ -16,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SHOTS = path.resolve(HERE, "../../docs/screenshots");
+const SHOTS = path.resolve(HERE, "../test-results/shots");
 const LIVE = "dev-stale-cache-01-live-06";
 const FAILED = "dev-stale-cache-01-live-02";
 
@@ -307,7 +314,7 @@ test.describe("audit history", () => {
     await page.goto("/audit");
     await expect(page.getByRole("heading", { name: "Audit history" })).toBeVisible();
     await expect(page.getByText("flagged, retained")).toBeVisible();
-    await expect(page.getByText(/a log that gets tidied/)).toBeVisible();
+    await expect(page.getByText(/a log that gets tidied/i)).toBeVisible();
     await expect(page.getByText("machine written").first()).toBeVisible();
     await expect(page.getByText("out of order").first()).toBeVisible();
     await shot(page, "audit-history");
@@ -339,5 +346,83 @@ test.describe("evaluation", () => {
     await page.goto("/evaluation");
     await expect(page.getByText(/NOT REPORTED/)).toBeVisible();
     await expect(page.getByText(/largest gap in the\s+evaluation/)).toBeVisible();
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * Nothing on screen names the person whose laptop this is.
+ *
+ * The screenshots in docs/screenshots/ go into a submitted report. An
+ * absolute path rendered anywhere in the console puts a home directory --
+ * and so a name -- into that report, and a PDF does not come back once it
+ * is handed in. The API collapses the home prefix to "~"; this fails if
+ * anything puts the full path back.
+ * ------------------------------------------------------------------ */
+const EVERY_SCREEN = [
+  "/",
+  "/runs",
+  "/evidence",
+  "/approvals",
+  "/audit",
+  "/evaluation",
+];
+
+test.describe("no absolute home path reaches the screen", () => {
+  for (const route of EVERY_SCREEN) {
+    test(`${route} shows no /Users/ path`, async ({ page }) => {
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
+      const text = await page.evaluate(() => document.body.innerText);
+      expect(text).not.toMatch(/\/Users\//);
+      expect(text).not.toMatch(/\/home\/[a-z]/i);
+    });
+  }
+});
+
+/* ------------------------------------------------------------------ *
+ * Test-written gate entries are not gate activity.
+ *
+ * Four entries in the real log were appended by test runs (C-012) and
+ * three of them are refusals. Counting them reported eight refusals when
+ * the gate, driven by a person, refused five times. The entries stay in
+ * the log; these tests fail if they get back into the headline figure.
+ * ------------------------------------------------------------------ */
+test.describe("genuine gate activity is counted apart from test contamination", () => {
+  test("the audit page labels the refusal count as genuine", async ({ page }) => {
+    await page.goto("/audit");
+    await expect(page.getByText("genuine refusals", { exact: true })).toBeVisible();
+    await expect(page.getByText("flagged, retained", { exact: true })).toBeVisible();
+  });
+
+  test("the headline refusal figure is smaller than the raw total", async ({ page }) => {
+    const log = await (await page.request.get("http://127.0.0.1:8787/api/gate-log")).json();
+    expect(log.refusals_flagged).toBeGreaterThan(0);
+    expect(log.refusals_genuine).toBeLessThan(
+      log.refusals_genuine + log.refusals_flagged,
+    );
+    expect(log.total).toBe(log.total_genuine + log.flagged);
+
+    await page.goto("/audit");
+    await expect(
+      page.getByText(`${log.refusals_flagged} further refusals were test-written`, {
+        exact: false,
+      }),
+    ).toBeVisible();
+  });
+
+  test("the flagged entries are still in the list, not deleted", async ({ page }) => {
+    await page.goto("/audit");
+    await page.getByRole("button", { name: /^Flagged/ }).click();
+    await expect(page.getByRole("listitem").first()).toBeVisible();
+    const rows = await page.getByRole("listitem").count();
+    expect(rows).toBeGreaterThan(0);
+  });
+
+  test("the overview refusal stat says what it excludes", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText("genuine refusals", { exact: true })).toBeVisible();
+    await expect(
+      page.getByText(/test-written refusals excluded/, { exact: false }),
+    ).toBeVisible();
   });
 });

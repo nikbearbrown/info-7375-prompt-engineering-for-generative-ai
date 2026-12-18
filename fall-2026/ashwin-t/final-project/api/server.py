@@ -91,7 +91,9 @@ def _health(root: Any) -> Dict[str, Any]:
         "api_version": API_VERSION,
         "read_only": True,
         "write_endpoints": 0,
-        "project_root": reader._root(root),
+        # Home collapsed to "~": the checkout is a fact worth reporting, the
+        # name of the person whose laptop it sits on is not.
+        "project_root": reader.display_path(reader._root(root)),
         "runs": len(reader.run_ids(root)),
         "note": (
             "This adapter has no write path. Approval, release and the "
@@ -207,7 +209,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Vary", "Origin")
 
     def _send(self, status: int, payload: Any, write_body: bool = True) -> None:
-        body = json.dumps(payload, indent=2, sort_keys=False, default=str).encode("utf-8")
+        # Every response passes through here, so the home directory is
+        # removed HERE rather than at each endpoint. Frozen reports quote
+        # absolute paths in their own prose ("baseline directory not found:
+        # /Users/<name>/.../results/baseline"), and that prose is rendered
+        # into screenshots that go into a submitted report. One substitution
+        # at the boundary cannot be forgotten by a new endpoint; a dozen
+        # scattered ones can. The files on disk are untouched -- they are the
+        # measurement record (scripts/sanitize_presentation.py).
+        body = json.dumps(payload, indent=2, sort_keys=False, default=str)
+        body = reader.scrub_home(body).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))

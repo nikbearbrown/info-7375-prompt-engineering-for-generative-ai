@@ -351,7 +351,10 @@ export interface ApprovalsPayload {
   total: number;
   by_standing: Record<Standing, number>;
   releases: number;
+  /** Genuine gate refusals. Excludes test-written entries (C-012). */
   refusals: number;
+  /** Refusals written by a test run. Still in the log, never in the figure above. */
+  refusals_flagged: number;
   refusal_reasons: string[];
   note: string;
 }
@@ -369,10 +372,20 @@ export interface GateLogEntry {
 }
 
 export interface GateLogPayload {
+  /** Every entry on disk, in file order. Nothing is ever removed. */
   entries: GateLogEntry[];
+  /** Entries on disk, flagged ones included. */
   total: number;
+  /** Counts of GENUINE entries only -- the headline figures. */
   counts: Record<string, number>;
+  /** Counts of the test-written entries, reported beside, never folded in. */
+  counts_flagged: Record<string, number>;
+  /** Counts over the whole file, for anyone reconciling against the raw log. */
+  counts_all: Record<string, number>;
+  total_genuine: number;
   flagged: number;
+  refusals_genuine: number;
+  refusals_flagged: number;
   note: string;
 }
 

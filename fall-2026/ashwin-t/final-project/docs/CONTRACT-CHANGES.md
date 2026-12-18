@@ -1035,3 +1035,89 @@ sounds recoverable and is not.
 
 Tests: `tests/test_api.py` (66), `web/src/test/outcome.test.ts` (15),
 `web/e2e/console.spec.ts` (31).
+
+---
+
+## C-017 — the prompt is versioned, test writing is not gate activity, and no report carries a home directory
+
+Four changes, from Ashwin's review of 2026-12-17. Each one is here because a number or a document
+was saying something that was not quite true, and in three of the four cases the fix is to stop
+merging two things that look alike.
+
+### 1. The agent prompt is versioned: `P-1` and `P-2`
+
+The worked example in `agent/loop.py` showed a conclude object in which every field was a
+placeholder except two: the action name `revert_deploy`, and the thought — *"the cache TTL change
+in the last deploy fits the symptom and the timing"*. That sentence is a plausible diagnosis for
+a large part of the catalogue: 12 of 18 recorded causes are a deploy, a rollout or a migration,
+and 3 of 18 are the cache family. The abstain example in the same block also framed the question
+around deploys. The agent met a worked answer before it read any evidence.
+
+`loop.resolve_prompt_version()` now selects between two versions, by argument, by
+`TRACECASE_PROMPT_VERSION`, or by `loop.DEFAULT_PROMPT_VERSION`. An unrecognised value raises
+rather than falling back, so a typo cannot quietly produce a run under the wrong prompt. Each run
+records the version in `run-config.json`. `docs/PROMPT-VERSIONS.md` holds both texts, the
+measurement that motivated the change, and what the measurement does **not** establish.
+
+**The default stays `P-1` until the comparison is run.** Moving it first would mean every arm
+already measured was measured against a prompt no longer in the file.
+
+**Rejected alternative:** editing the example in place. It is the cheaper change and it destroys
+the ability to compare: nine of the eleven selected development runs were produced under `P-1`,
+and a prompt you cannot rebuild turns those runs into numbers with no procedure attached.
+
+**Also rejected:** a placeholder in the action `name` position, which would have removed the
+action anchor completely. The gate refuses an action name it has no rule for (C-008), so a model
+copying the placeholder would end its run with nothing. `P-2` shows one conclude example per
+declared action instead, iterating `gate.ACTION_TARGET_KIND` so the example cannot drift from
+what the gate accepts.
+
+### 2. Gate-log counts separate genuine activity from test contamination
+
+Four entries in the real gate log were written by test runs whose `root` pointed at the
+repository (C-012), and **three of the four are refusals**. Every count taken over the whole file
+therefore reported eight refusals where the gate, driven by a person, refused five times. The
+console showed that eight.
+
+`provenance.partition_gate_log` is now the single definition of genuine-versus-flagged, used by
+`gate_log`, `overview` and `approvals` so the headline figure and the audit page cannot drift
+apart. The headline is always the genuine count; the flagged count travels beside it under its
+own name, never folded in and never dropped. `/api/gate-log` additionally returns `counts_all`
+for anyone reconciling against the raw file.
+
+**Nothing is removed.** All 22 entries are still served, in file order, each flagged one carrying
+the annotation that says who wrote it and why. Deleting entries from an append-only audit log
+because they are embarrassing is the exact move the log exists to prevent.
+
+**Rejected alternative:** filtering the flagged entries out of the log endpoint. That produces a
+clean log and an unauditable one — the reader could no longer see that the contamination
+happened, which is the fact worth reporting.
+
+### 3. No response carries this machine's home directory
+
+Frozen reports quote absolute paths in their own prose — the evaluation page rendered *"baseline
+directory not found: /Users/&lt;name&gt;/.../results/baseline"* — and those pages are screenshotted
+into a submitted report. `api/server.py` collapses the home prefix to `~` over the whole
+serialized body, at the one point every response passes through: a new endpoint cannot forget it,
+whereas a dozen scattered substitutions can. `web/e2e/console.spec.ts` asserts no screen renders
+a `/Users/` path.
+
+Files on disk are untouched. `scripts/sanitize_presentation.py` writes sanitized **copies** under
+`presentation/` for the submitted documents, prints what it changed, and has a `--check` mode
+that fails if a copy is stale. The originals are the measurement record, and a record someone has
+been through with a text editor is not evidence of anything.
+
+### 4. The ollama per-call deadline is configurable
+
+`agent/model.py`'s docstring described the 300s timeout as "configurable"; it was not, and the
+baseline CLI had no flag for it. 300s was generous at `num_ctx` 8192 and was not at 32768: the
+experiment-B baseline arm lost `bad-config-deploy-02` to the deadline. Because that arm is what
+**writes** the MS-1 subset, the agent arm would then have skipped the same scenario — two arms of
+a matched comparison covering different scenarios, which is no comparison at all.
+`TRACECASE_OLLAMA_TIMEOUT_S` now sets it; the default is unchanged at 300 so nothing silently
+moves for runs already measured. `scripts/run_dev_arms.sh` exports one value for every arm, and
+counts a missing subset as a failure of the whole script rather than printing "SKIPPED" and
+exiting 0.
+
+Tests: `tests/test_prompt_versions.py` (11), `tests/test_api.py` (73),
+`web/e2e/console.spec.ts` (41). Suite: 934.

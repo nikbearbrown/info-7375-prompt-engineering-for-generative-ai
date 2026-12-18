@@ -48,12 +48,23 @@ export function AuditHistory() {
 
   const entries = useMemo(() => [...(data?.entries ?? [])].reverse(), [data]);
 
+  // Genuine gate activity is what the counts above the log report. Four
+  // entries in this log were written by test runs holding a fixed clock
+  // (C-012), three of them refusals, and counting those as gate activity
+  // reports the test harness as a reviewer. They stay in the list below --
+  // nothing is removed from an append-only log -- but they are counted
+  // under their own heading, never inside "refusals".
+  const genuine = (e: GateLogEntry) => !e._annotation;
+
   const counts = useMemo(
     () => ({
       all: entries.length,
-      decisions: entries.filter((e) => e.event === "approve" || e.event === "release").length,
-      refusals: entries.filter((e) => e.event === "refused").length,
+      decisions: entries.filter(
+        (e) => genuine(e) && (e.event === "approve" || e.event === "release"),
+      ).length,
+      refusals: entries.filter((e) => genuine(e) && e.event === "refused").length,
       flagged: entries.filter((e) => e._annotation).length,
+      refusalsFlagged: entries.filter((e) => !genuine(e) && e.event === "refused").length,
     }),
     [entries],
   );
@@ -61,9 +72,12 @@ export function AuditHistory() {
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return entries.filter((entry) => {
-      if (filter === "decisions" && !(entry.event === "approve" || entry.event === "release"))
+      if (
+        filter === "decisions" &&
+        !(genuine(entry) && (entry.event === "approve" || entry.event === "release"))
+      )
         return false;
-      if (filter === "refusals" && entry.event !== "refused") return false;
+      if (filter === "refusals" && !(genuine(entry) && entry.event === "refused")) return false;
       if (filter === "flagged" && !entry._annotation) return false;
       if (!needle) return true;
       return JSON.stringify(entry).toLowerCase().includes(needle);
@@ -81,7 +95,15 @@ export function AuditHistory() {
         <section className="panel overflow-hidden" aria-label="Log totals">
           <StatRow className="grid-cols-2 sm:grid-cols-4">
             <StatCell>
-              <Stat label="entries" value={isLoading ? "—" : counts.all} />
+              <Stat
+                label="entries on disk"
+                value={isLoading ? "—" : counts.all}
+                note={
+                  counts.flagged
+                    ? `${counts.all - counts.flagged} genuine, ${counts.flagged} test-written`
+                    : undefined
+                }
+              />
             </StatCell>
             <StatCell>
               <Stat
@@ -92,10 +114,14 @@ export function AuditHistory() {
             </StatCell>
             <StatCell>
               <Stat
-                label="refusals"
+                label="genuine refusals"
                 value={isLoading ? "—" : counts.refusals}
                 tone={counts.refusals ? "refused" : "faint"}
-                note="the gate doing its job"
+                note={
+                  counts.refusalsFlagged
+                    ? `the gate doing its job; ${counts.refusalsFlagged} further refusals were test-written and are not counted here`
+                    : "the gate doing its job"
+                }
               />
             </StatCell>
             <StatCell>
@@ -103,7 +129,11 @@ export function AuditHistory() {
                 label="flagged, retained"
                 value={isLoading ? "—" : counts.flagged}
                 tone={counts.flagged ? "mismatch" : "faint"}
-                note="wrong, and kept anyway"
+                note={
+                  counts.refusalsFlagged
+                    ? `test-written, kept anyway; ${counts.refusalsFlagged} of them refusals`
+                    : "wrong, and kept anyway"
+                }
               />
             </StatCell>
           </StatRow>

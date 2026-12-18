@@ -397,7 +397,7 @@ class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
         self.assertEqual(
             names,
             ["evidence", "journal", "step", "step_budget", "inventory",
-             "char_budget"],
+             "char_budget", "prompt_version"],
         )
         # The planned form is the one the loop actually calls, so it is held
         # to the same rule -- a parameter added there would never be caught
@@ -408,8 +408,14 @@ class TestPromptNeverIdentifiesTheScenario(unittest.TestCase):
         self.assertEqual(
             planned,
             ["evidence", "journal", "step", "step_budget", "inventory",
-             "char_budget"],
+             "char_budget", "prompt_version"],
         )
+        # `prompt_version` selects WHICH worked example is rendered (P-1 or
+        # P-2, docs/PROMPT-VERSIONS.md). It is a closed set of two literals
+        # validated by resolve_prompt_version, so it cannot carry a scenario
+        # id either: an unrecognised value raises rather than reaching the
+        # prompt. tests/test_prompt_versions.py checks both versions against
+        # every scenario_id and true_cause in the catalogue.
         for name in ("scenario_id", "family", "true_cause"):
             self.assertNotIn(name, planned)
         # The point of the test: no parameter carries scenario identity.

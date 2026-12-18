@@ -49,6 +49,38 @@ def _root(root: Any = None) -> str:
     return str(root or PROJECT_ROOT)
 
 
+def scrub_home(text: str) -> str:
+    """Collapse this machine's home directory to ``~`` anywhere in a string.
+
+    Applied to the whole serialized response at the boundary, so a payload
+    cannot carry a person's name out of the API by way of some report's
+    prose.  Nothing on disk changes.
+    """
+    home = os.path.expanduser("~")
+    if not home or home == os.sep:
+        return text
+    return text.replace(home + os.sep, "~" + os.sep).replace(
+        '"%s"' % home, '"~"'
+    )
+
+
+def display_path(path: Any) -> str:
+    """A path fit to be shown to someone who is not the person who ran it.
+
+    Every absolute path on this machine begins with a home directory whose
+    name is a person's name.  That is not a measurement, it is not evidence,
+    and it has no business travelling in a payload that gets screenshotted
+    into a report.  The home prefix collapses to ``~``; the rest of the path
+    is kept verbatim, because WHICH checkout answered is a real question and
+    hiding it would be the other kind of dishonesty.
+    """
+    text = str(path)
+    home = os.path.expanduser("~")
+    if home and home != os.sep and (text == home or text.startswith(home + os.sep)):
+        return "~" + text[len(home) :]
+    return text
+
+
 def _read_json(path: str, what: str) -> Any:
     try:
         with open(path, "r", encoding="utf-8") as handle:
@@ -817,21 +849,38 @@ def gate_log(root: Any = None) -> Dict[str, Any]:
                     except ValueError:
                         entries.append({"_unparseable": line})
     annotated = provenance.annotate_gate_log(entries)
-    counts: Dict[str, int] = {}
-    for entry in annotated:
-        key = entry.get("event")
-        if key == "refused":
-            key = "refused:%s" % entry.get("step")
-        counts[key] = counts.get(key, 0) + 1
+    split = provenance.partition_gate_log(annotated)
+    genuine, flagged = split["genuine"], split["flagged"]
+    counts_genuine = provenance.gate_counts(genuine)
+    counts_flagged = provenance.gate_counts(flagged)
     return {
+        # Every entry, in file order, nothing removed. This is the log.
         "entries": annotated,
         "total": len(annotated),
-        "counts": counts,
-        "flagged": sum(1 for e in annotated if e.get("_annotation")),
+        # Counts come in three, and the client is never handed one number
+        # called "refusals" that it has to guess the provenance of. The
+        # headline figure anywhere in the UI is the GENUINE one; the flagged
+        # count is shown beside it, never folded into it and never dropped.
+        "counts": counts_genuine,
+        "counts_flagged": counts_flagged,
+        "counts_all": provenance.gate_counts(annotated),
+        "total_genuine": len(genuine),
+        "flagged": len(flagged),
+        "refusals_genuine": provenance.refusal_total(counts_genuine),
+        "refusals_flagged": provenance.refusal_total(counts_flagged),
         "note": (
-            "Append-only. Entries flagged with an annotation are retained, not "
-            "removed; a log that gets tidied when its contents are inconvenient "
-            "is worth nothing."
+            "Append-only: %d entries on disk, none removed. %d were written by "
+            "test runs holding a fixed clock, not by a person at the gate "
+            "(C-012), and %d of those are refusals. Counts here are of the %d "
+            "genuine entries; the flagged ones are reported separately and "
+            "remain in the log. A log that gets tidied when its contents are "
+            "inconvenient is worth nothing."
+            % (
+                len(annotated),
+                len(flagged),
+                provenance.refusal_total(counts_flagged),
+                len(genuine),
+            )
         ),
     }
 
@@ -920,8 +969,17 @@ def approvals(root: Any = None) -> Dict[str, Any]:
         record["permanent"] = standing == "spent"
         out.append(record)
 
-    releases = [e for e in log["entries"] if e.get("event") == "release"]
-    refusals = [e for e in log["entries"] if e.get("event") == "refused"]
+    # Genuine only. Three of the refusals in the raw log were written by a
+    # test run, and an approvals page that counts them is reporting the test
+    # harness as a reviewer.
+    live_entries = [e for e in log["entries"] if not e.get("_annotation")]
+    releases = [e for e in live_entries if e.get("event") == "release"]
+    refusals = [e for e in live_entries if e.get("event") == "refused"]
+    refusals_flagged = [
+        e
+        for e in log["entries"]
+        if e.get("event") == "refused" and e.get("_annotation")
+    ]
     return {
         "approvals": out,
         "total": len(out),
@@ -931,11 +989,15 @@ def approvals(root: Any = None) -> Dict[str, Any]:
         },
         "releases": len(releases),
         "refusals": len(refusals),
+        "refusals_flagged": len(refusals_flagged),
         "refusal_reasons": sorted({str(e.get("step")) for e in refusals if e.get("step")}),
         "note": (
             "Approval happens in the terminal, never here. This adapter has no "
             "write path: it reports decisions a person already made, read from "
-            "the append-only gate log."
+            "the append-only gate log. Releases and refusals count genuine gate "
+            "activity only; %d further refusal(s) in the log were written by a "
+            "test run (C-012) and are excluded from these figures, not from the "
+            "log." % len(refusals_flagged)
         ),
     }
 
@@ -1008,9 +1070,16 @@ def overview(root: Any = None) -> Dict[str, Any]:
             "runs_replay": sum(
                 1 for r in runs if (r.get("provenance") or {}).get("live") is False
             ),
+            # Genuine gate activity. log["counts"] already excludes the
+            # test-written entries; the contaminated figures travel beside
+            # them under their own names so neither can be mistaken for the
+            # other.
             "approvals": log["counts"].get("approve", 0),
             "releases": log["counts"].get("release", 0),
-            "refusals": sum(v for k, v in log["counts"].items() if str(k).startswith("refused")),
+            "refusals": log["refusals_genuine"],
+            "refusals_flagged": log["refusals_flagged"],
+            "gate_entries": log["total_genuine"],
+            "gate_entries_flagged": log["flagged"],
         },
         "stop_reasons": stops,
         "selection": {

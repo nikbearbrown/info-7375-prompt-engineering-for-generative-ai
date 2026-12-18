@@ -131,10 +131,14 @@ export function Overview() {
               </StatCell>
               <StatCell>
                 <Stat
-                  label="refusals"
+                  label="genuine refusals"
                   value={c.refusals}
                   tone={c.refusals ? "refused" : "faint"}
-                  note="the gate doing its job"
+                  note={
+                    c.refusals_flagged
+                      ? `the gate doing its job; ${c.refusals_flagged} test-written refusals excluded`
+                      : "the gate doing its job"
+                  }
                 />
               </StatCell>
               <StatCell>

@@ -626,3 +626,71 @@ class WithNoManifestNothingIsSelected(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWritingIsNotGateActivity(ServerCase):
+    """Four entries in the real gate log were written by test runs.
+
+    They were appended by a `gate evidence` run and by three refusal tests
+    whose ``root`` pointed at the repository (C-012).  Three of the four are
+    refusals, so every count taken over the whole file reported eight
+    refusals when the gate, driven by a person, refused five times.
+
+    Nothing is deleted: the log is append-only and the wrong entries are the
+    evidence that it is.  What these tests pin is that no count presents the
+    test harness as a reviewer.
+    """
+
+    def test_the_log_still_holds_every_entry(self):
+        log = self.get("/api/gate-log")
+        self.assertEqual(log["total"], log["total_genuine"] + log["flagged"])
+        self.assertEqual(len(log["entries"]), log["total"])
+
+    def test_genuine_and_flagged_refusals_are_separate_numbers(self):
+        log = self.get("/api/gate-log")
+        self.assertGreater(log["flagged"], 0, "the known test-written entries vanished")
+        self.assertEqual(
+            log["refusals_genuine"] + log["refusals_flagged"],
+            sum(v for k, v in log["counts_all"].items() if k.startswith("refused")),
+        )
+        self.assertLess(log["refusals_genuine"], log["refusals_genuine"] + log["refusals_flagged"])
+
+    def test_the_headline_counts_exclude_test_written_entries(self):
+        log = self.get("/api/gate-log")
+        self.assertEqual(
+            log["refusals_genuine"],
+            sum(v for k, v in log["counts"].items() if k.startswith("refused")),
+        )
+        for key, value in log["counts_flagged"].items():
+            self.assertEqual(
+                log["counts_all"].get(key, 0),
+                log["counts"].get(key, 0) + value,
+                key,
+            )
+
+    def test_every_flagged_entry_carries_its_reason(self):
+        for entry in self.get("/api/gate-log")["entries"]:
+            annotation = entry.get("_annotation")
+            if annotation is None:
+                continue
+            self.assertIn("kind", annotation)
+            self.assertTrue(annotation.get("note"))
+
+    def test_the_overview_refusal_figure_is_the_genuine_one(self):
+        counts = self.get("/api/overview")["counts"]
+        log = self.get("/api/gate-log")
+        self.assertEqual(counts["refusals"], log["refusals_genuine"])
+        self.assertEqual(counts["refusals_flagged"], log["refusals_flagged"])
+        self.assertEqual(counts["gate_entries"], log["total_genuine"])
+
+    def test_the_approvals_page_counts_the_same_refusals(self):
+        approvals = self.get("/api/approvals")
+        log = self.get("/api/gate-log")
+        self.assertEqual(approvals["refusals"], log["refusals_genuine"])
+        self.assertEqual(approvals["refusals_flagged"], log["refusals_flagged"])
+
+    def test_the_note_says_how_many_were_excluded_and_why(self):
+        log = self.get("/api/gate-log")
+        self.assertIn("C-012", log["note"])
+        self.assertIn(str(log["flagged"]), log["note"])
+        self.assertIn("none removed", log["note"])

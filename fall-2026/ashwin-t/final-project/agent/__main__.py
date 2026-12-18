@@ -58,6 +58,17 @@ def main(argv=None):
              "gets the smaller of this and the time left in the run",
     )
     run_cmd.add_argument(
+        "--prompt-version",
+        choices=list(loop_module.PROMPT_VERSIONS),
+        default=None,
+        help="which worked example the prompt carries (default %s, or "
+             "TRACECASE_PROMPT_VERSION). P-1 is the original; P-2 replaces "
+             "the worked example's diagnosis-shaped thought with a "
+             "placeholder and shows every declared action rather than one. "
+             "See docs/PROMPT-VERSIONS.md"
+             % loop_module.DEFAULT_PROMPT_VERSION,
+    )
+    run_cmd.add_argument(
         "--strict", action="store_true",
         help="fail loudly instead of degrading to replay when the live model "
              "is unreachable. Use for anything whose numbers will be reported",
@@ -110,6 +121,7 @@ def _cmd_run(args):
         step_budget=args.step_budget,
         time_budget_s=args.time_budget,
         per_call_timeout_s=args.per_call_timeout,
+        prompt_version=args.prompt_version,
         strict=args.strict,
         evidence_root=args.evidence_root,
     )

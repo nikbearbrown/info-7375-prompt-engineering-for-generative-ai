@@ -225,7 +225,37 @@ def was_truncated(prompt_tokens, config=None, prompt_chars=None):
 
 #: A 7B model on CPU can take tens of seconds on a long prompt, so the
 #: anthropic timeout is far too tight here. Generous, and configurable.
+#:
+#: 300s was generous at num_ctx 8192 and is not at 32768: the experiment-B
+#: baseline arm lost a scenario to this deadline, and losing a scenario from
+#: ONE arm of a matched comparison is worse than a slow run -- the two arms
+#: then cover different scenarios and the comparison is void. The default
+#: stays 300 so nothing silently changes for runs already measured; the arm
+#: that needs longer asks for it.
 OLLAMA_DEFAULT_TIMEOUT_S = 300.0
+OLLAMA_TIMEOUT_ENV = "TRACECASE_OLLAMA_TIMEOUT_S"
+
+
+def ollama_timeout(timeout=None):
+    """The per-call wall-clock deadline actually in force.
+
+    Explicit argument, then %s, then the default. A malformed value keeps the
+    default rather than becoming some other number.
+    """ % OLLAMA_TIMEOUT_ENV
+    global LAST_ERROR
+    if timeout is not None:
+        return float(timeout)
+    raw = os.environ.get(OLLAMA_TIMEOUT_ENV)
+    if raw:
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            LAST_ERROR = "ignoring %s=%r: not a number" % (OLLAMA_TIMEOUT_ENV, raw)
+        else:
+            if value > 0:
+                return value
+            LAST_ERROR = "ignoring %s=%r: not positive" % (OLLAMA_TIMEOUT_ENV, raw)
+    return OLLAMA_DEFAULT_TIMEOUT_S
 
 #: Environment overrides, one per config key.
 OLLAMA_ENV = {
@@ -845,7 +875,7 @@ def call_ollama(prompt, config=None, timeout=None):
     decide policy, it only reports facts.
     """
     config = config if config is not None else ollama_config()
-    timeout = OLLAMA_DEFAULT_TIMEOUT_S if timeout is None else float(timeout)
+    timeout = ollama_timeout(timeout)
     url = ollama_url(config)
     body = ollama_request_body(prompt, config)
 
