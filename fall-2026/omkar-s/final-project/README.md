@@ -19,7 +19,7 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 ## Where the agentic parts live
 | Requirement | Location |
 |---|---|
-| Loop: observe → decide → act → record → stop | [`src/loop.ts:44`](src/loop.ts) (stop checks :45, observe :68, decide :79, act :89, record :96) |
+| Loop: observe → decide → act → record → stop | [`src/loop.ts:44`](src/loop.ts) (stop checks :45, observe :68, decide :79, act :89 (incl. message binding, audit F1), record :103) |
 | Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:123`](src/contract.ts) |
 | Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:81`; tool code [`src/tools.ts`](src/tools.ts) |
 | Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:32`, stale-state refusal `:40`) |

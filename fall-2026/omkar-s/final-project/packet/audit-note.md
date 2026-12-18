@@ -21,5 +21,23 @@ The read-only reviewer ran on 2026-12-18, after the predictions above were commi
 report (17 findings) is [evidence/14-audit-reviewer-report.md](../evidence/14-audit-reviewer-report.md).
 The reviewer could read this file, so it could see the predictions (disclosed there).
 
-**My judgment of each finding (genuine / false positive; revise / defend / acknowledge): PENDING.**
+### Findings, one at a time
+
+**F1 (high): propose tools not bound to the current message** · decided 2026-12-18
+- **Decision: revise.** My instruction to Claude, as I wrote it: "Go with Revise. Fix the loop so it
+  refuses any draft_reply or flag_message whose messageId doesn't match the current email and counts
+  it as an error. Add a test for it, and keep the held-out results untouched. I don't need to
+  restrict reads right now—just lock down the propose tools."
+- **Genuine or false positive:** treated as genuine (I chose to fix it). ✍️ YOU: one sentence on why.
+- **What changed:** `src/loop.ts` refuses a `draft_reply` or `flag_message` whose `messageId` is not
+  the message being handled (`wrong_message:<id>`, counted as an error). Three tests in
+  `tests/loop.test.ts`; two of them failed before the fix
+  ([evidence/15a](../evidence/15a-F1-tests-fail-before-fix.txt)) and pass after it
+  ([evidence/15b](../evidence/15b-F1-fix-tests-pass.txt)): 65 tests pass, dev evaluation still 20/20.
+  Held-out results (E12, E13) were not re-run; they describe the code before this fix.
+- **Left open by my choice:** reads are not restricted. The model can still read any message by id
+  and quote it into a draft for the current message. Outside recipients are still blocked, so this
+  is an internal-only side door, not an outside forward.
+
+**F2–F17: PENDING.**
 **Predictions vs findings, and the Gap Account: PENDING.**

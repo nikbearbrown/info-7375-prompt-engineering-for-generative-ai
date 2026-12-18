@@ -9,7 +9,7 @@ import {
   type StopReason,
   type ToolResult,
 } from './contract.js';
-import { validateToolCall } from './policy.js';
+import { TOOL_LEVELS, validateToolCall } from './policy.js';
 import { executeTool } from './tools.js';
 import { saveState } from './state.js';
 import { reconcile } from './reconcile.js';
@@ -86,11 +86,18 @@ export function runAgent(opts: RunOptions): RunResult {
       JSON.stringify({ step: steps, messageId: next.id, call, simulatedTokens: t }) + '\n',
     );
 
-    // ---- act (allowlist + schema + policy) ----
+    // ---- act (allowlist + schema + message binding + policy) ----
     const v = validateToolCall(call);
-    const result: ToolResult = v.ok
-      ? executeTool(v.tool, v.args, { mailbox, state, outboxDir, now: new Date() })
-      : { ok: false, tool: String(call.tool), error: v.error };
+    let result: ToolResult;
+    if (!v.ok) {
+      result = { ok: false, tool: String(call.tool), error: v.error };
+    } else if (TOOL_LEVELS[v.tool] === 'propose' && v.args['messageId'] !== next.id) {
+      // Audit F1: a propose tool may act only on the message the model is being shown, so an
+      // instruction inside one email cannot flag or draft for another one. Counts as an error.
+      result = { ok: false, tool: v.tool, error: `wrong_message:${String(v.args['messageId'])}` };
+    } else {
+      result = executeTool(v.tool, v.args, { mailbox, state, outboxDir, now: new Date() });
+    }
     consecutiveErrors = result.error ? consecutiveErrors + 1 : 0;
 
     // ---- record ----
