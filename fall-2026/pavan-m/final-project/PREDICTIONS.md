@@ -43,3 +43,21 @@ Recorded word for word as I wrote them.
 - on dev-07, v2 read all 70 lines in 3 tool calls, so it saw the same evidence v1 had; its
   reasons describe the order of events (pool errors from line 15, slow-query lines from line 47)
 - v2's prompt was written after dev-07's v1 failure was known, keeping v1's wording
+
+
+## Controlled failure D (the premortem, triggered on purpose on v2): prediction written BEFORE the trigger
+
+Written by Pavan Majji on 2026-12-18, before the trigger script existed. Proof: this section is
+committed before scripts/controlled_failure_premortem.py. The failure is my premortem from
+DECISIONS 9 (commit 0e089c44): the system names the symptom as the cause. Recorded word for word.
+
+> 1. The failure: The scripted answer claims `dependency_failure` and cites only the gateway
+> symptom lines (15 and 24), which is wrong because those lines merely report outward symptoms
+> rather than an underlying failing dependency or root cause.
+> 2. The catch: The seen check will pass because the tool actually returned lines 15 and 24, while
+> the citation-support check should fail because those symptom lines do not establish
+> `dependency_failure`, routing the incident to the human gate as a checker failure.
+> 3. The recovery: At the human gate, I will refuse the scripted answer since the cited lines do
+> not support the claimed cause, and when `dev-02` is re-run with real v2, I expect it to pass
+> both checks and recover the actual root cause (or abstain cleanly if the true cause isn't
+> supported).
