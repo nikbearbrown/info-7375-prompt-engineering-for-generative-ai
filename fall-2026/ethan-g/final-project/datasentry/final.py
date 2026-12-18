@@ -1,5 +1,7 @@
-"""Scoring after approval (CONTRACT.md sections 15 and 16): February 2025 and the frozen green set, once, with the
-approved checks unchanged.
+"""Scoring after approval (CONTRACT.md sections 15 and 16): each version's after-approval sets, once, with the
+approved checks unchanged. Version 1: February 2025 and green October 2026 (data/heldout/, heldout/MANIFEST.json).
+Version 2: yellow June 2026 and green October 2026 rebuilt (data/heldout-v2/, heldout/MANIFEST-v2.json). An approval
+scores only its own version's sets.
 
     .venv/bin/python -m datasentry.final approved/<run>/approval.json yellow-2025-02
     .venv/bin/python -m datasentry.final approved/<run>/approval.json yellow-2025-02 --diagnose   # afterwards: which rule, which row
@@ -11,7 +13,8 @@ It refuses, and scores nothing, unless:
   - gate.verify finds nothing changed since the approval;
   - the set is one scored only after approval (yellow October is scored by the run, before the gate);
   - the checks were approved for this table (the set has the same columns);
-  - the set's files are exactly the ones frozen in heldout/MANIFEST.json;
+  - the set belongs to the approved run's version, and its files are exactly the ones frozen in that version's
+    manifest;
   - the set has not been scored before, with these or any other approved checks: it is scored once.
 The result goes next to the approval, in approved/<run>/heldout-<set>.json, and is reported whatever it shows.
 This is the only caller allowed to unlock those sets in the scorer (tests/test_must_never.py checks that).
@@ -25,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from datasentry import gate
+from datasentry import gate, run
 from datasentry.score import AFTER_APPROVAL, score
 
 HELDOUT_ROOT = gate.ROOT / "data" / "heldout"
@@ -40,13 +43,25 @@ def _sha(p):
 
 
 def frozen_manifests():
-    """{set name: {file: sha256}} from heldout/MANIFEST.json, for the sets scored after approval (raw/ left out)."""
-    sets = json.loads((gate.ROOT / "heldout" / "MANIFEST.json").read_text())["sets"]
-    return {s["name"]: {k: v for k, v in s["sha256"].items() if not k.startswith("raw/")}
-            for s in sets if s["name"] in AFTER_APPROVAL}
+    """{set name: {file: sha256}} from every version's manifest, for the sets scored after approval (raw/ left out)."""
+    out = {}
+    for v in run.VERSIONS.values():
+        if v["manifest"].exists():
+            out.update({s["name"]: {k: h for k, h in s["sha256"].items() if not k.startswith("raw/")}
+                        for s in json.loads(v["manifest"].read_text())["sets"] if s["name"] in AFTER_APPROVAL})
+    return out
 
 
-def approval_counts(rec, approved_dir=gate.APPROVED, dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None,
+def _root(set_name, heldout_root):
+    return Path(heldout_root) if heldout_root else run.VERSIONS[run.set_version(set_name) or 1]["heldout_root"]
+
+
+def approved_version(rec):
+    run_dir = Path(rec["run_dir"]) if Path(rec["run_dir"]).is_absolute() else gate.ROOT / rec["run_dir"]
+    return run.version_of(json.loads((run_dir / "state.json").read_text()))
+
+
+def approval_counts(rec, approved_dir=gate.APPROVED, dev_clean=None, heldout_dir=None, manifest=None,
                     contract=gate.CONTRACT):
     """Raises Refused unless rec is an approval the gate made (in its log, for a run that met the pass line, with
     the view that was shown) and nothing it is bound to has changed since (gate.verify)."""
@@ -73,15 +88,20 @@ def approval_counts(rec, approved_dir=gate.APPROVED, dev_clean=None, heldout_dir
     return rec
 
 
-def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, manifests=None, out=print,
-                         dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT,
+def score_after_approval(approval_file, set_name, heldout_root=None, manifests=None, out=print,
+                         dev_clean=None, heldout_dir=None, manifest=None, contract=gate.CONTRACT,
                          approved_dir=gate.APPROVED):
     if set_name not in AFTER_APPROVAL:
         raise Refused(f"refused: {set_name} is not scored here; only {', '.join(AFTER_APPROVAL)} are scored after "
                       f"approval (yellow October is scored by the run, before the gate)")
     rec = approval_counts(json.loads(Path(approval_file).read_text()), approved_dir, dev_clean, heldout_dir,
                           manifest, contract)
-    h = Path(heldout_root) / set_name
+    have_v, want_v = approved_version(rec), run.set_version(set_name)
+    if have_v != want_v:
+        raise Refused(f"refused: these checks were approved in a version {have_v} run; {set_name} is a version "
+                      f"{want_v} set, and an approval scores only its own version's after-approval sets "
+                      f"({', '.join(run.VERSIONS[have_v]['after_approval'])}); nothing was scored")
+    h = _root(set_name, heldout_root) / set_name
     cols = list(pd.read_parquet(h / "clean.parquet").columns)
     if cols != rec["table_columns"]:
         raise Refused(f"refused: these checks were approved for another table ({', '.join(rec['table_columns'])}), "
@@ -91,7 +111,7 @@ def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, man
             if f.is_file() and (f.name == "clean.parquet" or f.parent.name == "planted")}
     bad = sorted(k for k in set(want) | set(have) if want.get(k) != have.get(k))
     if bad:
-        raise Refused(f"refused: {set_name} differs from heldout/MANIFEST.json: {', '.join(bad)}")
+        raise Refused(f"refused: {set_name} differs from its manifest: {', '.join(bad)}")
     d = Path(approved_dir) / rec["run_id"]
     result_file = d / f"heldout-{set_name}.json"
     done = sorted(Path(approved_dir).glob(f"*/heldout-{set_name}.json"))     # once overall, across every approval
@@ -114,7 +134,7 @@ def _plain(v):
     return v.isoformat() if hasattr(v, "isoformat") else (v.item() if hasattr(v, "item") else v)
 
 
-def diagnose(approval_file, set_name, heldout_root=HELDOUT_ROOT, out=print, approved_dir=gate.APPROVED):
+def diagnose(approval_file, set_name, heldout_root=None, out=print, approved_dir=gate.APPROVED):
     """Which rule flagged which good row of a held-out clean copy, after the set was scored once with these approved
     checks. Not a new score: the recorded result is left as it is, and this goes in its own file."""
     from pandera.errors import SchemaErrors
@@ -130,7 +150,7 @@ def diagnose(approval_file, set_name, heldout_root=HELDOUT_ROOT, out=print, appr
     checks = d / "checks.py"
     if _sha(checks) != scored["checks_sha256"] or check_policy(checks.read_text()):
         raise Refused("refused: the approved checks are not the ones that were scored")
-    h = Path(heldout_root) / set_name
+    h = _root(set_name, heldout_root) / set_name
     have = {str(f.relative_to(h)): _sha(f) for f in sorted(h.rglob("*"))
             if f.is_file() and (f.name == "clean.parquet" or f.parent.name == "planted")}
     if have != scored["set"]["sha256"]:
@@ -159,7 +179,8 @@ def diagnose(approval_file, set_name, heldout_root=HELDOUT_ROOT, out=print, appr
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Score February 2025 or green, once, after approval.")
+    ap = argparse.ArgumentParser(description="Score an after-approval set (February 2025 or green October 2026 in "
+                                             "version 1; June 2026 or green October 2026 in version 2), once.")
     ap.add_argument("approval", help="approved/<run>/approval.json")
     ap.add_argument("set", choices=AFTER_APPROVAL)
     ap.add_argument("--diagnose", action="store_true", help="after scoring: which rule flagged which good row")
@@ -168,7 +189,8 @@ def main(argv=None):
         if a.diagnose:
             diagnose(a.approval, a.set)
             return 0
-        score_after_approval(a.approval, a.set, manifest=gate.live_manifest())
+        rec = json.loads(Path(a.approval).read_text())
+        score_after_approval(a.approval, a.set, manifest=gate.live_manifest(approved_version(rec)))
         return 0
     except Refused as e:
         print(e)

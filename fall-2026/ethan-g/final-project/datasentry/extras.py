@@ -92,7 +92,7 @@ def _files(h):
 
 
 def propose(approval_file, set_name, session_fn=None, heldout_root=final.HELDOUT_ROOT, manifests=None, runs_dir=None,
-            out=print, dev_clean=None, heldout_dir=gate.HELDOUT, manifest=None, contract=gate.CONTRACT,
+            out=print, dev_clean=None, heldout_dir=None, manifest=None, contract=gate.CONTRACT,
             approved_dir=gate.APPROVED):
     if set_name not in SETS:
         raise Refused(f"refused: {set_name} is not a frozen held-out set ({', '.join(SETS)})")
@@ -101,6 +101,9 @@ def propose(approval_file, set_name, session_fn=None, heldout_root=final.HELDOUT
                                     manifest, contract)
     except final.Refused as e:
         raise Refused(str(e).replace("nothing was scored", "no extras were proposed")) from None
+    if final.approved_version(rec) != 1:
+        raise Refused("refused: the extras are version 1 only (packet/version-2-decisions.md, section 4); no extras "
+                      "were proposed")
     h = Path(heldout_root) / set_name
     cols = list(pd.read_parquet(h / "clean.parquet").columns)
     if cols != rec["table_columns"]:
@@ -148,7 +151,7 @@ def propose(approval_file, set_name, session_fn=None, heldout_root=final.HELDOUT
         plan = json.loads((run_dir / "exam" / "plan.json").read_text())
         planted = run_dir / "exam" / f"planted-{set_name}"
         exam.plant_units(pd.read_parquet(h / "clean.parquet"), plan["plantings"], SEED, planted, exam.plan_sha256(plan))
-        s = score(d / "checks.py", h / "clean.parquet", planted)
+        s = score(d / "checks.py", h / "clean.parquet", planted, after_approval=True)   # the approval was checked above
         res.update(extras="planted and scored", plan_sha256=exam.plan_sha256(plan), planted=gate._rel(planted),
                    checks_sha256=s["checks_sha256"], caught=s["caught"], total=s["total"], clean=s["clean"],
                    plantings=s["plantings"])
@@ -166,7 +169,7 @@ def main(argv=None):
     ap.add_argument("set", choices=SETS)
     a = ap.parse_args(argv)
     try:
-        propose(a.approval, a.set, manifest=gate.live_manifest())
+        propose(a.approval, a.set, manifest=gate.live_manifest(1))
         return 0
     except Refused as e:
         print(e)

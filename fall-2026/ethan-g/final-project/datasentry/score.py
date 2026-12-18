@@ -9,9 +9,11 @@ The marking is the same as score_checks.py, which marked the November runs (it r
 
 Two refusals (CONTRACT.md section 15):
   - checks that break the code policy (section 12) are never run, however they got there; every planting is an ERROR;
-  - February 2025 and the frozen green set are scored only after approval: the scorer refuses them unless called by
-    datasentry/final.py, which checks the approval first. It knows them by folder name and by their answer key's
-    sha256 in heldout/MANIFEST.json, so a copy of the folder elsewhere is refused too.
+  - the after-approval sets (version 1: February 2025 and green October 2026; version 2: yellow June 2026 and green
+    October 2026, rebuilt) are scored only after approval: the scorer refuses them unless the caller has checked the
+    approval first. It knows a planted folder by its folder name and by its answer key's sha256, and (version 2) a
+    clean copy by its sha256, in heldout/MANIFEST.json and heldout/MANIFEST-v2.json, so a copy elsewhere, or an
+    after-approval clean copy paired with some other planted folder, is refused too.
 """
 import hashlib
 import json
@@ -24,17 +26,28 @@ from loop import check_policy
 from score_checks import load_schema, run
 
 ROOT = Path(__file__).resolve().parent.parent
-AFTER_APPROVAL = ("yellow-2025-02", "green-2026-10")
+AFTER_APPROVAL = ("yellow-2025-02", "green-2026-10", "yellow-2026-06-v2", "green-2026-10-v2")
+MANIFESTS = (ROOT / "heldout" / "MANIFEST.json", ROOT / "heldout" / "MANIFEST-v2.json")
 
 
 class ScoreRefused(Exception):
     pass
 
 
-def frozen_answer_keys(manifest=ROOT / "heldout" / "MANIFEST.json"):
+def _after_approval_sets(manifests=None):
+    for m in (MANIFESTS if manifests is None else manifests):
+        if Path(m).exists():
+            yield from (s for s in json.loads(Path(m).read_text())["sets"] if s["name"] in AFTER_APPROVAL)
+
+
+def frozen_answer_keys(manifests=None):
     """{answer key sha256: set name} for the sets scored only after approval."""
-    sets = json.loads(Path(manifest).read_text())["sets"]
-    return {s["sha256"]["planted/answer_key.json"]: s["name"] for s in sets if s["name"] in AFTER_APPROVAL}
+    return {s["sha256"]["planted/answer_key.json"]: s["name"] for s in _after_approval_sets(manifests)}
+
+
+def frozen_clean_copies(manifests=None):
+    """{clean copy sha256: set name} for the sets scored only after approval."""
+    return {s["sha256"]["clean.parquet"]: s["name"] for s in _after_approval_sets(manifests) if "clean.parquet" in s["sha256"]}
 
 
 def after_approval_set(planted_dir, keys=None):
@@ -55,7 +68,7 @@ def _verdict(planted, caught, err):
 
 def score(checks, clean, planted_dir, after_approval=False):
     checks, planted_dir = Path(checks), Path(planted_dir)
-    held = after_approval_set(planted_dir)
+    held = after_approval_set(planted_dir) or frozen_clean_copies().get(hashlib.sha256(Path(clean).read_bytes()).hexdigest())
     if held and not after_approval:
         raise ScoreRefused(f"refused: {held} is scored only after approval, through datasentry/final.py")
     key = load_key(planted_dir)

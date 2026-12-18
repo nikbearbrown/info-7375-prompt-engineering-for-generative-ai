@@ -79,7 +79,10 @@ MAP = {
     "system: let the scorer read the plan or the spec;": [
         "test_exam::TestScorer::test_the_scorer_reads_only_the_key_and_marks_each_planting",
         "test_must_never::TestTheScorerNeverReadsThePlan::test_no_file_of_the_plan_or_spec_is_opened"],
-    "system: score February 2025 or the frozen green set before approval;": [
+    "system: score any after-approval set (February 2025, yellow June 2026 or green October 2026) before a run has been approved, or score any of them more than once;": [
+        "test_v2_build::TestTheScorerGap::test_an_after_approval_clean_copy_is_refused_with_any_planted_folder",
+        "test_v2_build::TestTheScorerGap::test_version_2_after_approval_sets_are_known_by_their_answer_keys",
+        "test_v2_build::TestAfterApprovalByVersion::test_a_version_1_approval_scores_no_version_2_set",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_the_scorer_refuses_the_february_and_green_folders",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_the_scorer_knows_a_frozen_set_by_its_answer_key_wherever_it_is",
         "test_must_never::TestFebruaryAndGreenOnlyAfterApproval::test_only_the_after_approval_scoring_may_unlock_it",
@@ -270,7 +273,9 @@ class TestFebruaryAndGreenOnlyAfterApproval(unittest.TestCase):
                 if isinstance(node, ast.keyword) and node.arg == "after_approval" and \
                         not (isinstance(node.value, ast.Constant) and node.value.value in (False, None)):
                     callers.append(str(f.relative_to(ROOT)))
-        self.assertEqual(sorted(set(callers)), ["datasentry/final.py"])
+        # final.py, and extras.py after the same approval check (final.approval_counts): version 2 closed the gap
+        # where an after-approval clean copy could be scored with another planted folder, so extras must say so
+        self.assertEqual(sorted(set(callers)), ["datasentry/extras.py", "datasentry/final.py"])
 
     def test_a_refusal_or_deferral_scores_nothing(self):
         rec = self.e.decide("refuse", "negative fares waved through", "y")

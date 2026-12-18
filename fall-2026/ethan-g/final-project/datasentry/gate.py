@@ -13,6 +13,9 @@ What a decision is bound to: the checks' sha256, the plan's sha256, the data has
 plantings, and the yellow October set), the scorer's git commit, the contract's sha256, the two model ids, the run id,
 and the sha256 of the exact view that was shown. Any change to any of them means the approval no longer counts.
 
+Version 2 (CONTRACT.md version 2): a run is shown with its own version's data and held-out set. The gate refuses to
+open on the no-categories experiment (not gated) and on version 2 checks that break the headroom or date rule.
+
 Only a person can decide: the gate refuses to open without a terminal or inside a Claude Code session, and an approval
 needs the first 8 characters of the checks' sha256 typed back. Nothing is applied, sent or published: approved checks
 are copied to approved/<run>/ next to the approval record, and every decision goes to approved/gate-log.jsonl.
@@ -34,6 +37,8 @@ import pandas as pd
 
 from datasentry import exam, run
 from datasentry.cite import _is_check
+from datasentry.limits import (CEILINGS, FLOORS, _limits, _lit, _num, _when, fit_warnings,  # noqa: F401
+                               rules, violations)
 from datasentry.score import score
 
 ROOT = run.ROOT
@@ -88,7 +93,15 @@ def run_clean_copy(run_dir, given=None):
 
 def _scored_before_gate(state):
     """Whether this run's table has a held-out set scored before the gate (yellow: October; green: none)."""
-    return bool(run.TABLES[state.get("table", "yellow")]["heldout_before_gate"])
+    return bool(run.before_gate_set(state))
+
+
+def _before_file(run_dir, state):
+    return Path(run_dir) / f"heldout-{run.before_gate_set(state) or run.HELDOUT_BEFORE_GATE}.json"
+
+
+def _heldout_for(run_dir, given):
+    return Path(given) if given else (run.heldout_dir(_state(run_dir)) or HELDOUT)
 
 
 def _final_round(state):
@@ -149,7 +162,7 @@ def preconditions(run_dir, state, b, manifest):
     commit, problem = scorer_version()
     if problem:
         why.append(problem)
-    hs = run_dir / f"heldout-{run.HELDOUT_BEFORE_GATE}.json"
+    hs = _before_file(run_dir, state)
     if not _scored_before_gate(state):
         pass                                          # green: nothing is scored before its gate
     elif not hs.exists():
@@ -161,7 +174,7 @@ def preconditions(run_dir, state, b, manifest):
         bad = sorted(k for k in set(want) | set(b["data"]["yellow_october"])
                      if want.get(k) != b["data"]["yellow_october"].get(k))
         if bad:
-            why.append("the frozen yellow October set differs from heldout/MANIFEST.json: " + ", ".join(bad))
+            why.append("the frozen yellow October set differs from its manifest: " + ", ".join(bad))
     return why
 
 
@@ -225,7 +238,7 @@ def agreement(run_dir, dev_clean):
             if x["agree"] is not None:
                 s["decided"] += 1
                 s["agree"] += int(x["agree"])
-    hs = run_dir / f"heldout-{run.HELDOUT_BEFORE_GATE}.json"
+    hs = _before_file(run_dir, state)
     misses = {}
     if hs.exists():
         for p in json.loads(hs.read_text())["plantings"]:
@@ -246,64 +259,6 @@ def agreement(run_dir, dev_clean):
 
 
 # ───────────────────────── dropped or loosened rules ─────────────────────────
-
-FLOORS = {"ge", "gt", "greater_than", "greater_than_or_equal_to"}
-CEILINGS = {"le", "lt", "less_than", "less_than_or_equal_to"}
-SKIP_KW = {"name", "error", "title", "description", "ignore_na", "raise_warning", "element_wise"}
-
-
-def _lit(n):
-    try:
-        return ast.literal_eval(n)
-    except (ValueError, SyntaxError, TypeError):
-        return ("code", ast.unparse(n))
-
-
-def rules(code):
-    """{rule: {...}} for one checks file. Value rules are keyed '<column>: <method>' ('<column>: <name>' for a custom
-    check, 'table' for whole-table ones); each column also gets its nullable and unique settings (pandera's defaults are
-    False when not written)."""
-    tree = ast.parse(code)
-    owner, out = {}, {}
-    for d in ast.walk(tree):
-        if isinstance(d, ast.Dict):
-            for k, v in zip(d.keys, d.values):
-                if isinstance(k, ast.Constant) and isinstance(k.value, str):
-                    for n in ast.walk(v):
-                        if isinstance(n, ast.Call):
-                            owner.setdefault(id(n), k.value)
-                    if isinstance(v, ast.Call) and getattr(v.func, "attr", getattr(v.func, "id", "")) == "Column":
-                        kw = {x.arg: _lit(x.value) for x in v.keywords}
-                        out[f"{k.value}: nullable"] = {"method": "nullable", "args": [kw.get("nullable", False)], "kwargs": {}}
-                        out[f"{k.value}: unique"] = {"method": "unique", "args": [kw.get("unique", False)], "kwargs": {}}
-    for n in ast.walk(tree):
-        if isinstance(n, ast.Call) and getattr(n.func, "attr", getattr(n.func, "id", "")) == "DataFrameSchema":
-            for x in n.keywords:
-                if x.arg == "unique":
-                    out["table: unique"] = {"method": "table_unique", "args": [_lit(x.value)], "kwargs": {}}
-    for call in sorted((n for n in ast.walk(tree) if isinstance(n, ast.Call) and _is_check(n)),
-                       key=lambda n: (n.lineno, n.col_offset)):
-        col = owner.get(id(call), "table")
-        f = call.func
-        custom = not (isinstance(f, ast.Attribute) and (getattr(f.value, "attr", None) == "Check"
-                                                        or getattr(f.value, "id", None) == "Check"))
-        if custom:
-            nm = next((x.value.value for x in call.keywords if x.arg == "name" and isinstance(x.value, ast.Constant)), None)
-            method, label = "custom", nm or ast.unparse(call)[:80]
-        else:
-            method = label = f.attr
-        key, i = f"{col}: {label}", 2
-        while key in out:
-            key, i = f"{col}: {label} #{i}", i + 1
-        out[key] = {"method": method, "args": [_lit(a) for a in call.args],
-                    "kwargs": {x.arg: _lit(x.value) for x in call.keywords if x.arg not in SKIP_KW},
-                    "src": ast.unparse(call) if custom else None}
-    return out
-
-
-def _num(x):
-    return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
-
 
 def _bound(r, pos, names):
     v = r["args"][pos] if len(r["args"]) > pos else next((r["kwargs"][n] for n in names if n in r["kwargs"]), None)
@@ -345,80 +300,6 @@ def _change(a, b):
 
 
 # ───────────────────────── fitted to the development month? ─────────────────────────
-
-HEADROOM = 0.05          # a ceiling less than 5% above the development maximum has no real headroom
-FITTED_DAYS = 31         # a date bound within a month of the development data's own dates is fitted to it
-RANGE = {"in_range", "between"}
-
-
-def _when(x):
-    """A date bound as a Timestamp: pd.Timestamp("..."), Timestamp("...") or a plain date string; else None."""
-    if isinstance(x, tuple) and x[:1] == ("code",):
-        m = re.search(r"Timestamp\(\s*['\"]([^'\"]+)['\"]", x[1])
-        x = m.group(1) if m else None
-    if not isinstance(x, str):
-        return None
-    try:
-        return pd.Timestamp(x)
-    except (ValueError, TypeError):
-        return None
-
-
-def _arg(r, pos, names):
-    return r["args"][pos] if len(r["args"]) > pos else next((r["kwargs"][n] for n in names if n in r["kwargs"]), None)
-
-
-def _limits(r):
-    """(floor, ceiling) of one rule, either one None."""
-    m = r["method"]
-    if m in RANGE:
-        return _arg(r, 0, ("min_value",)), _arg(r, 1, ("max_value",))
-    if m in FLOORS:
-        return _arg(r, 0, ("min_value", "value")), None
-    if m in CEILINGS:
-        return None, _arg(r, 0, ("max_value", "value"))
-    return None, None
-
-
-def fit_warnings(code, df):
-    """Two things in the checks that tie them to the development month, for the person at the gate to judge:
-    - a date window: any date bound on a date column (a later month's table falls outside it); called fitted when a
-      bound is within FITTED_DAYS of the development data's own first or last date;
-    - no headroom: an upper limit on a number column that is less than HEADROOM above the development maximum.
-    Custom checks are not examined. Unreadable code gives no warnings (the citation check reports it)."""
-    try:
-        found = rules(code)
-    except SyntaxError:
-        return []
-    out = []
-    for key, r in found.items():
-        col = key.split(": ", 1)[0]
-        if col not in df.columns or r["method"] == "custom":
-            continue
-        s = df[col].dropna()
-        lo, hi = _limits(r)
-        if pd.api.types.is_datetime64_any_dtype(s) and len(s):
-            a, b = _when(lo), _when(hi)
-            if a is None and b is None:
-                continue
-            first, last = s.min(), s.max()
-            gaps = ([(first - a).days] if a is not None else []) + ([(b - last).days] if b is not None else [])
-            fitted = any(g <= FITTED_DAYS for g in gaps)
-            window = f"{a.date() if a is not None else 'any time'} to {b.date() if b is not None else 'any time'}"
-            after = f"; a table from after {b.date()} will be flagged ({(b - last).days} days after the development " \
-                    f"data ends)" if b is not None else ""
-            out.append({"kind": "date window", "column": col, "rule": key, "fitted": fitted,
-                        "text": f"{key}: dates must fall from {window}; the development data runs {first} to {last}"
-                                f"{after}" + (". FITTED to the development month" if fitted else "")})
-        elif pd.api.types.is_numeric_dtype(s) and len(s) and _num(hi) is not None:
-            top = float(s.max())
-            if hi < top + HEADROOM * abs(top) or hi <= top:
-                out.append({"kind": "no headroom", "column": col, "rule": key, "limit": hi, "development_max": top,
-                            "text": f"{key}: the upper limit {hi} is {'below' if hi < top else 'at or just above'} the "
-                                    f"largest value in the development clean copy ({top}); a normal later month can "
-                                    f"go past it"})
-    return out
-
 
 def _reply(run_dir, rnd):
     f = Path(run_dir) / f"writer-round{rnd}-stream.jsonl"
@@ -498,7 +379,7 @@ def view(run_dir, dev_clean, heldout_dir, contract, approved_dir):
     plan = json.loads((run_dir / "exam" / "plan.json").read_text())
     columns = list(pd.read_parquet(dev_clean).columns)
     b = bindings(run_dir, dev_clean, heldout_dir, contract)
-    L = [f"# Gate: {state['run_id']}", "",
+    L = [f"# Gate: {state['run_id']} (version {run.version_of(state)})", "",
          f"Stopped: {state.get('stop_reason')}. Models: planner {state['models']['planner']}, writer "
          f"{state['models']['writer']}. Final round: {rnd} of {state.get('max_writer_rounds')}.",
          f"Development clean copy: {_rel(dev_clean)} (sha256 {b['data']['dev_clean'][:12]}…).", ""]
@@ -508,13 +389,14 @@ def view(run_dir, dev_clean, heldout_dir, contract, approved_dir):
         f = rdir / f"harness-score-{seed}.json"
         L += [f"- seed {seed}: " + "\n".join(_score_lines(json.loads(f.read_text())))] if f.exists() else \
              [f"- seed {seed}: not scored"]
-    hs = run_dir / f"heldout-{run.HELDOUT_BEFORE_GATE}.json"
+    hs = _before_file(run_dir, state)
     if not _scored_before_gate(state):
         L += ["", "Frozen green October 2026 is scored only after approval (contract section 16), so no held-out "
                   "result is shown at this gate: development results only."]
     else:
-        L += ["", "Frozen yellow October 2026, scored before this gate. It is not unseen: it is shown here and may be "
-                  "used to refuse."]
+        L += ["", "Frozen yellow October 2026" + (", rebuilt under version 2's cleaning rules" if run.version_of(state) >= 2
+                                                  else "") + ", scored before this gate. It is not unseen: it is shown "
+                  "here and may be used to refuse."]
         L += ["- " + "\n".join(_score_lines(json.loads(hs.read_text())))] if hs.exists() else \
              ["- not scored: the pass line was not met"]
 
@@ -597,7 +479,22 @@ def _ask(ask, prompt, ok):
     raise GateRefused(f"refused: no usable answer after {TRIES} tries; nothing was recorded")
 
 
-def open_gate(run_dir, ask, is_tty, env, out, dev_clean=None, heldout_dir=HELDOUT, manifest=None,
+def version_refusals(run_dir, state, dev_clean):
+    """Why a version 2 run can't come to the gate ([] = it can)."""
+    if state.get("no_categories"):
+        return ["this is the no-categories experiment, a labelled version 2 experiment outside contract section 3; "
+                "it is not gated"]
+    if run.version_of(state) < 2:
+        return []
+    checks = Path(run_dir) / f"round{_final_round(state)}" / "checks.py"
+    code = checks.read_text() if checks.exists() else ""
+    why = [f"{b['kind']}: {b['text']}" for b in violations(code, pd.read_parquet(dev_clean))]
+    bare = __import__("datasentry.limits", fromlist=["uncommented"]).uncommented(code)
+    why += [f"no comment for the rule on line {n}" for n in bare]
+    return [f"the checks break the headroom or date rule or the comment rule (section 12): {w}" for w in why]
+
+
+def open_gate(run_dir, ask, is_tty, env, out, dev_clean=None, heldout_dir=None, manifest=None,
               contract=CONTRACT, approved_dir=APPROVED):
     if not is_tty:
         raise GateRefused("refused: the gate runs only in your own terminal, typed by you (no terminal is attached)")
@@ -607,11 +504,15 @@ def open_gate(run_dir, ask, is_tty, env, out, dev_clean=None, heldout_dir=HELDOU
     run_dir, approved_dir = Path(run_dir), Path(approved_dir)
     state = _state(run_dir)
     dev_clean = run_clean_copy(run_dir, dev_clean)
+    heldout_dir = _heldout_for(run_dir, heldout_dir)
+    exp = version_refusals(run_dir, state, dev_clean) if state.get("no_categories") else []
+    if exp:
+        raise GateRefused("refused: " + "; ".join(exp))
     if state.get("stop_reason") != "pass line met":
         raise GateRefused(f"refused: nothing to approve: this run stopped with '{state.get('stop_reason')}'; the gate is "
                           f"only for a run that met the pass line")
     b = bindings(run_dir, dev_clean, heldout_dir, contract)
-    why = preconditions(run_dir, state, b, manifest)
+    why = preconditions(run_dir, state, b, manifest) + version_refusals(run_dir, state, dev_clean)
     if why:
         raise GateRefused("refused: " + "; ".join(why))
     text = view(run_dir, dev_clean, heldout_dir, contract, approved_dir)
@@ -636,6 +537,7 @@ def open_gate(run_dir, ask, is_tty, env, out, dev_clean=None, heldout_dir=HELDOU
         influenced = yn.lower().startswith("y")
 
     rec = {"time": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "run_id": state["run_id"],
+           "version": run.version_of(state),
            "run_dir": _rel(run_dir), "decision": decision, "reason": reason, "yellow_october_influenced": influenced,
            "bound_to": b, "view_file": _rel(vf), "view_sha256": _sha(vf), "table_columns": list(pd.read_parquet(dev_clean).columns),
            "decided_in": "a terminal, not a Claude Code session"}
@@ -661,7 +563,7 @@ def _flat(d, pre=""):
     return out
 
 
-def verify(record, dev_clean=None, heldout_dir=HELDOUT, contract=CONTRACT, approved_dir=APPROVED, manifest=None):
+def verify(record, dev_clean=None, heldout_dir=None, contract=CONTRACT, approved_dir=APPROVED, manifest=None):
     """What has changed since this approval ([] = it still counts)."""
     if record.get("decision") != "approve":
         return ["this record is not an approval"]
@@ -670,7 +572,8 @@ def verify(record, dev_clean=None, heldout_dir=HELDOUT, contract=CONTRACT, appro
     copy = Path(approved_dir) / record["run_id"] / "checks.py"
     if not copy.exists():
         return ["checks_sha256: the approved copy of the checks is missing"]
-    now = bindings(run_dir, run_clean_copy(run_dir, dev_clean), heldout_dir, contract, checks_file=copy)
+    now = bindings(run_dir, run_clean_copy(run_dir, dev_clean), _heldout_for(run_dir, heldout_dir), contract,
+                   checks_file=copy)
     was, cur = _flat(b), _flat(now)
     short = lambda v: (v[:12] + "…") if isinstance(v, str) and len(v) > 12 else v
     changes = [f"{k}: approved with {short(was.get(k))}, now {short(cur.get(k))}"
@@ -680,14 +583,20 @@ def verify(record, dev_clean=None, heldout_dir=HELDOUT, contract=CONTRACT, appro
         changes.append(f"scorer: {problem}")
     if manifest is not None and "yellow_october" in now["data"]:
         bad = [k for k, v in now["data"]["yellow_october"].items() if manifest.get(k) != v]
-        changes += [f"data.yellow_october.{k}: differs from heldout/MANIFEST.json" for k in bad]
+        changes += [f"data.yellow_october.{k}: differs from its manifest" for k in bad]
     return changes
 
 
-def live_manifest():
-    m = json.loads((ROOT / "heldout" / "MANIFEST.json").read_text())
-    s = next(x for x in m["sets"] if x["name"] == run.HELDOUT_BEFORE_GATE)
+def live_manifest(version=1):
+    """The frozen yellow October set's files, from that version's manifest (raw/ left out)."""
+    m = json.loads(run.VERSIONS[version]["manifest"].read_text())
+    name = run.VERSIONS[version]["tables"]["yellow"]["heldout_before_gate"]
+    s = next(x for x in m["sets"] if x["name"] == name)
     return {k: v for k, v in s["sha256"].items() if not k.startswith("raw/")}
+
+
+def _run_version(run_dir):
+    return run.version_of(_state(run_dir if Path(run_dir).is_absolute() else ROOT / run_dir))
 
 
 def main(argv=None):
@@ -697,13 +606,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         if a.verify:
-            ch = verify(json.loads(Path(a.verify).read_text()), manifest=live_manifest())
+            rec = json.loads(Path(a.verify).read_text())
+            ch = verify(rec, manifest=live_manifest(_run_version(rec["run_dir"])))
             print("the approval still counts" if not ch else "the approval no longer counts:\n- " + "\n- ".join(ch))
             return 0 if not ch else 1
         if not a.run_dir:
             ap.error("give a run folder, or --verify approved/<run>/approval.json")
         open_gate(a.run_dir, ask=input, is_tty=sys.stdin.isatty() and sys.stdout.isatty(), env=os.environ, out=print,
-                  manifest=live_manifest())
+                  manifest=live_manifest(_run_version(a.run_dir)))
         return 0
     except GateRefused as e:
         print(e)

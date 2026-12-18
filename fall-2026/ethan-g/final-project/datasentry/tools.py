@@ -237,6 +237,16 @@ class Tools:
         v = check_policy(code)
         if v:
             raise ToolRefused("refused by the code policy: " + "; ".join(v))
+        if self.cfg.get("version", 1) >= 2:            # version 2's rules (CONTRACT.md section 12)
+            from datasentry import limits
+            bare = limits.uncommented(code)
+            if bare:
+                raise ToolRefused("refused: every rule needs a comment saying what it protects against; no comment "
+                                  "for the rule on line " + ", ".join(map(str, bare)))
+            bad = limits.violations(code, self._dev())
+            if bad:
+                raise ToolRefused("refused by the headroom and date rule: " + "; ".join(
+                    f"{b['kind']}: {b['text']}" for b in bad))
         (d / "checks.py").write_text(code)
         return {"written": "checks.py", "sha256": _sha(d / "checks.py")}
 

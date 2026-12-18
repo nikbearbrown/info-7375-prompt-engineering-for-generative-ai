@@ -43,7 +43,7 @@ def session_from(recorded):
         f = recorded / f"{role}-round{rnd}-stream.jsonl"
         calls = extract_calls(f.read_text().splitlines(), role) if f.exists() else []
         t = Tools(run.tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation, state.get("search_version", 1),
-                                  state.get("plan_kind")))
+                                  state.get("plan_kind"), run.version_of(state)))
         for tool, inp in calls:
             t.call(tool, inp)
         state["calls"].append({"role": role, "round": rnd, "mode": "fixture", "replayed_tool_calls": len(calls),
@@ -69,7 +69,8 @@ def replay(recorded, dev_clean=None, runs_dir=None, heldout_dir=None):
                     docs_index=docs, max_rounds=rec.get("max_writer_rounds", run.MAX_ROUNDS),
                     session_fn=session_from(recorded), mode="fixture", replay_from=recorded.name, runs_dir=runs_dir,
                     heldout_dir=heldout_dir, search_version=rec.get("search_version", 1),
-                    table=rec.get("table", "yellow"))
+                    table=rec.get("table", "yellow"), version=run.version_of(rec),
+                    no_categories=rec.get("no_categories", False))
 
 
 if __name__ == "__main__":
