@@ -63,7 +63,7 @@ Steps added in the final project:
 | H2 capture | `python -m heldout.capture --live` | raw list bodies, `capture.json` | no |
 | H3 kit | `python -m heldout.kit build` / `check` | `heldout/kit-20/`, a sealed mapping | no |
 | H4 labels | Nishant U fills `answers.csv` | commit `37d9ce5c` | human step |
-| H5 unseal, judge once | `python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c` (*Revised 2026-12-18 (final audit B9, Nishant U's verdict: genuine, revise) B9: `--labels-commit` added, as run*) | [EVALUATION-FINAL.md](../EVALUATION-FINAL.md) | refuses a second run |
+| H5 unseal, judge once | `python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c` (*Revised 2026-12-18 (final audit B9, Nishant U's verdict: genuine, revise): `--labels-commit` added, as run*) | [EVALUATION-FINAL.md](../EVALUATION-FINAL.md) | refuses a second run |
 
 - **New refusal paths at apply:** `recheck_required` (neither `--live` nor a replay), `recheck_gone`,
   `recheck_changed`, `recheck_unverified`. The replanning trigger for each is the same: a fresh run, a fresh

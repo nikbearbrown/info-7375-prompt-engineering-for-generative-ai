@@ -55,7 +55,7 @@ Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-ju
   (faire 8618124002, instacart 7793089), approved by Nishant U and written by `apply --live` at
   2026-12-18T04:46:21Z after the live re-check (commit `bc15696e`;
   [CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).
-  *(Revised 2026-12-18 (final audit B2, Nishant U's verdict: genuine, revise) B2. Before: "No shortlist has been approved in the final project yet. The next one would come
+  *(Revised 2026-12-18 (final audit B2, Nishant U's verdict: genuine, revise). Before: "No shortlist has been approved in the final project yet. The next one would come
   from the controlled-failure steps")*
 - **How to run the system:** [README.md](../README.md#commands-from-a-fresh-clone), tested from a clean clone
   ([STRANGER-RUN.md](../STRANGER-RUN.md)).
