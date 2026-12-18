@@ -85,16 +85,24 @@ def score(model, tok, texts: list[str], device: torch.device, batch_size: int = 
     return out
 
 
-def choose_threshold(labels: list[int], probs: list[float], grid: list[float]) -> dict:
-    """Max development F2; ties -> fewer false positives, then the higher threshold."""
+def choose_threshold(labels: list[int], probs: list[float], grid: list[float],
+                     max_fpr: float | None = None) -> dict:
+    """Max development F2; ties -> fewer false positives, then the higher threshold.
+
+    With max_fpr (optional, set only by finetune.py --max-dev-fpr), only thresholds whose development
+    false-positive rate is <= max_fpr compete. If none qualifies, the unconstrained choice is
+    returned with constraint_met False, so the record shows the cap could not be met.
+    """
     best = None
     for t in grid:
         m = metrics(labels, [1 if p >= t else 0 for p in probs])
         f2 = m["f2"]["value"] if m["f2"]["value"] is not None else -1.0
-        key = (f2, -m["FP"], t)
+        fpr = m["fpr"]["value"]
+        met = max_fpr is None or (fpr is not None and fpr <= max_fpr)
+        key = (met, f2, -m["FP"], t)
         if best is None or key > best[0]:
             best = (key, t, m)
-    return {"threshold": best[1], "metrics": best[2]}
+    return {"threshold": best[1], "metrics": best[2], "constraint_met": best[0][0]}
 
 
 def fmt_score(x: float) -> str:

@@ -17,7 +17,9 @@ from __future__ import annotations
 
 import argparse
 import copy
+import getpass
 import json
+import sys
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -52,6 +54,8 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=str(FP / "train" / "config.json"))
     ap.add_argument("--device", default="auto")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--max-dev-fpr", type=float, default=None,
+                    help="optional: only thresholds with development FPR <= this value compete (D4 cap: 0.15)")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     device = pick_device(args.device)
@@ -106,15 +110,16 @@ def main(argv=None) -> int:
         with torch.no_grad():
             dev_loss = float(torch.nn.functional.binary_cross_entropy(
                 torch.tensor(probs).clamp(1e-7, 1 - 1e-7), torch.tensor(dev_labels, dtype=torch.float)))
-        chosen = choose_threshold(dev_labels, probs, cfg["threshold_grid"])
+        chosen = choose_threshold(dev_labels, probs, cfg["threshold_grid"], args.max_dev_fpr)
         rec = {"epoch": epoch, "step": step, "dev_loss": round(dev_loss, 6), "threshold": chosen["threshold"],
-               "dev_metrics": chosen["metrics"]}
+               "constraint_met": chosen["constraint_met"], "dev_metrics": chosen["metrics"],
+               "dev_scores": [fmt_score(p) for p in probs]}
         epochs.append(rec)
         log.write(json.dumps({"step": step, "epoch": epoch, "dev_loss": rec["dev_loss"],
                               "dev_f2": chosen["metrics"]["f2"]["value"], "threshold": chosen["threshold"]}) + "\n")
         log.flush()
         f2 = chosen["metrics"]["f2"]["value"] or -1.0
-        key = (f2, -chosen["metrics"]["FP"], chosen["threshold"], -epoch)
+        key = (chosen["constraint_met"], f2, -chosen["metrics"]["FP"], chosen["threshold"], -epoch)
         if best is None or key > best[0]:
             best = (key, rec, copy.deepcopy({k: v.detach().cpu() for k, v in model.state_dict().items()}))
         print(f"epoch {epoch}: dev_loss={rec['dev_loss']:.4f} threshold={rec['threshold']} "
@@ -127,15 +132,20 @@ def main(argv=None) -> int:
     model.save_pretrained(out)
     tok.save_pretrained(out)
     selected = best[1]
+    selection_rule = cfg["selection"] + ("" if args.max_dev_fpr is None else
+                                         f"; command line: only thresholds with development FPR <= {args.max_dev_fpr}")
     checker = {"model_revision": f"distilroberta-base@{cfg['base_revision'][:12]}+daythread-ft-{run_id}",
                "threshold": selected["threshold"], "selected_epoch": selected["epoch"], "run_id": run_id,
                "base_model": cfg["base_model"], "base_revision": cfg["base_revision"],
+               "selection_rule": selection_rule, "constraint_met": selected["constraint_met"],
                "dev_metrics_at_threshold": selected["dev_metrics"]}
     (out / "checker.json").write_text(json.dumps(checker, indent=2) + "\n", encoding="utf-8")
     run = {"run_id": run_id, "config": cfg, "environment": environment(device),
            "data": {f: file_sha256(f) for f in (cfg["train_file"], cfg["dev_file"])},
            "steps": step, "steps_per_epoch": len(loader), "selected": checker,
-           "launched_by": "Aditya Raj (train/finetune.py run from his terminal)",
+           "process": {"os_user": getpass.getuser(), "interactive_terminal": sys.stdin.isatty(),
+                       "argv": sys.argv[1:],
+                       "note": "observed by the script; who typed the command is a human statement, not verified here"},
            "duration_s": round(time.time() - t0, 1)}
     (run_dir / "epochs.json").write_text(json.dumps(epochs, indent=2) + "\n", encoding="utf-8")
     (run_dir / "run.json").write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
