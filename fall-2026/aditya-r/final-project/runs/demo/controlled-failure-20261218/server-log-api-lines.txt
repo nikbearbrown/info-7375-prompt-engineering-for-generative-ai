@@ -1,0 +1,31 @@
+# Copy of the dashboard server's console log (uvicorn access lines), 2026-12-18.
+# Filtered by Claude: only /api/ lines kept; asset and favicon requests removed. Times are not in uvicorn's access log;
+# the database events (evidence.json) carry the timestamps. Full copy kept privately.
+INFO:     127.0.0.1:57031 - "GET /api/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57046 - "GET /api/evaluation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57045 - "GET /api/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57152 - "POST /api/lab/forced-omission HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57153 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57254 - "POST /api/review/ri-0001/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57254 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57262 - "POST /api/review/ri-0001/decision HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57262 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57268 - "POST /api/proposals/prop-0001/revise HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57268 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57271 - "POST /api/proposals/prop-0001/execute HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57271 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57273 - "POST /api/review/ri-0001/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57273 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57278 - "POST /api/review/ri-0001/decision HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57278 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57280 - "POST /api/review/ri-0001/decision HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57280 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57280 - "POST /api/proposals/prop-0002/execute HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57280 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57282 - "GET /api/audit?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57299 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57301 - "POST /api/proposals/prop-0002/execute HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57301 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57302 - "GET /api/audit?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57303 - "GET /api/review HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57303 - "GET /api/audit?limit=500 HTTP/1.1" 200 OK

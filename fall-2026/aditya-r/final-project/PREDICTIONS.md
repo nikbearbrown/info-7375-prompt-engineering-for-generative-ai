@@ -16,17 +16,22 @@ Confidence: 75%
 
 ### After
 
-Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark and reflection are pending.
-His own controlled-failure demonstration has not happened yet; its session will be added here.
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output; Aditya's demonstration session and his mark added
+2026-12-19.
 
 Actual result: the trained checker scored the unchanged raw sentence "Well — I had just a little
 tumble in the kitchen last night, reaching for the kettle." at 0.999779 against threshold 0.05
 (model revision `distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z`). It was flagged,
 no rule fired, and the final status was `concern`. In the Controlled Failure Lab on a scratch
 database (session `lab-5538429f`), the damaged summary surfaced no concern, while the raw path
-created review item `ri-0002`.
+created review item `ri-0002`. **Aditya's own demonstration** (dashboard database, 2026-12-18 21:34:05 UTC,
+session `lab-f986b77f`): the same sentence scored 0.999779 against 0.05, flagged, no rule, final `concern`,
+review item `ri-0001`; he then approved, revised, saw the stale approval refused and recovered with a fresh
+approval ([runs/demo/controlled-failure-20261218/EVIDENCE.md](runs/demo/controlled-failure-20261218/EVIDENCE.md)).
 Difference (Claude's reading): none. The checker flagged the sentence independently, as expected.
-Prediction held: pending (Aditya's mark).
+Prediction held: **Aditya, 2026-12-19: "Yes, subject to verification of my actual demonstration."**
+Verification (Claude, from the database records): his session `lab-f986b77f` shows the raw-sentence flag
+(0.999779 ≥ 0.05, model flag true, final `concern`). The condition he set is met.
 Remaining uncertainty: one sentence. A score of 0.9998 on this wording says nothing about other
 indirect fall cues.
 Evidence: `tests/acceptance/test_forced_omission.py` passes with the trained model; [VERIFICATION.md](VERIFICATION.md) V-09.
@@ -68,6 +73,6 @@ deterministic correction, as expected. The negation rule corrected it, and
 `tests/acceptance/test_three_cases.py` passes. The dashboard's "Three cases" scenario uses a
 different denial ("I didn't fall when I went out to the garden today."). The model scored that one
 0.694, also flagged, and the negation rule also corrected it.
-Prediction held: pending (Aditya's mark).
+Prediction held: **Aditya, 2026-12-19: "Yes. The model made a negation error before deterministic correction."
 Remaining uncertainty: the correction depends on a rule written with these cases in view.
 Evidence: [VERIFICATION.md](VERIFICATION.md) V-09.
