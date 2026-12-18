@@ -10,7 +10,7 @@ one SYNTHETIC posting through the real code, as fineprint/deliberate.py does for
 - the record check (checks.check_record) on each record the plant makes;
 - the decision (decide.decide), with Alex's background (persona/alex_background.json), the student's
   field rules (contract/field-rules.json) and the title's ml_or_data_role, as the loop sets it;
-- with --label, the scorer (score.score) on this one posting against the student's one-row label
+- with --label, the scorer (score.score) on this one posting against the committed one-row label
   file, as deliberate scores its cases 3 and 6. With --unlabelled the decision is not scored.
 
 The files:

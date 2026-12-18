@@ -757,13 +757,13 @@ def _parser():
     mode.add_argument("--replay", metavar="runs/OLD", help="replay that run from its saved replies; no model call")
     go.add_argument("--lookups", type=_whole, default=0, metavar="N",
                     help="with --approve: the most lookups of a posting's own address the run may make (default 0)")
-    go.add_argument("--labels", default="labels/labels.tsv", help="the student's committed labels")
+    go.add_argument("--labels", default="labels/labels.tsv", help="the committed labels")
     go.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
     go.set_defaults(handler=_run)
 
     mark = commands.add_parser("score", help="score a run against the committed labels by the student's rule 10")
     mark.add_argument("--run", required=True, help="the run's folder, for example runs/ID")
-    mark.add_argument("--labels", default="labels/labels.tsv", help="the student's committed labels")
+    mark.add_argument("--labels", default="labels/labels.tsv", help="the committed labels")
     mark.add_argument("--deliberate", metavar="runs/DID", help="the deliberate run whose cases count (rule 10)")
     mark.add_argument("--out", required=True, help="where to write the report (a new file), for example eval/DEV-1.md")
     mark.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
@@ -810,7 +810,7 @@ def _parser():
     plant.add_argument("--cases", default="eval/deliberate/cases.json", help="the cases, with their PLANTED faults")
     plant.add_argument("--run-id", required=True, help="a new name for this run's folder under runs/")
     plant.add_argument("--labels", action="append", metavar="FILE",
-                       help="the student's committed labels (default labels/labels.tsv); repeat for "
+                       help="the committed labels (default labels/labels.tsv); repeat for "
                             "labels/deliberate-labels.tsv")
     plant.add_argument("--sample", default="eval/sample.json", help="the sample, which names the capture")
     plant.add_argument("--schema", default="labels/schema.json", help="the label columns")
