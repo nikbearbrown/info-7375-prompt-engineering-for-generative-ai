@@ -109,6 +109,7 @@ Nothing else in the prompt changed.
 - A held-out run is refused unless that file matches the prompt as it is then (`fineprint/run.py`, `_check_frozen_prompt`).
 - Nothing under `fineprint/`, `tests/` or `scripts/` has changed since fp-3's commit `948c7d9b`, whose tests passed on four Pythons.
   - Added on 2026-12-15, after the held-out run: `tests/test_fp_deliberate.py` changed in `a51971bb`. One of its tests expected `eval/deliberate/cases.json` to be unfilled, which stopped being true when the cases were filled at 18:12 on 12-14. Nothing under `fineprint/` or `scripts/` has changed, so the prompt is still the frozen fp-3.
+  - Added on 2026-12-17: after the review, five files under `fineprint/` changed in wording and in the score and deliberate reports, and three scripts were added ([LIMITS.md](LIMITS.md), "The result stands"). `fineprint/prompt.py` has not changed, so the prompt is still the frozen fp-3, and `eval/frozen-prompt.json` still matches it.
 
 **Known before the freeze, and carried into the held-out run:**
 - The L37 gap above.

@@ -35,7 +35,8 @@ These come from the README's "Toolchain":
 | Step | Command | Network | Claude | The student's approval |
 |---|---|---|---|---|
 | Get the folder | the four commands in 2.3 | GitHub | no | no |
-| Check | `python3 -B -m unittest`, then `scripts/check_carried.py` and the two packet checks | no | no | no |
+| Check | `python3 -B -m unittest`, then `scripts/check_carried.py`, the two packet checks, and the checks of the redacted replies and the SIMULATED fixture | no | no | no |
+| Replay the SIMULATED run (2.4) | `run --replay runs/simulated-1` | no | no | no |
 | Reproduce the held-out result, with the evidence bundle in place (2.5) | `run --replay`, `score`, `deliberate` | no | no | no |
 | Read a gate page | `review` | no | no | no |
 | Capture the boards | `collect --approve ID:MAX` | yes, to two job-board hosts | no | yes |
@@ -65,7 +66,7 @@ git sparse-checkout set fall-2026/suketh-p/final-project
 cd fall-2026/suketh-p/final-project
 ```
 
-In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) and [at `2d2f2006`](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), each printed `exit=0`. The README said then that the folder's files were about 16 MB. The clone at `2d2f2006` measured `16M` with `du`, and the folder's 545 files hold 15.70 MB ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). The earlier clone measured `12M`. Since the evidence bundle's 11.2 MB left the commit on 2026-12-17, the README says about 5 MB.
+In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-clone-from-github.txt) and [at `2d2f2006`](../evidence/test-runs/2026-12-17-fresh-clone-from-github.txt), each printed `exit=0`. The README said then that the folder's files were about 16 MB. The clone at `2d2f2006` measured `16M` with `du`, and the folder's 545 files hold 15.70 MB ([evidence/test-runs/README.md](../evidence/test-runs/README.md)). The earlier clone measured `12M`. Since the evidence bundle's 11.2 MB left the commit on 2026-12-17, the README said about 5 MB; with the redacted replies and the SIMULATED fixture, it says about 6 MB.
 
 ### 2.4 Check it (no network, no Claude)
 
@@ -73,7 +74,7 @@ In both recorded clones, [at `05df278d`](../evidence/test-runs/2026-12-15-fresh-
 python3 -B -m unittest
 ```
 
-The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite had 420 tests. At `b21064f9`, the same evening, it has 430, and none of them needs the evidence bundle (a clone of `da15bd87` without it, `evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt`).
+The last line should be `OK`. In the two recorded clones, the last line before it that is not blank was `Ran 383 tests in 4.284s` and `Ran 383 tests in 4.165s`. At `3582bd3b` (2026-12-17) the suite had 420 tests, and at `b21064f9`, the same evening, 430; none of them needed the evidence bundle (a clone of `da15bd87` without it, `evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt`). At `2c54feb1` it has 454 ([log](../evidence/test-runs/2026-12-17-label-wording-GREEN.txt)).
 
 ```bash
 python3 -B -I scripts/check_carried.py
@@ -92,6 +93,26 @@ python3 -B -I checks/packet_links.py packet
 ```
 
 It opens each packet link and checks that the target holds the phrase recorded for it in `packet/links.json`. A link to a file in this folder needs only the file. A link pinned to a commit needs that commit in the clone's history, and git runs with its network transports turned off, so nothing is fetched. The README's clone is shallow (`--depth 1`): it holds only the branch's last commit. There the last line should end `0 issues, 7 not opened`. The seven are the pull request page, which needs the network, and six links pinned to the October pitch's commit (`8e244c3c`) and the November film's (`74da159c`). In a full clone with every branch, those six open too (the logs, `evidence/test-runs/2026-12-17-folder-clone-offline.txt` and `evidence/test-runs/2026-12-17-folder-clone-offline-2.txt`). Neither check was part of the two recorded GitHub clones, which came before `checks/` existed.
+
+```bash
+python3 -B -I scripts/redact_replies.py --check
+```
+
+The README says the last line should be `redacted replies: 121 of 121 in place and matching; 0 compared with the saved replies, which are in the evidence bundle`. Every saved reply listed in `evidence/bundle/SHA256SUMS` must have its redacted copy, naming the saved file's SHA-256 and holding no prompt. With the bundle in place, each copy is also compared with what the script makes from its saved reply; on 2026-12-17 the line then ended `121 compared with the saved replies` ([log](../evidence/test-runs/2026-12-17-label-wording-GREEN.txt)).
+
+```bash
+python3 -B -I scripts/make_simulated_replay.py --check
+```
+
+The last line should be `simulated fixture: 17 of 17 files match what the script makes`, as on four Pythons on 2026-12-17 ([log](../evidence/test-runs/2026-12-17-simulated-replay-GREEN.txt)). It builds the SIMULATED fixture again in a temporary folder and compares it with the committed files, byte for byte.
+
+**Replay from the public files (SIMULATED).** The held-out replay needs the evidence bundle (2.5). This one does not: `runs/simulated-1` is a SIMULATED run of three CONSTRUCTED postings, made by `scripts/make_simulated_replay.py` with a stand-in for `claude -p`, so no model was called ([examples/simulated/README.md](../examples/simulated/README.md)).
+
+```bash
+python3 -B -m fineprint run --split development --run-id simulated-replay-1 --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
+```
+
+Its README says it should end with `decisions: worth a look 1, ruled out 1, needs a person 1` and `replay of runs/simulated-1: same decisions: yes`, and `tests/test_simulated_replay.py` expects those lines from the same replay in a copy of the public files. It shows the replay working from the public files, not how well Fine Print reads.
 
 ### 2.5 Reproduce the held-out result (no network, no Claude; the evidence bundle)
 

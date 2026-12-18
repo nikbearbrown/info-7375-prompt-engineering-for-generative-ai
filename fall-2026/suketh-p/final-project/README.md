@@ -8,10 +8,10 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-17, 20:14 EST)
+## Where it stands (2026-12-17, 23:33 EST)
 
 **Ran:**
-- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 430 tests ([log](evidence/test-runs/2026-12-17-exposure-no-bundle-GREEN.txt)). None of them needs the evidence bundle: they pass in a clone without it ([log](evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
+- **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 454 tests ([log](evidence/test-runs/2026-12-17-label-wording-GREEN.txt)). None of them needs the evidence bundle: at `da15bd87`, the 430 tests the suite had then passed in a clone without it ([log](evidence/test-runs/2026-12-17-folder-clone-without-and-with-bundle.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
   - One test failed from 18:12 EST on 2026-12-14 until 10:09 EST on 2026-12-15. It still expected the deliberate cases file to be unfilled, but the cases had been filled at 18:12. Running this README's commands in a fresh copy found it ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-1.txt)). The test was rewritten; nothing under `fineprint/` changed.
 - **Capture.** One approved capture of nine public job boards ran on 2026-12-13 at 13:37 EST: 9 requests, 3,566 postings. Its record is in [runs/2026-12-13-capture-1/](runs/2026-12-13-capture-1/), and the approval is in [approvals/APPROVALS.md](approvals/APPROVALS.md). The boards' raw answers are in the evidence bundle.
 - **Sample.** 60 postings, drawn with a published seed (20261213) and split into 30 for development and 30 held out. Postings that earlier course work already names were left out. See [eval/SAMPLE.md](eval/SAMPLE.md).
@@ -26,7 +26,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - **FAIL** by rule 10, on agreement alone: 17 of 19 scored rows agree, with 18 needed. Both misses went to a person.
   - Every other line passes: no accepted misquote, no unsupported clearance, no false exclusion, and every planted fault caught ([eval/REPORT.md](eval/REPORT.md)).
   - What this result can and cannot show, including how few postings tested each line: [eval/LIMITS.md](eval/LIMITS.md), Claude Code's draft, corrected as the student asked on 2026-12-17 and not yet confirmed by them.
-- **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)). The replay reads the saved replies and the raw capture, which are now in the evidence bundle.
+- **Replay.** The held-out run replays with the same decisions on all four Pythons, each from a fresh copy of this folder ([the log](evidence/test-runs/2026-12-15-replay-fresh-copies.txt)). The replay reads the saved replies and the raw capture, which are now in the evidence bundle. A SIMULATED run, made for the purpose with no model call, replays from the public files alone ("Replay from the public files").
 - **This README's commands, at the commits logged.** Run as written on macOS, each printed what the README of that commit said it should:
   - in a fresh copy of this folder at commit `63844bc8` ([log](evidence/test-runs/2026-12-15-readme-commands-fresh-copy-2.txt); the commit is in [its row](evidence/test-runs/README.md));
   - from a fresh clone of GitHub at commit `05df278d`, starting with the clone commands below ([log](evidence/test-runs/2026-12-15-fresh-clone-from-github.txt)), and again at commit `2d2f2006` on 2026-12-17 ([log](evidence/test-runs/2026-12-17-fresh-clone-from-github.txt)).
@@ -45,7 +45,8 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
   - The driver's seat: for each task, what Claude did, what the student did, and the student's reason for keeping it or handing it over.
   - Two checks carried from the earlier agent (JS5) test the packet: each link's target holds the phrase recorded for it in `packet/links.json`, and the ten documents are there (see "Check it"). Neither judges whether a target supports its claim.
   - What Fine Print is built from, who wrote what, and the other assistants the student used: [SOURCES.md](SOURCES.md).
-- **Not done yet:** the stranger run (the classmate's account, or the student's own clean-clone run as the fallback); the demo recording; the student's confirmation of the corrected drafts and their final sign-off; course staff's answer on sharing the evidence bundle; the student's decision about the published history, which still holds the bundle's files (see "Data and privacy"); and the push of the release commit, which the student will approve by its hash.
+- **Course CI.** The course's own check, `scripts/validate_course.py`, reports nothing in this folder ([log](evidence/test-runs/2026-12-17-course-validator.txt)). It still fails on the repository as a whole, so the pull request's CI is red. There the Python 3.11 job stops at a `type` statement, Python 3.12 syntax, in another folder, and the 3.12 and 3.13 jobs were cancelled. Run here on Python 3.12, 3.13 and 3.14, the check reports 198 broken links, none in this folder; two are in the student's own Week 1 folder, unchanged since 2026-09-25 and not part of the pull request. No change in this folder can turn the CI green.
+- **Not done yet:** the stranger run (the classmate's account, or the student's own clean-clone run as the fallback); the demo recording; the student's confirmation of the corrected drafts and their final sign-off; course staff's answer on sharing the evidence bundle; and the push of the release commit, which the student will approve by its hash. The student chose a forward-only release, so the published history, which still holds the bundle's files, is not rewritten ("Data and privacy").
 
 ## What changed since the October pitch
 
@@ -84,7 +85,7 @@ Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built b
 
 ## Get it: this folder only
 
-The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 5 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
+The course repository holds every student's work and is about 4 GB. These commands check out only this folder, whose files are about 6 MB. On GitHub, `--filter=blob:none` also skips downloading the other folders' files.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse --branch final-project https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai.git fine-print
@@ -106,7 +107,7 @@ Every recorded run was on macOS. On Windows these commands should also work in P
 
 ## Check it (no network, no Claude)
 
-Use `python3` on macOS and Linux, and `py` on Windows. These four checks need only the files in the commit, not the evidence bundle.
+Use `python3` on macOS and Linux, and `py` on Windows. These six checks need only the files in the commit, not the evidence bundle.
 
 ```bash
 python3 -B -m unittest
@@ -132,6 +133,28 @@ python3 -B -I checks/packet_links.py packet
 
 This opens each link in the packet and checks that its target holds the phrase recorded for it in `packet/links.json`. It does not judge whether the target supports the claim; a person still has to. It uses no network: git runs with its network transports turned off. In the clone above, the last line should end `0 issues, 7 not opened`. The seven are the pull request page, and six links pinned to the commits of the October pitch and the November film, which this shallow clone does not hold; open those on GitHub. In a full clone of the repository, with every branch, it opens those six too, and the last line ends `0 issues, 1 not opened`.
 
+```bash
+python3 -B -I scripts/redact_replies.py --check
+```
+
+The last line should be `redacted replies: 121 of 121 in place and matching; 0 compared with the saved replies, which are in the evidence bundle`. Each of the 121 saved replies listed in `evidence/bundle/SHA256SUMS` must have its redacted copy in the commit, naming that file's SHA-256 and holding no prompt ("Full replay needs the evidence bundle"). With the bundle in place, each copy is also compared with what the script makes from its saved reply, and the line ends `121 compared with the saved replies`.
+
+```bash
+python3 -B -I scripts/make_simulated_replay.py --check
+```
+
+The last line should be `simulated fixture: 17 of 17 files match what the script makes`. It builds the SIMULATED fixture of the next section again in a temporary folder and compares it with the committed files, byte for byte.
+
+## Replay from the public files (SIMULATED)
+
+The real replays need the evidence bundle (next section). This one does not. On the student's request of 2026-12-17, Claude Code made a SIMULATED run for it: three CONSTRUCTED postings, read by the real run code with CONSTRUCTED replies from a stand-in for `claude -p`, with no model call and no network ([examples/simulated/README.md](examples/simulated/README.md)). Its replay goes through the same code as the held-out replay: it rebuilds each prompt and checks its SHA-256 against the saved one, checks each saved reply's actions, decides each posting again and compares the decisions with the original run's.
+
+```bash
+python3 -B -m fineprint run --split development --run-id simulated-replay-1 --replay runs/simulated-1 --sample examples/simulated/sample.json --labels examples/simulated/labels.tsv
+```
+
+It should print `decisions: worth a look 1, ruled out 1, needs a person 1`, then `replay of runs/simulated-1: same decisions: yes`. To run it again, change the run ID, for example to `--run-id simulated-replay-2`. This shows that the replay works from the public files. It shows nothing about how well Fine Print reads real postings: the replies were written to exercise the replay, and the labels are SIMULATED. The held-out result is reproduced under "Full replay needs the evidence bundle".
+
 ## Full replay needs the evidence bundle
 
 On 2026-12-17 the student decided to keep three kinds of files out of the public commit, because they hold the full text of other employers' job postings ([SOURCES.md](SOURCES.md), section 4):
@@ -140,9 +163,9 @@ On 2026-12-17 the student decided to keep three kinds of files out of the public
 - the saved prompts, each kept with Claude's reply, from the five live runs: `runs/*/replies/`, 121 files;
 - the labelling page, with the full text of all 60 sampled postings: `labels/LABEL-POSTINGS.html`.
 
-These 141 files, 11.2 MB, are the evidence bundle. The student keeps it, unchanged, on their own computer. [evidence/bundle/SHA256SUMS](evidence/bundle/SHA256SUMS) lists each file with its SHA-256, so any copy can be checked. The public files keep every run's record: each decision, its reason, and the quotes Claude cited, none longer than 209 characters.
+These 141 files, 11.2 MB, are the evidence bundle. The student keeps it, unchanged, on their own computer. [evidence/bundle/SHA256SUMS](evidence/bundle/SHA256SUMS) lists each file with its SHA-256, so any copy can be checked. The public files keep every run's record: each decision, its reason, and the quotes Claude cited, none longer than 209 characters. Since the student chose a forward-only release that evening, they also keep each saved reply, redacted: `runs/*/replies-redacted/` holds a copy of each of the 121, with the system and user prompts replaced by their SHA-256 and the rest as saved, Claude's reply included. A scan of the reply text in those copies against each posting found no run of posting text longer than 209 characters, and no email address, phone number, home folder or name from a private list ([the log](evidence/bundle/2026-12-17-redacted-replies.txt)). The replay does not read the copies: it reads the saved replies and the capture.
 
-**Without the bundle.** Everything under "Check it" works, and so do `freeze-prompt`, `propose` and `review`. The replay, `score`, `deliberate`, `exposure`, `sample` and `label-page` read the capture, so they stop before writing anything. The replay, for example, prints `error: the capture runs/2026-12-13-capture-1 could not be read: ...; nothing was read`.
+**Without the bundle.** Everything under "Check it" works, and so do the SIMULATED replay above, `freeze-prompt`, `propose` and `review`. The replay of a real run, `score`, `deliberate`, `exposure`, `sample` and `label-page` read the capture, so they stop before writing anything. The held-out replay, for example, prints `error: the capture runs/2026-12-13-capture-1 could not be read: ...; nothing was read`.
 
 **How to request it.** Course staff, and reviewers they authorise, can ask the student for it through Canvas. The student will share it only as a private Canvas attachment, and only after course staff confirm that this is allowed. The bundle is not in the commit, and it is not part of the Canvas submission zip. Earlier commits on GitHub still hold the same files (see "Data and privacy").
 
@@ -195,7 +218,7 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 | `sample` | no network, no Claude; the evidence bundle | draws the seeded sample and its development and held-out split |
 | `label-page` | no network, no Claude; the evidence bundle | builds the labelling page and the label template |
 | `run --approve` | Claude, with an approval; the evidence bundle | reads one split live |
-| `run --replay` | no network, no Claude; the evidence bundle | replays a run from its saved replies |
+| `run --replay` | no network, no Claude; the evidence bundle, except for the SIMULATED run | replays a run from its saved replies |
 | `score` | no network, no Claude; the evidence bundle | scores a run against the committed labels |
 | `freeze-prompt` | no network, no Claude | records the prompt's version and SHA-256 before the held-out run |
 | `liveness` | the network, with an approval | checks that the postings awaiting a verdict are still open |
@@ -209,19 +232,22 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - Fine Print never applies, emails, messages or signs in anywhere.
 - **What Claude is sent:** the posting's text, with Fine Print's instructions and what is settled so far. Alex's background is never sent; code compares the extracted requirements with it on this computer ([packet/data-boundary.md](packet/data-boundary.md)).
 - **What other assistants were given:** to fill the labels, a GPT-based desktop workspace assistant was given the labelling page, the student's contract and Alex's background ([SOURCES.md](SOURCES.md), section 4; [packet/data-boundary.md](packet/data-boundary.md)).
-- **What stays public.** On 2026-12-17 the student decided to keep three things out of the public release: the boards' raw answers, the full-text labelling page, and the saved prompts that hold complete postings. Their reasons are in [SOURCES.md](SOURCES.md), section 4. On their go-ahead that evening, these files left the commit and became the evidence bundle ("Full replay needs the evidence bundle"). Commits already on GitHub still hold them: the branch's history up to `ee94435c`, which the open pull request to the course repository also shows. Taking them out of that history would mean rewriting it, and the student has not decided that.
-- **The release limit.** The documents say which of Alex's details are the student's own (above), next to the student's name. Six commits from 2026-12-13 hold test logs with the full home path, which names the computer's user account; later commits show it as `~`, but those six are in the pushed history ([evidence/test-runs/README.md](evidence/test-runs/README.md)). The student's ruling, 2026-12-17: "Review the release copy and the already published history together." ([packet/audit-note.md](packet/audit-note.md), finding 6)
+- **What stays public.** On 2026-12-17 the student decided to keep three things out of the public release: the boards' raw answers, the full-text labelling page, and the saved prompts that hold complete postings. Their reasons are in [SOURCES.md](SOURCES.md), section 4. On their go-ahead that evening, these files left the commit and became the evidence bundle ("Full replay needs the evidence bundle"). The release keeps each run's record, the evaluation reports, the gate's receipts and, redacted, each saved reply.
+- **Earlier commits still hold the original files.** The student then chose a forward-only release, "so PR #83 and the cited commits remain usable for grading" (their message, received by 20:32:15 EST on 2026-12-17; [SOURCES.md](SOURCES.md), section 4). The history is not rewritten. The branch's commits up to `ee94435c`, which the open pull request to the course repository also shows, still hold the boards' raw answers, the labelling page and the saved prompts with their complete postings, and anyone can read them there.
+- **The release limit.** The documents say which of Alex's details are the student's own (above), next to the student's name. Six commits from 2026-12-13 hold test logs with the full home path, which names the computer's user account; later commits show it as `~`, but those six are in the pushed history ([evidence/test-runs/README.md](evidence/test-runs/README.md)). The student's ruling, 2026-12-17: "Review the release copy and the already published history together." ([packet/audit-note.md](packet/audit-note.md), finding 6) The release copy was reviewed that evening: the saved prompts left it, and the reply text left in the redacted copies was scanned (above). Under the forward-only release, the published history keeps the six logs, as well as the original files.
 
 ## Folder map
 
 - `fineprint/`: this project's code.
 - `jobwatch/`: code carried over from the earlier job-search agent, with each file pinned in `CARRIED.json`.
+- `scripts/`: `check_carried.py` (the 24 carried files), `check_bundle.py` (a copy of the evidence bundle), `redact_replies.py` (the redacted replies), `make_simulated_replay.py` (the SIMULATED fixture) and `recheck_saved_records.py` (a run's saved records, checked and decided again).
 - `CONTRACT.md`: the student's rules and test cases.
 - `tests/test_contract_student.py`: the student's tests, written before the code.
 - `INTERFACE.md`: the interfaces, with dated change notes.
 - `persona/`: Alex.
 - `contract/field-rules.json` and `labels/conventions.json`: the student's answers, as data the code reads.
-- `runs/`: the records of the capture, the controlled-failure runs, every live run, the deliberate cases' run and the two open-status checks. The boards' raw answers and the saved replies are in the evidence bundle.
+- `runs/`: the records of the capture, the controlled-failure runs, every live run, the deliberate cases' run and the two open-status checks. The boards' raw answers and the saved replies are in the evidence bundle; each live run's `replies-redacted/` holds its saved replies with the prompts replaced by their SHA-256. `runs/simulated-1/` is the SIMULATED run that "Replay from the public files" replays.
+- `examples/simulated/`: the SIMULATED fixture's capture, sample and labels ([examples/simulated/README.md](examples/simulated/README.md)).
 - `state/`: which postings each split has read, and the model calls made each day.
 - `eval/`: the sample, the controlled-failure casebook, the deliberate cases, the prompt log, the development scores (`DEV-1.md` to `DEV-3.md`), the frozen prompt, the held-out report (`REPORT.md`) and what the evaluation can and cannot show (`LIMITS.md`).
 - `design/`: Claude Code's design and the build plans that the code cites, copied in on 2026-12-15 ([design/README.md](design/README.md)).
@@ -232,7 +258,7 @@ Run each one as `python3 -B -m fineprint <command>`. Add `--help` to any command
 - `STRANGER-RUN.md`: the stranger run: what the student confirms about the classmate's session, and the walkthrough from the GPT-based assistant's clean-copy check, word for word.
 - `evidence/test-runs/`: every test run's log.
 - `evidence/packet/`: the packet checks' logs, and the read-only review's brief and reply.
-- `evidence/bundle/`: `SHA256SUMS`, the evidence bundle's 141 files with their SHA-256. `scripts/check_bundle.py` checks a copy against it.
+- `evidence/bundle/`: `SHA256SUMS`, the evidence bundle's 141 files with their SHA-256, which `scripts/check_bundle.py` checks a copy against; and the log of how the redacted replies were made and scanned.
 - `checks/`: the two packet checks carried from the earlier agent (JS5), `validate_packet.py` and `packet_links.py`. After the review on 2026-12-17, `packet_links.py` was changed so git cannot reach the network and a commit a shallow clone lacks is listed as not opened. The phrases it checks are in `packet/links.json`.
 - `packet/`: the Chapter 15 packet. The audit note holds the student's predictions, the read-only review, the student's rulings, Gap Account and sign-off (withheld on 2026-12-17). The driver's seat is `drivers-seat.md`.
 - `SOURCES.md`: what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the licences.

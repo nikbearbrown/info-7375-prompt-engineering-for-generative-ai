@@ -1,6 +1,6 @@
 # Sources · Fine Print
 
-Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student asked on 2026-12-17 for corrections, which Claude Code made that day (the audit note, "Corrections"). **The student has not yet confirmed the corrected page.** Section 4 holds the student's review of the job boards' terms, their decision about what stays public, which is **not yet carried out**, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
+Drafted by Claude Code on 2026-12-17 from the record. After the read-only review, the student asked on 2026-12-17 for corrections, which Claude Code made that day (the audit note, "Corrections"). **The student has not yet confirmed the corrected page.** Section 4 holds the student's review of the job boards' terms, their decision about what stays public, carried out for the release commit with the published history left as it is, and the other assistants the student used. What is not yet recorded is listed at the end of section 4.
 
 This page lists what Fine Print is built from, what the student wrote and decided, what Claude contributed, and the third-party material with its licence. Each row names where the record shows it.
 
@@ -15,7 +15,7 @@ This page lists what Fine Print is built from, what the student wrote and decide
 | Five of those boards (Notion and OpenAI on Ashby; Anthropic, Figma and Stripe on Greenhouse), asked again about 14 held-out postings on 2026-12-15 (L1) and 2026-12-17 (L2) | Whether each posting was still open before the gate | [approvals/APPROVALS.md](approvals/APPROVALS.md) |
 | Alex, a fictional applicant | The background every rule compares a posting with | [persona/alex_background.json](persona/alex_background.json) |
 | A GPT-based desktop workspace assistant the student used | The 60 labels and label CF1, filled at the student's request before 10:07 EST on 2026-12-14. The clean-copy check of 2026-12-15 | Section 4; [labels/labels.tsv](labels/labels.tsv); [STRANGER-RUN.md](STRANGER-RUN.md) |
-| Claude, model `claude-opus-5-5`, through Claude Code's `claude -p` (version 2.1.291) | The readings of the postings in the live runs | 121 saved replies in `runs/*/replies/`, each naming that model and version |
+| Claude, model `claude-opus-5-5`, through Claude Code's `claude -p` (version 2.1.291) | The readings of the postings in the live runs | 121 saved replies in `runs/*/replies/`, each naming that model and version, now in the evidence bundle; a redacted copy of each in `runs/*/replies-redacted/` |
 
 ## 2. What the student wrote and decided
 
@@ -49,7 +49,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
 
 **Claude Code** (model `claude-opus-5-5`, in the Claude desktop app), 2026-12-12 to 2026-12-17. All 157 commits that touch this folder up to `2d2f2006` carry its `Co-Authored-By: Claude Opus 5.5` line, and so does the commit that adds this file (`git log -- fall-2026/suketh-p/final-project`).
 
-- **Code and tests.** Everything under `fineprint/` and `scripts/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 11 test files carried from JS5: the 9 pinned in [CARRIED.json](CARRIED.json), and the packet checks' 2. That code was written test-first from the plans in [design/](design/README.md), except one gate test added after the code on 2026-12-17 ([packet/gates.md](packet/gates.md), "The gate in code"). Claude Code also wrote `checks/` and its 2 test files, for JS5; they were carried here on 2026-12-17. After the read-only review that day, Claude Code changed `fineprint/score.py` and `checks/packet_links.py`, each after a failing test. On the student's ruling on the three items the corrections left open, it changed `fineprint/score.py` again and the wording of `fineprint/deliberate.py`, `__main__.py`, `controlled_failure.py` and `labelfile.py`, also after a failing test ([evidence/test-runs/README.md](evidence/test-runs/README.md)). One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
+- **Code and tests.** Everything under `fineprint/` and `scripts/`, and every test except [tests/test_contract_student.py](tests/test_contract_student.py) and the 11 test files carried from JS5: the 9 pinned in [CARRIED.json](CARRIED.json), and the packet checks' 2. That code was written test-first from the plans in [design/](design/README.md), except one gate test added after the code on 2026-12-17 ([packet/gates.md](packet/gates.md), "The gate in code"). Claude Code also wrote `checks/` and its 2 test files, for JS5; they were carried here on 2026-12-17. After the read-only review that day, Claude Code changed `fineprint/score.py` and `checks/packet_links.py`, each after a failing test. On the student's ruling on the three items the corrections left open, it changed `fineprint/score.py` again and the wording of `fineprint/deliberate.py`, `__main__.py`, `controlled_failure.py` and `labelfile.py`, also after a failing test ([evidence/test-runs/README.md](evidence/test-runs/README.md)). For the release that evening, it wrote `scripts/check_bundle.py`, `scripts/redact_replies.py` and `scripts/make_simulated_replay.py`, made `exposure` stop with a message when the capture is missing, and changed four strings that still called the labels the student's, each after a failing test. One plan was drafted by a Claude Code background agent ([design/README.md](design/README.md)).
 - **The reader's prompt.** `fineprint/prompt.py` and its two changes, fp-2 and fp-3. Claude Code proposed each change. It made each one after the student's answer ([eval/PROMPT-LOG.md](eval/PROMPT-LOG.md)).
 - **Readings that are Claude Code's.** Where the student's answers left a choice, the code follows a choice marked "Claude Code's reading" ([CONTRACT.md](CONTRACT.md), [INTERFACE.md](INTERFACE.md)). Two of them, listed under "Frozen: fp-3" in [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md), waited for the student's ruling until 2026-12-17, when the student accepted both ([CONTRACT.md](CONTRACT.md)):
   - a met preference without rule 3's words changes nothing;
@@ -60,7 +60,7 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
   - Text around the student's words in CONTRACT.md, APPROVALS.md, STRANGER-RUN.md, [shortlist/README.md](shortlist/README.md), [packet/transfer-reflection.md](packet/transfer-reflection.md), [packet/data-boundary.md](packet/data-boundary.md) and [eval/LIMITS.md](eval/LIMITS.md).
   - Evaluation pages: [eval/LIMITS.md](eval/LIMITS.md), [eval/PROMPT-LOG.md](eval/PROMPT-LOG.md) and the [controlled-failure casebook](eval/controlled-failure/README.md).
   - Pages written by Fine Print's own commands: [eval/SAMPLE.md](eval/SAMPLE.md), which names the command that wrote it, and the score pages `eval/DEV-1.md` to `DEV-3.md`, [eval/REPORT.md](eval/REPORT.md) and each run's results page, which say "nothing here is typed by hand". The score pages say "Rows the student labelled needs a person". Since the review, the score command writes "Rows labelled needs a person"; the pages already written are kept as printed, as the student ruled.
-  - Test material: the SYNTHETIC controlled-failure posting that CF1 labels, its control, and every PLANTED reply, among them the controlled failure's planted reply. Claude Code wrote all of them; the assistant that filled CF1 did not.
+  - Test material: the SYNTHETIC controlled-failure posting that CF1 labels, its control, and every PLANTED reply, among them the controlled failure's planted reply. Claude Code wrote all of them; the assistant that filled CF1 did not. The SIMULATED replay fixture (`examples/simulated/`, `runs/simulated-1/`): Claude Code wrote its three CONSTRUCTED postings and four CONSTRUCTED replies, and `scripts/make_simulated_replay.py` made them into a run with no model call, on the student's request of 2026-12-17.
   - The packet drafts ([brief](packet/brief.md), [data boundary](packet/data-boundary.md), [action-surface map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [Memo A](packet/memo-a.md)), the text around the student's words in the [audit note](packet/audit-note.md) and the [driver's seat](packet/drivers-seat.md), and this file.
 - **The read-only review.** A Claude Code subagent (`claude-opus-5-5`) with no access to the conversation that built Fine Print reviewed commit `fc396cbf` on 2026-12-17, from 17:26 to 17:50 EST. Its brief and its reply, word for word, are in [evidence/packet/](evidence/packet/2026-12-17-review-reply.txt).
 - **Checks it ran.**
@@ -69,9 +69,10 @@ The student says the OpenAI desktop workspace assistant helped draft their 17 De
   - The rechecks of saved records.
   - Link and privacy checks.
   - The packet checks: each packet link's target holds its recorded phrase, and the ten documents are there ([evidence/packet/](evidence/packet/)).
+  - For the release: the evidence bundle's check, the redacted replies' check and scan ([evidence/bundle/2026-12-17-redacted-replies.txt](evidence/bundle/2026-12-17-redacted-replies.txt)), the SIMULATED fixture's check, and the course's own check ([evidence/test-runs/2026-12-17-course-validator.txt](evidence/test-runs/2026-12-17-course-validator.txt)).
   - The logs are in [evidence/](evidence/test-runs/README.md).
 
-**Claude** (`claude-opus-5-5`, through `claude -p`) read the postings in development runs `dev-2` to `dev-4` and in the held-out run. The single call in `dev-1` failed at sign-in. Its replies are saved in `runs/*/replies/`, now in the evidence bundle. Fine Print's code decides from those readings. The model's own view of the outcome is never read ([README.md](README.md)).
+**Claude** (`claude-opus-5-5`, through `claude -p`) read the postings in development runs `dev-2` to `dev-4` and in the held-out run. The single call in `dev-1` failed at sign-in. Its replies are saved in `runs/*/replies/`, now in the evidence bundle, and redacted in `runs/*/replies-redacted/`, with the prompts replaced by their SHA-256. Fine Print's code decides from those readings. The model's own view of the outcome is never read ([README.md](README.md)).
 
 **Not Claude:**
 - the boards' answers;
@@ -114,7 +115,21 @@ What Claude Code did, on 2026-12-17:
 - made `exposure` stop with a message, not a traceback, when the capture's raw answers are missing (`ec0c0e28`, then `b21064f9`);
 - wrote the README's "Full replay needs the evidence bundle": what the bundle holds, how to request it, where to place its files and which command to run.
 
-Not done: the published history. The commits already on GitHub, up to `ee94435c`, still hold all 141 files, and so does the open pull request. Removing them would mean rewriting that history and force-pushing; even then, copies already cloned and the pull request's record of its earlier commits may keep them. The student has not asked for that, and Claude Code has not done it.
+**The published history: a forward-only release.** The commits already on GitHub, up to `ee94435c`, still hold all 141 files, and so does the open pull request. Removing them would mean rewriting that history and force-pushing; even then, copies already cloned and the pull request's record of its earlier commits may keep them. The student's decision, as sent (received by 20:32:15 EST on 2026-12-17):
+
+> Proceed with a forward-only release so PR #83 and the cited commits remain usable for grading. Fix CI and make the public checkout runnable on its own. Keep the full evidence bundle local. Include the run metadata, evaluation reports, gate receipts and redacted model replies in the release. Replace embedded prompts with SHA-256 hashes, check the remaining reply text for copied postings and personal details, and disclose that earlier public commits still contain the original files.
+>
+> Use a synthetic fixture to demonstrate replay from the public checkout. In the README, explain how to replay the original run with the local bundle. Verify both paths from fresh checkouts and record the actual results. The original held-out result of 17 out of 19 should reproduce as the expected evaluation failure.
+>
+> Work through the submission rubric item by item, fix what you can, and prepare the final candidate locally. Send me the commit hash, the checks that passed and any remaining grading gaps before I approve the push.
+
+What Claude Code did, on 2026-12-17:
+- left the history as it is: no commit was rewritten, and README.md ("Data and privacy") says that the earlier commits still hold the original files;
+- wrote `scripts/redact_replies.py`, test-first (`cec25043`, then `85ebd0f4`), and made from the bundle a redacted copy of each of the 121 saved replies, in `runs/*/replies-redacted/`: the system and user prompts replaced by their SHA-256, and the rest as saved, including the model, the command, the times and what `claude -p` printed. So the copies keep each reply's session ID, UUID and reported cost; before, only dev-1's session ID was public;
+- scanned the reply text left in the copies against each posting: the longest run of posting text is 209 characters, within the README's limit for quotes in the public files; no email address, phone number or home folder; and none of the seven names on a private list that the student keeps outside the repository (the student's names and user names, the classmate's name and the university's name). A check of capitalised word pairs in the reply text found 17: places, fields of study, teams and one company, and no person's name ([evidence/bundle/2026-12-17-redacted-replies.txt](evidence/bundle/2026-12-17-redacted-replies.txt));
+- kept in the release, as before, the run metadata (each run's `results.json`, `RESULTS.md`, `trace.jsonl` and `results/`), the evaluation reports (`eval/`) and the gate's receipts (`proposals/decisions.jsonl`);
+- made a SIMULATED fixture that shows the replay from the public checkout, test-first (`8a177c3e`, then `bf264fd3`; [examples/simulated/README.md](examples/simulated/README.md)), and wrote README.md's "Replay from the public files (SIMULATED)";
+- ran the course's own check, `scripts/validate_course.py`: it reports nothing in this folder, and the pull request's CI fails on files outside it, which no change here can fix ([evidence/test-runs/2026-12-17-course-validator.txt](evidence/test-runs/2026-12-17-course-validator.txt)).
 
 ### Other assistants the student used
 
@@ -148,7 +163,6 @@ What the record shows (Claude Code, 2026-12-17):
 - **What the classmate ran and saw.** The student confirms the session of 2026-12-15. The revision they used, their Python version, the commands, what printed and where they needed help are unconfirmed ([packet/evidence.md](packet/evidence.md), row 1.13).
 - **The student's own clean clone.** If the classmate's account is still pending on 19 December, the student will run a fresh clone themselves, the brief's fallback, and record it separately. Not run yet.
 - **Course staff's answer on the evidence bundle:** whether the student may share it as a private Canvas attachment. Not received yet.
-- **The published history.** The student's decision about the commits already on GitHub that still hold the bundle's files (section 4, "Status"). Not made yet.
 - **The demo recording.** Not made yet. Its tool, file name and SHA-256 will be added here and in the README.
 
 ## 5. Third-party material and licences
