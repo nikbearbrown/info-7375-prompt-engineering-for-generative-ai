@@ -1,0 +1,23 @@
+{
+  "_label": {
+    "status": 0,
+    "note": "SIMULATED: saved 2026-12-12 r7 bodies; greenhouse:instacart:7793089 removed from its list and answered 404; not a live response"
+  },
+  "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true": {
+    "status": 200,
+    "body": "..\\runs\\2026-12-12-r7-live\\W-GH\\raw\\01-greenhouse-faire.body"
+  },
+  "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true": {
+    "status": 200,
+    "body": "02-greenhouse-instacart-SIMULATED.body",
+    "note": "SIMULATED: greenhouse:instacart:7793089 removed"
+  },
+  "https://api.ashbyhq.com/posting-api/job-board/poshmark": {
+    "status": 200,
+    "body": "..\\runs\\2026-12-12-r7-live\\W-ASHBY\\raw\\01-ashby-poshmark.body"
+  },
+  "https://boards-api.greenhouse.io/v1/boards/instacart/jobs/7793089": {
+    "status": 404,
+    "note": "SIMULATED closed"
+  }
+}
