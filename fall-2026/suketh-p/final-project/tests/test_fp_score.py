@@ -11,6 +11,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -123,13 +124,16 @@ class DenominatorTest(ScoreTestCase):
     # Added on 2026-12-17, failing first, on the student's "Use your picks": the code's own words call the
     # labels the committed labels, not the student's. The label conventions are the student's answers
     # (labels/conventions.json), so "the student's label conventions" stays.
+    # Widened later on 2026-12-17, failing first: the first version missed a word between "student's"
+    # and "label", as in the --labels help, "the student's committed labels".
     def test_no_code_wording_calls_the_labels_the_students(self):
+        students_label = re.compile(r"\bstudent(?:'s|s)?\s+(?:[\w-]+\s+){0,2}labels?\b")
         found = []
         for path in sorted((ROOT / "fineprint").glob("*.py")):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if isinstance(node, ast.Constant) and isinstance(node.value, str):
                     words = " ".join(node.value.split()).lower().replace("the student's label conventions", "")
-                    if "student's label" in words or "student labels" in words:
+                    if students_label.search(words):
                         found.append(f"{path.name}, line {node.lineno}")
         self.assertEqual(found, [])
 
