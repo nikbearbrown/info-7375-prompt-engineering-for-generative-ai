@@ -9,8 +9,12 @@ approved posting closes before apply (no new run in between), apply's live re-ch
 
 ## Prediction (written before the trigger)
 
-**TO BE WRITTEN BY NISHANT**: what you expect to happen, which check you expect to catch it, and what you
-expect the refusal to show. Commit it on its own before step 1.
+Written by Nishant U on 2026-12-17 EST (2026-12-18 04:18 UTC), before step 1 and before any trigger:
+
+1. At least one of the 8 approved jobs will have closed, so the agent will refuse to write the shortlist.
+2. Why: it's been a week, so I'm guessing at least one job has closed.
+3. The check I expect to catch it: the live re-check.
+4. If it refuses: run a fresh check, then review and approve a new batch.
 
 ## The independent check
 
