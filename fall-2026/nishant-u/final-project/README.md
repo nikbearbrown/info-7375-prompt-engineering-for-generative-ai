@@ -91,8 +91,8 @@ Tested from a clean clone by Claude Code on 2026-12-18, at `824aaa5a` and again 
 audit, and by Nishant U on 2026-12-18 ([STRANGER-RUN.md](STRANGER-RUN.md)). Not a stranger run.
 
 ```bash
-# <repository URL>: the fork that holds the nishant-u-final branch, once it is pushed
-git clone -c core.longpaths=true --branch nishant-u-final <repository URL> info7375
+# The fork that holds the nishant-u-final branch
+git clone -c core.longpaths=true --branch nishant-u-final https://github.com/Nishant2681/info-7375-prompt-engineering-for-generative-ai.git info7375
 cd info7375/fall-2026/nishant-u/final-project
 
 # 1. All tests (JS1 to final), offline
