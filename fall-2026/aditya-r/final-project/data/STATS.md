@@ -11,7 +11,7 @@ in `data/reports/leakage.json`. Synthetic sentences written from templates autho
 | negatives (label 0) | 640 | 160 |
 | scenario families | 32 | 8 |
 | distinct templates | 102 | 48 |
-| mean words per sentence | 14.3 | 14.5 |
+| mean words per sentence | 15.2 | 15.7 |
 
 Families shared by train and dev: **0**. Templates shared: **0**.
 

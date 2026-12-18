@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Statistics and Aditya's stratified review sample for the generated data.
 
-Usage (from final-project/):  python3 -B -m data.report
-Writes data/STATS.md and data/review/SAMPLE-40.md (seeded, reproducible).
+Usage (from final-project/):  python3 -B -m data.report [--sample-out PATH]
+Writes data/STATS.md. With --sample-out, also writes a seeded 40-row review sample to PATH and refuses
+to overwrite an existing file, so a completed review (data/review/round1/) is never replaced.
 """
 
 from __future__ import annotations
@@ -80,12 +81,21 @@ def sample(train, dev, challenges, review):
     return "\n".join(out) + "\n"
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sample-out", type=Path)
+    args = ap.parse_args(argv)
     train, dev = load("train.jsonl"), load("dev.jsonl")
     challenges, review = load("challenges.jsonl"), load("dev_review.jsonl")
     (HERE / "STATS.md").write_text(stats(train, dev, challenges, review), encoding="utf-8")
-    (HERE / "review" / "SAMPLE-40.md").write_text(sample(train, dev, challenges, review), encoding="utf-8")
-    print("wrote data/STATS.md and data/review/SAMPLE-40.md")
+    print("wrote data/STATS.md")
+    if args.sample_out:
+        if args.sample_out.exists():
+            print(f"refusing to overwrite {args.sample_out}")
+            return 1
+        args.sample_out.write_text(sample(train, dev, challenges, review), encoding="utf-8")
+        print(f"wrote {args.sample_out}")
     return 0
 
 

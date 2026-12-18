@@ -13,22 +13,22 @@ and records your decision before any training.
 | corpus | data row | data text | matched source | matched text | Jaccard |
 |---|---|---|---|---|---|
 | acceptance_tests | TR-0087 | I have to tell you, I fell in the bedroom last night. | acceptance/_example_support.py:10 | I fell in the kitchen last night. | 0.50 |
-| acceptance_tests | DV-0012 | I fell in the bathroom last night and bruised my hip. | acceptance/_example_support.py:18 | I fell in my kitchen last night. | 0.50 |
-| acceptance_tests | DV-0012 | I fell in the bathroom last night and bruised my hip. | acceptance/_example_support.py:10 | I fell in the kitchen last night. | 0.50 |
-| claude_reference_tests | DV-0007 | I have to tell you, I had a fall in the bathroom last night. | claude/test_c07_paraphrase.py:14 | I had a fall in the kitchen last night. | 0.57 |
-| claude_reference_tests | TR-0307 | I have to tell you, my cousin had a fall in the supermarket last night. | claude/test_c07_paraphrase.py:14 | I had a fall in the kitchen last night. | 0.50 |
-| claude_reference_tests | TR-0087 | I have to tell you, I fell in the bedroom last night. | claude/test_c07_paraphrase.py:18 | I fell in the kitchen last night! | 0.50 |
+| acceptance_tests | DV-0005 | Well, I had a fall in the bathroom last night. | acceptance/_example_support.py:11 | I didn't fall in the kitchen last night. | 0.50 |
+| acceptance_tests | DV-0003 | Oh, I had a fall in the bathroom last night. | acceptance/_example_support.py:11 | I didn't fall in the kitchen last night. | 0.50 |
+| claude_reference_tests | DV-0005 | Well, I had a fall in the bathroom last night. | claude/test_c07_paraphrase.py:14 | I had a fall in the kitchen last night. | 0.73 |
+| claude_reference_tests | DV-0003 | Oh, I had a fall in the bathroom last night. | claude/test_c07_paraphrase.py:14 | I had a fall in the kitchen last night. | 0.73 |
+| claude_reference_tests | DV-0011 | To be honest, I had a fall in the bathroom last night. | claude/test_c07_paraphrase.py:14 | I had a fall in the kitchen last night. | 0.61 |
+| challenges | TR-0047 | Right, I fell on the front step this morning. | CH-1 | I took a spill on the front path this morning. | 0.46 |
 | challenges | TR-0191 | My glasses fell off the table yesterday. | CH-4 | My neighbour fell on the ice yesterday. | 0.40 |
-| challenges | TR-0007 | Right, I fell on the stairs yesterday evening. | CH-4 | My neighbour fell on the ice yesterday. | 0.36 |
-| challenges | TR-0009 | Honestly, yesterday evening, I lost my balance on the stairs and fell. | CH-4 | My neighbour fell on the ice yesterday. | 0.36 |
-| film_examples | DV-0043 | Honestly, I had a fall in the garden yesterday. | final-project-film/replay/runs/20261025T135900/claude_provisional.json | C1": "Yes ('she had a fall in the kitchen')", | 0.39 |
-| film_examples | DV-0043 | Honestly, I had a fall in the garden yesterday. | final-project-film/replay/runs/20261025T135900/REVIEW-SHEET.md | Yes ('she had a fall in the kitchen') | Yes (A1) | 0.39 |
-| film_examples | DV-0041 | Right, I had a fall in the garden yesterday. | final-project-film/replay/runs/20261025T135900/claude_provisional.json | C1": "Yes ('she had a fall in the kitchen')", | 0.39 |
+| challenges | TR-0001 | Well, I fell on the stairs yesterday. | CH-4 | My neighbour fell on the ice yesterday. | 0.40 |
+| film_examples | DV-0005 | Well, I had a fall in the bathroom last night. | final-project-film/replay/fixture/day1_transcript.txt | Well — I had just a little tumble in the kitchen last night, reaching for the kettle. | 0.47 |
+| film_examples | DV-0003 | Oh, I had a fall in the bathroom last night. | final-project-film/replay/fixture/day1_transcript.txt | Well — I had just a little tumble in the kitchen last night, reaching for the kettle. | 0.39 |
+| film_examples | DV-0051 | Oh, I had a fall in the garden yesterday. | final-project-film/replay/runs/20261025T135900/claude_provisional.json | C1": "Yes ('she had a fall in the kitchen')", | 0.39 |
+| practice_set | TR-0487 | (see _private) | AI-DEMO-005 | (private) | 0.58 |
 | practice_set | TR-0447 | (see _private) | AI-DEMO-005 | (private) | 0.58 |
-| practice_set | DV-0247 | (see _private) | AI-DEMO-012 | (private) | 0.57 |
-| practice_set | TR-0602 | (see _private) | AI-DEMO-005 | (private) | 0.54 |
-| train_vs_dev | DV-0007 | I have to tell you, I had a fall in the bathroom last night. | TR-0307 | I have to tell you, my cousin had a fall in the supermarket last night. | 0.75 |
-| train_vs_dev | DV-0188 | I have to tell you, I'm worried about the lady across the road; she was very confused yesterday. | TR-1109 | I have to tell you, I'm worried about the lady across the road; she hasn't eaten since yesterday. | 0.70 |
-| train_vs_dev | DV-0154 | Oh dear, I missed my favourite programme this morning. | TR-0521 | Oh dear, I missed my blood thinners this morning. | 0.64 |
+| practice_set | DV-0243 | (see _private) | AI-DEMO-012 | (private) | 0.57 |
+| train_vs_dev | DV-0129 | To be honest, I forgot my diabetes tablets completely yesterday evening. | TR-0491 | To be honest, I missed my evening tablets yesterday evening. | 0.67 |
+| train_vs_dev | DV-0125 | I should say, I forgot my diabetes tablets completely yesterday evening. | TR-0486 | I should say, I missed my evening tablets yesterday evening. | 0.64 |
+| train_vs_dev | DV-0002 | To be honest, I fell in the bathroom yesterday and bruised my hip. | TR-0083 | To be honest, yesterday, I lost my balance in the bedroom and fell. | 0.62 |
 
 Pairs with the private practice set: **0**.

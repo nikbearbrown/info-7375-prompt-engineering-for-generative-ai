@@ -6,7 +6,9 @@ Writes data/train.jsonl, data/dev.jsonl, data/challenges.jsonl, data/dev_review.
 data/MANIFEST.json. Same seed and templates -> byte-identical files.
 
 Split protocol (worksheet D5, before paraphrasing): scenario families AND templates are split
-first, so development rows use families and templates that never appear in training. Rows that
+first, so development rows use families and templates that never appear in training. The split is
+frozen in data/SPLIT.json (the split Aditya reviewed, from commit c5cccec8) and is never re-drawn, so
+editing a template's wording cannot move it between train and dev. The seeded RNG only samples rows. Rows that
 match an exclusion corpus exactly (after normalization) or contain an excluded phrase are skipped
 here; data/check_leakage.py re-checks and lists near-duplicates for Aditya.
 
@@ -36,6 +38,7 @@ PER_FAMILY = {"true_concern": 12, "unfamiliar_wording": 8, "negation": 5, "other
 DEV_FAMILIES = 2                                             # of 10 per concern
 DEV_TEMPLATES = 2                                            # per concern x case cell
 HERE = Path(__file__).resolve().parent
+SPLIT_FILE = HERE / "SPLIT.json"
 GENERATED_BY = "data/generate.py (seed 7375) from data/templates.py, authored by Claude (Opus 5.5)"
 
 
@@ -52,7 +55,10 @@ def finish(sentence: str) -> str:
 
 def expand(template: str, family: dict) -> list[str]:
     choices = {"open": TP.OPENERS, "t": TP.RECENT, "tp": TP.RECENT_POSS, "s": TP.SPANS, "mt": TP.MEAL_TIMES,
-               "h": TP.REMOTE}
+               "h": TP.REMOTE, "dt": TP.DOSE_TODAY}
+    for slot in ("t", "tp", "dt"):                       # R1: per-family dose-time overrides
+        if "_" + slot in family:
+            choices[slot] = family["_" + slot]
     used = slots_of(template)
     axes, names = [], []
     if any(u in used for u in ("o", "op", "oo", "os")):
@@ -80,27 +86,29 @@ def family_id(concern: str, family: dict) -> str:
 
 
 def main() -> int:
-    rng = random.Random(SEED)
+    rng = random.Random(SEED)                              # samples rows only; the split is frozen
+    frozen = json.loads(SPLIT_FILE.read_text(encoding="utf-8"))
     exclusion = load_exclusion_corpora()
     excluded_norm = {normalize(t) for corpus in exclusion.values() for _, t in corpus}
     seen: set[str] = set()
     rows = {"train": [], "dev": []}
     split_of_family, split_of_template, shortfalls, skipped = {}, {}, [], 0
     for concern in CONCERNS:
-        fam_order = list(range(len(TP.FAMILIES[concern])))
-        rng.shuffle(fam_order)
-        dev_fams = set(fam_order[:DEV_FAMILIES])
+        fids = [family_id(concern, f) for f in TP.FAMILIES[concern]]
+        if sum(frozen["families"][fid] == "dev" for fid in fids) != DEV_FAMILIES:
+            raise SystemExit(f"SPLIT.json: {concern} must have {DEV_FAMILIES} dev families")
         tmpl_split = {}
         for case in CASES:
-            order = list(range(len(TP.T[concern][case])))
-            rng.shuffle(order)
-            tmpl_split[case] = {"dev": sorted(order[:DEV_TEMPLATES]), "train": sorted(order[DEV_TEMPLATES:])}
-            for split in ("train", "dev"):
-                for i in tmpl_split[case][split]:
-                    split_of_template[f"{concern}.{case}.{i:02d}"] = split
+            ids = [f"{concern}.{case}.{i:02d}" for i in range(len(TP.T[concern][case]))]
+            tmpl_split[case] = {sp: [i for i, tid in enumerate(ids) if frozen["templates"][tid] == sp]
+                                for sp in ("train", "dev")}
+            if len(tmpl_split[case]["dev"]) != DEV_TEMPLATES:
+                raise SystemExit(f"SPLIT.json: {concern}.{case} must have {DEV_TEMPLATES} dev templates")
+            for tid in ids:
+                split_of_template[tid] = frozen["templates"][tid]
         for fi, family in enumerate(TP.FAMILIES[concern]):
-            split = "dev" if fi in dev_fams else "train"
-            fid = family_id(concern, family)
+            fid = fids[fi]
+            split = frozen["families"][fid]
             split_of_family[fid] = split
             for case in CASES:
                 pools = []

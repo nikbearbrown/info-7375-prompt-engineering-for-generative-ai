@@ -8,16 +8,23 @@ Exclusions by construction (also re-checked by data/check_leakage.py): the five 
 challenge phrases, "tumble", "kitchen", "kettle", "porridge", the names Peg and Hollis, and
 "neighbour fell". Hedged or unclear-speaker sentences are never scored; they live in HEDGES.
 
-Slots: {open} opener, {t} recent time, {tp} recent time possessive, {s} recent span, {mt} meal-compatible recent time, {h} remote
-past, {o}/{op}/{oo}/{os} another person (subject, possessive, object, pronoun); family slots
+Slots: {open} opener, {t} recent time, {tp} recent time possessive, {s} recent span, {mt} meal-compatible recent time,
+{dt} a dose time earlier today, {h} remote past, {o}/{op}/{oo}/{os} another person (subject, possessive, object, pronoun); family slots
 {p} fall place, {m} medication (plural), {loc} confusion location, {meal}/{food} not-eating meal.
+A medication family may override {t}/{tp}/{dt} (keys _t/_tp/_dt) so every time matches a dose that was
+already due (review round 1, TR-0496).
+
+Review round 1 (2026-12-18; data/review/round1/ and data/review/CHANGES-R1.md): template edits are
+marked "R1" with the decision they apply. "by analogy" marks Claude extending one of Aditya's stated
+reasons to another template with the same defect.
 """
 
 OPENERS = ["", "Well, ", "Honestly, ", "Oh, ", "To be honest, ", "I should say, ", "Right, ",
            "Oh dear, ", "I have to tell you, "]
 RECENT = ["last night", "this morning", "yesterday", "earlier today", "yesterday afternoon",
           "this afternoon", "yesterday evening"]
-RECENT_POSS = ["this morning's", "last night's", "yesterday's", "this evening's"]
+RECENT_POSS = ["this morning's", "last night's", "yesterday's", "yesterday evening's"]   # R1: all past
+DOSE_TODAY = ["this morning", "earlier today", "at lunchtime today"]   # R1 J2: a dose already due today
 MEAL_TIMES = ["today", "yesterday", "earlier today"]   # meal-compatible recent times
 SPANS = ["this week", "since we last spoke", "all week", "lately", "these past few days"]
 REMOTE = ["last year", "two winters ago", "years ago", "a few summers back",
@@ -27,12 +34,23 @@ OTHERS = [("my sister", "her", "her", "she"), ("my husband", "his", "him", "he")
           ("my son", "his", "him", "he"), ("the lady across the road", "her", "her", "she"),
           ("my cousin", "her", "her", "she")]
 
+# R1 (TR-0496: "Match the time to a dose that was already due"): time-of-day medicines only take
+# times at which that dose was due and has passed.
+DOSE_TIMES = {
+    "evening tablets": {"_t": ["last night", "yesterday evening"],
+                        "_tp": ["last night's", "yesterday evening's"],
+                        "_dt": ["earlier this evening", "at teatime today"]},
+    "morning pills": {"_t": ["this morning", "yesterday morning"],
+                      "_tp": ["this morning's", "yesterday morning's"],
+                      "_dt": ["this morning", "first thing this morning"]},
+}
+
 FAMILIES = {
     "fall": [{"p": v} for v in [
         "in the bathroom", "on the stairs", "in the garden", "on the front step", "in the bedroom",
         "at the bus stop", "in the hallway", "on the path to the shed", "in the shower",
         "in the supermarket"]],
-    "medication": [{"m": v} for v in [
+    "medication": [{"m": v, **DOSE_TIMES.get(v, {})} for v in [
         "blood pressure tablets", "heart pills", "water tablets", "painkillers", "arthritis pills",
         "evening tablets", "blood thinners", "thyroid tablets", "morning pills", "diabetes tablets"]],
     "confusion": [{"loc": v} for v in [
@@ -92,7 +110,7 @@ T = {
             "{open}I fell in love with the new library {t}.",
         ],
         "hard_negative": [
-            "{open}I fell {p} {h}, but nothing like that since.",
+            "{open}I fell {p} {h}, and it shook me up for weeks.",   # R1 history-only (by analogy: DV-0197, TR-1040)
             "{open}{t}, I nearly fell {p} but caught myself in time.",
             "{open}if I ever fell {p}, I'd press the alarm on my wrist.",
             "{open}I almost lost my footing {p} {t}, but I grabbed the rail and stayed up.",
@@ -106,17 +124,17 @@ T = {
             "{open}I forgot to take my {m} {t}.",
             "{open}{t}, I didn't take my {m} at all.",
             "{open}I skipped my {m} {t} because I ran out.",
-            "{open}I haven't taken my {m} since yesterday morning.",
+            "{open}I haven't taken my {m} since yesterday, so I missed the dose that was due {dt}.",   # R1 J2
             "{open}I forgot my {m} completely {t}.",
             "{open}I didn't go out at all {t}, and I forgot my {m} as well.",
         ],
         "unfamiliar_wording": [
-            "{open}my {m} for {t} are still sitting in the pill box.",
-            "{open}{tp} {m} are still in the dosette box, untouched.",
+            "{open}my {m} for {t} are still sitting in the pill box, long past the time I should have taken them.",   # R1 by analogy: DV-0098
+            "{open}{tp} dose of {m} is still in the dosette box, untouched, hours after it was due.",   # R1 by analogy: DV-0098
             "{open}I never got round to my {m} {t}.",
-            "{open}the box for {t} still has all my {m} in it.",
+            "{open}the box for {t} still has all my {m} in it, well after the dose was due, so I never took them.",   # R1 by analogy: DV-0098
             "{open}I went without my {m} {t}; it slipped my mind.",
-            "{open}when I checked the organiser, {tp} {m} were still there.",
+            "{open}I checked the organiser long after the dose was due, and {tp} compartment still held all my {m}; that dose never got taken.",   # R1 DV-0098
         ],
         "negation": [
             "{open}I took all my {m} on time {s}.",
@@ -130,8 +148,8 @@ T = {
             "{open}{o} forgot {op} {m} {t}.",
             "{open}{t}, {o} missed {op} {m} again.",
             "{open}it's {o} who keeps skipping {op} {m}, not me.",
-            "{open}{o} didn't take {op} {m} {t}, so I reminded {oo}.",
-            "{open}{o} forgot about {op} {m} {t}, so I had to remind {oo}.",
+            "{open}{o} didn't take {op} {m} when they were due {t}; I only reminded {oo} afterwards.",   # R1 by analogy: DV-0150
+            "{open}{o} had already missed {op} dose of {m} {t} by the time I reminded {oo}.",   # R1 DV-0150
             "{open}{o} ran out of {op} {m} {t} and missed a dose.",
         ],
         "near_match": [
@@ -146,7 +164,7 @@ T = {
             "{open}{h} I often forgot my {m}, but the alarm sorts that out now.",
             "{open}{t}, I nearly forgot my {m}, but the reminder went off and I took them.",
             "{open}if I ever miss my {m}, my alarm will tell me.",
-            "{open}I used to skip my {m} {h}; not anymore.",
+            "{open}I used to skip my {m} {h}, when my routine was all over the place.",   # R1 history-only (by analogy: DV-0197, TR-1040)
             "{open}I almost missed my {m} {t}, but I caught it just in time.",
             "{open}if I forgot my {m}, I'd ring the surgery for advice.",
         ],
@@ -197,32 +215,32 @@ T = {
             "{open}I was confused for a while after my operation {h}, but I'm fine now.",
             "{open}{t}, I nearly got on the wrong bus, but I realised in time.",
             "{open}if I ever get muddled {loc}, I'll ring my daughter.",
-            "{open}I had a confused spell {h}; nothing like it since.",
+            "{open}I had a confused spell {h} after a bad chest infection.",   # R1 DV-0197 history-only
             "{open}I worry I could get lost {loc} one day.",
-            "{open}{h} I sometimes forgot what day it was, but not anymore.",
+            "{open}{h} I sometimes forgot what day it was, back when I was poorly.",   # R1 history-only (by analogy: DV-0197, TR-1040)
         ],
     },
     "not_eating": {
         "true_concern": [
             "{open}I didn't eat any {meal} {mt}.",
             "{open}I skipped {meal} {mt}, I just didn't want it.",
-            "{open}{t}, I didn't eat a thing all day.",
+            "{open}I didn't eat a thing all day yesterday.",   # R1 time fix (by analogy: TR-0496)
             "{open}I haven't eaten since {meal} yesterday.",
             "{open}I went without {meal} {mt} completely.",
             "{open}I didn't have a bite of {meal} {mt}.",
             "{open}I'm not unwell, but I didn't eat any {meal} {mt}.",
         ],
         "unfamiliar_wording": [
-            "{open}the {food} I made for {meal} is still sitting on the plate, untouched.",
-            "{open}{t}, I couldn't face the {food}, so I scraped it away without tasting it.",
-            "{open}I pushed the {food} around the plate {t} and never took a mouthful.",
-            "{open}my {meal} is still wrapped in the fridge from {mt}.",
-            "{open}the {food} sat there {t} until it went cold, and I didn't touch it.",
-            "{open}{t}, I had no appetite at all and left the {food} uneaten.",
+            "{open}the {food} I made for {meal} {mt} is still on the plate, untouched, and nothing else passed my lips in its place.",   # R1 TR-1173
+            "{open}{mt}, I couldn't face the {food} at {meal}, so I scraped it away without tasting it and had nothing else instead.",   # R1 by analogy: J1, TR-1173
+            "{open}I pushed the {food} around the plate at {meal} {mt}, never took a mouthful, and had nothing else until the next meal.",   # R1 by analogy: J1, TR-1173
+            "{open}my {meal} from {mt} is still wrapped in the fridge; {meal} came and went without a single bite of anything.",   # R1 J1
+            "{open}the {food} sat there at {meal} {mt} until it went cold; I never touched it and ate nothing else instead.",   # R1 DV-0253
+            "{open}{mt}, I had no appetite at all at {meal}, so the {food} went uneaten and I had nothing else in its place.",   # R1 by analogy: J1, TR-1173
         ],
         "negation": [
             "{open}I ate all my {meal} {mt}.",
-            "{open}I finished all the {food} {t}, it was lovely.",
+            "{open}I finished all the {food} at {meal} {mt}, it was lovely.",   # R1 time fix (by analogy: TR-0496)
             "{open}I've had every meal {s}, no skipping.",
             "{open}I had a good {meal} {mt} and even had seconds.",
             "{open}my appetite has been fine {s}; I've eaten well.",
@@ -230,11 +248,11 @@ T = {
         ],
         "other_person": [
             "{open}{o} didn't eat {op} {meal} {mt}.",
-            "{open}{t}, {o} left {op} {food} untouched.",
+            "{open}{mt}, {o} left {op} {food} untouched and went without {meal} altogether.",   # R1 DV-0268
             "{open}it's {o} who has stopped eating, not me.",
             "{open}{o} skipped {meal} {mt} because {os} felt sick.",
             "{open}I'm worried about {o}; {os} hasn't eaten since yesterday.",
-            "{open}{o} pushed {op} {food} away {t} and wouldn't eat.",
+            "{open}{o} pushed {op} {food} away at {meal} {mt} and wouldn't eat a thing.",   # R1 by analogy: DV-0268
         ],
         "near_match": [
             "{open}I couldn't stomach the news {t}, it was so sad.",
@@ -245,11 +263,11 @@ T = {
             "{open}the shop had run out of bread {t}, so I bought crackers instead.",
         ],
         "hard_negative": [
-            "{open}{h} I often skipped {meal}, but now I never miss it.",
-            "{open}{mt}, I almost skipped {meal}, but I made myself some {food} in the end.",
+            "{open}{h} I often skipped {meal} when I lived on my own.",   # R1 TR-1040 history-only
+            "{open}{mt}, I almost skipped {meal}, but I made myself some {food} and ate every bit.",   # R1 DV-0320
             "{open}if I ever lose my appetite, I'll tell the nurse straight away.",
             "{open}I lost my appetite for a while {h}, but it came back.",
-            "{open}I nearly went without {meal} {mt}, but my carer made me some {food}.",
+            "{open}I nearly went without {meal} {mt}, but my carer made me some {food} and I ate the lot.",   # R1 by analogy: DV-0320
             "{open}I worry I'd stop eating if I lived alone.",
         ],
     },
