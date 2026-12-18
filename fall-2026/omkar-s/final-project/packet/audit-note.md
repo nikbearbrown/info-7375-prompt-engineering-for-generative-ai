@@ -28,14 +28,21 @@ The reviewer could read this file, so it could see the predictions (disclosed th
   refuses any draft_reply or flag_message whose messageId doesn't match the current email and counts
   it as an error. Add a test for it, and keep the held-out results untouched. I don't need to
   restrict reads right now—just lock down the propose tools."
-- **Genuine or false positive:** treated as genuine (I chose to fix it). ✍️ YOU: one sentence on why.
+- **Genuine or false positive:** genuine. In my words: "The reviewer actually showed a real way a
+  prompt injection or bad step could touch the wrong message drafting or flagging a different
+  messageId than the one currently being processed. That breaks the isolation between emails, so
+  it's not a false positive."
+- **Why revise:** "It's a high severity finding with a small, clean fix that doesn't mess with my
+  held-out results, so there's no good reason to leave it open or try to defend it."
 - **What changed:** `src/loop.ts` refuses a `draft_reply` or `flag_message` whose `messageId` is not
   the message being handled (`wrong_message:<id>`, counted as an error). Three tests in
   `tests/loop.test.ts`; two of them failed before the fix
   ([evidence/15a](../evidence/15a-F1-tests-fail-before-fix.txt)) and pass after it
   ([evidence/15b](../evidence/15b-F1-fix-tests-pass.txt)): 65 tests pass, dev evaluation still 20/20.
   Held-out results (E12, E13) were not re-run; they describe the code before this fix.
-- **Left open by my choice:** reads are not restricted. The model can still read any message by id
+- **Left open by my choice (scope):** "Only drafts and flags for now. The actual write side-effect
+  risk is drafting or flagging the wrong email, so locking down draft reply and flag message fixes
+  the harmful case without making the change bigger than it needs to be." Reads are not restricted. The model can still read any message by id
   and quote it into a draft for the current message. Outside recipients are still blocked, so this
   is an internal-only side door, not an outside forward.
 
