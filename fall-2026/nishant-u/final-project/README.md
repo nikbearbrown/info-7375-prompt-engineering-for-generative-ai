@@ -1,210 +1,213 @@
-# Job-Search Agent 5 — The Gate, the Register, and the Supervised Run (nishant-u)
+# Final Project: a supervised job-board agent with a human gate (nishant-u)
 
-## What this is
-JS4's supervised job-board agent (three public boards, a versioned memory, evidence on every claim), with
-a human approval gate in front of its one effect: writing an approved shortlist. Built for Chapters 13–15.
+*Drafted by Claude Code on 2026-12-18 from the records in this folder, for Nishant U to review. Sections
+marked **TO BE WRITTEN BY NISHANT** are his to write. The JS5 README is in commit `58329bed`
+(branch `nishant-u-js5`).*
 
-- **The gate** ([APPROVAL.md](APPROVAL.md), `agent5/`): a proposal is fingerprinted, Nishant U types its
-  first 12 characters to record a decision, and `apply` writes `approved/<id>.md` only if a batch rebuilt
-  from current memory still matches. The record is single use and expires, and refuse, defer, escalate and
-  revoke are recorded.
-- **The register** ([REGISTER.md](REGISTER.md)): data classes, owner, PAUSE, the Never list, people, and
-  the deferral case.
-- **The supervised run:** a controlled failure, triggered live and recovered after review
-  ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)); an evaluation set ([EVALUATION.md](EVALUATION.md)); the
-  final report and claim-to-evidence graph ([FINAL-REPORT.md](FINAL-REPORT.md), [CLAIMS.md](CLAIMS.md)); the
-  ten-document packet ([packet/](packet/)), including an audit by a fresh Claude session.
-- **The decision:** NARROW ([packet/transfer-reflection.md](packet/transfer-reflection.md)).
+## What it is
 
-The agent sends GET requests only, to five URL forms on two public board APIs. It never applies, emails,
-messages or logs in, and its runtime path calls no model.
+An agent watches three public job boards for a fictional data-analytics graduate, Priya Nair
+(synthetic résumé, `data/resume.example.json`): Faire and Instacart on Greenhouse, and Poshmark on Ashby.
+It keeps a versioned memory of every posting, records every claim with the posting text behind it, and
+proposes a shortlist. One effect is possible: writing an approved shortlist, `approved/<id>.md`. That
+happens only after Nishant U approves the exact batch he reviewed, and only if every posting in it is
+still live and unchanged at that moment. The agent sends GET requests only, to allow-listed URLs. It
+never applies, emails, messages or logs in, and its runtime path calls no model.
 
-## What I started from
-My JS4 agent, branch `nishant-u-js4`, commit `be526d4`, copied unchanged into this folder (commit
-`fb983140`). The JS4 README, FRICTIONAL and sign-off are in that commit. JS1–JS4 documents in this folder
-(CONTRACT, GATE, POLICY, FILTER, SHORTLIST, PLAN, EVIDENCE-MATRIX, PREMORTEM and others) are earlier
-assignments' work, which the packet links to.
+## Where each agentic part lives
+
+| Required part | Where | Evidence |
+|---|---|---|
+| **Loop** (observe, decide, act, record, stop) with designed exits and a budget | `agent4/run.py` (P1 snapshot → P10 recount, [PLAN.md](PLAN.md#steps-inputs--outputs-permissions)); `python -m agent5 run --live` checks PAUSE first | exits `complete` / `incomplete` / `halt`; budgets in `config/budgets.json`, refused unless equal to [PLAN.md](PLAN.md#budgets-per-run-5-8-22): 10 requests, 60 s, 6 per-job checks, 1 retry |
+| **Tools** with a **permission policy enforced in code** | `agent4/http.py` (GET only), `agent4/policy.py` (`ALLOWED`; Stitch Fix and Rent the Runway only for `purpose="heldout-transfer"`) | `tests/test_js4_policy*.py`, `tests/test_final_allowlist.py` |
+| **Memory / state** | `memory/memory.json` (version 8), snapshots and diffs per run, `notes/notes.jsonl`, `approved/` | version check in a lock ([PREMORTEM.md](PREMORTEM.md#failure-1-lost-update)) |
+| **Stop condition** not "the model said so" | budget exhaustion, PAUSE file, halt rules, the 48-hour proposal expiry, one decision per review-page session | `tests/test_js5_cli_run.py`, `tests/test_js4_*` |
+| **Human gate** bound to what the approver saw | `agent5/gate.py`, `agent5/attention.py` (batch of 8, fingerprinted), `agent5/review_page.py`, `agent5/recheck.py` (live re-check at apply) | [APPROVAL.md](APPROVAL.md), [CONTRACT-FINAL.md](CONTRACT-FINAL.md); `tests/test_js5_gate.py`, `tests/test_final_apply_recheck.py`, `tests/test_final_review_page.py` |
+
+## What changed since the October pitch
+
+The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `aed18efc`, 2026-10-14).
+
+| The pitch said | What exists now |
+|---|---|
+| A recomputable rule verdict "beside Claude's judgment" | JS1 had a Claude judge (`agent/claude_judge.py`). The JS4/JS5/final runtime path calls **no model**: filter and claim checks are rule code. Claude Code built and documented the project. **Why it changed: TO BE WRITTEN BY NISHANT** |
+| Claims labelled supported / contradicted / insufficient | Claims carry the verdicts `verified` or `contradicted`, with a quote or trace reference. Memory holds 100 and 18. No claim in memory has the label "insufficient" |
+| A hiring manager runs one command on saved data | No single command. The offline commands are listed below |
+| An MCP tool server | Built in JS3 (`mcp_server/`, [MCP-EVALUATION.md](MCP-EVALUATION.md)). The final agent does not use it |
+| A held-out evaluation with at least 5 deliberate failures | 20 held-out postings ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)) and 10 deliberate failure cases ([DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md)) |
+| A predicted and triggered controlled failure | JS5's controlled failure ran on 2026-12-12 ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)). The final project's is prepared but **not yet run** ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md)) |
+| A stranger runs the README | Not yet. Claude Code tested from a clean clone ([STRANGER-RUN.md](STRANGER-RUN.md)) |
+| Retail and e-commerce boards | Faire, Instacart, Poshmark. Stitch Fix and Rent the Runway were added only for the held-out transfer test (PLAN.md amendment 2026-12-17) |
+
+## What the final project added on top of JS5
+
+- **Redaction**: a Faire employee's email address was removed from the 10 raw files that held it
+  ([REDACTION.md](REDACTION.md)). Older branches js1–js5 still contain it in their history.
+- **Contract before code**: [CONTRACT-FINAL.md](CONTRACT-FINAL.md), Nishant U's four expectations, committed
+  before any new code.
+- **A. Live re-check at apply** (`agent5/recheck.py`): any approved posting that is gone, changed or
+  unverified refuses the apply with "The approved batch is no longer valid. Require a fresh review and
+  approval." A whitespace bug in it was found and fixed on 2026-12-18 (commits `da8b26a1`, `a39506ca`).
+- **B. Authorization at propose**: postings that require US work authorization without sponsorship are
+  skipped, with a note to ask a school international-student adviser (DSO).
+- **C. Local review page** (`python -m agent5 review-page`): 127.0.0.1 only. It shows location,
+  seniority/years, sponsorship text and skills for each posting, and records which postings were opened, as
+  information only.
+- **D. Deliberate failures**: 10 cases, expected results committed before running. 7 of 10 matched
+  ([DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md)).
+- **E. Held-out evaluation**: 20 postings captured on 2026-12-17 and labelled blind by Nishant U
+  ([RUBRIC.md](RUBRIC.md)), then judged once: 20 of 20 agree. All 20 labels are "not fit", so this set
+  can only measure wrong keeps, not missed fits ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)).
 
 ## Language and toolchain
-- **Language:** Python 3.12 (tested on 3.12.10), standard library only. Nothing to install.
+
+- **Language:** Python 3.12 (tested on 3.12.10), **standard library only**. Nothing to install.
 - **Tests:** `unittest`.
-- **Platform:** Windows 11 with Git Bash. Some saved paths are long, so clone with
-  `git clone -c core.longpaths=true …`.
-- **Network:** only `python -m agent5 run --live` (and JS4's `python -m agent4 run --live`). Everything
-  else is offline.
-- **Line endings:** `.gitattributes` keeps run evidence byte-exact (`-text`), so sha256 values in the
+- **Git:** any recent version. Some saved paths are long, so clone with `core.longpaths=true` on Windows.
+- **Platform tested:** Windows 11, Git Bash. The commands are POSIX shell.
+- **Network:** only `python -m agent5 run --live`, `python -m agent5 apply --live` and
+  `python -m heldout.capture --live`. Everything else is offline.
+- **Line endings:** `.gitattributes` keeps run evidence byte-exact (`-text`), so the sha256 values in the
   meta files match the committed bodies.
 
-## Commands
-Run from this folder. The scratch commands use `--root runs/scratch-js5`, a git-ignored copy
-(`runs/scratch-*/`), so they never touch the real memory, notes or `approved/`. Delete it when you are done.
+## Commands from a fresh clone
+
+Tested from a clean clone by Claude Code on 2026-12-18 ([STRANGER-RUN.md](STRANGER-RUN.md)).
 
 ```bash
-# All tests (JS1–JS5): 479 tests, OK, 1 skipped on Windows (the JS2 real-symlink case)
+git clone -c core.longpaths=true --branch nishant-u-final <repository URL> info7375
+cd info7375/fall-2026/nishant-u/final-project
+
+# 1. All tests (JS1 to final), offline
 python -m unittest discover -s tests -t .
 
-# A scratch root with copies of memory, approved/, data and the r7 run
-mkdir -p runs/scratch-js5/runs
-cp -r memory approved data runs/scratch-js5/
-cp -r runs/2026-12-12-r7-live runs/scratch-js5/runs/
+# 2. The held-out labels are complete (20 of 20 labelled; reads heldout/kit-20/answers.csv)
+python -m heldout.kit check
 
-# Rebuild the r7 proposal (refusals applied). With this created-at it reproduces f915046f2508.
-python -m agent5 --root runs/scratch-js5 propose --run-id 2026-12-12-r7-live --created-at 2026-12-12T15:34:29+00:00
-# The review batch: 8 entries and the prefix to type (77cf7f644b57)
-python -m agent5 --root runs/scratch-js5 review --proposal runs/scratch-js5/approved/proposals/2026-12-12-r7-live-f915046f2508.json
+# 3. The held-out evaluation runs once. It already ran, so this refuses. The sealed mapping is
+#    local only (git-ignored); the result is EVALUATION-FINAL.md and heldout/evaluation-final.json.
+python -m heldout.evaluate_final --guess 2
 
-# Decisions are Nishant U's. Their form (in the scratch root only, if you are trying the flow):
-#   python -m agent5 --root runs/scratch-js5 approve --proposal <file> --decision-id <id> --approver "Nishant U" --typed-prefix <12 chars>
-#   python -m agent5 --root runs/scratch-js5 apply --decision <id>
-#   python -m agent5 --root runs/scratch-js5 refuse|defer|escalate ... --by "Nishant U"     (defer: --entries K1 K2 ...)
-#   python -m agent5 --root runs/scratch-js5 revoke --decision-id <id> --by "Nishant U" --reason "..."
+# 4. The deliberate-failure cases, offline. This rewrites runs/2026-12-17-deliberate/results.json;
+#    `git diff` should then show only the ran_at line.
+python runs/2026-12-17-deliberate/run_cases.py
+git diff --stat -- runs/2026-12-17-deliberate/results.json
 
-# The evaluation set, E1–E12 (see EVALUATION.md "What ran" for the exact keys)
-python -m agent5 --root runs/scratch-js5 evaluate --keys greenhouse:faire:8747498002 --cases runs/2026-12-12-eval/E5-CONSTRUCTED.candidates.json
+# 5. A scratch root (git-ignored: runs/scratch-*/), so nothing below touches the real memory or approved/
+mkdir -p runs/scratch-final/runs
+cp -r memory approved data config PLAN.md runs/scratch-final/
+cp -r runs/2026-12-12-r7-live runs/scratch-final/runs/
 
-# Records that re-run offline against the real folder (they read only; the demo uses its own temp sandbox)
-python runs/2026-12-12-d4-sandbox/demo.py            # one-posting fingerprint demo (D4)
-python runs/2026-12-12-eval/authorization_check.py   # authorization check over f915046f (B8)
-python runs/2026-12-12-eval/mutants_report.py        # the six wrong versions (B6)
+# 6. A proposal from the Dec 12 run, and its review batch (8 entries and the 12 characters to type)
+python -m agent5 --root runs/scratch-final propose --run-id 2026-12-12-r7-live
+python -m agent5 --root runs/scratch-final review --proposal runs/scratch-final/approved/proposals/<file printed above>
 
-# The packet link check
+# 7. The review page for that proposal (opens on 127.0.0.1; stop with Ctrl+C)
+python -m agent5 --root runs/scratch-final review-page --proposal runs/scratch-final/approved/proposals/<file>
+
+# 8. The JS5 records that re-run offline (read only)
+python runs/2026-12-12-d4-sandbox/demo.py
+python runs/2026-12-12-eval/authorization_check.py
+python runs/2026-12-12-eval/mutants_report.py
+
+# 9. The packet link check
 python -m agent5.linkcheck packet --root .
 
-# A live run (sends at most 10 GET requests). Without --root it updates the real memory and notes.
-# For a scratch live run, also copy config/ and PLAN.md into the scratch root. A PAUSE file in the root refuses it.
-python -m agent5 --root runs/scratch-js5 run --live --run-id scratch-live-1 --label "scratch live"
+# Clean up
+rm -rf runs/scratch-final
 ```
 
-## What ran
-- **Live runs:** `runs/2026-12-12-r7-live/`, run by Nishant U in Git Bash. This is the controlled-failure
-  trigger (memory v6 → v8, exit `incomplete`). The earlier live runs are JS4's.
-- **Decisions by Nishant U:**
-  - refusal of faire:8623235002 at 15:21:59Z
-  - d-2026-12-12-01, approved at 15:30:29Z; the gate refused it at apply, and it was revoked at 16:16:16Z
-  - d-2026-12-12-02, approved at 15:40:18Z and applied at 15:40:25Z
-  - defer of the 14 unreviewed keys at 16:31:23Z
-  - All are in `approved/`.
-- **Offline, by Claude Code:** the evaluation set, the three proposals, the per-key r7 report, the D4
-  sandbox demo, the B8 and B6 records, the audit review (session `a55650ad-…`, `packet/review/`) and the
-  link check.
+Decisions (approve, refuse, defer, escalate, revoke) are Nishant U's. Their form and the live commands are
+in [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#steps). Do not run `--live` commands unless
+you mean to send requests to the boards.
 
-### Every JS5 commit, in order (through `402b4205`; later commits add this README, FRICTIONAL and the final checks)
-| # | Commit | Subject |
-|---|---|---|
-| 1 | `fb983140` | JS5: start from JS4 be526d4 (unchanged copy) |
-| 2 | `eed5a8ea` | JS5: APPROVAL.md, before any gate code |
-| 3 | `70e2ac08` | JS5: REGISTER.md (data, owners, never, people, deferral) |
-| 4 | `3480aacd` | JS5: gate tests from APPROVAL and REGISTER, before the gate |
-| 5 | `b34e183f` | JS5: test for skip precedence |
-| 6 | `a299a595` | JS5: gate implementation (all tests pass) |
-| 7 | `331b386f` | JS5: APPROVAL amendment (round-robin order; approval covers the reviewed batch only) |
-| 8 | `7b9d32e2` | JS5: controlled-failure prediction, before the trigger |
-| 9 | `2210cdc3` | JS5: evaluation set run (E1–E12), skip rate |
-| 10 | `1f436a09` | JS5: tests for split approval (approve records, apply runs the gate), before the code |
-| 11 | `c81b3e8a` | JS5: split approval: approve records the decision, apply runs the gate |
-| 12 | `d31110e8` | JS5: python -m agent5 run --live (through agent5.run.run, PAUSE checked first) |
-| 13 | `4cac171b` | JS5: CONTROLLED-FAILURE note on the reason code name, before the trigger |
-| 14 | `f97e3787` | JS5: .gitattributes keeps runs/2026-12-*/** byte for byte, like JS4's runs |
-| 15 | `9c4be5a1` | JS5: CONTROLLED-FAILURE note on last_seen and what a refusal shows, before the trigger |
-| 16 | `c86d112e` | JS5: tests for who decided (--by, Nishant U only) and both fingerprints, before the code |
-| 17 | `2bf99625` | JS5: refuse/defer/escalate/revoke record who decided (Nishant U only) and both fingerprints |
-| 18 | `e00867e5` | JS5: tests for propose excluding refused keys, before the code |
-| 19 | `f893562f` | JS5: propose excludes refused keys and records why; apply rebuilds with the same refusals |
-| 20 | `8633b6eb` | JS5: r7 live run (controlled-failure trigger), memory v6 -> v8, exit incomplete |
-| 21 | `927a346f` | JS5: approved/ records: r6 proposals, decision d-2026-12-12-01, refusal, r7 proposal |
-| 22 | `0ac3234a` | JS5: CONTROLLED-FAILURE results, written after the trigger (prediction and notes unedited) |
-| 23 | `c7854f3d` | JS5: reviewed recovery, decision d-2026-12-12-02 approved and applied |
-| 24 | `20416292` | JS5: CONTROLLED-FAILURE step 7, the reviewed recovery (appended) |
-| 25 | `2ad6ff20` | JS5: tests for logging every apply outcome to outcomes.jsonl, before the code |
-| 26 | `fefb1c76` | JS5: apply logs every outcome (approved or refused, reasons, both fingerprints) to outcomes.jsonl |
-| 27 | `3454c750` | JS5: FINAL-REPORT.md, what the agent did and found (claims tagged C1-C20) |
-| 28 | `a7552874` | JS5: CLAIMS.md, claim-to-evidence graph for every report claim; orphan 'every job is live' narrowed |
-| 29 | `be6b1c85` | JS5: tests for the packet link checker, before the code |
-| 30 | `861f9e12` | JS5: packet link checker (files, anchors, lines, quoted text; all tests pass) |
-| 31 | `f1ff9706` | JS5: tests for link checker quoted parts of a label (DOC: "words"), before the code |
-| 32 | `569eaf96` | JS5: link checker checks every quoted part of a label (all tests pass) |
-| 33 | `91368ec9` | JS5: the ten-document packet (Chapter 15 names), linking earlier work; audit-note and transfer-reflection are headings only |
-| 34 | `ac12f0f7` | JS5: packet/LINK-CHECK.md, 100 links, 100 ok, 0 broken |
-| 35 | `633cd247` | JS5: audit-note predictions, before the review |
-| 36 | `3f689410` | JS5: first audit review (fresh Claude session) |
-| 37 | `3afc4417` | JS5: tests for removing email addresses from notes posting text (audit A4), before the code |
-| 38 | `2544fb32` | JS5: notes store posting text with email addresses replaced by [email removed] (audit A4) |
-| 39 | `f57e0834` | JS5: tests for defer --entries naming unreviewed keys (audit B3), before the code |
-| 40 | `53e09130` | JS5: defer --entries names the keys it defers; each must be in the proposal (audit B3) |
-| 41 | `df3ccf89` | JS5: record of check_authorization over the 22 entries of proposal f915046f: 0 restrictions (audit B8) |
-| 42 | `b8841deb` | JS5: Nishant U revoked d-2026-12-12-01 (audit A6), recorded 16:16:16Z |
-| 43 | `706cbd2b` | JS5: D4 one-posting fingerprint demo in a sandbox copy: one title edited, fingerprint changes, gate refuses |
-| 44 | `6e3190fa` | JS5: REGISTER amendments after the audit: where the Faire address is (A5), what PAUSE stops (B7) |
-| 45 | `6b15702a` | JS5: CONTROLLED-FAILURE dated notes after the audit: all 8 r6 hashes (A7), no new-entry check (A8), d-01 revoked (A6) |
-| 46 | `7856d9e0` | JS5: FINAL-REPORT and CLAIMS revised after the audit (A7, A8, A9, A10, A15), dated, before/after kept |
-| 47 | `0aba8576` | JS5: packet revised after the audit (A10, A11, A13, B1, B2, B7, C1, C3, C4, C5, C6, C9), dated, before text kept |
-| 48 | `643a717e` | JS5: record that each of the six wrong versions is caught, 6 of 6 (audit B6) |
-| 49 | `c40545f7` | JS5: audit-note verdicts and actions (Nishant U's), with records and commits; LINK-CHECK 124 ok |
-| 50 | `745407c0` | JS5: Nishant U deferred the 14 unreviewed keys of proposal f915046f (audit B3), recorded 16:31:23Z |
-| 51 | `6e2950c5` | JS5: audit-note C2 defense cites Priya's profile.yml (Reallocation Engine d08afdd, visa.current_status F-1 OPT) |
-| 52 | `402b4205` | JS5: audit-note completed (responses, failed cases, corrections, gaps, Gap Account, sign-off) and transfer-reflection (NARROW), Nishant U's text marked |
+## What ran, and what did not
+
+**Ran (and where the record is):**
+- Held-out capture, live, by Claude Code on 2026-12-17 at 23:46:51–53Z: 5 GET requests to list endpoints,
+  no retries ([heldout/LOG.md](heldout/LOG.md)).
+- Blind labels for 20 postings, by Nishant U, committed `37d9ce5c` before unsealing.
+- Deliberate failure cases, offline, 2026-12-18T00:44:04Z: 7 of 10 as expected
+  (`runs/2026-12-17-deliberate/results.json`).
+- Held-out evaluation, once, 2026-12-18T00:48:45Z: 20 of 20 agree; guess 2 disagreements, actual 0
+  ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)).
+- Controlled-failure dry run in a temporary copy with a SIMULATED approval and replay. It found the
+  whitespace bug ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards)).
+- Full test suite and packet link check (counts in [packet/evidence.md](packet/evidence.md#final-project-update-2026-12-18)).
+- Clean-clone test by Claude Code ([STRANGER-RUN.md](STRANGER-RUN.md)).
+- From JS5 (2026-12-12): the live run r7, the JS5 controlled failure, decisions d-01 (refused by the gate,
+  revoked) and d-02 (applied), the first audit.
+
+**Did not run (yet):**
+- The final controlled failure: prepared, not triggered.
+- A stranger run.
+- The demo recording (script: [DEMO-SCRIPT.md](DEMO-SCRIPT.md)).
+- A final-project audit review. Predictions come first, and they are Nishant U's
+  ([packet/audit-note.md](packet/audit-note.md#final-project-update-2026-12-18)).
+- No live run since 2026-12-12. Memory is at version 8.
 
 ## Where each required artifact is
+
 | Brief item | File |
 |---|---|
-| README (language, toolchain, commands, what ran) | this file |
-| APPROVAL.md and the gate code and tests | [APPROVAL.md](APPROVAL.md); `agent5/gate.py`, `agent5/cli.py`, `agent5/proposal.py`, `agent5/attention.py`, `agent5/evaluate.py`, `agent5/run.py`; `tests/test_js5_*.py`, `tests/js5_mutants.py` |
-| REGISTER.md | [REGISTER.md](REGISTER.md) (with its 2026-12-12 amendments) |
-| The controlled-failure record | [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md); `runs/2026-12-12-r7-live/`; `approved/` |
-| The claim-to-evidence graph | [CLAIMS.md](CLAIMS.md) for [FINAL-REPORT.md](FINAL-REPORT.md), with the orphan claim |
-| The ten-document packet | [packet/](packet/): brief, data-boundary, action-surface-map, plan, gates, pre-mortem, evidence, artifact, audit-note, transfer-reflection; [packet/LINK-CHECK.md](packet/LINK-CHECK.md) |
-| The audit note with the Gap Account | [packet/audit-note.md](packet/audit-note.md); the review itself in `packet/review/` |
-| The decision and transfer reflection | [packet/transfer-reflection.md](packet/transfer-reflection.md) |
-| The sign-off | below, and in [packet/audit-note.md](packet/audit-note.md) |
-| SOURCES.md | [SOURCES.md](SOURCES.md) (JS5; JS4's is in commit `fb983140`) |
-| FRICTIONAL.md | [FRICTIONAL.md](FRICTIONAL.md) |
-| Evaluation set | [EVALUATION.md](EVALUATION.md); `runs/2026-12-12-eval/` |
-| The approved shortlist | `approved/d-2026-12-12-02.md` (see [packet/artifact.md](packet/artifact.md)) |
+| README | this file |
+| The ten-document packet | [packet/](packet/): [brief](packet/brief.md), [data-boundary](packet/data-boundary.md), [action-surface-map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [pre-mortem](packet/pre-mortem.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [audit-note](packet/audit-note.md), [transfer-reflection](packet/transfer-reflection.md); [LINK-CHECK](packet/LINK-CHECK.md) |
+| The gate (contract and tests before code) | [CONTRACT-FINAL.md](CONTRACT-FINAL.md), [APPROVAL.md](APPROVAL.md); the commit list below |
+| Held-out evaluation | [EVALUATION-FINAL.md](EVALUATION-FINAL.md); [heldout/RULES.md](heldout/RULES.md); [RUBRIC.md](RUBRIC.md) |
+| Deliberate failures | [DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md) |
+| Controlled failure | [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md) (not yet run); JS5's: [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md) |
+| Stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) |
+| Demo | [DEMO-SCRIPT.md](DEMO-SCRIPT.md); recording, link, filename and SHA-256: **TO BE ADDED BY NISHANT** |
+| SOURCES.md / FRICTIONAL.md | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
+| Redaction record | [REDACTION.md](REDACTION.md) |
 
-## Sign-off — Job-Search Agent 5
-*Nishant U's sign-off, 2026-12-12.*
+## Final-project commits, in order
 
-```text
-Sign-off — Job-Search Agent 5
-Checked:      the seven-condition approval predicate plus `paused` and `decision_id` (tests/test_js5_gate.py,
-              tests/test_js5_cli.py); the six wrong versions in APPROVAL.md, each caught
-              (tests/test_js5_mutants.py; runs/2026-12-12-eval/mutants-report.txt, 6 of 6); refuse/defer/
-              escalate/revoke record who decided and both fingerprints (tests/test_js5_outcomes.py,
-              tests/test_js5_who.py); defer --entries (tests/test_js5_defer_entries.py); every apply outcome
-              logged (tests/test_js5_apply_log.py); refused keys excluded from proposals
-              (tests/test_js5_exclusion.py); round-robin order, budget 8 and the reviewed batch
-              (tests/test_js5_attention.py); skip checks and their precedence (tests/test_js5_skips.py,
-              tests/test_js5_precedence.py); PAUSE before any live request (tests/test_js5_cli_run.py);
-              no email address in notes (tests/test_js5_notes_redaction.py); packet links
-              (tests/test_js5_linkcheck.py, packet/LINK-CHECK.md). Full suite: 479 tests, OK, 1 skipped
-              (JS2 symlink case on Windows). Live: the controlled failure (CONTROLLED-FAILURE.md); sandbox:
-              the one-posting fingerprint demo (runs/2026-12-12-d4-sandbox/output.json).
-How:          by hand: my verdicts on the 41 audit findings, the refusal, both approvals, the revoke and
-              the defer; my reviews relied partly on Claude's summaries (A1).
-              by a test written before the code: every test file above was committed failing before its
-              code, but Claude Code wrote the tests from my APPROVAL.md and REGISTER.md; I did not write them.
-              by recomputation (run by Claude Code): the offline rebuild of the d-01 batch (d0279f09…), the
-              per-key r7 report, the searches for the Faire address (A4) and for per-job records (A15), the
-              authorization check over f915046f (B8), the D4 sandbox demo.
-              with Claude's help: the gate code, tests, link checker, FINAL-REPORT, CLAIMS, the packet
-              drafts, and the audit review (a fresh Claude session).
-Cleared by:   APPROVAL.md and REGISTER.md written and approved by Nishant U before the gate code; the JS4
-              PLAN review and this audit by fresh Claude sessions, with every finding judged by Nishant U;
-              review batch 1 refused (E10) by Nishant U; decision d-01 approved by Nishant U, refused by the
-              gate at apply, then revoked by Nishant U; decision d-02 approved by Nishant U and cleared by the
-              gate at apply; 14 entries deferred by Nishant U; tests and code by Claude Code.
-Not checked:  (1) the authorization check is not run by propose or review, only by evaluate (B8);
-              (2) 8 of 8 shortlisted postings have no per-job check in any run (C14);
-              (3) person binding is not enforced: "Nishant U" is a typed name (A10);
-              (4) apply takes body_sha256 from the decision's run, so a later rebuild carries old list
-                  hashes (A7, C20), not fixed;
-              (5) apply rebuilds from local memory and does not re-read the boards (A2);
-              (6) 57 postings from r7 stay unconfirmed, unchecked per job (C17);
-              (7) no network capture shows the agent sends only GETs (A12);
-              (8) the one-"$" pay-range producer bug and the sponsorship producer bug are not fixed (C7, C10);
-              (9) E7 and E9, known false accepts, are still eligible and only deferred (B9).
-Not claiming: that any shortlisted job is open today; that any employer sponsors visas; that the agent
-              judges which jobs are worth applying to; that the 58.3% skip rate holds beyond the 12 chosen
-              cases; that the gate authenticates a person; that I read every posting in full.
-Signed or withheld: Signed: Nishant U, 2026-12-12
-```
+| Commit | Subject |
+|---|---|
+| `df100bc7` | Final: start from JS5 58329bed, Faire contact email redacted |
+| `51db9ed4` | Final: redaction fallout fixed (test and hash mapping) |
+| `48bb4f5e` | Final: my label rubric, before the held-out sample |
+| `a040a27b` | Final: allow-list amendment for the held-out transfer test (stitchfix, renttherunway) |
+| `a0b00937` | Final: held-out rules frozen before capture |
+| `88183023` / `43e1f3f4` | held-out capture: tests, then code |
+| `09ff0789` / `9b3c8ce0` | blind kit: tests, then code |
+| `90cbaef2` | Final: held-out capture and blind kit (sealed mapping not committed) |
+| `91ed0a06` | Final: held-out rules amended to 20 postings (10/6/4, no top-ups) |
+| `c4ca3280` / `5f13f61d` | kit for the 20-posting amendment: tests, then code |
+| `d0a1c09c` | Final: amendment records the 35-kit was seen and the 20 drawn by rule only |
+| `c13c37f1` | Final: 20-posting blind kit (drawn by rule from the committed captures) |
+| `37d9ce5c` | Final: my blind labels for the 20 held-out postings |
+| `0b41e182` | Final: my expected behaviour, before the code |
+| `3efd324b` / `bee4da80` | A: apply re-check, tests then code |
+| `f3f5aa21` / `bbfc59c0` | B: propose-time authorization, tests then code |
+| `d0740fc5` / `ff5ad541` | C: review page, tests then code |
+| `d3ea464c` / `cb7e91ef` | D: one-posting judge, tests then code |
+| `c6711547` / `469a73b9` | D: deliberate-failure cases before running, then the run |
+| `b1aad075` / `b74ad044` / `54f257ec` | E: evaluation tests, code, then the single run |
+| `b677d063` / `de4fa1ac` | SIMULATED replay fallback: tests, then code |
+| `da8b26a1` / `a39506ca` | A fix: whitespace tests, then the fix |
+| `a899ee2a` | controlled-failure steps prepared, not run |
+| later | this README, the packet updates, SOURCES, STRANGER-RUN, DEMO-SCRIPT (see `git log`) |
+
+## Sign-off — Final Project
+
+**TO BE WRITTEN BY NISHANT**: Checked, How, Cleared by, Not checked, Not claiming, Signed or withheld.
+The JS5 sign-off (2026-12-12) is in commit `58329bed`. Facts Claude Code collected that may help, none of
+them decided for you:
+
+- Tests: the full suite count is in [packet/evidence.md](packet/evidence.md#final-project-update-2026-12-18).
+  Every final-project feature had its tests committed before its code (commit list above). Claude Code
+  wrote all of those tests from your CONTRACT-FINAL.md.
+- Checks no longer open from the JS5 list: (1) authorization now runs at propose (B); (5) apply now
+  re-reads the boards (A). The Faire address is now redacted in this folder, but not in older branches.
+- Still open from the JS5 list: (3) the approver name is typed, not authenticated; (7) no network capture
+  shows GET only; (8) the pay and sponsorship producer bugs; (4) the old list hashes at apply.
+- New: the live per-job text comparison has never been checked against a saved per-job body; the agent
+  has no seniority rule (F6, F8) and reads people-manager words only in titles (F9); the held-out labels
+  are all "not fit".
+
+## The driver's seat
+
+What Claude did and what Nishant U did is listed in [SOURCES.md](SOURCES.md). **Why that part stays
+yours: TO BE WRITTEN BY NISHANT.**

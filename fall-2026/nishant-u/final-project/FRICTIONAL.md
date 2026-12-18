@@ -1,4 +1,4 @@
-# FRICTIONAL — Job-Search Agent 5 (nishant-u)
+# FRICTIONAL — Job-Search Agent 5 and the Final Project (nishant-u)
 
 JS4's log is in commit `fb983140` (this folder's first JS5 commit) and on branch
 `nishant-u-js4`.
@@ -92,3 +92,51 @@ labeling time and cut it to 20 (10 / up to 6 / 4, no top-ups).
   labeled.
 - **Unresolved:** a mechanical draw removes choice, but not the fact that the sizes were set after the data existed.
   The evaluation has to say so.
+
+---
+
+The entries below are **stubs drafted by Claude Code on 2026-12-18**. Each one gives the facts and the records.
+What you tried, what you checked, and what you accepted, changed or rejected are yours to write.
+
+## 2026-12-17 — The redaction broke a test and two hash-pinned scripts (stub)
+- **Facts:** replacing the Faire address changed the sha256 of 10 files. `tests/test_js5_notes_redaction.py`
+  failed, and so did the hash checks in `experiment/hand_labels.py` and `experiment/make_split.py`. Fixed in
+  `51db9ed4`: an old → new hash mapping citing [REDACTION.md](REDACTION.md), and a test that checks absence
+  with a constructed address. 37 older records still name the old hashes.
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-17 — Four of the six new boards returned 404 (stub)
+- **Facts:** etsy, warbyparker, whatnot (Ashby) and gopuff returned 404. Stitch Fix (10 jobs) and Rent the
+  Runway (26) worked, and became held-out group A.
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-17 — The 35-kit commit went through when the tool showed it as rejected (stub)
+- **Facts:** commit `90cbaef2` (capture and 35-kit) landed although the tool output showed a rejection. Claude
+  Code reported it in the session. You chose to reuse the capture. See the entry above on the cut to 20.
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-17 — answers.csv was saved as Windows-1252 (stub)
+- **Facts:** `heldout.kit check` failed on byte 0x96 (an en dash). You chose to convert the file to UTF-8. Its
+  hash went from `9f3442c7…` to `e638b077…`, and the check then passed with 20 of 20 labelled. Committed as
+  `37d9ce5c`.
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-18 — Deliberate failures: 7 of 10 as expected (stub)
+- **Facts:** F6, F8 and F9 were kept, as predicted before the run (no seniority rule; people-manager words
+  read only in titles). [DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md).
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-18 — Held-out: 0 of 20 disagreements against my guess of 2 (stub)
+- **Facts:** all 20 labels were "not fit", and 16 of 20 were FILTER F1 rejects, so the set measured only wrong
+  keeps. After the run, Claude Code changed the report's wording and added a breakdown by check, re-rendered
+  from the saved JSON with no new judging ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)).
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## 2026-12-18 — The controlled-failure dry run found a false "changed" (stub)
+- **Facts:** in a temporary copy, a SIMULATED replay reported Poshmark `cf124dba` as "changed: title", because
+  of a trailing space in the stored title. Fixed test-first (`da8b26a1`, `a39506ca`).
+  [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md).
+- **Reflection:** **TO BE WRITTEN BY NISHANT**
+
+## What I accepted, modified or rejected from Claude in the final project
+**TO BE WRITTEN BY NISHANT**
