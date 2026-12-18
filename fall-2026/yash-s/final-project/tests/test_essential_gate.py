@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The ten essential gate tests, G01-G10: SKELETONS, written before any gate code exists.
+"""The ten essential gate tests, G01-G10, written as skeletons before any gate code existed (2026-12-14).
 
 Who wrote what
   * The scenarios and the code in this file: Claude Code, 2026-12-14, at Yash's request.
@@ -12,9 +12,10 @@ How each test behaves
   2. Once they are written, but before the gate exists, the test is SKIPPED ("gate not implemented yet").
   3. Once the gate exists, the test runs its scenario and compares what the gate did with what Yash expected.
 
-The scenario steps call the planned harness described in gate_test_support.py, which does not exist yet.
-After Yash's commit, any change to a scenario below is recorded in CONTRACT.md section 15 with its date
-and Yash's approval. Expected values are never changed to fit the code.
+The scenario steps call the harness described in gate_test_support.py. Since 2026-12-16 (tests/gate_harness.py)
+they run against the real gate code. No scenario below has changed since Yash's commit 7c1e2cd2; only this
+docstring was updated. Any change to a scenario is recorded in CONTRACT.md section 15 with its date and Yash's
+approval. Expected values are never changed to fit the code.
 
 Run from the final-project folder:  python3 -B -m unittest discover -s tests -v
 """

@@ -3,15 +3,16 @@
 Used by Claude Code's skeletons (test_essential_gate.py) and by Yash's own tests (test_my_gate.py).
 
   get_harness(test, network="fake_live", cards=3)
-      Returns a Harness for one test, in its own temporary folder. While the gate does not exist yet
-      (tests/gate_harness.py is missing), it SKIPS the calling test with "gate not implemented yet".
+      Returns a Harness for one test, in its own temporary folder. If tests/gate_harness.py is missing, it SKIPS
+      the calling test with "gate not implemented yet"; any other import problem is an error (2026-12-16).
 
   RESULTS, REASON_CODES, SHORTLIST_EFFECTS
       The words allowed by CONTRACT.md section 14.
 
-Planned harness interface (tests/gate_harness.py, NOT YET WRITTEN). It will be written to fit these calls.
-Additions made before Yash's approval commit are dated below. After that commit, any change to this interface
-is listed in CONTRACT.md section 15 with Yash's approval.
+The harness interface (tests/gate_harness.py). Planned on 2026-12-14; implemented by Claude Code on 2026-12-16,
+after Yash's approval commit 7c1e2cd2, to fit these calls exactly (no call was added, removed or changed).
+Additions made before that commit are dated below. Any later change to this interface is listed in CONTRACT.md
+section 15 with Yash's approval.
 
   Harness(folder, network="fake_live", cards=3)
       A fresh SYNTHETIC copy of the project: one proposal with `cards` proposed cards, numbered 1, 2, 3, ...,
@@ -65,10 +66,16 @@ REASON_CODES = {
 
 
 def get_harness(test, network="fake_live", cards=3):
-    """A Harness in a fresh temporary folder, or skip `test` while the gate does not exist."""
+    """A Harness in a fresh temporary folder, or skip `test` while tests/gate_harness.py does not exist.
+
+    Changed by Claude Code on 2026-12-16: it skips ONLY when gate_harness itself is missing. Before, any ImportError
+    skipped, so one mistyped import in the project made every gate test SKIP and the suite report OK. Any other
+    import problem is now an ERROR. The harness interface above is unchanged."""
     try:
         from gate_harness import Harness
-    except ImportError:
+    except ModuleNotFoundError as e:
+        if e.name != "gate_harness":
+            raise
         test.skipTest("gate not implemented yet (tests/gate_harness.py does not exist)")
     folder = tempfile.TemporaryDirectory()
     test.addCleanup(folder.cleanup)

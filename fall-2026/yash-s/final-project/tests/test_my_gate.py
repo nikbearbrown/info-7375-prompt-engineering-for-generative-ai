@@ -9,8 +9,9 @@ Who did what
     assertions that encode Yash's expected outcomes. It adds no expectation beyond the ones Yash approved;
     the "set-up checks" only confirm that a scenario's starting situation exists.
 
-These tests call the planned harness described in gate_test_support.py, which does not exist yet. Until it
-does, each test is SKIPPED ("gate not implemented yet").
+These tests call the harness described in gate_test_support.py. Since 2026-12-16 (tests/gate_harness.py, written by
+Claude Code) they run against the real gate code, with synthetic postings and a fake board. Nothing in this file
+was changed to make them pass; this paragraph is the only change since Yash's commit 7c1e2cd2.
 
 Run from the final-project folder:  python3 -B -m unittest discover -s tests -v
 """

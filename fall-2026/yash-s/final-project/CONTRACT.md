@@ -196,6 +196,60 @@ The system refuses to:
 
 After I approve and commit this file, I change it only by adding dated entries here. The original text stays in git history. A change to the scenario of an essential test (G01–G10) is also recorded here, with its date and my approval.
 
+### Amendments of 2026-12-17
+
+These are my decisions of 2026-12-17 on [CONTRACT-ISSUES.md](CONTRACT-ISSUES.md), transcribed here by Claude Code at my request.
+
+- **The original text above is unchanged.** Where an amendment changes a rule, the amendment governs.
+- **No essential-test scenario (G01–G10) and no expected outcome changed.**
+- Each amendment names its issue number in CONTRACT-ISSUES.md.
+
+- **AM1 (issue 1): C2.1, C3.2, C3.6, A2, A3.**
+  - **The card no longer contains the proposal fingerprint.** It keeps the proposal ID.
+  - The fingerprint is shown beside the card and sent with my decision, outside the card hash.
+  - A3 is unchanged: the gate recomputes the proposal fingerprint and compares it with the one in my decision.
+  - So `card_changed` means the card I was shown changed. `proposal_changed` means the proposal changed elsewhere, or my decision names a different fingerprint.
+- **AM2 (issue 2): C11.2 and the web-UI row of the §11 table.**
+  - **A GET may create only the immutable, create-only card snapshot that C3.5 requires,** written by the card step.
+  - A GET never creates or changes a decision, a revocation, a shortlist version, an entry's status, the pause state or the gate log.
+- **AM3 (issues 3 and 7): §14 gate results.** Results that §14 did not define:
+
+  | Operation and finding | Result | Reason code |
+  |---|---|---|
+  | Verification: content unchanged, entry already `approved` | `recorded` | none |
+  | Verification: content unchanged, entry was `stale` | `marked` (shortlist effect `restored`) | none |
+  | Verification: content changed | `marked` (`recorded` if the entry was already `needs_re_review`) | `posting_changed` |
+  | Verification: an Anthropic 404 | `removed` | `liveness_removed` |
+  | Verification: inconclusive, a SIMULATED entry, or the request budget used up | `deferred` | `liveness_unknown` |
+  | A logged resume that succeeds | `recorded` | none |
+  | A duplicate approval that creates no new active entry (AM7) | `recorded` | none |
+- **AM4 (issue 4): A9.** The live check may find the posting with content different from the card I approved. Then the approval is refused with `posting_changed`, my decision record stays, and nothing is added.
+- **AM5 (issue 5): A7.** An approval of an old card, for an entry that is `needs_re_review`, is refused with `posting_changed`.
+- **AM6 (issue 6): C6.4.** `text_unavailable` is reported immediately after the A2 card checks, before A3.
+- **AM7 (issue 7): C4.5.** A duplicate approval that creates no new active entry is `recorded`. The shortlist does not change.
+- **AM8 (issue 8): C4.4, C8.3.** A card in a later batch may be decided at any time before the proposal expires. A later batch does not wait for an earlier one.
+- **AM9 (issue 9): C4.6, C6.3.** `needs_advice` on a posting that already has an approved entry marks that entry `needs_re_review`. The entry stays visible and stops counting as currently approved. A `defer` leaves an existing entry unchanged.
+- **AM10 (issue 10): C7.1, C7.3.**
+  - An approval made exactly at the expiry time has expired.
+  - An entry becomes stale only after **more than** 7 days (7 × 24 hours) without a verification.
+- **AM11 (issue 11): C7.3.** The seven-day clock begins at the later of two times: the initial successful live check (A9, when the entry was added) and the latest successful verification (C10.5). I confirmed this on 2026-12-16; it is recorded here.
+- **AM12 (issue 12): C11.4, P2.** **Pausing, like resuming, needs a name on the approver list (C1.1),** from the review page or the command line.
+- **AM13 (issue 13): N10, §14.** `shortlist/current.json` is a replaceable pointer to the newest shortlist version, not a record covered by N10. Readers use the newest version file itself.
+- **AM14 (issue 14): C6.1, C4.5.** A refused submission is recorded in the gate log with every failing condition. It creates no decision record.
+- **AM15 (issue 15): A3.** The scope's `observation_date` must equal the UTC date of `observed_at`. Otherwise the gate refuses with `scope_mismatch`.
+
+### Amendment of 2026-12-18
+
+My decision of 2026-12-18 on issue 16 in [CONTRACT-ISSUES.md](CONTRACT-ISSUES.md), transcribed here by Claude Code at my request.
+
+- **The original text above and the amendments of 2026-12-17 are unchanged.**
+- **No essential-test scenario (G01–G10) and no expected outcome changed.**
+
+- **AM16 (issue 16): C2.2, C4.1, C6.2, N6.**
+  - When the posting text is unavailable, an approval is refused with `text_unavailable`.
+  - A refusal, a deferral or a `needs_advice` decision may still be recorded if it contains a valid written reason (C4.3).
+  - None of them may add the posting to the shortlist.
+
 ---
 
 ## 16. My approval

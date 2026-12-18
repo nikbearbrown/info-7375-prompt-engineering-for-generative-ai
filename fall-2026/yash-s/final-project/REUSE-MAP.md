@@ -2,7 +2,71 @@
 
 *Drafted by Claude Code on 2026-12-14, at my request. I check it before the code is copied. **Nothing has been copied yet.** Each row is a plan.*
 
+> **Status on 2026-12-17 (added by Claude Code).** The plan below is kept as it was written on 2026-12-14. The section "[What was actually done](#what-was-actually-done-2026-12-17)" just after it records what was copied, what was adapted, what was not carried over, and where the work departs from the plan. Two parts of the plan were **not built** on 2026-12-17: `check_reuse.py` with `reuse/PINS.json`, and the saved diffs in `reuse/diffs/`. **They were built on 2026-12-18** (see "[The reuse check](#the-reuse-check-2026-12-18)" below).
+
+## What was actually done (2026-12-17)
+
+**Copied byte for byte.** The SHA-256 of each copy, computed on 2026-12-17, equals the source hash in the plan below.
+
+| Copy in this folder | Source | SHA-256 |
+|---|---|---|
+| `postings.py` | JS3, `c5dd2f44` | `7c57f44a5402` |
+| `job_filter.py` | JS3, `7757d59c` | `1786c1031fc0` |
+| `rules/filter_rules.json` | JS3, `7757d59c` | `50eacdb13bd6` |
+| `rules/us_locations.json` | JS3, `c5dd2f44` | `8fbadc763851` |
+| `rules/boilerplate.json` | JS3, `c5dd2f44` | `8327bfe3e91a` |
+| `claims.py` | JS4, `ec1850c4` (no import change was needed) | `8e3ff96de19c` |
+| `persona/priya-nair.resume.example.json` | JS2, `841dbce4` | `a4fdbc960457` |
+| `fingerprint.py` | JS5, `8a946392` | `4fb34cbcd916` |
+| `tests/netguard/sitecustomize.py` | JS5, `af2c3230` | `3947aa1873c7` |
+
+**Adapted.** Each file's docstring names its source, its commit, and what changed. Since 2026-12-18, each adapted file's changes are also saved as a diff in `reuse/diffs/`.
+
+| File | Source | When |
+|---|---|---|
+| `policy.py` | JS2 `policy.py` | 2026-12-16 |
+| `pause.py` | JS5 `pause.py` (fixes F10; AM12 on 2026-12-17: pausing needs an approver) | 2026-12-16 |
+| `proposal.py` | JS5 `proposal.py`: `assemble()` on 2026-12-16; `classify()` on 2026-12-17, using the JS3 rules, unchanged | 2026-12-16 and 12-17 |
+| `wrong_versions.py` | JS5 `wrong_versions.py`: the runner only; every wrong version is new | 2026-12-16 |
+| `agent.py` | JS5 `run_js5.py` and `js5_worker.py`, and the fetch-and-retry step (`s2_fetch`) of JS4 `watcher.py` | 2026-12-17 |
+| `evaluation/evaluate.py` | JS5 `evaluation_set.py` (`35e67247`): how an outcome is computed for one of JS5's 53 cases; everything else is new | 2026-12-18 |
+
+**Departures from the plan:**
+
+- **The rules file keeps its JS3 name,** `rules/filter_rules.json`, not `filter_rules.v1.2.json`. `job_filter.py` loads that exact name, and renaming it would have turned a COPY into an ADAPT. The rules are JS3 v1.2, unchanged. No tuning has been done.
+- **`watcher.py`, `providers.py` and `config/watch.json` were not copied.** `agent.py` took only the watcher's fetch-and-retry step. The two board URLs are in `liveness.py` (`LISTING_URLS`), and the allowed hosts are in `policy.py` (`ALLOWED_HOSTS`).
+- **JS4's `shared_memory.py` and `s12_checks.py` were not carried over.** There is no `memory.py` and no `run_checks.py`. A later run compares contents through the shortlist entries (`Gate.mark_changed`, C9.3). The single-posting lookups are done by the liveness check and by `gate_cli.py verify`, with their evidence in `liveness/`.
+- **`tests/helpers.py` was not adapted.** The test harness (`tests/gate_harness.py`, `tests/regression_support.py`) was written new.
+- **Not built yet:** `independent_check.py`, and the claim-graph and link checks. (`evaluate.py`, `check_reuse.py` and `reuse/PINS.json` were built on 2026-12-18.)
+- **The web UI is `pages.py` and `server.py`, not a `web/` folder.** The pages are built in Python with every value escaped, and the CSS is served by the same local server.
+
+**The data actually reused:**
+
+- **`fixtures/listings/`** holds 76 postings (46 Anthropic, 30 OpenAI) taken from the two JS5 raw files, by `fixtures/build_fixtures.py`. `fixtures/MANIFEST.json` records, for each posting, its source file, the source file's SHA-256 and its JSON path.
+  - **This departs from the plan.** The plan said the fixtures would be the evaluation-set postings. They are not. All 76 come from the 1,090 postings that are **excluded** from the held-out pool (EVALUATION-DESIGN.md §3.2): 36 JS5 proposals, 15 JS5 cases, 1 JS5 escalation and 24 JS5 skips. That way an offline run never computes an outcome for a posting that could be held out. `tests/test_agent.py` (`Fixtures`) checks that no fixture key is in the pool.
+- **`evaluation/build_pool.py`** reads the two raw files, JS5's proposal, JS5's `cases.json` and the JS3 v1.1 and v1.2 results, and refuses to run unless each file's SHA-256 matches its pinned value. It prints counts only.
+
+**New in this project:** `check_reuse.py`, `review_card.py`, `gate.py`, `reasons.py`, `liveness.py`, `app.py`, `pages.py`, `server.py`, `gate_cli.py`, `evaluation/build_pool.py`, `evaluation/draw_sample.py`, `evaluation/label.py`, `evaluation/seal.py`, `evaluation/js5_agreement.py`, `fixtures/build_fixtures.py`, and every file in `tests/` except the network guard.
+
 **The rule:** this project is self-contained. Reused code is **copied** into this folder, never imported from the sibling folders. **The JS1–JS5 folders are not changed.** Each copy is traced to its source by path, commit and SHA-256.
+
+## The reuse check (2026-12-18)
+
+`check_reuse.py` (standard library only) checks every pin in `reuse/PINS.json`: 9 copies and 6 adaptations.
+
+| Step | Applies to | What it checks | Needs |
+|---|---|---|---|
+| 1 | COPY | The copy's SHA-256 equals the pinned source SHA-256 | This folder only |
+| 2 | ADAPT | The diff file exists, and its SHA-256 equals its pin | This folder only |
+| 3 | ADAPT | The diff's source side hashes to the pinned source SHA-256 | This folder only |
+| 4 | ADAPT | The diff's target side is byte for byte the adapted file as it is now | This folder only |
+| 5 | Both | **Source verification:** `git show <commit>:<path>` hashes to the pinned SHA-256, and so does the file in the sibling JS folder, if present | The JS folders' git history |
+
+- **Each diff has full context:** the whole file in one hunk. So it holds both the source and the adapted file, and steps 1–4 run without the JS folders.
+- **In a sparse or partial clone, step 5 says SKIPPED, never passed.** It downloads nothing. `--strict` makes a skipped step fail.
+- **After a change to an adapted file,** `python3 -B check_reuse.py pin` rewrites the pins and diffs from git history. The change to the diff is then reviewed in git before it is committed.
+- **Result on 2026-12-18:** `python3 -B check_reuse.py --strict` passed all 44 steps. Every source hash in `reuse/PINS.json` equals the hash this map listed on 2026-12-14.
+- **The tests** (`tests/test_check_reuse.py`, written by Claude Code) check each step on synthetic files. On the real files they check steps 1–3, and that one changed byte in a real copy is caught.
 
 ## The source folders (their final commits)
 

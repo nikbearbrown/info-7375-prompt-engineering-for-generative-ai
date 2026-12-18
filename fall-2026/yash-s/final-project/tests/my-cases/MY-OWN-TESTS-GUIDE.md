@@ -62,7 +62,7 @@ class MyGateTests(unittest.TestCase):
 
 ## 4. The harness calls I can use
 
-These are planned. The gate does not exist yet, which is why my tests will be **skipped** until it does. The full list is at the top of [gate_test_support.py](../gate_test_support.py).
+These calls work since 2026-12-16 ([gate_harness.py](../gate_harness.py)). My tests run against the real gate code, with synthetic postings and a fake board. The full list is at the top of [gate_test_support.py](../gate_test_support.py).
 
 | Call | What it does |
 |---|---|
@@ -89,9 +89,9 @@ From the `final-project` folder:
 python3 -B -m unittest discover -s tests -v
 ```
 
-- **My three tests should appear as `skipped`** ("gate not implemented yet"). That means the file loads and my tests are waiting for the gate.
+- **Each of my tests appears as `ok` or `FAIL`.** A `FAIL` means the gate did something other than what I expected; the message says which value differed.
 - **An `ERROR` that names my file** usually means a typing mistake, such as a missing bracket, a missing colon, or wrong indentation. The message gives the line number.
-- **A test that fails before the gate exists** means it does something before calling `get_harness(self)`. Move `get_harness(self)` to the first line.
+- **An `ERROR` that names `gate_harness.py` or a project file** means the project itself is broken, not my test. (Since 2026-12-16 a broken project import is an error, never a skip.)
 
 ## 6. Rules
 
