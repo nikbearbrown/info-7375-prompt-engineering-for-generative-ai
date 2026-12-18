@@ -73,7 +73,16 @@ export interface ToolResult {
 // ---------- Gate (packet/gates.md) ----------
 export type ItemStatus = 'pending' | 'approved' | 'refused' | 'deferred' | 'sent';
 export type SendRefusal =
-  'no_approval' | 'stale_approval' | 'expired' | 'duplicate' | 'refused' | 'unknown_item';
+  | 'no_approval'
+  | 'stale_approval'
+  | 'expired'
+  | 'duplicate'
+  | 'refused'
+  | 'unknown_item'
+  /** Audit F5: the draft fails the recipient or ID-number check when re-run right before sending. */
+  | 'policy_recheck'
+  /** Audit F5: outbox/<item>.json already exists; never overwritten (second duplicate guard). */
+  | 'outbox_exists';
 
 export interface Approval {
   by: string;
@@ -105,6 +114,8 @@ export interface AgentState {
   version: 1;
   /** SHA-256 of the mailbox the state was built from (pre-mortem row 8: stale state). */
   fixturesHash: string;
+  /** Copied from the mailbox so the send path can re-check recipients (audit F5). */
+  allowedDomains: string[];
   processed: Record<string, ProcessedRecord>;
   /** Written by flag_message itself; reconcile() checks flagged outcomes against it. */
   flags: Record<string, FlagReason>;

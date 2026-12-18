@@ -25,10 +25,12 @@ import { reconcile } from './reconcile.js';
 
 const STATE_PATH = join('state', 'state.json');
 const OUTBOX = 'outbox';
-// The approver must be named on every decision (packet/gates.md); there is deliberately no default,
-// so an approval can never be recorded under someone who did not give it.
+// The approver must be named on every decision (packet/gates.md). There is no default and no
+// environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
+// name: it records whatever name is given, so the name is a claim, not an identity check.
 function approverName(args: string[]): string | undefined {
-  return flag(args, 'approver') ?? process.env['APPROVER'];
+  const name = flag(args, 'approver')?.trim();
+  return name ? name : undefined;
 }
 
 function flag(args: string[], name: string): string | undefined {
@@ -89,6 +91,9 @@ async function cmdRun(args: string[]) {
   const mode = (flag(args, 'mode') ??
     (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
   const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
+  // Audit F13: a value that is not a whole number from 1 to the budget would weaken the step budget.
+  if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > DEFAULT_BUDGET.maxSteps)
+    fail(`--max-steps must be a whole number from 1 to ${DEFAULT_BUDGET.maxSteps}`);
   const state = openState(mailbox);
   // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C is not
   // caught, so it kills the process at once; state is saved after every step, so a rerun resumes.
