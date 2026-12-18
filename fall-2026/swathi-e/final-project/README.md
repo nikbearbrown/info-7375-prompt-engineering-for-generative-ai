@@ -45,7 +45,7 @@ All commands below are run from this `final-project` folder.
 > **Note:** a few `usage: ... error: unrecognized arguments` lines appear while the
 > tests run. **These error lines are expected; the run succeeded if it ends with
 > `Ran 204 tests` and `OK`.** They come from the test that checks the review CLI
-> refuses `--role` and `--decision-source`.
+> refuses the options `--role`, `--decision-source` and `--source`.
 
 ```bash
 python3 -m unittest discover -s tests
@@ -97,7 +97,7 @@ Expected output (shortened):
 "conflicts": [{"case_number": "SYN-NSG-0001", "input_ids": ["002", "003"]}]
 ```
 
-Eight inputs are referred to the human-review queue: five because the independent
+Eight inputs are referred to the human-review queue: six because the independent
 check failed (002 wrong legal entity, 003 duplicate citation, 004 withdrawn filing
 used as evidence, 005 invented case number, 007 another company's filing, 012
 "no match" on truncated evidence), 009 because the answer was ambiguous, and 011
@@ -152,10 +152,11 @@ is different on every demo run. Then you are asked three things:
 3. `Type the full proposal fingerprint (SHA-256) to confirm:` copy the fingerprint
    shown above it
 
-Why the full fingerprint: it binds your decision to exactly the proposal shown on
-the screen. If anything in the proposal had changed, its fingerprint would no
-longer match the one you typed, so the decision would be rejected and nothing
-saved. A mistyped fingerprint is rejected the same way.
+Why the full fingerprint: it binds your decision to the exact version of the
+proposal that was loaded and shown on the screen. The receipt stores that
+fingerprint, so a decision never applies to a different or later-changed version
+of the proposal. A mistyped fingerprint is rejected and no decision receipt is
+saved (the rejected attempt is logged in `logs/gate-errors.jsonl`).
 
 What happens after you confirm: a receipt is saved in `$DEMO/DEMO-1/receipts/` and
 the command prints

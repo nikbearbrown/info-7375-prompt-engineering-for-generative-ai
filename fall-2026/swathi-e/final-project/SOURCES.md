@@ -6,6 +6,12 @@ Facts only. "Verified" means checked on December 17, 2026 against files and Git
 history in this repository or against the local data folders named below.
 Anything that could not be checked that way is marked **stated by Swathi**.
 
+Checks against the private data and run folders outside the repository (the DOL
+files, the slim extract, the ai-jobs clone, the pre-flight record and the run
+folders under `~/INFO7375/data/final-project/`) were made by Claude Code and
+reviewed by Swathi. They cannot be verified independently from the repository;
+the repository holds only the hashes and summaries recorded from them.
+
 ## 1. DOL LCA disclosure data (FY2026)
 
 | Item | Value | Basis |
@@ -64,8 +70,8 @@ for all runs; the test suite also passed on 3.9.6 (README.md).
 | Item | Value | Basis |
 |---|---|---|
 | CLI | Claude Code 2.1.308 | Verified: `claude --version` before each live run; IMPLEMENTATION-FREEZE.md |
-| Model | `claude-opus-5-5`, through `claude -p` with tools disabled | Verified: pre-flight record (run `20261217T031005Z`, summary SHA-256 `7ec4d157b4e68864c96952f93cefeb9a4394858fbbb83473aa4485fad7c4a09c`) and the evidence of every live run |
-| Live runs | SMOKE-LIVE-20261217T214845Z (synthetic, 5 calls), DEV-1 (20 calls), HELDOUT-1 (40 calls) | Verified: run records; DEV-1-RESULTS.md, HELDOUT-1-RESULTS.md |
+| Model | `claude-opus-5-5`, through `claude -p` with tools disabled | Verified by Claude Code from the private pre-flight record (run `20261217T031005Z`, summary SHA-256 `7ec4d157b4e68864c96952f93cefeb9a4394858fbbb83473aa4485fad7c4a09c`) and the private evidence of every live run; reviewed by Swathi |
+| Live runs | SMOKE-LIVE-20261217T214845Z (synthetic, 5 calls), DEV-1 (20 calls), HELDOUT-1 (40 calls) | Verified by Claude Code from the private run folders, reviewed by Swathi; recorded in SMOKE-LIVE-RESULTS.md, DEV-1-RESULTS.md, HELDOUT-1-RESULTS.md |
 
 All other runs (FAILCASES-1, RECOVERY-1, tests) used hand-written FIXTURE
 responses, not Claude output.
