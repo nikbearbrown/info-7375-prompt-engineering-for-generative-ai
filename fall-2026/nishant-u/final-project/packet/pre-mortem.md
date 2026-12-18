@@ -34,4 +34,7 @@ Predictions made before the final-project runs (this page indexes them; it was w
 | Misleading success on the held-out set | CONTRACT-FINAL item 4: "the agent disagrees with me on 2 of 20" | 0 of 20; all labels "not fit", and 16 of 20 were F1 rejects ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)) |
 | Known gaps kept | [DELIBERATE-FAILURES.md](../DELIBERATE-FAILURES.md): F6, F8, F9 expected to be wrongly kept, before the run | kept, as expected (7 of 10 cases matched their expected result) |
 | Not predicted: a false "changed" at the re-check | none | found by the dry run on 2026-12-18 (trailing space in a title); fixed test-first (`da8b26a1`, `a39506ca`) |
+| Not predicted: a replayed re-check could satisfy a real-root apply | none | found by the final audit (A5, 2026-12-18); now every replayed apply is labelled SIMULATED (`55aaffc2` tests, `f2d3dad7` code) |
+| Not predicted: a default 8-entry, Greenhouse-heavy batch exceeds the re-check budget (6 per-job checks) and is always refused `unverified` | none | found by the final audit (C1); acknowledged, not fixed; the real runs passed only with budget 2 and 1 |
+| Not predicted: approving a posting whose title duplicates a refused one | none | raised by the final audit (A3); judged a false positive by Nishant U: the page showed "3+ years" vs "5+ years" |
 | Privacy exposure | REGISTER (JS5) | the Faire address is redacted in this folder; older branches still hold it ([REDACTION.md](../REDACTION.md)) |

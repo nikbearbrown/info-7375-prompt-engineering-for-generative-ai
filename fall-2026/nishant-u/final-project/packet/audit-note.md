@@ -285,18 +285,10 @@ The reviewer's own "most important to fix first": A1, A5, A2 and A3, C1, A4, D1.
 
 *Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
 
-**No final-project audit has been run yet.** The order is: predictions first, then a review, then
-verdicts.
-
-### Predictions before critique
-**TO BE WRITTEN BY NISHANT**
-
-### Reviewer and what they looked at
-Not run. If it follows the JS5 method above (a fresh `claude -p --tools ""` session, one prompt, no repository
-access), it would be run only after the predictions are committed.
-
-### Findings and my judgments
-**TO BE WRITTEN BY NISHANT** (after the review).
+*(Revised 2026-12-18 (final audit B5, Nishant U's verdict: genuine, revise) B5: this section said "No final-project audit has been run yet", with the predictions, reviewer and
+findings TO BE WRITTEN. The audit has run: predictions committed alone (`b2ab7d50`), the review
+(`05c525db`), the findings and verdicts are in
+[Final project audit (2026-12-18)](#final-project-audit-2026-12-18) above.)*
 
 ### Failed cases (facts from the records)
 - DELIBERATE-FAILURES: F6 (3–5 years), F8 (8+ years) and F9 (people manager, no title word) were kept. All three

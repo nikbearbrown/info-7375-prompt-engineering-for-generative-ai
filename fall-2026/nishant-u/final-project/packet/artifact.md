@@ -51,8 +51,12 @@ Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-ju
 *Drafted by Claude Code on 2026-12-18 from the records, for Nishant U to review.*
 
 - **The usable output is still `approved/d-2026-12-12-02.md`, as a record.** It expired at
-  2026-12-14T15:34:29Z. No shortlist has been approved in the final project yet. The next one would come from
-  the controlled-failure steps ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)).
+  2026-12-14T15:34:29Z. **The final project's usable output is `approved/d-2026-12-17-01.md`**: 2 postings
+  (faire 8618124002, instacart 7793089), approved by Nishant U and written by `apply --live` at
+  2026-12-18T04:46:21Z after the live re-check (commit `bc15696e`;
+  [CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).
+  *(Revised 2026-12-18 (final audit B2, Nishant U's verdict: genuine, revise) B2. Before: "No shortlist has been approved in the final project yet. The next one would come
+  from the controlled-failure steps")*
 - **How to run the system:** [README.md](../README.md#commands-from-a-fresh-clone), tested from a clean clone
   ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 - **Also usable:** the review page (`python -m agent5 review-page --proposal <file>`), and the held-out result

@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:13:09Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:26:17Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-188 links: 188 ok, 0 broken
+193 links: 193 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -32,10 +32,10 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | artifact.md:39 | `../SHORTLIST.md#relevance-is-not-entailment` | ok | section #relevance-is-not-entailment |
 | artifact.md:42 | `../SHORTLIST.md#case-3-a-skill-offered-as-one-option-among-several-c2-faire8660923002-and-faire8856357002` | ok | section #case-3-a-skill-offered-as-one-option-among-several-c2-faire8660923002-and-faire8856357002, 1 quoted text(s) found |
 | artifact.md:45 | `audit-note.md#findings-and-my-judgments` | ok | section #findings-and-my-judgments |
-| artifact.md:55 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
-| artifact.md:56 | `../README.md#commands-from-a-fresh-clone` | ok | section #commands-from-a-fresh-clone |
-| artifact.md:57 | `../STRANGER-RUN.md` | ok | file |
-| artifact.md:59 | `../EVALUATION-FINAL.md` | ok | file |
+| artifact.md:57 | `../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
+| artifact.md:60 | `../README.md#commands-from-a-fresh-clone` | ok | section #commands-from-a-fresh-clone |
+| artifact.md:61 | `../STRANGER-RUN.md` | ok | file |
+| artifact.md:63 | `../EVALUATION-FINAL.md` | ok | file |
 | audit-note.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | audit-note.md:19 | `review/prompt.md` | ok | file |
 | audit-note.md:27 | `review/README.md` | ok | file |
@@ -60,10 +60,15 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | audit-note.md:220 | `review-final/reply.md` | ok | file |
 | audit-note.md:220 | `review-final/reply-raw.json` | ok | file |
 | audit-note.md:225 | `review-final/reply.md` | ok | file |
-| audit-note.md:302 | `../DELIBERATE-FAILURES.md` | ok | file |
-| audit-note.md:304 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
-| audit-note.md:306 | `../EVALUATION-FINAL.md` | ok | file |
-| audit-note.md:312 | `../README.md#sign-off--final-project` | ok | section #sign-off--final-project |
+| audit-note.md:233 | `../runs/2026-12-18-audit-checks/check_a3_d1.py` | ok | file |
+| audit-note.md:233 | `../runs/2026-12-18-audit-checks/output.txt` | ok | file |
+| audit-note.md:256 | `../runs/2026-12-18-audit-checks/check_a3_d1.py` | ok | file |
+| audit-note.md:256 | `../runs/2026-12-18-audit-checks/output.txt` | ok | file |
+| audit-note.md:291 | `#final-project-audit-2026-12-18` | ok | section #final-project-audit-2026-12-18 |
+| audit-note.md:295 | `../DELIBERATE-FAILURES.md` | ok | file |
+| audit-note.md:297 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| audit-note.md:299 | `../EVALUATION-FINAL.md` | ok | file |
+| audit-note.md:305 | `../README.md#sign-off--final-project` | ok | section #sign-off--final-project |
 | brief.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | brief.md:7 | `LINK-CHECK.md` | ok | file |
 | brief.md:13 | `../REGISTER.md#data` | ok | section #data, 1 quoted text(s) found |
@@ -139,8 +144,7 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | gates.md:53 | `../GATE.md#permission-policy-enforced-in-code-not-in-a-prompt` | ok | section #permission-policy-enforced-in-code-not-in-a-prompt |
 | gates.md:54 | `../PLAN.md#stop-conditions-and-refusal-paths` | ok | section #stop-conditions-and-refusal-paths |
 | gates.md:57 | `audit-note.md#findings-and-my-judgments` | ok | section #findings-and-my-judgments |
-| gates.md:72 | `../CONTROLLED-FAILURE-FINAL.md#what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards` | ok | section #what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards |
-| gates.md:81 | `../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
+| gates.md:91 | `../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
 | plan.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | plan.md:6 | `../PLAN.md#goal` | ok | section #goal |
 | plan.md:11 | `../PLAN.md#steps-inputs--outputs-permissions` | ok | section #steps-inputs--outputs-permissions |
@@ -182,15 +186,16 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | pre-mortem.md:33 | `../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
 | pre-mortem.md:34 | `../EVALUATION-FINAL.md` | ok | file |
 | pre-mortem.md:35 | `../DELIBERATE-FAILURES.md` | ok | file |
-| pre-mortem.md:37 | `../REDACTION.md` | ok | file |
+| pre-mortem.md:40 | `../REDACTION.md` | ok | file |
 | transfer-reflection.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | transfer-reflection.md:10 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger, 1 quoted text(s) found |
 | transfer-reflection.md:15 | `audit-note.md#findings-and-my-judgments` | ok | section #findings-and-my-judgments |
 | transfer-reflection.md:20 | `gates.md` | ok | file |
-| transfer-reflection.md:27 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
-| transfer-reflection.md:27 | `../EVALUATION.md#disagreements-stated-plainly` | ok | section #disagreements-stated-plainly |
-| transfer-reflection.md:27 | `../CLAIMS.md#the-orphan-claim-removed-by-narrowing` | ok | section #the-orphan-claim-removed-by-narrowing |
-| transfer-reflection.md:46 | `../EVALUATION-FINAL.md` | ok | file |
-| transfer-reflection.md:49 | `../EVALUATION-FINAL.md` | ok | file |
-| transfer-reflection.md:50 | `../DELIBERATE-FAILURES.md` | ok | file |
-| transfer-reflection.md:50 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| transfer-reflection.md:27 | `gates.md` | ok | file |
+| transfer-reflection.md:29 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
+| transfer-reflection.md:29 | `../EVALUATION.md#disagreements-stated-plainly` | ok | section #disagreements-stated-plainly |
+| transfer-reflection.md:29 | `../CLAIMS.md#the-orphan-claim-removed-by-narrowing` | ok | section #the-orphan-claim-removed-by-narrowing |
+| transfer-reflection.md:48 | `../EVALUATION-FINAL.md` | ok | file |
+| transfer-reflection.md:51 | `../EVALUATION-FINAL.md` | ok | file |
+| transfer-reflection.md:52 | `../DELIBERATE-FAILURES.md` | ok | file |
+| transfer-reflection.md:52 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |

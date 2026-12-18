@@ -47,7 +47,7 @@ New actions in the final project:
 
 | Action | Kind | Capability (code) | Authority | External or irreversible? |
 |---|---|---|---|---|
-| Re-check the approved batch at apply | read, external | `agent5/recheck.py`: a per-job GET for each Greenhouse posting, one list GET per Ashby board; `agent4.policy` (default purpose); `config/budgets.json` | runs only inside `apply --live`, which Nishant U starts; a gate refusal sends nothing | External GETs; at most 7 for an 8-entry batch of 6 Greenhouse + 2 Ashby postings |
+| Re-check the approved batch at apply | read, external | `agent5/recheck.py`: a per-job GET for each Greenhouse posting, one list GET per Ashby board; `agent4.policy` (default purpose); `config/budgets.json` | runs only inside `apply --live`, which Nishant U starts; a gate refusal sends nothing | External GETs; at most 8 for an 8-entry batch of 6 Greenhouse + 2 Ashby postings (6 per-job, 1 Ashby list, 1 retry). *(Revised 2026-12-18 (final audit B8, Nishant U's verdict: genuine, revise) B8. Before: "at most 7")* |
 | Serve the review page | local HTTP server | `agent5/review_page.py`: binds 127.0.0.1 only, checks Host and a per-session token, body limit 64 KB | Nishant U starts it; records one decision per session | No external traffic |
 | Record a decision from the page | record | `gate.record_approval` with `shown_on`, `page_fingerprint`, `views`, `opened_keys` | Nishant U (typed name, as before) | No; revocable |
 | Capture held-out lists | read, external | `python -m heldout.capture --live`; `purpose="heldout-transfer"` allows Stitch Fix and Rent the Runway | run once by Claude Code on 2026-12-17 in Nishant U's session, on Nishant U's instruction ([heldout/LOG.md](../heldout/LOG.md)) | External GETs (5) |
@@ -57,4 +57,10 @@ New actions in the final project:
 - The **no-send** guarantee is unchanged: no POST or send path in `agent4`/`agent5`/`heldout`. Still no network
   capture of a live run.
 - **Claude Code's shell** row above still holds: in the final project, Claude Code ran the live held-out
-  capture on Nishant U's instruction. It did not approve, apply or push.
+  capture on Nishant U's instruction. It never approved or applied in the real root and never pushed. It
+  **did** approve and apply outside the real root, each time labelled SIMULATED or a fixture: a typed
+  approval and two applies in the deleted dry-run copy; the SIMULATED `apply` runs in the snapshot
+  `runs/scratch-cf-fallback/` (04:49:30Z refusal, 04:59:51Z recovery, on decisions Nishant U made on the page);
+  and the fixture approval of DELIBERATE-FAILURES F10. So the typed-name control has been exercised by
+  something other than Nishant U, in sanctioned simulations. *(Revised 2026-12-18 (final audit A1, Nishant U's verdict: genuine, revise) A1. Before: "It did not approve, apply
+  or push.")*

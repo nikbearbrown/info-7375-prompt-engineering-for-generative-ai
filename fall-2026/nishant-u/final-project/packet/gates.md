@@ -68,8 +68,18 @@ What the final project changed at the gate:
 - **The live re-check at the effect boundary** (CONTRACT-FINAL item 1). After the gate's conditions pass,
   `agent5/recheck.py` re-checks every approved posting live. It closes JS5's open item "apply rebuilds from
   local memory and does not re-read the boards" (A2). It still compares against the approved entry and the
-  run's saved text, and nobody has yet confirmed that a live Greenhouse per-job body yields the same text
-  ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md#what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards)).
+  run's saved text. On 2026-12-18 the live per-job text of 2 Greenhouse postings matched the saved list text
+  (CONTROLLED-FAILURE-FINAL Results); tests pin that `same` requires the text comparison
+  (`tests/test_final_recheck_text_compared.py`). No saved per-job body exists for an offline check.
+  *({} B3. Before: "and nobody has yet confirmed that a live Greenhouse per-job body yields the same
+  text")* A re-check served from a replay manifest is labelled SIMULATED in the outcome and the shortlist
+  (final audit A5, `tests/test_final_replay_labelled.py`).
+- **PAUSE coverage** (final audit C5, from the code on 2026-12-18): `run --live`, `propose` and `evaluate`
+  refuse while `PAUSE` exists (`gate.require_not_paused`); `apply` refuses with reason `paused` in the
+  gate, which runs before the re-check, so no re-check request is sent (`tests/test_js5_cli.py`
+  `test_apply_while_paused_is_refused`). **Not covered:** `approve` and the review page record a decision
+  under PAUSE (it authorizes nothing until apply, which refuses); `review` is read-only; `heldout.capture
+  --live` has no PAUSE check.
 - **What the approver saw** (CONTRACT-FINAL item 3). The review page shows each posting's location,
   seniority words and years sentences, sponsorship sentences and skills, and it records `page_fingerprint`,
   the views and the opened keys with the decision. Opening every posting is optional, by Nishant U's
