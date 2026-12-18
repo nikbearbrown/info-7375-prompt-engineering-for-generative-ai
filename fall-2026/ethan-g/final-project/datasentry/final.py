@@ -2,6 +2,7 @@
 approved checks unchanged.
 
     .venv/bin/python -m datasentry.final approved/<run>/approval.json yellow-2025-02
+    .venv/bin/python -m datasentry.final approved/<run>/approval.json yellow-2025-02 --diagnose   # afterwards: which rule, which row
 
 It refuses, and scores nothing, unless:
   - the record is an approval (not a refusal or deferral) that the gate made: it is in approved/gate-log.jsonl, its run
@@ -101,12 +102,64 @@ def score_after_approval(approval_file, set_name, heldout_root=HELDOUT_ROOT, man
     return res
 
 
+def _plain(v):
+    return v.isoformat() if hasattr(v, "isoformat") else (v.item() if hasattr(v, "item") else v)
+
+
+def diagnose(approval_file, set_name, heldout_root=HELDOUT_ROOT, out=print, approved_dir=gate.APPROVED):
+    """Which rule flagged which good row of a held-out clean copy, after the set was scored once with these approved
+    checks. Not a new score: the recorded result is left as it is, and this goes in its own file."""
+    from pandera.errors import SchemaErrors
+    sys.path.insert(0, str(gate.ROOT))
+    from loop import check_policy
+    from score_checks import load_schema
+    rec = json.loads(Path(approval_file).read_text())
+    d = Path(approved_dir) / rec["run_id"]
+    result_file = d / f"heldout-{set_name}.json"
+    if not result_file.exists():
+        raise Refused(f"refused: {set_name} has not been scored with these checks; a diagnosis only follows the score")
+    scored = json.loads(result_file.read_text())
+    checks = d / "checks.py"
+    if _sha(checks) != scored["checks_sha256"] or check_policy(checks.read_text()):
+        raise Refused("refused: the approved checks are not the ones that were scored")
+    h = Path(heldout_root) / set_name
+    have = {str(f.relative_to(h)): _sha(f) for f in sorted(h.rglob("*"))
+            if f.is_file() and (f.name == "clean.parquet" or f.parent.name == "planted")}
+    if have != scored["set"]["sha256"]:
+        raise Refused(f"refused: {set_name} has changed since it was scored")
+    df = pd.read_parquet(h / "clean.parquet")
+    try:
+        load_schema(checks).validate(df, lazy=True)
+        rows = None
+    except SchemaErrors as e:
+        rows = e.failure_cases[e.failure_cases["index"].notna()]
+    flagged = []
+    for idx, g in ([] if rows is None else rows.groupby("index")):
+        i = int(idx)
+        flagged.append({"row": i, "rules": [{"column": str(r["column"]) if r["schema_context"] == "Column" else "the whole table",
+                                             "check": str(r["check"]), "value": str(r["failure_case"])}
+                                            for _, r in g.iterrows()],
+                        "values": {c: _plain(v) for c, v in df.loc[i].items()}})
+    res = {"what": "a diagnosis made after the score, not a new score: which rule flagged which good row of the "
+                   "held-out clean copy", "set": set_name, "scored_result": gate._rel(result_file),
+           "checks_sha256": scored["checks_sha256"], "flagged_rows": len(flagged), "flagged": flagged,
+           "diagnosed": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
+    (d / f"diagnosis-{set_name}.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    for f in flagged:
+        out(f"row {f['row']}: " + "; ".join(f"{r['column']} {r['check']} (value {r['value']})" for r in f["rules"]))
+    return res
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Score February 2025 or green, once, after approval.")
     ap.add_argument("approval", help="approved/<run>/approval.json")
     ap.add_argument("set", choices=AFTER_APPROVAL)
+    ap.add_argument("--diagnose", action="store_true", help="after scoring: which rule flagged which good row")
     a = ap.parse_args(argv)
     try:
+        if a.diagnose:
+            diagnose(a.approval, a.set)
+            return 0
         score_after_approval(a.approval, a.set, manifest=gate.live_manifest())
         return 0
     except Refused as e:
