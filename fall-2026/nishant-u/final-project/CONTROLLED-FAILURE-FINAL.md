@@ -16,6 +16,9 @@ Written by Nishant U on 2026-12-17 EST (2026-12-18 04:18 UTC), before step 1 and
 3. The check I expect to catch it: the live re-check.
 4. If it refuses: run a fresh check, then review and approve a new batch.
 
+Note before the trigger (Nishant U, 2026-12-17 EST / 2026-12-18 UTC): after reviewing on the page, I refused 6 of
+the 8 (more than 3 years) and approved 2. The prediction stands: I expect at least one to have closed.
+
 ## The independent check
 
 The gate's fingerprint is rebuilt from local memory. With no new run in between, memory has not changed,
