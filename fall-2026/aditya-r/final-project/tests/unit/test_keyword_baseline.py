@@ -1,15 +1,25 @@
 """Deterministic tests of the keyword baseline's documented behaviour, including its limitations.
 
-Written by Claude (Opus 5.5), 2026-12-17. These pin what the PROPOSED baseline does; they are not
+Written by Claude (Opus 5.5), 2026-12-17. These pin what the baseline (frozen 2026-12-18) does; they are not
 accuracy claims. Sentences are acceptance-style examples kept out of training data.
 """
 
+import hashlib
+import json
 import unittest
+from pathlib import Path
 
 from eval.baselines.keyword import concerns, match, predict
 
+FP = Path(__file__).resolve().parents[2]
+
 
 class KeywordBaseline(unittest.TestCase):
+    def test_frozen_file_is_unchanged(self):
+        frozen = json.loads((FP / "eval/baselines/FROZEN.json").read_text(encoding="utf-8"))
+        actual = hashlib.sha256((FP / frozen["file"]).read_bytes()).hexdigest()
+        self.assertEqual(actual, frozen["sha256"], "keyword baseline changed after it was frozen")
+
     def test_direct_fall_is_flagged(self):
         self.assertEqual(predict("I fell in the kitchen last night."), 1)
         self.assertEqual(concerns("I fell in the kitchen last night."), ["fall"])

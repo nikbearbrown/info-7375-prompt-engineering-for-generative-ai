@@ -1,7 +1,9 @@
-"""Keyword baseline for DayThread -- PROPOSED 2026-12-17, NOT FROZEN until Aditya approves.
+"""Keyword baseline for DayThread -- FROZEN 2026-12-18 (Aditya: "BASELINE: APPROVED").
 
-Written by Claude (Opus 5.5). Frozen once approved: any later change is a new, recorded baseline,
-never a silent edit (gates.md 5.4: "Freeze keywords and metrics before tuning").
+Written by Claude (Opus 5.5), proposed 2026-12-17. Frozen before any tuning: its SHA-256 is recorded
+in eval/baselines/FROZEN.json and checked by tests/unit/test_keyword_baseline.py. Any later change is
+a new, recorded baseline, never a silent edit (gates.md 5.4: "Freeze keywords and metrics before
+tuning"). It was first run on development data after the freeze.
 
 What it does: one sentence in, a binary flag out. The sentence is normalized (Unicode NFKC,
 straight quotes, casefold, collapsed whitespace; the gates.md 5.4 normalization) and each concern's
