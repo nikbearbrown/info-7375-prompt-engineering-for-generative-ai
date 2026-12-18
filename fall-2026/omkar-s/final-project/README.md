@@ -23,7 +23,7 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 | Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:123`](src/contract.ts) |
 | Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:81`; tool code [`src/tools.ts`](src/tools.ts) |
 | Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:32`, stale-state refusal `:40`) |
-| Stop condition not "the model said done" | [`src/loop.ts:45`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (Ctrl-C). The model has no "done" tool. |
+| Stop condition not "the model said done" | [`src/loop.ts:45`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (`touch state/STOP`, checked before every step: [`src/cli-stop.ts`](src/cli-stop.ts); audit F2). The model has no "done" tool. |
 | Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:32` rejects a hash that differs from the draft; `sendReply` `:80` re-hashes before writing; CLI review [`src/cli.ts:149`](src/cli.ts) |
 | Independent check of the run's own claim | [`src/reconcile.ts:25`](src/reconcile.ts) |
 
@@ -53,6 +53,7 @@ npm run eval -- --set dev                           # outcomes vs fixtures/dev/e
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable   # controlled failure F1
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --live   # same email, REAL Claude model (opt-in)
 npm run eval -- --set dev --live                    # dev evaluation with a real Claude model (opt-in)
+touch state/STOP                                    # (from another terminal) stop a running agent before its next step; rm state/STOP to resume
 npm run clean                                       # delete state/, outbox/, runs/
 ```
 No email ever leaves the machine: "send" writes a JSON file to `outbox/`. Approvals expire after 24 h.

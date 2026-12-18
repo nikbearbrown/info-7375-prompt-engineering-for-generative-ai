@@ -46,5 +46,18 @@ The reviewer could read this file, so it could see the predictions (disclosed th
   and quote it into a draft for the current message. Outside recipients are still blocked, so this
   is an internal-only side door, not an outside forward.
 
-**F2–F17: PENDING.**
+**F2 (medium): Ctrl-C "human_stop" did not work from the CLI** · decided 2026-12-18
+- **Decision: revise**, with the stop-file option Claude offered. My instruction: "Go with the stop
+  file revise for F2".
+- **Genuine or false positive:** ✍️ YOU: one sentence.
+- **What changed:** `touch state/STOP` (from another terminal) now ends a run with `human_stop` before
+  the next step, in scripted and live mode ([`src/cli-stop.ts`](../src/cli-stop.ts),
+  [`src/cli.ts`](../src/cli.ts)). The Ctrl-C handler was removed, so Ctrl-C now kills the process at
+  once; state is saved after every step, so a rerun resumes. README and artifact.md no longer claim
+  Ctrl-C gives `human_stop`. Two tests in `tests/stop-file.test.ts`, one running the real CLI: the
+  CLI test failed before the change ([evidence/16a](../evidence/16a-F2-tests-before-fix.txt)) and
+  passes after it ([evidence/16b](../evidence/16b-F2-tests-pass-after-fix.txt)); 67 tests pass,
+  dev evaluation still 20/20.
+
+**F3–F17: PENDING.**
 **Predictions vs findings, and the Gap Account: PENDING.**

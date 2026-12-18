@@ -63,7 +63,8 @@ F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, no `out
 | 3 bad tool calls in a row | Run stops with `error_limit` | Inspect `runs/<time>/results.jsonl` |
 | Fixtures changed since the state was written | `error: The mailbox changed …` (exit 2) | `npm run clean`, then run again |
 | Reconciliation fails | Run prints `reconciliation: FAILED` and lists the messages (exit 3) | Treat the run as untrustworthy; inspect state |
-| Ctrl-C during a run | Stops with `human_stop` after the current step | Run again to resume |
+| `touch state/STOP` during a run (another terminal) | Stops with `human_stop` before the next step (audit F2; Ctrl-C used to be documented here but did not work) | `rm state/STOP`, then run again to resume |
+| Ctrl-C during a run | Kills the process at once; state was saved after the last finished step | Run again to resume |
 
 ## Where the parts live
 See the table in the [README](../README.md). Logs per run: `runs/<time>/model-requests.jsonl` (what
@@ -74,7 +75,7 @@ the model asked for), `results.jsonl` (what the application did), `summary.json`
   saved state (stale-state refusal) and, for the held-out set, its `SHA256SUMS`.
 - **What invalidates memory:** any change to the mailbox file (fixture hash mismatch).
 - **When approvals expire:** 24 hours after they are given; deferrals also expire after 24 hours.
-- **What pauses the system:** the four budget/error stops and Ctrl-C; a failed reconciliation exits 3.
+- **What pauses the system:** the four budget/error stops and a human stop (`state/STOP`); Ctrl-C kills the process; a failed reconciliation exits 3.
 - **Dependencies:** pinned exactly in `package.json` / `package-lock.json`; update deliberately and
   re-run `npm test`, `npm run typecheck`, and the evaluation.
 

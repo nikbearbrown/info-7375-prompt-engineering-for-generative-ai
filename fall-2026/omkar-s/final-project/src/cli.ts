@@ -6,11 +6,12 @@
 //                  | defer <id> | send <id>
 //   npm run reconcile -- --mailbox fixtures/dev
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { DEFAULT_BUDGET, type Mailbox, type ModelMode, type PendingItem } from './contract.js';
 import { ScriptedModel } from './model.js';
 import { LiveModel } from './live-model.js';
+import { STOP_FILENAME, stopRequested } from './cli-stop.js';
 import { runAgent } from './loop.js';
 import { loadState, newState, saveState, StaleStateError } from './state.js';
 import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } from './gate.js';
@@ -70,8 +71,13 @@ async function cmdRun(args: string[]) {
     (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
   const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
   const state = openState(mailbox);
-  let stop = false;
-  process.on('SIGINT', () => (stop = true)); // human stop: Ctrl-C ends the run after the current step
+  // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C is not
+  // caught, so it kills the process at once; state is saved after every step, so a rerun resumes.
+  const stateDir = dirname(STATE_PATH);
+  if (stopRequested(stateDir))
+    console.log(
+      `state/${STOP_FILENAME} exists, so no step will run. Remove it to resume: rm state/STOP`,
+    );
   const runDir = join('runs', new Date().toISOString().replace(/[:.]/g, '-'));
   const live = args.includes('--live');
   if (live && flag(args, 'mode'))
@@ -91,7 +97,7 @@ async function cmdRun(args: string[]) {
     runDir,
     statePath: STATE_PATH,
     outboxDir: OUTBOX,
-    shouldStop: () => stop,
+    shouldStop: () => stopRequested(stateDir),
   });
   const counts: Record<string, number> = {};
   for (const rec of Object.values(r.claimedOutcomes)) {
@@ -116,6 +122,10 @@ async function cmdRun(args: string[]) {
     `reconciliation: ${r.reconciliation.ok ? 'OK' : 'FAILED'} ${JSON.stringify(r.reconciliation)}`,
   );
   console.log(`logs: ${runDir}/   state: ${STATE_PATH}`);
+  if (r.stopReason === 'human_stop')
+    console.log(
+      'stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP',
+    );
   if (remaining > 0 && r.stopReason === 'step_budget')
     console.log('budget reached — run the same command again to resume.');
   if (!r.reconciliation.ok) process.exitCode = 3;
