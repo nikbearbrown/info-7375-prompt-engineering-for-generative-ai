@@ -1,84 +1,226 @@
-# first-run — DataSentry's first pieces
+# DataSentry: does an AI's data-quality check actually catch bad data?
 
-Real public data, planted defects, and a scorer that grades any set of pandera checks: my one hand-written rule, and
-two rounds of checks written by Claude. Plus the same rule in dbt and Great Expectations for comparison. Free and
-local: no API keys, no accounts.
+Ethan Gomes · INFO 7375 final project · December 2026 · Python 3.11
+
+DataSentry tests data-quality checks written by an AI. One Claude agent (the **planner**) reads a table's schema,
+column profiles and documentation, works out what each column means, and sets an exam: which defects to plant, and
+where. Plain code plants them and writes the answer key. A second Claude agent (the **writer**) writes
+[pandera](https://pandera.readthedocs.io) checks without ever seeing the exam. An independent scorer marks the checks
+against the answer key, and **a person decides at a gate** whether the checks are approved. Approved checks are then
+scored once on a month nobody has looked at.
+
+It works on public NYC taxi trip records (yellow and green). Getting a new table ready is still a manual step.
+[CONTRACT.md](CONTRACT.md) is the specification: what each agent may see and do, the pass line, the budget, the gate,
+and what the system must never do.
+
+## What ran
+
+Every number below comes from a recorded file. [results/run-report.md](results/run-report.md) lists every run and
+names the file each number is read from.
+
+**Version 2** (2026-12-18, the current version; decisions in [packet/version-2-decisions.md](packet/version-2-decisions.md)):
+
+| Run | Development (seeds 25 and 99) | Yellow October 2026, before the gate | Gate decision | After approval |
+|---|---|---|---|---|
+| yellow-v2-1 | 18/18 caught, 0 good rows flagged | 5/5 caught, 0 flagged | defer | – |
+| yellow-v2-2 | 18/18, 0 flagged | 5/5, 0 flagged | **approve** | **June 2026, never opened before: 5/5 caught, 0 good rows flagged** |
+| yellow-v2-3 | 18/18, 0 flagged | 5/5, 0 flagged | defer | – |
+| no-categories (experiment) | 17/18, duplicate rows missed | 4/5, 2 good rows flagged (scored after the run) | not gated | – |
+| green-v2 | 18/18, 0 flagged | (green: nothing held out before its gate) | refuse | green October never scored |
+
+Ethan made all five decisions in his own terminal, under criteria he wrote before the runs
+([packet/predictions-v2.md](packet/predictions-v2.md)). The two deferrals and the refusal turned on whether each upper
+limit's size was reasoned or just fitted to the rule.
+
+**Version 1** (2026-12-17; git tag `final-project-v1`):
+- The controlled failure was caught: 14/18, because the writer had no fare rule.
+- Its rerun passed and Ethan approved it.
+- February 2025, scored once after that approval, caught 5/5 but flagged one good row: a 1,702-mile trip that version
+  1's cleaning rules let through.
+- final-2 met the pass line, but its September date window flagged all 10,000 good October rows. Ethan refused it.
+- Green missed its pass line. A real duplicate in its clean copy pushed the writer to drop its uniqueness rule.
+
+Version 2 was built to fix that root cause: stricter rules for which rows count as good.
+
+**What did not run, or doesn't show:**
+- **Green October was never scored** in either version, because no green checks were approved.
+- **The planner's extras** ran in version 1 only.
+- **One unseen month is one result.** June shows the approved checks held on that month, not on every month.
+- **Both agents are Claude,** so they may share blind spots. [CONTRACT.md](CONTRACT.md) section 16 lists what a pass
+  does not prove.
+
+## Setup (from a fresh clone)
+
+**Toolchain:**
+- macOS or Linux, with Python 3.11.
+- The packages pinned in [requirements.txt](requirements.txt): pandas 2.3.3, numpy 2.4.6, pyarrow 26.0.0, pandera
+  0.29.0, mcp 2.3.0, rank_bm25 0.2.2, snowballstemmer 3.0.1 and pypdf 7.4.1. duckdb, dbt-core, dbt-duckdb and
+  great_expectations are there only for the October comparison.
+- **For live runs only:** [Claude Code](https://docs.claude.com/en/docs/claude-code) (the runs used version 2.1.351),
+  logged in, with access to claude-sonnet-5-5 and claude-opus-5-5. Nothing else needs an account or a key.
 
 ```bash
-./run_all.sh          # the data, the one-check first piece, dbt and GX; about a minute after the first run
-./score_round.sh 1    # score Claude's round-1 checks (and the hand-written baseline)
-./score_round.sh 2    # score Claude's round-2 checks
-./run_loop.sh         # the loop: Claude writes, the scorer grades, clean-copy feedback goes back, up to 3 rounds
+git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai/fall-2026/ethan-g/final-project
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python setup_data.py      # downloads six public TLC months (about 260 MB), rebuilds every data file
+                                    # and checks each against its committed sha256; it ends "11 of 11 match"
 ```
 
-## The loop (`run_loop.sh` → `loop.py`)
+**About the data:**
+- **The data itself is never committed; its hashes are,** in `heldout/MANIFEST.json`, `heldout/MANIFEST-v2.json` and
+  `results/*/data.json`.
+- **`setup_data.py` freezes nothing.** It rebuilds the same files and checks them, and never writes a manifest or a
+  record.
+- **If a download is blocked,** it says which file to download by hand and where to put it.
 
-Each round, `loop.py` asks Claude Code (headless, `claude -p`, on the logged-in Claude subscription; no API key) for one
-checks file, checks the code against a policy before running it, scores it on the clean copy and both plantings, and
-records everything under `loop-runs/<timestamp>/round<N>/`. Round 1 sends the contract (`claude-checks/PROMPT-round1.md`);
-later rounds send only the clean copy's results in the same conversation (which rules rejected good trips, which crashed).
+## Running it
 
-| Part | Where |
-|---|---|
-| budget | `--rounds 3` (default), `--timeout` seconds per Claude call |
-| stop conditions | pass line met (5 of 5 caught, 0 good rows flagged, 0 crashes, on seeds 25 and 99) · budget used · reply with no single code block · code refused by the policy · clean copy already passes, so clean-copy feedback has nothing left to report — never "the model said it was done" |
-| what Claude can do | answer in text only: `--tools ""`, `--strict-mcp-config`, an empty working folder (`loop-runs/<run>/work/`) |
-| code policy (enforced before the scorer imports the file) | `check_policy()`: only pandas / pandera / numpy / re / math / datetime / typing imports; no `open`, `eval`, `exec`, `__import__`, dunder attributes, `read_*` / `to_*` file I/O (except `to_datetime`, `to_numeric`, `to_timedelta`), `system`, `remove`, …; a top-level `schema` is required |
-| state | `loop-runs/<run>/state.json` (mode, model, CLI version, session id, every round's result and decision) |
-| tests (written before the loop) | `tests/test_loop.py`, 13 tests, run by `run_loop.sh` before every loop; the loop does not start if they fail |
+**Without a Claude Code login** (no model calls):
 
-`./run_loop.sh --fixture claude-checks` replays the two saved replies instead of calling Claude (no login needed); it
-reproduces the recorded round-1 and round-2 scores exactly.
+```bash
+./run_tests.sh        # about a minute: the contract's rules, tools, loop, gate, scorer and must-never list
+./run_demo.sh         # replays the approved version 2 run from its records, checks the approval still counts,
+                      # and prints June's recorded result
+```
 
-All three write to `results/<today>/`.
+**With a Claude Code login**, in your own terminal:
 
-## The first piece (`run_all.sh`)
+```bash
+.venv/bin/python -m datasentry.run --label my-run          # one live run: planner, plan check, stop point, writer rounds
+.venv/bin/python -m datasentry.gate runs/<the run folder>  # the gate: approve, refuse or defer (your own terminal only)
+.venv/bin/python -m datasentry.gate --verify approved/<run>/approval.json     # does an approval still count?
+.venv/bin/python -m datasentry.final approved/<run>/approval.json <set>       # an after-approval set, scored once ever
+.venv/bin/python -m datasentry.report                      # regenerate results/run-report.md from the records
+```
 
-| Step | Script | What it does |
+**During a live run:**
+- **It takes about 3–5 minutes,** plus the stop-point pause: 3 minutes before the writer's first round.
+- **At the pause:** press Enter to continue, or create a file named `STOP` in the run folder to stop the run.
+- **`--table green`** runs the green table.
+
+**The after-approval sets here are already used.** June 2026 has been scored once, and green October can only be
+scored after an approval of a green run.
+
+## Where the agentic parts live
+
+| Part | Where | What it does |
 |---|---|---|
-| 1 | `get_data.py` | Downloads NYC TLC yellow taxi trips, January 2025 (public). Keeps 5 columns, drops rows that already break the two rules, samples 10,000 rows (seed 7375) → `data/clean.parquet`. Records how many rows in the real month break the rules. |
-| 2 | `plant_defects.py` | Copies the clean sample and plants 25 negative fares + 25 drop-offs before pick-up (seed 25) → `data/broken.parquet`. Writes the answer key to `data/planted/`; no check reads it. |
-| 3 | `run_first_piece.py` + `checks/fare_check.py` | One pandera check, `fare_amount >= 0`, on both copies. Then opens the answer key to score each defect type CAUGHT or MISSED. |
-| 4 | `dbt_compare/` | The same rule as a dbt test (dbt-core + dbt-duckdb). dbt's built-in tests have no range rule, so it's a small custom generic test, `not_negative`. |
-| 5 | `gx_check.py` | The same rule in Great Expectations (GX Core): `ExpectColumnValuesToBeBetween(fare_amount, min_value=0)`. |
-| 6 | `summarize.py` | The three tools side by side, plus package versions. |
+| The loop | [datasentry/run.py](datasentry/run.py), `live()` | Observes (schema, profiles, docs), the planner decides a plan, the plan check runs, code plants, the writer acts (writes checks), the harness scores and records, clean-copy results only go back, and it stops |
+| Budget | `run.py`: 4 model calls per run (1 planner, 3 writer rounds), 900 s per call, a 60-minute wall clock. [datasentry/tools.py](datasentry/tools.py) `LIMITS`: 25 planner and 40 writer tool calls, plus per-tool caps. | A refused call still counts |
+| Tools | [datasentry/tools.py](datasentry/tools.py), served over MCP by [datasentry/server.py](datasentry/server.py) | Planner: read_schema, profile_column, search_docs, submit_plan. Writer: profile_column, search_docs, write_checks, run_dev_scorer, read_dev_report, submit_for_review. |
+| Permission policy, in code | `Tools.call()`, [loop.py](loop.py) `check_policy()`, [datasentry/limits.py](datasentry/limits.py), and how Claude Code is started | Each agent gets only its own tools and budgets. No argument may name a held-out, planted, answer-key, exam or outside path. `check_policy()` runs before any checks do. Version 2's headroom, date and comment rules are enforced in `write_checks`. Claude Code starts with no built-in tools (`--tools ""`, `--strict-mcp-config`, an allow-list, `dontAsk`), in an empty folder. Every call, allowed or refused, goes to `trace.jsonl`. |
+| State | Each run's `state.json`, `trace.jsonl`, `usage-*.json` and round folders | The writer's session is resumed between rounds. These are the records the replays and the gate read. |
+| Stop conditions | `run.decide()` and `live()` | The pass line is met; the writer rounds are used up; the clean copy passes, so the feedback has nothing left to report; the plan is refused or missing; no checks were written, or the code policy refused them; a tool error; a protected file changed; a time limit; Ethan created `STOP`. **Never "the model said it was done".** |
+| Human gate | [datasentry/gate.py](datasentry/gate.py) | Opens only in a terminal, and refuses inside a Claude Code session. Shows the scorecard, checks, sources, plan, agreement report and rule changes. Approving needs the checks' sha typed back. The decision is bound to the checks, plan, data, scorer commit, contract, models, run id and the exact view shown. |
+| Scored once, after approval | [datasentry/final.py](datasentry/final.py) and [datasentry/score.py](datasentry/score.py) | The scorer refuses after-approval sets any other way |
 
-The check deliberately covers one property, so the run shows both outcomes: the negative fares are caught, and the
-drop-offs before pick-up get through every tool, because no rule asked about them.
+## How it is evaluated
 
-## Scoring AI-written checks (`score_round.sh N`)
+- **Development versus held-out.** The writer develops on a September 2026 sample. Held-out months were frozen in
+  `heldout/MANIFEST*.json` before any run that used them. Yellow October is scored before the gate, so it isn't unseen.
+  February 2025 (version 1) and June 2026 (version 2) are scored once, only after approval.
+- **Seven deliberate failure cases,** scripted with no model calls
+  ([eval/failures/summary.json](eval/failures/summary.json)):
+  - a prompt injection in the docs;
+  - a held-out path in a tool argument;
+  - banned code;
+  - a refused plan;
+  - the budget;
+  - scoring February before approval;
+  - an approval whose checks changed afterwards.
 
-| Script | What it does |
+  There's also a live injection run.
+- **A controlled failure:** predicted in [packet/06-premortem.md](packet/06-premortem.md), triggered on purpose
+  (`runs/2026-12-17_194130_controlled-failure`), caught by the scorer, and recovered with a reviewed rerun that Ethan
+  approved at the gate.
+- **Honest limits:** [CONTRACT.md](CONTRACT.md) section 16, the known limits below, and the audit note.
+
+## The packet
+
+| Document | File |
 |---|---|
-| `plant_five.py <seed>` | One broken copy per defect type: `negative_fare` (25 rows), `dropoff_before_pickup` (25 rows, 5–59 minutes early), `missing_value` (25 trip distances blanked), `duplicate_rows` (25 trips appended again), `wrong_type` (the whole fare_amount column stored as text, like a bad import). Answer key → `data/planted/<seed>/answer_key.json`. Seed 25 is the main planting, seed 99 the held-out one. |
-| `score_checks.py <checks.py> <label> <out> [seed]` | Runs a checks file on the clean copy and every broken copy. Clean copy: PASS, or FAIL with the false-alarm rows, column-level failures, and any check that crashed (reported as CHECK ERROR, never as a catch). Each defect type: CAUGHT, PARTLY CAUGHT or MISSED, against the answer key. |
-| `explain_clean.py <checks.py> <label> <out>` | Which rules flag the clean copy, and how many rows each. Clean copy only, so it says nothing about the defects; this is the only feedback allowed into the next round. |
-| `score_round.sh N` | Scores the hand-written baseline, `claude-checks/roundN_checks.py` on seed 25 and on the held-out seed 99, runs `explain_clean.py`, and copies the checks file next to its results. |
+| brief | [packet/01-brief.md](packet/01-brief.md) |
+| data boundary | [packet/02-data-boundary.md](packet/02-data-boundary.md) |
+| action-surface map | [packet/03-action-surface-map.md](packet/03-action-surface-map.md) |
+| plan | [packet/04-plan.md](packet/04-plan.md) |
+| gates | [packet/05-gates.md](packet/05-gates.md) |
+| premortem | [packet/06-premortem.md](packet/06-premortem.md) |
+| evidence | [packet/07-evidence.md](packet/07-evidence.md) |
+| artifact | [packet/08-artifact.md](packet/08-artifact.md) |
+| audit note | [packet/09-audit-note.md](packet/09-audit-note.md) |
+| transfer reflection | [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md) |
 
-`claude-checks/` holds the prompts (`PROMPT-round1.md`, `PROMPT-round2.md`), Claude's replies saved verbatim and dated
-(`round*-reply-2026-10-25.md`; Claude desktop app, Opus 5.5, effort "High"), and the extracted code
-(`round*_checks.py`, unedited). Claude saw only the five column names and types, never the data or the defects.
+**The three devices:**
+- **The gate:** [CONTRACT.md](CONTRACT.md) and the tests written before the code.
+- **The sign-off:** [SIGNOFF.md](SIGNOFF.md).
+- **The driver's seat:** [DRIVERS-SEAT.md](DRIVERS-SEAT.md), saying what Claude did and what Ethan did.
 
-## Recorded runs
+**Also:**
+- [STRANGER-RUN.md](STRANGER-RUN.md), [SOURCES.md](SOURCES.md) and [FRICTIONAL.md](FRICTIONAL.md);
+- [REQUIREMENTS-MAP.md](REQUIREMENTS-MAP.md): every graded line, and where it is met;
+- Ethan's decisions and predictions, in [packet/](packet/).
 
-`results/2026-10-25/`, run by Ethan Gomes on 2026-10-25: `run_all.sh` at 06:16, both scoring rounds at 17:25.
+## Changed since the October pitch
 
-| Checks | Clean copy (10,000 good trips) | Defect types fully caught (of 5) |
-|---|---|---|
-| Hand-written baseline | PASS | 2 |
-| Claude, round 1 | FAIL: 220 rows flagged | 5 |
-| Claude, round 2 | 0 rows flagged; one check crashes (`NotImplementedError`) | 4 (negative fares 0/25) |
+**The October pitch** (2026-10-14, revised 2026-10-25) was one Claude session, given only column names and types,
+writing checks over two rounds, scored against five fixed defect types. That first piece is still here:
+- `run_all.sh`, `score_round.sh` and `claude-checks/`;
+- [results/2026-10-25/](results/2026-10-25/), including the same rule run in dbt and Great Expectations for comparison.
 
-The held-out planting (seed 99) gave the same results. Not committed: `.venv/` and `data/` (the 59 MB raw month and
-the copies), which `run_all.sh` and `plant_five.py` re-create. The data hashes are in `results/2026-10-25/data.json`.
+**What changed:**
+- **Two agents instead of one.** The planner now sets the exam from a fixed library of six defect kinds, a plan check
+  reviews it, and the writer never sees it.
+- **Tools, with a permission policy in code,** instead of text-only replies: column profiles, documentation search,
+  and a development scorer that reports clean-copy results only.
+- **A contract, a budget, a stop point and a human gate** bound to what Ethan saw, with held-out results scored once
+  after approval.
+- **Held-out months frozen in advance,** seven failure cases, a controlled failure, and a run report generated from the
+  records.
+- **Version 2** (2026-12-18): stricter rules for which rows count as good, a fresh unseen month, a headroom and date
+  rule, comments required on every rule, and a pause at the stop point.
+
+**Still out of scope, as in October:** orchestration, dashboards, and tables other than NYC taxi.
 
 ## Known limits
 
-- **The scorer's after-approval guard checks the planted folder, not the clean copy.** `datasentry/score.py` refuses
-  February 2025's and the frozen green set's planted folders (by folder name and by answer-key sha256) unless called
-  by the after-approval scoring. It does not check the clean copy, so code could in principle run checks on one of
-  those clean copies with some other planted folder before approval. No agent can call the scorer (neither has a
-  shell or a scorer tool), February was scored only after approval (`approved/2026-12-17_202751_controlled-failure-rerun/`),
-  and green has not been scored. It was found after the approval of 2026-12-17 and left unfixed on purpose: changing
-  `score.py` changes the scorer commit the approval is bound to, so the approval would stop counting. Decided by Ethan
-  on 2026-12-17: documented, with the fix kept for later if needed.
+- **One month, one sample.** June shows the approved checks held on that month. yellow-v2-2's 100-mile limit is below
+  the 200 miles the cleaning rules allow, so another sample could flag a good long trip.
+- **The headroom rule became a target.** Green's writer and the experiment's writer set limits from the rule's own
+  arithmetic (for example 80.1 × 1.25), and only Ethan's gate criteria caught it. The experiment's 60-mile limit flagged
+  two good October trips.
+- **Version 2's experiment isn't hint-free.** The version 2 rules in every writer prompt mention upper limits.
+- **The constants gap,** found in yellow-v2-2 and fixed before yellow-v2-3. Limits written as top-level constants weren't
+  read by the rule or the citation check, so yellow-v2-2's gate view said "no date bound" although its two date limits
+  exist. Both comply with the rule.
+- **The citation check can't judge reasoning,** only whether a number appears in a cited passage or a profile.
+- **Both agents are Claude,** and the feedback can only report false alarms, never a missed defect.
+- **Version 1's documented scorer gap is fixed in version 2's scorer.** An after-approval clean copy could be scored
+  with another planted folder before approval. Version 1's approval no longer counts, as expected, because the contract
+  and the scorer changed.
+
+## Demo
+
+The recording (five minutes or less, narrated by Ethan) is kept out of git. Its filename, link and SHA-256: *added
+before submission*.
+
+## Data and privacy
+
+- **Only public data:** NYC TLC trip records and their public documentation, downloaded from nyc.gov.
+- **Nothing private is committed:** no personal data, no credentials, and no transcripts of Ethan's conversations with
+  Claude Code.
+- **The run records include each agent's own session output** (its tool calls and replies), with this machine's home
+  folder replaced by `~`.
+
+Details: [packet/02-data-boundary.md](packet/02-data-boundary.md).
+
+## Who did what
+
+- **Ethan:** wrote the contract, every decision and prediction, and his packet documents; ran every live run; made every
+  gate decision.
+- **Claude Code (Claude Opus 5.5):** wrote the code and the tests from the contract, tests first. It also drafted the
+  data boundary, action-surface map, evidence and artifact documents for Ethan to check.
+
+Details: [DRIVERS-SEAT.md](DRIVERS-SEAT.md) and [SOURCES.md](SOURCES.md). In this repository every commit shows Ethan as
+its author. The ones that end with a `Co-Authored-By: Claude` line are Claude's.

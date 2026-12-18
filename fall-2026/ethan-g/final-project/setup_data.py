@@ -13,7 +13,7 @@ and compares every file's sha256 with results/2026-12-17-dev/data.json, results/
 eval/controlled-failure/clean-copy.json, heldout/MANIFEST.json, results/2026-12-18-v2-data/data.json and
 heldout/MANIFEST-v2.json. It never writes a manifest or a record, so it freezes nothing: freeze_heldout.py and
 build_v2.py refuse to run once their manifest exists, and this is how a fresh clone gets the same files instead.
-Anything already built and matching is left alone. Six months are downloaded (about 320 MB) the first time.
+Anything already built and matching is left alone. Six months are downloaded (about 260 MB) the first time.
 Exit code 0 only if every file matches.
 """
 import hashlib
