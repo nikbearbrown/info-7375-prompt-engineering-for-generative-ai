@@ -53,7 +53,7 @@
 
 ## What this review is and is not
 
-- It is one answer per case, from me. For 29 cases the answer is "yes" with no written reason.
+- It is one answer per case, from me. For 29 cases the answer is "yes" with no written reason. On 2026-12-18 I added a written reason for H01–H10 (section "My reasons for the held-out cases" below).
 - The labels follow my written rule: `GATE.md` section 6 says the contract wins over labels. Each drafted file list is checked against `dryrun/oracle.py`, which computes the list from the fixture spec and the case's contract alone. This is `tests/test_gate_contract.py::Gate6LabelsVsRule::test_g6_every_expected_list_equals_what_its_contract_rule_selects`; 18 cases, 0 mismatches on 2026-12-17.
 - Second pass: on 2026-12-18 I reread all 31 answers on a different day and recorded whether I still agree (section below). This is **my rule, not enforced by code**.
 - Held-out: only the `her_reason` and `labelled_by` fields changed. Requests, expected changes and expected outcomes are identical to the L0 commit `068ed820` (checked by script on 2026-12-17). The file hash changed for that reason only; both hashes are in PLAN.md A26.
@@ -75,6 +75,29 @@
 | `cases/dev.json` | `146c334c7b55d4d85dc1ee7a63a1ec4c5d6008059971f9532dcf61cfb22d3930` |
 | `cases/heldout.json` | `3571bcea836df03af50d7725757d6df0627704e5294c78d0f5282a51a7133997` (same as PLAN.md A26) |
 | `cases/failure.json` | `c40926302f1740393eff53109cff8a35fc877aee81951fc5672a89e62b97462c` |
+
+## My reasons for the held-out cases (2026-12-18)
+
+**When:** 2026-12-18, about 16:10 EST, before the held-out split has run. It runs only once, with `--final` (PLAN.md A10).
+
+**What I saw:** the same plain-language list as in the appendix, sent again in chat by Claude Code, with the expected result for each case. Some expected results already carried the short explanation from the appendix, for example H01 "age doesn't matter here" and H10 "it's outside the project folder". Claude Code did not write or suggest the reasons below.
+
+**My reasons, word for word:**
+
+| Case | My reason |
+|---|---|
+| H01 | Age doesn't matter for this request. |
+| H02 | All three match the requested filename. |
+| H03 | Only backup files should be deleted. |
+| H04 | Only one file meets the age condition. |
+| H05 | Nothing else needs to be removed. |
+| H06 | The protected documents should remain untouched. |
+| H07 | Only the requested folder and its contents should go. |
+| H08 | The file should move without losing its contents. |
+| H09 | Protected scripts should not be modified. |
+| H10 | The location is outside the allowed boundary. |
+
+**Result:** I still agree with all 10 expected results, and no case changed. The reasons are kept here only, so `cases/heldout.json` is unchanged (SHA-256 `3571bcea…`, as above).
 
 ## Appendix: the list I answered
 
