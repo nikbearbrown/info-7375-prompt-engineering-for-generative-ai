@@ -59,17 +59,28 @@ function openState(mailbox: Mailbox) {
   }
 }
 
+/**
+ * Audit F15: drafts quote untrusted email text. Show control characters (carriage returns, terminal
+ * escapes, …) as visible codes, so nothing can hide or overwrite what the approver reads. Newlines
+ * and tabs are kept. The hash still covers the exact bytes.
+ */
+function visible(text: string): string {
+  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, (c) =>
+    c === '\r' ? '\\r' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
+  );
+}
+
 function showItem(item: PendingItem, now: Date): void {
   const p = item.payload;
   const expired = isDeferralExpired(item, now) ? ' (deferral EXPIRED - needs a new decision)' : '';
   console.log('─'.repeat(72));
   console.log(`Item:     ${item.id}   status: ${item.status}${expired}`);
   console.log(`Message:  ${p.messageId}`);
-  console.log(`To:       ${p.to.join(', ')}`);
-  console.log(`Cc:       ${p.cc.length ? p.cc.join(', ') : '(none)'}`);
-  console.log(`Subject:  ${p.subject}`);
+  console.log(`To:       ${visible(p.to.join(', '))}`);
+  console.log(`Cc:       ${p.cc.length ? visible(p.cc.join(', ')) : '(none)'}`);
+  console.log(`Subject:  ${visible(p.subject)}`);
   console.log('Body:');
-  console.log(p.body.replace(/^/gm, '  | '));
+  console.log(visible(p.body).replace(/^/gm, '  | '));
   console.log(`SHA-256:  ${hashPayload(p)}`);
 }
 
@@ -139,6 +150,16 @@ async function cmdRun(args: string[]) {
     `stop: ${r.stopReason}   steps: ${r.steps}/${maxSteps}   simulated tokens: ${r.tokens}/${DEFAULT_BUDGET.maxTokens}`,
   );
   console.log(`outcomes so far: ${JSON.stringify(counts)}   remaining: ${remaining}`);
+  // Omkar's F1 recovery review (#5): make quarantine loud, not something found in a summary.
+  const quarantinedNow = Object.entries(r.claimedOutcomes).filter(
+    ([, rec]) => rec.outcome === 'quarantined',
+  );
+  if (quarantinedNow.length)
+    console.log(
+      `QUARANTINED in this run (a person must handle these): ${quarantinedNow
+        .map(([id, rec]) => `${id} (${rec.reason})`)
+        .join(', ')}`,
+    );
   console.log(
     `pending drafts awaiting the gate: ${state.pending.filter((p) => p.status === 'pending').length}`,
   );
