@@ -30,7 +30,7 @@ Predictions made before the final-project runs (this page indexes them; it was w
 
 | Failure kind | Where it was predicted, and when | What happened |
 |---|---|---|
-| Stale state: an approved posting closes before apply | CONTRACT-FINAL item 1 (expected behaviour, 2026-12-17); controlled-failure prediction: **TO BE WRITTEN BY NISHANT** | not yet triggered ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)) |
+| Stale state: an approved posting closes before apply | CONTRACT-FINAL item 1 (expected behaviour, 2026-12-17); controlled-failure prediction by Nishant U (committed `ce9e32eb` before the trigger): at least one approved job will have closed, caught by the live re-check | triggered 2026-12-18: nothing had closed, apply approved, prediction wrong; refusal shown only SIMULATED ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)) |
 | Misleading success on the held-out set | CONTRACT-FINAL item 4: "the agent disagrees with me on 2 of 20" | 0 of 20; all labels "not fit", and 16 of 20 were F1 rejects ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)) |
 | Known gaps kept | [DELIBERATE-FAILURES.md](../DELIBERATE-FAILURES.md): F6, F8, F9 expected to be wrongly kept, before the run | kept, as expected (7 of 10 cases matched their expected result) |
 | Not predicted: a false "changed" at the re-check | none | found by the dry run on 2026-12-18 (trailing space in a title); fixed test-first (`da8b26a1`, `a39506ca`) |

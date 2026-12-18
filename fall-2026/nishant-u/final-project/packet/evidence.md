@@ -63,8 +63,10 @@ Commands and observed results in the final project (run by Claude Code unless st
 | `python runs/2026-12-17-deliberate/run_cases.py` | 2026-12-18T00:44:04Z | 7 of 10 as expected (`runs/2026-12-17-deliberate/results.json`) |
 | `python -m heldout.evaluate_final --guess 2 --labels-commit 37d9ce5c` | 2026-12-18T00:48:45Z, once | 20 of 20 agree; skip × not fit = 20 ([EVALUATION-FINAL.md](../EVALUATION-FINAL.md)) |
 | controlled-failure dry run in a temporary copy (SIMULATED approval and replay) | 2026-12-18 | refused `recheck_gone` after the whitespace fix; before it, a false `changed: title` ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)) |
-| `python -m unittest discover -s tests -t .` | 2026-12-18 | `Ran 594 tests`, `OK (skipped=1)` (the JS2 real-symlink case on Windows) |
-| `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` | 2026-12-18 | 182 links, 182 ok, 0 broken ([LINK-CHECK.md](LINK-CHECK.md)) |
+| `python -m agent5 apply --decision d-2026-12-17-01 --live` | Nishant U, 2026-12-18T04:46:21Z | **approved**: 2 live GETs, both 200, `same` (`runs/2026-12-18-controlled-failure/apply-live.txt`, `approved/outcomes.jsonl`) |
+| SIMULATED fallback and recovery in the snapshot | Claude Code, 2026-12-18 04:49–04:59Z; decisions by Nishant U | refused `recheck_gone` on a SIMULATED 404 (instacart 7793089, Nishant U's choice); recovery approved on a nothing-gone replay ([LABEL.md](../runs/2026-12-18-controlled-failure-SIMULATED/LABEL.md)) |
+| `python -m unittest discover -s tests -t .` | 2026-12-18 | `Ran 600 tests`, `OK (skipped=1)` (the JS2 real-symlink case on Windows) |
+| `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` | 2026-12-18 | 183 links, 183 ok, 0 broken ([LINK-CHECK.md](LINK-CHECK.md)) |
 | clean clone and README commands | 2026-12-18 | [STRANGER-RUN.md](../STRANGER-RUN.md) |
 
 - **Kinds.** Model output: Claude Code wrote the final-project code, tests and drafts, and ran the commands

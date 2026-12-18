@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T03:13:17Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-18T05:02:18Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-182 links: 182 ok, 0 broken
+183 links: 183 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -112,9 +112,10 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | evidence.md:61 | `../heldout/LOG.md` | ok | file |
 | evidence.md:64 | `../EVALUATION-FINAL.md` | ok | file |
 | evidence.md:65 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
-| evidence.md:67 | `LINK-CHECK.md` | ok | file |
-| evidence.md:68 | `../STRANGER-RUN.md` | ok | file |
-| evidence.md:74 | `../EVALUATION-FINAL.md` | ok | file |
+| evidence.md:67 | `../runs/2026-12-18-controlled-failure-SIMULATED/LABEL.md` | ok | file |
+| evidence.md:69 | `LINK-CHECK.md` | ok | file |
+| evidence.md:70 | `../STRANGER-RUN.md` | ok | file |
+| evidence.md:76 | `../EVALUATION-FINAL.md` | ok | file |
 | gates.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | gates.md:6 | `../APPROVAL.md#approval--job-search-agent-5-nishant-u` | ok | section #approval--job-search-agent-5-nishant-u |
 | gates.md:11 | `../APPROVAL.md#amendments` | ok | section #amendments, 1 quoted text(s) found |
@@ -134,7 +135,7 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | gates.md:54 | `../PLAN.md#stop-conditions-and-refusal-paths` | ok | section #stop-conditions-and-refusal-paths |
 | gates.md:57 | `audit-note.md#findings-and-my-judgments` | ok | section #findings-and-my-judgments |
 | gates.md:72 | `../CONTROLLED-FAILURE-FINAL.md#what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards` | ok | section #what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards |
-| gates.md:80 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| gates.md:81 | `../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
 | plan.md:3 | `#final-project-update-2026-12-18` | ok | section #final-project-update-2026-12-18 |
 | plan.md:6 | `../PLAN.md#goal` | ok | section #goal |
 | plan.md:11 | `../PLAN.md#steps-inputs--outputs-permissions` | ok | section #steps-inputs--outputs-permissions |
@@ -173,7 +174,7 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | pre-mortem.md:20 | `../FINAL-REPORT.md#the-approved-shortlist` | ok | section #the-approved-shortlist |
 | pre-mortem.md:21 | `../CLAIMS.md#the-graph` | ok | section #the-graph |
 | pre-mortem.md:23 | `audit-note.md` | ok | file |
-| pre-mortem.md:33 | `../CONTROLLED-FAILURE-FINAL.md` | ok | file |
+| pre-mortem.md:33 | `../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
 | pre-mortem.md:34 | `../EVALUATION-FINAL.md` | ok | file |
 | pre-mortem.md:35 | `../DELIBERATE-FAILURES.md` | ok | file |
 | pre-mortem.md:37 | `../REDACTION.md` | ok | file |

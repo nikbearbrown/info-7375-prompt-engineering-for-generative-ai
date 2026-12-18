@@ -1,7 +1,7 @@
 # Final Project: a supervised job-board agent with a human gate (nishant-u)
 
 *Drafted by Claude Code on 2026-12-18 from the records in this folder, for Nishant U to review. Sections
-marked **TO BE WRITTEN BY NISHANT** are his to write. The JS5 README is in commit `58329bed`
+marked **TO BE WRITTEN BY NISHANT** are for Nishant U to write. The JS5 README is in commit `58329bed`
 (branch `nishant-u-js5`).*
 
 ## What it is
@@ -10,7 +10,7 @@ An agent watches three public job boards for a fictional data-analytics graduate
 (synthetic résumé, `data/resume.example.json`): Faire and Instacart on Greenhouse, and Poshmark on Ashby.
 It keeps a versioned memory of every posting, records every claim with the posting text behind it, and
 proposes a shortlist. One effect is possible: writing an approved shortlist, `approved/<id>.md`. That
-happens only after Nishant U approves the exact batch he reviewed, and only if every posting in it is
+happens only after Nishant U approves the exact batch they reviewed, and only if every posting in it is
 still live and unchanged at that moment. The agent sends GET requests only, to allow-listed URLs. It
 never applies, emails, messages or logs in, and its runtime path calls no model.
 
@@ -35,7 +35,7 @@ The pitch is `fall-2026/nishant-u/final-project-film/PROJECT-BRIEF.md` (commit `
 | A hiring manager runs one command on saved data | No single command. The offline commands are listed below |
 | An MCP tool server | Built in JS3 (`mcp_server/`, [MCP-EVALUATION.md](MCP-EVALUATION.md)). The final agent does not use it |
 | A held-out evaluation with at least 5 deliberate failures | 20 held-out postings ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)) and 10 deliberate failure cases ([DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md)) |
-| A predicted and triggered controlled failure | JS5's controlled failure ran on 2026-12-12 ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)). The final project's is prepared but **not yet run** ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md)) |
+| A predicted and triggered controlled failure | JS5's controlled failure ran on 2026-12-12 ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)). The final project's ran on 2026-12-18: the real live trigger was approved (both postings live, prediction wrong); the failure and recovery were then shown SIMULATED in a snapshot ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md)) |
 | A stranger runs the README | Not yet. Claude Code tested from a clean clone ([STRANGER-RUN.md](STRANGER-RUN.md)) |
 | Retail and e-commerce boards | Faire, Instacart, Poshmark. Stitch Fix and Rent the Runway were added only for the held-out transfer test (PLAN.md amendment 2026-12-17) |
 
@@ -139,13 +139,18 @@ you mean to send requests to the boards.
   ([EVALUATION-FINAL.md](EVALUATION-FINAL.md)).
 - Controlled-failure dry run in a temporary copy with a SIMULATED approval and replay. It found the
   whitespace bug ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#what-the-dry-run-showed-temporary-copy-simulated-approval-deleted-afterwards)).
+- Final controlled failure, 2026-12-18: the real trigger (Nishant U, `apply --live` on `d-2026-12-17-01`,
+  04:46:21Z) was **approved**: 2 live per-job GETs, both 200 and unchanged, so the prediction that one had
+  closed was wrong. The refusal (`recheck_gone`) and a reviewed recovery were then run **SIMULATED** in the
+  git-ignored snapshot (`runs/2026-12-18-controlled-failure-SIMULATED/`,
+  [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).
 - Full test suite and packet link check (counts in [packet/evidence.md](packet/evidence.md#final-project-update-2026-12-18)).
 - Clean-clone test by Claude Code ([STRANGER-RUN.md](STRANGER-RUN.md)).
 - From JS5 (2026-12-12): the live run r7, the JS5 controlled failure, decisions d-01 (refused by the gate,
   revoked) and d-02 (applied), the first audit.
 
 **Did not run (yet):**
-- The final controlled failure: prepared, not triggered.
+- A real closure caught live: no approved posting had closed, so the refusal exists only SIMULATED.
 - A stranger run.
 - The demo recording (script: [DEMO-SCRIPT.md](DEMO-SCRIPT.md)).
 - A final-project audit review. Predictions come first, and they are Nishant U's
@@ -195,6 +200,13 @@ you mean to send requests to the boards.
 | `da8b26a1` / `a39506ca` | A fix: whitespace tests, then the fix |
 | `a899ee2a` | controlled-failure steps prepared, not run |
 | later | this README, the packet updates, SOURCES, STRANGER-RUN, DEMO-SCRIPT (see `git log`) |
+| `ce9e32eb` / `f867afb3` | Nishant U's controlled-failure prediction, then a note, each committed alone before the trigger |
+| `35ef599d` / `78008ab6` | Nishant U's refusal of 6, then decision `d-2026-12-17-01` and its proposals |
+| `bc15696e` / `09fa2ad3` | the real trigger's records (approved), then the real result |
+| `0ad02e11` | SIMULATED fallback refusal and SIMULATED fresh check |
+| `6a898771` / `3d267dd0` | `replay_fallback --nothing-gone`: tests, then code |
+| `7d5f4304` / `737884e7` | SIMULATED recovery: Nishant U's decision, then its apply |
+| `499f83b9` / `f7d76232` | controlled-failure Results in eight steps; step 7 recovery |
 
 ## Sign-off — Final Project
 

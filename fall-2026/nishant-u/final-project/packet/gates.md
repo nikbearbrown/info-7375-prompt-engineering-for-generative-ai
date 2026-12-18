@@ -76,5 +76,6 @@ What the final project changed at the gate:
   contract. The record shows what was displayed and opened. It does not show what was read.
 - **One decision per session.** A changed proposal gets HTTP 409. The server stops after one decision.
 - **Still not enforced:** the approver name is typed, not authenticated.
-- **The final controlled failure** will test the re-check: prepared, not run
-  ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md)).
+- **The final controlled failure** (2026-12-18): the live re-check passed both postings of
+  `d-2026-12-17-01` (nothing had closed); its refusal on a closed posting was shown only SIMULATED
+  ([CONTROLLED-FAILURE-FINAL.md](../CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).

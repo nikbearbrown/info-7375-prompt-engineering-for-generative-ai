@@ -1,8 +1,8 @@
 # DEMO-SCRIPT — Final Project (nishant-u)
 
 **Script drafted by Claude; narrated by Nishant.** Claude Code drafted it on 2026-12-18. Nishant U edits it,
-narrates it as himself and records it. Target: under 5 minutes. The drafted narration is 539 words (about 4
-minutes at a normal pace), before the bracketed parts are filled in.
+narrates it in their own voice and records it. Target: under 5 minutes. The drafted narration is 578 words (about 4
+minutes at a normal pace), with the controlled-failure facts filled in on 2026-12-18.
 
 Rules for the recording: show only what ran. Anything in [brackets] is a placeholder to replace with the real
 result before recording. If a part is SIMULATED, say so out loud and keep the label on screen. Run
@@ -72,11 +72,12 @@ Open the page and scroll through two entries.
 `outcomes.jsonl` line.
 
 > Before an approval takes effect, apply checks every approved posting again, live. I wrote down beforehand
-> what I expected: [YOUR PREDICTION, as committed]. Here is what happened: [THE REAL OUTPUT, e.g. "refused by
-> the live re-check", recheck_gone, and the posting that returned 404]. [IF SIMULATED: "Nothing had closed,
-> so this refusal comes from a simulated replay where I chose which posting plays the closed one. It shows
-> the check works on a 404. It doesn't show a real posting closing."] Then the recovery: [WHAT YOU
-> REVIEWED AND DECIDED].
+> what I expected: at least one of the approved jobs would have closed, and the live re-check would catch
+> it. I was wrong. Both postings were still live, so apply checked them and wrote the shortlist. Nothing had
+> closed, so this refusal comes from a simulated replay where I chose which posting plays the closed one:
+> "The approved batch is no longer valid. Require a fresh review and approval." It shows the check works on
+> a 404. It doesn't show a real posting closing. Then the recovery, also simulated: a fresh check, a new
+> proposal without the closed posting, and I reviewed and approved a batch of one, the Faire posting.
 
 ## 3:40–4:30 — The evaluation that can say no
 
