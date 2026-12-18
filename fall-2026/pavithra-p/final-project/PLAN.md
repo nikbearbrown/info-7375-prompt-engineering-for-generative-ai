@@ -207,3 +207,8 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
 - **Tests first.** `tests/test_review_tty.py` runs the real `review` command inside a pseudo-terminal, which is what Terminal gives a program. Both tests failed with the drill's message before the change. Two fixes to the test harness were made after that first run: the child process flushes its output before it exits, and the test reads to the end of the output. The assertions did not change. The final test file also fails on the old code (checked 2026-12-18 by putting the old `__main__.py` back for one run). After the change, all 128 tests pass (`evidence/16-tests-after-review-fix.txt`).
 - **Not changed.** What `review` shows, what it records, and the rule that only a READY attempt can be approved.
 - **Next.** I redo the two review steps of the drill (attempts 71 and 72) in Terminal.
+
+**A29 (2026-12-18, before the Ollama runs; `evidence/19-ollama-runs-2026-12-18.md`).**
+- **Change (`dryrun/model.py`).** `OllamaModel`'s default model name is now `qwen2.5:3b`, the qwen2.5 build that is on this Mac (downloaded 2026-10-30). The old default, `qwen2.5`, names a tag that is not installed, so every call would have failed.
+- **No test was written first.** This is a name, not behaviour, and the offline tests never call Ollama. All 128 tests pass after the change.
+- **Runs.** Dev and held-out with Ollama, each once, with the same code and prompt as the Claude held-out run. No Expected line was written for them. L5 (Redis) is deferred: it is not run and not claimed, and the time went to the evaluation and the packet.

@@ -56,7 +56,7 @@ class ClaudeModel:
 
 
 class OllamaModel:
-    def __init__(self, name="qwen2.5", url="http://127.0.0.1:11434/api/generate", timeout=180):
+    def __init__(self, name="qwen2.5:3b", url="http://127.0.0.1:11434/api/generate", timeout=180):
         self.name, self.url, self.timeout = name, url, timeout
         self.calls = 0
         self.prompts = []
