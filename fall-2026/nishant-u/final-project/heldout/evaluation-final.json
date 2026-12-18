@@ -1,0 +1,768 @@
+{
+ "ran_at": "2026-12-18T00:48:45+00:00",
+ "labels_commit": "37d9ce5c",
+ "answers_sha256": "e638b077fcb62548af41b8abbbb329028055440fe1137076be1bbfc798ad2757",
+ "sealed_mapping_sha256": "9d2aa23acc865737680b7c59eab1af520d205dca3ad0f387f8a70716f921ada6",
+ "total": 20,
+ "agree": 20,
+ "disagree": 0,
+ "confusion": {
+  "keep": {
+   "fit": 0,
+   "fit, sponsorship not stated": 0,
+   "not fit": 0,
+   "unknown": 0
+  },
+  "skip": {
+   "fit": 0,
+   "fit, sponsorship not stated": 0,
+   "not fit": 20,
+   "unknown": 0
+  },
+  "defer": {
+   "fit": 0,
+   "fit, sponsorship not stated": 0,
+   "not fit": 0,
+   "unknown": 0
+  }
+ },
+ "rows": [
+  {
+   "kit_id": "K01",
+   "key": "greenhouse:renttherunway:8412300",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Process Assistant (Picking)",
+   "location": "Arlington, TX",
+   "label": "not fit",
+   "note": "Warehouse picking workflow and labor coordination, not data/ML.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Process Assistant (Picking)'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Rent the Runway: Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy way to feel their best every day. As the… | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Exclusive employee subscription and rental discounts - to ensure you experience the magic of renting the runway (and give us valued feedback!). | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K02",
+   "key": "ashby:poshmark:9cb9725d-790e-4b6e-9837-9099af0ca8d1",
+   "group": "B",
+   "company": "Poshmark",
+   "title": "Senior Staff Software Engineer, Core Infrastructure",
+   "location": "US California (Redwood City) - Office",
+   "label": "not fit",
+   "note": "Core infrastructure software engineering; requires 10+ years.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Staff Software Engineer, Core Infrastructure'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Poshmark Poshmark is the leading fashion marketplace where style comes alive through discovery, self-expression, and human connection. Powered by a vibrant community of 165 million members, Poshmark brings real people and taste to shopping through a social experience shaped by shared discovery. Buying and selling… | Responsibilities Propose the technical direction and roadmap for the work you lead, get agreement on them from your manager and the teams they affect, and turn them into a plan the team can deliver Write code in Java and Ruby (JRuby) Develop APIs, frameworks, libraries and services for use by other developers, and work with their teams to get them adopted Work with DevOps to improve developer experience across engineering: CI speed, test reliability and development environments Work with other teams on changes that span their codebases, and see them through staged production rollouts with SRE Debug performance and reliability problems in production to their root cause Review designs and large changes across the team, write RFCs for its proposals, and help define the practices we recommend to other teams Mentor other engineers on the team Use AI in day-to-day engineering work, and be able to understand and explain the code it writes Work closely with DevOps, Security and SRE on security fixes, performance and reliability 6-Month Accomplishments Has agreed with their manager and the teams it affects on a roadmap for an area of the team's work Leads a project that spans several teams and needs a staged production rollout Is a reviewer the team relies on for designs and large changes, documents the work they lead so that others can carry it on, and mentors other engineers 12+ Month Accomplishments Has set a technical direction that teams outside Core Infrastructure follow, and shipped it to production with them Finds and scopes problems before anyone asks, makes the case for solving the ones that matter most, and delivers the solutions Provides leadership and expertise across several areas of Core Infrastructure's work, balancing the urgency to deliver with the technical integrity of those areas, and is someone other teams turn to for help with them Requirements 10+ years of software engineering experience You have built or substantially reshaped a platform, framework or service that other teams depended on, and earned its adoption by working with them, not by mandate You have seen a change through across several teams despite setbacks or pushback You have debugged complex problems across an entire stack You have worked on distributed systems at large scale, and have changed them while they were running You make technical decisions from measurements, change course when the evidence says to, and can say what you would not build and why You have helped other engineers grow into owning work of their own You are a strong communicator who can articulate trade-offs in writing and drive consensus across teams Experience with some of our stack is a plus but not required: Java (Quarkus), Ruby (JRuby), MongoDB, OpenSearch, Redis, RabbitMQ, containers and Kubernetes, AWS, and *nix environments."
+  },
+  {
+   "kit_id": "K03",
+   "key": "ashby:poshmark:d0574155-57c1-4d64-8ee3-12ced46cdec3",
+   "group": "B",
+   "company": "Poshmark",
+   "title": "Consignment Outbound Operations",
+   "location": "US Pennsylvania (Philadelphia) - Office",
+   "label": "not fit",
+   "note": "Warehouse and shipping associate, not data/ML.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Consignment Outbound Operations'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Poshmark Poshmark is the leading fashion marketplace where style comes alive through discovery, self-expression, and human connection. Powered by a vibrant community of 165 million members, Poshmark brings real people and taste to shopping through a social experience shaped by shared discovery. Buying and selling…"
+  },
+  {
+   "kit_id": "K04",
+   "key": "greenhouse:instacart:8487549",
+   "group": "B",
+   "company": "Instacart",
+   "title": "Senior Product Manager - Persistent Agents, Platform",
+   "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+   "label": "not fit",
+   "note": "Canada-only; primary role is senior product management.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "location",
+   "checks": [
+    "location",
+    "filter"
+   ],
+   "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Product Manager - Persistent Agents, Platform'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t…"
+  },
+  {
+   "kit_id": "K05",
+   "key": "greenhouse:renttherunway:8493412",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Senior Product Manager, Discovery & Personalization",
+   "location": "Brooklyn, NY (Rent the Runway HQ)",
+   "label": "not fit",
+   "note": "Product management; requires 6–8 years.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Product Manager, Discovery & Personalization'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "Senior Product Manager, Discovery & Personalization About Us Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world's first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy wa… | 6 to 8 years in digital retail, marketplace, or media product, including 3 to 4 years owning discovery, personalization, search and browse, or content-led commerce. | Paid Sabbatical after 5 years of continuous service. | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K06",
+   "key": "greenhouse:stitchfix:8485564",
+   "group": "A",
+   "company": "Stitch Fix",
+   "title": "Assistant Buyer, Women's Dresses + Skirts",
+   "location": "Remote, USA",
+   "label": "not fit",
+   "note": "Retail buying and merchandising, not data/ML.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in \"Assistant Buyer, Women's Dresses + Skirts\"",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Stitch Fix, Inc. Stitch Fix (NASDAQ: SFIX) Stitch Fix is redefining retail by combining human creativity with advanced data science and Generative AI. As we build the future of personalized shopping, we’re equally committed to building yours. We believe in investing in our team as much as our technology. Join us … | A minimum of 3+ years of experience in a retail buying or merchandising role (experience in women’s apparel, particularly dresses and skirts, is preferred)."
+  },
+  {
+   "kit_id": "K07",
+   "key": "greenhouse:instacart:8458413",
+   "group": "C",
+   "company": "Instacart",
+   "title": "Engineering Manager - Data Infrastructure, Data Foundations / Data Governance Team",
+   "location": "United States - Remote",
+   "label": "not fit",
+   "note": "People management; requires 6+ years of engineering experience.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F2)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F2",
+    "reason": "F2 [title]: excluded word 'Manager' in 'Engineering Manager - Data Infrastructure, Data Foundations / Data Governance Team'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t… | About You Minimum Qualifications 6+ years of software engineering experience, including 2+ years of people management leading engineers who build and operate data infrastructure or distributed systems at production scale."
+  },
+  {
+   "kit_id": "K08",
+   "key": "greenhouse:instacart:8372848",
+   "group": "C",
+   "company": "Instacart",
+   "title": "Staff Software Engineer, Ads Data Platform",
+   "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+   "label": "not fit",
+   "note": "Canada-only; requires 8+ years of software development.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "location",
+   "checks": [
+    "location",
+    "filter"
+   ],
+   "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F3",
+    "reason": "F3 [location.name]: no US part in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t… | About You Minimum Qualifications 8+ years of software development experience. | Preferred Qualifications 10+ years of experience Strong background in Scala and functional programming."
+  },
+  {
+   "kit_id": "K09",
+   "key": "greenhouse:renttherunway:8438230",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Assistant Facilities/CMMS Manager",
+   "location": "Arlington, TX",
+   "label": "not fit",
+   "note": "Facilities maintenance management; requires 5+ years and direct people management.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Assistant Facilities/CMMS Manager'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Us: Rent the Runway (RTR) is transforming the way people get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR is redefining fashion with a more joyful, sustainable, and financially savvy way to look and feel great every day. The company offers designer apparel and accessories from… | What You’ll Do: Lead, supervise, and develop a team of maintenance technicians, including regular one-on-one meetings, coaching, and clear performance expectations Identify skill gaps, track training progress, and support technician development and advancement in partnership with Facilities Executive leadership Build an engaged, accountable team that takes pride in safety, performance, and continuous improvement Partner with leadership and Human Resources on employee engagement and retention Establish and maintain a safety-first culture through daily leadership, including compliance with safety training, PPE, Pre-Task Plans (PTPs), and Lockout/Tagout (LOTO) procedures Conduct regular safety audits, inspections, and safety walks, and empower employees to use Stop Work Authority and promptly report incidents and near-misses Lead daily shift briefings, prioritize work orders, and keep maintenance activities safe and efficient Oversee preventive, predictive, and corrective maintenance programs, including PM scheduling, timely completion of work, and high-quality work order documentation in the MaintainX CMMS platform Monitor equipment performance, identify potential issues, and proactively address downtime and reliability concerns Conduct operational inspections and audits of material handling equipment, conveyors, sortation systems, and robotics Update KPI dashboards, analyze maintenance data, communicate performance against maintenance KPIs, and labor utilization in Excel or Google Sheets to flag recurring issues and identify improvement opportunities Serve as the primary RME escalation point for shift-level maintenance issues Partner with site Operations leaders to minimize downtime and maintain operational performance, and promote collaboration between maintenance and Operations Participate in operational reviews, business meetings, and significant event (SEV) reviews, and track corrective actions through completion Ownership of the spare parts cage and management, track spare parts, submit purchase requisitions for replacement inventory, and reconcile stock levels Coordinate service-level agreements (SLAs), monitor contractor performance, and verify vendor invoices against contracted pricing Oversee on-site services, including janitorial, security, waste management, and site upkeep Review work orders and schedules, approve employee timesheets and expense budgets as applicable, and complete root cause analyses and shift reporting Maintain accurate training records and ensure compliance with company processes Help draft operational budgets and track monthly and quarterly expenses and capital projects Act as a primary point of contact for site staff, resolve service requests, and coordinate notices of maintenance disruptions About You: Associate’s degree in facilities management, maintenance, construction, business, or a related technical field, or equivalent relevant experience 5 plus years of relevant experience in facilities management, maintenance, engineering, or a related technical field, including at least 3 years of direct people management of maintenance or operations teams Prior front-line supervisory or leadership experience in an industrial, manufacturing, warehouse, or distribution environment Hands-on experience maintaining or overseeing teams responsible for conveyors, material handling equipment, sortation systems, or robotics Working knowledge of preventive, predictive, and corrective maintenance programs and equipment reliability Experience with CMMS platforms such as Maximo or MaintainX, including work order and PM program management Strong oral and written communication, coaching, problem-solving, and organizational skills Proficiency in Google Sheets or Excel for analyzing maintenance data, building KPI reports, and tracking performance metrics Financial management skills (CAPEX and OPEX), including budgeting and forecasting Mechanical, electrical, and PLC background Proficiency in Microsoft Office or Google Workspace Ability to work on-site and respond to on-call responsibilities as scheduled Commitment to safety, quality, and employee wellbeing Preferred Bachelor’s degree in a technical or related field Experience in maintenance, construction, engineering, real estate, or building management Previous automated distribution experience Experience with PLCs, robotics, scanners, cameras, and automated sortation equipment Technical certifications such as ADTA, conveyor, PLC, or robotics Industry certifications such as CFM, IFMA, BOMA, PMP, or OSHA 10 or 30 Familiarity with IoT dashboards and digital twin technologies Lean Manufacturing or Six Sigma experience Ability to read construction specifications and blueprints, and familiarity with management agreements and contract language Benefits: At Rent the Runway, we care about our employees' well-being and aim to create a workplace that supports personal and professional growth. | We prohibit discrimination against any applicant or employee based on race, color, religion, sex (including pregnancy and related conditions), sexual orientation, gender identity, age, national origin or ancestry, citizenship status, disability, genetic information, veteran status, or any other status protected by applicable federal, state, or local law."
+  },
+  {
+   "kit_id": "K10",
+   "key": "greenhouse:renttherunway:8345820",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Senior Director, Design",
+   "location": "Brooklyn, NY (Rent the Runway HQ)",
+   "label": "not fit",
+   "note": "Design leadership; requires 10+ years.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Director, Design'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "Senior Director, Design About Us: Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy way to feel their best every … | About You: You have 10+ years of design experience with demonstrated leadership of multi-disciplinary design teams.. | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Company-wide events and outings - our team spirit is no joke - we know how to have fun! Office-centric work - our corporate employees have the option to work remotely on Mondays and Fridays, in accordance with Company policies. | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K11",
+   "key": "greenhouse:renttherunway:8364769",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "General Manager, Subscription Business",
+   "location": "Brooklyn, NY (Rent the Runway HQ)",
+   "label": "not fit",
+   "note": "General business management; requires 10+ years.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'General Manager, Subscription Business'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Us: Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy way to feel their best every day. As the ultimate des… | About You: 10+ years of experience in strategy, operations, product, or general management roles within e-commerce, subscription, retail, or consumer-facing businesses. | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Exclusive employee subscription and rental discounts - to ensure you experience the magic of renting the runway (and give us valued feedback!). | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K12",
+   "key": "greenhouse:renttherunway:8496208",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "HR Business Partner",
+   "location": "Secaucus, NJ",
+   "label": "not fit",
+   "note": "Human resources; requires 5+ years and people management experience.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'HR Business Partner'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Us: Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy way to feel their best every day. As the ultimate des… | Partner with senior leadership to drive performance management at all levels of the organization Ensure consistent policy implementation and adherence Facilitate, partner as necessary and use sound judgement to resolve employee relation concerns Partners with operations leadership in the development of engagement action plans based on their Employee Engagement Survey results in alignment with company goals About You: Bachelor’s Degree in HR, Business or related field; advanced HR degree preferred At least 5 years in a dedicated HR role with at least 2 years of HR people management experience The ability to manage multiple priorities simultaneously - orientated on results Experience with rapid and complex changing work environment and high-volume workload is a must Experience interpreting and applying HR policies, procedures, programs and processes Passion for innovative HR solutions and process improvement A strong solution focus and be comfortable working in an environment which demands strong deliverables along with the ability to identify problems and drive appropriate resolutions Previous experience training management level Experience in a manufacturing or warehouse environment Excellent problem solver with a proven track record of driving results Outstanding interpersonal, oral, and written communication skills Excellent computer skills including Microsoft Office Products, Internet navigation, HRIS systems Able to create, analyze, report and manipulate data as it relates to HR metrics Bilingual in Spanish required Benefits: At Rent the Runway, we’re committed to the wellbeing of our employees, and aim to create a workplace that fosters both personal and professional growth. | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Exclusive employee subscription and rental discounts - to ensure you experience the magic of renting the runway (and give us valued feedback!). | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K13",
+   "key": "greenhouse:instacart:8487516",
+   "group": "B",
+   "company": "Instacart",
+   "title": "Senior Product Manager - Persistent Agents, Platform",
+   "location": "United States - Remote",
+   "label": "not fit",
+   "note": "Senior product management with required PM skills; LLM evaluation overlap does not change the primary function.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Product Manager - Persistent Agents, Platform'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t…"
+  },
+  {
+   "kit_id": "K14",
+   "key": "greenhouse:instacart:8458414",
+   "group": "C",
+   "company": "Instacart",
+   "title": "Engineering Manager - Data Infrastructure, Data Foundations / Data Governance Team",
+   "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+   "label": "not fit",
+   "note": "Canada-only; people management and 6+ years of engineering experience.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "location",
+   "checks": [
+    "location",
+    "filter"
+   ],
+   "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F2",
+    "reason": "F2 [title]: excluded word 'Manager' in 'Engineering Manager - Data Infrastructure, Data Foundations / Data Governance Team'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t… | About You Minimum Qualifications 6+ years of software engineering experience, including 2+ years of people management leading engineers who build and operate data infrastructure or distributed systems at production scale."
+  },
+  {
+   "kit_id": "K15",
+   "key": "greenhouse:instacart:8403432",
+   "group": "C",
+   "company": "Instacart",
+   "title": "Applied Scientist II - Advertiser Optimization",
+   "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+   "label": "not fit",
+   "note": "Relevant applied science role with 2+ years, but Canada-only.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "location",
+   "checks": [
+    "location",
+    "filter"
+   ],
+   "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F3",
+    "reason": "F3 [location.name]: no US part in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t… | Preferred Qualifications 2+ years of software engineering experience, particularly in applying quantitative methods to production systems."
+  },
+  {
+   "kit_id": "K16",
+   "key": "greenhouse:renttherunway:7008461",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Facilities Technician",
+   "location": "Arlington, TX",
+   "label": "not fit",
+   "note": "Facilities maintenance and skilled trades, not data/ML.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Facilities Technician'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy way to feel their best every day. As the ultimate destination f… | climbing ladders), reaching, bending, push/pull bins, repetitive wrist movement, be stationary, mobile or physically active for entirety of the shift Work under pressure while meeting immediate goals, deadlines, standards and expectations Comply and meet standard operating procedures Accountable for personal time and attendance Communicate and cooperate with team members and leadership Take on additional duties as assigned by leadership Responsible for maintaining safety guidelines, cleanliness and security standards Restock supplies as needed Identify and surface issues to leadership in a timely fashion Qualifications 1 year of trade experience in one or more of the following areas: plumbing, electrical, refrigeration, HVAC, or electrical controls Shifts Available: Sun - Wed and Tues - Fri 6:30am-5:00pm; Mon - Thurs 2:00pm-12:30am Ability to lift a maximum of 50 lbs based on needs of the role Intermediate computer skills (eg. | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Exclusive employee subscription and rental discounts - to ensure you experience the magic of renting the runway (and give us valued feedback!). | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K17",
+   "key": "greenhouse:renttherunway:8226425",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Senior Engineer, Warehouse Automation and Controls",
+   "location": "Arlington, TX; Secaucus, NJ",
+   "label": "not fit",
+   "note": "Industrial controls and warehouse automation; requires 8+ years.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Engineer, Warehouse Automation and Controls'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "About Us: Rent the Runway (RTR) is transforming the way we get dressed by pioneering the world’s first Closet in the Cloud. Founded in 2009, RTR has disrupted the $2.4 trillion fashion industry by inspiring women with a more joyful, sustainable and financially-savvy way to feel their best every day. As the ultimate des… | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Exclusive employee subscription and rental discounts - to ensure you experience the magic of renting the runway (and give us valued feedback!). | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  },
+  {
+   "kit_id": "K18",
+   "key": "greenhouse:instacart:8485166",
+   "group": "B",
+   "company": "Instacart",
+   "title": "Senior Forward Deploy Engineer",
+   "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+   "label": "not fit",
+   "note": "Canada-only; requires 6+ years of software engineering.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "location",
+   "checks": [
+    "location",
+    "filter"
+   ],
+   "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Forward Deploy Engineer'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t… | 6+ years of professional software engineering experience, including prior experience in a Senior Software Engineer role. | For Senior II: 8+ years of experience, a track record as the technical DRI for cross-team or cross-domain workstreams, and experience defining program-level metrics and governance and mentoring engineers beyond your immediate team."
+  },
+  {
+   "kit_id": "K19",
+   "key": "greenhouse:instacart:8477620",
+   "group": "B",
+   "company": "Instacart",
+   "title": "Senior Product Manager - Retailer Growth Platform",
+   "location": "Canada - Remote (ON, AB, BC, or NS Only)",
+   "label": "not fit",
+   "note": "Canada-only; product management requiring 6+ years.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "location",
+   "checks": [
+    "location",
+    "filter"
+   ],
+   "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Senior Product Manager - Retailer Growth Platform'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "We're transforming the grocery industry At Instacart, we invite the world to share love through food because we believe everyone should have access to the food they love and more time to enjoy it together. Where others see a simple need for grocery delivery, we see exciting complexity and endless opportunity to serve t… | About You Minimum Qualifications 6+ years of product management experience, including ownership of platform, B2B, or growth products with measurable impact."
+  },
+  {
+   "kit_id": "K20",
+   "key": "greenhouse:renttherunway:7939361",
+   "group": "A",
+   "company": "Rent the Runway",
+   "title": "Facilities Technician 1",
+   "location": "Secaucus, NJ",
+   "label": "not fit",
+   "note": "Mechanical facilities maintenance and repair, not data/ML.",
+   "expected": "skip",
+   "outcome": "skip",
+   "check": "filter",
+   "checks": [
+    "filter"
+   ],
+   "reason": "FILTER v2 rejected it (F1)",
+   "filter": {
+    "verdict": "reject",
+    "rule": "F1",
+    "reason": "F1 [title]: no role word in 'Facilities Technician 1'",
+    "skills_found": [],
+    "practices_found": []
+   },
+   "agrees": true,
+   "excerpt": "Facilities Technician 1 About the Job: Maintain, install, and repair facility equipment and automation equipment within the Dream Fulfillment Center (DFC), with some oversight for more complex work assignments. What You’ll Do: Diagnose and perform preventive maintenance/repairs to powered industrial equipment and conve… | Required Special Certifications or Technical Skills: Computer proficiency to input work performed, identify work assignments, and use email Proficient use of conveyor control systems software Ability to operate all powered equipment in the facility to include yard trucks, forklifts, and maintenance vehicles Required Experience: 3+ years of related experience in a similar role Experience in diagnostic and troubleshooting as well as repairs on mechanical equipment Other: Accurately interpret drawings, blueprints and technical manuals in paper or electronic format Ability to work independently and as part of a team to complete assignments Effective written and verbal communication skills to fully understand and explain related issues Effectively manages time to meet all specified deadlines as well as respond to urgent matters to minimize downtime to the operation Flexibility to work overtime, off-shifts and weekend work as needed to support the operation and/or complete project work Preferred Education: High school education or equivalent preferred; additional related training is a plus Ability to troubleshoot electrical control systems and PLCs Ability to configure and program PLCs Ability to MIG and Stick Weld and use tools/equipment effectively and safely Physical Requirements: Frequent lifting and carrying of tools and/or product weighing 5 to 60 pounds Frequent pushing or pulling of material and/or equipment Frequent standing when working and when driving powered industrial equipment Frequent walking, primarily in the warehouse Frequent reaching, bending, stooping, kneeling and twisting Occasional sitting to perform office tasks and review and enter data in computer Repetitive motion and substantial movement of the wrists, hands and/or fingers Work Environment: Exposure to extreme temperatures dependent on external climate and proximity to dock doors/exits Moderate noise level from DFC conveyor/sortation system, powered industrial equipment and use of hand tools/equipment Occasional vibration if/when operating powered industrial equipment Will regularly be exposed to the usual lubricants and cleaning agents required for performing normal preventative maintenance. | Paid Sabbatical after 5 years of continuous service - Unplug, recharge, and have some fun! Exclusive employee subscription and rental discounts - to ensure you experience the magic of renting the runway (and give us valued feedback!). | In accordance with applicable law, we prohibit discrimination against any applicant or employee based on any legally-recognized basis, including, but not limited to: race, color, religion, sex (including pregnancy, lactation, childbirth or related medical conditions), sexual orientation, gender identity, age (40 and over), national origin or ancestry, citizenship status, physical or mental disability, genetic information (including testing and characteristics), veteran status, uniformed service member status or any other status protected by federal, state or local law."
+  }
+ ],
+ "disagreements": [],
+ "by_group": {
+  "A": {
+   "total": 10,
+   "agree": 10
+  },
+  "B": {
+   "total": 6,
+   "agree": 6
+  },
+  "C": {
+   "total": 4,
+   "agree": 4
+  }
+ },
+ "guess": {
+  "disagreements": 2,
+  "of": 20,
+  "actual": 0
+ },
+ "known_fits": [
+  {
+   "key": "greenhouse:faire:8396231002",
+   "title": "Strategy & Analytics Senior Lead - Multiple Openings",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8610263002",
+   "title": "Senior Applied AI/ML Scientist - Compass ",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "gone",
+   "outcome": "skip",
+   "check": "liveness",
+   "reason": "dead: the saved per-job check returned HTTP 404",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8618124002",
+   "title": "Senior Applied ML/AI Scientist - Search",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8660923002",
+   "title": "Senior Applied ML/AI Scientist - Search",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8801507002",
+   "title": "Senior Applied AI/ML Scientist - Brand Growth",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8804205002",
+   "title": "Senior Product Analytics Engineer - Ads",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8806617002",
+   "title": "Staff Data Infrastructure Engineer",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "unconfirmed",
+   "outcome": "skip",
+   "check": "liveness",
+   "reason": "not verifiably live: memory status is 'unconfirmed'",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8828560002",
+   "title": "Senior Finance Analytics Engineer",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8831888002",
+   "title": "Senior Applied AI/ML Scientist - Listing Quality",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8832899002",
+   "title": "Senior Applied AI/ML Scientist - Retailer Growth",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8833031002",
+   "title": "Senior Analytics Engineer - Retailer Growth",
+   "source": "JS3 audit: my_relevant=yes; E11 (JS5 evaluation, expected keep)",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8845103002",
+   "title": "Senior Applied AI/ML Scientist - Marketplace Quality",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8856357002",
+   "title": "Senior Applied AI/ML Scientist - Search Ranking",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:8923085002",
+   "title": "Strategy & Operations Senior Lead",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "skip",
+   "check": "filter",
+   "reason": "FILTER v2 rejected it (F1)",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:instacart:7778693",
+   "title": "Staff Software Engineer,  Data Governance & Foundations",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:instacart:7793089",
+   "title": "Senior Machine Learning Engineer, Operations Research",
+   "source": "JS3 audit: my_relevant=yes; E12 (JS5 evaluation, expected keep)",
+   "memory_status": "live",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:instacart:8234282",
+   "title": "Senior Software Engineer II - Ads Quality ",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "unconfirmed",
+   "outcome": "skip",
+   "check": "liveness",
+   "reason": "not verifiably live: memory status is 'unconfirmed'",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:instacart:8302177",
+   "title": "Insights Manager II, Retail Insights",
+   "source": "JS3 audit: my_relevant=yes",
+   "memory_status": "unconfirmed",
+   "outcome": "skip",
+   "check": "liveness",
+   "reason": "not verifiably live: memory status is 'unconfirmed'",
+   "label": "development/known (not held-out)"
+  },
+  {
+   "key": "greenhouse:faire:9003",
+   "title": "Data Scientist",
+   "source": "DELIBERATE-FAILURES F4",
+   "outcome": "keep",
+   "check": null,
+   "reason": "no skip check applied",
+   "label": "CONSTRUCTED genuine fit (not held-out)"
+  }
+ ]
+}

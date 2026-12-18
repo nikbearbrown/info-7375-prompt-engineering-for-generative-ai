@@ -1,0 +1,80 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:faire:8957560002"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "in the independent recount",
+      "rule": "NEW-recount",
+      "run_id": "2026-11-29-r1-live",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "new",
+      "value": true,
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "San Francisco, CA"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "'San Francisco, CA' is in location.name",
+      "rule": "LOC-substring",
+      "run_id": "2026-11-29-r1-live",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "location",
+      "value": "San Francisco, CA",
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+      "rule": "SP-benefit-sense",
+      "run_id": "2026-11-29-r1-live",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "sponsorship",
+      "value": "offered",
+      "verdict": "contradicted",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "$211,000 to $290,500"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "USD 211,000–290,500",
+      "rule": "PAY-reparse",
+      "run_id": "2026-11-29-r1-live",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "pay",
+      "value": {
+        "currency": "USD",
+        "max": 290500.0,
+        "min": 211000.0
+      },
+      "verdict": "verified",
+      "worker": "W-GH"
+    }
+  ],
+  "new_check": {
+    "reason": "diff and independent recount agree on 45 new IDs",
+    "rule": "NEW-recount",
+    "verdict": "verified"
+  }
+}

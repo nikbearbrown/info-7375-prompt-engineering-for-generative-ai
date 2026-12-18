@@ -1,0 +1,92 @@
+{
+  "frozen": "2026-12-17",
+  "decided_by": "Nishant U",
+  "seed": 20261217,
+  "data_title": {
+    "source": "experiment/make_split.py DATA_TITLE",
+    "pattern": "(?<!\\w)(data|analytics|analyst|scientist|machine learning|ML)(?!\\w)",
+    "ignorecase": true
+  },
+  "captures": {
+    "C1": {
+      "purpose": null,
+      "boards": [
+        [
+          "greenhouse",
+          "faire"
+        ],
+        [
+          "greenhouse",
+          "instacart"
+        ],
+        [
+          "ashby",
+          "poshmark"
+        ]
+      ]
+    },
+    "C2": {
+      "purpose": "heldout-transfer",
+      "boards": [
+        [
+          "greenhouse",
+          "stitchfix"
+        ],
+        [
+          "greenhouse",
+          "renttherunway"
+        ]
+      ]
+    }
+  },
+  "memory_baseline": {
+    "path": "memory/memory.json",
+    "sha256": "6ce9b673e619bdce982d0d6ed057d324cf26b81fef1f2862bdb67b6316a23f2b",
+    "version": 8,
+    "latest_first_seen": "2026-12-12T15:31:07+00:00"
+  },
+  "groups": {
+    "A": {
+      "rule": "every job listed by C2 (stitchfix and renttherunway combined)",
+      "size": 10
+    },
+    "B": {
+      "rule": "listed by C1 and not a key in the baseline memory (any status)",
+      "size": 6,
+      "draw_only_if_more": true
+    },
+    "C": {
+      "rule": "a key in heldout/pool_c.json that is also listed by C1",
+      "size": 4,
+      "pool": {
+        "path": "heldout/pool_c.json",
+        "sha256": "f073895e8fe780cf61dde613c7f3d3e29d943d5221167988dd1ff9df04e2289a",
+        "count": 9
+      }
+    }
+  },
+  "label_to_verdict": {
+    "fit": "keep",
+    "fit, sponsorship not stated": "keep",
+    "not fit": "skip",
+    "unknown": "defer"
+  },
+  "company_names": {
+    "faire": "Faire",
+    "instacart": "Instacart",
+    "poshmark": "Poshmark",
+    "stitchfix": "Stitch Fix",
+    "renttherunway": "Rent the Runway"
+  },
+  "amended": "2026-12-17, after capture C1/C2 (23:46 UTC) and before any labeling (Nishant U): 20 postings, no top-ups",
+  "no_top_up": true,
+  "kit": {
+    "dir": "heldout/kit-20",
+    "sealed": "heldout/sealed/mapping-20.json",
+    "answer_columns": [
+      "kit_id",
+      "label",
+      "note"
+    ]
+  }
+}

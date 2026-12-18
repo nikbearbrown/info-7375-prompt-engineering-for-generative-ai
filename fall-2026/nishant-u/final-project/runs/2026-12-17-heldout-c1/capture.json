@@ -1,0 +1,89 @@
+{
+ "capture": "C1",
+ "run_id": "2026-12-17-heldout-c1",
+ "purpose": null,
+ "started_at": "2026-12-17T23:46:51+00:00",
+ "finished_at": "2026-12-17T23:46:52+00:00",
+ "rules_sha256": "00f88f262548404c820de749d502479db687e7ad4dbd5917ef4a3d5e1128ae9d",
+ "budgets_sha256": "b143e6e93ae596d920200c7b4221036469b7c1a70f8af4793527cb642cbcebbf",
+ "budget": {
+  "requests_used": 3,
+  "used_by": {
+   "W-GH": 2,
+   "W-ASHBY": 1
+  },
+  "by_kind": {
+   "W-GH": {
+    "list": 2,
+    "check": 0,
+    "retry": 0
+   },
+   "W-ASHBY": {
+    "list": 1,
+    "check": 0,
+    "retry": 0
+   }
+  },
+  "elapsed_seconds": 0.875
+ },
+ "boards": [
+  {
+   "system": "greenhouse",
+   "board": "faire",
+   "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+   "worker": "W-GH",
+   "attempts": [
+    {
+     "status": 200,
+     "at": "2026-12-17T23:46:52+00:00"
+    }
+   ],
+   "status": 200,
+   "parsed": true,
+   "jobs": 64,
+   "body": "raw/01-greenhouse-faire.body",
+   "emails_removed": 0,
+   "sha256": "5e3d3cc8cd5112918dcccef9e7f48695117e3bccff1425ad9060ea8037c925ad"
+  },
+  {
+   "system": "greenhouse",
+   "board": "instacart",
+   "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+   "worker": "W-GH",
+   "attempts": [
+    {
+     "status": 200,
+     "at": "2026-12-17T23:46:52+00:00"
+    }
+   ],
+   "status": 200,
+   "parsed": true,
+   "jobs": 90,
+   "body": "raw/02-greenhouse-instacart.body",
+   "emails_removed": 0,
+   "sha256": "91507f2a342bcf08734f312437c78e16445ca49e8ea6fde5a87b0e2f82a770a5"
+  },
+  {
+   "system": "ashby",
+   "board": "poshmark",
+   "url": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+   "worker": "W-ASHBY",
+   "attempts": [
+    {
+     "status": 200,
+     "at": "2026-12-17T23:46:52+00:00"
+    }
+   ],
+   "status": 200,
+   "parsed": true,
+   "jobs": 29,
+   "body": "raw/03-ashby-poshmark.body",
+   "emails_removed": 0,
+   "sha256": "f72ef686baaafd6f29f5eb735ce1888e9f73f7686a50225fd86379edb6fa7719"
+  }
+ ],
+ "state_unchanged": {
+  "memory/memory.json": "6ce9b673e619bdce982d0d6ed057d324cf26b81fef1f2862bdb67b6316a23f2b",
+  "notes/notes.jsonl": "b07c27e92dcc4b46471c56066725749b20fc65166344bac30a93feaa7820f3ba"
+ }
+}
