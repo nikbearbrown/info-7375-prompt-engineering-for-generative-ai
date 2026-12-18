@@ -170,7 +170,8 @@ you mean to send requests to the boards.
 **Did not run (yet):**
 - A real closure caught live: no approved posting had closed, so the refusal exists only SIMULATED.
 - A stranger run.
-- The demo recording (script: [DEMO-SCRIPT.md](DEMO-SCRIPT.md)).
+- *(The demo recording was listed here as not run. It was recorded on 2026-12-18 (4:05); link, filename and
+  SHA-256 in [DEMO-SCRIPT.md](DEMO-SCRIPT.md) and the table below.)*
 - *(The final-project audit review was listed here as not run. It ran on 2026-12-18 after Nishant U's
   predictions (`b2ab7d50`): [packet/audit-note.md](packet/audit-note.md#final-project-audit-2026-12-18). Revised 2026-12-18 (final audit B5, Nishant U's verdict: genuine, revise).)*
 - No live **run** (`agent5 run --live`) since 2026-12-12, so memory is still at version 8. Live GETs did go
@@ -189,7 +190,7 @@ you mean to send requests to the boards.
 | Deliberate failures | [DELIBERATE-FAILURES.md](DELIBERATE-FAILURES.md) |
 | Controlled failure | [CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md) (ran 2026-12-18; real trigger approved, failure shown SIMULATED; *Revised 2026-12-18 (final audit B1, Nishant U's verdict: genuine, revise). Before: "(not yet run)"*); JS5's: [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md) |
 | Stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) |
-| Demo | [DEMO-SCRIPT.md](DEMO-SCRIPT.md); recording, link, filename and SHA-256: **TO BE ADDED BY NISHANT** |
+| Demo | [DEMO-SCRIPT.md](DEMO-SCRIPT.md); recording [Upadhyay_Nishant_INFO7375_FinalProject_demo.mp4](https://1drv.ms/v/c/2e64315a14d61ea9/IQDAbYDF2_U5S4IfpSVnLQVSAdYqdEsC9UONcR4oemS-dPc?e=SaWGRd) (OneDrive, anyone with the link can view; not in GitHub), 4:05, SHA-256 `921b45ecaf706127abdb06311b9ecf12e092d726730a84c62a3c25f0320309ba` |
 | SOURCES.md / FRICTIONAL.md | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
 | Redaction record | [REDACTION.md](REDACTION.md) |
 

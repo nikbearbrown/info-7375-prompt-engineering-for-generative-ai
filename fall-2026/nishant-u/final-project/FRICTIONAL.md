@@ -152,6 +152,20 @@ facts only; the three reflections are Nishant U's words, as marked.
   ([CONTROLLED-FAILURE-FINAL.md](CONTROLLED-FAILURE-FINAL.md#results-written-after-the-trigger)).
 - **Reflection:** "My prediction was wrong, and the real failure had to be simulated." (Nishant U, 2026-12-18)
 
+## 2026-12-18 — Personal UI details were blurred in the demo recording (fact entry)
+- **Facts:** the first take (6:16) was over the 5-minute limit and was not used. The second take (4:05) showed
+  personal UI details: the Chrome bookmarks bar and profile picture during the review-page scene (1:28–2:29),
+  a VS Code tab tooltip with the local file path (about 2:31–2:32), and the WhatsApp taskbar icon with an unread
+  badge (whole video). At Nishant U's request, Claude Code made a copy with ffmpeg that blurs those regions:
+  - the bookmarks bar and the profile picture, 1:28–2:30;
+  - the whole frame, 2:30.4–2:33.2;
+  - the WhatsApp icon, for the whole video.
+
+  Audio and length are unchanged (4:05); nothing was cut. The blurred copy is
+  `Upadhyay_Nishant_INFO7375_FinalProject_demo.mp4` (26,246,711 bytes, SHA-256
+  `921b45ecaf706127abdb06311b9ecf12e092d726730a84c62a3c25f0320309ba`), kept outside the repo. The unblurred
+  original was deleted.
+
 ## What I accepted, modified or rejected from Claude in the final project
 *Drafted by Claude Code on 2026-12-18 from the records, at Nishant U's request.*
 

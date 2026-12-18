@@ -8,8 +8,9 @@ Rules for the recording: show only what ran. Anything in [brackets] is a placeho
 result before recording. If a part is SIMULATED, say so out loud and keep the label on screen. Run
 everything from `fall-2026/nishant-u/final-project` in a scratch root unless the step says otherwise.
 
-Recording details, to add after recording: **filename, link and SHA-256: TO BE ADDED BY NISHANT** (keep the
-MP4 out of GitHub).
+Recording (Nishant U, 2026-12-18): [Upadhyay_Nishant_INFO7375_FinalProject_demo.mp4](https://1drv.ms/v/c/2e64315a14d61ea9/IQDAbYDF2_U5S4IfpSVnLQVSAdYqdEsC9UONcR4oemS-dPc?e=SaWGRd) (OneDrive, anyone with the link can view), duration 4:05,
+SHA-256 `921b45ecaf706127abdb06311b9ecf12e092d726730a84c62a3c25f0320309ba`. The MP4 is not in GitHub. Personal UI details were blurred after recording
+([FRICTIONAL.md](FRICTIONAL.md)).
 
 ---
 
