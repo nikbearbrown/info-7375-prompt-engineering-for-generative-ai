@@ -3,6 +3,8 @@
 # (commit 53609c5d). Milestone 1: replay mode only.
 # Live mode wired by Claude Code (Opus 5.5) on 2026-12-17 from packet/PLAN.md sections 3, 8.9 and 8.15 and
 # tests/test_loop_live.py (commit 7aff12fd).
+# Changed by Claude Code (Opus 5.5) on 2026-12-18 (independent audit finding 2, PLAN.md 8.7, tests/
+# test_conflict_release.py, commit 275c5668): end-of-run review proposals for blocked inputs without one.
 """The agent loop: Observe, Retrieve, Decide, Check, Record, queue for human review, Stop.
 
 The loop never makes a gate decision: it only writes review proposals, which the owner reviews separately
@@ -11,7 +13,7 @@ after the run (GATES.md section 1). Reference labels are never part of its confi
 Run directory (ACTION-SURFACE section 2), runs_root/run_id/:
     state/      versioned run state (agent/state.py)
     evidence/   one sealed pre-gate record per processed input, written once
-    review/     one review proposal per referred input
+    review/     one review proposal per referred input, and per blocked input (end-of-run conflict, 8.7)
     receipts/   gate receipts (written only by the owner's review, never by this loop)
     logs/       conflicts.json (end-of-run duplicate attributions) and stop.json
     PAUSE       created by the owner to pause between employers (section 8.8)
@@ -35,6 +37,7 @@ MODE_KEYS = {"replay": ("responses_dir", "responses_manifest_sha256"),
 PAUSE_FILE = "PAUSE"
 INVALID_MODEL_RESPONSE = "invalid_model_response"
 CHECK_FAILED = "check_failed"
+END_OF_RUN_CONFLICT = "end_of_run_conflict"
 INTENDED_ACTION = "Accept the reviewed evidence for local use only."
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
@@ -205,9 +208,29 @@ class _Run:
                 "dataset_sha256": self.config["slim_sha256"], "intended_action": INTENDED_ACTION,
                 "evidence_sha256": evidence_sha256}
 
+    def _conflict_proposals(self, records, conflicts):
+        """PLAN.md 8.7: a review proposal for every blocked input that has none; return their input IDs.
+
+        Only the proposal is new: the sealed evidence and its pre-gate classification are read, never changed.
+        """
+        created = []
+        for input_id in sorted({i for c in conflicts for i in c["input_ids"]}):
+            if (self.run_dir / "review" / f"{input_id}.json").exists():
+                continue
+            data = (self.run_dir / "evidence" / f"{input_id}.json").read_bytes()
+            proposal = self._proposal(records[input_id], hashlib.sha256(data).hexdigest())
+            shared = "; ".join(f"{c['case_number']} (inputs {', '.join(c['input_ids'])})"
+                               for c in conflicts if input_id in c["input_ids"])
+            proposal.update(referral_reasons=[END_OF_RUN_CONFLICT],
+                            uncertainty=f"Blocked from release by an end-of-run duplicate conflict: {shared}.")
+            self._write_new(f"review/{input_id}.json",
+                            (json.dumps(proposal, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode())
+            created.append(input_id)
+        return created
+
     def finish(self, stop_reason, error=None):
         """End-of-run duplicate check (not on pause), stop record and final state (PLAN.md section 5, Stop)."""
-        conflicts, blocked, referred = [], [], []
+        conflicts, blocked, referred, conflict_reviews = [], [], [], []
         try:
             records = {i: self._evidence(i) for i in self.processed}
         except (OSError, ValueError) as unreadable:  # e.g. evidence/ replaced by a link: the run stops anyway
@@ -216,12 +239,16 @@ class _Run:
             conflicts = checks.check_run({i: r["decide"]["case_numbers"] for i, r in records.items()})
             blocked = sorted({i for c in conflicts for i in c["input_ids"]})
             self._write_log("conflicts.json", conflicts)
+            try:
+                conflict_reviews = self._conflict_proposals(records, conflicts)
+            except (policy.PolicyError, OSError) as unwritable:
+                error = error or unwritable
         referred = [i for i, r in records.items() if r["referred"]]
         usage = self.pol.usage()
         status = "paused" if stop_reason == "paused" else "stopped"
         self._write_log("stop.json", {"run_id": self.run_id, "status": status, "stop_reason": stop_reason,
                                       "processed_count": len(self.processed), "usage": usage,
-                                      "outstanding_reviews": referred, "conflicts": conflicts,
+                                      "outstanding_reviews": referred + conflict_reviews, "conflicts": conflicts,
                                       "blocked": blocked, "error": None if error is None else str(error),
                                       "stopped_at": utc_now()})
         self._commit(status=status, stop_reason=stop_reason, processed=self.processed, usage=usage)

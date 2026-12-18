@@ -1,5 +1,7 @@
 # Adapted by Claude Code (Opus 5.5) on 2026-12-16 from JS5 agent/gate.py (branch js5-gate-register-run-swathi-e,
 # commit 651b1c2a; see PROVENANCE.md) to packet/GATES.md (commit 465736c7) and tests/test_gates.py (commit ed737834).
+# Changed by Claude Code (Opus 5.5) on 2026-12-18 (independent audit finding 2, PLAN.md 8.7, tests/
+# test_conflict_release.py, commit 275c5668): authorized_for_use enforces end-of-run conflict blocks.
 """Final project human gate: proposal fingerprint, owner decisions (APPROVE, REFUSE, DEFER) and persistent receipts.
 
 Reused from JS5: canonical JSON + SHA-256 fingerprint, owner-only and fingerprint-match checks, actual-clock UTC
@@ -270,6 +272,31 @@ def check_integrity(store):
     return {"ok": not problems, "problems": problems}
 
 
+def _conflict_reasons(store, proposal):
+    """PLAN.md 8.7: reasons that block release because of the run's end-of-run duplicate conflicts.
+
+    A managed run (state/run-state.json, written by agent/loop.py) releases nothing until it has stopped and
+    written logs/conflicts.json; an input listed in a conflict is never released. A standalone receipt store
+    has no run state and no conflict check, so nothing is added (see evaluation/POST-FREEZE-CHANGES.md).
+    """
+    run_state = store.run_dir / "state" / "run-state.json"
+    conflicts_log = store.run_dir / "logs" / "conflicts.json"
+    if not run_state.exists():
+        return []
+    try:
+        status = json.loads(run_state.read_text(encoding="utf-8")).get("status")
+    except (OSError, ValueError, AttributeError):
+        return ["conflict_check_pending: the run state cannot be read"]
+    if status != "stopped" or not conflicts_log.exists():
+        return ["conflict_check_pending: the run has not completed its end-of-run conflict check"]
+    try:
+        conflicts = json.loads(conflicts_log.read_text(encoding="utf-8"))
+        cases = [c["case_number"] for c in conflicts if proposal.get("input_id") in c["input_ids"]]
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return ["conflict_log_unreadable: logs/conflicts.json cannot be read"]
+    return [f"duplicate_conflict: case {case} is cited by more than one input in this run" for case in cases]
+
+
 def authorized_for_use(store, proposal, real_run=False):
     """True only with intact receipts, a passed independent check and an APPROVE for this exact proposal.
 
@@ -279,6 +306,7 @@ def authorized_for_use(store, proposal, real_run=False):
     reasons = list(check_integrity(store)["problems"])
     if (proposal.get("validation") or {}).get("passed") is not True:
         reasons.append("validation_failed: a failed independent check cannot be released")
+    reasons += _conflict_reasons(store, proposal)
     if real_run:
         ignored = [r for r in _intact_receipts(store, proposal) if r.get("decision_source") != "human"]
         if ignored:

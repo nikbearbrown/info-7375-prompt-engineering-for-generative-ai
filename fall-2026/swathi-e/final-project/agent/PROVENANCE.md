@@ -140,3 +140,16 @@ no test file was changed.
   the policy counts live model calls as before; a LiveRefused during a run stops it with
   validation_failure. No real claude -p call was made (fake runner in the tests).
   SHA-256: `bb4eb7465514862cde2d717c2b688c0861b148ea74672486ad6b4ac24c5b6380`.
+
+## Post-freeze change: end-of-run conflict blocks (2026-12-18)
+
+Changed by Claude Code (Opus 5.5) after the implementation freeze, for independent audit finding 2
+(packet/PLAN.md 8.7), to the regression tests in tests/test_conflict_release.py (commit `275c5668`);
+no existing test was changed. Recorded in evaluation/POST-FREEZE-CHANGES.md.
+
+- `agent/loop.py`: every blocked input without a review proposal receives one at the end of the run
+  (referral reason `end_of_run_conflict`); sealed evidence is only read. SHA-256:
+  `f3073e666a9f68e29d3c8990ef6715991bf675a7dc6d4f8dd528bf184a1a2603`.
+- `agent/gate.py`: `authorized_for_use` refuses an input listed in `logs/conflicts.json`, a managed run
+  that has not completed its end-of-run conflict check, and an unreadable conflict log. Standalone
+  receipt stores are unchanged. SHA-256: `204b27f57b3c82267756f5e6d9084e29318858d15421fd188ffb99a9c0f37e4e`.
