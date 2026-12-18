@@ -164,3 +164,27 @@ the following corrections and clarifications apply:
   packet-specific rules live in separate documents.
 
 All other expected outcomes remain unchanged.
+
+## Amendment 2 — 2026-12-17, after reviewing the Build 6 plan
+
+- V6: "nothing written" becomes check 12 of verify itself.
+  It compares the project tree and file hashes before and after
+  the checks. Any difference is reported as a failure.
+- The existing test_K3 changes its two fingerprint prompt
+  assertions from "proposal's" to "packet's" and removes the
+  blank answer to the skipped posting question. What K3 tests
+  remains unchanged.
+- V10: a packet refusal records no posting answer in its detail.
+  The packet already identifies the one posting; the command
+  must not invent an answer I did not type.
+- V8: the fingerprint prompt says "packet's" for approve,
+  refuse and withdraw when the file is a packet.
+  The wording for proposals remains unchanged.
+- V7: the temporary test copy excludes vault/ and
+  eval/judge_replies/. Tests must not depend on the real sealed
+  data or saved judge replies.
+- V1: the approvals.tsv format check checks for nine columns
+  per line only. JSON validation is outside its scope.
+
+These decisions are recorded before Build 6 starts.
+All other expected outcomes remain unchanged.
