@@ -42,6 +42,12 @@ WALL_CLOCK = 60 * 60
 SEEDS = (25, 99)
 SEARCH_VERSION = 2          # how search_docs splits words (tools.tokens); each run records the version it used
 HELDOUT_BEFORE_GATE = "yellow-2026-10"
+# The tables a run can be on (CONTRACT.md section 16). Green is the transfer test: its own development sample and docs,
+# and no held-out set scored before its gate (green October is scored only after approval).
+TABLES = {"yellow": {"dev_clean": ROOT / "data" / "clean.parquet", "docs_index": DOCS_INDEX,
+                     "heldout_before_gate": HELDOUT_BEFORE_GATE},
+          "green": {"dev_clean": ROOT / "data" / "green" / "clean.parquet",
+                    "docs_index": ROOT / "docs_index" / "green" / "chunks.json", "heldout_before_gate": None}}
 # Ethan's, never an agent's (CONTRACT.md section 15): the contract, the scorer, the code policy, the pass line and budget
 # (this file and tools.py), the plan check and its thresholds (exam.py), and the frozen sets' manifest. Their hashes are
 # taken when a run starts and again when it stops; any change makes the run an error.
@@ -347,20 +353,22 @@ def _prompt(run_dir, role, rnd, text):
 
 
 def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds=MAX_ROUNDS, session_fn=None,
-         mode="live", replay_from=None, runs_dir=None, heldout_dir=None, search_version=None):
+         mode="live", replay_from=None, runs_dir=None, heldout_dir=None, search_version=None, table="yellow"):
     """One run. session_fn replaces the Claude call (fixture replay); everything else is the same code."""
     from datasentry.score import score
     if max_rounds > MAX_ROUNDS:
         raise ValueError(f"the contract allows at most {MAX_ROUNDS} writer rounds per run, not {max_rounds}")
     sess = session_fn or _session
-    dev_clean = Path(dev_clean or ROOT / "data" / "clean.parquet").absolute()
-    docs_index = Path(docs_index or DOCS_INDEX).absolute()
+    if table not in TABLES:
+        raise ValueError(f"unknown table {table!r}; the tables are {', '.join(TABLES)}")
+    dev_clean = Path(dev_clean or TABLES[table]["dev_clean"]).absolute()
+    docs_index = Path(docs_index or TABLES[table]["docs_index"]).absolute()
     stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
     run_dir = Path(runs_dir or ROOT / "runs").absolute() / (stamp + (f"_{label}" if label else "") + ("_ablation" if ablation else ""))
     run_dir.mkdir(parents=True)
     schema = {c: str(t) for c, t in pd.read_parquet(dev_clean).dtypes.items()}
     started = time.time()
-    state = {"run_id": run_dir.name, "mode": mode, "replayed_from": replay_from,
+    state = {"run_id": run_dir.name, "table": table, "mode": mode, "replayed_from": replay_from,
              "started": dt.datetime.now().isoformat(timespec="seconds"), "ablation": ablation,
              "models": MODEL, "contract_sha256": _sha(ROOT / "CONTRACT.md"),
              "dev_clean": (str(dev_clean.resolve().relative_to(ROOT)) if dev_clean.resolve().is_relative_to(ROOT)
@@ -439,7 +447,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
         stop, why = decide(rnd, max_rounds, s[25], s[99], flags)
         _save(run_dir, state)
         if stop:
-            if why == "pass line met":
+            if why == "pass line met" and TABLES[table]["heldout_before_gate"]:
                 hs = score(rdir / "checks.py", heldout / "clean.parquet", heldout / "planted")
                 (run_dir / f"heldout-{HELDOUT_BEFORE_GATE}.json").write_text(json.dumps(hs, indent=1, default=str) + "\n")
                 state["heldout_before_gate"] = {"set": HELDOUT_BEFORE_GATE, "caught": f"{hs['caught']}/{hs['total']}",
@@ -452,6 +460,8 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
 def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--label")
+    ap.add_argument("--table", choices=sorted(TABLES), default="yellow",
+                    help="green: the transfer run (green sample and docs; no held-out set scored before the gate)")
     ap.add_argument("--ablation", action="store_true")
     ap.add_argument("--rounds", type=int, default=MAX_ROUNDS,
                     help="writer rounds (the contract's budget is 3; fewer only for a labelled check such as wiring-check)")
@@ -466,6 +476,7 @@ if __name__ == "__main__":
     if (a.docs_index or a.dev_clean) and not a.label:
         sys.exit("refused: a run with another docs index or clean copy must have a --label")
     try:
-        live(a.label, a.ablation, dev_clean=a.dev_clean, docs_index=a.docs_index, max_rounds=a.rounds)
+        live(a.label or (a.table if a.table != "yellow" else None), a.ablation, dev_clean=a.dev_clean,
+             docs_index=a.docs_index, max_rounds=a.rounds, table=a.table)
     except ValueError as e:
         sys.exit(f"refused: {e}")

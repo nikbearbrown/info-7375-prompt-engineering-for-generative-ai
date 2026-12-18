@@ -68,7 +68,8 @@ def replay(recorded, dev_clean=None, runs_dir=None, heldout_dir=None):
     return run.live(label=f"fixture-of-{name}", ablation=rec.get("ablation", False), dev_clean=dev_clean,
                     docs_index=docs, max_rounds=rec.get("max_writer_rounds", run.MAX_ROUNDS),
                     session_fn=session_from(recorded), mode="fixture", replay_from=recorded.name, runs_dir=runs_dir,
-                    heldout_dir=heldout_dir, search_version=rec.get("search_version", 1))
+                    heldout_dir=heldout_dir, search_version=rec.get("search_version", 1),
+                    table=rec.get("table", "yellow"))
 
 
 if __name__ == "__main__":

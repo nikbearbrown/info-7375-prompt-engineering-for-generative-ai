@@ -83,6 +83,11 @@ def run_clean_copy(run_dir, given=None):
     return Path(p) if Path(p).is_absolute() else ROOT / p
 
 
+def _scored_before_gate(state):
+    """Whether this run's table has a held-out set scored before the gate (yellow: October; green: none)."""
+    return bool(run.TABLES[state.get("table", "yellow")]["heldout_before_gate"])
+
+
 def _final_round(state):
     return state.get("final_round") or (state["rounds"][-1]["round"] if state.get("rounds") else None)
 
@@ -111,13 +116,14 @@ def bindings(run_dir, dev_clean, heldout_dir, contract, checks_file=None):
     rnd = _final_round(state)
     checks = Path(checks_file) if checks_file else run_dir / f"round{rnd}" / "checks.py"
     plan = json.loads((run_dir / "exam" / "plan.json").read_text())
+    data = {"dev_clean": _sha(dev_clean), "dev_planted_25": _files(run_dir / "exam" / "planted-25"),
+            "dev_planted_99": _files(run_dir / "exam" / "planted-99")}
+    if _scored_before_gate(state):
+        data["yellow_october"] = _heldout_hashes(heldout_dir)
     return {"run_id": state["run_id"], "final_round": rnd,
             "checks_sha256": _sha(checks) if checks.exists() else None,
             "plan_sha256": exam.plan_sha256(plan),
-            "data": {"dev_clean": _sha(dev_clean),
-                     "dev_planted_25": _files(run_dir / "exam" / "planted-25"),
-                     "dev_planted_99": _files(run_dir / "exam" / "planted-99"),
-                     "yellow_october": _heldout_hashes(heldout_dir)},
+            "data": data,
             "scorer_commit": scorer_version()[0],
             "contract_sha256": _sha(contract),
             "models": state["models"]}
@@ -141,11 +147,13 @@ def preconditions(run_dir, state, b, manifest):
     if problem:
         why.append(problem)
     hs = run_dir / f"heldout-{run.HELDOUT_BEFORE_GATE}.json"
-    if not hs.exists():
+    if not _scored_before_gate(state):
+        pass                                          # green: nothing is scored before its gate
+    elif not hs.exists():
         why.append("the yellow October result is missing from the run")
     elif json.loads(hs.read_text()).get("checks_sha256") != b["checks_sha256"]:
         why.append("the yellow October result was scored with different checks")
-    if manifest is not None:
+    if manifest is not None and _scored_before_gate(state):
         want = {k: v for k, v in manifest.items() if not k.startswith("raw/")}     # what it was scored on
         bad = sorted(k for k in set(want) | set(b["data"]["yellow_october"])
                      if want.get(k) != b["data"]["yellow_october"].get(k))
@@ -422,10 +430,14 @@ def view(run_dir, dev_clean, heldout_dir, contract, approved_dir):
         L += [f"- seed {seed}: " + "\n".join(_score_lines(json.loads(f.read_text())))] if f.exists() else \
              [f"- seed {seed}: not scored"]
     hs = run_dir / f"heldout-{run.HELDOUT_BEFORE_GATE}.json"
-    L += ["", "Frozen yellow October 2026, scored before this gate. It is not unseen: it is shown here and may be used "
-              "to refuse."]
-    L += ["- " + "\n".join(_score_lines(json.loads(hs.read_text())))] if hs.exists() else \
-         ["- not scored: the pass line was not met"]
+    if not _scored_before_gate(state):
+        L += ["", "Frozen green October 2026 is scored only after approval (contract section 16), so no held-out "
+                  "result is shown at this gate: development results only."]
+    else:
+        L += ["", "Frozen yellow October 2026, scored before this gate. It is not unseen: it is shown here and may be "
+                  "used to refuse."]
+        L += ["- " + "\n".join(_score_lines(json.loads(hs.read_text())))] if hs.exists() else \
+             ["- not scored: the pass line was not met"]
 
     L += ["", f"## The checks (round {rnd}, sha256 {b['checks_sha256']})", "", "```python", code.rstrip(), "```", ""]
     last = _last_approved(approved_dir, columns, state["run_id"])
@@ -533,7 +545,7 @@ def open_gate(run_dir, ask, is_tty, env, out, dev_clean=None, heldout_dir=HELDOU
                  or "").strip()
         if typed != b["checks_sha256"][:8]:
             raise GateRefused("refused: the characters typed don't match the checks' sha256; nothing was recorded")
-    else:
+    elif _scored_before_gate(state):
         yn = _ask(ask, "Did the yellow October result influence this decision? (y/n): ",
                   lambda a: a.lower() in ("y", "n", "yes", "no"))
         influenced = yn.lower().startswith("y")
@@ -581,7 +593,7 @@ def verify(record, dev_clean=None, heldout_dir=HELDOUT, contract=CONTRACT, appro
     problem = scorer_version()[1]
     if problem:
         changes.append(f"scorer: {problem}")
-    if manifest is not None:
+    if manifest is not None and "yellow_october" in now["data"]:
         bad = [k for k, v in now["data"]["yellow_october"].items() if manifest.get(k) != v]
         changes += [f"data.yellow_october.{k}: differs from heldout/MANIFEST.json" for k in bad]
     return changes
