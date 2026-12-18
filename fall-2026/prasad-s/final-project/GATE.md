@@ -1,5 +1,11 @@
 # GATE.md — Job-Search Agent 2: the loop, the tools, the diff
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS2's document for the loop, the tools and the diff, written 2026-11-05; its amendment line names v0.9 (2026-12-16).
+> It lists the boards (§0), the five exits (§1), the budgets (§2), the repeat rule (§3), the error policy (§4), the permission policy and its never-write list (§5), wrong versions (§6) and boundary tests predicted before running (§7).
+> v0.9 added packets/ and outbox/ to §5's never-write list, for the final (FINAL_CONTRACT.md §3; DECISIONS.md D7 to D8).
+> The agent's code and the README's "Agentic parts" table point here for exits, budgets and permissions; the final's own contract is FINAL_CONTRACT.md.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-11-05, before Claude Code changed any code in this folder
 **Amended:** v0.9, 2026-12-16, packets/ and outbox/ on the never-write list (final, FINAL_CONTRACT.md §3; DECISIONS.md D7–D8); v0.8, 2026-12-06, the evaluation harness's budgets (JS5, APPROVAL.md v2.4 §5); v0.7, 2026-12-05, the approval gate's files (JS5, APPROVAL.md v2.1); v0.6, 2026-11-27, the exit for a stale write; v0.5, 2026-11-27, how the seconds budget applies to lookups; v0.4, 2026-11-27, for JS4's lookups and notes.md; v0.3, 2026-11-07, after run 1 and the CP7 demo (see the Changelog).

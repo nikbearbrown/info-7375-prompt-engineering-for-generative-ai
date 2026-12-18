@@ -1,5 +1,11 @@
 # SEAL.md — Job-Search Agent 3: the sealed sets and the draw
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS3's rules for the two sealed sets and the draw, written 2026-11-15 before any draw; the version line names v1.7 (2026-11-20).
+> §1 to §7 define the sets, the pool, the groups, sizes, the seed and where things are kept; §8 retires the first set, and §9 and §10 cover JS3's reveal.
+> The dated sections from 2026-12-13 onward are the final's: the amendment for labeling the final's set, two clarifications made before the reveal, and the re-check after the reveal (2026-12-15).
+> FINAL_CONTRACT.md §5 and §6 cite §8 and §10; the final's evaluation report is eval/final/report.md.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-11-15, before any draw
 **Version:** v1.7 — 2026-11-20

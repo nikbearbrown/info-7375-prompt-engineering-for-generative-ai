@@ -1,5 +1,11 @@
 # PLAN.md — Job-Search Agent 4: the plan, the evidence, the memory
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS4's plan for the agent's run, written 2026-11-25; the version line names v2.4 (2026-12-07).
+> It lists the runs it covered (§0), the steps S1 to S8 with their inputs, outputs and permissions (§1), their dependencies (§2), evidence on the edges (§3), stop conditions (§4) and budgets (§5).
+> §8 holds the amendments made after the runs (A1 to A3); where §0 to §7 and §8 disagree, the version line says §8 holds.
+> FINAL_CONTRACT.md, the final's own contract, does not cite this file; the step names S1 to S8 still appear in the agent's code and reports.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-11-25, before any JS4 run
 **Version:** v2.4 — 2026-12-07: amendment A3 (§8), the controlled-failure run's form; v2.3 — 2026-12-05: amendment A2 (§8), for JS5's approval gate; where §0–§7 and §8 disagree, §8 holds, and A2 holds over A1 where they overlap. Before A2: v2.2 — 2026-11-29 (A1); before A1: v2.1 — 2026-11-26

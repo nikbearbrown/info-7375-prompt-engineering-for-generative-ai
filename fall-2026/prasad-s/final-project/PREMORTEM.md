@@ -1,5 +1,11 @@
 # PREMORTEM.md — Job-Search Agent 4: how the shared memory will fail
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS4's premortem on the shared memory, written 2026-11-26 before any JS4 run; the version line names v1.2 (2026-11-29).
+> §2 predicts how the shared memory will fail (the notes getting ahead of memory after a stale state write), §3 sets the trigger, §4 what the design should do, §5 posting text in the notes, and §6 the result after the trigger ran.
+> This is not the final's premortem: that one is packet/premortem.md, one of the final's packet documents.
+> FINAL_CONTRACT.md, the final's own contract, does not cite this file.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-11-26, before any JS4 run, and before anything in this folder implements the shared memory — the prediction below is made against PLAN.md's rules, not against code
 **Version:** v1.2 — 2026-11-29. §6 filled in after the trigger ran; §1–§5 are unchanged from v1.1, and §2's prediction is unchanged from v1 (26969334).

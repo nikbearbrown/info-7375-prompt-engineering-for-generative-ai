@@ -43,6 +43,7 @@ Added 2026-12-14: my labels stay out of every chat until both the rules' verdict
 ## §6 The seal
 final_heldout_ids.tsv: SHA-256 62174255dd3f66f80568af2a846f374d9d9494f439b4a3d3c028e5706e959e98, drawn 2026-11-15 (JS3-CP2d, commit 449a200b) with seed a6ac8bbb. SEAL.md records no hash for it; APPROVAL.md line 7 does. A re-derivation check prints no ids.
 The chat rule is the same as SEAL.md §8's rule for JS3's set: nothing from the set is pasted into any chat until the labels' hash is committed. The refusals (MCP server and gate) are lifted for the evaluation command only, only after the labels' hash is committed.
+Added 2026-12-17: following the addition of the six-line summary in APPROVAL.md, the reference to APPROVAL.md line 7 now points to line 13. The referenced content remains unchanged.
 
 ## §7 Environment
 Python: the check will be fixed so 3.11 works (DECISIONS.md D3); the README claim follows the fix and its test.
@@ -52,3 +53,4 @@ tools/seal_draw.py reads ../js1-contract-and-watch/ and ../js2-loop-tools-diff/.
 I write: the contract, the expected outcomes, the premortem, the blind labels, the decision log, the audit-note rulings and Gap Account, the decision and transfer reflection, STRANGER-RUN.md, the sign-off and FRICTIONAL.md.
 Claude Code builds; I run the tests; Claude (Claude.ai) reviews every commit.
 The README and the summaries are drafted by Claude (Claude.ai) from the record and checked by me, with the attribution saying so.
+Added 2026-12-17: Claude Code, rather than Claude.ai, drafted the README and the nine inherited document summaries from the existing project records.

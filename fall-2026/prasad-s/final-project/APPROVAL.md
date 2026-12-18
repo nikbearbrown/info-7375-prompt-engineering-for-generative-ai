@@ -1,5 +1,11 @@
 # APPROVAL.md — Job-Search Agent 5: the approval gate
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS5's approval gate, written 2026-12-03 before any gate code; the version line names v2.6 (2026-12-09).
+> It defines what a yes lets happen (§0), the proposal format (§1), its fingerprint (§2), the approval predicate's rows (§3), and the answers no, not yet and someone else, with their receipts (§4).
+> §5 covers the evaluation set, §6 the attention budget, and §7 what the gate does not do; tools/gate.py and tools/approve.py implement it.
+> FINAL_CONTRACT.md §2 and §3 build on §1, §3 (including the MCP boundary) and §4 for the MCP tools and the packets; read FINAL_CONTRACT.md for what the final changed.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-12-03, before any gate code
 **Version:** v2.6 — 2026-12-09: the expiry window opens at the observation or the clock (§1, §8), after the review's F7; v2.5 — 2026-12-07: the supervised run's results (§5, §6), and §7 corrected and extended (§7, §8). Before it: v2.4 — 2026-12-06 (9bcb0d57); v2.3 — 2026-12-05 (f0a7a4da); v2.2 — 2026-12-05 (17d3d0e3); v2.1 — 2026-12-05 (259af9a8); v2 — 2026-12-05 (49bc7c7a); v1.1 — 2026-12-04 (eda0cb25); v1 — 2026-12-03 (2694bf72)

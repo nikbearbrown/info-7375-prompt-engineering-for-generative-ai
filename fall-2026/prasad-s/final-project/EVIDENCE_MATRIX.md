@@ -1,5 +1,11 @@
 # EVIDENCE_MATRIX.md — Job-Search Agent 4: what the agent claims, and what checks it
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS4's tool evidence matrix, written 2026-11-27 before any check was built; the version line names v1.4 (2026-11-29).
+> §1 sets the rule every check must meet: it must be able to fail where the thing that produced the claim cannot see the failure.
+> §2 is the matrix of claims and their checks, §3 covers a check that cannot run, §4 the checks run and the planted error, and §5 the results filled in on 2026-11-29.
+> FINAL_CONTRACT.md, the final's own contract, does not cite this file.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-11-27, before any check is built
 **Version:** v1.4 — 2026-11-29

@@ -1,5 +1,11 @@
 # REGISTER.md — Job-Search Agent 5: the AI-use register
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS5's AI-use register, written 2026-12-05; the version line names v1.3 (2026-12-09).
+> It labels the project's data (§1: public, public derived, synthetic, personal, unknown), names owners (§2), lists what must never happen (§3), and covers the people (§4) and when to stop and ask a person (§5).
+> §6 states what the register does not do; its sources are Northeastern's Policies 702 and 125 and the course AI policy video, as read on 2026-12-05.
+> FINAL_CONTRACT.md does not cite this file; FINAL_CONTRACT.md §8 records who does what in the final.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-12-05
 **Version:** v1.3 — 2026-12-09: the two address kinds recorded in §3, after the review's F11; v1.2 — 2026-12-07: rows for the files JS5's runs added, and the staging rule widened (see the Changelog). Before it: v1.1 — 2026-12-06 (9bcb0d57); v1 — 2026-12-05 (bd1e25ca)

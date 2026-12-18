@@ -1,5 +1,11 @@
 # FILTER.md — Job-Search Agent 3: the filter, the evidence rules, the sources
 
+> **Summary** (drafted by Claude Code on 2026-12-17; checked by Prasad). JS3's filter document, written 2026-11-15 before any JS3 code; the version line names v2.1 (2026-11-20).
+> §1 lists the filter's rules (F1 onward, including F9, the level-by-title rule), each with a one-line reason; §2 sets the evidence rules for claims; §3 names the expected sources; §4 lists wrong versions.
+> §5 sets the hand-verdict rules, and §6 records each measured change to the filter.
+> FINAL_CONTRACT.md §5 uses §5, version 2.1, for the final's hand verdicts, and the final's judge prompt v2 was drafted from §2 and §5.
+> This summary adds 6 lines (this block and the blank line above it); nothing else in the file changed. A line number cited before 2026-12-17 as line L of this file is now line L + 6.
+
 **Author:** Prasad Shinde
 **Written:** 2026-11-15, before any JS3 code and before any posting was opened for JS3
 **Version:** v2.1 — 2026-11-20
