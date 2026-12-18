@@ -18,18 +18,20 @@ simulated receipt. Plan: [packet/plan.md](packet/plan.md). Earlier work:
 Process records: [FRICTIONAL.md](FRICTIONAL.md) · [VERIFICATION.md](VERIFICATION.md) ·
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-Phase 1 (prepared 2026-12-17, awaiting Aditya's review):
+Phase 1 (prepared 2026-12-17; Aditya's review applied and keyword baseline frozen 2026-12-18):
 
 ```bash
 uv venv --python-preference only-managed --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -B -m data.generate        # deterministic train/dev data (seed 7375) -> data/*.jsonl
 .venv/bin/python -B -m data.check_leakage   # exact and near-duplicate checks -> data/reports/, data/review/FLAGGED.md
-.venv/bin/python -B -m data.report          # data/STATS.md and the review sample data/review/SAMPLE-40.md
+.venv/bin/python -B -m data.report          # data/STATS.md (add --sample-out PATH for a new review sample)
+.venv/bin/python -B -m eval.score --split dev          # keyword + untrained (+ fine-tuned once it exists)
+.venv/bin/python -B -m eval.score --split challenges
 .venv/bin/python -B -m unittest discover -s tests/unit -t .
 .venv/bin/python -B -m train.finetune --dry-run   # loads the pinned base model; no training
 ```
 
-Fine-tuning (`python -B -m train.finetune`) is launched by Aditya after he approves the keyword
-baseline and the data. Application and dashboard plan: [ARCHITECTURE.md](ARCHITECTURE.md).
+Fine-tuning (`.venv/bin/python -B -m train.finetune`, optionally `--max-dev-fpr 0.15`) is launched by
+Aditya only. Application and dashboard plan: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 This README will be rewritten for a stranger once the system runs.

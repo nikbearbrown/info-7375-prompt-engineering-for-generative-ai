@@ -262,10 +262,30 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 - **Sample review:** reading the sample exposed generator defects ("some boiled egg", "walked round in circles on the bus", eye drops in a pill box, two other-person rows that did not say the other person missed a dose). Claude fixed and regenerated before handing over the sample.
 - **Pipeline:** the dry run loaded the pinned base model on MPS, scored 8 rows and saved and reloaded identically, with 0 optimizer steps. The untrained head scores about 0.53 for every row, so at its fixed 0.5 threshold it flags everything. That is an honest property of that baseline.
 
-**What I did (my response):** six template-level judgment calls are listed for Aditya (data/review/DECISIONS.md). His 40-row sample, the five challenge labels and the unscored review group are in data/review/SAMPLE-40.md. The keyword baseline is marked PROPOSED and will not be run on development data until he approves it.
+**What I did (my response):** six template-level judgment calls are listed for Aditya (data/review/DECISIONS.md, now data/review/round1/DECISIONS.md). His 40-row sample, the five challenge labels and the unscored review group are in data/review/SAMPLE-40.md (now data/review/round1/SAMPLE-40.md). The keyword baseline is marked PROPOSED and will not be run on development data until he approves it.
 
 **What Claude or another person contributed:** Claude wrote the templates, generator, checks, baseline, metrics and pipeline. Aditya's rules decide every label, and his review decides what is kept.
 
 **What I understand now / still do not understand:** Claude's note: 1,280 rows from 102 templates is template-bound variety. The held-out set, written freely by another session, will show how far the model generalizes beyond these templates. Claude has seen the practice set and half of a discarded held-out draft. The templates were written from the rules, not from either, but this is disclosed rather than assumed harmless.
 
-**Evidence and next step:** [data/STATS.md](data/STATS.md), [data/reports/leakage.json](data/reports/leakage.json), [data/review/](data/review/SAMPLE-40.md), [eval/baselines/keyword.py](eval/baselines/keyword.py), [train/](train/config.json), [ARCHITECTURE.md](ARCHITECTURE.md), [VERIFICATION.md](VERIFICATION.md) V-06. Next: Aditya's review, keyword approval, then his training run.
+**Evidence and next step:** [data/STATS.md](data/STATS.md), [data/reports/leakage.json](data/reports/leakage.json), [data/review/](data/review/round1/SAMPLE-40.md), [eval/baselines/keyword.py](eval/baselines/keyword.py), [train/](train/config.json), [ARCHITECTURE.md](ARCHITECTURE.md), [VERIFICATION.md](VERIFICATION.md) V-06. Next: Aditya's review, keyword approval, then his training run.
+
+---
+
+## 2026-12-18 — Applying review round 1 moved the split; flagging everything beats the keyword F2
+
+**Date and what I was working on:** 2026-12-18. Aditya approved the keyword baseline, chose the fixed 0.5 threshold for the untrained baseline and returned his review of the 40-row sample and the template decisions. Claude applied his decisions and regenerated the data. Account: Claude's observation.
+
+**I tried / expected:** rewriting templates in place should change only the rows those templates produce. Every family and template should stay in the split Aditya reviewed.
+
+**What happened:**
+- **Split drift:** the first regeneration moved 4 families and 36 templates in the confusion and not-eating topics between train and dev. The leakage and duplicate checks all still passed, because they test overlap, not whether the split matches the reviewed one. The cause: one seeded random stream both drew the split and sampled rows. The rewritten medication templates expand to a different number of sentences, so they consumed a different number of random draws, which shifted the later topics' split.
+- **Baseline scores:** the untrained baseline flags all 320 development rows, which gives F2 800/960 = 0.833. The frozen keyword baseline scores 500/832 = 0.601. At 50% prevalence, flagging every row beats the keyword baseline on F2 alone. The approved selection rule picks the threshold with maximum development F2, so a weak model could be saved at a near flag-everything threshold. A toy-model test of the pipeline did exactly that: threshold 0.45, with 15 of 16 negatives flagged.
+
+**What I did (my response):** the split Aditya reviewed is now frozen in `data/SPLIT.json` and the generator never redraws it. A unit test checks every row against it. After the fix, 0 families and 0 templates differ from the reviewed split. For selection, the approved rule is unchanged and remains the default. `train/finetune.py` gained an optional `--max-dev-fpr` flag, so Aditya can choose at launch whether only thresholds within the D4 false-positive cap may compete. The run record names the rule used. The script also no longer writes "launched by Aditya" into the run record, because it cannot verify that. It records the operating-system user, whether a terminal was attached and the arguments.
+
+**What Claude or another person contributed:** Aditya's decisions set every rewrite listed in [CHANGES-R1.md](data/review/CHANGES-R1.md). Claude extended 14 rewrites by analogy, and those are marked as Claude's. Claude found and fixed the drift and noticed the F2 property.
+
+**What I understand now / still do not understand:** Claude's note: passing leakage checks does not show that the split is the one that was reviewed; a frozen split file does. F2 rewards recall heavily, so it cannot by itself separate a useful checker from one that flags everything. The FPR condition carries that weight in D4, and the same is true at the selection step.
+
+**Evidence and next step:** [CHANGES-R1.md](data/review/CHANGES-R1.md), [data/SPLIT.json](data/SPLIT.json), [runs/eval/dev/](runs/eval/dev/), [eval/baselines/FROZEN.json](eval/baselines/FROZEN.json), [VERIFICATION.md](VERIFICATION.md) V-07. Next: Aditya chooses the selection rule and launches training.

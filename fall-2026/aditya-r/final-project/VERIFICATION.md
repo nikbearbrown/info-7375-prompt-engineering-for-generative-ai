@@ -188,3 +188,46 @@ Seal 0 (mode 0440, entry includes `By written_by` and `Protocol checks: passed`)
 **Reviewer or automated checker:** automated, run by Claude. Aditya has not reviewed it.
 
 **Handoff owner:** Aditya.
+
+---
+
+## V-07 — Review round 1 applied within the reviewed split; keyword baseline frozen; development baselines scored (2026-12-18)
+
+**Claim:** the regenerated data apply Aditya's round-1 decisions and keep the exact split and cell counts he reviewed. They pass every leakage check. The keyword baseline is frozen and was scored on development data only after the freeze. The pipeline's selection and record code works end to end.
+
+**Environment and exact commands:** `.venv` as in V-06. `python -B -m data.generate` (twice; hashes compared); `python -B -m data.check_leakage`; `python -B -m data.report`; a comparison of `data/MANIFEST.json` with the reviewed manifest at `c5cccec8`; a meal/time and dose/time consistency scan; `python -B -m eval.score --split dev` and `--split challenges`; `python -B -m unittest discover -s tests/unit -t .`; pyflakes. The training loop was exercised once with a 1-layer randomly initialised toy model on 64 rows, writing only to a scratch folder, both with and without `--max-dev-fpr 0.15`. The DayThread checker was not trained.
+
+**Acceptance criteria:**
+- 0 families and 0 templates differ from the reviewed split, and every cell count is unchanged.
+- The checker exits 0 with 0 exact, 0 near, 0 phrase and 0 duplicate hits, and 0 near-duplicates across splits.
+- Regeneration is byte-identical.
+- The frozen hash test passes.
+- Both baselines are scored with all counts reported.
+- The toy run writes `epochs.json`, `run.json`, `train_log.jsonl`, the model and `checker.json`, and `--max-dev-fpr` changes the selection.
+
+**Expected result:** as above.
+
+**Observed result:**
+- **Split:** 0 differing families and 0 differing templates; train 1,280 (640/640) and dev 320 (160/160), with every topic × case-type cell as before.
+- **Leakage:** all checks 0; the closest practice-set row is 0.583.
+- **Regeneration:** identical hashes.
+- **Consistency scan:** 0 meal/time and 0 dose/time conflicts.
+- **Dev scores:** keyword TP 100, FP 92, TN 68, FN 60, F2 0.601. Untrained TP 160, FP 160, TN 0, FN 0, F2 0.833.
+- **Challenges:** keyword TP 0, FP 3, FN 2. Untrained TP 2, FP 3.
+- **Tests and lint:** 20 unit tests pass; pyflakes is clean.
+- **Toy run:** all files written. Default rule: threshold 0.45. With `--max-dev-fpr 0.15`: threshold 0.95.
+
+**Checks that failed and subsequent revision:** the first regeneration moved 4 families and 36 templates between splits (see FRICTIONAL 2026-12-18). The split is now frozen in `data/SPLIT.json` and guarded by `tests/unit/test_split_frozen.py`. One rewritten phrase ("I had nothing else that dinner") read badly and was reworded.
+
+**Shared assumptions:** the rewrites follow Aditya's stated reasons. The 14 by-analogy rewrites are Claude's reading of those reasons.
+
+**Remaining limits:**
+- Aditya has not seen the 14 by-analogy rewrites.
+- The new "nothing else" and "long after the dose was due" phrases occur only in positive rows (a possible shortcut).
+- The toy run shows the code works, not how the real model trains.
+
+**What would falsify the claim:** a manifest that differs from `SPLIT.json`; any non-zero checker count; a frozen-hash mismatch; development scores that cannot be reproduced from the same files.
+
+**Reviewer or automated checker:** automated, run by Claude. Aditya has not reviewed this record.
+
+**Handoff owner:** Aditya.
