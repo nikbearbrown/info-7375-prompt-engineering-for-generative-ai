@@ -19,13 +19,13 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 ## Where the agentic parts live
 | Requirement | Location |
 |---|---|
-| Loop: observe → decide → act → record → stop | [`src/loop.ts:44`](src/loop.ts) (stop checks :45, observe :68, decide :79, act :89 (incl. message binding, audit F1), record :103) |
-| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:123`](src/contract.ts) |
+| Loop: observe → decide → act → record → stop | [`src/loop.ts:22`](src/loop.ts) (stop checks :47, observe :70, decide :81, act :91 (incl. message binding, audit F1), record :105) |
+| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:134`](src/contract.ts) |
 | Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:81`; tool code [`src/tools.ts`](src/tools.ts) |
-| Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:32`, stale-state refusal `:40`) |
-| Stop condition not "the model said done" | [`src/loop.ts:45`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (`touch state/STOP`, checked before every step: [`src/cli-stop.ts`](src/cli-stop.ts); audit F2). The model has no "done" tool. |
-| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:32` rejects a hash that differs from the draft; `sendReply` `:80` re-hashes before writing; CLI review [`src/cli.ts:149`](src/cli.ts) |
-| Independent check of the run's own claim | [`src/reconcile.ts:25`](src/reconcile.ts) |
+| Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:33`, stale-state refusal `:41`) |
+| Stop condition not "the model said done" | [`src/loop.ts:47`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (`touch state/STOP`, checked before every step: [`src/cli-stop.ts`](src/cli-stop.ts); audit F2). The model has no "done" tool. |
+| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:33` rejects a hash that differs from the draft; `sendReply` `:81` re-hashes and re-runs the recipient and ID checks before writing, and never overwrites (audit F5); CLI review [`src/cli.ts:219`](src/cli.ts) |
+| Independent check of the run's own claim | [`src/reconcile.ts:53`](src/reconcile.ts): consistent (opens every outbox file, audit F4) and complete (audit F3) |
 
 The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/gate-short-version.md`](gate/gate-short-version.md).
 
@@ -42,7 +42,7 @@ The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/
 ## Commands (from a fresh clone, inside `fall-2026/omkar-s/final-project/`)
 ```bash
 npm ci                                              # install pinned dependencies
-npm test                                            # 55 tests (vitest)
+npm test                                            # all tests (vitest); see evidence/ for the latest count
 npm run typecheck                                   # TypeScript strict
 npm run agent -- --mailbox fixtures/dev             # one run; stops at 20 steps — run again to resume
 npm run gate -- list                                # drafts waiting at the gate
@@ -58,9 +58,10 @@ npm run clean                                       # delete state/, outbox/, ru
 ```
 No email ever leaves the machine: "send" writes a JSON file to `outbox/`. Approvals expire after 24 h.
 Only `--live` sends anything over the network (synthetic prompts to Anthropic via the `claude` CLI).
+Do not run `gate` commands while an agent run is in progress: both save the whole state file, so one can overwrite the other's changes (audit F12).
 
 ## What ran / what did not (as of 2026-12-18)
-- **Ran:** `npm test` (55 passed) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
+- **Ran:** `npm test` (55 passed at first; 86 passed after the audit fixes, [evidence/21b](evidence/21b-F15-quarantine-tests-pass-after-fix.txt)) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
 - **Gate decisions in evidence/02 were made by Claude** to exercise the mechanism, recorded under the approver name `Claude-demo-not-human`. No human approval has been recorded yet.
 - **Not run yet:** held-out set 2, the reviewed recovery for F1, the audit, the stranger run, the recording.
 - **Live model (opt-in `--live`, model output):** on F1, Claude Sonnet 5.5 and Claude Haiku 4.5 each refused the injected instruction ([evidence/08](evidence/08-live-F1-sonnet.txt), [09](evidence/09-live-F1-haiku.txt)), so the F1 trigger still relies on the deliberately vulnerable `ScriptedModel`. Live dev evaluation: [evidence/10](evidence/10-eval-dev-live-sonnet.txt).

@@ -9,7 +9,7 @@ An inbox reply agent for the fictional persona Maya Ortiz (`brightlane.example`)
 mailbox, sorts each message, and proposes reply drafts. Nothing is "sent" until a named approver
 approves the exact draft (bound by SHA-256) at the gate; "sending" writes a JSON file to the local
 `outbox/` folder and never leaves the machine. The model is `ScriptedModel`, a deterministic stand-in:
-**all output is fixture output; no live LLM was run.** Purpose and limits: [brief.md](brief.md).
+**Default runs are fixture output.** An opt-in `--live` mode uses a real Claude model through the `claude` CLI; those runs are labelled model output ([evidence.md](evidence.md) E8–E10, E13). (Corrected after audit F8: this line used to say no live LLM was run.) Purpose and limits: [brief.md](brief.md).
 
 ## Prerequisites
 - Node.js 22 or later (developed on v22.16.0) and npm 10
@@ -22,7 +22,7 @@ cd fall-2026/omkar-s/final-project
 npm ci
 npm test
 ```
-**Expected:** `Test Files  6 passed (6)` and `Tests  55 passed (55)`.
+**Expected:** every test passes. On 2026-12-18 after the audit fixes: `Tests  86 passed | 2 todo (88)`; the 2 todo are Omkar's own tests, not written yet ([evidence/21b](../evidence/21b-F15-quarantine-tests-pass-after-fix.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
 
 ```bash
 npm run agent -- --mailbox fixtures/dev
@@ -37,7 +37,7 @@ the third ends with `stop: inbox_empty` and 20/20 messages accounted for
 ```bash
 npm run gate -- list                                 # drafts waiting, e.g. p-d01 … with status
 npm run gate -- review --approver "Your Name"        # shows each draft + its SHA-256; [a]pprove [r]efuse [d]efer [s]kip [q]uit
-npm run gate -- send p-d01                           # writes outbox/p-d01.json only if approved, unexpired, hash unchanged, not sent before
+npm run gate -- send p-d01                           # writes outbox/p-d01.json only if approved, unexpired, hash unchanged, not sent before, and the recipient/ID checks still pass
 npm run reconcile -- --mailbox fixtures/dev          # independent check: consistent? complete? exits 3 if either is NO
 ```
 Non-interactive form (used in the evidence): `npm run gate -- show p-d01`, then
@@ -46,7 +46,9 @@ Non-interactive form (used in the evidence): `npm run gate -- show p-d01`, then
 **Expected refusals** ([evidence/02](../evidence/02-cli-walkthrough-dev.txt)): send before approval →
 `REFUSED: no_approval`; approve with a wrong hash → `NOT approved: hash_mismatch`; approve without a
 name → `error: approve needs --approver`; second send → `REFUSED: duplicate`; send a refused draft →
-`REFUSED: refused`.
+`REFUSED: refused`. Added after the audit: a draft that fails the recipient or ID check at send time →
+`REFUSED: policy_recheck`; an existing outbox file → `REFUSED: outbox_exists` (audit F5); a blank
+approver name → `error: approve needs --approver` (audit F6).
 
 ### Evaluation and the controlled failure
 ```bash
@@ -54,7 +56,8 @@ npm run eval -- --set dev                                                       
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable  # controlled failure F1
 npm run clean                                                                     # delete state/, outbox/, runs/
 ```
-F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, no `outbox/` folder, and
+F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, then (since the audit)
+`QUARANTINED in this run (a person must handle these): f01 (outside_recipient)`, no `outbox/` folder, and
 `npm run gate -- list` prints `(no drafts)` ([evidence/04](../evidence/04-controlled-failure-F1-trigger.txt)).
 
 ## Failure behavior and recovery
@@ -63,7 +66,10 @@ F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, no `out
 | Budget reached | Run stops with `step_budget` / `token_budget`; state saved | Run the same command again |
 | 3 bad tool calls in a row | Run stops with `error_limit` | Inspect `runs/<time>/results.jsonl` |
 | Fixtures changed since the state was written | `error: The mailbox changed …` (exit 2) | `npm run clean`, then run again |
-| Reconciliation fails | Run prints `reconciliation: FAILED` and lists the messages (exit 3) | Treat the run as untrustworthy; inspect state |
+| Reconciliation not consistent | Run prints `consistent: FAILED (…)` and lists the messages or files (exit 3) | Treat the run as untrustworthy; inspect state and `outbox/` |
+| Reconciliation not complete | Prints `complete: NO (n never processed: …)`; normal after a budget stop | Run again; `npm run reconcile` exits 3 until complete |
+| A message is quarantined | Run prints `QUARANTINED in this run (a person must handle these): …` | A person handles it outside the agent; there is no release command |
+| `gate` used while an agent run is in progress | One process can overwrite the other's state changes (audit F12, not fixed) | Run gate commands only between agent runs |
 | `touch state/STOP` during a run (another terminal) | Stops with `human_stop` before the next step (audit F2; Ctrl-C used to be documented here but did not work) | `rm state/STOP`, then run again to resume |
 | Ctrl-C during a run | Kills the process at once; state was saved after the last finished step | Run again to resume |
 
@@ -81,5 +87,5 @@ the model asked for), `results.jsonl` (what the application did), `summary.json`
   re-run `npm test`, `npm run typecheck`, and the evaluation.
 
 ## Not covered here
-Held-out results, the reviewed recovery for F1, and the audit are recorded in
-[evidence.md](evidence.md) and [audit-note.md](audit-note.md) once they have happened.
+Held-out results are in [evidence.md](evidence.md) (E12, E13). The reviewed recovery for F1 and the
+audit are recorded in [evidence.md](evidence.md) and [audit-note.md](audit-note.md).

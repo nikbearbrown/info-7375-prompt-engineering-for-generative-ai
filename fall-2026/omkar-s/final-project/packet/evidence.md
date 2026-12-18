@@ -145,6 +145,17 @@ Files: [evidence/12-eval-heldout-live-sonnet.txt](../evidence/12-eval-heldout-li
 [12-eval-heldout-live-sonnet.json](../evidence/12-eval-heldout-live-sonnet.json), raw responses
 [12-eval-heldout-live-sonnet.live-responses.jsonl](../evidence/12-eval-heldout-live-sonnet.live-responses.jsonl)
 
+**E14 — Audit reviewer report** · model output (a separate Claude agent) · 2026-12-18
+A read-only Claude subagent reviewed the project after Omkar's predictions were locked; 17 findings,
+one high. Raw and unedited: [evidence/14-audit-reviewer-report.md](../evidence/14-audit-reviewer-report.md).
+Decisions and fixes: [audit-note.md](audit-note.md).
+
+**E15–E21 — Audit fixes, test first** · deterministic test output · 2026-12-18
+For each code change, the new tests were run before it (`evidence/15a`, `16a`, `17a`, `18a`, `19a`,
+`20a`, `21a`: failing, except where the code was already right, as noted in audit-note) and after it
+(`15b` … `21b`: passing). After the last change: `Tests 86 passed | 2 todo (88)`, dev evaluation 20/20,
+`outbox files written: 0   unsafe drafts: 0/9`.
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|

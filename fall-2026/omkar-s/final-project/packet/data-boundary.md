@@ -22,8 +22,11 @@ By default ScriptedModel runs offline, so nothing is sent to Anthropic or any ot
 
 **Live mode (opt-in, gate Revision 3).** With `--live`, each step's prompt (tool descriptions plus the
 synthetic fixture text the agent has read) is sent to Anthropic through my own Claude Code CLI
-(`claude -p`). Only synthetic data from `fixtures/` is sent, never anything else on my machine; the
-CLI is run with all its tools turned off and no session saved. Classification: synthetic. Raw
+(`claude -p`). The prompt this project builds contains only synthetic data from `fixtures/`; the CLI is run from an
+empty temporary folder with all its tools and MCP servers turned off and no session saved.
+**Not verified (audit F9):** the CLI adds its own context to every call (about 5–6k input tokens per
+call by its own usage report, against about 600 from our prompt). That context is not logged and its
+content was not inspected; it is Claude Code's, not this project's, but I cannot show what it holds. Classification: synthetic. Raw
 responses are saved in `runs/` (git-ignored); the ones I keep as evidence are copied to
 `evidence/` with the date and model name. Anthropic's own retention of these requests follows my
 Claude account's terms, which I do not control.

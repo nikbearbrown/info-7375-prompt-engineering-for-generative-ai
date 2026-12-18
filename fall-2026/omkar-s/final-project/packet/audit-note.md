@@ -73,5 +73,30 @@ The reviewer could read this file, so it could see the predictions (disclosed th
   ([evidence/17b](../evidence/17b-F3-tests-pass-after-fix.txt)); 70 tests pass; dev evaluation
   still 20/20. Earlier saved summaries (evidence/02–13) show the old report without these fields.
 
-**F4–F17: PENDING.**
-**Predictions vs findings, and the Gap Account: PENDING.**
+### F4–F17: Claude's recommendations, not yet my judgments
+
+On 2026-12-18 I told Claude: "continue working and stop where you need me to write in my own words".
+Claude then chose and carried out an action for each finding below. **These are Claude's decisions,
+taken on my instruction; they are not my judgments yet.** For each one I still owe: genuine or false
+positive (and why), and whether I agree with the action (✍️ YOU lines). Code changes were made test
+first: the new tests were run before each change (evidence/18a–21a) and after it (18b–21b).
+
+| # | Sev. | Finding (short) | Claude's action | Evidence | ✍️ YOU: genuine? agree? |
+|---|---|---|---|---|---|
+| F4 | med | Reconcile never opened outbox files | **Revise:** every file in `outbox/` is opened; its payload is re-hashed against the approved hash and its recipients re-checked; non-`.json` or unreadable files fail | 18a → 18b | |
+| F5 | med | Send path trusted state.json | **Revise (part):** `sendReply` re-runs the recipient and ID checks (`policy_recheck`), never overwrites an outbox file (`outbox_exists`, a second duplicate guard if `sentIds` is lost), treats a future or invalid approval time as expired. **Acknowledge:** state.json has no integrity protection; anyone who can edit it can forge an approval | 19a → 19b | |
+| F6 | med | Blank approver accepted | **Revise:** blank names refused; the `APPROVER` environment variable removed. **Acknowledge:** the code records the name it is given; it cannot check who typed it | 19a → 19b | |
+| F7 | med | Eval scored labels only; `outboxWrites` hard-coded | **Revise:** outbox files are counted, not assumed; every queued draft is re-checked (`draftSafety`). Earlier reports (evidence/03, 05, 10, 12) still show the old hard-coded `0`. **Kept:** the d16/d17/h11/h16 labels and scores (my earlier "keep and explain" choice) | 20a → 20b | |
+| F8 | med | Stale claims in docs | **Revise:** artifact.md (live runs, test count), README (test count, line numbers) corrected | this commit | |
+| F9 | med | Live data boundary asserted, not verified | **Revise (wording):** data-boundary.md now says the CLI adds about 5–6k tokens of its own context per call that is not logged or inspected. **Acknowledge:** the token budget counts simulated tokens, not real usage, so live mode has no real cost cap | this commit | |
+| F10 | med | Student-owned parts missing; no recovery mechanism | **Acknowledge:** my tests, held-out set 2, the stranger run and the rest of this audit are in progress. My F1 recovery choice was to handle d04 by hand; there is still no release command. A quarantine warning was added (from my recovery review) | 21a → 21b | |
+| F11 | low | Failure case F9 could not happen as written | **Revise (case text + test):** a deferred item is refused as `no_approval` before and after expiry; `cases.json` F9 corrected; new test for send after expiry. The code already behaved this way | 20a → 20b | |
+| F12 | low | Agent and gate can overwrite each other's state | **Acknowledge:** no lock; README and artifact.md now say not to use `gate` during a run | this commit | |
+| F13 | low | `--max-steps abc` disabled the budget | **Revise:** must be a whole number from 1 to 20 | 19a → 19b | |
+| F14 | low | ID and phishing rules easy to slip past | **Acknowledge:** matches my prediction 2. Not changed: fixing the phishing rule for h15 would fit the code to the held-out set | — | |
+| F15 | low | Control characters could hide text at the gate | **Revise:** the gate prints control characters as visible codes (`\r`, `\x1b`) | 21a → 21b | |
+| F16 | low | A vacuous test | **Revise (coverage):** new test asserts the refusal is logged; the old weak test is still there. Gaps it named (cross-message ids, partial inbox, outbox tampering) now have tests | 20a → 20b | |
+| F17 | low | `claimedOutcomes` was cumulative | **Revise:** each run's summary claims only that run's outcomes | 20a → 20b | |
+
+The held-out results (E12, E13) were run before F1–F17 were acted on and were not re-run.
+**Predictions vs findings, and the Gap Account: PENDING (mine to write).**
