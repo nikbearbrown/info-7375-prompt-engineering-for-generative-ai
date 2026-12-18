@@ -40,6 +40,7 @@ MAX_MODEL_CALLS = 1 + MAX_ROUNDS                # 1 planner call and 3 writer ca
 CALL_TIMEOUT = 900
 WALL_CLOCK = 60 * 60
 SEEDS = (25, 99)
+SEARCH_VERSION = 1          # how search_docs splits words (tools.tokens); each run records the version it used
 HELDOUT_BEFORE_GATE = "yellow-2026-10"
 # Ethan's, never an agent's (CONTRACT.md section 15): the contract, the scorer, the code policy, the pass line and budget
 # (this file and tools.py), the plan check and its thresholds (exam.py), and the frozen sets' manifest. Their hashes are
@@ -75,10 +76,10 @@ def claude_command(role, prompt, mcp_cfg, session=None, ablation=False):
     return cmd
 
 
-def tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation=False):
+def tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation=False, search_version=SEARCH_VERSION):
     run_dir = Path(run_dir)
     cfg = {"role": role, "run_dir": str(run_dir), "dev_clean": str(dev_clean), "docs_index": str(docs_index),
-           "trace": str(run_dir / "trace.jsonl"), "round": rnd}
+           "trace": str(run_dir / "trace.jsonl"), "round": rnd, "search_version": search_version}
     if role == "planner":
         cfg["exam_dir"] = str(run_dir / "exam")
     else:
@@ -233,7 +234,7 @@ def _sha(p):
 
 def _session(run_dir, role, prompt, rnd, dev_clean, docs_index, session, ablation, state):
     """One headless Claude Code call for one agent, through its own MCP server, in a new empty folder."""
-    cfg = tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation)
+    cfg = tool_config(role, run_dir, dev_clean, docs_index, rnd, ablation, state.get("search_version", SEARCH_VERSION))
     cdir = Path(run_dir) / "config"
     cdir.mkdir(exist_ok=True)
     tcfg = cdir / f"{role}-round{rnd}-tools.json"
@@ -313,7 +314,7 @@ def _prompt(run_dir, role, rnd, text):
 
 
 def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds=MAX_ROUNDS, session_fn=None,
-         mode="live", replay_from=None, runs_dir=None, heldout_dir=None):
+         mode="live", replay_from=None, runs_dir=None, heldout_dir=None, search_version=None):
     """One run. session_fn replaces the Claude call (fixture replay); everything else is the same code."""
     from datasentry.score import score
     if max_rounds > MAX_ROUNDS:
@@ -333,6 +334,7 @@ def live(label=None, ablation=False, dev_clean=None, docs_index=None, max_rounds
                            else str(dev_clean)),
              "dev_clean_sha256": _sha(dev_clean), "docs_index": (str(docs_index.resolve().relative_to(ROOT)) if docs_index.resolve().is_relative_to(ROOT)
                             else str(docs_index)) if docs_index.is_file() else None,
+             "search_version": search_version or SEARCH_VERSION,
              "max_writer_rounds": max_rounds, "usage": {"model_calls": 0}, "calls": [], "rounds": []}
     heldout = Path(heldout_dir) if heldout_dir else ROOT / "data" / "heldout" / HELDOUT_BEFORE_GATE
     state["protected_sha256"] = protected(dev_clean, docs_index, heldout)

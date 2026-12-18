@@ -206,10 +206,10 @@ def received(trace, upto_round, role="writer"):
     return cols, searches
 
 
-def retrieved_ids(corpus, searches):
+def retrieved_ids(corpus, searches, version=1):
     got = []
     for s in searches:
-        for r in rank(corpus, s["query"], s["k"]):
+        for r in rank(corpus, s["query"], s["k"], version=version):
             if r["id"] not in got:
                 got.append(r["id"])
     return got
@@ -225,7 +225,9 @@ def for_round(run_dir, rnd, dev_clean, docs_index):
     corpus = json.loads(docs_index.read_text()) if docs_index and docs_index.is_file() else []
     df = pd.read_parquet(dev_clean)
     profiles = {c: profile(df, c) for c in cols if c in df.columns}
-    got = retrieved_ids(corpus, searches)
+    st = run_dir / "state.json"
+    version = json.loads(st.read_text()).get("search_version", 1) if st.exists() else 1
+    got = retrieved_ids(corpus, searches, version)
     rep = check((rdir / "checks.py").read_text(), corpus, profiles, set(got))
     idx = None
     if docs_index and docs_index.is_file():

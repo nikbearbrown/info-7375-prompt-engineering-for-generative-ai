@@ -56,10 +56,36 @@ def _sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def rank(chunks, query, k=5):
+SEARCH_VERSIONS = (1, 2)
+_STEMMER = []
+
+
+def tokens(text, version=1):
+    """The words search_docs compares.
+    version 1: lowercase runs of letters and digits.
+    version 2: the same, plus a joined form of each hyphenated or underscored word (drop-off, drop_off -> dropoff),
+               then the standard Snowball English stemmer on every word (reports, reported -> report)."""
+    t = text.lower()
+    if version == 1:
+        return re.findall(r"[a-z0-9]+", t)
+    if version != 2:
+        raise ValueError(f"unknown search version {version!r}; there are {SEARCH_VERSIONS}")
+    words = []
+    for w in re.findall(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", t):
+        parts = re.split(r"[-_]", w)
+        words += parts + (["".join(parts)] if len(parts) > 1 else [])
+    if not _STEMMER:
+        import snowballstemmer
+        _STEMMER.append(snowballstemmer.stemmer("english"))
+    return [_STEMMER[0].stemWord(w) for w in words]
+
+
+def rank(chunks, query, k=5, version=1):
     """BM25 ranking behind search_docs; datasentry/recall.py measures this same function."""
     from rank_bm25 import BM25Okapi
-    tok = lambda t: re.findall(r"[a-z0-9]+", t.lower())
+    if version not in SEARCH_VERSIONS:
+        raise ValueError(f"unknown search version {version!r}; there are {SEARCH_VERSIONS}")
+    tok = lambda t: tokens(t, version)
     scores = BM25Okapi([tok(c["text"]) for c in chunks]).get_scores(tok(query))
     best = sorted(range(len(chunks)), key=lambda i: -scores[i])[:k]
     return [{"id": chunks[i]["id"], "source": chunks[i]["source"], "text": chunks[i]["text"],
@@ -147,7 +173,7 @@ class Tools:
         idx = Path(self.cfg.get("docs_index", ""))
         if not idx.is_file():
             raise ToolRefused("there is no documentation index for this table")
-        return rank(json.loads(idx.read_text()), query, k)
+        return rank(json.loads(idx.read_text()), query, k, version=self.cfg.get("search_version", 1))
 
     # the planner
     def _submit_plan(self, plan):
