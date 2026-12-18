@@ -108,7 +108,7 @@ class LabelPageTest(unittest.TestCase):
                     build(sample_of([("L09", posting(9))]), items_by_id, SCHEMA, self.base / "other")
 
     def test_strength_values_are_the_interface_tokens(self):
-        """The student's labels are compared with Fine Print's records by code, so a label's strength
+        """The committed labels are compared with Fine Print's records by code, so a label's strength
         is spelled as INTERFACE.md spells a record's (review of 293bfeaa, Minor 9)."""
         line = next(line for line in (ROOT / "INTERFACE.md").read_text(encoding="utf-8").splitlines()
                     if line.startswith("- `strength`:"))

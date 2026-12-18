@@ -2,7 +2,7 @@
 fineprint/score.py and fineprint/recheck.py existed.
 
 Every label row, run result and deliberate result here is SIMULATED: CONSTRUCTED for the test, not
-the student's labels and not Claude output. The capture in RecheckTest is made by the real capture
+the committed labels and not Claude output. The capture in RecheckTest is made by the real capture
 command from CONSTRUCTED board responses (tests/fakes.py)."""
 
 import ast
@@ -120,6 +120,19 @@ class DenominatorTest(ScoreTestCase):
         self.assertNotIn("the student labelled", words)
         self.assertNotIn("the student label", words.replace("the student labels", ""))
 
+    # Added on 2026-12-17, failing first, on the student's "Use your picks": the code's own words call the
+    # labels the committed labels, not the student's. The label conventions are the student's answers
+    # (labels/conventions.json), so "the student's label conventions" stays.
+    def test_no_code_wording_calls_the_labels_the_students(self):
+        found = []
+        for path in sorted((ROOT / "fineprint").glob("*.py")):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    words = " ".join(node.value.split()).lower().replace("the student's label conventions", "")
+                    if "student's label" in words or "student labels" in words:
+                        found.append(f"{path.name}, line {node.lineno}")
+        self.assertEqual(found, [])
+
     def test_required_count_rounds_up(self):
         for rows, required in ((30, 27), (29, 27), (28, 26), (10, 9), (1, 1)):
             with self.subTest(rows=rows):
@@ -188,6 +201,21 @@ class FailureLinesTest(ScoreTestCase):
         self.assertEqual(scored["deliberate_uncaught"], ["case 2"])
         self.assertFalse(scored["passed"])
         self.assertIn("case 2", score.report_md(scored))
+
+    # Added on 2026-12-17 after the read-only review (finding 5), failing first, on the student's "Use your
+    # picks": beside the planted faults caught, the line gives how the real readings of the same postings
+    # handled the patterns, and says that only the caught count belongs to rule 10.
+    def test_the_deliberate_line_also_gives_the_real_readings(self):
+        cases = [dict(case, handled=handled) for case, handled in zip(ALL_CAUGHT, (True, True, True, False, None, None))]
+        readings = "Not part of rule 10: the real readings of the same postings handled 3, missed 1 and left 2 unknown."
+        for deliberate, words in ((cases, f"Every planted fault was caught (6 cases). {readings}"),
+                                  ([dict(case, caught=case["case"] != "case 2") for case in cases],
+                                   f"Uncaught: case 2. {readings}")):
+            with self.subTest(words=words):
+                scored = self.score([("worth a look", "worth a look")] * 30, deliberate=deliberate)
+                line = next(line for line in scored["lines"] if line["name"] == "deliberate")
+                self.assertEqual(line["words"], words)
+                self.assertIn(words, score.report_md(scored))
 
     def test_lines_not_checked_do_not_pass(self):
         scored = score.score({"run_id": "R1", "split": "held-out", "results": [result(1, "worth a look")]},

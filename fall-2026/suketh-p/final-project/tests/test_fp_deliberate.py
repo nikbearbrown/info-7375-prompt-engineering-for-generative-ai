@@ -2,7 +2,7 @@
 
 Every posting here is SIMULATED, written for the test, with the case's pattern in its wording. Every
 reply and lookup answer is PLANTED: a fault CONSTRUCTED to be caught, never Claude's. Every label row
-is SIMULATED, standing in for the student's label, and every "real reading" is a SIMULATED result.
+is SIMULATED, standing in for a committed label, and every "real reading" is a SIMULATED result.
 The capture in the command-line tests is made by the real capture command with the fake board
 transport of tests/fakes.py. Nothing here calls Claude or a board."""
 
