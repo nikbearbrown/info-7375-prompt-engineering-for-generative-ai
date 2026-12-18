@@ -57,7 +57,8 @@ review the seven readings in CONTRACT.md and the test tables, whether an
 assistant helped draft D2–D6, and how the evaluation set should be built. It
 arrived as pasted text with no typed words around it; whether an assistant
 helped draft it: asked by Claude, Siddi typed at 20:11:56 ET: "No not
-entirely no assistant helped me". Item 1 changes reading 4 (unsigned revoke);
+entirely no assistant helped me". Asked which was meant, Siddi typed at
+20:18:42 ET: "An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me.." Item 1 changes reading 4 (unsigned revoke);
 item 2 withholds final approval of the tests until the complete tables are
 shown; item 4 sets the evaluation set's design.*
 
@@ -80,3 +81,41 @@ shown; item 4 sets the evaluation set's design.*
 >
 > I also want genuine positive cases in both sets. One limitation of JS5 was that all five evaluation cases were supposed to be skipped. This time, I want to measure how well the agent identifies suitable opportunities and how often it incorrectly rejects them.
 > Please freeze both sets before implementation and keep the held-out cases separate from development and tuning.
+
+## D8 · 2026-12-17, 20:18 ET · readings 8–10, two more scenarios, labelling
+
+*Provenance: Siddi typed the first line and pasted the two blocks below at
+20:18:42 ET, answering Claude's request to confirm readings 8–10, review the
+77-test tables, and label the 20 postings. On assistant help, the typed line
+says: "An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me.."*
+
+Typed:
+
+> An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me..
+
+Pasted, first block:
+
+> 8. Ending a hold
+>
+> Yes, I agree. Only a fresh signed approval should lift an unsigned hold. A signed revocation should permanently invalidate that proposal.
+>
+> 9. Labels and scoring
+>
+> Yes, I agree with separating relevance from liveness and having at least two genuine positives in each set. I also want deferred suitable postings reported separately.
+>
+> 10. Evaluation sets
+>
+> Yes, I agree with the combination of real and synthetic postings. Since you've already seen the held-out set, please document that limitation and ensure no tuning is based on its results.
+>
+> Contract tests
+
+Pasted, second block:
+
+> I want two additional scenarios covered before implementation:
+>
+> * An approved website redirecting the agent to an unauthorized domain.
+> * An attempt to delete historical evidence instead of overwriting it.
+>
+> Please also clarify why the saved run shows 53 tests executed when 77 contract tests are documented.
+> Labelling
+> Please show me all 20 postings here, starting with the development set, without revealing their intended failure categories or expected outcomes. I'll personally label each posting and provide my reasoning.

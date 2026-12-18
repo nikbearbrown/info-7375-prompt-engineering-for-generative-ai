@@ -11,10 +11,12 @@ Siddi's decisions are saved in [DECISIONS.md](DECISIONS.md).
 |---|---|
 | D1: which system to build, and why (18:27 ET) | At 18:32:59 ET: "D1 was initally made my chatgpt for an understanding however I typed it on my own" |
 | D2–D6: the contract and the premortem (18:32 ET) | At 19:57:27 ET: "Yes, ChatGPT helped me draft answers 2–6. I reviewed them and agreed with the decisions." |
-| D7: contract review, AI help, evaluation set (19:57 ET) | At 20:11:56 ET: "No not entirely no assistant helped me" |
+| D7: contract review, AI help, evaluation set (19:57 ET) | At 20:11:56 ET: "No not entirely no assistant helped me"; then, asked which was meant, at 20:18:42 ET: "An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me.." |
+| D8: readings 8–10, two more scenarios, labelling (20:18 ET) | Same message, at 20:18:42 ET: "An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me.." |
 
-ChatGPT was used by Siddi outside this repository and this Claude Code
-session. It is not part of the agent, and nothing in this folder calls it.
+ChatGPT, and the assistant Siddi mentions for D7–D8, were used by Siddi
+outside this repository and this Claude Code session. Neither is part of the
+agent, and nothing in this folder calls either one.
 
 ## Claude (Claude Code)
 
