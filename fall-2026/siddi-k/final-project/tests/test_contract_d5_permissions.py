@@ -174,6 +174,7 @@ class TestD5NoWayToSendOrContact(unittest.TestCase):
             elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
                 yield node.module
 
+    # "It should never submit applications or contact anyone" (checked in the source)
     def test_no_code_can_send_mail_post_forms_or_open_a_browser(self):
         self.assertTrue(self.AGENT_CODE)
         for path in self.AGENT_CODE:

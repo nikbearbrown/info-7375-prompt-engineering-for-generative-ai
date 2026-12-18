@@ -129,14 +129,44 @@ class TestD4SignedApprovals(unittest.TestCase):
         rec = self.signed(at=h.T0 + timedelta(hours=2))
         self.assertFalse(self.counts([rec], now=h.T0)[0])
 
-    def test_a_signed_revoke_cancels_the_approval(self):
+    # D7 item 1: "An unsigned revocation should block release as a precaution, but I want a signed confirmation
+    # before treating it as a permanent revocation."
+    def test_an_unsigned_revoke_holds_release_as_a_precaution(self):
+        revoke = signing.unsigned_record("revoke", self.prop, h.PRINCIPAL, note="", now=h.T0 + timedelta(minutes=5))
+        ok, why = self.counts([self.signed(), revoke])
+        self.assertFalse(ok)
+        text = " ".join(why).lower()
+        self.assertIn("hold", text)
+        self.assertIn("unsigned", text)
+        self.assertIn("signed confirmation", text)
+        self.assertNotIn("permanent", text)
+
+    def test_a_signed_revoke_is_a_permanent_revocation(self):
         recs = [self.signed(), self.signed(decision="revoke", at=h.T0 + timedelta(minutes=5))]
+        ok, why = self.counts(recs)
+        self.assertFalse(ok)
+        self.assertIn("permanent", " ".join(why).lower())
+
+    def test_even_a_newer_signed_approval_does_not_undo_a_signed_revoke(self):
+        """Permanent for this proposal: a new proposal (new run, new fingerprint) needs its own approval."""
+        recs = [self.signed(), self.signed(decision="revoke", at=h.T0 + timedelta(minutes=5)),
+                self.signed(at=h.T0 + timedelta(minutes=10))]
         self.assertFalse(self.counts(recs)[0])
 
-    def test_an_unsigned_revoke_still_blocks(self):
-        """Fail-safe: anything that says stop is obeyed, signed or not (it can only prevent a release)."""
-        revoke = signing.unsigned_record("revoke", self.prop, h.PRINCIPAL, note="", now=h.T0 + timedelta(minutes=5))
-        self.assertFalse(self.counts([self.signed(), revoke])[0])
+    def test_a_signed_approval_made_after_a_hold_releases_it(self):
+        """Reading 8: the hold is a precaution, so Siddi's own signature after it decides; nothing unsigned does."""
+        hold = signing.unsigned_record("revoke", self.prop, h.PRINCIPAL, note="", now=h.T0 + timedelta(minutes=5))
+        ok, why = self.counts([self.signed(), hold, self.signed(at=h.T0 + timedelta(minutes=10))])
+        self.assertTrue(ok, why)
+
+    def test_an_approval_signed_before_the_hold_does_not_release_it(self):
+        hold = signing.unsigned_record("revoke", self.prop, h.PRINCIPAL, note="", now=h.T0 + timedelta(minutes=5))
+        self.assertFalse(self.counts([self.signed(at=h.T0 + timedelta(minutes=1)), hold])[0])
+
+    def test_an_unsigned_approval_after_a_hold_does_not_release_it(self):
+        hold = signing.unsigned_record("revoke", self.prop, h.PRINCIPAL, note="", now=h.T0 + timedelta(minutes=5))
+        later = signing.unsigned_record("approve", self.prop, h.PRINCIPAL, note="", now=h.T0 + timedelta(minutes=10))
+        self.assertFalse(self.counts([self.signed(), hold, later])[0])
 
     # "a passphrase-protected private key"
     def test_signing_refuses_a_key_without_a_passphrase(self):
