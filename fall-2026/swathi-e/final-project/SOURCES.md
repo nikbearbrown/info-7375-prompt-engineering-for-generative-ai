@@ -1,0 +1,119 @@
+# Sources
+
+**Date:** Dec 17, 2026
+
+Facts only. "Verified" means checked on December 17, 2026 against files and Git
+history in this repository or against the local data folders named below.
+Anything that could not be checked that way is marked **stated by Swathi**.
+
+## 1. DOL LCA disclosure data (FY2026)
+
+| Item | Value | Basis |
+|---|---|---|
+| Source page | https://www.dol.gov/agencies/eta/foreign-labor/performance (LCA Programs, FY2026) | Verified: packet/DATA-BOUNDARY.md section 1 |
+| Files | `LCA_Disclosure_Data_FY2026_Q1.xlsx` to `Q4.xlsx` and `LCA_Record_Layout_FY2026_Q4.pdf`, with SHA-256 values | Verified: packet/DATA-BOUNDARY.md section 1; the five files are in `~/INFO7375/data/final-project/dol/` |
+| Download | by hand in a browser on December 10, 2026 (dol.gov refuses terminal downloads) | DATA-BOUNDARY.md section 1; download itself stated by Swathi |
+| Terms | U.S. government work; no license file accompanies the downloads | **Stated by Swathi** |
+| Raw files committed? | No | Verified: no `.xlsx` file is tracked in the repository |
+| Slim extract committed? | No (`~/INFO7375/data/final-project/slim/lca_fy2026_slim.csv`, 553,859 rows, SHA-256 `7c4e3bb4652e0fc5fdb4943f9d28b38e4b5453fa8636f3039ded36d2405e4467`, labelled personal) | Verified: not tracked; DATA-BOUNDARY.md section 8; hash recomputed on December 17 |
+
+The only committed CSV files are SEEDED synthetic fixtures (`fixtures/synthetic/`,
+`fixtures/synthetic-recovery/`, `evaluation/fixtures/`).
+
+## 2. ai-jobs repository (employer names and posting titles)
+
+| Item | Value | Basis |
+|---|---|---|
+| Repository | https://github.com/nikbearbrown/ai-jobs | Verified: `origin` of the local clone `~/INFO7375/data/final-project/ai-jobs` |
+| Snapshot | `data/jobs/2026-10-24/entry-level.csv` at commit `5c51503a` | Verified: evaluation/SPLIT-FREEZE.md; local clone at `5c51503a` |
+| License | No LICENSE or COPYING file at `5c51503a` or at `cbb5861fd51a6f75d36377bc9dea055965962b61` (origin/main, committed December 15, 2026) | Verified with `git ls-tree` on December 17; the December 15 check is stated by Swathi |
+| Permission to commit | The TA (Aravind Balaji) confirmed on December 15, 2026 that company names and job titles may be committed if no personal information is included | DATA-BOUNDARY.md section 8; the confirmation and the TA's full name are **stated by Swathi** |
+| Selection files | `dev.csv` and `heldout.csv` stay outside the repository | Verified: not tracked; DATA-BOUNDARY.md section 8 |
+
+Committed names from this source (verified by searching every tracked file for
+the 60 selected employer names): two company names in
+`evaluation/SPLIT-FREEZE.md` (exclusion review, commit `55099062`, December 15) and
+three company names with their posting titles in `evaluation/GATE-DECISIONS.md`
+(commit `6d9cc6f2`, December 17). No other selected employer name and no ai-jobs
+row is committed.
+
+evaluation/SPLIT-FREEZE.md, containing 2 company names, was committed locally on
+Dec 15 at 20:48 EST, about 30 minutes before the TA's confirmation at 21:18 EST
+(stated by Swathi). Nothing was pushed to GitHub until Dec 17, after the
+confirmation. Verified: the commit time of `55099062` is 2026-12-15 20:48:48 -0500;
+the reflog of `mine/final-project-swathi-e` shows the first push of this branch on
+2026-12-17 at 18:06:11 -0500, and the branch does not exist on `origin`. (The
+reflog covers pushes made from this local repository.)
+
+## 3. Third-party software
+
+Verified by parsing every import in `agent/`, `evaluation/`, `tools/` and `tests/`:
+
+- `agent/`, `evaluation/`, `tests/`, `tools/split_labels.py`,
+  `tools/search_dol.py` and `tools/preflight_isolation.py` use the **Python
+  standard library only**.
+- `tools/build_slim.py` (rebuilds the slim extract from the raw DOL Excel files)
+  also uses **openpyxl** (version 3.1.5 installed locally; MIT License, per the
+  package metadata).
+
+No other package, model SDK or framework is used. Python versions used: 3.12.2
+for all runs; the test suite also passed on 3.9.6 (README.md).
+
+## 4. Claude model and CLI
+
+| Item | Value | Basis |
+|---|---|---|
+| CLI | Claude Code 2.1.308 | Verified: `claude --version` before each live run; IMPLEMENTATION-FREEZE.md |
+| Model | `claude-opus-5-5`, through `claude -p` with tools disabled | Verified: pre-flight record (run `20261217T031005Z`, summary SHA-256 `7ec4d157b4e68864c96952f93cefeb9a4394858fbbb83473aa4485fad7c4a09c`) and the evidence of every live run |
+| Live runs | SMOKE-LIVE-20261217T214845Z (synthetic, 5 calls), DEV-1 (20 calls), HELDOUT-1 (40 calls) | Verified: run records; DEV-1-RESULTS.md, HELDOUT-1-RESULTS.md |
+
+All other runs (FAILCASES-1, RECOVERY-1, tests) used hand-written FIXTURE
+responses, not Claude output.
+
+## 5. Code reused from earlier assignments
+
+Verified from agent/PROVENANCE.md and the Git history:
+
+- JS4 (branch `js4-plan-evidence-memory-swathi-e`, commit `07bf7f9a`):
+  `agent/policy.py` and `agent/formats.py` copied unchanged (commit `69a908b1`), then
+  `policy.py` adapted; `agent/memory.py` copied unchanged, then replaced by
+  `agent/state.py` (commit `23807b65`).
+- JS5 (branch `js5-gate-register-run-swathi-e`, commit `651b1c2a`): `agent/gate.py`
+  copied unchanged (commit `5d8e47f1`), then adapted to packet/GATES.md
+  (commit `183485ab`); `agent/js3/` was copied only because the JS5 gate imported it
+  and was deleted after adaptation.
+- JS4 `agent/run.py`: only the `NetworkGuard` pattern was reused in
+  `agent/model.py` (PLAN.md 8.14); `run.py` itself was not copied.
+
+## 6. AI assistance
+
+- **Claude Code (Opus 5.5)** wrote the code and tests to Swathi's committed plans,
+  in small steps, each approved by her before its commit. Verified for 29 of the
+  35 tracked Python files, which carry a "Written by" or "Adapted by Claude Code
+  (Opus 5.5)" line. `tools/build_slim.py`, `tools/search_dol.py`,
+  `evaluation/select_employers.py` and `tools/preflight_isolation.py` were also
+  written by Claude Code (Opus 5.5) to Swathi's instructions; they carry no author
+  line (**stated by Swathi**). `agent/formats.py` is the unchanged JS4 copy
+  (section 5), and `agent/__init__.py` is a one-line package file without an
+  author line.
+- Claude Code also drafted the factual records from run data and Swathi's
+  instructions, each shown to her and approved before commit: LABEL-SPLIT.md,
+  DEV-1-RESULTS.md, IMPLEMENTATION-FREEZE.md, HELDOUT-1-RESULTS.md,
+  GATE-DECISIONS.md, FAILURE-CASES.md, README.md, agent/PROVENANCE.md and the
+  fixture READMEs. Swathi's own text inside them (the tuning decision in
+  DEV-1-RESULTS.md and the gate-decision reasons) is copied word for word.
+- **Claude Chat (Opus 5.5)** acted as advisor and fact-checker. **Stated by
+  Swathi.**
+- No ChatGPT or other AI tool was used anywhere in this final project. **Stated by
+  Swathi.**
+- Swathi wrote the graded thinking documents: BRIEF.md, PREMORTEM.md,
+  PREDICTIONS.md (predictions and recorded outcomes), DATA-BOUNDARY.md,
+  SELECTION-RULE.md, LABELLING-GUIDE.md, the reference labels, every PLAN.md
+  section, GATES.md, ACTION-SURFACE.md, the FRICTIONAL notes, the tuning decision
+  and the gate-decision reasons. The commit messages record BRIEF, PREMORTEM,
+  PREDICTIONS, DATA-BOUNDARY, SELECTION-RULE and LABELLING-GUIDE as "written by
+  Swathi", PLAN, GATES and ACTION-SURFACE as "approved", and the outcomes as
+  "recorded by Swathi"; LABEL-FREEZE.md records her approval of the labels; her
+  gate decisions are receipts with `decision_source: "human"`. Authorship itself
+  is **stated by Swathi**. Her FRICTIONAL notes are kept outside the repository;
+  FRICTIONAL.md will be added before submission.
