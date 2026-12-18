@@ -9,3 +9,37 @@ keyword baseline 2/7. Prompt v1 unchanged; answer keys unchanged (see DECISIONS.
 > 3. Baseline: I expect the baseline to score roughly 1–2 out of 5 on the normal incidents (catching obvious keyword matches like a wrong password or explicit DB timeout) and 0 out of 5 on the ablated twins, since heuristic/keyword baselines rarely abstain cleanly without an explicit fallback threshold.
 
 The earlier premortem (DECISIONS.md #9, 2026-12-14) also stands unchanged: "It will name the symptom as the cause."
+
+
+## Held-out set 2 (v2 evaluation): predictions written BEFORE any run on it
+
+Written by Pavan Majji on 2026-12-18, before any system (v1, v2 or the baseline) ran on
+ho-06..ho-10 or abl-06..abl-10, and before anyone opened those incidents. Proof: the commit
+that adds this section comes before every held-out set 2 result in the history.
+Recorded word for word as I wrote them.
+
+> Pre-Run Predictions: Held-Out Set 2 (`ho-06`–`ho-10`, `abl-06`–`abl-10`)
+>
+> 1. v2 normal incidents (15 runs): 14–15/15 right. With tool-backed inspection and
+> chronological reasoning already proven on `dev-07` (21/21), v2 should handle the new normal
+> incidents cleanly, with at most one wobble on a subtle multi-symptom case.
+> 2. v2 ablated twins (15 runs): 12–14/15 correct abstentions. Tool access generally makes
+> abstention more disciplined once Claude sees `grep_log` and bounded reads return no root-cause
+> line, though a few runs will still keep probing and latch onto a partial symptom.
+> 3. Frozen v1 (normal & ablated): Roughly 13–15/15 on normal incidents (matching its strong
+> held-out 1 `15/15` baseline) and 9–12/15 on ablated twins—slightly worse than its held-out 1
+> `11–13` range if any new ablation leaves behind a plausible-looking warning line.
+> 4. Baseline (normal & ablated): 1–2/5 on normal incidents and 0/5 on ablated twins, staying
+> anchored to its heuristic/keyword ceiling.
+> 5. The `seen` check: 0 answers will cite an unseen line. Because tool calls are
+> server-mediated and the `dev-07` runs already show complete/bounded `seen` tracking with zero
+> refusals, any failure on held-out 2 is much more likely to be wrong causal attribution or
+> missing evidence than fabricated line numbers.
+
+**What I knew when writing this** (added for the record, not part of the predictions):
+- held-out set 1, v1: 15/15 causes and 11/15 abstentions (a single result, not a range);
+  baseline 1/5 and 0/5
+- dev, v2: 21/21 causes, 21/21 seen check; dev-07 right 3/3 (v1 had missed it 3/3)
+- on dev-07, v2 read all 70 lines in 3 tool calls, so it saw the same evidence v1 had; its
+  reasons describe the order of events (pool errors from line 15, slow-query lines from line 47)
+- v2's prompt was written after dev-07's v1 failure was known, keeping v1's wording
