@@ -1,12 +1,13 @@
-"""The approval command (APPROVAL.md v2.2 §0, §2-§4; CONTRACT.md v0.19 item 3 as v0.20 corrects it).
+"""The approval command (APPROVAL.md v2.6 §0, §2-§4; CONTRACT.md v0.19 item 3 as v0.20 corrects it;
+FINAL_CONTRACT.md §3 for packets).
 
 A tool outside the agent, run by me; the agent never calls it and imports nothing from it, and it
 imports nothing from agent/policy.py (CONTRACT.md v0.19 item 5). Four actions:
 
-    python3.13 tools/approve.py approve  proposals/<file>.md
+    python3.13 tools/approve.py approve  proposals/<file>.md | packets/<file>.md
     python3.13 tools/approve.py check    <file>.md [--against <fingerprint>]
-    python3.13 tools/approve.py withdraw proposals/<file>.md [--against <fingerprint>]
-    python3.13 tools/approve.py refuse   proposals/<file>.md
+    python3.13 tools/approve.py withdraw proposals/<file>.md | packets/<file>.md [--against <fingerprint>]
+    python3.13 tools/approve.py refuse   proposals/<file>.md | packets/<file>.md
 
 Every input is given at a prompt on stdin, never as an argument (v0.20 item 2): the typed
 confirmation naming the full 64-character fingerprint, the approver's name, an acknowledgement of
@@ -39,6 +40,14 @@ packet-constructed-*.md packet, and a reading of each pay or work-authorization 
 list-only prompt, because the label table does not apply to a packet. The gate judges a packet on
 the six rows for any approved file and the two packet rows, source and claims (K4). A packet's
 approved copy is proposals/approved/<fingerprint>.md, like a proposal's.
+
+Packet wording (tests/expected/verify_cases.md V8-V10 and its amendments; Build 6). For a packet the
+typed confirmation reads "Type the packet's full fingerprint (64 characters) to confirm:" in approve,
+refuse and withdraw, and its mismatch line says "this packet's fingerprint"; a proposal keeps
+"proposal's". refuse on a packet does not ask which posting the refusal turns on, because a packet
+holds exactly one posting: its refused line's detail holds only what was typed (the reason, and the
+quote and persona fact when given), never a posting answer nobody typed. The help text names
+proposals and packets, the four actions, APPROVAL.md v2.6 and FINAL_CONTRACT.md §3.
 
 It is the only program that writes approvals.tsv (nine tab-separated columns, detail JSON-quoted,
 created on first use, append-only) and proposals/approved/, which holds approved copies of
@@ -131,11 +140,16 @@ def _keepable(text, what, separator=False):
     return text
 
 
-def confirm(stdin, stdout, fingerprint):
-    typed = ask(stdin, stdout, "Type the proposal's full fingerprint (64 characters) to confirm: ")
+def confirm(stdin, stdout, fingerprint, kind="proposal"):
+    """The typed confirmation; kind is "packet" for a file directly in packets/ (V8), else "proposal"."""
+    typed = ask(stdin, stdout, f"Type the {kind}'s full fingerprint (64 characters) to confirm: ")
     if typed != fingerprint:
-        raise Stop("mismatch: the typed confirmation does not name this proposal's fingerprint "
+        raise Stop(f"mismatch: the typed confirmation does not name this {kind}'s fingerprint "
                    f"({fingerprint}); nothing recorded")
+
+
+def kind_of(path):
+    return "packet" if gate.is_packet_path(path) else "proposal"
 
 
 def approver(stdin, stdout):
@@ -245,7 +259,7 @@ def do_approve(root, path, stdin, stdout):
         _present_packet(stdout, root, path, raw, digest, proposal, sealed)
     else:
         _present(stdout, path, raw, digest, sealed)
-    confirm(stdin, stdout, digest)
+    confirm(stdin, stdout, digest, "packet" if packet else "proposal")
     who = approver(stdin, stdout)
     now = system_now()
     first = next((line for line in gate.read_approvals(root) if line.event == "approved" and line.fingerprint == digest),
@@ -337,7 +351,7 @@ def do_withdraw(root, path, against, stdin, stdout):
     presented = gate.fingerprint(path.read_bytes()) if path.is_file() else ""
     stdout.write(f"Withdrawing the approval of {approval.proposal} at {approval.time}\n"
                  f"Approved fingerprint: {approval.fingerprint}\n")
-    confirm(stdin, stdout, approval.fingerprint)
+    confirm(stdin, stdout, approval.fingerprint, kind_of(path))
     who = approver(stdin, stdout)
     reason = ask(stdin, stdout, "Reason for the withdrawal: ")
     if not reason.strip():
@@ -353,17 +367,20 @@ def do_refuse(root, path, stdin, stdout):
     digest = gate.fingerprint(raw)
     proposal = _parse(path, raw)
     sealed = bool(proposal is not None and gate.sealed_hit(root, proposal))
-    if gate.is_packet_path(path):
+    packet = gate.is_packet_path(path)
+    if packet:
         _present_packet(stdout, root, path, raw, digest, proposal, sealed)
     else:
         _present(stdout, path, raw, digest, sealed)
-    confirm(stdin, stdout, digest)
+    confirm(stdin, stdout, digest, kind_of(path))
     who = approver(stdin, stdout)
     detail = {}
     if not sealed:
-        for key, prompt in (("posting", "The posting the refusal turns on (board and id; blank: the whole proposal): "),
-                            ("quote", "The quote it turns on (blank: none): "),
-                            ("persona fact", "The fact the persona does not hold (blank: none): ")):
+        questions = (("posting", "The posting the refusal turns on (board and id; blank: the whole proposal): "),
+                     ("quote", "The quote it turns on (blank: none): "),
+                     ("persona fact", "The fact the persona does not hold (blank: none): "))
+        # V10: a packet holds exactly one posting, so it is not asked, and no posting answer is recorded.
+        for key, prompt in questions[1:] if packet else questions:
             answer = ask(stdin, stdout, prompt)
             if answer != "":
                 detail[key] = answer
@@ -405,9 +422,12 @@ def main(argv=None, stdin=None, stdout=None):
     if token is not None:
         stdout.write(f"refused: {token!r}: {NO_TIME}\n")
         return 2
-    parser = argparse.ArgumentParser(prog="tools/approve.py", description="The approval command (APPROVAL.md v2.2).")
-    parser.add_argument("action", choices=ACTIONS)
-    parser.add_argument("proposal", help="the proposal file")
+    parser = argparse.ArgumentParser(
+        prog="tools/approve.py",
+        description="The approval command, for proposals (APPROVAL.md v2.6) and packets (FINAL_CONTRACT.md §3). "
+                    "Actions: approve, check, withdraw, refuse. Every answer is typed at a prompt.")
+    parser.add_argument("action", choices=ACTIONS, help="approve, check, withdraw or refuse")
+    parser.add_argument("proposal", help="the proposal file (proposals/<file>.md) or packet file (packets/<file>.md)")
     parser.add_argument("--against", default=None, help="check or withdraw: the approved fingerprint to present against")
     parser.add_argument("--root", default=str(_ROOT), help="the project folder (default: this tool's folder's parent)")
     args = parser.parse_args(argv)

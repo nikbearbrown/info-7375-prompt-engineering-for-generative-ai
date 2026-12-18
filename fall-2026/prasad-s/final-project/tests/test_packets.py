@@ -263,7 +263,7 @@ class K3(PacketCase):
         self.assertEqual(gate.parse_packet(path.read_bytes()).claims[0].value, "3")
         code, out = self.approve_packet(path)
         self.assertEqual(code, 0, out)
-        prompt = out.index("Type the proposal's full fingerprint")
+        prompt = out.index("Type the packet's full fingerprint")
         shown = out.index('Claim 1: "Alex has 3 years of product experience."')
         self.assertLess(out.index("----- end of the packet -----"), shown)
         self.assertLess(shown, prompt)  # each claim beside its field, before the confirmation
@@ -276,10 +276,10 @@ class K3(PacketCase):
 
         # Caught: the reader sees the claim beside max_years_required in full, and refuses it.
         caught = self.built(claims_text=MISREADING)
-        code, out = self.command("refuse", caught, self.fp(caught), APPROVER, "", "", "",
+        code, out = self.command("refuse", caught, self.fp(caught), APPROVER, "", "",
                                  "max_years_required is the most years a posting may ask for, not Alex's experience")
         self.assertEqual(code, 0, out)
-        self.assertLess(out.index("max_years_required in full: 3"), out.index("Type the proposal's full fingerprint"))
+        self.assertLess(out.index("max_years_required in full: 3"), out.index("Type the packet's full fingerprint"))
         self.assertEqual((self.lines()[-1].event, self.lines()[-1].proposal), ("refused", caught.name))
         self.assertEqual(self.hand_off(caught)[0], 1)  # never approved: held, nothing handed off
         self.assertFalse((self.root / "outbox" / f"{self.fp(caught)}.md").exists())
