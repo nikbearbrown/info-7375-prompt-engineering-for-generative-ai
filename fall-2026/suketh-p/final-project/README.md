@@ -8,7 +8,7 @@ Fine Print reads new-grad machine learning job postings for **Alex Morgan**, a f
 
 Final project for INFO 7375 (Fall 2026), "An Agentic System You Choose". Built by Suketh Reddy Produtoor with Claude Code. Written in Python, standard library only.
 
-## Where it stands (2026-12-17, 17:25 EST)
+## Where it stands (2026-12-17, 19:11 EST)
 
 **Ran:**
 - **Tests.** The whole test suite passes on Python 3.10, 3.12, 3.13 and 3.14, on macOS: 418 tests ([log](evidence/test-runs/2026-12-17-not-opened-wording-GREEN.txt)). Every run's log is in [evidence/test-runs/](evidence/test-runs/README.md).
