@@ -229,3 +229,21 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 **What I understand now / still do not understand:** Claude's note: before implementation, each behaviour test stops at its first stub call. Only linting and reading have checked the lines after it. Some assertions may turn out to be wrong once code exists. If so, each one will be judged against the interface text rather than loosened to pass, and the change recorded here. The student-authored gate is still Aditya's to write and commit.
 
 **Evidence and next step:** [daythread/INTERFACE.md](daythread/INTERFACE.md) §8, §9; [tests/claude/](tests/claude/README.md); [VERIFICATION.md](VERIFICATION.md) V-05. Next: Aditya commits his acceptance tests and runs the isolated held-out generation.
+
+---
+
+## 2026-12-17 — First held-out generation attempt exposed to the development assistant; discarded before writing
+
+**Date and what I was working on:** 2026-12-17, during the isolated held-out generation (step 3). Account: Claude's record of what it saw and advised.
+
+**I tried / expected:** Aditya ran the generation prompt in a separate Claude Code session. Before approving the file write, he shared a screenshot of that session's permission prompt with the development session, to ask which option to choose.
+
+**What happened:** the screenshot showed candidate rows HO-020 (partly) to HO-040, so the development assistant saw about half of that draft. Under the protocol, the development assistant must never see held-out sentences before the final evaluation. That draft therefore cannot become the held-out set. Claude did not copy the rows into any file or note.
+
+**What I did (my response):** Claude advised answering "No" to the write, so the draft is never saved, then exiting that session and generating a fresh set in a new session from an empty folder. Claude also advised never sharing screenshots of that window again. The validator, seal and protocol are unchanged.
+
+**What Claude or another person contributed:** Claude wrote this record and the advice. The decision to discard and regenerate is Aditya's to carry out.
+
+**What I understand now / still do not understand:** Claude's note: a screenshot is a leakage route the protocol did not anticipate. The discarded draft stays only in that session's transcript, which remains excluded, and in the screenshot file Aditya's client saved. The held-out set is whatever the fresh session produces and Aditya seals.
+
+**Evidence and next step:** this entry; [eval/heldout/SCHEMA.md](eval/heldout/SCHEMA.md). Next: a fresh generation, label review, then seal.
