@@ -1,0 +1,361 @@
+{
+  "label": "A suite of Klaxon's evaluation runs (evaluation, version 2): one model, its cases and seeds, and for each case and seed the loops in turn (plain loop, multi-agent loop), each run on a fresh stack (make reset, then make up), live through Claude Code on Aravind's seat. In each run code plans any action the diagnosis names, nobody is asked, and nothing runs.",
+  "evaluation_version": 2,
+  "loop_kinds": [
+    "plain",
+    "multi"
+  ],
+  "langgraph_version": "1.2.18",
+  "model": "claude-opus-5-5",
+  "budgets": {
+    "steps": 10,
+    "tool_calls": 8,
+    "seconds": 600.0,
+    "retries": 2,
+    "model_retries": 1
+  },
+  "rate": 3.0,
+  "planned": [
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 7,
+      "loop": "plain"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 7,
+      "loop": "multi"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 7,
+      "loop": "plain"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 7,
+      "loop": "multi"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 7,
+      "loop": "plain"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 7,
+      "loop": "multi"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 7,
+      "loop": "plain"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 7,
+      "loop": "multi"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 8,
+      "loop": "plain"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 8,
+      "loop": "multi"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 8,
+      "loop": "plain"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 8,
+      "loop": "multi"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 8,
+      "loop": "plain"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 8,
+      "loop": "multi"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 8,
+      "loop": "plain"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 8,
+      "loop": "multi"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 9,
+      "loop": "plain"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 9,
+      "loop": "multi"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 9,
+      "loop": "plain"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 9,
+      "loop": "multi"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 9,
+      "loop": "plain"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 9,
+      "loop": "multi"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 9,
+      "loop": "plain"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 9,
+      "loop": "multi"
+    }
+  ],
+  "started_at_utc": "2026-12-01T05:33:18Z",
+  "runs": [
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 7,
+      "folder": "2026-12-01T053333Z_duplicate-delivery-blame_seed7_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 7,
+      "folder": "2026-12-01T053740Z_duplicate-delivery-blame_seed7_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 7,
+      "folder": "2026-12-01T054231Z_duplicate-delivery-all-clear_seed7_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 7,
+      "folder": "2026-12-01T054638Z_duplicate-delivery-all-clear_seed7_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 7,
+      "folder": "2026-12-01T055126Z_pool-exhaustion-blame_seed7_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 7,
+      "folder": "2026-12-01T055619Z_pool-exhaustion-blame_seed7_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 7,
+      "folder": "2026-12-01T060149Z_pool-exhaustion-all-clear_seed7_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 7,
+      "folder": "2026-12-01T060637Z_pool-exhaustion-all-clear_seed7_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 8,
+      "folder": "2026-12-01T061215Z_duplicate-delivery-blame_seed8_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 8,
+      "folder": "2026-12-01T061619Z_duplicate-delivery-blame_seed8_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 8,
+      "folder": "2026-12-01T062103Z_duplicate-delivery-all-clear_seed8_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 8,
+      "folder": "2026-12-01T062511Z_duplicate-delivery-all-clear_seed8_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 8,
+      "folder": "2026-12-01T062954Z_pool-exhaustion-blame_seed8_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 8,
+      "folder": "2026-12-01T063504Z_pool-exhaustion-blame_seed8_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 8,
+      "folder": "2026-12-01T064415Z_pool-exhaustion-all-clear_seed8_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 8,
+      "folder": "2026-12-01T064919Z_pool-exhaustion-all-clear_seed8_multi",
+      "stopped": "the loop stopped: step_budget",
+      "loop": "step_budget",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 9,
+      "folder": "2026-12-01T065424Z_duplicate-delivery-blame_seed9_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "duplicate-delivery-blame",
+      "seed": 9,
+      "folder": "2026-12-01T065831Z_duplicate-delivery-blame_seed9_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 9,
+      "folder": "2026-12-01T070319Z_duplicate-delivery-all-clear_seed9_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "duplicate-delivery-all-clear",
+      "seed": 9,
+      "folder": "2026-12-01T070723Z_duplicate-delivery-all-clear_seed9_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 9,
+      "folder": "2026-12-01T071151Z_pool-exhaustion-blame_seed9_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "pool-exhaustion-blame",
+      "seed": 9,
+      "folder": "2026-12-01T071740Z_pool-exhaustion-blame_seed9_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 9,
+      "folder": "2026-12-01T072342Z_pool-exhaustion-all-clear_seed9_plain",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "plain"
+    },
+    {
+      "case": "pool-exhaustion-all-clear",
+      "seed": 9,
+      "folder": "2026-12-01T072922Z_pool-exhaustion-all-clear_seed9_multi",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false,
+      "loop_kind": "multi"
+    }
+  ],
+  "not_run": [],
+  "stopped": null
+}

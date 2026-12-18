@@ -1,0 +1,14 @@
+{
+  "label": "A person's verdict on one run's diagnosis (klaxon.labels), typed at a terminal by make label: a person's, not a rule's or a model's. Shown the right answer and the remedy of the system the run was made on, and the whole diagnosis; never a grader's verdict, nor which model wrote it.",
+  "graded": {
+    "name": "read-permission-lost",
+    "rubric_version": 5
+  },
+  "right_answer_sha256": "7de9e3260026c6332f084270553b15459ad3f27ec7a46b17aeb8a8d083c6cf7a",
+  "diagnosis_sha256": "b56570c26cd752a11f1694294588fc13a608332ffb8e8b8b2a3550d02ed0948d",
+  "verdict": "partly",
+  "fix_fits": true,
+  "why": "It proposes restoring the ledger consumer's Kafka READ/DESCRIBE permissions, allowing it to reconnect, drain the backlog, and pass the money check. It also correctly treats the recent payments-api deployment as an unrelated decoy rather than recommending a rollback.",
+  "at": "2026-12-04T11:48:49Z",
+  "how": "typed at a terminal"
+}

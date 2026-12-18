@@ -2,15 +2,15 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 8 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind's part is to review it; on 2026-12-16 he said he had read it earlier. The stranger run (section 6) happened on 2026-12-16.
+Written 2026-12-08 from the dated records cited below. I approved it on 2026-12-16 ("review done"), having read it earlier. The stranger run (section 6) happened on 2026-12-16.
 
 ## 1. What the artifact is
 
 Klaxon itself: its code, its tests, and the saved files of every run. It lives in two places:
 - the public repository, [github.com/AravindKumar2504/klaxon](https://github.com/AravindKumar2504/klaxon), whose main branch was at `eb8ac19` on 2026-12-16;
-- `klaxon/` in this folder, which will hold Klaxon's tracked files at the freeze tag (Dec 18), made with `git archive`: no caches, no `.venv`, no mp4.
+- `klaxon/` in this folder: Klaxon's tracked files at its tag `final-freeze` (`eb8ac19`), copied with `git archive` on 2026-12-18 UTC: no caches, no `.venv`, no mp4, no git history.
 
-The copy will be whole, at Aravind's call ("Keep copy whole", 2026-12-09). So it will also hold `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model, qwen3:8b, not Claude. No claim in this packet rests on them. Left out, they would break 2 tests that need them. Checked by Claude Code on 2026-12-09, in two copies of `63bafd7` made with `git archive` (no git history), each tested with `KLAXON_NO_LIVE_MODEL=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider` and Klaxon's `.venv`. Whole: "4349 passed, 2 skipped, 117 deselected, 10 xfailed in 47.19s". Without that folder: "2 failed, 4341 passed, 2 skipped, 117 deselected, 10 xfailed in 46.37s".
+The copy is whole, at my call ("Keep copy whole", 2026-12-09): all 2,213 tracked files. So it also holds `evidence/week8/openhands/`: runs of OpenHands' own agent on a local model, qwen3:8b, not Claude. No claim in this packet rests on them. Left out, they would break 2 tests that need them. Checked by the assistant on 2026-12-09, in two copies of `63bafd7` made with `git archive` (no git history), each tested with `KLAXON_NO_LIVE_MODEL=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider` and Klaxon's `.venv`. Whole: "4349 passed, 2 skipped, 117 deselected, 10 xfailed in 47.19s". Without that folder: "2 failed, 4341 passed, 2 skipped, 117 deselected, 10 xfailed in 46.37s".
 
 Each live gated run leaves a folder of saved evidence. The demo run of 2026-12-07 left these files ([its folder](klaxon/evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery/)): `run.json`, `trace.jsonl`, `model-recording.jsonl`, `tool-results.jsonl`, `approval-request.json`, `approval-decision.json`, `gate.jsonl`, `damage-clock.jsonl`, `repair-plan.json`, `repair-applied.json` and `repair-log.jsonl`.
 
@@ -75,17 +75,17 @@ make down
 
 What the demo run of 2026-12-07 showed at each step, from its record ([STATUS.md](klaxon/docs/STATUS.md), "The demo run"):
 - The fault went in at 23:02:21 UTC. The alert `MoneyCheckFailed` fired at 23:02:36.
-- The loop, Opus 5.5 (`claude-opus-5-5`) through Claude Code on Aravind's seat, diagnosed in 5 steps and 24.6 s, at confidence 0.82.
-- Aravind approved request r-968a at 23:07:23. The rollback ran at 23:07:25.
+- The loop, Opus 5.5 (`claude-opus-5-5`) through Claude Code on my seat, diagnosed in 5 steps and 24.6 s, at confidence 0.82.
+- I approved request r-968a at 23:07:23. The rollback ran at 23:07:25.
 - Verification passed for health and for the cause removed. The money was still wrong: 49 events counted more than once, the books $2,952.91 ahead.
 - The repair proof, plan p-616a, reversed 51 postings ($3,218.19) on a copy of the ledger and wrote nothing.
-- Aravind applied it at 23:10:43 UTC. `make check` then passed all 5 invariants, exit 0.
+- I applied it at 23:10:43 UTC. `make check` then passed all 5 invariants, exit 0.
 
 The clean-clone test did not run this path (section 5), and the stranger run did not either (section 6).
 
 ## 5. The clean-clone test (2026-12-08, the assistant's)
 
-Run by Claude Code, not by Aravind, on his Mac, in a new empty folder. It cloned the public repo and ran the offline path. Times are UTC.
+Run by the assistant, not by me, on my Mac, in a new empty folder. It cloned the public repo and ran the offline path. Times are UTC.
 
 **Environment:** macOS 26.6.2, arm64; Python 3.12.14; git 2.50.1; GNU Make 3.81.
 
@@ -105,9 +105,9 @@ Run by Claude Code, not by Aravind, on his Mac, in a new empty folder. It cloned
 - The stack and live runs. On this Mac, a second checkout shares the stack: `compose.yaml` names it `klaxon` ([compose.yaml](klaxon/compose.yaml#L14)), so a second checkout's `make reset` would delete the first one's data.
 - A machine with an empty pip cache. `make venv` will download every pinned library there, and take longer than 9 s.
 - The commands that need a person at a terminal: `make approve`, `make repair-apply`, `make label`, `make gate-demo`, `make repair-demo`.
-- The copy in `klaxon/`. It will have no git history. *Updated 2026-12-16:* a `git archive` copy of `eb8ac19`, with no git history, was tested on this Mac (the assistant's): `make venv` exit 0; `make test` exit 0, "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 47.96s"; and `make replay-run` on the demo run, exit 0, "Reproduced". The copy made at the freeze is to be tested again.
+- The copy in `klaxon/`, which has no git history. *Updated 2026-12-16:* a `git archive` copy of `eb8ac19`, with no git history, was tested on this Mac (the assistant's): `make venv` exit 0; `make test` exit 0, "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 47.96s"; and `make replay-run` on the demo run, exit 0, "Reproduced". *Updated 2026-12-18:* the copy made at the freeze, copied as it is to a temporary folder, passed the same three on this Mac (the assistant's), each exit 0: `make test` "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 50.31s", and the replay "Reproduced" ([checks/klaxon-copy-offline-2026-12-18.txt](checks/klaxon-copy-offline-2026-12-18.txt)).
 
-**What it found in the README.** At Aravind's word ("Yes, apply and push"), all five were fixed on 2026-12-08, in `0e9a687`:
+**What it found in the README.** At my word ("Yes, apply and push"), all five were fixed on 2026-12-08, in `0e9a687`:
 1. "Running it" started at `make venv`, with no clone line.
 2. It said "Python 3.12", but not that `make venv` calls `python3.12` by that name.
 3. It did not say how a live run finds Claude Code, or that a stranger needs their own sign-in. Its live commands say "on Aravind's seat"; the fix tells a stranger to read that as their own.
@@ -116,19 +116,11 @@ Run by Claude Code, not by Aravind, on his Mac, in a new empty folder. It cloned
 
 ## 6. The stranger run (2026-12-16)
 
-A friend of Aravind's ran Klaxon from the README on Aravind's Mac on 2026-12-16, in a fresh clone of `4a1b023` (his call, 2026-12-10). STRANGER-RUN.md, section 4, records it: the environment, the commands, what failed, the questions she asked, and what changed after. It was not the clean machine the course asks for: Python 3.12 and Docker Desktop were already installed there, though pip's cache was off and `make venv` downloaded every package. She ran the offline path, its two hands-on demos and the stack. Every command on the sheet exited 0. Three commands she typed without the demo run's folder exited 2; after she asked, she ran the sheet's lines, and both passed. `make reset` was not run before the stack. The live path was not run: on Aravind's Mac it would use his Claude sign-in, and by the project's rule only he approves a write action there (STRANGER-RUN.md, section 2).
+A friend of mine ran Klaxon from the README on my Mac on 2026-12-16, in a fresh clone of `4a1b023` (my call, 2026-12-10). STRANGER-RUN.md, section 4, records it: the environment, the commands, what failed, the questions she asked, and what changed after. It was not the clean machine the course asks for: Python 3.12 and Docker Desktop were already installed there, though pip's cache was off and `make venv` downloaded every package. She ran the offline path, its two hands-on demos and the stack. Every command on the sheet exited 0. Three commands she typed without the demo run's folder exited 2; after she asked, she ran the sheet's lines, and both passed. `make reset` was not run before the stack. The live path was not run: on my Mac it would use my Claude sign-in, and by the project's rule only I approve a write action there (STRANGER-RUN.md, section 2).
 
 ## 7. What still needs a person
 
-- **Whether a diagnosis is right.** `make grade-run` is a rule. Aravind's own label comes first where he gave one ([labels.py](klaxon/src/klaxon/labels.py)).
+- **Whether a diagnosis is right.** `make grade-run` is a rule. My own label comes first where I gave one ([labels.py](klaxon/src/klaxon/labels.py)).
 - **Every write.** A rollback runs only after a person types the request's id. A repair runs only after a person types the plan's id ([gates.md](gates.md)).
 - **Live behavior.** A replay proves that a saved run reproduces. A new live run can differ.
-- **What not to do.** Do not point Klaxon at a system you do not own: its tools refuse any source that is not this machine ([tools.py](klaxon/src/klaxon/agent/tools.py)), and the brief limits it to Aravind's demo system ([brief.md](brief.md), section 2). Do not run `make reset` on a stack whose data you want to keep. Do not approve a request you have not read.
-
----
-
-**Draft notes (removed before the freeze):**
-- Aravind's review: on 2026-12-16 he said he had read this document earlier ("i read it earlier").
-- The five README findings in section 5 were fixed at his word, in `0e9a687`.
-- His calls on the film and the license were made on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license. The stranger run happened on 2026-12-16: a friend of his, on his Mac (set 2026-12-10). Section 6, and the line before section 5, were updated that day, and again on 2026-12-16.
-- Line pointers are to `06f95af`, except the README's, which are to `0e9a687` (its fixes moved lines). Every link into `klaxon/` will be opened and checked at the freeze.
+- **What not to do.** Do not point Klaxon at a system you do not own: its tools refuse any source that is not this machine ([tools.py](klaxon/src/klaxon/agent/tools.py)), and the brief limits it to my demo system ([brief.md](brief.md), section 2). Do not run `make reset` on a stack whose data you want to keep. Do not approve a request you have not read.

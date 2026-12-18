@@ -2,31 +2,31 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
 
-Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. The run happened on 2026-12-16, on Aravind's Mac. Section 4 records it (filled in 2026-12-16).
+Written 2026-12-10, before the run, from the dated records cited below. Section 4 records the run of 2026-12-16, on my Mac, from its record.
 
 ## 1. What the course asks
 
-Someone who did not help build Klaxon runs it from its README "on a clean machine". This file records "who it was, what they did, where they got stuck, and what you changed". If nobody can, Aravind will run a clean clone himself, and this file will say so (section 5).
+Someone who did not help build Klaxon runs it from its README "on a clean machine". This file records "who it was, what they did, where they got stuck, and what you changed". If nobody can, I will run a clean clone myself, and this file will say so (section 5).
 
-This run was not on a clean machine. At Aravind's call (2026-12-10), a friend of his ran it on his Mac, in a fresh clone, on 2026-12-16. Section 2 says what that left untested.
+This run was not on a clean machine. At my call (2026-12-10, [DECISIONS.md](klaxon/docs/DECISIONS.md#L1443)), a friend of mine ran it on my Mac, in a fresh clone, on 2026-12-16. Section 2 says what that left untested.
 
 ## 2. Before the stranger run
 
-A clean-clone test ran on 2026-12-08 ([artifact.md](artifact.md), section 5). It was the assistant's, not Aravind's. It cloned the public repo into an empty folder and ran the offline path. Every command passed. It found five gaps in the README. At Aravind's word, all five were fixed in `0e9a687`.
+A clean-clone test ran on 2026-12-08 ([artifact.md](artifact.md), section 5). It was the assistant's, not mine. It cloned the public repo into an empty folder and ran the offline path. Every command passed. It found five gaps in the README. At my word, all five were fixed in `0e9a687`.
 
 It did not cover four things. The friend's run will cover two:
 - the stack, in Docker (part B);
 - the commands that need a person at a terminal: `make repair-demo`, `make gate-demo` and `make approve` (part A).
 
 It will leave two:
-- **A machine that is not Aravind's.** Python 3.12 and Docker Desktop are already installed on his Mac, and the stack has run there before. So the setup a new machine needs will not be tested. Pip's cache will be off for the run, so `make venv` will download every package.
-- **A live gated run.** On his Mac it would run on his Claude sign-in, and by the project's rule only Aravind approves a write action on his demo system ([DECISIONS.md](klaxon/docs/DECISIONS.md#L619)). The friend could not run it alone, so it is left out. The live path is on record from the demo run of 2026-12-07 ([evidence.md](evidence.md), section 5).
+- **A machine that is not mine.** Python 3.12 and Docker Desktop are already installed on my Mac, and the stack has run there before. So the setup a new machine needs will not be tested. Pip's cache will be off for the run, so `make venv` will download every package.
+- **A live gated run.** On my Mac it would run on my Claude sign-in, and by the project's rule only I approve a write action on my demo system ([DECISIONS.md](klaxon/docs/DECISIONS.md#L619)). The friend could not run it alone, so it is left out. The live path is on record from the demo run of 2026-12-07 ([evidence.md](evidence.md), section 5).
 
 ## 3. The sheet
 
-**Before the friend starts (Aravind).**
-1. Check that no run of his own is going.
-2. Open Docker Desktop, run `make reset` in his own checkout, then quit Docker Desktop. Every checkout on his Mac drives the same stack ([README.md](klaxon/README.md#L129)), so the friend's `make up` will start a fresh one. `make reset` deletes the stack's data and nothing else.
+**Before the friend starts (me).**
+1. Check that no run of my own is going.
+2. Open Docker Desktop, run `make reset` in my own checkout, then quit Docker Desktop. Every checkout on my Mac drives the same stack ([README.md](klaxon/README.md#L129)), so the friend's `make up` will start a fresh one. `make reset` deletes the stack's data and nothing else.
 3. Hand the friend the part below. Then stay out of the way.
 
 **For the friend.**
@@ -59,22 +59,22 @@ It will leave two:
 >
 > **When you are done,** give Aravind your notes: the commit you cloned (`git rev-parse --short HEAD`), each command with its time, exit code, duration and last line, where you got stuck, the questions you asked, and anything you looked up.
 
-**After (Aravind).** Check that the friend's `make down` ran, then quit Docker Desktop. The friend's folder can then be deleted: the notes hold the record.
+**After (me).** Check that the friend's `make down` ran, then quit Docker Desktop. The friend's folder can then be deleted: the notes hold the record.
 
 ## 4. The record
 
-Taken during the run from her two Terminal tabs: each command's start time, to the second, from the process list; its exit code, from the `echo $?` she typed after it; and its last line. The home folder is written `~`, and the temp folder `$TMPDIR`.
+Taken during the run from her two Terminal tabs: each command's start time, to the second, from the process list; its exit code, from the `echo $?` she typed after it; and its last line. The rest is from the run's logs, her answers in the chat and checks run after it. Her own notes, as she pasted them, are kept outside the repo. The home folder is written `~`, and the temp folder `$TMPDIR`.
 
 Every command on the sheet exited 0. Three that she typed with no `RUN=`, or the wrong one, exited 2 (below).
 
 | | |
 |---|---|
-| Who | A friend of Aravind's. She asked not to be named here. |
+| Who | A friend of mine. She asked not to be named here. |
 | Helped build Klaxon? | No. |
 | When (UTC) | 2026-12-16, 16:42 to 17:22 (11:42 AM to 12:22 PM in Boston). |
-| Machine | Aravind's MacBook Air: macOS 26.6.2 (25G83), Apple silicon (`arm64`), `Python 3.12.14`, `Docker version 29.8.2`. |
+| Machine | My MacBook Air: macOS 26.6.2 (25G83), Apple silicon (`arm64`), `Python 3.12.14`, `Docker version 29.8.2`. |
 | How clean | Not a clean machine (section 2). A new, empty folder, `~/klaxon-stranger`. In both tabs, both lines first: `PIP_NO_CACHE_DIR=1`, so `make venv` downloaded all 83 packages it installed; and `KLAXON_NO_LIVE_MODEL=1`. Docker Desktop was off before the run and off again after it. `make reset` (section 3) was not run before part B: her `make up` started the stack on its four existing volumes (it created none), and `make check` found no events, payments or refunds in them. |
-| Aravind's part | Not in the room. His words: "i wasnt there". |
+| My part | Not in the room. My words: "i wasnt there". |
 | Commit cloned | `4a1b023` |
 | Parts run | A, B |
 
@@ -111,22 +111,12 @@ The gate demo's exit code is from her notes: its `echo $?` line had scrolled out
 1. Part A, the demo run's replay and grade. She typed `make replay-run` with no `RUN=`, then `RUN=evidence/demo` for it and for `make grade-run`. Each exited 2: `Cannot replay .: FileNotFoundError: [Errno 2] No such file or directory: 'trace.jsonl'`, then the same for `evidence/demo/trace.jsonl` and `evidence/demo/run.json`. `evidence/demo` holds two runs' folders, and the sheet's two lines name one of them; the README's table wrote only `RUN=...` (fixed after the run, below). She went on with part A. After part B she asked, word for word: "what baout the 3 errors in between during replay? were they expected? or do iahve t oredo". The answer (the assistant's): no; `RUN=` named the folder above the run's own folder, and the run's files were in her clone; then the sheet's two lines, given again. She ran them at 17:22: "Reproduced", and "NAMES THE CAUSE".
 2. Part A, the approval. The second tab she opened started in the folder the chat app works in, not in her clone, and `make approve` there ran nothing (`No rule to make target 'approve'`). She went to her clone without help and approved `r-796a` at 17:11:16, four and a half minutes before it would have expired. Afterwards she asked, word for word: "wy are w ein job search agent". The answer: that folder is the chat app's own, and had no part in the run.
 
-**Help she had.** A chat on Aravind's Mac (the assistant's) gave her the sheet's steps one at a time: the two `export` lines, the folder lines (`mkdir ~/klaxon-stranger`, `cd ~/klaxon-stranger`), the repository's address, and to follow the README's "Running it" from the clone line through `make test`. It gave her no command from "Running it". At her word ("can u note down the tiings of every thign for me"), it kept the times. Its two answers are above. She asked Aravind nothing and looked nothing up. Her words: "didnt ask anything, run by mesklf reading readme".
+**Help she had.** A chat on my Mac (the assistant's) gave her the sheet's steps one at a time: the two `export` lines, the folder lines (`mkdir ~/klaxon-stranger`, `cd ~/klaxon-stranger`), the repository's address, and to follow the README's "Running it" from the clone line through `make test`. It gave her no command from "Running it". At her word ("can u note down the tiings of every thign for me"), it kept the times. Its two answers are above. She asked me nothing and looked nothing up. Her words: "didnt ask anything, run by mesklf reading readme".
 
-**What changed after.** Two README fixes for what she hit, each appended inside its line, so no line moved: the `make replay-run` and `make grade-run` rows now say which folder `RUN=` names, with the demo run's folder as the example, and the `make gate-demo` row says the second terminal is in the same folder. Klaxon `eb8ac19`, pushed to main on 2026-12-16 at Aravind's word: "commit and push".
+**What changed after.** Two README fixes for what she hit, each appended inside its line, so no line moved: the `make replay-run` and `make grade-run` rows now say which folder `RUN=` names, with the demo run's folder as the example, and the `make gate-demo` row says the second terminal is in the same folder. Klaxon `eb8ac19`, pushed to main on 2026-12-16 at my word: "commit and push".
 
 **What she did not run, and why.** The live gated run (section 2).
 
 ## 5. If nobody could run it
 
-Not needed: the friend ran it on 2026-12-16 (section 4). The fallback was for Aravind to run a clean clone himself, from the README, and to say so in this file's first line. The clean-clone test of 2026-12-08 was never counted as a stranger's run: it was the assistant's ([artifact.md](artifact.md), section 5).
-
----
-
-**Draft notes (removed before the freeze):**
-- His calls, 2026-12-10: a friend of his runs it ("A friend of mine run it here only"), all on his Mac ("No, all here"). Handing section 3 over is his to do.
-- Defaults for him to keep or change: the 10-minute wait before asking for help; pip's cache off and `KLAXON_NO_LIVE_MODEL=1` for the run; `make reset` before the friend starts; the live part left out; the friend not named without their OK.
-- Checked on 2026-12-10, the assistant's, in Klaxon's worktree at `cd6bbe2`, not a fresh clone. With `KLAXON_NO_LIVE_MODEL=1`: `make test` passed (exit 0, 47 s), `make replay-run` on the demo run printed "Reproduced", `make grade-run` gave "verdict: NAMES THE CAUSE", and `make tools` ran (exit 0). With `PIP_NO_CACHE_DIR=1`, `pip cache dir` says the cache is disabled. Not checked: `make venv` with the cache off.
-- His calls' lines in Klaxon's DECISIONS.md were committed at his word on 2026-12-12, not pushed. Link them once they are pushed.
-- Every `README.md` line pointer here, and DECISIONS.md line 619, was checked at `cd6bbe2` on 2026-12-10. `make test`'s 53 s is from [artifact.md](artifact.md), section 5.
-- Section 4 was filled in on 2026-12-16 from her two tabs (the process list for the times, her `echo $?` lines for the exit codes), the run's logs, her answers in the chat and checks run after it. Her own notes, as she pasted them, are kept outside the repo.
+Not needed: the friend ran it on 2026-12-16 (section 4). The fallback was for me to run a clean clone myself, from the README, and to say so in this file's first line. The clean-clone test of 2026-12-08 was never counted as a stranger's run: it was the assistant's ([artifact.md](artifact.md), section 5).

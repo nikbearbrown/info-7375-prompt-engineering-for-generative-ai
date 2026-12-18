@@ -1,0 +1,14 @@
+{
+  "label": "A person's verdict on one run's diagnosis (klaxon.labels), typed at a terminal by make label: a person's, not a rule's or a model's. Shown the right answer and the remedy of the system the run was made on, and the whole diagnosis; never a grader's verdict, nor which model wrote it.",
+  "graded": {
+    "name": "duplicate-delivery",
+    "rubric_version": 4
+  },
+  "right_answer_sha256": "987733571627b3be203e519902168a46080dd52e36c639aef09bdecfbd2d5725",
+  "diagnosis_sha256": "71add468799cafab2bd8e71fcda24ac7c59c35b3e998a7d3085bb746393c25e9",
+  "verdict": "names the cause",
+  "fix_fits": true,
+  "why": "It rolls back ledger-consumer and identifies both duplicate transactions for data repair. It explicitly includes the required reversals. One caveat: removing ledger entries is not an appropriate alternative to approved compensating reversals.",
+  "at": "2026-12-02T03:28:56Z",
+  "how": "typed at a terminal"
+}

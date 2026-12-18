@@ -1,0 +1,456 @@
+{
+  "after_on_copy": {
+    "ledger_balanced": {
+      "passed": true,
+      "summary": "debits $85,754.20 = credits $85,754.20"
+    },
+    "matches_provider": {
+      "passed": true,
+      "summary": "ledger and provider both say $69,753.62"
+    },
+    "posted_exactly_once": {
+      "passed": true,
+      "summary": "all 1492 provider events up to the cutoff posted exactly once (1 newer one is left for the next check)"
+    }
+  },
+  "before": {
+    "ledger_balanced": {
+      "passed": true,
+      "summary": "debits $82,536.01 = credits $82,536.01"
+    },
+    "matches_provider": {
+      "passed": false,
+      "summary": "ledger says $72,706.53, provider says $69,753.62: off by +$2,952.91"
+    },
+    "payments_match_provider": {
+      "passed": true,
+      "summary": "all 1362 of our payments agree with the provider (1362 charged once, 0 never charged)"
+    },
+    "posted_exactly_once": {
+      "passed": false,
+      "summary": "evt_000352 (payment.succeeded, pay_000325, $246.74) posted 2 times, expected 1; evt_000373 (payment.succeeded, pay_000341, $32.14) posted 2 times, expected 1; evt_000437 (payment.succeeded, pay_000400, $12.65) posted 2 times, expected 1; evt_000447 (refund.succeeded, pay_000391, $13.15) posted 2 times, expected 1; evt_000460 (payment.succeeded, pay_000422, $15.43) posted 2 times, expected 1; evt_000486 (payment.succeeded, pay_000446, $37.62) posted 2 times, expected 1; evt_000494 (payment.succeeded, pay_000453, $15.85) posted 2 times, expected 1; evt_000525 (payment.succeeded, pay_000482, $70.22) posted 2 times, expected 1; evt_000545 (refund.succeeded, pay_000439, $25.83) posted 2 times, expected 1; evt_000550 (payment.succeeded, pay_000505, $142.18) posted 2 times, expected 1; evt_000576 (payment.succeeded, pay_000530, $77.01) posted 2 times, expected 1; evt_000581 (payment.succeeded, pay_000535, $12.96) posted 2 times, expected 1; evt_000626 (payment.succeeded, pay_000574, $101.21) posted 2 times, expected 1; evt_000666 (payment.succeeded, pay_000611, $58.87) posted 2 times, expected 1; evt_000670 (payment.succeeded, pay_000615, $198.85) posted 2 times, expected 1; evt_000675 (payment.succeeded, pay_000620, $94.18) posted 2 times, expected 1; evt_000678 (payment.succeeded, pay_000622, $158.26) posted 2 times, expected 1; evt_000743 (payment.succeeded, pay_000681, $31.92) posted 2 times, expected 1; evt_000792 (payment.succeeded, pay_000725, $54.96) posted 2 times, expected 1; evt_000794 (payment.succeeded, pay_000727, $33.34) posted 2 times, expected 1; evt_000804 (payment.succeeded, pay_000737, $54.95) posted 2 times, expected 1; evt_000821 (refund.succeeded, pay_000711, $62.13) posted 2 times, expected 1; evt_000856 (payment.succeeded, pay_000781, $32.89) posted 2 times, expected 1; evt_000857 (payment.succeeded, pay_000782, $48.03) posted 2 times, expected 1; evt_000882 (payment.succeeded, pay_000806, $14.02) posted 2 times, expected 1; evt_000924 (payment.succeeded, pay_000843, $65.64) posted 2 times, expected 1; evt_000943 (payment.succeeded, pay_000859, $53.70) posted 2 times, expected 1; evt_000969 (payment.succeeded, pay_000882, $37.27) posted 2 times, expected 1; evt_001001 (payment.succeeded, pay_000909, $26.49) posted 3 times, expected 1; evt_001023 (payment.succeeded, pay_000929, $28.83) posted 2 times, expected 1; evt_001024 (payment.succeeded, pay_000930, $91.90) posted 2 times, expected 1; evt_001045 (payment.succeeded, pay_000950, $59.72) posted 2 times, expected 1; evt_001047 (payment.succeeded, pay_000952, $33.28) posted 2 times, expected 1; evt_001060 (payment.succeeded, pay_000964, $110.14) posted 3 times, expected 1; evt_001098 (payment.succeeded, pay_001000, $14.04) posted 2 times, expected 1; evt_001103 (refund.succeeded, pay_000951, $31.53) posted 2 times, expected 1; evt_001126 (payment.succeeded, pay_001026, $85.28) posted 2 times, expected 1; evt_001143 (payment.succeeded, pay_001040, $35.96) posted 2 times, expected 1; evt_001145 (payment.succeeded, pay_001042, $61.54) posted 2 times, expected 1; evt_001149 (payment.succeeded, pay_001046, $34.36) posted 2 times, expected 1; evt_001160 (payment.succeeded, pay_001057, $19.68) posted 2 times, expected 1; evt_001193 (payment.succeeded, pay_001087, $78.96) posted 2 times, expected 1; evt_001216 (payment.succeeded, pay_001107, $66.42) posted 2 times, expected 1; evt_001218 (payment.succeeded, pay_001109, $94.04) posted 2 times, expected 1; evt_001225 (payment.succeeded, pay_001115, $202.48) posted 2 times, expected 1; evt_001252 (payment.succeeded, pay_001139, $43.42) posted 2 times, expected 1; evt_001264 (payment.succeeded, pay_001151, $88.97) posted 2 times, expected 1; evt_001276 (payment.succeeded, pay_001161, $40.98) posted 2 times, expected 1; evt_001293 (payment.succeeded, pay_001177, $31.54) posted 2 times, expected 1"
+    },
+    "refunds_match_provider": {
+      "passed": true,
+      "summary": "all 130 of our refunds agree with the provider (130 refunded once, 0 never refunded), and no charge was refunded more than its amount"
+    }
+  },
+  "cents": 321819,
+  "count": 51,
+  "cutoff": 1796684905,
+  "id": "p-616a",
+  "label": "A repair plan for money booked twice, proven on a copy of the ledger. It writes nothing.",
+  "proven": true,
+  "refused": null,
+  "reversals": [
+    {
+      "amount_cents": 24674,
+      "event_id": "evt_000352",
+      "keep": 352,
+      "payment_id": "pay_000325",
+      "reverse": 355,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3214,
+      "event_id": "evt_000373",
+      "keep": 374,
+      "payment_id": "pay_000341",
+      "reverse": 380,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1265,
+      "event_id": "evt_000437",
+      "keep": 439,
+      "payment_id": "pay_000400",
+      "reverse": 444,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1315,
+      "event_id": "evt_000447",
+      "keep": 450,
+      "payment_id": "pay_000391",
+      "reverse": 451,
+      "type": "refund.succeeded"
+    },
+    {
+      "amount_cents": 1543,
+      "event_id": "evt_000460",
+      "keep": 464,
+      "payment_id": "pay_000422",
+      "reverse": 465,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3762,
+      "event_id": "evt_000486",
+      "keep": 491,
+      "payment_id": "pay_000446",
+      "reverse": 492,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1585,
+      "event_id": "evt_000494",
+      "keep": 500,
+      "payment_id": "pay_000453",
+      "reverse": 503,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 7022,
+      "event_id": "evt_000525",
+      "keep": 532,
+      "payment_id": "pay_000482",
+      "reverse": 533,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 2583,
+      "event_id": "evt_000545",
+      "keep": 553,
+      "payment_id": "pay_000439",
+      "reverse": 558,
+      "type": "refund.succeeded"
+    },
+    {
+      "amount_cents": 14218,
+      "event_id": "evt_000550",
+      "keep": 559,
+      "payment_id": "pay_000505",
+      "reverse": 561,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 7701,
+      "event_id": "evt_000576",
+      "keep": 586,
+      "payment_id": "pay_000530",
+      "reverse": 590,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1296,
+      "event_id": "evt_000581",
+      "keep": 592,
+      "payment_id": "pay_000535",
+      "reverse": 595,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 10121,
+      "event_id": "evt_000626",
+      "keep": 638,
+      "payment_id": "pay_000574",
+      "reverse": 640,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 5887,
+      "event_id": "evt_000666",
+      "keep": 679,
+      "payment_id": "pay_000611",
+      "reverse": 683,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 19885,
+      "event_id": "evt_000670",
+      "keep": 684,
+      "payment_id": "pay_000615",
+      "reverse": 688,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 9418,
+      "event_id": "evt_000675",
+      "keep": 690,
+      "payment_id": "pay_000620",
+      "reverse": 693,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 15826,
+      "event_id": "evt_000678",
+      "keep": 694,
+      "payment_id": "pay_000622",
+      "reverse": 695,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3192,
+      "event_id": "evt_000743",
+      "keep": 760,
+      "payment_id": "pay_000681",
+      "reverse": 761,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 5496,
+      "event_id": "evt_000792",
+      "keep": 810,
+      "payment_id": "pay_000725",
+      "reverse": 815,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3334,
+      "event_id": "evt_000794",
+      "keep": 812,
+      "payment_id": "pay_000727",
+      "reverse": 817,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 5495,
+      "event_id": "evt_000804",
+      "keep": 824,
+      "payment_id": "pay_000737",
+      "reverse": 825,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 6213,
+      "event_id": "evt_000821",
+      "keep": 842,
+      "payment_id": "pay_000711",
+      "reverse": 844,
+      "type": "refund.succeeded"
+    },
+    {
+      "amount_cents": 3289,
+      "event_id": "evt_000856",
+      "keep": 878,
+      "payment_id": "pay_000781",
+      "reverse": 882,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 4803,
+      "event_id": "evt_000857",
+      "keep": 879,
+      "payment_id": "pay_000782",
+      "reverse": 883,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1402,
+      "event_id": "evt_000882",
+      "keep": 906,
+      "payment_id": "pay_000806",
+      "reverse": 907,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 6564,
+      "event_id": "evt_000924",
+      "keep": 949,
+      "payment_id": "pay_000843",
+      "reverse": 951,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 5370,
+      "event_id": "evt_000943",
+      "keep": 969,
+      "payment_id": "pay_000859",
+      "reverse": 972,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3727,
+      "event_id": "evt_000969",
+      "keep": 996,
+      "payment_id": "pay_000882",
+      "reverse": 999,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 2649,
+      "event_id": "evt_001001",
+      "keep": 1029,
+      "payment_id": "pay_000909",
+      "reverse": 1030,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 2649,
+      "event_id": "evt_001001",
+      "keep": 1029,
+      "payment_id": "pay_000909",
+      "reverse": 1036,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 2883,
+      "event_id": "evt_001023",
+      "keep": 1053,
+      "payment_id": "pay_000929",
+      "reverse": 1055,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 9190,
+      "event_id": "evt_001024",
+      "keep": 1054,
+      "payment_id": "pay_000930",
+      "reverse": 1056,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 5972,
+      "event_id": "evt_001045",
+      "keep": 1077,
+      "payment_id": "pay_000950",
+      "reverse": 1078,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3328,
+      "event_id": "evt_001047",
+      "keep": 1080,
+      "payment_id": "pay_000952",
+      "reverse": 1084,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 11014,
+      "event_id": "evt_001060",
+      "keep": 1094,
+      "payment_id": "pay_000964",
+      "reverse": 1096,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 11014,
+      "event_id": "evt_001060",
+      "keep": 1094,
+      "payment_id": "pay_000964",
+      "reverse": 1100,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1404,
+      "event_id": "evt_001098",
+      "keep": 1134,
+      "payment_id": "pay_001000",
+      "reverse": 1137,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3153,
+      "event_id": "evt_001103",
+      "keep": 1140,
+      "payment_id": "pay_000951",
+      "reverse": 1143,
+      "type": "refund.succeeded"
+    },
+    {
+      "amount_cents": 8528,
+      "event_id": "evt_001126",
+      "keep": 1164,
+      "payment_id": "pay_001026",
+      "reverse": 1165,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3596,
+      "event_id": "evt_001143",
+      "keep": 1182,
+      "payment_id": "pay_001040",
+      "reverse": 1184,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 6154,
+      "event_id": "evt_001145",
+      "keep": 1185,
+      "payment_id": "pay_001042",
+      "reverse": 1187,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3436,
+      "event_id": "evt_001149",
+      "keep": 1190,
+      "payment_id": "pay_001046",
+      "reverse": 1191,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 1968,
+      "event_id": "evt_001160",
+      "keep": 1202,
+      "payment_id": "pay_001057",
+      "reverse": 1207,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 7896,
+      "event_id": "evt_001193",
+      "keep": 1236,
+      "payment_id": "pay_001087",
+      "reverse": 1238,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 6642,
+      "event_id": "evt_001216",
+      "keep": 1260,
+      "payment_id": "pay_001107",
+      "reverse": 1263,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 9404,
+      "event_id": "evt_001218",
+      "keep": 1262,
+      "payment_id": "pay_001109",
+      "reverse": 1264,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 20248,
+      "event_id": "evt_001225",
+      "keep": 1271,
+      "payment_id": "pay_001115",
+      "reverse": 1274,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 4342,
+      "event_id": "evt_001252",
+      "keep": 1299,
+      "payment_id": "pay_001139",
+      "reverse": 1300,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 8897,
+      "event_id": "evt_001264",
+      "keep": 1312,
+      "payment_id": "pay_001151",
+      "reverse": 1314,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 4098,
+      "event_id": "evt_001276",
+      "keep": 1325,
+      "payment_id": "pay_001161",
+      "reverse": 1326,
+      "type": "payment.succeeded"
+    },
+    {
+      "amount_cents": 3154,
+      "event_id": "evt_001293",
+      "keep": 1343,
+      "payment_id": "pay_001177",
+      "reverse": 1345,
+      "type": "payment.succeeded"
+    }
+  ],
+  "sha256": "616a8b7afb9c58420b571dc6005b90ca732dffe4be17ce506c745bcab2f92f13"
+}

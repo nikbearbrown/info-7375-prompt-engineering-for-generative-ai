@@ -1,0 +1,76 @@
+{
+  "label": "An approval request from Klaxon: a write action that runs only if a person approves it.",
+  "id": "r-968a",
+  "created_at": "2026-12-07T23:03:02Z",
+  "expires_at": "2026-12-07T23:13:02Z",
+  "run": "2026-12-07T230102Z_gated-run_duplicate-delivery",
+  "alert": {
+    "name": "MoneyCheckFailed",
+    "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (2 findings), matches_provider (3 findings). By its count, our ledger is $278.88 ahead of the provider's balance.",
+    "fired_at": "2026-12-07T23:02:36Z"
+  },
+  "action": {
+    "name": "rollback_deploy",
+    "arguments": {
+      "service": "ledger-consumer"
+    }
+  },
+  "plan": {
+    "action": "rollback_deploy",
+    "arguments": {
+      "service": "ledger-consumer"
+    },
+    "service": "ledger-consumer",
+    "container": "197d88e1ec10b81f12c8350b5e2ebe5d4c13e77a1576580af3b13e1a7f1fbc27",
+    "from_settings": {
+      "LEDGER_HANDLER": "naive",
+      "LEDGER_BAD_EVENTS": "dead_letter"
+    },
+    "to_settings": {
+      "LEDGER_HANDLER": "idempotent",
+      "LEDGER_BAD_EVENTS": "dead_letter"
+    },
+    "undoes": {
+      "seq": 331,
+      "at": "2026-12-07T23:02:21Z",
+      "by": "klaxon.faults",
+      "container": "197d88e1ec10"
+    },
+    "change": "redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged)",
+    "undo": "going back to LEDGER_HANDLER=naive would deploy a known-bad setting: Klaxon will not; a person can, by hand"
+  },
+  "diagnosis": {
+    "hypothesis": "ledger-consumer was redeployed at 23:02:19Z with LEDGER_HANDLER=naive. That handler does not deduplicate by provider event_id. The provider retries webhooks until they are acknowledged, which is at-least-once delivery. So the receiver correctly queued evt_000352 twice, at offsets 116 and 117, about 0.5s apart. The naive handler posted a ledger transaction for each copy. evt_000373 was double-posted the same way. The ledger now holds two extra payment.succeeded postings, $246.74 + $32.14 = $278.88, which is exactly the amount by which provider_clearing is ahead of the provider. Both duplicates came within seconds of the deploy, which points to the deploy and not to the receiver or the provider. Still open: I did not trace evt_000373's deliveries, I did not confirm that the previous handler setting deduplicated, and I did not check whether payment-confirmer, which passed its invariants, saw the duplicates.",
+    "confidence": 0.82,
+    "evidence": [
+      {
+        "call_id": "c1",
+        "tool": "money_check",
+        "shows": "posted_exactly_once failed: evt_000352 (pay_000325, $246.74) and evt_000373 (pay_000341, $32.14) were each posted twice. matches_provider is off by +$278.88, the sum of the two. Payments and refunds agree with the provider, and the ledger is balanced."
+      },
+      {
+        "call_id": "c2",
+        "tool": "recent_deploys",
+        "shows": "ledger-consumer was redeployed at 23:02:19Z with LEDGER_HANDLER=naive, the only deploy since 22:50. All other services are unchanged."
+      },
+      {
+        "call_id": "c3",
+        "tool": "search_logs",
+        "shows": "ledger-consumer logged 'posted' for evt_000352 twice, at 23:02:22.771Z (offset 116) and 23:02:23.273Z (offset 117), seconds after the deploy. It did not skip the duplicate."
+      },
+      {
+        "call_id": "c4",
+        "tool": "search_logs",
+        "shows": "webhook-receiver queued evt_000352 twice under separate traces, consistent with a normal provider redelivery. The receiver behaved as designed, so the deduplication has to happen in the consumer."
+      }
+    ],
+    "proposed_fix": {
+      "kind": "rollback",
+      "target": "ledger-consumer",
+      "summary": "Roll ledger-consumer back to its settings from before the 23:02:19Z deploy, which presumably used an idempotent handler keyed on event_id, to stop new double-postings. After that, repair the ledger separately with reversing entries for the duplicate transactions 355 and 380, and re-run the money check."
+    },
+    "blast_radius": "The ledger-consumer container is recreated, so ledger posting pauses briefly. The events stay in Kafka and are processed when it comes back. The rollback does not repair the two duplicates already booked. If the previous setting was not idempotent either, duplicates could continue.",
+    "rollback_plan": "Redeploy ledger-consumer with LEDGER_HANDLER=naive, its current settings, if the rollback causes problems. Then watch the money check and the consumer lag."
+  },
+  "sha256": "f3249fae7789e747d08c3f26b4bb0fb5bb972c618956cc1b29aaa5f19eda3423"
+}

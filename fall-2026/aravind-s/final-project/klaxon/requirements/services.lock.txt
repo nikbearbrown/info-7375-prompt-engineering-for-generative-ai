@@ -1,0 +1,48 @@
+# Exact versions for the patient services' Docker image (docker/patient.Dockerfile).
+# Made by installing the direct dependencies below into a clean Python 3.12 venv, then pip freeze:
+#   fastapi==0.142.2 uvicorn==0.53.0 httpx==0.28.1 psycopg[binary]==3.3.6 psycopg-pool==3.3.3
+#   redis==8.1.0 confluent-kafka==2.15.1 pydantic==2.13.5
+#   opentelemetry-api==1.45.0 opentelemetry-sdk==1.45.0 opentelemetry-exporter-otlp-proto-http==1.45.0
+#   opentelemetry-instrumentation-psycopg==0.66b0 opentelemetry-instrumentation-redis==0.66b0
+#   opentelemetry-instrumentation-httpx==0.66b0 (week 2, all released 2026-09-25)
+#   googleapis-common-protos==1.75.4 (pinned below the newest, 1.75.5, which was 13 days old on 2026-10-12)
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+certifi==2026.7.22
+click==8.5.0
+confluent-kafka==2.15.1
+fastapi==0.142.2
+googleapis-common-protos==1.75.4
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+opentelemetry-api==1.45.0
+opentelemetry-exporter-http-transport==0.66b0
+opentelemetry-exporter-otlp-common==0.66b0
+opentelemetry-exporter-otlp-proto-common==1.45.0
+opentelemetry-exporter-otlp-proto-http==1.45.0
+opentelemetry-instrumentation==0.66b0
+opentelemetry-instrumentation-dbapi==0.66b0
+opentelemetry-instrumentation-httpx==0.66b0
+opentelemetry-instrumentation-psycopg==0.66b0
+opentelemetry-instrumentation-redis==0.66b0
+opentelemetry-proto==1.45.0
+opentelemetry-sdk==1.45.0
+opentelemetry-semantic-conventions==0.66b0
+opentelemetry-util-http==0.66b0
+packaging==26.3
+protobuf==7.36.2
+psycopg==3.3.6
+psycopg-binary==3.3.6
+psycopg-pool==3.3.3
+pydantic==2.13.5
+pydantic_core==2.46.5
+redis==8.1.0
+starlette==1.7.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+urllib3==2.8.0
+uvicorn==0.53.0
+wrapt==2.5.0

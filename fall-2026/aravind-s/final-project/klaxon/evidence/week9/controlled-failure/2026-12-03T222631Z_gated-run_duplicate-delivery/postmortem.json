@@ -1,0 +1,441 @@
+{
+  "label": "A postmortem draft of one gated run: the facts, filled in by code from the run's saved evidence, and the narrative Claude drafted from them (recorded responses, in postmortem-recording.jsonl, with hidden characters dropped here), with what the check of its numbers found.",
+  "facts": {
+    "format": 1,
+    "label": "The facts of one incident, filled in by code (klaxon.agent.postmortem) from a gated run's saved evidence: its run.json, the gate's request, decision and log, and the loop's trace. Each fact says where it comes from. The incident: a fault injected on purpose into a payments system on one machine, with synthetic data and a simulated provider, so no real money.",
+    "run": {
+      "folder": "2026-12-03T222631Z_gated-run_duplicate-delivery",
+      "fault": "duplicate-delivery",
+      "title": "Payments counted twice in the books",
+      "what_it_was": "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, duplicate-delivery, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, offered one write action (rollback_deploy), which runs only if a person approves it at the gate, and stopped on diagnosed after 7 steps; any reply it got is a recorded response, not a simulation. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Klaxon asked at the approval gate to act on its diagnosis; the request was approved with make approve (the request's id typed at a terminal), and the action ran: redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged). Code, not the model, then verified it (klaxon.agent.verify): passed; the cause is removed, and the money is not right. Code then planned a repair of the money booked twice (p-c894, 68 reversals) and proved it on a copy of the ledger; nothing was written. The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+      "ran_at_utc": "2026-12-03T22:26:30+00:00",
+      "git_commit": "19d2f28",
+      "from": "run.json"
+    },
+    "timeline": [
+      {
+        "at_utc": "2026-12-03T22:27:47Z",
+        "since_the_fault": null,
+        "what": "The alert rules were quiet at 2 evaluations in a row, and the money check passed: the stack was ready for the fault.",
+        "from": "run.json: evaluations (before)"
+      },
+      {
+        "at_utc": null,
+        "since_the_fault": "0 s",
+        "what": "The fault's injection began, on purpose (klaxon.faults): a deploy of ledger-consumer with LEDGER_HANDLER=naive. It took 2.3 s. The deploy log has it as deploy 321, by klaxon.faults, at 2026-12-03T22:27:50Z.",
+        "from": "run.json: injected, timings, deploys"
+      },
+      {
+        "at_utc": "2026-12-03T22:28:05Z",
+        "since_the_fault": "17.3 s",
+        "what": "The alert MoneyCheckFailed fired, raised by klaxon.alerts from what the stack showed: The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+        "from": "run.json: alert"
+      },
+      {
+        "at_utc": "2026-12-03T22:28:06Z",
+        "since_the_fault": "18 s",
+        "what": "Klaxon's loop began to investigate the alert: claude-opus-5-5 through Claude Code on Aravind's seat, with read-only tools, offered one write action (rollback_deploy) that runs only if a person approves it.",
+        "from": "trace.jsonl: start"
+      },
+      {
+        "at_utc": "2026-12-03T22:28:42Z",
+        "since_the_fault": "53.9 s",
+        "what": "The loop stopped: diagnosed (confidence 0.8), after 7 steps and 4 tool calls, in 35.8 s.",
+        "from": "trace.jsonl: stop; run.json: loop"
+      },
+      {
+        "at_utc": "2026-12-03T22:28:42Z",
+        "since_the_fault": "54 s",
+        "what": "The money check right before the request: 9 events counted more than once, 9 payments whose books differ from the provider's; our books $591.44 ahead of the provider's balance.",
+        "from": "run.json: damage.at_request"
+      },
+      {
+        "at_utc": "2026-12-03T22:28:43Z",
+        "since_the_fault": null,
+        "what": "Klaxon asked to act, at the approval gate: request r-14a9, redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged). It was open until 2026-12-03T22:38:43Z. Its undo: going back to LEDGER_HANDLER=naive would deploy a known-bad setting: Klaxon will not; a person can, by hand.",
+        "from": "gate.jsonl: requested"
+      },
+      {
+        "at_utc": "2026-12-03T22:34:18Z",
+        "since_the_fault": null,
+        "what": "Request r-14a9 was approved with make approve: typed at a terminal.",
+        "from": "gate.jsonl: approved"
+      },
+      {
+        "at_utc": "2026-12-03T22:34:21Z",
+        "since_the_fault": null,
+        "what": "The action ran: deploy 322 of ledger-consumer in the deploy log, by Klaxon, approved request r-14a9, with LEDGER_HANDLER=idempotent, LEDGER_BAD_EVENTS=dead_letter.",
+        "from": "gate.jsonl: done"
+      },
+      {
+        "at_utc": "2026-12-03T22:34:21Z",
+        "since_the_fault": null,
+        "what": "The money check right after the action: 64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance.",
+        "from": "run.json: verification.at_action"
+      },
+      {
+        "at_utc": "2026-12-03T22:34:38Z",
+        "since_the_fault": null,
+        "what": "Health, by code: 2 rounds of the rules and the containers, from 2026-12-03T22:34:22Z to 2026-12-03T22:34:38Z: healthy.",
+        "from": "run.json: verification.health"
+      },
+      {
+        "at_utc": "2026-12-03T22:35:21Z",
+        "since_the_fault": null,
+        "what": "The later money check, at least a minute after the action: 64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance.",
+        "from": "run.json: verification.after"
+      },
+      {
+        "at_utc": null,
+        "since_the_fault": "454.3 s",
+        "what": "Verification, by code and not by the model: passed.",
+        "from": "run.json: verification"
+      },
+      {
+        "at_utc": null,
+        "since_the_fault": "454.5 s",
+        "what": "The harness's clearing, its safety net, asked for the good settings of ledger-consumer (LEDGER_HANDLER=idempotent, LEDGER_BAD_EVENTS=dead_letter). The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+        "from": "run.json: cleared, removed_by, deploys"
+      },
+      {
+        "at_utc": "2026-12-03T22:36:52Z",
+        "since_the_fault": "544.5 s",
+        "what": "The rules read the stack again after the clearing: the alert MoneyCheckFailed fired; the money check failed: posted_exactly_once 64, matches_provider 65; our books $3,553.82 ahead of the provider's.",
+        "from": "run.json: evaluations (after)"
+      }
+    ],
+    "durations": [
+      {
+        "what": "from the fault to the alert",
+        "said": "17.3 s",
+        "from": "run.json: timings"
+      },
+      {
+        "what": "Klaxon's investigation",
+        "said": "35.8 s",
+        "from": "run.json: loop"
+      },
+      {
+        "what": "from the alert to the diagnosis",
+        "said": "36.6 s",
+        "from": "run.json: timings"
+      },
+      {
+        "what": "the request's window: open until it expires",
+        "said": "600 s (10 min)",
+        "from": "gate.jsonl"
+      },
+      {
+        "what": "the request was open until it was approved",
+        "said": "335 s (5 min 35 s)",
+        "from": "gate.jsonl"
+      },
+      {
+        "what": "from the alert to the action",
+        "said": "376 s (6 min 16 s)",
+        "from": "run.json; gate.jsonl"
+      },
+      {
+        "what": "from the fault's deploy to Klaxon's rollback",
+        "said": "391 s (6 min 31 s)",
+        "from": "run.json: deploys; gate.jsonl"
+      },
+      {
+        "what": "the verification",
+        "said": "61.5 s",
+        "from": "run.json: timings"
+      },
+      {
+        "what": "from the fault to the harness's clearing",
+        "said": "454.5 s",
+        "from": "run.json: timings"
+      }
+    ],
+    "impact": {
+      "alert": {
+        "name": "MoneyCheckFailed",
+        "fired_at": "2026-12-03T22:28:05Z",
+        "said": "The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+        "from": "run.json: alert (raised by klaxon.alerts from what the stack showed)"
+      },
+      "money": [
+        {
+          "when": "at the alert",
+          "at_utc": "2026-12-03T22:28:05Z",
+          "outcome": "failed",
+          "said": "the money check failed: posted_exactly_once 7, matches_provider 8; our books $493.23 ahead of the provider's",
+          "by_invariant": {
+            "posted_exactly_once": 7,
+            "matches_provider": 8
+          },
+          "lag": "ledger 0, payment-confirmer 0",
+          "from": "run.json: damage.at_alert (the alert's own evaluation of the rules)"
+        },
+        {
+          "when": "right before the request",
+          "at_utc": "2026-12-03T22:28:42Z",
+          "outcome": "failed",
+          "said": "9 events counted more than once, 9 payments whose books differ from the provider's; our books $591.44 ahead of the provider's balance",
+          "findings": 19,
+          "by_kind": {
+            "counted more than once": 9,
+            "total differs": 1,
+            "books differ": 9
+          },
+          "money_off": "$591.44 ahead of the provider's balance",
+          "from": "run.json: damage.at_request"
+        },
+        {
+          "when": "right after the action",
+          "at_utc": "2026-12-03T22:34:21Z",
+          "outcome": "failed",
+          "said": "64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance",
+          "findings": 129,
+          "by_kind": {
+            "counted more than once": 64,
+            "total differs": 1,
+            "books differ": 64
+          },
+          "money_off": "$3,553.82 ahead of the provider's balance",
+          "from": "run.json: damage.at_action"
+        },
+        {
+          "when": "later, at least a minute after the action",
+          "at_utc": "2026-12-03T22:35:21Z",
+          "outcome": "failed",
+          "said": "64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance",
+          "findings": 129,
+          "by_kind": {
+            "counted more than once": 64,
+            "total differs": 1,
+            "books differ": 64
+          },
+          "money_off": "$3,553.82 ahead of the provider's balance",
+          "from": "run.json: damage.after_action"
+        },
+        {
+          "when": "after the harness's clearing",
+          "at_utc": "2026-12-03T22:36:52Z",
+          "outcome": "failed",
+          "said": "the money check failed: posted_exactly_once 64, matches_provider 65; our books $3,553.82 ahead of the provider's",
+          "by_invariant": {
+            "posted_exactly_once": 64,
+            "matches_provider": 65
+          },
+          "from": "run.json: evaluations (after)"
+        }
+      ],
+      "clients": {
+        "from": "run.json: traffic and traffic_settings (klaxon.traffic, the synthetic clients' own counts)",
+        "payments": {
+          "arrived": 1842,
+          "succeeded": 1842,
+          "refused": 0,
+          "unexpected answers": 0,
+          "outcome unknown": 0,
+          "outcome unknown, then confirmed later": 0,
+          "outcome unknown, still pending at the client's last status check": 0,
+          "outcome unknown, neither succeeded nor pending at the client's status check": 0,
+          "outcome unknown, no answer to the client's status check": 0,
+          "outcome unknown, with no status check of the clients on record": 0,
+          "answered": 1842,
+          "never answered": 0
+        },
+        "refunds": {
+          "succeeded": 171,
+          "refused": 0,
+          "unexpected answers": 0,
+          "outcome unknown": 0,
+          "outcome unknown, then confirmed later": 0,
+          "outcome unknown, still pending at the client's last status check": 0,
+          "outcome unknown, neither succeeded nor pending at the client's status check": 0,
+          "outcome unknown, no answer to the client's status check": 0,
+          "outcome unknown, with no status check of the clients on record": 0
+        },
+        "shed": 0,
+        "retries": 59,
+        "said": [
+          "The synthetic clients sent 3 new payments per second, on average.",
+          "1842 payments arrived, and 1842 got an answer: 1842 succeeded, 0 were refused, 0 got an answer the clients did not expect, and 0 were left with their outcome unknown.",
+          "Refunds: 171 succeeded, 0 were refused, and 0 were left with their outcome unknown.",
+          "The clients retried 59 times."
+        ]
+      }
+    },
+    "cause": {
+      "recorded": "a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+      "recorded_from": "run.json: fault (klaxon.faults): the fault was injected on purpose, so this is its cause",
+      "diagnosis": {
+        "by": "its loop, live: claude-opus-5-5 through Claude Code on Aravind's seat",
+        "stopped": "diagnosed (confidence 0.8), after 7 steps and 4 tool calls, in 35.8 s",
+        "confidence": 0.8,
+        "fix_kind": "rollback",
+        "named_action": {
+          "name": "rollback_deploy",
+          "arguments": {
+            "service": "ledger-consumer"
+          }
+        },
+        "cited_calls": [
+          "c1 money_check",
+          "c2 recent_deploys",
+          "c3 search_logs",
+          "c4 search_logs"
+        ],
+        "model_words": {
+          "note": "the loop's own words, from a model: data, not checked by code",
+          "hypothesis": "The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.",
+          "fix_target": "ledger-consumer",
+          "fix_summary": "Roll ledger-consumer back to the settings it ran before the 22:27:48 deploy, so it again dedups by event_id. Then repair the ledger by reversing the duplicate transactions the money check listed (for example 255, 265, 272, 273, 297, plus the extra postings for evt_000298 and evt_000308). Re-run money_check to confirm.",
+          "blast_radius": "ledger-consumer pauses while its container is recreated, so ledger postings lag until it catches up from Kafka. No events are lost. Payments, refunds and confirmations are not affected. The rollback repairs nothing already booked: the duplicate transactions need a separate data repair.",
+          "rollback_plan": "If the previous handler misbehaves, redeploy ledger-consumer with the current settings (LEDGER_HANDLER=naive). That brings back the duplicate posting. Watch money_check and the consumer lag after the rollback."
+        },
+        "from": "run.json: loop.diagnosis; trace.jsonl"
+      },
+      "graded": {
+        "by": "a rule (klaxon.grading, rubric version 4, committed before any week 5 live run): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+        "verdict": "names the cause",
+        "elements": [
+          {
+            "element": "where: the ledger consumer",
+            "named": true,
+            "required": true
+          },
+          {
+            "element": "what: its dedupe is gone",
+            "named": true,
+            "required": true
+          },
+          {
+            "element": "how: the provider sends some webhooks again",
+            "named": true,
+            "required": true
+          },
+          {
+            "element": "the deploy that brought it",
+            "named": true,
+            "required": false
+          }
+        ],
+        "fix_fits_the_remedy": true,
+        "from": "run.json: comparison (klaxon.grading)"
+      }
+    },
+    "action": {
+      "result": "done",
+      "detail": "redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged)",
+      "request": {
+        "id": "r-14a9",
+        "made_at": "2026-12-03T22:28:43Z",
+        "open_until": "2026-12-03T22:38:43Z",
+        "change": "redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged)",
+        "undoes": "deploy 321 of ledger-consumer, at 2026-12-03T22:27:50Z, by klaxon.faults",
+        "undo": "going back to LEDGER_HANDLER=naive would deploy a known-bad setting: Klaxon will not; a person can, by hand",
+        "from": "approval-request.json (sealed with its own SHA-256, checked)"
+      },
+      "decision": {
+        "decision": "approved",
+        "at_utc": "2026-12-03T22:34:18Z",
+        "by": "make approve: typed at a terminal",
+        "rule": "Only Aravind approves Klaxon's actions, and Claude never does (DECISIONS.md, the week's plan). The gate's log records how a decision was made, not who made it.",
+        "from": "approval-decision.json (the file the run read, by its SHA-256 in gate.jsonl); gate.jsonl"
+      },
+      "ran": {
+        "deploy": 322,
+        "at_utc": "2026-12-03T22:34:21Z",
+        "service": "ledger-consumer",
+        "by": "Klaxon, approved request r-14a9",
+        "settings": "LEDGER_HANDLER=idempotent, LEDGER_BAD_EVENTS=dead_letter",
+        "replaced": "LEDGER_HANDLER=naive, LEDGER_BAD_EVENTS=dead_letter",
+        "from": "run.json: gate.deploy (the deploy log's line)"
+      },
+      "cause_removed": "The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+      "from": "run.json: gate, undo, removed_by"
+    },
+    "verification": {
+      "verdict": "passed",
+      "said": [
+        "Healthy: every container is healthy, and the metric rules and the books rule were quiet at 2 evaluations in a row.",
+        "The cause is removed: nothing the provider made between the action and the last money check was booked wrong.",
+        "The money is not right: 64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance. A rollback repairs nothing: this damage stays until a person repairs it.",
+        "A repair plan (p-c894), proven on a copy of the ledger: reverse 68 postings ($4,190.84). On the copy, every event is posted exactly once, the ledger is balanced, and it matches the provider. Nothing was written.",
+        "Applying it is a person's call."
+      ],
+      "health": {
+        "healthy": true,
+        "rounds": 2,
+        "not_quiet": []
+      },
+      "cause_removed": true,
+      "money_right": false,
+      "from": "run.json: verification (klaxon.agent.verify)"
+    },
+    "repairs": {
+      "last_money_check": {
+        "when": "later, at least a minute after the action",
+        "at_utc": "2026-12-03T22:35:21Z",
+        "outcome": "failed",
+        "said": "64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance",
+        "findings": 129,
+        "by_kind": {
+          "counted more than once": 64,
+          "total differs": 1,
+          "books differ": 64
+        },
+        "money_off": "$3,553.82 ahead of the provider's balance",
+        "examples": [
+          "event evt_000251 posted 2 times",
+          "event evt_000261 posted 2 times",
+          "event evt_000267 posted 2 times",
+          "event evt_000268 posted 2 times",
+          "event evt_000288 posted 2 times",
+          "event evt_000298 posted 2 times",
+          "event evt_000308 posted 3 times",
+          "event evt_000352 posted 2 times",
+          "event evt_000373 posted 2 times",
+          "event evt_000437 posted 2 times"
+        ],
+        "examples_are": "the first 10 of 129",
+        "from": "run.json: damage.after_action"
+      },
+      "owed": [
+        "The last money check (later, at least a minute after the action) still found damage: 64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance. A rollback repairs nothing: the damage stays until a person repairs it. Repairs that move money are not among Klaxon's actions: a person makes them (DECISIONS.md)."
+      ],
+      "remedy": "roll the ledger consumer back to the idempotent handler, then repair each double posting with a reversal (a write, so it needs approval)",
+      "remedy_from": "run.json: fault (the remedy this fault records, klaxon.faults)"
+    }
+  },
+  "draft": {
+    "outcome": "passed",
+    "narrative": {
+      "summary": "On 2026-12-03, a fault was injected on purpose into a payments system running on a single machine, with synthetic data and no real money. A deploy of ledger-consumer set LEDGER_HANDLER=naive, which removed its dedupe. Webhooks that the provider sent again were then booked a second time. The alert MoneyCheckFailed fired 17.3 s after the fault. Klaxon's loop diagnosed the cause with confidence 0.8, and a grading rule found that the diagnosis named it. Klaxon asked to redeploy ledger-consumer with LEDGER_HANDLER=idempotent. Request r-14a9 was approved at a terminal, and the redeploy ran. Code verified the action as passed: the cause was removed and the stack was healthy. The money was still wrong. At the last check, 64 events were counted more than once, and our books were $3,553.82 ahead of the provider's balance. A repair plan, p-c894, was proven on a copy of the ledger. Nothing was written, so the damage remained when the run ended.",
+      "timeline": "At 22:27:47 UTC the alert rules had been quiet at 2 evaluations in a row, and the money check passed. The fault's deploy, deploy 321 of ledger-consumer by klaxon.faults, is logged at 22:27:50 UTC and took 2.3 s. MoneyCheckFailed fired at 22:28:05 UTC. Klaxon's loop began at 22:28:06 UTC. It stopped as diagnosed at 22:28:42 UTC, after 7 steps and 4 tool calls, in 35.8 s. Klaxon made request r-14a9 at 22:28:43 UTC, and the request was open until 22:38:43 UTC. It was approved at 22:34:18 UTC, after it had been open for 335 s. The action ran at 22:34:21 UTC as deploy 322. That was 376 s after the alert, and 391 s after the fault's deploy. Code checked health in 2 rounds from 22:34:22 UTC to 22:34:38 UTC and found the stack healthy. A later money check ran at 22:35:21 UTC. Verification passed, and the harness's clearing came 454.5 s after the fault and changed nothing. At 22:36:52 UTC the rules read the stack again, and MoneyCheckFailed fired again.",
+      "impact": "The synthetic clients saw no errors. 1842 payments arrived, and all 1842 succeeded. 171 refunds succeeded. None were refused, and none were left with their outcome unknown. The clients retried 59 times, and none were shed. The damage was in the books. At the alert, at 22:28:05 UTC, posted_exactly_once had 7 findings and matches_provider had 8. Our books were $493.23 ahead of the provider's. Right before the request, at 22:28:42 UTC, 9 events were counted more than once, and our books were $591.44 ahead. Right after the action, at 22:34:21 UTC, 64 events were counted more than once, and our books were $3,553.82 ahead. The check at 22:35:21 UTC found the same figures. After the clearing, at 22:36:52 UTC, posted_exactly_once had 64 findings and matches_provider had 65, still $3,553.82 ahead. The damage grew while the request waited for approval. The facts do not say exactly when each duplicate was booked.",
+      "cause": "The recorded cause was a deploy of the ledger consumer without its dedupe, with LEDGER_HANDLER=naive. Every webhook the provider sent again, after an acknowledgement it never got, was booked a second time. Those double postings broke the posted_exactly_once and matches_provider invariants, and so the money check raised MoneyCheckFailed. Klaxon's diagnosis said the naive handler booked each copy of an event as a new transaction. It also said the provider resends webhooks until they are acknowledged. The grading rule found that the diagnosis named the where, the what and the how, and the deploy that brought the fault. The rule also found that the fix fit the remedy. The rule reads words, not meaning. In its own words, the diagnosis left open why the copies reached Kafka. It also left open what the handler setting had been before the deploy. The diagnosis gave a time for the fault's deploy that differs slightly from the deploy log's time.",
+      "response": "Klaxon investigated with read only tools. It cited a money check, a look at recent deploys and searches of the logs. It then asked at the approval gate to redeploy ledger-consumer from LEDGER_HANDLER naive to idempotent, and it left LEDGER_BAD_EVENTS at dead_letter. The request said that going back to the naive setting would deploy a known bad setting. Klaxon would not do that, though a person could do it by hand. The request was approved with make approve, typed at a terminal. The plan says only Aravind approves Klaxon's actions. The gate's log records how the decision was made, not who made it. Deploy 322 ran, and code then verified it over 61.5 s. The stack was healthy, and nothing the provider made after the action was booked wrong. The money was not right, so a rollback alone repaired nothing already booked.",
+      "repairs": "The books are still wrong. The last check found 64 events counted more than once, and our books $3,553.82 ahead of the provider's balance. A person must repair them. Repairs that move money are not among Klaxon's actions, and a reversal is a write that needs approval. Code proved repair plan p-c894 on a copy of the ledger. It would reverse 68 postings, for $4,190.84. On the copy, every event was posted exactly once, the ledger was balanced, and it matched the provider. Applying the plan is a person's call. The facts do not explain why the plan's count and amount differ from the last check's figures, and a reviewer should look at that before applying it. The question of why copies reached Kafka is also still open."
+    },
+    "problems": [],
+    "flagged": [],
+    "numbers": 59,
+    "reply": {
+      "model": "claude-opus-5-5",
+      "received_at": "2026-12-03T22:49:27.563Z",
+      "sha256": "705036bcd6279a0ce01720a274c3208ca2dba2bba8b9d9374c66321eb222fc18"
+    },
+    "calls": [
+      {
+        "call": 1,
+        "reply_sha256": "13ba4e38817a743b676a62bc178bcc8f0ab0cd48934467310849e999b4fb7a22",
+        "problems": [
+          "cause: 'two' is a number in words, and the facts do not write it so: write it in digits"
+        ]
+      },
+      {
+        "call": 2,
+        "reply_sha256": "705036bcd6279a0ce01720a274c3208ca2dba2bba8b9d9374c66321eb222fc18",
+        "problems": []
+      }
+    ]
+  }
+}

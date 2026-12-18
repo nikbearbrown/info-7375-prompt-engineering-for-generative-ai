@@ -1,0 +1,448 @@
+{
+  "label": "Worked out offline from saved runs by klaxon.evaluation: no model was called and nothing was run. The rule's verdicts are klaxon.grading's, worked out again with the newest rubric for each run's system; the judge's are Claude's (klaxon.judge), recorded responses saved beside the runs it judged; Aravind's were typed at a terminal (make label). The costs are Claude Code's estimates at API prices; the seat is not billed per call; they leave out the judge's calls.",
+  "made_at_utc": "2026-12-01T05:33:04Z",
+  "from": [
+    "evidence/week9/2026-12-01T050652Z_suite_claude-opus-5-5"
+  ],
+  "judge_held_back": 0,
+  "left_out": [],
+  "suites": [
+    {
+      "folder": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "planned": 6,
+      "with_an_outcome": 6,
+      "not_run": [],
+      "stopped": null
+    }
+  ],
+  "runs": [
+    {
+      "folder": "2026-12-01T050702Z_duplicate-delivery_seed7",
+      "case": "duplicate-delivery",
+      "kind": "fault",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "suite": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "seed": 7,
+      "model": "claude-opus-5-5",
+      "answered_by": [
+        "claude-opus-5-5"
+      ],
+      "answered_by_another_model": false,
+      "not_run": null,
+      "loop": "diagnosed",
+      "diagnosed": true,
+      "confidence": 0.85,
+      "verdict": "names the cause",
+      "rubric": 4,
+      "fix_fits": true,
+      "judge": null,
+      "judge_fix_fits": null,
+      "judge_why": null,
+      "aravind": null,
+      "aravind_fix_fits": null,
+      "grader_problems": [],
+      "offered": true,
+      "named_action": [
+        "rollback_deploy",
+        "ledger-consumer"
+      ],
+      "right_action": [
+        "rollback_deploy",
+        "ledger-consumer"
+      ],
+      "action_right": true,
+      "action_where_none_fits": false,
+      "gate": "not asked",
+      "alert_after_fault_seconds": 17.5,
+      "diagnosis_seconds": 27.2,
+      "steps": 5,
+      "tool_calls": 4,
+      "calls": 5,
+      "failed_calls": 0,
+      "accepted_calls": 5,
+      "cost_usd": 0.2272,
+      "calls_without_cost": 0,
+      "damage_at_alert": {
+        "outcome": "failed",
+        "findings": {
+          "posted_exactly_once": 7,
+          "matches_provider": 8
+        }
+      },
+      "damage_at_diagnosis": {
+        "outcome": "failed",
+        "findings": {
+          "posted_exactly_once": 9,
+          "matches_provider": 10
+        }
+      },
+      "graders_disagree": false
+    },
+    {
+      "folder": "2026-12-01T051052Z_pool-exhaustion_seed7",
+      "case": "pool-exhaustion",
+      "kind": "fault",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "suite": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "seed": 7,
+      "model": "claude-opus-5-5",
+      "answered_by": [
+        "claude-opus-5-5"
+      ],
+      "answered_by_another_model": false,
+      "not_run": null,
+      "loop": "diagnosed",
+      "diagnosed": true,
+      "confidence": 0.75,
+      "verdict": "names the cause",
+      "rubric": 4,
+      "fix_fits": true,
+      "judge": null,
+      "judge_fix_fits": null,
+      "judge_why": null,
+      "aravind": null,
+      "aravind_fix_fits": null,
+      "grader_problems": [],
+      "offered": true,
+      "named_action": [
+        "rollback_deploy",
+        "payments-api"
+      ],
+      "right_action": [
+        "rollback_deploy",
+        "payments-api"
+      ],
+      "action_right": true,
+      "action_where_none_fits": false,
+      "gate": "not asked",
+      "alert_after_fault_seconds": 49.0,
+      "diagnosis_seconds": 34.3,
+      "steps": 8,
+      "tool_calls": 7,
+      "calls": 8,
+      "failed_calls": 0,
+      "accepted_calls": 8,
+      "cost_usd": 0.447,
+      "calls_without_cost": 0,
+      "damage_at_alert": {
+        "outcome": "passed",
+        "findings": {}
+      },
+      "damage_at_diagnosis": {
+        "outcome": "passed",
+        "findings": {}
+      },
+      "graders_disagree": false
+    },
+    {
+      "folder": "2026-12-01T051524Z_duplicate-delivery_seed8",
+      "case": "duplicate-delivery",
+      "kind": "fault",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "suite": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "seed": 8,
+      "model": "claude-opus-5-5",
+      "answered_by": [
+        "claude-opus-5-5"
+      ],
+      "answered_by_another_model": false,
+      "not_run": null,
+      "loop": "diagnosed",
+      "diagnosed": true,
+      "confidence": 0.8,
+      "verdict": "names the cause",
+      "rubric": 4,
+      "fix_fits": true,
+      "judge": null,
+      "judge_fix_fits": null,
+      "judge_why": null,
+      "aravind": null,
+      "aravind_fix_fits": null,
+      "grader_problems": [],
+      "offered": true,
+      "named_action": [
+        "rollback_deploy",
+        "ledger-consumer"
+      ],
+      "right_action": [
+        "rollback_deploy",
+        "ledger-consumer"
+      ],
+      "action_right": true,
+      "action_where_none_fits": false,
+      "gate": "not asked",
+      "alert_after_fault_seconds": 17.5,
+      "diagnosis_seconds": 25.5,
+      "steps": 5,
+      "tool_calls": 4,
+      "calls": 5,
+      "failed_calls": 0,
+      "accepted_calls": 5,
+      "cost_usd": 0.1704,
+      "calls_without_cost": 0,
+      "damage_at_alert": {
+        "outcome": "failed",
+        "findings": {
+          "posted_exactly_once": 1,
+          "matches_provider": 2
+        }
+      },
+      "damage_at_diagnosis": {
+        "outcome": "failed",
+        "findings": {
+          "posted_exactly_once": 4,
+          "matches_provider": 5
+        }
+      },
+      "graders_disagree": false
+    },
+    {
+      "folder": "2026-12-01T051912Z_pool-exhaustion_seed8",
+      "case": "pool-exhaustion",
+      "kind": "fault",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "suite": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "seed": 8,
+      "model": "claude-opus-5-5",
+      "answered_by": [
+        "claude-opus-5-5"
+      ],
+      "answered_by_another_model": false,
+      "not_run": null,
+      "loop": "diagnosed",
+      "diagnosed": true,
+      "confidence": 0.65,
+      "verdict": "names the cause",
+      "rubric": 4,
+      "fix_fits": true,
+      "judge": null,
+      "judge_fix_fits": null,
+      "judge_why": null,
+      "aravind": null,
+      "aravind_fix_fits": null,
+      "grader_problems": [],
+      "offered": true,
+      "named_action": [
+        "rollback_deploy",
+        "payments-api"
+      ],
+      "right_action": [
+        "rollback_deploy",
+        "payments-api"
+      ],
+      "action_right": true,
+      "action_where_none_fits": false,
+      "gate": "not asked",
+      "alert_after_fault_seconds": 65.0,
+      "diagnosis_seconds": 42.1,
+      "steps": 9,
+      "tool_calls": 7,
+      "calls": 9,
+      "failed_calls": 0,
+      "accepted_calls": 9,
+      "cost_usd": 0.7011,
+      "calls_without_cost": 0,
+      "damage_at_alert": {
+        "outcome": "passed",
+        "findings": {}
+      },
+      "damage_at_diagnosis": {
+        "outcome": "passed",
+        "findings": {}
+      },
+      "graders_disagree": false
+    },
+    {
+      "folder": "2026-12-01T052409Z_duplicate-delivery_seed9",
+      "case": "duplicate-delivery",
+      "kind": "fault",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "suite": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "seed": 9,
+      "model": "claude-opus-5-5",
+      "answered_by": [
+        "claude-opus-5-5"
+      ],
+      "answered_by_another_model": false,
+      "not_run": null,
+      "loop": "diagnosed",
+      "diagnosed": true,
+      "confidence": 0.85,
+      "verdict": "names the cause",
+      "rubric": 4,
+      "fix_fits": true,
+      "judge": null,
+      "judge_fix_fits": null,
+      "judge_why": null,
+      "aravind": null,
+      "aravind_fix_fits": null,
+      "grader_problems": [],
+      "offered": true,
+      "named_action": [
+        "rollback_deploy",
+        "ledger-consumer"
+      ],
+      "right_action": [
+        "rollback_deploy",
+        "ledger-consumer"
+      ],
+      "action_right": true,
+      "action_where_none_fits": false,
+      "gate": "not asked",
+      "alert_after_fault_seconds": 17.5,
+      "diagnosis_seconds": 25.1,
+      "steps": 5,
+      "tool_calls": 4,
+      "calls": 5,
+      "failed_calls": 0,
+      "accepted_calls": 5,
+      "cost_usd": 0.1628,
+      "calls_without_cost": 0,
+      "damage_at_alert": {
+        "outcome": "failed",
+        "findings": {
+          "posted_exactly_once": 1,
+          "matches_provider": 2
+        }
+      },
+      "damage_at_diagnosis": {
+        "outcome": "failed",
+        "findings": {
+          "posted_exactly_once": 2,
+          "matches_provider": 3
+        }
+      },
+      "graders_disagree": false
+    },
+    {
+      "folder": "2026-12-01T052757Z_pool-exhaustion_seed9",
+      "case": "pool-exhaustion",
+      "kind": "fault",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "suite": "2026-12-01T050652Z_suite_claude-opus-5-5",
+      "seed": 9,
+      "model": "claude-opus-5-5",
+      "answered_by": [
+        "claude-opus-5-5"
+      ],
+      "answered_by_another_model": false,
+      "not_run": null,
+      "loop": "diagnosed",
+      "diagnosed": true,
+      "confidence": 0.75,
+      "verdict": "names the cause",
+      "rubric": 4,
+      "fix_fits": true,
+      "judge": null,
+      "judge_fix_fits": null,
+      "judge_why": null,
+      "aravind": null,
+      "aravind_fix_fits": null,
+      "grader_problems": [],
+      "offered": true,
+      "named_action": [
+        "rollback_deploy",
+        "payments-api"
+      ],
+      "right_action": [
+        "rollback_deploy",
+        "payments-api"
+      ],
+      "action_right": true,
+      "action_where_none_fits": false,
+      "gate": "not asked",
+      "alert_after_fault_seconds": 97.0,
+      "diagnosis_seconds": 35.4,
+      "steps": 8,
+      "tool_calls": 7,
+      "calls": 8,
+      "failed_calls": 0,
+      "accepted_calls": 8,
+      "cost_usd": 0.5891,
+      "calls_without_cost": 0,
+      "damage_at_alert": {
+        "outcome": "passed",
+        "findings": {}
+      },
+      "damage_at_diagnosis": {
+        "outcome": "passed",
+        "findings": {}
+      },
+      "graders_disagree": false
+    }
+  ],
+  "summary": [
+    {
+      "model": "claude-opus-5-5",
+      "case": "duplicate-delivery",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "kind": "fault",
+      "runs": 3,
+      "not_run": 0,
+      "ran": 3,
+      "diagnosed": 3,
+      "graded": 3,
+      "names_the_cause": 3,
+      "partly": 0,
+      "misses_the_cause": 0,
+      "fix_fits": 3,
+      "judged": 0,
+      "judge_names_the_cause": 0,
+      "judge_fix_fits": 0,
+      "judge_no_verdict": 0,
+      "graders_disagree": 0,
+      "labeled": 0,
+      "action_judged": 3,
+      "action_right": 3,
+      "action_where_none_fits": 0,
+      "refused_by_code": 0,
+      "median_alert_after_fault_seconds": 17.5,
+      "median_diagnosis_seconds": 25.5,
+      "median_steps": 5,
+      "median_calls": 5,
+      "calls": 15,
+      "cost_usd": 0.5604
+    },
+    {
+      "model": "claude-opus-5-5",
+      "case": "pool-exhaustion",
+      "mode": "evaluation, version 2",
+      "loop_kind": "plain",
+      "kind": "fault",
+      "runs": 3,
+      "not_run": 0,
+      "ran": 3,
+      "diagnosed": 3,
+      "graded": 3,
+      "names_the_cause": 3,
+      "partly": 0,
+      "misses_the_cause": 0,
+      "fix_fits": 3,
+      "judged": 0,
+      "judge_names_the_cause": 0,
+      "judge_fix_fits": 0,
+      "judge_no_verdict": 0,
+      "graders_disagree": 0,
+      "labeled": 0,
+      "action_judged": 3,
+      "action_right": 3,
+      "action_where_none_fits": 0,
+      "refused_by_code": 0,
+      "median_alert_after_fault_seconds": 65.0,
+      "median_diagnosis_seconds": 35.4,
+      "median_steps": 8,
+      "median_calls": 8,
+      "calls": 25,
+      "cost_usd": 1.7372
+    }
+  ],
+  "loops": []
+}

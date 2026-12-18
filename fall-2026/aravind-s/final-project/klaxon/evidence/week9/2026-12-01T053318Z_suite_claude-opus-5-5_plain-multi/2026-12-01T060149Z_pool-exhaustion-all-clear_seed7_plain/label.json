@@ -1,0 +1,14 @@
+{
+  "label": "A person's verdict on one run's diagnosis (klaxon.labels), typed at a terminal by make label: a person's, not a rule's or a model's. Shown the right answer and the remedy of the system the run was made on, and the whole diagnosis; never a grader's verdict, nor which model wrote it.",
+  "graded": {
+    "name": "pool-exhaustion",
+    "rubric_version": 4
+  },
+  "right_answer_sha256": "1e72b7c33b810963e5e3883c1de5e21bbba4cdec2a35622dbbfaeb53f2a1d418",
+  "diagnosis_sha256": "b630810ae75bcd8bade35edcbdffd854ea87811c4bc34802f1a35fac106b3d8d",
+  "verdict": "partly",
+  "fix_fits": true,
+  "why": "Rolling back the payments API to its pre-deployment settings restores the previous connection behavior and gives the new container a full pool.",
+  "at": "2026-12-02T03:28:01Z",
+  "how": "typed at a terminal"
+}
