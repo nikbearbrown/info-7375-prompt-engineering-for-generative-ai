@@ -638,13 +638,29 @@ def extract_diagnosis(text):
 
     candidates = _json_objects(raw)
     saw_object = False
+    saw_unparseable = False
+    saw_object_without_the_key = False
     first_reason = None
+    first_json_error = None
     for blob in candidates:
         try:
             parsed = json.loads(blob)
-        except ValueError:
+        except ValueError as exc:
+            # A brace-delimited block that is not valid JSON. This is NOT the
+            # same as a well-formed object missing the key, and saying so cost
+            # real confusion once: four experiment-B baseline records carry
+            # "a JSON object was present but carried no 'diagnosis' key" over
+            # raw text whose very first key is "diagnosis". The object never
+            # parsed -- two of them put a key inside the evidence array, two
+            # ran a repetition loop past num_predict and were cut off mid-array
+            # -- so the key was never looked for. See C-020 and
+            # docs/BASELINE-CITATION-CORRECTION.md.
+            saw_unparseable = True
+            if first_json_error is None:
+                first_json_error = str(exc)
             continue
         if not isinstance(parsed, dict) or "diagnosis" not in parsed:
+            saw_object_without_the_key = True
             continue
         saw_object = True
         reason = is_not_a_diagnosis(parsed.get("diagnosis"))
@@ -655,11 +671,33 @@ def extract_diagnosis(text):
 
     if saw_object:
         return None, first_reason
-    if candidates:
+    if saw_unparseable:
+        return None, (
+            "a brace-delimited block was present but did not parse as JSON (%s); "
+            "no key was read, so this says nothing about whether the response "
+            "contained a diagnosis -- read raw_response" % first_json_error
+        )
+    if saw_object_without_the_key:
         return None, "a JSON object was present but carried no 'diagnosis' key"
+    stripped = raw.strip()
+    if stripped.startswith("{") and stripped.count("{") > stripped.count("}"):
+        # It began as the right object and never closed. Saying only "not the
+        # JSON object the prompt asked for" next to a quoted prefix that IS
+        # that object reads as a contradiction; the actual failure is that the
+        # response stopped early. Both experiment-B cases ran a repetition
+        # loop in the evidence array until num_predict cut them off.
+        return None, (
+            "the response began as the JSON object the prompt asked for and was "
+            "cut off before it closed -- %d unclosed brace(s), %d chars; the "
+            "diagnosis field may be present in raw_response and is NOT counted "
+            "as an answer, because a response that did not finish was not read "
+            "(began %r)"
+            % (stripped.count("{") - stripped.count("}"), len(stripped),
+               stripped[:80])
+        )
     return None, (
         "the response was not the JSON object the prompt asked for (began %r)"
-        % raw.strip()[:80]
+        % stripped[:80]
     )
 
 

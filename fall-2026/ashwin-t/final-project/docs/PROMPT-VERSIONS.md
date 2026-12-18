@@ -165,9 +165,11 @@ cost and is to be reported as one, not described as a wash.**
 
 ## Status of the comparison
 
-**Run 2026-12-18. Result below.** The default is still **P-1**; whether it moves
-is decision D6 in `eval/FREEZE-CHECKLIST.md` and is Ashwin's, not the
-harness's.
+**Run 2026-12-18. Result below, and D6 is closed: the default stays `P-1`,
+decided by Ashwin on operational reliability and consistency with the
+existing experiments — explicitly not on diagnostic accuracy.** See
+*D6, decided* further down for his words and the two limitations the
+decision is conditional on.
 
 ### How it was run
 
@@ -277,22 +279,61 @@ Step 2 was a suppressed repeat of step 1. Four steps, no diagnosis. This is
 model behaviour under `P-2`, not an infrastructure failure: there were no
 model errors, no truncation, and no timeout.
 
-### Recommendation on D6, which is not a decision
+### D6, decided
 
-Keep the default at **P-1**, and keep `P-2` in the file.
+**Closed by Ashwin on 2026-12-18. `P-1` remains the default. `P-2` is
+preserved in the file as a documented alternative.** In his words:
 
-The reason is not that `P-1` scores better — a prompt that produces more
-confident conclusions is not thereby producing better ones, and that is the
-whole problem `P-1` is suspected of having. The reason is that the one thing
-now established is that *the example moves the action*, and the honest
-response to discovering a lever is not to yank it in the untested direction.
-`P-2` is a worse prompt by the measurable numbers and an unknown by the
-scored one. Switching the default on this evidence would trade a known bias
-for an unmeasured one.
+> Keep P-1 as the default and preserve P-2 as a documented alternative. My
+> decision is based on operational reliability and consistency across the
+> existing experiments. I am not claiming that P-1 has better diagnostic
+> accuracy.
 
-What would change the recommendation: `P-3` separating ordering from
-anchoring, and a human score of the `P-1` and `P-2` diagnoses against ground
-truth. Either could reverse it.
+The second sentence is the one that must travel with the first. The decision
+rests on two things:
+
+- **Operational reliability.** On this split `P-2` produced fewer
+  conclusions, four times the abstentions, a `tool_error` from a
+  twice-hallucinated trace id, two ungrounded `revert_deploy → 2` targets the
+  gate refused, and 7 claims against 18.
+- **Consistency across the existing experiments.** Experiment A, experiment B
+  and every preserved run were measured under `P-1`. Moving the default would
+  mean the shipped default matches nothing that has been measured.
+
+It does **not** rest on accuracy, and the file does not claim otherwise.
+Nobody has scored the diagnoses of either version against ground truth; that
+is L4 and it is a person's judgement against `eval/RUBRIC.md`. A reader who
+takes "`P-1` is the default" to mean "`P-1` diagnoses better" has read
+something this project has not measured.
+
+### The two limitations this decision is conditional on
+
+Recorded as conditions rather than caveats, because either could change the
+answer and neither has been resolved.
+
+**1. The anchoring limitation.** D5 established that the worked example moves
+the action distribution. It did not establish *which part of the example*
+does it. `P-2` is not a one-variable change from `P-1` — see below — so the
+mechanism is open, and `eval/ANCHORING.md` §3c states this in the same breath
+as the finding.
+
+**2. `P-2` changed several variables simultaneously.** Three, in one step:
+
+| | P-1 | P-2 |
+|---|---|---|
+| demonstrated action | one example, `revert_deploy` | one example per gate-accepted action |
+| the two thoughts | concrete sentences naming a deploy and a timing fit | placeholders |
+| order of the conclude examples | n/a — only one | `restart_worker` first, because that is `gate.ACTION_TARGET_KIND`'s order |
+
+The swing toward `restart_worker` is consistent with the revert anchor being
+removed **and** consistent with a primacy effect from the ordering. Nothing
+run so far separates them. A `P-3` identical to `P-2` except for the order of
+the two conclude examples would, in eleven runs. It has not been run, and
+under this decision it is post-freeze work rather than a blocker.
+
+Because `P-2` moved three things at once, no statement anywhere in this
+repository attributes the measured swing to the removal of the demonstrated
+action alone.
 
 ## Reproducing either version
 

@@ -94,12 +94,17 @@ mine to tick · **[!]** blocked or in flight.
   masquerading as a difference in prompt. **Result:** `revert_deploy` 9→2, `restart_worker` 0→4,
   conclusions 10→6, abstentions 1→4, claims 18→7, gate-acceptable actions 8→4. Full table and
   caveats in `docs/PROMPT-VERSIONS.md`.
-- [—] **D6. The default prompt version is decided** on the evidence from D5. It stays `P-1` until
-  then, on purpose. **Ashwin's call.** Claude's recommendation, which is not a decision: keep
-  `P-1`, keep `P-2` in the file. `P-2` is worse on every machine-computable number and an unknown
-  on the one that matters; and the thing D5 established is that the example is a lever, which is
-  a reason to measure it further rather than to pull it the other way. The reasoning, and the two
-  results that would reverse it, are in `docs/PROMPT-VERSIONS.md` under *Recommendation on D6*.
+- [x] **D6. The default prompt version is decided. CLOSED by Ashwin, 2026-12-18: `P-1` stays
+  the default; `P-2` is preserved as a documented alternative.** In his words, the decision is
+  *"based on operational reliability and consistency across the existing experiments"*, and he
+  stated explicitly: *"I am not claiming that P-1 has better diagnostic accuracy."* That
+  distinction is load-bearing and is reproduced wherever the decision is cited — the decision
+  rests on reliability and on comparability with experiments A and B, not on accuracy, which
+  nobody has scored. Two limitations are recorded as conditions of the decision rather than
+  footnotes to it: the anchoring limitation (§3c of `eval/ANCHORING.md` — which part of the
+  worked example moved the action is not isolated, and a primacy effect is not ruled out), and
+  the fact that **P-2 changed several variables at once** (demonstrated action, both thoughts,
+  and the ordering of the conclude examples). See `docs/PROMPT-VERSIONS.md` → *D6, decided*.
 - [x] **D7. A pre-registered prediction exists** for the three unanswerable held-out scenarios,
   written before they run (`eval/ANCHORING.md` §7).
 
@@ -114,10 +119,27 @@ mine to tick · **[!]** blocked or in flight.
   unmodified. `scripts/sanitize_presentation.py --check` exits 0.
 - [x] **E5. Evidence the agent did not read is reported as unread, not as absent.** The
   0 / 39 warning-record gap, C-016.2.
-- [x] **E6. `scripts/claimcheck.py` is clean.** 433 links, 0 broken; 13 expected files, 0
-  missing; 40 checkable command invocations, 0 unresolved.
-- [x] **E7. The suite passes from outside itself.** `scripts/verify_suite.py`: 934 tests, two
-  invocations.
+- [x] **E6. `scripts/claimcheck.py` is clean.** 446 links, 0 broken; 13 expected files, 0
+  missing; 57 checkable command invocations, 0 unresolved.
+- [x] **E7. The suite passes from outside itself.** `scripts/verify_suite.py`: 949 tests, two
+  invocations, passing on both Python 3.12 and 3.15.
+- [x] **E8. Quotation, citation, verified citation and human-assessed support are four numbers,
+  not one.** Raised by Ashwin 2026-12-18 against a wrong sentence in `eval/DEV-RESULTS.md`
+  (*"cited nothing, in any run, not once"*). Measured: **11 of 11** experiment-B baseline
+  responses carry a non-empty evidence array — 27 distinct quotations, 26 of them in the bytes
+  that arm was given. `claims: 0` was true; the reading of it was not. C-020.1,
+  `scripts/citation_ladder.py`, `docs/BASELINE-CITATION-CORRECTION.md`.
+- [x] **E9. A parse failure reports what actually failed.** Four experiment-B baseline records
+  carry `diagnosis: null` with a reason the raw text beside it disproves. `diagnosis: null` was
+  right in all four; only the reason strings were wrong. Fixed in code, **preserved records not
+  edited**, and a test asserts every stored diagnosis still reproduces exactly. C-020.2.
+- [x] **E10. The matched-evidence premise is reported per scenario, not assumed.** `slow-query-01`
+  lost 380 characters of 54,398 (0.70%) from the baseline prompt, so on that one scenario the two
+  arms did not read the same bytes. `eval/DEV-RESULTS.md` now reports the **ten fully comparable
+  scenarios** as the matched comparison and `slow-query-01` on its own. C-020.3.
+- [x] **E11. The published diagnosis count for the experiment-B baseline is corrected.**
+  Was 7, which counted an explicit abstention as a diagnosis. Correct figures: **6 substantive,
+  1 abstention, 4 unparseable.**
 
 ## F. The controlled failure stands as evidence
 
@@ -142,8 +164,9 @@ mine to tick · **[!]** blocked or in flight.
 ## G. Reserved for Ashwin — none of these may be filled in by me
 
 - [—] **G1.** The six audit rulings (`RULING: [ ]`).
-- [—] **G2.** Claim-support scoring against the frozen rubric.
-- [—] **G3.** Diagnosis verdicts against ground truth.
+- [—] **G2.** Claim-support scoring against the frozen rubric. **24 claims**, prepared and
+  waiting — see section H.
+- [—] **G3.** Diagnosis verdicts against ground truth. **21 runs**, prepared and waiting.
 - [—] **G4.** `FRICTIONAL.md` reflections.
 - [—] **G5.** Premortem confirmation.
 - [—] **G6.** The stranger run (`STRANGER-RUN.md` — not yet performed).
@@ -152,15 +175,58 @@ mine to tick · **[!]** blocked or in flight.
 
 ---
 
+## H. The human scoring pass is prepared, not performed
+
+Everything a person needs is generated and in place. Nothing in it is filled in, and nothing in
+it may be filled in by me.
+
+- [x] **H1. A label file exists for every declared run and for no excluded one.** 55 files,
+  one per entry in `eval/RUN-MANIFEST.json`; the seven excluded runs have none. Verified by
+  `scripts/scoring_progress.py`, which reports an undeclared label file as scored by nobody.
+- [x] **H2. Each file is self-contained.** Claim text plus the **verbatim `content`** of every
+  cited record, so a claim can be scored without opening the run — and **without** the
+  scenario's `true_cause`, which rubric rule R2 forbids during pass 1.
+- [x] **H3. The work is counted, so "done" is checkable.** `scripts/scoring_progress.py`:
+  **24 claims** for pass 1, **21 runs** for pass 2, required. Runs with no claims and runs that
+  abstained are excluded from the count rather than left to be noticed.
+- [x] **H4. P2 is marked optional, with the reason.** D6 closed on operational reliability and
+  consistency, explicitly not on accuracy, so no decision on record depends on scoring the
+  prompt comparison. 7 claims and 6 runs, if wanted.
+- [x] **H5. The workflow is written down.** `eval/SCORING-WORKFLOW.md`: order, volume, the three
+  ways pass 1 goes wrong, the two cases to expect in pass 2, and the commands to pick the
+  numbers up.
+- [—] **H6. Pass 1 — claim support.** Ashwin's. 0 of 24.
+- [—] **H7. Pass 2 — diagnosis verdicts.** Ashwin's, after H6. 0 of 21.
+
+---
+
 ## The gate on the gate
 
 Held-out may be run when **A, B, C, D and E are fully ticked** and G8 is given.
 
-**D5 closed on 2026-12-18.** The prompt change has been measured on the development split: the
-worked example moves the action distribution, and `P-2` is worse than `P-1` on every number the
-harness computes without a person. **D6 is now the live one** and it is Ashwin's, not Claude's.
+**D5 and D6 both closed on 2026-12-18.** The prompt change was measured on the development
+split, and Ashwin decided the default: `P-1`, on operational reliability and consistency with
+the existing experiments, explicitly not on accuracy. A held-out run would therefore measure
+`P-1` — which is now a choice on the record rather than an accident of what the default happened
+to be, and that was the whole reason for holding held-out behind D6.
 
-The cheapest wrong move available right now is to run held-out before D6 is settled, get a good
-number, and have no way to say which prompt produced it. The default is still `P-1`, so a held-out
-run today would measure `P-1` — that is a coherent thing to measure, but only once it is a choice
-rather than an accident of what the default happened to be.
+### What is left, in order
+
+| | | whose |
+|---|---|---|
+| **A–F** | **complete** | — |
+| **H1–H5** | **complete** — the scoring pass is prepared | — |
+| **H6** | pass 1, claim support, 0 of 24 | Ashwin |
+| **H7** | pass 2, diagnosis verdicts, 0 of 21 | Ashwin |
+| **F3b** | fresh review, approval, sandbox release | Ashwin |
+| **G1** | the six audit rulings | Ashwin |
+| **G4** | `FRICTIONAL.md` reflections | Ashwin |
+| **G5** | premortem confirmation | Ashwin |
+| **G6** | the stranger run | Ashwin |
+| **G7** | ship / narrow / defer / stop, `SIGNOFF.md` | Ashwin |
+| **G8** | authorise held-out, and when | Ashwin |
+
+Nothing on that list is mine. **Held-out stays unrun until G8 is given**, and G8 should not be
+given before H6 and H7: a held-out number computed while the development split is still
+`unscored` would be the only scored number in the project, and the comparison it exists to make
+would have nothing to compare against.

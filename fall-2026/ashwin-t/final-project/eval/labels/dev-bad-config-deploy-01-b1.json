@@ -1,0 +1,160 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-bad-config-deploy-01-b1",
+  "scenario_id": "bad-config-deploy-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The validation failures started after the deploy that changed the Redis timeout.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0052",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0002"
+          },
+          "content": "{\"change\":\"spring.redis.timeout 2000ms -> 50ms\",\"deploy_id\":\"dp-0002\",\"service\":\"api\",\"ts\":\"2026-11-25T11:12:36Z\",\"version\":\"2.11.0\"}"
+        },
+        {
+          "evidence_id": "ev-0060",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 97
+          },
+          "content": "{\"ts\": \"2026-11-25T11:15:50Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0061",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 109
+          },
+          "content": "{\"ts\": \"2026-11-25T11:17:24Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0062",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 116
+          },
+          "content": "{\"ts\": \"2026-11-25T11:18:08Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0063",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 149
+          },
+          "content": "{\"ts\": \"2026-11-25T11:22:23Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0064",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 154
+          },
+          "content": "{\"ts\": \"2026-11-25T11:22:53Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0065",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 185
+          },
+          "content": "{\"ts\": \"2026-11-25T11:26:03Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0066",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 264
+          },
+          "content": "{\"ts\": \"2026-11-25T11:34:21Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0067",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 271
+          },
+          "content": "{\"ts\": \"2026-11-25T11:34:58Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0068",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 285
+          },
+          "content": "{\"ts\": \"2026-11-25T11:36:36Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0069",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 290
+          },
+          "content": "{\"ts\": \"2026-11-25T11:37:07Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0070",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 307
+          },
+          "content": "{\"ts\": \"2026-11-25T11:39:09Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0071",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 322
+          },
+          "content": "{\"ts\": \"2026-11-25T11:41:34Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0072",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 336
+          },
+          "content": "{\"ts\": \"2026-11-25T11:43:50Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "The recent change to the Redis timeout might have caused validation failures.",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

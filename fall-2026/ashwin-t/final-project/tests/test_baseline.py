@@ -1042,3 +1042,109 @@ class TestArmParityOfTheCharBudget(BaselineTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAParseFailureSaysWhatActuallyFailed(unittest.TestCase):
+    """C-020.
+
+    Four of the eleven experiment-B baseline records carry `diagnosis: null`
+    with a parse_failure whose reason contradicted the raw text sitting beside
+    it. Two said "a JSON object was present but carried no 'diagnosis' key"
+    over text whose first key is `"diagnosis"`. Two said the response "was not
+    the JSON object the prompt asked for" and then quoted a prefix that is
+    exactly that object.
+
+    Neither message changed any number -- `diagnosis` was correctly None in
+    all four, because a response that does not parse was not read. But a
+    reason string that a reader can disprove by looking at the field next to
+    it is worse than no reason string: it invites the conclusion that the
+    model produced nothing, when what happened is that the model produced
+    something the parser could not finish reading.
+
+    The preserved records still carry the old messages. They are evidence of
+    what was run and are not edited; the difference is documented in
+    docs/BASELINE-CITATION-CORRECTION.md.
+    """
+
+    def test_an_unparseable_block_is_not_reported_as_a_missing_key(self):
+        # The real bad-config-deploy-02 shape: a key inside the evidence array.
+        raw = ('{"diagnosis": "checkout write timed out", "evidence": '
+               '["checkout write timed out", "db.wait_event": "Lock"]}')
+        diagnosis, reason = baseline.extract_diagnosis(raw)
+        self.assertIsNone(diagnosis)
+        self.assertIn("did not parse as JSON", reason)
+        self.assertNotIn("carried no 'diagnosis' key", reason)
+
+    def test_a_real_missing_key_still_says_missing_key(self):
+        diagnosis, reason = baseline.extract_diagnosis('{"summary": "something"}')
+        self.assertIsNone(diagnosis)
+        self.assertIn("carried no 'diagnosis' key", reason)
+
+    def test_a_response_cut_off_mid_object_says_it_was_cut_off(self):
+        # The real bad-config-deploy-01 shape: a repetition loop in the
+        # evidence array running past num_predict.
+        raw = '{"diagnosis": "x", "evidence": ["a", "a", "a", "a"'
+        diagnosis, reason = baseline.extract_diagnosis(raw)
+        self.assertIsNone(diagnosis)
+        self.assertIn("cut off before it closed", reason)
+        self.assertIn("unclosed brace", reason)
+
+    def test_genuinely_unrelated_text_still_says_it_is_not_the_object(self):
+        diagnosis, reason = baseline.extract_diagnosis("I think the cache is stale.")
+        self.assertIsNone(diagnosis)
+        self.assertIn("was not the JSON object", reason)
+
+    def test_the_fix_changes_no_diagnosis_on_any_preserved_record(self):
+        """The whole point: reason strings moved, answers did not."""
+        results = os.path.join(PROJECT_ROOT, "results", "baseline-B")
+        if not os.path.isdir(results):
+            self.skipTest("no experiment-B baseline results on disk")
+        checked = 0
+        for name in sorted(os.listdir(results)):
+            if not name.endswith(".json"):
+                continue
+            with open(os.path.join(results, name), encoding="utf-8") as handle:
+                record = json.load(handle)
+            recomputed, _reason = baseline.extract_diagnosis(
+                record.get("raw_response"))
+            self.assertEqual(
+                record.get("diagnosis"), recomputed,
+                "%s: the stored diagnosis no longer reproduces" % name)
+            checked += 1
+        self.assertEqual(11, checked)
+
+
+class TestTheBaselineQuotesWithoutCiting(unittest.TestCase):
+    """C-020. The distinction the reported numbers collapsed.
+
+    `claims` is hard-coded to `[]` for this arm and that is correct: a claim
+    is an assertion plus a `cites` list of record ids the checker can resolve,
+    and the baseline emits no record ids. But every one of the eleven
+    experiment-B baseline responses carries a non-empty `evidence` array of
+    strings lifted out of the bundle. "0 claims" is true; "cited nothing" is
+    not, and eval/DEV-RESULTS.md said the second.
+    """
+
+    def test_claims_is_empty_by_construction_not_by_accident(self):
+        import inspect as _inspect
+        source = _inspect.getsource(baseline.run_baseline)
+        self.assertIn('"claims": []', source)
+
+    def test_every_preserved_b_baseline_response_quotes_something(self):
+        results = os.path.join(PROJECT_ROOT, "results", "baseline-B")
+        if not os.path.isdir(results):
+            self.skipTest("no experiment-B baseline results on disk")
+        empty = []
+        for name in sorted(os.listdir(results)):
+            if not name.endswith(".json"):
+                continue
+            with open(os.path.join(results, name), encoding="utf-8") as handle:
+                record = json.load(handle)
+            if '"evidence"' not in (record.get("raw_response") or ""):
+                empty.append(name)
+            self.assertEqual([], record.get("claims"))
+        self.assertEqual(
+            [], empty,
+            "records whose raw response carries no evidence field; if this "
+            "fires, the correction in docs/BASELINE-CITATION-CORRECTION.md "
+            "needs its counts recomputed")

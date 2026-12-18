@@ -1,0 +1,61 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-gc-pause-01-a1",
+  "scenario_id": "gc-pause-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The recent deploy changed the session cache configuration.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0054",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0001"
+          },
+          "content": "{\"change\":\"sessionCache: remove maximumSize bound to fix eviction thrash\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-12-08T10:11:00Z\",\"version\":\"2.13.0\"}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    },
+    {
+      "claim_id": "cl-002",
+      "claim_text": "There was a significant GC pause during the trace.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0053",
+          "kind": "trace_span",
+          "locator": {
+            "trace_id": "34fe9f8435905b85",
+            "span_id": "847d4cef"
+          },
+          "content": "{\"attrs\":{\"gc.cause\":\"Allocation Failure\",\"gc.name\":\"G1 Full GC\",\"gc.pause_ms\":3412,\"service\":\"api\"},\"duration_ms\":3412,\"name\":\"jvm.gc.pause\",\"parent_id\":\"cd25dbb6\",\"span_id\":\"847d4cef\",\"start\":\"2026-12-08T10:28:59Z\"}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "The recent deploy to the API service might have introduced a memory issue leading to increased GC pauses.",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

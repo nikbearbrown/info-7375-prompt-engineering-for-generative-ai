@@ -59,27 +59,63 @@ B exists rather than a disappointing result to be worked around.
 
 ## Experiment B: the comparison holds, and the arms differ in kind
 
+> **Corrected 2026-12-18.** Two numbers and one sentence in this section were wrong. The
+> originals are struck through below rather than deleted, and the full working is in
+> [`docs/BASELINE-CITATION-CORRECTION.md`](../docs/BASELINE-CITATION-CORRECTION.md).
+> No agent number moved.
+
 Both arms read **the same bytes** — the MS-1 subset written once by the baseline arm and handed to
-the agent arm unchanged. Ten of eleven baseline prompts fit.
+the agent arm unchanged — **on ten of the eleven scenarios**. On `slow-query-01` the baseline
+prompt was trimmed by our own budget: 380 characters of 54,398, **0.70%**. Small, and still a
+difference: on that one scenario the matched-evidence premise does not hold, so it is reported
+separately below and not inside the matched comparison.
+
+### The ten fully comparable scenarios
+
+Identical bytes to both arms, nothing trimmed on either side.
 
 | | agent (B) | baseline (B) |
 |---|---|---|
-| runs | 11 | 11 |
-| produced a diagnosis | 5 | **7** |
-| claims made | 6 | **0** |
-| citations verified | **6 / 6** | — |
-| produced any citation at all | 5 runs | **0 runs** |
+| runs | 10 | 10 |
+| stopped `supported` / produced a substantive diagnosis | 5 | **6** |
+| explicit abstention | 3 `insufficient_evidence` | 1 (*"I don't know yet"*) |
+| `tool_error` | 2 | 0 |
+| response unparseable | 0 | **3** |
+| **L1** quotations (no identifier) | — *quotes by id* | **26 distinct** (202 emitted), in 10 of 10 responses; 25 found in the evidence, 1 not |
+| **L2** structured citations | **6** | **0** |
+| **L3** verified citations | **6 / 6** | — *not applicable* |
+| **L4** human-assessed support | pending | pending |
 
-Agent outcomes: 5 `supported`, 4 `insufficient_evidence`, 2 `tool_error`. Four conclusions carried
-an action, all `revert_deploy`.
+### `slow-query-01`, reported on its own
 
-**The difference is not that one scored higher. It is that the two arms do different things.**
-Given identical evidence, the single-prompt baseline produced more diagnoses than the agent — and
-cited nothing, in any run, not once. Its outputs are assertions. The agent produced fewer
-conclusions and every claim attached to one resolved to a record that exists and matches.
+The baseline lost 380 characters to trimming; the agent arm read the subset whole. Both arms
+failed on it anyway — the agent stopped `insufficient_evidence` with no claims, and the baseline's
+response looped the string `"slow query"` 252 times until the token budget cut the JSON off
+mid-array, so it was recorded as a parse failure. **Nothing here depends on the 0.70%**, and
+nothing is concluded from it either.
 
-That is the whole argument of the project stated as a measurement: an unsupported diagnosis is
-cheap, and the expensive part is the citation.
+### What the arms actually did
+
+~~Given identical evidence, the single-prompt baseline produced more diagnoses than the agent —
+and cited nothing, in any run, not once. Its outputs are assertions.~~
+
+**Corrected.** The baseline quoted the evidence in **every single response** — across all eleven
+scenarios, 454 quotation strings, 27 distinct, 26 of which are in the bytes it was given (25
+verbatim, 1 once the logs' JSON escaping is undone) and 1 of which is not. What it never produced was a
+*citation*: a quotation carrying a record id that something could resolve. `claims: 0` is true and
+"cited nothing" is false, and the second does not follow from the first.
+
+The difference is not that one scored higher. It is that **the baseline's pointers cannot be
+checked by anything, and the agent's are checked by code.** One baseline quotation —
+`worker heartbeat queue depth increased` — does not occur in the evidence at all; it is a message
+glued to a field name with a word added. Nothing in that arm could have caught it. The agent's
+equivalent mistake, a `cites` entry naming a record that does not exist, is refused by
+`agent.checker.verify()` before it reaches a human.
+
+That is the argument of the project stated as a measurement, and it is a better statement of it
+than the sentence it replaces, because it is true: an unsupported diagnosis is cheap, an
+unaddressed quotation is cheap and looks expensive, and the expensive part is the resolvable
+citation.
 
 ### The cost, stated plainly
 

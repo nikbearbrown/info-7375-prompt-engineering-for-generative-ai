@@ -1228,3 +1228,85 @@ choice, and the two must not look alike.
 
 **Status:** accepted. `eval/RUN-POLICY.md` amended. Measurement in `docs/PROMPT-VERSIONS.md`;
 the claim it overturns is in `eval/ANCHORING.md` §3.
+
+---
+
+## C-020 — a parse failure says what failed, and quotation is not citation
+
+**Cause: Ashwin checked a number against the raw records.** On 2026-12-18 he reported that at
+least seven experiment-B baseline responses carry non-empty `evidence` arrays while
+`eval/baseline.py` writes `"claims": []`, and asked for the statement that the baseline cited
+nothing to be corrected. The measured figure is **eleven of eleven**. Full working in
+`docs/BASELINE-CITATION-CORRECTION.md`; measurement in `scripts/citation_ladder.py`.
+
+### C-020.1 — four levels, never collapsed into one word
+
+`claims: []` at `eval/baseline.py:1464` is correct and stays. A **claim** is an assertion plus a
+`cites` list of record ids `agent.checker.verify()` can resolve; the baseline emits no ids, so it
+has no claims. The error was in prose that turned a statement about structure into a statement
+about behaviour: `eval/DEV-RESULTS.md` said the baseline *"cited nothing, in any run, not once"*.
+
+Four distinct things are now reported separately wherever any of them appears:
+
+| | |
+|---|---|
+| **L1 quotation** | a string reproduced from the evidence, no identifier, nothing can resolve it |
+| **L2 structured citation** | an assertion carrying `cites: ["ev-0054"]` |
+| **L3 verified citation** | L2 resolved by `agent.checker.verify()` against the frozen evidence |
+| **L4 human-assessed support** | a person deciding, against `eval/RUBRIC.md`, whether the record supports the claim |
+
+Experiment B baseline: **L1 = 27 distinct quotations across 11 of 11 responses; L2 = L3 = 0;
+L4 unrun.** L3 does not imply L4 — CONTRACT §2.2, the three numbers are never merged — and L1
+implies neither.
+
+**Rejected alternative: populating `claims` from the baseline's `evidence` array.** It would make
+the arms look comparable and the table would fill in. Rejected because it would manufacture the
+very thing being measured: a `cites` list synthesised by us is not a citation the model produced,
+and the baseline arm's defining property is that it emits no addressable reference. Filling the
+field would hide the finding inside the number meant to report it.
+
+### C-020.2 — `extract_diagnosis` no longer reports a cause it did not establish
+
+Four of eleven records carry `diagnosis: null` with a reason the raw text beside it disproves. Two
+said *"a JSON object was present but carried no 'diagnosis' key"* over text whose first key is
+`"diagnosis"` — the object never parsed, so no key was read. Two said the response *"was not the
+JSON object the prompt asked for"* and quoted a prefix that is exactly that object — it began
+correctly and was cut off mid-array by a repetition loop running past `num_predict`.
+
+`extract_diagnosis` now distinguishes four outcomes: *did not parse as JSON* (with the decoder's
+error), *parsed but carried no key*, *began as the object and was cut off before closing* (with
+the unclosed-brace count), and *not that kind of response at all*.
+
+**`diagnosis: null` was right in every one of the four and still is.** A response that did not
+finish parsing was not read, and inferring its content would be inventing an answer. This change
+moves reason strings only. `tests/test_baseline.py::TestAParseFailureSaysWhatActuallyFailed`
+asserts that every stored `diagnosis` in `results/baseline-B/` reproduces exactly under the new
+code — no scored number moves.
+
+**The four preserved records still carry the old messages and are not edited.** A record is
+evidence of what was run (C-002, `eval/RUN-POLICY.md`). The difference between what they say and
+what the current code says is documented, not erased.
+
+**Rejected alternative: re-running the four scenarios so the records carry accurate messages.**
+Tempting, cheap, and wrong. The run would be a different run — a different sample from a
+non-deterministic arm at a different time — and swapping it in to fix a *message* would discard a
+measurement to tidy up its description. The stored diagnoses would also no longer be the ones the
+reported numbers were computed from.
+
+### C-020.3 — the matched-evidence premise is reported per scenario
+
+Experiment B's claim is that both arms read the same bytes. On `slow-query-01` the baseline prompt
+was trimmed by our own budget — 380 characters of 54,398, **0.70%** — so on that scenario they did
+not. `eval/DEV-RESULTS.md` now reports the **ten fully comparable scenarios** as the matched
+comparison and `slow-query-01` separately.
+
+Removing it changes one figure: agent `insufficient_evidence` 4 → 3. Both arms failed on it
+regardless.
+
+**Rejected alternative: keeping all eleven in one table with a footnote.** The footnote was
+already there in the form of `prompt_truncated`, sitting in the record where nobody reads it, and
+the headline number was computed over eleven anyway. A qualification that does not change the
+number it qualifies is decoration.
+
+**Status:** accepted. No contract section amended — C-020.1 and C-020.3 are reporting
+corrections, C-020.2 is a diagnostic-message fix that leaves every scored value unchanged.

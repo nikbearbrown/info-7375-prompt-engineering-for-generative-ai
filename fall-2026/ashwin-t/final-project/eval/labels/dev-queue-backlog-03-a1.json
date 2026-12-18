@@ -1,0 +1,88 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-queue-backlog-03-a1",
+  "scenario_id": "queue-backlog-03",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "Repeated validation failures and 401 errors in logs",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0002",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 2
+          },
+          "content": "{\"ts\": \"2026-12-06T18:00:22Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0023",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 23
+          },
+          "content": "{\"ts\": \"2026-12-06T18:04:50Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"GET /actuator/health 401\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/actuator/health\", \"http.status\": 401, \"duration_ms\": 35, \"trace_id\": \"573e67434a2ce3b0\"}}"
+        },
+        {
+          "evidence_id": "ev-0030",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 30
+          },
+          "content": "{\"ts\": \"2026-12-06T18:06:20Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"POST /api/v1/reports/export 401\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/reports/export\", \"http.status\": 401, \"duration_ms\": 22, \"trace_id\": \"39e4a0e02f46efbb\"}}"
+        },
+        {
+          "evidence_id": "ev-0043",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 43
+          },
+          "content": "{\"ts\": \"2026-12-06T18:08:58Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    },
+    {
+      "claim_id": "cl-002",
+      "claim_text": "Deploy event occurred just before the issue started",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0051",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0001"
+          },
+          "content": "{\"change\":\"replicas 4 -> 1 (HPA minReplicas edited during cost review)\",\"deploy_id\":\"dp-0001\",\"service\":\"worker\",\"ts\":\"2026-12-06T18:12:06Z\",\"version\":\"2.3.0\"}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "auth issue introduced in the last deploy",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

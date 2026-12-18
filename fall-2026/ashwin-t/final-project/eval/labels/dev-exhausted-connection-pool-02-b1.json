@@ -1,0 +1,71 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-exhausted-connection-pool-02-b1",
+  "scenario_id": "exhausted-connection-pool-02",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "Increased connection acquisition time in the trace",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0054",
+          "kind": "trace_span",
+          "locator": {
+            "trace_id": "55b574534e8f229d",
+            "span_id": "f467d3c9"
+          },
+          "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"http.status\":503,\"service\":\"api\"},\"duration_ms\":30061,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"f467d3c9\",\"start\":\"2026-11-20T15:25:00Z\"}"
+        },
+        {
+          "evidence_id": "ev-0056",
+          "kind": "trace_span",
+          "locator": {
+            "trace_id": "55b574534e8f229d",
+            "span_id": "f6cb1a8b"
+          },
+          "content": "{\"attrs\":{\"outcome\":\"timeout\",\"pool\":\"HikariPool-1\",\"pool.max\":10,\"pool.waiting\":88,\"service\":\"api\"},\"duration_ms\":30000,\"name\":\"jdbc.connection.acquire\",\"parent_id\":\"f467d3c9\",\"span_id\":\"f6cb1a8b\",\"start\":\"2026-11-20T15:25:00Z\"}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    },
+    {
+      "claim_id": "cl-002",
+      "claim_text": "503 error in the trace",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0054",
+          "kind": "trace_span",
+          "locator": {
+            "trace_id": "55b574534e8f229d",
+            "span_id": "f467d3c9"
+          },
+          "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"http.status\":503,\"service\":\"api\"},\"duration_ms\":30061,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"f467d3c9\",\"start\":\"2026-11-20T15:25:00Z\"}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "database connection pool exhaustion",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}
