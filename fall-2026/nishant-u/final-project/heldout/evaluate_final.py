@@ -159,7 +159,7 @@ def render(r):
              "## What this set can and cannot measure", ""]
     if present == {"not fit"}:
         lines += [f"All {n} of Nishant U's labels are **not fit**. So this held-out set **can only measure wrong keeps** "
-                  "(the agent keeping a posting he labeled not fit), **not missed fits** (the agent skipping a posting he "
+                  "(the agent keeping a posting Nishant U labeled not fit), **not missed fits** (the agent skipping a posting Nishant U "
                   "would keep). It says nothing about whether the agent finds real fits. How the agent handles genuine "
                   "fits is shown separately below, from development and known cases. Those are not held-out evidence.", ""]
     else:
@@ -175,6 +175,15 @@ def render(r):
               "By group: " + "; ".join(f"{g} {v['agree']}/{v['total']} agree" for g, v in r["by_group"].items())
               + " (A = the two new boards, the transfer test; B = new since 2026-12-12 on the three existing boards; "
                 "C = untouched Instacart data-titled postings).", "",
+              "Which check produced each verdict (the first check that skipped it; FILTER rule in brackets):", "",
+              "| Group | Check | FILTER v2 | Postings |", "|---|---|---|---:|"]
+    from collections import Counter
+    for (g, c, v, rule), k in sorted(Counter((row["group"], row["check"], row["filter"]["verdict"], row["filter"]["rule"])
+                                         for row in r["rows"]).items(), key=lambda x: tuple(map(str, x[0]))):
+        lines.append(f"| {g} | {_cell(c)} | {_cell(v)} ({_cell(rule)}) | {k} |")
+    f1 = sum(row["filter"]["rule"] == "F1" for row in r["rows"])
+    lines += ["", f"{f1} of {n} were FILTER rejects under F1 (no target role word in the title). Agreement on postings that "
+              "plainly sit outside the target roles is weak evidence. The set tests few borderline cases.", "",
               "## Every disagreement", ""]
     if not r["disagreements"]:
         lines += ["None.", ""]
