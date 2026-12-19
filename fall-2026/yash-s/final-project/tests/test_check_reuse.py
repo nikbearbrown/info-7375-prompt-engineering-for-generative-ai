@@ -170,6 +170,28 @@ class Git(unittest.TestCase):
         self.assertTrue(all(env.get("GIT_NO_LAZY_FETCH") == "1" for _, env in calls))
 
 
+    def test_a_partial_clone_marked_only_by_its_remote_is_skipped_too(self):
+        """Added 2026-12-19 after the stranger-run preflight: git 2.46 marked a sparse partial clone only with
+        remote.origin.promisor = true, and step 5 ran `git show` and failed instead of saying SKIPPED."""
+        calls = []
+
+        class Answer:
+            def __init__(self, code, out=b""):
+                self.returncode, self.stdout, self.stderr = code, out, b""
+
+        def run(cmd, capture_output, env):
+            calls.append(cmd)
+            if "rev-parse" in cmd:
+                return Answer(0, b"true\n")
+            if "extensions.partialclone" in cmd:
+                return Answer(1)                                   # the older mark is absent
+            if "--get-regexp" in cmd:
+                return Answer(0, b"remote.origin.promisor true\n")
+            return Answer(0, b"downloaded bytes\n")
+        with self.assertRaises(CR.Skip):
+            CR.GitHistory(temp(self), run=run).read("c5dd2f44", "js3-filter-tool-score/postings.py")
+        self.assertFalse([c for c in calls if "show" in c])
+
 class RealPins(unittest.TestCase):
     def test_every_real_copy_equals_its_source_and_every_diff_starts_from_its_source(self):
         pins = CR.load_pins(PROJECT)

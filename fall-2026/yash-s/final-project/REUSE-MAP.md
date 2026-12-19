@@ -64,9 +64,9 @@
 | 5 | Both | **Source verification:** `git show <commit>:<path>` hashes to the pinned SHA-256, and so does the file in the sibling JS folder, if present | The JS folders' git history |
 
 - **Each diff has full context:** the whole file in one hunk. So it holds both the source and the adapted file, and steps 1–4 run without the JS folders.
-- **In a sparse or partial clone, step 5 says SKIPPED, never passed.** It downloads nothing. `--strict` makes a skipped step fail.
+- **In a sparse or partial clone, step 5 says SKIPPED, never passed.** It downloads nothing. `--strict` makes a skipped step fail. (Until 2026-12-19 it recognized only one of git's two marks of a partial clone, so in a partial clone made by git 2.46 step 5 failed instead. Found by the stranger-run preflight and fixed, with a test and WV109: [evidence.md §7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs).)
 - **After a change to an adapted file,** `python3 -B check_reuse.py pin` rewrites the pins and diffs from git history. The change to the diff is then reviewed in git before it is committed.
-- **Result on 2026-12-18:** `python3 -B check_reuse.py --strict` passed all 44 steps. Every source hash in `reuse/PINS.json` equals the hash this map listed on 2026-12-14.
+- **Result on 2026-12-18:** `python3 -B check_reuse.py --strict` passed all 44 steps. Every source hash in `reuse/PINS.json` equals the hash this map listed on 2026-12-14. Again on 2026-12-19, after each re-pinning (saved: [evidence.md §6 and §7](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections)).
 - **The tests** (`tests/test_check_reuse.py`, written by Claude Code) check each step on synthetic files. On the real files they check steps 1–3, and that one changed byte in a real copy is caught.
 
 ## The source folders (their final commits)

@@ -1,6 +1,6 @@
-# Sign-off and driver's seat — Final project
+# Sign-off — Final project
 
-*Drafted by Claude Code on 2026-12-19 from the records, and corrected the same day after the independent audit (findings F2, F4–F7 and F10, [audit-note.md](packet/audit-note.md)). **Not signed yet.** I correct it, write "Why this part stays mine", and sign or withhold. The signature is mine alone.*
+*Drafted by Claude Code on 2026-12-19 from the records, corrected the same day after the independent audit (findings F2, F4–F7 and F10, [audit-note.md](packet/audit-note.md)), and updated after the saved re-runs against commit `3cd00945` ([evidence.md §6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections)) and after the stranger-run preflight and its fix ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)). The driver's seat is now in [DRIVERS-SEAT.md](DRIVERS-SEAT.md). **Not signed yet.** I correct it, decide, and sign or withhold. The signature and the decision are mine alone.*
 
 ```text
 Sign-off — Final project
@@ -15,17 +15,21 @@ Signed or withheld: ____________ (name, date)
 
 ## Checked
 
-**Most tests were written by Claude Code, not by me** ([SOURCES.md](SOURCES.md)). Mine are the 40 expected values of G01–G10 and the scenarios and expected outcomes of Y01–Y03. All 217 tests pass on Python 3.9.6 and 3.13.5 with the network blocked (2026-12-19, after the corrections; [evidence.md §2](packet/evidence.md#2-fixture-output-synthetic-historical-or-simulated-data-no-network)).
+**Most tests were written by Claude Code, not by me** ([SOURCES.md](SOURCES.md)). Mine are the 40 expected values of G01–G10 and the scenarios and expected outcomes of Y01–Y03. All 218 tests pass on Python 3.9.6 and 3.13.5 with the network blocked, and 210 pass with 8 skipped in a copy of this folder alone (saved runs of 2026-12-19, after the preflight fix, [evidence.md §7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs); against `3cd00945`, 217, [§6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections)).
 
 | Property | Checked by | How |
 |---|---|---|
 | A decision counts only for the exact card I saw | G01–G10 (my expected values, [g-expectations.csv](tests/my-cases/g-expectations.csv)), Y01–Y03, and the T4 regressions | By tests whose expected values I wrote before the gate code existed (`7c1e2cd2` before `6255d355`); the code and the other tests are Claude's |
 | A card changed after I saw it is refused | The controlled failure ([pre-mortem.md, Results](packet/pre-mortem.md#results)) | Run by Claude Code at my instruction, SIMULATED. The refusal is in the page's answer and the gate's own log. `independent_check.py` imports none of the gate's code; it confirmed independently only that the raw file changed (exit 1) and was restored (exit 0), not the refusal itself (audit F4) |
-| The tests catch wrong code | `wrong_versions.py`: 107 of 107 caught on 2026-12-18 and again after the tuning. After the card-page fix, only its 8 `pages.py` versions were rerun. After the audit, GAP15 became WV108, caught by a new test that simulates a delayed add; the saved full run is in [evidence.md §6](packet/evidence.md) | Written and run by Claude Code |
+| The tests catch wrong code | `wrong_versions.py`: 107 of 107 caught on 2026-12-18 and again after the tuning. After the audit, GAP15 became WV108, caught by a new test that simulates a delayed add. The saved full run against `3cd00945`: 108 of 108 caught, WV108 included; 0 known gaps open; no network attempt ([evidence.md §6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections)). After the preflight fix, WV109 was added; the saved full run: 109 of 109 caught, 0 known gaps, no network attempt ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)) | Written and run by Claude Code |
 | The held-out labels and variants did not change before the evaluation, and the tuning came first | `seal.py check`, `rewording.py check`, git order: tuning `04610dd0`, unsealing `113243cf` | By recomputing the SHA-256 values; the order is in git |
-| The agent's outcomes against my labels | `evaluate.py`: development 10 of 10, JS5 53 of 53, held-out 21 of 30 once (misses not measurable: no keep labels; wrong keeps 2 of 8 proposed); rewording 10 of 10 development, 3 of 10 held-out | Computed by the script; the labels and expected values are mine. The held-out file's own miss bounds mislead; they are re-read with corrected denominators, and the file is unchanged (audit F9) |
-| Reused code equals its source | `check_reuse.py --strict`: 44 of 44 | By recomputing each SHA-256 and diff |
-| No real personal data in the folder | A grep for my e-mail address, home-folder path and user name: 0 matches | By hand, with Claude's help |
+| The agent's outcomes against my labels | `evaluate.py`: development 10 of 10, JS5 53 of 53, held-out 21 of 30 once (misses not measurable: no keep labels; wrong keeps 2 of 8 proposed); rewording 10 of 10 development, 3 of 10 held-out. JS5's 1,090 removed postings: the same outcome for all 1,090 (saved run) | Computed by the script; the labels and expected values are mine. The held-out file's own miss bounds mislead. The saved re-read uses the corrected denominators, reading the file only; its SHA-256 is unchanged (audit F9) |
+| The deliberate failure cases with the current code | `failure_cases.py`, saved run against `3cd00945` with the tuned `proposal.py`: D1–D4 met their saved checks; D5 left to my judgment, which is "not fully met" (`a38cb4d5`, [evidence.md §4](packet/evidence.md#4-human-observation)) | Computed by the script; the expected outcomes and the D5 judgment are mine |
+| Reused code equals its source | `check_reuse.py --strict`: 44 of 44 (saved runs, before and after the preflight fix) | By recomputing each SHA-256 and diff |
+| The README's steps work from a clone | Claude Code's preflight ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)): a partial, sparse clone of my own repository (not GitHub), an empty environment, Python 3.9.6. It found two problems: `wrong_versions.py` cannot run in a sparse clone (the README was wrong) and `check_reuse.py` failed in a partial clone (a bug, fixed). After the fix, every command of the proposed README's quick path and full run ran in that clone: the tests (217, and with the JS2–JS5 folders 217 with nothing skipped), `check_reuse.py` (27 passed, 17 skipped, with the fixed file copied in), the agent, the page (fetched with curl), `wrong_versions.py` (108 of 108 on `3cd00945`), the failure cases and the re-read | Run by Claude Code; not the stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) |
+| The demo works as scripted | `verification/scripts/demo_rehearsal.py`: DEMO-SCRIPT.md's commands, with headless Chrome 159 submitting the forms in a scratch copy: 18 of 18 expected results, including the approval and the `card_changed` refusal ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)) | Run by Claude Code |
+| No real personal data in the folder | A grep for my e-mail address, home-folder path and user name. The files git commits: 0 matching lines in 161 files (2026-12-19, 10:38 UTC). The whole working folder (§6): 1 line, my home-folder path in the git-ignored raw stream of the review (`review/local-only/`), which is not published | Run by Claude Code; saved with the search terms withheld ([§6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections), [§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)) |
+| The documents' links hold | `verification/check_links.py`: every relative link and anchor in the Markdown files git commits here. 26 files, 609 links, 0 broken (saved run, [§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)). The script checks that each target exists, not what it says; see Not checked, item 13 | Run by Claude Code. It also compared the 18 distinct links to a section with that section's heading: all match |
 | The network limits hold at run time | `policy.check_request` before every request (agent and liveness); redirects refused; the server on 127.0.0.1 with Host, Origin and token checks | By reading the code with Claude's help, and by the tests (audit F7). The file limits are not checked at run time: see Not checked |
 
 ## Cleared by
@@ -42,6 +46,7 @@ Signed or withheld: ____________ (name, date)
 | Audit predictions before the review | Me | `2ca10c63`; the review ran once afterwards, on 2026-12-19 ([audit-note.md](packet/audit-note.md)) |
 | My verdict on each review finding | Me | `fb2105a2` |
 | G8 The sign-off | Me | This file, not yet signed |
+| The stranger run | Not run yet | [STRANGER-RUN.md](STRANGER-RUN.md) |
 
 ## Not checked
 
@@ -55,7 +60,9 @@ Signed or withheld: ____________ (name, date)
 8. **What Anthropic keeps** of the review copy (the review ran on 2026-12-19).
 9. **The file limits at run time.** The read and write columns of [CONTRACT.md §11](CONTRACT.md) are not enforced when the code runs: the `Policy` class copied from JS2 is not used. Create-only opens and static tests of the source stand in for it (audit F7).
 10. **Personal names inside posting text** ([data boundary](packet/data-boundary.md)).
-11. **The real-browser form checks** were one-off runs of a scratch script and were printed, not saved; the scripts are kept as they ran ([verification/scripts/](verification/scripts/)).
+11. **The real-browser form checks of 2026-12-18** (every form, before and after the Referrer-Policy fix, and the refusals from another origin) were one-off runs of a scratch script and were printed, not saved; the scripts are kept as they ran ([verification/scripts/](verification/scripts/)). Only the demo rehearsal of 2026-12-19 (an approval and a `card_changed` refusal in headless Chrome) was saved.
+12. **The stranger run** (when this was drafted). Nobody who did not help build the project has run the README yet. Claude Code's preflight cloned my own repository, not GitHub, on my machine ([STRANGER-RUN.md](STRANGER-RUN.md)). I update this item after the run.
+13. **Whether every link's target says what the link claims.** `check_links.py` proves only that each target and anchor exists. The 18 distinct links to a section were compared with their headings; the other links were not read one by one against their targets.
 
 ## Not claiming
 
@@ -68,11 +75,13 @@ Signed or withheld: ____________ (name, date)
 
 ## The driver's seat
 
-**What Claude Code did** ([SOURCES.md](SOURCES.md)): wrote the code and 204 of the 217 tests, the development rewording sentences and the drafts of the documents; ran the tests, the checks, the evaluations, the controlled failure and, with my authorization, the independent review (once, 2026-12-19); made the corrections after the audit that follow my verdicts. It ran no git command that changes the repository.
+What Claude Code did, what I did, and why that part stays mine: [DRIVERS-SEAT.md](DRIVERS-SEAT.md).
 
-**What I did:** the contract and its amendments; the expected values of G01–G10 and the scenarios of Y01–Y03; the split sizes and the seed; the draw, the labeling and the seals, and the review and finalization of all 40 labels; the expected outcomes of RD01–RD10; my 10 held-out variants; every commit; the D5 judgment, my recovery decision, my verdict on each review finding and my decision.
+## My decision
 
-**Why this part stays mine:**
+Ship, narrow, defer or stop, with my reasons: in the [transfer reflection](packet/transfer-reflection.md#my-decision-ship-narrow-defer-or-stop).
+
+Decision:
 
 ## Signed or withheld
 

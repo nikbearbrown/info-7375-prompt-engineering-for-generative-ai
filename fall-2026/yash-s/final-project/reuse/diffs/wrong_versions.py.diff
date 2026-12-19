@@ -1,6 +1,6 @@
 --- a/js5-gate-register-run/wrong_versions.py
 +++ b/final-project/wrong_versions.py
-@@ -1,163 +1,475 @@
+@@ -1,163 +1,481 @@
 -"""Deliberately wrong implementations, each planted in a COPY; the tests must catch every one.
 -
 -    python3 wrong_versions.py
@@ -39,6 +39,8 @@
 +2026-12-19 (Claude Code, after the independent audit's finding F10): WV108 was GAP15, the add-time check skipped.
 +The regression test test_gap15_section5_a_delayed_add_checks_every_condition_again now catches it by simulating a
 +delay between submit() and _add() (the real flow has none). KNOWN_GAPS is empty.
++2026-12-19 (Claude Code, after the stranger-run preflight): check_reuse.py recognizes a partial clone by either
++mark. WV87's text changed only because the check moved into GitHistory._partial_clone(). WV109 is the new mark.
  """
 -import os
 +import ast
@@ -365,8 +367,7 @@
 +       "                    add(target, 5, \"PASS\", f\"{src['path']}: {e}\")")]),
 +    ("WV87", "REUSE-MAP (step 5): a partial clone is not detected, so `git show` could download the sources",
 +     "check_reuse.py",
-+     [("                elif self._git(\"config\", \"--get\", \"extensions.partialclone\").returncode == 0:",
-+       "                elif False:")]),
++     [("                elif self._partial_clone():", "                elif False:")]),
 +    ("WV88", "EVALUATION-DESIGN 3.3: held-out outcomes are computed without checking the seals", "evaluation/evaluate.py",
 +     [("            if status.get(rel) != \"matches\":", "            if False:")]),
 +    ("WV89", "EVALUATION-DESIGN 3.3 step 7: the held-out results can be computed again", "evaluation/evaluate.py",
@@ -438,6 +439,11 @@
 +     "gate.py",
 +     [("        fails, ctx = self._conditions(now, request, form, adding=rec)\n",
 +       "        fails, ctx = [], self._conditions(now, request, form, adding=rec)[1]\n")]),
++    # ---- 2026-12-19, after the stranger-run preflight
++    ("WV109", "REUSE-MAP (step 5): a partial clone marked only by its remote (remote.<name>.promisor = true, as git "
++     "2.46 writes it) is not detected, so step 5 runs `git show` and fails instead of saying SKIPPED", "check_reuse.py",
++     [("        return promisor.returncode == 0 and any(line.split()[-1:] == [b\"true\"]",
++       "        return False and any(line.split()[-1:] == [b\"true\"]")]),
  ]
 +
 +KNOWN_GAPS = []      # GAP15 became WV108 on 2026-12-19

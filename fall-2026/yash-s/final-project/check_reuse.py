@@ -21,6 +21,9 @@ Steps 1-4 need nothing outside this folder: each diff is a unified diff with ful
 hunk), so it holds both sides. Step 5 needs the JS folders' git history. In a sparse or partial clone it says SKIPPED,
 never passed. It never downloads anything: a partial clone is detected and skipped before any `git show`, and git is
 told not to fetch (GIT_NO_LAZY_FETCH=1, GIT_TERMINAL_PROMPT=0). Every git command it runs only reads.
+2026-12-19 (Claude Code, found in the stranger-run preflight): a partial clone is recognized by either mark,
+`extensions.partialclone` or a remote with `promisor = true`. Git 2.46 wrote only the second in a sparse partial
+clone, so step 5 failed (`bad object`) instead of saying SKIPPED.
 
 Source paths are relative to the folder that holds final-project/ and the JS1-JS5 folders (fall-2026/yash-s/).
 """
@@ -135,12 +138,20 @@ class GitHistory:
             else:
                 if inside.returncode != 0 or inside.stdout.strip() != b"true":
                     self._state = f"{self.root.name}/ is not in a git repository"
-                elif self._git("config", "--get", "extensions.partialclone").returncode == 0:
+                elif self._partial_clone():
                     self._state = "this is a partial clone: the sources are not on this machine, and nothing is downloaded"
                 else:
                     self._state = "ok"
         if self._state != "ok":
             raise Skip(self._state)
+
+    def _partial_clone(self):
+        """True if this repository keeps file contents on a remote until they are needed (a partial clone)."""
+        if self._git("config", "--get", "extensions.partialclone").returncode == 0:
+            return True
+        promisor = self._git("config", "--get-regexp", r"^remote\..*\.promisor$")
+        return promisor.returncode == 0 and any(line.split()[-1:] == [b"true"]
+                                                for line in promisor.stdout.lower().splitlines())
 
     def full_commit(self, commit):
         self._available()

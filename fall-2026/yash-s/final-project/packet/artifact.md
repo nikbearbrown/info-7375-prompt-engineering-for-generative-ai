@@ -11,18 +11,18 @@
 | The review card and the gate | [review_card.py](../review_card.py), [gate.py](../gate.py), [reasons.py](../reasons.py), [pause.py](../pause.py), [gate_cli.py](../gate_cli.py) | 2026-12-16, amended 2026-12-17 and 2026-12-18 |
 | The local review page | [server.py](../server.py), [app.py](../app.py), [pages.py](../pages.py) | 2026-12-17; browser form fix 2026-12-18 |
 | The evaluation | [evaluation/](../evaluation/): the pool, the draw, the labeling page, the seal, `evaluate.py`, the failure cases D1–D5, the rewording tests | 2026-12-17 and 2026-12-18; corrected denominators and the re-read of saved results, 2026-12-19 (audit F9) |
-| The tests | [tests/](../tests/): my G01–G10 and Y01–Y03, and 204 tests written by Claude Code (217 in all on 2026-12-19); [wrong_versions.py](../wrong_versions.py) | 2026-12-16 to 2026-12-19 |
-| The reuse check | [check_reuse.py](../check_reuse.py), [reuse/](../reuse/), [REUSE-MAP.md](../REUSE-MAP.md) | 2026-12-18 |
+| The tests | [tests/](../tests/): my G01–G10 and Y01–Y03, and 205 tests written by Claude Code (218 in all on 2026-12-19); [wrong_versions.py](../wrong_versions.py) (109 planted wrong versions) | 2026-12-16 to 2026-12-19 |
+| The reuse check | [check_reuse.py](../check_reuse.py), [reuse/](../reuse/), [REUSE-MAP.md](../REUSE-MAP.md) | 2026-12-18; partial-clone detection fixed 2026-12-19 (found by the stranger-run preflight) |
 | The controlled failure's check | [independent_check.py](../independent_check.py) | 2026-12-18 |
 | The independent review's runner | [review/](../review/) | 2026-12-19 |
-| The verification recorder, and the browser scripts as they ran | [verification/](../verification/) | 2026-12-19 (the scripts ran on 2026-12-18 and 2026-12-19) |
+| The verification tools | [verification/](../verification/): the recorder, the link checker, the browser scripts as they ran, the stranger-run preflight scripts and the demo rehearsal | 2026-12-19 (the browser scripts ran on 2026-12-18 and 2026-12-19) |
 
 The system is Python 3 standard library only. It runs on Python 3.9 and 3.13.
 
 ## What it has produced
 
 - **Offline (SIMULATED) runs only.** Every run so far used the saved listings in [fixtures/listings/](../fixtures/listings/) or synthetic test data. Nothing has run against the live boards, and no real decision has been made at the gate.
-- **Saved results** ([evaluation/results/](../evaluation/results/)): the development and JS5 results before and after the tuning, the rewording results, the one-time held-out results, the D1–D5 report, and the re-read of the held-out counts with corrected denominators. Also the controlled-failure records ([simulated/](../simulated/)) and the independent review ([review/](../review/)).
+- **Saved results** ([evaluation/results/](../evaluation/results/)): the development and JS5 results before and after the tuning, the rewording results, the one-time held-out results, the D1–D5 report, and the re-read of the held-out counts with corrected denominators. Also the controlled-failure records ([simulated/](../simulated/)), the independent review ([review/](../review/)), and the saved verification runs ([verification/results/](../verification/results/)).
 - **The evaluation sample:** drawn, labeled and sealed ([README, my steps](../README.md#the-draw-the-labels-and-the-seal-my-steps)), unsealed after the tuning, and evaluated once on 2026-12-19 at 04:52 UTC.
 
 The observed results and their commands are in [evidence.md](evidence.md).

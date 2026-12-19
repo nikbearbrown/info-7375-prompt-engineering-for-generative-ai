@@ -48,12 +48,12 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
   - the evaluation tools (`evaluation/`);
   - the reuse check (`check_reuse.py`) and the wrong-version runner (`wrong_versions.py`);
   - the controlled failure's independent check (`independent_check.py`);
-  - the verification recorder (`verification/record.py`, 2026-12-19) and the three browser scripts kept as they ran (`verification/scripts/`);
+  - the verification tools of 2026-12-19: the recorder (`verification/record.py`), the link checker (`verification/check_links.py`), the three browser scripts kept as they ran, and the stranger-run preflight scripts and the demo rehearsal (`verification/scripts/`);
   - the audit's runner and prompt (`review/run_review.py`, adapted from JS5's, and `review/independent-review-prompt.md`).
-- **The test code.** 204 of the 217 tests are Claude's. For the other 13, Claude wrote the scenarios and code of G01–G10, which read my expected values from my table, and the implementation of my Y01–Y03 scenarios.
+- **The test code.** 205 of the 218 tests are Claude's. For the other 13, Claude wrote the scenarios and code of G01–G10, which read my expected values from my table, and the implementation of my Y01–Y03 scenarios.
 - **The 10 development rewording sentences** (`evaluation/rewording-dev.csv`, author `claude`). The expected outcome of each is mine.
-- **Drafts of the documents:** README.md, REUSE-MAP.md, CONTRACT-ISSUES.md, EVALUATION-DESIGN.md, the prompts in FRICTIONAL.md, the eight packet documents of 2026-12-18, the structure of the audit note and the transfer reflection, and SIGNOFF.md (2026-12-19). Each packet document says in its header that Claude drafted it.
-- **Running things:** the tests, the reuse check, the planted wrong versions, the JS5 regression check, D1–D5, the scratch-copy tool test of `independent_check.py`, the development evaluations before and after the tuning, the one-time held-out evaluations (after I unsealed them), **the independent review, once, with my authorization** (2026-12-19), the corrections after the audit (2026-12-19), and **the controlled failure, at my instruction** (2026-12-19), through a scratch script that drove headless Chrome ([pre-mortem.md, Results](packet/pre-mortem.md#results)). Each ran offline. **Claude ran no git command that changes the repository; I made every commit.**
+- **Drafts of the documents:** README.md, REUSE-MAP.md, CONTRACT-ISSUES.md, EVALUATION-DESIGN.md, the prompts in FRICTIONAL.md, the eight packet documents of 2026-12-18, the structure of the audit note and the transfer reflection, and SIGNOFF.md (2026-12-19). On 2026-12-19, after the saved re-runs: DRIVERS-SEAT.md, STRANGER-RUN.md (instructions and template, no results), DEMO-SCRIPT.md, and a proposed README that I apply myself. Each packet document says in its header that Claude drafted it.
+- **Running things:** the tests, the reuse check, the planted wrong versions, the JS5 regression check, D1–D5, the scratch-copy tool test of `independent_check.py`, the development evaluations before and after the tuning, the one-time held-out evaluations (after I unsealed them), **the independent review, once, with my authorization** (2026-12-19), the corrections after the audit (2026-12-19), **the controlled failure, at my instruction** (2026-12-19), through a scratch script that drove headless Chrome ([pre-mortem.md, Results](packet/pre-mortem.md#results)), and the stranger-run preflight from a local clone, the fix to `check_reuse.py` it led to, and the saved final runs ([evidence.md §7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)). Each ran offline. **Claude ran no git command that changes the repository; I made every commit.**
 
 **What Claude did not write:** any evaluation label, any expected value, my predictions, my contract decisions, or any held-out rewording variant.
 
@@ -61,7 +61,7 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
 
 **Model output in this folder:** the independent review's response, saved verbatim ([review/independent-review-2026-12-19.response.md](review/independent-review-2026-12-19.response.md)): Claude Opus 5.5 through Claude Code 2.1.353, on 2026-12-19, at a cost of $4.23 ([metadata](review/independent-review-2026-12-19.meta.json)). It is output about the project, not output of the system. **The agent itself calls no model:** no Claude API and no OpenAI API.
 
-**Not yet:** any help with the demo.
+**The demo:** Claude drafted the script, [DEMO-SCRIPT.md](DEMO-SCRIPT.md), and rehearsed it in a scratch copy on 2026-12-19: first by sending the requests from the command line, then with `verification/scripts/demo_rehearsal.py` in headless Chrome (saved). The copies were deleted. The recording and the narration are mine (not made yet).
 
 ## What is mine
 
