@@ -1,12 +1,18 @@
 --- a/js2-loop-tools-diff/policy.py
 +++ b/final-project/policy.py
-@@ -1,119 +1,124 @@
+@@ -1,119 +1,130 @@
 -"""Job-Search Agent 2: the permission policy, enforced in code (GATE.md section 5).
-+"""The permission policy, enforced in code (CONTRACT.md C11.5, N2).
++"""The permission policy (CONTRACT.md C11.5, N2): the network half is enforced in code; the file half is unused.
  
 +ADAPTED from JS2 js2-loop-tools-diff/policy.py (commit 841dbce4, sha256 a7f3e2f384ed...). The only
-+change is this docstring; the code is unchanged. In this project the gate's liveness checks
-+(liveness.py) call check_request() and RefuseRedirects before every request.
++change is this docstring; the code is unchanged. In this project the agent loop's listing requests
++(agent.py) and the gate's liveness checks (liveness.py) call check_request() before every request,
++and the real client (liveness.live_get) refuses every redirect with RefuseRedirects.
++
++NOT used in this project (corrected 2026-12-19 after the independent audit, finding F7): the Policy
++class below, with its read and write limits, is copied from JS2 but never instantiated here. The
++file limits of CONTRACT.md section 11 rest on create-only opens and on static tests of the source
++(tests/test_gate_regressions.py, StaticChecks), not on a check at run time.
 +
 +Original JS2 description (GATE.md section 5 there):
  Every network request and every file the agent reads or writes goes through this module.

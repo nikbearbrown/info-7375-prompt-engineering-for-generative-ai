@@ -26,7 +26,7 @@ JS5 bound an approval to a fingerprint of the whole proposal file. That proved w
 - The evaluation can say no ([EVALUATION-DESIGN.md §1](../evaluation/EVALUATION-DESIGN.md)): misses, wrong keeps and missing reasons are counted on a held-out set sealed before tuning; five deliberate failure cases (D1–D5) are stopped; and the authorization screen gives the same answer when the same meaning is worded differently.
 - A controlled failure is predicted, triggered, caught by an independent check and recovered with my review ([pre-mortem.md](pre-mortem.md)).
 
-*Status on 2026-12-19 against these targets ([evidence.md](evidence.md)): the refusals hold in the tests and in the controlled failure, but no test can see a version that skips the second check at the moment of adding (GAP15). Misses on new postings could not be measured, because none is labeled keep. D1–D4 are met, and D5 is only partially satisfied in my judgment. The authorization screen did **not** give the same answer for differently worded meanings: after tuning, it handled only 3 of my 10 held-out rewordings correctly.*
+*Status on 2026-12-19 against these targets ([evidence.md](evidence.md)), corrected after the independent audit: the refusals hold in the tests and in the controlled failure. The second check at the moment of adding is real code; since the audit, a test that simulates a delayed add catches a version that skips it (WV108, formerly GAP15), but the real flow has no delay to test. Misses on new postings could not be measured, because none is labeled keep. D1–D4 met their saved checks (D2 partly through JS5's recorded outcomes), and D5 is not fully met in my judgment. The authorization screen did **not** give the same answer for differently worded meanings: after tuning, it handled only 3 of my 10 held-out rewordings correctly.*
 
 ## What it is not for
 
@@ -41,4 +41,4 @@ JS5 bound an approval to a fingerprint of the whole proposal file. That proved w
 - Removing the human gate, or letting a decision count for a card other than the one shown.
 - Reporting SIMULATED (offline) results as live availability ([C10.4](../CONTRACT.md)).
 - Pointing it at other sites, or past the request budget, which would break the policy enforced in [policy.py](../policy.py) and the boards' terms of use.
-- Presenting the evaluation as a population rate or as human ground truth ([EVALUATION-DESIGN.md §6](../evaluation/EVALUATION-DESIGN.md); [README, Known limitations](../README.md#known-limitations-on-2026-12-18)).
+- Presenting the evaluation as a population rate or as human ground truth ([EVALUATION-DESIGN.md §6](../evaluation/EVALUATION-DESIGN.md); [README, Known limitations](../README.md#known-limitations)).

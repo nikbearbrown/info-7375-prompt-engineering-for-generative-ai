@@ -605,6 +605,30 @@ class KnownGaps(unittest.TestCase):
         self.assertEqual((out.result, out.reason_code, p.effect_since(1, before)), ("deferred", "liveness_unknown", "unchanged"))
         self.assertEqual(p.shortlist_entry(1)["status"], "stale")
 
+    def test_gap15_section5_a_delayed_add_checks_every_condition_again(self):
+        """CONTRACT section 5: every condition is checked again at the moment of adding.
+
+        Written by Claude Code on 2026-12-19 after the independent audit (finding F10 suggested an injected clock).
+        In the real flow, adding runs in the same request right after submit() checks the conditions, so nothing can
+        change in between. This test SIMULATES a delay: it moves the gate's clock 25 hours forward just before the real
+        _add() runs, so the approval's 24-hour window (C7.1) has closed by the moment of adding. The add-time check
+        must refuse it; a version that skips that check (wrong_versions.py WV108, formerly GAP15) adds the entry."""
+        p = make(self)
+        card = p.view_card(1)
+        real_add = p.gate._add
+
+        def add_25_hours_later(decision_rel):
+            p.clock.now = p.clock.now + datetime.timedelta(hours=25)
+            return real_add(decision_rel)
+
+        p.gate._add = add_25_hours_later
+        out = p.submit(card, "approve", GOOD)
+        self.assertEqual((out.result, out.reason_code), ("refused", "expired"))
+        self.assertIsNone(p.shortlist_entry(1))
+        refused = [x for x in p.log_lines() if x.get("event") == "refused"]
+        self.assertEqual([(x["stage"], x["reason_code"]) for x in refused], [("add", "expired")])
+        self.assertEqual([x["decision"] for x in p.log_lines() if x.get("event") == "decision"], ["approve"])
+
 
 class Liveness(unittest.TestCase):
     """C10.1-C10.3, C11.5: the liveness check itself, with scripted board answers (no network)."""

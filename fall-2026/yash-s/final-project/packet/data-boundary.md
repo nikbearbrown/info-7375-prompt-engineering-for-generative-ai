@@ -27,10 +27,10 @@
 
 ## What is excluded, and how that is checked
 
-- **No real personal data in the folder.** A scan of the project folder for my e-mail address, my home-directory path and my machine's user name finds none (run on 2026-12-18; command in [evidence.md](evidence.md)).
+- **No real personal data in the folder.** A scan of the project folder for my e-mail address, my home-directory path and my machine's user name finds none (run on 2026-12-18 and 2026-12-19). [evidence.md](evidence.md) gives the command's form; the terms themselves are not written in the repository, because writing them would publish them.
 - **No request outside the allow-list.** Only `boards-api.greenhouse.io` and `api.ashbyhq.com`, by GET, without redirects ([policy.py](../policy.py)). The tests run with sockets blocked ([tests/netguard/](../tests/netguard/)).
 - **No data sent to a model by the system.** The agent, the gate and the evaluation call no model API ([N3](../CONTRACT.md); the static test in [tests/test_gate_regressions.py](../tests/test_gate_regressions.py) checks the code). D13 and D14 are development tools I used, not parts of the system.
-- **Not checked:** personal names inside posting text. That goes in the sign-off as "Not checked".
+- **Not checked:** personal names inside posting text. It is listed under "Not checked" in the sign-off.
 
 ## How this constrains the action map
 

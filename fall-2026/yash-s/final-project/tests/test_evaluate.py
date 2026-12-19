@@ -198,6 +198,58 @@ class Counts(unittest.TestCase):
         self.assertEqual(EV.count_text(0, 16), "0 of 16 (rule of three: consistent with a rate up to about 19%)")
         self.assertEqual((EV.count_text(0, 3), EV.count_text(2, 16)), ("0 of 3", "2 of 16"))
 
+    # Audit finding F9 (2026-12-19, added by Claude Code): misses are counted against the cases labeled keep and
+    # wrong keeps against the proposed cases; the pooled summary carries no rule-of-three bound.
+    @staticmethod
+    def _row(case_id, group, label, outcome):
+        return {"case_id": case_id, "group": group, "label": label, "outcome": outcome,
+                "agree": EV.LABEL_TO_OUTCOME[label] == outcome, "reason_and_evidence": True}
+
+    def test_f9_misses_are_not_measurable_without_keep_labels(self):
+        rows = ([self._row(f"P{i}", "S1", "drop" if i < 2 else "needs_advice", "propose") for i in range(8)]
+                + [self._row(f"K{i}", "S2", "drop", "skip") for i in range(16)])
+        pooled = EV.summarize(rows, pooled=True)
+        self.assertEqual(pooled["misses"]["of_labeled_keep"], EV.NOT_MEASURABLE)
+        self.assertEqual((pooled["misses"]["skipped"], pooled["wrong_keeps"]["of_proposed"]), (16, "2 of 8"))
+        self.assertNotIn("rule of three", json.dumps(pooled))
+        s1, s2 = EV.summarize(rows[:8]), EV.summarize(rows[8:])
+        self.assertEqual((s1["misses"]["of_labeled_keep"], s1["misses"]["skipped"]), (EV.NOT_MEASURABLE, 0))
+        self.assertEqual(s2["wrong_keeps"]["of_proposed"], "none proposed")
+
+    def test_f9_denominators_are_keep_labels_and_proposals(self):
+        doc = Fixture(self).run()
+        s = doc["summary"]
+        self.assertEqual((s["misses"]["of_labeled_keep"], s["wrong_keeps"]["of_proposed"]), ("1 of 3", "1 of 3"))
+        self.assertEqual(doc["by_group"]["S1"]["wrong_keeps"]["of_proposed"], "1 of 2")
+        self.assertEqual(doc["by_group"]["S2"]["misses"]["of_labeled_keep"], "1 of 1")
+        keep = [self._row(f"K{i}", "S2", "keep", "propose") for i in range(4)]
+        self.assertEqual(EV.summarize(keep)["misses"]["of_labeled_keep"],
+                         "0 of 4 (rule of three: consistent with a rate up to about 75%)")
+        self.assertEqual(EV.summarize(keep, pooled=True)["misses"]["of_labeled_keep"], "0 of 4")
+
+    def test_f9_reread_recomputes_a_saved_result_and_leaves_it_unchanged(self):
+        doc = Fixture(self).run()
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        src = pathlib.Path(folder.name) / "heldout.json"
+        old = json.loads(json.dumps(doc))
+        for s in [old["summary"]] + list(old["by_group"].values()):       # the format saved before 2026-12-19
+            s["misses"] = {k: s["misses"][k] for k in ("count", "labeled_keep", "case_ids")}
+            s["wrong_keeps"] = {k: s["wrong_keeps"][k] for k in ("count", "proposed", "case_ids")}
+        data = json.dumps(old, indent=1).encode("utf-8")
+        src.write_bytes(data)
+        again = EV.reread(src, root=pathlib.Path(folder.name))
+        self.assertEqual(src.read_bytes(), data)
+        self.assertEqual((again["record"], again["source"], again["source_sha256"]),
+                         ("evaluation_reread", "heldout.json", sha(data)))
+        self.assertEqual(again["summary"]["misses"]["of_labeled_keep"], "1 of 3")
+        self.assertEqual(again["by_group"]["S1"]["wrong_keeps"]["of_proposed"], "1 of 2")
+        self.assertEqual([r["case_id"] for r in again["disagreements"]], ["B-02", "B-03", "B-05", "B-06"])
+        other = pathlib.Path(folder.name) / "other.json"
+        other.write_text(json.dumps({"record": "failure_cases"}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            EV.reread(other)
+
     def test_the_agents_own_classify_runs_on_the_postings(self):
         f = Fixture(self, plan={"B-01": ("S1", "drop", None), "B-02": ("S2", "keep", None)})
         listing = json.loads((PROJECT / "fixtures" / "listings" / "ashby-openai.json").read_text(encoding="utf-8"))

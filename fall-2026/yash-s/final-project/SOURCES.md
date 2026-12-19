@@ -48,19 +48,20 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
   - the evaluation tools (`evaluation/`);
   - the reuse check (`check_reuse.py`) and the wrong-version runner (`wrong_versions.py`);
   - the controlled failure's independent check (`independent_check.py`);
+  - the verification recorder (`verification/record.py`, 2026-12-19) and the three browser scripts kept as they ran (`verification/scripts/`);
   - the audit's runner and prompt (`review/run_review.py`, adapted from JS5's, and `review/independent-review-prompt.md`).
-- **The test code.** 200 of the 213 tests are Claude's. For the other 13, Claude wrote the scenarios and code of G01–G10, which read my expected values from my table, and the implementation of my Y01–Y03 scenarios.
+- **The test code.** 204 of the 217 tests are Claude's. For the other 13, Claude wrote the scenarios and code of G01–G10, which read my expected values from my table, and the implementation of my Y01–Y03 scenarios.
 - **The 10 development rewording sentences** (`evaluation/rewording-dev.csv`, author `claude`). The expected outcome of each is mine.
 - **Drafts of the documents:** README.md, REUSE-MAP.md, CONTRACT-ISSUES.md, EVALUATION-DESIGN.md, the prompts in FRICTIONAL.md, the eight packet documents of 2026-12-18, the structure of the audit note and the transfer reflection, and SIGNOFF.md (2026-12-19). Each packet document says in its header that Claude drafted it.
-- **Running things:** the tests, the reuse check, the planted wrong versions, the JS5 regression check, D1–D5, the scratch-copy tool test of `independent_check.py`, the development evaluations before and after the tuning, the one-time held-out evaluations (after I unsealed them), and **the controlled failure, at my instruction** (2026-12-19), through a scratch script that drove headless Chrome ([pre-mortem.md, Results](packet/pre-mortem.md#results)). Each ran offline. **Claude ran no git command that changes the repository; I made every commit.**
+- **Running things:** the tests, the reuse check, the planted wrong versions, the JS5 regression check, D1–D5, the scratch-copy tool test of `independent_check.py`, the development evaluations before and after the tuning, the one-time held-out evaluations (after I unsealed them), **the independent review, once, with my authorization** (2026-12-19), the corrections after the audit (2026-12-19), and **the controlled failure, at my instruction** (2026-12-19), through a scratch script that drove headless Chrome ([pre-mortem.md, Results](packet/pre-mortem.md#results)). Each ran offline. **Claude ran no git command that changes the repository; I made every commit.**
 
 **What Claude did not write:** any evaluation label, any expected value, my predictions, my contract decisions, or any held-out rewording variant.
 
 **Other AI use.** The initial preparation of the 40 evaluation labels involved suggestions from ChatGPT (OpenAI). I personally reviewed and finalized all 40 labels ([README.md](README.md); [data boundary](packet/data-boundary.md), D14).
 
-**Model output shown in this folder:** none yet. **The agent itself calls no model:** no Claude API and no OpenAI API.
+**Model output in this folder:** the independent review's response, saved verbatim ([review/independent-review-2026-12-19.response.md](review/independent-review-2026-12-19.response.md)): Claude Opus 5.5 through Claude Code 2.1.353, on 2026-12-19, at a cost of $4.23 ([metadata](review/independent-review-2026-12-19.meta.json)). It is output about the project, not output of the system. **The agent itself calls no model:** no Claude API and no OpenAI API.
 
-**Not yet:** the independent review for the audit note (its model, date and cost), and any help with the demo.
+**Not yet:** any help with the demo.
 
 ## What is mine
 
@@ -74,9 +75,9 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
 - **The order of the evaluation:** I committed the development key map (`7f35e895`), the tuning (`04610dd0`) and the unsealing (`113243cf`).
 - **My D5 judgment** (2026-12-19, in FRICTIONAL.md): partially satisfied.
 - **My recovery decision in the controlled failure** (`needs_advice`, 2026-12-19).
+- **My audit predictions** (`2ca10c63`, before the review) **and my verdict on each of the 11 findings, with the Gap Account** (`fb2105a2`).
 - **Still to come, and mine:**
   - each real gate decision and its reason;
-  - my audit predictions and my verdict on each finding;
   - the sign-off, the driver's seat, and my ship, narrow, defer or stop decision.
 
 ## Third-party licenses

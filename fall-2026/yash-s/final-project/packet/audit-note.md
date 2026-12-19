@@ -31,7 +31,7 @@ One fresh Claude Code session, run once, reviews a read-only copy of the committ
 - **The prompt** is [independent-review-prompt.md](../review/independent-review-prompt.md). It asks for findings with severity, location and evidence; the brief's requirements found met; and what could not be checked.
 - **Saved:** the response, byte for byte, and its metadata (model, cost, files read and the independence checks) in [review/](../review/). The raw session log stays in git-ignored `review/local-only/`.
 
-The review has not run yet.
+The review ran once, on 2026-12-19 (§3).
 
 
 ## 3. The findings and my verdicts
@@ -237,6 +237,7 @@ Recorded before the review, from the evidence ([evidence.md](evidence.md)):
 - **My held-out rewording variants:** 3 of 10 agree after the tuning (RH01–RH04, RH06, RH07 and RH09 still wrong). The tuning fitted the development wording.
 - **What the sample cannot show:** no held-out or new development posting is labeled keep, so misses on new data were not measured. The held-out sample is enriched, so its counts describe this sample, not the boards.
 - **GAP15**, the one known gap that no test catches ([wrong_versions.py](../wrong_versions.py)): the second check of every condition at the moment of adding is skipped. It cannot matter today, because adding runs in the same request right after the checks.
+  *Correction, 2026-12-19, after the review (F10): that sentence describes the planted wrong version, not the real code, which does run the second check (`gate.py`, `_add`). Since the audit, a test that simulates a delayed add catches the planted version, now WV108.*
 
 
 ## 5. Gap Account

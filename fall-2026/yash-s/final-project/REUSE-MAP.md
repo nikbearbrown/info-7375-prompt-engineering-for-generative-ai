@@ -103,7 +103,7 @@
 
 | Source file | Commit | SHA-256 | Lines | Plan | Target and changes |
 |---|---|---|---:|---|---|
-| `js2-loop-tools-diff/policy.py` | `841dbce4` | `a7f3e2f384ed` | 119 | ADAPT | `policy.py`: this folder's read and write paths; the same two hosts, GET only, no redirects |
+| `js2-loop-tools-diff/policy.py` | `841dbce4` | `a7f3e2f384ed` | 119 | ADAPT | `policy.py`: the same two hosts, GET only, no redirects (`check_request` and `RefuseRedirects`, called by `agent.py` and `liveness.py`). The read and write class (`Policy`) is copied but not used in this project (corrected 2026-12-19, audit F7) |
 | `js2-loop-tools-diff/providers.py` | `841dbce4` | `f27de4229a3b` | 62 | COPY | `providers.py` |
 | `js4-plan-evidence-memory/config/watch.json` | `6051f268` | `03618137bc34` | 7 | COPY | `config/watch.json` (Anthropic on Greenhouse, OpenAI on Ashby) |
 | `js4-plan-evidence-memory/watcher.py` | `ec1850c4` | `37c0e24cd45c` | 515 | ADAPT | `watcher.py`: import paths; this folder's `runs/` and `memory/`. Budget, retry and the suspicious-drop check unchanged |

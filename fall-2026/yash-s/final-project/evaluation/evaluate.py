@@ -8,6 +8,10 @@ outcome is computed for one of JS5's 53 cases (outcome() there; js5_outcome() he
     python3 -B evaluation/evaluate.py --set dev       the 10 new development cases, against evaluation/dev/labels.csv
     python3 -B evaluation/evaluate.py --set heldout   the 30 held-out cases, ONCE, only after unsealing (3.3, step 6)
     --print-only                                      js5 and dev only: print the results and write nothing
+    python3 -B evaluation/evaluate.py --reread evaluation/results/heldout.json [--print-only]
+                                                      a saved result's counts again, with the corrected denominators
+                                                      (below). No agent outcome is computed and no label file is read;
+                                                      the saved file is not changed. Writes reread-<set>-<UTC>.json
 
 It refuses, and computes NO agent outcome, unless every check for the set passes first:
   heldout  evaluation/heldout/key_map.json and labels.csv exist and match their sealed SHA-256 (seal.check_unsealed);
@@ -30,7 +34,12 @@ read as keep, drop and needs_advice):
   wrong keeps        outcome propose, labeled drop (section 1)
   reasons            outcomes that carry a reason and their evidence (raw file, SHA-256, JSON path)
   by group           the same counts per stratum (S1, S2, S3) or, for JS5's cases, per kind. Every rate is a count
-                     ("0 of 16"); a zero count also shows the rule-of-three bound 3/n (section 6)
+                     ("0 of 16"); a zero count also shows the rule-of-three bound 3/n (section 6), per group only
+Denominators (corrected 2026-12-19 after the independent audit, finding F9): misses are counted against the cases
+labeled keep, and are "not measurable" when no case is labeled keep; wrong keeps are counted against the proposed
+cases. Results saved before that date (heldout.json among them) divide both by all cases, and their pooled summary
+shows a rule-of-three bound over strata that should not be pooled. Those files are kept as they are; --reread prints
+their counts with these denominators.
   disagreements      every case where the outcome is not my label, with the agent's reason and mine
 Results: evaluation/results/heldout.json (create-only, once) or evaluation/results/<set>-<UTC time>.json.
 The held-out results carry the enrichment disclosure (3.2): they describe this sample, not the boards.
@@ -245,14 +254,19 @@ def has_reason_and_evidence(o):
 
 
 # ------------------------------------------------------------------ the numbers
-def count_text(k, n):
+def count_text(k, n, bound=True):
     text = f"{k} of {n}"
-    if k == 0 and n > 3:                                # below 4 cases the bound is 100% or more: it says nothing
+    if bound and k == 0 and n > 3:                      # below 4 cases the bound is 100% or more: it says nothing
         text += f" (rule of three: consistent with a rate up to about {100 * 3 / n:.0f}%)"
     return text
 
 
-def summarize(rows):
+NOT_MEASURABLE = "not measurable: no case is labeled keep"
+
+
+def summarize(rows, pooled=False):
+    """pooled=True for the summary over every group: counts only, no rule-of-three bound (the strata of the
+    held-out sample, and JS5's kinds, were not drawn to be pooled)."""
     n = len(rows)
     confusion = {lab: {out: sum(1 for r in rows if r["label"] == lab and r["outcome"] == out) for out in OUTCOMES}
                  for lab in LABEL_TO_OUTCOME}
@@ -260,17 +274,20 @@ def summarize(rows):
     proposed = [r for r in rows if r["outcome"] == "propose"]
     misses = [r["case_id"] for r in keep if r["outcome"] == "skip"]
     wrong = [r["case_id"] for r in proposed if r["label"] == "drop"]
+    skipped = sum(1 for r in rows if r["outcome"] == "skip")
     agree = sum(1 for r in rows if r["agree"])
     reasons = sum(1 for r in rows if r["reason_and_evidence"])
     return {
         "cases": n,
-        "agreements": count_text(agree, n),
+        "agreements": count_text(agree, n, not pooled),
         "confusion": confusion,
-        "misses": {"count": len(misses), "labeled_keep": len(keep), "of_cases": count_text(len(misses), n),
+        "misses": {"count": len(misses), "labeled_keep": len(keep), "skipped": skipped,
+                   "of_labeled_keep": count_text(len(misses), len(keep), not pooled) if keep else NOT_MEASURABLE,
                    "case_ids": misses},
-        "wrong_keeps": {"count": len(wrong), "proposed": len(proposed), "of_cases": count_text(len(wrong), n),
+        "wrong_keeps": {"count": len(wrong), "proposed": len(proposed),
+                        "of_proposed": count_text(len(wrong), len(proposed), not pooled) if proposed else "none proposed",
                         "case_ids": wrong},
-        "reasons": {"with_reason_and_evidence": count_text(reasons, n),
+        "reasons": {"with_reason_and_evidence": count_text(reasons, n, not pooled),
                     "missing": [r["case_id"] for r in rows if not r["reason_and_evidence"]]},
     }
 
@@ -301,7 +318,7 @@ def evaluate(which, root=PROJECT, committed=git_committed, siblings=SIBLINGS, cl
            "data_label": "SYNTHETIC/HISTORICAL/LIVE as recorded in JS5's cases" if which == "js5" else "HISTORICAL",
            "inputs": inputs, "code_and_rules_sha256": code,
            "mapping": "keep = propose, drop = skip, needs_advice = escalate (EVALUATION-DESIGN.md 3.5)",
-           "summary": summarize(rows), "by_group": {g: summarize([r for r in rows if r["group"] == g]) for g in groups},
+           "summary": summarize(rows, pooled=True), "by_group": {g: summarize([r for r in rows if r["group"] == g]) for g in groups},
            "disagreements": [r for r in rows if not r["agree"]], "cases": rows,
            "not_included": "The deliberate failure cases D1-D5 (section 4) and the authorization rewording tests "
                            "(section 5) are not part of this evaluation."}
@@ -330,28 +347,80 @@ def report(doc):
     s = doc["summary"]
     lines = [f"set {doc['set']}: {s['cases']} cases. {doc['disclosure']}",
              f"agreements: {s['agreements']}",
-             f"misses (keep -> skip): {s['misses']['count']} of {s['misses']['labeled_keep']} labeled keep; "
-             f"{s['misses']['of_cases']} cases {s['misses']['case_ids']}",
-             f"wrong keeps (propose -> drop): {s['wrong_keeps']['count']} of {s['wrong_keeps']['proposed']} proposed; "
-             f"{s['wrong_keeps']['of_cases']} cases {s['wrong_keeps']['case_ids']}",
+             f"misses (keep -> skip), of the cases labeled keep: {s['misses']['of_labeled_keep']} "
+             f"{s['misses']['case_ids']} ({s['misses']['skipped']} cases skipped)",
+             f"wrong keeps (propose -> drop), of the proposed cases: {s['wrong_keeps']['of_proposed']} "
+             f"{s['wrong_keeps']['case_ids']}",
              f"reasons with evidence: {s['reasons']['with_reason_and_evidence']}",
              "confusion (label: propose / skip / escalate):"]
     lines += [f"  {lab:13} {c['propose']:3} {c['skip']:3} {c['escalate']:3}" for lab, c in s["confusion"].items()]
     for g, gs in doc["by_group"].items():
-        lines.append(f"  group {g}: agreements {gs['agreements']}; misses {gs['misses']['count']} "
-                     f"({gs['misses']['of_cases']}); wrong keeps {gs['wrong_keeps']['count']} "
-                     f"({gs['wrong_keeps']['of_cases']})")
+        lines.append(f"  group {g}: agreements {gs['agreements']}; misses {gs['misses']['of_labeled_keep']}; "
+                     f"wrong keeps {gs['wrong_keeps']['of_proposed']}")
     for r in doc["disagreements"]:
         lines.append(f"  DISAGREE {r['case_id']} ({r['group']}): label {r['label']}, agent {r['outcome']}: "
                      f"{r['agent_reason'][:120]}")
     return "\n".join(lines)
 
 
+def reread(path, root=PROJECT, now=None):
+    """A saved result's counts again, from its saved case rows, with the current summarize(). Computes no agent
+    outcome, reads no label file and never writes to the saved file (audit finding F9, 2026-12-19)."""
+    path = Path(path)
+    data = path.read_bytes()
+    doc = json.loads(data)
+    if doc.get("record") != "evaluation_results":
+        raise ValueError(f"{path.name} is not a saved evaluation result")
+    rows = doc["cases"]
+    groups = sorted({r["group"] for r in rows if r["group"] is not None})
+    try:
+        source = path.resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        source = path.name
+    return {"record": "evaluation_reread", "set": doc["set"],
+            "computed_at": (now or utc_now()).isoformat(timespec="seconds"),
+            "source": source, "source_sha256": sha256(data), "source_computed_at": doc.get("computed_at"),
+            "what": ("The counts of the source file again, from its saved case rows, with the denominators corrected "
+                     "on 2026-12-19 after the independent audit (finding F9): misses of the cases labeled keep, wrong "
+                     "keeps of the proposed cases, no rule-of-three bound on the pooled summary. No agent outcome was "
+                     "computed, no label file was read, and the source file is unchanged."),
+            "evaluate_py_sha256": sha256(Path(__file__).read_bytes()),
+            "disclosure": doc.get("disclosure", ""),
+            "summary": summarize(rows, pooled=True),
+            "by_group": {g: summarize([r for r in rows if r["group"] == g]) for g in groups},
+            "disagreements": [r for r in rows if not r["agree"]]}
+
+
+def write_reread(doc, root=PROJECT):
+    folder = Path(root) / "evaluation" / "results"
+    stamp = doc["computed_at"].replace("-", "").replace(":", "").replace("+0000", "Z")
+    name = f"reread-{doc['set']}-{stamp}.json"
+    data = (json.dumps(doc, indent=1, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+    with open(folder / name, "xb") as f:                # create-only
+        f.write(data)
+    return f"evaluation/results/{name}", sha256(data)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Compare the agent's outcomes with my labels (EVALUATION-DESIGN.md).")
-    ap.add_argument("--set", choices=SETS, required=True)
-    ap.add_argument("--print-only", action="store_true", help="js5 and dev only: print, write nothing")
+    which = ap.add_mutually_exclusive_group(required=True)
+    which.add_argument("--set", choices=SETS)
+    which.add_argument("--reread", metavar="RESULT_FILE", help="a saved result's counts with the corrected denominators")
+    ap.add_argument("--print-only", action="store_true", help="js5, dev and --reread only: print, write nothing")
     a = ap.parse_args(argv)
+    if a.reread:
+        try:
+            doc = reread(a.reread)
+        except (OSError, ValueError, KeyError) as e:
+            print(f"REFUSED: {e}", file=sys.stderr)
+            return 2
+        print(f"REREAD of {doc['source']} (sha256 {doc['source_sha256'][:12]}, computed {doc['source_computed_at']}). "
+              f"{doc['what']}")
+        print(report(doc))
+        if not a.print_only:
+            rel, digest = write_reread(doc)
+            print(f"\nwrote {rel} ({digest[:12]})")
+        return 0
     if a.print_only and a.set == "heldout":
         print("REFUSED: the held-out results are written once, not printed and recomputed (3.3, step 7)",
               file=sys.stderr)

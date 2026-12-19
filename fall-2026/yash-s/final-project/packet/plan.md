@@ -7,7 +7,7 @@
 | Step | Depends on | Evidence passed to the next step | Stop or refusal |
 |---|---|---|---|
 | **1. Preflight** | Not paused; a new run ID; for `--live`, my `config/live-approval.json` for this run ID and an unsealed held-out set | `runs/<run>/run-start.json` | Exit 2, nothing written: paused, a reused run ID, or `--live` not approved |
-| **2. Observe** | Step 1 | Each listing body saved create-only with its SHA-256 in `runs/<run>/<board>/` | Exit 1, no proposal: `board_fetch_failed` (not 200 or an empty listing), the budget of 14 requests used up, or a pause between steps |
+| **2. Observe** | Step 1 | Each listing body saved create-only with its SHA-256 in `runs/<run>/<board>/` | Exit 1, no proposal: `board_fetch_failed` (not 200 or an empty listing), the budget of 14 requests used up, or a pause between steps. The budget cannot run out in a run today: two boards at 3 attempts each make at most 6 requests (audit F11) |
 | **3. Decide** | Both boards observed | One outcome per posting (`propose`, `skip` or `escalate`), each with its reasons and evidence: raw file, SHA-256, JSON path ([proposal.py](../proposal.py), JS3 v1.2 rules) | A pause stops the run |
 | **4. Propose** | Step 3 | `proposals/prop-<run>.json`, create-only, with its fingerprint | A pause stops the run. A proposal approves nothing |
 | **5. Compare** | Step 4 and the current shortlist | Entries whose content changed become `needs_re_review` in a new shortlist version ([C9.3](../CONTRACT.md)) | — |
@@ -48,10 +48,11 @@ Refusals: [evaluate.py](../evaluation/evaluate.py) and [rewording.py](../evaluat
 
 ## 4. The rest of the project
 
-| Step | Depends on | Evidence |
-|---|---|---|
-| Controlled failure | [pre-mortem.md](pre-mortem.md) committed before the trigger | The refused decision in the gate log, the independent check's output, the reviewed recovery |
-| Supervised live run | Unsealing; my `config/live-approval.json` for one run ID | `runs/<run>/`, the proposal, my decisions at the gate |
-| Independent review, audit note | The packet | `audit-note.md`, with my judgment of each finding |
-| Sign-off, driver's seat, transfer reflection | All of the above | My signature or my reasons for withholding it |
-| Stranger run, demo | A README that works from a fresh clone | `STRANGER-RUN.md`; the recording's link, filename and SHA-256 |
+| Step | Depends on | Evidence | Status on 2026-12-19 |
+|---|---|---|---|
+| Controlled failure | [pre-mortem.md](pre-mortem.md) committed before the trigger | The refused decision in the gate log, the independent check's output, the reviewed recovery | Done ([pre-mortem.md, Results](pre-mortem.md#results)) |
+| Supervised live run | Unsealing; my `config/live-approval.json` for one run ID | `runs/<run>/`, the proposal, my decisions at the gate | Not run |
+| Independent review, audit note | The packet | `audit-note.md`, with my judgment of each finding | Done: the review ran once; my verdicts and Gap Account are in [audit-note.md](audit-note.md) |
+| Corrections after the audit | My verdicts | Dated corrections in the packet; saved re-runs ([evidence.md §6](evidence.md)) | In progress |
+| Sign-off, driver's seat, transfer reflection | All of the above | My signature or my reasons for withholding it | Drafts; my parts not written |
+| Stranger run, demo | A README that works from a fresh clone | `STRANGER-RUN.md`; the recording's link, filename and SHA-256 | Not done |

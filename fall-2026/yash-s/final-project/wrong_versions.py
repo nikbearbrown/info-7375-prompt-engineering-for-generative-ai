@@ -24,6 +24,9 @@ WV84-WV91 are check_reuse.py and evaluation/evaluate.py. WV92-WV103 are the deli
 (evaluation/failure_cases.py), classify's optional pattern pair, and the rewording tests (evaluation/rewording.py).
 WV104-WV105 are the labeling page's form submission, and WV106-WV107 the review page's (the Referrer-Policy
 fixes of 2026-12-18).
+2026-12-19 (Claude Code, after the independent audit's finding F10): WV108 was GAP15, the add-time check skipped.
+The regression test test_gap15_section5_a_delayed_add_checks_every_condition_again now catches it by simulating a
+delay between submit() and _add() (the real flow has none). KNOWN_GAPS is empty.
 """
 import ast
 import re
@@ -346,15 +349,15 @@ WRONG_VERSIONS = [
      "app.py",
      [("        return {f\"http://127.0.0.1:{self.port}\", f\"http://localhost:{self.port}\"}",
        "        return {f\"http://127.0.0.1:{self.port}\", f\"http://localhost:{self.port}\", \"null\"}")]),
-]
-
-KNOWN_GAPS = [
-    ("GAP15", "section 5 (no checklist row)", "the second check of every condition at the moment of adding is skipped. "
-     "No test can see it today: _add() runs in the same request, right after submit() checked the same conditions, "
-     "so nothing can change in between. It would matter if adding were ever delayed", "gate.py",
+    # ---- 2026-12-19: GAP15, caught since the audit (F10) by a test that simulates a delayed add
+    ("WV108", "section 5: the second check of every condition at the moment of adding is skipped (formerly GAP15). "
+     "The real flow adds in the same request right after submit()'s check; the test simulates a 25-hour delay",
+     "gate.py",
      [("        fails, ctx = self._conditions(now, request, form, adding=rec)\n",
        "        fails, ctx = [], self._conditions(now, request, form, adding=rec)[1]\n")]),
 ]
+
+KNOWN_GAPS = []      # GAP15 became WV108 on 2026-12-19
 
 
 def copy_project(dest):
