@@ -182,7 +182,7 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the run that day reported **427 links checked, 0 broken**; the current run reports **612**. They were left broken rather than
+and the run that day reported **427 links checked, 0 broken**; the current run reports **618**. They were left broken rather than
 unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,

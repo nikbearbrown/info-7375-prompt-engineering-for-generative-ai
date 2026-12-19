@@ -178,9 +178,16 @@ The reviewers here were other instances of the same model, reading each other's 
 contract. That catches a specific and limited class of thing.
 
 **G1 — Everything downstream of a wrong contract.** Five workstreams built faithfully against
-`CONTRACT.md`. Where the contract was wrong they implemented the error correctly, and the only two
-contract errors found (F1, F2) were caught because a module could not satisfy two clauses at once. A
-contract that is wrong but *self-consistent* would have passed every review here untouched.
+`CONTRACT.md`. Where the contract was wrong they implemented the error correctly. A contract that is
+wrong but *self-consistent* would have passed every review here untouched.
+
+*Corrected 2026-12-19 on Ashwin's ruling below.* This item used to read *"the only two contract
+errors found (F1, F2) were caught because a module could not satisfy two clauses at once."*
+**F2 was not a contract error**, and saying so contradicted his own F2 ruling two sections above,
+which calls it an integration failure against a requirement the contract already stated. **F1 is the
+only contract contradiction in the record** — §2.3 against §2.4 — and it is the only finding this
+sentence can honestly rest on. One instance is a thinner basis than two, which makes the gap wider
+than the original wording implied, not narrower.
 
 **G2 — Whether the diagnoses are any good.** Every check in this project verifies that a citation
 resolves, never that the evidence supports the conclusion. That split is deliberate and is the project's
@@ -255,3 +262,89 @@ gap; it did not close it. Stated in the fingerprint docstring so it cannot be qu
 Homebrew Python and a Homebrew Postgres. The stranger run in
 [../STRANGER-RUN.md](../STRANGER-RUN.md) is the only thing that can speak to this, and at the time of
 writing it has not happened.
+
+---
+
+## 5. Ashwin's sign-off on the Gap Account, 2026-12-19
+
+Recorded in his own words, unedited. The six gaps above are **not** rewritten to match; his ruling
+sits beside each, in the same shape as his F1–F6 rulings in §2.
+
+> R3 — I accept the six identified gaps, with the following refinements and one additional gap.
+>
+> **G1 — Accepted with correction.** F1 was a genuine contract contradiction, whereas F2 was an
+> implementation and integration failure against an existing requirement. A self-consistent but
+> incorrect contract could survive these checks. I cannot claim that passing the contract establishes
+> that the contract itself is correct.
+>
+> **G2 — Accepted.** Citation validity, claim support and diagnosis accuracy must remain separate.
+> All 11 held-out claims had verified citations, but only two were fully supported. Across fourteen
+> held-out agent runs, there were zero correct diagnoses. Single-rater assessment also limits the
+> generalizability of these findings.
+>
+> **G3 — Accepted.** Multiple reviewers using the same underlying model do not establish independent
+> coverage. The clock sweep demonstrated the value of systematic testing, but I cannot claim that all
+> remaining failure categories have been identified.
+>
+> **G4 — Accepted.** I deliberately retain the restricted three-tool surface because expanding access
+> introduces additional data and permission risks. I acknowledge that incidents requiring
+> configuration, metrics or database inspection may remain unresolved.
+>
+> **G5 — Accepted.** The fingerprint protects the state represented by its inputs. Configuration
+> changes outside those inputs remain an unresolved limitation.
+>
+> **G6 — Accepted with qualification.** Testing a fresh clone under a different project root and HOME
+> directory establishes some portability, but independent execution on another person's machine
+> remains unverified.
+>
+> **G7 — Human identity and approval provenance.**
+>
+> An interactive terminal check alone cannot establish that a particular human personally made a
+> decision. The eleven flagged audit events demonstrated that automated activity can enter the same
+> audit history as genuine reviewer activity. The remaining nineteen unflagged events cannot
+> automatically be treated as nineteen human interactions.
+>
+> My approval was performed personally at the terminal, but the system does not independently
+> authenticate the reviewer or prove their identity. Stronger authentication and independently
+> attributable audit records would be necessary before considering production use.
+>
+> I accept these seven limitations as the boundaries of what this review establishes. My sign-off on
+> the Gap Account does not authorize production deployment or autonomous remediation.
+
+### G7 — the gap he added, stated against the record
+
+It is the seventh gap and it is the one the project discovered about itself on its last working day.
+The numbers in his ruling are the ones in the repository:
+
+| | entries | how it is known |
+|---|---:|---|
+| flagged — a fixed-clock test run (C-012) | 4 | their timestamps run **backwards** relative to the entry before, which is a property of the bytes |
+| flagged — a tool in real time (C-025) | 7 | **nothing in the bytes says so.** Claude Code ran the README's gate walkthrough against the real evidence tree on 2026-12-19 and listed the seven by hand |
+| **flagged, total** | **11** | [evidence/approvals/gate-log-provenance.json](../evidence/approvals/gate-log-provenance.json) |
+| unflagged | 19 | **nothing is known against them**, which is not the same as nineteen human reviews |
+| **the log** | **30** | [gate-log.jsonl](../evidence/approvals/gate-log.jsonl), append-only, nothing deleted |
+
+The one structural exception is narrow and is worth stating exactly, because it is the only place the
+mechanism does the work instead of an assertion: **no `approve` can be produced by anything but a
+terminal.** `agent/gate.py` refuses `not_a_tty` when stdin is not one, and entry 21 — 2026-12-17T17:10:24Z
+— is the only `approve` the log has ever held. That establishes *a terminal*, not *a person*, and not
+*which* person. His ruling is the correct reading of it.
+
+**What this means for the rest of the packet.** Any sentence anywhere that treats the unflagged 19 as
+nineteen human reviews is wrong, and the console was corrected on 2026-12-19 to stop calling them
+*genuine* for exactly this reason — the word asserted a person was at the keyboard and the bytes
+cannot establish that. [packet/gates.md](gates.md) §"Who wrote the 30" states the same conclusion in
+the same terms.
+
+**G7 is not fixable inside this submission.** `agent/gate.py` is one of the nineteen files inside
+`freeze-1-2026-12-18`, so it cannot be taught to record an authenticated actor without changing the
+fingerprint every report in this packet shares. The annotation lives in data beside the log, where a
+reader can dispute it. What he names as the remedy — stronger authentication and independently
+attributable audit records — is future work and is not claimed here.
+
+### The scope of this sign-off
+
+His closing sentence is the operative one and it is consistent with his R1 confirmation: **this
+sign-off does not authorize production deployment or autonomous remediation.** It is a statement of
+what the review establishes and what it does not. The ship / narrow / defer / stop decision is
+separate and is still open at [transfer-reflection.md](transfer-reflection.md) §3.

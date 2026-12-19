@@ -296,6 +296,56 @@ sequence himself, reached a second time from the other direction: there he state
 confirms he expected it before the system did it.
 
 
+## 2026-12-19 — R3: the Gap Account, accepted with refinements and a seventh gap
+
+> R3 — I accept the six identified gaps, with the following refinements and one additional gap.
+>
+> **G1 — Accepted with correction.** F1 was a genuine contract contradiction, whereas F2 was an
+> implementation and integration failure against an existing requirement. A self-consistent but
+> incorrect contract could survive these checks. I cannot claim that passing the contract establishes
+> that the contract itself is correct.
+>
+> **G2 — Accepted.** Citation validity, claim support and diagnosis accuracy must remain separate.
+> All 11 held-out claims had verified citations, but only two were fully supported. Across fourteen
+> held-out agent runs, there were zero correct diagnoses. Single-rater assessment also limits the
+> generalizability of these findings.
+>
+> **G3 — Accepted.** Multiple reviewers using the same underlying model do not establish independent
+> coverage. The clock sweep demonstrated the value of systematic testing, but I cannot claim that all
+> remaining failure categories have been identified.
+>
+> **G4 — Accepted.** I deliberately retain the restricted three-tool surface because expanding access
+> introduces additional data and permission risks. I acknowledge that incidents requiring
+> configuration, metrics or database inspection may remain unresolved.
+>
+> **G5 — Accepted.** The fingerprint protects the state represented by its inputs. Configuration
+> changes outside those inputs remain an unresolved limitation.
+>
+> **G6 — Accepted with qualification.** Testing a fresh clone under a different project root and HOME
+> directory establishes some portability, but independent execution on another person's machine
+> remains unverified.
+>
+> **G7 — Human identity and approval provenance.**
+>
+> An interactive terminal check alone cannot establish that a particular human personally made a
+> decision. The eleven flagged audit events demonstrated that automated activity can enter the same
+> audit history as genuine reviewer activity. The remaining nineteen unflagged events cannot
+> automatically be treated as nineteen human interactions.
+>
+> My approval was performed personally at the terminal, but the system does not independently
+> authenticate the reviewer or prove their identity. Stronger authentication and independently
+> attributable audit records would be necessary before considering production use.
+>
+> I accept these seven limitations as the boundaries of what this review establishes. My sign-off on
+> the Gap Account does not authorize production deployment or autonomous remediation.
+
+G7 is his, not Claude's. The contamination that prompted it was found by Claude Code and written up
+as C-025; the conclusion drawn from it here — that nineteen unflagged entries are not nineteen human
+reviews, and that the project's own approval is authenticated by a terminal check and not by an
+identity — is his, and it is recorded in
+[packet/audit-note.md](packet/audit-note.md) §5 with the numbers checked against the log.
+
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
@@ -308,7 +358,7 @@ that proves it.*
 | # | What | Where | Status |
 |---|---|---|---|
 | 1 | Rulings on each review finding: genuine or false positive, with my reason | [packet/audit-note.md](packet/audit-note.md) §2 | **done** — F1–F6 ruled in his words |
-| 2 | Gap Account sign-off — what I am claiming not to know | [packet/audit-note.md](packet/audit-note.md) §4 | pending (R3) |
+| 2 | Gap Account sign-off — what I am claiming not to know | [packet/audit-note.md](packet/audit-note.md) §4 | **done** — signed off 2026-12-19, six gaps accepted and a seventh added (§5 of that file) |
 | 3 | Human scoring pass: claim support, against the frozen rubric | [eval/RUBRIC.md](eval/RUBRIC.md), labels in `eval/labels/` | **done** — 35 of 35 claims |
 | 4 | Diagnosis verdicts for each scored run | `eval/labels/` | **done** — 30 of 30 verdicts |
 | 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | **done** — `ap-0001`, entry 21, 2026-12-17T17:10:24Z, then two refusals driven by hand |
@@ -319,4 +369,4 @@ that proves it.*
 | 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
 
 **The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
-list was written. R2, row 9, was confirmed the same day.
+list was written. R2 (row 9) and R3 (row 2) were confirmed the same day.

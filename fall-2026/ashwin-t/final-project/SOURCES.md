@@ -50,9 +50,9 @@ blocked, correctly, and not repeated.
 | **Claim support — the held-out pass** | 11 of 11 labelled before the held-out diagnosis pass |
 | **Diagnosis verdicts** | 21 development and 9 held-out decisions recorded against the catalogue |
 | **D6** | the decision that `P-1` stays the default |
-| **The six audit rulings** | see `packet/audit-note.md` |
+| **The six audit rulings, and the Gap Account sign-off** | see `packet/audit-note.md` §2 and §5. The sign-off accepts six gaps, corrects one, qualifies another, and **adds a seventh — G7, human identity and approval provenance — which is his and not Claude's** |
 | **`FRICTIONAL.md` reflections** | mine |
-| **Confirming the packet's two drafted judgements** | the brief's framing and withdrawal conditions ([packet/brief.md](packet/brief.md) §6.1) and the premortem ([packet/premortem.md](packet/premortem.md) §6), both confirmed 2026-12-19 in my words, with the scope narrowed and the retrospective parts labelled as such |
+| **Confirming the packet's drafted judgements** | the brief's framing and withdrawal conditions ([packet/brief.md](packet/brief.md) §6.1), the premortem ([packet/premortem.md](packet/premortem.md) §6) and the Gap Account ([packet/audit-note.md](packet/audit-note.md) §5), all confirmed 2026-12-19 in my words, with the scope narrowed, the retrospective parts labelled as such, and a seventh gap added |
 | **Ship / narrow / defer / stop** | `SIGNOFF.md` |
 | **Authorising the held-out run, and the freeze** | mine |
 

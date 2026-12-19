@@ -92,14 +92,14 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | **caught by an independent check** | release refused `fingerprint_changed`, then `approval_spent` on retry | ✅ |
 | **recovered with review** | [`docs/CONTROLLED-FAILURE-RECOVERY.md`](CONTROLLED-FAILURE-RECOVERY.md); Ashwin performed the recovery himself | ✅ |
 | **audit note** with findings judged by you | [`packet/audit-note.md`](../packet/audit-note.md) §2 | ✅ **all six ruled in your own words, 2026-12-19**; F6 classified a preventive correction |
-| **Gap Account** | [`packet/audit-note.md`](../packet/audit-note.md) §4, items G1–G6 | ⚠️ needs your sign-off on what you are claiming not to know 👤 |
+| **Gap Account** | [`packet/audit-note.md`](../packet/audit-note.md) §4, items G1–G7 | ✅ signed off 2026-12-19 (§5): six accepted, one corrected, one qualified, **G7 added** |
 
 ### A5. Packet integrity and the decision — 15 points
 
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **612 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **618 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | `SIGNOFF.md` awaits review | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) | ❌ 👤 the decision is yours |
@@ -223,7 +223,7 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 ## G. What is left, in order
 
 > **Two different `G` series exist in this project and they are not the same list.**
-> `packet/audit-note.md` §4 numbers the **Gap Account** G1–G6 — things nobody can rule out. The
+> `packet/audit-note.md` §4 numbers the **Gap Account** G1–G6 — things nobody can rule out, and §5 adds G7. The
 > open items below used to continue that numbering from G7, which read as if they were more Gap
 > Account entries. They are not, so they are the **R** series ("remaining"), R1–R10 since
 > 2026-12-19. Any `G<n>` anywhere in this
@@ -265,7 +265,7 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 |---|---|---|---|
 | ~~R1~~ | **The brief's framing and its judgement** | [`packet/brief.md`](../packet/brief.md) §1 *The need* and §6 *What would make it inappropriate* | ✅ **Confirmed by Ashwin, 2026-12-19, with one refinement**, recorded verbatim in [`packet/brief.md`](../packet/brief.md) §6.1: TraceCase is retained for supervised investigation, evidence collection and proposal review, and withdrawn from autonomous remediation or any setting where a wrong recommendation could be acted on without independent verification. Neither §1 nor §6 was rewritten; the refinement is added beside them. Does **not** pre-empt R4 |
 | ~~R2~~ | **Premortem sign-off** | [`packet/premortem.md`](../packet/premortem.md) — the banner, plus §2 *Why I expected this* and §5 *Predictions I got wrong* | ✅ **Confirmed by Ashwin, 2026-12-19, with a clarification**, recorded verbatim in §6 of that file. §2 and §5 now open by stating they are **retrospective, written after implementation**; §1 keeps the exact git chronology and the three things git does not prove. The document does not claim to have existed before the code — **the prediction** is what is dated 62 days earlier |
-| R3 | **Gap Account sign-off** | [`packet/audit-note.md`](../packet/audit-note.md) §4, G1–G6 | All six gaps drafted; G2, G3 and G4 updated 2026-12-19. F1–F6 are already ruled in your words — **§4 is the one thing left in that document** |
+| ~~R3~~ | **Gap Account sign-off** | [`packet/audit-note.md`](../packet/audit-note.md) §4, G1–G7 | ✅ **Signed off by Ashwin, 2026-12-19**, recorded verbatim in §5 of that file. All six accepted — G1 with a correction, G6 with a qualification — and **a seventh added: G7, human identity and approval provenance.** A terminal check establishes a terminal, not a person; the 19 unflagged gate-log entries are not 19 human reviews. His closing line: the sign-off **does not authorize production deployment or autonomous remediation** |
 | R4 | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | Four unticked boxes and three *Pending*. The facts block above §3 was refreshed 2026-12-19 — decide against **1 correct of 22 dev, 0 of 14 held out**, not the old numbers |
 | R5 | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | Both read `*Ashwin, pending.*` and nothing else. Worth 5 and 8 points respectively under the Frictional rubric |
 | R6 | **`SIGNOFF.md`** | unsigned draft | What you checked, what you did not, what you are not claiming. The rubric asks for **real "Not checked" entries** — an empty one scores worse than an honest one |
@@ -286,7 +286,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 | A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
 | A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that two of four reports are not `reportable_as_clean` and experiment A has no baseline |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
-| A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (**R3**) left |
+| A4 failure + audit | 20 | low | all six findings ruled and the Gap Account signed off 2026-12-19 (**R3**), with a seventh gap added. Nothing left |
 | A5 packet + decision | 15 | **high** | `SIGNOFF.md` awaits review (**R6**) and ship/narrow/defer/stop is unmade (**R4**). `brief.md` (**R1**) and `premortem.md` (**R2**) were both confirmed 2026-12-19 and no packet document now carries a draft banner |
 | A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
 | B Frictional | 25 | **high** | two sections pending in your voice (**R5**); Claude must not write them |
@@ -298,7 +298,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
 reconciled to the final numbers.
 
-**Everything remaining is 👤** — R3 through R10; R1 and R2 both closed 2026-12-19. Of those, the three that cost the most for the
+**Everything remaining is 👤** — R4 through R10; R1, R2 and R3 all closed 2026-12-19. Of those, the three that cost the most for the
 least effort are **the recording** (R8), **its six values in `docs/RECORDING.md`** (R7), and
 **the push** (R10). R7 takes two minutes and it has to happen *before* R10, or the Canvas ZIP and
 the GitHub folder disagree about the recording — which the GitHub-posting rubric scores directly.

@@ -38,7 +38,7 @@ up in a tool's output rather than being hidden by an omission. **All ten now exi
 | 6 | [premortem.md](premortem.md) | The failure predicted before the code existed — a person approves one thing and the system runs another — and how it would be caught. The **prediction** predates the code by 62 days; **this document does not**, and §1 and §6 say which is which. | yes (**confirmed by Ashwin 2026-12-19**; his words are §6) |
 | 7 | [evidence.md](evidence.md) | For each claim the project makes about itself: the command that demonstrates it and what that command actually printed on 2026-12-16, failures included. | yes |
 | 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a dated comparison of the initial checks with the later live run. | yes |
-| 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach. | yes (six rulings recorded, Gap Account review pending) |
+| 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach — now seven gaps, not six. | yes (**complete**: six rulings and the Gap Account signed off 2026-12-19, §5) |
 | 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | yes (§1–§2 written; **§3, the ship / narrow / defer / stop decision, is deliberately blank — Ashwin's**) |
 
 **Updated 2026-12-19.** This paragraph read, until that date:
