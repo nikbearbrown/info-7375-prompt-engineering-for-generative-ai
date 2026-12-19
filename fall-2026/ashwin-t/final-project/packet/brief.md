@@ -144,8 +144,9 @@ between them.
 
 **Scope, as confirmed:** supervised investigation, evidence collection and proposal review — **not**
 autonomous remediation, and not any setting where a wrong recommendation could be acted on without
-independent verification. This does not pre-empt R4, the ship / narrow / defer / stop decision in
-[transfer-reflection.md](transfer-reflection.md) §3, which is still open.
+independent verification. This did not pre-empt R4, the ship / narrow / defer / stop decision in
+[transfer-reflection.md](transfer-reflection.md) §3, which was taken separately later the same day and
+agrees with it: **NARROW**.
 
 ## 7. What exists today
 

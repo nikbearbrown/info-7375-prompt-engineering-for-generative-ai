@@ -255,8 +255,8 @@ Ruling: [evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md](evide
 > I remain responsible for the final decision.
 
 Recorded in [packet/brief.md](packet/brief.md) §6.1 as well. This is a scope decision, not the
-ship / narrow / defer / stop decision, which is still open at
-[packet/transfer-reflection.md](packet/transfer-reflection.md) §3.
+ship / narrow / defer / stop decision, which was still open when this was written and was decided
+later the same day — **NARROW**, [packet/transfer-reflection.md](packet/transfer-reflection.md) §3.
 
 **It is also the first time a prediction in this file was settled by a measurement rather than by an
 argument.** [P-R1](#p-r1--i-trust-the-gate-more-than-the-agent) said I trust the gate more than the
@@ -346,6 +346,48 @@ identity — is his, and it is recorded in
 [packet/audit-note.md](packet/audit-note.md) §5 with the numbers checked against the log.
 
 
+## 2026-12-19 — R4: the decision is NARROW
+
+> **R4 — My decision is NARROW.**
+>
+> I would retain TraceCase as a supervised incident investigation, evidence verification and proposal
+> review system. I would restrict its use to controlled environments and exclude autonomous
+> remediation and production decision-making.
+>
+> The evaluation directly influenced this decision. All 35 Claim records passed citation verification,
+> covering 92 citation references. However, only two of eleven held-out claims were fully supported,
+> and the agent produced zero correct diagnoses across fourteen held-out runs.
+>
+> This distinction changed how I evaluate the system. I can establish that the evidence exists
+> without establishing that the agent interpreted it correctly.
+>
+> The controlled failure demonstrated why I would retain the approval mechanism. I personally approved
+> a temporary mitigation, deliberately changed the evidence, and observed the release being refused.
+> Restoring the evidence did not restore the spent approval.
+>
+> I would not ship the unrestricted system because an incorrect recommendation can still appear
+> credible. I would not stop the project because evidence collection, traceability and approval
+> invalidation have demonstrated useful capabilities. Narrowing preserves those capabilities while
+> limiting the consequences of incorrect reasoning.
+>
+> What would change my mind:
+>
+> - Consistently demonstrated diagnostic improvement on a new, independently held-out evaluation.
+> - Stronger claim support, particularly for causal and temporal assertions.
+> - Independent human scoring with measured reviewer agreement.
+> - Successful reproduction on other machines and across additional models.
+> - Stronger reviewer authentication and coverage of relevant configuration changes outside
+>   deployment history.
+>
+> I would establish acceptance thresholds before conducting a new evaluation.
+
+His §4 and §5 are in [packet/transfer-reflection.md](packet/transfer-reflection.md) with this, all
+three unedited. Every number in the decision is checked against the repository in a table beside it,
+and the five conditions are each matched to where they stand today — two of them, reviewer
+authentication and configuration outside deploy history, are Gap Account G7 and G5 and are not
+fixable inside the freeze.
+
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
@@ -362,11 +404,11 @@ that proves it.*
 | 3 | Human scoring pass: claim support, against the frozen rubric | [eval/RUBRIC.md](eval/RUBRIC.md), labels in `eval/labels/` | **done** — 35 of 35 claims |
 | 4 | Diagnosis verdicts for each scored run | `eval/labels/` | **done** — 30 of 30 verdicts |
 | 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | **done** — `ap-0001`, entry 21, 2026-12-17T17:10:24Z, then two refusals driven by hand |
-| 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | pending (R4) |
+| 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | **done** — **NARROW**, decided 2026-12-19, with reasons and five conditions that would change it |
 | 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending (R6) — an unsigned draft exists and says so |
 | 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | pending (R5) — both sections still read *Ashwin, pending* |
 | 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | **done** — confirmed 2026-12-19, recorded above and in §6 of that file |
 | 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
 
 **The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
-list was written. R2 (row 9) and R3 (row 2) were confirmed the same day.
+list was written. R2 (row 9), R3 (row 2) and R4 (row 6) were decided the same day.

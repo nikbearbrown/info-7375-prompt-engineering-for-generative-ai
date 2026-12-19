@@ -345,4 +345,5 @@ attributable audit records — is future work and is not claimed here.
 His closing sentence is the operative one and it is consistent with his R1 confirmation: **this
 sign-off does not authorize production deployment or autonomous remediation.** It is a statement of
 what the review establishes and what it does not. The ship / narrow / defer / stop decision is
-separate and is still open at [transfer-reflection.md](transfer-reflection.md) §3.
+separate; it was taken later the same day and agrees — **NARROW**,
+[transfer-reflection.md](transfer-reflection.md) §3.

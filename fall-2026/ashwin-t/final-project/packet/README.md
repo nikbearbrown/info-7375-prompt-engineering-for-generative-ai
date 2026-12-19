@@ -39,7 +39,7 @@ up in a tool's output rather than being hidden by an omission. **All ten now exi
 | 7 | [evidence.md](evidence.md) | For each claim the project makes about itself: the command that demonstrates it and what that command actually printed on 2026-12-16, failures included. | yes |
 | 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a dated comparison of the initial checks with the later live run. | yes |
 | 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach — now seven gaps, not six. | yes (**complete**: six rulings and the Gap Account signed off 2026-12-19, §5) |
-| 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | yes (§1–§2 written; **§3, the ship / narrow / defer / stop decision, is deliberately blank — Ashwin's**) |
+| 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one, ending in the decision. | yes (**complete**: §3 decided 2026-12-19 — **NARROW** — with §4 and §5 in Ashwin's words) |
 
 **Updated 2026-12-19.** This paragraph read, until that date:
 
@@ -59,7 +59,7 @@ What is still outstanding is narrower and is Ashwin's, not Claude's:
 | 1 | `brief.md` | §1 *The need* (framing) and §6 *What would make it inappropriate* (judgement), drafted by Claude from `MY-WORDS.md` and the November film brief | R1 |
 | 6 | `premortem.md` | the draft banner, §2 *Why I expected this particular failure*, §5 *Predictions I got wrong* — all reconstructions. §1's traceability evidence is now git-checkable and is not waiting on him | R2 |
 | 9 | `audit-note.md` | **§4 Gap Account only.** F1–F6 are ruled in his own words, dated 2026-12-19 | R3 |
-| 10 | `transfer-reflection.md` | §3 **ship / narrow / defer / stop** and its two *Pending* paragraphs, plus §4 and §5 | R4 |
+| ~~10~~ | `transfer-reflection.md` | §3 **ship / narrow / defer / stop**, plus §4 and §5 | ~~R4~~ — decided 2026-12-19: **NARROW** |
 
 The other six documents need nothing from him. Outside the packet, four more are his:
 `FRICTIONAL.md`'s two pending sections (R5), `SIGNOFF.md` awaiting a personal decision (R6),
