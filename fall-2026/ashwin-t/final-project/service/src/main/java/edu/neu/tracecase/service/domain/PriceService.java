@@ -6,9 +6,13 @@ import edu.neu.tracecase.service.evidence.Tracing;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.context.Scope;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Service;
 
+import javax.sql.DataSource;
+
 import java.math.BigDecimal;
+import java.sql.Connection;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
@@ -37,17 +41,20 @@ public class PriceService {
     private final ServiceProperties props;
     private final JsonLogger log;
     private final Tracing tracing;
+    private final DataSource dataSource;
 
     public PriceService(ProductRepository products,
                         StringRedisTemplate redis,
                         ServiceProperties props,
                         JsonLogger log,
-                        Tracing tracing) {
+                        Tracing tracing,
+                        DataSource dataSource) {
         this.products = products;
         this.redis = redis;
         this.props = props;
         this.log = log;
         this.tracing = tracing;
+        this.dataSource = dataSource;
     }
 
     public record PriceView(String sku, String price, String source) {
@@ -127,16 +134,34 @@ public class PriceService {
     /**
      * The slow-query fault. A sleep inside the DB span, so the span's
      * duration_ms carries the symptom and nothing labels it as injected.
+     *
+     * <p>THE SLEEP HOLDS A POOLED CONNECTION, and that is not decoration.
+     * Until 2026-12-19 this was a bare {@code Thread.sleep}, which runs before
+     * any connection is borrowed -- {@code open-in-view} is false, so nothing
+     * else holds one either. A slow query that holds no connection cannot
+     * starve a pool, so fault 3 in service/README.md could not fire however
+     * small the pool was set: verified live with maximumPoolSize=1,
+     * connectionTimeout=250 and 20 concurrent cold reads, which produced zero
+     * errors. Holding the connection for the duration of the injected latency
+     * is what makes a slow query behave like a slow query.
+     *
+     * <p>{@link DataSourceUtils#getConnection} rather than
+     * {@code dataSource.getConnection()} on purpose: it translates Hikari's
+     * timeout into {@code CannotGetJdbcConnectionException}, which is the
+     * error class service/README.md tells a reader to look for.
      */
     private void injectQueryLatency() {
         long ms = props.getFaults().getSlowQueryMs();
         if (ms <= 0) {
             return;
         }
+        Connection held = DataSourceUtils.getConnection(dataSource);
         try {
             Thread.sleep(ms);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+        } finally {
+            DataSourceUtils.releaseConnection(held, dataSource);
         }
     }
 

@@ -9,10 +9,14 @@ Its real output is `logs/`, `traces/` and `deploys/` in the shapes
 CONTRACT.md §2.6 fixes. Those shapes are the contract between this service and
 the agent, and `tests/test_service_shapes.py` is what holds them in place.
 
-> **Read ["What is verified and what is not"](#what-is-verified-and-what-is-not)
-> before trusting anything here.** The Docker daemon was not running on the
-> machine this was built on, so the containers have never been started. Several
-> commands below have never been executed and are labelled where they appear.
+> **The whole stack was run on 2026-12-19.** Postgres and Redis in Docker, the API and the
+> worker on the host, all five faults exercised. What happened — including three defects that
+> only a live run could have surfaced, now fixed — is in
+> [docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md).
+>
+> *Until that date this banner said the containers had never been started, which was true when
+> it was written. [What is verified and what is not](#what-is-verified-and-what-is-not) keeps
+> the distinction between what has now been run and what still has not.*
 
 ---
 
@@ -68,7 +72,7 @@ Three products are seeded on first start: `sku-884` (19.99), `sku-885` (48.50),
 | OpenTelemetry | SDK 1.43.0 (`opentelemetry-bom`) | `pom.xml` |
 | PostgreSQL | 16-alpine | `docker-compose.yml` |
 | Redis | 7-alpine | `docker-compose.yml` |
-| Docker | 29.2.1 client | already installed; **daemon was not running** |
+| Docker | 29.2.1 client when written; **29.10.2, daemon running, 2026-12-19** | `docker-compose.yml` verified live |
 | Python | 3.9.6 | for `tests/test_service_shapes.py`, standard library only |
 
 The wrapper (`mvnw`, `mvnw.cmd`, `.mvn/`) came from a Spring Initializr
@@ -175,10 +179,10 @@ Each fault is armed by an environment variable at startup. Three of the five
 can also be flipped on a running process through [the admin
 endpoint](#the-admin-endpoint).
 
-> **Unverified.** Every command in this section is written from the code and
-> has not been run end to end — that needs Redis, which needs Docker. The
-> `FAULT_BAD_CONFIG` deploy record and the admin endpoint **were** run; see
-> [What is verified](#what-is-verified-and-what-is-not).
+> **All five were run end to end on 2026-12-19**, with the observed output recorded in
+> [docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md). Faults 1, 2, 4 and
+> 5 behaved as described below. **Fault 3 did not fire at all** and the recipe below has been
+> corrected along with the code; read its note before using it.
 
 ### 1. Stale cache
 
@@ -229,6 +233,17 @@ for i in $(seq 1 20); do curl -s http://localhost:8080/price/sku-88$((i%3+4)) & 
 
 `FAULT_SLOW_QUERY_MS` is part of the recipe, not a second fault: with a fast
 query a pool of one is hard to exhaust from one laptop.
+
+> **Flush the cache first, or this recipe measures nothing.** Only three SKUs are seeded and
+> the loop above cycles those three, so with a warm cache most of the twenty requests never
+> reach Postgres: `docker exec tracecase-redis redis-cli flushall`.
+>
+> *Corrected 2026-12-19.* On its first live run this recipe produced **zero** errors, twice.
+> The settings were applying — Hikari logged `maximumPoolSize 1`, `connectionTimeout 250` — but
+> `injectQueryLatency()` slept *before* a connection was borrowed, and `open-in-view` is false,
+> so nothing held one. A slow query that holds no connection cannot starve a pool. The latency
+> now holds a pooled connection for its duration and the recipe yields 19 failures of 20. See
+> [docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md) defect 2.
 
 Evidence: `request failed` lines at `level: error` carrying
 `error_class: org.springframework.jdbc.CannotGetJdbcConnectionException` and a
@@ -339,11 +354,15 @@ write path.
 
 ## What is verified and what is not
 
-The Docker daemon was never running while this was built, so **no container in
-`docker-compose.yml` has ever been started**. To get further than that, a
-PostgreSQL 14 from the Homebrew binaries already on the machine was started on
-a scratch data directory (port 55432) and the real jar was run against it.
-There is no Redis on this machine at all.
+**Updated 2026-12-19, after the stack was run.** The paragraph that stood here said no
+container in `docker-compose.yml` had ever been started and that there was no Redis on the
+machine at all. Both were true when written and both are now out of date: Docker 29.10.2 is
+running, `docker compose up` brings `postgres:16-alpine` and `redis:7-alpine` to healthy, and
+the API and the worker have both run against them. The full account, with the three defects the
+run exposed, is in [docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md).
+
+The earlier Postgres-14-on-a-scratch-directory workaround described here is no longer how this
+is run, but the rows it produced in the table below are kept: they were real measurements.
 
 ### Verified — actually executed
 
@@ -363,21 +382,43 @@ There is no Redis on this machine at all.
 | Both scripts are syntactically valid | `bash -n` on each |
 | The agent's three tools read this service's real output | `tests/test_service_shapes.py::AgentCanReadIt`, 23 tests, all passing |
 
+**Added 2026-12-19 — the live run.** Everything below was executed against Postgres and Redis
+in Docker, on ports 55432 and 56379.
+
+| Claim | How |
+|---|---|
+| `docker compose up` starts both containers and both report healthy | run; `tracecase-postgres` and `tracecase-redis`, healthy in under 5 s |
+| `scripts/service-up.sh` works past the daemon check, end to end | run; both roles started, API answered `/actuator/health` with `db: PostgreSQL` |
+| Every Redis path: cache fill, cache hit, invalidation, queue push, queue pop | run; cold read `source: db`, warm read `source: cache`, update queued and applied |
+| `PriceWorker` runs and drains the queue | run; `price update dequeued` then `price update applied` |
+| `GET /price/{id}` returns 200 with a price | run, repeatedly |
+| Fault 1, stale cache | run; API served `27.00` from cache while Postgres held `99.99` |
+| Fault 2, slow query | run; `db.price.lookup` 637 ms under a 661 ms root |
+| Fault 3, exhausted pool | **did not fire as shipped**; after the fix, 19 of 20 requests failed with `CannotGetJdbcConnectionException` naming `tracecase-pool` and the 250 ms timeout |
+| Fault 4, bad config deploy | run; `effective_ttl_seconds 3600`, deploy record written — **twice**, until fixed |
+| Fault 5, queue backlog | run; `queue_depth` 1 → 7 with the worker reporting `UP` |
+| The §2.6 shapes hold for bytes a running service produced | `TRACECASE_SAMPLE_DIR=<run folder> python3 -m unittest tests.test_service_shapes` — 23 tests, OK |
+
 ### Not verified — never executed
 
 | Claim | Why not |
 |---|---|
-| `docker compose up` starts Postgres and Redis, and the health checks pass | Docker daemon not running |
-| `scripts/service-up.sh` past the daemon check | same |
-| Any Redis path: cache hit, cache fill, invalidation, queue push, queue pop | no Redis on this machine |
-| The worker role at all — `PriceWorker` has never run | needs Redis |
-| Faults 1, 2, 3 and 5 producing the evidence described above | needs Redis, and fault 3 needs load |
-| `GET /price/{id}` ever returning 200 | needs Redis |
-| The exact `CannotGetJdbcConnectionException` text under pool exhaustion | not reproduced; the string in `run-selfcheck` is the known shape, not a caught exception |
+*Everything that used to be in this table was run on 2026-12-19 and has moved up. The list
+that stood here — the containers, `service-up.sh`, every Redis path, the worker role, faults 1,
+2, 3 and 5, `GET /price/{id}` returning 200, and the exact `CannotGetJdbcConnectionException`
+text — is kept in the git history rather than reprinted, because none of it is true any more.
+What replaces it is shorter and, this time, is about things that genuinely have not happened:*
 
-Where a fault's evidence is described in [Faults](#faults), that description is
-read off the code, not off a run. Anyone picking this up should run the five
-recipes once with Docker up and correct this file where it is wrong.
+| Claim | Why not |
+|---|---|
+| The service has any test of its own | `service/src/test` is empty and `./mvnw test` runs nothing. The 23 shape checks read its output, which is a different claim, and none of them would have caught the three defects the live run found. `tests/test_service_live_defects.py` pins those three at source level only. |
+| Any fault is reliable rather than observed once | Each was exercised once, on one Mac, against containers started once. Nothing here speaks to flakiness. |
+| This works on anything but macOS with Docker Desktop | One machine, one OS, one Docker. Colima is untried. |
+| The agent has ever investigated evidence this service produced | The 18 evaluation scenarios are generated, not recorded from this service. Connecting the two is future work and is not a claim this project makes. |
+
+The previous version of this section invited the next person to *"run the five recipes once with
+Docker up and correct this file where it is wrong."* That has now been done, and the file was
+wrong in three places.
 
 ## Where §2.6 and OpenTelemetry disagree
 

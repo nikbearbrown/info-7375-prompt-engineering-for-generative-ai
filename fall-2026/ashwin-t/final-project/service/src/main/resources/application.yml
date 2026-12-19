@@ -30,7 +30,13 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
-      timeout: ${REDIS_TIMEOUT:2s}
+      # MUST EXCEED PriceWorker.POP_TIMEOUT. Until 2026-12-19 both were 2s, so
+      # the worker's 2-second blocking pop raced the client's 2-second command
+      # timeout and lost whenever the queue was idle: 17 of the first 27 lines
+      # in a live worker.log were "worker error / Redis command timed out" at
+      # level ERROR, against a Redis that was healthy throughout. Those lines
+      # go into logs/ that the agent reads as evidence.
+      timeout: ${REDIS_TIMEOUT:5s}
 
 server:
   port: ${SERVER_PORT:8080}

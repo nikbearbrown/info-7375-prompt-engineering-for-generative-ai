@@ -52,9 +52,16 @@ public class Startup implements ApplicationRunner {
                     props.getVersion());
         }
 
-        if (props.getFaults().isBadConfig()) {
-            // Armed from the environment rather than the admin endpoint, so the
-            // deploy record has to be written here instead.
+        // ONE RECORD, NOT ONE PER PROCESS. The API and the worker run from the
+        // same jar, read the same environment and share one run folder, so
+        // until 2026-12-19 both of them wrote this record and both labelled it
+        // "api": a live run produced dp-0002 and dp-0004 with identical change
+        // text and timestamps. Duplicate deploys are not cosmetic here --
+        // world_version (C-001) is a hash over the ordered deploy-id list, and
+        // an agent citing dp-0002 would be pointing at one of two records a
+        // reader cannot tell apart. The change is the API's cache TTL, so the
+        // API is the process that records it.
+        if (props.getFaults().isBadConfig() && !props.isWorker()) {
             deploys.append("api",
                     "price cache ttl " + props.getCacheTtlSeconds() + "s -> "
                             + props.getFaults().getBadConfigTtlSeconds()

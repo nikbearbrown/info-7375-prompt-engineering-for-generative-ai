@@ -68,13 +68,28 @@ public class PriceWorker implements ApplicationRunner {
                 "queue", props.getQueue(), "version", props.getVersion()));
     }
 
+    /**
+     * How long the blocking pop waits on an empty queue.
+     *
+     * <p>MUST STAY BELOW spring.data.redis.timeout. Both were two seconds
+     * until 2026-12-19, so on an idle queue the server-side wait and the
+     * client-side command timeout expired together and the client usually won:
+     * every couple of seconds the worker logged "worker error /
+     * org.springframework.dao.QueryTimeoutException" at level ERROR against a
+     * Redis that was healthy the whole time. 17 of the first 27 lines of a live
+     * worker.log were that. logs/worker.log is evidence the agent reads, and
+     * the comment below -- that an idle worker should be silent so a demo's log
+     * is all signal -- was exactly inverted in practice.
+     */
+    private static final Duration POP_TIMEOUT = Duration.ofSeconds(2);
+
     private void loop() {
         while (running) {
             try {
                 // Blocking pop with a short timeout rather than a poll loop:
                 // an idle worker should be silent in the log, so that a demo's
                 // log file is all signal.
-                String message = redis.opsForList().rightPop(props.getQueue(), Duration.ofSeconds(2));
+                String message = redis.opsForList().rightPop(props.getQueue(), POP_TIMEOUT);
                 if (message == null) {
                     continue;
                 }

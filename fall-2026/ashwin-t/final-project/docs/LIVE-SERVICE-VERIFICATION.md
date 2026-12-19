@@ -1,0 +1,167 @@
+# The live service, actually run — 2026-12-19
+
+`service/README.md` carried this warning from the day it was written:
+
+> **Unverified.** Every command in this section is written from the code and has not been run
+> end to end — that needs Redis, which needs Docker.
+
+The Docker daemon was not running on the machine the service was built on, and an independent
+acceptance review on 2026-12-19 hit the same wall from the other side: *"Docker socket denied
+access… Redis and Spring Boot were unreachable… None independently exercised on a live stack
+here."*
+
+Docker runs on this machine. This document is what happened when the stack was started for the
+first time: what the README claimed, what the service actually did, and the three defects that
+only a live run could have surfaced.
+
+**Nothing in `freeze-1-2026-12-18` was touched.** `service/` is not a frozen file and the
+evaluation does not read it: the 18 scenarios in `faults/catalogue.json` are generated evidence,
+not recordings of this service. No held-out scenario was rerun and no evaluation number moved.
+
+---
+
+## How it was run
+
+| | |
+|---|---|
+| Docker | 29.10.2 |
+| Java | OpenJDK 17.0.19 (Homebrew) |
+| Containers | `postgres:16-alpine`, `redis:7-alpine`, from `service/docker-compose.yml` |
+| Ports | **`POSTGRES_PORT=55432`, `REDIS_PORT=56379`** — not the defaults |
+| Evidence | written to a temporary run folder outside the repository |
+
+The port override matters and belongs in the stranger-run notes. This machine already runs a
+Postgres on 5432 that has nothing to do with TraceCase, and the compose file publishes
+`${POSTGRES_PORT:-5432}:5432` while the service defaults to
+`jdbc:postgresql://localhost:5432/tracecase`. Taking the defaults on a machine with its own
+Postgres does not fail — it quietly connects the demo service to somebody's real database and
+runs `ddl-auto: update` against it. Both halves have to be overridden together:
+
+```bash
+POSTGRES_PORT=55432 REDIS_PORT=56379 \
+POSTGRES_URL='jdbc:postgresql://localhost:55432/tracecase' \
+  scripts/service-up.sh
+```
+
+---
+
+## The happy path
+
+```
+GET  /price/sku-884   ->  {"price":"19.99","source":"db"}      cold
+GET  /price/sku-884   ->  {"price":"19.99","source":"cache"}   warm
+POST /price/sku-884   ->  {"queued_price":"24.99","queue_depth":1}
+GET  /price/sku-884   ->  {"price":"24.99","source":"db"}      worker applied it, cache evicted
+```
+
+`/actuator/health` reported `status: UP` with `db: PostgreSQL`. The run folder came out holding
+`logs/api.log`, `logs/worker.log`, `traces/<trace_id>.json` and `deploys/deploys.json` — the
+three folders CONTRACT.md §2.6 fixes, and nothing else.
+
+**The 23 shape checks in `tests/test_service_shapes.py` pass against this live output**, not
+only against the committed `service/samples/`. That is the first time the contract between the
+service and the agent has been checked against bytes a running service produced:
+
+```bash
+TRACECASE_SAMPLE_DIR=<the run folder> python3 -m unittest tests.test_service_shapes
+# Ran 23 tests — OK
+```
+
+---
+
+## The five faults
+
+| # | Fault | Claimed | Observed | Verdict |
+|---|---|---|---|---|
+| 1 | Stale cache | reads keep serving the old price; no error, no latency | API served `27.00` from cache while Postgres held `99.99`; `worker.log` logged `price update applied` then `cache invalidate skipped` with a reason | ✅ as documented |
+| 2 | Slow query | `db.price.lookup` carries the symptom under a root of about the same length | `db.price.lookup` **637 ms** under `GET /price/{id}` **661 ms**, `cache.get` 18 ms | ✅ as documented |
+| 3 | Exhausted pool | `CannotGetJdbcConnectionException` naming `tracecase-pool` and the timeout | **zero errors** on the README's own recipe — see defect 2 below. After the fix: **19 of 20 requests failed**, every one with that exact error class and message | ❌ then ✅ |
+| 4 | Bad config deploy | wrong TTL loaded, deploy record written | `cache_ttl_seconds: 60`, `effective_ttl_seconds: 3600`, and a deploy record naming the change — but **written twice**, see defect 3 | ⚠️ then ✅ |
+| 5 | Queue backlog | the list grows while the worker looks healthy | `queue_depth` 1 → 7 with `/actuator/health` reporting `UP` throughout | ✅ as documented |
+
+Fault 1 is the one worth looking at twice. Zero errors, normal latency, every health check green,
+and the number the service returns is wrong. That is the whole argument for an agent that reads
+evidence rather than a dashboard.
+
+---
+
+## Three defects a live run found
+
+### 1. The worker logged an ERROR every two seconds against a healthy Redis
+
+`PriceWorker.loop()` popped with `Duration.ofSeconds(2)`; `spring.data.redis.timeout` defaulted
+to `2s`. On an idle queue the server-side wait and the client-side command timeout expired
+together and the client usually won, so the worker logged
+
+```json
+{"level":"error","service":"worker","msg":"worker error",
+ "fields":{"error_class":"org.springframework.dao.QueryTimeoutException",
+           "error":"Redis command timed out"}}
+```
+
+**17 of the first 27 lines of `logs/worker.log` were that.** The loop's own comment reads *"an
+idle worker should be silent in the log, so that a demo's log file is all signal"* — it was doing
+the exact opposite, and `logs/worker.log` is evidence the agent reads. A scenario recorded from a
+live run would have buried its planted fault in unrelated error lines.
+
+**Fixed.** The pop duration is now the named constant `PriceWorker.POP_TIMEOUT` and the default
+`REDIS_TIMEOUT` is `5s`, with each file naming the other. **Verified:** 20 seconds idle, two log
+lines, zero errors.
+
+### 2. The exhausted-pool fault could not fire
+
+The README's recipe is `FAULT_POOL_SIZE=1 FAULT_POOL_TIMEOUT_MS=250 FAULT_SLOW_QUERY_MS=1500`
+followed by 20 concurrent reads. It produced **zero errors**, twice, including once with the
+cache flushed so that every read was cold.
+
+The settings were not being ignored — Hikari logged `maximumPoolSize 1`, `connectionTimeout 250`,
+`poolName "tracecase-pool"`. The fault was in `PriceService.injectQueryLatency()`: a bare
+`Thread.sleep` that ran *before* `products.findById` borrowed a connection, with
+`open-in-view: false` so nothing else held one either. **A slow query that holds no connection
+cannot starve a pool**, however small the pool is. The README even reasons correctly about why
+the slow query is part of the recipe; the implementation just put the sleep in the wrong place.
+
+**Fixed.** The latency now holds a pooled connection for its duration, borrowed through
+`DataSourceUtils.getConnection` rather than `dataSource.getConnection` precisely so the failure
+surfaces as the `org.springframework.jdbc.CannotGetJdbcConnectionException` the README tells a
+reader to look for. **Verified:** the same recipe now yields 19 failures of 20 —
+
+```
+tracecase-pool - Connection is not available, request timed out after 251ms
+(total=1, active=1, idle=0, waiting=13)
+```
+
+— with 19 of 61 spans carrying `attrs.status: 500` and `attrs.error: true`, exactly as documented.
+
+### 3. The bad-config deploy record was written twice
+
+A live run with `FAULT_BAD_CONFIG=true` produced `dp-0002` **and** `dp-0004`: identical change
+text, identical timestamps, both labelled `service: "api"`. The API and the worker run from one
+jar, read the same environment and share one run folder, and `Startup.run()` wrote the record
+unconditionally in both.
+
+This is not cosmetic in this project. `world_version` (C-001) is a sha256 over the ordered
+deploy-id list, and an agent citing `dp-0002` would be pointing at one of two records a reader
+cannot tell apart — which is indistinguishable, from the outside, from the fabricated citation
+this whole system exists to detect.
+
+**Fixed.** The change is the API's cache TTL, so the API is the process that records it.
+**Verified:** three deploy records, three distinct change texts, no duplicate.
+
+---
+
+## What is still not verified
+
+- **The service has no tests of its own.** `service/src/test` is empty; `./mvnw test` runs
+  nothing and says so. The 23 shape checks read its *output*, which is a different claim, and
+  none of the three defects above would have been caught by them. `tests/test_service_live_defects.py`
+  pins the three fixes at source level — crude, and not a substitute for a Java test harness.
+- **Only the three seeded SKUs exist** (`sku-884`, `sku-885`, `sku-886`). The README's
+  concurrency recipe cycles those three, and with a warm cache most of its 20 requests never
+  reach Postgres at all. Flush Redis first, or the fault looks absent when it is merely cached.
+- **One machine, one run each.** Every fault above was exercised once, on one Mac, against
+  containers started once. Nothing here speaks to flakiness, to another operating system, or to
+  Docker Desktop versus Colima.
+- **The agent has never read live evidence.** The 18 evaluation scenarios are generated, not
+  recorded from this service, and that has not changed. Connecting the two is future work, not a
+  claim this project makes.
