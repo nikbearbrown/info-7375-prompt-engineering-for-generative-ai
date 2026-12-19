@@ -65,6 +65,7 @@ def run_case(case: dict, suggester: str, replay: dict | None) -> dict:
         "missed": [list(k) for k in (want - have).elements()],
         "unexpected": [list(k) for k in (have - want).elements()],
         "findings_outside_case_file": other,
+        "got": [list(key(f)) for f in got],
         "rejected_suggestions": [f["rejected_suggestion"] for f in got
                                  if "rejected_suggestion" in f],
     }
@@ -110,7 +111,7 @@ def claude_answers(split: str, cases: list[dict]) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("split", choices=("dev", "heldout", "heldout_mine", "all_cases"))
+    p.add_argument("split", choices=("dev", "heldout", "heldout_mine", "all_cases", "hard"))
     p.add_argument("--suggester", default="rule", choices=("rule", "claude", "replay"))
     p.add_argument("--replay-file", type=Path)
     a = p.parse_args(argv)
@@ -144,6 +145,12 @@ def main(argv=None) -> int:
         "clean_cases_with_a_false_positive": sum(bool(r["unexpected"]) for r in clean),
         "clean_cases": len(clean),
         "failed_ids": [r["id"] for r in results if not r["passed"]],
+        "fixes_given_and_right": sum(1 for r in results for k in r.get("got", [])
+                                     if k[3] is not None and list(k) not in r["unexpected"]),
+        "fixes_given_and_wrong": sum(1 for r in results for k in r["unexpected"]
+                                     if k[3] is not None),
+        "suggestions_rejected_by_verifier": sum(len(r["rejected_suggestions"])
+                                                for r in results),
     }
     out = HERE / "results" / f"{a.split}-{a.suggester}.json"
     out.parent.mkdir(exist_ok=True)
