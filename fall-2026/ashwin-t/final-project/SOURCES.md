@@ -1,7 +1,7 @@
 # Sources, contributions and AI assistance
 
 **TraceCase** — INFO 7375, final project. Ashwin Thankachan.
-Work period: **2026-12-14 to 2026-12-19**. 61 commits touching this directory at the time of
+Work period: **2026-12-14 to 2026-12-19**. 69 commits touching this directory at the time of
 writing; the figure below of 18 of 33 was true at an earlier checkpoint and is kept because the
 point it makes — that the trailer undercounts — is unchanged.
 

@@ -136,12 +136,12 @@ These are also yours, and none of them belong to the scoring passes:
 
 | | where |
 |---|---|
-| The six audit rulings (`RULING: [ ]`) | `packet/audit-note.md` |
-| `FRICTIONAL.md` reflections — two sections marked *Ashwin, pending* | `FRICTIONAL.md` |
-| Premortem confirmation | `docs/PREMORTEM.md` |
+| The six audit rulings (`RULING: [ ]`) | `packet/audit-note.md` §2 — **done 2026-12-19**, and the Gap Account signed off in §5 |
+| `FRICTIONAL.md` reflections | `FRICTIONAL.md` — **both written 2026-12-19** |
+| Premortem confirmation | `packet/premortem.md` §6 — **done 2026-12-19**. *(This row named `docs/PREMORTEM.md`, which has never existed; corrected 2026-12-19.)* |
 | The stranger run | `STRANGER-RUN.md` — not yet performed |
 | Fresh approval and sandbox release | `docs/SANDBOX-RELEASE.md` |
-| Ship / narrow / defer / stop | `SIGNOFF.md` |
+| Ship / narrow / defer / stop | `packet/transfer-reflection.md` §3 — **decided 2026-12-19: NARROW**. `SIGNOFF.md` is a separate, still-unsigned draft |
 | Authorising the held-out split | G8, `eval/FREEZE-CHECKLIST.md` |
 
 ---

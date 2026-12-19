@@ -99,7 +99,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **626 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **627 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | `SIGNOFF.md` awaits review | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3 | ✅ **NARROW**, 2026-12-19, with reasons and five conditions that would change it |
@@ -118,16 +118,23 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 
 ## B. Frictional — 25 points
 
+**Refreshed 2026-12-19, after R5.** The five rows below are the generic Frictional rubric; the
+final project scores this category on **four** criteria worth 8 / 8 / 5 / 4, and
+[`FRICTIONAL.md`](../FRICTIONAL.md) carries an index mapping each of the four to where it is
+answered.
+
 | Criterion | Evidence | Status |
 |---|---|---|
-| your attempts | [`FRICTIONAL.md`](../FRICTIONAL.md) | ⚠️ two sections marked *Ashwin, pending* 👤 |
-| friction and response, not invented | same | 👤 |
-| human and AI contributions | same + [`SOURCES.md`](../SOURCES.md) | ⚠️ |
-| learning and uncertainty | same | 👤 |
-| traceable to commits, prompts, tests | dated entries; **44 commits** | ⚠️ |
+| your attempts (8) | [`FRICTIONAL.md`](../FRICTIONAL.md) — nine dated entries, 2026-12-14 to 2026-12-19 | ✅ every one an unsuccessful attempt or a correction |
+| friction and response, not invented (part of 8) | same | ✅ the friction is dated and reproducible; nothing invented |
+| human and AI contributions (5) | *What I took from Claude, and what I did not* + [`SOURCES.md`](../SOURCES.md) | ✅ written 2026-12-19 in Ashwin's words, six decisions with commits beside them |
+| learning and uncertainty (part of 8) | *What I would do differently*, plus *What is still unresolved, as of 2026-12-19* | ✅ seven changes, each matched to done / retrofitted / not started |
+| traceable to commits, prompts, tests (4) | dated entries; **21 commit hashes checked against `git log`**; **69 commits** touching this directory | ✅ |
 
-**Claude must not write these.** An earlier attempt to draft first-person entries in Ashwin's
-voice was blocked, correctly, and is recorded in `SOURCES.md`.
+**Claude did not write the two reflective sections.** An earlier attempt to draft first-person
+entries in Ashwin's voice was blocked, correctly, and is recorded in `SOURCES.md`. What Claude
+added beside them on 2026-12-19 is an evidence table and a done/not-done table, both labelled as
+not his words.
 
 ---
 
