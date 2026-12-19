@@ -178,7 +178,9 @@ where this project stands:
 | able to explain any line | 👤 yours |
 | `SOURCES.md` names what Claude contributed | ⚠️ needs the item-7 update |
 | third-party licences | ⚠️ Python is stdlib-only; the web app has npm dependencies that are not yet listed |
-| **frontend/backend integration** | ⚠️ see §G — four defects found and fixed on 2026-12-19, one class still unguarded |
+| **frontend/backend integration** | ✅ see §F — five findings, three now pinned by tests, two operational and documented in the README |
+| **live service integration** | ✅ Docker, Postgres, Redis, Spring Boot, the worker and all five faults run 2026-12-19; three defects found and fixed — [`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md) |
+| **the service has no tests of its own** | ⚠️ `service/src/test` is empty; the three fixes are pinned at source level only, by [`tests/test_service_live_defects.py`](../tests/test_service_live_defects.py) |
 
 ---
 
@@ -206,24 +208,36 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 ## G. What is left, in order
 
+**Done since the last pass:**
+
+| | Item | Evidence |
+|---|---|---|
+| ✅ | the `demo-integration` walkthrough replaced with a verified one | `README.md` § Running it; three commands, three exit codes |
+| ✅ | README + packet reconciled with the implementation | commit *Reconcile the README and the packet…* |
+| ✅ | clean-clone verification into a temp directory | [`STRANGER-RUN.md`](../STRANGER-RUN.md) Appendix |
+| ✅ | five-minute demo plan | [`docs/DEMO-SCRIPT.md`](DEMO-SCRIPT.md) |
+| ✅ | stranger-run handoff | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §3a, with three traps deliberately withheld |
+| ✅ | the independent review's patch, reviewed and integrated | commit *Integrate the independent review's reporting patch…* |
+| ✅ | the live service: Docker, Postgres, Redis, Spring Boot, worker, five faults | [`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md) |
+| ✅ | the Playwright suite the review could not launch | 68 passed |
+
+**Still open:**
+
 | # | Item | Owner |
 |---|---|---|
 | G1 | verify the five deliberate failure cases individually — expected, observed, evidence | Claude |
-| G2 | replace the `demo-integration` walkthrough in `README.md` with a verified one | Claude |
-| G3 | reconcile README + the ten packet docs with the implementation | Claude |
-| G4 | clean-clone verification into a temp directory, including I4 and I5 above | Claude |
-| G5 | "what changed since the October pitch and why" | Claude drafts facts, 👤 you own the reasons |
-| G6 | `SOURCES.md`: contribution boundaries, npm licences | Claude |
-| G7 | packaging checklist, five-minute demo plan, stranger-run instructions | Claude |
-| G8 | **held-out claim support — 11 claims, pass 1, ground truth closed** | 👤 in progress |
-| G9 | **held-out diagnosis verdicts — 5 awaiting you** (4 in A, 1 in B) | 👤 after G8 |
-| G10 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
-| G11 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
-| G12 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
-| G13 | **ship / narrow / defer / stop** | 👤 |
-| G14 | **the recording** | 👤 |
-| G15 | **the stranger run** | 👤 |
-| G16 | **push, and the Canvas submission with the commit hash** | 👤 |
+| G2 | "what changed since the October pitch and why" | Claude drafts facts, 👤 you own the reasons |
+| G3 | `SOURCES.md`: contribution boundaries, npm licences | Claude |
+| G4 | the Canvas packaging checklist (the ZIP, the recording checksum, the commit hash) | Claude drafts, 👤 submits |
+| G5 | **held-out claim support — 11 claims, pass 1, ground truth closed** | 👤 batch 1 of 3 is in front of you |
+| G6 | **held-out diagnosis verdicts — 5 awaiting you** (4 in A, 1 in B) | 👤 after G5 |
+| G7 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
+| G8 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
+| G9 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
+| G10 | **ship / narrow / defer / stop** | 👤 |
+| G11 | **the recording** | 👤 walkthrough written, every command in it verified |
+| G12 | **the stranger run** | 👤 handoff written |
+| G13 | **push, and the Canvas submission with the commit hash** | 👤 |
 
 ---
 
@@ -231,15 +245,17 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 | Band | Points | At risk | Why |
 |---|---|---|---|
-| A1 working system | 40 | low | everything demonstrable except fresh-clone on another machine |
+| A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
 | A2 evaluation | 30 | low–medium | held-out ran clean; the per-case failure write-up (G1) and the two human passes (G8, G9) are the remainder |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (G10) left |
 | A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist and the ship/narrow/defer/stop decision is unmade — both yours |
-| A6 demo + stranger run | 15 | **high** | neither the recording nor the stranger run exists |
+| A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
 | B Frictional | 25 | **high** | two sections pending in your voice; Claude must not write them |
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
 
-The three Claude-owned items that move the most: **G1** (A2), **G2/G3** (A5 and C), **G4** (A6
-and A1). Everything in the high-risk rows above is 👤 and cannot be done for you.
+The Claude-owned item that still moves points is **G1**, the per-case write-up of the five
+deliberate failures, which sits under A2. G2, G3 and G4 are tidying. Everything in the high-risk
+rows above is 👤 and cannot be done for you — and of those, the two that cost the most for the
+least effort are **the recording** and **the push**.

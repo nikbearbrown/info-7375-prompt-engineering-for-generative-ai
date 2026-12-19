@@ -2,7 +2,7 @@
 
 Ashwin Thankachan · INFO 7375 · TraceCase.
 
-## Status: NOT YET PERFORMED, as of 2026-12-16
+## Status: NOT YET PERFORMED, as of 2026-12-19
 
 No stranger has run this project. This file exists because three documents already link to it and
 because the protocol below is what I will hand to whoever does it — not to stand in for a run that has
@@ -51,15 +51,54 @@ the stuck time is the data.
 | 4 | Run the agent on one fault scenario | one command |
 | 5 | Run `python3 scripts/claimcheck.py` | one command |
 | 6 | Build the service with `./mvnw -q -DskipTests package` | downloads Maven on first run |
-| 7 | Bring the service up with `./scripts/service-up.sh` | **needs Docker running** |
-| 8 | Install Ollama, pull `qwen2.5:7b`, make one live call | ~5 GB download |
-| 9 | Drive the gate: `show`, then `approve`, then `release` | needs a real terminal |
+| 7 | Start the console: `python3 -m api.server --port 8787 &` then `npm --prefix web install && npm --prefix web run dev` | needs Node; first install downloads packages |
+| 8 | Bring the service up with `./scripts/service-up.sh` | **needs Docker running**; see the port warning below |
+| 9 | Run one fault recipe from `service/README.md` | needs step 8 |
+| 10 | Install Ollama, pull `qwen2.5:7b`, make one live call | ~5 GB download |
+| 11 | Drive the gate: `show`, then `approve`, then `release` | needs a real terminal |
 
-Steps 1–5 need no network, no key, no daemon. Steps 6–9 are where I expect it to break.
+Steps 1–6 need no network, no key, no daemon. Steps 7–11 are where I expect it to break.
+
+**Updated 2026-12-19.** Steps 7, 8 and 9 were impossible when this table was written — Docker was
+not running on the build machine and the console did not exist. All three have since been run
+here; whether a *stranger* can run them from the README is exactly the open question.
 
 **What I record for each step:** the time it took, the exact error text if any, what they tried next,
 and whether they recovered without me. A step they completed by guessing correctly is not a step the
 README explained.
+
+## 3a. The handoff — what to send them
+
+Copy this, and nothing else. Resist adding help: the help you add is the documentation gap you are
+trying to measure.
+
+> Hi — I need someone who has not seen this project to try running it and tell me where it goes
+> wrong. It should take about 45 minutes. Please do not ask me anything while you are doing it;
+> if you have to ask, that is the finding.
+>
+> 1. Clone the repository and open `fall-2026/ashwin-t/final-project/README.md`.
+> 2. Work down the "Running it" section in order. Stop when you are stuck for more than two
+>    minutes, write down what you expected and what happened, and move to the next command.
+> 3. Then try `docs/DEMO-SCRIPT.md`, which is the five-minute tour.
+> 4. Send me: how long each step took, the exact error text where there was one, every point you
+>    wanted to ask me something, and anything you had to guess.
+>
+> You need Python 3.12 or newer and, for the later steps, Node 20+, Docker and about 6 GB free.
+> No API key. No account. The first six steps work with the network off.
+
+**Three things I already know will bite, which I am deliberately NOT telling them in advance** —
+whether they find these from the README alone is the test:
+
+| | The trap | Where the README covers it |
+|---|---|---|
+| 1 | `curl 127.0.0.1:5173` returns nothing while `localhost:5173` works. Vite binds IPv6 only. | README § Running it, the `localhost` note |
+| 2 | The adapter on 8787 does not reload. Edit `api/` and the console silently serves the old code. | same note |
+| 3 | `docker compose up` publishes Postgres on **5432**, and the service defaults to `localhost:5432`. On a machine that already runs its own Postgres, taking the defaults connects the demo service to somebody's real database and runs `ddl-auto: update` against it. Both `POSTGRES_PORT` and `POSTGRES_URL` have to be overridden together. | `docs/LIVE-SERVICE-VERIFICATION.md` § How it was run |
+
+Trap 3 is the serious one. If the stranger hits it, that is a documentation defect in
+`service/README.md`, not a mistake they made.
+
+---
 
 ## 4. What happened
 
@@ -82,3 +121,32 @@ wrote them**, and no amount of care substitutes for that.
 
 If it comes to the fallback, this file will say so plainly in §4 rather than describing a self-test in
 language that could be mistaken for a stranger run.
+
+---
+
+## Appendix — the clean-clone check, which is not a stranger run
+
+Recorded here so that §4 stays empty until a person fills it. **This was run by Claude Code on
+2026-12-19, on the build machine, by someone who already knows the repository.** It is evidence
+that the offline path works from a fresh clone and evidence of nothing else — in particular it
+says nothing about whether the instructions are clear, which is the only thing a stranger run
+measures.
+
+```
+git clone --no-hardlinks <repo> /tmp/cleanclone
+cd /tmp/cleanclone/fall-2026/ashwin-t/final-project
+```
+
+| Command | Result |
+|---|---|
+| `python3 -m unittest` | `Ran 1015 tests` · `OK` |
+| `python3 scripts/verify_suite.py` | `OK (2 invocations, floor 200)` |
+| `python3 scripts/claimcheck.py` | `486 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |
+| `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | exit `0`, 8 evidence records, `pr-0001` |
+| `python3 -m agent tools --call rm_rf --args '{}'` | exit `2`, refused, allow-list named |
+| `python3 -m agent.gate show dev-stale-cache-01-live-06` | exit `0`, grounded proposal |
+| `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds` |
+
+No network, no API key, no daemon, no model. Steps 7 onward in §3 were not attempted from the
+clone.
