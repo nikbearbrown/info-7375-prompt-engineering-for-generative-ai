@@ -447,18 +447,45 @@ The `reason` values a refusal can carry, all grepped from the source:
 `not_confirmed` ([agent/gate.py:556](../agent/gate.py)),
 `fingerprint_changed` ([agent/gate.py:695](../agent/gate.py)).
 
-The single line in the committed log is a `show`
-([evidence/approvals/gate-log.jsonl](../evidence/approvals/gate-log.jsonl)):
+**Updated 2026-12-19.** This section read, until 2026-12-19:
 
-```
-{"at": "2026-12-14T16:45:25Z", "event": "show", "run_id": "demo-integration",
- "proposal_id": "pr-0001", "fingerprint": "3cb9bb24...", ...
- "deploys_seen": ["dp-0001", "dp-0002", "dp-0003"],
- "evidence_cited": ["ev-0003", "ev-0004", "ev-0006", "ev-0007", "ev-0008"],
- "window_expires_at": "2026-12-14T17:15:25Z"}
-```
+> The single line in the committed log is a `show`
+> ([evidence/approvals/gate-log.jsonl](../evidence/approvals/gate-log.jsonl)):
+>
+> ```
+> {"at": "2026-12-14T16:45:25Z", "event": "show", "run_id": "demo-integration",
+>  "proposal_id": "pr-0001", "fingerprint": "3cb9bb24...", ...
+>  "deploys_seen": ["dp-0001", "dp-0002", "dp-0003"],
+>  "evidence_cited": ["ev-0003", "ev-0004", "ev-0006", "ev-0007", "ev-0008"],
+>  "window_expires_at": "2026-12-14T17:15:25Z"}
+> ```
+>
+> That window closed on 2026-12-14 at 17:15:25Z. Nobody approved inside it.
 
-That window closed on 2026-12-14 at 17:15:25Z. Nobody approved inside it.
+That first line is still there, still the first line, and that window did close unused. But the
+log is no longer one line. It holds **30 entries**, and the count is not a count of human reviews.
+
+### Who wrote the 30
+
+| | entries | how it is known |
+|---|---|---|
+| Not a person — fixed-clock test runs (C-012) | 4 | their timestamps go **backwards** relative to the entry before, which is a property of the bytes, so [api/provenance.py](../api/provenance.py) finds them with no outside knowledge |
+| Not a person — a tool in real time (C-025) | 7 | **nothing in the bytes says so.** Claude Code ran the README's gate walkthrough on 2026-12-19 against the real evidence tree. The seven are listed by hand in [gate-log-provenance.json](../evidence/approvals/gate-log-provenance.json) |
+| Nothing is known against them | 19 | reported as `total_genuine` by `/api/gate-log` |
+
+The honest statement is the uncomfortable one: **the gate log does not record who drove it.** It
+records what was asked of the gate and what the gate answered. `19` is the number of entries with
+no evidence of being machine-driven, not the number of times a person reviewed a proposal.
+
+The one exception is structural. **No `approve` has ever been produced by anything but a person**,
+and none can be: `agent/gate.py` refuses with `not_a_tty` when stdin is not a terminal
+([agent/gate.py:474](../agent/gate.py)). Entry 21 — Ashwin, 2026-12-17 — is the only `approve` in
+the file. Four of the seven tool-written entries are refusals carrying `not_a_tty` or
+`approval_spent`, which is the gate declining to be a person.
+
+Nothing has been deleted. All 30 entries are on disk, all 30 are in `counts_all`, and the flagged
+ones render in the console with their annotation visible. A log that gets tidied when its contents
+are inconvenient is worth nothing.
 
 ---
 

@@ -32,7 +32,7 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **permission policy enforced in code** | [`agent/policy.py`](../agent/policy.py); a name off the list exits 2; `python3 -m agent tools` prints the allow-list | ✅ |
 | **memory or state** | the run folder is the state: `evidence.json`, `claims.json`, `steps.json`, `manifest.json`, and the snapshot of `logs/ traces/ deploys/` | ✅ |
 | a **stop condition that is not "the model said it was done"** | budgets and the checker; `supported` still requires every citation to resolve | ✅ |
-| **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3 | ⚠️ never executed on a second machine — see F4 below and G6 |
+| **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3 | ⚠️ never executed on a second machine — see F4 below and **Gap Account G6** in [`packet/audit-note.md`](../packet/audit-note.md) |
 | **tests** | **1,008**, `python3 -m unittest`; floor checked externally by `scripts/verify_suite.py`; clean under `-W error::DeprecationWarning` on Python 3.12 and 3.15 | ✅ |
 
 **Gaps:** the fresh-clone claim has only ever been exercised on this Mac.
@@ -48,7 +48,7 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **honest statement of what the sample can and cannot show** | [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md) limitations, 7 items | ✅ |
 | **claims no stronger than the evidence** | three numbers never merged; `unscored` is 0 in every arm of every scored report; a test fails the build on a headline percentage | ✅ |
 | **both human passes closed** | **35 of 35 applicable claims labelled, 30 of 30 applicable verdicts recorded**, by Ashwin against the frozen rubric; `python3 scripts/scoring_progress.py` prints it | ✅ |
-| **the result, reported whatever it is** | [`eval/FINAL-RESULTS.md`](../eval/FINAL-RESULTS.md): citation validity 35/35, claim support 2 of 11 on held-out, **diagnosis accuracy 0 of 14 on held-out**, and in experiment B **the baseline beat the agent 1–0 on both splits** | ✅ reported, not buried |
+| **the result, reported whatever it is** | [`eval/FINAL-RESULTS.md`](../eval/FINAL-RESULTS.md): citation validity **35 of 35 Claim records / 92 of 92 references**, claim support 2 of 11 on held-out, **diagnosis accuracy 0 of 14 on held-out** broken out by how each was decided; the experiment B baseline ends one ahead on each split — **one discordant scenario, exact McNemar p = 1.00**, reported as no demonstrated benefit rather than as baseline superiority | ✅ reported, not buried, and not overstated in either direction |
 
 **Gaps:** two of the four reports are still **not reportable as clean**: dev A and held-out A,
 because all 18 experiment A baseline runs truncated at the 8192 context ceiling and produced
@@ -92,7 +92,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | **caught by an independent check** | release refused `fingerprint_changed`, then `approval_spent` on retry | ✅ |
 | **recovered with review** | [`docs/CONTROLLED-FAILURE-RECOVERY.md`](CONTROLLED-FAILURE-RECOVERY.md); Ashwin performed the recovery himself | ✅ |
 | **audit note** with findings judged by you | [`packet/audit-note.md`](../packet/audit-note.md) §2 | ✅ **all six ruled in your own words, 2026-12-19**; F6 classified a preventive correction |
-| **Gap Account** | §4, G1–G6 | ⚠️ needs your sign-off on what you are claiming not to know 👤 |
+| **Gap Account** | [`packet/audit-note.md`](../packet/audit-note.md) §4, items G1–G6 | ⚠️ needs your sign-off on what you are claiming not to know 👤 |
 
 ### A5. Packet integrity and the decision — 15 points
 
@@ -222,6 +222,12 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 ## G. What is left, in order
 
+> **Two different `G` series exist in this project and they are not the same list.**
+> `packet/audit-note.md` §4 numbers the **Gap Account** G1–G6 — things nobody can rule out. The
+> open items below used to continue that numbering from G7, which read as if they were more Gap
+> Account entries. They are not, so they are **R1–R7** ("remaining"). Any `G<n>` anywhere in this
+> repository means the Gap Account.
+
 **Done since the last pass:**
 
 | | Item | Evidence |
@@ -250,13 +256,13 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 | # | Item | Owner |
 |---|---|---|
-| G7 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
-| G8 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
-| G9 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
-| G10 | **ship / narrow / defer / stop** | 👤 |
-| G11 | **the recording** | 👤 walkthrough written, every command in it verified |
-| G12 | **the stranger run** | 👤 handoff written |
-| G13 | **push, and the Canvas submission with the commit hash** | 👤 |
+| R1 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
+| R2 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
+| R3 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
+| R4 | **ship / narrow / defer / stop** | 👤 |
+| R5 | **the recording** | 👤 walkthrough written, every command in it verified |
+| R6 | **the stranger run** | 👤 handoff written |
+| R7 | **push, and the Canvas submission with the commit hash** | 👤 |
 
 ---
 
@@ -265,15 +271,19 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 | Band | Points | At risk | Why |
 |---|---|---|---|
 | A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
-| A2 evaluation | 30 | low | held-out ran clean, the five deliberate failures are written up individually; **the two human passes are the remainder** |
+| A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that two of four reports are not `reportable_as_clean` and experiment A has no baseline |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
-| A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (G10) left |
-| A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist and the ship/narrow/defer/stop decision is unmade — both yours |
+| A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (**R1**) left |
+| A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist (**R2**) and ship/narrow/defer/stop is unmade (**R4**) — both yours |
 | A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
 | B Frictional | 25 | **high** | two sections pending in your voice; Claude must not write them |
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
 
-Both remaining Claude items are blocked on your two scoring passes. **Everything in the
-high-risk rows above is 👤**, and of those the two that cost the most for the least effort are
-**the recording** and **the push**.
+**Nothing on this checklist is now blocked on Claude.** Both scoring passes closed on
+2026-12-19 and every item that was waiting on them is done: the scored reports (C-027), the two
+held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
+reconciled to the final numbers.
+
+**Everything remaining is 👤** — R1 through R7. Of those, the two that cost the most for the
+least effort are **the recording** (R5) and **the push** (R7).

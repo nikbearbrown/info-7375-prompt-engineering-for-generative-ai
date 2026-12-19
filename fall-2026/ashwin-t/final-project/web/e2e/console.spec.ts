@@ -409,10 +409,22 @@ test.describe("evaluation", () => {
     expect(data.chosen_experiment).toBeTruthy();
     expect(data.chosen_because).toMatch(/never combined/);
 
-    // "frozen" was added when C-023 corrected companions appeared beside the
-    // frozen reports; the count must exclude companions.
-    await expect(page.getByText(/one of \d+ frozen reports/)).toBeVisible();
+    // The subtitle counts each version separately. It used to read "one of N
+    // frozen reports and M corrections", which once scored reports existed
+    // reported them as corrections -- lumping a human scoring pass in with a
+    // C-023 repair. It must name the total and break out frozen.
+    await expect(page.getByText(/one of \d+ reports/)).toBeVisible();
+    await expect(page.getByText(/\d+ frozen/)).toBeVisible();
     await expect(page.getByText(/never combined/)).toBeVisible();
+
+    // Whatever versions exist on disk must each be named, and a version that
+    // does not exist must not be invented.
+    const versions: string[] = data.versions_present;
+    const subtitle = await page.locator("header, h1, p").allTextContents();
+    const joined = subtitle.join(" ");
+    if (versions.includes("corrected")) expect(joined).toContain("C-023 corrected");
+    if (versions.includes("scored")) expect(joined).toContain("scored");
+    if (!versions.includes("scored")) expect(joined).not.toContain(" scored)");
   });
 
   test("an unscored number is never rendered as a zero", async ({ page }) => {

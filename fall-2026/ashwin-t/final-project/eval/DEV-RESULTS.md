@@ -1,12 +1,21 @@
 # Development split: what the two experiments produced
 
 **Generated 2026-12-18 from `results/dev-A.json` and `results/dev-B.json`.** Development split
-only — eleven scenarios. The held-out split has not been run and will not be until the freeze
-checklist is complete and Ashwin authorises it.
+only — eleven scenarios.
+
+> **Header corrected 2026-12-19.** It read: *"The held-out split has not been run and will not be
+> until the freeze checklist is complete and Ashwin authorises it"* and *"nobody has done them
+> yet"*. Both were true on 2026-12-18 and are now false. The held-out split ran on 2026-12-18
+> after the freeze, and **both human passes closed on 2026-12-19 — 35 of 35 claims, 30 of 30
+> diagnosis verdicts**. The held-out numbers are in
+> [FINAL-RESULTS.md](FINAL-RESULTS.md); this document remains the development split only.
+>
+> The tables below are regenerated from the **scored** reports where a figure changed, and the
+> dev split's human passes had already closed on 2026-12-18, so nothing in them moved.
 
 **One number here is computed by code: citation validity.** Claim support and diagnosis accuracy
-are a person's job against the frozen rubric, and nobody has done them yet. They are reported as
-`unscored`, which is not a zero and is not a pass. Nothing below says the agent "won".
+are a person's job against the frozen rubric. Nothing below says the agent "won" — on this split
+it got **1 of 22** diagnoses right.
 
 ---
 

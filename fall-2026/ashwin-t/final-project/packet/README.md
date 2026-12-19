@@ -20,10 +20,9 @@ python3 scripts/claimcheck.py      # from the project root
 ```
 
 `claimcheck` opens every link in every document, including the ones on this page, and names the ones
-that do not resolve. A document listed below as missing will appear in its output as a broken link,
-with this file and the line number. That is the intended behaviour: the index links to all ten
-whether or not they exist, so that the gap is visible in a tool's output rather than hidden by an
-omission.
+that do not resolve. When a document did not exist, this index linked to it anyway so the gap showed
+up in a tool's output rather than being hidden by an omission. **All ten now exist**, and
+`claimcheck` reports 0 broken links across the repository.
 
 ---
 
@@ -31,7 +30,7 @@ omission.
 
 | # | Document | What it contains | Present |
 |---|---|---|---|
-| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | **not written yet** |
+| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | yes (draft, needs Ashwin's confirmation of §1 and §6) |
 | 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and the fact that no code enforces those labels. | yes |
 | 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — three read-only tools, a write surface confined to `evidence/` and `results/`, and the one place a network call could happen. | yes |
 | 4 | [plan.md](plan.md) | The plan of operation: the steps from a run folder to an authorised action, the evidence on each edge, every stop path, every refusal path, and where the plan has not been exercised. | yes |
@@ -40,12 +39,29 @@ omission.
 | 7 | [evidence.md](evidence.md) | For each claim the project makes about itself: the command that demonstrates it and what that command actually printed on 2026-12-16, failures included. | yes |
 | 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a section listing what was not run at all. | yes |
 | 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach. | yes (draft, needs Ashwin's rulings) |
-| 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | **not written yet** |
+| 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | yes (§1–§2 written; **§3, the ship / narrow / defer / stop decision, is deliberately blank — Ashwin's**) |
 
-**Two of the ten do not exist: 1 (brief) and 10 (transfer-reflection).** They are linked above
-anyway, so `claimcheck` reports them as broken links from this file rather than letting an omission
-hide them. Nothing in this repository pretends they are written, and no document that does exist
-should be read as standing in for one that does not.
+**Updated 2026-12-19.** This paragraph read, until that date:
+
+> **Two of the ten do not exist: 1 (brief) and 10 (transfer-reflection).** They are linked above
+> anyway, so `claimcheck` reports them as broken links from this file rather than letting an
+> omission hide them. Nothing in this repository pretends they are written, and no document that
+> does exist should be read as standing in for one that does not.
+
+**All ten documents now exist.** The sentence above was true when written and became false without
+anyone updating it — an index that understates its own packet is the same class of error as one
+that overstates it, and it was found in a documentation audit on 2026-12-19, not by a tool.
+
+What is still outstanding is narrower and is Ashwin's, not Claude's:
+
+| Document | Outstanding |
+|---|---|
+| 1 `brief.md` | drafted by Claude from `MY-WORDS.md` and the November film brief; §1 framing and §6 judgement need confirming in his own words |
+| 6 `premortem.md` | drafted; needs his sign-off |
+| 9 `audit-note.md` | all six findings ruled by him; **§4 Gap Account still needs his sign-off** |
+| 10 `transfer-reflection.md` | §3 **ship / narrow / defer / stop** is blank and stays blank until he writes it |
+
+No document that exists should be read as standing in for a judgement that has not been made.
 
 ---
 

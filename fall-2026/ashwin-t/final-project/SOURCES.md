@@ -28,7 +28,7 @@ directory. I did not type most of them.
 - The evaluation harness, the single-prompt baseline, the MS-1 selection rule
   implementation (`eval/harness.py`, `eval/baseline.py`).
 - The React console (`web/`) and the read-only API (`api/`).
-- The test suite — **1,015 tests**.
+- The test suite — **1,044 tests**.
 - The scripts in `scripts/`, including the ones that check this project's own
   claims (`claimcheck.py`, `verify_suite.py`, `verify_freeze.py`,
   `citation_ladder.py`, `scoring_progress.py`).

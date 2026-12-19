@@ -8,7 +8,8 @@ traces and deploy history, and proposes exactly one fix. It releases nothing: a 
 that specific proposal, and if any byte underneath the approval changes before release, the release
 is refused and a fresh approval is required.
 
-The packet is in **[packet/](packet/README.md)** — ten documents indexed, eight of them written.
+The packet is in **[packet/](packet/README.md)** — **all ten documents written**; four still
+carry a judgement that is Ashwin's to make, listed in the index.
 
 ---
 
@@ -139,7 +140,7 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 | Command | Result |
 |---|---|
 | `python3 -m unittest` | `Ran 1044 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
-| `python3 scripts/claimcheck.py` | `520 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 scripts/claimcheck.py` | `528 links checked, 0 broken; 13 expected files, 0 missing` |
 | `python3 scripts/make_scored_reports.py --check` | `4 of 4 scored reports up to date` |
 | `python3 scripts/scoring_progress.py` | `35 of 35 claims scored` · `30 of 30 runs judged` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
@@ -177,7 +178,7 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the run that day reported **427 links checked, 0 broken**; the current run reports **520**. They were left broken rather than
+and the run that day reported **427 links checked, 0 broken**; the current run reports **528**. They were left broken rather than
 unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,
@@ -244,13 +245,20 @@ Three more limits that matter as much as the Docker one:
   on 2026-12-16. It then read "11 claims and 5 verdicts … are still unjudged"; that was true until
   2026-12-19.*
 - **The result is that the agent diagnosed nothing correctly on the held-out split.** 0 of 7 in
-  experiment A and 0 of 7 in experiment B. Every citation it made resolves to the bytes it names
-  — 35 of 35 — and 2 of 11 held-out claims were fully supported by what they cited. **In
-  experiment B, the only experiment whose baseline survived truncation, the single-prompt baseline
-  scored 1 correct against the agent's 0, on both splits.** Experiment A has no baseline
-  comparison at all: all 18 of its baseline runs hit the token ceiling and produced no parseable
-  diagnosis. Scoring being complete is not the same as a comparison being clean, and two of the
-  four reports are still `reportable_as_clean: false` for that reason.
+  experiment A and 0 of 7 in experiment B. Those fourteen runs are not fourteen wrong answers:
+  **five** were substantive diagnoses a person judged wrong, **four** were counted wrong by rule
+  (two confident answers where the evidence supports none, three abstentions where it does),
+  **two** produced nothing, and **two** were correct abstentions. Every citation it made resolves
+  to the bytes it names — **35 of 35 Claim records, 92 of 92 individual references** — and 2 of
+  11 held-out claims were fully supported by what they cited.
+- **In experiment B the baseline ended one diagnosis ahead on each split, and that is one
+  scenario each time.** `queue-backlog-01` on dev and `queue-backlog-02` on held-out. Exact
+  McNemar, two-sided, **p = 1.00** on both: it does not establish that a single prompt is better
+  than the agent. What it does show is an absence of demonstrated benefit — the agent never once
+  beat the baseline on a scenario the baseline got wrong. Samples are 11 and 7. Experiment A has
+  no baseline comparison at all: all 18 of its baseline runs hit the token ceiling. Scoring being
+  complete is not the same as a comparison being clean, and two of the four reports are still
+  `reportable_as_clean: false`. Full detail in [eval/FINAL-RESULTS.md](eval/FINAL-RESULTS.md).
 - **One approval has been granted, by a person at a terminal, and then spent.** `ap-0001` was
   approved, refused on a changed fingerprint, and refused again after the evidence was restored —
   the three events are in `evidence/approvals/gate-log.jsonl`. *This item used to read "No approval

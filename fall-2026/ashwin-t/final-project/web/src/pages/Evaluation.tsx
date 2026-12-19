@@ -126,9 +126,18 @@ export function Evaluation() {
 
   return (
     <>
+      {/* "N frozen reports and M corrections" was written when the only two
+          versions were frozen and corrected. With scored reports on disk it
+          read "8 corrections", lumping the human-scored ones in with the
+          C-023 repairs -- two different things. Counted per version now. */}
       <PageHeader title="Evaluation" subtitle={
-        <>Split {report.split} · experiment {report.experiment} · one of {frozenReports.length} frozen reports
-          and {rows.length - frozenReports.length} corrections, never combined.</>} />
+        <>Split {report.split} · experiment {report.experiment} · one of {rows.length} reports
+          {" "}({frozenReports.length} frozen
+          {rows.filter((r) => r.version === "corrected").length > 0 &&
+            <>, {rows.filter((r) => r.version === "corrected").length} C-023 corrected</>}
+          {rows.filter((r) => r.version === "scored").length > 0 &&
+            <>, {rows.filter((r) => r.version === "scored").length} scored</>}
+          ), never combined.</>} />
       <div className="grid gap-3 px-6 pt-5 sm:grid-cols-3">
         {picker("Split", "split")}{picker("Experiment", "experiment")}{picker("Version", "version")}
       </div>

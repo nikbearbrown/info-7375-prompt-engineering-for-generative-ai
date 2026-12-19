@@ -8,13 +8,19 @@ Every command here was run on 2026-12-19 and the output quoted is what came back
 behaves differently on the day, say so on camera rather than cutting — that is the whole posture
 of this project.
 
+**It fits, with 64 seconds of slack.** The narration below is **236 seconds** at 150 words a
+minute; the rest of the five minutes is typing, command output and pauses. Per beat:
+24s / 12s / 76s / 80s / 28s / 16s. The gate beat and the console beat are the two that will run
+long if you ad-lib — the others have room. If you overrun, cut the second half of the
+`change-demo` beat, not the result.
+
 ---
 
 ## Before you hit record
 
 ```bash
 python3 scripts/verify_freeze.py        # UNCHANGED
-python3 -m unittest                     # 1015 tests, OK
+python3 -m unittest                     # 1044 tests, OK
 python3 -m api.server --port 8787 &     # the read-only adapter
 npm --prefix web run dev                # the console on 5173
 ```
@@ -127,64 +133,61 @@ python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null
 
 ---
 
-## 3:00 — 4:10 · The console, and the three numbers
+## 3:00 — 4:20 · The console, the three numbers, and the result
+
+*Rewritten 2026-12-19 once both scoring passes closed. It previously described eleven unscored
+claims, five outstanding verdicts and eight reports; all three are now wrong.*
 
 Browser. **Overview** first — scroll to **Not measured** and leave it on screen:
 
-> What this project does not know gets the same space as what it does. Eleven claims and five
-> diagnosis verdicts on the held-out split have no human label. The harness calls that
-> `unscored`, and unscored is not a pass.
+> What this project doesn't know gets the same space as what it does. Both human passes closed
+> today — 35 of 35 claims, 30 of 30 verdicts. Held-out still reads `partial`, and that's not an
+> oversight: experiment A's baseline truncated on all seven runs, so there's no comparison to
+> make.
 
-**Evaluation** next. Change the Split selector to **Held-out**:
+**Evaluation** next. Split → **Held-out**. Then **Version**: **Corrected · C-023** (point at the
+model-call count going 108 → 42), then **Scored**, then back to **Frozen original**.
 
-> Eight reports behind these three dropdowns: two splits, two experiments, and for each a frozen
-> original and a corrected companion.
+> Twelve reports: two splits, two experiments, three versions each. The harness is frozen, so
+> two reporting defects I found in it were fixed in a companion file, never in place. The frozen
+> original still says what it said on the eighteenth. The scored one is the same runs again — no
+> model re-ran; a person judged them.
 
-Point at the amber banner.
+Then the three number panels. **Say the result out loud. Do not soften it.**
 
-> The harness is inside the freeze, so two reporting defects I found in it could not be fixed in
-> place. They are corrected in a separate file, and the console tells you which of the two you
-> are reading. A corrected companion is always written *after* the report it corrects, so the
-> obvious rule — show the newest — would have shown corrections under the frozen report's name
-> every time. That was caught before it shipped.
-
-Switch **Version** to **Corrected · C-023**, point at the agent model call count changing from
-108 to 42, and switch back.
-
-Then the three number panels:
-
-> Citation validity: computed, 8 of 8. Claim support: hatched, no digit, because no person has
-> judged these yet. Diagnosis accuracy: the same. Averaging the three would give me one
-> impressive figure that means nothing.
+> Citation validity, computed: 35 of 35 claim records, 92 references, every one resolving to the
+> bytes it names. Claim support, judged by me: 2 of 11 on held-out. Diagnosis accuracy, judged by
+> me: **zero of fourteen.**
+>
+> Five of those were real answers I marked wrong. Four were wrong by rule, two produced nothing,
+> and two were correct abstentions. And on two scenarios the plain single-prompt baseline named a
+> cause the agent didn't, while the reverse never happened. One scenario each — it proves nothing
+> statistically, and the tools still bought no visible advantage.
 
 ---
 
-## 4:10 — 4:50 · The failure that was predicted, and the one that was not
+## 4:20 — 4:45 · The failure that was predicted, and the one that was not
 
 ```bash
 python3 -m tracecase change-demo
 ```
 
-> I predicted this failure in `packet/premortem.md` before the system existed: a person approves
-> fix A, the evidence under it changes, and the release goes out against something nobody looked
-> at. It is caught, and you just saw it caught.
+> I predicted this in `packet/premortem.md` before the system existed: a person approves fix A,
+> the evidence changes, and the release goes out against something nobody looked at. Caught.
 
 Then the honest half:
 
-> What I did not predict: hashing the cited evidence was not enough, because a deploy that
-> nothing cited could still change the world. That is contract change C-001 and the deploy list
-> is in the fingerprint because of it.
->
-> And on 2026-12-19 I started the demo service for the first time — Docker had never been
-> running — and found three defects in it, including a fault that could not fire at all. Six
-> findings in the audit note, every one of them ruled by me.
+> What I didn't predict: hashing the cited evidence wasn't enough, because an uncited deploy
+> still changes the world. That's C-001. And when I first started the demo service I found three
+> defects in it — six audit findings, every one ruled by me.
 
 ---
 
-## 4:50 — 5:00 · Close
+## 4:45 — 5:00 · Close
 
-> Three numbers, never merged. One computed, two judged by a person, and the ones nobody has
-> judged are reported as absent rather than as zero. That is the whole thing.
+> The agent didn't work. Every number saying so is in the repo, the console and the README —
+> because a system built to stop you shipping an unverified claim is worthless if I exempt my
+> own results from it.
 
 ---
 

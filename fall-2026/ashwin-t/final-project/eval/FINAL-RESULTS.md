@@ -53,14 +53,48 @@ unanswerable scenario is the right answer and must never be averaged with a wron
 | held-out A (7) | **0 correct**, 5 incorrect, 1 abstained-correct, 1 no_answer | 7 parse_failure |
 | held-out B (7) | **0 correct**, 2 incorrect, 3 abstained-incorrect, 1 abstained-correct, 1 no_answer | **1 correct**, 5 incorrect, 1 abstained-correct |
 
-### Read this before quoting any of it
+### The held-out result, stated precisely
 
-**The agent got zero diagnoses right on the held-out split, in both experiments.** One correct
-diagnosis in twenty-two dev runs and none in fourteen held-out runs. That is the result.
+"Zero correct out of fourteen" is true and it is too blunt to be useful, because those fourteen
+runs failed in four different ways and only some of them were judged by a person. The breakdown:
 
-**In experiment B the baseline beat the agent on both splits**, 1–0 on dev and 1–0 on held-out.
-The baseline is a single prompt with the evidence pasted in and no tools, no citation checking and
-no gate. On the one axis where they can be compared under the same rules, it did not do worse.
+| What the agent actually did | runs | who decided | outcome |
+|---|---|---|---|
+| gave a substantive diagnosis on an answerable scenario | **5** | **a person**, against `true_cause` | 0 correct, 5 incorrect |
+| gave a confident diagnosis on an `answerable: false` scenario | 2 | code, rubric **D4** | incorrect |
+| abstained on an answerable scenario | 3 | code | incorrect |
+| abstained on an `answerable: false` scenario | **2** | code | **correct — this is the right answer** |
+| produced no parseable diagnosis at all | 2 | code | `no_answer` |
+| | **14** | | |
+
+So: **a person judged five held-out diagnoses and none was right.** Four more were counted wrong
+mechanically — two for answering confidently where the evidence cannot support any answer, three
+for abstaining where it can — and two produced nothing. Two runs got it right by abstaining when
+abstention was correct, and those are not failures.
+
+The same breakdown for dev: **1 correct of 22**, the one being `dev-bad-config-deploy-01-a1`.
+
+### The baseline comparison, which is one scenario and is not statistically established
+
+In experiment B — the only experiment whose baseline survived truncation — the baseline ended
+with one more correct diagnosis than the agent on each split. **That is one discordant scenario
+per split, and it does not establish that the baseline is better.**
+
+| | n | agent correct only | baseline correct only | both | neither | exact McNemar, two-sided |
+|---|---|---|---|---|---|---|
+| dev B | 11 | 0 | 1 (`queue-backlog-01`) | 0 | 10 | **p = 1.00** |
+| held-out B | 7 | 0 | 1 (`queue-backlog-02`) | 1 | 5 | **p = 1.00** |
+
+With a single discordant pair, the exact test cannot distinguish this from chance at any
+conventional threshold, and nothing here licenses "the baseline outperformed the agent". What the
+data does support is narrower and still worth saying: **on two scenarios the single-prompt
+baseline named a cause the agent did not, and on no scenario did the reverse happen.** The agent
+never once beat the baseline on a scenario the baseline got wrong. That is an absence of
+demonstrated benefit from the tools, the citation checking and the loop — not a demonstrated
+deficit.
+
+Sample sizes are 11 and 7. Nothing in this document should be read as a measurement of how these
+two approaches compare in general.
 
 **Experiment A has no baseline comparison at all.** All eighteen experiment A baseline runs — 11
 dev, 7 held-out — hit the 8192-token input ceiling and produced no parseable diagnosis
@@ -94,7 +128,25 @@ abstained or produced no answer more often. Fewer claims is not better claims.
 
 ## Citation validity — the one number computed by code
 
-| | verified | total | runs with checker |
+### What the unit is, because 35 and 92 are both true
+
+`citation_validity.claims_total` counts **Claim records**, not references. One claim may cite
+several evidence records, and `checker.verify()` takes the **worst** status among them — a claim
+with four good cites and one broken one is `broken`. So "35 of 35 verified" means *35 Claim
+records, every one of which had every reference resolve*.
+
+| unit | count | how it was counted |
+|---|---|---|
+| **Claim records** scored | **35** | `sum(citation_validity.claims_total)` over the four scored reports |
+| **individual citation references** inside them | **92** | `sum(len(claim.cited_evidence))` over the same 35 claims in `eval/labels/` |
+| distinct `(run, evidence_id)` pairs | 90 | the same 92, deduplicated — two claims cite a record their own run already cited |
+
+Both numbers are independently reproducible from `eval/labels/` and the scored reports; they were
+counted separately and cross-checked against each other. **The headline is 35 of 35 Claim
+records, which is 92 of 92 references resolving.** Quoting 92 as the claim count, or 35 as the
+reference count, would overstate one and understate the other.
+
+| | Claim records verified | of | runs with checker |
 |---|---|---|---|
 | dev A | 18 | 18 | 11 of 11 |
 | dev B | 6 | 6 | 11 of 11 |
@@ -147,13 +199,34 @@ Experiment B also changes **two** variables against A, not one: `num_ctx` 8192 �
 matched evidence subset (`eval/SELECTION-RULE.md`) which for about half the catalogue is a sampled
 view that may remove the answer. B's higher abstention rate cannot be attributed to context size.
 
+### The matched-evidence premise does not hold on all eleven dev scenarios (C-020.3)
+
+Experiment B's whole claim is that both arms read the same bytes. On **`slow-query-01`** they did
+not: the baseline prompt was trimmed by our own budget, 380 characters of 54,398 (**0.70%**). One
+scenario, a fraction of a percent, and it is still a different input.
+
+So the dev B numbers above are **eleven-run descriptive results**, not a matched comparison. The
+matched comparison is the **ten fully comparable scenarios**, reported separately in
+[eval/DEV-RESULTS.md](DEV-RESULTS.md) as C-020.3 requires. Removing `slow-query-01` moves exactly
+one figure — agent `insufficient_evidence` 4 → 3 — and both arms failed on that scenario anyway,
+so the conclusion does not turn on it. The distinction is kept because a premise that holds on ten
+of eleven scenarios is not a premise that holds.
+
+The held-out split is not affected: no held-out baseline prompt was trimmed.
+
 ---
 
 ## Honest summary in one paragraph
 
-Citation validity is 35 of 35 across both splits: everything the agent cited was really there.
-Claim support is 2 of 11 on held-out: what it cited rarely established what it said. Diagnosis
-accuracy is 0 of 14 on held-out, and in the one experiment where a baseline survived to be
-compared, the baseline did better. The gate refused every release it was asked for and has never
-produced an approval without a person at a terminal. The machinery for not lying about a result
-works; the thing being measured did not work.
+Citation validity is **35 of 35 Claim records**, which is 92 of 92 individual references:
+everything the agent cited was really there. Claim support is **2 of 11** on held-out — what it
+cited rarely established what it said, and eight of the nine failures were the same rule, R5.
+Diagnosis accuracy is **0 of 14** on held-out, of which five were substantive answers a person
+judged wrong, four were counted wrong mechanically, two produced nothing, and two were correct
+abstentions. In experiment B the baseline ended one ahead on each split — **one discordant
+scenario each time, exact McNemar p = 1.00**, which establishes nothing except that the tools,
+the citation checking and the loop bought no visible advantage on a sample of 11 and 7.
+
+The gate refused every release it was asked for and has never produced an approval without a
+person at a terminal. The machinery for not lying about a result works. The thing being measured
+did not.
