@@ -4,8 +4,8 @@
   "scenario_id": "stale-cache-03",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T20:04:46Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -50,9 +50,9 @@
           "content": "{\"ts\": \"2026-11-09T08:30:20Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The cited logs establish multiple HTTP 400 errors, but no deployment record or logging starter update timestamp is cited to establish that they occurred afterward."
     }
   ],
   "diagnosis_text": "Validation failure in request body after logging starter update",

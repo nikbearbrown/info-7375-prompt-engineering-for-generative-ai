@@ -4,8 +4,8 @@
   "scenario_id": "slow-query-03",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T20:04:46Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -41,9 +41,9 @@
           "content": "{\"attrs\":{\"db.blocking_pid\":41822,\"db.blocking_statement\":\"update inventory set unit_cost = ? where sku = ?\",\"db.statement\":\"update inventory set reserved = reserved + ? where sku = ?\",\"db.wait_event\":\"Lock:transactionid\",\"service\":\"api\"},\"duration_ms\":8123,\"name\":\"db.query\",\"parent_id\":\"81f27415\",\"span_id\":\"e5bf014c\",\"start\":\"2026-11-16T01:57:36Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The validation failure occurred at 01:32:57 and the database query started at 01:57:36. The 24-minute and 39-second gap does not establish the claimed timing alignment."
     },
     {
       "claim_id": "cl-002",
@@ -68,9 +68,9 @@
           "content": "{\"attrs\":{\"db.blocking_pid\":41822,\"db.blocking_statement\":\"update inventory set unit_cost = ? where sku = ?\",\"db.statement\":\"update inventory set reserved = reserved + ? where sku = ?\",\"db.wait_event\":\"Lock:transactionid\",\"service\":\"api\"},\"duration_ms\":8123,\"name\":\"db.query\",\"parent_id\":\"81f27415\",\"span_id\":\"e5bf014c\",\"start\":\"2026-11-16T01:57:36Z\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "supported",
+      "rule_applied": "R3",
+      "note": "Both spans share the same trace ID, and the database query's parent_id matches the POST request's span ID. The query duration of 8123 ms is explicitly recorded."
     }
   ],
   "diagnosis_text": "a recent deploy to the 'api' service may have introduced a database query bottleneck",

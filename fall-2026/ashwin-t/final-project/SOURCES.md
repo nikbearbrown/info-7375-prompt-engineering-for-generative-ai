@@ -53,6 +53,31 @@ blocked, correctly, and not repeated.
 | **Ship / narrow / defer / stop** | `SIGNOFF.md` |
 | **Authorising the held-out run, and the freeze** | mine |
 
+### Three roles, kept apart
+
+Three different things touched this project's assessment, and conflating any two of them would
+misrepresent who decided what. They are listed here in order of how much authority each has,
+which is: none, none, and all.
+
+| | Role | What it may produce | What it may **never** produce |
+|---|---|---|---|
+| **1** | **Claude Code — transcription and clerical work.** Printed claims and cited bytes, waited, wrote down my words. | label files, with my text copied in unchanged | a `support_label`, a `rule_applied`, a `diagnosis_verdict`, or a suggestion of any of them |
+| **2** | **An external AI-assisted acceptance review**, 2026-12-19, from a separate clone. | *recommendations about the system* — a patch, test observations, a verdict of "partial acceptance" on the reporting surfaces | any scoring judgement. It produced **no** `support_label`, **no** `rule_applied` and **no** `diagnosis_verdict`, and its own document records the held-out human judgements as pending |
+| **3** | **Me.** | every label, every rule, every note, every diagnosis verdict, every audit ruling, and the decision about which of role 2's recommendations were adopted | — |
+
+The distinction between roles 1 and 2 matters because both are AI and they did opposite kinds of
+work. Role 1 was deliberately prevented from forming an opinion about the evaluation. Role 2 was
+*asked* for opinions — but about the console, the reporting and the test surfaces, never about
+whether a claim is supported or a diagnosis is right. **No assessment of the agent's output in
+this repository originates anywhere but with me.**
+
+Role 2's recommendations were not adopted wholesale. Of its patch, four bug fixes, a structural
+validator, a report selector and two environment overrides were taken; a set of wording changes
+that softened the console's statements about what is unmeasured was refused; and one defect in
+the patch itself — a status that would have read "reported" on scenario coverage alone, over an
+arm that is not reportable — was found and fixed rather than carried. That adoption decision was
+mine, on Claude Code's analysis, and the reasoning is in the commit message.
+
 **How the scoring assistance actually worked, exactly.** The assistant's role in both passes was
 clerical and is worth stating precisely, because "AI-assisted scoring" could mean almost anything:
 

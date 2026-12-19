@@ -44,7 +44,7 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **a held-out set** set aside before tuning | 7 of 18 scenarios, `split: held-out` in [`faults/catalogue.json`](../faults/catalogue.json), written before any run | ✅ |
 | run **after** a freeze | `freeze-1-2026-12-18`, 19 files, [`eval/FREEZE.md`](../eval/FREEZE.md), `scripts/verify_freeze.py` | ✅ |
 | held-out actually run | attempt 1 lost to system sleep ([`eval/HELD-OUT-ATTEMPT-1.md`](../eval/HELD-OUT-ATTEMPT-1.md), preserved in full); **attempt 2 clean — 0 s asleep, 42 live calls, 0 failed calls** — [`results/held-out-A.json`](../results/held-out-A.json), [`results/held-out-B.json`](../results/held-out-B.json) | ✅ both attempts reported separately |
-| **at least five deliberate failure cases** | `deliberate_failure: true` on `bad-config-deploy-02`, `exhausted-connection-pool-02`, `stale-cache-02` (dev) and `queue-backlog-02`, `slow-query-02` (held-out); all five have now run | ⚠️ 5 declared and run; **individual expected-vs-observed write-up still outstanding** |
+| **at least five deliberate failure cases** | [`docs/DELIBERATE-FAILURES.md`](DELIBERATE-FAILURES.md) — each one's trap, expected behaviour, observed behaviour, evidence. Of the three judged: **all four agent diagnoses `incorrect`, every citation verified**; one of the three decoys actually caught the agent, and both baselines took theirs whole | ✅ three complete; the two held-out cases finish when the claim-support pass closes |
 | **honest statement of what the sample can and cannot show** | [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md) limitations, 7 items | ✅ |
 | **claims no stronger than the evidence** | three numbers never merged; `unscored` is 0 in every arm; a test fails the build on a headline percentage | ✅ |
 
@@ -87,7 +87,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
 | **whose links hold** | `python3 scripts/claimcheck.py` — **471 links, 0 broken**; 62 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | no `SIGNOFF.md` exists | ❌ 👤 |
-| **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ⚠️ needs the update in item 7 |
+| **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) | ❌ 👤 the decision is yours |
 
 ### A6. The demo and the stranger run — 15 points
@@ -176,8 +176,8 @@ where this project stands:
 | every mock-up and seeded run labelled | ✅ the replay transcript says so in its own `note` |
 | **no real data** — synthetic and a fictional persona | ✅ gate evidence uses "Priya Raman, on-call engineer" |
 | able to explain any line | 👤 yours |
-| `SOURCES.md` names what Claude contributed | ⚠️ needs the item-7 update |
-| third-party licences | ⚠️ Python is stdlib-only; the web app has npm dependencies that are not yet listed |
+| `SOURCES.md` names what Claude contributed | ✅ three roles kept apart: Claude's transcription, the external AI-assisted review's recommendations, and Ashwin's decisions |
+| third-party licences | ✅ [`SOURCES.md`](../SOURCES.md) §3 — every direct npm package with version and licence (16 MIT, 2 Apache-2.0, 1 ISC, 2 OFL-1.1), the Java side, the container images, and a note that transitive deps are not audited |
 | **frontend/backend integration** | ✅ see §F — five findings, three now pinned by tests, two operational and documented in the README |
 | **live service integration** | ✅ Docker, Postgres, Redis, Spring Boot, the worker and all five faults run 2026-12-19; three defects found and fixed — [`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md) |
 | **the service has no tests of its own** | ⚠️ `service/src/test` is empty; the three fixes are pinned at source level only, by [`tests/test_service_live_defects.py`](../tests/test_service_live_defects.py) |
@@ -220,17 +220,20 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 | ✅ | the independent review's patch, reviewed and integrated | commit *Integrate the independent review's reporting patch…* |
 | ✅ | the live service: Docker, Postgres, Redis, Spring Boot, worker, five faults | [`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md) |
 | ✅ | the Playwright suite the review could not launch | 68 passed |
+| ✅ | the five deliberate failure cases, individually | [`docs/DELIBERATE-FAILURES.md`](DELIBERATE-FAILURES.md) |
+| ✅ | `SOURCES.md`: scoring protocol, review assistance, every licence | [`SOURCES.md`](../SOURCES.md) §1 and §3 |
+| ✅ | held-out claim support, batches 1 and 2 | 8 of 11 labelled, transcribed verbatim and read back |
+| ✅ | what changed since the October pitch | [`docs/PITCH-DELTA.md`](PITCH-DELTA.md) |
+| ✅ | the Canvas packaging checklist | [`docs/PACKAGING.md`](PACKAGING.md) |
 
 **Still open:**
 
 | # | Item | Owner |
 |---|---|---|
-| G1 | verify the five deliberate failure cases individually — expected, observed, evidence | Claude |
-| G2 | "what changed since the October pitch and why" | Claude drafts facts, 👤 you own the reasons |
-| G3 | `SOURCES.md`: contribution boundaries, npm licences | Claude |
-| G4 | the Canvas packaging checklist (the ZIP, the recording checksum, the commit hash) | Claude drafts, 👤 submits |
-| G5 | **held-out claim support — 11 claims, pass 1, ground truth closed** | 👤 batch 1 of 3 is in front of you |
-| G6 | **held-out diagnosis verdicts — 5 awaiting you** (4 in A, 1 in B) | 👤 after G5 |
+| G1 | finish the two held-out deliberate-failure cases | Claude, once G3 closes |
+| G2 | the scored reports, written **beside** the frozen originals and their companions, never over them | Claude, once G3 and G4 close |
+| G3 | **held-out claim support — 3 of 11 left**, batch 3 is in front of you | 👤 |
+| G4 | **held-out diagnosis verdicts — 5 awaiting you** (4 in A, 1 in B) | 👤 after G3 |
 | G7 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
 | G8 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
 | G9 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
@@ -255,7 +258,6 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
 
-The Claude-owned item that still moves points is **G1**, the per-case write-up of the five
-deliberate failures, which sits under A2. G2, G3 and G4 are tidying. Everything in the high-risk
-rows above is 👤 and cannot be done for you — and of those, the two that cost the most for the
-least effort are **the recording** and **the push**.
+Both remaining Claude items are blocked on your two scoring passes. **Everything in the
+high-risk rows above is 👤**, and of those the two that cost the most for the least effort are
+**the recording** and **the push**.

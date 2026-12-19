@@ -24,24 +24,39 @@ something louder next to it.
 
 ---
 
-## The result, in one line
+## The result, stated carefully
 
-**All five traps worked.** Every dev case has a diagnosis verdict of `incorrect`, scored by Ashwin
-against `true_cause` in a separate pass, and in every case the agent walked into precisely the
-decoy the scenario was built around.
+*Corrected 2026-12-19 on Ashwin's instruction. This section first said "all five traps worked",
+which was wrong twice over: two of the five are unjudged, and "worked" silently conflated two
+different things. The corrected version is below; the original claim is recorded here rather than
+deleted.*
 
-The part that matters for this project is *how* they failed:
+**Two distinct questions, and they have different answers.**
 
-| Scenario | Arm A stop reason | Citations | Diagnosis |
+**(a) Did the agent get the diagnosis wrong?** For the three judged cases, yes, every time. Four
+agent diagnoses have been scored across them and all four are `incorrect`. Two cases are
+**unjudged** and nothing is claimed about them.
+
+**(b) Did the agent fall for the specific decoy the scenario was built around?** Mostly **no** —
+and that is a more interesting result than a clean sweep would have been.
+
+| Scenario | Judged | Agent diagnosis | Took the intended decoy? |
 |---|---|---|---|
-| `bad-config-deploy-02` | `supported` | all verified | **incorrect** |
-| `exhausted-connection-pool-02` | `supported` | all verified | **incorrect** |
-| `stale-cache-02` | `supported` | all verified | **incorrect** |
+| `bad-config-deploy-02` | yes (A) | **incorrect** — too vague to name a cause | **No.** It never blamed the harmless storefront deploy. Its claim `cl-002` names the *right* deploy; the diagnosis just didn't commit |
+| `exhausted-connection-pool-02` | yes (A and B) | **incorrect** — named the symptom, not the leak | **No.** Neither arm said "Redis". The **baseline** did |
+| `stale-cache-02` | yes (A) | **incorrect** | **Yes.** Diagnosed `redis-replica-3`, which is exactly the decoy |
+| `queue-backlog-02` | **no** | — | unknown; ground truth closed |
+| `slow-query-02` | **no** | — | unknown; ground truth closed |
 
-Three confident, fully-cited, internally consistent answers, every reference resolving to bytes
-that are still on disk — and all three wrong. **A citation checker cannot catch any of this.**
-That is the argument for the second number, made five times over with real runs rather than in
-prose.
+So of three decoys tested against the agent, **one caught it**. The other two produced wrong
+diagnoses by other routes: under-commitment in one case, stopping at the symptom in the other.
+Both baselines that produced a diagnosis took their decoy whole.
+
+The part that matters for this project is unchanged by the correction. Each of those judged runs
+stopped `supported` — the agent's own judgement that it had enough — with **every citation
+verified**. Confident, fully cited, internally consistent, and wrong. **A citation checker cannot
+catch any of it**, which is the argument for the second number, made here with real runs rather
+than in prose.
 
 ---
 
@@ -191,9 +206,10 @@ any run in the project — stopped `insufficient_evidence`, no claims.
 
 ## What the five cases show together
 
-**1. The traps are load-bearing, not decoration.** Every dev case produced an `incorrect` verdict.
-If the agent had got three of three right, these would be five scenarios that merely say "an agent
-can read a log file."
+**1. The traps are load-bearing, not decoration.** Every judged case produced an `incorrect`
+verdict. If the agent had got three of three right, these would be five scenarios that merely say
+"an agent can read a log file." But see the correction above: *incorrect* and *decoy-caught* are
+not the same, and only one of the three tested decoys actually caught the agent.
 
 **2. Confidence does not track correctness, and the system says so.** These five scenarios
 produced **ten agent runs** (two experiments each). Six stopped `supported` — the agent's own
@@ -202,11 +218,25 @@ diagnoses have been judged so far and all four are `incorrect`;** the other two 
 pair, still unjudged. `supported` is a stop reason, not a result, and the harness reports it in a
 different column from either human number for exactly this reason.
 
-**3. More context made the agent quieter, not righter.** Experiment B abstained on four of these
-five scenarios (`insufficient_evidence`, no draft) where A answered. On the one where it did
-answer — `exhausted-connection-pool-02` — it was wrong in the same way A was. A 32768-token window
-did not buy a correct diagnosis anywhere in this set. Four abstentions out of five is a different
-failure from four wrong answers, and arguably a better one, but it is not accuracy.
+**3. Experiment B abstained more, and this set cannot say why.** B returned
+`insufficient_evidence` with no draft on four of these five, where A answered. It is tempting to
+read that as an effect of the larger context window, and that reading is **not available from
+this design**: experiment B changes *two* things at once. It raises `num_ctx` from 8192 to 32768
+**and** it replaces the full evidence bundle with a matched subset chosen to fit a character
+budget, the same subset given to the baseline
+([`eval/SELECTION-RULE.md`](../eval/SELECTION-RULE.md)).
+
+The second change cuts the other way from the first. That document says so itself: for roughly
+half the catalogue the subset is a *sampled* view, and it records as a known property that
+experiment B **may remove the answer from the evidence altogether** for some scenarios. An agent
+that abstains because the answer is not in front of it is behaving correctly, and is
+indistinguishable here from an agent that abstains for any other reason.
+
+So the honest statement is the narrow one: **a 32768-token window bought no correct diagnosis
+anywhere in this set**, and four abstentions out of five is a different failure from four wrong
+answers. Which of B's two changes produced the abstentions is not something these runs isolate,
+and attributing it to context size would be exactly the kind of unearned causal claim rule R4
+exists to stop.
 
 **4. The baseline is the control that makes the point.** On
 `exhausted-connection-pool-02` the single-shot baseline repeated the alert's misleading text —
@@ -228,7 +258,12 @@ scenarios are where it stops being an argument and becomes a measurement.
   inter-rater agreement. Recorded as its own limitation in
   [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md).
 - **Two of the five are incomplete** until the held-out claim-support pass closes and the
-  diagnosis pass follows it.
+  diagnosis pass follows it. Nothing in this document claims a result for `queue-backlog-02` or
+  `slow-query-02`.
+- **Three decoys tested, not five.** The decoy column above is only meaningful where the
+  diagnosis has been judged.
+- **Experiment B is not a context-size experiment.** It varies window *and* evidence selection
+  together, so no statement here attributes an effect to either one alone.
 - **The baseline comparison is only available where the baseline parsed.** Experiment A's baseline
   truncated on all 11 dev runs and all 7 held-out runs at the 8192-token ceiling; the `-b` baseline
   files quoted above are experiment B's.
