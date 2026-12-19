@@ -99,7 +99,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **583 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **596 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | `SIGNOFF.md` awaits review | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) | ❌ 👤 the decision is yours |

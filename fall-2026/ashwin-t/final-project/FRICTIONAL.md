@@ -284,6 +284,10 @@ yet could show that. C-018.
 
 ## Still unresolved, as of 2026-12-17
 
+*Preserved exactly as written on 2026-12-17. Four of these bullets are no longer true and one
+of them was already wrong on the day it was written; the reconciliation immediately below says
+which, and why none of them were edited here.*
+
 - No live evaluation has run yet. Development scenarios first, then prompts, model config, scoring rules
   and code are frozen, then the seven held-out cases. Nothing may be tuned after the freeze.
 - Two live runs so far, both failed, both preserved. Neither tested the agent's reasoning; both failed
@@ -303,6 +307,106 @@ yet could show that. C-018.
   last deploy" naming the wrong deploy passed every automated check there is.
 - Release re-checks the fingerprint but not action groundedness, so a service that vanishes between
   approval and release is not covered by any version.
+
+---
+
+## 2026-12-19 — factual reconciliation of the list above
+
+**Nothing above this line was edited.** The list dated 2026-12-17 is left exactly as it was written,
+including the parts of it that are now wrong, because a progress list that gets quietly rewritten when
+the work moves is not a record. This section is the correction, assembled by Claude Code on 2026-12-19
+from commits, command output and the files named. Every claim in it points at something in the
+repository that can be checked. **No reflection in this section is Ashwin's**; his two sections are
+below and are still his to write.
+
+### The four bullets that are no longer true
+
+| the bullet, as written 2026-12-17 | status on 2026-12-19 | where to check |
+|---|---|---|
+| "No live evaluation has run yet." | **Done.** Both splits, both arms, both experiments, under `freeze-1-2026-12-18`. Four reports: `results/{dev,held-out}-{A,B}-scored.json`. Both human passes closed — 35 of 35 claims, 30 of 30 verdicts. | [eval/FINAL-RESULTS.md](eval/FINAL-RESULTS.md), commit `4dc4eb32`; `python3 scripts/scoring_progress.py` |
+| "Two live runs so far, both failed." | **61 run folders** are now on disk under `evidence/runs/`; 60 record `model_adapter: "ollama"`. The two failures named above are still among them, preserved and still reported. | `ls evidence/runs \| wc -l`; `eval/RUN-MANIFEST.json` |
+| "Every Redis path and the worker role have never executed — no Redis on the build machine." | **Executed 2026-12-19.** Postgres and Redis in containers, API and worker on the host, all five fault recipes exercised. The run found three defects in the service, all fixed. Re-run a second time on isolated ports (`55432`, `56379`) after the review patch. | [docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFICATION.md), commits `74873909` and `6ba5799b` |
+| "Release re-checks the fingerprint but not action groundedness, so a service that vanishes between approval and release is not covered by any version." | **Was already false when the list was written.** C-008 put the re-grounding into `gate.release` on 2026-12-16, commit `000bdcbe` — a day before this list is dated. The bullet is a statement of the *gap* that survived into the list after the gap was closed. The second half of the sentence is still true and is the reason the check exists: no fingerprint version covers a vanished service. | `agent/gate.py` line 1124 (`stage="release"`); `tests/test_gate.py::ReleaseRegroundingTests` — two tests, one of which demonstrates that the fingerprint alone would not have caught it |
+
+### The bullets that still stand, unchanged
+
+- A citation to an evidence record the agent collected but was never shown in any prompt still passes
+  the checker. Declared in C-010, not fixed, and `agent/checker.py` is inside the freeze.
+- The agent collected `ev-0057` and did not cite it, and read no `warn` lines at all. Still untested
+  whether that is a prompt problem, a tool-surface problem or a 7B problem.
+- Nothing in the project checks a diagnosis *sentence* against the action it justifies. "The last
+  deploy" naming the wrong deploy still passes every automated check there is.
+
+### The record, event by event
+
+Thirteen episodes, each with what happened, who found it, what changed and where to verify it. Eight
+of them are the project's own thesis — a claim that looked supported and was not — landing on the
+project's own paperwork.
+
+| # | episode | found by | what changed | commit · test · command |
+|---|---|---|---|---|
+| 1 | **A suite that ran zero tests and printed `OK`.** `tests/__init__.py` was missing on 2026-12-14; the command the contract tells a reader to type checked nothing and exited 0. A guard was added — and Ashwin's reviewer pointed out that the guard lived inside the suite it protects, so it could not fire for the one cause that had actually happened. | the gap by a cross-module check; the guard's flaw by Ashwin's independent reviewer | An **external verifier outside the suite**: `scripts/verify_suite.py` runs the suite as a subprocess, reads the count out of the real output, and fails on zero, missing or below a floor of 200. Its docstring records, in Ashwin's words, that a floor of 200 against 1,047 tests is weak: *"would still allow a substantial reduction."* The ratchet is deliberately deferred until after the held-out run. | `a9fd8000` · `tests/test_suite_is_discoverable.py` · `python3 scripts/verify_suite.py` → OK, 2 invocations, 1047 bare + 1047 discover |
+| 2 | **A predictions table composed after the fact.** Claude drafted `packet/audit-note.md` with four items headed *"Predictions, written before the critique"*, formatted as prediction-versus-outcome. No such record existed; they were written by a model that had already read the findings. | Ashwin's independent reviewer, before submission | Relabelled as retrospective observations, the false framing described in audit-note §1 rather than deleted, nothing backdated. Predictions are now committed on their own *before* the review they describe. | `a9fd8000`; [MY-WORDS.md](MY-WORDS.md) at `8cc9816c` is the first pre-registered set |
+| 3 | **The agent proposed reverting a deploy that does not exist.** `dp-0007`, in a scenario containing `dp-0001`–`dp-0003`. The gate built a complete, fingerprinted proposal for it with all four citations verified. Every component was correct within its own terms; nothing had ever asked whether the thing being acted on exists. | Ashwin's reviewer, reading `evidence/runs/demo-integration` | C-004 added an existence check in the gate. The refusal names the target, every source searched, and what each source does contain — including `dp-0002`, the real cause. The run is preserved, not deleted. | `a9fd8000` · [evidence/runs/demo-integration/FAILED-RUN.md](evidence/runs/demo-integration/FAILED-RUN.md) · C-004 |
+| 4 | **The citation placeholder.** `agent/loop.py` initialised every Claim with `citation_status: "missing"` — not a neutral default but one of the three verdicts §2.2 reserves for the checker. `claims.json` read four `missing` for a run whose four citations all verify, and the harness reported **0 of 4 verified**. Quoting the evaluation would have published a citation-validity figure produced by a placeholder rather than by any check. | the packet-evidence workstream, 2026-12-16, after the harness and the checker disagreed about the same run | C-005: the loop writes `null`, the harness treats `null` as unchecked and runs the checker itself, and neither may treat absence as a pass. | `983a0798` · C-005 · round-trip test loop → checker → harness |
+| 5 | **Release-time target validation.** C-004 had put the existence check in `gate.show` only. A deploy that disappears moves `world_version`; a **service** that disappears moves nothing, so the gate would have released an action aimed at something no longer there. Ashwin's ruling: *"I want the target validated again at release. If it disappears or becomes invalid, refuse release and require fresh approval."* He also drew the narrower line on type-matching: *"A rollback should reference an actual deployment ID. Whether rolling back that deployment is the correct decision remains my responsibility."* | Ashwin, ruling on a gap the gate/checker workstream reported | C-008. `gate.release` re-runs the groundedness check against live state after the fingerprint comparison; refusal exits 2 and says a fresh approval is required, not that the run can be retried. Change 2 **reverses** part of C-004, and the two entries say so to each other. | `000bdcbe` · `tests/test_gate.py::ReleaseRegroundingTests` |
+| 6 | **Inference latency that was actually a sleeping laptop.** Two separate write-ups attributed machine sleep to model performance: first a "68.3 min → 43.6 s" improvement that compared the wrong run against a wall clock containing an hour of sleep, then a held-out report claiming "a median of 1022 seconds per model call" and a "42× slowdown", blamed on CPU contention from an unrelated automation. 1022 s was wall clock divided by call count — it averaged calls that completed with calls that never did, and reported the quotient as a latency. | Ashwin, both times: *"Verify the timings and correct any comparisons. Separate machine sleep from actual inference performance."* | Every instrumented run records per-call latency, so sleep and inference can be told apart instead of guessed at. The honest figure is ~7 min of inference down to ~2, about **3.4×**, not 95×. `pmset -g log` showed the Mac entering Clamshell Sleep and cycling thirteen times; successful calls ran at a **23.51 s median**, slightly faster than development. | C-011 at `166b893d`, corrected in `17fa5f6a`; `58a63b92` · [evidence/timing/call-timeout-experiment.md](evidence/timing/call-timeout-experiment.md) · [eval/HELD-OUT-ATTEMPT-1.md](eval/HELD-OUT-ATTEMPT-1.md) |
+| 7 | **The first held-out attempt, and a complete rerun.** 2026-12-18, 14:59–19:56. The machine was asleep for 93% of the run; nine calls raised `DeadlineExceeded` with recorded durations up to 1012 s against a 240 s deadline. The run is invalid as a measurement of the agent. | Ashwin | The attempt is committed untouched in `a61e925e`, **before any rerun procedure existed**, and reported in full. The rerun was complete, not selective: no scenario was retried on its own, nothing was tuned, and there was no third attempt. Attempt 2 is clean — 0 s asleep, 42 live calls, 0 failed calls. | `a61e925e` then `2c0ecd35` · [eval/HELD-OUT-ATTEMPT-1.md](eval/HELD-OUT-ATTEMPT-1.md) · [eval/RUN-POLICY.md](eval/RUN-POLICY.md) RM-1 at `4382061a` · freeze `b2fa1420` |
+| 8 | **Restoring the evidence restored the authorization.** After the planted change was reverted byte for byte and the fingerprint returned to its approved value, `fingerprint_changed` was no longer true — and the gate had to refuse on a different ground or not at all. | Ashwin, at his own terminal: *"Once the system detects a change after approval, I want that approval to remain invalid even if the original evidence is restored. Otherwise, the requirement for fresh human review could be bypassed."* | C-015: a mismatch spends the approval **permanently**, derived from the append-only log rather than stored. Gate-log entry 23 refuses with `approval_spent`, naming entry 22's timestamp as what killed it. C-018 then fixed the console, which had described every spent approval as *"The evidence moved after approval"* — true for as long as the state was unreachable, false from 01:37:57Z onward. | `95e3a33a` (C-015), `143b42b0` (C-018) · [docs/CONTROLLED-FAILURE-RECOVERY.md](docs/CONTROLLED-FAILURE-RECOVERY.md) · gate-log entries 21, 22, 23 |
+| 9 | **Four baseline diagnoses nobody was asked to judge.** `results/held-out-B-corrected.json` reported four unscored baseline diagnoses. All four were `answerable: true`, none abstained, each produced a confident diagnosis; under CONTRACT §5 they are judged by the same rule as the agent arm. They were simply never put in front of a person — `--emit-labels` had been run without `--baseline`, so it loaded the **development** baselines and found their labels already present. | Ashwin, reading the report by hand while Claude Code was preparing to declare the passes complete: *"Appendix A requires both arms to be scored under the same rules. Please investigate why these were excluded."* | C-026. Scoring is **manifest-first**: a run named in the manifest with no label file at all is now counted as outstanding rather than invisible. `scripts/scoring_progress.py` prints it. | `dc34f144` · `python3 scripts/scoring_progress.py` → 35 of 35 claims, 30 of 30 verdicts |
+| 10 | **Three numbers, never merged.** Citation validity is computed in code by `agent.checker.verify()`. Claim support is a human judgement against `eval/RUBRIC.md` with the true cause hidden. Diagnosis accuracy is a human judgement against the catalogue's `true_cause`. They are reported separately and the harness has a test that fails the build if a headline percentage appears in its output. | the contract, before any code — and vindicated on `dev-stale-cache-01-live-06`, the first run where keeping them apart changed the verdict: valid citations, supported claims, incomplete diagnosis | The result is poor and is reported as such. Citations: **35 of 35 Claim records verify, 92 references, 0 mismatched**. Claim support, held-out: **2 supported, 3 partial, 6 unsupported**. Diagnosis: **1 correct of 22 dev, 0 of 14 held out** — of which a person judged five and none was right. The baseline ended one ahead on each split; exact McNemar, two-sided, **p = 1.00** on both, one discordant pair each, which establishes nothing. | [eval/FINAL-RESULTS.md](eval/FINAL-RESULTS.md) · [eval/RUBRIC.md](eval/RUBRIC.md) · `4dc4eb32` |
+| 11 | **Seven gate-log entries written by a tool.** Verifying that the README's gate walkthrough prints the exit codes it claims ran `gate evidence`, `gate show` and `gate approve` against the project's **real** evidence tree. Seven entries arrived in the append-only log on 2026-12-19 between 19:21:41Z and 19:22:07Z. No approval was created and none could have been — `gate.py` refuses `not_a_tty`. But `/api/gate-log` had been reporting `total_genuine 26`, and 26 counted a tool as a reviewer. | Claude Code, unprompted, while checking that the API still reported honestly | C-025. Nothing deleted: all 30 entries stay on disk and in `counts_all`. `evidence/approvals/gate-log-provenance.json` names the seven, `api/reader.py` reports the kinds separately, and `total_genuine` went 26 → 19. The honest conclusion is recorded with it: **the gate log cannot tell who drove it.** The only entry whose humanity the mechanism establishes is the single `approve`. Isolation came next — `scripts/gate_sandbox.py` runs every walkthrough on a temporary copy, and the README's commands now point at it. | `2171d87f` (C-025), `08bf611e` (sandbox) · `tests/test_gate_log_integrity.py` · gate-log sha256 `418af619…`, 30 entries, unchanged since |
+| 12 | **Two independent reviews of the frontend and the packet.** The first could not launch Chrome at all and shipped five e2e tests it had verified by hand but never run. The second arrived as a 27-file patch. | external reviewers | Accepted, modified and rejected individually — the factual table is below. | `3ab248c8`, `6ba5799b` |
+| 13 | **Three defects that needed a running stack to see.** `service/README.md` had said since it was written that the containers had never been started, because Docker was not running on the machine that built them; the independent review of 2026-12-19 hit the same wall. Docker runs on this machine, so the stack was started. Fault 1 is the one worth looking at: the API served `27.00` from cache while Postgres held `99.99`, with zero errors, normal latency and every health check green. | Claude Code, running the service for the first time | (1) An idle worker logged an ERROR every two seconds against a healthy Redis — the blocking pop and the Lettuce timeout were both 2 s, so the client won the race; 17 of the first 27 lines of a live `worker.log` were that, in a file the agent reads as evidence. (2) The exhausted-pool fault could not fire: the injected latency was a bare `Thread.sleep` running before any connection was borrowed, and a slow query that holds no connection cannot starve a pool. (3) The bad-config deploy record was written twice, same text, same timestamp, because both processes shared the run folder — a duplicated deploy id is a citation a reader cannot resolve, indistinguishable from the fabrication this system exists to detect. All three fixed, then pinned by **Java integration tests that boot the real app against real Postgres and Redis** — no mocks. Each test was verified by reverting its fix and watching it fail. | `74873909` (defects), `0b87807d` (tests) · `service/src/test/java/edu/neu/tracecase/service/LiveDefectRegressionTest.java` · `cd service && ./mvnw test` → Tests run: 3, Failures: 0, Errors: 0, **Skipped: 0** |
+
+### What was accepted, modified and rejected from Claude and from the reviewers — the factual record
+
+This table is the evidence, not the judgement. **Ashwin's own account is the section below**, and it is
+not written yet.
+
+| proposal | source | outcome |
+|---|---|---|
+| "The agent has no way to discover what the run contained" — add a fourth tool or an inventory | Claude Code, diagnosing the first live model run | **Rejected after checking.** Ashwin read the tools himself: `read_deploys` accepts empty arguments, `query_traces` discovers traces without an id, `read_logs` defaults to `api`. All three already worked. Claude verified this and withdrew the diagnosis. The real defect was a prompt that hid three affordances and an example that taught the model to pass a placeholder. |
+| Mark prediction P-R2 confirmed by the first live run | Claude Code | **Rejected.** P-R2 is about telling similar symptoms apart and knowing when to abstain; a tool-use failure tests neither. **P-R2 stays pending**, and will be scored against the development scenarios or not at all. |
+| Context-window overflow explains both the `noop` steps and the repeated `read_deploys` calls | Claude Code, on `-live-02` | **Measurement accepted, attribution rejected.** Steps 2–4 were already repeats while the prompt held a handful of records. Ashwin asked for the experiment instead of the story: `evidence/context/truncation-experiment.md`, and C-009 now carries a correction saying which of its paragraphs were hypothesis. |
+| C-009 option 2: raise `num_ctx` | Claude Code | **Rejected.** It postpones the overflow and breaks parity with the baseline arm, which is under the same ceiling. Options 1 and 3 taken; option 4 (shrink the sample) rejected — the sample stays at 18. |
+| CONTRACT §6 as literally written: `change-demo` "plants a change in a cited log line inside a copy of the run" | the contract, written months before any run existed | **Modified, and the amendment written down.** The literal sentence is unbuildable without forging an approval record with a real name on it for a decision nobody made. C-013 changes the run itself, copies the pristine original aside, and makes `--restore` byte exact. Writing C-013 took longer than writing the tool. |
+| First frontend review patch: rename "Not measured" to "Coverage and review status"; drop "unscored is not a pass"; replace the concrete admission that experiment A's baseline truncated on every run with "check each experiment for truncation"; delete the docstrings recording why the report is chosen by rule and never by date | external reviewer | **Modified: the functional fixes taken, every softening rejected.** Taken as supplied: the structural report validator, the split/experiment selector, `playwright.config.ts` honouring `TRACECASE_UI`, relative `/api` URLs, the `data?.provenance?.note` crash, `claims.unscored` instead of `claims_total`, real baseline diagnosis counts. One defect in the patch was fixed rather than carried: held-out status read "reported" as soon as both experiments had a run folder, which would have published a clean-sounding state over a comparison that does not hold. |
+| Second review patch (27 files): `scrub_home` regex, "genuine" → "unflagged" across the console, database isolation on ports 55432/56379, portable sanitising, README gate commands via the sandbox, resource cleanup, an unsigned `SIGNOFF.md`, Canvas packaging with the recording | external reviewer | **Accepted, with two stale sub-labels in `Overview.tsx` replaced and the SOURCES.md assistance paragraph restructured.** The patch's claim about how the scoring responses were drafted is marked in `SOURCES.md` for Ashwin to confirm, because the repository cannot verify it either way. `SIGNOFF.md` is an unsigned draft and grants no release authority. |
+| Delete the seven tool-written gate-log entries | the obvious tidy-up | **Rejected.** The log is append-only; a log that gets tidied when its contents are inconvenient is worth nothing. Settled in C-012 and unchanged because the entries are Claude Code's own. |
+
+### Traceability, stated plainly
+
+| what | where |
+|---|---|
+| contract deviations, each with the rejected alternative | [docs/CONTRACT-CHANGES.md](docs/CONTRACT-CHANGES.md), C-001 … C-028 |
+| pre-registered predictions, committed before the review they describe | [MY-WORDS.md](MY-WORDS.md), `8cc9816c` |
+| the frozen system | `eval/freeze.json`, 19 files, `6984cef2b30e…` — `python3 scripts/verify_freeze.py` reports UNCHANGED |
+| every run, including the failures | `evidence/runs/`, 61 folders; `eval/RUN-MANIFEST.json` names which one counts and why each other is excluded |
+| the gate's whole history | `evidence/approvals/gate-log.jsonl`, 30 entries, append-only, 15 `show` · 1 `approve` · 14 `refused` |
+| the suites | `python3 -m unittest -q` → 1047 OK · `cd service && ./mvnw test` → 3 OK, 0 skipped · `cd web && npx vitest run` → 38 · `npx playwright test` → 70, 0 skipped |
+| that the links mean what they say | `python3 scripts/claimcheck.py` → 596 links, 0 broken |
+
+### What is still unresolved, as of 2026-12-19
+
+- **The agent is not good at this.** One correct diagnosis in twenty-two development runs, none in
+  fourteen held-out runs. That is the result, it is reported as the result, and no part of the packet
+  claims otherwise.
+- **The citation/claim/diagnosis gap is the finding, not a defect to be fixed before submission.**
+  Every citation the agent made resolves. Most of the claims built on them are partial or unsupported.
+  Almost none of the diagnoses are right. A system can be perfectly honest about its evidence and still
+  be wrong about what the evidence means.
+- A citation to a record the agent collected but was never shown still passes the checker (C-010).
+- No automated check compares a diagnosis *sentence* against the action it justifies.
+- `verify_suite.py`'s floor of 200 is a collapse detector, not a completeness check. The ratchet —
+  per-module counts, or the count pinned at the freeze — is designed and deliberately not built.
+- P-R2 is unscored and will stay unscored unless it is scored against the development scenarios.
+- The gate log cannot tell who drove it. The provenance file annotates what is known; it does not make
+  the log able to authenticate a person.
+- Whether the `ev-0057` miss and the unread `warn` lines are a prompt problem, a tool-surface problem
+  or a 7B problem is untested.
+
+---
 
 ## What I took from Claude, and what I did not
 
