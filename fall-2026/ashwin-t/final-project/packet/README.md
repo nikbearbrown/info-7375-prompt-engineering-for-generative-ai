@@ -30,7 +30,7 @@ up in a tool's output rather than being hidden by an omission. **All ten now exi
 
 | # | Document | What it contains | Present |
 |---|---|---|---|
-| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | yes (draft, needs Ashwin's confirmation of §1 and §6) |
+| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | yes (**§1 and §6 confirmed by Ashwin 2026-12-19**; his words are §6.1) |
 | 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and the fact that no code enforces those labels. | yes |
 | 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — three read-only tools, a write surface confined to `evidence/` and `results/`, and the local and hosted model endpoints. | yes |
 | 4 | [plan.md](plan.md) | The plan of operation: the steps from a run folder to an authorised action, the evidence on each edge, every stop path, every refusal path, and where the plan has not been exercised. | yes |

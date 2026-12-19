@@ -233,20 +233,59 @@ Ruling: [evidence/controlled-failure/dev-stale-cache-01-live-06/RULING.md](evide
 
 ---
 
+## 2026-12-19 — R1: I confirm the brief, with one refinement
+
+> R1 — Confirmed, with one refinement.
+>
+> Section 1 accurately describes what I set out to build. My objective was to investigate service
+> failures using observable evidence while retaining human control over consequential actions. The
+> investigation is useful, but the ability to challenge a recommendation and refuse an unsafe action
+> is the most important part of TraceCase.
+>
+> Section 6 still reflects the conditions under which I would withdraw the system.
+>
+> I would add that the evaluation has changed what I am willing to trust it with. Zero correct
+> diagnoses across fourteen held-out agent runs and only two fully supported claims out of eleven
+> demonstrate that resolving citations is insufficient to establish diagnostic correctness.
+>
+> I would retain TraceCase for supervised investigation, evidence collection and proposal review. I
+> would withdraw it from autonomous remediation or any environment where an incorrect recommendation
+> could be acted upon without meaningful independent verification.
+>
+> I remain responsible for the final decision.
+
+Recorded in [packet/brief.md](packet/brief.md) §6.1 as well. This is a scope decision, not the
+ship / narrow / defer / stop decision, which is still open at
+[packet/transfer-reflection.md](packet/transfer-reflection.md) §3.
+
+**It is also the first time a prediction in this file was settled by a measurement rather than by an
+argument.** [P-R1](#p-r1--i-trust-the-gate-more-than-the-agent) said I trust the gate more than the
+agent. The held-out set gives that a number: the gate refused everything it should have refused, and
+the agent got **0 of 14** held-out diagnoses right while **35 of 35** of its Claim records cited
+evidence that resolves.
+
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
 Tracked here so they do not get quietly absorbed.
 
+*Status column updated by Claude Code on 2026-12-19 from what is on disk. The rows' wording is
+Ashwin's and is unchanged; only the right-hand column moved, and every "done" below names the file
+that proves it.*
+
 | # | What | Where | Status |
 |---|---|---|---|
-| 1 | Rulings on each review finding: genuine or false positive, with my reason | [packet/audit-note.md](packet/audit-note.md) §2 | pending |
-| 2 | Gap Account sign-off — what I am claiming not to know | [packet/audit-note.md](packet/audit-note.md) §4 | pending |
-| 3 | Human scoring pass: claim support, against the frozen rubric | [eval/RUBRIC.md](eval/RUBRIC.md), labels in `eval/labels/` | pending |
-| 4 | Diagnosis verdicts for each scored run | `eval/labels/` | pending |
-| 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | pending |
-| 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | pending |
-| 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending |
-| 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | pending |
-| 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | pending |
-| 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending |
+| 1 | Rulings on each review finding: genuine or false positive, with my reason | [packet/audit-note.md](packet/audit-note.md) §2 | **done** — F1–F6 ruled in his words |
+| 2 | Gap Account sign-off — what I am claiming not to know | [packet/audit-note.md](packet/audit-note.md) §4 | pending (R3) |
+| 3 | Human scoring pass: claim support, against the frozen rubric | [eval/RUBRIC.md](eval/RUBRIC.md), labels in `eval/labels/` | **done** — 35 of 35 claims |
+| 4 | Diagnosis verdicts for each scored run | `eval/labels/` | **done** — 30 of 30 verdicts |
+| 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | **done** — `ap-0001`, entry 21, 2026-12-17T17:10:24Z, then two refusals driven by hand |
+| 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | pending (R4) |
+| 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending (R6) — an unsigned draft exists and says so |
+| 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | pending (R5) — both sections still read *Ashwin, pending* |
+| 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | pending (R2) |
+| 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
+
+**The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
+list was written.

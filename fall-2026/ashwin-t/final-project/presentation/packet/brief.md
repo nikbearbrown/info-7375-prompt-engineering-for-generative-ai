@@ -4,9 +4,14 @@
 
 **Document 1 of 10.** Ashwin Thankachan · INFO 7375 · final project · 2026-12-16.
 
-> **DRAFT — needs Ashwin's confirmation.** Claude Code drafted this from
-> [MY-WORDS.md](../MY-WORDS.md), the November film's project brief, and the system as built. The
-> framing in §1 and the judgement in §6 are the parts most likely to need rewriting in his own words.
+> **CONFIRMED by Ashwin, 2026-12-19, with one refinement.** His confirmation is recorded verbatim in
+> §6.1 below, including the scope he is now willing to use TraceCase in and the scope he withdraws it
+> from. Nothing in §1 or §6 was rewritten; the refinement is added, not substituted.
+>
+> *The banner this replaced, preserved:* **DRAFT — needs Ashwin's confirmation.** Claude Code drafted
+> this from [MY-WORDS.md](../MY-WORDS.md), the November film's project brief, and the system as built.
+> The framing in §1 and the judgement in §6 are the parts most likely to need rewriting in his own
+> words.
 
 ---
 
@@ -102,6 +107,47 @@ machinery, not about the quality of the answers.
 > have since been scored (§7). The condition the paragraph states is unchanged — it now reaches a
 > measurement that exists: **1 correct diagnosis of 22 on dev, 0 of 14 held out**, and **2 of 11**
 > held-out claims judged supported. The honest claim is still about the machinery.
+
+### 6.1 Ashwin's confirmation, 2026-12-19
+
+Recorded in his own words, unedited. This is the confirmation §1 and §6 were waiting for, and it is
+the only place in the packet where the scope decision is stated by the person who owns it.
+
+> R1 — Confirmed, with one refinement.
+>
+> Section 1 accurately describes what I set out to build. My objective was to investigate service
+> failures using observable evidence while retaining human control over consequential actions. The
+> investigation is useful, but the ability to challenge a recommendation and refuse an unsafe action
+> is the most important part of TraceCase.
+>
+> Section 6 still reflects the conditions under which I would withdraw the system.
+>
+> I would add that the evaluation has changed what I am willing to trust it with. Zero correct
+> diagnoses across fourteen held-out agent runs and only two fully supported claims out of eleven
+> demonstrate that resolving citations is insufficient to establish diagnostic correctness.
+>
+> I would retain TraceCase for supervised investigation, evidence collection and proposal review. I
+> would withdraw it from autonomous remediation or any environment where an incorrect recommendation
+> could be acted upon without meaningful independent verification.
+>
+> I remain responsible for the final decision.
+
+**What this adds to §6.** The four conditions above are stated as things that would make the system
+inappropriate. This adds a fifth that is narrower and is now evidenced rather than anticipated:
+**resolving citations is not evidence of a correct diagnosis.** §6's second condition predicted that
+failure mode — *"a confident, well-cited, wrong answer"* — before any live run existed to produce one.
+The held-out set produced fourteen of them.
+
+The numbers behind it: **0 correct diagnoses of 14 held-out agent runs** and **2 of 11 held-out claims
+judged fully supported**, against **35 of 35 Claim records (92 of 92 references) citing evidence that
+resolves** ([eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md)). Those three numbers are kept apart by
+the contract and are never merged; this is the first decision in the project that turns on the gap
+between them.
+
+**Scope, as confirmed:** supervised investigation, evidence collection and proposal review — **not**
+autonomous remediation, and not any setting where a wrong recommendation could be acted on without
+independent verification. This does not pre-empt R4, the ship / narrow / defer / stop decision in
+[transfer-reflection.md](transfer-reflection.md) §3, which is still open.
 
 ## 7. What exists today
 

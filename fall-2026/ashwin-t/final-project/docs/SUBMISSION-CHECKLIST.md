@@ -99,7 +99,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **600 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **606 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | `SIGNOFF.md` awaits review | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) | ❌ 👤 the decision is yours |
@@ -263,7 +263,7 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 
 | # | Item | File and place | What is there now |
 |---|---|---|---|
-| R1 | **The brief's framing and its judgement** | [`packet/brief.md`](../packet/brief.md) §1 *The need* and §6 *What would make it inappropriate* | Claude's draft from `MY-WORDS.md` and the November film brief. §6's factual sentence has been dated and corrected; **the judgement in it has not been touched** |
+| ~~R1~~ | **The brief's framing and its judgement** | [`packet/brief.md`](../packet/brief.md) §1 *The need* and §6 *What would make it inappropriate* | ✅ **Confirmed by Ashwin, 2026-12-19, with one refinement**, recorded verbatim in [`packet/brief.md`](../packet/brief.md) §6.1: TraceCase is retained for supervised investigation, evidence collection and proposal review, and withdrawn from autonomous remediation or any setting where a wrong recommendation could be acted on without independent verification. Neither §1 nor §6 was rewritten; the refinement is added beside them. Does **not** pre-empt R4 |
 | R2 | **Premortem sign-off** | [`packet/premortem.md`](../packet/premortem.md) — the banner, plus §2 *Why I expected this* and §5 *Predictions I got wrong* | Reconstructions from the project record. §1 now carries the git evidence for the prediction's date; §2 and §5 are still Claude's words about your reasoning |
 | R3 | **Gap Account sign-off** | [`packet/audit-note.md`](../packet/audit-note.md) §4, G1–G6 | All six gaps drafted; G2, G3 and G4 updated 2026-12-19. F1–F6 are already ruled in your words — **§4 is the one thing left in that document** |
 | R4 | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | Four unticked boxes and three *Pending*. The facts block above §3 was refreshed 2026-12-19 — decide against **1 correct of 22 dev, 0 of 14 held out**, not the old numbers |
@@ -287,7 +287,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 | A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that two of four reports are not `reportable_as_clean` and experiment A has no baseline |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (**R3**) left |
-| A5 packet + decision | 15 | **high** | `SIGNOFF.md` awaits review (**R6**), ship/narrow/defer/stop is unmade (**R4**), and `brief.md` (**R1**) and `premortem.md` (**R2**) still carry draft banners — all four yours |
+| A5 packet + decision | 15 | **high** | `SIGNOFF.md` awaits review (**R6**) and ship/narrow/defer/stop is unmade (**R4**); `premortem.md` (**R2**) still carries a draft banner. `brief.md` (**R1**) was confirmed 2026-12-19 |
 | A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
 | B Frictional | 25 | **high** | two sections pending in your voice (**R5**); Claude must not write them |
 | C GitHub posting | 25 | **high** | nothing is pushed |
@@ -298,7 +298,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
 reconciled to the final numbers.
 
-**Everything remaining is 👤** — R1 through R10. Of those, the three that cost the most for the
+**Everything remaining is 👤** — R2 through R10; R1 closed 2026-12-19. Of those, the three that cost the most for the
 least effort are **the recording** (R8), **its six values in `docs/RECORDING.md`** (R7), and
 **the push** (R10). R7 takes two minutes and it has to happen *before* R10, or the Canvas ZIP and
 the GitHub folder disagree about the recording — which the GitHub-posting rubric scores directly.
