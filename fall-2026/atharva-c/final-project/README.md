@@ -37,7 +37,7 @@ This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-pr
 
 ## Run it from a fresh clone
 
-**You need** git and **Python 3.10 or newer** (the `mcp` package requires 3.10+; this was built on 3.12.7, and an AI-assisted check also ran it on 3.13). Check with `python3 --version`. Many Macs ship Apple's Python 3.9 as `python3`; if yours does, install a newer one (for example from python.org) and use that `python3`.
+**You need** git and **Python 3.10 or newer** (the `mcp` package requires 3.10+; this was built on 3.12.7, and an AI-assisted check also ran it on 3.13). Check with `python3 --version`. Many Macs ship Apple's Python 3.9 as `python3`. If yours does, install a newer one (for example from python.org), then use it by name **only in the venv line below**: `python3.12 -m venv .venv` (or `python3.13`, or the full path of any Python 3.10+, such as `/opt/anaconda3/bin/python3`). After `source .venv/bin/activate`, plain `python` is the venv's Python, so every later step works unchanged.
 
 **Use a fresh clone, never your working folder.** Steps 4–5 write to `approvals/approvals.jsonl`, `out/export-log.jsonl` and `dbt_project/`, which hold the recorded approvals and the exported suite. In a clone that does not matter; in the author's own folder it would overwrite the submission's evidence.
 
@@ -67,7 +67,7 @@ The clone downloads the whole course repository (about 19,000 files), so it can 
    ```bash
    python -m sf.propose out/my-run
    ```
-4. **The human gate**, run by a person. First add your own name to the `"approvers"` list in `owners.json` in your clone, for example `"approvers": ["atharva", "sam"]` (only `atharva` is there). Then:
+4. **The human gate**, run by a person. First add your own name to the `"approvers"` list in `owners.json` in your clone, for example `"approvers": ["atharva", "sam"]` (only `atharva` is there). Edit the file in your clone; you do not need to commit it (the file's note about committed edits applies to the project's own copy). Use exactly the same name in `owners.json` and after `--approver`. Then:
    ```bash
    python -m sf.approve out/my-run --approver <your-name>
    ```
@@ -82,7 +82,7 @@ The clone downloads the whole course repository (about 19,000 files), so it can 
    ```
    `--baseline suites/atharva.json` compares a person-written suite (Atharva's 8 tests); without it the baseline line says "not measured". Add `--seeds 10` for the spread over 10 seeds per fault. See [suites/README.md](suites/README.md) for the baseline suite.
 
-   **What a fresh run gives with the current budget** (Claude, 2026-12-18, fresh clone at `9892691`, run with `--baseline suites/atharva.json`, saved in [out/evidence/fresh-run-20261218-heldout.md](out/evidence/fresh-run-20261218-heldout.md)): held-out faults on held-out data **7/8**, **6/35 tests noisy** on clean held-out data (both datetime ranges fail all 5,000 rows); targets: catch **met**, false alarms **NOT met** (17.1%), "no worse than the baseline" **met** (7/8 against 4/8). This suite was never reviewed or approved. To reproduce the reported v2 result (1/8, 3/7 noisy), set `"keep_redundant": false` in `budget.json` in your clone first.
+   **What a fresh run gives with the current budget** (Claude, 2026-12-18, fresh clone at `9892691`, run with `--baseline suites/atharva.json`, saved in [out/evidence/fresh-run-20261218-heldout.md](out/evidence/fresh-run-20261218-heldout.md)): held-out faults on held-out data **7/8**, **6/35 tests noisy** on clean held-out data (both datetime ranges fail all 5,000 rows); targets: catch **met**, false alarms **NOT met** (17.1%), "no worse than the baseline" **met** (7/8 against 4/8). The Dec 18 suite behind these numbers was never reviewed or approved (yours will have been, if you approved it in step 4). To reproduce the reported v2 result (1/8, 3/7 noisy), set `"keep_redundant": false` in `budget.json` in your clone first.
 7. **Worked examples:** one clean row, the same row after the fault, and the check that fails, for each fault:
    ```bash
    python -m sf.explain out/my-run
@@ -97,7 +97,7 @@ The clone downloads the whole course repository (about 19,000 files), so it can 
    ```bash
    python -m sf.mcp_server
    ```
-   It speaks MCP over stdio, so it waits silently for a client; stop it with Ctrl-C. To check it end to end without an AI client, run `python out/evidence/mcp_client_check.py "$(which python)" "$PWD"` (it starts the server, calls every tool, and writes one `out/mcp-e2e-<time>/` run). To use it from Claude Code: `claude mcp add seeded-faults -- "$(which python)" -m sf.mcp_server --root "$PWD"`. For Claude Desktop, add the same command and arguments under `mcpServers` in its config file.
+   It speaks MCP over stdio, so it waits silently for a client. **Stop it with Ctrl-D** (end of input), which exits cleanly; Ctrl-C does not stop it (checked on 2026-12-19 in a real terminal: one, two and three presses all left it running). To check it end to end without an AI client, run `python out/evidence/mcp_client_check.py "$(which python)" "$PWD"` (it starts the server, calls every tool, and writes one `out/mcp-e2e-<time>/` run). It exits 0. Its first line, `Tool 'approve' failed: 'Unknown tool: approve'`, is expected: the check confirms that an AI client cannot approve. To use it from Claude Code: `claude mcp add seeded-faults -- "$(which python)" -m sf.mcp_server --root "$PWD"`. For Claude Desktop, add the same command and arguments under `mcpServers` in its config file.
 
 Optional:
 
@@ -140,7 +140,7 @@ Optional:
 
 - **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
 - **The MCP server was checked by tests and a scripted MCP client only** (`out/evidence/mcp-e2e-20261217.txt`), not yet from Claude Desktop or Claude Code.
-- **No stranger run yet** ([STRANGER-RUN.md](STRANGER-RUN.md)). **No demo recording yet** ([DEMO.md](DEMO.md)).
+- **The stranger run was Claude Code–assisted** ([STRANGER-RUN.md](STRANGER-RUN.md)): a friend ran the README on his own Mac on Dec 19 with Claude Code typing the commands, and ran the approval himself. No person has typed every command by hand. **No demo recording yet** ([DEMO.md](DEMO.md)).
 - No other Mac yet. An AI-assisted check, run on Linux with Python 3.12.3 at the request of the friend doing the stranger run, followed this README on Dec 18 ([STRANGER-RUN.md](STRANGER-RUN.md)); it is not the stranger run.
 
 ## The packet

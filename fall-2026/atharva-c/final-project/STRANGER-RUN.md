@@ -28,14 +28,25 @@ Its findings, and what was done (README changes in the same commit as this entry
 | The clone downloads the whole course repository (~19k files) | genuine | setup notes it may take a few minutes |
 | Python 3.13 works; the clone command and the overwrite warning were accurate | confirms the Dec 18 fixes | setup mentions 3.13 |
 
-*The stranger run itself: not done yet. Template for Atharva to fill in after the run. Leave out anything you cannot show.*
+## The stranger run (Dec 19)
 
-- **Who:** name or role (classmate / friend / TA), and confirmation that they did not help build it.
-- **When, on what machine:** date, OS, Python version.
-- **What they started from:** a fresh clone of the GitHub folder at commit `<hash>`, and only the README.
-- **What they ran, in order,** and what each command printed. Paste or save it to `out/evidence/stranger-run.txt`.
-- **Where they got stuck:** their words, if you can.
-- **What I changed because of it:** commit hashes.
-- **What they did not try:** for example `--proposer claude`, dbt, the approval.
+*Facts below are from Ethan's own report, saved unchanged as [out/evidence/stranger-run-20261219.pdf](out/evidence/stranger-run-20261219.pdf). The README changes were made by Claude; "what I changed and why" is Atharva's to write.*
 
-If nobody is available: say so here, then run it yourself from a fresh clone into an empty folder with a new venv (`git clone … && cd … && python3 -m venv .venv && pip install -r requirements.txt`), and record every step and what broke.
+- **Who:** Ethan G., a friend. *TODO-ATHARVA: confirm he did not help build the project, and that he agreed to his first name and initial appearing here.*
+- **How it was run:** on Ethan's own Mac, following only the README. Claude Code typed the commands in his shell, under his instructions to use only the README, not to read the source or search for fixes, and to stop whenever something failed, was unclear or needed a guess; Ethan decided what to do at each stop. **Ethan ran step 4 (`sf.approve`) himself, in his own Terminal, and approved the suite.** He never ran `--reserve`. *TODO-ATHARVA: the TA's guidance that a Claude Code–assisted run is acceptable (who, when, their words).*
+- **When, on what machine:** 2026-12-19; macOS 27.2.1 (build 26B131); `python3` was Apple's 3.9.6, and he made the venv with Anaconda's Python 3.13.7; git 2.54.0; duckdb 1.5.6 and mcp 2.3.0 installed without errors.
+- **What he started from:** a fresh clone of the GitHub branch `atharva-final-project` at `70e36041` (local `2ec7777`), and only the README.
+- **What he ran, and what it printed:** every step from the tests to the MCP check matched the README: 78 tests `OK`; loop plateau, 7/8, D03 uncaught, 35 tests, exit 1; proposal `cc46c19c7270`; his approval as `ethan`; export of 35 tests, exit 0; evaluation 7/8 held-out, 6/35 noisy, false alarms NOT met (17.1%), baseline met (7/8 against 4/8); 16 worked examples; failure cases 10 held, FC09 BROKE, exit 1; MCP check exit 0, 4 tools, refusals as documented. His full output was kept by him and offered on request; it is not in this repository.
+- **Where he got stuck** (his report, §"Where I got stuck"):
+
+| # | What happened | Judged | Change |
+| :--- | :--- | :--- | :--- |
+| 1 | **Blocking:** his `python3` was 3.9.6; the README said to "use a newer one" but not how, so he had to choose (he used Anaconda's `python3`) | genuine | setup now gives the exact venv line (`python3.12 -m venv .venv`, or the full path of any 3.10+) and says plain `python` works after activating |
+| 2 | `owners.json`'s note says it changes "only by Atharva, by a committed edit", which contradicts adding your name in a clone | genuine | step 4 says to edit it in your clone without committing |
+| 3 | Unclear whether the `owners.json` name must match `--approver` | genuine | step 4 says to use exactly the same name |
+| 4 | Step 6's "never reviewed or approved" read as if it described his own, just-approved suite | genuine | reworded to say it means the Dec 18 suite |
+| 5 | Could not confirm that Ctrl-C stops the MCP server (his run was scripted) | genuine: Claude tested it in a real terminal on Dec 19, and Ctrl-C (one, two or three presses) does **not** stop it; Ctrl-D does, cleanly | step 9 now says to stop it with Ctrl-D |
+| 6 | The MCP check's first line, `Tool 'approve' failed: 'Unknown tool: approve'`, looks like a failure | genuine | step 9 says it exits 0 and that line is expected |
+
+- **What I changed because of it:** README fixes in the commit that adds this entry. *TODO-ATHARVA: what you changed and why, in your own words.*
+- **What he did not try:** the optional dbt build, `--proposer claude`, and the `claude mcp add` line (it would have changed his own Claude Code setup).

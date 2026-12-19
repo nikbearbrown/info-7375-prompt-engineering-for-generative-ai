@@ -28,6 +28,7 @@
 | `python -m sf.evaluate out/run-20261214-recovery-keep-r1 --reserve` (run once, by Atharva) | 5/8 held-out faults, 3/29 noisy, targets NOT met | `out/run-20261214-recovery-keep-r1/eval-reserve/report.md`, `out/reserve-ledger.jsonl` |
 | `python -m sf.explain out/run-20261214-heuristic-v2` | clean row and faulted row for each of 16 faults, with oracle counts | `out/run-20261214-heuristic-v2/explain.md` |
 | `sf.export` + `dbt build` in a scratch copy, **fixture approval** | dev PASS=8; held-out ERROR=3 (the same 3 tests) | `out/evidence/dbt-crosscheck-heuristic.txt` |
+| Stranger run, 2026-12-19: a friend on his own Mac, Claude Code typing the commands, the approval run by him | every step matched once a Python 3.10+ was used; 6 findings, fixed in the README | [STRANGER-RUN.md](../STRANGER-RUN.md), `out/evidence/stranger-run-20261219.pdf` |
 | README from a fresh clone, 2026-12-15 (Claude, not the stranger run) | 2 problems found and fixed in `4632098`; then every step matched the record | `out/evidence/dryrun-20261215.txt` |
 | `python -m unittest discover -s tests -t .` after the MCP server (2026-12-17) | 78 tests, OK (13 new in `tests/test_mcp.py`, committed failing in `6bd8c0b`) | this table |
 | `python out/evidence/mcp_client_check.py`: a scripted MCP client starts `python -m sf.mcp_server` over stdio in a fresh clone and calls every tool | exactly 4 tools; 8 dev faults listed, no held-out; D04 example 1 → 9, detectable; proposal 35 tests, 7/8 dev; H01, `../approvals` and an `approve` call refused | `out/evidence/mcp-e2e-20261217.txt` |

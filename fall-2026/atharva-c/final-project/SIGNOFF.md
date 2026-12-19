@@ -28,7 +28,7 @@
 - **The reserve slice before its one read.** It was read once, by Atharva's `--reserve` run (`9059e83`), with no prediction committed first. Before the fix for finding 7, FC08 had also re-scored a suite on it in a temp folder; that output was discarded and no person saw it.
 - **Type checking of expressions.** The validator checks tokens, not types. A wrongly typed expression is caught only when DuckDB runs it.
 - **The reserve ledger as a lock.** It is a file anyone can delete.
-- **Another machine, OS or Python version.** Only this Mac (Python 3.12.7) was used. Fresh-clone installs with a new venv (duckdb 1.5.6, mcp 2.3.0) were tested on this Mac on Dec 15 and Dec 17 (`out/evidence/dryrun-20261217.txt`); the stranger run on another Mac is pending.
+- **Another machine, OS or Python version.** Claude built and tested on this Mac (Python 3.12.7), with fresh-clone installs on Dec 15 and Dec 17 (`out/evidence/dryrun-20261217.txt`). Others ran it from the README: two AI-only checks on Linux (Python 3.12.3 and 3.13.18, Dec 18 and 19) and the Claude Code–assisted stranger run on a friend's Mac (macOS 27.2.1, Python 3.13.7, Dec 19). Not tried: Windows, Python 3.10 or 3.11, or any run where a person typed every command by hand.
 - **Whether DuckDB float rounding could change counts across versions**, which would trip E3 on a legitimate export.
 - **The `max_seconds` budget under a slow model.** Only the iteration, test, invalid and plateau limits were exercised by tests.
 - **Whether the fault catalogue resembles real-world TLC faults.** It was written from general knowledge, not from TLC incident data.
