@@ -116,11 +116,11 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 |---|---|---|---|
 | 1 | A fetch failed for this company's board, or the LLM's second opinion disagrees with the code on any posting | MANUAL-CHECK | Option B; F6 |
 | 2 | P, and (R or H) | APPLY-TAILOR | Option B; F7; G1 (iii) |
-| 3 | B has postings that would qualify except that every one is excluded by the sponsorship/citizenship rule | SKIP | Q9; G5 |
+| 3 | B has postings that would qualify except that every one is excluded by the sponsorship/citizenship rule (postings that fail the title rule are ignored) | SKIP | Q9; G5; 2026-12-19: "No, the unrelated ones shouldn't count" |
 | 4 | No P, and R | NETWORK | Option B; section 1 |
 | 5 | No P, and no R | MANUAL-CHECK | G1 (iii) |
-| 6 | P, but neither R nor H | **OPEN-1** | — |
-| 7 | R, but no approved board at all (none found or all refused) | **OPEN-2**: NETWORK under rule 4 as written | — |
+| 6 | P, but neither R nor H | APPLY-TAILOR | OPEN-1, answered 2026-12-19: "APPLY-TAILOR" |
+| 7 | R, but no approved board at all (none found or all refused) | NETWORK | OPEN-2, answered 2026-12-19: "That's waht I want, it should be added in the network" |
 
 | Verdict | What it means for Jack (in my words) |
 |---|---|
