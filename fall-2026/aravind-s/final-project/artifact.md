@@ -60,7 +60,7 @@ make up
 make check
 ```
 
-`make reset` deletes the stack's data ([Makefile](klaxon/Makefile#L102)). A gated live run on a fresh stack is `make investigate-fault FAULT=duplicate-delivery` ([Makefile](klaxon/Makefile#L180)). The README says it needs the owner's OK each time; for a stranger, that means their own ([README](klaxon/README.md#L131)). The demo run called the same code directly, to choose its folder: `caffeinate -i .venv/bin/python -u -m klaxon.fault_runs run duplicate-delivery --steps 10 --tool-calls 8 --evidence-dir evidence/demo` ([STATUS.md](klaxon/docs/STATUS.md), "The demo run").
+`make reset` deletes the stack's data ([Makefile](klaxon/Makefile#L102)). A gated live run on a fresh stack, with the budgets of the runs on file, is `make investigate-fault FAULT=duplicate-delivery STEPS=10 TOOL_CALLS=8` ([Makefile](klaxon/Makefile#L180)); without those two settings, it runs with the code's defaults of 12 steps and 10 tool calls. The README says it needs the owner's OK each time; for a stranger, that means their own ([README](klaxon/README.md#L131)). The demo run called the same code directly, to choose its folder: `caffeinate -i .venv/bin/python -u -m klaxon.fault_runs run duplicate-delivery --steps 10 --tool-calls 8 --evidence-dir evidence/demo` ([STATUS.md](klaxon/docs/STATUS.md), "The demo run").
 
 Then, in your own terminal:
 
@@ -103,7 +103,7 @@ Run by the assistant, not by me, on my Mac, in a new empty folder. It cloned the
 
 **What the test did not cover:**
 - The stack and live runs. On this Mac, a second checkout shares the stack: `compose.yaml` names it `klaxon` ([compose.yaml](klaxon/compose.yaml#L14)), so a second checkout's `make reset` would delete the first one's data.
-- A machine with an empty pip cache. `make venv` will download every pinned library there, and take longer than 9 s.
+- A machine with an empty pip cache. `make venv` will download every pinned library there, and take longer than 9 s. *Updated 2026-12-19:* the stranger run of 2026-12-16 had pip's cache off, and `make venv` downloaded all 83 packages it installed, in 14 s ([STRANGER-RUN.md](STRANGER-RUN.md), section 4).
 - The commands that need a person at a terminal: `make approve`, `make repair-apply`, `make label`, `make gate-demo`, `make repair-demo`.
 - The copy in `klaxon/`, which has no git history. *Updated 2026-12-16:* a `git archive` copy of `eb8ac19`, with no git history, was tested on this Mac (the assistant's): `make venv` exit 0; `make test` exit 0, "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 47.96s"; and `make replay-run` on the demo run, exit 0, "Reproduced". *Updated 2026-12-18:* the copy made at the freeze, copied as it is to a temporary folder, passed the same three on this Mac (the assistant's), each exit 0: `make test` "4354 passed, 2 skipped, 117 deselected, 10 xfailed in 50.31s", and the replay "Reproduced" ([checks/klaxon-copy-offline-2026-12-18.txt](checks/klaxon-copy-offline-2026-12-18.txt)).
 
