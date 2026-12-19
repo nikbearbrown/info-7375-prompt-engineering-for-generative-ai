@@ -23,6 +23,7 @@ from regression_support import Project
 from gate_harness import APPROVER, START
 
 import agent as AGENT
+import pages as PAGES_MODULE
 import pause as PAUSE
 import server as SERVER
 
@@ -223,6 +224,22 @@ class CardPage(unittest.TestCase):
         self.assertEqual(re.findall(r"name=decision value=(\w+)", page), ["refuse", "defer", "needs_advice"])  # AM16
         other = get(p, card_path(p, 2))[2].decode("utf-8")
         self.assertEqual(re.findall(r"name=decision value=(\w+)", other), ["approve", "refuse", "defer", "needs_advice"])
+
+    def test_authorization_wording_is_one_bullet_per_note_not_one_per_character(self):
+        # 2026-12-19: review_card stores "no authorization language found: unknown" as ONE string when nothing
+        # matched (C2.1); the page iterated over it and showed one character per bullet. Seen by Yash on the real
+        # review page during the controlled failure's recovery decision.
+        p = make(self)
+        card = p.view_card(1)
+        self.assertIsInstance(card["authorization_notes"], str)                 # the shape that broke the page
+        page = get(p, card_path(p, 1))[2].decode("utf-8")
+        row = re.search(r"<th>Authorization wording found</th><td><ul>(.*?)</ul>", page).group(1)
+        self.assertEqual(re.findall(r"<li>(.*?)</li>", row), [card["authorization_notes"]])
+        listed = PAGES_MODULE.card_page(p.gate, p.app.session_token,
+                                        dict(card, authorization_notes=["First SYNTHETIC sentence.", "Second <one>."]),
+                                        p.clock()).decode("utf-8")
+        row = re.search(r"<th>Authorization wording found</th><td><ul>(.*?)</ul>", listed).group(1)
+        self.assertEqual(re.findall(r"<li>(.*?)</li>", row), ["First SYNTHETIC sentence.", "Second &lt;one&gt;."])
 
     def test_an_unknown_card_is_404(self):
         p = make(self)

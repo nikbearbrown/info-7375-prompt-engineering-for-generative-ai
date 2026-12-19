@@ -213,7 +213,8 @@ def proposal_page(gate, token, prop, now):
 
 def card_page(gate, token, card, now):
     reasons = "".join(f"<li>{e(r)}</li>" for r in card.get("agent_reasons") or [])
-    notes = "".join(f"<li>{e(n)}</li>" for n in card.get("authorization_notes") or [])
+    notes = card.get("authorization_notes") or []
+    notes = "".join(f"<li>{e(n)}</li>" for n in ([notes] if isinstance(notes, str) else notes))   # one string = one note
     claims = "".join(f"<li>{e(k)}: {e((v or {}).get('status'))}, {e((v or {}).get('value'))}</li>"
                      for k, v in sorted((card.get("evidence_excerpts") or {}).items()))
     offered = [d for d in GATE.DECISIONS if card.get("text_available") or d != "approve"]      # C2.2, AM16
