@@ -35,6 +35,9 @@ What a reviewer of this kind, an automated checker plus my review of evidence ca
   seen checks and are **not** sent to a person.
 - **Whether a seen line was understood.** The seen check proves a line was returned, not that it was read or
   reasoned about correctly.
+- **The seen check on short logs.** When the tools return the whole log (the stranger run: dev-02, lines 1–40 in
+  one call), the seen check passes whatever is cited. It only constrains citations when the model reads part of a
+  log, which these short logs rarely required. Pointed out by the stranger run ([STRANGER-RUN.md](../STRANGER-RUN.md)).
 - **Real logs.** One synthetic service, fixed message formats, four cause families, logs of 24–108 lines. v2
   cannot read past 400 lines; longer logs depend on `grep_log`, which was never tested on a log that needed it.
 - **My own competence as reviewer.** The gate records what I decided, not whether I was right; nobody reviewed
