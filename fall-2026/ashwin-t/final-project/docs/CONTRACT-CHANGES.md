@@ -1433,3 +1433,120 @@ a decoration.
 **Status:** accepted. No contract section amended — the fingerprint widened, nothing about how
 results are produced or scored changed. Both development reports were re-emitted; **no number
 moved.**
+
+---
+
+## C-023 — two reporting defects in a frozen file, corrected beside it rather than in it
+
+**Raised by:** Ashwin, 2026-12-19, reading the held-out reports against the run manifests.
+**Status:** proposed. **Not applied.** Both defects are in `eval/harness.py`, which is inside
+`freeze-1-2026-12-18`.
+
+### Defect 1 — rule D4 is applied before checking that an answer exists
+
+`eval/RUBRIC.md` D4 reads:
+
+> **a confident answer on an `answerable: false` scenario is `incorrect`, by definition, and the
+> harness applies that in code.**
+
+The precondition is *a confident answer*. `score_diagnosis` checks in this order:
+
+```
+no_run → parse_failure → abstained → answerable is False → no_answer
+```
+
+The fourth branch returns `incorrect` for **any** non-abstaining run on an unanswerable scenario,
+including one that produced no diagnosis at all. The `no_answer` branch added by C-021 sits below
+it and is unreachable in exactly that case.
+
+**Observed.** `held2-exhausted-connection-pool-03-a1` and `held2-gc-pause-02-b1` both stopped
+`tool_error`, with `proposal_id: null` and no `draft.json`. Both were reported `incorrect`, reason
+*"a confident answer on an answerable:false scenario"*. There was no answer, confident or
+otherwise.
+
+**The rubric is right; the code misapplies it.** No rubric change is proposed.
+
+**Why development never showed it.** The bug needs a run with no diagnosis *and* an unanswerable
+scenario. Development's two `no_answer` runs were both on answerable scenarios, where the order of
+those two branches does not matter. Held-out has three unanswerable scenarios and two of the three
+`tool_error` runs landed on them. C-021 was written and tested against the development case and
+was correct for it.
+
+**Severity.** It turns *"the run never answered"* into *"the run answered and was wrong"* — the
+single direction of error this project exists to avoid. It inflates `incorrect` and understates
+`no_answer`.
+
+### Defect 2 — `live_model_calls` and `adapters_that_served` ignore the split
+
+`evaluate_arm` filters per scenario:
+
+```python
+run = runs_by_scenario.get(scenario["scenario_id"])        # line 1702, correct
+```
+
+but the `model` block iterates the whole index:
+
+```python
+sum(run.get("runtime_model_calls") or 0 for run in runs_by_scenario.values())   # line 1856
+```
+
+`runs_by_scenario` holds every agent run on disk for the experiment — all eighteen scenarios, not
+the split's seven or eleven. Both reports therefore print the same combined total:
+
+| | reported | development | held-out |
+|---|---|---|---|
+| experiment A | 108 | 66 | 42 |
+| experiment B | 102 | 61 | 41 |
+
+Every other field in the arm is split-correct: `scenarios_in_set`, `runs_found`, `per_scenario`,
+and all three numbers. Only these two leak. Lower severity — no score is affected — but it is a
+number in a submitted report that is wrong by a factor of two and a half, and it silently changed
+meaning when attempt 2 landed: the development report said 66 before the held-out runs existed.
+
+### The fix, and why it is not applied yet
+
+```python
+# move this ABOVE the `answerable is False` branch
+if run.get("diagnosis") in (None, ""):
+    return {"outcome": "no_answer", ...}
+
+# and scope the model block to the scenarios being reported
+runs_in_this_split = [runs_by_scenario.get(s["scenario_id"]) for s in scenarios]
+```
+
+Two lines of logic. Applying them means editing a frozen file, which would break the comparability
+between the development and held-out reports that the freeze exists to create — the whole reason
+the held-out run waited for a freeze at all.
+
+So `eval/report_correction.py` reads a preserved report, corrects exactly those two fields, and
+writes a `-corrected.json` companion. The originals are not touched.
+
+| report | as the frozen harness emitted it | corrected |
+|---|---|---|
+| held-out A, agent | 2 incorrect · 1 abstained_correct · 4 unscored | **1 incorrect · 1 no_answer** · 1 abstained_correct · 4 unscored |
+| held-out B, agent | 2 incorrect · 1 abstained_correct · 3 abstained_incorrect · 1 unscored | **1 incorrect · 1 no_answer** · 1 abstained_correct · 3 abstained_incorrect · 1 unscored |
+| dev A, agent | — unchanged — | live_model_calls 108 → 66 |
+| dev B, agent | — unchanged — | live_model_calls 102 → 61 |
+
+**Rejected alternative: edit `eval/harness.py` and re-emit everything under a second freeze.**
+This is the correct end state and it is what should happen once the submission is no longer in
+flight. Rejected *now* because re-freezing mid-submission means every number in every document
+changes provenance at once, two days before the deadline, to fix one miscounted bucket and one
+provenance figure.
+
+**Rejected alternative: overwrite the reports in place.** Cheaper and tidier. Rejected because a
+report someone has been through with an editor is not a measurement — the same reasoning as
+C-017.3.
+
+**Rejected alternative: recompute the whole report outside the harness.** It would avoid the
+awkward two-file arrangement, but it duplicates frozen scoring logic in unfrozen code, and a
+second implementation that disagrees with the first is worse than one that is wrong in a
+documented way.
+
+**Tests:** `tests/test_report_correction.py`, 13 of them, split deliberately into
+*characterisation* (they assert the defect, so that fixing the harness turns them red and forces
+the correction module to be retired) and *regression* (the correction fires only where a run truly
+produced nothing, never on a human label, never when it cannot tell).
+
+**What this does not touch.** No human label was read, written or changed; a test asserts the
+module's source contains neither `support_label` nor `diagnosis_verdict` nor `eval/labels`.
