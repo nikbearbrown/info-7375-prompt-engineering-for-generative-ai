@@ -1,0 +1,91 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [
+      "SYN-NSG-0002",
+      "SYN-NSG-0001"
+    ],
+    "classification": "match",
+    "errors": [],
+    "execution_mode": "live",
+    "prompt_sha256": "0999cd444107eacbc4194774e6d637b4d4c3c9aaf28a536a6152a95f66daa994",
+    "provenance": "actual model response (claude-opus-5-5, 2026-12-17T21:48:55.239436+00:00)",
+    "reasoning": "The posting employer 'Northstar Analytics Group LLC' matches the sole candidate legal employer 'NORTHSTAR ANALYTICS GROUP LLC' exactly, apart from capitalization. The candidate list is not truncated. The candidate has 2 Certified FY2026 LCA filings, and the certified filing list is not truncated. Both filings have the job title 'Marketing Data Analyst', which is the same as the posting title. Both use SOC 13-1161 (Market Research Analysts and Marketing Specialists), which is relevant to the posting. These are historical filings only and do not establish current sponsorship or visa eligibility.",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Northstar Analytics Group LLC",
+    "input_id": "003",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Marketing Data Analyst"
+  },
+  "model_classification": "match",
+  "pre_gate_classification": "match",
+  "pre_gate_reason": null,
+  "referred": false,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-NSG-0002",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-06-12",
+            "EMPLOYER_CITY": "Lakeview",
+            "EMPLOYER_NAME": "NORTHSTAR ANALYTICS GROUP LLC",
+            "EMPLOYER_STATE": "MN",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Marketing Data Analyst",
+            "NAICS_CODE": "541910",
+            "RECEIVED_DATE": "2026-06-05",
+            "SOC_CODE": "13-1161",
+            "SOC_TITLE": "Market Research Analysts and Marketing Specialists",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Lakeview",
+            "WORKSITE_STATE": "MN"
+          },
+          {
+            "CASE_NUMBER": "SYN-NSG-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-05-12",
+            "EMPLOYER_CITY": "Lakeview",
+            "EMPLOYER_NAME": "NORTHSTAR ANALYTICS GROUP LLC",
+            "EMPLOYER_STATE": "MN",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Marketing Data Analyst",
+            "NAICS_CODE": "541910",
+            "RECEIVED_DATE": "2026-05-05",
+            "SOC_CODE": "13-1161",
+            "SOC_TITLE": "Market Research Analysts and Marketing Specialists",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Lakeview",
+            "WORKSITE_STATE": "MN"
+          }
+        ],
+        "certified_total": 2,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "NORTHSTAR ANALYTICS GROUP LLC",
+        "filing_counts": {
+          "Certified": 2
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "northstar analytics group llc",
+      "northstar analytics group"
+    ],
+    "tool_calls": 2
+  },
+  "sealed_at": "2026-12-17T21:48:55.239523+00:00"
+}

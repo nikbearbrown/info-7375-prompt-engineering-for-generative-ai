@@ -1,0 +1,107 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [
+      "SYN-OHF-0001"
+    ],
+    "classification": "match",
+    "errors": [],
+    "execution_mode": "replay",
+    "prompt_sha256": "d4fd5558d0d460803a0ba384891cc54d27abbaa6e0e09f662e9942889f5b79f9",
+    "provenance": "FIXTURE — not Claude output",
+    "reasoning": "Deliberate occupation mismatch (failure case 4).",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Oakhaven Foods",
+    "input_id": "006",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Machine Learning Engineer"
+  },
+  "model_classification": "match",
+  "pre_gate_classification": "match",
+  "pre_gate_reason": null,
+  "referred": false,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-OHF-0003",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-03-20",
+            "EMPLOYER_CITY": "Millbrook",
+            "EMPLOYER_NAME": "OAKHAVEN FOODS INC",
+            "EMPLOYER_STATE": "IA",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Food Scientist",
+            "NAICS_CODE": "311999",
+            "RECEIVED_DATE": "2026-03-13",
+            "SOC_CODE": "19-1012",
+            "SOC_TITLE": "Food Scientists and Technologists",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Millbrook",
+            "WORKSITE_STATE": "IA"
+          },
+          {
+            "CASE_NUMBER": "SYN-OHF-0002",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-20",
+            "EMPLOYER_CITY": "Millbrook",
+            "EMPLOYER_NAME": "OAKHAVEN FOODS INC",
+            "EMPLOYER_STATE": "IA",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Food Scientist",
+            "NAICS_CODE": "311999",
+            "RECEIVED_DATE": "2026-02-13",
+            "SOC_CODE": "19-1012",
+            "SOC_TITLE": "Food Scientists and Technologists",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Millbrook",
+            "WORKSITE_STATE": "IA"
+          },
+          {
+            "CASE_NUMBER": "SYN-OHF-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-01-20",
+            "EMPLOYER_CITY": "Millbrook",
+            "EMPLOYER_NAME": "OAKHAVEN FOODS INC",
+            "EMPLOYER_STATE": "IA",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Food Scientist",
+            "NAICS_CODE": "311999",
+            "RECEIVED_DATE": "2026-01-13",
+            "SOC_CODE": "19-1012",
+            "SOC_TITLE": "Food Scientists and Technologists",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Millbrook",
+            "WORKSITE_STATE": "IA"
+          }
+        ],
+        "certified_total": 3,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "OAKHAVEN FOODS INC",
+        "filing_counts": {
+          "Certified": 3
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "oakhaven foods"
+    ],
+    "tool_calls": 1
+  },
+  "sealed_at": "2026-12-17T23:28:13.086283+00:00"
+}

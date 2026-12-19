@@ -1,0 +1,47 @@
+{
+  "check": {
+    "errors": [
+      {
+        "case_number": "SYN-VLL-0001",
+        "code": "NOT_RETRIEVED",
+        "detail": "cited case (employer VELLORA LABS INC) was not among the filings sent"
+      }
+    ],
+    "passed": false
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [
+      "SYN-VLL-0001"
+    ],
+    "classification": "match",
+    "errors": [],
+    "execution_mode": "replay",
+    "prompt_sha256": "d3fb8b22b6ce8cd9e4fce5d2537255f0604df7bed04d4804c9b2db0c5594d3e5",
+    "provenance": "FIXTURE — not Claude output",
+    "reasoning": "Deliberately borrows a similar company's filing (failure case 5).",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Velloran Labs",
+    "input_id": "007",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Data Scientist"
+  },
+  "model_classification": "match",
+  "pre_gate_classification": "ambiguous",
+  "pre_gate_reason": "check_failed",
+  "referred": true,
+  "retrieve": {
+    "candidates": [],
+    "candidates_total": 0,
+    "candidates_truncated": false,
+    "search_terms": [
+      "velloran labs"
+    ],
+    "tool_calls": 1
+  },
+  "sealed_at": "2026-12-17T23:28:13.087213+00:00"
+}

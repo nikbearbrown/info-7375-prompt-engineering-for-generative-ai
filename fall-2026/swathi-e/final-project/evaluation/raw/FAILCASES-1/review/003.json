@@ -1,0 +1,53 @@
+{
+  "candidate_entities": [
+    "NORTHSTAR ANALYTICS GROUP LLC"
+  ],
+  "case_numbers": [
+    "SYN-NSG-0001",
+    "SYN-NSG-0002"
+  ],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Northstar Analytics Group LLC",
+  "evidence_sha256": "cd45416f18c47dcee88599a9a5252244b17f8964d9c9bbac78d817383b42d54d",
+  "explanation": "Same legal employer and occupation.",
+  "filing_counts": {
+    "NORTHSTAR ANALYTICS GROUP LLC": {
+      "Certified": 2
+    }
+  },
+  "filings": [
+    {
+      "case_number": "SYN-NSG-0001",
+      "employer_name": "NORTHSTAR ANALYTICS GROUP LLC",
+      "job_title": "Marketing Data Analyst",
+      "soc_code": "13-1161",
+      "soc_title": "Market Research Analysts and Marketing Specialists",
+      "status": "Certified"
+    },
+    {
+      "case_number": "SYN-NSG-0002",
+      "employer_name": "NORTHSTAR ANALYTICS GROUP LLC",
+      "job_title": "Marketing Data Analyst",
+      "soc_code": "13-1161",
+      "soc_title": "Market Research Analysts and Marketing Specialists",
+      "status": "Certified"
+    }
+  ],
+  "input_id": "003",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "match",
+  "posting_title": "Marketing Data Analyst",
+  "proposal_id": "FAILCASES-1-003",
+  "referral_reasons": [
+    "check_failed: DUPLICATE_ATTRIBUTION"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "Independent check failed; the model's 'match' is not supported.",
+  "validation": {
+    "passed": false,
+    "results": [
+      "DUPLICATE_ATTRIBUTION SYN-NSG-0001: already cited by input 002"
+    ]
+  }
+}

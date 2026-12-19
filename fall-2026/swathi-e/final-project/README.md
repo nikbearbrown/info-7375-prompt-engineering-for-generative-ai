@@ -247,6 +247,7 @@ use (reason `duplicate_conflict`; see `evaluation/POST-FREEZE-CHANGES.md`).
 | `evaluation/GATE-DECISIONS.md` | the owner's real-clock APPROVE, DEFER and REFUSE receipts |
 | `evaluation/FAILURE-CASES.md` | the five failure cases and the controlled failure with recovery |
 | `evaluation/SMOKE-LIVE-RESULTS.md` | the first live run (synthetic inputs, 5 model calls) |
+| `evaluation/raw/` | byte-identical raw run folders of the synthetic runs FAILCASES-1, RECOVERY-1 and SMOKE-LIVE-20261217T214845Z (real-data runs not included) |
 | `evaluation/POST-FREEZE-CHANGES.md` | code changed after the freeze (audit finding 2), with old and new hashes |
 | `STRANGER-RUN.md` | the fresh-clone run by an outside participant and the README changes it led to |
 | `SOURCES.md` | data sources, licenses, reused code and AI assistance |

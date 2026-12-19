@@ -1,0 +1,92 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 2,
+    "case_numbers": [
+      "SYN-HVL-0001"
+    ],
+    "classification": "match",
+    "errors": [
+      "attempt 1: response is not JSON"
+    ],
+    "execution_mode": "replay",
+    "prompt_sha256": "4eeea65faa0df4cb9e0a561e040999744f465daa1c4017ed4a5625a2cc2626c5",
+    "provenance": "FIXTURE — not Claude output",
+    "reasoning": "Same employer; Certified accountant filings.",
+    "retry_count": 1,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Harborview Ledger Co",
+    "input_id": "010",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Accountant"
+  },
+  "model_classification": "match",
+  "pre_gate_classification": "match",
+  "pre_gate_reason": null,
+  "referred": false,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-HVL-0002",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-05-18",
+            "EMPLOYER_CITY": "Port Ellen",
+            "EMPLOYER_NAME": "HARBORVIEW LEDGER CO",
+            "EMPLOYER_STATE": "ME",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Accountant",
+            "NAICS_CODE": "541211",
+            "RECEIVED_DATE": "2026-05-11",
+            "SOC_CODE": "13-2011",
+            "SOC_TITLE": "Accountants and Auditors",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Port Ellen",
+            "WORKSITE_STATE": "ME"
+          },
+          {
+            "CASE_NUMBER": "SYN-HVL-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-04-18",
+            "EMPLOYER_CITY": "Port Ellen",
+            "EMPLOYER_NAME": "HARBORVIEW LEDGER CO",
+            "EMPLOYER_STATE": "ME",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Accountant",
+            "NAICS_CODE": "541211",
+            "RECEIVED_DATE": "2026-04-11",
+            "SOC_CODE": "13-2011",
+            "SOC_TITLE": "Accountants and Auditors",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Port Ellen",
+            "WORKSITE_STATE": "ME"
+          }
+        ],
+        "certified_total": 2,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "HARBORVIEW LEDGER CO",
+        "filing_counts": {
+          "Certified": 2
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "harborview ledger co",
+      "harborview ledger"
+    ],
+    "tool_calls": 2
+  },
+  "sealed_at": "2026-12-17T23:28:13.090640+00:00"
+}
