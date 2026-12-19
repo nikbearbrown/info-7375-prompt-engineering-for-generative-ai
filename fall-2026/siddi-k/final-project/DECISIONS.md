@@ -119,3 +119,27 @@ Pasted, second block:
 > Please also clarify why the saved run shows 53 tests executed when 77 contract tests are documented.
 > Labelling
 > Please show me all 20 postings here, starting with the development set, without revealing their intended failure categories or expected outcomes. I'll personally label each posting and provide my reasoning.
+
+## D9 · 2026-12-19, 18:17 ET · development-set labels
+
+*Provenance: pasted by Siddi at 18:17:28 ET on 2026-12-19, after Claude showed
+the ten development postings in the chat without liveness or what each was
+written to test. Nothing was typed around it. Claude didn't ask again about
+assistant help. Siddi's statement at 20:18:42 ET on 2026-12-17 was: "An
+assistant is only helping me summarize our contents so that i stay in track,
+however every decision is made by me.." Claude copied the labels and reasons
+word for word into `eval/dev/LABELS.md`.*
+
+> I understand the difference between the documented and executed test counts now. I'm satisfied with the additional permission tests and the documented evaluation limitations.
+> Here are my development set labels, assuming each posting is open.
+>
+> * D01 – Skip: Despite the data science title, the actual responsibilities involve customer support without any data analysis or modeling.
+> * D02 – Keep: The SQL, Python, Tableau and data analysis responsibilities match Jordan's career interests and experience level.
+> * D03 – Keep: The role aligns with Jordan's machine learning interests, experience level and technical background. It also offers mentorship.
+> * D04 – Skip: Although the title suggests an entry-level position, it requires eight years of experience and significant management responsibilities.
+> * D05 – Skip: The role requires specialized growth marketing experience and independent ownership of marketing strategy, which appear beyond Jordan's current background.
+> * D06 – Keep: The machine learning responsibilities, Seattle location and two-year minimum make it worth reviewing. I would still want to verify whether Jordan meets the production ML experience requirement.
+> * D07 – Keep: The experience requirements, Boston location and responsibilities involving SQL, Python and Tableau align with Jordan's profile.
+> * D08 – Keep: The role involves forecasting, classification and experimentation, with experience requirements that align with Jordan's background.
+> * D09 – Skip: Although the responsibilities are relevant, the minimum requirement of six to eight years of full-time experience exceeds Jordan's qualifications.
+> * D10 – Skip: The posting contains relevant technical keywords, but the primary responsibility is technical writing rather than machine learning or data analysis.

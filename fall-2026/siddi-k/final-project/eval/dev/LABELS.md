@@ -13,8 +13,12 @@ after `Label (keep or skip):` and `Reason:` under each posting.
 - You can send your labels in the chat instead. Claude will then copy them in
   word for word and add a note saying it did.
 
-Labelled by:
-Date labelled:
+Labelled by: Siddi Kommuri
+Date labelled: 2026-12-19
+
+*These labels and reasons were given by Siddi in the chat at 18:17:28 ET on
+2026-12-19 and copied in by Claude word for word. The original message is
+D9 in `DECISIONS.md`. Siddi wrote them "assuming each posting is open".*
 
 ---
 
@@ -28,8 +32,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: Despite the data science title, the actual responsibilities involve customer support without any data analysis or modeling.
 
 ---
 
@@ -43,8 +47,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The SQL, Python, Tableau and data analysis responsibilities match Jordan's career interests and experience level.
 
 ---
 
@@ -58,8 +62,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). Our team buil
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The role aligns with Jordan's machine learning interests, experience level and technical background. It also offers mentorship.
 
 ---
 
@@ -73,8 +77,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: Although the title suggests an entry-level position, it requires eight years of experience and significant management responsibilities.
 
 ---
 
@@ -162,8 +166,8 @@ Notion is proud to be an equal opportunity employer. We do not discriminate in h
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: The role requires specialized growth marketing experience and independent ownership of marketing strategy, which appear beyond Jordan's current background.
 
 ---
 
@@ -247,8 +251,8 @@ Preferred qualifications
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The machine learning responsibilities, Seattle location and two-year minimum make it worth reviewing. I would still want to verify whether Jordan meets the production ML experience requirement.
 
 ---
 
@@ -262,8 +266,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). We are a mid-
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The experience requirements, Boston location and responsibilities involving SQL, Python and Tableau align with Jordan's profile.
 
 ---
 
@@ -277,8 +281,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The role involves forecasting, classification and experimentation, with experience requirements that align with Jordan's background.
 
 ---
 
@@ -338,8 +342,8 @@ Preferred Qualifications
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: Although the responsibilities are relevant, the minimum requirement of six to eight years of full-time experience exceeds Jordan's qualifications.
 
 ---
 
@@ -353,7 +357,7 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). Our machine l
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: The posting contains relevant technical keywords, but the primary responsibility is technical writing rather than machine learning or data analysis.
 
 ---
