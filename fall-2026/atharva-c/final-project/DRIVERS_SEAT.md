@@ -40,8 +40,8 @@
 - Inspected all 7 proposed tests in `out/run-20261214-heuristic-v2` (`91c1a3372056`) and rejected the proposal at the human gate (`7e1fba3`) because `tpep_pickup_datetime_range` was pinned to Jan 1–10 dev dates and held-out evaluation showed 3 noisy tests with `1/8` catches; confirmed `sf.export` refused with `E1`.
 - Selected recovery option (c)—combining `keep_redundant` (`abec652`) with 13 revisions in `revision.json`—inspected and approved all 29 tests in `out/run-20261214-recovery-keep-r1` (`c9f2b0532e8a`, committed `3d5dc91`), exported the dbt project, and executed the one-time `--reserve` evaluation (`9059e83`: `5/8` caught, `3/29` noisy).
 - Wrote the recovery narrative (`4f32c4d`), human observation log in `packet/07-evidence.md` §D (`83243c9`), the `narrow` transfer decision (`packet/10-transfer-reflection.md`), and dated first-person entries in `FRICTIONAL.md`.
-- **Stranger run:** pending (not yet executed).
-- **Demo recording:** pending (not yet recorded).
+- **Stranger run:** done Dec 19 by Ethan G. (Claude Code–assisted).
+- **Demo recording:** recorded Dec 18 (4:43).
 
 ## What stays mine, and why
 
