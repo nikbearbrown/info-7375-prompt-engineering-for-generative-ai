@@ -222,5 +222,9 @@ use (reason `duplicate_conflict`; see `evaluation/POST-FREEZE-CHANGES.md`).
 | `evaluation/POST-FREEZE-CHANGES.md` | code changed after the freeze (audit finding 2), with old and new hashes |
 | `STRANGER-RUN.md` | the fresh-clone run by an outside participant and the README changes it led to |
 | `SOURCES.md` | data sources, licenses, reused code and AI assistance |
+| `EVIDENCE.md` | the project's claims with their evidence and denominators, what the evidence does not show, and the held-out error analysis |
+| `AUDIT-NOTE.md` | the independent audit and re-audit findings, the actions taken, and the Gap Account (section 2) |
+| `FRICTIONAL.md` | the Frictional log: dated corrections, decisions and lessons learned |
+| `TRANSFER-REFLECTION.md` | the transfer reflection, the final NARROW decision with sign-off (section 5) and staying in the driver's seat (section 6) |
 | `agent/PROVENANCE.md` | which code was copied from earlier assignments and what changed |
 | `fixtures/synthetic/README.md`, `fixtures/synthetic-recovery/README.md`, `evaluation/fixtures/README.md` | the SEEDED test data |
