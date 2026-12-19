@@ -37,7 +37,7 @@ This is my October pitch ([`../final-project-film/PROJECT-BRIEF.md`](../final-pr
 
 ## Run it from a fresh clone
 
-**You need** git and **Python 3.10 or newer** (the `mcp` package requires 3.10+; this was built on 3.12.7). Check with `python3 --version`. Many Macs ship Apple's Python 3.9 as `python3`; if yours does, install a newer one (for example from python.org) and use that `python3`.
+**You need** git and **Python 3.10 or newer** (the `mcp` package requires 3.10+; this was built on 3.12.7, and an AI-assisted check also ran it on 3.13). Check with `python3 --version`. Many Macs ship Apple's Python 3.9 as `python3`; if yours does, install a newer one (for example from python.org) and use that `python3`.
 
 **Use a fresh clone, never your working folder.** Steps 4–5 write to `approvals/approvals.jsonl`, `out/export-log.jsonl` and `dbt_project/`, which hold the recorded approvals and the exported suite. In a clone that does not matter; in the author's own folder it would overwrite the submission's evidence.
 
@@ -49,10 +49,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+The clone downloads the whole course repository (about 19,000 files), so it can take a few minutes on a slow connection.
+
 1. **Tests:**
    ```bash
    python -m unittest discover -s tests -t .
    ```
+   It should end with `Ran 78 tests` and `OK`. Lines such as `python -m sf.evaluate: error: duplicate test ids in the baseline` appear before that: they come from tests that check the error paths, and are expected.
 2. **The loop**, offline with the heuristic proposer:
    ```bash
    python -m sf.loop --proposer heuristic --run-id my-run
@@ -64,21 +67,22 @@ pip install -r requirements.txt
    ```bash
    python -m sf.propose out/my-run
    ```
-4. **The human gate**, run by a person:
+4. **The human gate**, run by a person. First add your own name to the `"approvers"` list in `owners.json` in your clone, for example `"approvers": ["atharva", "sam"]` (only `atharva` is there). Then:
    ```bash
-   python -m sf.approve out/my-run --approver atharva
+   python -m sf.approve out/my-run --approver <your-name>
    ```
+   It shows each of the 35 tests (its SQL and how many rows it flags on clean data and on each fault) and asks `reviewed? [y/N]` for each, then asks you to type the first 12 characters of the fingerprint and choose `approve`, `reject` or `defer`. Allow a few minutes. `sf.approve` does not check `owners.json` itself: an unlisted name is recorded, and step 5 refuses it (E1). Ending the input early (Ctrl-D) stops it with a Python `EOFError` traceback and records nothing.
 5. **Export to dbt.** This refuses unless an approval matches:
    ```bash
    python -m sf.export out/my-run
    ```
 6. **Evaluate on held-out data.** Do this every time; it is the step that can say no.
    ```bash
-   python -m sf.evaluate out/my-run
+   python -m sf.evaluate out/my-run --baseline suites/atharva.json
    ```
-   Add `--seeds 10` for the spread over 10 seeds per fault. Add `--baseline suites/atharva.json` to compare a person-written suite fault by fault ([suites/README.md](suites/README.md)).
+   `--baseline suites/atharva.json` compares a person-written suite (Atharva's 8 tests); without it the baseline line says "not measured". Add `--seeds 10` for the spread over 10 seeds per fault. See [suites/README.md](suites/README.md) for the baseline suite.
 
-   **What a fresh run gives with the current budget** (Claude, 2026-12-18, fresh clone at `9892691`, saved in [out/evidence/fresh-run-20261218-heldout.md](out/evidence/fresh-run-20261218-heldout.md)): held-out faults on held-out data **7/8**, **6/35 tests noisy** on clean held-out data (both datetime ranges fail all 5,000 rows); targets: catch **met**, false alarms **NOT met** (17.1%), "no worse than the baseline" **met** (7/8 against 4/8). This suite was never reviewed or approved. To reproduce the reported v2 result (1/8, 3/7 noisy), set `"keep_redundant": false` in `budget.json` in your clone first.
+   **What a fresh run gives with the current budget** (Claude, 2026-12-18, fresh clone at `9892691`, run with `--baseline suites/atharva.json`, saved in [out/evidence/fresh-run-20261218-heldout.md](out/evidence/fresh-run-20261218-heldout.md)): held-out faults on held-out data **7/8**, **6/35 tests noisy** on clean held-out data (both datetime ranges fail all 5,000 rows); targets: catch **met**, false alarms **NOT met** (17.1%), "no worse than the baseline" **met** (7/8 against 4/8). This suite was never reviewed or approved. To reproduce the reported v2 result (1/8, 3/7 noisy), set `"keep_redundant": false` in `budget.json` in your clone first.
 7. **Worked examples:** one clean row, the same row after the fault, and the check that fails, for each fault:
    ```bash
    python -m sf.explain out/my-run
