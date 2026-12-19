@@ -32,13 +32,19 @@ The agent never decides, approves, refuses or revokes, and it calls no model ([N
 | Draw | Pool of 532 verified | Blind case files; key-map seals | Done (`fa26a07c`) |
 | Development labels | Draw | `evaluation/dev/labels.csv` | Done (`bb84b5d1`) |
 | Held-out labels, sealed | Draw | `evaluation/heldout/labels.sha256` | Done (`20cccf28`) |
-| Rewording: my development expected outcomes; my held-out variants, sealed | — | `rewording-dev.csv`; `rewording-heldout.sha256` | Not done |
-| Development key map unsealed | Development labels committed | `evaluation/dev/key_map.json`, checked against its seal | Not done |
-| Tuning, development only | The three rows above | One commit per change, naming the development case or variant | Not done |
+| Rewording: my development expected outcomes; my held-out variants, sealed | — | `rewording-dev.csv`; `rewording-heldout.sha256` | Done: expected outcomes `23729089`; held-out variants sealed `1f582733` |
+| Development key map unsealed | Development labels committed | `evaluation/dev/key_map.json`, checked against its seal | Done (`7f35e895`); `seal.py check`: matches |
+| Tuning, development only | The three rows above | One commit per change, naming the development case or variant | Done: `04610dd0`, one commit naming RD01–RD05, RD08 and RD09 (see below) |
 | Unsealing | The tuning commits | Held-out key map, labels and variants committed; seal checks pass | Not done |
 | Held-out evaluation, once | Unsealing | `evaluation/results/heldout.json` and `rewording-heldout.json`, create-only | Not done |
 
 Refusals: [evaluate.py](../evaluation/evaluate.py) and [rewording.py](../evaluation/rewording.py) compute nothing unless every seal matches and every input is committed. Held-out results are written once, and a second run is refused.
+
+**The tuning (2026-12-18, `04610dd0`).** The 10 new development cases agreed 10 of 10 before any change, so they motivated nothing. The development rewording variants agreed 3 of 10. In `proposal.py`, five authorization alternatives were added and one was widened, none removed; a comment at each names its variant. Afterwards: rewording 10 of 10, development 10 of 10, JS5 53 of 53, and the 1,090 removed postings unchanged ([evidence.md §2](evidence.md#2-fixture-output-synthetic-historical-or-simulated-data-no-network)).
+
+**Deliberately not changed,** because no development variant fails on them:
+- "must (be able to) obtain a security clearance" is still **skipped**, although RD03 and RD04 treat clearance eligibility as uncertain (escalate);
+- U.S.-person wordings other than "limited (or restricted) to U.S. persons", such as "must be a U.S. person", are still **escalated**, although RD08 treats that restriction as explicit (skip).
 
 ## 4. The rest of the project
 

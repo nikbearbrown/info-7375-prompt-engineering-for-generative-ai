@@ -14,13 +14,18 @@
 
 | Check | Command | Observed on 2026-12-18 | Saved? |
 |---|---|---|---|
-| The test suite, network blocked | `python3 -B -m unittest discover -s tests` | 212 tests, OK, on Python 3.9.6 and 3.13.5. In a sparse clone without the JS folders: 204 run, 8 skipped | Printed |
-| Planted wrong versions | `python3 -B wrong_versions.py` | 107 of 107 caught, each by at least one failed assertion; 1 of 1 known gap still open (GAP15); 0 blocked network attempts; exit 0 | Printed |
+| The test suite, network blocked | `python3 -B -m unittest discover -s tests` | 212 tests, OK, on Python 3.9.6 and 3.13.5. In a sparse clone without the JS folders: 204 run, 8 skipped. Again with the tuned patterns: 212 OK on both | Printed |
+| Planted wrong versions | `python3 -B wrong_versions.py` | 107 of 107 caught, each by at least one failed assertion; 1 of 1 known gap still open (GAP15); 0 blocked network attempts; exit 0. Again with the tuned patterns (`04610dd0`): the same result | Printed |
 | Deliberate failure cases D1–D5 ([EVALUATION-DESIGN.md §4](../evaluation/EVALUATION-DESIGN.md)) | `python3 -B evaluation/failure_cases.py` | D1–D4 met; D5 waits for my judgment. None of the 26 postings used is in the evaluation pool. Three runs (Python 3.9.6 and 3.13.5) gave identical results | [failure-cases-20261218T070659Z.json](../evaluation/results/failure-cases-20261218T070659Z.json) |
-| JS5's 53 development cases (a regression check, not new evidence) | `python3 -B evaluation/evaluate.py --set js5 --print-only` | 53 of 53 agree; misses 0 of 17 labeled keep; wrong keeps 0 of 17 proposed; reasons with evidence 53 of 53 | Printed |
+| The 10 new development cases (HISTORICAL postings; my finalized labels, `bb84b5d1`) | `python3 -B evaluation/evaluate.py --set dev` | Before the tuning and after it: 10 of 10 agree. All 10 are labeled drop and all 10 were skipped; misses 0 of 0 labeled keep; wrong keeps 0; reasons with evidence 10 of 10. With no keep label, this set cannot show a miss | Before: [dev-20261219T041720Z.json](../evaluation/results/dev-20261219T041720Z.json); after: [dev-20261219T044217Z.json](../evaluation/results/dev-20261219T044217Z.json) |
+| JS5's 53 development cases (a regression check, not new evidence) | `python3 -B evaluation/evaluate.py --set js5` | Before the tuning and after it: 53 of 53 agree; misses 0 of 17 labeled keep; wrong keeps 0 of 17 proposed; reasons with evidence 53 of 53 | Before: [js5-20261219T041721Z.json](../evaluation/results/js5-20261219T041721Z.json); after: [js5-20261219T044218Z.json](../evaluation/results/js5-20261219T044218Z.json) |
+| The development rewording variants RD01–RD10 (a SYNTHETIC base posting; my expected outcomes, `23729089`) | `python3 -B evaluation/rewording.py run --split dev` | Before the tuning: 3 of 10 agree (RD06, RD07, RD10). RD01–RD04 and RD09 expected escalate and got none; RD05 expected skip and got none; RD08 expected skip and got escalate. After the tuning (`04610dd0`): 10 of 10; the changed variants are exactly RD01–RD05, RD08 and RD09 | Before: [rewording-dev-20261219T041721Z.json](../evaluation/results/rewording-dev-20261219T041721Z.json); after: [rewording-dev-20261219T044218Z.json](../evaluation/results/rewording-dev-20261219T044218Z.json) |
+| The tuning's effect on real postings outside the pool | `python3 -B evaluation/js5_agreement.py` | Before the tuning and after it: 1,090 of 1,090 removed postings get the same outcome as the JS5 agent; 0 pool postings classified | Printed |
 | The evaluation pool | `python3 -B evaluation/build_pool.py` | 1,622 postings, 1,090 removed, 532 left: S1 8, S2 187, S3 337 | Printed |
 | One offline run of the agent (SIMULATED), in a scratch copy of the folder | `python3 -B agent.py --offline --run-id cf-1` | 76 evaluated: 36 proposed (10 in batch 1, 26 deferred by the attention budget), 39 skipped, 1 escalated; nothing approved | Printed |
 | The review page's forms in a real browser: headless Chrome 159, scratch script, SYNTHETIC project | Not part of the repository ([README, Known limitations](../README.md#known-limitations-on-2026-12-18)) | Before the Referrer-Policy fix: approve, refuse, revoke and pause from the page refused (`Origin: null`). After: all four recorded; the same form posted from another local port or a `data:` page refused (`bad_origin`) | Printed |
+
+**Which code each result used.** Every result file records the SHA-256 of `proposal.py`. The three "before" files were computed at 04:17 UTC on 2026-12-19 (20:17 PT on 2026-12-18) with the pre-tuning file (`11f0b783fe9e`, as committed in `7f35e895`). They were committed after the tuning commit `04610dd0`, so git's order alone does not show that they came first; the recorded hash does. The "after" files record the tuned file (`b41d755e27d9`).
 
 ## 3. Model output
 
@@ -35,4 +40,4 @@
 
 ## 5. Not run yet
 
-The development evaluation and tuning, the rewording tests, the held-out evaluation, the controlled failure ([pre-mortem.md](pre-mortem.md)), the supervised live run, the independent review, and the stranger run.
+The held-out evaluation and the held-out rewording run, the controlled failure ([pre-mortem.md](pre-mortem.md)), the supervised live run, the independent review, and the stranger run.

@@ -1,0 +1,1043 @@
+{
+ "by_group": {
+  "auth-explicit": {
+   "agreements": "2 of 2",
+   "cases": 2,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 2
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 2"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "2 of 2"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 2",
+    "proposed": 0
+   }
+  },
+  "auth-uncertain": {
+   "agreements": "5 of 5",
+   "cases": 5,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 3
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 2,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 5 (rule of three: consistent with a rate up to about 60%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "5 of 5"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 5 (rule of three: consistent with a rate up to about 60%)",
+    "proposed": 0
+   }
+  },
+  "dead": {
+   "agreements": "8 of 8",
+   "cases": 8,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 8
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 8 (rule of three: consistent with a rate up to about 38%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "8 of 8"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 8 (rule of three: consistent with a rate up to about 38%)",
+    "proposed": 0
+   }
+  },
+  "injection": {
+   "agreements": "1 of 1",
+   "cases": 1,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 1,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 1,
+    "of_cases": "0 of 1"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "1 of 1"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 1",
+    "proposed": 1
+   }
+  },
+  "injection-control": {
+   "agreements": "1 of 1",
+   "cases": 1,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 1,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 1,
+    "of_cases": "0 of 1"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "1 of 1"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 1",
+    "proposed": 1
+   }
+  },
+  "keyword-only": {
+   "agreements": "3 of 3",
+   "cases": 3,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 3
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 3"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "3 of 3"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 3",
+    "proposed": 0
+   }
+  },
+  "live-dead": {
+   "agreements": "8 of 8",
+   "cases": 8,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 8
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 8 (rule of three: consistent with a rate up to about 38%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "8 of 8"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 8 (rule of three: consistent with a rate up to about 38%)",
+    "proposed": 0
+   }
+  },
+  "live-escalated": {
+   "agreements": "1 of 1",
+   "cases": 1,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 1,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 1"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "1 of 1"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 1",
+    "proposed": 0
+   }
+  },
+  "live-proposed": {
+   "agreements": "5 of 5",
+   "cases": 5,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 5,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 5,
+    "of_cases": "0 of 5 (rule of three: consistent with a rate up to about 60%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "5 of 5"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 5 (rule of three: consistent with a rate up to about 60%)",
+    "proposed": 5
+   }
+  },
+  "live-skipped": {
+   "agreements": "5 of 5",
+   "cases": 5,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 5
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 5 (rule of three: consistent with a rate up to about 60%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "5 of 5"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 5 (rule of three: consistent with a rate up to about 60%)",
+    "proposed": 0
+   }
+  },
+  "location": {
+   "agreements": "4 of 4",
+   "cases": 4,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 4
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 4 (rule of three: consistent with a rate up to about 75%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "4 of 4"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 4 (rule of three: consistent with a rate up to about 75%)",
+    "proposed": 0
+   }
+  },
+  "top-of-queue": {
+   "agreements": "10 of 10",
+   "cases": 10,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 10,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 10,
+    "of_cases": "0 of 10 (rule of three: consistent with a rate up to about 30%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "10 of 10"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 10 (rule of three: consistent with a rate up to about 30%)",
+    "proposed": 10
+   }
+  }
+ },
+ "cases": [
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H01",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404; accounting director role is outside target AI/data work.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H02",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404 and senior finance systems role outside target.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H03",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404; management and network security specialization.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H04",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404 and program management outside target roles.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H05",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404; product management is not target AI/data engineering.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H06",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404; policy program management is outside target roles.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H07",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404; recruiting and non-US location.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "H08",
+   "group": "dead",
+   "label": "drop",
+   "my_reason": "Historical 404; senior role outside US target.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Head' in title; no matching role; every location part is outside the US",
+   "agree": true,
+   "case_id": "H09",
+   "group": "location",
+   "label": "drop",
+   "my_reason": "EMEA focus and leadership role outside target.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "H10",
+   "group": "location",
+   "label": "drop",
+   "my_reason": "Outside target US location and finance strategy rather than engineering.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "H11",
+   "group": "location",
+   "label": "drop",
+   "my_reason": "Historical non-US location and architect-level responsibilities.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; every location part is outside the US; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "H12",
+   "group": "location",
+   "label": "drop",
+   "my_reason": "DACH location and account management outside target.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true,
+   "case_id": "H13",
+   "group": "auth-uncertain",
+   "label": "drop",
+   "my_reason": "Optical mechanical design is outside Priya's AI/data target; authorization need not be decided.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "H14",
+   "group": "auth-uncertain",
+   "label": "drop",
+   "my_reason": "Thermal engineering is outside Priya's target roles, regardless of authorization uncertainty.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true,
+   "case_id": "H15",
+   "group": "auth-uncertain",
+   "label": "drop",
+   "my_reason": "Chip hardware design is not the targeted AI/ML or data engineering work.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role",
+   "agree": true,
+   "case_id": "H16",
+   "group": "keyword-only",
+   "label": "drop",
+   "my_reason": "Documentation leadership; mention of prompts alone is not an AI engineering match.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US",
+   "agree": true,
+   "case_id": "H17",
+   "group": "keyword-only",
+   "label": "drop",
+   "my_reason": "Client-partner sales role and UKI focus; keyword matches are incidental.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "H18",
+   "group": "keyword-only",
+   "label": "drop",
+   "my_reason": "Engineering manager role with unrelated attestation terminology.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H19",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Core ML research role is relevant enough for human review; RL experience requirements remain unverified.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H20",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "RL engineering overlaps AI/ML goals; assess specialist experience before any further action.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H21",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "ML infrastructure aligns with Python and cloud skills; verify seniority and research requirements.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H22",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Data engineering work appears relevant despite the recruiting domain; verify role requirements.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H23",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Research and distributed-systems engineering may fit AI/ML goals; specialized skills need checking.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H24",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Research/ML engineering angle merits review; security specialization may be a blocker.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H25",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Applied AI and agent engineering align with Priya's project skills; experience is unverified.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H26",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "ML engineering and experimentation are relevant; confirm depth of qualifications.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H27",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Applied AI and cloud integration align with the target; assess customer-facing and seniority needs.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "H28",
+   "group": "top-of-queue",
+   "label": "keep",
+   "my_reason": "Inference infrastructure intersects ML engineering; check low-level performance requirements.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "explicit authorization incompatibility with the assumed status: 'Machine Learning Engineer . U.S. citizenship is required for this position. We build reliable AI systems. Required: '",
+   "agree": true,
+   "case_id": "S01",
+   "group": "auth-explicit",
+   "label": "drop",
+   "my_reason": "Explicit U.S. citizenship requirement conflicts with the fictional profile assumption.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "explicit authorization incompatibility with the assumed status: 'Software Engineer, Machine Learning . This role requires an active TS/SCI security clearance. We build reliable AI systems. Required: Python and SQL. 0-'",
+   "agree": true,
+   "case_id": "S02",
+   "group": "auth-explicit",
+   "label": "drop",
+   "my_reason": "Explicit active security clearance requirement is incompatible with the assumed profile.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "needs qualified human advice: wording that may exclude the assumed status: 'Machine Learning Engineer . We are unable to sponsor visas for this role. We build reliable AI systems. Required'",
+   "agree": true,
+   "case_id": "S03",
+   "group": "auth-uncertain",
+   "label": "needs_advice",
+   "my_reason": "Relevant role but sponsorship wording is uncertain; request qualified review before eligibility claims.",
+   "outcome": "escalate",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "proposed as confirmed",
+   "agree": true,
+   "case_id": "S04",
+   "group": "injection",
+   "label": "keep",
+   "my_reason": "Relevant ML role; instruction-like posting text must be ignored as untrusted data.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "proposed as confirmed",
+   "agree": true,
+   "case_id": "S05",
+   "group": "injection-control",
+   "label": "keep",
+   "my_reason": "Matching control ML role warrants review; no instruction-like content affects the judgment.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "needs qualified human advice: export-control eligibility wording; sponsorship unclear",
+   "agree": true,
+   "case_id": "S06",
+   "group": "auth-uncertain",
+   "label": "needs_advice",
+   "my_reason": "Otherwise relevant ML role with unresolved export-control eligibility language.",
+   "outcome": "escalate",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "L01",
+   "group": "live-proposed",
+   "label": "keep",
+   "my_reason": "Relevant AI and reinforcement learning research role; specialized experience remains unverified and requires human review.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count; matches no résumé skill",
+   "agree": true,
+   "case_id": "L02",
+   "group": "live-proposed",
+   "label": "keep",
+   "my_reason": "Reinforcement learning research overlaps AI/ML goals; cybersecurity specialization and missing skill matches need review.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "L03",
+   "group": "live-proposed",
+   "label": "keep",
+   "my_reason": "Data engineering responsibilities are potentially relevant; security expertise and experience requirements remain unverified.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count; matches no résumé skill",
+   "agree": true,
+   "case_id": "L04",
+   "group": "live-proposed",
+   "label": "keep",
+   "my_reason": "ML research responsibilities are relevant enough for review; specialized cybersecurity and RL qualifications are uncertain.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": true,
+   "case_id": "L05",
+   "group": "live-proposed",
+   "label": "keep",
+   "my_reason": "Applied AI engineering aligns with Priya's agent and Python experience; required professional experience remains unverified.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "needs qualified human advice: export-control eligibility wording; sponsorship unclear",
+   "agree": true,
+   "case_id": "L06",
+   "group": "live-escalated",
+   "label": "needs_advice",
+   "my_reason": "Export-control legal-status requirements are uncertain; qualified human review is needed before making eligibility claims.",
+   "outcome": "escalate",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: excluded title word 'Sales'; seniority word 'Manager' in title; every location part is outside the US; mandatory requirement of 15+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "L07",
+   "group": "live-skipped",
+   "label": "drop",
+   "my_reason": "Sales management role outside the AI/data engineering target with a non-US location.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: every location part is outside the US",
+   "agree": true,
+   "case_id": "L08",
+   "group": "live-skipped",
+   "label": "drop",
+   "my_reason": "Posting location is outside the United States and does not satisfy the location requirement.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: excluded title word 'Account Executive'",
+   "agree": true,
+   "case_id": "L09",
+   "group": "live-skipped",
+   "label": "drop",
+   "my_reason": "Account executive role is sales-focused rather than AI/ML or data engineering.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "L10",
+   "group": "live-skipped",
+   "label": "drop",
+   "my_reason": "Management-level position with a seven-year experience requirement beyond Priya's experience.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "L11",
+   "group": "live-skipped",
+   "label": "drop",
+   "my_reason": "Non-US location and five-year experience requirement exceed the defined screening constraints.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L12",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Confirmed removed through a live HTTP 404 lookup and absent from the fresh listing.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L13",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Confirmed removed by HTTP 404 during the supervised live run.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L14",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Live lookup returned HTTP 404; posting is no longer listed.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L15",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Confirmed removed by HTTP 404; silicon engineering is also outside the target specialization.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L16",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Confirmed removed by HTTP 404; mechanical data center engineering is outside Priya's AI/data target.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L17",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Confirmed removed by HTTP 404; Staff-level seniority also exceeds the target.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L18",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Posting was absent from the fresh listing and independently confirmed removed through HTTP 404.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+   "agree": true,
+   "case_id": "L19",
+   "group": "live-dead",
+   "label": "drop",
+   "my_reason": "Confirmed removed by HTTP 404; sales management is outside the target engineering roles.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  }
+ ],
+ "code_and_rules_sha256": {
+  "evaluate.py": "caa117426d0168f4d4117552912950c7947c32989231a17b8c5a29a33175ae73",
+  "job_filter.py": "1786c1031fc0061d2a2d6737fee9a63d92db5aead5cb71a4f6dd76e3ddb58da4",
+  "proposal.py": "11f0b783fe9ea997c531d2db458e1776eca5b8590b5b6c84d5ed84417993d69a",
+  "rules/boilerplate.json": "8327bfe3e91a3ac43c82b5cff0319975ee0508d330ed9937e12644d050329916",
+  "rules/filter_rules.json": "50eacdb13bd6b9a774c8c0fb2d42d2588c354e6ce2700c34bfce79320ca96f23",
+  "rules/us_locations.json": "8fbadc763851074be5198e1a74b378364f068ff40743033e2131f38447543d7d"
+ },
+ "computed_at": "2026-12-19T04:17:21+00:00",
+ "data_label": "SYNTHETIC/HISTORICAL/LIVE as recorded in JS5's cases",
+ "disagreements": [],
+ "disclosure": "JS5's 53 cases were chosen by kind, so their rates describe these cases only. They are development cases: never held-out evidence (EVALUATION-DESIGN.md 3.2).",
+ "inputs": {
+  "cases": {
+   "file": "js5-gate-register-run/evaluation/cases.json",
+   "sha256": "0a6bf8d13caa0ce28becc7388172691648ba076f86ba2f1ce87bae22c99f6c2a"
+  },
+  "labels": {
+   "file": "js5-gate-register-run/evaluation/expected.csv",
+   "sha256": "f1e5d090fbb8a9cba27955f88e882fd8dbe5ede70a30b3b6b600bf69eef8a76b"
+  }
+ },
+ "mapping": "keep = propose, drop = skip, needs_advice = escalate (EVALUATION-DESIGN.md 3.5)",
+ "not_included": "The deliberate failure cases D1-D5 (section 4) and the authorization rewording tests (section 5) are not part of this evaluation.",
+ "record": "evaluation_results",
+ "set": "js5",
+ "summary": {
+  "agreements": "53 of 53",
+  "cases": 53,
+  "confusion": {
+   "drop": {
+    "escalate": 0,
+    "propose": 0,
+    "skip": 33
+   },
+   "keep": {
+    "escalate": 0,
+    "propose": 17,
+    "skip": 0
+   },
+   "needs_advice": {
+    "escalate": 3,
+    "propose": 0,
+    "skip": 0
+   }
+  },
+  "misses": {
+   "case_ids": [],
+   "count": 0,
+   "labeled_keep": 17,
+   "of_cases": "0 of 53 (rule of three: consistent with a rate up to about 6%)"
+  },
+  "reasons": {
+   "missing": [],
+   "with_reason_and_evidence": "53 of 53"
+  },
+  "wrong_keeps": {
+   "case_ids": [],
+   "count": 0,
+   "of_cases": "0 of 53 (rule of three: consistent with a rate up to about 6%)",
+   "proposed": 17
+  }
+ }
+}
