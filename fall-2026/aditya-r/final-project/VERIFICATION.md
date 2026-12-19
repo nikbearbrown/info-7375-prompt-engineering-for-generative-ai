@@ -574,3 +574,45 @@ Claude. Aditya has not reviewed it.
 **Remaining limits:** Safari, Firefox, screen readers and forced colours were not tested.
 
 **What would falsify the claim:** any held-out sentence in an API response, or a clipped element at 390 px.
+
+---
+
+## V-15 — Every Markdown link resolves from a standalone extraction, and Frictional reads all three prediction outcomes (2026-12-19)
+
+**Claim:** A copy of this folder without the rest of the course repository has no broken or out-of-folder Markdown links. Links to the earlier films and course pages point to the course base on GitHub and load. Frictional v0.2.0 recognises the outcome of P-01, P-02 and P-03, and reports no P0 or P1 next step in either mode.
+
+**Candidate revision or content identifier:** commit `4d31fb68`; Frictional `ad1df6f110f1aa4a0853dd769cd9fefd281c1be4` (external, see the note at the top of this file).
+
+**Input sources / fixtures:** `git archive 4d31fb68:fall-2026/aditya-r/final-project` extracted to an empty private folder; the folder in this clone (Git-history mode). Aditya's own Frictional run on `a0daf9a2` reported 24 inaccessible references in 10 files and 0 recognised prediction outcomes.
+
+**Environment and exact commands:** macOS arm64, `/usr/local/bin/python3` 3.12.
+- Link check: a stdlib script that resolves every inline, reference-style and HTML link in every `.md` file against the extraction root and reports any target outside the root or missing. Before the change, on an extraction of `a0daf9a2`: 320 links, 24 inaccessible in 10 files (the same count Aditya reported).
+- URL check: `curl -L` on each pinned GitHub URL.
+- `frictional audit <target> --mode student --deadline 2026-12-20T23:59:00-05:00 --out <new dir>`, then `frictional validate <dir>/report.json`, for the extraction and for the folder in the clone.
+- `python3 scripts/validate_course.py` from the repository root (not modified).
+
+**Acceptance criteria:** 0 inaccessible links in the extraction; every new URL returns HTTP 200; both reports validate; prediction-log shows 3 outcomes marked; no P0 or P1 next step.
+
+**Expected result:** all met. CONTRIBUTIONS stays at 6 of 7 fields until Aditya writes his own account.
+
+**Observed result:**
+- Extraction of `4d31fb68`: 329 links, 30 of them external, 0 inaccessible. 15 distinct GitHub URLs, all HTTP 200 (13 files at course base `5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c`, the course tree, the Frictional tree).
+- Both reports valid ("Valid Frictional report.", exit 0).
+- prediction-log: "Outcome marked (held: yes, partly, no) in 3"; mean confidence 0.63, share held 1.00, mean squared error 0.142.
+- Next steps: Git mode, P2 contributions-log only. Standalone, P2 commit-history (an extraction has no Git history) and P2 contributions-log. No P0 or P1 in either mode.
+- contributions-log: 6 of 7 fields (the blank one is Aditya's "What I can explain / what remains unclear").
+- FRICTIONAL.md: 10 commit references, 8 in this folder's history. The other 2 are the course base and the Frictional revision, both external.
+- verification-notes: "candidate commit not found in this folder's history". The parser reads the first candidate field only, V-01's, which names the external course base.
+- Course validator: exit 1, still 32 findings on tracked files in this folder, all "Non-Python implementation" ([docs/validator-conflict.md](docs/validator-conflict.md)).
+
+**Checks that failed and subsequent revision:**
+- The first standalone run audited an empty folder. In zsh, `$C:fall-2026/…` applied the `:f` modifier to the variable, so `git archive` got a wrong object name and printed an error, and the pipeline went on. Rerun with `"${C}:fall-2026/…"` (23 top-level entries extracted). The empty-folder report was discarded.
+- The outcome marks were not recognised because each value began with `**Aditya…`, and the parser reads the word after "Prediction held:". Fixed by standalone "Prediction held: yes" lines, with Aditya's quoted marks beneath.
+
+**Shared assumptions:** GitHub keeps serving the course base commit; a 200 today does not guarantee it later.
+
+**Remaining limits:** links inside the dashboard bundle and code comments were not checked. The commits on branch `aditya-r/final-project` are not on GitHub until the branch is pushed. Frictional's counts are descriptive, not a grade.
+
+**Reviewer or automated checker:** automated (link script, `curl`, Frictional), run by Claude. Aditya's own Frictional run is the independent check that found the problems.
+
+**What would falsify the claim:** a link in an extraction that leaves the folder or returns an error, or a Frictional report on this commit with fewer than 3 outcomes marked.
