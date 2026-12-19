@@ -16,6 +16,20 @@ Honest limit: historical LCA filings do not establish that an employer sponsors
 visas today, that a job is open, or that any person is eligible for a visa. An
 approval only accepts the reviewed evidence for local use.
 
+## Where each agentic element lives
+
+Every element is enforced in Python code, not by instructions to the model.
+
+| Element | File | Function(s) | What enforces it |
+|---|---|---|---|
+| Loop: Observe, Retrieve, Decide, Check, Record, Stop | `agent/loop.py` | `run`, `_Run.execute`, `_Run.process`, `_Run.finish` | `_Run.process` runs one employer: `policy.start_employer`, `retrieve.retrieve`, `model.decide`, `checks.check_result`, then writes sealed `evidence/<id>.json` (and `review/<id>.json` if referred) with `_write_new`. `_Run.execute` has four exits: `validation_failure` (setup or policy/check error), `paused` (owner's `PAUSE` file), `budget_exhausted` (`BudgetExceeded`/`RunTimeExceeded`) and `all_processed`. |
+| Budget | `agent/policy.py` | `PLAN_LIMITS`, `Policy.start_employer`, `Policy.authorize_tool_call`, `Policy.authorize_model_call` | Every employer, retrieval call and model call is counted before it happens; going over a per-employer or per-run limit, or over `runtime_seconds`, raises `BudgetExceeded` or `RunTimeExceeded`, which stops the run. |
+| Tools and permission policy | `agent/retrieve.py`, `agent/policy.py`, `agent/model.py` | `retrieve.retrieve`, `Policy.check_read`, `Policy.check_write`, `Policy.check_run_dir`, `Policy.verify_sha256`; `model.NetworkGuard`, `model.LiveSource` | The only tool is a read-only search of the slim file (`retrieve.retrieve`, each call authorized by the budget). Reads must be on the allow-list, writes must stay inside `runs/<run_id>/{state,evidence,review,receipts,logs}` with no symbolic links, and existing evidence is never overwritten. In replay, `NetworkGuard` blocks sockets and subprocesses; in live mode, `LiveSource` runs `claude -p` with tools disabled and checks every call's isolation (`_isolation_problems`). |
+| State | `agent/state.py` | `RunState.initialize`, `RunState.read`, `RunState.commit` | Versioned `state/run-state.json` with a file lock and compare-and-swap writes; `state/history.jsonl` records every version. Pause and resume continue from this state with the budget counters preserved. |
+| Stop condition | `agent/loop.py` | `STOP_REASONS`, `_Run.execute`, `_Run.finish` | The run stops only for one of the four `STOP_REASONS`, decided by the code, never because the model said it was done. `_Run.finish` runs the end-of-run duplicate check (`checks.check_run`), writes `logs/conflicts.json` and `logs/stop.json`, and adds review proposals for blocked inputs. |
+| Independent checker | `agent/checks.py` | `load_dataset`, `check_result`, `check_run` | Reads the slim file itself (it does not import the matcher) and confirms each cited case exists, was sent to the model, is Certified for a match and, for SEEDED inputs, belongs to the expected entity; flags duplicate attributions and "no match" on truncated evidence. A failed check makes the pre-gate result ambiguous and refers it. It does not judge occupation (PLAN.md 9.4). |
+| Human gate | `agent/gate.py`, `agent/review_cli.py` | `gate.record_decision`, `gate.authorized_for_use`, `review_cli.review` | `review_cli.review` shows the proposal and asks for a decision, a reason and the full fingerprint. `record_decision` saves a receipt only for the owner role with a matching fingerprint and a reason, and refuses APPROVE on a failed check. `authorized_for_use` releases a result only with an intact APPROVE receipt for that exact proposal and no end-of-run conflict block; the loop itself never makes a gate decision. |
+
 ## 2. Requirements
 
 - macOS (the run state uses `fcntl` file locks; Windows is not supported)
