@@ -126,6 +126,10 @@ Claude Chat and Claude Code was used in this final project (**stated by Swathi**
   commit-reference checks, and factual reviews of Swathi's documents against the
   records. Swathi reviewed the reported results; her review is not the same as
   performing every check herself.
+- Rendered the demo video (README.md, "Demo recording") with Brutalist (Manim)
+  and the Kokoro synthetic voice `af_heart`; its terminal panels are real
+  captured output (2026-12-17 and 2026-12-18) and its employer examples are
+  SEEDED synthetic data. **Stated by Swathi.**
 
 ### Claude Code (Opus 5.5), separate audit session
 
@@ -140,6 +144,8 @@ Claude Chat and Claude Code was used in this final project (**stated by Swathi**
   and factual review. Wrote most of the prompts Swathi sent to Claude Code,
   suggested section outlines for her documents and fact-checked them. **Stated by
   Swathi.**
+- Drafted the narration and beat sheet for the demo video (README.md, "Demo
+  recording"); Swathi approved them. **Stated by Swathi.**
 
 ### Swathi Baba Eswarappa
 

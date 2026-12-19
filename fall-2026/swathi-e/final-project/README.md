@@ -30,6 +30,20 @@ During implementation, I narrowed the scope further. Instead of committing real 
 
 Although the application changed, the original principle of using evidence and refusing unsupported conclusions remained central to my project. My final decision is NARROW, as explained in TRANSFER-REFLECTION.md.
 
+## Demo recording
+
+- Link: https://drive.google.com/file/d/1g-zM3_apMU3zYD-s19VOHzZ6WZLaD_nd/view?usp=sharing
+- Filename: `BabaEswarappa_Swathi_INFO7375_FinalProjectDemo.mp4`
+- SHA-256: `8f6775bb5e76639ee771169f60e50ce1856eb7da3b92eeda0cef0d8ae7f4d961`
+- Length and format: 3:45.79, 3840x2160, 24 fps
+
+The video was made with Brutalist (Manim) and the Kokoro synthetic voice
+`af_heart`, reading my first-person script. The narration and beat sheet were
+drafted with Claude Chat and approved by me; Claude Code rendered the video. The
+terminal panels are real captured output (2026-12-17 and 2026-12-18). All
+employer examples in the video are SEEDED synthetic data. The MP4 is kept out of
+GitHub, as the brief requires.
+
 ## Where each agentic element lives
 
 Every element is enforced in Python code, not by instructions to the model.
@@ -258,3 +272,4 @@ use (reason `duplicate_conflict`; see `evaluation/POST-FREEZE-CHANGES.md`).
 | `TRANSFER-REFLECTION.md` | the transfer reflection, the final NARROW decision with sign-off (section 5) and staying in the driver's seat (section 6) |
 | `agent/PROVENANCE.md` | which code was copied from earlier assignments and what changed |
 | `fixtures/synthetic/README.md`, `fixtures/synthetic-recovery/README.md`, `evaluation/fixtures/README.md` | the SEEDED test data |
+| `README.md` section "Demo recording" | the demo video link, filename, SHA-256 and how it was made (the MP4 itself is not in the repository) |
