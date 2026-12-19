@@ -1,0 +1,648 @@
+[
+  {
+    "evidence_id": "ev-0001",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:00:01Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"log file rotated; previous segment removed by retention policy\", \"fields\": {\"retention.hours\": 2, \"rotated.segment\": \"worker.log.1\", \"segment.covered_until\": \"2026-12-04T03:59:58Z\"}}",
+    "sha256": "2e3f9680fa1026cd0b822b7820fde754679c8038a9f3e0963b36d969bf218ea8"
+  },
+  {
+    "evidence_id": "ev-0002",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0003",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:00:21Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-211217\", \"duration_ms\": 570}}",
+    "sha256": "45589ae1f8a0e77731ae44fded445c33babf5ce178708ed8ca8072b7c192ccd2"
+  },
+  {
+    "evidence_id": "ev-0004",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:00:24Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"ledger.post\", \"attempt\": 2}}",
+    "sha256": "d78b1da49c418641c50c36adcc96eb7ccd9673ad47bc1b00558b0325ee834c74"
+  },
+  {
+    "evidence_id": "ev-0005",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0006",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:00:48Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-798210\", \"duration_ms\": 616}}",
+    "sha256": "80256893124d4feb6d8c7f76c35e656ec1e275103551a5867ac0fc46abbfeebc"
+  },
+  {
+    "evidence_id": "ev-0007",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0008",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:01:12Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-865844\", \"duration_ms\": 177}}",
+    "sha256": "fb9325de5e873173cbb5c0bd35a3adf98c6a516ffb11bba619b2009d8e8fed45"
+  },
+  {
+    "evidence_id": "ev-0009",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0010",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:01:30Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"worker heartbeat\", \"fields\": {\"queue.depth\": 40}}",
+    "sha256": "4bc4d9d5021160a61be1453a79bcf0894f6b0b99d48150b6a11a7bd60a4cc905"
+  },
+  {
+    "evidence_id": "ev-0011",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0012",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:01:52Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-522407\", \"duration_ms\": 82}}",
+    "sha256": "b6a8e11917b715cd3cf288f42fe446d036b615ff73583575990ef72fbdf18efe"
+  },
+  {
+    "evidence_id": "ev-0013",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0014",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:02:14Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"fetch returned records\", \"fields\": {\"topic\": \"orders.events\", \"records\": 21}}",
+    "sha256": "2595ad113201189824a8e9bd11be9085e14d6c3eebb6c246d79c1d16776f4731"
+  },
+  {
+    "evidence_id": "ev-0015",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0016",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:02:42Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"offsets committed\", \"fields\": {\"topic\": \"orders.events\", \"partition\": 3, \"offset\": 918078}}",
+    "sha256": "1daed0bc308436f99ceb19ca03c5ec52927fea257501428a1b53c595f549a980"
+  },
+  {
+    "evidence_id": "ev-0017",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0018",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:03:01Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"offsets committed\", \"fields\": {\"topic\": \"orders.events\", \"partition\": 5, \"offset\": 918830}}",
+    "sha256": "412316f87981c0f1c9b6fe98b96283303f25613d3d98cfa2479e7779d780e08a"
+  },
+  {
+    "evidence_id": "ev-0019",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0020",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:03:24Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-346654\", \"duration_ms\": 494}}",
+    "sha256": "3a0ca1ab99ae446c116b053d7e4f153770796896c227fae1a5c8c04b90e4b4b5"
+  },
+  {
+    "evidence_id": "ev-0021",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0022",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:03:43Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-876175\", \"duration_ms\": 444}}",
+    "sha256": "883b3202b343b172fcd61ca5eb3fe3095a5ccca8c90307e6e58ae2d3744e1944"
+  },
+  {
+    "evidence_id": "ev-0023",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0024",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:04:10Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"worker heartbeat\", \"fields\": {\"queue.depth\": 2}}",
+    "sha256": "56816a0401bbff15e7b9317ca09eee0786f0362298bcf9a74820cfca79a0a53c"
+  },
+  {
+    "evidence_id": "ev-0025",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0026",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:04:30Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"consumer group lag sampled\", \"fields\": {\"group\": \"order-workers\", \"topic\": \"orders.events\", \"lag\": 228}}",
+    "sha256": "809669f1455f22ed2c866a41bfec6e228dad2e59f815fd391f1abf9832a2c782"
+  },
+  {
+    "evidence_id": "ev-0027",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 27
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0028",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:04:46Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"search.index\", \"attempt\": 2}}",
+    "sha256": "eb18ff8de39aa94bd43badbad2ea5a4942e98dd53eb12a5550fe1212e1543c67"
+  },
+  {
+    "evidence_id": "ev-0029",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 29
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0030",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 30
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:05:01Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-784470\", \"duration_ms\": 628}}",
+    "sha256": "7183bc654a1b0fea8bee9e1a49cb8c8b10b10fd85274d1e64100a388ba1f17a7"
+  },
+  {
+    "evidence_id": "ev-0031",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 31
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0032",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 32
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:05:18Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-446495\", \"duration_ms\": 293}}",
+    "sha256": "6a7dd742fde9c2563d3f8c655900514d78abea0042fb059337c38abbf7dd6d66"
+  },
+  {
+    "evidence_id": "ev-0033",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 33
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0034",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 34
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:05:42Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-273480\", \"duration_ms\": 876}}",
+    "sha256": "cd51bab4f09a2c1e7fc9bd166cdfda1534fc41eeb711f23aa4fb14c5ddd203e1"
+  },
+  {
+    "evidence_id": "ev-0035",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0036",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 36
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:06:00Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-675462\", \"duration_ms\": 501}}",
+    "sha256": "45f0b7928f331338df843e1841c922541c1018758074d5138b47ca3941f8d4e5"
+  },
+  {
+    "evidence_id": "ev-0037",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:06:06Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"invoice.render\", \"attempt\": 3}}",
+    "sha256": "ae5a07195b17e4b98e616bed733a953b2ce17b2586ea5407eb0b98b978a112a9"
+  },
+  {
+    "evidence_id": "ev-0038",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 38
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0039",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 39
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:06:33Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-949798\", \"duration_ms\": 545}}",
+    "sha256": "c63fb1ec157b6f6817024f0552fad8a8130b1e39a95b4bbaec6ee8d790b9d49f"
+  },
+  {
+    "evidence_id": "ev-0040",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0041",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 41
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:06:53Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"consumer group lag sampled\", \"fields\": {\"group\": \"order-workers\", \"topic\": \"orders.events\", \"lag\": 322}}",
+    "sha256": "ef8499b3ec3a4e9d56f30195f1eb8d31edc1b8be855c102be91ba85a87729cd3"
+  },
+  {
+    "evidence_id": "ev-0042",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0043",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 43
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:07:17Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"consumer group lag sampled\", \"fields\": {\"group\": \"order-workers\", \"topic\": \"orders.events\", \"lag\": 109}}",
+    "sha256": "a69741e81091cd3b06fbbf99e651ef3a945f949b83bddf80b210574998cf1ab7"
+  },
+  {
+    "evidence_id": "ev-0044",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0045",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 45
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:07:37Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-030793\", \"duration_ms\": 704}}",
+    "sha256": "14e6eaf63d9e385aff7394e3e5e58ed19012ca3123da088d77c119dbf5d15721"
+  },
+  {
+    "evidence_id": "ev-0046",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0047",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 47
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:07:57Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"search.index\", \"attempt\": 2}}",
+    "sha256": "501eebfecb8a9183ae49174f5f733999c9a1e1b45402845e6f1024fded251d38"
+  },
+  {
+    "evidence_id": "ev-0048",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0049",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 49
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "{\"ts\": \"2026-12-04T04:08:03Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-980977\", \"duration_ms\": 467}}",
+    "sha256": "ada4ad8f1dbf888b9c3dd1d5054d31c726e3632d0c3e8354bf5ac5f42c21f390"
+  },
+  {
+    "evidence_id": "ev-0050",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 50
+    },
+    "observed_at": "2026-12-19T17:32:50Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0051",
+    "kind": "deploy_event",
+    "source": "service/worker",
+    "locator": {
+      "deploy_id": "dp-0001"
+    },
+    "observed_at": "2026-12-19T17:32:55Z",
+    "content": "{\"change\":\"max.poll.records 100 -> 5000\",\"deploy_id\":\"dp-0001\",\"service\":\"worker\",\"ts\":\"2026-12-04T02:08:00Z\",\"version\":\"1.14.0\"}",
+    "sha256": "44717478b7e993753ffec01bc038d652bfbfe92907873cc1c89ca41daa1ed98f"
+  },
+  {
+    "evidence_id": "ev-0052",
+    "kind": "deploy_event",
+    "source": "service/worker",
+    "locator": {
+      "deploy_id": "dp-0002"
+    },
+    "observed_at": "2026-12-19T17:32:55Z",
+    "content": "{\"change\":\"bump base image\",\"deploy_id\":\"dp-0002\",\"service\":\"worker\",\"ts\":\"2026-12-04T03:02:00Z\",\"version\":\"1.14.1\"}",
+    "sha256": "c05dbfa88898cd9853266db8d6cf69e32c0d1143928bf654a4e1c7c3fa71830b"
+  },
+  {
+    "evidence_id": "ev-0053",
+    "kind": "trace_span",
+    "source": "service/worker",
+    "locator": {
+      "trace_id": "63a91fb1ea14cc8a",
+      "span_id": "4b3898da"
+    },
+    "observed_at": "2026-12-19T17:33:33Z",
+    "content": "{\"attrs\":{\"max.poll.interval.ms\":300000,\"max.poll.records\":5000,\"outcome\":\"rebalanced\",\"service\":\"worker\",\"topic\":\"orders.events\"},\"duration_ms\":312000,\"name\":\"consumer.poll\",\"parent_id\":null,\"span_id\":\"4b3898da\",\"start\":\"2026-12-04T04:26:00Z\"}",
+    "sha256": "d1a810c431a69e044d79b12d575a86b9d42d5a0ccbf5501db0ad88a3accb0c53"
+  },
+  {
+    "evidence_id": "ev-0054",
+    "kind": "trace_span",
+    "source": "service/worker",
+    "locator": {
+      "trace_id": "63a91fb1ea14cc8a",
+      "span_id": "b1229a50"
+    },
+    "observed_at": "2026-12-19T17:33:33Z",
+    "content": "{\"attrs\":{\"records\":5000,\"records.previous_config\":100,\"service\":\"worker\"},\"duration_ms\":311200,\"name\":\"records.process\",\"parent_id\":\"4b3898da\",\"span_id\":\"b1229a50\",\"start\":\"2026-12-04T04:26:00Z\"}",
+    "sha256": "55520c2311a1215947bb33f367dcb1fe1e9fd1e58cf799d4793039088678021b"
+  }
+]

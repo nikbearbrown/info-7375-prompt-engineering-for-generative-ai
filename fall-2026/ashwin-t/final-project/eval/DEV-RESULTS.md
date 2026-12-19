@@ -46,7 +46,8 @@ counted the tokens of is not a prompt that fit.
 | truncated | 0 | **11** |
 | produced a diagnosis | 10 | **0** |
 | claims made | 18 | 0 |
-| citations verified | **18 / 18** | — |
+| claims with every citation verified | **18 / 18 claims** | — |
+| citation references behind those claims | 37 | — |
 | mismatched or missing citations | 0 | — |
 
 Agent outcomes: 10 `supported`, 1 `insufficient_evidence`. Nine conclusions carried an action and
@@ -178,7 +179,7 @@ Its numbers are never combined with experiment A's or experiment B's.
 | | agent | baseline |
 |---|---|---|
 | runs | 11 | 11 |
-| **1 · citation validity** *(code)* | **18 / 18 verified** · 0 missing · 0 mismatched | n/a — no checker on this arm |
+| **1 · citation validity** *(code)* | **18 / 18 claims verified** (37 citation references) · 0 missing · 0 mismatched | n/a — no checker on this arm |
 | **2 · claim support** *(human)* | **8 supported · 5 partial · 5 unsupported** · 0 unscorable · 0 unscored | no claims |
 | **3 · diagnosis** *(human + code)* | **1 correct · 9 incorrect** · 1 abstained on an answerable scenario | **11 parse failures** — no diagnosis to judge |
 | reportable as clean | yes | **no** — 11 of 11 prompts hit the provider's input-token ceiling |
@@ -188,7 +189,7 @@ Its numbers are never combined with experiment A's or experiment B's.
 | | agent | baseline |
 |---|---|---|
 | runs | 11 | 11 |
-| **1 · citation validity** *(code)* | **6 / 6 verified** · 0 missing · 0 mismatched | n/a — no checker on this arm |
+| **1 · citation validity** *(code)* | **6 / 6 claims verified** (26 citation references) · 0 missing · 0 mismatched | n/a — no checker on this arm |
 | **2 · claim support** *(human)* | **1 supported · 3 partial · 2 unsupported** · 0 unscored | no claims |
 | **3 · diagnosis** *(human + code)* | **0 correct · 5 incorrect** · 4 abstained on answerable scenarios · **2 produced no diagnosis** (`tool_error`) | **1 correct · 5 incorrect** · 1 abstention · 4 parse failures |
 | reportable as clean | yes | yes |
@@ -198,14 +199,29 @@ abstention — see C-021.
 
 ### What the scoring actually showed
 
-**18 of 18 citations verified, and 5 of those 18 claims are unsupported.** That is the single
+**The unit is the claim, not the reference.** `citation_validity.claims_total` counts Claim
+records. Each claim cites one or more evidence ids, and `agent.checker.verify()` takes the worst
+status among them (`_RANK` in [agent/checker.py](../agent/checker.py)), so a claim is `verified` only
+when **every** id it cites resolves. The counts therefore are:
+
+| | claims | citation references behind them | references per claim |
+|---|---|---|---|
+| experiment A, agent | 18 | **37** | 1 to 9 |
+| experiment B, agent | 6 | **26** | 1 to 14 |
+
+Written out so that "18 / 18" is not read as eighteen individual references. It is eighteen
+claims, carrying thirty-seven references between them, and all thirty-seven resolved — the
+stronger statement, but not the one the number says on its face. (In B, 26 references cover 25
+distinct evidence ids: `dev-exhausted-connection-pool-02-b1` cites `ev-0054` twice.)
+
+**18 of 18 claims verified, and 5 of those 18 claims are unsupported.** That is the single
 most useful thing in this table. A verified citation means the record exists and the quoted span
 is in it; it says nothing about whether the record supports the sentence attached to it. The two
 numbers were always defined to mean different things, and the gap between 100% and 44%
 supported is the measurement of that difference rather than the assertion of it.
 
-**Experiment B is starker: 6 of 6 verified, 1 supported.** Every citation resolved; one claim in
-six was fully carried by what it cited.
+**Experiment B is starker: 6 of 6 claims verified, 1 supported.** Every one of the 26 references
+resolved; one claim in six was fully carried by what it cited.
 
 **Diagnosis accuracy is low in both arms, and the agent did not beat the baseline on it.**
 1 of 10 judged for agent A, 0 of 5 for agent B, 1 of 6 for baseline B. The project's claim was

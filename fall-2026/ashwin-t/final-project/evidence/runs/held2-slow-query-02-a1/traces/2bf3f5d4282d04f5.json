@@ -1,0 +1,40 @@
+{
+  "trace_id": "2bf3f5d4282d04f5",
+  "spans": [
+    {
+      "span_id": "065f11b2",
+      "parent_id": null,
+      "name": "POST /api/v1/checkout",
+      "start": "2026-11-13T10:35:00Z",
+      "duration_ms": 1941,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/checkout"
+      }
+    },
+    {
+      "span_id": "9950153d",
+      "parent_id": "065f11b2",
+      "name": "cache.get",
+      "start": "2026-11-13T10:35:00Z",
+      "duration_ms": 4,
+      "attrs": {
+        "service": "api",
+        "cache.key": "promo:rules",
+        "cache.hit": true
+      }
+    },
+    {
+      "span_id": "6aca0e07",
+      "parent_id": "065f11b2",
+      "name": "db.query",
+      "start": "2026-11-13T10:35:00Z",
+      "duration_ms": 1866,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?",
+        "db.rows_scanned": 2904118
+      }
+    }
+  ]
+}

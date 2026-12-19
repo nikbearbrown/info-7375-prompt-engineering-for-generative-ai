@@ -1,0 +1,197 @@
+{
+  "run_id": "exhausted-connection-pool-03-baseline-b",
+  "scenario_id": "exhausted-connection-pool-03",
+  "arm": "baseline",
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "feba6180c6052cb469bab5fc11f8083f68949375add5372d85ad370de6ec4124"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "571d1b5fa877ae2e16b88038746713a0838d95eb31fef83257e45bd3bc700e0b"
+      },
+      {
+        "path": "eval/RUN-POLICY.md",
+        "sha256": "19f85eadab7e5ff55f8bc3979a049e96279bc62c73dca417099b16087dd78dd8"
+      },
+      {
+        "path": "eval/SELECTION-RULE.md",
+        "sha256": "7aaea43a114a33008dc1e07b6a25178c721fdd9aafea48383c4dad79dc1441ca"
+      },
+      {
+        "path": "agent/loop.py",
+        "sha256": "8377eacf9adea3bd5911afbbbefbc0fd550d873c0c18a37e8e254c6a94c6165d"
+      },
+      {
+        "path": "agent/model.py",
+        "sha256": "2a3765cbc01f08c79bbb97d656d85b21e8f492c814a59d768f361ecf9c9b9af2"
+      },
+      {
+        "path": "agent/context.py",
+        "sha256": "7f264075c6fa0db493dde671655dc4e72e9f7f618222d6736f7b6c15648e8000"
+      },
+      {
+        "path": "agent/checker.py",
+        "sha256": "59a930a238857850a15f95bc1fdc161ea103aa4aa795a44b389e06fdb951f755"
+      },
+      {
+        "path": "agent/gate.py",
+        "sha256": "add564e26ac81080483ddc4cc8199343e52a514aec9bda2aff544bb06e2c07ce"
+      },
+      {
+        "path": "agent/fingerprint.py",
+        "sha256": "06e3651ee4ee33c03dbe1ef8714df7d16078093e832508e55d60ce11729d5467"
+      },
+      {
+        "path": "agent/canon.py",
+        "sha256": "c0c74cb4ab69c4b6278a108a077fcbaf41c9bf2749a3b67b1df39d6dff9bc5f8"
+      },
+      {
+        "path": "agent/policy.py",
+        "sha256": "62977d7769abf8d59f69444955c670448d671b5232f2cdbe51e3df5bd1094597"
+      },
+      {
+        "path": "agent/__main__.py",
+        "sha256": "12930201c69f1f415045f3cd0208820cdce688e8d3c850c93c1c334ce6c24ea0"
+      },
+      {
+        "path": "agent/tools/__init__.py",
+        "sha256": "63f4d2d74818f350077a37d1e45208fb6c390c97b2ac2a22fb06797a0afdc81e"
+      },
+      {
+        "path": "agent/tools/read_logs.py",
+        "sha256": "73478ba9633999499a8de6853e4f4b850da3ee98184054e72e55272d3e85666a"
+      },
+      {
+        "path": "agent/tools/query_traces.py",
+        "sha256": "2ff2d39c156fdc2e276de26281bedcc258a306f87c6a627cd7834e9f48308b8a"
+      },
+      {
+        "path": "agent/tools/read_deploys.py",
+        "sha256": "3058646e2281b14b4b24ab3f215afb8ada1b7cc9219a83f157d39273735cc68e"
+      },
+      {
+        "path": "contracts/CONTRACT.md",
+        "sha256": "cc3488e297d2f64c60e60cf34a5fa4ee7c79c39c26c0c2fa9354ac87cec6fecf"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "e10f0e59faf05e6d2f3b26ada7078058fda821f7f763f0eea7d6635138df90f2",
+  "experiment": "B",
+  "warm_up": null,
+  "calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-19T17:13:12Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "e10f0e59faf05e6d2f3b26ada7078058fda821f7f763f0eea7d6635138df90f2",
+      "prompt_chars": 49734,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 32768
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 32768
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 146.69,
+      "context": {
+        "prompt_chars_measured": 49734,
+        "input_tokens_measured": 21459,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 32768,
+        "context_ceiling_tokens": 31744,
+        "prompt_tokens_derived": 22006,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.975,
+        "truncation_suspected": false
+      },
+      "timing": {
+        "wall_seconds": 146.69552,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 5.582057,
+        "provider_total_seconds": 146.5698,
+        "load_and_prompt_eval_seconds": 140.987743,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\"diagnosis\": \"HikariPool connection timeout\", \"evidence\": [\"HikariPool-1 - Connection is not available, request timed out after 30000ms\", \"HikariPool-1 - Connection is not available, request timed out after 30000ms\", \"HikariPool-1 - Connection is not available, request timed out after 30000ms\"]}",
+      "runtime_seconds": 146.69552,
+      "tool_calls": [],
+      "tokens": {
+        "input": 21459,
+        "output": 92,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 49734,
+        "prompt_char_budget": 53964,
+        "prompt_tokens": 21459,
+        "input_token_ceiling": 31744,
+        "truncated": false,
+        "completion_tokens": 92,
+        "latency_s": 146.69552,
+        "load_duration_s": 0.007229,
+        "prompt_eval_duration_s": 140.718273,
+        "eval_duration_s": 5.582057,
+        "total_duration_s": 146.5698,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 351,
+        "evidence_included_full": 351,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-19T17:15:39Z",
+      "tokens_raw": {
+        "prompt_tokens": 21459,
+        "completion_tokens": 92,
+        "load_duration_ns": 7228750,
+        "prompt_eval_duration_ns": 140718273000,
+        "eval_duration_ns": 5582057000,
+        "total_duration_ns": 146569800125
+      }
+    }
+  ]
+}

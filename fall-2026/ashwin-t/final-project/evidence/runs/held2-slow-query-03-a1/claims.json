@@ -1,0 +1,22 @@
+[
+  {
+    "claim_id": "cl-001",
+    "text": "A validation failure in the logs (ev-0026) occurred around the same time as a long-running database query (ev-0055)",
+    "cites": [
+      "ev-0026",
+      "ev-0055"
+    ],
+    "citation_status": null,
+    "support_label": null
+  },
+  {
+    "claim_id": "cl-002",
+    "text": "The long-running database query (ev-0055) was part of a trace that included a POST request to /api/v1/cart/items (ev-0053)",
+    "cites": [
+      "ev-0053",
+      "ev-0055"
+    ],
+    "citation_status": null,
+    "support_label": null
+  }
+]
