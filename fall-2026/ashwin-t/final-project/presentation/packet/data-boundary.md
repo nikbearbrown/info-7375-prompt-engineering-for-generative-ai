@@ -240,15 +240,34 @@ Three places take a human's name, and all three are typed by that human:
 | `statement` | same | [agent/gate.py:577](../agent/gate.py) |
 | `scored_by` | `eval/labels/<run_id>.json` | [eval/labels/TEMPLATE.label.json:7](../eval/labels/TEMPLATE.label.json) |
 
-As of this writing `evidence/approvals/` contains only
-[gate-log.jsonl](../evidence/approvals/gate-log.jsonl), whose single line is a
-`show` event. No approval file exists and no approver name has ever been
-recorded. `eval/labels/` contains only the template and a how-to
-([eval/labels/](../eval/labels)), so no `scored_by` value exists either.
+**Corrected 2026-12-19.** This paragraph said, and was true when written:
 
-That is the whole personal-data surface: the name and sentence of a person
-approving a fix for this project, written by that person, stored in this
-repository. Nothing is collected about anyone else.
+> As of this writing `evidence/approvals/` contains only
+> [gate-log.jsonl](../evidence/approvals/gate-log.jsonl), whose single line is a
+> `show` event. No approval file exists and no approver name has ever been
+> recorded. `eval/labels/` contains only the template and a how-to
+> ([eval/labels/](../eval/labels)), so no `scored_by` value exists either.
+
+All three fields now have values, and this section is the one place in the packet
+that has to say so precisely, because it is the document that claims to bound the
+personal data.
+
+| field | current state |
+|---|---|
+| `approver` | **One value exists.** [ap-0001.json](../evidence/approvals/ap-0001.json), approved 2026-12-17T17:10:24Z, records `"approver": "Reviewer-01"` — the **fictional approver identity** §5 requires, not a real name. Still the only approval the project has. |
+| `statement` | The same file carries the approver's sentence, 46 words, typed at an interactive terminal. It is about `dp-0002` and the TTL, and names no person. |
+| `scored_by` | **32 label files under [eval/labels/](../eval/labels) carry `"scored_by": "Ashwin"`.** The other 52 are unscored or optional and carry `null`. This is a first name, deliberately: it identifies the single rater of both human passes without being a contact detail. |
+
+`evidence/approvals/` now holds four files: the approval, the 30-entry
+[gate-log.jsonl](../evidence/approvals/gate-log.jsonl), the
+[provenance annotation](../evidence/approvals/gate-log-provenance.json) for the seven
+tool-written entries (C-025), and one gate-review note.
+
+That is still the whole personal-data surface, and it is now populated: a fictional
+approver's name and sentence, and one first name on the scoring labels. Nothing is
+collected about anyone else, and no email address, affiliation or identifier appears
+in any of it — `python3 scripts/privacy_check.py` re-checks that over every tracked
+file and reports **CLEAN**.
 
 ---
 

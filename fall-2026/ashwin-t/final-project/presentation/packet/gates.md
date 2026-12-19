@@ -471,7 +471,7 @@ log is no longer one line. It holds **30 entries**, and the count is not a count
 |---|---|---|
 | Not a person — fixed-clock test runs (C-012) | 4 | their timestamps go **backwards** relative to the entry before, which is a property of the bytes, so [api/provenance.py](../api/provenance.py) finds them with no outside knowledge |
 | Not a person — a tool in real time (C-025) | 7 | **nothing in the bytes says so.** Claude Code ran the README's gate walkthrough on 2026-12-19 against the real evidence tree. The seven are listed by hand in [gate-log-provenance.json](../evidence/approvals/gate-log-provenance.json) |
-| Nothing is known against them | 19 | reported as `total_genuine` by `/api/gate-log` |
+| Nothing is known against them | 19 | the JSON key is still spelled `total_genuine` in `/api/gate-log`; the console stopped calling them *genuine* on 2026-12-19 and labels them **unflagged**, because "genuine" asserted a person was at the keyboard and the bytes cannot establish that |
 
 The honest statement is the uncomfortable one: **the gate log does not record who drove it.** It
 records what was asked of the gate and what the gate answered. `19` is the number of entries with
