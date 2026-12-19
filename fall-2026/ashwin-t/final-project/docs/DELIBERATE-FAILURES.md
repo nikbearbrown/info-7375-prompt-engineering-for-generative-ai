@@ -57,11 +57,16 @@ So of **five** decoys tested against the agent, **two caught it** — `stale-cac
 three produced wrong diagnoses by different routes: under-commitment, stopping at the symptom,
 and naming the right component without the mechanism.
 
-**The baselines are not a flattering comparison.** On `exhausted-connection-pool-02` and
-`stale-cache-02` the baseline took its decoy whole. But on `queue-backlog-02` the baseline scored
-**`correct`** where the agent did not, and that scenario is a held-out deliberate failure built
-to be hard. A single prompt with the evidence pasted in — no tools, no citation checking, no gate
-— named a mechanism the agent left open.
+**The baselines are not a flattering comparison, and they are not a verdict either.** On
+`exhausted-connection-pool-02` and `stale-cache-02` the baseline took its decoy whole. On
+`queue-backlog-02` it scored **`correct`** where the agent did not, on a held-out case built to
+be hard — a single prompt with the evidence pasted in, no tools, no citation checking, no gate,
+naming a mechanism the agent left open.
+
+**Across five scenarios that is one case each way at most, and nothing here is a measurement of
+which approach is better.** Over the full held-out B split the exact McNemar test gives
+two-sided **p = 1.00** on a single discordant pair. What these five cases show is about the
+*agent* — six diagnoses, six wrong, every citation verified — not about a ranking.
 
 The part that matters for this project is unchanged by the correction. Each of those judged runs
 stopped `supported` — the agent's own judgement that it had enough — with **every citation
@@ -212,12 +217,18 @@ poll × the per-record time exceeds the 300 s interval, *therefore* continuous r
 reported the coincidence it found and stopped. Its own claim was scored `partial` for exactly the
 same reason — it could not establish *when*, because the onset is gone.
 
-**And the baseline beat it here.** `queue-backlog-02-baseline-b` said *"worker experienced
-multiple rebalances due to consumer not rejoining within max.poll.interval.ms"* and Ashwin scored
-it **`correct` (D1)**: *"identifies the correct component and failure mechanism."* The baseline
-is one prompt with the evidence pasted in — no tools, no citation checking, no gate. It named the
-mechanism the agent left open. This is the single clearest instance of the project's least
-comfortable finding, and it is on a scenario built to be hard.
+**And on this one scenario the baseline got it and the agent did not.**
+`queue-backlog-02-baseline-b` said *"worker experienced multiple rebalances due to consumer not
+rejoining within max.poll.interval.ms"* and Ashwin scored it **`correct` (D1)**: *"identifies the
+correct component and failure mechanism."* The baseline is one prompt with the evidence pasted in
+— no tools, no citation checking, no gate. It named the mechanism the agent left open.
+
+**That is one scenario, and it does not show the baseline is better.** It is the single
+discordant pair in the held-out B split; the exact McNemar test over all seven scenarios gives
+two-sided **p = 1.00**. The honest reading is the weaker one: on this deliberate-failure case the
+extra machinery bought nothing, and across the whole split the agent never once beat the baseline
+on a scenario the baseline got wrong. Absence of demonstrated benefit, not demonstrated deficit.
+See [eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md).
 
 ---
 

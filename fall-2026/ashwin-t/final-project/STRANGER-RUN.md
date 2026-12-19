@@ -141,7 +141,7 @@ cd /tmp/cleanclone/fall-2026/ashwin-t/final-project
 |---|---|
 | `python3 -m unittest` | `Ran 1044 tests` · `OK` |
 | `python3 scripts/verify_suite.py` | `OK (2 invocations, floor 200)` |
-| `python3 scripts/claimcheck.py` | `528 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 scripts/claimcheck.py` | `529 links checked, 0 broken; 13 expected files, 0 missing` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |
 | `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | exit `0`, 8 evidence records, `pr-0001` |
 | `python3 -m agent tools --call rm_rf --args '{}'` | exit `2`, refused, allow-list named |

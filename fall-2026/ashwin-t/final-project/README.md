@@ -140,7 +140,7 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 | Command | Result |
 |---|---|
 | `python3 -m unittest` | `Ran 1044 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
-| `python3 scripts/claimcheck.py` | `528 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 scripts/claimcheck.py` | `529 links checked, 0 broken; 13 expected files, 0 missing` |
 | `python3 scripts/make_scored_reports.py --check` | `4 of 4 scored reports up to date` |
 | `python3 scripts/scoring_progress.py` | `35 of 35 claims scored` · `30 of 30 runs judged` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
@@ -178,7 +178,7 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the run that day reported **427 links checked, 0 broken**; the current run reports **528**. They were left broken rather than
+and the run that day reported **427 links checked, 0 broken**; the current run reports **529**. They were left broken rather than
 unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,
