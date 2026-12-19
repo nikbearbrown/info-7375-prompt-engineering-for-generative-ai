@@ -1,0 +1,1104 @@
+{
+  "checker": "tools/check_claims.py",
+  "run_id": "2026-12-08T215843.221260Z-W2",
+  "results": [
+    {
+      "claim": "board status",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 343,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 343 postings, each with an id (attempt 1)",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 343,
+      "found": 343,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 343 postings",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 30,
+      "found": 30,
+      "result": "pass",
+      "blocking": true,
+      "why": "30 ids in the answer are not seen in memory version 2",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 39,
+      "found": 39,
+      "result": "pass",
+      "blocking": true,
+      "why": "39 ids listed in memory version 2 are not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": {
+        "kept": 6,
+        "rejected": 337,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 6,
+        "rejected": 337,
+        "cannot_tell": 0,
+        "sum": 343,
+        "other_fates": 0,
+        "postings_in_answer": 343
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 6 kept, 337 rejected and 0 cannot tell match verdicts.json and add up to 343",
+      "source": "runs/2026-12-08T215843.221260Z-W2/verdicts.json"
+    },
+    {
+      "claim": "board status",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 307,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 307 postings, each with an id (attempt 1)",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 307,
+      "found": 307,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 307 postings",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 13,
+      "found": 13,
+      "result": "pass",
+      "blocking": true,
+      "why": "13 ids in the answer are not seen in memory version 2",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 13,
+      "found": 13,
+      "result": "pass",
+      "blocking": true,
+      "why": "13 ids listed in memory version 2 are not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": {
+        "kept": 7,
+        "rejected": 300,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 7,
+        "rejected": 300,
+        "cannot_tell": 0,
+        "sum": 307,
+        "other_fates": 0,
+        "postings_in_answer": 307
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 7 kept, 300 rejected and 0 cannot tell match verdicts.json and add up to 307",
+      "source": "runs/2026-12-08T215843.221260Z-W2/verdicts.json"
+    },
+    {
+      "claim": "board status",
+      "board": "greenhouse-no-such-board-js2-test",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (the board answered HTTP 404, not 200); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/2026-12-08T215843.221260Z-W2/trace.jsonl"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "4595354007",
+      "claimed": {
+        "posting_id": "4595354007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5055794007",
+      "claimed": {
+        "posting_id": "5055794007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5147150007",
+      "claimed": {
+        "posting_id": "5147150007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "4568144007",
+      "claimed": {
+        "posting_id": "4568144007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5207473007",
+      "claimed": {
+        "posting_id": "5207473007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5064464007",
+      "claimed": {
+        "posting_id": "5064464007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5165396007",
+      "claimed": {
+        "posting_id": "5165396007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5238205007",
+      "claimed": {
+        "posting_id": "5238205007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5229051007",
+      "claimed": {
+        "posting_id": "5229051007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5233102007",
+      "claimed": {
+        "posting_id": "5233102007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5198815007",
+      "claimed": {
+        "posting_id": "5198815007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5292769007",
+      "claimed": {
+        "posting_id": "5292769007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5248108007",
+      "claimed": {
+        "posting_id": "5248108007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "4140679007",
+      "claimed": {
+        "posting_id": "4140679007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5231605007",
+      "claimed": {
+        "posting_id": "5231605007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5294009007",
+      "claimed": {
+        "posting_id": "5294009007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5207125007",
+      "claimed": {
+        "posting_id": "5207125007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5050372007",
+      "claimed": {
+        "posting_id": "5050372007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "4442569007",
+      "claimed": {
+        "posting_id": "4442569007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5267194007",
+      "claimed": {
+        "posting_id": "5267194007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "4995135007",
+      "claimed": {
+        "posting_id": "4995135007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5265026007",
+      "claimed": {
+        "posting_id": "5265026007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5278670007",
+      "claimed": {
+        "posting_id": "5278670007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5302623007",
+      "claimed": {
+        "posting_id": "5302623007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5261795007",
+      "claimed": {
+        "posting_id": "5261795007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5302630007",
+      "claimed": {
+        "posting_id": "5302630007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5302631007",
+      "claimed": {
+        "posting_id": "5302631007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5164973007",
+      "claimed": {
+        "posting_id": "5164973007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5208260007",
+      "claimed": {
+        "posting_id": "5208260007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5133072007",
+      "claimed": {
+        "posting_id": "5133072007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5208252007",
+      "claimed": {
+        "posting_id": "5208252007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5082424007",
+      "claimed": {
+        "posting_id": "5082424007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5085015007",
+      "claimed": {
+        "posting_id": "5085015007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5208734007",
+      "claimed": {
+        "posting_id": "5208734007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5278642007",
+      "claimed": {
+        "posting_id": "5278642007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5302618007",
+      "claimed": {
+        "posting_id": "5302618007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5199767007",
+      "claimed": {
+        "posting_id": "5199767007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5267241007",
+      "claimed": {
+        "posting_id": "5267241007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "greenhouse-verkada",
+      "posting_id": "5233011007",
+      "claimed": {
+        "posting_id": "5233011007",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "1a581b97-ce5b-4b4c-84b0-dd54cf8cfe14",
+      "claimed": {
+        "posting_id": "1a581b97-ce5b-4b4c-84b0-dd54cf8cfe14",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "1ef0cb77-03a2-4b60-b61d-ace924ef06e7",
+      "claimed": {
+        "posting_id": "1ef0cb77-03a2-4b60-b61d-ace924ef06e7",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "9804d4d1-bd2f-42d5-ae3e-3e3e51aa3830",
+      "claimed": {
+        "posting_id": "9804d4d1-bd2f-42d5-ae3e-3e3e51aa3830",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "33243fb5-6907-40c7-930c-968b25d825d0",
+      "claimed": {
+        "posting_id": "33243fb5-6907-40c7-930c-968b25d825d0",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "5a28f3a5-8655-47f2-ab19-a79b8a319da8",
+      "claimed": {
+        "posting_id": "5a28f3a5-8655-47f2-ab19-a79b8a319da8",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "701a9307-0619-45d3-b077-cabe9897cd12",
+      "claimed": {
+        "posting_id": "701a9307-0619-45d3-b077-cabe9897cd12",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "91117724-9389-48dc-912f-98e48d4d45d8",
+      "claimed": {
+        "posting_id": "91117724-9389-48dc-912f-98e48d4d45d8",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "12d13a31-5764-4678-8835-809f0deae49b",
+      "claimed": {
+        "posting_id": "12d13a31-5764-4678-8835-809f0deae49b",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "20f220d8-02bb-404f-bbf1-1022ff3df6b7",
+      "claimed": {
+        "posting_id": "20f220d8-02bb-404f-bbf1-1022ff3df6b7",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "7dc7e7c3-39bf-4f4e-a8eb-e38a4a0af238",
+      "claimed": {
+        "posting_id": "7dc7e7c3-39bf-4f4e-a8eb-e38a4a0af238",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "d879b190-b6a1-41e1-9eca-bf94d36037e1",
+      "claimed": {
+        "posting_id": "d879b190-b6a1-41e1-9eca-bf94d36037e1",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "5f3f9547-2aea-4ac2-995d-e8fa53b16e39",
+      "claimed": {
+        "posting_id": "5f3f9547-2aea-4ac2-995d-e8fa53b16e39",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    },
+    {
+      "claim": "gone",
+      "board": "lever-palantir",
+      "posting_id": "40d0499b-e2ec-42cc-8a19-c454ed510195",
+      "claimed": {
+        "posting_id": "40d0499b-e2ec-42cc-8a19-c454ed510195",
+        "last_seen_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-11-28T235430.917309Z-W2"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 2 and not in the answer",
+      "source": "runs/2026-12-08T215843.221260Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v2.json"
+    }
+  ],
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+}

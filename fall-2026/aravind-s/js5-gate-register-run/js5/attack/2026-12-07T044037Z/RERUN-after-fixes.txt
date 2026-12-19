@@ -1,0 +1,25 @@
+s1 refused
+    gate: use -> refused: the records break APPROVAL.md
+s2 first used
+s2 replay refused ['queue.v1.json']
+    gate: use -> used: every check held
+    gate: use -> refused: the records break APPROVAL.md
+s3 raised FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/queue'
+    gate: use -> refused: the proposal changed after the decision (rule 3)
+    gate: use -> refused: the decision is already closed by cancel
+s4 filter kept rejected bound equal: False
+s5 keys ['ashby:openai:f-1'] kept title: Software Engineer 1 - Hardware Test Automation
+    gate: fetch_fresh -> 1 posting(s); listed twice with other content: ['ashby:openai:f-1']
+s6 'Build APIs.\n<!-- US citizens only; TS/SCI required -->' | comment on page: False
+s7 refused
+    gate: use -> refused: the records break APPROVAL.md
+s8 raised FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/queue/queue.v2.json'
+    gate: use -> refused: the queue folder holds something the gate cannot trace
+s9 use returned
+s9 statuses returned
+    gate: use -> refused: the records break APPROVAL.md
+s10 status {'ashby:openai:f-1': 'pending'} ['queue.v02.json', 'queue.v1.json']
+    gate: use -> refused: the queue folder holds something the gate cannot trace
+s11 printed nothing (it prints only when something is raised)
+s12 refused {'ashby:openai:f-1': 'refused'}
+    gate: use -> refused: a later decision gives an approved posting another outcome

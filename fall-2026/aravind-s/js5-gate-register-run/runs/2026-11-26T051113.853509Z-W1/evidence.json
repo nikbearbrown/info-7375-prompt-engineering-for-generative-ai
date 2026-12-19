@@ -1,0 +1,22 @@
+{
+  "checker": "tools/check_claims.py",
+  "run_id": "2026-11-26T051113.853509Z-W1",
+  "results": [
+    {
+      "claim": "board status",
+      "board": "ashby-openai",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (no answer from the board (gaierror: [Errno 8] nodename nor servname provided,...); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/2026-11-26T051113.853509Z-W1/trace.jsonl"
+    }
+  ],
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+}

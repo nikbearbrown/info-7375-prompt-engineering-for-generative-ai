@@ -1,0 +1,22 @@
+$ python3 -m job_agent gate-status
+# run at 2026-12-12T06:05:01Z (UTC) on commit 3cda91f; exit code on the last line
+proposals made: 2
+attention budget: 3 postings per sitting (rule 5 (1.3); review time is recorded, never proof that every posting was read)
+measured review minutes: 4.0, 5.0
+waiting for a decision now: 5
+  1. Software Engineer - Environment Platform (lever:palantir:cd2423c6-da68-430c-8be5-0ae7eea36497), score 70
+  2. Software Engineer, Compute Foundations (ashby:openai:40f2f959-20f8-40ca-8b8c-154b6774193a), score 65
+  3. Full Stack Software Engineer, ChatGPT ImageGen (ashby:openai:6b47238e-025a-4350-b270-2f3564002fcc), score 65
+  4. Software Engineer, Infrastructure Security (ashby:openai:98ad9beb-4f91-496c-bd16-ac0b2a8d5bb2), score 65
+  5. Software Engineer, Integrity Foundations (ashby:openai:991948b7-0305-4125-bb9a-625f5bc24189), score 65
+postings approved, waiting to be used: 0
+postings in the queue: 4
+postings deferred: 1
+postings escalated and held: 0
+postings refused: 1
+postings approved but expired unused: 1
+postings in a revoked decision: 0
+postings in a decision a change cancelled (rule 3): 0
+postings approved and closed, but the queue write failed (a new decision is needed): 0
+outcomes recorded: approve 5, refuse 1, defer 2, escalate 0
+exit 0
