@@ -1,0 +1,101 @@
+"""Signed approvals (DECISIONS.md D4; readings 1-2 in CONTRACT.md).
+
+An approval is a record whose fields are signed with OpenSSH (`ssh-keygen -Y sign`) by a passphrase-protected key that
+only Siddi holds. The private key never enters this folder; only its public half is listed in `config/allowed_signers`.
+`sign()` takes no passphrase: ssh-keygen asks for it in Siddi's own terminal, so it never passes through the agent.
+
+The signed fields tie the approval to the exact proposal (its fingerprint, recomputed from the evidence, and when it
+was created), the run, the decision and the time (D4: "tied to the exact proposal, run ID, decision, and timestamp").
+Changing any of them breaks the signature.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+NAMESPACE = "info7375-js5-approval"          # ssh-keygen -n: a signature for this purpose verifies only for it
+SIGNED_FIELDS = ("decision", "run_id", "fingerprint", "proposal_created_at", "seeded", "signed_at", "expires_at",
+                 "approver", "note")
+DECISIONS = ("approve", "refuse", "defer", "escalate", "revoke")
+EXPIRY = timedelta(hours=24)
+
+
+class SigningRefused(Exception):
+    pass
+
+
+def _keygen() -> str:
+    exe = shutil.which("ssh-keygen")
+    if not exe:
+        raise SigningRefused("OpenSSH ssh-keygen was not found; signed approvals need it (README: toolchain)")
+    return exe
+
+
+def _iso(t: datetime) -> str:
+    return t.isoformat(timespec="seconds")
+
+
+def unsigned_record(decision: str, proposal: dict, approver: str, note: str = "", now: datetime | None = None) -> dict:
+    """The record to be signed. Until a `signature` is added it never counts as an approval."""
+    from . import gate                       # gate imports this module to verify; import here to avoid a cycle
+    if decision not in DECISIONS:
+        raise ValueError(decision)
+    now = now or datetime.now(timezone.utc)
+    return {"decision": decision, "run_id": proposal["run_id"], "fingerprint": gate.current_fingerprint(proposal),
+            "proposal_created_at": proposal.get("created_at"), "seeded": gate.is_seeded(proposal),
+            "signed_at": _iso(now), "expires_at": _iso(now + EXPIRY), "approver": approver, "note": note}
+
+
+def payload(rec: dict) -> bytes:
+    """The exact bytes that are signed: the signed fields as canonical JSON."""
+    return json.dumps({k: rec.get(k) for k in SIGNED_FIELDS}, sort_keys=True, ensure_ascii=False,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def key_is_encrypted(key_path) -> bool:
+    """True if the private key has a passphrase: ssh-keygen cannot read it with an empty one."""
+    key = Path(key_path)
+    if not key.is_file():
+        raise SigningRefused(f"{key}: no such key file")
+    r = subprocess.run([_keygen(), "-y", "-P", "", "-f", str(key)], capture_output=True, text=True)
+    return r.returncode != 0
+
+
+def sign(data: bytes, key_path) -> str:
+    """Sign `data` with the key; ssh-keygen prompts for the passphrase in the terminal. Returns the armored signature.
+    Refuses a key without a passphrase (D4: "a passphrase-protected private key")."""
+    if not key_is_encrypted(key_path):
+        raise SigningRefused(f"{key_path}: this key has no passphrase; approvals must be signed with a "
+                             "passphrase-protected key")
+    with tempfile.TemporaryDirectory() as d:
+        msg = Path(d) / "approval-payload"
+        msg.write_bytes(data)
+        r = subprocess.run([_keygen(), "-Y", "sign", "-f", str(key_path), "-n", NAMESPACE, str(msg)])
+        sig = Path(f"{msg}.sig")
+        if r.returncode != 0 or not sig.exists():
+            raise SigningRefused(f"ssh-keygen did not sign (exit {r.returncode})")
+        return sig.read_text(encoding="utf-8")
+
+
+def verify(rec: dict, allowed_signers) -> tuple[bool, str]:
+    """Does the record's signature verify, for its own signed fields, as made by its approver's key?"""
+    sig = rec.get("signature")
+    if not sig:
+        return False, "no signature"
+    if not allowed_signers or not Path(allowed_signers).is_file():
+        return False, f"allowed signers file {allowed_signers!r} not found"
+    approver = str(rec.get("approver") or "")
+    if not approver or any(c.isspace() for c in approver):
+        return False, f"approver {approver!r} cannot be a signing principal"
+    with tempfile.TemporaryDirectory() as d:
+        sig_file = Path(d) / "approval.sig"
+        sig_file.write_text(sig, encoding="utf-8")
+        r = subprocess.run([_keygen(), "-Y", "verify", "-f", str(allowed_signers), "-I", approver, "-n", NAMESPACE,
+                            "-s", str(sig_file)], input=payload(rec), capture_output=True)
+    if r.returncode == 0:
+        return True, f"good signature by {approver}"
+    return False, (r.stderr or r.stdout).decode("utf-8", "replace").strip() or f"ssh-keygen exit {r.returncode}"

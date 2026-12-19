@@ -37,3 +37,45 @@ Run `00-before-implementation.txt`, on commit `b010a97e` (the freeze): 55 run,
 **Design choice to note:** if writing the refusal log itself fails (for
 example, the disk is full), the action is still refused, but that line is
 lost.
+
+## 02 · 18:28 ET · signed approvals (D4, D7 item 1, reading 8)
+
+**Changed:**
+- New `js5/signing.py`:
+  - `unsigned_record`, `payload` (canonical JSON of the 9 signed fields)
+  - `sign` (refuses a key with no passphrase; takes no passphrase argument)
+  - `verify` (`ssh-keygen -Y verify` against `allowed_signers`)
+- `js5/gate.py`:
+  - `content_sha256` added to `FINGERPRINT_FIELDS`.
+  - `approval_counts(records, proposal, cfg, ...)` now takes the config. It
+    counts only verified signatures, for the same proposal (fingerprint and
+    creation time), within 24 h and not dated in the future.
+  - A signed revoke is permanent. An unsigned revoke is a hold that only a
+    later signed approval releases.
+- `tests/test_gate.py` (JS5) converted from typed-name records to real
+  signatures. All 18 assertions are unchanged.
+
+**Run** `02-signed-approvals.txt`: 78 run, 4 failures, 19 errors.
+- **D4: 24 of 24 pass. `test_gate.py`: 18 of 18 pass.**
+- **Expected, not yet fixed:** `tests/test_fingerprint_check.py` (JS5) now
+  has 2 failures and 4 errors. Two causes:
+  - Its check (`check/fingerprint_check.py`) still recomputes the fingerprint
+    without `content_sha256`, so it no longer agrees with the gate.
+  - Its gate assertions call the old `approval_counts(records, prop, [names])`
+    with typed-name records.
+  Both change in step 04, where the check gets its new options.
+- D3, D5 and D6 still can't import (`js5.reconsider` missing). The D7
+  scoring and freeze tests wait for step 05.
+
+**Unexpected:**
+- Running one test module by dotted name (`python -m unittest
+  tests.test_contract_d4_signed_approval`) fails with "No module named
+  'contract_helpers'". The contract tests import their helper as a plain
+  module, so they need test discovery (`-s tests`), which puts `tests/` on
+  the import path. This is not a code fault. The README must give the
+  discovery command.
+- The D4 run takes about 9.5 s, because every verification starts
+  `ssh-keygen`.
+- My first conversion of `test_gate.py` wrote nothing: my own check
+  rejected the new docstring, which mentioned "gate.record". The rerun with a
+  narrower check wrote the file.

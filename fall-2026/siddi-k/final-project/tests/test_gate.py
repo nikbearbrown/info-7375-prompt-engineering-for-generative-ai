@@ -1,18 +1,61 @@
 """Gate tests against APPROVAL.md (section numbers in each docstring). No network, no Claude. Written by Claude after
-APPROVAL.md (7a896a78) and before any real proposal existed.  Run: python -m unittest discover -s tests -v"""
+APPROVAL.md (7a896a78) and before any real proposal existed.  Run: python -m unittest discover -s tests -v
+
+Final project (D4, CONTRACT.md "JS5 tests the contract replaces"): the approvals here were typed-name records
+(JS5's gate.record), which no longer count. They are now real OpenSSH signatures made with a throwaway key in a
+temporary folder; every assertion is unchanged. The revoke in test_revoke_and_scope_change is now a signed revoke."""
 import copy
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from js5 import gate  # noqa: E402
+from js5 import gate, signing  # noqa: E402
 
 T0 = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
 BOARDS = ["stripe:greenhouse", "notion:ashby", "Canva:smartrecruiters"]
 CFG = {"attention_budget": 10, "disagreement": None}
-ALLOWED = ["Siddi Kommuri"]
+PRINCIPAL = "siddi-kommuri"
+_TMP = None
+SIGN = {}                      # key and allowed_signers path, made once in setUpModule
+
+
+def setUpModule():
+    global _TMP
+    _TMP = tempfile.TemporaryDirectory()
+    d = Path(_TMP.name)
+    key = d / "approval_key"
+    subprocess.run([shutil.which("ssh-keygen"), "-q", "-t", "ed25519", "-N", "test-only", "-C", "gate-test",
+                    "-f", str(key)], check=True, capture_output=True)
+    pub = " ".join(Path(f"{key}.pub").read_text(encoding="utf-8").split()[:2])
+    (d / "allowed_signers").write_text(f'{PRINCIPAL} namespaces="{signing.NAMESPACE}" {pub}\n', encoding="utf-8")
+    SIGN.update(key=key, dir=d, allowed=d / "allowed_signers")
+
+
+def tearDownModule():
+    _TMP.cleanup()
+
+
+def allowed() -> dict:
+    return {"approvers": [PRINCIPAL], "allowed_signers": str(SIGN["allowed"])}
+
+
+def signed(decision, p, who=PRINCIPAL, now=None):
+    """A signed record, signed the way a person would with ssh-keygen (-P only in tests)."""
+    rec = signing.unsigned_record(decision, p, who, note="", now=now)
+    msg = SIGN["dir"] / "msg"
+    sig = SIGN["dir"] / "msg.sig"
+    if sig.exists():
+        sig.unlink()
+    msg.write_bytes(signing.payload(rec))
+    subprocess.run([shutil.which("ssh-keygen"), "-Y", "sign", "-f", str(SIGN["key"]), "-n", signing.NAMESPACE,
+                    "-P", "test-only", str(msg)], check=True, capture_output=True)
+    rec["signature"] = sig.read_text(encoding="utf-8")
+    return rec
 
 
 def cand(n, **over):
@@ -50,27 +93,27 @@ class Predicate(unittest.TestCase):
         self.p = proposal([cand(1), cand(2)])
 
     def ok(self, recs, p=None, now=T0 + timedelta(hours=1), **kw):
-        return gate.approval_counts(recs, p or self.p, ALLOWED, now=now, **kw)
+        return gate.approval_counts(recs, p or self.p, allowed(), now=now, **kw)
 
     def test_valid_approval_counts(self):
         """§2a: right approver, right run, matching fingerprint, within 24 hours."""
-        counts, why = self.ok([gate.record("approve", self.p, "Siddi Kommuri", now=T0)])
+        counts, why = self.ok([signed("approve", self.p, now=T0)])
         self.assertTrue(counts, why)
 
     def test_agent_and_others_cannot_approve(self):
         """§2b: only Siddi; never the agent, never Jordan."""
         for who in ("agent", "Claude", "Jordan Lee"):
-            self.assertFalse(self.ok([gate.record("approve", self.p, who, now=T0)])[0], who)
+            self.assertFalse(self.ok([signed("approve", self.p, who, now=T0)])[0], who)
 
     def test_expires_after_24_hours(self):
         """§1 expiry, §2c."""
-        rec = [gate.record("approve", self.p, "Siddi Kommuri", now=T0)]
+        rec = [signed("approve", self.p, now=T0)]
         self.assertTrue(self.ok(rec, now=T0 + timedelta(hours=23, minutes=59))[0])
         self.assertFalse(self.ok(rec, now=T0 + timedelta(hours=24))[0])
 
     def test_changed_shortlist_cannot_ride_on_old_yes(self):
         """§3b: approve, then one posting goes gone -> the old approval no longer counts."""
-        rec = [gate.record("approve", self.p, "Siddi Kommuri", now=T0)]
+        rec = [signed("approve", self.p, now=T0)]
         changed = proposal([cand(1), cand(2, liveness="gone")])
         counts, why = self.ok(rec, p=changed)
         self.assertFalse(counts)
@@ -78,15 +121,15 @@ class Predicate(unittest.TestCase):
 
     def test_revoke_and_scope_change(self):
         """§2c: Siddi can revoke; a change in the boards in scope ends the approval."""
-        a = gate.record("approve", self.p, "Siddi Kommuri", now=T0)
-        r = gate.record("revoke", self.p, "Siddi Kommuri", now=T0 + timedelta(minutes=5))
+        a = signed("approve", self.p, now=T0)
+        r = signed("revoke", self.p, now=T0 + timedelta(minutes=5))
         self.assertFalse(self.ok([a, r])[0])
         self.assertFalse(self.ok([a], boards_in_scope=BOARDS[:2])[0])
 
     def test_record_without_matching_run_does_not_count(self):
         """§2a: an approval that does not identify this run does not count."""
         other = {**self.p, "run_id": "RUN0"}
-        self.assertFalse(self.ok([gate.record("approve", other, "Siddi Kommuri", now=T0)])[0])
+        self.assertFalse(self.ok([signed("approve", other, now=T0)])[0])
 
 
 class Classify(unittest.TestCase):
@@ -132,24 +175,24 @@ class EditedInPlace(unittest.TestCase):
 
     def setUp(self):
         self.p = proposal([cand(1), cand(2)])
-        self.rec = gate.record("approve", self.p, "Siddi Kommuri", now=T0)
+        self.rec = signed("approve", self.p, now=T0)
         self.edited = copy.deepcopy(self.p)
         next(x for x in self.edited["items"] if x["key"] == "stripe:1")["liveness"] = "gone"   # stored fp untouched
 
     def test_stale_stored_fingerprint_does_not_count(self):
         """§3b: live -> gone after approval, stored field unchanged -> the old approval does not count."""
         self.assertEqual(self.edited["fingerprint"], self.p["fingerprint"])    # the trap: the field still matches
-        counts, why = gate.approval_counts([self.rec], self.edited, ALLOWED, now=T0 + timedelta(hours=1))
+        counts, why = gate.approval_counts([self.rec], self.edited, allowed(), now=T0 + timedelta(hours=1))
         self.assertFalse(counts)
         self.assertIn("stale", why[0])
 
     def test_unedited_file_still_counts(self):
         """The fix must not break the normal path: the approved, unchanged proposal still counts."""
-        self.assertTrue(gate.approval_counts([self.rec], self.p, ALLOWED, now=T0 + timedelta(hours=1))[0])
+        self.assertTrue(gate.approval_counts([self.rec], self.p, allowed(), now=T0 + timedelta(hours=1))[0])
 
     def test_record_names_the_evidence_not_the_stored_field(self):
         """An approval of a stale file names what is actually in it."""
-        rec = gate.record("approve", self.edited, "Siddi Kommuri", now=T0)
+        rec = signing.unsigned_record("approve", self.edited, PRINCIPAL, now=T0)
         self.assertEqual(rec["fingerprint"], gate.current_fingerprint(self.edited))
         self.assertNotEqual(rec["fingerprint"], self.edited["fingerprint"])
 
@@ -158,7 +201,7 @@ class EditedInPlace(unittest.TestCase):
         new = gate.rebuild(self.edited, CFG, now=T0 + timedelta(minutes=5))
         self.assertEqual(new["shortlist"], ["stripe:2"])
         self.assertEqual(next(x for x in new["items"] if x["key"] == "stripe:1")["gate_status"], "refuse")
-        self.assertFalse(gate.approval_counts([self.rec], new, ALLOWED, now=T0 + timedelta(hours=1))[0])
+        self.assertFalse(gate.approval_counts([self.rec], new, allowed(), now=T0 + timedelta(hours=1))[0])
 
 
 class ReleaseNeverOverwrites(unittest.TestCase):

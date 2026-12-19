@@ -14,7 +14,10 @@ import re
 from datetime import datetime, timedelta, timezone
 
 STATUSES = ("propose", "refuse", "defer", "escalate")
-FINGERPRINT_FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at")
+# content_sha256 (the posting text's hash) added for the final project, reading 3: requirements can change while the
+# title and verdicts stay the same (Siddi, D7: "job requirements can change even when the posting ID stays the same").
+FINGERPRINT_FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at",
+                      "content_sha256")
 EXPIRY = timedelta(hours=24)                                     # §1 expiry
 AGENT_IDENTITIES = frozenset({"agent", "claude", "js4", "js5"})  # §2: the agent never approves itself
 
@@ -114,7 +117,8 @@ def rebuild(proposal: dict, cfg: dict, now: datetime | None = None) -> dict:
 
 
 def record(decision: str, proposal: dict, approver: str, note: str = "", now: datetime | None = None) -> dict:
-    """An entry for approvals.jsonl. decision: approve | refuse | defer | escalate | revoke."""
+    """JS5's typed-name record (decision: approve | refuse | defer | escalate | revoke). Kept so older records can still
+    be read; under D4 it never counts as an approval, because it carries no signature (js5/signing.py)."""
     if decision not in ("approve", "refuse", "defer", "escalate", "revoke"):
         raise ValueError(decision)
     now = now or _now()
@@ -130,40 +134,100 @@ def is_seeded(proposal: dict) -> bool:
     return "_seeded_change" in proposal
 
 
-def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now: datetime | None = None,
+def _when(r: dict) -> datetime | None:
+    try:
+        return datetime.fromisoformat(r.get("signed_at") or r.get("at"))
+    except (TypeError, ValueError):
+        return None
+
+
+def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetime | None = None,
                     boards_in_scope: list[str] | None = None) -> tuple[bool, list[str]]:
-    """§2: does any approval count for THIS proposal right now? Returns (counts, reasons it does or does not)."""
+    """Does any approval count for THIS proposal right now? Returns (counts, reasons it does or does not).
+
+    An approval counts only if its signature verifies against `cfg["allowed_signers"]` for an approver in
+    `cfg["approvers"]` (D4), it names this run, this proposal (recomputed fingerprint and creation time) and its kind,
+    it was signed within the last 24 hours and not in the future, and no revoke stops it (reading 8, D8):
+      - a SIGNED revoke is permanent: no approval of this proposal counts afterwards, even a newer signed one;
+      - an UNSIGNED revoke is a hold: it blocks release as a precaution until Siddi signs an approval made after it.
+    """
+    from . import signing
     now = now or _now()
-    reasons = []
+    allowed = list(cfg.get("approvers") or [])
+    signers = cfg.get("allowed_signers")
+    reasons: list[str] = []
     fp_now = current_fingerprint(proposal)          # recomputed from the evidence; the stored field is not trusted
     stale = fp_now != proposal.get("fingerprint")
     mine = [r for r in records if r.get("run_id") == proposal["run_id"]]
     if not mine:
         return False, ["no approval record names this run"]
-    revoked = {r["fingerprint"] for r in mine if r["decision"] == "revoke"}
-    for r in sorted((r for r in mine if r["decision"] == "approve"), key=lambda r: r["at"], reverse=True):
+    verified: dict[int, tuple[bool, str]] = {}
+
+    def sig_ok(r: dict) -> tuple[bool, str]:
+        if id(r) not in verified:
+            verified[id(r)] = signing.verify(r, signers) if r.get("signature") else (False, "no signature")
+        return verified[id(r)]
+
+    def approver_ok(r: dict) -> bool:
+        a = r.get("approver")
+        return a in allowed and str(a).lower() not in AGENT_IDENTITIES
+
+    revokes = [r for r in mine if r.get("decision") == "revoke" and r.get("fingerprint") == fp_now]
+    signed_revokes = [r for r in revokes if approver_ok(r) and sig_ok(r)[0]]
+    if signed_revokes:
+        first = min(signed_revokes, key=lambda r: _when(r) or now)
+        return False, [f"permanently revoked: a signed revoke by {first['approver']} at {first.get('signed_at')} ended "
+                       "this proposal; no approval of it counts again, and a new proposal needs its own approval"]
+    holds = [r for r in revokes if r not in signed_revokes]
+    hold_at = max((_when(r) or datetime.max.replace(tzinfo=timezone.utc)) for r in holds) if holds else None
+    hold_why = (f"held: an unsigned revoke at {_iso(hold_at) if hold_at.year < 9999 else 'an unknown time'} holds "
+                "release as a precaution, awaiting a signed confirmation; only a signed approval made after it "
+                "releases it") if holds else None
+
+    approvals = [r for r in mine if r.get("decision") == "approve"]
+    for r in sorted(approvals, key=lambda r: _when(r) or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
         why = []
-        if r.get("approver") not in allowed or str(r.get("approver", "")).lower() in AGENT_IDENTITIES:
+        if not approver_ok(r):
             why.append(f"approver {r.get('approver')!r} is not allowed")
+        if not r.get("signature"):
+            why.append("no signature: an unsigned or typed-name approval never counts (D4)")
+        else:
+            ok, msg = sig_ok(r)
+            if not ok:
+                why.append(f"signature does not verify for this record's contents: {msg}")
         if r.get("fingerprint") != fp_now:
             why.append("fingerprint does not match the current shortlist and evidence"
                        + (" (the file's stored fingerprint is stale: its evidence changed after it was built)"
                           if stale else ""))
+        if r.get("proposal_created_at") != proposal.get("created_at"):
+            why.append(f"names a different proposal (created {r.get('proposal_created_at')}; this one "
+                       f"{proposal.get('created_at')})")
         if r.get("seeded") is None:
             why.append("the approval does not say whether it was for a seeded or a real proposal")
         elif bool(r["seeded"]) != is_seeded(proposal):
             why.append("a seeded approval cannot authorize a real proposal" if r["seeded"]
                        else "a real approval cannot authorize a seeded proposal")
-        if r["fingerprint"] in revoked:
-            why.append("approval was revoked")
-        if now >= datetime.fromisoformat(r["at"]) + EXPIRY:
-            why.append("approval is older than 24 hours")
+        when = _when(r)
+        if when is None:
+            why.append("no signing time")
+        else:
+            if when > now:
+                why.append("signed at a time in the future")
+            if now >= when + EXPIRY:
+                why.append("approval is older than 24 hours")
+            if hold_at is not None and when <= hold_at:
+                why.append(hold_why)
         if boards_in_scope is not None and sorted(boards_in_scope) != proposal["boards"]:
             why.append("boards in scope changed")
         if not why:
-            return True, [f"approved by {r['approver']} at {r['at']} for fingerprint {r['fingerprint'][:12]}"]
-        reasons.append(f"approval at {r['at']}: " + "; ".join(why))
-    return False, reasons or ["no approve decision for this run"]
+            msg = f"approved by {r['approver']} at {r.get('signed_at')} for fingerprint {r['fingerprint'][:12]} (signed)"
+            if hold_at is not None:
+                msg += "; signed after the unsigned hold, which it releases"
+            return True, [msg]
+        reasons.append(f"approval at {r.get('signed_at') or r.get('at')}: " + "; ".join(why))
+    if not approvals:
+        reasons.append("no approve decision for this run" + (f"; {hold_why}" if hold_why else ""))
+    return False, reasons
 
 
 def release_blockers(recheck: list[dict]) -> list[str]:
