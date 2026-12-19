@@ -10,10 +10,74 @@
     required ([results](eval/results/final/REPORT.md)).
 - **Controlled failure:** demonstrated by Aditya in the dashboard and recorded from the database
   ([evidence](runs/demo/controlled-failure-20261218/EVIDENCE.md)).
-- **Still to come:** the stranger run, the recording, Aditya's sign-off and his ship / narrow /
-  defer / stop decision.
+- **Stranger run (2026-12-19):** Kshitij, a friend who did not help build it, ran it on his own Mac.
+  Claude Code did the install and the 122 tests there (all passed). Kshitij did the controlled
+  failure and the reviewed recovery in the dashboard. See [STRANGER-RUN.md](STRANGER-RUN.md).
+- **Still to come:** the recording, Aditya's sign-off and his ship / narrow / defer / stop decision.
 
 Everything here is local and synthetic. Nothing is sent anywhere.
+
+## For graders and AI coding agents: quick start
+
+This section is written so that a person or a coding agent (for example Claude Code) can set the
+project up without other context. Run every command from this folder,
+`fall-2026/aditya-r/final-project/`. Each step says what to expect.
+
+**What you need.**
+1. **This folder**, at the commit named in the Canvas submission.
+2. **The model archive, which is not in Git** (332 MB). It is in Aditya's Google Drive folder
+   "DayThread - INFO 7375 - Stranger Run": <https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz>
+   - `daythread-checker-20261218T193357Z.tar`: the model (332,062,720 bytes);
+   - `daythread-checker-20261218T193357Z.tar.sha256`: its checksum;
+   - `DayThread-d5ebf11c.bundle`: the Git bundle given to the stranger-run tester. You do not need
+     it if you have this folder; see "Git bundle and snapshot commit" below.
+3. **Python 3.12** (see Prerequisites) and about 1.5 GB of free disk.
+
+**Getting the archive from Drive.** The folder is shared only with the people Aditya invited, so it
+opens only for a Google account he has added. A coding agent cannot sign in to Google, so this
+step is for a person:
+- Open the link in a browser signed in with an invited account. Download
+  `daythread-checker-20261218T193357Z.tar` and its `.sha256` file. They normally land in `~/Downloads`.
+- Then tell the agent where the files are.
+- If Aditya has instead set the folder to "Anyone with the link", an agent can fetch it with
+  `uvx gdown "https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz" -O ~/Downloads/daythread-drive/`. That command fails on a restricted folder.
+
+**Steps (macOS or Linux shell):**
+
+```bash
+cd fall-2026/aditya-r/final-project
+ARCHIVE="$HOME/Downloads/daythread-checker-20261218T193357Z.tar"   # wherever the archive was saved
+
+# 1. Check the archive. Expect exactly this hash; stop if it differs.
+shasum -a 256 "$ARCHIVE"    # e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
+
+# 2. Create the environment. Expect exit 0; with an empty cache this downloads PyTorch.
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+
+# 3. Install the model. Expect "installed and verified against eval/FREEZE.json", then "OK".
+.venv/bin/python -B scripts/model_package.py install "$ARCHIVE" --sha256 e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
+.venv/bin/python -B scripts/model_package.py verify
+
+# 4. Run the tests. Expect "OK" four times: 19, 67, 28 and 8 tests, none skipped.
+for s in acceptance claude unit server; do .venv/bin/python -B -m unittest discover -s tests/$s -t . ; done
+
+# 5. Start the dashboard. Expect "DayThread: http://127.0.0.1:8765"; open it in a browser.
+./start.sh
+```
+
+**Agents: do not**
+- run `eval.final run`. The held-out evaluation ran once, on 2026-12-18. It refuses a second run,
+  and the held-out file is not in this folder;
+- retrain, unless asked. A retrained model is a different model from the one the results describe;
+- change thresholds, rules or the frozen files listed in `eval/FREEZE.json`;
+- push or upload anything.
+
+Nothing in DayThread sends data off the machine. The server listens on 127.0.0.1 only.
+
+The coordinator steps (approve, revise, execute) are meant to be done by a person in the browser;
+[packet/artifact.md](packet/artifact.md) lists every click and its expected result. The results,
+the evidence and the honest limits are summarised under "Data, evaluation and what the numbers
+mean", below.
 
 ## Purpose: what it is
 
@@ -63,26 +127,61 @@ React. FRICTIONAL.md records both changes.
 - **Dashboard:** React 19 and TypeScript, built with Vite.
   - The built files are committed in `web/dist/`, so **Node is not needed to run it**.
   - Node 22 is needed only to rebuild it.
-- **Tested on:** macOS on Apple Silicon (M3 Pro). Training used MPS; inference and evaluation use
-  the CPU.
+- **Tested on:** macOS on Apple Silicon only: Aditya's M3 Pro, and the stranger run on an M4 Pro
+  with macOS 26.6.2. Training used MPS; inference and evaluation use the CPU. Linux and Windows
+  have not been tried.
 - **Base model:** `distilbert/distilroberta-base` at revision `fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b`
-  (Apache-2.0). Hugging Face downloads it once, about 330 MB.
+  (Apache-2.0). See "When Hugging Face downloads are needed" for when it is downloaded.
 
-## Install
+## Prerequisites
 
-From a clone of the course repository:
+- **Python 3.12.** The requirements are pinned and tested with 3.12 only. Check with
+  `python3.12 --version` or `uv python list`. If you have neither:
+  - with Homebrew: `brew install uv`, then `uv python install 3.12` (uv then manages 3.12 for this
+    project); or `brew install python@3.12`, which provides `python3.12`;
+  - without Homebrew: the Python 3.12 installer from python.org, or uv's own installer.
+  - A plain `python3` that is 3.13 or 3.14 is **not** used. `start.sh` looks for `uv` first, then
+    `python3.12`, and stops with this advice if it finds neither.
+- **Git**, to clone; `shasum` (built into macOS), to check the archive.
+- **Not needed:** Node (the dashboard is prebuilt in `web/dist/`), a GPU, an API key.
+
+## Resources
+
+Measured on the development machine on 2026-12-19:
+- `.venv`: 0.8 GB;
+- installed checker in `models/daythread-checker/`: 317 MB;
+- the downloaded archive: another 317 MB, which can be deleted after installing;
+- this folder in Git: about 11 MB.
+
+**Not measured:** download size and install time on a clean machine. The stranger run took about
+30 s from clone to installed, but that machine already had Python 3.12 and PyTorch in uv's cache
+([STRANGER-RUN.md](STRANGER-RUN.md)). On an empty cache, expect several minutes, mostly for
+PyTorch. The base model (about 320 MB) is downloaded only for retraining.
+
+## Install and run
+
+Do these in order: environment, then model, then tests, then the server. A dashboard started
+before the model is installed shows a red banner; install the model and press **Reload checker**
+on the Overview page.
 
 ```bash
 cd fall-2026/aditya-r/final-project
-./start.sh      # creates .venv (uv if installed, else python3.12 -m venv), installs requirements, starts the server
-```
 
-To install without starting:
-
-```bash
+# 1. Environment (skip if .venv already exists; delete .venv to rebuild it)
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 # or: python3.12 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+
+# 2. Model: see "The trained model" below (option A: install the archive)
+
+# 3. Tests: see "Tests" below
+
+# 4. Server
+./start.sh      # http://127.0.0.1:8765
 ```
+
+`start.sh` can also do step 1 itself: it creates `.venv` if it is missing, using uv or `python3.12`.
+If `.venv` already exists it says so and reuses it; it does not repair a broken one. It also warns
+when no checker is installed.
 
 ## The trained model (not in Git)
 
@@ -90,20 +189,22 @@ Model weights are not committed. [.gitignore](.gitignore) excludes `models/`. Wi
 application still runs, but every check stays `incomplete`: sentences are kept as `needs_review`
 and no action is proposed. There are two ways to get the checker.
 
-**A. Install the packaged weights**, if you were given the archive
-`daythread-checker-20261218T193357Z.tar` (332,062,720 bytes):
+**A. Install the packaged weights** (recommended). Get
+`daythread-checker-20261218T193357Z.tar` (332,062,720 bytes) from the Drive folder in the quick
+start. Pass its path; it does not need to be in this folder.
 
 ```bash
-shasum -a 256 daythread-checker-20261218T193357Z.tar
+ARCHIVE="$HOME/Downloads/daythread-checker-20261218T193357Z.tar"
+shasum -a 256 "$ARCHIVE"
 # expect e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
-.venv/bin/python -B scripts/model_package.py install daythread-checker-20261218T193357Z.tar \
-    --sha256 e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
+.venv/bin/python -B scripts/model_package.py install "$ARCHIVE" --sha256 e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
 .venv/bin/python -B scripts/model_package.py verify      # every file against eval/FREEZE.json
 ```
 
 The installer extracts only the five expected files. It refuses anything else, and it checks each
 file against the SHA-256 recorded in [eval/FREEZE.json](eval/FREEZE.json) before the held-out
-evaluation.
+evaluation. Option A downloads nothing: the archive holds the complete checker, tokenizer
+included. The stranger run confirmed that nothing came from Hugging Face.
 
 **B. Retrain it yourself:**
 
@@ -116,6 +217,38 @@ evaluation.
   so a retrained model will not match the frozen hashes. The reported results belong to the
   recorded run [runs/training/20261218T193357Z/](runs/training/20261218T193357Z/run.json)
   (epoch 2, threshold 0.05, development FPR cap 0.15).
+
+### When Hugging Face downloads are needed
+
+The base model `distilbert/distilroberta-base` (about 320 MB) is downloaded from Hugging Face on
+first use, and only by commands that load it through `train.common.load_base`:
+- retraining (option B);
+- `eval.score`, for the untrained baseline;
+- `eval.final dry-run`, which also needs the private practice set and so stops before scoring.
+
+The dashboard, the four test suites and option A never load it. They use
+`models/daythread-checker/` only.
+
+### Git bundle and snapshot commit
+
+The stranger-run tester was given `DayThread-d5ebf11c.bundle` instead of a GitHub link.
+- Cloning it gives commit `abcb45e1067aafb7908ec21d5b0b088c5e504777`, a standalone snapshot whose
+  message names its source: "Standalone test snapshot of DayThread at
+  d5ebf11cab767e04dd1e58c339f062d802c06925 (project files only)".
+- So `d5ebf11c` (in the bundle's name) is the source commit on branch `aditya-r/final-project`, and
+  `abcb45e1` is the snapshot made from it. Report both.
+- The snapshot is not in this repository's history, so its hash will not appear in `git log` here.
+
+To check that the snapshot's project files equal the source commit's, compare their tree hashes
+from a clone of the bundle and a clone of this repository (empty output means equal):
+
+```bash
+diff <(git -C <bundle-clone> rev-parse HEAD:fall-2026/aditya-r/final-project) \
+     <(git -C <repo-clone> rev-parse d5ebf11c:fall-2026/aditya-r/final-project)
+```
+
+The README changes made after the stranger run come after `d5ebf11c`. Graders should use the
+commit named in Canvas, not the bundle.
 
 ## Usage
 
@@ -222,10 +355,11 @@ Model evaluation view and [packet/evidence.md](packet/evidence.md).
   - the frozen final pipeline, first on development data and then once on the held-out set
     (2026-12-18);
   - an install and test run from a fresh clone on this machine ([VERIFICATION.md](VERIFICATION.md)
-    V-13).
+    V-13);
+  - a stranger run on a second Mac on 2026-12-19: install and 122 tests by Claude Code, the
+    controlled failure and recovery by the tester ([STRANGER-RUN.md](STRANGER-RUN.md)).
 - **Not run:**
-  - a stranger run on a clean machine ([STRANGER-RUN.md](STRANGER-RUN.md) is a template until it
-    happens);
+  - an install by a person following the README by hand on a clean machine with empty caches;
   - any run on Linux or Windows;
   - Safari, Firefox or a screen reader;
   - any real data or real delivery.

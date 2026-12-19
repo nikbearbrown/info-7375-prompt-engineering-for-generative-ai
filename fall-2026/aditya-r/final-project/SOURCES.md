@@ -44,6 +44,21 @@ Commits that Claude made carry a `Co-Authored-By: Claude` trailer.
 - **Not Claude's:** the held-out sentences. A separate, isolated Claude Code session generated
   them, started by Aditya, from a prompt Claude drafted. The development session never saw them
   before the final evaluation.
+- **Also not this session's:** the stranger-run observations report
+  ([runs/stranger-run/2026-12-19/STRANGER-RUN-OBSERVATIONS.md](runs/stranger-run/2026-12-19/STRANGER-RUN-OBSERVATIONS.md)).
+  A separate Claude Code session (Claude Opus 5.5) wrote it on the tester's machine, after running
+  the installation, the model check and the four test suites there. It is copied unchanged. The
+  development session wrote the index, STRANGER-RUN.md and the README changes that followed.
+
+## Stranger-run evidence
+
+[runs/stranger-run/2026-12-19/](runs/stranger-run/2026-12-19/INDEX.md) holds eight screenshots and
+one report from the run on 2026-12-19, copied unchanged from the files Aditya supplied; SHA-256 in
+[SHA256SUMS](runs/stranger-run/2026-12-19/SHA256SUMS).
+- **The tester:** Kshitij, a friend of Aditya, who did not help build DayThread (Aditya's account).
+- **The screenshots:** taken on his machine. They show his computer name, user folder and browser.
+- **Who did what:** the Claude Code session on his machine did the install and the tests; by
+  Aditya's account, Kshitij did the dashboard workflow.
 
 ### Rough code split (line counts, 2026-12-19)
 
@@ -76,7 +91,8 @@ Licenses as recorded in the installed package metadata (2026-12-19) or the sourc
 
 All sentences in this project are synthetic: fictional people, written by Claude, reviewed by
 Aditya. There is no real care data, résumé, contact or conversation. The private practice set and
-the held-out sentences stay outside the repository ([packet/data-boundary.md](packet/data-boundary.md)).
+the held-out sentences stay outside the repository ([packet/data-boundary.md](packet/data-boundary.md)). The
+stranger-run screenshots show only the synthetic client from the Controlled Failure Lab.
 
 ## This project's license
 

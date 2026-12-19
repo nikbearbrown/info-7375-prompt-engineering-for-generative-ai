@@ -18,9 +18,12 @@ V-13). Links: [brief](brief.md) · [evidence](evidence.md) · [gates](gates.md) 
 
 ## Prerequisites
 
-- macOS or Linux with Python 3.12. Tested only on macOS on Apple Silicon.
-- About 2 GB of disk for the virtual environment, the base model and the checker.
-- Network access once, to install the packages and download the base model (about 330 MB).
+- macOS or Linux with Python 3.12 (how to get it: README, "Prerequisites"). Tested only on macOS on
+  Apple Silicon: the development M3 Pro and the stranger run's M4 Pro.
+- About 1.5 GB of disk: the virtual environment (0.8 GB), the installed checker (317 MB) and the
+  downloaded archive (317 MB, deletable after install). Measured on the development machine.
+- Network access once, to install the packages. The base model (about 320 MB) is downloaded only
+  for retraining, `eval.score` or `eval.final`. The packaged checker and the tests do not need it.
 - Optional: `uv`. Node is not needed.
 
 ## Run it
@@ -30,8 +33,9 @@ cd fall-2026/aditya-r/final-project
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 #   (without uv: python3.12 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt)
 
-# the checker: install the packaged weights (see README) ...
-.venv/bin/python -B scripts/model_package.py install daythread-checker-20261218T193357Z.tar \
+# the checker: install the packaged weights (see README; pass the archive's path, e.g. in ~/Downloads) ...
+ARCHIVE="$HOME/Downloads/daythread-checker-20261218T193357Z.tar"
+.venv/bin/python -B scripts/model_package.py install "$ARCHIVE" \
     --sha256 e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
 #   ... or retrain (a different model; the reported results belong to the recorded run):
 #   .venv/bin/python -B -m train.finetune --max-dev-fpr 0.15
@@ -47,7 +51,9 @@ instead, and every check stays incomplete. That is the intended failure behaviou
 ## The controlled failure and the reviewed recovery
 
 What you should see at each click, from the same steps that produced Aditya's recorded run
-([EVIDENCE.md](../runs/demo/controlled-failure-20261218/EVIDENCE.md)). Use a fresh database
+([EVIDENCE.md](../runs/demo/controlled-failure-20261218/EVIDENCE.md)). The stranger-run tester
+followed these steps on 2026-12-19 and got the expected result at each one
+([STRANGER-RUN.md](../STRANGER-RUN.md), phase B). Use a fresh database
 (`DAYTHREAD_DB=/tmp/cf.sqlite ./start.sh`) so the ids start at 0001.
 
 | Step | Where and what to click | Expected result |
