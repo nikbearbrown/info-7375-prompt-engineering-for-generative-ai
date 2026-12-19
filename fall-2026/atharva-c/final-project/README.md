@@ -140,7 +140,7 @@ Optional:
 
 - **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
 - **The MCP server was checked by tests and a scripted MCP client only** (`out/evidence/mcp-e2e-20261217.txt`), not yet from Claude Desktop or Claude Code.
-- **The stranger run was Claude Code–assisted** ([STRANGER-RUN.md](STRANGER-RUN.md)): a friend ran the README on his own Mac on Dec 19 with Claude Code typing the commands, and ran the approval himself. No person has typed every command by hand. **No demo recording yet** ([DEMO.md](DEMO.md)).
+- **The stranger run was Claude Code–assisted** ([STRANGER-RUN.md](STRANGER-RUN.md)): a friend ran the README on his own Mac on Dec 19 with Claude Code typing the commands, and ran the approval himself. No person has typed every command by hand.
 - No other Mac yet. An AI-assisted check, run on Linux with Python 3.12.3 at the request of the friend doing the stranger run, followed this README on Dec 18 ([STRANGER-RUN.md](STRANGER-RUN.md)); it is not the stranger run.
 
 ## The packet

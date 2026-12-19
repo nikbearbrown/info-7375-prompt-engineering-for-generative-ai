@@ -1,6 +1,6 @@
 # DEMO (≤ 5 minutes)
 
-*Not recorded yet. Atharva narrates in their own voice. Revised 2026-12-15 (by Claude) after the real gate decisions: it now shows the recorded decisions instead of making new ones in the real repository. About 4:30.*
+*Recorded by Atharva on 2026-12-18 (4:43), narrated in their own voice, in a throwaway clone. The plan below is the Dec 15 version; what the recording actually shows is listed under **Recording**.*
 
 **Before recording:** make a throwaway copy, so nothing done for the camera lands in the real `approvals/` or `out/`:
 
@@ -26,7 +26,10 @@ Zoom the terminal (Cmd-+ several times) so table rows are readable at 1080p. Del
 
 ## Recording
 
-- File: `LastName_FirstName_INFO7375_FinalProject_demo.mp4`. **Not in GitHub** (`*.mp4` is in `.gitignore`).
-- Link: *TODO*
-- SHA-256: *TODO* (`shasum -a 256 <file>`)
-- Tool used: *TODO*
+- File: `Chonkar_Atharva_INFO7375_FinalProject_demo.mov` (4:43, 960×864, H.264 video with AAC audio, 15,557,271 bytes). **Not in GitHub** (video files are in `.gitignore`).
+- Link: https://drive.google.com/file/d/1BDNVjv9wBySal1DICa_-D0-poGsiK2bo/view?usp=sharing
+- SHA-256: `6f7040b421f32d33aaf1029fd6d4407c86b83a83e557cfb32c6053def8083e22` (computed by Claude on 2026-12-18 with `shasum -a 256` on the local file before upload; Claude could not open the Drive copy to compare)
+- Tool used: macOS screen recording (Cmd-Shift-5), with the Mac's microphone.
+- Recorded in a fresh throwaway clone at `be26976`, so the gate step wrote only to that copy.
+- What it shows, in order: the loop (plateau, 35 tests, 7/8, D03 uncaught); `budget.json`; the 11 failure cases (10 held, FC09 BROKE); Atharva's two real gate decisions from `approvals/approvals.jsonl`; `sf.export` on the rejected v2 suite **REFUSED E1**; the live gate on the v2 suite (all 7 tests shown with SQL and counts, fingerprint typed, **defer**; a mistyped `yy` on test 2 made it record "6/7 reviewed"); `sf.explain --fault D04` (payment_type 1 → 9, oracle 0 clean / 30 faulted); the saved v2 evaluation (1/8 on all 10 seeds, targets NOT met, baseline 4/8); the saved reserve evaluation (5/8, 3/29 noisy, NOT met). Not shown: the trace file and the MCP check.
+- Narration: Atharva's own voice, read from a script Claude drafted from the real command outputs and Atharva reworded (kept private, not in this repository; see SOURCES.md).
