@@ -16,6 +16,20 @@ Honest limit: historical LCA filings do not establish that an employer sponsors
 visas today, that a job is open, or that any person is eligible for a visa. An
 approval only accepts the reviewed evidence for local use.
 
+## Changes since the October pitch
+
+My October pitch film proposed "Cite or Refuse," a tax assistant for nonresident students that would provide answers supported by official IRS documents and refuse when sufficient evidence was unavailable. The pitch film received 49/50, but the proposed system was still at the planning stage when I changed direction.
+
+In November, following a suggestion from the TA, I decided to build on my job-search agent instead of developing a separate tax assistant. This allowed me to reuse the work I had completed throughout the course and focus on implementing and evaluating one additional capability.
+
+I built a supervised employer-matching agent that investigates historical sponsorship-related filing evidence using public DOL LCA disclosure data. The system retrieves filing evidence, performs independent checks and includes a human review gate.
+
+I reused parts of the JS4 permission policy, memory and formatting code and adapted the JS5 human gate, as documented in agent/PROVENANCE.md. I also carried forward the evaluation practices from my earlier assignments, including manually labelled reference cases, held-out evaluation and explicit failure cases.
+
+During implementation, I narrowed the scope further. Instead of committing real DOL filing records, I kept the extract private and provided SEEDED synthetic fixtures for reproducibility. Occupational relevance remains outside the independent checker's responsibilities, and historical filings do not establish current sponsorship availability.
+
+Although the application changed, the original principle of using evidence and refusing unsupported conclusions remained central to my project. My final decision is NARROW, as explained in TRANSFER-REFLECTION.md.
+
 ## Where each agentic element lives
 
 Every element is enforced in Python code, not by instructions to the model.
