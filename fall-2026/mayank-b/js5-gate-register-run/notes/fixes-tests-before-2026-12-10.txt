@@ -1,0 +1,17 @@
+$ python3 -I -m unittest discover -s tests -t . -p 'test_fixes*'   # 2026-12-10, BEFORE the fixes
+FAIL: test_h1b_does_not_sponsor (tests.test_fixes_20261210.FixTests)
+FAIL: test_h1b_sponsors_is_unverified (tests.test_fixes_20261210.FixTests)
+FAIL: test_notion_style_new_york_passes (tests.test_fixes_20261210.FixTests)
+FAIL: test_notion_style_sf_and_boston_pass (tests.test_fixes_20261210.FixTests)
+Ran 5 tests in 0.004s
+FAILED (failures=4)
+
+$ python3 -I -m unittest discover -s tests -t . -p 'test_fixes*'   # after part 1 (h-1b patterns), BEFORE part 2, with the new overlap test
+FAIL: test_h1b_does_not_sponsor (tests.test_fixes_20261210.FixTests)
+FAIL: test_no_visa_sponsorship_is_not_mixed (tests.test_fixes_20261210.FixTests)
+Ran 6 tests in 0.005s
+FAILED (failures=2)
+$ python3 -I -m unittest discover -s tests -t . -p 'test_fixes*'   # BEFORE dropping 'updated'
+FAIL: test_bulk_timestamp_touch_does_not_void (tests.test_fixes_20261210.TimestampTests)
+Ran 8 tests in 0.027s
+FAILED (failures=1)

@@ -1,0 +1,71 @@
+# demo.sh prerequisite checks: missing tools and bad options
+# Label: fixture output (no model call, no cluster, no image touched).
+# Date: 2026-12-12 (Dec 12, 2026), on Tushar's Mac (macOS arm64). Run by Claude Code.
+# Code: commit 1aa1380 plus the uncommitted T7.1 changes (demo.sh, D39).
+# How: each run puts a scratch directory first on PATH that holds symlinks to every
+# tool except the one under test; the rest of PATH is /usr/bin:/bin, which holds none
+# of go, docker, kind or kubectl. stdin was /dev/null.
+
+## missing: go
+$ env PATH=<shim without go>:/usr/bin:/bin /bin/bash ./demo.sh
+
+==> Checking prerequisites
+demo.sh: missing tools; install them and rerun:
+  go       https://go.dev/dl/  (tested: go1.27.3)
+[exit 1]
+
+## missing: docker
+$ env PATH=<shim without docker>:/usr/bin:/bin /bin/bash ./demo.sh
+
+==> Checking prerequisites
+demo.sh: missing tools; install them and rerun:
+  docker   https://docs.docker.com/desktop/  (tested: Docker Desktop, engine 29.7.2)
+[exit 1]
+
+## missing: kind
+$ env PATH=<shim without kind>:/usr/bin:/bin /bin/bash ./demo.sh
+
+==> Checking prerequisites
+demo.sh: missing tools; install them and rerun:
+  kind     https://kind.sigs.k8s.io/docs/user/quick-start/#installation  (tested: v0.33.0)
+[exit 1]
+
+## missing: kubectl
+$ env PATH=<shim without kubectl>:/usr/bin:/bin /bin/bash ./demo.sh
+
+==> Checking prerequisites
+demo.sh: missing tools; install them and rerun:
+  kubectl  https://kubernetes.io/docs/tasks/tools/  (tested: v1.37.2)
+[exit 1]
+
+## missing: all four
+$ env PATH=/usr/bin:/bin /bin/bash ./demo.sh
+
+==> Checking prerequisites
+demo.sh: missing tools; install them and rerun:
+  go       https://go.dev/dl/  (tested: go1.27.3)
+  docker   https://docs.docker.com/desktop/  (tested: Docker Desktop, engine 29.7.2)
+  kind     https://kind.sigs.k8s.io/docs/user/quick-start/#installation  (tested: v0.33.0)
+  kubectl  https://kubernetes.io/docs/tasks/tools/  (tested: v1.37.2)
+[exit 1]
+
+## unknown option
+$ ./demo.sh --bogus
+demo.sh: unknown option: --bogus
+usage: ./demo.sh [--rebuild]
+  Checks go, docker, kind and kubectl; builds bin/apg; builds apg-sandbox:dev
+  if missing (--rebuild forces it); creates the kind cluster "apg" from
+  sandbox/kind.yaml if missing; loads the image; runs task 001.
+  With ANTHROPIC_API_KEY set it runs the agent (one API call, about $0.001);
+  without it, only the hidden check (--no-agent).
+[exit 2]
+
+## help
+$ ./demo.sh --help
+usage: ./demo.sh [--rebuild]
+  Checks go, docker, kind and kubectl; builds bin/apg; builds apg-sandbox:dev
+  if missing (--rebuild forces it); creates the kind cluster "apg" from
+  sandbox/kind.yaml if missing; loads the image; runs task 001.
+  With ANTHROPIC_API_KEY set it runs the agent (one API call, about $0.001);
+  without it, only the hidden check (--no-agent).
+[exit 0]

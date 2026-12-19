@@ -1,0 +1,29 @@
+15:16:44.263 gateway: INFO POST /checkout -> 201
+15:16:44.263 gateway: INFO POST /checkout -> 201
+15:16:44.281 gateway: INFO GET /orders -> 200
+15:16:44.281 gateway: INFO GET /orders -> 200
+15:16:44.295 gateway: INFO GET /orders -> 200
+15:16:44.296 gateway: INFO GET /orders -> 200
+15:16:45.297 api: INFO starting; database db-primary:5432, pool size 5
+15:16:45.375 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:45.375 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:46.327 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:46.478 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:48.231 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:48.688 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:50.302 api: ERROR database not reachable at startup: couldn't get a connection after 5.00 sec
+15:16:52.014 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:53.091 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known
+15:16:53.367 api: ERROR GET /orders 503 after 2000 ms: no db connection available: couldn't get a connection after 2.00 sec
+15:16:53.371 api: ERROR GET /orders 503 after 2003 ms: no db connection available: couldn't get a connection after 2.00 sec
+15:16:53.387 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:53.387 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:53.387 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:53.387 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:55.461 api: ERROR GET /orders 503 after 2005 ms: no db connection available: couldn't get a connection after 2.00 sec
+15:16:55.464 api: ERROR GET /orders 503 after 2008 ms: no db connection available: couldn't get a connection after 2.00 sec
+15:16:55.467 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:55.467 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:55.467 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:16:55.467 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:16:59.570 api: WARNING error connecting in 'pool-1': failed to resolve host 'db-primary': [Errno -2] Name or service not known

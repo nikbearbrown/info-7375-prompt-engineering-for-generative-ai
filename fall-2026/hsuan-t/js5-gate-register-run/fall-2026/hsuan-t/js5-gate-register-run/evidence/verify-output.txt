@@ -1,0 +1,25 @@
+# verify.py output in my working repository on 2026-12-14T04:20Z, on the files of the commit that adds this file
+# (only this file was not yet written). Command: .venv/bin/python fall-2026/hsuan-t/js5-gate-register-run/verify.py
+
+  tests: 408 passed in 24.30s
+  order: APPROVAL.md and REGISTER.md were committed before the gate code
+  baseline: baseline saved
+  approval: cleared by Isaac; fingerprint matches
+  skip-rate: 6/8 = 0.75 matches the report; must-skip postings all skipped
+  gate-tests: tests/test_gate.py runs inside the whole suite (the tests line)
+  controlled-failure: prediction commit db99590c7f is an ancestor of the first evidence commit 317ec755b3
+  audit-order: (same commit 6ef7f89; order not provable from git history, see docs/09-audit-note.md Gap Account)
+  documents-and-links: ten documents present; broken: 0
+  sign-off: every sign-off field is filled
+tests: PASS
+order: PASS
+baseline: PASS
+approval: PASS
+skip-rate: PASS
+gate-tests: PASS
+controlled-failure: PASS
+audit-order: PASS
+documents-and-links: PASS
+sign-off: PASS
+xfail: 0
+exit code: 0

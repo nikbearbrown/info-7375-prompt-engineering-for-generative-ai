@@ -1,0 +1,10 @@
+2026-12-13 07:51:51 EST
+== new tests against the OLD gate (HEAD 68060da9, before the fix)
+ERROR: test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes (test_gate.EditedInPlace.test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes)
+AttributeError: module 'js5.gate' has no attribute 'rebuild'
+ERROR: test_record_names_the_evidence_not_the_stored_field (test_gate.EditedInPlace.test_record_names_the_evidence_not_the_stored_field)
+AttributeError: module 'js5.gate' has no attribute 'current_fingerprint'
+FAIL: test_stale_stored_fingerprint_does_not_count (test_gate.EditedInPlace.test_stale_stored_fingerprint_does_not_count)
+AssertionError: True is not false
+Ran 17 tests in 0.004s
+FAILED (failures=1, errors=2)

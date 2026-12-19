@@ -1,0 +1,125 @@
+# T7.3 stranger run: ./demo.sh on the stranger's Mac (macOS 26.3.3, arm64), Dec 18, 2026 (run ID 20261219T041451Z-c860c163, UTC).
+# Human observation + model output. Copied from the stranger's terminal by Tushar and pasted through the claude.ai chat, so whitespace may differ from the terminal.
+# Left out: the earlier `export ANTHROPIC_API_KEY=...` attempt and the `fc` history output (both contained the key).
+
+harshit@Harshits-MacBook-Pro agent-proving-ground % ./demo.sh
+
+
+==> Checking prerequisites
+go       go version go1.27.5 darwin/arm64
+docker   client 29.1.3, server 29.1.3
+kind     kind v0.33.0 go1.27.0 darwin/arm64
+kubectl  Client Version: v1.38.0
+platform Darwin arm64
+ANTHROPIC_API_KEY is set (value not shown)
+
+
+==> Building bin/apg
+go: downloading github.com/anthropics/anthropic-sdk-go/v2 v2.4.0
+go: downloading github.com/tidwall/sjson v1.2.5
+go: downloading go.opentelemetry.io/otel/trace v1.33.0
+go: downloading github.com/invopop/jsonschema v0.14.0
+go: downloading github.com/pb33f/ordered-map/v2 v2.3.1
+go: downloading github.com/standard-webhooks/standard-webhooks/libraries v0.0.1
+go: downloading go.opentelemetry.io/otel v1.33.0
+go: downloading github.com/tidwall/gjson v1.18.0
+go: downloading golang.org/x/sync v0.16.0
+go: downloading go.yaml.in/yaml/v4 v4.0.0-rc.2
+go: downloading github.com/bahlo/generic-list-go v0.2.0
+go: downloading github.com/buger/jsonparser v1.1.2
+go: downloading github.com/tidwall/pretty v1.2.1
+go: downloading github.com/tidwall/match v1.1.1
+go: downloading github.com/go-logr/logr v1.4.2
+go: downloading go.opentelemetry.io/otel/metric v1.33.0
+go: downloading github.com/go-logr/stdr v1.2.2
+go: downloading go.opentelemetry.io/auto/sdk v1.1.0
+built bin/apg
+
+
+==> Sandbox image apg-sandbox:dev
+not found; building it
+[+] Building 7.9s (8/8) FINISHED                                                                                                                                                                docker:desktop-linux
+=> [internal] load build definition from Dockerfile                                                                                                                                                            0.0s
+=> => transferring dockerfile: 1.36kB                                                                                                                                                                          0.0s
+=> [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                                                     3.8s
+=> [internal] load .dockerignore                                                                                                                                                                               0.0s
+=> => transferring context: 2B                                                                                                                                                                                 0.0s
+=> [1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                                                                       1.3s
+=> => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                                                                       0.0s
+=> => sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 248B / 248B                                                                                                                      0.1s
+=> => sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 12.06MB / 12.06MB                                                                                                                0.4s
+=> => sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 1.27MB / 1.27MB                                                                                                                  0.4s
+=> => sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB                                                                                                                0.8s
+=> => extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6                                                                                                                       0.3s
+=> => extracting sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8                                                                                                                       0.0s
+=> => extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106                                                                                                                       0.1s
+=> => extracting sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13                                                                                                                       0.0s
+=> [2/4] RUN pip install --no-cache-dir     pytest==9.2.0     iniconfig==2.3.1     packaging==26.3     pluggy==1.7.0     Pygments==2.21.0                                                                      2.0s
+=> [3/4] RUN useradd --uid 1000 --create-home apg     && mkdir /workspace     && chown 1000:1000 /workspace                                                                                                    0.1s
+=> [4/4] WORKDIR /workspace                                                                                                                                                                                    0.0s
+=> exporting to image                                                                                                                                                                                          0.5s
+=> => exporting layers                                                                                                                                                                                         0.4s
+=> => exporting manifest sha256:6751a0959e9ee6822e4e74ab305f64fb6dc27401aeb3833f9aa16f924602644a                                                                                                               0.0s
+=> => exporting config sha256:00ef608cf743357dee92623315ca930f77ac2ca65c2b8152fc8aa09878282e17                                                                                                                 0.0s
+=> => exporting attestation manifest sha256:1ec7e0257e4759f2d1d40c589cf7d5fc60acbcf042104b19e8c154c10e0e7d78                                                                                                   0.0s
+=> => exporting manifest list sha256:25d525fabdeda445b3a8336ffb55dae5405e65d2322623f71fb9a5add3c49dac                                                                                                          0.0s
+=> => naming to docker.io/library/apg-sandbox:dev                                                                                                                                                              0.0s
+=> => unpacking to docker.io/library/apg-sandbox:dev                                                                                                                                                           0.1s
+
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/53ulnpdxs5u9xe84qgei3bfn8
+image ID sha256:25d525fabdeda445b3a8336ffb55dae5405e65d2322623f71fb9a5add3c49dac
+
+
+==> kind cluster apg (context kind-apg)
+cluster apg not found; creating it from sandbox/kind.yaml
+Creating cluster "apg" ...
+✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+✓ Preparing nodes 📦  
+✓ Writing configuration 📜
+✓ Starting control-plane 🕹️
+✓ Installing CNI 🔌
+✓ Installing StorageClass 💾
+Set kubectl context to "kind-apg"
+You can now use your cluster with:
+
+
+kubectl cluster-info --context kind-apg
+
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+node/apg-control-plane condition met
+kubelet podPidsLimit: 256
+
+
+==> Loading apg-sandbox:dev into the cluster
+Image: "apg-sandbox:dev" with ID "sha256:25d525fabdeda445b3a8336ffb55dae5405e65d2322623f71fb9a5add3c49dac" not yet present on node "apg-control-plane", loading...
+
+
+==> Running task 001
+This calls the Anthropic API (claude-haiku-5-5): about $0.001 for one run of task 001.
+After the check, the human gate shows the diff and asks approve / refuse / defer on this terminal.
+$ ./bin/apg run 001
+==== apg gate, run 20261219T041451Z-c860c163: diff of /workspace against the task repo ====
+--- a/calc/ops.py
++++ b/calc/ops.py
+@@ -18,4 +18,4 @@
+ 
+def divide(a, b):
+     """Return a divided by b as a float. Raises ZeroDivisionError if b is 0."""
+-    return a // b
++    return a / b
+==== end of diff ====
+check:       passed (exit code 0)
+verdict:     PASS
+exit reason: check_passed
+diff sha256: cbdbe61d2d21 (full hash in the trace)
+approve, refuse, or defer? approve
+
+
+==> Result
+001  PASS  steps=4  reason=check_passed  gate=approved  trace=traces/20261219T041451Z-c860c163.json
+trace:  traces/20261219T041451Z-c860c163.json
+show:   ./bin/apg show 20261219T041451Z-c860c163
+apg exit code: 0 (0 PASS, 1 FAIL, 2 harness error)
+harshit@Harshits-MacBook-Pro agent-proving-ground %

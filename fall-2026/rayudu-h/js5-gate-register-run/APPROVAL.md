@@ -2,7 +2,7 @@
 
 > **Authorship.** Claude Code (Opus 5.5) drafted this on Dec 11, 2026, at Hemanth's request ("yes, start JS5"), from the data in `memory/notes.json` (JS4's notes, version 4). **No gate code existed while it was written**; the gate code is committed after this file. Every decision in section 8 is a **proposal until Hemanth accepts or changes it**.
 >
-> **Status:** draft, awaiting Hemanth.
+> **Status:** **accepted by Hemanth as written**, Dec 16, 2026: Hemanth accepted the plan that took D1–D6 as written with "ok lets do it". JS5 is late: it was due Dec 13, and Canvas still accepts late submissions. No gate code existed before this acceptance was committed.
 
 A shortlist is a **proposal**. Somebody has to be accountable for acting on it. This file says what a yes is a yes *to*, who may give it, and when it stops counting.
 
@@ -27,8 +27,8 @@ Every posting in the run goes through these checks, in order. The first one that
 
 | Check | Passes when | If it fails | Why |
 |---|---|---|---|
-| **G0 filter** | `FILTER.md` v1.2 keeps it | **skip** (the filter's rule, e.g. R2 or R17) | unchanged from JS3: the filter is the first gate |
-| **G1 live** | listed in **this** run's response | gone or absent: **skip** ("dead"). Carried over unchecked ("listed when last seen"): **defer** ("not yet: liveness not checked") | JS4 showed that "fresh is not true": 8 postings the notes called live returned HTTP 404 |
+| **G0 filter** | `FILTER.md` keeps it (v1.2 at first; v1.4 since Hemanth's changes on Dec 16) | **skip** (the filter's rule, e.g. R2 or R17). **Added Dec 16, after the first eval run:** the filter's "cannot tell" (R13) is a **defer**, never a skip | unchanged from JS3: the filter is the first gate. R13 says "cannot tell" is never a rejection |
+| **G1 live** | listed in **this** run's response, **with its text** (added Dec 16 after review finding F8: a posting confirmed only through its job endpoint has no text, so it is deferred) | gone or absent: **skip** ("dead"). Carried over unchecked ("listed when last seen"): **defer** ("not yet: liveness not checked") | JS4 showed that "fresh is not true": 8 postings the notes called live returned HTTP 404 |
 | **G2 location** | at least one listed location is **in the US** | every location is outside the US: **skip**. No recognizable country: **defer** to a person | Priya is on F-1 OPT, which authorizes work in the US only (D4) |
 | **G3 authorization** | the text has no explicit blocker | "unable to sponsor" with no positive sponsorship sentence, "U.S. citizen" or "U.S. person" required, or an active security clearance required: **skip** | `needs_sponsorship: true` and "excluded: roles requiring active security clearance" in Priya's profile |
 | **G4 needs someone else** | none of E1 or E2 applies | **escalate** (section 5) | some facts can be answered only by someone other than Hemanth |
@@ -55,7 +55,7 @@ An approval **counts** if and only if all of these hold. Each is checked by code
 | **P6** | The release is for the same scope: the same run and the same boards |
 | **P7** | No later record refuses or revokes the same fingerprint |
 
-**How a yes is given:** in chat, as `approve 1a2b3c4d`, or `refuse 1a2b3c4d: <reason>`, `defer 1a2b3c4d: <reason>`, or `narrow 1a2b3c4d: drop 3, 7`. Claude Code appends Hemanth's message **verbatim** to `approvals/approvals.jsonl` (append-only), with the time and the line "typed into this file by Claude Code". This is the same practice as the JS3 and JS4 sign-offs.
+**How a yes is given:** in chat, as `approve 1a2b3c4d`, or `refuse 1a2b3c4d: <reason>`, `defer 1a2b3c4d: <reason>`, or `narrow 1a2b3c4d: drop 3, 7`, or `revoke 1a2b3c4d` to withdraw a yes. When there are several records for one proposal, **the latest by time decides** (added after review finding F3). Claude Code appends Hemanth's message **verbatim** to `approvals/approvals.jsonl` (append-only), with the time and the line "typed into this file by Claude Code". This is the same practice as the JS3 and JS4 sign-offs.
 
 **What makes a yes stop counting:**
 - the proposal expires;
@@ -110,9 +110,9 @@ At release, the gate ends in exactly one of these:
 
 ## 7. The attention budget
 
-**One review covers at most 10 items (D3).**
+**One review covers at most 15 items (D3).** Hemanth changed it from 10 at 12:53 PM on Dec 16: "D3 15 per review". The proposals before that (`cb7dd8eb`, `4a11541e`, `ad6476c6`) used 10.
 
-**Why 10:** Hemanth's JS3 labeling batches were 10 items each. Reading one posting's requirements carefully takes about 2–3 minutes, so 10 items take about 25–30 minutes. That is one honest sitting.
+**Claude's original reason for 10 (the draft):** Hemanth's JS3 labeling batches were 10 items each. Reading one posting's requirements carefully takes about 2–3 minutes, so 10 items take about 25–30 minutes. That is one honest sitting.
 
 **When the queue is longer:**
 - the top 10 are proposed;
@@ -123,15 +123,30 @@ At release, the gate ends in exactly one of these:
 
 | # | Decision | Default proposed by Claude | Hemanth |
 |---|---|---|---|
-| D1 | Who may approve | Hemanth Rayudu only, in chat, naming the fingerprint | *awaiting* |
-| D2 | When a proposal expires | 24 hours after it is built | *awaiting* |
-| D3 | Attention budget | 10 items per review | *awaiting* |
-| D4 | Location | any US location passes; outside the US only: skip; no country: defer | *awaiting* |
-| D5 | Escalation | E1 to the DSO, E2 to the recruiter, as in section 5 | *awaiting* |
-| D6 | Relevance | no new relevance rule; the keyword-only class is measured, and Hemanth catches it at review | *awaiting* |
+| D1 | Who may approve | Hemanth Rayudu only, in chat, naming the fingerprint | accepted (Dec 16) |
+| D2 | When a proposal expires | 24 hours after it is built | accepted (Dec 16) |
+| D3 | Attention budget | 10 items per review | accepted (Dec 16); **changed by Hemanth to 15**, see section 10 |
+| D4 | Location | any US location passes; outside the US only: skip; no country: defer | accepted (Dec 16) |
+| D5 | Escalation | E1 to the DSO, E2 to the recruiter, as in section 5 | accepted (Dec 16) |
+| D6 | Relevance | no new relevance rule; the keyword-only class is measured, and Hemanth catches it at review | accepted (Dec 16) |
 
 ## 9. What this gate cannot do
 
 - **It can't verify who typed the yes.** Anyone with write access to this folder could append an approval line. The record says who typed it (Claude Code, quoting Hemanth's chat message), and that is all it can say.
 - **It can't tell whether Hemanth read each posting** before approving it. The budget makes reading possible; it doesn't prove it happened.
 - **On Ashby, "live" means present in the board's full listing.** There is no per-job endpoint on the allow-list.
+
+## 10. Hemanth's own answers on D1–D6 (Dec 16, 2026, about 12:52 PM)
+
+The defaults above were accepted at 12:04 PM with "ok lets do it". After the JS4 grade, Hemanth was asked to go through each one again and keep or change it in their own words. **Their reply, verbatim:**
+
+> D1 keep, D2 keep, D3 15 per review, D4 any us location passes, D5 need F1-OPT sponsorship, D6 relevance is any AI Engineer role
+
+| # | Hemanth | What changed |
+|---|---|---|
+| D1 | keep | nothing |
+| D2 | keep | nothing |
+| D3 | **"15 per review"** | `BUDGET = 15` in `js5/gate.py`. The proposals already built and released today used 10. The next run proposes up to 15. Today Hemanth did review 15 postings (10, then 5) |
+| D4 | "any us location passes" | nothing; this is the rule as written, now in Hemanth's words |
+| D5 | "need F1-OPT sponsorship"; asked which rule they meant: **"D5 keep as is"** | nothing. Escalation stays as written, and the reason is now Hemanth's: Priya needs F-1 OPT sponsorship, so unclear authorization questions go to the DSO or the recruiter. The stricter reading ("propose only postings that say they sponsor") was shown to send all 10 approved postings to the recruiter |
+| D6 | "relevance is any AI Engineer role"; asked which rule they meant: **"D6 judge at review myself"** | no relevance rule in code. "Any AI engineering role" is Hemanth's standard, applied by Hemanth at review. As a title rule (AI, ML or Research in the title) it would have dropped 6 of the 10 postings Hemanth approved |

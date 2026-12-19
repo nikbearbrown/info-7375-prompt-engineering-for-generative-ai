@@ -1,0 +1,15 @@
+2026-12-13 07:48:46 EST
+$ python -m js5 check 2026-12-13T11-29-30Z
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T12:48:21+00:00 for fingerprint b5cfb8ab70b2
+exit 0
+$ python -m js5 release 2026-12-13T11-29-30Z
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T12:48:21+00:00 for fingerprint b5cfb8ab70b2
+released 2 postings -> runs/2026-12-13T11-29-30Z/js5/released-b5cfb8ab70b2.json
+exit 0
+$ python check/fingerprint_check.py runs/2026-12-13T11-29-30Z/js5/proposal.json
+proposal file:            runs/2026-12-13T11-29-30Z/js5/proposal.json
+fingerprint stored in it: b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06
+fingerprint recomputed:   b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06
+approved fingerprint:     b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06  (Siddi Kommuri, 2026-12-13T12:48:21+00:00)
+CHECK PASSED: the approval covers exactly this shortlist and evidence
+exit 0

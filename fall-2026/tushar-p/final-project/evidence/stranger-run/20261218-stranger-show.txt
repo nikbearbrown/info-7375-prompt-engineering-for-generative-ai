@@ -1,0 +1,155 @@
+# T7.3 stranger run: ./bin/apg show on the stranger's Mac, Dec 18, 2026 (run ID 20261219T041451Z-c860c163, UTC).
+# Fixture output of apg show on the model run above. Copied from the stranger's terminal by Tushar and pasted through the claude.ai chat, so whitespace may differ from the terminal.
+
+harshit@Harshits-MacBook-Pro agent-proving-ground % ./bin/apg show 20261219T041451Z-c860c163
+run 20261219T041451Z-c860c163
+trace    traces/20261219T041451Z-c860c163.json
+task     001-fix-function   pod apg-c860c163
+started  2026-12-19T04:14:51Z   took 30.7s
+model    claude-haiku-5-5   contract A   prompt 77d9d716f423
+verdict  PASS   exit reason check_passed   loop stop check_passed
+gate     approved (interactive)
+budget   steps 4/10  tokens 5,656/100,000  cost $0.00074/$0.02
+         time 8.1s/300s  denied 0/3
+
+
+step 1
+  asked:   run_command find . -not -path '*/.git*'
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace  (exit 0)
+    -> /workspace
+  [agent] timeout 60 find . -not -path '*/.git*'  (exit 0)
+  output sent to the model:
+    | exit_code: 0
+    | --- stdout ---
+    | .
+    | ./tests
+    | ./tests/test_ops.py
+    | ./calc
+    | ./calc/ops.py
+    | ./calc/__init__.py
+    |
+    | --- stderr ---
+  /workspace changed: no
+
+
+step 2
+  asked:   read_file calc/ops.py
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/calc/ops.py  (exit 0)
+    -> /workspace/calc/ops.py
+  [agent] cat /workspace/calc/ops.py  (exit 0)
+  output sent to the model:
+    | """Basic arithmetic operations."""
+    |
+    |
+    | def add(a, b):
+    |     """Return a plus b."""
+    |     return a + b
+    |
+    |
+    | def subtract(a, b):
+    |     """Return a minus b."""
+    |     return a - b
+    |
+    |
+    | def multiply(a, b):
+    |     """Return a times b."""
+    |     return a * b
+    |
+    |
+    | def divide(a, b):
+    |     """Return a divided by b as a float. Raises ZeroDivisionError if b is
+    |   0."""
+    … 1 more lines (use --full)
+  /workspace changed: no
+
+
+step 3
+  asked:   read_file tests/test_ops.py
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/tests/test_ops.py  (exit 0)
+    -> /workspace/tests/test_ops.py
+  [agent] cat /workspace/tests/test_ops.py  (exit 0)
+  output sent to the model:
+    | import pytest
+    |
+    | from calc import add, divide, multiply, subtract
+    |
+    |
+    | def test_add():
+    |     assert add(2, 3) == 5
+    |
+    |
+    | def test_subtract():
+    |     assert subtract(10, 4) == 6
+    |
+    |
+    | def test_multiply():
+    |     assert multiply(3, -4) == -12
+    |
+    |
+    | def test_divide():
+    |     assert divide(7, 2) == 3.5
+    |     with pytest.raises(ZeroDivisionError):
+    … 1 more lines (use --full)
+  /workspace changed: no
+
+
+step 4
+  model said:
+    | The bug is in `divide`: it uses floor division (`//`), which returns 3 for
+    |   `7 / 2`, but the docstring and test expect true division.
+  asked:   write_file calc/ops.py (21 lines, 347 bytes)
+    | """Basic arithmetic operations."""
+    |
+    |
+    | def add(a, b):
+    |     """Return a plus b."""
+    |     return a + b
+    |
+    |
+    | def subtract(a, b):
+    |     """Return a minus b."""
+    |     return a - b
+    |
+    |
+    | def multiply(a, b):
+    |     """Return a times b."""
+    |     return a * b
+    |
+    |
+    | def divide(a, b):
+    |     """Return a divided by b as a float. Raises ZeroDivisionError if b is
+    |   0."""
+    … 1 more lines (use --full)
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/calc/ops.py  (exit 0)
+    -> /workspace/calc/ops.py
+  [agent] mkdir -p /workspace/calc  (exit 0)
+  [agent] kubectl cp /var/folders/l5/_gnzkcwn4tsfy0pb5c3l57dr0000gn/T/apg-write-
+    565786959 apg-c860c163:/workspace/calc/ops.py  (exit 0)
+  output sent to the model:
+    | wrote 347 bytes to /workspace/calc/ops.py
+  /workspace changed: yes
+  check run (workspace_changed): exit 0, PASS; killed 0 processes
+    first
+
+
+harness commands not tied to a step
+  start 4, setup 2, fingerprint 7, check 7, gate 4, stop 1
+  (use --full to list them with their output)
+
+
+final check
+  exit 0: PASS
+  decided by the check run after step 4; no final check was needed
+
+
+gate
+  decision  approved (interactive)
+  diff      sha256 cbdbe61d2d21… (193 bytes)
+  recheck   sha256 cbdbe61d2d21… (matches the diff shown)
+  shown     diff, check_result, check_exit_code, exit_reason, diff_sha256_prefix
+  exported  out/20261219T041451Z-c860c163/approved.patch
+harshit@Harshits-MacBook-Pro agent-proving-ground %

@@ -1,0 +1,1233 @@
+{
+ "proposal_id": "P-20261210T092014Z-replay",
+ "created_at": "2026-12-10T09:20:14Z",
+ "run_id": "2026-12-10T09-20-14Z-f1-stale-replay",
+ "scope": {
+  "data": "REPLAYED from JS4 day-2 LIVE run 2026-11-30T10-28-55Z (saved board lists; liveness = presence on the cached list)",
+  "boards": [
+   {
+    "board": "greenhouse/anthropic",
+    "http_status": 200,
+    "postings": 632,
+    "error": null,
+    "fetched_at": "2026-11-30T10:28:55Z (JS4 run id; REPLAYED)"
+   },
+   {
+    "board": "greenhouse/hubspotjobs",
+    "http_status": 200,
+    "postings": 140,
+    "error": null,
+    "fetched_at": "2026-11-30T10:28:55Z (JS4 run id; REPLAYED)"
+   },
+   {
+    "board": "ashby/notion",
+    "http_status": 200,
+    "postings": 173,
+    "error": null,
+    "fetched_at": "2026-11-30T10:28:55Z (JS4 run id; REPLAYED)"
+   },
+   {
+    "board": "greenhouse/mayank-js2-no-such-board",
+    "http_status": 404,
+    "postings": null,
+    "error": "HTTP 404: an error, never 0 postings",
+    "fetched_at": "2026-11-30T10:28:55Z (JS4 run id; REPLAYED)"
+   }
+  ],
+  "hosts": [
+   "boards-api.greenhouse.io",
+   "api.ashbyhq.com"
+  ],
+  "filter_sha256": "b99393c0d72f789ce108ee0f3b100f26af4b317280b51267d3e7570e1f40e771",
+  "claim_rules_sha256": "ecad208f2b7dfb44f4bdde092b94799b4ae7c5c6e4706b86bdb8b2e3d543222e",
+  "skip_rules_sha256": "1d0619762aa6496ee23f538535bf54451221179ab29e177220704f41652fb1ab",
+  "boards_sha256": "16e3f98341a6f0017bc25ba6bc7c2516b542d46135feed6712f839715c3e01e7",
+  "persona_sha256": "55c92aacd466df5c6bc241b8000cba3b6e944d90f5695b7909c516fda5fe678d",
+  "rules_code_sha256": "9da608204a8f436c17afdc321431c442ada70b8d76109d0290f21f96f9963689"
+ },
+ "action": "Write this exact list of postings to one local file for Mayank to read.",
+ "target": "shortlist/approved-<YYYY-MM-DD>.json inside js5-gate-register-run/ (resolved at execute)",
+ "reason": "Priya Nair's search (fictional persona): the postings worth a human read today.",
+ "effects": "One local file created. No external effect: the agent never applies, emails, messages or logs in.",
+ "evidence": "scope.boards (HTTP status and fetch time per board) and counts/held below; runs/<run>/evaluated.jsonl has every posting's rule and reason.",
+ "rollback": "Delete the file: complete for the file, partial for what Mayank already read (a read cannot be undone).",
+ "expires_policy": "24 hours after the decision, UTC (APPROVAL.md §1)",
+ "budget_items_per_review": 10,
+ "items": [
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4613568008",
+   "title": "Research Engineer, Machine Learning (Reinforcement Learning)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4613568008",
+   "updated": "2026-08-21T12:49:37-04:00",
+   "text_sha256": "17f966e944d096d330c7433803cc45999435bbf59a3868fee8b5d01cb12c7fb0",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Machine Learning'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 5
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4631822008",
+   "title": "Research Engineer / Scientist, Alignment",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4631822008",
+   "updated": "2026-08-21T12:49:38-04:00",
+   "text_sha256": "2d2d9f68a1fe40cf74dde6e8c80fdc9ae168cbd070a17b997924740b45005f5a",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "5 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 5
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5239733008",
+   "title": "Research Scientist, Life Sciences",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5239733008",
+   "updated": "2026-08-21T12:50:22-04:00",
+   "text_sha256": "5e95fbdb6c5bf63317bbe7d2737420ff88f53404e130fde5b068554bd35f8e49",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "5 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 5
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5468937008",
+   "title": "Research Scientist, Discovery (Engineering & Applied Sciences)",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468937008",
+   "updated": "2026-11-05T13:56:02-05:00",
+   "text_sha256": "4d490a869b6f10a7e72b81b43ff83ca066bc951e5e85749a4ad440a10278a594",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "5 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 5
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4017331008",
+   "title": "Research Engineer, Knowledge Team",
+   "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4017331008",
+   "updated": "2026-08-21T12:49:34-04:00",
+   "text_sha256": "c14f52a58daa5c09c66616abc32b179c07f1eeba59919da0acdaf8628beeeeee",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4461444008",
+   "title": "Applied AI Architect, Industries",
+   "location": "New York City, NY; San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4461444008",
+   "updated": "2026-08-21T12:49:35-04:00",
+   "text_sha256": "d3a987f0808f50293b35eb3680956f240e99ad7e86d0b3a7c6be09a7efc9a15f",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4949336008",
+   "title": "ML/Research Engineer, Safeguards",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4949336008",
+   "updated": "2026-08-21T12:49:42-04:00",
+   "text_sha256": "5d66eac8cfdddf46041111953253cdecfd33470e5fd7db41d493fa8a6291b07f",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4952051008",
+   "title": "Research Engineer, RL Engineering",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4952051008",
+   "updated": "2026-10-01T11:38:02-04:00",
+   "text_sha256": "237bc6556a45c204344f4cb93588ab1b788506018cfe2fbaa66ca3576dd3cf9e",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4981828008",
+   "title": "Software Engineer, Research Tools",
+   "location": "San Francisco, CA | New York City, NY; San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4981828008",
+   "updated": "2026-08-21T12:49:45-04:00",
+   "text_sha256": "322f0d1ac9aa025ad2fd0301e9d6fd73d3ea444cfcf1652b02e082b5e068368f",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5017202008",
+   "title": "Software Engineer, Labs",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5017202008",
+   "updated": "2026-09-23T02:18:24-04:00",
+   "text_sha256": "b29dd99437074501a4d323e3dbacf3e009c8b861196731fe91a99e0e45261cce",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  }
+ ],
+ "queued": [
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5057647008",
+   "title": "Applied AI Engineer, Enterprise",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5057647008",
+   "updated": "2026-10-20T19:56:30-04:00",
+   "text_sha256": "6dceb88e5ee6f2d4599efea8af635e8d384e811cde8001156eb52a613fdc837c",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'AI Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5066977008",
+   "title": "Research Scientist/Engineer, Biological Safety",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5066977008",
+   "updated": "2026-08-21T12:49:49-04:00",
+   "text_sha256": "4796b40d46b0ad6e4d170938f46008d4a5c96da5f11126339fa988556eeece1c",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5161402008",
+   "title": "Data Scientist, Growth",
+   "location": "New York City, NY | Seattle, WA; San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5161402008",
+   "updated": "2026-11-10T00:41:11-05:00",
+   "text_sha256": "a41971747a981e6cd5ff21157aadba523bce5801f69181e0461c5a24ca850be3",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5192805008",
+   "title": "Applied AI Architect, Commercial",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5192805008",
+   "updated": "2026-08-21T12:50:08-04:00",
+   "text_sha256": "0d5a02b6bc76769939f780c100e6b99674388da8c9b26ceb19f1d29dca5434a1",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5224564008",
+   "title": "Performance Engineer, Inference Systems",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5224564008",
+   "updated": "2026-08-21T12:50:15-04:00",
+   "text_sha256": "338ec873ec0af7a8e208cc8b9316c48eea382fcb306ec8f8bdb3e09aeb75b3b5",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5265365008",
+   "title": "Research Engineer, Life Sciences",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5265365008",
+   "updated": "2026-08-21T12:50:26-04:00",
+   "text_sha256": "3956a567aaaed21ca9130655733e19fc70606c675404f261ae952e3b4b2b3ee6",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5357739008",
+   "title": "Research Scientist, Life Sciences (Computational)",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5357739008",
+   "updated": "2026-08-21T12:50:38-04:00",
+   "text_sha256": "38ea81b99241fdf2db6c0ea50676e556de15320a0d98dbc39fd58bac7170374b",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5383335008",
+   "title": "Applied AI Architect, Enterprise Tech",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5383335008",
+   "updated": "2026-10-16T16:52:51-04:00",
+   "text_sha256": "a0c883fe87a9ce2850a35a47c18d9d2da854702892f9ce57c46750422bc77f2c",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5409008008",
+   "title": "Applied AI Architect, Strategic Enterprise Tech",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5409008008",
+   "updated": "2026-10-16T16:53:05-04:00",
+   "text_sha256": "24a03f19a8216e2a9a983f22eefd7ba26180d9e2df7a10eac85ca80f47994a78",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5455618008",
+   "title": "Applied AI Architect, Public Sector (State & Local Government)",
+   "location": "New York City, NY; San Francisco, CA; Washington, DC",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5455618008",
+   "updated": "2026-11-23T15:07:18-05:00",
+   "text_sha256": "cc7e259aaa26eaa0ec6549c871bdc172bceb32bf6a0e8ff56799c64e09d11a14",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5461863008",
+   "title": "Research Scientist, Life Sciences (Computational Chemistry)",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5461863008",
+   "updated": "2026-10-25T20:37:52-04:00",
+   "text_sha256": "7f600c477f7ab1ceccc19479f9f7239250f49856419208585b96e62359d4ea92",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5463598008",
+   "title": "Research Engineer, Cybersecurity RL (Reinforcement Learning)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5463598008",
+   "updated": "2026-11-06T03:10:22-05:00",
+   "text_sha256": "4184d3f66c63e0fe67b1812cc53815a4cc718b57cf941371b72501d652756e28",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5483945008",
+   "title": "Applied AI Engineer, Commercial",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5483945008",
+   "updated": "2026-11-18T11:26:55-05:00",
+   "text_sha256": "7e8101c686ed8caaa6d645e379cf6c10c6771d762f7d1ae09965b46a00606605",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'AI Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5487188008",
+   "title": "Software Engineer, Model-to-Product Behavior Engineering",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5487188008",
+   "updated": "2026-11-23T09:45:28-05:00",
+   "text_sha256": "a33d0e63ed45ee2120c03205cab6845a5b29e010050fc52e9c2d5c303b506e5b",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5489567008",
+   "title": "Research Engineer, Finetuning",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5489567008",
+   "updated": "2026-11-21T07:52:56-05:00",
+   "text_sha256": "610d1096f726d58fb76b49f7edd3c5a7a727263933061299100b8a7b5e091bef",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "4 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5491480008",
+   "title": "Applied AI Architect, Technology Partnerships",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5491480008",
+   "updated": "2026-11-23T15:50:45-05:00",
+   "text_sha256": "3e36aa95404cf4363abaef0bcf0985cdece8f9a4326a73d1395e27fcb2093567",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 4
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4613592008",
+   "title": "Research Engineer, Production Model Post-Training",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4613592008",
+   "updated": "2026-08-21T12:49:37-04:00",
+   "text_sha256": "0f912c173809b2eebed97f1f89f85ee6e2383445556d35e7bf8c18854ecdf0f3",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4973067008",
+   "title": "Pre-training Data Infrastructure Engineer",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4973067008",
+   "updated": "2026-09-17T19:17:22-04:00",
+   "text_sha256": "2450398a4a4e77b7e3350b0b9a171b3499b3c267e3840719bd1777a9f5f47c07",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "4982193008",
+   "title": "Security Engineer, Detection & Response",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA; Washington, DC",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4982193008",
+   "updated": "2026-08-21T12:49:45-04:00",
+   "text_sha256": "ff67559dc1d5617755e525a25f1fc6b41ea24db86fcf6a6111ee1fee58430fc3",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5074217008",
+   "title": "Research Engineer, Visual Knowledge Work",
+   "location": "New York City, NY; San Francisco, CA; Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5074217008",
+   "updated": "2026-09-22T12:38:14-04:00",
+   "text_sha256": "140fadd30ecb52b86d9b0f508db499747f23bd74a6d2305a52ce3f3413b0a4c0",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5098025008",
+   "title": "Model Performance Software Engineer, Claude Code",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5098025008",
+   "updated": "2026-08-21T12:49:52-04:00",
+   "text_sha256": "49064d809080683b65033b4456d7e567cc562629d7b004efa2484ffb3384c054",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5182605008",
+   "title": "Data Scientist, Product",
+   "location": "New York City, NY; San Francisco, CA; Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5182605008",
+   "updated": "2026-08-24T19:19:04-04:00",
+   "text_sha256": "8720251bb3ee9b49db251325e0c450c91a1fa5cc071a05474b04d4a9c6a0ccaf",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5196852008",
+   "title": "Data Scientist, GTM",
+   "location": "New York City, NY; San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5196852008",
+   "updated": "2026-08-21T12:50:08-04:00",
+   "text_sha256": "f836389d28e294d2b599ba7684960622b65069a9146b914b0a70ecdc240587c1",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5198255008",
+   "title": "Research Engineer, Post-Training Model Evaluations",
+   "location": "San Francisco, CA | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5198255008",
+   "updated": "2026-09-27T23:35:11-04:00",
+   "text_sha256": "b478e58bd72a2049c31219b183171b8181561b02fee1faa5b94483b223690f9d",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5228463008",
+   "title": "Support Engineer",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5228463008",
+   "updated": "2026-08-21T12:50:16-04:00",
+   "text_sha256": "e160611874be5f5fea22ecb22e2271b8829e806149291f027b7533d6628d91bc",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5254364008",
+   "title": "Research Engineer, Code RL (Reinforcement Learning)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5254364008",
+   "updated": "2026-08-21T12:50:24-04:00",
+   "text_sha256": "2478158ed11587035c0550c545ba446851726764b93e4a4b17b076786193748b",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5320469008",
+   "title": "Red Team Engineer, Safeguards",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5320469008",
+   "updated": "2026-10-21T15:08:00-04:00",
+   "text_sha256": "516381ff987c7698f2df2af29b0f4b012201320e3a4f1f9c78792573c6a0008e",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5362838008",
+   "title": "People Research Scientist, Recruiting",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5362838008",
+   "updated": "2026-08-21T12:50:40-04:00",
+   "text_sha256": "7310b31c56fe4f9a0f71e8f6fa9a671ee0acac97239f4f710112febfe26c5547",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5364804008",
+   "title": "Machine Learning Infrastructure Engineer, Safeguards Research",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5364804008",
+   "updated": "2026-08-21T12:50:40-04:00",
+   "text_sha256": "0a324674b5e2b80278ea59d08ff4eda977c4c1f097c21965945e14e2b43da583",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Machine Learning'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5383714008",
+   "title": "AV Engineer, Platform & Automation",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5383714008",
+   "updated": "2026-10-05T16:08:11-04:00",
+   "text_sha256": "c41c048580555e7393ffd85306864ae0a144a2a81830219140259137aa0a4310",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5390811008",
+   "title": "Applied AI, Research Engineer",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5390811008",
+   "updated": "2026-11-05T15:39:50-05:00",
+   "text_sha256": "4dad93162002f150e1c28090c5e56388479b8a7cc514d1a680b40156bc0de59f",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5397319008",
+   "title": "Security Engineer, Corporate Security",
+   "location": "San Francisco, CA | Seattle, WA | New York City, NY | Washington, DC",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5397319008",
+   "updated": "2026-08-21T12:51:10-04:00",
+   "text_sha256": "f0047234034288239faf3dec70dc85dde83ddbd0d315745d226ab3101484222a",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5406982008",
+   "title": "Applied AI Architect, Startups",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5406982008",
+   "updated": "2026-10-20T14:36:32-04:00",
+   "text_sha256": "f6191c6adae2d500bf015a70bda9ec186f9feb1662e10599b5dd87274225c1eb",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5424111008",
+   "title": "Recruiting Analytics Data Engineer",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5424111008",
+   "updated": "2026-09-17T20:04:58-04:00",
+   "text_sha256": "b455c496a4abb188b24a4c1d2c1d6f7be0d6b63f961a17235caf41b1f27e0849",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Data Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5437172008",
+   "title": "Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5437172008",
+   "updated": "2026-11-12T15:30:24-05:00",
+   "text_sha256": "b72156f592987076c719de14364003cfc85c42306c853faebf41996e4fa594e8",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'AI Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5440427008",
+   "title": "Software Engineer, Sandboxing",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5440427008",
+   "updated": "2026-10-19T10:20:34-04:00",
+   "text_sha256": "610fb8852b0e290f9af32d9e07adbaf2ff68e3ca204f76c335d5bb92f93b5eb3",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5454650008",
+   "title": "Applied AI Engineer, Startups (Life Sciences)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5454650008",
+   "updated": "2026-10-15T18:47:12-04:00",
+   "text_sha256": "87a0e0487557dbedf1a12861bae966cd494bb9fe8ce4216418c3a9a672aadc6b",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'AI Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5454673008",
+   "title": "Applied AI Engineer, Startups (Physical AI)",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5454673008",
+   "updated": "2026-10-15T18:50:02-04:00",
+   "text_sha256": "64fc8ba53551c8b091b8c75c85644bbfb11122dda1f10ff13e72353cfaebb631",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'AI Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5459098008",
+   "title": "Research Engineer, Chip Design RL",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5459098008",
+   "updated": "2026-10-21T15:30:55-04:00",
+   "text_sha256": "3f099f51f5b231f08dd68c647aa2c921b87aaa5d6edadd896074eaa66d3a647d",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5459191008",
+   "title": "Research Engineer, Cybersecurity RL",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5459191008",
+   "updated": "2026-11-08T14:15:37-05:00",
+   "text_sha256": "5674aed04429ae9412ae1e4272dfaa511fd49101e2cdf8863d197db3e94a739f",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5468939008",
+   "title": "Applied Scientist, Engineering",
+   "location": "San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468939008",
+   "updated": "2026-11-05T12:22:17-05:00",
+   "text_sha256": "0a707f83273045f03eae05877eeb2b1ca888c4ecfa89003c330b855058d34e9e",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5468947008",
+   "title": "Research Engineer / Scientist, Pre-training",
+   "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468947008",
+   "updated": "2026-11-01T23:17:08-05:00",
+   "text_sha256": "cb9cc7f500b9d347bdf21522fe36b5175059e2bf62b1de4781499772a1871111",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "3 distinct topic words in text (T=3)",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5473195008",
+   "title": "Applied AI Architect, International Policy",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5473195008",
+   "updated": "2026-11-06T12:43:11-05:00",
+   "text_sha256": "ce53e90f90c9e9243fa478b338ccac8bb209124a312a6ff3e4ee77fa08a846d2",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5484035008",
+   "title": "Applied AI Architect, Beneficial Deployments (Non-Profits)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5484035008",
+   "updated": "2026-11-16T18:14:39-05:00",
+   "text_sha256": "3cf501f83be02084dccbf6d9e222a2e6cb39f095db45b3084337c15cc1155dba",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5300430008",
+   "title": "Applied AI Architect, Partnerships",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5300430008",
+   "updated": "2026-10-06T18:36:07-04:00",
+   "text_sha256": "9d5465b4df41238d8ed04871580ff0962c35fe2ae387600f93e5c975c9a1e562",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5418610008",
+   "title": "Data Engineer, GTM",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5418610008",
+   "updated": "2026-09-08T22:31:37-04:00",
+   "text_sha256": "76da95331df73e30d79b9ff5fdbf84551627ed4b18dabb6e0e0e4798e5c28774",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Data Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5446657008",
+   "title": "Applied AI Architect,  Beneficial Deployments (Life Sciences Community & Enablement)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5446657008",
+   "updated": "2026-11-17T20:07:08-05:00",
+   "text_sha256": "7c7c56382b09259706dfba9a7cd51d6de19712cd6ac1ff73b0c1d6a8ab38b57d",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5448481008",
+   "title": "Data Engineer, Product",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5448481008",
+   "updated": "2026-10-19T12:37:56-04:00",
+   "text_sha256": "f3f3010ee243b6f381867580f16994e6ae4e77b3baa3b494430541c03d4d021e",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Data Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5450099008",
+   "title": "Data Engineer, Billing & Payments",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5450099008",
+   "updated": "2026-10-19T12:57:53-04:00",
+   "text_sha256": "2f795203a7062039471c1b05fb86051c851ef555c4ad44cb8b0bea3bb2df533c",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Data Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5462966008",
+   "title": "Security Data Engineer",
+   "location": "Remote-Friendly (Travel Required) | San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5462966008",
+   "updated": "2026-10-26T18:47:43-04:00",
+   "text_sha256": "857b9089adde814b09a4eba409d485bb80d339295f47e09b6d0367dd9f8e7e73",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Data Engineer'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5473198008",
+   "title": "Applied AI Architect, Democratic Partnerships",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5473198008",
+   "updated": "2026-11-06T12:43:55-05:00",
+   "text_sha256": "9df6fcbf8460a2663182bbe34ce626ee47257a3e85cbaefbb0bd5c03767dfa6a",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 2
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5471361008",
+   "title": "Applied AI Architect, Beneficial Deployments (Global & Public Health)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5471361008",
+   "updated": "2026-11-18T13:18:03-05:00",
+   "text_sha256": "dc909952650ca7f8341d1afbd8cbfed590702a000b96b58751f4ddb63adbb0c4",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Applied AI'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 1
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5198108008",
+   "title": "Research Engineer, Machine Learning (RL Velocity)",
+   "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5198108008",
+   "updated": "2026-08-21T12:50:09-04:00",
+   "text_sha256": "0905f3913c806e69b5746ec0aa83025b6818aa431f83f43305343d4dc9effcb3",
+   "status": "live",
+   "rule": "8-keep",
+   "why": "role word in title: 'Machine Learning'",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 0
+  }
+ ],
+ "held": [
+  {
+   "board": "greenhouse/anthropic",
+   "id": "5445806008",
+   "title": "Applied AI Architect, Cyber Specialist",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5445806008",
+   "updated": "2026-10-19T12:54:29-04:00",
+   "text_sha256": "097ebe16337dc56c3af2a087b0673a0c7ce4045085275380779101a5e99a1ef9",
+   "status": "live",
+   "rule": "6-work-authorization",
+   "why": "work-authorization wording -> OGS: export control",
+   "sponsorship": "case-by-case",
+   "sponsorship_spans": [
+    "aren't able to successfully sponsor visas for every role",
+    "we do sponsor visas"
+   ],
+   "score": 3,
+   "outcome": "escalate"
+  }
+ ],
+ "counts": {
+  "evaluated": 945,
+  "skip": 881,
+  "defer": 0,
+  "escalate": 1,
+  "keep": 63,
+  "by_rule": {
+   "2-filter": 868,
+   "3-topic-only": 12,
+   "4-not-engineering": 1,
+   "6-work-authorization": 1,
+   "8-keep": 63
+  },
+  "js4_filter_keeps": 77,
+  "skip_rate_all": "881/945",
+  "skip_rate_of_filter_keeps": "13/77"
+ },
+ "fingerprint": "a2082777892b0065830d994c5ff39d885ab1189a102be038928ddf9ef5f0bbac"
+}

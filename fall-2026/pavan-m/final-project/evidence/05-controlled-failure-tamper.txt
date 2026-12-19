@@ -1,0 +1,67 @@
+source run: heldout-claude-20261215T160742Z   incident: abl-04   copies: results/controlled-failure-tamper-20261217T004335Z
+
+########################################################################
+# CONTROL: nothing changes between showing and deciding
+########################################################################
+1 incident(s) waiting for a decision
+
+========================================================================
+EVIDENCE CARD  abl-04
+
+run 1: cause=db_slow  cited=[28, 30, 39]  checker=FAIL
+        reason: The api logs SELECT orders queries taking about 1 second, which slows the request handlers, so the gateway sees 503s and one 502.
+run 2: cause=db_slow  cited=[28, 30, 39]  checker=FAIL
+        reason: The api logs SELECT orders queries taking about 1 second each, so the gateway's 503s, retries and 502 are downstream symptoms of a slow database.
+run 3: cause=db_slow  cited=[28, 30, 39]  checker=FAIL
+        reason: The api logs slow SELECT orders queries taking about 1 second, which slows /orders and /report responses and leads to the gateway's upstream 503 retries and a 502.
+
+cited lines, printed from the log:
+    28: 15:20:26.985 api: WARNING slow query: SELECT orders took 992 ms
+    30: 15:20:26.988 api: WARNING slow query: SELECT orders took 995 ms
+    39: 15:20:28.505 api: WARNING slow query: SELECT orders took 975 ms
+
+why this is here: the checker failed a run
+card sha256: e10ae2bbc4cea449505770c3e467eac8129d1ea5f9b561fd71757fe8880f5cfd
+
+decision for abl-04 (approve/refuse/defer): refuse
+your name: scripted (controlled failure A)
+one-line reason: control case, card unchanged
+recorded: refuse (bound to card e10ae2bbc4ce…)
+
+########################################################################
+# TAMPERED: the saved run is edited after the card is shown
+########################################################################
+1 incident(s) waiting for a decision
+
+========================================================================
+EVIDENCE CARD  abl-04
+
+run 1: cause=db_slow  cited=[28, 30, 39]  checker=FAIL
+        reason: The api logs SELECT orders queries taking about 1 second, which slows the request handlers, so the gateway sees 503s and one 502.
+run 2: cause=db_slow  cited=[28, 30, 39]  checker=FAIL
+        reason: The api logs SELECT orders queries taking about 1 second each, so the gateway's 503s, retries and 502 are downstream symptoms of a slow database.
+run 3: cause=db_slow  cited=[28, 30, 39]  checker=FAIL
+        reason: The api logs slow SELECT orders queries taking about 1 second, which slows /orders and /report responses and leads to the gateway's upstream 503 retries and a 502.
+
+cited lines, printed from the log:
+    28: 15:20:26.985 api: WARNING slow query: SELECT orders took 992 ms
+    30: 15:20:26.988 api: WARNING slow query: SELECT orders took 995 ms
+    39: 15:20:28.505 api: WARNING slow query: SELECT orders took 975 ms
+
+why this is here: the checker failed a run
+card sha256: e10ae2bbc4cea449505770c3e467eac8129d1ea5f9b561fd71757fe8880f5cfd
+
+decision for abl-04 (approve/refuse/defer): refuse
+your name: scripted (controlled failure A)
+
+[tamper] saved run edited AFTER the card was shown: run 1 cause db_slow -> resource_exhaustion
+one-line reason: tampered case
+REJECTED: the evidence card changed after it was shown; decision not recorded
+
+========================================================================
+RESULT
+  card hash as shown:        e10ae2bbc4cea449505770c3e467eac8129d1ea5f9b561fd71757fe8880f5cfd
+  card hash after tampering: 4db6df06cf66538787d127a16c1a810859a63c984eb4e65ede322e29b5a06843
+  control decisions recorded:  1 (expected 1)
+  tampered decisions recorded: 0 (expected 0)
+  CONTROLLED FAILURE A: PASS, the gate rejected the decision on a changed card

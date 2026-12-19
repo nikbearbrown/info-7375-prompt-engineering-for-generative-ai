@@ -26,8 +26,8 @@ func TestTimeoutDeletesPodOnKind(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
-	if err := exec.CommandContext(ctx, "kubectl", "--context", "kind-kind", "get", "--raw", "/readyz").Run(); err != nil {
-		t.Skipf("no kind cluster (context kind-kind): %v", err)
+	if err := exec.CommandContext(ctx, "kubectl", "--context", sandbox.KubeContext, "get", "--raw", "/readyz").Run(); err != nil {
+		t.Skipf("no kind cluster (context %s): %v", sandbox.KubeContext, err)
 	}
 
 	tk, err := findTask("../../tasks", "001")
@@ -70,7 +70,7 @@ func TestTimeoutDeletesPodOnKind(t *testing.T) {
 
 	// The pod is gone: kubectl get reports NotFound.
 	var stderr bytes.Buffer
-	get := exec.CommandContext(ctx, "kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "get", "pod", sb.PodName())
+	get := exec.CommandContext(ctx, "kubectl", "--context", sandbox.KubeContext, "-n", "apg-sandbox", "get", "pod", sb.PodName())
 	get.Stderr = &stderr
 	if err := get.Run(); err == nil || !strings.Contains(stderr.String(), "NotFound") {
 		t.Errorf("pod %s still there after the run (err %v, stderr %q)", sb.PodName(), err, stderr.String())

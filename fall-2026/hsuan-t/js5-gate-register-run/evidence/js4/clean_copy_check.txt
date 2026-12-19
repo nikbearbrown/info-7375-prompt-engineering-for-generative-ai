@@ -1,0 +1,51 @@
+# Clean-copy check: git archive of commit 171fd0b into a new folder, new venv (Python 3.11.10), 2026-12-06T19:41Z. Offline only.
+# This is a trimmed log: each command's key output lines, not full stdout. "identical" is printed by `diff -q` when the files match; the last line `4` is the number of `stale_data` rows in that scratch write log.
+
+$ pytest -q
+============================= 351 passed in 6.81s ==============================
+
+$ reports/js4_facts.py vs committed evidence/js4/facts.txt
+identical
+
+$ reviews/verify_review.py vs committed reviews/verify_review.out.txt
+identical
+
+$ reports/js4_pay_recheck.py runs/js4-2026-12-06T183700Z/raw/stripe.json 8421452
+old pattern: no range found -> insufficient
+fixed pattern: ['$193,149.00 - $285,600.00']
+
+$ js4 --seeded-from (scratch)
+runs/js4-2026-12-06T194144Z: all 2 boards ok
+exit 0
+
+$ js4_premortem_trigger.py --gate off
+final notes keys: stripe 0 openai 45
+  stripe seen.json expected 0 actual 0 committed gate_disabled
+  stripe notes.json expected 0 actual 0 committed gate_disabled
+  openai seen.json expected 0 actual 1 committed gate_disabled
+  openai notes.json expected 0 actual 1 committed gate_disabled
+
+$ js4_premortem_trigger.py --gate on
+final notes keys: stripe 16 openai 45
+  stripe seen.json expected 0 actual 0 committed version_match
+  stripe notes.json expected 0 actual 0 committed version_match
+  openai seen.json expected 0 actual 1 rejected stale_write
+  openai seen.json expected 1 actual 1 committed merged
+  openai notes.json expected 0 actual 1 rejected stale_write
+  openai notes.json expected 1 actual 1 committed merged
+
+$ js4_injection_demo.py
+{
+  "mode": "SIMULATED",
+  "network": "none (fake fetcher)",
+
+$ js4 planted 99 (scratch)
+runs/js4-2026-12-06T194148Z: all 2 boards ok
+- "stripe/fetched": withheld 99 (contradicted, "raw recount and saved version or rule evidence"; evidence shows 766)
+
+$ js4 --seeded-from on real state (expect 004)
+runs/js4-2026-12-06T194149Z: 004 repeated seeded runs require --state-dir under state/js4-scratch/
+
+$ old capture over a copy of real state (expect stale_data)
+runs/js4-2026-12-06T194150Z: no board ended ok
+4

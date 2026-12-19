@@ -1,0 +1,34 @@
+payments-1  | 2026-12-15T15:19:53.188478674Z INFO:     Started server process [1]
+payments-1  | 2026-12-15T15:19:53.188619299Z INFO:     Waiting for application startup.
+payments-1  | 2026-12-15T15:19:53.188631257Z INFO:     Application startup complete.
+payments-1  | 2026-12-15T15:19:53.188782174Z INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+payments-1  | 2026-12-15T15:19:55.067410967Z ERROR charge failed: card processor returned 503 Service Unavailable
+payments-1  | 2026-12-15T15:19:55.070017883Z ERROR charge failed: card processor returned 503 Service Unavailable
+payments-1  | 2026-12-15T15:19:55.138857092Z ERROR charge failed: card processor returned 503 Service Unavailable
+api-1       | 2026-12-15T15:19:51.321429590Z INFO POST /checkout 201 in 36 ms
+api-1       | 2026-12-15T15:19:51.322054923Z INFO POST /checkout 201 in 39 ms
+api-1       | 2026-12-15T15:19:51.349183381Z INFO GET /orders 200 in 2 ms
+api-1       | 2026-12-15T15:19:51.349279423Z INFO GET /orders 200 in 2 ms
+api-1       | 2026-12-15T15:19:51.367464881Z INFO GET /orders 200 in 0 ms
+api-1       | 2026-12-15T15:19:51.367885256Z INFO GET /orders 200 in 1 ms
+api-1       | 2026-12-15T15:19:55.072638925Z ERROR POST /checkout 502 after 30 ms: payments returned 500
+api-1       | 2026-12-15T15:19:55.074174133Z ERROR POST /checkout 502 after 31 ms: payments returned 500
+api-1       | 2026-12-15T15:19:55.128917633Z INFO GET /orders 200 in 3 ms
+api-1       | 2026-12-15T15:19:55.140476008Z ERROR POST /checkout 502 after 13 ms: payments returned 500
+gateway-1   | 2026-12-15T15:19:51.324148256Z INFO POST /checkout -> 201
+api-1       | 2026-12-15T15:19:55.169879217Z INFO GET /orders 200 in 6 ms
+api-1       | 2026-12-15T15:19:55.177557175Z INFO GET /orders 200 in 0 ms
+gateway-1   | 2026-12-15T15:19:51.324792756Z INFO POST /checkout -> 201
+gateway-1   | 2026-12-15T15:19:51.350680465Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:19:51.351305590Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:19:51.368313006Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:19:51.368958798Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:19:55.076579758Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1   | 2026-12-15T15:19:55.076725633Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1   | 2026-12-15T15:19:55.076744300Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1   | 2026-12-15T15:19:55.077026008Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1   | 2026-12-15T15:19:55.130499592Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:19:55.143977592Z WARNING upstream api returned 502 for POST /checkout (attempt 1/1)
+gateway-1   | 2026-12-15T15:19:55.144033717Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1   | 2026-12-15T15:19:55.173772883Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:19:55.179190508Z INFO GET /orders -> 200

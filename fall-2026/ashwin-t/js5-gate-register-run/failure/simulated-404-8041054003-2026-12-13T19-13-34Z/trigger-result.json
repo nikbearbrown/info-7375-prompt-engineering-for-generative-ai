@@ -1,0 +1,85 @@
+{
+ "approved_fingerprint": "3236ffbce16edfd030e66ef9d6a80705a6db988793e9892802a6346c40fc8c0d",
+ "caught": true,
+ "fingerprint_of_unchanged_proposal": "3236ffbce16edfd030e66ef9d6a80705a6db988793e9892802a6346c40fc8c0d",
+ "fingerprint_still_matches_approval": true,
+ "label": "SIMULATED (not a live observation): HTTP 404 injected for one posting at the pre-release check",
+ "new_gate_events_in_copy": [
+  {
+   "changes": [
+    {
+     "fields": [
+      "availability"
+     ],
+     "key": "greenhouse/klaviyo/8041054003"
+    }
+   ],
+   "event": "release-refused",
+   "fingerprint": "3236ffbce16edfd030e66ef9d6a80705a6db988793e9892802a6346c40fc8c0d",
+   "run_id": "2026-12-13T18-56-41Z-live",
+   "utc": "2026-12-13T19:13:34Z",
+   "why": "A3: a posting changed after approval; a new proposal and a new yes are needed"
+  }
+ ],
+ "posting": "greenhouse/klaviyo/8041054003",
+ "real_after": {
+  "gate_log_sha256": "e432d2fed0e32840c37a758a61f65e82f61c3d61c9e26973c960a481a33da1fe",
+  "run_dir_files": 25
+ },
+ "real_before": {
+  "gate_log_sha256": "e432d2fed0e32840c37a758a61f65e82f61c3d61c9e26973c960a481a33da1fe",
+  "run_dir_files": 25
+ },
+ "real_project_untouched": true,
+ "release_exit_code": 2,
+ "release_result": {
+  "approved_fingerprint": "3236ffbce16edfd030e66ef9d6a80705a6db988793e9892802a6346c40fc8c0d",
+  "changes": [
+   {
+    "fields": [
+     "availability"
+    ],
+    "key": "greenhouse/klaviyo/8041054003",
+    "now": {
+     "availability": "closed"
+    },
+    "was": {
+     "availability": "live"
+    }
+   }
+  ],
+  "rechecked": {
+   "greenhouse/klaviyo/8041054003": {
+    "http_status": 404,
+    "outcome": "http",
+    "raw": "raw/job__greenhouse__klaviyo__8041054003__release__attempt-1.json"
+   }
+  },
+  "run_id": "2026-12-13T18-56-41Z-live",
+  "usage": {
+   "by_category": {
+    "collection": {
+     "initial": 0,
+     "retries": 0
+    },
+    "historical": {
+     "initial": 0,
+     "retries": 0
+    },
+    "liveness": {
+     "initial": 1,
+     "retries": 0
+    }
+   },
+   "elapsed_seconds": 0.0,
+   "max_attempts": 7,
+   "total": 1,
+   "wall_seconds": 120.0
+  }
+ },
+ "released_shortlist_written": false,
+ "run_id": "2026-12-13T18-56-41Z-live",
+ "transport_calls": [
+  "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003"
+ ]
+}

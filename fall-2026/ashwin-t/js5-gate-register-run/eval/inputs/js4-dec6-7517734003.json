@@ -1,0 +1,29 @@
+{
+ "check": {
+  "board": "klaviyo",
+  "category": "historical",
+  "checked_utc": "2026-12-06T18:57:30Z",
+  "http_status": 404,
+  "id": "7517734003",
+  "memory_label": "the historical memory",
+  "memory_status": "remembered-seen",
+  "outcome": "http",
+  "raw": "raw/job__greenhouse__klaviyo__7517734003__historical__attempt-1.json",
+  "response_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+  "result": "contradicted",
+  "retried": false,
+  "seen_utc": "2026-10-31T16:09:43Z",
+  "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7517734003",
+  "why": "HTTP 404: no longer listed at this endpoint"
+ },
+ "provenance": {
+  "copied_by": "Claude Code",
+  "copied_utc": "2026-12-13T19:38:26Z",
+  "js4_commit": "f0f08dda",
+  "label": "copied evidence from JS4 (a LIVE per-job recheck on 2026-12-06), so the evaluation reads nothing outside this folder (ruling F8)",
+  "source_checks": "fall-2026/ashwin-t/js4-plan-evidence-memory/runs/2026-12-06T18-57-28Z-live/checks.json (_absence entry for 7517734003)",
+  "source_raw": "fall-2026/ashwin-t/js4-plan-evidence-memory/runs/2026-12-06T18-57-28Z-live/raw/job__greenhouse__klaviyo__7517734003__historical__attempt-1.json"
+ },
+ "raw_response_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+ "raw_response_text": "{\"status\":404,\"error\":\"Job not found\"}"
+}
