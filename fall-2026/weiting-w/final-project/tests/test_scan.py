@@ -67,3 +67,8 @@ def test_the_snippet_has_no_comments():
     # gave away the answer ("// planted: typo, should be Enemy").
     ref = scan(HEAD + 'if (o.CompareTag("Enemey")) // should be Enemy\n')[0]
     assert "should be" not in ref.snippet and "Enemey" in ref.snippet
+
+
+def test_get_mask_with_an_inline_array():
+    found = names('int m = LayerMask.GetMask(new[] { "NPCs", "Ground" });')
+    assert [n for _, n, _ in found] == ["NPCs", "Ground"]

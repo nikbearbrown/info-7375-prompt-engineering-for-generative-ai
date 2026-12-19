@@ -39,5 +39,21 @@ cut-off answer, the reason is asked for in at most 20 words, `max_tokens` is hig
 API's `stop_reason` is recorded with each answer, and a refused run still writes a partial
 report (before, the command printed a report path that did not exist).
 
+## 2026-12-19 — real projects: my harness lied before the tool did
+First run of `eval/real_project.py` on Chop Chop: 20 of 35 planted typos "missed". The tool
+was fine; the harness was not. It planted each typo at the first `"Name"` in the file, and
+in the generated `GameInput.cs` the first match sits inside an embedded JSON string the
+scanner (rightly) does not read. Fixed to change the name on the line the scanner found it:
+35/35. Lesson: check the measuring code before blaming the thing measured.
+
+## 2026-12-19 — real projects: what they found in the tool
+- Both projects stopped at exit `budget` after 100 scripts; they have 204 and 311. Budget
+  raised in Amendment A2 (`CONTRACT.md` §12), not by a flag.
+- Boss Room: 16 false errors on tags and layers. Its `TagManager.asset` is a Git LFS
+  pointer, so the index had no project tags. Now those names are `unverifiable` and the
+  report says the index is incomplete.
+- `LayerMask.GetMask(new[] { "A", "B" })` was not read. Fixed.
+None of these showed up on my fixtures, which I wrote to match what the scanner reads.
+
 ## Unresolved
 > **[Weiting: add anything still open, and what you changed in the contract or cases.]**

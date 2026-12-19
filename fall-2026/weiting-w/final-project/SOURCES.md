@@ -16,6 +16,10 @@
 - First drafts of `CONTRACT.md` and every packet document.
 - All code in `stringwatch/`, `tests/`, `eval/run_eval.py` and `packet/linkcheck.py`.
 - The synthetic fixtures in `fixtures/`.
+- The 15 hard cases in `eval/build_hard_cases.py`; I reviewed and approved their answers
+  before any suggester ran on them (`Use → Interact` and `Boss → no fix` are my calls).
+- `eval/real_project.py` and the choice of the two real projects; I asked for complete
+  projects, not samples, and dropped a third that was not one.
 
 ## Accepted, modified, rejected
 
@@ -33,5 +37,10 @@
 
 - Python standard library (PSF License). `pytest` (MIT) for tests only.
 - Anthropic Messages API, only with `--suggester claude`, under Anthropic's API terms.
+- Real projects, fetched at run time and not included here: Chop Chop
+  (`UnityTechnologies/open-project-1`, Apache-2.0) and Boss Room
+  (`Unity-Technologies/com.unity.multiplayer.samples.coop`, Unity Companion License).
+  Only file names, line numbers and string names from them appear in
+  `eval/results/real-project.json`.
 - Unity file formats (`.controller`, `TagManager.asset`, `.shader`, `.inputactions`) are
   described from Unity's documentation; no Unity code or assets are included.

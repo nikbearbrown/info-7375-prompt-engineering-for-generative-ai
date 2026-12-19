@@ -16,12 +16,14 @@
 > **[Weiting: what you ran or read yourself, by command or file.]**
 
 ## Not checked
-- Any real Unity project. Only the synthetic fixtures.
-- Shader Graph, prefabs, `const string` fields, Addressables: not parsed at all.
+- Real Unity projects beyond two well-kept ones from Unity Technologies (Chop Chop, Boss
+  Room). On those, 61 references were read and no real error was found, so the tool's
+  recall on real (not planted) mistakes is unmeasured.
+- Prefabs, scenes, `const string` fields, Addressables: not parsed at all.
 - Windows. Only macOS and Linux.
 - Whether the Claude driver's choice of order helps on a project bigger than three scripts.
-- Whether Claude would invent a name on harder cases than these; it did not on the demo or
-  held-out.
+- Whether Claude would invent a name on cases harder than my 15 hard cases; it did not on
+  the demo, held-out or hard cases.
 - Whether a person at G2 actually reads each line.
 
 ## Not claiming

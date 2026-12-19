@@ -1,9 +1,9 @@
 {
-  "budget_version": 2,
-  "tool_calls": 200,
-  "scripts": 100,
+  "budget_version": 3,
+  "tool_calls": 2000,
+  "scripts": 500,
   "model_calls": 10,
   "driver_calls": 30,
   "seconds": 120,
-  "note": "CONTRACT.md section 5. Changed only by a written, dated amendment committed with this file. No command-line flag raises a limit. v2 (2026-12-19): driver_calls added for --driver claude; see CONTRACT.md section 11."
+  "note": "CONTRACT.md section 5. Changed only by a written, dated amendment committed with this file. No command-line flag raises a limit. v2 (2026-12-19): driver_calls added for --driver claude; see CONTRACT.md section 11. v3 (2026-12-19): tool_calls 200 -> 2000 and scripts 100 -> 500, because real projects have 200 to 300 scripts; see CONTRACT.md section 12."
 }

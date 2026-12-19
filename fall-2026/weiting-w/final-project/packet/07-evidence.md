@@ -10,13 +10,15 @@ apart, because they prove different things.
 | `884d7f91` | 37 cases, the dev/held-out split, my own held-out cases | the tests exist before any code |
 | `c67ef993` | `CONTRACT.md`, `packet/06-premortem.md` | the contract and the predicted failure exist before any code |
 | `e0a2862d` | `stringwatch/`, `tests/`, demo fixture | code enters the repository third |
+| `35c8fa9c` | Amendment A1 (Claude drives the loop), `CONTRACT.md` §11 | written down before the live runs |
+| `f2641c98` | 15 hard cases, committed alone | their answers were fixed before any suggester ran on them |
 
 Limit: git shows when files entered the repository, not when they were written. See
 [`FRICTIONAL.md`](../FRICTIONAL.md).
 
 ## Fixture output (deterministic; anyone can re-run)
 
-**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11) and the fixes found in live runs: `67 passed`.
+**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11) and the fixes found in live runs: `67 passed`. After amendment A2 (real projects, CONTRACT.md §12): `69 passed`. After A2 the dev, held-out and all-cases splits and the wrong versions below were run again as a regression check: same results.
 
 **Evaluation, rule suggester** (`python3 eval/run_eval.py <split>`, run on commit `e0a2862d`):
 
@@ -53,6 +55,59 @@ case: remove that case and the evaluation could no longer see that mistake.
 predicted in [`06-premortem.md`](06-premortem.md) before any code; triggered with a saved
 answer that maps `Hut` to `Hurting`; the verifier rejected it, the report shows `Hut` with
 "(no single answer)" and lists the rejected suggestion. Prediction held.
+
+## Hard cases: where the rule cannot answer
+
+The held-out cases are typos, which the rule already fixes. To see whether Claude adds
+anything, I approved 15 harder cases before any suggester ran on them (commit `f2641c98`,
+[`eval/build_hard_cases.py`](../eval/build_hard_cases.py)):
+- 9 renames a Unity developer meets: an old name after a rename or a pipeline change
+  (`_Color` vs URP's `_BaseColor`, `_BaseMap` vs `_MainTex`), another tutorial's naming
+  (`IsOnGround` vs `IsGrounded`, `Movement` vs `Move`), a plural (`Enemies` vs `Enemy`).
+  The right answer is the defined name.
+- 6 traps where no defined name is right: a parameter never created (`Roll`), two
+  possible answers (`Damaged`: `Hit` or `Hurt`), a layer name used as a tag's name. The
+  right answer is no fix.
+
+`Use → Interact` and `Boss → no fix` are my judgement calls, not facts.
+
+| suggester | passed of 15 | right fixes given | wrong fixes given |
+|---|---|---|---|
+| rule | 6 | 0 | 0 |
+| Claude (one call, after G1) | 15 | 9 | 0 |
+
+Every name was reported as an error by both; the difference is only the fix. The rule
+fails all 9 renames by giving no fix, which is safe but unhelpful. Claude gave the right
+fix on all 9 and gave no fix on all 6 traps. Raw:
+[`eval/results/hard-rule.json`](../eval/results/hard-rule.json),
+[`eval/results/hard-claude.json`](../eval/results/hard-claude.json),
+[`eval/results/hard-claude-raw.txt`](../eval/results/hard-claude-raw.txt); G1 record:
+[`eval/results/g1-hard/gate-g1.json`](../eval/results/g1-hard/gate-g1.json). Fifteen cases
+written by one person; 15/15 means "no failure seen here", not a rate.
+
+## Real projects (deterministic; needs network to fetch them)
+
+`python3 eval/real_project.py` fetches two complete public Unity game projects at pinned
+commits (only the file types Stringwatch reads; nothing from them is committed here) and
+runs the rule version on them. Results:
+[`eval/results/real-project.json`](../eval/results/real-project.json).
+
+| project | scripts | references read | errors on shipped code | unverifiable | calls not checked | planted typos reported | with right fix |
+|---|---|---|---|---|---|---|---|
+| Chop Chop (Apache-2.0) | 311 | 37 | 0 | 0 | 2 | 35/35 | 35/35 |
+| Boss Room (Unity Companion License) | 204 | 24 | 0 | 19 | 1 | 21/21 | 2/21 |
+
+- **Shipped code: no false errors.** A released game should have none, and the tool reports
+  none. This is the false-positive check; it cannot show recall.
+- **Planted typos: recall.** Each reference was broken in turn (two middle letters
+  swapped), one at a time, in a fresh copy. All 56 were reported. In Boss Room only 2 got
+  a fix, because its `TagManager.asset` is stored with Git LFS: the file on disk is a
+  pointer, not the tags and layers. The tool now says those names are `unverifiable` and
+  lists the file under "Index incomplete", instead of calling them errors.
+- **What the real projects found in the tool**, all fixed under Amendment A2
+  (`CONTRACT.md` §12): the budget stopped both runs after 100 of 204 to 311 scripts; the
+  LFS pointer caused 16 false errors on Boss Room; `GetMask(new[] { ... })` was not read.
+  A bug in the harness itself is in [`FRICTIONAL.md`](../FRICTIONAL.md).
 
 ## Model output (live Claude, `claude-sonnet-5-5`, 2026-12-19, on my Mac)
 
@@ -101,9 +156,13 @@ cases are typos the rule already handles.
 
 ## What this sample can and cannot show
 
-- 37 + 8 short, synthetic cases on one fixture I control. They show the checker handles
-  these patterns. They cannot show it works on real Unity projects, where names live in
-  files version 1 does not read.
+- 37 + 8 + 15 short, synthetic cases on one fixture I control. They show the checker
+  handles these patterns.
+- Two real projects, both from Unity Technologies, both well kept. They show the tool does
+  not flood a real project with false errors and catches typos planted in real code. They
+  do not show how it does on messy projects, or on real (not planted) mistakes: none were
+  found. Names defined only in scenes, prefabs or code (`Animator.StringToHash` tables,
+  generated input classes) are not read.
 - All three splits passed 100%. With 15 and 8 held-out cases, one more failure would move
   the score by 7 and 12 points; the result is "no failure seen in these cases", not a rate.
 - My own 8 cases were written after reading the format guide and the list of defined names,
@@ -117,3 +176,5 @@ cases are typos the rule already handles.
 - `../evidence/g1-refused.json` -- contains `"decision": "refuse"`
 - `../evidence/live-run-2/report.md` -- contains `**Reviewed** by Weiting Wang`
 - `../eval/results/heldout-claude.json` -- contains `"passed": 15`
+- `../eval/results/hard-claude.json` -- contains `"fixes_given_and_right": 9`
+- `../eval/results/real-project.json` -- contains `"project": "boss-room"`

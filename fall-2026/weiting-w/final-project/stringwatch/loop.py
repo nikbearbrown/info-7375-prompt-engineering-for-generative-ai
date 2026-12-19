@@ -260,6 +260,12 @@ class Agent:
             return "unverifiable"
         if s.index.defines(r.kind, r.name):
             return "defined"
+        if r.kind in s.index.unreadable:
+            # Cannot tell "does not exist" from "could not read where it is defined".
+            s.findings.append({**base, "verdict": "unverifiable", "fix": None,
+                               "suggested_by": None,
+                               "why": "; ".join(s.index.unreadable[r.kind])})
+            return "unverifiable: definitions unreadable"
         finding = {**base, "verdict": "error", "fix": None, "suggested_by": None}
         s.findings.append(finding)
         s.needs_fix.append({"finding": finding, "snippet": r.snippet})

@@ -19,15 +19,34 @@ Written before the review was run.
 ## Failed cases
 No case failed in dev, held-out or my own held-out, with either suggester
 ([`07-evidence.md`](07-evidence.md)). What did fail:
+- Hard cases, rule suggester: 9 of 15 failed, all renames, all by giving no fix. Expected:
+  the rule cannot know that `MoveSpeed` was renamed `Speed`. Claude passed all 15.
+- Real projects: the budget stopped both runs after 100 scripts; Boss Room's Git LFS
+  pointer for `TagManager.asset` produced 16 false errors; `GetMask(new[] {...})` was not
+  read. All three fixed under Amendment A2 (`CONTRACT.md` §12).
 - Live run 1: the Claude driver's answers came back cut off; the run stopped `refused`.
 - My first G1 review in run 2: the request would have sent comments that gave away the
   answer. Caught by me at the gate, not by any test. Fixed and tested afterwards.
 - `eval/wrong_versions.py`: six wrong checkers, each failed by at least one case.
 
+## A deliberate trade-off: why the rule stops at 2 edits
+The rule suggests a fix only when exactly one defined name is within 2 edits. I kept 2
+after seeing the hard-case results, for three reasons:
+- Unity names are often short. At 3 edits, `Hit` and `Run`, or `Jump` and `Run`, become
+  "close", and the rule would offer unrelated names as fixes. A wrong fix is worse than
+  no fix.
+- Raising it would not solve renames anyway: `IsOnGround` to `IsGrounded` and `Use` to
+  `Interact` are far more than 3 edits apart.
+- Changing the rule after seeing a test set's results is tuning to the test. Real typos
+  (a missing letter, two letters swapped, wrong case) are within 2 edits; every typo case
+  in held-out was fixed.
+Renames are left to the optional Claude suggester, behind G1 and the verifier.
+
 ## Gap Account
 What a reviewer of this kind could never reach:
 - A reviewer reading code and fixtures cannot tell whether the fixtures look like real
-  Unity projects. Only running it on real projects can.
+  Unity projects. Only running it on real projects can; I did that on two
+  ([`07-evidence.md`](07-evidence.md)), and it found three problems no review had.
 - A reviewer cannot see what I meant when I wrote my own held-out cases, so cannot tell a
   wrong expectation from a checker bug without asking me.
 - A reviewer cannot observe whether the approver actually read the G2 screen.

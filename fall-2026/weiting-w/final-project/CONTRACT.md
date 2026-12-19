@@ -98,7 +98,7 @@ Stops, and records which exit it took:
 - `gate_refused` / `gate_deferred`: a person said no or not now.
 
 Budget (version 1): 200 tool calls, 100 scripts, 10 model calls, 120 seconds.
-There is no command-line flag that raises a limit.
+There is no command-line flag that raises a limit. (Limits raised by Amendment A2, section 12.)
 
 ## 6. Tools and the permission policy (enforced in code)
 
@@ -162,3 +162,23 @@ default and behaves exactly as before.
 - The driver is sent relative script paths, counts and the move list. Never code. So it
   does not need G1; G1 still guards every call that sends code.
 - Budget: at most 30 driver calls per run (`config/budget.json`, version 2).
+
+## 12. Amendment A2 (2026-12-19): real projects
+
+Added after running Stringwatch on two real, public Unity projects (`eval/real_project.py`,
+results in `eval/results/real-project.json`). Sections 1 to 11 still hold except where
+this section says otherwise.
+
+- **Budget version 3.** Section 5 said 200 tool calls and 100 scripts. Both real projects
+  stopped at exit `budget` after 100 scripts (Chop Chop has 311 scripts, Boss Room 204),
+  so the report covered only a third to a half of the code. The limits are now 2000 tool
+  calls and 500 scripts. The model, driver and time limits do not change. The two
+  projects used 350 and 230 tool calls. There is still no command-line flag that raises a
+  limit.
+- **Definition files stored with Git LFS.** If a definition file is a Git LFS pointer
+  (the file starts with `version https://git-lfs.github.com/spec/`), its real content is
+  not on disk. The names of the kinds it defines (for `TagManager.asset`: tags and layers)
+  are reported `unverifiable`, with the reason, never `error`. The report lists the file
+  under "Index incomplete". Found on Boss Room, where it had caused 16 false errors.
+- **`LayerMask.GetMask(new[] { "A", "B" })`.** The names inside an inline array are read
+  like separate arguments.
