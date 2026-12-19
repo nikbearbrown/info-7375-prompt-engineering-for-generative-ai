@@ -1,0 +1,155 @@
+# Verification — WorthLoop
+
+**Author:** Prasad Shinde
+**Date:** 2026-12-19
+
+## 1. How to verify
+
+From the final-project directory, using Python 3.11
+or newer:
+
+    python3 --version
+    python3 -B tools/verify.py
+
+No third-party Python packages are required.
+
+The verifier runs offline, executes the test suite
+in a temporary copy and checks that the original
+project tree remains unchanged.
+
+## 2. Verification checks
+
+| # | Check | Recorded full-run result |
+|---|---|---|
+| 1 | Sealed posting IDs hash | Passed |
+| 2 | Sealed labels hash | Passed |
+| 3 | Seal re-derivation | Passed |
+| 4 | Final evaluation report rebuild | Passed |
+| 5 | Final evaluation rebuild from corpus | Passed |
+| 6 | Prefers/requires report rebuild | Passed |
+| 7 | Approval record format | Passed |
+| 8 | Handoff receipt format | Passed |
+| 9 | Approved packet fingerprints | Passed |
+| 10 | Outbox packet integrity | Passed |
+| 11 | Automated test suite | Passed |
+| 12 | Project tree unchanged | Passed |
+
+The recorded full verification on 2026-12-17
+produced:
+
+    summary: 12 checks: 12 passed, 0 failed, 0 skipped. Full verification.
+
+Exit code: 0.
+
+Source: [Build 6 verification report](review/build6_verify_report_2026-12-17.md).
+
+## 3. Python compatibility
+
+The Build 6 test suite was executed using:
+
+| Python version | Result |
+|---|---|
+| 3.11.16 | 760 tests, OK |
+| 3.12.16 | 760 tests, OK |
+| 3.13.17 | 760 tests, OK |
+| 3.16.0a1 | 760 tests, OK |
+
+The older macOS system Python, version 3.9.6,
+was deliberately tested using:
+
+    /usr/bin/python3 -B tools/verify.py
+
+It refused execution with:
+
+    refused: Python 3.11 or newer is required; nothing written.
+
+Exit code: 2.
+
+The evidence is preserved in the Build 6 report.
+These are tested versions, not a guarantee of
+compatibility with every Python release.
+
+## 4. Independent verification
+
+Manan Gandhi tested the standalone project ZIP
+on 2026-12-18 using Debian GNU/Linux 13.3,
+x86_64 and Python 3.13.5.
+
+| Measurement | Observed result |
+|---|---|
+| Passed checks | 10 |
+| Failed checks | 0 |
+| Skipped checks | 2 |
+| Exit code | 0 |
+| Automated tests | 760, OK (skipped=1) |
+| Project tree | 386 entries, unchanged |
+
+Checks 3 and 5 were skipped because the sibling
+corpus folders were not included in the standalone
+archive.
+
+This is partial verification. Skipped checks are
+not counted as passed.
+
+Sources:
+
+- [Stranger run](STRANGER-RUN.md)
+- [Saved verifier output](review/stranger_run_terminal_2026-12-18.txt)
+- [Peer answers](review/peer_answers_2026-12-18.txt)
+
+## 5. Negative verification
+
+Verification must detect failure rather than only
+confirm successful cases.
+
+The [expected verification cases](tests/expected/verify_cases.md)
+and [verification tests](tests/test_verify.py) cover
+deliberately broken approved copies, malformed
+records, unavailable corpus folders, unsupported
+Python versions and failing test suites.
+
+The Build 6 report documents the observed outcomes.
+
+The controlled failure separately demonstrated
+that matching a cited field and value does not
+establish semantic correctness.
+
+See [controlled failure evidence](packet/evidence.md).
+
+## 6. Documentation verification
+
+The document critique on 2026-12-18 found that
+all 124 relative links across the ten packet
+documents resolved in the full repository.
+
+Following the README corrections, 146 relative
+file links and 11 internal anchors also resolved.
+
+Link resolution establishes that the target
+exists. It does not establish that every
+associated claim is correct.
+
+The review findings and limitations are recorded
+in [audit-note.md](packet/audit-note.md).
+
+## 7. Verification limits
+
+The recorded verification does not establish:
+
+- General job-selection accuracy.
+- Semantic correctness of every generated claim.
+- Reliability with real applicant data.
+- Compatibility with every operating system.
+- Successful autonomous application submission.
+- Results of an unperformed container audit.
+
+These limits support the NARROW decision recorded
+in [transfer-reflection.md](packet/transfer-reflection.md).
+
+## 8. Final submission verification
+
+The final verification will be repeated after
+the submission files and demo details are complete.
+
+The published GitHub commit and submitted archive
+will be checked against the final verified version.

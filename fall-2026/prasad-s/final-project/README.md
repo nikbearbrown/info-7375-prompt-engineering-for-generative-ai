@@ -177,12 +177,10 @@ Each row below points to its record. My predictions were written before these ru
 
 - **No real posting's packet has been handed off.** All three files in `outbox/` are constructed packets. [DECISIONS.md](DECISIONS.md) D7 states this limit and gives the reasons.
 - **Film item 6**, comparing one posting across approaches, did not run. [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §1 records why.
-- **Not completed yet (2026-12-18):**
-  - SOURCES.md
-  - VERIFICATION.md and CONTRIBUTIONS.md
-  - the demo recording
-  - the sign-off and driver's seat
-  - the final Frictional audit
+- **Remaining submission steps (2026-12-19):**
+  - Record and upload the demo; add its link, filename and SHA-256.
+  - Complete the final Frictional audit and record responses.
+  - Repeat verification and check the published submission against the final commit.
 
 ## Final project packet
 
@@ -200,6 +198,13 @@ and limits; they do not replace the dated pre-build records.
 8. [Artifact](packet/artifact.md)
 9. [Audit note and Gap Account](packet/audit-note.md)
 10. [Transfer reflection and final decision](packet/transfer-reflection.md)
+
+Supporting submission documents, completed on 2026-12-19:
+
+- [Sources and attribution](SOURCES.md)
+- [Sign-off and driver's seat](SIGN-OFF.md)
+- [Verification](VERIFICATION.md)
+- [Contributions](CONTRIBUTIONS.md)
 
 The [audit predictions and results](PREDICTIONS.md) record the
 document critique. The original premortem's aggregate claim-audit
@@ -287,7 +292,7 @@ The rows are quoted word for word from the brief's "Implementation and explanati
 | **Evaluation:** a held-out set, at least five deliberate failure cases, honest limits, claims no stronger than the evidence | 30 | [Results](#results); [Deliberate failure cases](#deliberate-failure-cases); [eval/final/report.md](eval/final/report.md); [eval/pair/report.md](eval/pair/report.md); [SEAL.md](SEAL.md) | verify checks 1 to 6 |
 | **Control:** the human gate bound to what the approver saw, the data boundary, the action-surface map, ownership and the things it must never do | 30 | [tools/approve.py](tools/approve.py), [tools/gate.py](tools/gate.py), [tools/handoff.py](tools/handoff.py); [APPROVAL.md](APPROVAL.md); [GATE.md](GATE.md) §5; [REGISTER.md](REGISTER.md); [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §2–§3 and §8. [Data boundary](packet/data-boundary.md); [Action-surface map](packet/action-surface-map.md); [Gates](packet/gates.md). | verify checks 7 to 10 |
 | **The controlled failure and the audit:** predicted first, triggered, caught by an independent check, recovered with review; the audit note and the Gap Account | 20 | FINAL-CP48 to FINAL-CP55 under [What ran](#what-ran); [packet/premortem.md](packet/premortem.md). [Audit note and Gap Account](packet/audit-note.md); [Evidence](packet/evidence.md). | `git log --oneline -- .` shows the commit order |
-| **Packet integrity and the decision:** ten linked documents whose links hold, the sign-off with real "Not checked" entries, the driver's seat, and an evidence-based ship / narrow / defer / stop decision | 15 | [Final project packet](#final-project-packet); [Transfer reflection](packet/transfer-reflection.md). The sign-off and driver's seat are pending. | Follow the packet links and check the dated decision |
+| **Packet integrity and the decision:** ten linked documents whose links hold, the sign-off with real "Not checked" entries, the driver's seat, and an evidence-based ship / narrow / defer / stop decision | 15 | [Final project packet](#final-project-packet); [Transfer reflection](packet/transfer-reflection.md). [Sign-off and driver's seat](SIGN-OFF.md). | Follow the packet links and check the dated decision |
 | **The demo and the stranger run:** the recording shows what it claims; a README that survives a stranger | 15 | [STRANGER-RUN.md](STRANGER-RUN.md); [Demo](#demo), recording pending. | [Saved verifier output](review/stranger_run_terminal_2026-12-18.txt) |
 
 ## Agentic parts
@@ -343,14 +348,12 @@ It ran 760 tests, all passing, on Python 3.11.16, 3.12.16, 3.13.17 and 3.16.0a1 
 
 ## Who did what
 
-- **Commits.** 76 commits from FINAL-CP1 to FINAL-CP65 touch this folder, and Prasad Shinde is the author of all of them (`git log -- .`):
-  - 69 have no co-author line.
+- **Commits.** At FINAL-CP73 (059f7f00), 84 commits touched this folder, all under Prasad Shinde's name.
+  - 77 had no co-author line.
   - 7 carry `Co-Authored-By: Claude <noreply@anthropic.com>`: FINAL-CP5, CP9, CP14, CP20, CP26, CP39 and CP65, the commits of Builds 1, 2, 3, 3b, 4, 5 and 6.
-- **Roles.** These are stated in [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §8:
-  - Prasad writes the contract, the expected outcomes, the premortem, the blind labels, the decision log, the audit-note rulings and Gap Account, the decision and transfer reflection, STRANGER-RUN.md, the sign-off and FRICTIONAL.md.
-  - Claude Code builds.
-  - Prasad runs the tests.
-  - Claude (Claude.ai) reviews every commit.
+  - Git metadata does not establish the absence of AI assistance; see [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+- **Roles.** [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §8 sets the allocation of responsibilities. Prasad retained the contract, permissions, expected outcomes, evaluation judgments, approval decisions, audit rulings and release decision. Claude Code implemented the builds. Claude.ai assisted with planning, review and drafting. Further documentation and review assistance are recorded in [SOURCES.md](SOURCES.md).
+- The independent peer's contribution is described in [STRANGER-RUN.md](STRANGER-RUN.md).
 
 ## License
 
@@ -366,7 +369,7 @@ repository, whose existing LICENSE and attribution are preserved.
 ## AI use
 
 - [REGISTER.md](REGISTER.md) is the AI-use register. It covers the agent, its tools outside the agent, the chats and sessions that built it, and the people and data that touch the project, each with a data label.
-- [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §8 says who does what in the final.
+- [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §8 establishes the intended roles; [SOURCES.md](SOURCES.md) records the assistance used, and [CONTRIBUTIONS.md](CONTRIBUTIONS.md) records the contributions.
 - Claude Code drafted this README and the summaries at the top of the nine inherited documents on 2026-12-17, from the record. Prasad checked them.
 - The course AI policy video is linked from the brief: [AI Policy for Professor Bear's Courses | Using AI Responsibly in Class](https://youtu.be/8Ut0Cdl6vMw?si=9w3aEpt1ZyAR4Kiz).
 
@@ -374,7 +377,7 @@ repository, whose existing LICENSE and attribution are preserved.
 
 ### Recording: link, file name and SHA-256
 
-Not recorded yet. The recording's link, file name and SHA-256 will
-be added here after the recording on 2026-12-18.
+Not recorded yet as of 2026-12-19. The recording's link, file name
+and SHA-256 will be added here after recording and upload.
 
 The recording is not committed to GitHub.
