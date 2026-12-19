@@ -21,3 +21,13 @@ Refs: evidence/10 F1 (b18b29b6), fix A27 (da363b89), re-run evidence/14 (ac44197
 * I accepted replaying the approved changes instead of rerunning the command on the host. What remains unresolved is whether DryRun would behave reliably beyond synthetic workspaces.
 
 Refs: drill casebook (1c52d126), held-out evidence/18 (27aa1d41), Ollama evidence/19 (8db72985), replay PLAN.md A2 (068ed820)
+
+## 2026-12-19, after the strict review
+
+* X10: I disagreed with blocking every retry because a corrected command deserves another review.
+* I chose to keep Ollama because I wanted to explore how DryRun behaves with different models.
+* The review command failing in my Terminal taught me that automated tests alone cannot guarantee a working user experience.
+* H10 surprised me because Claude changed the requested location instead of refusing it. A correct file change can still violate the original request.
+* The hook finding made me realize that sandbox testing means little if the same command can later execute outside the sandbox.
+
+Refs: X10 label and A24 (f9a10c80, e46d0a6c), Ollama kept in review/responses.md row 16 and run in A29 (8db72985), review fix A28 (fed90238), H10 in evidence/18 H2 (27aa1d41) and A30 (73e82b18), hook finding in review 3 and A32 (6f550af8)
