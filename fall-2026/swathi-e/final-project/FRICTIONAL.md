@@ -217,11 +217,65 @@ I accepted both corrections and approved the updated document in 97826699.
 
 Next time, I would verify references against their exact source sections and distinguish the claims I personally verified from results checked by an automated tool.
 
+## December 18 — Checking the project against the brief
+
+During a read-only compliance review, Claude Code identified one missing requirement and six requirements that were only partly addressed.
+
+I reviewed the findings and completed the missing documentation, including the agentic-elements map, judgments of audit findings, the limits of the AI auditor, data-boundary corrections and the evidence-command reference (ea159e86, b6814724, a68dc60a, 4e10379e).
+
+The subsequent review confirmed that all nine targeted compliance items were present.
+
+Next time, I would check the assignment requirements individually throughout the project rather than waiting until the final submission stage.
+
+## December 18 — The contest channel did not work
+
+While preparing DATA-BOUNDARY.md, I proposed GitHub Issues as a way for affected employers or job seekers to contest an incorrect result.
+
+Claude Code checked the repository settings and found that Issues was disabled on my fork.
+
+I enabled Issues and updated the document with the direct link. Claude Code subsequently confirmed that the GitHub API reported has_issues as true (a68dc60a).
+
+Next time, I would verify that a proposed contact channel works before documenting it.
+
+## December 18 — Correcting my artifact description
+
+While preparing ARTIFACT.md, the initial description included retrieval limits as part of the run configuration.
+
+Claude Code identified that these limits were fixed in the implementation rather than adjustable through the run configuration.
+
+I corrected the artifact description before committing it so that it did not imply a capability the system did not provide.
+
+Next time, I would compare descriptions of configurable behavior directly against the implemented configuration and code.
+
+## December 18 — Making authorship disclosures consistent
+
+During the final documentation review, Claude Chat pointed out that the authorship statements in SOURCES.md were inconsistent with the AI assistance disclosed in AUDIT-NOTE.md. Claude Code also requested clarification about the attribution of specific contributions.
+
+I updated SOURCES.md to distinguish my original project decisions, personal observations and final judgments from AI-assisted implementation, drafting, organization and verification (3fc7df50).
+
+Next time, I would maintain the authorship and contribution record throughout the project rather than updating it mainly near submission.
+
+## December 18 — Confirming submission details and preserving synthetic evidence
+
+At 10:46 PM ET, the TA confirmed through Microsoft Teams that Brutalist was allowed, a video link was sufficient and personal or sensitive information should not be exposed.
+
+I retained the clarification privately and approved the inclusion of screened raw synthetic evidence rather than publishing the private real-data run folders.
+
+Claude Code screened and copied the FAILCASES-1, RECOVERY-1 and SMOKE-LIVE run folders. All 29 previously recorded SHA-256 values matched, and all 219 tests passed (0b70b07b).
+
+I also retained the distinction between predefined fixture responses and actual Claude responses on synthetic inputs.
+
+Next time, I would clarify recording requirements and plan the publication boundary for raw evidence earlier in the project.
+
 ## Remaining unresolved work
 
 Although the implementation and regression tests now pass, I have not established independent occupational verification, complete legal-entity resolution, tamper-proof receipt storage or OS-level isolation.
 
 The held-out sample was limited to 40 employers and one live run. The recovery demonstration used corrected fixture responses, and the private-data evaluation cannot be fully reproduced from the public repository.
+
+The reference labels were decided by one person, without a second independent labeller. Seven of the ten held-out referrals have no human decision, and the proposal with a DEFER decision remains pending.
+
+The contest process described in DATA-BOUNDARY.md section 9.4 is proposed but has not been exercised by affected employers.
 
 I recorded these limitations rather than claiming that they were resolved by the final fixes.
 
