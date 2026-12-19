@@ -99,7 +99,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **624 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **626 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | `SIGNOFF.md` awaits review | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3 | ✅ **NARROW**, 2026-12-19, with reasons and five conditions that would change it |
@@ -267,7 +267,7 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 | ~~R2~~ | **Premortem sign-off** | [`packet/premortem.md`](../packet/premortem.md) — the banner, plus §2 *Why I expected this* and §5 *Predictions I got wrong* | ✅ **Confirmed by Ashwin, 2026-12-19, with a clarification**, recorded verbatim in §6 of that file. §2 and §5 now open by stating they are **retrospective, written after implementation**; §1 keeps the exact git chronology and the three things git does not prove. The document does not claim to have existed before the code — **the prediction** is what is dated 62 days earlier |
 | ~~R3~~ | **Gap Account sign-off** | [`packet/audit-note.md`](../packet/audit-note.md) §4, G1–G7 | ✅ **Signed off by Ashwin, 2026-12-19**, recorded verbatim in §5 of that file. All six accepted — G1 with a correction, G6 with a qualification — and **a seventh added: G7, human identity and approval provenance.** A terminal check establishes a terminal, not a person; the 19 unflagged gate-log entries are not 19 human reviews. His closing line: the sign-off **does not authorize production deployment or autonomous remediation** |
 | ~~R4~~ | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | ✅ **NARROW**, decided 2026-12-19. Retained for supervised investigation, evidence verification and proposal review in controlled environments; autonomous remediation and production decision-making excluded. Reasons, five conditions that would change it, and §4 and §5 all in his words. Every number in the decision is checked against the repository beside it |
-| R5 | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | Both read `*Ashwin, pending.*` and nothing else. Worth 5 and 8 points respectively under the Frictional rubric |
+| ~~R5~~ | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | ✅ **Both written 2026-12-19 in his words.** Six accept/modify/reject decisions with commits beside them, and seven things he would do differently each matched to whether it is done, retrofitted or still open. An index maps all four Frictional criteria to where they are answered |
 | R6 | **`SIGNOFF.md`** | unsigned draft | What you checked, what you did not, what you are not claiming. The rubric asks for **real "Not checked" entries** — an empty one scores worse than an honest one |
 | R7 | **The recording's six values** | [`docs/RECORDING.md`](RECORDING.md) | Stub committed 2026-12-19 with filename, size, SHA-256, duration, link and recorded commit all `pending`. **Commit it before you push**, or the Canvas ZIP will not contain it — see [`PACKAGING.md`](PACKAGING.md) stage 1 |
 | R8 | **The recording itself**, ≤ 5:00 | [`docs/DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | Walkthrough written and timed at 236 s of narration; every command in it has been run |
@@ -289,7 +289,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 | A4 failure + audit | 20 | low | all six findings ruled and the Gap Account signed off 2026-12-19 (**R3**), with a seventh gap added. Nothing left |
 | A5 packet + decision | 15 | medium | **the decision is made — NARROW (R4)** — and no packet document carries a draft banner: `brief.md` (**R1**), `premortem.md` (**R2**) and the Gap Account (**R3**) were all confirmed 2026-12-19. `SIGNOFF.md` still awaits review (**R6**) and is the only part of this row outstanding |
 | A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
-| B Frictional | 25 | **high** | two sections pending in your voice (**R5**); Claude must not write them |
+| B Frictional | 25 | low | all four criteria answered; **R5 written 2026-12-19 in your voice**, and the 2026-12-17 unresolved list is preserved with a dated reconciliation beside it |
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
 
@@ -298,7 +298,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
 reconciled to the final numbers.
 
-**Everything remaining is 👤** — R5 through R10; R1, R2, R3 and R4 all closed 2026-12-19. Of those, the three that cost the most for the
+**Everything remaining is 👤** — R6 through R10; R1 to R5 all closed 2026-12-19. Of those, the three that cost the most for the
 least effort are **the recording** (R8), **its six values in `docs/RECORDING.md`** (R7), and
 **the push** (R10). R7 takes two minutes and it has to happen *before* R10, or the Canvas ZIP and
 the GitHub folder disagree about the recording — which the GitHub-posting rubric scores directly.

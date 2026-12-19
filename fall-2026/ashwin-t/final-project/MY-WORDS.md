@@ -406,9 +406,9 @@ that proves it.*
 | 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | **done** — `ap-0001`, entry 21, 2026-12-17T17:10:24Z, then two refusals driven by hand |
 | 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | **done** — **NARROW**, decided 2026-12-19, with reasons and five conditions that would change it |
 | 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending (R6) — an unsigned draft exists and says so |
-| 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | pending (R5) — both sections still read *Ashwin, pending* |
+| 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | **done** — both sections written 2026-12-19 in my words |
 | 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | **done** — confirmed 2026-12-19, recorded above and in §6 of that file |
 | 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
 
 **The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
-list was written. R2 (row 9), R3 (row 2) and R4 (row 6) were decided the same day.
+list was written. R2 (row 9), R3 (row 2), R4 (row 6) and R5 (row 8) were decided the same day.

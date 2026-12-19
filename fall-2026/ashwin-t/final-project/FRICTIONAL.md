@@ -4,9 +4,10 @@ Ashwin Thankachan · INFO 7375 · TraceCase final project.
 
 **How to read this file.** Claude Code assembled the dated record below from commits, command output
 and the build workstreams' reports. Every number in it is reproducible from a file in this repository.
-**My own reflections are not written yet** — the sections marked *Ashwin, pending* are mine to fill and
-nobody may fill them for me. My decisions and predictions as I made them are in
-[MY-WORDS.md](MY-WORDS.md), which is a separate file on purpose.
+**My own reflections are written, 2026-12-19**, in the last two sections. They were the last thing in
+this file to be filled and nobody filled them for me; the line above them says which words are mine.
+My decisions and predictions as I made them are in [MY-WORDS.md](MY-WORDS.md), which is a separate
+file on purpose.
 
 ---
 
@@ -385,7 +386,7 @@ not written yet.
 | every run, including the failures | `evidence/runs/`, 61 folders; `eval/RUN-MANIFEST.json` names which one counts and why each other is excluded |
 | the gate's whole history | `evidence/approvals/gate-log.jsonl`, 30 entries, append-only, 15 `show` · 1 `approve` · 14 `refused` |
 | the suites | `python3 -m unittest -q` → 1047 OK · `cd service && ./mvnw test` → 3 OK, 0 skipped · `cd web && npx vitest run` → 38 · `npx playwright test` → 70, 0 skipped |
-| that the links mean what they say | `python3 scripts/claimcheck.py` → 624 links, 0 broken |
+| that the links mean what they say | `python3 scripts/claimcheck.py` → 626 links, 0 broken |
 
 ### What is still unresolved, as of 2026-12-19
 
@@ -410,8 +411,99 @@ not written yet.
 
 ## What I took from Claude, and what I did not
 
-*Ashwin, pending.*
+**Ashwin, 2026-12-19. My own words.**
+
+I decided to use Ollama locally because I wanted to evaluate the project against a real model without
+depending on paid API access. I also accepted the recommendation to repeat the complete held-out
+evaluation after identifying the laptop sleep issue. I required the original attempt to remain
+preserved, prohibited selective retries and kept the frozen configuration unchanged.
+
+I modified the approval mechanism because I was uncomfortable with validating an action only when it
+was proposed. I required validation again at release, including whether the target still existed and
+matched the intended action type. I also decided that restoring evidence should never automatically
+restore an invalidated approval.
+
+I rejected the recommendation to introduce another discovery tool because the existing tools already
+supported discovery. I also questioned the reported performance improvement and required machine sleep
+to be separated from actual inference time before accepting any performance conclusion.
+
+One thing I learned was that an explanation can sound convincing even when the evidence behind it is
+incomplete. I became more careful about distinguishing observations, assumptions and verified
+conclusions.
+
+My rule going forward is to delegate repetitive implementation and verification tasks while retaining
+responsibility for defining success, interpreting evidence, evaluating risks and authorizing
+consequential actions.
+
+### The evidence behind each of those, for a reader who wants to check
+
+*Added by Claude Code. Not his words — the commits, tests and files his paragraphs refer to.*
+
+| what he says | where it is |
+|---|---|
+| **Took:** ollama locally, no paid API | C-006, `734aba17`. The `anthropic` adapter is implemented and tested and **has never been called**; `ANTHROPIC_API_KEY` was never set on this machine |
+| **Took:** the complete held-out rerun, original preserved, no selective retries, freeze unchanged | attempt 1 committed untouched in `a61e925e` **before any rerun procedure existed**, reported in full at [eval/HELD-OUT-ATTEMPT-1.md](eval/HELD-OUT-ATTEMPT-1.md); attempt 2 at `2c0ecd35`; `python3 scripts/verify_freeze.py` reports UNCHANGED across both |
+| **Modified:** validate the target again at release, and type-match it | C-008, `000bdcbe`. `agent/gate.py:1124` with `stage="release"`; `tests/test_gate.py::ReleaseRegroundingTests`, whose second test shows the fingerprint alone would not have caught it. Change 2 **reverses** part of C-004 and both entries say so |
+| **Modified:** restored evidence never restores an approval | C-015, `95e3a33a`. Gate-log entry 23, `approval_spent`, naming entry 22's timestamp as what killed it. C-018 (`143b42b0`) then fixed the console sentence that only this state could falsify |
+| **Rejected:** a fourth discovery tool | `f135668c` then `e7009d69` — *"Record Ashwin's evaluation rulings and correct my diagnosis."* `read_deploys` accepts empty arguments, `query_traces` discovers traces without an id, `read_logs` defaults to `api` |
+| **Rejected:** the performance claim until sleep was separated from inference | C-011 corrected in `17fa5f6a`; `58a63b92`. `pmset -g log` showed thirteen sleep cycles; successful calls ran at a 23.51 s median. **~7 min of inference down to ~2, about 3.4×, not 95×** |
+| **Learned:** an explanation can sound convincing on incomplete evidence | three instances on record — the predictions table composed after the fact (`a9fd8000`), the "no way to discover the run" diagnosis (`e7009d69`), and the truncation attribution (`17fa5f6a`). In all three the **measurement** was sound and the **explanation** was not, and nothing in the write-up distinguished them |
 
 ## What I would do differently
 
-*Ashwin, pending.*
+**Ashwin, 2026-12-19. My own words.**
+
+If I started this project again, I would establish independent verification mechanisms earlier. I would
+test the documented commands from a clean environment before expanding the implementation, especially
+after discovering that a successful test command could execute zero tests.
+
+I would also design the evaluation around explicit run manifests, measurement units, timeout handling
+and failure classifications from the beginning. Several corrections became necessary because the
+reporting machinery itself made assumptions that had not been tested.
+
+I would introduce adversarial integration tests earlier, particularly for approval invalidation,
+evidence changes, missing action targets and the distinction between citation validity and claim
+support.
+
+I would involve a second independent human evaluator and establish acceptance thresholds before running
+future experiments. I would also test a wider range of incident mechanisms and model configurations
+before considering broader deployment.
+
+The most important change I would make is spending more time testing situations where the system
+appears successful despite being wrong. Those were the failures that challenged my confidence in the
+system most.
+
+### Which of those are already started, and which are not
+
+*Added by Claude Code, so the section records a distance rather than an intention. Not his words.*
+
+| what he would do differently | state today |
+|---|---|
+| independent verification earlier | **partly done, late.** `scripts/verify_suite.py` exists and runs the suite as a subprocess from outside it — built *after* his reviewer pointed out that the first guard lived inside the suite it protected. Its own docstring records that its floor of 200 against 1,047 tests is a collapse detector, not a ratchet |
+| clean-environment testing of the documented commands | **done, late.** A fresh clone under a different project root and `HOME` passes; `claimcheck.py` resolves **80 command paths** out of 89 fenced blocks. Another machine is **Gap Account G6** and is still open |
+| explicit run manifests, units, timeouts, failure classes from the start | **all four retrofitted, each as a contract change.** Manifest: RM-1, `4382061a`. Units: `1fb6f5e6` *"Say which unit the citation numbers are in."* Timeouts: C-010 and C-011. Failure classes: C-019, C-020, C-021 |
+| adversarial integration tests earlier | **the four he names all exist now.** Approval invalidation: `tests/test_gate.py::ControlledFailureTests`. Evidence changes: C-013 `change-demo` with byte-exact `--restore`. Missing action targets: C-004 and C-008. Citation validity vs claim support: the two are computed by different parties and `eval/harness.py` fails the build if a headline percentage appears |
+| a second evaluator, and thresholds set before the experiment | **neither done.** One rater, no inter-rater agreement — Gap Account **G2**, and the first of the five conditions in his R4 decision |
+| wider incident mechanisms and model configurations | **not done.** 18 scenarios, one model (`qwen2.5:7b`), one machine. Only the prompt was varied, in the optional P2 comparison |
+| test where the system *appears* successful | **the project's own finding, not yet a practice.** Three instances are on record — a suite printing `OK` having run nothing, a `citation_status: "missing"` placeholder that made four verified citations read as failures, and the `dp-0007` proposal that passed every check the system had. Nothing in this repository systematically hunts that class; `verify_suite.py` is the single piece built on the principle |
+
+---
+
+## Where each Frictional criterion is answered in this file
+
+*An index, added 2026-12-19 by Claude Code so a reader does not have to hunt. It claims nothing the
+sections above do not already say.*
+
+| criterion | where | what is there |
+|---|---|---|
+| **1. Specific, honest accounts of what I tried and what happened (8)** | the nine dated entries, 2026-12-14 to 2026-12-19 | Every one is an unsuccessful attempt or a correction, reported as such: three failures that looked like success, a test that passed on Monday and failed on Wednesday, two live runs that both failed before reaching the question, a 2,904-second step, a proposal for a deploy that does not exist, and a held-out attempt lost to a sleeping laptop |
+| **2. What I checked, changed, learned, and what is unresolved (8)** | the dated entries, plus *Still unresolved, as of 2026-12-17* preserved intact, plus the 2026-12-19 reconciliation that corrects four of its bullets without editing it, plus *What is still unresolved, as of 2026-12-19* | The unresolved list is current and leads with the result itself: 1 correct diagnosis of 22 on dev, 0 of 14 held out |
+| **3. What I accepted, modified or rejected from Claude (5)** | *What I took from Claude, and what I did not* — **Ashwin's words**, with an evidence table beside it; and the accept/modify/reject table in the reconciliation | Six specific decisions with commits: ollama and the complete rerun taken; release-time re-validation and permanent approval spending added against Claude's design; a fourth discovery tool and a performance claim rejected |
+| **4. Traceability to commits, prompts and tests (4)** | throughout, and the traceability table in the reconciliation | Twenty-one commit hashes, each checked against `git log`; the frozen manifest and its fingerprint; the 30-entry gate log; the four suites and the commands that run them |
+
+**What this file does not do.** It does not claim the premortem document predated the code — only the
+prediction did, and [packet/premortem.md](packet/premortem.md) §1 and §6 set out exactly what git
+proves and what it does not. It does not count an unsuccessful attempt as a success. And it does not
+present any explanation as a measurement; where the two were confused, the correction is in the file
+rather than the original being quietly replaced.
+

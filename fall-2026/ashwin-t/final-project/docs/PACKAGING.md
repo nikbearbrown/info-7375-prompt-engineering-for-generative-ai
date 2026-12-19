@@ -30,7 +30,7 @@ Nothing further is worth doing until these are done. They are in dependency orde
 | ~~1~~ | ~~**Gap Account sign-off**~~ | ✅ done 2026-12-19 — `packet/audit-note.md` §5, six gaps accepted and **G7 added** |
 | 2 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | draft pending review |
 | 2b | **[`docs/RECORDING.md`](RECORDING.md)** — six fields: filename, size, SHA-256, duration, link and recorded commit. **Commit it before stage 3**, or the Canvas ZIP will not contain it | stub exists, values pending |
-| 3 | **`FRICTIONAL.md`** — the two sections marked *Ashwin, pending* | — |
+| ~~3~~ | ~~**`FRICTIONAL.md`** — the two sections marked *Ashwin, pending*~~ | ✅ both written 2026-12-19 |
 | ~~4~~ | ~~**Ship / narrow / defer / stop**~~ | ✅ decided 2026-12-19 — **NARROW** — `packet/transfer-reflection.md` §3 |
 | 5 | **The stranger run**, or the fallback stated plainly | `STRANGER-RUN.md` §4 and §5 |
 
@@ -107,7 +107,7 @@ python3 scripts/scoring_progress.py
 ```
 
 Expected, as of 2026-12-19: **1,047 tests OK** · `OK (2 invocations, floor 200)` · **UNCHANGED**,
-19 files, `6984cef2b30e…` · **624 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
+19 files, `6984cef2b30e…` · **626 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
 `4 of 4 scored reports up to date` · `35 of 35 claims` and `30 of 30 runs judged`.
 
 The link count moves whenever a document is added, so treat it as "0 broken" rather than a
