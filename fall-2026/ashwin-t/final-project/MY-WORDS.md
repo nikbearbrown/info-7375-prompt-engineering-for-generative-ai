@@ -388,6 +388,24 @@ authentication and configuration outside deploy history, are Gap Account G7 and 
 fixable inside the freeze.
 
 
+## 2026-12-19 — R6: signed, with a restricted scope
+
+> **Date:** December 19, 2026 · **Reviewer:** Ashwin Sunil Thankachan · **Decision: SIGNED — NARROW**
+>
+> I am signing off on TraceCase as a supervised incident investigation, evidence verification and
+> proposal review system within a controlled environment.
+>
+> I am withholding authorization for autonomous remediation and production deployment.
+
+The full text — the five checks he personally ran, the six things he has not checked, and the five
+things he is not claiming — is in [SIGNOFF.md](SIGNOFF.md), unedited, with a table beside it
+mapping each of his five checks to the file, log entry or commit that records it.
+
+The sentence that governs how the rest of the packet must read: *"I distinguish the commands I
+personally executed from additional automated and independent verification recorded elsewhere in
+the project."*
+
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
@@ -405,10 +423,10 @@ that proves it.*
 | 4 | Diagnosis verdicts for each scored run | `eval/labels/` | **done** — 30 of 30 verdicts |
 | 5 | A real gate decision at a real terminal — approve or refuse, in my words | `evidence/approvals/gate-log.jsonl` | **done** — `ap-0001`, entry 21, 2026-12-17T17:10:24Z, then two refusals driven by hand |
 | 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | **done** — **NARROW**, decided 2026-12-19, with reasons and five conditions that would change it |
-| 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending (R6) — an unsigned draft exists and says so |
+| 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | **done** — **SIGNED — NARROW**, 2026-12-19, with a restricted scope |
 | 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | **done** — both sections written 2026-12-19 in my words |
 | 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | **done** — confirmed 2026-12-19, recorded above and in §6 of that file |
 | 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
 
 **The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
-list was written. R2 (row 9), R3 (row 2), R4 (row 6) and R5 (row 8) were decided the same day.
+list was written. R2 (row 9), R3 (row 2), R4 (row 6), R5 (row 8) and R6 (row 7) were decided the same day. Rows 3, 4 and 5 were already done.

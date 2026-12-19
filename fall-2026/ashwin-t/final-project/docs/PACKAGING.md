@@ -28,7 +28,7 @@ Nothing further is worth doing until these are done. They are in dependency orde
 | | Item | Where |
 |---|---|---|
 | ~~1~~ | ~~**Gap Account sign-off**~~ | ✅ done 2026-12-19 — `packet/audit-note.md` §5, six gaps accepted and **G7 added** |
-| 2 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | draft pending review |
+| ~~2~~ | ~~**`SIGNOFF.md`**~~ | ✅ **SIGNED — NARROW**, 2026-12-19 |
 | 2b | **[`docs/RECORDING.md`](RECORDING.md)** — six fields: filename, size, SHA-256, duration, link and recorded commit. **Commit it before stage 3**, or the Canvas ZIP will not contain it | stub exists, values pending |
 | ~~3~~ | ~~**`FRICTIONAL.md`** — the two sections marked *Ashwin, pending*~~ | ✅ both written 2026-12-19 |
 | ~~4~~ | ~~**Ship / narrow / defer / stop**~~ | ✅ decided 2026-12-19 — **NARROW** — `packet/transfer-reflection.md` §3 |
@@ -107,7 +107,7 @@ python3 scripts/scoring_progress.py
 ```
 
 Expected, as of 2026-12-19: **1,047 tests OK** · `OK (2 invocations, floor 200)` · **UNCHANGED**,
-19 files, `6984cef2b30e…` · **627 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
+19 files, `6984cef2b30e…` · **634 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
 `4 of 4 scored reports up to date` · `35 of 35 claims` and `30 of 30 runs judged`.
 
 The link count moves whenever a document is added, so treat it as "0 broken" rather than a
@@ -180,7 +180,7 @@ repository.
 | the project has uncommitted changes | the ZIP is of `HEAD`, so anything uncommitted silently would not be in it |
 | `HEAD` ≠ `origin/main` | the hash you give Canvas must be the one you posted |
 | `SIGNOFF.md` is missing from the archive | it is a named deliverable |
-| `SIGNOFF.md` still says **"Decision pending"** | the draft is not your signature, and the rubric scores the sign-off |
+| `SIGNOFF.md` carries an unsigned pending notice | the draft is not your signature, and the rubric scores the sign-off. **Satisfied 2026-12-19: signed, NARROW** |
 | any tracked `.mp4` or `.mov` is in the archive | the assignment says keep MP4s out of GitHub |
 | the filename, byte count or SHA-256 in `RECORDING.md` disagrees with the file | a checksum that can disagree with its file is decoration |
 | the link is not `https://` | a path or a local file is not a shareable link |

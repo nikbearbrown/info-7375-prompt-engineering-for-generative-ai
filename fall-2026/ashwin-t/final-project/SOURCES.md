@@ -53,7 +53,7 @@ blocked, correctly, and not repeated.
 | **The six audit rulings, and the Gap Account sign-off** | see `packet/audit-note.md` §2 and §5. The sign-off accepts six gaps, corrects one, qualifies another, and **adds a seventh — G7, human identity and approval provenance — which is his and not Claude's** |
 | **`FRICTIONAL.md` reflections** | mine, written 2026-12-19. Claude Code added an evidence table beside each, labelled as not my words |
 | **Confirming the packet's drafted judgements** | the brief's framing and withdrawal conditions ([packet/brief.md](packet/brief.md) §6.1), the premortem ([packet/premortem.md](packet/premortem.md) §6) and the Gap Account ([packet/audit-note.md](packet/audit-note.md) §5), all confirmed 2026-12-19 in my words, with the scope narrowed, the retrospective parts labelled as such, and a seventh gap added |
-| **Ship / narrow / defer / stop** | decided 2026-12-19: **NARROW** — [packet/transfer-reflection.md](packet/transfer-reflection.md) §3, with §4 and §5 in my words. `SIGNOFF.md` is a separate, still-unsigned draft |
+| **Ship / narrow / defer / stop, and the sign-off** | decided 2026-12-19: **NARROW** — [packet/transfer-reflection.md](packet/transfer-reflection.md) §3, with §4 and §5 in my words — and signed the same day with a restricted scope in [SIGNOFF.md](SIGNOFF.md), where I separate the commands I personally executed from everything the assistant verified |
 | **Authorising the held-out run, and the freeze** | mine |
 
 ### Five kinds of assistance, kept apart
