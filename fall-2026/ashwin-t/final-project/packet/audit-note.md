@@ -186,13 +186,16 @@ central claim, but it means no automated part of this system can tell a good dia
 wrong one. Only the human scoring pass against [eval/RUBRIC.md](../eval/RUBRIC.md) can.
 
 *Updated 2026-12-19: the closing words of this item used to be "and it has not been run." It has now.
-Ashwin scored 24 claims against the rubric and 21 diagnoses against ground truth, in two separate
-passes, with the ground truth hidden during the first. The gap it describes is unchanged — the system
-still cannot do this for itself, and the scoring is a single rater with no inter-rater agreement, which
-is recorded as its own limitation in [../eval/DEV-RESULTS.md](../eval/DEV-RESULTS.md). What changed is
-that the number exists: 18 of 18 citations verified in experiment A, and 5 of those 18 claims judged
-unsupported. A machine check that passes 18 of 18 and a human who finds 5 of them unsupported is this
-item made concrete.*
+Ashwin scored **35 of 35 claims** against the rubric and **30 of 30 diagnoses** against ground truth,
+in two separate passes, with the ground truth hidden during the first. (An earlier version of this
+note said 24 and 21; those were the development pass alone, before the held-out labels closed.) The
+gap it describes is unchanged — the system still cannot do this for itself, and the scoring is a
+single rater with no inter-rater agreement, which is recorded as its own limitation in
+[../eval/DEV-RESULTS.md](../eval/DEV-RESULTS.md) and [../eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md).
+What changed is that the numbers exist, and they say the two things are not the same thing: **18 of 18
+citations verified in experiment A, and 5 of those 18 claims judged unsupported**; across the held-out
+set, **every citation resolved and 0 of 14 diagnoses were correct**. A machine check that passes
+everything and a human who finds most of it unsupported or wrong is this item made concrete.*
 
 **G3 — Shared blind spots.** Reviewers drawn from one model share its habits. Three of the six findings
 above (F2, F3, F4) are of one kind — *a success report that was not earned*. Ashwin's ruling on F6
