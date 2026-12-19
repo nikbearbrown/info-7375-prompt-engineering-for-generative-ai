@@ -41,7 +41,7 @@ The licences are as declared in each installed package's metadata.
 
 ## What Ethan wrote
 
-- **The contract:** [CONTRACT.md](CONTRACT.md), versions 1 and 2. The decisions in it are his. Claude suggested wording, checked it against the records, and applied small typing fixes that he approved.
+- **The contract:** [CONTRACT.md](CONTRACT.md), versions 1 and 2, written by Ethan. He made every edit himself, choosing which of Claude's suggested wording changes and fixes to use. Before version 2 was committed, Claude applied, at his request, seven typing fixes (spacing, capitals, punctuation) and added "In version 1," to two lines.
 - **His decisions:** [packet/version-2-decisions.md](packet/version-2-decisions.md) (the cleaning rules, the unseen month, the headroom and date rule, the stop-point pause, the declared runs), and every gate decision and reason in `approved/gate-log.jsonl`.
 - **His predictions and notes:**
   - [packet/06-premortem.md](packet/06-premortem.md), written before building;
