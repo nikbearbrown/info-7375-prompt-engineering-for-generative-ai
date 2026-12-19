@@ -249,3 +249,20 @@ name. The files are the three in `evidence/contract-tests/` and `00`–`04`
 here. The two smoke-test files had it removed before they were committed.
 The earlier files are already committed and are not rewritten. Whether to
 redact them before anything is published is Siddi's decision.
+
+## 07b · 18:39 ET · the same suite from PowerShell, with Windows' own OpenSSH
+
+From Git Bash, Python finds Git's `ssh-keygen`. From PowerShell, which is
+Siddi's terminal, it finds `C:\Windows\System32\OpenSSH\ssh-keygen.EXE`
+(OpenSSH_9.5p2 for Windows), a different program.
+
+**Run** `07b-all-wired-powershell-windows-openssh.txt`: **120 run, OK** with
+that one too.
+
+In that file, `<home>` replaces the home folder path. Lines reading
+"System.Management.Automation.RemoteException" are blank lines that Windows
+PowerShell 5.1 wraps when it captures a program's stderr; they aren't errors.
+
+Also checked: an `allowed_signers` file with Windows (CRLF) line endings
+still verifies with Git's ssh-keygen (exit 0), so a CRLF checkout of
+`config/allowed_signers` doesn't break verification.
