@@ -218,6 +218,13 @@ Three more limits that matter as much as the Docker one:
   approved, refused on a changed fingerprint, and refused again after the evidence was restored —
   the three events are in `evidence/approvals/gate-log.jsonl`. *This item used to read "No approval
   has ever been granted."*
+- **The gate log holds 30 entries, and that is not a count of human reviews.** Eleven were not
+  written by a person at the gate: four by fixed-clock test runs (C-012), and seven by a tool
+  running the walkthrough above on 2026-12-19 (C-025). The second group is indistinguishable from
+  a person in the bytes, so it is listed by hand in
+  [gate-log-provenance.json](evidence/approvals/gate-log-provenance.json) rather than inferred.
+  Nothing was deleted. The only `approve` in the file is still Ashwin's, and the gate cannot
+  produce one without a terminal.
 
 ---
 

@@ -482,7 +482,13 @@ export interface EvaluationPayload {
  * `eval/report_correction.py` (C-023), never an edit of the frozen report, and
  * the two must never be shown as if they were the same thing.
  */
+/** Three versions of the same run, and a reader must always know which is on screen. */
+export type ReportVersion = "frozen" | "corrected" | "scored";
+
 export interface EvaluationReportRow {
+  version: ReportVersion;
+  /** Set on a frozen row when a scored report derives from it. */
+  scored_by_file?: string | null;
   summary: Pick<NonNullable<EvaluationPayload["report"]>,
     "experiment" | "split" | "harness_version" | "rubric_version" | "caveats" | "problems" | "reportable_as_clean"
   > & { arms: Record<string, Pick<NonNullable<EvaluationPayload["report"]>["arms"][string],

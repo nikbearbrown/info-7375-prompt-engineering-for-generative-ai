@@ -14,6 +14,8 @@ to look reasonable.
 
 from __future__ import annotations
 
+import json
+import os
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 #: Adapters, and what a reader should understand by each.
@@ -43,6 +45,55 @@ NOT_RUN = "not_run"
 #: because the thing being recorded is *who wrote it and why* -- which no field
 #: in the entry holds.  Nothing is removed from the log on the strength of
 #: this; the annotation sits beside the entry.
+GATE_LOG_PROVENANCE = os.path.join(
+    "evidence", "approvals", "gate-log-provenance.json"
+)
+
+
+def _not_person_driven(root: Any = None) -> Dict[tuple, Dict[str, Any]]:
+    """Gate-log entries a tool wrote in real time, read from data beside the log.
+
+    ``annotate_gate_log`` catches entries written by a fixed-clock test,
+    because those have out-of-order timestamps -- a property of the data, which
+    will catch the next one too.  It cannot catch an entry a TOOL wrote in real
+    time, because that is indistinguishable from a person at the gate.
+
+    On 2026-12-19, verifying that README.md's gate walkthrough produced the
+    output it claimed, Claude Code appended seven such entries -- three
+    ``show`` and four ``refused``.  None of them is an approval and none could
+    have been: ``agent/gate.py`` refuses when stdin is not a tty, which is why
+    two of the four refusals say exactly that.  But six of them were being
+    counted as genuine refusals, and "N refusals" read as N times the gate
+    stopped a person.
+
+    ``agent/gate.py`` is inside ``freeze-1-2026-12-18`` and cannot be changed
+    to record who drove it.  So the annotation lives in a JSON file beside the
+    log -- reviewable, diffable, and outside the counting logic -- rather than
+    as a list of suspects hard-coded here.  Nothing is removed from the log.
+    """
+    base = root if isinstance(root, str) else os.getcwd()
+    path = os.path.join(base, GATE_LOG_PROVENANCE)
+    try:
+        with open(path, encoding="utf-8") as handle:
+            body = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    out: Dict[tuple, Dict[str, Any]] = {}
+    for item in body.get("not_person_driven") or []:
+        key = (item.get("at"), item.get("event"),
+               item.get("run_id"), item.get("reason"))
+        out[key] = {
+            "kind": "tool_written",
+            "note": (
+                "Appended in real time by a tool, not by a person at the gate. "
+                "%s Retained because the log is append-only."
+                % (item.get("why_listed") or "")
+            ),
+            "see": "docs/CONTRACT-CHANGES.md C-025",
+        }
+    return out
+
+
 ANNOTATED_ENTRIES = {
     ("2026-12-17T16:40:07Z", "show", "dev-stale-cache-01-live-06"): {
         "kind": "machine_written",
@@ -157,7 +208,9 @@ def score_provenance(value: Any, source: str) -> Dict[str, Any]:
     }
 
 
-def annotate_gate_log(entries: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+def annotate_gate_log(
+    entries: Sequence[Mapping[str, Any]], root: Any = None
+) -> List[Dict[str, Any]]:
     """Flag entries that were not appended in real time, and known corrections.
 
     An append-only log written by a running system has non-decreasing
@@ -171,6 +224,7 @@ def annotate_gate_log(entries: Sequence[Mapping[str, Any]]) -> List[Dict[str, An
     Deleting entries from an append-only audit log because they are
     embarrassing is the exact move the log exists to prevent.
     """
+    not_person_driven = _not_person_driven(root)
     out: List[Dict[str, Any]] = []
     high_water = None
     for index, entry in enumerate(entries):
@@ -195,6 +249,11 @@ def annotate_gate_log(entries: Sequence[Mapping[str, Any]]) -> List[Dict[str, An
         known = ANNOTATED_ENTRIES.get((at, entry.get("event"), entry.get("run_id")))
         if known is not None:
             item["_annotation"] = dict(known)
+        tool = not_person_driven.get(
+            (at, entry.get("event"), entry.get("run_id"), entry.get("reason"))
+        )
+        if tool is not None and item["_annotation"] is None:
+            item["_annotation"] = dict(tool)
         out.append(item)
     return out
 

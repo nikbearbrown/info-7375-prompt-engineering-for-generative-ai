@@ -586,9 +586,15 @@ test.describe("restored evidence is not restored authorization", () => {
   });
 
   test("both refusals are shown, with different reasons", async ({ page }) => {
+    // More than one approval_spent refusal is on the log now -- running the
+    // README's gate commands on 2026-12-19 added four more (C-025), so this
+    // asserts the reason code appears, not that it appears exactly once.
+    // fingerprint_changed is still unique and is asserted strictly.
     await page.goto("/approvals");
-    await expect(page.getByText("fingerprint_changed", { exact: true })).toBeVisible();
-    await expect(page.getByText("approval_spent", { exact: true })).toBeVisible();
+    await expect(page.getByText("fingerprint_changed", { exact: true })).toHaveCount(1);
+    const spent = page.getByText("approval_spent", { exact: true });
+    expect(await spent.count()).toBeGreaterThan(0);
+    await expect(spent.first()).toBeVisible();
     await expect(page.getByText(/spent by the refusal at/)).toBeVisible();
   });
 
@@ -712,10 +718,50 @@ test.describe("the evaluation selector reaches every report and mislabels none",
     await version.selectOption({ label: "Corrected · C-023" });
     await expect(notice).toContainText("C-023 correction of");
     await expect(notice).toContainText("-corrected.json");
+    await expect(page.getByTestId("version-badge")).toHaveText("Corrected · C-023");
 
     await version.selectOption({ label: "Frozen original" });
-    await expect(notice).toContainText("frozen report, not the corrected one");
+    await expect(notice).toContainText("frozen report, not the");
     await expect(notice).not.toContainText("C-023 correction of");
+    await expect(page.getByTestId("version-badge")).toHaveText("Frozen original");
+  });
+
+  test("the payload names a version for every row, and only the three", async ({ page }) => {
+    // Three versions of the same run: the frozen original, the C-023
+    // corrected companion, and - once the human passes close - the scored
+    // report. A row that is none of those must not appear at all.
+    const payload = await page.request.get("/api/evaluation").then((r) => r.json());
+    for (const row of payload.reports) {
+      expect(["frozen", "corrected", "scored"]).toContain(row.version);
+      // The legacy flag must keep meaning "not the frozen original".
+      expect(row.corrected).toBe(row.version !== "frozen");
+    }
+    expect(payload.versions_present.every((v: string) =>
+      ["frozen", "corrected", "scored"].includes(v))).toBe(true);
+    // Whatever versions exist, the default is always a frozen original.
+    expect(payload.chosen_is_corrected).toBe(false);
+    expect(payload.chosen_file).not.toContain("-corrected");
+    expect(payload.chosen_file).not.toContain("-scored");
+  });
+
+  test("a scored report is never shown as the frozen or the corrected one", async ({ page }) => {
+    const payload = await page.request.get("/api/evaluation").then((r) => r.json());
+    const scored = payload.scored_reports ?? [];
+    if (!scored.length) {
+      // None exist yet: the human passes are open. The console must still be
+      // able to say so without inventing one.
+      expect(payload.versions_present).not.toContain("scored");
+      test.skip();
+    }
+    for (const row of scored) {
+      expect(row.version).toBe("scored");
+      expect(row.corrects).toBeTruthy();
+      const parent = payload.reports.find(
+        (r: { file: string }) => r.file === row.corrects,
+      );
+      expect(parent?.version).toBe("frozen");
+      expect(parent?.scored_by_file).toBe(row.file);
+    }
   });
 
   test("the corrected held-out reports show the live call counts C-023 fixed", async ({

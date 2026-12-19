@@ -1615,3 +1615,104 @@ Have `agent/fingerprint.py` and `agent/tools/__init__.py` import and call
 `agent.canon.canonical_json`, delete their local definitions, keep every behavioural test in
 `tests/test_canon.py` (they then assert one implementation against the cases rather than three
 against each other), and retire `ConsolidationIsStillOutstanding` with a note here.
+
+---
+
+## C-025 — seven entries I put in the real gate log, and why no test could have caught them
+
+**Raised by:** Claude Code, 2026-12-19, after writing the entries. Nobody asked for this change;
+I found the contamination myself while verifying that `/api/gate-log` still reported honestly.
+
+### What happened
+
+Reconciling `README.md` with the implementation (commit `434fe512`) meant running the gate
+walkthrough the README prints, to check that the commands and exit codes it claims are the ones
+you get. `demo-integration` no longer produces a grounded action, so the walkthrough was moved to
+`dev-stale-cache-01-live-06`. Choosing between them, and then verifying the replacement twice,
+ran `gate evidence`, `gate show` and `gate approve` against the project's real evidence tree.
+
+`gate show` and `gate approve` append to `evidence/approvals/gate-log.jsonl`. They are supposed
+to: that is the whole point of the log. So **seven entries arrived in it on 2026-12-19 between
+19:21:41Z and 19:22:07Z** — three `show`, four `refused` — driven by a tool, not by a person
+standing at the gate.
+
+| at | run | event | reason |
+|---|---|---|---|
+| 19:21:41Z | `demo-integration` | refused | `action_not_grounded` |
+| 19:21:41Z | `dev-stale-cache-01-live-06` | show | — |
+| 19:21:54Z | `dev-stale-cache-01-live-06` | refused | `approval_spent` |
+| 19:21:54Z | `dev-stale-cache-01-live-06` | refused | `not_a_tty` |
+| 19:22:06Z | `dev-stale-cache-01-live-06` | show | — |
+| 19:22:07Z | `dev-stale-cache-01-live-06` | refused | `approval_spent` |
+| 19:22:07Z | `dev-stale-cache-01-live-06` | refused | `not_a_tty` |
+
+**No approval was created, and none could have been.** `agent/gate.py` refuses with `not_a_tty`
+when stdin is not a terminal, which is why two of the four refusals carry that reason. Entry 21,
+granted by Ashwin at an interactive terminal on 2026-12-17, is still the only `approve` the log
+has ever held.
+
+### Why this is not C-012 happening again
+
+C-012 was the same shape — a non-person writing to the real log — and the fix there was
+`annotate_gate_log()`, which flags an entry whose timestamp goes *backwards* relative to the one
+before it. A fixed-clock test stamps `2026-12-14T18:31:00Z` into a file whose last entry is
+`2026-12-17`, and that is a property of the data, so code can find it with no outside knowledge.
+
+**These seven have none of that.** They were written in real time, in order, by the same binary a
+person uses, from the same working tree. Nothing in the bytes distinguishes them from a person
+running the same three commands. Before this change `/api/gate-log` reported `total_genuine 26`,
+and 26 was wrong — it counted me as a reviewer.
+
+The honest conclusion is the uncomfortable one: **the gate log cannot tell who drove it.** It
+records what was asked of the gate and what the gate answered. It does not record a human. The
+only entry in it whose humanity is established by the mechanism rather than by assertion is the
+single `approve`, because the tty check gates that one path and nothing else.
+
+### The change
+
+`agent/gate.py` is inside `freeze-1-2026-12-18`, so it cannot be taught to record an actor without
+changing the fingerprint every report in the packet shares. The annotation therefore lives in
+data, beside the log, where it can be read and disputed:
+
+`evidence/approvals/gate-log-provenance.json` lists the seven entries by `at` + `run_id` +
+`event`, each with `why_listed` in plain words, plus `_what`, `_why`, `_rule` and a
+`_not_listed_and_why` that states what is *not* claimed about entries 1–23.
+
+`api/provenance.py` reads it and marks a matching entry `_annotation.kind = "tool_written"`,
+pointing here. `api/reader.py` reports the two kinds separately. After the change:
+
+| | before | after |
+|---|---|---|
+| `total_genuine` | 26 | 19 |
+| `flagged` | 4 | 11 |
+| `refusals_genuine` | 13 | 6 |
+| `refusals_flagged` | 4 | 8 |
+
+Nothing was deleted. All 30 entries are still on disk, still in `counts_all`, still rendered in
+the console with their annotation visible.
+
+**Rejected alternative: delete the seven entries.** The log is append-only; a log that gets tidied
+when its contents are inconvenient is worth nothing. This was already settled in C-012 and the
+answer has not changed because the entries are mine.
+
+**Rejected alternative: leave them counted as genuine.** Seven of twenty-six gate events in the
+packet's headline number would then be a tool exercising a README, presented as human review of
+proposals. The project's single claim is that a person approves the specific thing in front of
+them. Inflating the count of people at the gate attacks exactly that claim.
+
+**Rejected alternative: infer tool-written entries in code, from a heuristic.** Entries clustered
+within seconds, or `show` with no `approve` after it, would catch these seven and would also catch
+a reviewer who looked at a proposal and declined — which is the behaviour the gate exists to make
+possible. A heuristic that fires on correct human conduct is worse than a hand-written list that
+says who wrote what.
+
+**Rejected alternative: re-point the evidence tree at a scratch copy and rerun.** It would have
+prevented this, and it is what should have happened. It does not help now: the entries exist. It
+is written down in `STRANGER-RUN.md` so the next person runs the walkthrough against a copy.
+
+### What this costs the packet
+
+The gate-log count is no longer a count of human reviews; it is a count of gate events, 19 of
+which have no evidence against them of being tool-driven. That is weaker than what the README said
+yesterday, and it is what the data supports. `packet/gates.md` and `README.md` both now carry the
+figure with that caveat.

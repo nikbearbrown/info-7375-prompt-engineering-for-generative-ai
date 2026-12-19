@@ -929,7 +929,7 @@ def gate_log(root: Any = None) -> Dict[str, Any]:
                         entries.append(json.loads(line))
                     except ValueError:
                         entries.append({"_unparseable": line})
-    annotated = provenance.annotate_gate_log(entries)
+    annotated = provenance.annotate_gate_log(entries, _root(root))
     split = provenance.partition_gate_log(annotated)
     genuine, flagged = split["genuine"], split["flagged"]
     counts_genuine = provenance.gate_counts(genuine)
@@ -950,16 +950,26 @@ def gate_log(root: Any = None) -> Dict[str, Any]:
         "refusals_genuine": provenance.refusal_total(counts_genuine),
         "refusals_flagged": provenance.refusal_total(counts_flagged),
         "note": (
-            "Append-only: %d entries on disk, none removed. %d were written by "
-            "test runs holding a fixed clock, not by a person at the gate "
-            "(C-012), and %d of those are refusals. Counts here are of the %d "
-            "genuine entries; the flagged ones are reported separately and "
-            "remain in the log. A log that gets tidied when its contents are "
-            "inconvenient is worth nothing."
+            "Append-only: %d entries on disk, none removed. %d were not written "
+            "by a person at the gate -- %d by test runs holding a fixed clock "
+            "(C-012), caught because their timestamps go backwards, and %d by a "
+            "tool running in real time (C-025), which no property of the data "
+            "can distinguish from a person and which are therefore listed by "
+            "hand in evidence/approvals/gate-log-provenance.json. %d of the %d "
+            "are refusals. Counts here are of the %d genuine entries; the "
+            "flagged ones are reported separately and remain in the log. A log "
+            "that gets tidied when its contents are inconvenient is worth "
+            "nothing. No approval is among the flagged entries, and none could "
+            "be: the gate refuses when stdin is not a terminal."
             % (
                 len(annotated),
                 len(flagged),
+                sum(1 for e in flagged
+                    if (e.get("_annotation") or {}).get("kind") == "machine_written"),
+                sum(1 for e in flagged
+                    if (e.get("_annotation") or {}).get("kind") == "tool_written"),
                 provenance.refusal_total(counts_flagged),
+                len(flagged),
                 len(genuine),
             )
         ),
@@ -1207,23 +1217,56 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
             # "frozen harness report" would be a small lie told by a dropdown.
             if not _harness_report(body):
                 continue
-            is_corrected = bool(body.get("correction")) or name.endswith("-corrected.json")
+            # THREE VERSIONS OF THE SAME RUN, and a reader must always know
+            # which one is on screen. Ashwin's instruction, 2026-12-19:
+            # preserve the frozen originals and the corrected companions, and
+            # distinguish all three explicitly once the scored reports exist.
+            #
+            #   frozen    what eval/harness.py emitted. Inside the freeze.
+            #   corrected a C-023 companion. Same runs, two reporting defects
+            #             repaired OUTSIDE the frozen harness, which cannot be
+            #             edited in place.
+            #   scored    written after the human passes close, carrying the
+            #             claim-support and diagnosis numbers a person
+            #             produced. Different NUMBERS, not a different run.
+            #
+            # The distinction is by shape first and filename second, so a file
+            # renamed by hand cannot change what it claims to be.
+            is_scored = bool(body.get("scoring")) or name.endswith("-scored.json")
+            is_corrected = (
+                not is_scored
+                and (bool(body.get("correction")) or name.endswith("-corrected.json"))
+            )
+            version = "scored" if is_scored else "corrected" if is_corrected else "frozen"
+            rel = os.path.relpath(full, _root(root))
+            derives_from = None
+            if is_corrected:
+                derives_from = rel.replace("-corrected.json", ".json")
+            elif is_scored:
+                derives_from = (body.get("scoring") or {}).get("derives_from") \
+                    or rel.replace("-scored.json", ".json")
             reports.append(
                 {
-                    "file": os.path.relpath(full, _root(root)),
+                    "file": rel,
                     "experiment": body.get("experiment"),
                     "split": body.get("split"),
                     "modified_at": _iso(os.path.getmtime(full)),
                     "problems": len(body.get("problems") or []),
-                    "corrected": is_corrected,
-                    "kind": "corrected companion (C-023)" if is_corrected
-                            else "frozen harness report",
-                    "corrects": (
-                        os.path.relpath(full, _root(root)).replace("-corrected.json", ".json")
-                        if is_corrected else None
-                    ),
+                    "version": version,
+                    # Kept for clients written before `version` existed. It
+                    # means "not the frozen original", which is what every
+                    # existing caller used it for.
+                    "corrected": version != "frozen",
+                    "kind": {
+                        "frozen": "frozen harness report",
+                        "corrected": "corrected companion (C-023)",
+                        "scored": "scored report (human passes applied)",
+                    }[version],
+                    "corrects": derives_from,
                     "correction_notes": (
-                        (body.get("correction") or {}).get("notes") if is_corrected else None
+                        (body.get("correction") or {}).get("notes") if is_corrected
+                        else (body.get("scoring") or {}).get("notes") if is_scored
+                        else None
                     ),
                     "report": body,
                 }
@@ -1232,14 +1275,22 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
     # Link each frozen report to its correction, so a reader of one is told the
     # other exists rather than having to notice the filename.
     by_file = {row["file"]: row for row in reports}
+    ORDER = {"frozen": 0, "corrected": 1, "scored": 2}
     for row in reports:
         row["corrected_by"] = None
+        row["scored_by_file"] = None
     for row in reports:
-        if row["corrected"] and row["corrects"] in by_file:
-            by_file[row["corrects"]]["corrected_by"] = row["file"]
+        parent = by_file.get(row["corrects"])
+        if parent is None:
+            continue
+        if row["version"] == "corrected":
+            parent["corrected_by"] = row["file"]
+        elif row["version"] == "scored":
+            parent["scored_by_file"] = row["file"]
 
-    reports.sort(key=lambda row: (row["split"], row["experiment"], row["corrected"], row["file"]))
-    originals = [row for row in reports if not row["corrected"]]
+    reports.sort(key=lambda row: (row["split"], row["experiment"],
+                                  ORDER[row["version"]], row["file"]))
+    originals = [row for row in reports if row["version"] == "frozen"]
     chosen = originals[0] if originals else None
     return {
         # Kept for clients that want one. It is NOT "the" evaluation and the
@@ -1260,9 +1311,14 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
             if chosen
             else None
         ),
+        "versions_present": sorted({row["version"] for row in reports}),
+        "scored_reports": [
+            {k: v for k, v in row.items() if k != "report"}
+            for row in reports if row["version"] == "scored"
+        ],
         "corrected_companions": [
             {k: v for k, v in row.items() if k != "report"}
-            for row in reports if row["corrected"]
+            for row in reports if row["version"] == "corrected"
         ],
         "reports": [
             dict({k: v for k, v in row.items() if k != "report"},

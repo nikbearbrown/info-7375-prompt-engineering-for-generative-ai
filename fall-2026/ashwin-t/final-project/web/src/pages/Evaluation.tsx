@@ -84,7 +84,15 @@ export function Evaluation() {
   }
 
   const current = candidate;
-  function picker(label: string, key: "split" | "experiment" | "corrected") {
+  // Three versions, never two. A reader must be able to see which of the
+  // three is on screen without reading the filename, and must be able to
+  // reach the other two.
+  const VERSION_LABEL: Record<string, string> = {
+    frozen: "Frozen original",
+    corrected: "Corrected · C-023",
+    scored: "Scored · human passes",
+  };
+  function picker(label: string, key: "split" | "experiment" | "version") {
     const choices = Array.from(new Set(rows.map(r => String(r[key]))));
     return <label className="flex min-w-0 flex-col gap-1 text-xs text-fg-muted">
       {label}
@@ -92,12 +100,11 @@ export function Evaluation() {
         value={String(current[key])} onChange={event => {
           const options = rows.filter(r => String(r[key]) === event.target.value);
           const score = (r: typeof current) => Number(r.split === current.split) * 4 +
-            Number(r.experiment === current.experiment) * 2 + Number(r.corrected === current.corrected);
+            Number(r.experiment === current.experiment) * 2 + Number(r.version === current.version);
           select(options.sort((a,b) => score(b)-score(a))[0]?.file);
         }}>
-        {choices.map(v => <option key={v} value={v}>{key === "corrected"
-          ? v === "true" ? "Corrected · C-023" : "Frozen original"
-          : v === "dev" ? "Development" : v === "held-out" ? "Held-out" : v}</option>)}
+        {choices.map(v => <option key={v} value={v}>{VERSION_LABEL[v]
+          ?? (v === "dev" ? "Development" : v === "held-out" ? "Held-out" : v)}</option>)}
       </select>
     </label>;
   }
@@ -123,17 +130,30 @@ export function Evaluation() {
         <>Split {report.split} · experiment {report.experiment} · one of {frozenReports.length} frozen reports
           and {rows.length - frozenReports.length} corrections, never combined.</>} />
       <div className="grid gap-3 px-6 pt-5 sm:grid-cols-3">
-        {picker("Split", "split")}{picker("Experiment", "experiment")}{picker("Version", "corrected")}
+        {picker("Split", "split")}{picker("Experiment", "experiment")}{picker("Version", "version")}
       </div>
       <div data-testid="correction-notice" className={
         "mx-6 mt-4 break-words rounded-md border p-3 text-xs " +
-        (current.corrected_by
+        (current.version === "frozen" && (current.corrected_by || current.scored_by_file)
           ? "border-amber-500/30 bg-amber-500/5"
           : "border-white/10 bg-white/5")}>
+        <span data-testid="version-badge" className="mono mr-2 rounded bg-white/10 px-1.5 py-0.5 uppercase tracking-wide">
+          {VERSION_LABEL[current.version] ?? current.version}
+        </span>
         <code className="break-all">{current.file}</code>
-        <p className="mt-1 text-fg-muted">{current.corrected
-          ? "C-023 correction of " + current.corrects
-          : current.corrected_by ? "You are reading the frozen report, not the corrected one. Two reporting defects in it are recorded as C-023 and corrected in a separate file, " + current.corrected_by + ", which is never shown here in its place."
+        <p className="mt-1 text-fg-muted">{
+          current.version === "corrected"
+            ? "C-023 correction of " + current.corrects + ". Same runs, two reporting defects repaired outside the frozen harness, which cannot be edited in place."
+          : current.version === "scored"
+            ? "Scored report derived from " + current.corrects + ". Same runs again: what changed is that a person judged the claims and the diagnoses. The frozen original is unaltered and still selectable above."
+          : (current.corrected_by || current.scored_by_file)
+            ? "You are reading the frozen report, not the "
+              + [current.corrected_by && "corrected", current.scored_by_file && "scored"].filter(Boolean).join(" or the ")
+              + " one. "
+              + [current.corrected_by && ("C-023 corrections are in " + current.corrected_by),
+                 current.scored_by_file && ("the human scores are in " + current.scored_by_file)]
+                .filter(Boolean).join("; ")
+              + ". Neither is ever shown here in its place."
           : "Original harness output."}</p>
         <p className="mt-2" data-testid="agent-calls">Agent model calls · {agent?.model?.live_model_calls ?? "unavailable"}</p>
         {!report.reportable_as_clean && <p className="mt-2 text-amber-400">Comparison limited. Check truncation and failures below.</p>}
