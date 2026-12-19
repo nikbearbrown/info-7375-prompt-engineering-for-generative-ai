@@ -79,3 +79,32 @@ lost.
 - My first conversion of `test_gate.py` wrote nothing: my own check
   rejected the new docstring, which mentioned "gate.record". The rerun with a
   narrower check wrote the file.
+
+## 03 · 18:29 ET · reconsidering deferred postings (D3)
+
+**Changed:**
+- New `js5/reconsider.py`:
+  - `carry_forward` carries every deferred posting into the fresh run, with
+    its original reason, a before → after change list, whether the fresh run
+    had evidence for it, and whether it was deferred only for the budget.
+  - `decide` returns the gate's status for a reconsidered posting.
+  - `recheck_liveness` looks again at deferred postings through the existing
+    release recheck, using only the three hosts.
+- `js5/gate.py`: `build_proposal` calls `reconsider.decide` for carried
+  postings.
+- `js5/__main__.py`: `show` prints a RECONSIDERED section.
+
+**Run** `03-reconsider.txt`: 113 run, 6 failures, 16 errors.
+- **D3: 11 of 11 pass. D5: 19 of 19 pass** (its recheck test can now load).
+- **D6:** the four gate tests pass. Two of the three independent-check tests
+  fail because the check isn't updated yet (step 04). The relabelled-approval
+  test already exits 1, but under the old check that is only because the
+  old check finds no approval at all. It counts only once the check verifies
+  signatures.
+- **`test_fingerprint_check.py` (JS5):** 6 still fail, as recorded in 02.
+- **D7:** 13 errors plus 1 setUpClass error. These wait for step 05.
+
+**Unexpected:**
+- `reconsider` imports `gate`, and `gate.build_proposal` needs
+  `reconsider.decide`. To avoid a circular import, `gate` imports it inside
+  the function. `signing` does the same with `gate`.

@@ -93,6 +93,9 @@ def build_proposal(run_id: str, date: str, boards: list[str], candidates: list[d
     items = []
     for c in candidates:
         status, reason = classify(c, cfg)
+        if c.get("reconsidered"):                  # D3: a posting deferred in an earlier run, carried forward
+            from . import reconsider
+            status, reason = reconsider.decide(status, reason, c["reconsidered"])
         items.append({**c, "gate_status": status, "gate_reason": reason})
     proposed = [x for x in items if x["gate_status"] == "propose"]
     # §6: strongest first (both judges agree before a split verdict), then by the rules score; the rest wait.

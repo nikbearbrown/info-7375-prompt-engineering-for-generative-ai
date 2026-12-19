@@ -66,6 +66,23 @@ def show(prop: dict) -> None:
             print(f"  {x['key']:26} {x['title'][:48]:48} | {x['location'][:34]:34} | rules {x['rules_verdict']} "
                   f"claude {x['claude_verdict']} | live {x['liveness']} @ {x['liveness_checked_at']}")
             print(f"  {'':26} -> {x['gate_reason']}")
+    again = [x for x in prop["items"] if x.get("reconsidered")]
+    if again:                                    # D3: why it was deferred, what changed, and where it stands now
+        print(f"\nRECONSIDERED ({len(again)}): postings deferred in an earlier run, looked at again")
+        for x in again:
+            r = x["reconsidered"]
+            print(f"  {x['key']:26} deferred in {r['from_run']}: {r['deferred_reason']}")
+            if not r["fresh_evidence"]:
+                print(f"  {'':26}   no fresh evidence: not found in this run")
+            for c in r["changes"]:
+                before, after = c["before"], c["after"]
+                if c["field"] == "content_sha256":
+                    before, after = str(before)[:12] + "…", str(after)[:12] + "…"
+                print(f"  {'':26}   {c['field']}: {before} -> {after}")
+            if r["fresh_evidence"] and not r["changes"]:
+                print(f"  {'':26}   nothing changed but the check time")
+            print(f"  {'':26}   now: {x['gate_status']} (rules {x.get('rules_verdict')}, claude {x.get('claude_verdict')}, "
+                  f"live {x.get('liveness')} @ {x.get('liveness_checked_at')})")
 
 
 def main(argv=None) -> int:

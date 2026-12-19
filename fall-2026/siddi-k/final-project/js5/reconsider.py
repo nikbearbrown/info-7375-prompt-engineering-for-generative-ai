@@ -1,0 +1,71 @@
+"""Reconsidering deferred postings in a fresh run (DECISIONS.md D3; readings 5-6 in CONTRACT.md).
+
+D3: "I want deferred postings to be reconsidered in a fresh run when new evidence becomes available. I want to see why
+they were deferred, what changed, and the updated verdicts and liveness status. If the uncertainty remains, keep them
+deferred. Any reconsidered posting needs fresh approval."
+
+carry_forward() takes every posting the previous proposal deferred and returns it as a candidate for the fresh run,
+with a `reconsidered` record: the run it was deferred in, the original reason, a before -> after list of what changed,
+and whether the fresh run had evidence for it at all. gate.build_proposal() then keeps it deferred unless something
+actually changed (a new check time alone is not new evidence, reading 6), except a posting deferred only because the
+review was full, which simply goes back into review (reading 5). A reconsidered posting can only reach Siddi inside the
+fresh run's proposal, under its new run ID and fingerprint, so no earlier approval can cover it.
+"""
+from __future__ import annotations
+
+from js4 import http, liveness
+
+from . import gate, recheck
+
+# What counts as evidence changing: the fingerprinted fields, except the time liveness was checked (reading 6).
+EVIDENCE_FIELDS = tuple(f for f in gate.FINGERPRINT_FIELDS[1:] if f != "liveness_checked_at")
+BUDGET_PREFIX = "over the attention budget"
+
+
+def _evidence(item: dict) -> dict:
+    return {k: v for k, v in item.items() if k not in ("gate_status", "gate_reason", "reconsidered")}
+
+
+def carry_forward(previous: dict, fresh: dict[str, dict]) -> list[dict]:
+    """Every posting `previous` deferred, as a candidate for the fresh run. `fresh` maps a posting key to the fresh
+    run's evidence for it; a deferred posting the fresh run has no evidence for keeps its old evidence, marked so."""
+    out = []
+    for old in previous["items"]:
+        if old.get("gate_status") != "defer":
+            continue
+        new = fresh.get(old["key"])
+        base = _evidence(new) if new is not None else _evidence(old)
+        changes = [] if new is None else [{"field": f, "before": old.get(f), "after": new.get(f)}
+                                          for f in EVIDENCE_FIELDS if old.get(f) != new.get(f)]
+        out.append({**base, "reconsidered": {
+            "from_run": previous["run_id"], "deferred_reason": old.get("gate_reason"), "changes": changes,
+            "fresh_evidence": new is not None,
+            "budget_only": str(old.get("gate_reason", "")).startswith(BUDGET_PREFIX)}})
+    return out
+
+
+def decide(status: str, reason: str, r: dict) -> tuple[str, str]:
+    """The gate's status for a reconsidered posting (called by gate.build_proposal)."""
+    where = f"deferred in {r['from_run']}: {r['deferred_reason']}"
+    if status == "refuse":
+        return status, f"{reason} (reconsidered; {where})"
+    if not r["fresh_evidence"]:
+        return "defer", f"not found in the fresh run, so no fresh evidence: still deferred ({where})"
+    if not r["changes"] and not r.get("budget_only"):
+        lead = f"{reason}; " if status == "defer" else ""
+        return "defer", f"{lead}no new evidence since it was {where}"
+    if status == "defer":
+        return status, f"{reason}; the uncertainty remains, so it stays deferred ({where})"
+    return status, f"{reason} (reconsidered; {where})"
+
+
+def recheck_liveness(previous: dict, out_dir, fetch=http.fetch, lister=recheck.list_ids,
+                     check=liveness.check) -> list[dict]:
+    """Look again at every posting `previous` deferred, with JS4's own liveness rule, asking only the three allowed
+    job-board hosts (every request goes through js4/http.py and the policy). Returns one liveness record per posting."""
+    deferred = [x["key"] for x in previous["items"] if x.get("gate_status") == "defer"]
+    if not deferred:
+        return []
+    as_shortlist = {**previous, "shortlist": deferred}
+    records, _errors = recheck.recheck(as_shortlist, out_dir, fetch=fetch, lister=lister, check=check)
+    return records
