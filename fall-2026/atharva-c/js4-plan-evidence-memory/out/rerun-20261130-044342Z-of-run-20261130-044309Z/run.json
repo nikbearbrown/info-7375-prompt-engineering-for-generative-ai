@@ -1,0 +1,145 @@
+{
+  "run_id": "rerun-20261130-044342Z-of-run-20261130-044309Z",
+  "prev_raw_dir": "out/seeded-20261130-044216Z-of-run-20261123-185425Z",
+  "prev_ok": [
+    "affirm",
+    "robinhood",
+    "wealthfront"
+  ],
+  "ok_boards": [
+    "affirm",
+    "robinhood",
+    "wealthfront"
+  ],
+  "stale_write": {
+    "expected": 1,
+    "actual": 2
+  },
+  "exit": "stale-write",
+  "log": [
+    {
+      "step": "S0 load",
+      "at": "04:43:42",
+      "boards": 3
+    },
+    {
+      "edge": "S0->S1,S2,S5,S6 config",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S1 recall",
+      "at": "04:43:42",
+      "base_version": 1,
+      "stored_version": 2,
+      "remembered": 400,
+      "as_of": 1
+    },
+    {
+      "edge": "S1->S4,S5,S7,S8,S9 memory",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S2 collect",
+      "at": "04:43:42",
+      "exit": "finished",
+      "used": {
+        "boards": 3,
+        "requests": 3,
+        "seconds": 0.0
+      }
+    },
+    {
+      "edge": "S2->S3,S4,S7,S8 raw/report/trace",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S3 parse",
+      "at": "04:43:42",
+      "postings": 399
+    },
+    {
+      "edge": "S3->S4,S6,S7,S9 postings",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S4 diff",
+      "at": "04:43:42",
+      "new": 22,
+      "relisted": 0,
+      "still_listed": 377,
+      "not_listed": 23,
+      "unobserved": 0
+    },
+    {
+      "edge": "S4->S5,S7,S9 diff",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S5 liveness",
+      "at": "04:43:55",
+      "targets": 20,
+      "checked": 20,
+      "not_checked": 0
+    },
+    {
+      "edge": "S5->S7,S8,S9 liveness",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S6 workers",
+      "at": "04:43:56",
+      "A": {
+        "version": 5,
+        "rejected": 0,
+        "count": 399
+      },
+      "B": {
+        "version": 6,
+        "rejected": 0,
+        "count": 399
+      },
+      "notes_version": 6
+    },
+    {
+      "edge": "S6->S7,S9 notes",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S7 claims",
+      "at": "04:43:56",
+      "claims": 123
+    },
+    {
+      "edge": "S7->S8 claims",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S8 verify",
+      "at": "04:43:56",
+      "status": "verified",
+      "fails": 0
+    },
+    {
+      "edge": "S8->S9 verdict",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S9 commit",
+      "at": "04:43:56",
+      "rejected": "stale write to seen by run rerun-20261130-044342Z-of-run-20261130-044309Z: read v1, stored is 2 (version changed since read)"
+    }
+  ],
+  "summary": "verified",
+  "seeded": false,
+  "captured_at": "2026-11-30T04:43:09Z",
+  "base_version": 1
+}
