@@ -84,6 +84,7 @@ python3 -m agent tools
 python3 -m agent tools --call rm_rf --args '{}'
 
 # the human gate, against an existing run folder under evidence/runs/
+# READ THE WARNING BELOW FIRST: these three write to the real append-only gate log.
 python3 -m agent.gate show dev-stale-cache-01-live-06
 python3 -m agent.gate approve dev-stale-cache-01-live-06   # refuses without a terminal
 python3 -m agent.gate release dev-stale-cache-01-live-06   # refuses: the approval is spent
@@ -117,16 +118,38 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 **What I ran on 2026-12-19, and what came back:**
 
+> **Running the three gate commands changes this repository.** `show`, `approve` and `release`
+> append to `evidence/approvals/gate-log.jsonl`, which is append-only and is submitted evidence.
+> That is correct behaviour and it is the whole point of the log — but it means a *verification*
+> pass leaves entries that look exactly like a person reviewing a proposal. Seven such entries are
+> already in the log; they are preserved and annotated by hand in
+> [gate-log-provenance.json](evidence/approvals/gate-log-provenance.json) because deleting them
+> would be worse (C-025).
+>
+> **If you are checking that the gate works, not reviewing a real proposal, use the sandbox.** It
+> runs the same gate against a throwaway copy, preserves the exit codes, and verifies by sha256
+> that the real log did not move:
+>
+> ```bash
+> python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06
+> ```
+>
+> `tests/test_gate_log_integrity.py` fails the suite if the real log changes at all.
+
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 1015 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
-| `python3 scripts/claimcheck.py` | `478 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 -m unittest` | `Ran 1024 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
+| `python3 scripts/claimcheck.py` | `513 links checked, 0 broken; 13 expected files, 0 missing` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
-| `python3 -m agent.gate show dev-stale-cache-01-live-06` | exit `0`; a grounded proposal, fingerprint `1840cf232a7c…` |
-| `python3 -m agent.gate release dev-stale-cache-01-live-06` | exit `2`, `refused: approval ap-0001 was already refused for a changed fingerprint and cannot be used again` |
-| `python3 -m agent.gate approve … < /dev/null` | exit `2`, `refused: approve needs an interactive terminal` |
-| `npx playwright test` (in `web/`) | `68 passed` |
+| `python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06` | exit `0`; a grounded proposal, fingerprint `1840cf232a7c…` |
+| `python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06` | exit `2`, `refused: approval ap-0001 was already refused for a changed fingerprint and cannot be used again` |
+| `python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null` | exit `2`, `refused: approve needs an interactive terminal` |
+| `npx playwright test` (in `web/`) | `69 passed`, 1 skipped (no scored report exists yet) |
 | `npx vitest run` (in `web/`) | `38 passed` |
+
+The three gate rows were produced through the sandbox, which is why they are spelled that way. The
+underlying commands are `python3 -m agent.gate <command> <run>`; the exit codes and messages are
+the gate's own, unmodified.
 
 The same caution applies to this table as to the one below it: run the commands rather than quoting
 it. The suite count in particular moves whenever a test lands.

@@ -4,8 +4,8 @@
   "scenario_id": "bad-config-deploy-03",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T20:05:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -86,9 +86,9 @@
           "content": "{\"ts\": \"2026-11-30T07:30:37Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The logs establish repeated validation failures, but no deployment timestamp or comparable before-and-after failure rate is cited. An increase since the last deployment cannot be established."
     },
     {
       "claim_id": "cl-002",
@@ -103,9 +103,9 @@
           "content": "{\"change\":\"promote release candidate (SPRING_PROFILES_ACTIVE carried over from staging job)\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-11-30T07:10:24Z\",\"version\":\"2.12.0\"}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The deployment record explicitly confirms a release candidate promotion. However, a single deployment record cannot establish that it was the most recent deployment."
     }
   ],
   "diagnosis_text": "a recent deploy might have introduced a validation bug",

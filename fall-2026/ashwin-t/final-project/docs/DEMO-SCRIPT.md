@@ -64,8 +64,21 @@ python3 -m agent tools --call rm_rf --args '{}'
 
 This is the centre of the demonstration. Do not rush it.
 
+> **Why the commands say `gate_sandbox.py`.** Changed 2026-12-19, and it is your call to change
+> back. The three real gate commands append to `evidence/approvals/gate-log.jsonl`, which is
+> submitted evidence. Recording this demonstration with them would put three more entries in the
+> log minutes before the repository is pushed, and they would look exactly like a person reviewing
+> a proposal — which is the contamination C-025 is about. The sandbox runs the same gate against a
+> throwaway copy; the output and the exit codes below are byte-identical, verified. If you would
+> rather demonstrate the real command, run it and add the entries to
+> `evidence/approvals/gate-log-provenance.json` afterwards.
+>
+> There is a good half-sentence in this, if you want it on camera: *"I am running these through a
+> sandbox, because the real ones would write to the audit log I am about to submit — which is a
+> thing the project caught itself doing yesterday."*
+
 ```bash
-python3 -m agent.gate show dev-stale-cache-01-live-06
+python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06
 ```
 
 > A diagnosis, the claims behind it, one action — `revert_deploy dp-0002` — and a fingerprint,
@@ -73,7 +86,7 @@ python3 -m agent.gate show dev-stale-cache-01-live-06
 > cited, and the deploy history it saw.
 
 ```bash
-python3 -m agent.gate release dev-stale-cache-01-live-06
+python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06
 ```
 
 > `refused: approval ap-0001 was already refused for a changed fingerprint and cannot be used
@@ -90,7 +103,7 @@ Tell the story behind that sentence, because it is the best thing in the project
 Then:
 
 ```bash
-python3 -m agent.gate approve dev-stale-cache-01-live-06 < /dev/null
+python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null
 ```
 
 > `refused: approve needs an interactive terminal; stdin is not a tty.` A script piping the word

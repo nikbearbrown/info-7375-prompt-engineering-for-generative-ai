@@ -145,8 +145,19 @@ cd /tmp/cleanclone/fall-2026/ashwin-t/final-project
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |
 | `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | exit `0`, 8 evidence records, `pr-0001` |
 | `python3 -m agent tools --call rm_rf --args '{}'` | exit `2`, refused, allow-list named |
-| `python3 -m agent.gate show dev-stale-cache-01-live-06` | exit `0`, grounded proposal |
+| `python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06` | exit `0`, grounded proposal |
 | `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds` |
 
 No network, no API key, no daemon, no model. Steps 7 onward in §3 were not attempted from the
 clone.
+
+**The gate row went through `scripts/gate_sandbox.py`, and that is now the rule.** `agent.gate
+show` appends to `evidence/approvals/gate-log.jsonl`, which is submitted evidence; a verification
+pass that runs it leaves entries indistinguishable from a person reviewing a proposal. Seven such
+entries are already in the log from 2026-12-19 and are annotated rather than deleted (C-025). The
+sandbox runs the same gate against a throwaway copy, returns the gate's own exit code, and checks
+by sha256 that the real log did not move. `tests/test_gate_log_integrity.py` fails the suite if it
+ever does.
+
+If you are reviewing a real proposal rather than checking that the gate works, run
+`python3 -m agent.gate` against the real tree. Writing to the log is then exactly what you want.

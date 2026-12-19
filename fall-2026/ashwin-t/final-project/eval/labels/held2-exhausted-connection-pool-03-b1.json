@@ -4,8 +4,8 @@
   "scenario_id": "exhausted-connection-pool-03",
   "arm": "agent",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T20:05:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -68,9 +68,9 @@
           "content": "{\"ts\": \"2026-11-23T09:03:45Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"update cart set updated_at = now() where id = ?\", \"duration_ms\": 39}}"
         }
       ],
-      "support_label": null,
-      "rule_applied": null,
-      "note": null
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "Active connections increased from 1 to 4 while idle connections decreased from 9 to 6. The change is directly observable, but none of the cited records establishes when the failure occurred."
     }
   ],
   "diagnosis_text": "HikariPool stats change indicates a potential database connection issue.",

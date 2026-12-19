@@ -1707,8 +1707,50 @@ possible. A heuristic that fires on correct human conduct is worse than a hand-w
 says who wrote what.
 
 **Rejected alternative: re-point the evidence tree at a scratch copy and rerun.** It would have
-prevented this, and it is what should have happened. It does not help now: the entries exist. It
-is written down in `STRANGER-RUN.md` so the next person runs the walkthrough against a copy.
+prevented this, and it is what should have happened. It does not undo the seven entries, which
+exist. It is now the rule for everything after them — see below.
+
+### The rule from here on, and what enforces it
+
+Ashwin, 2026-12-19, ruling on this finding:
+
+> "Preserve them with their provenance annotations. All future automated walkthroughs must operate
+> on isolated temporary copies of the evidence tree. Do not allow automated verification to modify
+> the submission's original audit history again."
+
+A rule written in a document is not enforcement, and the seven entries are what a documented
+convention is worth. Two things were added, neither of them frozen:
+
+**`scripts/gate_sandbox.py`** — how automated verification runs the gate from now on. It exploits
+the same fact that made the contamination possible. `PROJECT_ROOT` is
+`dirname(dirname(abspath(agent/gate.py)))`, so a temporary directory holding a *symlink* to
+`agent/` and a real writable copy of `evidence/runs/<run_id>` and `evidence/approvals/` makes
+`PROJECT_ROOT` resolve to the temporary directory. The gate behaves normally and logs normally,
+into the copy. The code is symlinked rather than copied deliberately: a copy could drift from the
+frozen original, and then the sandbox would be verifying something other than what ships. It
+exits with the gate's own CONTRACT 3.5 code, so it is a drop-in wherever a script checked exit
+codes — and with `5`, outside the contract's range, if the real log changed anyway, which it
+checks by sha256 on the way out. One run costs 59 ms.
+
+**`tests/test_gate_log_integrity.py`** — nine tests, three groups.
+`TheCommittedLogIsUnchanged` pins the entry count, the sha256 of the whole log, and separately the
+sha256 of entries 1–23, the prefix that predates this finding. The prefix hash is not a constant
+to update: append-only means a new entry lands at the end and leaves it alone, so if it moves,
+something rewrote history. `TheProvenanceFileIsHonest` asserts every entry the annotation excuses
+is really in the log, that each one says why in plain words, that **no `approve` is ever excused**,
+and that the log still holds exactly one. `TheSandboxWritesNowhereReal` runs the real script
+against the real gate and asserts the real log is byte-identical afterwards — the enforcement is
+tested rather than trusted — and a second test checks a sandboxed refusal still refuses, so the
+sandbox cannot make the README's exit-code table pass by swallowing codes.
+
+The tripwire can be silenced by editing a constant, and that is fine. What it buys is that
+silencing becomes a deliberate line in a diff that a reviewer sees, instead of seven entries
+nobody noticed for a day. Its failure message says what to do in both cases: if a person really
+did grant or get refused an approval at a terminal, update the constants and say who and when; if
+a script did it, do **not** delete the entries, annotate them and switch the script to the sandbox.
+
+A person reviewing a real proposal should still run the real `python3 -m agent.gate` against the
+real tree. That is what the log is for. The rule is narrow and it is about verification.
 
 ### What this costs the packet
 
