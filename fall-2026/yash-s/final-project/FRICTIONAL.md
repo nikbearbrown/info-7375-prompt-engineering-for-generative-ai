@@ -187,4 +187,9 @@ The held-out datasets were not accessed during development tuning. The final hel
 
 | # | My prediction | What happened | Evidence |
 |---|---|---|---|
-| | | | |
+| 2a | About 5–8 keep labels of 30 | 0 keep: 23 drop and 7 needs_advice | [heldout.json](evaluation/results/heldout.json) |
+| 2b | 2–3 misses, 2–4 wrong keeps | 0 measurable misses because no posting was labeled keep; 2 wrong keeps (B-19, B-29) | [heldout.json](evaluation/results/heldout.json) |
+| 2c | Development 5–10 percentage points better | Development agreement: 10 of 10 (100%); held-out agreement: 21 of 30 (70%), a 30-point difference. The sets have different label distributions | [heldout.json](evaluation/results/heldout.json) |
+| 2d | Every decision has a reason | All 30 held-out decisions have a recorded reason and evidence | [heldout.json](evaluation/results/heldout.json) |
+| 3a | 20–30% handled incorrectly by JS5 patterns | 15 of 20 variants (75%) were incorrect: 7 of 10 development and 8 of 10 held-out | [rewording-dev-20261219T041721Z.json](evaluation/results/rewording-dev-20261219T041721Z.json), [rewording-heldout.json](evaluation/results/rewording-heldout.json) |
+| 3b | 10–15% of held-out variants still incorrect after tuning | 7 of 10 (70%) remained incorrect after development tuning | [rewording-heldout.json](evaluation/results/rewording-heldout.json) |
