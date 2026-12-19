@@ -170,6 +170,18 @@ Seven mismatches (RD01–RD05, RD08 and RD09) motivated targeted changes to the 
 
 The held-out datasets were not accessed during development tuning. The final held-out evaluation will be performed only after the tuning changes are committed.
 
+### 2026-12-19: My D5 human judgment
+
+I reviewed the three historical keyword-only cases, H16–H18, using the full posting descriptions, the agent's recorded reasons and the supporting evidence in [evaluation/d5-evidence.md](evaluation/d5-evidence.md).
+
+- **H16: Partial.** The agent correctly skipped the documentation leadership role and recorded "no matching role" and the seniority exclusion. However, it did not explicitly explain why references to LLMs and AI agents were insufficient to make this an AI engineering position.
+- **H17: Partial.** The agent correctly skipped the client-partner sales position, identifying a role mismatch and a location outside the US. However, the recorded reason did not specifically explain why the AI-related keyword match was incidental to the job's main responsibilities.
+- **H18: Not demonstrated as a keyword-only test.** The agent correctly skipped the engineering manager position because of seniority, role mismatch and experience requirements. However, the rules found no matching topics or skills, so this case does not demonstrate that the agent can reject a posting despite matching technical keywords.
+
+**My overall judgment:** All three postings were correctly skipped and had recorded reasons with evidence. However, the explanations do not fully demonstrate why keyword overlap is insufficient, and H18 lacks detected keyword overlap. Therefore, I consider D5 only partially satisfied rather than fully demonstrated.
+
+I am keeping this limitation visible instead of changing the rules or the earlier evaluation results after seeing the evidence.
+
 ### 2026-12-__: Work completed and decisions made
 
 - **I tried / expected:**
