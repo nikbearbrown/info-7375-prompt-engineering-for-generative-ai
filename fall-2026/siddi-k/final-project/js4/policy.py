@@ -36,15 +36,20 @@ class Refused(Exception):
     """Never allowed."""
 
 
+def log_refusal(action: str, target, reason: str) -> None:
+    """One JSON line in the refusal log: time, action, target, reason."""
+    log = Path(REFUSALS)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "action": action,
+                            "target": str(target), "reason": reason}, ensure_ascii=False) + "\n")
+
+
 def _refuse(action: str, target, reason: str):
-    """Log the refusal (one JSON line: time, action, target, reason), then raise. The log is written before the
-    exception exists, so a caller that swallows Refused cannot hide the attempt."""
+    """Log the refusal, then raise. The log is written before the exception exists, so a caller that swallows
+    Refused cannot hide the attempt."""
     try:
-        log = Path(REFUSALS)
-        log.parent.mkdir(parents=True, exist_ok=True)
-        with open(log, "a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "action": action,
-                                "target": str(target), "reason": reason}, ensure_ascii=False) + "\n")
+        log_refusal(action, target, reason)
     finally:
         raise Refused(reason)
 

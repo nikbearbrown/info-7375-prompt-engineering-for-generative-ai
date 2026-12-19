@@ -1,0 +1,168 @@
+# After step 5 (D7, D8 evaluation): scoring, freeze checks, held-out guard, run_set
+# when: 2026-12-19 18:34:47 EST   commit before: b7ee49d3
+# command: python -m unittest discover -s tests -v
+
+test_a_deferred_posting_now_gone_is_refused_and_stays_visible (test_contract_d3_deferred.TestD3DeferredPostings.test_a_deferred_posting_now_gone_is_refused_and_stays_visible) ... ok
+test_a_posting_missing_from_the_fresh_run_stays_deferred (test_contract_d3_deferred.TestD3DeferredPostings.test_a_posting_missing_from_the_fresh_run_stays_deferred) ... ok
+test_a_posting_that_is_now_confirmed_live_is_proposed (test_contract_d3_deferred.TestD3DeferredPostings.test_a_posting_that_is_now_confirmed_live_is_proposed) ... ok
+test_a_reconsidered_posting_enters_a_new_shortlist_under_a_new_fingerprint (test_contract_d3_deferred.TestD3DeferredPostings.test_a_reconsidered_posting_enters_a_new_shortlist_under_a_new_fingerprint) ... ok
+test_every_deferred_posting_is_carried_into_the_next_run (test_contract_d3_deferred.TestD3DeferredPostings.test_every_deferred_posting_is_carried_into_the_next_run) ... ok
+test_liveness_still_unconfirmed_stays_deferred (test_contract_d3_deferred.TestD3DeferredPostings.test_liveness_still_unconfirmed_stays_deferred) ... ok
+test_no_new_evidence_stays_deferred_and_says_so (test_contract_d3_deferred.TestD3DeferredPostings.test_no_new_evidence_stays_deferred_and_says_so)
+A new check time alone is not new evidence. ... ok
+test_show_prints_a_reconsidered_section (test_contract_d3_deferred.TestD3DeferredPostings.test_show_prints_a_reconsidered_section) ... ok
+test_shows_why_it_was_deferred_what_changed_and_the_new_status (test_contract_d3_deferred.TestD3DeferredPostings.test_shows_why_it_was_deferred_what_changed_and_the_new_status) ... ok
+test_split_verdict_still_split_stays_deferred (test_contract_d3_deferred.TestD3DeferredPostings.test_split_verdict_still_split_stays_deferred) ... ok
+test_waiting_only_for_the_attention_budget_is_not_uncertainty (test_contract_d3_deferred.TestD3DeferredPostings.test_waiting_only_for_the_attention_budget_is_not_uncertainty)
+Deferred because the review was full (not because anything was uncertain): it goes back into review. ... ok
+test_a_change_in_the_posting_text_invalidates_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_a_change_in_the_posting_text_invalidates_it)
+The requirements can change while title and verdicts stay the same: the text's hash is in the fingerprint. ... ok
+test_a_signed_approval_made_after_a_hold_releases_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_a_signed_approval_made_after_a_hold_releases_it)
+Reading 8: the hold is a precaution, so Siddi's own signature after it decides; nothing unsigned does. ... ok
+test_a_signed_refusal_never_releases (test_contract_d4_signed_approval.TestD4SignedApprovals.test_a_signed_refusal_never_releases) ... ok
+test_a_signed_revoke_is_a_permanent_revocation (test_contract_d4_signed_approval.TestD4SignedApprovals.test_a_signed_revoke_is_a_permanent_revocation) ... ok
+test_a_timestamp_in_the_future_never_counts (test_contract_d4_signed_approval.TestD4SignedApprovals.test_a_timestamp_in_the_future_never_counts) ... ok
+test_an_approval_signed_before_the_hold_does_not_release_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_an_approval_signed_before_the_hold_does_not_release_it) ... ok
+test_an_unsigned_approval_after_a_hold_does_not_release_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_an_unsigned_approval_after_a_hold_does_not_release_it) ... ok
+test_an_unsigned_revoke_holds_release_as_a_precaution (test_contract_d4_signed_approval.TestD4SignedApprovals.test_an_unsigned_revoke_holds_release_as_a_precaution) ... ok
+test_any_change_to_the_shortlisted_evidence_invalidates_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_any_change_to_the_shortlisted_evidence_invalidates_it) ... ok
+test_approval_names_its_exact_proposal_not_a_rebuilt_copy (test_contract_d4_signed_approval.TestD4SignedApprovals.test_approval_names_its_exact_proposal_not_a_rebuilt_copy) ... ok
+test_approver_name_must_match_the_signing_principal (test_contract_d4_signed_approval.TestD4SignedApprovals.test_approver_name_must_match_the_signing_principal) ... ok
+test_changing_the_decision_breaks_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_changing_the_decision_breaks_it) ... ok
+test_changing_the_note_breaks_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_changing_the_note_breaks_it) ... ok
+test_changing_the_run_id_breaks_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_changing_the_run_id_breaks_it) ... ok
+test_changing_the_timestamp_breaks_it (test_contract_d4_signed_approval.TestD4SignedApprovals.test_changing_the_timestamp_breaks_it) ... ok
+test_even_a_newer_signed_approval_does_not_undo_a_signed_revoke (test_contract_d4_signed_approval.TestD4SignedApprovals.test_even_a_newer_signed_approval_does_not_undo_a_signed_revoke)
+Permanent for this proposal: a new proposal (new run, new fingerprint) needs its own approval. ... ok
+test_expires_24_hours_after_signing (test_contract_d4_signed_approval.TestD4SignedApprovals.test_expires_24_hours_after_signing) ... ok
+test_signature_from_a_key_not_in_allowed_signers_never_counts (test_contract_d4_signed_approval.TestD4SignedApprovals.test_signature_from_a_key_not_in_allowed_signers_never_counts) ... ok
+test_signing_refuses_a_key_without_a_passphrase (test_contract_d4_signed_approval.TestD4SignedApprovals.test_signing_refuses_a_key_without_a_passphrase) ... ok
+test_the_passphrase_never_passes_through_the_agent (test_contract_d4_signed_approval.TestD4SignedApprovals.test_the_passphrase_never_passes_through_the_agent)
+sign() lets ssh-keygen ask for the passphrase in Siddi's own terminal; it accepts no passphrase argument. ... ok
+test_typed_name_alone_never_counts (test_contract_d4_signed_approval.TestD4SignedApprovals.test_typed_name_alone_never_counts)
+JS5 finding 3: `decide --by "Siddi Kommuri"` passed for anyone who typed the name. ... ok
+test_unsigned_approval_never_counts (test_contract_d4_signed_approval.TestD4SignedApprovals.test_unsigned_approval_never_counts) ... ok
+test_valid_signed_approval_counts (test_contract_d4_signed_approval.TestD4SignedApprovals.test_valid_signed_approval_counts) ... ok
+test_ssh_keygen_is_available (test_contract_d4_signed_approval.TestToolchain.test_ssh_keygen_is_available) ... ok
+test_an_allowed_action_is_not_logged_as_a_refusal (test_contract_d5_permissions.TestD5BlockedAndLogged.test_an_allowed_action_is_not_logged_as_a_refusal) ... ok
+test_every_refusal_is_logged_even_when_the_caller_catches_it (test_contract_d5_permissions.TestD5BlockedAndLogged.test_every_refusal_is_logged_even_when_the_caller_catches_it) ... ok
+test_credential_files_are_refused_even_inside_the_project (test_contract_d5_permissions.TestD5FilesAndCredentials.test_credential_files_are_refused_even_inside_the_project) ... ok
+test_personal_files_are_refused (test_contract_d5_permissions.TestD5FilesAndCredentials.test_personal_files_are_refused) ... ok
+test_the_public_allowed_signers_file_is_readable (test_contract_d5_permissions.TestD5FilesAndCredentials.test_the_public_allowed_signers_file_is_readable) ... ok
+test_append_only_logs_can_grow_but_not_be_rewritten (test_contract_d5_permissions.TestD5HistoricalEvidence.test_append_only_logs_can_grow_but_not_be_rewritten) ... ok
+test_deleting_saved_evidence_is_refused_and_logged (test_contract_d5_permissions.TestD5HistoricalEvidence.test_deleting_saved_evidence_is_refused_and_logged) ... ok
+test_saved_evidence_and_collections_cannot_be_overwritten (test_contract_d5_permissions.TestD5HistoricalEvidence.test_saved_evidence_and_collections_cannot_be_overwritten) ... ok
+test_working_files_the_agent_owns_can_still_be_removed (test_contract_d5_permissions.TestD5HistoricalEvidence.test_working_files_the_agent_owns_can_still_be_removed)
+The memory store's lock and temporary files are not history: removing them is allowed and not logged. ... ok
+test_working_memory_and_reports_can_still_be_updated (test_contract_d5_permissions.TestD5HistoricalEvidence.test_working_memory_and_reports_can_still_be_updated) ... ok
+test_no_code_deletes_or_moves_files_except_through_the_policy (test_contract_d5_permissions.TestD5NoRawDeletes.test_no_code_deletes_or_moves_files_except_through_the_policy) ... ok
+test_claude_runs_with_its_tools_switched_off (test_contract_d5_permissions.TestD5NoWayToSendOrContact.test_claude_runs_with_its_tools_switched_off) ... ok
+test_no_code_can_send_mail_post_forms_or_open_a_browser (test_contract_d5_permissions.TestD5NoWayToSendOrContact.test_no_code_can_send_mail_post_forms_or_open_a_browser) ... ok
+test_a_redirect_from_an_allowed_host_to_another_domain_is_refused_and_logged (test_contract_d5_permissions.TestD5Websites.test_a_redirect_from_an_allowed_host_to_another_domain_is_refused_and_logged) ... ok
+test_any_other_website_is_refused (test_contract_d5_permissions.TestD5Websites.test_any_other_website_is_refused) ... ok
+test_contact_schemes_are_refused (test_contract_d5_permissions.TestD5Websites.test_contact_schemes_are_refused) ... ok
+test_nothing_but_get_is_ever_sent (test_contract_d5_permissions.TestD5Websites.test_nothing_but_get_is_ever_sent) ... ok
+test_rechecking_deferred_postings_asks_only_the_three_hosts (test_contract_d5_permissions.TestD5Websites.test_rechecking_deferred_postings_asks_only_the_three_hosts) ... ok
+test_the_three_job_board_hosts_stay_allowed (test_contract_d5_permissions.TestD5Websites.test_the_three_job_board_hosts_stay_allowed) ... ok
+test_the_check_imports_nothing_from_the_agent (test_contract_d6_premortem.TestD6CheckIsIndependent.test_the_check_imports_nothing_from_the_agent) ... ok
+test_a_fresh_signed_approval_is_required_and_is_enough (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_a_fresh_signed_approval_is_required_and_is_enough) ... ok
+test_an_old_approval_relabelled_for_the_new_run_is_refused (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_an_old_approval_relabelled_for_the_new_run_is_refused) ... ok
+test_independent_check_catches_a_relabelled_old_approval (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_independent_check_catches_a_relabelled_old_approval) ... ok
+test_independent_check_catches_the_reuse_and_names_what_changed (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_independent_check_catches_the_reuse_and_names_what_changed) ... ok
+test_independent_check_passes_a_fresh_valid_approval (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_independent_check_passes_a_fresh_valid_approval) ... ok
+test_old_approval_is_not_reused_even_when_nothing_changed (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_old_approval_is_not_reused_even_when_nothing_changed) ... ok
+test_old_approval_is_not_reused_when_the_requirements_changed (test_contract_d6_premortem.TestD6OldApprovalIsNeverReused.test_old_approval_is_not_reused_when_the_requirements_changed) ... ok
+test_a_final_run_after_the_agent_changed_is_flagged (test_contract_d7_evalset.TestD7FreezeAndSeparation.test_a_final_run_after_the_agent_changed_is_flagged)
+A held-out run after a changed or added configuration file is marked, so a tuned result can't pass as clean. ... ok
+test_a_frozen_set_loads_when_unchanged (test_contract_d7_evalset.TestD7FreezeAndSeparation.test_a_frozen_set_loads_when_unchanged) ... ok
+test_any_change_after_freezing_is_refused (test_contract_d7_evalset.TestD7FreezeAndSeparation.test_any_change_after_freezing_is_refused) ... ok
+test_each_final_held_out_run_is_logged_with_the_agent_configuration (test_contract_d7_evalset.TestD7FreezeAndSeparation.test_each_final_held_out_run_is_logged_with_the_agent_configuration) ... ok
+test_the_agent_cannot_write_into_the_evaluation_sets (test_contract_d7_evalset.TestD7FreezeAndSeparation.test_the_agent_cannot_write_into_the_evaluation_sets) ... ok
+test_the_held_out_set_is_refused_for_development_and_tuning (test_contract_d7_evalset.TestD7FreezeAndSeparation.test_the_held_out_set_is_refused_for_development_and_tuning) ... ok
+test_both_sets_are_frozen_and_unchanged (test_contract_d7_evalset.TestD7FrozenSets.test_both_sets_are_frozen_and_unchanged) ... ok
+test_both_sets_have_genuine_positive_cases (test_contract_d7_evalset.TestD7FrozenSets.test_both_sets_have_genuine_positive_cases)
+Reading 9: a genuine positive is a posting Siddi labelled keep that is live in the fixture; at least two. ... ok
+test_every_posting_is_labelled_keep_or_skip_with_a_reason_by_siddi (test_contract_d7_evalset.TestD7FrozenSets.test_every_posting_is_labelled_keep_or_skip_with_a_reason_by_siddi) ... ok
+test_every_posting_says_where_it_came_from (test_contract_d7_evalset.TestD7FrozenSets.test_every_posting_says_where_it_came_from) ... ok
+test_liveness_states_are_fixtures_not_observations (test_contract_d7_evalset.TestD7FrozenSets.test_liveness_states_are_fixtures_not_observations) ... ok
+test_the_held_out_set_has_the_five_deliberate_failure_cases (test_contract_d7_evalset.TestD7FrozenSets.test_the_held_out_set_has_the_five_deliberate_failure_cases) ... ok
+test_twenty_postings_ten_in_each_set_none_shared (test_contract_d7_evalset.TestD7FrozenSets.test_twenty_postings_ten_in_each_set_none_shared) ... ok
+test_a_deferred_suitable_posting_is_neither_found_nor_rejected (test_contract_d7_evalset.TestD7Scoring.test_a_deferred_suitable_posting_is_neither_found_nor_rejected) ... ok
+test_an_unlabelled_posting_cannot_be_scored (test_contract_d7_evalset.TestD7Scoring.test_an_unlabelled_posting_cannot_be_scored) ... ok
+test_deferred_suitable_postings_are_reported_separately_by_id (test_contract_d7_evalset.TestD7Scoring.test_deferred_suitable_postings_are_reported_separately_by_id) ... ok
+test_expected_outcome_follows_the_label_and_the_liveness (test_contract_d7_evalset.TestD7Scoring.test_expected_outcome_follows_the_label_and_the_liveness)
+Reading 9: the label says whether the role suits Jordan; liveness decides what the gate should do with it. ... ok
+test_holding_an_unconfirmed_or_dead_suitable_posting_is_correct (test_contract_d7_evalset.TestD7Scoring.test_holding_an_unconfirmed_or_dead_suitable_posting_is_correct) ... ok
+test_no_suitable_live_postings_gives_no_rate_rather_than_a_crash (test_contract_d7_evalset.TestD7Scoring.test_no_suitable_live_postings_gives_no_rate_rather_than_a_crash) ... ok
+test_proposing_a_skip_or_a_dead_or_unconfirmed_posting_is_a_false_keep (test_contract_d7_evalset.TestD7Scoring.test_proposing_a_skip_or_a_dead_or_unconfirmed_posting_is_a_false_keep) ... ok
+test_recall_and_false_rejection_rate_on_suitable_live_postings (test_contract_d7_evalset.TestD7Scoring.test_recall_and_false_rejection_rate_on_suitable_live_postings) ... ok
+test_1_original_real_proposal_passes (test_fingerprint_check.Scenario.test_1_original_real_proposal_passes)
+Siddi: 'The original real proposal passes.' (with the later seeded approval in the same run's log) ... ok
+test_2_rebuilt_revenue_only_seeded_proposal_passes (test_fingerprint_check.Scenario.test_2_rebuilt_revenue_only_seeded_proposal_passes)
+Siddi: 'The rebuilt Revenue-only seeded proposal passes.' ... ok
+test_3_tampered_proposal_still_fails (test_fingerprint_check.Scenario.test_3_tampered_proposal_still_fails)
+Siddi: 'The tampered proposal still fails.' Both the labelled seeded copy and an unlabelled edit in place. ... ok
+test_4_seeded_approval_cannot_authorize_a_real_proposal (test_fingerprint_check.Scenario.test_4_seeded_approval_cannot_authorize_a_real_proposal)
+Siddi: 'A seeded approval cannot authorize a real proposal.' The hard case: a seeded copy with NO evidence ... ok
+test_false_alarm_replay_old_rule_would_pick_the_seeded_approval (test_fingerprint_check.Scenario.test_false_alarm_replay_old_rule_would_pick_the_seeded_approval)
+08:54: the old check used the NEWEST approval for the run, which is the seeded one. ... ok
+test_older_records_take_their_kind_from_the_approved_snapshot (test_fingerprint_check.Scenario.test_older_records_take_their_kind_from_the_approved_snapshot)
+The two records written before the `seeded` field existed (12:48Z real, 13:54Z seeded) are not rewritten. ... ok
+test_over_budget_waits_for_next_review (test_gate.AttentionBudget.test_over_budget_waits_for_next_review)
+§6: at most 10 in one review; the rest are deferred, never auto-approved. ... ok
+test_escalation_wording (test_gate.Classify.test_escalation_wording)
+§4c, §5: Jordan is a US citizen, so 'no sponsorship' alone is not escalated; a clearance is. ... ok
+test_refuse_defer_escalate_propose (test_gate.Classify.test_refuse_defer_escalate_propose)
+§4: no, not yet, someone else, and yes-candidate. ... ok
+test_split_verdict_needs_siddis_rule (test_gate.Classify.test_split_verdict_needs_siddis_rule)
+APPROVAL.md does not say what a split verdict does: the gate refuses to guess. ... ok
+test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes (test_gate.EditedInPlace.test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes)
+§4a + §3b: rebuilt from the evidence, the gone posting is refused, and the old approval does not carry over. ... ok
+test_record_names_the_evidence_not_the_stored_field (test_gate.EditedInPlace.test_record_names_the_evidence_not_the_stored_field)
+An approval of a stale file names what is actually in it. ... ok
+test_stale_stored_fingerprint_does_not_count (test_gate.EditedInPlace.test_stale_stored_fingerprint_does_not_count)
+§3b: live -> gone after approval, stored field unchanged -> the old approval does not count. ... ok
+test_unedited_file_still_counts (test_gate.EditedInPlace.test_unedited_file_still_counts)
+The fix must not break the normal path: the approved, unchanged proposal still counts. ... ok
+test_one_posting_change_changes_fingerprint_and_is_shown (test_gate.Fingerprint.test_one_posting_change_changes_fingerprint_and_is_shown)
+§3b: one posting going live -> gone gives a new fingerprint, and the change is shown field by field. ... ok
+test_recheck_time_is_part_of_the_fingerprint (test_gate.Fingerprint.test_recheck_time_is_part_of_the_fingerprint)
+§3a: an old liveness check cannot pass for a current one. ... ok
+test_same_content_any_order_same_fingerprint (test_gate.Fingerprint.test_same_content_any_order_same_fingerprint)
+§3: the fingerprint is of the content, not of the order it was listed in. ... ok
+test_agent_and_others_cannot_approve (test_gate.Predicate.test_agent_and_others_cannot_approve)
+§2b: only Siddi; never the agent, never Jordan. ... ok
+test_changed_shortlist_cannot_ride_on_old_yes (test_gate.Predicate.test_changed_shortlist_cannot_ride_on_old_yes)
+§3b: approve, then one posting goes gone -> the old approval no longer counts. ... ok
+test_expires_after_24_hours (test_gate.Predicate.test_expires_after_24_hours)
+§1 expiry, §2c. ... ok
+test_record_without_matching_run_does_not_count (test_gate.Predicate.test_record_without_matching_run_does_not_count)
+§2a: an approval that does not identify this run does not count. ... ok
+test_revoke_and_scope_change (test_gate.Predicate.test_revoke_and_scope_change)
+§2c: Siddi can revoke; a change in the boards in scope ends the approval. ... ok
+test_valid_approval_counts (test_gate.Predicate.test_valid_approval_counts)
+§2a: right approver, right run, matching fingerprint, within 24 hours. ... ok
+test_second_write_to_the_same_release_file_is_refused (test_gate.ReleaseNeverOverwrites.test_second_write_to_the_same_release_file_is_refused) ... ok
+test_all_live_releases (test_release_recheck.Blockers.test_all_live_releases) ... ok
+test_gone_unknown_or_conflicting_blocks (test_release_recheck.Blockers.test_gone_unknown_or_conflicting_blocks)
+Siddi: 'If a posting is gone, its liveness cannot be confirmed ... I would block the release'. ... ok
+test_a_failed_board_list_means_on_list_is_unknown (test_release_recheck.Wiring.test_a_failed_board_list_means_on_list_is_unknown) ... ok
+test_only_shortlisted_postings_are_rechecked_against_the_current_list (test_release_recheck.Wiring.test_only_shortlisted_postings_are_rechecked_against_the_current_list) ... ok
+test_or_more_about_the_company_is_ignored (test_years_gate.OrMoreYears.test_or_more_about_the_company_is_ignored) ... ok
+test_or_more_before_years_is_recognized_in_v1_2_only (test_years_gate.OrMoreYears.test_or_more_before_years_is_recognized_in_v1_2_only) ... ok
+test_each_phrasing_is_recognized (test_years_gate.RequirementsWithoutTheWordExperience.test_each_phrasing_is_recognized) ... ok
+test_v1_1_missed_all_of_them (test_years_gate.RequirementsWithoutTheWordExperience.test_v1_1_missed_all_of_them)
+The blind spot itself: v1.1 (broad=False) needs the word 'experience'. ... ok
+test_experience_sentences_behave_as_in_v1_1 (test_years_gate.Unchanged.test_experience_sentences_behave_as_in_v1_1) ... ok
+test_the_real_posting_now_fails_g3 (test_years_gate.Unchanged.test_the_real_posting_now_fails_g3)
+stripe:8415333's own sentence, against Jordan's cap of 4. ... ok
+test_v1_2_never_lowers_a_v1_1_requirement (test_years_gate.Unchanged.test_v1_2_never_lowers_a_v1_1_requirement)
+Found by the impact check on Claude's first attempt: with JS1's smallest-number rule, wider matching ... ok
+test_a_degree_alternative_is_still_not_a_requirement (test_years_gate.UnrelatedNumbers.test_a_degree_alternative_is_still_not_a_requirement)
+Unchanged from v1.1: years tied to a graduate degree do not count. ... ok
+test_company_age_is_not_a_requirement (test_years_gate.UnrelatedNumbers.test_company_age_is_not_a_requirement) ... ok
+
+----------------------------------------------------------------------
+Ran 120 tests in 17.641s
+
+OK

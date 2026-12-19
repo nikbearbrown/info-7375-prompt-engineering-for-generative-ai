@@ -170,3 +170,31 @@ hurry, for the check that is supposed to be the trustworthy one.
 
 **Run after the fix:** D5 19 of 19 pass. The next full run is saved with step
 05.
+
+## 05 · 18:35 ET · evaluation (D7, D8)
+
+**Changed:**
+- `js5/evalset.py` gained:
+  - `expected_outcome` and `score`: found, incorrectly rejected, held for a
+    person (reported by ID), recall, false-rejection rate, false keeps
+  - `parse_labels` and `verify_frozen`
+  - `load_set`: refuses held-out except for "final", and logs that refusal;
+    each final load is appended to `evidence/evalset/heldout-runs.jsonl` with
+    the configuration hashes, flagged if anything changed since the first one
+  - `run_set`: rules, then a live Claude judgment (or a labelled replay of
+    saved ones), then the set's fixed liveness, then the gate; results are
+    created once under `evidence/evalset/`
+- JS5's `run()` is kept unchanged.
+- `js4/policy.py`: `log_refusal` split out of `_refuse`, so a refusal
+  that raises its own exception type can still be logged.
+
+**Run** `05-evaluation.txt`: **120 run, OK.** That is the 37 inherited JS5
+tests plus all 83 contract tests, including the checks on Siddi's real frozen
+sets.
+
+**Unexpected:** the first D7 run gave 4 errors because `Path` wasn't imported
+in the appended code. Fixed with one import line.
+
+**Not run:** `run_set` makes live Claude calls, and nothing in this step
+called it. The held-out set has not been loaded for a final run, and
+`evidence/evalset/heldout-runs.jsonl` doesn't exist.
