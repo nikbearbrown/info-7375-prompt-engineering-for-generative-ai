@@ -18,7 +18,7 @@ git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-gener
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/ethan-g/final-project
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python setup_data.py      # the public data, rebuilt and checked: "11 of 11 match"
+.venv/bin/python setup_data.py      # the public data, rebuilt and checked: "15 of 15 match"
 ./run_tests.sh                      # every test, no model calls
 ./run_demo.sh                       # the approved version 2 run replayed from its records, no model calls
 ```

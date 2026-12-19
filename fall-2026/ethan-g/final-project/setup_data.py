@@ -9,11 +9,13 @@ The data is never committed (CONTRACT.md section 15); its hashes are. This rebui
   4. data/heldout/<set>/                     version 1's three frozen sets (freeze_heldout.py)
   5. data/v2/                                version 2's development copies (build_v2.py)
   6. data/heldout-v2/<set>/                  version 2's three frozen sets (build_v2.py)
+  7. runs/<run>/exam/planted-<seed>/        each approved run's planted development copies, which its approval is
+                                             bound to (planted again from the run's committed plan with exam.plant)
 and compares every file's sha256 with results/2026-12-17-dev/data.json, results/2026-12-17-green-dev/data.json,
 eval/controlled-failure/clean-copy.json, heldout/MANIFEST.json, results/2026-12-18-v2-data/data.json and
-heldout/MANIFEST-v2.json. It never writes a manifest or a record, so it freezes nothing: freeze_heldout.py and
+heldout/MANIFEST-v2.json, and each approved run's copies with approved/<run>/approval.json. It never writes a manifest or a record, so it freezes nothing: freeze_heldout.py and
 build_v2.py refuse to run once their manifest exists, and this is how a fresh clone gets the same files instead.
-Anything already built and matching is left alone. Six months are downloaded (about 260 MB) the first time.
+Anything already built and matching is left alone. Six months are downloaded (about 270 MB) the first time.
 Exit code 0 only if every file matches.
 """
 import hashlib
@@ -75,6 +77,36 @@ def _json(rel):
     return json.loads((HERE / rel).read_text())
 
 
+def approved_planted():
+    """(run folder, seed, {file: sha256}) for each planted development copy an approval is bound to."""
+    for a in sorted((HERE / "approved").glob("*/approval.json")):
+        approval = json.loads(a.read_text())
+        run_dir = HERE / "runs" / approval["run_id"]
+        for key, want in sorted(approval["bound_to"]["data"].items()):
+            if key.startswith("dev_planted_"):
+                yield run_dir, int(key[len("dev_planted_"):]), want
+
+
+def plant_copies(run_dir, seed, folder):
+    """Plant the run's committed plan into the run's development copy, with the code the run used (exam.plant), and
+    copy into `folder` every file not already there. A file already there (the committed answer key) is never
+    replaced, so a difference is reported by compare(), not hidden."""
+    import shutil
+
+    import pandas as pd
+
+    from datasentry import exam
+    run_dir, folder = Path(run_dir), Path(folder)
+    state = json.loads((run_dir / "state.json").read_text())
+    plan = json.loads((run_dir / "exam" / "plan.json").read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        exam.plant(pd.read_parquet(HERE / state["dev_clean"]), plan, seed, Path(tmp))
+        folder.mkdir(parents=True, exist_ok=True)
+        for f in sorted(Path(tmp).iterdir()):
+            if not (folder / f.name).exists():
+                shutil.copyfile(f, folder / f.name)
+
+
 def run(out=print):
     import build_v2
     import freeze_heldout
@@ -106,6 +138,10 @@ def run(out=print):
     for s in build_v2.SETS:
         ok.append(ensure(f"version 2 frozen set {s['name']}", build_v2.OUT / s["name"], v2[s["name"]],
                          lambda s=s: build_v2.build_set(s, build_v2._raw_for(s), build_v2.OUT), out))
+    for run_dir, seed, want in approved_planted():
+        folder = run_dir / "exam" / f"planted-{seed}"
+        ok.append(ensure(f"approved run {run_dir.name}, planted copies for seed {seed}", folder, want,
+                         lambda r=run_dir, s=seed, f=folder: plant_copies(r, s, f), out))
     out(f"\n{sum(ok)} of {len(ok)} match their recorded hashes" + ("" if all(ok) else "; see FAIL above"))
     return all(ok)
 

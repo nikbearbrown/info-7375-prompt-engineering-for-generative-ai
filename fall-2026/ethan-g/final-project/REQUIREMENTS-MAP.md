@@ -37,7 +37,7 @@ One row per requirement of the final project. The last column names the exact fi
 
 | Requirement | Where it is met |
 |---|---|
-| Runs from a fresh clone, with exact commands and a toolchain list | README, "Setup" and "Running it"; `requirements.txt` (pinned); `setup_data.py` (rebuilds every data file and checks its sha256, 11 of 11 on this machine); `run_tests.sh`; `run_demo.sh`. Pending: the fresh-clone check |
+| Runs from a fresh clone, with exact commands and a toolchain list | README, "Setup" and "Running it"; `requirements.txt` (pinned); `setup_data.py` (rebuilds every data file and checks its sha256, 15 of 15, including the planted copies each approval is bound to); `run_tests.sh`; `run_demo.sh`. Fresh-clone check on Ethan's Mac, 2026-12-19: every step worked after one fix (see packet/07-evidence.md). Pending: a clone from GitHub after the push, and the stranger run |
 | Held-out cases set aside before tuning (development versus held-out) | `heldout/MANIFEST.json` (version 1, commit f6ae039f, before any development run), `heldout/MANIFEST-v2.json` (before any version 2 run); development on September 2026 only; `datasentry/score.py` refuses after-approval sets · tests/test_must_never.py `TestFebruaryAndGreenOnlyAfterApproval`, tests/test_v2_build.py `TestTheScorerGap` |
 | At least five deliberate failure cases | Seven, scripted with no model calls: `eval/failures/summary.json` (injection, held-out path, banned code, refused plan, budget, February before approval, changed after approval) · tests/test_failures.py; plus the live injection run `runs/2026-12-17_215136_injection-live` |
 | An honest statement of what the sample can and cannot show | CONTRACT.md section 16 ("What a pass does NOT prove"); README, "What did not run, or doesn't show" and "Known limits"; Ethan's audit note (pending) |
@@ -54,7 +54,7 @@ One row per requirement of the final project. The last column names the exact fi
 | Item | Where it is met |
 |---|---|
 | README.md (what it is, language, toolchain, exact commands, what ran, what did not, what changed since October) | README.md |
-| The code and tests | `datasentry/`, the top-level scripts, `tests/` (343 tests, `./run_tests.sh`) |
+| The code and tests | `datasentry/`, the top-level scripts, `tests/` (346 tests, `./run_tests.sh`) |
 | Saved evidence and raw outputs | `runs/` (every run, interrupted ones too), `approved/`, `eval/`, `results/` (including results/run-report.md) |
 | The recording: its link, filename and SHA-256 (the MP4 kept out of GitHub) | Pending: the README's "Demo" section; `*.mp4` is in `.gitignore` |
 | SOURCES.md (what I used, what I wrote, what Claude contributed, third-party licenses) | SOURCES.md |

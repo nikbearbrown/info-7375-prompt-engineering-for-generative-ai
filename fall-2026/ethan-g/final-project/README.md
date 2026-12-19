@@ -64,8 +64,8 @@ git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-gener
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/ethan-g/final-project
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python setup_data.py      # downloads six public TLC months (about 260 MB), rebuilds every data file
-                                    # and checks each against its committed sha256; it ends "11 of 11 match"
+.venv/bin/python setup_data.py      # downloads six public TLC months (about 270 MB), rebuilds every data file
+                                    # and checks each against its committed sha256; it ends "15 of 15 match"
 ```
 
 **About the data:**
@@ -80,7 +80,9 @@ python3.11 -m venv .venv
 **Without a Claude Code login** (no model calls):
 
 ```bash
-./run_tests.sh        # about a minute: the contract's rules, tools, loop, gate, scorer and must-never list
+./run_tests.sh        # about a minute: the contract's rules, tools, loop, gate, scorer and must-never list;
+                      # in a fresh clone it ends "OK (skipped=1)": one October-era comparison needs data/planted/,
+                      # which only plant_five.py makes
 ./run_demo.sh         # replays the approved version 2 run from its records, checks the approval still counts,
                       # and prints June's recorded result
 ```
