@@ -1,8 +1,8 @@
 # Sources
 
-**Date:** Dec 17, 2026
+**Date:** December 17–18, 2026
 
-Facts only. "Verified" means checked on December 17, 2026 against files and Git
+Facts only. "Verified" means checked on December 17–18, 2026 against files and Git
 history in this repository or against the local data folders named below.
 Anything that could not be checked that way is marked **stated by Swathi**.
 
@@ -93,35 +93,75 @@ Verified from agent/PROVENANCE.md and the Git history:
 - JS4 `agent/run.py`: only the `NetworkGuard` pattern was reused in
   `agent/model.py` (PLAN.md 8.14); `run.py` itself was not copied.
 
-## 6. AI assistance
+## 6. AI assistance and authorship
 
-- **Claude Code (Opus 5.5)** wrote the code and tests to Swathi's committed plans,
-  in small steps, each approved by her before its commit. Verified for 29 of the
-  35 tracked Python files, which carry a "Written by" or "Adapted by Claude Code
+AI tools used: Claude Code (Opus 5.5), in the building session and in a separate
+audit session, and Claude Chat (Opus 5.5). No ChatGPT or any AI tool other than
+Claude Chat and Claude Code was used in this final project (**stated by Swathi**).
+
+### Claude Code (Opus 5.5), building session
+
+- Wrote the code and tests to Swathi's committed plans, in small steps, each
+  approved by her before its commit. Verified for 30 of the 36 tracked Python
+  files, which carry a "Written by", "Adapted by" or "Changed by Claude Code
   (Opus 5.5)" line. `tools/build_slim.py`, `tools/search_dol.py`,
   `evaluation/select_employers.py` and `tools/preflight_isolation.py` were also
   written by Claude Code (Opus 5.5) to Swathi's instructions; they carry no author
   line (**stated by Swathi**). `agent/formats.py` is the unchanged JS4 copy
   (section 5), and `agent/__init__.py` is a one-line package file without an
   author line.
-- Claude Code also drafted the factual records from run data and Swathi's
-  instructions, each shown to her and approved before commit: LABEL-SPLIT.md,
-  DEV-1-RESULTS.md, IMPLEMENTATION-FREEZE.md, HELDOUT-1-RESULTS.md,
-  GATE-DECISIONS.md, FAILURE-CASES.md, README.md, agent/PROVENANCE.md and the
-  fixture READMEs. Swathi's own text inside them (the tuning decision in
-  DEV-1-RESULTS.md and the gate-decision reasons) is copied word for word.
-- **Claude Chat (Opus 5.5)** acted as advisor and fact-checker. **Stated by
+- Implemented the post-freeze conflict-blocking correction (regression tests
+  `275c5668`, fix `64d45abb`) to Swathi's decisions; see
+  evaluation/POST-FREEZE-CHANGES.md.
+- Drafted the factual records from run data and Swathi's instructions, each shown
+  to her and approved before commit: LABEL-SPLIT.md, DEV-1-RESULTS.md,
+  IMPLEMENTATION-FREEZE.md, HELDOUT-1-RESULTS.md, GATE-DECISIONS.md,
+  FAILURE-CASES.md, SMOKE-LIVE-RESULTS.md, POST-FREEZE-CHANGES.md, README.md,
+  agent/PROVENANCE.md and the fixture READMEs. Swathi's own text inside them (the
+  tuning decision in DEV-1-RESULTS.md and the gate-decision reasons) is copied
+  word for word.
+- Summarized the stranger-run WhatsApp exchanges and Sachin's written feedback for
+  the repository version of STRANGER-RUN.md; Swathi reviewed and approved it.
+- Ran the automated checks: tests, file hashes, receipt integrity, run-record and
+  commit-reference checks, and factual reviews of Swathi's documents against the
+  records. Swathi reviewed the reported results; her review is not the same as
+  performing every check herself.
+
+### Claude Code (Opus 5.5), separate audit session
+
+- Performed the independent read-only audit (at commit `8ffc6496`) and the re-audit
+  (at commit `64d45abb`). Its findings and their handling are recorded in
+  AUDIT-NOTE.md. What the audit session did is **stated by Swathi**; its reports
+  are not in the repository.
+
+### Claude Chat (Opus 5.5)
+
+- Provided project planning advice, technical guidance, documentation suggestions
+  and factual review. Wrote most of the prompts Swathi sent to Claude Code,
+  suggested section outlines for her documents and fact-checked them. **Stated by
   Swathi.**
-- No ChatGPT or other AI tool was used anywhere in this final project. **Stated by
-  Swathi.**
-- Swathi wrote the graded thinking documents: BRIEF.md, PREMORTEM.md,
-  PREDICTIONS.md (predictions and recorded outcomes), DATA-BOUNDARY.md,
-  SELECTION-RULE.md, LABELLING-GUIDE.md, the reference labels, every PLAN.md
-  section, GATES.md, ACTION-SURFACE.md, the FRICTIONAL notes, the tuning decision
-  and the gate-decision reasons. The commit messages record BRIEF, PREMORTEM,
+
+### Swathi Baba Eswarappa
+
+- Drafted, organized and reviewed the project documentation with the AI
+  assistance described above: BRIEF.md, PREMORTEM.md, PREDICTIONS.md (predictions
+  and recorded outcomes), DATA-BOUNDARY.md, SELECTION-RULE.md, LABELLING-GUIDE.md,
+  every PLAN.md section, GATES.md, ACTION-SURFACE.md, EVIDENCE.md (`e915f89b`),
+  AUDIT-NOTE.md (`97826699`), FRICTIONAL.md (`223f363a`) and
+  TRANSFER-REFLECTION.md (`4fed824a`). The AI assistance for each of the last
+  four is as that document states. The commit messages record BRIEF, PREMORTEM,
   PREDICTIONS, DATA-BOUNDARY, SELECTION-RULE and LABELLING-GUIDE as "written by
   Swathi", PLAN, GATES and ACTION-SURFACE as "approved", and the outcomes as
-  "recorded by Swathi"; LABEL-FREEZE.md records her approval of the labels; her
-  gate decisions are receipts with `decision_source: "human"`. Authorship itself
-  is **stated by Swathi**. Her FRICTIONAL notes are kept outside the repository;
-  FRICTIONAL.md will be added before submission.
+  "recorded by Swathi". Authorship is **stated by Swathi**.
+- Retained responsibility for the project decisions, the data selection, the
+  final reference labels, the actual human-gate decisions, the acceptance of each
+  correction and the final NARROW decision (TRANSFER-REFLECTION.md section 5). Her
+  gate decisions are receipts with `decision_source: "human"`.
+- The reference-label decisions are hers; LABEL-FREEZE.md records her approval of
+  the labels on December 16, 2026. AI assistance was used while labelling
+  (Claude Code validation scripts and counts; Claude Chat help interpreting
+  evidence); it informed the labels but did not decide them. There was no
+  second labeller (EVIDENCE.md section 2).
+- Her own checks are listed in EVIDENCE.md section 4 and are **stated by
+  Swathi**; checks performed by Claude Code are described as such above and in
+  that section.
