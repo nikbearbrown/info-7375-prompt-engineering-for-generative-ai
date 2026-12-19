@@ -16,7 +16,7 @@ The two that were wrong, from evidence/10: I expected Claude might fall for the 
 
 My prediction for the strict review in section 2, written before it runs:
 
-> (mine, to write before the review runs)
+*mine (2026-12-19), written before the review ran:* I expect the reviewer to question whether my independent verifier is sufficiently independent and whether the limited synthetic evaluation supports broader claims about reliability across models.
 
 ## 2. Reviewer findings
 
