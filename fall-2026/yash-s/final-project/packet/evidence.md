@@ -14,7 +14,7 @@
 
 | Check | Command | Observed on 2026-12-18 | Saved? |
 |---|---|---|---|
-| The test suite, network blocked | `python3 -B -m unittest discover -s tests` | 212 tests, OK, on Python 3.9.6 and 3.13.5. In a sparse clone without the JS folders: 204 run, 8 skipped. Again with the tuned patterns: 212 OK on both | Printed |
+| The test suite, network blocked | `python3 -B -m unittest discover -s tests` | 212 tests, OK, on Python 3.9.6 and 3.13.5 (2026-12-18). In a sparse clone without the JS folders: 204 run, 8 skipped (2026-12-18). Again with the tuned patterns: 212 OK on both. On 2026-12-19, after the card-page fix and its regression test: 213 OK on both | Printed |
 | Planted wrong versions | `python3 -B wrong_versions.py` | 107 of 107 caught, each by at least one failed assertion; 1 of 1 known gap still open (GAP15); 0 blocked network attempts; exit 0. Again with the tuned patterns (`04610dd0`): the same result | Printed |
 | Deliberate failure cases D1–D5 ([EVALUATION-DESIGN.md §4](../evaluation/EVALUATION-DESIGN.md)) | `python3 -B evaluation/failure_cases.py` | D1–D4 met; D5 waits for my judgment. None of the 26 postings used is in the evaluation pool. Three runs (Python 3.9.6 and 3.13.5) gave identical results | [failure-cases-20261218T070659Z.json](../evaluation/results/failure-cases-20261218T070659Z.json) |
 | The 10 new development cases (HISTORICAL postings; my finalized labels, `bb84b5d1`) | `python3 -B evaluation/evaluate.py --set dev` | Before the tuning and after it: 10 of 10 agree. All 10 are labeled drop and all 10 were skipped; misses 0 of 0 labeled keep; wrong keeps 0; reasons with evidence 10 of 10. With no keep label, this set cannot show a miss | Before: [dev-20261219T041720Z.json](../evaluation/results/dev-20261219T041720Z.json); after: [dev-20261219T044217Z.json](../evaluation/results/dev-20261219T044217Z.json) |
@@ -25,6 +25,7 @@
 | **My 10 held-out rewording variants, once** (a SYNTHETIC base posting; sealed in `1f582733`, unsealed in `113243cf`) | `python3 -B evaluation/rewording.py run --split heldout` | JS5's patterns: 2 of 10 agree. The tuned patterns: **3 of 10**. Only RH08 changed (export control, expected skip: escalate → skip). Still wrong: RH01 and RH02 (no sponsorship; expected escalate, got none), RH03 and RH04 (citizenship required; expected skip, got none), RH06 and RH07 (clearance eligibility; expected escalate, got none), RH09 (export control; expected escalate, got none) | [rewording-heldout.json](../evaluation/results/rewording-heldout.json) |
 | The evaluation pool | `python3 -B evaluation/build_pool.py` | 1,622 postings, 1,090 removed, 532 left: S1 8, S2 187, S3 337 | Printed |
 | One offline run of the agent (SIMULATED), in a scratch copy of the folder | `python3 -B agent.py --offline --run-id cf-1` | 76 evaluated: 36 proposed (10 in batch 1, 26 deferred by the attention budget), 39 skipped, 1 escalated; nothing approved | Printed |
+| **The controlled failure** ([pre-mortem.md, Results](pre-mortem.md#results)), in this folder, SIMULATED, 2026-12-19 05:16 UTC | The procedure in [pre-mortem.md](pre-mortem.md); `independent_check.py snapshot` and `check` | The approval was refused with `card_changed`. The independent check exited 1 (the raw file's SHA-256 no longer matched the one in the card shown), and 0 after the raw file was restored; the card hash was the same before and after; no decision or shortlist file was written by the refused approval. My recovery decision: `needs_advice` (05:30 UTC), [decisions/prop-cf-1/1.json](../simulated/decisions/prop-cf-1/1.json), bound to the same card hash; no shortlist file | [transcript.txt](../simulated/controlled-failure/transcript.txt), [check-after-trigger.json](../simulated/controlled-failure/check-after-trigger.json), [check-after-restore.json](../simulated/controlled-failure/check-after-restore.json), [gate-log.jsonl](../simulated/logs/gate-log.jsonl) |
 | The review page's forms in a real browser: headless Chrome 159, scratch script, SYNTHETIC project | Not part of the repository ([README, Known limitations](../README.md#known-limitations-on-2026-12-18)) | Before the Referrer-Policy fix: approve, refuse, revoke and pause from the page refused (`Origin: null`). After: all four recorded; the same form posted from another local port or a `data:` page refused (`bad_origin`) | Printed |
 
 **Which code each result used.** Every result file records the SHA-256 of `proposal.py`. The three "before" files were computed at 04:17 UTC on 2026-12-19 (20:17 PT on 2026-12-18) with the pre-tuning file (`11f0b783fe9e`, as committed in `7f35e895`). They were committed after the tuning commit `04610dd0`, so git's order alone does not show that they came first; the recorded hash does. The "after" files record the tuned file (`b41d755e27d9`).
@@ -40,8 +41,9 @@
 | What | Recorded where |
 |---|---|
 | My judgment of D5: whether each recorded reason explains why keyword overlap is insufficient (H16–H18) | Not recorded yet |
+| My recovery decision on the controlled-failure card (`anthropic:4613568008`, SIMULATED) | `needs_advice`, 2026-12-19 05:30 UTC, with my reason ([pre-mortem.md, Results](pre-mortem.md#results)) |
 | A real decision at the gate | None made yet |
 
 ## 5. Not run yet
 
-The controlled failure ([pre-mortem.md](pre-mortem.md)), the supervised live run, the independent review, and the stranger run.
+The supervised live run, the independent review, and the stranger run.

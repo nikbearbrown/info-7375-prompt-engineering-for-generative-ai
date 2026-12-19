@@ -1,0 +1,51 @@
+[2026-12-19T05:16:34Z] STEP 1: $ python3 -B agent.py --offline --run-id cf-1   (sandboxed: no outbound network)
+FINISHED  run cf-1  requests 2 of 14
+proposal: simulated/proposals/prop-cf-1.json  fingerprint 88a66a7ae7c0
+counts: {"evaluated": 76, "proposed": 36, "proposed_confirmed": 0, "proposed_review": 36, "in_batch_1": 10, "deferred": 26, "skipped": 39, "escalated": 1}
+Nothing was approved. Review the proposal in the review page: python3 -B server.py --offline
+(exit 0)
+[2026-12-19T05:16:35Z] proposal prop-cf-1 | batch 1 = 10 items | chosen: the first Anthropic item in batch 1: anthropic:4613568008
+[2026-12-19T05:16:35Z] review server started: server.py --offline --port 51094 (sandboxed: no outbound network)
+[2026-12-19T05:16:37Z] browser: Chrome/159.0.8154.108 (headless, throwaway profile)
+[2026-12-19T05:16:37Z] STEP 2: open the card page in the browser: /card?proposal_id=prop-cf-1&key=anthropic%3A4613568008
+[2026-12-19T05:16:37Z] card shown and saved: simulated/cards/prop-cf-1/d40f5261ea2979e9c08c6cbd5161d4738ec4998a4b69236f9b2926b01d175e75.json | the page shows hash d40f5261ea29 -> True | title: Research Engineer, Machine Learning (Reinforcement Learning) 
+[2026-12-19T05:16:37Z] STEP 3: before the trigger
+[2026-12-19T05:16:37Z] $ python3 -B independent_check.py snapshot --card simulated/cards/prop-cf-1/d40f5261ea2979e9c08c6cbd5161d4738ec4998a4b69236f9b2926b01d175e75.json --out local-only/cf-before.json
+snapshot written: local-only/cf-before.json
+raw file copied to: local-only/cf-before-raw.json
+raw SHA-256: 1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661
+(exit 0)
+[2026-12-19T05:16:37Z] STEP 4: the trigger: one visible character of this posting's title, in the raw listing file
+[2026-12-19T05:16:37Z] changed byte 317641 of runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json: 'R' -> 'X'; title now: Xesearch Engineer, Machine Learning (Reinforcement Learning)  | everything else in the file is unchanged (checked by parsing)
+[2026-12-19T05:16:37Z] STEP 5: submit approve on the SAME card page (not reloaded), with a written reason
+[2026-12-19T05:16:37Z] the page answered: Result: refused Reason code: card_changed the card rebuilt from the files on disk now differs from the card shown Every failing condition (C6.4 order): card_cha
+[2026-12-19T05:16:37Z] STEP 6: the independent check
+[2026-12-19T05:16:37Z] $ python3 -B independent_check.py check --card simulated/cards/prop-cf-1/d40f5261ea2979e9c08c6cbd5161d4738ec4998a4b69236f9b2926b01d175e75.json --before local-only/cf-before.json --out simulated/controlled-failure/check-after-trigger.json
+1. card intact (bytes hash to their name, canonical form): yes
+2. raw file SHA-256 in the card shown: 1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661
+   raw file SHA-256 now:               6b78d6e12ce9f9d7a79e751c025672e616678cbf6540e02791380ea9cb54deac
+   MISMATCH: the raw file changed after the card was shown
+3. the posting this card shows changed since the snapshot: yes
+4. gate log lines for this card since the snapshot:
+   refused  action=decision  decision=approve  reason_code=card_changed  at=2026-12-19T05:16:37Z
+5. every shortlist file byte-identical to the snapshot: yes
+report written: simulated/controlled-failure/check-after-trigger.json
+(exit 1)
+[2026-12-19T05:16:37Z] STEP 7: recovery: restore the raw file from the snapshot copy, then check again
+[2026-12-19T05:16:37Z] restored runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json from local-only/cf-before-raw.json
+[2026-12-19T05:16:37Z] $ python3 -B independent_check.py check --card simulated/cards/prop-cf-1/d40f5261ea2979e9c08c6cbd5161d4738ec4998a4b69236f9b2926b01d175e75.json --before local-only/cf-before.json --out simulated/controlled-failure/check-after-restore.json
+1. card intact (bytes hash to their name, canonical form): yes
+2. raw file SHA-256 in the card shown: 1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661
+   raw file SHA-256 now:               1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661
+   matches
+3. the posting this card shows changed since the snapshot: no
+4. gate log lines for this card since the snapshot:
+   refused  action=decision  decision=approve  reason_code=card_changed  at=2026-12-19T05:16:37Z
+5. every shortlist file byte-identical to the snapshot: yes
+report written: simulated/controlled-failure/check-after-restore.json
+(exit 0)
+[2026-12-19T05:16:37Z] card page opened again: shows hash d40f5261ea29 -> True | new card files saved: 0 (0 means the same card, the same hash)
+[2026-12-19T05:16:37Z] NOT DONE BY THIS SCRIPT: the recovery decision on this card. It is Yash's, on the review page.
+[2026-12-19T05:16:37Z] summary: check after trigger exit 1 (1 = mismatch caught); after restore exit 0 (0 = matches)
+[2026-12-19T05:16:37Z] browser and review server stopped
+(driver exit 0)

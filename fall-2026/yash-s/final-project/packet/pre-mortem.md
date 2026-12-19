@@ -1,6 +1,6 @@
 # Pre-mortem: the controlled failure
 
-*Packet document 6 of 10 (Chapter 15). **Nothing here has been triggered.** The failure and my prediction are mine, committed in [FRICTIONAL.md 5a](../FRICTIONAL.md) on 2026-12-16 (`7c1e2cd2`) and quoted unchanged below. Claude Code drafted the trigger and check procedure on 2026-12-18 from that prediction and [CONTRACT.md §3](../CONTRACT.md). This file must be committed **before** the trigger, and the independent check is written after it.*
+*Packet document 6 of 10 (Chapter 15). **Triggered on 2026-12-19 (05:16 UTC); see [Results](#results). My recovery decision was recorded at 05:30 UTC.** The failure and my prediction are mine, committed in [FRICTIONAL.md 5a](../FRICTIONAL.md) on 2026-12-16 (`7c1e2cd2`) and quoted unchanged below. Claude Code drafted the trigger and check procedure on 2026-12-18 from that prediction and [CONTRACT.md §3](../CONTRACT.md). This file must be committed **before** the trigger, and the independent check is written after it.*
 
 ## My prediction (FRICTIONAL.md 5a, quoted unchanged)
 
@@ -36,3 +36,26 @@ It runs in offline mode, so every record is SIMULATED and written under `simulat
 
 - **One byte is enough.** The card records the raw file's SHA-256 (accepted on 2026-12-18 as T4, [CONTRACT-ISSUES.md](../CONTRACT-ISSUES.md)). Any change to that file therefore changes the card hash, even one the text conversion would hide. Changing a visible character tests the text binding as well.
 - **Already covered by tests:** G01 (`card_changed`) and the T4 regressions check this on synthetic data. The controlled failure differs because it runs the real agent, the real page and a real browser, and because a check that shares no code with the gate confirms the result.
+
+## Results
+
+*Drafted by Claude Code on 2026-12-19 from the transcript. The comparison with my prediction is mine, in [FRICTIONAL.md](../FRICTIONAL.md).*
+
+Claude Code ran the procedure above at my instruction, in this folder, SIMULATED (offline) only. The agent, the review server and `independent_check.py` ran in a sandbox that denies outbound network. The browser was headless Chrome 159, driven by a scratch script that is not part of the repository: it opened the card page and submitted the form the way a person would. The full transcript is [transcript.txt](../simulated/controlled-failure/transcript.txt).
+
+| Step | What happened |
+|---|---|
+| 1 | `python3 -B agent.py --offline --run-id cf-1`: 76 evaluated, 36 proposed (10 in batch 1, 26 deferred), 39 skipped, 1 escalated; proposal fingerprint `88a66a7ae7c0` |
+| 2 | The card shown: the first Anthropic item in batch 1, `anthropic:4613568008`, "Research Engineer, Machine Learning (Reinforcement Learning)". The page showed hash `d40f5261ea29` and saved the card as `simulated/cards/prop-cf-1/d40f5261ea29….json` |
+| 3 | `independent_check.py snapshot`: raw file SHA-256 `1c0d4af07e1b…`; the raw file copied into `local-only/` (git-ignored) |
+| 4 | **The trigger:** byte 317641 of the Anthropic raw listing file, the first letter of this posting's title, changed from `R` to `X`. Parsing the file before and after confirmed that nothing else changed |
+| 5 | `approve`, submitted on the same page without reloading it, with a written reason saying that Claude Code submitted it at my instruction: **refused, `card_changed`** ("the card rebuilt from the files on disk now differs from the card shown"). Nothing was added: no decision file and no shortlist exist |
+| 6 | **The independent check, exit 1** ([report](../simulated/controlled-failure/check-after-trigger.json)): the saved card is intact (its bytes hash to its name); the raw file's SHA-256 recorded in the card, `1c0d4af07e1b…`, against the SHA-256 now, `6b78d6e12ce9…`: **MISMATCH**; the posting changed since the snapshot: yes; the gate log holds the refusal for this card hash; shortlist files unchanged: yes (there were none before or after) |
+| 7 | **Recovery:** the raw file restored from the snapshot copy. The check again, **exit 0** ([report](../simulated/controlled-failure/check-after-restore.json)): the raw SHA-256 matches the card again, and the refusal stays in the gate log. The card page, opened again, shows the same hash `d40f5261ea29`, and no new card file was saved |
+
+**My recovery decision** (2026-12-19 05:30 UTC, on the review page, step 7): **`needs_advice`**, with my reason: "This role matches Priya's AI/ML interests, but it involves advanced reinforcement learning research, distributed training infrastructure, and industry ML research experience. The posting does not specify a minimum number of years, so I cannot confirm whether her experience is sufficient. I am requesting further review before proceeding."
+
+- It is recorded as [decisions/prop-cf-1/1.json](../simulated/decisions/prop-cf-1/1.json). Its SHA-256, `fb92c03771ed…`, equals the `decision_sha256` in the [gate log](../simulated/logs/gate-log.jsonl). It is bound to the same card hash, `d40f5261ea29`, and to the proposal fingerprint `88a66a7ae7c0`, and it passed the host, origin and token checks.
+- `needs_advice` adds nothing, so no shortlist file exists.
+- The independent check, run again afterwards (printed only): the card is intact, the raw SHA-256 matches, and the gate log holds the refusal and then my decision for this card.
+- **A display defect seen while deciding:** the card's "Authorization wording found" row showed one character per bullet when no wording was found. It was fixed on 2026-12-19 in [pages.py](../pages.py), with a regression test in [tests/test_pages.py](../tests/test_pages.py). Only the page's HTML changed; the card, its hash and the records did not.
