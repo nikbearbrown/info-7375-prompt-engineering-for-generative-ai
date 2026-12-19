@@ -60,5 +60,41 @@ class TestItFreezesNothing(unittest.TestCase):
         self.assertNotIn("write_text", text)
 
 
+V2_RUN = "2026-12-18_043719_yellow-v2-2"
+HAS_V2_DATA = (ROOT / "data" / "v2" / "clean.parquet").exists()
+
+
+class TestApprovedRunsPlantedCopies(unittest.TestCase):
+    """Added after the fresh-clone check (2026-12-19). An approval is bound to its run's planted development copies,
+    runs/<run>/exam/planted-25 and planted-99. They are data, so git ignores them, and a fresh clone did not have
+    them: gate --verify, and so run_demo.sh's step 2, said the approval no longer counts. setup_data.py rebuilds them
+    from the run's committed plan, with the code the run used, and checks every file against the approval's hashes."""
+
+    def test_every_approval_is_listed_with_its_seeds_and_recorded_hashes(self):
+        got = {(r.name, seed): want for r, seed, want in setup_data.approved_planted()}
+        for seed in (25, 99):
+            self.assertIn((V2_RUN, seed), got)
+            want = got[(V2_RUN, seed)]
+            self.assertEqual(len(want), 19)  # 18 planted copies and the answer key
+            self.assertIn("answer_key.json", want)
+
+    @unittest.skipUnless(HAS_V2_DATA, "needs data/ (setup_data.py)")
+    def test_a_rebuild_matches_the_approval_byte_for_byte(self):
+        run_dir, seed, want = next(x for x in setup_data.approved_planted() if x[0].name == V2_RUN and x[1] == 25)
+        with tempfile.TemporaryDirectory() as d:
+            setup_data.plant_copies(run_dir, seed, Path(d))
+            self.assertEqual(setup_data.compare(Path(d), want), [])
+
+    @unittest.skipUnless(HAS_V2_DATA, "needs data/ (setup_data.py)")
+    def test_a_rebuild_never_replaces_a_file_already_there(self):
+        """The answer key is committed; a rebuild must not overwrite it (a difference is reported, not hidden)."""
+        run_dir = ROOT / "runs" / V2_RUN
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "answer_key.json").write_bytes(b"committed")
+            setup_data.plant_copies(run_dir, 25, Path(d))
+            self.assertEqual((Path(d) / "answer_key.json").read_bytes(), b"committed")
+            self.assertTrue((Path(d) / "p01_negative_value__passenger_count.parquet").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()
