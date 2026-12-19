@@ -120,7 +120,7 @@ def main(argv=None):
     L += ["", "| input | result | legal entity · line | candidates | expected | verdict |", "|---|---|---|---|---|---|"]
     for x in d_rows:
         L.append(f"| {x['input']} | {x['result']} | {x['legal_entity'] or '—'} · {x['csv_line'] or '—'} | "
-                 f"{'; '.join(x['candidates']) or '—'} | {x.get('expected', '—')} {x.get('expected_legal_entity', '')} | "
+                 f"{'; '.join(x['candidates']) or '—'} | {x.get('expected', '—').replace('|', ' or ')} {x.get('expected_legal_entity', '')} | "
                  f"**{x.get('verdict', 'not scored')}** |")
     (d / f"{name}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote evidence/eval/{name}.md and .json")
