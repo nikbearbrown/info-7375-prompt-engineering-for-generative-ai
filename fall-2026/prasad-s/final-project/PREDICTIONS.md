@@ -284,3 +284,23 @@ and local handoff.
 - I'm wrong if: the reviewer identifies a contradictory
   statement about who can approve, release or submit an
   application.
+
+  ## After: document audit, evidence and links (2026-12-18)
+- Actual: All 124 relative links resolved in the full
+  repository. However, the README contained outdated
+  references to the incomplete packet, and the premortem's
+  promised aggregate claim-audit measurement was not found.
+- Prediction held: yes.
+
+## After: document audit, strength of claims (2026-12-18)
+- Actual: The review identified an unsupported claim that
+  the agent runs on a schedule and an overly broad
+  description of the approval record predicate.
+- Prediction held: yes.
+
+## After: document audit, human authority (2026-12-18)
+- Actual: The review found no contradictory statements
+  assigning application approval or submission authority
+  to the agent. Human approval and local handoff remain
+  separate operations.
+- Prediction held: yes.

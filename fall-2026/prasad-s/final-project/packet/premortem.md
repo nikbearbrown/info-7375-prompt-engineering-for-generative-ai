@@ -6,3 +6,5 @@ It's Dec 20 and the final failed. The failure: a packet claim cites a real perso
 How I'd notice: reading a packet at approval and finding a claim I can't trace to the field it cites — or worse, not noticing, and the professor's agent finding it.
 
 The check that catches it: before any packet is approved, each claim is audited against its cited field — the field's exact value printed beside the claim — and any claim whose support isn't visible in that pairing is struck. The evaluation packets get the same audit, and the count of struck claims is reported with its denominator. If the audit strikes nothing across all packets, that is reported too, as a limit of the check rather than proof the claims are sound.
+Previous: [Gates](gates.md).
+Next: [Evidence](evidence.md).

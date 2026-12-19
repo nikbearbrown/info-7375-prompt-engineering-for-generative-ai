@@ -8,7 +8,7 @@
 
 ## What it is, in one screen
 
-WorthLoop is a job-posting agent. It reads public job boards on a schedule and remembers which postings it has already seen. Each new posting is judged against one fictional persona's limits (Alex Rivera, a synthetic résumé in [resume_persona.json](resume_persona.json)), and the run writes a report that labels every claim it makes. Nothing goes to anyone without a person's typed approval. A posting worth applying to becomes a proposal, then a *packet*. A person approves the exact bytes of that packet on the command line, and only then can a separate handoff command copy it to `outbox/` with a receipt. Nothing leaves this folder: I take files from the outbox myself ([FINAL_CONTRACT.md](FINAL_CONTRACT.md) §3).
+WorthLoop is a job-posting agent. It reads public job boards when an operator starts a run and remembers which postings it has already seen. Each new posting is judged against one fictional persona's limits (Alex Rivera, a synthetic résumé in [resume_persona.json](resume_persona.json)), and the run writes a report that labels every claim it makes. No application packet can be handed off to the local outbox without a valid human approval. A posting worth applying to becomes a proposal, then a *packet*. A person approves the exact bytes of that packet on the command line, and only then can a separate handoff command copy it to `outbox/` with a receipt. The handoff sends nothing externally: I take files from the outbox myself ([FINAL_CONTRACT.md](FINAL_CONTRACT.md) §3).
 
 What it is **not**: it submits nothing and emails no one. It holds no real résumé, and the agent's loop makes no model call ([FINAL_CONTRACT.md](FINAL_CONTRACT.md) §1; the docstring of [agent/\_\_init\_\_.py](agent/__init__.py)).
 
@@ -177,15 +177,33 @@ Each row below points to its record. My predictions were written before these ru
 
 - **No real posting's packet has been handed off.** All three files in `outbox/` are constructed packets. [DECISIONS.md](DECISIONS.md) D7 states this limit and gives the reasons.
 - **Film item 6**, comparing one posting across approaches, did not run. [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §1 records why.
-- **Not written yet:**
+- **Not completed yet (2026-12-18):**
   - SOURCES.md
+  - VERIFICATION.md and CONTRIBUTIONS.md
   - the demo recording
-  - nine of the ten packet documents. Only [packet/premortem.md](packet/premortem.md) exists.
-  - the audit note and the Gap Account
-  - the transfer reflection
-  - the sign-off
+  - the sign-off and driver's seat
+  - the final Frictional audit
 
-  None of these is linked from this README.
+## Final project packet
+
+The ten-document evidence chain is complete as of 2026-12-18.
+The documents summarize the original contracts, runs, evaluation
+and limits; they do not replace the dated pre-build records.
+
+1. [Brief](packet/brief.md)
+2. [Data boundary](packet/data-boundary.md)
+3. [Action-surface map](packet/action-surface-map.md)
+4. [Plan](packet/plan.md)
+5. [Gates](packet/gates.md)
+6. [Premortem](packet/premortem.md)
+7. [Evidence](packet/evidence.md)
+8. [Artifact](packet/artifact.md)
+9. [Audit note and Gap Account](packet/audit-note.md)
+10. [Transfer reflection and final decision](packet/transfer-reflection.md)
+
+The [audit predictions and results](PREDICTIONS.md) record the
+document critique. The original premortem's aggregate claim-audit
+measurement remains an unresolved gap rather than a claimed result.
 
 ## Results
 
@@ -239,6 +257,12 @@ does not establish a general success rate.
 I would expand its scope only after evaluating a larger, more
 representative held-out set containing suitable and unsuitable postings.
 
+**Update — 2026-12-18:** I retain the NARROW decision after the
+stranger run and document critique. The successful standalone
+run and peer claim check add evidence, but do not resolve the
+evaluation and semantic-validation limits. My final reasoning
+is in the [transfer reflection](packet/transfer-reflection.md).
+
 ## Deliberate failure cases
 
 [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §5 names five failure cases, each with its right answer written before it ran. **All five use development or constructed data. None is part of the sealed held-out evaluation above**, which is reported separately.
@@ -261,9 +285,9 @@ The rows are quoted word for word from the brief's "Implementation and explanati
 |---|---|---|---|
 | **A working agentic system:** loop with exits and a budget, tools with an enforced permission policy, state, a stop condition, runs from a fresh clone, tests | 40 | [Agentic parts](#agentic-parts); [GATE.md](GATE.md) §1, §2, §5 | `python3 -B tools/verify.py` (check 11 runs the tests) |
 | **Evaluation:** a held-out set, at least five deliberate failure cases, honest limits, claims no stronger than the evidence | 30 | [Results](#results); [Deliberate failure cases](#deliberate-failure-cases); [eval/final/report.md](eval/final/report.md); [eval/pair/report.md](eval/pair/report.md); [SEAL.md](SEAL.md) | verify checks 1 to 6 |
-| **Control:** the human gate bound to what the approver saw, the data boundary, the action-surface map, ownership and the things it must never do | 30 | [tools/approve.py](tools/approve.py), [tools/gate.py](tools/gate.py), [tools/handoff.py](tools/handoff.py); [APPROVAL.md](APPROVAL.md); [GATE.md](GATE.md) §5; [REGISTER.md](REGISTER.md); [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §2–§3 and §8. The packet's data-boundary and action-surface map documents are not written yet. | verify checks 7 to 10 |
-| **The controlled failure and the audit:** predicted first, triggered, caught by an independent check, recovered with review; the audit note and the Gap Account | 20 | FINAL-CP48 to FINAL-CP55 under [What ran](#what-ran); [packet/premortem.md](packet/premortem.md). The audit note and the Gap Account are not written yet. | `git log --oneline -- .` shows the commit order |
-| **Packet integrity and the decision:** ten linked documents whose links hold, the sign-off with real "Not checked" entries, the driver's seat, and an evidence-based ship / narrow / defer / stop decision | 15 | Only [packet/premortem.md](packet/premortem.md) of the ten exists. The decision is Prasad's section under [Results](#results). | not yet checkable |
+| **Control:** the human gate bound to what the approver saw, the data boundary, the action-surface map, ownership and the things it must never do | 30 | [tools/approve.py](tools/approve.py), [tools/gate.py](tools/gate.py), [tools/handoff.py](tools/handoff.py); [APPROVAL.md](APPROVAL.md); [GATE.md](GATE.md) §5; [REGISTER.md](REGISTER.md); [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §2–§3 and §8. [Data boundary](packet/data-boundary.md); [Action-surface map](packet/action-surface-map.md); [Gates](packet/gates.md). | verify checks 7 to 10 |
+| **The controlled failure and the audit:** predicted first, triggered, caught by an independent check, recovered with review; the audit note and the Gap Account | 20 | FINAL-CP48 to FINAL-CP55 under [What ran](#what-ran); [packet/premortem.md](packet/premortem.md). [Audit note and Gap Account](packet/audit-note.md); [Evidence](packet/evidence.md). | `git log --oneline -- .` shows the commit order |
+| **Packet integrity and the decision:** ten linked documents whose links hold, the sign-off with real "Not checked" entries, the driver's seat, and an evidence-based ship / narrow / defer / stop decision | 15 | [Final project packet](#final-project-packet); [Transfer reflection](packet/transfer-reflection.md). The sign-off and driver's seat are pending. | Follow the packet links and check the dated decision |
 | **The demo and the stranger run:** the recording shows what it claims; a README that survives a stranger | 15 | [STRANGER-RUN.md](STRANGER-RUN.md); [Demo](#demo), recording pending. | [Saved verifier output](review/stranger_run_terminal_2026-12-18.txt) |
 
 ## Agentic parts
