@@ -3,6 +3,8 @@
 **Date:** December 17–18, 2026  
 **Author:** Swathi Baba Eswarappa
 
+Exact commands and observed results, separated into code inspection, fixture output, model output and human observation, are documented in [evaluation/COMMANDS.md](evaluation/COMMANDS.md).
+
 ## 1. Claims and their evidence
 
 ### Claim 1: End-to-end execution on real data
