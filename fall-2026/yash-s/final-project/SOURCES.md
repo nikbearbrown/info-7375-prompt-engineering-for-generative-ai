@@ -72,9 +72,10 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
 - **The evaluation:** the split sizes and the seed; my pre-draw commitment (`2fcd3d3d`); running the draw (`fa26a07c`), the labeling and the seal (`20cccf28`); and my review and finalization of all 40 labels.
 - **The rewording tests:** the expected outcomes of RD01–RD10 (`23729089`), and my 10 held-out variants, written and sealed by me (`1f582733`).
 - **The order of the evaluation:** I committed the development key map (`7f35e895`), the tuning (`04610dd0`) and the unsealing (`113243cf`).
+- **My D5 judgment** (2026-12-19, in FRICTIONAL.md): partially satisfied.
+- **My recovery decision in the controlled failure** (`needs_advice`, 2026-12-19).
 - **Still to come, and mine:**
-  - the D5 judgment;
-  - each gate decision and its reason, including my recovery decision in the controlled failure;
+  - each real gate decision and its reason;
   - my audit predictions and my verdict on each finding;
   - the sign-off, the driver's seat, and my ship, narrow, defer or stop decision.
 
