@@ -115,7 +115,7 @@ export type SelectionKey = "selected" | "excluded" | "undeclared";
 
 export const SELECTION_LABEL: Record<SelectionKey, string> = {
   selected: "Evaluation run",
-  excluded: "Development record",
+  excluded: "Excluded record",
   undeclared: "Undeclared",
 };
 
@@ -129,7 +129,7 @@ export const SELECTION_DETAIL: Record<SelectionKey, string> = {
   selected:
     "eval/RUN-MANIFEST.json names this run as the result for its scenario. It counts.",
   excluded:
-    "A preserved development attempt, failure or demonstration. The manifest excludes it with a stated reason, and it does not count toward any result.",
+    "A preserved attempt or demonstration from either split. The manifest excludes it with a stated reason, and it does not count toward any result.",
   undeclared:
     "On disk but not named in eval/RUN-MANIFEST.json. Until the manifest says which scenario it answers, it is not a result.",
 };

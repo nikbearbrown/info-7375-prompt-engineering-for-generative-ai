@@ -32,13 +32,13 @@ up in a tool's output rather than being hidden by an omission. **All ten now exi
 |---|---|---|---|
 | 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | yes (draft, needs Ashwin's confirmation of §1 and §6) |
 | 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and the fact that no code enforces those labels. | yes |
-| 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — three read-only tools, a write surface confined to `evidence/` and `results/`, and the one place a network call could happen. | yes |
+| 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — three read-only tools, a write surface confined to `evidence/` and `results/`, and the local and hosted model endpoints. | yes |
 | 4 | [plan.md](plan.md) | The plan of operation: the steps from a run folder to an authorised action, the evidence on each edge, every stop path, every refusal path, and where the plan has not been exercised. | yes |
 | 5 | [gates.md](gates.md) | The single human gate: `show` / `approve` / `release`, the three versions the fingerprint is taken over, the two 30-minute windows, and the gap the fingerprint does not cover. | yes |
 | 6 | [premortem.md](premortem.md) | The failure predicted before the code existed — a person approves one thing and the system runs another — and how it would be caught. | yes (draft, needs Ashwin's sign-off) |
 | 7 | [evidence.md](evidence.md) | For each claim the project makes about itself: the command that demonstrates it and what that command actually printed on 2026-12-16, failures included. | yes |
-| 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a section listing what was not run at all. | yes |
-| 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach. | yes (draft, needs Ashwin's rulings) |
+| 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a dated comparison of the initial checks with the later live run. | yes |
+| 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach. | yes (six rulings recorded, Gap Account review pending) |
 | 10 | [transfer-reflection.md](transfer-reflection.md) | What of this transfers to the next project, and what was specific to this one. | yes (§1–§2 written; **§3, the ship / narrow / defer / stop decision, is deliberately blank — Ashwin's**) |
 
 **Updated 2026-12-19.** This paragraph read, until that date:
@@ -62,8 +62,8 @@ What is still outstanding is narrower and is Ashwin's, not Claude's:
 | 10 | `transfer-reflection.md` | §3 **ship / narrow / defer / stop** and its two *Pending* paragraphs, plus §4 and §5 | R4 |
 
 The other six documents need nothing from him. Outside the packet, four more are his:
-`FRICTIONAL.md`'s two pending sections (R5), `SIGNOFF.md` which does not exist (R6),
-`docs/RECORDING.md`'s five values (R7), and the recording, the stranger run and the push
+`FRICTIONAL.md`'s two pending sections (R5), `SIGNOFF.md` awaiting a personal decision (R6),
+`docs/RECORDING.md`'s six values (R7), and the recording, the stranger run and the push
 themselves (R8–R10). The full list with its current state is in
 [docs/SUBMISSION-CHECKLIST.md](../docs/SUBMISSION-CHECKLIST.md) under *Still open*.
 

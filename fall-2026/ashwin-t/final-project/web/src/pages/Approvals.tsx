@@ -114,14 +114,14 @@ export function Approvals() {
             </StatCell>
             <StatCell>
               <Stat
-                label="genuine gate refusals"
+                label="unflagged gate refusals"
                 value={isLoading ? "—" : data?.refusals ?? 0}
                 tone={data?.refusals ? "refused" : undefined}
                 note={
                   [
                     data?.refusal_reasons.join(", ") || null,
                     data?.refusals_flagged
-                      ? `${data.refusals_flagged} test-written refusals excluded (C-012)`
+                      ? `${data.refusals_flagged} flagged refusals excluded (C-012, C-025)`
                       : null,
                   ]
                     .filter(Boolean)

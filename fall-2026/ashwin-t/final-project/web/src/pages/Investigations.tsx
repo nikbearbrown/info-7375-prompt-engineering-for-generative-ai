@@ -10,7 +10,7 @@
  * And it must not let a reader believe the eighteen rows are the eighteen
  * evaluation scenarios. They are not: eleven runs are named in
  * eval/RUN-MANIFEST.json as evaluation results, seven are preserved
- * development records, and seven catalogue scenarios have no run at all.
+ * excluded records, and seven catalogue scenarios have no run at all.
  * That is stated in the metrics strip, carried on every row, and filterable,
  * because a reader asked the question once and the page had no answer.
  */
@@ -147,7 +147,7 @@ export function Investigations() {
             </StatCell>
             <StatCell>
               <Stat
-                label="development records"
+                label="excluded records"
                 value={isLoading ? "—" : counts.excluded}
                 tone="faint"
                 note="excluded, with reasons"
@@ -211,7 +211,7 @@ export function Investigations() {
               },
               {
                 value: "excluded",
-                label: "Development",
+                label: "Excluded",
                 count: counts.excluded,
                 title: SELECTION_DETAIL.excluded,
               },

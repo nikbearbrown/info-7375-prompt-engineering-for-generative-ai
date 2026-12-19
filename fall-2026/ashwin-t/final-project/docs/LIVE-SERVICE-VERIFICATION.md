@@ -43,6 +43,14 @@ POSTGRES_URL='jdbc:postgresql://localhost:55432/tracecase' \
   scripts/service-up.sh
 ```
 
+**Made the default, 2026-12-19.** Those overrides are no longer something to remember.
+`service/docker-compose.yml` now publishes `127.0.0.1:${POSTGRES_PORT:-55432}:5432` and
+`127.0.0.1:${REDIS_PORT:-56379}:6379` — loopback only, and away from 5432 and 6379 — and
+`scripts/service-up.sh` derives `POSTGRES_URL` from `POSTGRES_PORT` rather than accepting it
+separately, refusing with a message if the two disagree. The footgun this section describes
+cannot be re-armed by forgetting half of a command, which is how it would have been re-armed.
+Plain `scripts/service-up.sh` is now the safe command.
+
 ---
 
 ## The happy path
@@ -82,6 +90,26 @@ TRACECASE_SAMPLE_DIR=<the run folder> python3 -m unittest tests.test_service_sha
 Fault 1 is the one worth looking at twice. Zero errors, normal latency, every health check green,
 and the number the service returns is wrong. That is the whole argument for an agent that reads
 evidence rather than a dashboard.
+
+### All five re-run on the new isolated defaults, 2026-12-19 (second pass)
+
+After `docker-compose.yml` moved to `127.0.0.1:55432` and `127.0.0.1:56379` and
+`scripts/service-up.sh` began deriving `POSTGRES_URL` from `POSTGRES_PORT`, all five were
+exercised again — plain `scripts/service-up.sh` with only the fault variable set, a fresh run
+folder outside the repository for each, Redis flushed between them, and the stack torn down
+after each. The machine's own Postgres on 5432 was never contacted; `lsof` confirmed it was
+still the same long-running process afterwards.
+
+| # | Fault | Observed on the second pass |
+|---|---|---|
+| 1 | Stale cache | `GET` returned `19.99` from **cache** after a write of `88.88`; `worker.log` carried `cache invalidate skipped` |
+| 2 | Slow query | `db.price.lookup` **636 ms** under `GET /price/{id}` **667 ms**, `cache.get` **12 ms** |
+| 3 | Exhausted pool | **19 of 20** concurrent cold reads returned HTTP 500, every one `CannotGetJdbcConnectionException` |
+| 4 | Bad config deploy | `cache_ttl_s: 3600`, **exactly one** `cache ttl` record, **3** deploy records in total |
+| 5 | Queue backlog | `queue_depth` 1 → 6 across seven posts with `/actuator/health` reporting `UP` throughout |
+
+Row 4 is the one that matters beyond the fault itself: it is defect 3 above, staying fixed in a
+real two-process run rather than only in the Java test. Row 3 is defect 2 doing the same.
 
 ---
 

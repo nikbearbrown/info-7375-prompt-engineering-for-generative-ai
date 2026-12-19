@@ -1528,9 +1528,11 @@ class TestOllamaFailuresAreData(OllamaTestCase):
     def test_an_http_error_is_classified(self):
         import urllib.error
 
-        self.install(raises=urllib.error.HTTPError(
+        error = urllib.error.HTTPError(
             "http://localhost:11434/api/generate", 500, "boom", {}, None
-        ))
+        )
+        self.addCleanup(error.close)
+        self.install(raises=error)
         with self.assertRaises(model_module.ModelUnavailable) as caught:
             model_module.complete("p", adapter="ollama", strict=True)
         self.assertEqual(caught.exception.kind, "http_error")

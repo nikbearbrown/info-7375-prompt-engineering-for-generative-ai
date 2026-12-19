@@ -129,7 +129,7 @@ python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null
 
 > `refused: approve needs an interactive terminal; stdin is not a tty.` A script piping the word
 > APPROVE is exactly the failure this gate exists to prevent, so the check is on the channel, not
-> on who claims to be using it. Nothing in this repository can manufacture an approval.
+> on who claims to be using it. The terminal check blocks this pipe. It cannot prove who is at the keyboard.
 
 ---
 

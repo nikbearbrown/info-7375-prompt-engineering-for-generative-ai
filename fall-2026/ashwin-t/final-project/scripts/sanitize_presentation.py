@@ -22,6 +22,7 @@ Exit codes: 0 clean, 1 copies are missing or stale (--check only).
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import os
 import shutil
@@ -62,7 +63,12 @@ def substitutions() -> list:
 def sanitize(text: str) -> tuple:
     """Return the sanitized text and a count per substitution applied."""
     applied = {}
-    for needle, token in substitutions():
+    # Original reports can come from a different checkout and account.
+    roots = set(re.findall(r'/(?:Users|home)/[^/"\s]+/[^"\n]*?/final-project(?=/)', text))
+    recorded = [(root, "<project-root>") for root in roots]
+    homes = set(re.findall(r'/(?:Users|home)/[^/"\s]+(?=/)', text))
+    recorded.extend((home, "~") for home in homes)
+    for needle, token in sorted(recorded + substitutions(), key=lambda pair: -len(pair[0])):
         count = text.count(needle)
         if count:
             text = text.replace(needle, token)

@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
@@ -56,6 +57,8 @@ def scrub_home(text: str) -> str:
     cannot carry a person's name out of the API by way of some report's
     prose.  Nothing on disk changes.
     """
+    # Also cover paths captured on another machine before this checkout.
+    text = re.sub(r'/(?:Users|home)/[^/"\s]+(?=/)', "~", text)
     home = os.path.expanduser("~")
     if not home or home == os.sep:
         return text
@@ -956,11 +959,11 @@ def gate_log(root: Any = None) -> Dict[str, Any]:
             "tool running in real time (C-025), which no property of the data "
             "can distinguish from a person and which are therefore listed by "
             "hand in evidence/approvals/gate-log-provenance.json. %d of the %d "
-            "are refusals. Counts here are of the %d genuine entries; the "
+            "are refusals. Counts cover %d unflagged entries. The "
             "flagged ones are reported separately and remain in the log. A log "
             "that gets tidied when its contents are inconvenient is worth "
-            "nothing. No approval is among the flagged entries, and none could "
-            "be: the gate refuses when stdin is not a terminal."
+            "nothing. No approval is flagged. A terminal check alone cannot "
+            "establish who used the terminal."
             % (
                 len(annotated),
                 len(flagged),
@@ -1122,9 +1125,9 @@ def approvals(root: Any = None) -> Dict[str, Any]:
         "note": (
             "Approval happens in the terminal, never here. This adapter has no "
             "write path: it reports decisions a person already made, read from "
-            "the append-only gate log. Releases and refusals count genuine gate "
+            "the append-only gate log. Releases and refusals count unflagged gate "
             "activity only; %d further refusal(s) in the log were written by a "
-            "test run (C-012) and are excluded from these figures, not from the "
+            "test or tool (C-012, C-025) and are excluded from these figures, not from the "
             "log." % len(refusals_flagged)
         ),
     }
@@ -1383,7 +1386,7 @@ def overview(root: Any = None) -> Dict[str, Any]:
                 1 for r in runs if (r.get("provenance") or {}).get("live") is False
             ),
             # Genuine gate activity. log["counts"] already excludes the
-            # test-written entries; the contaminated figures travel beside
+            # flagged entries; the contaminated figures travel beside
             # them under their own names so neither can be mistaken for the
             # other.
             "approvals": log["counts"].get("approve", 0),
@@ -1403,7 +1406,7 @@ def overview(root: Any = None) -> Dict[str, Any]:
                 "%d run folders on disk; %d selected as evaluation results, %d "
                 "preserved and excluded with a reason, %d undeclared. %d of %d "
                 "catalogue scenarios have a selected run. The run list is a "
-                "development history, not the evaluation set."
+                "history of both splits, including excluded runs. It is not the evaluation set."
                 % (
                     len(runs),
                     selection["counts"]["selected"],

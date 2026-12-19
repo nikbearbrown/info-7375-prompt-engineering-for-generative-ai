@@ -100,7 +100,7 @@ export function AuditHistory() {
                 value={isLoading ? "—" : counts.all}
                 note={
                   counts.flagged
-                    ? `${counts.all - counts.flagged} genuine, ${counts.flagged} test-written`
+                    ? `${counts.all - counts.flagged} unflagged, ${counts.flagged} flagged`
                     : undefined
                 }
               />
@@ -114,12 +114,12 @@ export function AuditHistory() {
             </StatCell>
             <StatCell>
               <Stat
-                label="genuine refusals"
+                label="unflagged refusals"
                 value={isLoading ? "—" : counts.refusals}
                 tone={counts.refusals ? "refused" : "faint"}
                 note={
                   counts.refusalsFlagged
-                    ? `the gate doing its job; ${counts.refusalsFlagged} further refusals were test-written and are not counted here`
+                    ? `Unflagged events only. ${counts.refusalsFlagged} further refusals were flagged and excluded`
                     : "the gate doing its job"
                 }
               />
@@ -131,7 +131,7 @@ export function AuditHistory() {
                 tone={counts.flagged ? "mismatch" : "faint"}
                 note={
                   counts.refusalsFlagged
-                    ? `test-written, kept anyway; ${counts.refusalsFlagged} of them refusals`
+                    ? `flagged, kept anyway; ${counts.refusalsFlagged} of them refusals`
                     : "wrong, and kept anyway"
                 }
               />

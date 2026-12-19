@@ -68,7 +68,7 @@ export function Overview() {
                   label="with a selected run"
                   value={c.scenarios_with_a_selected_run}
                   tone="accent"
-                  note="the dev split"
+                  note="both splits; coverage, not a result"
                 />
               </StatCell>
               <StatCell>
@@ -76,7 +76,11 @@ export function Overview() {
                   label="never run"
                   value={c.scenarios_with_no_run}
                   tone={c.scenarios_with_no_run ? "mismatch" : "faint"}
-                  note="held out, deliberately"
+                  note={
+                    c.scenarios_with_no_run
+                      ? "no run folder answers these"
+                      : "every scenario has a run"
+                  }
                 />
               </StatCell>
               <StatCell>
@@ -84,7 +88,7 @@ export function Overview() {
               </StatCell>
               <StatCell>
                 <Stat
-                  label="development"
+                  label="excluded"
                   value={c.runs_excluded}
                   tone="faint"
                   note="preserved, excluded"
@@ -131,12 +135,12 @@ export function Overview() {
               </StatCell>
               <StatCell>
                 <Stat
-                  label="genuine refusals"
+                  label="unflagged refusals"
                   value={c.refusals}
                   tone={c.refusals ? "refused" : "faint"}
                   note={
                     c.refusals_flagged
-                      ? `the gate doing its job; ${c.refusals_flagged} test-written refusals excluded`
+                      ? `Unflagged events only. ${c.refusals_flagged} flagged refusals excluded`
                       : "the gate doing its job"
                   }
                 />

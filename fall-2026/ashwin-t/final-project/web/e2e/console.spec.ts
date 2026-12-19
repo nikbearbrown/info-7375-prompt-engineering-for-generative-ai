@@ -56,9 +56,9 @@ test.describe("investigations", () => {
     // The counts are kept apart and the page says so in words.
     await expect(page.getByText("runs on disk")).toBeVisible();
     await expect(page.getByText("evaluation runs")).toBeVisible();
-    await expect(page.getByText("development records")).toBeVisible();
+    await expect(page.getByText("excluded records")).toBeVisible();
     await expect(
-      page.getByText(/development history, not the evaluation set/),
+      page.getByText(/history of both splits, including excluded runs/),
     ).toBeVisible();
   });
 
@@ -68,18 +68,18 @@ test.describe("investigations", () => {
     const row = page
       .getByRole("listitem")
       .filter({ hasText: "dev-stale-cache-01-live-06" });
-    await expect(row.getByText("Development record", { exact: true })).toBeVisible();
+    await expect(row.getByText("Excluded record", { exact: true })).toBeVisible();
     await expect(row.getByText("Gate-ready", { exact: true })).toBeVisible();
     await expect(row.getByText(/GATE DEMONSTRATION ARTIFACT/)).toBeVisible();
   });
 
-  test("scoping to evaluation runs hides the development records", async ({ page }) => {
+  test("scoping to evaluation runs hides the excluded records", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/runs");
     await expect(page.getByRole("listitem").first()).toBeVisible();
     const all = await page.getByRole("listitem").count();
     await page.getByRole("button", { name: /^Evaluation/ }).click();
-    await expect(page.getByText("Development record", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Excluded record", { exact: true })).toHaveCount(0);
     const selected = await page.getByRole("listitem").count();
     expect(selected).toBeLessThan(all);
   });
@@ -281,7 +281,7 @@ test.describe("overview", () => {
     await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
     await expect(page.getByText("with a selected run", { exact: true })).toBeVisible();
     await expect(page.getByText("never run", { exact: true })).toBeVisible();
-    await expect(page.getByText(/development history, not the evaluation set/)).toBeVisible();
+    await expect(page.getByText(/history of both splits, including excluded runs/)).toBeVisible();
     await shot(page, "overview");
   });
 
@@ -521,7 +521,7 @@ test.describe("no absolute home path reaches the screen", () => {
 test.describe("genuine gate activity is counted apart from test contamination", () => {
   test("the audit page labels the refusal count as genuine", async ({ page }) => {
     await page.goto("/audit");
-    await expect(page.getByText("genuine refusals", { exact: true })).toBeVisible();
+    await expect(page.getByText("unflagged refusals", { exact: true })).toBeVisible();
     await expect(page.getByText("flagged, retained", { exact: true })).toBeVisible();
   });
 
@@ -535,7 +535,7 @@ test.describe("genuine gate activity is counted apart from test contamination", 
 
     await page.goto("/audit");
     await expect(
-      page.getByText(`${log.refusals_flagged} further refusals were test-written`, {
+      page.getByText(`${log.refusals_flagged} further refusals were flagged`, {
         exact: false,
       }),
     ).toBeVisible();
@@ -551,9 +551,9 @@ test.describe("genuine gate activity is counted apart from test contamination", 
 
   test("the overview refusal stat says what it excludes", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText("genuine refusals", { exact: true })).toBeVisible();
+    await expect(page.getByText("unflagged refusals", { exact: true })).toBeVisible();
     await expect(
-      page.getByText(/test-written refusals excluded/, { exact: false }),
+      page.getByText(/flagged refusals excluded/, { exact: false }),
     ).toBeVisible();
   });
 });

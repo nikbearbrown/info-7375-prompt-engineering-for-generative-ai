@@ -1,7 +1,9 @@
 # Sources, contributions and AI assistance
 
 **TraceCase** — INFO 7375, final project. Ashwin Thankachan.
-Work period: **2026-12-14 to 2026-12-18**. 33 commits touching this directory.
+Work period: **2026-12-14 to 2026-12-19**. 61 commits touching this directory at the time of
+writing; the figure below of 18 of 33 was true at an earlier checkpoint and is kept because the
+point it makes — that the trailer undercounts — is unchanged.
 
 This project is about whether a claim can be traced to its evidence. A disclosure
 page that was vague about who did what would undercut the whole argument, so this
@@ -12,7 +14,7 @@ one is specific, including where it is unflattering.
 ## 1. AI assistance — scope and honesty
 
 **An AI assistant (Claude, Anthropic) wrote the large majority of the code and
-prose in this directory.** 18 of the 33 commits carry a
+prose in this directory.** At an earlier checkpoint, 18 of 33 commits carried a
 `Co-Authored-By: Claude` trailer; the assistant contributed to more than that,
 and the trailer was added consistently only partway through. Treat the honest
 figure as *most of the implementation and most of the written artifacts*, not
@@ -45,61 +47,82 @@ blocked, correctly, and not repeated.
 |---|---|
 | **Every human gate decision** | the approval of `ap-0001`, the refusals, the controlled-failure recovery sequence I ran at my own terminal |
 | **Claim support — 24 dev labels** | scored by me against `rubric-v1` with `faults/catalogue.json` closed, in batches of four, 2026-12-18 |
-| **Claim support — the held-out pass** | begun 2026-12-19, same method, ground truth closed. 4 of 11 labelled; the rest outstanding |
-| **Diagnosis verdicts — 21 dev** | scored by me after pass 1 closed, with the catalogue open. 5 held-out verdicts outstanding |
+| **Claim support — the held-out pass** | 11 of 11 labelled before the held-out diagnosis pass |
+| **Diagnosis verdicts** | 21 development and 9 held-out decisions recorded against the catalogue |
 | **D6** | the decision that `P-1` stays the default |
 | **The six audit rulings** | see `packet/audit-note.md` |
 | **`FRICTIONAL.md` reflections** | mine |
 | **Ship / narrow / defer / stop** | `SIGNOFF.md` |
 | **Authorising the held-out run, and the freeze** | mine |
 
-### Three roles, kept apart
+### Five kinds of assistance, kept apart
 
-Three different things touched this project's assessment, and conflating any two of them would
-misrepresent who decided what. They are listed here in order of how much authority each has,
-which is: none, none, and all.
+*Restructured 2026-12-19 from an earlier table titled "Three roles, kept apart," which ended
+with the sentence "**No assessment of the agent's output in this repository originates anywhere
+but with me.**" That sentence claimed more than this record can support and has been withdrawn.
+What is below is the five categories separated, most-assistance first; the last row is the only
+one with authority.*
 
-| | Role | What it may produce | What it may **never** produce |
+| | Kind of assistance | What it produced | What it may **never** produce |
 |---|---|---|---|
-| **1** | **Claude Code — transcription and clerical work.** Printed claims and cited bytes, waited, wrote down my words. | label files, with my text copied in unchanged | a `support_label`, a `rule_applied`, a `diagnosis_verdict`, or a suggestion of any of them |
-| **2** | **An external AI-assisted acceptance review**, 2026-12-19, from a separate clone. | *recommendations about the system* — a patch, test observations, a verdict of "partial acceptance" on the reporting surfaces | any scoring judgement. It produced **no** `support_label`, **no** `rule_applied` and **no** `diagnosis_verdict`, and its own document records the held-out human judgements as pending |
-| **3** | **Me.** | every label, every rule, every note, every diagnosis verdict, every audit ruling, and the decision about which of role 2's recommendations were adopted | — |
+| 1 | **Implementation — Claude Code (Anthropic).** | the agent, the harness, the API, the console, the tests, most of the prose in `docs/`, `eval/` and `packet/` | a `support_label`, a `rule_applied` or a `diagnosis_verdict`; a reflection in Ashwin's voice; an approval |
+| 2 | **Transcription — Claude Code.** | printed the claims and the cited bytes, waited, and wrote the reply into the label file unchanged | any of the three fields above, and any suggestion of one. It was instructed in those words and did not |
+| 3 | **Independent review — an external AI-assisted acceptance review, 2026-12-19, from a separate clone; and Codex, which tested a separate copy.** | a patch, test observations, a verdict of "partial acceptance"; later, changes to the run instructions, the reporting labels, the local service setup, packaging and the verification notes | any scoring judgement. Its own document records the held-out human judgements as pending at the time it ran |
+| 4 | **Scoring suggestions — ChatGPT.** | suggested classifications, rubric rules and wording for some of the scoring responses, and helped draft and review documentation | the final label. Every label file records `scored_by: "Ashwin"`, which names who accepted the decision, not who first proposed it |
+| 5 | **Decision authority — Ashwin.** | every label, rule and note as accepted; every diagnosis verdict; every audit ruling; the gate approval at his own terminal; which of rows 3 and 4's suggestions were adopted; the ship decision and the sign-off | — |
 
-The distinction between roles 1 and 2 matters because both are AI and they did opposite kinds of
-work. Role 1 was deliberately prevented from forming an opinion about the evaluation. Role 2 was
-*asked* for opinions — but about the console, the reporting and the test surfaces, never about
-whether a claim is supported or a diagnosis is right. **No assessment of the agent's output in
-this repository originates anywhere but with me.**
+**Row 4 is the uncomfortable one and it is stated plainly: the scoring is AI-assisted, by a
+single rater, with no independent second human rating.** `scored_by` identifies who accepted a
+decision, not who first proposed it, and a label file cannot establish who typed the response or
+whether the rater reached it independently. Every number in this project that depends on a human
+judgement — claim support and diagnosis accuracy — carries that limitation. Citation validity
+does not: it is computed by `agent.checker.verify()` and no person touches it.
 
-Role 2's recommendations were not adopted wholesale. Of its patch, four bug fixes, a structural
+> 👤 **Ashwin, confirm row 4 before submission.** This row was added on 2026-12-19 from the
+> independent review's patch, which asserted it. Claude Code has no record of how the scoring
+> responses were drafted on your side and cannot verify it either way. If the characterisation is
+> wrong in either direction — too strong or too weak — correct the row rather than leaving it;
+> an inaccurate honesty disclosure is worse than a blunt one.
+
+The initial technical review's recommendations were not adopted wholesale. Of its patch, four bug fixes, a structural
 validator, a report selector and two environment overrides were taken; a set of wording changes
 that softened the console's statements about what is unmeasured was refused; and one defect in
 the patch itself — a status that would have read "reported" on scenario coverage alone, over an
 arm that is not reportable — was found and fixed rather than carried. That adoption decision was
 mine, on Claude Code's analysis, and the reasoning is in the commit message.
 
-**How the scoring assistance actually worked, exactly.** The assistant's role in both passes was
-clerical and is worth stating precisely, because "AI-assisted scoring" could mean almost anything:
+**Scoring protocol — what row 2 did, step by step.** This describes **only Claude Code's side**
+of the exchange. It says nothing about how the replies were composed, which is row 4's subject
+and is Ashwin's to confirm.
 
-1. It read the run's label file and printed, for each claim, the claim text verbatim and the full
-   `content` of every evidence record the claim cited — nothing else. No summary, no paraphrase,
-   no ranking, no indication of which claims it thought were weak.
+1. It read the run's label file and printed, for each claim, the claim text verbatim and the
+   `content` of every evidence record the claim cited — sometimes grouping repetitive evidence,
+   otherwise nothing else. No summary, no paraphrase, no ranking, no indication of which claims
+   it thought were weak.
 2. It printed the four label definitions and the ten decision rules from `eval/RUBRIC.md`,
    unaltered.
 3. It stopped and waited. It was instructed, in those words, not to suggest a label and not to
    choose a rule, and it did not.
-4. I replied with a label, a rule id and a note for each claim, in my own words.
+4. A label, a rule id and a note came back for each claim.
 5. It wrote those three fields into the label file **unchanged**, set `scored_by: "Ashwin"`, and
-   printed the written file back to me so I could see that what landed on disk was what I said.
+   printed the written file back so that what landed on disk could be compared with what was
+   sent.
 6. It refused to overwrite a claim that already carried a label.
 
-For the held-out pass it also kept `faults/catalogue.json` closed on its own side: it did not read
-`true_cause` for any held-out scenario while the pass was open, including while writing
-`docs/DELIBERATE-FAILURES.md`, which says so in its own text and leaves two of the five cases
-deliberately incomplete.
+For the held-out pass it also kept `faults/catalogue.json` closed on its own side: it did not
+read `true_cause` for any held-out scenario while the pass was open, including while writing
+`docs/DELIBERATE-FAILURES.md`, which says so in its own text and left two of the five cases
+deliberately incomplete until the pass closed.
 
-No program in this repository can write a `support_label`; `eval/harness.py` reads them and
-reports anything unlabelled as `unscored`. Every label file records `scored_by` and `scored_at`.
+The claim-support pass preceded the diagnosis comparison against the catalogue in each split.
+The harness handles abstentions and unanswerable cases separately. All **35** mandatory claims
+and **30** applicable verdicts have entries. The optional `P2` exercise is separate and nothing
+on record depends on it.
+
+**No program in this repository can write a `support_label`.** `eval/harness.py` reads them and
+reports anything unlabelled as `unscored`, which is not a pass; every label file records
+`scored_by` and `scored_at`; and `tests/test_report_correction.py` fails the build if the string
+`support_label`, `diagnosis_verdict` or `eval/labels` ever appears in `eval/report_correction.py`.
 
 ### Errors I found in the assistant's work
 
@@ -172,9 +195,16 @@ the judgements about what this project may claim remain mine.
 
 ### What the assistant was not able to settle
 
-Whether the diagnoses are *correct* is a judgement against ground truth, and the
-project is built so that no program can write it. The second and third of the
-three numbers exist only because a person sat down and produced them.
+Two different things, and only the first was ever in its gift.
+
+**It cannot judge a diagnosis.** Whether a diagnosis is *correct* is a judgement against ground
+truth, and the project is built so that no program can write it. The second and third of the
+three numbers exist only because a person produced them.
+
+**It cannot verify who produced them.** A label file records a decision and a `scored_by`. It
+cannot establish who typed the response, or whether the rater reached it independently of the
+suggestions in row 4. That limit is stated here rather than left for a reader to infer, and it
+is the honest ceiling on every human-scored number in this repository.
 
 ---
 
@@ -183,7 +213,7 @@ three numbers exist only because a person sat down and produced them.
 | | |
 |---|---|
 | model | `qwen2.5:7b`, served locally by [ollama](https://ollama.com) at `localhost:11434` |
-| sampling | `temperature` 0.0, `seed` 0, `num_ctx` 8192, `num_predict` 1024 |
+| sampling | `temperature` 0.0, `seed` 0, `num_ctx` 8192 in A and 32768 in B, `num_predict` 1024 |
 | other adapters | `replay` (offline default, used by the tests) and `anthropic` (present per CONTRACT §3.1, unused in every reported result) |
 | network | none. No API key, no request leaves the machine |
 

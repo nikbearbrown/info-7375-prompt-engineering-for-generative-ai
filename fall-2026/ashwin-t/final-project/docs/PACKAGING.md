@@ -28,8 +28,8 @@ Nothing further is worth doing until these are done. They are in dependency orde
 | | Item | Where |
 |---|---|---|
 | 1 | **Gap Account sign-off** | `packet/audit-note.md` §4 |
-| 2 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | does not exist yet |
-| 2b | **[`docs/RECORDING.md`](RECORDING.md)** — five blanks: filename, size, SHA-256, duration, link. **Commit it before stage 3**, or the Canvas ZIP will not contain it | stub exists, values pending |
+| 2 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | draft pending review |
+| 2b | **[`docs/RECORDING.md`](RECORDING.md)** — six fields: filename, size, SHA-256, duration, link and recorded commit. **Commit it before stage 3**, or the Canvas ZIP will not contain it | stub exists, values pending |
 | 3 | **`FRICTIONAL.md`** — the two sections marked *Ashwin, pending* | — |
 | 4 | **Ship / narrow / defer / stop** | `packet/transfer-reflection.md` |
 | 5 | **The stranger run**, or the fallback stated plainly | `STRANGER-RUN.md` §4 and §5 |
@@ -57,10 +57,8 @@ Nothing further is worth doing until these are done. They are in dependency orde
 shasum -a 256 tracecase-demo.mp4
 ```
 
-5. **Fill in [`docs/RECORDING.md`](RECORDING.md) and commit it.** It is a stub with five blanks:
-   filename, byte size, SHA-256, duration, and the host link. That file is the artifact that
-   carries the recording into both the GitHub folder and the Canvas ZIP, because it is tracked and
-   the MP4 is not. 👤 The link and where you host it are yours.
+5. **Fill in [`docs/RECORDING.md`](RECORDING.md) and commit it.** It is a stub with six fields:
+   filename, byte size, SHA-256, duration, recorded commit and link. Commit the metadata only. The video is added when building the Canvas ZIP. 👤 The link and where you host it are yours.
 
 6. Upload the MP4 wherever you are hosting it and **check the link from a private window** before
    it goes in `RECORDING.md`. A link only you can open scores nothing.
@@ -109,7 +107,7 @@ python3 scripts/scoring_progress.py
 ```
 
 Expected, as of 2026-12-19: **1,047 tests OK** · `OK (2 invocations, floor 200)` · **UNCHANGED**,
-19 files, `6984cef2b30e…` · **~525 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
+19 files, `6984cef2b30e…` · **583 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
 `4 of 4 scored reports up to date` · `35 of 35 claims` and `30 of 30 runs judged`.
 
 The link count moves whenever a document is added, so treat it as "0 broken" rather than a
@@ -160,69 +158,44 @@ Keep that full 40-character hash. Canvas needs it.
 > `tracecase-submission.zip` until 2026-12-19, which would have been wrong; the GitHub-posting
 > rubric scores Canvas consistency separately from the code.
 
-Build it from git, not from the working directory. `git archive` takes exactly what is tracked, so
-no cache, no `node_modules`, no `target/` and no `.DS_Store` can get in by accident. Run it **from
-`final-project/`** — git uses the current directory as an implicit path filter, so this takes the
-project and not the whole course repository (verified: 1,216 files, no `chapters/`):
+Run from the project folder after committing the six recording fields and pushing the final
+revision. Use plain values in the table, integer bytes, M:SS duration, an HTTPS link and the
+full hash of the commit shown in the recording. Check the link in a private window.
 
 ```bash
-git archive --format=zip --prefix=tracecase/ -o ~/Desktop/Thankachan_Ashwin_INFO7375_FinalProject.zip HEAD
+python3 scripts/package_canvas.py ~/Desktop/tracecase-demo.mp4
 ```
 
-> ### What `git archive` does not put in the ZIP, and what to do about it
->
-> *Added 2026-12-19, after a review pointed out that this stage shipped a ZIP with no recording in
-> it and no way to notice.*
->
-> `git archive` reads **the commit**, and only files **tracked in it**. Three consequences, two of
-> which bite:
->
-> | | Consequence | What to do |
-> |---|---|---|
-> | 1 | **The MP4 is not in the ZIP.** | Correct and intended — the assignment says keep MP4s out of GitHub. The ZIP carries [`docs/RECORDING.md`](RECORDING.md) instead: filename, size, SHA-256, duration, link. |
-> | 2 | **Anything uncommitted is not in the ZIP** — including a SHA-256 you typed into a file but did not commit. | Fill in `RECORDING.md` and commit it **before** stage 3. The pre-flight below fails if it still says `pending`. |
-> | 3 | **The ZIP is of `HEAD`, so it must be the same `HEAD` whose hash goes into Canvas.** Build the ZIP *after* the push, from the pushed commit. | `git status --porcelain` must be empty and `git rev-parse HEAD` must equal `git rev-parse origin/main`. |
->
-> Consequence 2 is the one that costs marks: the GitHub-posting rubric scores *"the recording's
-> link, filename, and checksum, **and what you submit matches what is posted**"* (7 points). A ZIP
-> missing the checksum that the GitHub folder has is the definition of not matching.
->
-> ```bash
-> git status --porcelain && test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" && echo "ZIP will match what is pushed"
-> ```
+The script needs `ffprobe` (`brew install ffmpeg`). It builds the archive from the **commit**,
+not the working directory, so nothing uncommitted and no cache, `node_modules`, `target/` or
+`.DS_Store` can get in; it runs `privacy_check.py --zip` on that archive **before** the video is
+added; and only then does it put the MP4 into the **Canvas copy only**. The GitHub folder keeps
+the link and the checksum; the ZIP carries the video as well. Keep the original outside the
+repository.
 
-Then check it before it leaves the machine:
+**Eleven things it refuses to do**, which is why it exists rather than a list of commands here:
 
-```bash
-python3 scripts/privacy_check.py --zip ~/Desktop/Thankachan_Ashwin_INFO7375_FinalProject.zip
-```
+| It stops if | Because |
+|---|---|
+| the project has uncommitted changes | the ZIP is of `HEAD`, so anything uncommitted silently would not be in it |
+| `HEAD` ≠ `origin/main` | the hash you give Canvas must be the one you posted |
+| `SIGNOFF.md` is missing from the archive | it is a named deliverable |
+| `SIGNOFF.md` still says **"Decision pending"** | the draft is not your signature, and the rubric scores the sign-off |
+| any tracked `.mp4` or `.mov` is in the archive | the assignment says keep MP4s out of GitHub |
+| the filename, byte count or SHA-256 in `RECORDING.md` disagrees with the file | a checksum that can disagree with its file is decoration |
+| the link is not `https://` | a path or a local file is not a shareable link |
+| the recorded commit is not 40 hex characters, or is not an ancestor of `HEAD` | you cannot have recorded a commit that does not exist |
+| the video has no audio track | *"Narrate as yourself"* |
+| the duration is 0 or **over 300 seconds** | the five-minute ceiling is firm |
+| the `M:SS` in the table disagrees with the real duration | same reason as the checksum |
 
-Verified on 2026-12-19: **CLEAN**, zero junk entries, ~16 MB. The size is dominated by
-`docs/screenshots/` and the committed evidence, both of which belong in the submission. The entry
-count moves with every commit, so read it as "zero junk" rather than matching a number.
+It then re-opens the finished ZIP, re-hashes the embedded video against the same checksum, and
+runs `testzip()`. It prints the archive's size in MB and warns above 500 MB.
 
-> The `--zip` check is not optional. Sanitising the copies under `presentation/` does nothing to
-> the originals, and the originals are what the ZIP contains.
-
-Three more checks on the ZIP itself, all of which would have passed silently before 2026-12-19
-because nobody was looking:
-
-```bash
-unzip -l ~/Desktop/Thankachan_Ashwin_INFO7375_FinalProject.zip | grep -E 'RECORDING\.md|SIGNOFF\.md'
-```
-
-```bash
-grep -c pending docs/RECORDING.md
-```
-
-```bash
-unzip -l ~/Desktop/Thankachan_Ashwin_INFO7375_FinalProject.zip | grep -icE '\.(mp4|mov)$'
-```
-
-Expected: **both files listed** · **`0` pendings left** · **`0` video files**. The third is belt
-and braces — `.gitignore` already excludes `*.mp4` and `*.mov` — but a 100 MB MP4 committed by a
-stray `git add -A` at 23:00 would land in the ZIP and in the GitHub folder at once, and the
-assignment forbids the second.
+**If Canvas rejects the upload for size**, do not quietly drop the video and say nothing: the
+GitHub folder and `docs/RECORDING.md` already carry the link, the filename and the SHA-256, which
+is what the assignment asks for in writing. Confirm delivery with the instructor before changing
+the package, and say in Canvas what you did.
 
 ---
 
@@ -240,10 +213,10 @@ assignment forbids the second.
 | 6 | One line saying where the AI-assistance disclosure lives: [`SOURCES.md`](../SOURCES.md), with [`FRICTIONAL.md`](../FRICTIONAL.md) as the dated process log |
 
 **Checked against the assignment text on 2026-12-19** (`assignments/assignment-final-project.md`
-§ *What to submit*). Every named deliverable exists except `SIGNOFF.md`, which is yours:
+§ *What to submit*). Check each item against the final revision. A draft still needs review.
 `README.md` ✓ · ten-document packet ✓ · code and tests ✓ · saved evidence and raw outputs ✓ ·
 `STRANGER-RUN.md` ✓ · recording + SHA-256 — the carrier file [`docs/RECORDING.md`](RECORDING.md)
-exists and `*.mp4` is now gitignored ✓, the five values in it ⏳ yours · `SOURCES.md` ✓ ·
+exists and `*.mp4` is now gitignored ✓, the six values in it ⏳ yours · `SOURCES.md` ✓ ·
 `FRICTIONAL.md` ✓ (two sections yours) · GitHub folder link and final commit hash in Canvas ⏳
 yours.
 

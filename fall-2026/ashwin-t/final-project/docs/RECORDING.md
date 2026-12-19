@@ -1,13 +1,10 @@
 # The demo recording
 
-**This file is a stub with five blanks and they are Ashwin's to fill.** Nothing here may be
-guessed, and a plausible-looking SHA-256 would be the exact failure this project exists to
-detect — a well-formed citation that resolves to nothing.
+Fill the six fields from the final recording. Use an integer byte count, M:SS duration and a full commit hash.
 
 The assignment asks for *"the recording and a link to it, with its filename and SHA-256 (keep MP4s
 out of GitHub)."* The MP4 is therefore **not** in this repository: `.gitignore` excludes `*.mp4`
-and `*.mov`. This file is what carries the recording into the GitHub folder and into the Canvas
-ZIP, both of which are built from tracked files only.
+and `*.mov`. GitHub carries this record. The Canvas ZIP also includes the actual video.
 
 ---
 
@@ -46,8 +43,7 @@ and absent from the ZIP, and the GitHub-posting rubric scores *"what you submit 
 posted"* separately from the code.
 
 `python3 scripts/claimcheck.py` will not catch a blank left here — it checks that links resolve,
-not that a table has been filled in. The stage-4 pre-flight in `docs/PACKAGING.md` greps for the
-word `pending` in this file instead.
+not that a table has been filled in. The stage-4 packaging command validates all six table values.
 
 ## What the recording has to show
 

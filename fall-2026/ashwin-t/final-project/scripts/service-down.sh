@@ -8,8 +8,7 @@
 # demo, and a teardown script that quietly removed somebody's logs, traces and
 # deploy history would be the worst possible default.
 #
-# NOT VERIFIED END TO END: the Docker daemon was not running on the machine
-# this was written on, so the container half has never been executed.
+# See docs/LIVE-SERVICE-VERIFICATION.md for the original stack verification.
 
 set -euo pipefail
 

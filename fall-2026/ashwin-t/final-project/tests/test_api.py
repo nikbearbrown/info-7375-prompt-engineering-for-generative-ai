@@ -138,7 +138,8 @@ class TheAdapterHasNoWritePath(ServerCase):
     def test_the_api_package_does_not_import_tracecase_at_all(self):
         """The fault injector is a writer end to end. Keep it out entirely."""
         for module in (reader, server):
-            source = open(module.__file__, encoding="utf-8").read()
+            with open(module.__file__, encoding="utf-8") as handle:
+                source = handle.read()
             self.assertNotIn(
                 "import tracecase",
                 source,
@@ -635,7 +636,7 @@ class TheTwoEighteensAreKeptApart(ServerCase):
 
     def test_the_overview_says_the_run_list_is_not_the_evaluation_set(self):
         note = self.get("/api/overview")["selection"]["note"]
-        self.assertIn("development history", note)
+        self.assertIn("history of both splits", note)
         self.assertIn("not the evaluation set", note)
 
 
@@ -682,7 +683,7 @@ class TestWritingIsNotGateActivity(ServerCase):
 
     def test_genuine_and_flagged_refusals_are_separate_numbers(self):
         log = self.get("/api/gate-log")
-        self.assertGreater(log["flagged"], 0, "the known test-written entries vanished")
+        self.assertGreater(log["flagged"], 0, "the known flagged entries vanished")
         self.assertEqual(
             log["refusals_genuine"] + log["refusals_flagged"],
             sum(v for k, v in log["counts_all"].items() if k.startswith("refused")),

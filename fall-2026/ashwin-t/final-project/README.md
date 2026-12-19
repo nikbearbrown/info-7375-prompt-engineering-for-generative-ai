@@ -68,7 +68,13 @@ separate and has its own stack.
 
 ## Running it
 
-All commands are run from this directory (`final-project/`), with no API key and no network.
+Start in `final-project/`. The Python replay needs no key or network. For the console,
+use Node 20+ and run `npm --prefix web ci` once with network access. Start both local
+servers with `./scripts/dev-ui.sh`, then open http://localhost:5173. Stop with Ctrl+C.
+The console reads saved evidence without Docker or a running model.
+
+The following checks are independent. The refusal examples deliberately exit 2.
+Run the replay in a disposable checkout because it adds a run folder.
 
 ```bash
 # the whole test suite
@@ -84,25 +90,22 @@ python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 --scenario-id s
 python3 -m agent tools
 python3 -m agent tools --call rm_rf --args '{}'
 
-# the human gate, against an existing run folder under evidence/runs/
-# READ THE WARNING BELOW FIRST: these three write to the real append-only gate log.
-python3 -m agent.gate show dev-stale-cache-01-live-06
-python3 -m agent.gate approve dev-stale-cache-01-live-06   # refuses without a terminal
-python3 -m agent.gate release dev-stale-cache-01-live-06   # refuses: the approval is spent
+# Inspect a copy of the demonstration. No real approval is requested.
+python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06
+python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06  # expected refusal, spent
 
 # the fault catalogue
 python3 faults/generate.py --list
 python3 faults/generate.py --all --check            # prove determinism, write nothing
 
 # the evaluation — reads what is on disk, never runs a model
-python3 eval/harness.py --split dev --experiment A --out /tmp/dev-A.json
+python3 scripts/make_scored_reports.py --check
 
 # the freeze: 19 files, hashed, compared against freeze-1-2026-12-18
 python3 scripts/verify_freeze.py
 
 # the read-only console: an adapter on 8787 and the UI on 5173
-python3 -m api.server --port 8787 &
-npm --prefix web install && npm --prefix web run dev
+./scripts/dev-ui.sh
 # then open http://localhost:5173
 ```
 
@@ -119,7 +122,7 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 **What I ran on 2026-12-19, and what came back:**
 
-> **Running the three gate commands changes this repository.** `show`, `approve` and `release`
+> **Calling agent.gate directly for show, approve or release changes this repository.** `show`, `approve` and `release`
 > append to `evidence/approvals/gate-log.jsonl`, which is append-only and is submitted evidence.
 > That is correct behaviour and it is the whole point of the log — but it means a *verification*
 > pass leaves entries that look exactly like a person reviewing a proposal. Seven such entries are
@@ -179,7 +182,7 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the run that day reported **427 links checked, 0 broken**; the current run reports **529**. They were left broken rather than
+and the run that day reported **427 links checked, 0 broken**; the current run reports **583**. They were left broken rather than
 unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,

@@ -17,6 +17,7 @@ These tests do two jobs that must not be confused:
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import os
 import sys
 import tempfile
@@ -80,7 +81,7 @@ class TheFrozenHarnessCountsCallsAcrossEverySplit(unittest.TestCase):
         path = os.path.join(PROJECT_ROOT, "results", name)
         if not os.path.isfile(path):
             self.skipTest("%s has not been generated" % name)
-        return json.load(open(path))
+        return json.loads(Path(path).read_text(encoding="utf-8"))
 
     def test_the_two_splits_report_the_same_total(self):
         dev = self._report("dev-A.json")["arms"]["agent"]["model"]["live_model_calls"]
@@ -116,8 +117,7 @@ class TheCorrectionFiresOnlyWhenItShould(unittest.TestCase):
             run_id = "r-answered"
             folder = os.path.join(tmp, "evidence", "runs", run_id)
             os.makedirs(folder)
-            json.dump({"diagnosis": "a real cause"},
-                      open(os.path.join(folder, "draft.json"), "w"))
+            Path(folder, "draft.json").write_text(json.dumps({"diagnosis": "a real cause"}), encoding="utf-8")
             original_root = report_correction.ROOT
             report_correction.ROOT = tmp
             try:
@@ -144,8 +144,7 @@ class TheCorrectionFiresOnlyWhenItShould(unittest.TestCase):
             run_id = "r-silent"
             folder = os.path.join(tmp, "evidence", "runs", run_id)
             os.makedirs(folder)
-            json.dump({"run_id": run_id, "proposal_id": None, "stop_reason": "tool_error"},
-                      open(os.path.join(folder, "manifest.json"), "w"))
+            Path(folder, "manifest.json").write_text(json.dumps({"run_id": run_id, "proposal_id": None, "stop_reason": "tool_error"}), encoding="utf-8")
             original_root = report_correction.ROOT
             report_correction.ROOT = tmp
             try:
@@ -159,7 +158,7 @@ class TheCorrectionFiresOnlyWhenItShould(unittest.TestCase):
 
     def test_a_correction_never_touches_a_human_label(self):
         """The correction may only move code-decided outcomes."""
-        source = open(os.path.join(PROJECT_ROOT, "eval", "report_correction.py")).read()
+        source = Path(PROJECT_ROOT, "eval", "report_correction.py").read_text(encoding="utf-8")
         for forbidden in ("support_label", "diagnosis_verdict", "eval/labels"):
             self.assertNotIn(
                 forbidden, source,
@@ -168,7 +167,7 @@ class TheCorrectionFiresOnlyWhenItShould(unittest.TestCase):
 
 class TheCorrectedCompaniesAreFreshAndSeparate(unittest.TestCase):
     def test_the_originals_are_never_overwritten(self):
-        source = open(os.path.join(PROJECT_ROOT, "eval", "report_correction.py")).read()
+        source = Path(PROJECT_ROOT, "eval", "report_correction.py").read_text(encoding="utf-8")
         self.assertIn("-corrected", source)
         self.assertIn("corrected_path", source)
 
@@ -176,7 +175,7 @@ class TheCorrectedCompaniesAreFreshAndSeparate(unittest.TestCase):
         path = os.path.join(PROJECT_ROOT, "results", "held-out-A-corrected.json")
         if not os.path.isfile(path):
             self.skipTest("corrected report not generated")
-        arm = json.load(open(path))["arms"]["agent"]
+        arm = json.loads(Path(path).read_text(encoding="utf-8"))["arms"]["agent"]
         buckets = {k: v for k, v in arm["diagnosis"].items() if isinstance(v, int)}
         self.assertEqual(sum(buckets.values()), arm["scenarios_in_set"])
 
@@ -184,7 +183,7 @@ class TheCorrectedCompaniesAreFreshAndSeparate(unittest.TestCase):
         path = os.path.join(PROJECT_ROOT, "results", "held-out-A-corrected.json")
         if not os.path.isfile(path):
             self.skipTest("corrected report not generated")
-        arm = json.load(open(path))["arms"]["agent"]
+        arm = json.loads(Path(path).read_text(encoding="utf-8"))["arms"]["agent"]
         self.assertEqual(arm["diagnosis"]["no_answer"], 1)
         self.assertEqual(arm["diagnosis"]["incorrect"], 1)
 
@@ -212,7 +211,7 @@ class SubgroupTotalsMustReconcile(unittest.TestCase):
         path = os.path.join(PROJECT_ROOT, "results", name)
         if not os.path.isfile(path):
             self.skipTest("%s has not been generated" % name)
-        return json.load(open(path))
+        return json.loads(Path(path).read_text(encoding="utf-8"))
 
     def _check(self, report, where):
         groups = report.get("groups") or {}
@@ -286,7 +285,7 @@ class TheCorrectionReachesEveryGroup(unittest.TestCase):
         path = os.path.join(PROJECT_ROOT, "results", "held-out-B-corrected.json")
         if not os.path.isfile(path):
             self.skipTest("corrected report not generated")
-        report = json.load(open(path))
+        report = json.loads(Path(path).read_text(encoding="utf-8"))
         overall = report["arms"]["agent"]["model"]["live_model_calls"]
         total = 0
         for group in report["groups"].values():

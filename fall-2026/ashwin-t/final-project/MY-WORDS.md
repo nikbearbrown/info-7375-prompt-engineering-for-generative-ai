@@ -2,9 +2,8 @@
 
 Ashwin Thankachan · INFO 7375 · TraceCase final project.
 
-Everything in this file is mine. Claude Code transcribed it and added the evidence links; the
-judgements, the predictions and the reasoning are my own. Where Claude wrote something and I only
-agreed to it, this file says so rather than letting it pass as mine.
+Ashwin retains final responsibility for the decisions recorded here. Writing, review and
+transcription assistance are disclosed in SOURCES.md.
 
 This file exists because of a specific failure. An earlier draft of
 [packet/audit-note.md](packet/audit-note.md) presented four items as predictions written before a

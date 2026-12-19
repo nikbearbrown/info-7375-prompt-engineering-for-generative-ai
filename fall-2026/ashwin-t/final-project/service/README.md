@@ -93,6 +93,7 @@ curl -fsSL -o /tmp/tc.zip "https://start.spring.io/starter.zip?type=maven-projec
 
 ```bash
 # from the project root
+# Local Docker ports default to 55432 (Postgres) and 56379 (Redis).
 ./scripts/service-up.sh      # Postgres + Redis in Docker, then API and worker
 ./scripts/service-down.sh    # stop everything; the run folder is kept
 ```

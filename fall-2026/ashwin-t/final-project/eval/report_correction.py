@@ -91,6 +91,7 @@ import argparse
 import copy
 import glob
 import json
+from pathlib import Path
 import os
 import sys
 
@@ -116,7 +117,7 @@ def run_produced_a_diagnosis(run_id):
     draft_path = os.path.join(folder, "draft.json")
     if os.path.isfile(draft_path):
         try:
-            draft = json.load(open(draft_path))
+            draft = json.loads(Path(draft_path).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return None  # unreadable: say so rather than guess
         text = draft.get("diagnosis")
@@ -124,7 +125,7 @@ def run_produced_a_diagnosis(run_id):
     manifest_path = os.path.join(folder, "manifest.json")
     if not os.path.isfile(manifest_path):
         return None
-    manifest = json.load(open(manifest_path))
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     return manifest.get("proposal_id") is not None
 
 
@@ -170,7 +171,7 @@ def live_calls_for(entries):
         if not os.path.isfile(manifest_path):
             unknown.append(run_id)
             continue
-        total += json.load(open(manifest_path)).get("runtime_model_calls") or 0
+        total += json.loads(Path(manifest_path).read_text(encoding="utf-8")).get("runtime_model_calls") or 0
     return total, unknown
 
 
@@ -313,7 +314,7 @@ def corrected_path(path):
 
 
 def process(path, check=False):
-    report = json.load(open(path))
+    report = json.loads(Path(path).read_text(encoding="utf-8"))
     fixed, notes = correct_report(report)
     target = corrected_path(path)
     payload = json.dumps(fixed, indent=2, sort_keys=False) + "\n"
@@ -321,7 +322,7 @@ def process(path, check=False):
         if not os.path.isfile(target):
             print("  STALE  %s has no corrected companion" % os.path.relpath(path, ROOT))
             return 1
-        if open(target).read() != payload:
+        if Path(target).read_text(encoding="utf-8") != payload:
             print("  STALE  %s is out of date" % os.path.relpath(target, ROOT))
             return 1
         print("  ok     %s" % os.path.relpath(target, ROOT))

@@ -99,8 +99,8 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **471 links, 0 broken**; 62 checkable command paths all resolve | ✅ |
-| **the sign-off with real "Not checked" entries** | no `SIGNOFF.md` exists | ❌ 👤 |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **583 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **the sign-off with real "Not checked" entries** | `SIGNOFF.md` awaits review | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) | ❌ 👤 the decision is yours |
 
@@ -257,7 +257,7 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 **Expanded 2026-12-19 from seven rows to nine, each naming one file and one place in it.**
 The old R1–R7 bundled several distinct confirmations under single labels — "the recording" hid
-five values in a file that did not exist, and `brief.md` and `premortem.md` were not in the list
+six values in a file that did not exist, and `brief.md` and `premortem.md` were not in the list
 at all even though both carry a `DRAFT — needs Ashwin's confirmation` banner. A checklist that is
 vaguer than the thing it tracks is the same failure as a packet index that understates its packet.
 
@@ -268,8 +268,8 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 | R3 | **Gap Account sign-off** | [`packet/audit-note.md`](../packet/audit-note.md) §4, G1–G6 | All six gaps drafted; G2, G3 and G4 updated 2026-12-19. F1–F6 are already ruled in your words — **§4 is the one thing left in that document** |
 | R4 | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | Four unticked boxes and three *Pending*. The facts block above §3 was refreshed 2026-12-19 — decide against **1 correct of 22 dev, 0 of 14 held out**, not the old numbers |
 | R5 | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | Both read `*Ashwin, pending.*` and nothing else. Worth 5 and 8 points respectively under the Frictional rubric |
-| R6 | **`SIGNOFF.md`** | does not exist | What you checked, what you did not, what you are not claiming. The rubric asks for **real "Not checked" entries** — an empty one scores worse than an honest one |
-| R7 | **The recording's five values** | [`docs/RECORDING.md`](RECORDING.md) | Stub committed 2026-12-19 with filename, size, SHA-256, duration and link all `pending`. **Commit it before you push**, or the Canvas ZIP will not contain it — see [`PACKAGING.md`](PACKAGING.md) stage 1 |
+| R6 | **`SIGNOFF.md`** | unsigned draft | What you checked, what you did not, what you are not claiming. The rubric asks for **real "Not checked" entries** — an empty one scores worse than an honest one |
+| R7 | **The recording's six values** | [`docs/RECORDING.md`](RECORDING.md) | Stub committed 2026-12-19 with filename, size, SHA-256, duration, link and recorded commit all `pending`. **Commit it before you push**, or the Canvas ZIP will not contain it — see [`PACKAGING.md`](PACKAGING.md) stage 1 |
 | R8 | **The recording itself**, ≤ 5:00 | [`docs/DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | Walkthrough written and timed at 236 s of narration; every command in it has been run |
 | R9 | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | Protocol and handoff written; §4 *What happened* and §5 *What I changed because of it* are empty. §"If I cannot find a stranger" is the honest fallback |
 | R10 | **Push, and the Canvas submission** | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
@@ -287,7 +287,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 | A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that two of four reports are not `reportable_as_clean` and experiment A has no baseline |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (**R3**) left |
-| A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist (**R6**), ship/narrow/defer/stop is unmade (**R4**), and `brief.md` (**R1**) and `premortem.md` (**R2**) still carry draft banners — all four yours |
+| A5 packet + decision | 15 | **high** | `SIGNOFF.md` awaits review (**R6**), ship/narrow/defer/stop is unmade (**R4**), and `brief.md` (**R1**) and `premortem.md` (**R2**) still carry draft banners — all four yours |
 | A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
 | B Frictional | 25 | **high** | two sections pending in your voice (**R5**); Claude must not write them |
 | C GitHub posting | 25 | **high** | nothing is pushed |
@@ -299,6 +299,6 @@ held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and 
 reconciled to the final numbers.
 
 **Everything remaining is 👤** — R1 through R10. Of those, the three that cost the most for the
-least effort are **the recording** (R8), **its five values in `docs/RECORDING.md`** (R7), and
+least effort are **the recording** (R8), **its six values in `docs/RECORDING.md`** (R7), and
 **the push** (R10). R7 takes two minutes and it has to happen *before* R10, or the Canvas ZIP and
 the GitHub folder disagree about the recording — which the GitHub-posting rubric scores directly.

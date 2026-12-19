@@ -9,9 +9,7 @@
 # Every fault environment variable is listed in service/README.md and is passed
 # straight through to both processes by this script.
 #
-# NOT VERIFIED END TO END: the Docker daemon was not running on the machine
-# this was written on, so the container half has never been executed. The
-# daemon check, the argument handling and the failure messages below were run.
+# For the original live trial see docs/LIVE-SERVICE-VERIFICATION.md.
 
 set -euo pipefail
 
@@ -24,6 +22,30 @@ API_PORT="${API_PORT:-8080}"
 WORKER_PORT="${WORKER_PORT:-8081}"
 RUN_DIR="${TRACECASE_RUN_DIR:-$SERVICE/out/run}"
 
+# ------------------------------------------------- database isolation ---
+# The defaults are 55432 and 56379, NOT 5432 and 6379, and docker-compose.yml
+# publishes them on 127.0.0.1 only. This is not fussiness. The machine this was
+# built on already ran a Postgres on 5432 that has nothing to do with TraceCase,
+# and the old defaults would not have failed: the demo service would have
+# connected to somebody's real database and run `ddl-auto: update` against it.
+# Both halves -- the published port and the JDBC URL -- have to agree or the
+# same silent misconnection comes back, so the URL is derived here rather than
+# accepted from the environment.
+#
+# To point the demo at a database you already have, set POSTGRES_PORT and
+# REDIS_PORT to its ports and know what you are doing; this script will still
+# only ever talk to loopback. A remote or non-default host is deliberately not
+# supported here -- edit service/src/main/resources/application.yml if you
+# genuinely need one.
+export POSTGRES_PORT="${POSTGRES_PORT:-55432}" REDIS_PORT="${REDIS_PORT:-56379}"
+export REDIS_HOST=127.0.0.1
+expected="jdbc:postgresql://localhost:$POSTGRES_PORT/tracecase"
+if [[ "${POSTGRES_URL:-$expected}" != "$expected" ]]; then
+  echo "POSTGRES_URL must match $expected for this local demo." >&2
+  echo "Set POSTGRES_PORT instead; the URL is derived from it." >&2
+  exit 1
+fi
+export POSTGRES_URL="$expected"
 mkdir -p "$OUT"
 
 say()  { printf '%s\n' "$*"; }
@@ -32,8 +54,7 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 # ---------------------------------------------------------------- docker ---
 if ! command -v docker >/dev/null 2>&1; then
   fail "docker is not installed, and this service needs Postgres and Redis.
-Install Docker Desktop, or point the service at your own Postgres and Redis:
-  POSTGRES_URL=jdbc:postgresql://host:5432/tracecase REDIS_HOST=host scripts/service-up.sh"
+Install and start Docker Desktop first."
 fi
 
 if ! docker info >/dev/null 2>&1; then
