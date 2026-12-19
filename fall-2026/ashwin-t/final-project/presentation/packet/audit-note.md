@@ -4,11 +4,10 @@
 
 **Document 9 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **DRAFT — three of six rulings recorded, three still open.** Claude Code drafted this from the
+> **DRAFT — five of six rulings recorded, F6 still open.** Claude Code drafted this from the
 > project record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
 > `RULING: [ ]` and must be judged genuine or false positive by me, in my words, before this is
-> submitted. F1, F2 and F3 are ruled, in my own words, dated 2026-12-19. **F4, F5 and F6 are still
-> open.** The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
+> submitted. F1 to F5 are ruled, in my own words, dated 2026-12-19. **F6 is still open.** The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
 
 ---
 
@@ -71,14 +70,20 @@ nothing. Fixed, plus `tests/test_suite_is_discoverable.py` so it fails loudly if
 `gate.main()` was the one entry point of four without an injectable clock, so a fixture with fixed
 timestamps ran against the real wall clock. It would have been red on the grading date. Fixed, and the
 whole suite is now verified clean at +4, +90 and +1825 days.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The test depended on the actual calendar date despite using a fixed fixture. This compromised reproducibility because the same implementation could pass on my machine and fail on the grader's machine without any code changes. Injecting the clock through the CLI and testing across multiple simulated dates addresses the original defect. However, passing those dates does not prove every future date-dependent failure is impossible.
 
 **F5 — `canonical_json` was implemented twice, unenforced.**
 Two modules independently needed the same JSON-to-bytes spelling and happened to agree. A drift in
 either would have failed every trace and deploy citation system-wide, and would have looked exactly like
 the agent fabricating references. Pinned by `tests/test_canon.py`, which was mutation-checked against
 three plausible drifts.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+*Described precisely, 2026-12-19, after Claude overstated it:* the implementations have **not** been
+consolidated. `agent/canon.py`, `agent/fingerprint.py` and `agent/tools/__init__.py` each still call
+`json.dumps` themselves; `agent/canon.py` is the written-down reference and the tests are what hold the
+three together. This is **consistency enforcement through tests**, not a single shared helper.
+Consolidation is recorded as future work in `docs/CONTRACT-CHANGES.md` C-024 — all three files are
+inside `freeze-1-2026-12-18` and the evaluation is already frozen.
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The three implementations currently produce identical output, but their consistency depends on developers maintaining the same serialization rules independently. A formatting change could incorrectly invalidate genuine evidence and undermine confidence in the verification system.
 
 **F6 — `datetime.utcnow()` is deprecated and returns a naive datetime.**
 Raised during a clock sweep. Not a live failure; it breaks on a future Python and conflicts with the

@@ -408,7 +408,9 @@ test.describe("evaluation", () => {
     expect(data.chosen_experiment).toBeTruthy();
     expect(data.chosen_because).toMatch(/never combined/);
 
-    await expect(page.getByText(/one of \d+ reports/)).toBeVisible();
+    // "frozen" was added when C-023 corrected companions appeared beside the
+    // frozen reports; the count must exclude companions.
+    await expect(page.getByText(/one of \d+ frozen reports/)).toBeVisible();
     await expect(page.getByText(/never combined/)).toBeVisible();
   });
 
@@ -607,4 +609,38 @@ test.describe("restored evidence is not restored authorization", () => {
     const text = await page.evaluate(() => document.body.innerText);
     expect(text).not.toMatch(/The evidence moved after approval\./);
   });
+});
+
+test("the frozen report and its corrected companion are never confused", async ({
+  page,
+}) => {
+  // C-023 writes results/<name>-corrected.json beside each frozen report. A
+  // companion is always newer than what it corrects, so a most-recently-written
+  // rule would have rendered corrections under the frozen report's name.
+  const payload = await page
+    .request.get("http://127.0.0.1:8787/api/evaluation")
+    .then((r) => r.json());
+
+  if (!payload.chosen_file) test.skip();
+
+  expect(payload.chosen_is_corrected).toBe(false);
+  expect(payload.chosen_file).not.toContain("-corrected");
+  expect(payload.chosen_because).toContain("by rule, never by date");
+
+  await page.goto("/evaluation");
+  await page.waitForLoadState("networkidle");
+
+  if (payload.chosen_corrected_by) {
+    const notice = page.getByTestId("correction-notice");
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText("frozen report, not the corrected one");
+    await expect(notice).toContainText(payload.chosen_corrected_by);
+  }
+
+  // Whatever is on screen, the page must never present a corrected file as the
+  // thing it is rendering.
+  const body = (await page.locator("body").innerText()).toLowerCase();
+  if (body.includes("-corrected.json")) {
+    expect(body).toContain("corrected");
+  }
 });

@@ -75,6 +75,15 @@ export function Evaluation() {
     );
   }
 
+  // A C-023 corrected companion is a SEPARATE file. The console shows the
+  // frozen report and says the companion exists; it never silently swaps one
+  // for the other, which is what a most-recently-written rule would have done.
+  const frozenReports = (data?.reports ?? []).filter((r) => !r.corrected);
+  const correctedCompanion =
+    (data?.corrected_companions ?? []).find(
+      (r) => r.corrects === data?.chosen_file,
+    ) ?? null;
+
   const agent = report.arms?.agent;
   const baselinePresent = Boolean(report.arms?.baseline);
   const citations = agent?.citation_validity as Record<string, number> | undefined;
@@ -92,6 +101,30 @@ export function Evaluation() {
 
   return (
     <>
+      {correctedCompanion ? (
+        <div
+          data-testid="correction-notice"
+          className="border-b border-amber-500/30 bg-amber-500/5 px-6 py-3 text-[12.5px] leading-relaxed"
+        >
+          <span className="font-medium text-fg">
+            You are reading the frozen report, not the corrected one.
+          </span>{" "}
+          <span className="text-fg-muted">
+            <code className="mono">{data?.chosen_file}</code> is exactly what the
+            frozen harness emitted. Two reporting defects in it are recorded as
+            C-023 and corrected in a separate file,{" "}
+            <code className="mono">{correctedCompanion.file}</code>, which is
+            never shown here in its place.
+            {correctedCompanion.correction_notes?.length ? (
+              <>
+                {" "}Corrections:{" "}
+                {correctedCompanion.correction_notes.join("; ")}.
+              </>
+            ) : null}
+          </span>
+        </div>
+      ) : null}
+
       <PageHeader
         title="Evaluation"
         subtitle={
@@ -100,13 +133,13 @@ export function Evaluation() {
             <span className="mono text-fg">{report.experiment}</span> ·{" "}
             <span className="mono">{report.harness_version}</span> /{" "}
             <span className="mono">{report.rubric_version}</span>
-            {(data?.reports?.length ?? 0) > 1 ? (
+            {frozenReports.length > 1 ? (
               <>
                 {" · "}
                 <span className="text-fg-muted">
-                  one of {data?.reports.length} reports —{" "}
-                  {data?.reports
-                    .map((r) => `experiment ${r.experiment} (${r.problems} problems)`)
+                  one of {frozenReports.length} frozen reports —{" "}
+                  {frozenReports
+                    .map((r) => `${r.split} ${r.experiment} (${r.problems} problems)`)
                     .join(", ")}
                   . Scored separately; the numbers are never combined.
                 </span>

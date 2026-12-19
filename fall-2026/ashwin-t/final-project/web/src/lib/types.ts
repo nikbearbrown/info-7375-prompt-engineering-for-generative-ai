@@ -465,14 +465,34 @@ export interface EvaluationPayload {
   chosen_file: string | null;
   chosen_experiment: string | null;
   chosen_because: string | null;
-  /** Every frozen report on disk, one per experiment. Scored separately. */
-  reports: {
-    file: string;
-    experiment: string | null;
-    split: string | null;
-    modified_at: string | null;
-    problems: number;
-  }[];
+  /** Always false: `report` is never a C-023 corrected companion. */
+  chosen_is_corrected: boolean | null;
+  /** The corrected companion for the chosen report, if one exists. */
+  chosen_corrected_by: string | null;
+  /** Every report on disk: the frozen ones AND their corrected companions. */
+  reports: EvaluationReportRow[];
+  /** Just the companions, so a client can offer them without filtering. */
+  corrected_companions: EvaluationReportRow[];
   available: string[];
   provenance: { state: string; path: string | null; note: string };
+}
+
+/**
+ * One row in `reports`. A corrected companion is a SEPARATE file written by
+ * `eval/report_correction.py` (C-023), never an edit of the frozen report, and
+ * the two must never be shown as if they were the same thing.
+ */
+export interface EvaluationReportRow {
+  file: string;
+  experiment: string | null;
+  split: string | null;
+  modified_at: string | null;
+  problems: number;
+  corrected: boolean;
+  kind: string;
+  /** For a companion: the frozen report it corrects. */
+  corrects: string | null;
+  /** For a frozen report: its companion, if one exists. */
+  corrected_by: string | null;
+  correction_notes: string[] | null;
 }

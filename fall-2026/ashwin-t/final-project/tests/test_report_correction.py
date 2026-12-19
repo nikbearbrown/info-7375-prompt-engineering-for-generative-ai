@@ -191,3 +191,113 @@ class TheCorrectedCompaniesAreFreshAndSeparate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SubgroupTotalsMustReconcile(unittest.TestCase):
+    """Ashwin, 2026-12-19:
+
+        "The corrected held-out B report still contains inconsistent subgroup
+         totals. Its overall agent diagnosis reports 1 incorrect and 1
+         no_answer, while the two subgroup summaries collectively report 2
+         incorrect and 0 no_answer."
+
+    The first version of this module corrected `report["arms"]` and nothing
+    else, so `report["groups"][*]["arms"]` kept the uncorrected buckets. A
+    correction that reaches one copy of a number and not the other is worse
+    than no correction: the report now disagrees with itself and a reader
+    cannot tell which half was fixed.
+    """
+
+    def _corrected(self, name):
+        path = os.path.join(PROJECT_ROOT, "results", name)
+        if not os.path.isfile(path):
+            self.skipTest("%s has not been generated" % name)
+        return json.load(open(path))
+
+    def _check(self, report, where):
+        groups = report.get("groups") or {}
+        if not groups:
+            return
+        members = []
+        for group in groups.values():
+            members.extend(group.get("scenarios") or [])
+        if len(set(members)) != len(members):
+            self.skipTest("%s: groups overlap, so they are not a partition" % where)
+        for arm_name, arm in report["arms"].items():
+            if arm.get("scenarios_in_set") != len(members):
+                continue
+            overall = {k: v for k, v in (arm.get("diagnosis") or {}).items()
+                       if isinstance(v, int)}
+            summed = {key: 0 for key in overall}
+            for group in groups.values():
+                counts = ((group.get("arms") or {}).get(arm_name) or {}).get("diagnosis") or {}
+                for key, value in counts.items():
+                    if isinstance(value, int) and key in summed:
+                        summed[key] += value
+            self.assertEqual(
+                overall, summed,
+                "%s/%s: the groups partition the set, so their diagnosis buckets "
+                "must add up to the overall ones" % (where, arm_name))
+
+    def test_held_out_b_reconciles(self):
+        self._check(self._corrected("held-out-B-corrected.json"), "held-out-B-corrected")
+
+    def test_dev_b_reconciles(self):
+        self._check(self._corrected("dev-B-corrected.json"), "dev-B-corrected")
+
+    def test_the_module_says_whether_it_reconciled(self):
+        report = self._corrected("held-out-B-corrected.json")
+        self.assertTrue(report["correction"]["subgroup_totals_reconcile"])
+        self.assertEqual(report["correction"]["subgroup_discrepancies"], [])
+
+    def test_the_reconciliation_check_can_fail(self):
+        """A check that cannot fail is not a check (see F3)."""
+        broken = {
+            "arms": {"agent": {"scenarios_in_set": 2,
+                               "diagnosis": {"incorrect": 1, "no_answer": 1}}},
+            "groups": {
+                "g1": {"scenarios": ["a"],
+                       "arms": {"agent": {"diagnosis": {"incorrect": 1, "no_answer": 0}}}},
+                "g2": {"scenarios": ["b"],
+                       "arms": {"agent": {"diagnosis": {"incorrect": 1, "no_answer": 0}}}},
+            },
+        }
+        problems = report_correction.partition_problems(broken)
+        self.assertTrue(problems)
+        self.assertTrue(any("incorrect" in p for p in problems))
+
+    def test_overlapping_groups_are_not_summed(self):
+        """Adding buckets across overlapping groups would be meaningless."""
+        overlapping = {
+            "arms": {"agent": {"scenarios_in_set": 2,
+                               "diagnosis": {"incorrect": 1}}},
+            "groups": {
+                "g1": {"scenarios": ["a", "b"],
+                       "arms": {"agent": {"diagnosis": {"incorrect": 1}}}},
+                "g2": {"scenarios": ["b"],
+                       "arms": {"agent": {"diagnosis": {"incorrect": 1}}}},
+            },
+        }
+        self.assertEqual(report_correction.partition_problems(overlapping), [])
+
+
+class TheCorrectionReachesEveryGroup(unittest.TestCase):
+    def test_group_level_live_model_calls_are_scoped_to_the_group(self):
+        path = os.path.join(PROJECT_ROOT, "results", "held-out-B-corrected.json")
+        if not os.path.isfile(path):
+            self.skipTest("corrected report not generated")
+        report = json.load(open(path))
+        overall = report["arms"]["agent"]["model"]["live_model_calls"]
+        total = 0
+        for group in report["groups"].values():
+            total += group["arms"]["agent"]["model"]["live_model_calls"]
+        self.assertEqual(
+            total, overall,
+            "the frozen harness gave every group the all-splits total, so a "
+            "two-scenario group claimed 102 live model calls")
+
+    def test_arm_containers_finds_the_groups(self):
+        report = {"arms": {"agent": {}},
+                  "groups": {"g": {"arms": {"agent": {}, "baseline": {}}}}}
+        labels = [label for label, _arms in report_correction.arm_containers(report)]
+        self.assertEqual(labels, ["", "g"])

@@ -174,43 +174,112 @@ def live_calls_for(entries):
     return total, unknown
 
 
+def arm_containers(report):
+    """Every place an arm summary lives: the top level, and each group.
+
+    Ashwin, 2026-12-19: the first version of this module corrected only
+    `report["arms"]`, so `held-out-B-corrected.json` said 1 incorrect and 1
+    no_answer at the top while its two subgroups still said 2 incorrect and 0
+    no_answer between them. A correction that reaches one copy of a number and
+    not the other is worse than no correction, because the two now disagree and
+    a reader cannot tell which was corrected.
+
+    Yields (label, arms_dict).
+    """
+    if isinstance(report.get("arms"), dict):
+        yield "", report["arms"]
+    for key, group in (report.get("groups") or {}).items():
+        if isinstance(group, dict) and isinstance(group.get("arms"), dict):
+            yield str(key), group["arms"]
+
+
+def correct_one_arm(label, arm_name, arm, notes):
+    """Apply both corrections to a single arm summary. Mutates `arm`."""
+    entries = arm.get("per_scenario") or []
+    where = ("%s/%s" % (label, arm_name)) if label else arm_name
+
+    changed_any = False
+    for index, entry in enumerate(entries):
+        fixed, changed = correct_diagnosis(entry)
+        if changed:
+            entries[index] = fixed
+            changed_any = True
+            notes.append("%s/%s: incorrect (D4) -> no_answer, the run produced "
+                         "no diagnosis" % (where, entry.get("scenario_id")))
+    if changed_any:
+        counts = dict(arm.get("diagnosis") or {})
+        recount = {key: 0 for key in counts}
+        for entry in entries:
+            outcome = (entry.get("diagnosis") or {}).get("outcome")
+            if outcome in recount:
+                recount[outcome] += 1
+        counts.update(recount)
+        arm["diagnosis"] = counts
+
+    model = arm.get("model")
+    if isinstance(model, dict) and arm_name == "agent":
+        recounted, unknown = live_calls_for(entries)
+        if recounted != model.get("live_model_calls"):
+            notes.append("%s: live_model_calls %s -> %s (this %s only)"
+                         % (where, model.get("live_model_calls"), recounted,
+                            "group" if label else "split"))
+            model["live_model_calls_as_frozen_harness_reported"] = \
+                model.get("live_model_calls")
+            model["live_model_calls"] = recounted
+        if unknown:
+            model["live_model_calls_unknown_for"] = sorted(unknown)
+
+
+def partition_problems(report):
+    """Where the groups partition the whole set, their buckets must add up.
+
+    Only checked when the groups really are a complete partition: every
+    scenario in exactly one group, and the group sizes summing to the arm's
+    own `scenarios_in_set`. Groups that overlap or omit are a different
+    reporting shape and adding their buckets would be meaningless.
+    """
+    problems = []
+    groups = report.get("groups") or {}
+    if not groups:
+        return problems
+
+    members, total = [], 0
+    for group in groups.values():
+        names = group.get("scenarios") or []
+        members.extend(names)
+        total += len(names)
+    if len(set(members)) != total:
+        return problems  # groups overlap; not a partition
+    for arm_name, arm in (report.get("arms") or {}).items():
+        if arm.get("scenarios_in_set") != total:
+            continue  # groups do not cover the whole set
+        overall = {k: v for k, v in (arm.get("diagnosis") or {}).items()
+                   if isinstance(v, int)}
+        summed = {key: 0 for key in overall}
+        for group in groups.values():
+            counts = ((group.get("arms") or {}).get(arm_name) or {}).get("diagnosis") or {}
+            for key, value in counts.items():
+                if isinstance(value, int) and key in summed:
+                    summed[key] += value
+        for key in sorted(overall):
+            if overall[key] != summed[key]:
+                problems.append(
+                    "%s: overall %s=%d but the groups sum to %d"
+                    % (arm_name, key, overall[key], summed[key]))
+    return problems
+
+
 def correct_report(report):
     """Return (corrected_report, notes). The input is not mutated."""
     out = copy.deepcopy(report)
     notes = []
-    for arm_name, arm in out.get("arms", {}).items():
-        entries = arm.get("per_scenario") or []
 
-        changed_any = False
-        for index, entry in enumerate(entries):
-            fixed, changed = correct_diagnosis(entry)
-            if changed:
-                entries[index] = fixed
-                changed_any = True
-                notes.append("%s/%s: incorrect (D4) -> no_answer, the run produced "
-                             "no diagnosis" % (arm_name, entry.get("scenario_id")))
-        if changed_any:
-            counts = dict(arm.get("diagnosis") or {})
-            recount = {key: 0 for key in counts}
-            for entry in entries:
-                outcome = (entry.get("diagnosis") or {}).get("outcome")
-                if outcome in recount:
-                    recount[outcome] += 1
-            for key, value in recount.items():
-                counts[key] = value
-            arm["diagnosis"] = counts
+    for label, arms in arm_containers(out):
+        for arm_name, arm in arms.items():
+            if isinstance(arm, dict):
+                correct_one_arm(label, arm_name, arm, notes)
 
-        model = arm.get("model")
-        if isinstance(model, dict) and arm_name == "agent":
-            recounted, unknown = live_calls_for(entries)
-            if recounted != model.get("live_model_calls"):
-                notes.append("%s: live_model_calls %s -> %s (this split only)"
-                             % (arm_name, model.get("live_model_calls"), recounted))
-                model["live_model_calls_as_frozen_harness_reported"] = \
-                    model.get("live_model_calls")
-                model["live_model_calls"] = recounted
-            if unknown:
-                model["live_model_calls_unknown_for"] = sorted(unknown)
+    residual = partition_problems(out)
 
     out["correction"] = {
         "applied_by": "eval/report_correction.py",
@@ -223,11 +292,16 @@ def correct_report(report):
             "rule D4 was applied before checking that a diagnosis exists, so a "
             "run that produced no answer was reported as a confident wrong one",
             "live_model_calls and adapters_that_served were summed over every run "
-            "on disk rather than the split being reported",
+            "on disk rather than the split, or the group, being reported",
         ],
         "scores_affected": "diagnosis outcomes only, and only where a run produced "
                            "no diagnosis on an answerable:false scenario. No human "
                            "label was read, written or changed.",
+        "applies_to": "the top-level arms AND every group's arms; a correction that "
+                      "reached one and not the other would leave the report "
+                      "disagreeing with itself",
+        "subgroup_totals_reconcile": not residual,
+        "subgroup_discrepancies": residual,
         "notes": notes,
     }
     return out, notes

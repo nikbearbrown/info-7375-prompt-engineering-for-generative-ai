@@ -1924,9 +1924,12 @@
     "why": "Two reporting defects in eval/harness.py, which is inside freeze-1-2026-12-18 and must not be edited before every report is re-emitted together. The original report is preserved unchanged beside this one.",
     "defects": [
       "rule D4 was applied before checking that a diagnosis exists, so a run that produced no answer was reported as a confident wrong one",
-      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split being reported"
+      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split, or the group, being reported"
     ],
     "scores_affected": "diagnosis outcomes only, and only where a run produced no diagnosis on an answerable:false scenario. No human label was read, written or changed.",
+    "applies_to": "the top-level arms AND every group's arms; a correction that reached one and not the other would leave the report disagreeing with itself",
+    "subgroup_totals_reconcile": true,
+    "subgroup_discrepancies": [],
     "notes": [
       "agent/exhausted-connection-pool-03: incorrect (D4) -> no_answer, the run produced no diagnosis",
       "agent: live_model_calls 108 -> 42 (this split only)"

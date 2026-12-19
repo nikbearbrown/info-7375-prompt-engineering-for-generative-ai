@@ -1138,9 +1138,25 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
     here.
 
     So every report is returned, each labelled with its experiment, and the
-    one rendered first is chosen by modification time with the basis stated
-    in the payload.  A client is free to show them all; what it may not do is
-    show one and call it "the" evaluation.
+    one rendered first is chosen with the basis stated in the payload.  A
+    client is free to show them all; what it may not do is show one and call
+    it "the" evaluation.
+
+    CORRECTED COMPANIONS, and why modification time alone is not a rule.
+    C-023 added ``results/<name>-corrected.json`` beside each frozen report:
+    two reporting defects in ``eval/harness.py`` that cannot be fixed in place
+    because the file is inside ``freeze-1-2026-12-18``.  A corrected companion
+    is written AFTER the report it corrects, by construction, so a
+    most-recently-written rule would always have picked it -- silently
+    rendering a corrected report as the frozen one, which is the single thing
+    the two-file arrangement exists to prevent.  Ashwin caught that on
+    2026-12-19 before it shipped.
+
+    The rule now: ``report`` is never a corrected companion.  Corrections are
+    reachable, labelled ``corrected: true``, and linked from the report they
+    correct via ``corrected_by`` / ``corrects``.  A client that wants the
+    corrected numbers must ask for them by name, which means a reader always
+    knows which of the two they are looking at.
     """
     base = os.path.join(_root(root), RESULTS_DIR)
     reports = []
@@ -1150,6 +1166,12 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
             body = _maybe_json(full)
             if body is None:
                 continue
+            # results/ also holds things that are not harness reports at all --
+            # results/heldout-2-sleep-audit.json, for one. Labelling those
+            # "frozen harness report" would be a small lie told by a dropdown.
+            if not body.get("harness_version"):
+                continue
+            is_corrected = bool(body.get("correction")) or name.endswith("-corrected.json")
             reports.append(
                 {
                     "file": os.path.relpath(full, _root(root)),
@@ -1157,24 +1179,58 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
                     "split": body.get("split"),
                     "modified_at": _iso(os.path.getmtime(full)),
                     "problems": len(body.get("problems") or []),
+                    "corrected": is_corrected,
+                    "kind": "corrected companion (C-023)" if is_corrected
+                            else "frozen harness report",
+                    "corrects": (
+                        os.path.relpath(full, _root(root)).replace("-corrected.json", ".json")
+                        if is_corrected else None
+                    ),
+                    "correction_notes": (
+                        (body.get("correction") or {}).get("notes") if is_corrected else None
+                    ),
                     "report": body,
                 }
             )
+
+    # Link each frozen report to its correction, so a reader of one is told the
+    # other exists rather than having to notice the filename.
+    by_file = {row["file"]: row for row in reports}
+    for row in reports:
+        row["corrected_by"] = None
+    for row in reports:
+        if row["corrected"] and row["corrects"] in by_file:
+            by_file[row["corrects"]]["corrected_by"] = row["file"]
+
     reports.sort(key=lambda row: row["modified_at"] or "", reverse=True)
-    chosen = reports[0] if reports else None
+
+    # NEVER a corrected companion. See the docstring: a companion is always
+    # written after the thing it corrects, so modification time alone would
+    # pick it every time and the console would show a corrected report while
+    # calling it the frozen one.
+    originals = [row for row in reports if not row["corrected"]]
+    chosen = originals[0] if originals else None
     return {
         # Kept for clients that want one. It is NOT "the" evaluation and the
         # payload says so.
         "report": chosen["report"] if chosen else None,
         "chosen_file": chosen["file"] if chosen else None,
         "chosen_experiment": chosen["experiment"] if chosen else None,
+        "chosen_is_corrected": False if chosen else None,
+        "chosen_corrected_by": chosen["corrected_by"] if chosen else None,
         "chosen_because": (
-            "most recently written of %d reports in %s; experiments are scored "
-            "separately and their numbers are never combined"
-            % (len(reports), RESULTS_DIR)
-            if reports
+            "most recently written of the %d FROZEN reports in %s (%d corrected "
+            "companion(s) excluded from this choice by rule, never by date: a "
+            "companion is always newer than what it corrects). Experiments are "
+            "scored separately and their numbers are never combined."
+            % (len(originals), RESULTS_DIR, len(reports) - len(originals))
+            if chosen
             else None
         ),
+        "corrected_companions": [
+            {k: v for k, v in row.items() if k != "report"}
+            for row in reports if row["corrected"]
+        ],
         "reports": [
             {k: v for k, v in row.items() if k != "report"} for row in reports
         ],

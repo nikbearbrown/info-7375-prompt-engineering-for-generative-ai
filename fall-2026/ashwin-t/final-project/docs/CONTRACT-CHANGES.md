@@ -1550,3 +1550,68 @@ produced nothing, never on a human label, never when it cannot tell).
 
 **What this does not touch.** No human label was read, written or changed; a test asserts the
 module's source contains neither `support_label` nor `diagnosis_verdict` nor `eval/labels`.
+
+---
+
+## C-024 — consolidating `canonical_json` into one helper: future work, deliberately not done
+
+**Raised by:** Ashwin, 2026-12-19, ruling on audit finding F5.
+**Status:** accepted as an improvement. **Not implemented.** Recorded so it is not forgotten and
+not quietly claimed as already done.
+
+### What is actually true today
+
+F5's write-up said the spelling was "written down once". It is not. Three modules each call
+`json.dumps` themselves:
+
+| file | what it serialises |
+|---|---|
+| `agent/canon.py` | the written-down reference, and the one other code is meant to read |
+| `agent/fingerprint.py` | a proposal's action, and re-resolved locators |
+| `agent/tools/__init__.py` | an EvidenceRecord for a trace span or a deploy event |
+
+`agent/canon.py` is documentation plus a function; nothing imports it in place of the other two.
+What holds the three together is `tests/test_canon.py`, which asserts they agree byte for byte
+across twenty cases. **That is consistency enforcement through tests, not consolidation**, and
+Ashwin was right to make the distinction: the correctness of the system rests on three
+independent implementations continuing to agree, and the only thing noticing if they stop is a
+test.
+
+### What was added instead, now
+
+Ashwin: *"I support adding an automated discovery test for canonical_json implementations. Keep
+the existing behavioural tests."*
+
+`tests/test_canon.py` gained two tests. `EveryImplementationIsDiscovered` walks `agent/`, `eval/`,
+`api/`, `tools/` and `tracecase/` for every `def canonical_json` and fails if one is not in
+`IMPLEMENTATIONS` — because the list was hand-maintained with a comment saying *"If a fourth copy
+appears, add it to IMPLEMENTATIONS"*, and a convention is not a check. The same pattern had failed
+in this project on the same day: `scripts/sanitize_presentation.py` named one report by hand while
+three others went unsanitised. A second test asserts the walker actually finds the three we know
+about, so a discovery test that discovers nothing cannot pass silently.
+
+`ConsolidationIsStillOutstanding` asserts all three files still call `json.dumps`, and its failure
+message says what to do when consolidation lands: retire the test and say so in the packet, rather
+than deleting it quietly.
+
+### Why consolidation is not done now
+
+All three files are inside `freeze-1-2026-12-18`. Editing any of them changes the freeze
+fingerprint, which would mean every development and held-out report no longer shares a
+fingerprint — destroying the one property the held-out run waited for a freeze to obtain. The
+evaluation is finished; the freeze outlives it only until the submission is in.
+
+**Rejected alternative: consolidate now and re-freeze.** Correct end state, wrong moment. It
+changes the provenance of every number in every document two days before the deadline to remove a
+duplication that three tests currently hold shut.
+
+**Rejected alternative: leave it at the two new tests and say nothing.** The tests make drift
+detectable. They do not make the duplication go away, and the packet would then be describing a
+tidier system than exists.
+
+### The change, when it is made
+
+Have `agent/fingerprint.py` and `agent/tools/__init__.py` import and call
+`agent.canon.canonical_json`, delete their local definitions, keep every behavioural test in
+`tests/test_canon.py` (they then assert one implementation against the cases rather than three
+against each other), and retire `ConsolidationIsStillOutstanding` with a note here.

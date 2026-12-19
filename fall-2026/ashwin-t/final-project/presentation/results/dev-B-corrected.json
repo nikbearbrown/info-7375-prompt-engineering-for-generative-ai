@@ -2488,7 +2488,8 @@
             "adapters_that_served": [
               "ollama"
             ],
-            "live_model_calls": 102
+            "live_model_calls": 30,
+            "live_model_calls_as_frozen_harness_reported": 102
           },
           "refused": {
             "refused_tool_calls": 0,
@@ -3673,7 +3674,8 @@
             "adapters_that_served": [
               "ollama"
             ],
-            "live_model_calls": 102
+            "live_model_calls": 31,
+            "live_model_calls_as_frozen_harness_reported": 102
           },
           "refused": {
             "refused_tool_calls": 0,
@@ -4950,11 +4952,16 @@
     "why": "Two reporting defects in eval/harness.py, which is inside freeze-1-2026-12-18 and must not be edited before every report is re-emitted together. The original report is preserved unchanged beside this one.",
     "defects": [
       "rule D4 was applied before checking that a diagnosis exists, so a run that produced no answer was reported as a confident wrong one",
-      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split being reported"
+      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split, or the group, being reported"
     ],
     "scores_affected": "diagnosis outcomes only, and only where a run produced no diagnosis on an answerable:false scenario. No human label was read, written or changed.",
+    "applies_to": "the top-level arms AND every group's arms; a correction that reached one and not the other would leave the report disagreeing with itself",
+    "subgroup_totals_reconcile": true,
+    "subgroup_discrepancies": [],
     "notes": [
-      "agent: live_model_calls 102 -> 61 (this split only)"
+      "agent: live_model_calls 102 -> 61 (this split only)",
+      "dev/zero_error/agent: live_model_calls 102 -> 30 (this group only)",
+      "dev/has_error/agent: live_model_calls 102 -> 31 (this group only)"
     ]
   }
 }

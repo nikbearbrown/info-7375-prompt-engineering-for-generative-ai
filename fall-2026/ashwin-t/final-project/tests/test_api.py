@@ -838,3 +838,68 @@ class RestoringEvidenceDoesNotRestoreAuthorization(ServerCase):
         self.assertTrue(any(r.get("approval_spent") is None for r in rows))
         for run in rows:
             self.assertIn(type(run.get("approval_spent")), (bool, type(None)))
+
+
+class ACorrectedReportIsNeverShownAsTheFrozenOne(ServerCase):
+    """Ashwin, 2026-12-19:
+
+        "verify that the frontend clearly distinguishes original frozen reports
+         from corrected reports and does not choose between them based solely
+         on file modification time."
+
+    It did. `reader.evaluation()` sorted by modification time and took the
+    first. A C-023 corrected companion is written AFTER the report it corrects,
+    by construction, so that rule would have picked a companion every single
+    time -- rendering corrected numbers under the frozen report's name, which
+    is precisely what keeping the two files apart exists to prevent.
+    """
+
+    def test_the_chosen_report_is_never_a_corrected_companion(self):
+        payload = self.get("/api/evaluation")
+        if payload.get("chosen_file") is None:
+            self.skipTest("no reports on disk")
+        self.assertFalse(payload["chosen_is_corrected"])
+        self.assertFalse(payload["chosen_file"].endswith("-corrected.json"))
+
+    def test_the_reason_given_does_not_rest_on_date_alone(self):
+        payload = self.get("/api/evaluation")
+        if payload.get("chosen_because") is None:
+            self.skipTest("no reports on disk")
+        self.assertIn("by rule, never by date", payload["chosen_because"])
+
+    def test_every_report_says_which_kind_it_is(self):
+        for row in self.get("/api/evaluation")["reports"]:
+            self.assertIn("corrected", row)
+            self.assertIsInstance(row["corrected"], bool)
+            self.assertIn(row["kind"],
+                          {"frozen harness report", "corrected companion (C-023)"})
+            self.assertEqual(row["corrected"], row["kind"].startswith("corrected"))
+
+    def test_a_corrected_companion_names_what_it_corrects(self):
+        rows = self.get("/api/evaluation")["reports"]
+        companions = [r for r in rows if r["corrected"]]
+        if not companions:
+            self.skipTest("no corrected companions on disk")
+        files = {r["file"] for r in rows}
+        for row in companions:
+            self.assertTrue(row["corrects"], row["file"])
+            self.assertIn(row["corrects"], files,
+                          "%s corrects a file that is not served" % row["file"])
+
+    def test_a_frozen_report_with_a_correction_says_so(self):
+        rows = {r["file"]: r for r in self.get("/api/evaluation")["reports"]}
+        companions = [r for r in rows.values() if r["corrected"]]
+        if not companions:
+            self.skipTest("no corrected companions on disk")
+        for row in companions:
+            original = rows[row["corrects"]]
+            self.assertEqual(
+                original["corrected_by"], row["file"],
+                "a reader of %s must be told %s exists"
+                % (original["file"], row["file"]))
+
+    def test_things_in_results_that_are_not_harness_reports_are_not_listed(self):
+        """results/ also holds the sleep audit. It is not an evaluation."""
+        files = {r["file"] for r in self.get("/api/evaluation")["reports"]}
+        for name in files:
+            self.assertFalse(name.endswith("-sleep-audit.json"), name)

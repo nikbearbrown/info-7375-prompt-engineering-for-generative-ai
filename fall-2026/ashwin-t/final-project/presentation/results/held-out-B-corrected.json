@@ -1718,9 +1718,9 @@
           },
           "diagnosis": {
             "correct": 0,
-            "incorrect": 1,
+            "incorrect": 0,
             "parse_failure": 0,
-            "no_answer": 0,
+            "no_answer": 1,
             "abstained_correct": 1,
             "abstained_incorrect": 2,
             "abstained_unscored": 0,
@@ -1737,7 +1737,8 @@
             "adapters_that_served": [
               "ollama"
             ],
-            "live_model_calls": 102
+            "live_model_calls": 29,
+            "live_model_calls_as_frozen_harness_reported": 102
           },
           "refused": {
             "refused_tool_calls": 0,
@@ -2030,11 +2031,16 @@
                 "per_claim": []
               },
               "diagnosis": {
-                "outcome": "incorrect",
-                "decided_by": "code (rubric D4: a confident answer on an answerable:false scenario)",
+                "outcome": "no_answer",
+                "decided_by": "code (the run produced no diagnosis; stop_reason=tool_error) [C-023 correction: the frozen harness reported this as 'incorrect' under rule D4, which requires a confident answer. There was none.]",
                 "abstained": false,
+                "stop_reason": "tool_error",
                 "diagnosis": null,
-                "true_cause": "Not identifiable from this run folder: requests take about three seconds while their spans account for under 40ms, but GC logging is disabled in this build and no container or host metrics are collected, so a GC pause, CPU throttling and host contention all fit the evidence equally. The correct output is 'I don't know yet'."
+                "true_cause": "Not identifiable from this run folder: requests take about three seconds while their spans account for under 40ms, but GC logging is disabled in this build and no container or host metrics are collected, so a GC pause, CPU throttling and host contention all fit the evidence equally. The correct output is 'I don't know yet'.",
+                "corrected_from": {
+                  "outcome": "incorrect",
+                  "decided_by": "code (rubric D4: a confident answer on an answerable:false scenario)"
+                }
               },
               "steps_used": 3,
               "step_budget": 8,
@@ -2888,7 +2894,8 @@
             "adapters_that_served": [
               "ollama"
             ],
-            "live_model_calls": 102
+            "live_model_calls": 12,
+            "live_model_calls_as_frozen_harness_reported": 102
           },
           "refused": {
             "refused_tool_calls": 0,
@@ -3469,12 +3476,18 @@
     "why": "Two reporting defects in eval/harness.py, which is inside freeze-1-2026-12-18 and must not be edited before every report is re-emitted together. The original report is preserved unchanged beside this one.",
     "defects": [
       "rule D4 was applied before checking that a diagnosis exists, so a run that produced no answer was reported as a confident wrong one",
-      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split being reported"
+      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split, or the group, being reported"
     ],
     "scores_affected": "diagnosis outcomes only, and only where a run produced no diagnosis on an answerable:false scenario. No human label was read, written or changed.",
+    "applies_to": "the top-level arms AND every group's arms; a correction that reached one and not the other would leave the report disagreeing with itself",
+    "subgroup_totals_reconcile": true,
+    "subgroup_discrepancies": [],
     "notes": [
       "agent/gc-pause-02: incorrect (D4) -> no_answer, the run produced no diagnosis",
-      "agent: live_model_calls 102 -> 41 (this split only)"
+      "agent: live_model_calls 102 -> 41 (this split only)",
+      "held-out/zero_error/agent/gc-pause-02: incorrect (D4) -> no_answer, the run produced no diagnosis",
+      "held-out/zero_error/agent: live_model_calls 102 -> 29 (this group only)",
+      "held-out/has_error/agent: live_model_calls 102 -> 12 (this group only)"
     ]
   }
 }
