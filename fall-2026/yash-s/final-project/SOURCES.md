@@ -38,7 +38,7 @@ Every posting used so far was requested in **JS5's live run of 2026-12-12** and 
 
 ## AI use: what Claude contributed
 
-Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-18. The model in the 2026-12-18 session was Claude Opus 5.5 (`claude-opus-5-5`).
+Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-19. The model in the sessions of 2026-12-18 and 2026-12-19 was Claude Opus 5.5 (`claude-opus-5-5`).
 
 **Written by Claude, from my contract and decisions:**
 - **All the Python code**, except the byte-for-byte copies above. That includes:
@@ -47,11 +47,12 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
   - the local review pages (`app.py`, `pages.py`, `server.py`);
   - the evaluation tools (`evaluation/`);
   - the reuse check (`check_reuse.py`) and the wrong-version runner (`wrong_versions.py`);
-  - the controlled failure's independent check (`independent_check.py`).
-- **The test code.** 199 of the 212 tests are Claude's. For the other 13, Claude wrote the scenarios and code of G01–G10, which read my expected values from my table, and the implementation of my Y01–Y03 scenarios.
+  - the controlled failure's independent check (`independent_check.py`);
+  - the audit's runner and prompt (`review/run_review.py`, adapted from JS5's, and `review/independent-review-prompt.md`).
+- **The test code.** 200 of the 213 tests are Claude's. For the other 13, Claude wrote the scenarios and code of G01–G10, which read my expected values from my table, and the implementation of my Y01–Y03 scenarios.
 - **The 10 development rewording sentences** (`evaluation/rewording-dev.csv`, author `claude`). The expected outcome of each is mine.
-- **Drafts of the documents:** README.md, REUSE-MAP.md, CONTRACT-ISSUES.md, EVALUATION-DESIGN.md, the prompts in FRICTIONAL.md, and the eight packet documents of 2026-12-18. Each packet document says in its header that Claude drafted it.
-- **Running things:** the tests, the reuse check, the planted wrong versions, the JS5 regression check, D1–D5, and the scratch-copy tool test of `independent_check.py`. Each ran offline. **Claude ran no git command that changes the repository; I made every commit.**
+- **Drafts of the documents:** README.md, REUSE-MAP.md, CONTRACT-ISSUES.md, EVALUATION-DESIGN.md, the prompts in FRICTIONAL.md, the eight packet documents of 2026-12-18, the structure of the audit note and the transfer reflection, and SIGNOFF.md (2026-12-19). Each packet document says in its header that Claude drafted it.
+- **Running things:** the tests, the reuse check, the planted wrong versions, the JS5 regression check, D1–D5, the scratch-copy tool test of `independent_check.py`, the development evaluations before and after the tuning, the one-time held-out evaluations (after I unsealed them), and **the controlled failure, at my instruction** (2026-12-19), through a scratch script that drove headless Chrome ([pre-mortem.md, Results](packet/pre-mortem.md#results)). Each ran offline. **Claude ran no git command that changes the repository; I made every commit.**
 
 **What Claude did not write:** any evaluation label, any expected value, my predictions, my contract decisions, or any held-out rewording variant.
 
@@ -69,13 +70,13 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
 - **My tests:** the 40 expected values for G01–G10 ([g-expectations.csv](tests/my-cases/g-expectations.csv)), and the scenarios and expected outcomes of Y01–Y03 (2026-12-16).
 - **My decision on each of the 16 questions** in [CONTRACT-ISSUES.md](CONTRACT-ISSUES.md).
 - **The evaluation:** the split sizes and the seed; my pre-draw commitment (`2fcd3d3d`); running the draw (`fa26a07c`), the labeling and the seal (`20cccf28`); and my review and finalization of all 40 labels.
+- **The rewording tests:** the expected outcomes of RD01–RD10 (`23729089`), and my 10 held-out variants, written and sealed by me (`1f582733`).
+- **The order of the evaluation:** I committed the development key map (`7f35e895`), the tuning (`04610dd0`) and the unsealing (`113243cf`).
 - **Still to come, and mine:**
-  - the expected outcomes of RD01–RD10 and my 10 held-out rewording variants;
   - the D5 judgment;
-  - each gate decision and its reason;
-  - the controlled-failure trigger and my recovery decision;
+  - each gate decision and its reason, including my recovery decision in the controlled failure;
   - my audit predictions and my verdict on each finding;
-  - the sign-off, and my ship, narrow, defer or stop decision.
+  - the sign-off, the driver's seat, and my ship, narrow, defer or stop decision.
 
 ## Third-party licenses
 

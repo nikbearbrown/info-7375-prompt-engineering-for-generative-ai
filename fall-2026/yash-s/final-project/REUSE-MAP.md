@@ -37,6 +37,7 @@
 - **`watcher.py`, `providers.py` and `config/watch.json` were not copied.** `agent.py` took only the watcher's fetch-and-retry step. The two board URLs are in `liveness.py` (`LISTING_URLS`), and the allowed hosts are in `policy.py` (`ALLOWED_HOSTS`).
 - **JS4's `shared_memory.py` and `s12_checks.py` were not carried over.** There is no `memory.py` and no `run_checks.py`. A later run compares contents through the shortlist entries (`Gate.mark_changed`, C9.3). The single-posting lookups are done by the liveness check and by `gate_cli.py verify`, with their evidence in `liveness/`.
 - **`tests/helpers.py` was not adapted.** The test harness (`tests/gate_harness.py`, `tests/regression_support.py`) was written new.
+- **`review/run_review.py` (2026-12-19) is adapted from JS5's `review/run_review.py`** (`3c7725f8`, sha256 `50d579927a2d`): the same isolation, with the final project's folder and brief. It is not in `reuse/PINS.json`, because it was not in the plan and it runs the audit, not the agent. Its docstring lists what changed.
 - **`independent_check.py` was written new on 2026-12-18, not adapted from JS5's.** JS5's version checked a proposal fingerprint; this one checks a saved review card and its raw file. It has no pin in `reuse/PINS.json`. **Not built yet:** the claim-graph and link checks. (`evaluate.py`, `check_reuse.py` and `reuse/PINS.json` were built on 2026-12-18.)
 - **The web UI is `pages.py` and `server.py`, not a `web/` folder.** The pages are built in Python with every value escaped, and the CSS is served by the same local server.
 

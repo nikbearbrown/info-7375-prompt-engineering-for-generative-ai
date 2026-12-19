@@ -11,7 +11,7 @@
 | The review card and the gate | [review_card.py](../review_card.py), [gate.py](../gate.py), [reasons.py](../reasons.py), [pause.py](../pause.py), [gate_cli.py](../gate_cli.py) | 2026-12-16, amended 2026-12-17 and 2026-12-18 |
 | The local review page | [server.py](../server.py), [app.py](../app.py), [pages.py](../pages.py) | 2026-12-17; browser form fix 2026-12-18 |
 | The evaluation | [evaluation/](../evaluation/): the pool, the draw, the labeling page, the seal, `evaluate.py`, the failure cases D1–D5, the rewording tests | 2026-12-17 and 2026-12-18 |
-| The tests | [tests/](../tests/): my G01–G10 and Y01–Y03, and 199 tests written by Claude Code; [wrong_versions.py](../wrong_versions.py) | 2026-12-16 to 2026-12-18 |
+| The tests | [tests/](../tests/): my G01–G10 and Y01–Y03, and 200 tests written by Claude Code; [wrong_versions.py](../wrong_versions.py) | 2026-12-16 to 2026-12-19 |
 | The reuse check | [check_reuse.py](../check_reuse.py), [reuse/](../reuse/), [REUSE-MAP.md](../REUSE-MAP.md) | 2026-12-18 |
 
 The system is Python 3 standard library only. It runs on Python 3.9 and 3.13.
