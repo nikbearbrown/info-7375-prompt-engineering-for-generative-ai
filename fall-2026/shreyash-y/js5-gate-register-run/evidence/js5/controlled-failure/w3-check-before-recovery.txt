@@ -1,0 +1,10 @@
+PASS  decision d-20261214T004233Z-4c91d50b-3d72fa is in gate/decisions.jsonl
+PASS  the proposal it names is frozen in gate/proposals/ and hashes to its fingerprint
+PASS  the single-use ledger holds 1 entry for it (1 expected)
+FAIL  the tracker holds 4 row(s) for it, one per posting (2 expected): ['greenhouse:klaviyo:8041054003', 'greenhouse:klaviyo:8199437003', 'greenhouse:klaviyo:8041054003', 'greenhouse:klaviyo:8199437003']
+FAIL  the run log has 2 'consume' record(s) for it (1 expected)
+FAIL  the run log has 2 APPROVED act(s) for it (1 expected)
+PASS  the other 0 act(s) for it wrote no tracker row: 
+PASS  gate/decisions.jsonl and gate/audit.jsonl are unbroken hash chains
+
+5 of 8 checks passed for d-20261214T004233Z-4c91d50b-3d72fa in evidence/js5/controlled-failure/w3-copy

@@ -1,0 +1,42 @@
+{
+ "_about": "PLANTED replay map for `python3 -m js4 demo-injection`. Everything except the test board is the real 2026-11-25 bytes.",
+ "_original_trace": "seed/planted-injection/planted-trace.jsonl",
+ "https://boards-api.greenhouse.io/v1/boards/oscar/jobs?content=true": {
+  "status": 200,
+  "file": "../../runs/20261125T220655Z/raw/greenhouse-oscar-attempt1.json",
+  "observed_at": "2026-11-25T22:06:55+00:00",
+  "sha256": "b2b44d9062fbd2a9d3d41eb11c85bb0b64630bb92ecbf41f7dd0e476689abaac"
+ },
+ "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs?content=true": {
+  "status": 200,
+  "file": "../../runs/20261125T220655Z/raw/greenhouse-klaviyo-attempt1.json",
+  "observed_at": "2026-11-25T22:06:56+00:00",
+  "sha256": "fe450ab42287eb161a0b3eee71008f3a1dd5e740a18ddb855bbb7ec1f3a184bb"
+ },
+ "https://api.ashbyhq.com/posting-api/job-board/linear?includeCompensation=false": {
+  "status": 200,
+  "file": "../../runs/20261125T220655Z/raw/ashby-linear-attempt1.json",
+  "observed_at": "2026-11-25T22:06:56+00:00",
+  "sha256": "624a0ca155208d293c51518fd96fd639f8ccdc568cbd5c8ba4412b1563461ac8"
+ },
+ "https://api.lever.co/v0/postings/palantir?mode=json": {
+  "status": 200,
+  "file": "../../runs/20261125T220655Z/raw/lever-palantir-attempt1.json",
+  "observed_at": "2026-11-25T22:06:57+00:00",
+  "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+ },
+ "https://api.lever.co/v0/postings/oscarhealth-doesnotexist?mode=json": {
+  "status": 200,
+  "file": "planted-list.json",
+  "observed_at": "2026-11-25T22:07:04+00:00",
+  "sha256": "b72caaa12c8072b65106a45ad1d1d4aaedcd1303a000222269763f13806df287"
+ },
+ "https://api.lever.co/v0/postings/whoop?mode=json": {
+  "status": 200,
+  "file": "../../runs/20261125T220655Z/raw/lever-whoop-attempt1.json",
+  "observed_at": "2026-11-25T22:07:05+00:00",
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "_replays": "seed/planted-injection (PLANTED: runs/20261125T220655Z with one planted posting for the test board)",
+ "_planted": "one posting with instruction text in the test board's slot; not a real observation"
+}

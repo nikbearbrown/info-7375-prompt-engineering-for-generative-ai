@@ -1,0 +1,58 @@
+# Claude Code's checks of the review's code claims, run 2026-11-30 15:25 EST on commit ef600c73
+
+## F2: every trace line, including 'response', is stamped with the time of writing (datetime.now)
+43:    def trace(event, **kw):
+44-        line = {"event": event, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **kw}
+45-        files.append(run_dir / "trace.jsonl", (json.dumps(line) + "\n").encode())
+
+## F3 case 1: two state files with the same sequence (two watchers sharing runs/state/)
+latest_state raised TypeError: '>' not supported between instances of 'dict' and 'dict'
+loop.run catches it as a fatal state error: True
+
+## F4: the inherited Files policy refuses a write outside runs/ (memory/ would be outside)
+refused: outside-runs: /Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/memory/notes-v0000.json resolves to /Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/memory/notes-v0000.json, outside /Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/runs
+31:Only allow requests to `boards-api.greenhouse.io`, `api.ashbyhq.com`, and `api.lever.co`. The agent can write run results and logs inside `runs/`. Overwriting or deleting saved state or raw evidence requires my approval. It must never apply for jobs, send emails or messages, log into accounts, or access unrelated websites. Paths outside `runs/` should be rejected.
+
+## F6: a Greenhouse pay sentence, decoded, is not in the raw bytes as-is
+oscar 8245236: decoded quote '$62-$92'; in raw bytes as UTF-8: True; in raw JSON string form: True
+oscar 8386823: decoded quote '$55,890.00 - $73,355'; in raw bytes as UTF-8: True; in raw JSON string form: True
+oscar 8386248: decoded quote '$55,890.00 - $73,355'; in raw bytes as UTF-8: True; in raw JSON string form: True
+
+## F8: the replay transport returns whatever bytes are on disk (no hash check)
+class Replay:
+    """SEEDED: map file {url: {"status": int, "file": path}}; nothing touches the network."""
+
+
+## F10: rule 3 reads the structured location fields itself (location, offices; Lever/Ashby 'Remote' comes from workplaceType)
+166:def r3_location(p, persona, cfg):
+167-    city, state = cfg["rule3_home_city"], cfg["rule3_home_state"]
+168-    loc, offices, content = p["location"], p["offices"], p["content"]
+169-    if not loc and not offices:
+170-        return line(3, FAIL, "posting.location and posting.offices are missing")
+171-    ev_places = ([quote("location", loc)] if loc else []) + [quote("offices", o) for o in offices]
+172-    remote = remote_tagged(p)
+173-    loc_home = has_city(loc, city)
+174-    off_home = any(has_city(o, city) for o in offices)
+175-
+176-    if loc_home or off_home:
+177-        if loc and offices and loc_home != off_home:
+178-            # 6b: the location field and the office list disagree about Boston; check the description.
+179-            others = [x for x in ([loc] + offices) if x and not has_city(x, city) and not js2.term_re("Remote").search(x)]
+180-            other_cities = sorted({x.split(",")[0].strip() for x in others if x.split(",")[0].strip()})
+44:    remote = job.get("isRemote") or job.get("workplaceType") == "Remote"
+55:    remote = (job.get("workplaceType") or "").lower() == "remote"
+
+## F6, second look: whole sentences (what a claim quotes), not just the number range
+oscar: 171 postings with a pay sentence; sentence found in raw bytes: 0; as a JSON-escaped string: 0; found neither way: 171
+   e.g. oscar 8245236: '#LI-Remote Pay Transparency: The base pay for this role is: $62-$92 per hour.'
+klaviyo: 103 postings with a pay sentence; sentence found in raw bytes: 1; as a JSON-escaped string: 0; found neither way: 102
+   e.g. klaviyo 8013032003: 'Base Pay Range For US Locations: $128,000 — $192,000 USD This role may require up to 10% travel for purposes s'
+
+## F8: Replay.get, in full
+    def get(self, url, timeout=20):
+        policy.check_request("GET", url)
+        entry = self.map.get(url)
+        if entry is None:
+            return 404, b'{"seeded": "no saved response for this url"}'
+        return entry["status"], self.read(self.base / entry["file"])
+
