@@ -108,3 +108,36 @@ lost.
 - `reconsider` imports `gate`, and `gate.build_proposal` needs
   `reconsider.decide`. To avoid a circular import, `gate` imports it inside
   the function. `signing` does the same with `gate`.
+
+## 04 · 18:32 ET · independent check (D6)
+
+**Changed:** `check/fingerprint_check.py` was rewritten. It still imports
+nothing from js4 or js5. It now:
+- adds `content_sha256` to its own copy of the field list
+- verifies every approval's signature itself with `ssh-keygen -Y verify`
+- takes `--approvals`, `--snapshots` and `--allowed-signers` options
+- indexes snapshots by their recomputed fingerprint, not by file name
+- when nothing authorizes the proposal, names earlier-run approvals that
+  covered its postings, with every changed field ("reuse risk")
+
+`tests/test_fingerprint_check.py` (JS5) was converted to signed records, and
+2 of its assertions changed because of D4:
+- The false-alarm replay sorts by `signed_at` (formerly `at`).
+- The older-records test now expects records written before `seeded`
+  existed to be **refused** (they were unsigned), while still reading their
+  kind from the snapshot.
+
+**Output** `04-check-output-d6-scenarios.txt` (seeded test data, throwaway
+key):
+- R1's approval offered for R3: exit 1. It names R1, `stripe:101` and
+  `content_sha256` aaaa… → cccc….
+- The relabelled approval: exit 1, because its signature doesn't verify.
+- A fresh signed approval: exit 0, with the R1 history shown.
+
+**Run** `04-independent-check.txt`:
+- D6: 8 of 8 pass. `test_fingerprint_check.py`: 6 of 6 pass.
+- What fails now is D7 only (step 05).
+
+**Note:** in scenario 1 the change list shows no liveness change. That is
+correct: R1's snapshot had the posting live, and R3 has it live. The deferral
+happened in R2, which R1's approval never saw.
