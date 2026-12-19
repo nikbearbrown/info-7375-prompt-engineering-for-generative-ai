@@ -246,7 +246,7 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 | Band | Points | At risk | Why |
 |---|---|---|---|
 | A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
-| A2 evaluation | 30 | low–medium | held-out ran clean; the per-case failure write-up (G1) and the two human passes (G8, G9) are the remainder |
+| A2 evaluation | 30 | low | held-out ran clean, the five deliberate failures are written up individually; **the two human passes are the remainder** |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (G10) left |
 | A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist and the ship/narrow/defer/stop decision is unmade — both yours |

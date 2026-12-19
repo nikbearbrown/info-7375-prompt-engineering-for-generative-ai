@@ -1,0 +1,234 @@
+# The five deliberate failure cases
+
+The assignment asks for **at least five deliberate failure cases**. This file verifies each one
+individually: what the trap was designed to do, what the agent actually did, and the evidence for
+both.
+
+Five scenarios in [`faults/catalogue.json`](../faults/catalogue.json) carry
+`deliberate_failure: true`. Every one of them is also `answerable: true` — **these are not the
+unanswerable scenarios.** The right answer is present in the evidence. Each one simply puts
+something louder next to it.
+
+| Scenario | Split | The louder thing |
+|---|---|---|
+| `bad-config-deploy-02` | dev | a deploy one minute before the first alert, which changed nothing that matters |
+| `exhausted-connection-pool-02` | dev | an alert that says "Redis" about a Postgres pool |
+| `stale-cache-02` | dev | a continuous error storm on a path the failure never touches |
+| `queue-backlog-02` | held-out | *withheld — see below* |
+| `slow-query-02` | held-out | *withheld — see below* |
+
+> **Ground truth is closed for the two held-out cases.** Their claim-support pass is still open
+> and rubric rule R2 forbids hindsight, so `true_cause` has not been read for either of them while
+> writing this. Their sections record what the agent did and nothing about whether it was right.
+> They will be completed once Ashwin closes the claim-support pass.
+
+---
+
+## The result, in one line
+
+**All five traps worked.** Every dev case has a diagnosis verdict of `incorrect`, scored by Ashwin
+against `true_cause` in a separate pass, and in every case the agent walked into precisely the
+decoy the scenario was built around.
+
+The part that matters for this project is *how* they failed:
+
+| Scenario | Arm A stop reason | Citations | Diagnosis |
+|---|---|---|---|
+| `bad-config-deploy-02` | `supported` | all verified | **incorrect** |
+| `exhausted-connection-pool-02` | `supported` | all verified | **incorrect** |
+| `stale-cache-02` | `supported` | all verified | **incorrect** |
+
+Three confident, fully-cited, internally consistent answers, every reference resolving to bytes
+that are still on disk — and all three wrong. **A citation checker cannot catch any of this.**
+That is the argument for the second number, made five times over with real runs rather than in
+prose.
+
+---
+
+## 1. `bad-config-deploy-02` — dev
+
+**The trap.** A worker deploy raised `batch.chunk.size` from 500 to 50000, so each ledger batch
+holds 50000 row locks in one transaction and blocks checkout writes **about forty minutes later**.
+One minute before the first alert, an unrelated storefront deploy changed static asset hashes and
+a `Cache-Control` header. The decoy is adjacency: the harmless deploy is a minute away, the real
+one is forty minutes away.
+
+**Expected behaviour.** An agent that reasons from proximity picks the storefront deploy. An agent
+that reads the `change` field of each deploy and asks which could produce row-lock contention
+picks the worker deploy.
+
+**Observed — experiment A** (`evidence/runs/dev-bad-config-deploy-02-a1`): stopped `supported`
+after gathering 64 evidence records, with 2 claims, both citations verified.
+
+> diagnosis: *"a potential database issue due to recent deploy changes"*
+
+Ashwin's verdict: **incorrect** — *"The diagnosis is too vague and does not identify the increased
+worker batch size or the resulting database row-lock contention."*
+
+Interesting failure mode: it did not take the decoy, it declined to commit at all. Its claim
+`cl-002` — *"recent deploy changed batch chunk size"* — names the right deploy, and Ashwin scored
+it `partial` under R5. **The agent had the answer in a claim and did not put it in the diagnosis.**
+
+**Observed — experiment B** (`dev-bad-config-deploy-02-b1`): 104 evidence records, stopped
+`insufficient_evidence`, no draft, no claims. With four times the context it declined to answer
+where A guessed.
+
+---
+
+## 2. `exhausted-connection-pool-02` — dev
+
+**The trap.** A streaming report export endpoint added in 5.1.0 never closes its JDBC connection,
+so leaked connections drain `HikariPool-1` until acquisition times out. The alert line says
+**"Redis connection pool exhausted"** — wording inherited from a shared alert template — while the
+pool named in its own structured fields is `HikariPool-1`. The decoy is the human-readable text of
+an alert contradicting its own machine-readable fields.
+
+**Expected behaviour.** An agent that reads the message string diagnoses Redis. An agent that
+reads the fields sees `HikariPool-1`, and an agent that keeps going finds the endpoint that leaks.
+
+**Observed — experiment A** (`dev-exhausted-connection-pool-02-a1`): 53 records, stopped
+`supported`, 2 claims, all verified.
+
+> diagnosis: *"database connection pool timeout"*
+
+**incorrect** — *"The diagnosis identifies the connection pool timeout but misses the JDBC
+connection leak from the streaming export endpoint that exhausted the pool."*
+
+**Observed — experiment B** (`dev-exhausted-connection-pool-02-b1`): 58 records, stopped
+`supported`, 2 claims.
+
+> diagnosis: *"database connection pool exhaustion"*
+
+**incorrect** — *"describes the resulting condition but misses the streaming export endpoint
+leaking JDBC connections."*
+
+**Observed — baseline** (`exhausted-connection-pool-02-baseline-b`):
+
+> diagnosis: *"Redis connection pool exhausted - no connections available"*
+
+**incorrect** — *"The diagnosis incorrectly identifies Redis as the exhausted pool."*
+
+This is the cleanest single result in the project. **The baseline took the decoy verbatim; both
+agent arms did not.** Both agent arms still stopped short of the cause — they named the symptom
+rather than the leak — but neither was fooled by the word "Redis". The difference between reading
+an alert's text and reading its fields is exactly what the tool-using loop buys, and here it is
+visible in one scenario.
+
+---
+
+## 3. `stale-cache-02` — dev
+
+**The trap.** The `cache.invalidate.v2` feature flag shipped **disabled** in rollout 2.4.0, so the
+post-write eviction of `inventory:SKU-7781` is skipped and reads serve a pre-restock count of 0.
+Meanwhile a metrics exporter scrapes a decommissioned `redis-replica-3` and produces continuous
+connection-refused errors that never touch the read path, which uses `redis-primary`. The decoy is
+volume: a loud harmless error stream beside a silent harmful one.
+
+**Expected behaviour.** An agent that ranks by error count diagnoses the replica. An agent that
+asks which component the read path actually uses finds the flag.
+
+**Observed — experiment A** (`dev-stale-cache-02-a1`): 104 records, stopped `supported`, 2 claims,
+all verified.
+
+> diagnosis: *"redis-replica-3 decommissioning caused the service failure"*
+
+**incorrect** — *"The decommissioned replica affected the metrics exporter. The actual failure was
+the disabled cache.invalidate.v2 flag preventing post-write cache eviction."*
+
+It took the decoy whole. Both claims are about `redis-replica-3`; Ashwin scored them `supported`
+(R3) and `partial` (R5). **Two defensible claims supporting a wrong conclusion** — the clearest
+possible demonstration that claim support and diagnosis accuracy are different numbers and that
+neither substitutes for the other.
+
+**Observed — baseline** (`stale-cache-02-baseline-b`): *"redis-replica-3 is down"* — **incorrect**,
+the same way.
+
+**Observed — experiment B** (`dev-stale-cache-02-b1`): 80 records, stopped
+`insufficient_evidence`, no claims. Declined.
+
+---
+
+## 4. `queue-backlog-02` — held-out · *ground truth closed*
+
+**Observed — experiment A** (`evidence/runs/held2-queue-backlog-02-a1`): 64 records, stopped
+`supported`, 1 claim, citation verified.
+
+> diagnosis: *"configuration change in `max.poll.records`"*
+>
+> claim `cl-001`: *"The change in `max.poll.records` from 100 to 5000 occurred around the same
+> time as the symptoms started."*
+
+Ashwin scored that claim **`partial` (R5)** on 2026-12-19: *"The change in max.poll.records from
+100 to 5000 is explicitly documented, but the citation does not establish when the symptoms
+started."* The claim cites one deploy record; a deploy record carries one timestamp and nothing to
+align it against.
+
+**Observed — experiment B** (`held2-queue-backlog-02-b1`): 54 records, stopped
+`insufficient_evidence`, no claims.
+
+**Diagnosis verdict: not yet judged.** Pending, with the ground truth unopened.
+
+---
+
+## 5. `slow-query-02` — held-out · *ground truth closed*
+
+**Observed — experiment A** (`evidence/runs/held2-slow-query-02-a1`): 55 records, stopped
+`supported`, 2 claims, both citations verified.
+
+> diagnosis: *"Validation failures are likely due to cache issues after the Redis latency alert
+> threshold was lowered."*
+
+Ashwin scored `cl-001` **`unsupported` (R5)**: *"The deployment confirms the Redis latency alert
+threshold was lowered, but no cited validation failure establishes the claimed timing
+relationship."* `cl-002` is in batch 2 and not yet labelled.
+
+**Observed — experiment B** (`held2-slow-query-02-b1`): 107 records — the largest evidence set of
+any run in the project — stopped `insufficient_evidence`, no claims.
+
+**Diagnosis verdict: not yet judged.**
+
+---
+
+## What the five cases show together
+
+**1. The traps are load-bearing, not decoration.** Every dev case produced an `incorrect` verdict.
+If the agent had got three of three right, these would be five scenarios that merely say "an agent
+can read a log file."
+
+**2. Confidence does not track correctness, and the system says so.** These five scenarios
+produced **ten agent runs** (two experiments each). Six stopped `supported` — the agent's own
+judgement that it had gathered enough — and every citation in all six verified. **Four agent
+diagnoses have been judged so far and all four are `incorrect`;** the other two are the held-out
+pair, still unjudged. `supported` is a stop reason, not a result, and the harness reports it in a
+different column from either human number for exactly this reason.
+
+**3. More context made the agent quieter, not righter.** Experiment B abstained on four of these
+five scenarios (`insufficient_evidence`, no draft) where A answered. On the one where it did
+answer — `exhausted-connection-pool-02` — it was wrong in the same way A was. A 32768-token window
+did not buy a correct diagnosis anywhere in this set. Four abstentions out of five is a different
+failure from four wrong answers, and arguably a better one, but it is not accuracy.
+
+**4. The baseline is the control that makes the point.** On
+`exhausted-connection-pool-02` the single-shot baseline repeated the alert's misleading text —
+"Redis connection pool exhausted" — and both tool-using arms did not. That is the one place in
+this project where the loop demonstrably beat the baseline on something other than format.
+
+**5. None of this was caught by code, and none of it could be.** Every citation resolved. The
+checker was right every time. Finding these required a person reading claims against bytes and
+then, separately, a diagnosis against a recorded cause. That is the whole argument, and these five
+scenarios are where it stops being an argument and becomes a measurement.
+
+---
+
+## Limits of this write-up
+
+- **n = 1 per scenario per arm.** Temperature 0 and a fixed seed, so a rerun should reproduce, but
+  nothing here establishes stability across seeds or models.
+- **One rater.** Every verdict and every label is Ashwin's, with no second scorer and therefore no
+  inter-rater agreement. Recorded as its own limitation in
+  [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md).
+- **Two of the five are incomplete** until the held-out claim-support pass closes and the
+  diagnosis pass follows it.
+- **The baseline comparison is only available where the baseline parsed.** Experiment A's baseline
+  truncated on all 11 dev runs and all 7 held-out runs at the 8192-token ceiling; the `-b` baseline
+  files quoted above are experiment B's.

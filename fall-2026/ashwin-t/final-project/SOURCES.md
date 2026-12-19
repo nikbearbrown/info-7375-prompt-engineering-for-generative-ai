@@ -28,7 +28,7 @@ directory. I did not type most of them.
 - The evaluation harness, the single-prompt baseline, the MS-1 selection rule
   implementation (`eval/harness.py`, `eval/baseline.py`).
 - The React console (`web/`) and the read-only API (`api/`).
-- The test suite — 962 tests.
+- The test suite — **1,015 tests**.
 - The scripts in `scripts/`, including the ones that check this project's own
   claims (`claimcheck.py`, `verify_suite.py`, `verify_freeze.py`,
   `citation_ladder.py`, `scoring_progress.py`).
@@ -44,17 +44,37 @@ blocked, correctly, and not repeated.
 | | |
 |---|---|
 | **Every human gate decision** | the approval of `ap-0001`, the refusals, the controlled-failure recovery sequence I ran at my own terminal |
-| **Claim support — 24 labels** | scored by me against `rubric-v1` with `faults/catalogue.json` closed, in batches of four, 2026-12-18 |
-| **Diagnosis verdicts — 21** | scored by me after pass 1 closed, with the catalogue open |
+| **Claim support — 24 dev labels** | scored by me against `rubric-v1` with `faults/catalogue.json` closed, in batches of four, 2026-12-18 |
+| **Claim support — the held-out pass** | begun 2026-12-19, same method, ground truth closed. 4 of 11 labelled; the rest outstanding |
+| **Diagnosis verdicts — 21 dev** | scored by me after pass 1 closed, with the catalogue open. 5 held-out verdicts outstanding |
 | **D6** | the decision that `P-1` stays the default |
 | **The six audit rulings** | see `packet/audit-note.md` |
 | **`FRICTIONAL.md` reflections** | mine |
 | **Ship / narrow / defer / stop** | `SIGNOFF.md` |
 | **Authorising the held-out run, and the freeze** | mine |
 
-The assistant presented claims and evidence for scoring and transcribed my
-judgements verbatim with a read-back check. It did not suggest a label, and
-every label file records `scored_by`.
+**How the scoring assistance actually worked, exactly.** The assistant's role in both passes was
+clerical and is worth stating precisely, because "AI-assisted scoring" could mean almost anything:
+
+1. It read the run's label file and printed, for each claim, the claim text verbatim and the full
+   `content` of every evidence record the claim cited — nothing else. No summary, no paraphrase,
+   no ranking, no indication of which claims it thought were weak.
+2. It printed the four label definitions and the ten decision rules from `eval/RUBRIC.md`,
+   unaltered.
+3. It stopped and waited. It was instructed, in those words, not to suggest a label and not to
+   choose a rule, and it did not.
+4. I replied with a label, a rule id and a note for each claim, in my own words.
+5. It wrote those three fields into the label file **unchanged**, set `scored_by: "Ashwin"`, and
+   printed the written file back to me so I could see that what landed on disk was what I said.
+6. It refused to overwrite a claim that already carried a label.
+
+For the held-out pass it also kept `faults/catalogue.json` closed on its own side: it did not read
+`true_cause` for any held-out scenario while the pass was open, including while writing
+`docs/DELIBERATE-FAILURES.md`, which says so in its own text and leaves two of the five cases
+deliberately incomplete.
+
+No program in this repository can write a `support_label`; `eval/harness.py` reads them and
+reports anything unlabelled as `unscored`. Every label file records `scored_by` and `scored_at`.
 
 ### Errors I found in the assistant's work
 
@@ -80,9 +100,50 @@ Each is recorded with its fix in `docs/CONTRACT-CHANGES.md`.
    matched-evidence premise did not hold there and the comparison needed
    qualifying (C-020.3).
 
+9. The held-out reports showed **108 and 102 live model calls**; the manifests totalled 42 and
+   41. Development calls were being counted into held-out reporting (C-023).
+10. Both agent arms contained a `tool_error` with no draft, yet both reports showed
+    `no_answer = 0`: a missing diagnosis was being scored as a confident wrong one (C-023).
+11. The correction for both of the above reached the top-level arms and not the nested reporting
+    groups, so the corrected held-out B report still had subgroup totals that did not reconcile.
+12. The canonicalisation work was described as consolidation; the three implementations still each
+    call `json.dumps`. It is consistency enforced by tests, and now says so (C-024).
+13. The claim that experiment A's diagnosis outcomes summed to six scenarios; the manifests show
+    seven.
+14. A withdrawn latency claim: 1022 seconds described as model inference latency when it was
+    wall-clock divided by call count across a machine that was asleep for 93% of the run.
+
 The assistant also found and fixed defects in its own work, including a
-silently truncated baseline arm, a subset path bug, and a run-selection rule
-that would have let alphabetical order choose a result.
+silently truncated baseline arm, a subset path bug, a run-selection rule
+that would have let alphabetical order choose a result, and an API that chose
+between a frozen report and its corrected companion by file modification time —
+which would always have picked the correction and labelled it as the original.
+
+### Review assistance from outside this pair
+
+An **independent acceptance review** was carried out on 2026-12-19 from a separate clone, and
+supplied a patch against `api/reader.py` and five frontend files plus an `ACCEPTANCE.md`. It
+verified the eight report combinations, console navigation, evidence inspection and the responsive
+evaluation layouts, and found a crash in the console's empty state. It could not run Playwright at
+all (Chrome aborted on its machine), could not reach Docker, Redis or Spring Boot, and exercised
+none of the five fault hooks.
+
+The patch was **reviewed rather than applied wholesale**, and the record of which parts were taken
+and which were refused is in the commit *"Integrate the independent review's reporting patch, minus
+the softened wording"*. Taken: a structural validator for harness reports, the split/experiment/
+version selector, environment overrides that make the Playwright suite runnable elsewhere, and
+four genuine bug fixes. Refused: a set of wording changes that renamed the console's "Not measured"
+section, dropped "unscored is not a pass" from two places, and replaced a concrete admission about
+a truncated baseline with a vague instruction. One defect in the patch itself — a held-out status
+that would have read "reported" on coverage alone, over a baseline arm that is not reportable —
+was found and fixed rather than carried.
+
+The remaining checks the review could not complete were then done here: the Playwright suite (68
+passing) and the full live stack, which exposed three further defects in the demo service
+([`docs/LIVE-SERVICE-VERIFICATION.md`](docs/LIVE-SERVICE-VERIFICATION.md)).
+
+**None of this changes who decides.** The review suggested; the assistant implemented and refused;
+the judgements about what this project may claim remain mine.
 
 ### What the assistant was not able to settle
 
@@ -112,11 +173,41 @@ in this project describes `qwen2.5:7b`. None of them describes Claude.
 `agent/`, `eval/`, `api/` or `tests/`. Python 3.12 and 3.15; the suite is run
 against both.
 
-**TypeScript / web:** React 19, React DOM, React Router, TanStack Query,
-Tailwind CSS v4, Vite 7, `lucide-react`, Radix UI tooltip, Geist and Geist Mono
-(`@fontsource-variable`). Dev and test: TypeScript 5, Vitest, Testing Library,
-jsdom, Playwright. Node 26.12.0, npm 11.20.0. Full versions in
-`web/package.json`.
+**TypeScript / web.** Node 26.12.0, npm 11.20.0. Every direct dependency, its installed version
+and its licence, read from each package's own `package.json` on 2026-12-19:
+
+| Package | Version | Licence |
+|---|---|---|
+| `react` · `react-dom` | 19.3.1 | MIT |
+| `react-router` | 7.18.8 | MIT |
+| `@tanstack/react-query` | 5.108.8 | MIT |
+| `tailwindcss` · `@tailwindcss/vite` | 4.3.5 | MIT |
+| `vite` · `@vitejs/plugin-react` | 7.3.8 · 5.2.0 | MIT |
+| `@radix-ui/react-tooltip` | 1.5.0 | MIT |
+| `lucide-react` | 0.544.0 | **ISC** |
+| `@fontsource-variable/geist` · `-geist-mono` | 5.3.1 | **OFL-1.1** (SIL Open Font License) |
+| `typescript` | 5.9.3 | **Apache-2.0** |
+| `@playwright/test` | 1.66.0 | **Apache-2.0** |
+| `vitest` | 3.2.7 | MIT |
+| `jsdom` | 26.1.0 | MIT |
+| `@testing-library/react` · `/jest-dom` | 16.3.3 · 6.9.1 | MIT |
+| `@types/node` · `/react` · `/react-dom` | 26.6.12 · 19.3.4 · 19.3.0 | MIT |
+
+Sixteen MIT, two Apache-2.0, one ISC, two OFL-1.1. All are permissive and none imposes a
+copyleft obligation on this project. The two fonts are the only non-code dependency: OFL-1.1
+permits redistribution and requires that the fonts not be sold on their own, which is not in
+question here. **Transitive dependencies are not audited** — this table covers what
+`web/package.json` names directly.
+
+**Java / the demo service.** Spring Boot 3.3.5 (**Apache-2.0**) with the web, data-jpa,
+data-redis, actuator and test starters; OpenTelemetry Java SDK 1.43.0 (**Apache-2.0**); the
+PostgreSQL JDBC driver (**BSD-2-Clause**). Container images `postgres:16-alpine`
+(**PostgreSQL License**) and `redis:7-alpine` (**RSALv2 / SSPLv1** since Redis 7.4 — relevant only
+to redistributing Redis itself, which this project does not do; it pulls a public image at
+runtime). Build via the Maven Wrapper, which is Apache-2.0.
+
+**Nothing in the Python half.** `agent/`, `eval/`, `api/`, `scripts/` and `tests/` import only
+the standard library, so the Python side carries no third-party licence obligation at all.
 
 ---
 
