@@ -1,6 +1,6 @@
 # SIGN-OFF
 
-*Claude drafted the structure and the "Checked by Claude" and "Not checked" entries from what it actually ran on 2026-12-13/14. **Signing is Atharva's alone. Status: WITHHELD (not yet reviewed by Atharva).***
+*Claude drafted the structure and the "Checked by Claude" and "Not checked" entries from what it actually ran on 2026-12-13/14. **Signing is Atharva's alone. Status: SIGNED by Atharva on 2026-12-19 (see Decision).***
 
 ## Checked, and how
 
@@ -18,9 +18,18 @@
 | Film-feedback additions | tests committed first (`29efd5a`), then code (`7e84694`); 10-seed evaluation and `sf.explain` run on the v2 suite | Claude | 44/44 OK; 16/16 faults detectable; pitch targets not met |
 | Audit round 2 fixes | failing tests `87f3d85`, fixes `259a51a`; 10-seed eval and explain re-run on v2 | Claude | 64/64 OK; numbers unchanged |
 | MCP server | tests first (`6bd8c0b`), code (`1b2177d`); scripted MCP client over stdio | Claude | 78/78 OK; 4 tools, dev only, approve refused (`out/evidence/mcp-e2e-20261217.txt`) |
-| *TODO-ATHARVA: re-run the tests, the loop and the evaluation yourself and record the outputs here* | | Atharva | |
+| Unit tests | `python -m unittest discover -s tests -t .` in the project folder, `.venv` active, 2026-12-19 | Atharva | `Ran 78 tests in 4.168s`, `OK` (three expected `error:` lines from error-path tests). A first attempt without the venv active failed to import duckdb and mcp; that run does not count |
 
 ## Not checked
+
+### Atharva
+
+* I did not check the 16 detectability oracles (`faults/oracles.json`) one by one against their fault definitions; I relied on the automated oracle run and inspected the worked examples in `sf.explain`.
+* I did not review `sf/`, `tests/`, or the MCP server code line by line.
+* I have not tested the MCP server live from Claude Code (README step 9).
+* I did not run the `claude` CLI proposer (no live model-proposed suite was generated; all loop evaluations used the deterministic heuristic proposer).
+
+### Claude
 
 - **Any real model output.** The claude proposer has never produced a reply (the CLI's sign-in had expired). Its parsing is tested on hand-written strings only.
 - **Who is typing at `sf.approve`.** `--approver` is self-asserted, and nothing authenticates the person.
@@ -44,7 +53,10 @@
 
 ## Decision
 
-*TODO-ATHARVA:*
+- [x] **Signed**
+- [ ] **Withheld**
 
-- [ ] **Signed**: name, date, and what you re-ran.
-- [ ] **Withheld**, and why.
+* Name: Atharva Chonkar
+* Date: December 19, 2026
+* Re-ran: `78 tests OK` in `4.168s` (Dec 19, 2026, `.venv` active; three expected `error:` lines from error-path tests)
+* Status: Signed
