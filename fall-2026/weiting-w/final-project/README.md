@@ -70,7 +70,11 @@ cat out-cf/report.md
 python3 -m packet.linkcheck
 ```
 
-Optional, with a key. `--driver claude` lets Claude choose each step;
+Optional, with your own key (never commit it). On macOS with the python.org installer,
+run `/Applications/Python\ 3.*/Install\ Certificates.command` once first, or HTTPS calls
+fail with `CERTIFICATE_VERIFY_FAILED`.
+Without a key, everything above still runs; the live run is saved in `evidence/`.
+With a key: `--driver claude` lets Claude choose each step;
 `--suggester claude` asks Claude for fixes and stops at gate G1 first.
 
 ```bash
@@ -91,13 +95,15 @@ Details and raw outputs: [`packet/07-evidence.md`](packet/07-evidence.md).
 
 | | result |
 |---|---|
-| tests | 64 passed on Linux / Python 3.13; 57 passed on macOS / Python 3.14 before the driver amendment |
+| tests | 67 passed on Linux / Python 3.13; 57 passed on macOS / Python 3.14 before the driver amendment |
 | dev cases (rule) | 22 / 22 |
 | held-out cases (rule), run once | 15 / 15 |
 | my own held-out cases (rule), run once | 8 / 8 |
 | wrong checkers caught by the cases | 6 of 6 |
 | controlled failure | predicted, triggered, caught by the verifier |
-| live Claude driver and suggester | not yet run |
+| live Claude driver and suggester (demo) | 5 legal choices, 0 refused; 3 fixes right, `Hut` left without a guess |
+| held-out cases (Claude suggester), after G1 | 15 / 15, same answers as the rule |
+| gates used for real | G1 refused once (comments leaked the answer), fixed, approved; G2 approved |
 
 **Not covered by version 1:** `Animator.Play` / `CrossFade` state names; names in prefabs,
 `const string` fields or Addressables; calls on an object whose type cannot be read from the

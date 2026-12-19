@@ -17,8 +17,12 @@ Written before the review was run.
 | 1 | | | | |
 
 ## Failed cases
-From `../eval/results/`: every case that did not pass, with the reason.
-> **[filled in from the held-out run]**
+No case failed in dev, held-out or my own held-out, with either suggester
+([`07-evidence.md`](07-evidence.md)). What did fail:
+- Live run 1: the Claude driver's answers came back cut off; the run stopped `refused`.
+- My first G1 review in run 2: the request would have sent comments that gave away the
+  answer. Caught by me at the gate, not by any test. Fixed and tested afterwards.
+- `eval/wrong_versions.py`: six wrong checkers, each failed by at least one case.
 
 ## Gap Account
 What a reviewer of this kind could never reach:

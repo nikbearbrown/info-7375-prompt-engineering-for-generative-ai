@@ -60,3 +60,10 @@ def test_var_from_get_component_is_an_animator():
 def test_comment_marker_inside_a_string_is_kept():
     assert names('Debug.Log("// x"); animator.SetTrigger("Jmup");') == [
         ("animator_param", "Jmup", True)]
+
+
+def test_the_snippet_has_no_comments():
+    # Found at gate G1 on 2026-12-19: the line sent to Claude carried a comment that
+    # gave away the answer ("// planted: typo, should be Enemy").
+    ref = scan(HEAD + 'if (o.CompareTag("Enemey")) // should be Enemy\n')[0]
+    assert "should be" not in ref.snippet and "Enemey" in ref.snippet

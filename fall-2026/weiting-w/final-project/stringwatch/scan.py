@@ -120,7 +120,7 @@ def _receiver(src: str, dot: int) -> str:
 
 def scan(source: str) -> list[Reference]:
     src = strip_comments(source)
-    lines = source.splitlines()
+    lines = src.splitlines()      # comments removed: they are not sent to a model
     types = _receiver_types(src)
     refs: list[Reference] = []
 

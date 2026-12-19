@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 
 from . import claude
@@ -31,9 +32,23 @@ SYSTEM = (
     "You drive a checker that looks for wrong string names in a Unity project. Each turn "
     "you get the current state and a numbered list of legal moves. Pick the move that "
     "makes the most progress. Read scripts with more likely problems first if you can "
-    "tell. Only stop when the state says the work is complete. Answer only with JSON: "
+    "tell. Only stop when the state says the work is complete. Answer only with JSON, "
+    "the reason in at most 20 words: "
     '{"move": <number>, "why": <short reason>}'
 )
+
+_MOVE = re.compile(r'"move"\s*:\s*(-?\d+)')
+
+
+def parse_choice(raw: str) -> tuple[int | None, str]:
+    """Read the move number. A cut-off answer still counts if its move number is whole."""
+    try:
+        answer = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
+        move = answer.get("move")
+        return (move if isinstance(move, int) else None), str(answer.get("why", ""))
+    except (json.JSONDecodeError, ValueError, AttributeError):
+        m = _MOVE.search(raw)
+        return (int(m.group(1)) if m else None), "answer cut off; move number read from it"
 
 
 class RuleDriver:
@@ -71,7 +86,7 @@ class ClaudeDriver:
             raise RuntimeError("ANTHROPIC_API_KEY is not set; use --driver rule")
         content = json.dumps({"state": observation,
                               "moves": [{"number": i, **m} for i, m in enumerate(moves)]})
-        body = json.dumps({"model": claude.MODEL, "max_tokens": 200, "system": SYSTEM,
+        body = json.dumps({"model": claude.MODEL, "max_tokens": 1024, "system": SYSTEM,
                            "messages": [{"role": "user", "content": content}]}).encode()
         req = urllib.request.Request(url, data=body, method="POST", headers={
             "x-api-key": key, "anthropic-version": "2023-06-01",
@@ -79,8 +94,5 @@ class ClaudeDriver:
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         raw = "".join(b.get("text", "") for b in data.get("content", []))
-        try:
-            answer = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
-            return answer.get("move"), str(answer.get("why", "")), raw
-        except (json.JSONDecodeError, ValueError):
-            return None, "unreadable answer", raw
+        move, why = parse_choice(raw)
+        return move, why, f"[stop_reason={data.get('stop_reason')}] {raw}"

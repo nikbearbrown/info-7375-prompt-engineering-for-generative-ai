@@ -9,6 +9,8 @@
 - The controlled failure: the invented fix `Hurting` does not reach the suggested-fix
   column in `report.md`.
 - Gate G2 refuses a wrong fingerprint and goes stale when the findings change.
+- I read the G1 request before approving, and refused the first one (comments leaked the
+  answer). I checked the five demo findings before approving G2.
 
 ## How
 > **[Weiting: what you ran or read yourself, by command or file.]**
@@ -17,8 +19,9 @@
 - Any real Unity project. Only the synthetic fixtures.
 - Shader Graph, prefabs, `const string` fields, Addressables: not parsed at all.
 - Windows. Only macOS and Linux.
-- Whether the live Claude suggester is better than the rule suggester on held-out cases
-  (unless 07-evidence shows a live run).
+- Whether the Claude driver's choice of order helps on a project bigger than three scripts.
+- Whether Claude would invent a name on harder cases than these; it did not on the demo or
+  held-out.
 - Whether a person at G2 actually reads each line.
 
 ## Not claiming

@@ -3,7 +3,7 @@
 Produced by `python3 -m packet.linkcheck`.
 
 - documents: 16
-- links and citations checked: 75, failed: 0
+- links and citations checked: 88, failed: 0
 
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` exists
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` contains `report only, by choice rather than for lack of time`
@@ -30,10 +30,23 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/07-evidence.md` -> `../evidence/wrong-versions.txt` exists
 - ok   `packet/07-evidence.md` -> `../evidence/controlled-failure.txt` exists
 - ok   `packet/07-evidence.md` -> `06-premortem.md` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-1-truncated-answers.trace.jsonl` exists
+- ok   `packet/07-evidence.md` -> `../FRICTIONAL.md` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude-raw.txt` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/g1-heldout/gate-g1.json` exists
 - ok   `packet/07-evidence.md` -> `../evidence/macos-first-run.txt` exists
+- ok   `packet/07-evidence.md` -> `../evidence/g1-refused.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/g1-refused-request.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/gate-g1.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/gate-g2.json` exists
 - ok   `packet/07-evidence.md` -> `../evidence/wrong-versions.txt` contains `W6 verifier off, suggester invents names when unsure`
 - ok   `packet/07-evidence.md` -> `../evidence/controlled-failure.txt` contains `Rejected: suggested fix`
 - ok   `packet/07-evidence.md` -> `../evidence/macos-first-run.txt` contains `57 passed, 1 warning`
+- ok   `packet/07-evidence.md` -> `../evidence/g1-refused.json` contains `"decision": "refuse"`
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/report.md` contains `**Reviewed** by Weiting Wang`
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude.json` contains `"passed": 15`
 - ok   `packet/08-artifact.md` -> `../README.md` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/cli.py` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/loop.py` exists

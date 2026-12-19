@@ -16,7 +16,7 @@ Limit: git shows when files entered the repository, not when they were written. 
 
 ## Fixture output (deterministic; anyone can re-run)
 
-**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11): `64 passed`.
+**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11) and the fixes found in live runs: `67 passed`.
 
 **Evaluation, rule suggester** (`python3 eval/run_eval.py <split>`, run on commit `e0a2862d`):
 
@@ -54,16 +54,50 @@ predicted in [`06-premortem.md`](06-premortem.md) before any code; triggered wit
 answer that maps `Hut` to `Hurting`; the verifier rejected it, the report shows `Hut` with
 "(no single answer)" and lists the rejected suggestion. Prediction held.
 
-## Model output (live Claude)
+## Model output (live Claude, `claude-sonnet-5-5`, 2026-12-19, on my Mac)
 
-> **[pending: `python3 eval/run_eval.py heldout --suggester claude`, after G1. Raw answer
-> will be in `eval/results/heldout-claude-raw.txt`.]**
+Not deterministic: a re-run may choose differently. Saved exactly as it came back.
+
+**Run 1: the driver's answers came back cut off, and the guard stopped the run.**
+One legal move, then three answers cut mid-sentence; no move number could be read, three
+refusals in a row, exit `refused`
+([`evidence/live-run-1-truncated-answers.trace.jsonl`](../evidence/live-run-1-truncated-answers.trace.jsonl)).
+Fixed as described in [`FRICTIONAL.md`](../FRICTIONAL.md).
+
+**Run 2: demo project, `--driver claude --suggester claude`** ([`evidence/live-run-2/`](../evidence/live-run-2/)).
+- 5 driver choices, all legal, none refused; order chosen: PlayerController, EnemyHit,
+  SwordGlow, ask the suggester, write the report. Each with a stated reason in `trace.jsonl`.
+- Suggester: `Enemey→Enemy`, `_RimPowr→_RimPower`, `_GlowColour→_Glow_Color`; for `Hut` it
+  answered `null` ("could be Hit or Hurt"). The verifier rejected nothing.
+- The predicted failure (an invented name) **did not happen live**. It is shown only by the
+  replayed answer above.
+
+**Held-out, Claude suggester** (`python3 eval/run_eval.py heldout --suggester claude`, one
+call for the split after G1):
+15/15 passed, 11/11 expected findings, 0 false positives, 0 suggestions rejected by the
+verifier. Its answers matched the rule suggester's on every case. Raw answer:
+[`eval/results/heldout-claude-raw.txt`](../eval/results/heldout-claude-raw.txt); scores:
+[`eval/results/heldout-claude.json`](../eval/results/heldout-claude.json); G1 record:
+[`eval/results/g1-heldout/gate-g1.json`](../eval/results/g1-heldout/gate-g1.json).
+On these cases Claude adds nothing over the rule. That is a finding, not a failure: the
+cases are typos the rule already handles.
 
 ## Human observation
 
 - [`evidence/macos-first-run.txt`](../evidence/macos-first-run.txt): my own run on macOS,
   Python 3.14: 57 tests passed; the demo report matched the one Claude produced on Linux.
-- > **[pending: my G2 review of the controlled-failure report, with the decision record.]**
+- **G1 refused, then approved.** The first G1 request in run 2 showed every line of code
+  with its trailing comment (`// planted: typo, should be Enemy`): the answer would have
+  been sent to the model, and in a real project comments may hold things that should not
+  leave the machine. I refused it
+  ([`evidence/g1-refused.json`](../evidence/g1-refused.json),
+  [`evidence/g1-refused-request.json`](../evidence/g1-refused-request.json)). Comments are
+  now removed before anything is sent (`test_the_snippet_has_no_comments`); the new request
+  got a new fingerprint, and I approved that one
+  ([`evidence/live-run-2/gate-g1.json`](../evidence/live-run-2/gate-g1.json)).
+- **G2 approved** after checking all five findings against the scripts and the defined names
+  ([`evidence/live-run-2/gate-g2.json`](../evidence/live-run-2/gate-g2.json)); `report.md`
+  now opens with "Reviewed by Weiting Wang".
 
 ## What this sample can and cannot show
 
@@ -80,3 +114,6 @@ answer that maps `Hut` to `Hurting`; the verifier rejected it, the report shows 
 - `../evidence/wrong-versions.txt` -- contains `W6 verifier off, suggester invents names when unsure`
 - `../evidence/controlled-failure.txt` -- contains `Rejected: suggested fix`
 - `../evidence/macos-first-run.txt` -- contains `57 passed, 1 warning`
+- `../evidence/g1-refused.json` -- contains `"decision": "refuse"`
+- `../evidence/live-run-2/report.md` -- contains `**Reviewed** by Weiting Wang`
+- `../eval/results/heldout-claude.json` -- contains `"passed": 15`

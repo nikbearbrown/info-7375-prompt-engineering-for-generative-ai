@@ -39,6 +39,7 @@ def test_a_move_not_on_the_list_is_refused(project, tmp_path):
 def test_three_refusals_in_a_row_stop_the_run(project, tmp_path):
     agent, s = run(project, tmp_path, [9, 9, 9])
     assert s.exit == "refused" and "3 refused choices" in s.exit_detail
+    assert (tmp_path / "out" / "report.json").exists()      # partial report still written
 
 
 def test_driver_calls_have_a_budget(project, tmp_path):
@@ -64,3 +65,25 @@ def test_the_driver_is_sent_no_code(project, tmp_path):
 
     Agent(project, tmp_path / "out", budget=BIG, driver=Spy([0, 0, 0])).run()
     assert seen and not any("SECRET_NAME" in x for x in seen)
+
+
+def test_a_network_failure_stops_cleanly_with_a_report(project, tmp_path):
+    import urllib.error
+
+    class Broken(ReplayDriver):
+        name = "broken"
+
+        def choose(self, observation, moves):
+            raise urllib.error.URLError("certificate verify failed")
+
+    agent = Agent(project, tmp_path / "out", budget=BIG, driver=Broken([]))
+    s = agent.run()
+    assert s.exit == "model_unavailable" and "certificate" in s.exit_detail
+    assert (tmp_path / "out" / "report.json").exists()
+
+
+def test_parse_choice_reads_a_cut_off_answer():
+    from stringwatch.driver import parse_choice
+    assert parse_choice('{"move": 0, "why": "Two scripts are still unread and no rep')[0] == 0
+    assert parse_choice('{"move": 2, "why": "ok"}') == (2, "ok")
+    assert parse_choice("I think we should stop")[0] is None

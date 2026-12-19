@@ -37,6 +37,7 @@ from stringwatch import claude, gate  # noqa: E402
 from stringwatch.errors import GateBlocked  # noqa: E402
 from stringwatch.loop import Agent  # noqa: E402
 from stringwatch.policy import Policy  # noqa: E402
+from stringwatch.scan import strip_comments  # noqa: E402
 
 FIXTURE = ROOT / "fixtures" / "base_project"
 CASE_FILE = "Assets/Scripts/CaseUnderTest.cs"
@@ -81,7 +82,8 @@ def collect_unresolved(cases: list[dict]) -> list[dict]:
             state = agent.run()
             for f in state.findings:
                 if f["file"] == CASE_FILE and f["verdict"] == "error":
-                    line = case["csharp"].splitlines()[f["line"] - 1].strip()
+                    code = strip_comments(case["csharp"])   # comments are never sent
+                    line = code.splitlines()[f["line"] - 1].strip()
                     rows.append({"case": case["id"], "kind": f["kind"], "name": f["name"],
                                  "snippet": line})
             index_json = agent.state.index.as_json()
