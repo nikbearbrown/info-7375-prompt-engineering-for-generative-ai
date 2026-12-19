@@ -222,6 +222,7 @@ use (reason `duplicate_conflict`; see `evaluation/POST-FREEZE-CHANGES.md`).
 | `evaluation/POST-FREEZE-CHANGES.md` | code changed after the freeze (audit finding 2), with old and new hashes |
 | `STRANGER-RUN.md` | the fresh-clone run by an outside participant and the README changes it led to |
 | `SOURCES.md` | data sources, licenses, reused code and AI assistance |
+| `ARTIFACT.md` | what the artifact is, its inputs and outputs, an example, correct use of the human gate, what it must not be used for, and where it is |
 | `EVIDENCE.md` | the project's claims with their evidence and denominators, what the evidence does not show, and the held-out error analysis |
 | `AUDIT-NOTE.md` | the independent audit and re-audit findings, the actions taken, and the Gap Account (section 2) |
 | `FRICTIONAL.md` | the Frictional log: dated corrections, decisions and lessons learned |
