@@ -22,21 +22,21 @@ Before implementation, my P7 prediction was that the first audit would identify 
 
 ### Findings and actions
 
-| Finding | Severity | Issue | Action |
-|---|---|---|---|
-| 1 | P0 | Incorrect failure count in the README | Corrected the count from five to six in bd5f31ea. |
-| 2 | P1 | End-of-run conflict blocks were recorded but not enforced | Added failing regression tests in 275c5668 and implemented the fix in 64d45abb. |
-| 3 | P1 | Live smoke-test evidence was not documented in the repository | Added evaluation/SMOKE-LIVE-RESULTS.md in bd5f31ea, including the available hashes and limitations. |
-| 4 | P1 | No analysis of the nine held-out errors | Added an aggregate error analysis to EVIDENCE.md in e915f89b. |
-| 5 | P1 | Controlled recovery used corrected fixture responses | Retained this as an explicit limitation rather than claiming live model self-correction. |
-| 6 | P1 | P5 referred to a test of the saved DOL extract that does not exist | Corrected the prediction outcome in 9e306f92. |
-| 7 | P1 | Evidence, Frictional and Gap Account documents were missing from the repository | EVIDENCE.md committed in e915f89b. AUDIT-NOTE.md (including the Gap Account) and FRICTIONAL.md will be committed before submission. |
-| 8 | P1 | Some verification claims depend on private run records | Clarified responsibility for verification in SOURCES.md. Full independent verification from the public repository remains unavailable. |
-| 9 | P2 | README did not identify all rejected command-line options | Corrected in bd5f31ea. |
-| 10 | P2 | README wording about fingerprint binding was imprecise | Corrected in bd5f31ea. |
-| 11 | P2 | Some fingerprinted proposal fields are not displayed during review | Retained as a known limitation in the Gap Account. |
-| 12 | P2 | Python 3.9.6 compatibility was supported by a circular README reference | Replaced with the December 18 audit and builder test results in 1fa69e3b. |
-| 13 | P2 | The auditor did not independently perform the GitHub clone or verify external permissions | Retained as an evidence limitation. The separate stranger run and my records provide supporting evidence, but the auditor did not verify these independently. |
+| Finding | Severity | Issue | Judgment | Action |
+|---|---|---|---|---|
+| 1 | P0 | Incorrect failure count in the README | Genuine. The documented count was incorrect. | Corrected the count from five to six in bd5f31ea. |
+| 2 | P1 | End-of-run conflict blocks were recorded but not enforced | Genuine. The implementation did not fully enforce the planned restriction. | Added failing regression tests in 275c5668 and implemented the fix in 64d45abb. |
+| 3 | P1 | Live smoke-test evidence was not documented in the repository | Genuine. The evidence reference was insufficient. | Added evaluation/SMOKE-LIVE-RESULTS.md in bd5f31ea, including the available hashes and limitations. |
+| 4 | P1 | No analysis of the nine held-out errors | Genuine. Aggregate accuracy alone did not explain the observed errors. | Added an aggregate error analysis to EVIDENCE.md in e915f89b. |
+| 5 | P1 | Controlled recovery used corrected fixture responses | Genuine. Fixture recovery does not establish live model self-correction. | Retained this as an explicit limitation rather than claiming live model self-correction. |
+| 6 | P1 | P5 referred to a test of the saved DOL extract that does not exist | Partly genuine. The absence of a saved-extract test is real, but the broader claim that no keep-list test exists was a false positive. | Corrected the prediction outcome in 9e306f92. |
+| 7 | P1 | Evidence, Frictional and Gap Account documents were missing from the repository | Genuine at the time of the audit. The planned documents were not yet committed. | EVIDENCE.md committed in e915f89b, AUDIT-NOTE.md in 97826699 and FRICTIONAL.md in 223f363a. |
+| 8 | P1 | Some verification claims depend on private run records | Genuine. Public summaries do not provide full independent verification of private records. | Clarified responsibility for verification in SOURCES.md. Full independent verification from the public repository remains unavailable. |
+| 9 | P2 | README did not identify all rejected command-line options | Genuine. The documentation was incomplete. | Corrected in bd5f31ea. |
+| 10 | P2 | README wording about fingerprint binding was imprecise | Genuine. The wording needed to describe exactly how the decision is bound to the reviewed proposal. | Corrected in bd5f31ea. |
+| 11 | P2 | Some fingerprinted proposal fields are not displayed during review | Genuine. The reviewer cannot directly inspect every fingerprinted field through the review screen. | Retained as a known limitation in the Gap Account. |
+| 12 | P2 | Python 3.9.6 compatibility was supported by a circular README reference | Genuine. The README reference alone was not independent evidence. | Replaced with the December 18 audit and builder test results in 1fa69e3b. |
+| 13 | P2 | The auditor did not independently perform the GitHub clone or verify external permissions | Genuine evidence limitation, rather than an implementation defect. | Retained as an evidence limitation. The separate stranger run and my records provide supporting evidence, but the auditor did not verify these independently. |
 
 ### Test-first conflict-blocking fix
 
@@ -75,6 +75,18 @@ The re-audit also identified five new findings:
 | P2 | 3 |
 
 The new P0 concerned the outdated README test count after adding 15 regression tests. The new P1 concerned the missing explanation distinguishing the frozen implementation from the current implementation. The three new P2 findings concerned the provenance file hash, the smoke-test evidence reference and the distinction between an APPROVE receipt and authorization.
+
+### My judgment of the new re-audit findings
+
+| Finding | Severity | Issue | Judgment |
+|---|---|---|---|
+| 1 | P0 | Outdated README test count | Genuine. Adding 15 regression tests increased the total from 204 to 219, but the README was not updated immediately. |
+| 2 | P1 | Missing distinction between the frozen implementation and current implementation | Genuine. The documentation needed to explain that the historical evaluation preceded the conflict-blocking correction. |
+| 3 | P2 | Missing updated provenance file hash | Genuine. The post-freeze record needed to account for the changed provenance document. |
+| 4 | P2 | Insufficient smoke-test evidence reference | Genuine. The prediction outcome needed a reference to the newly committed smoke-test evidence. |
+| 5 | P2 | Insufficient distinction between APPROVE and authorization | Genuine. A recorded APPROVE decision does not necessarily authorize use when an end-of-run conflict block exists. |
+
+I accepted all five new findings because they identified actual documentation or evidence gaps. The first finding also showed that correcting an implementation problem can introduce a new documentation inconsistency if related records are not updated.
 
 These findings were addressed through documentation changes:
 
@@ -154,7 +166,7 @@ The subsequent error analysis found that six of the nine cases that were not P1-
 
 ### Gap 6: No OS-level sandbox for claude -p
 
-**What is missing:** The isolation pre-flight and per-call checks verify specific observable conditions, such as the absence of available tools and MCP servers, and the use of an empty temporary working directory. However, four built-in plugins and five built-in agents could not be disabled and were explicitly allowed, and these checks do not establish operating-system-level isolation.
+**What is missing:** The isolation pre-flight and per-call checks verify specific observable conditions, such as the absence of available tools and MCP servers, and the use of an empty temporary working directory. However, the checks allow a fixed list of four built-in plugins and five built-in agents rather than requiring none. These checks do not establish operating-system-level isolation.
 
 **Why it matters:** Disabling tools through CLI settings and verifying startup information does not prove that the process is technically prevented from accessing every unauthorized file, subprocess or network destination. Application-level controls should not be treated as a complete security guarantee.
 
@@ -200,6 +212,26 @@ The subsequent error analysis found that six of the nine cases that were not P1-
 
 **What would close it:** I would add a direct schema-validation test for the saved extract, preserve additional non-disclosing verification records and arrange controlled access for an authorized independent reviewer. I would retain the data boundary rather than publish private data simply to make the evaluation easier to reproduce.
 
+### Gap 12: What an AI audit session could never reach
+
+**What is missing:** The independent AI audit was limited to the available repository files, code, tests and recorded evidence. It could inspect the implementation and reproduce synthetic behavior, but it could not independently establish every fact outside that environment.
+
+The private DOL extract, reference labels and detailed historical evaluation records were not available through the public repository alone. The auditor could examine the documented labelling rules and result summaries, but it could not establish that every reference-label decision was actually correct.
+
+The auditor also could not independently verify my WhatsApp exchanges with the stranger-run participant, the behavior of the project on his machine or the permission communicated by the TA. It could examine recorded receipts and their integrity mechanisms, but those records alone could not independently establish that I personally entered each decision.
+
+The audit did not include the perspectives of the employers represented in the filing data. It also did not establish how the live model would behave on another day. Because both the builder and the separate AI auditor used Claude, they could share assumptions or reasoning weaknesses.
+
+**Why it matters:** A technically successful audit is not the same as independent confirmation of every real-world fact. Passing automated tests, checking hashes and reviewing documentation cannot replace external observation, independent human judgment or confirmation from people affected by the system.
+
+The keep-list finding demonstrated this limitation. The auditor reported that no keep-list test existed, but further inspection identified an existing test with a narrower scope.
+
+**What would close it:** I would arrange a human-led review with controlled access to the relevant private records, obtain independent reference labels and investigate disagreements. I would also preserve appropriate consent and permission records and obtain direct observations from additional stranger-run participants.
+
+For employer identity and occupational relevance, I would seek reliable independent evidence and consider feedback from affected employers or knowledgeable reviewers. I would conduct additional predefined live evaluations on separate data without changing the original HELDOUT-1 results.
+
+I would use an AI audit as one layer of verification rather than treating it as a substitute for independent human judgment or direct real-world evidence.
+
 ## 3. Audit conclusion
 
 The audit identified a genuine gap between the planned conflict-blocking behavior and the implementation. The test-first fix and subsequent re-audit provided stronger evidence that the intended behavior is now enforced in managed runs.
@@ -208,4 +240,4 @@ The evaluation results remain those of the original frozen implementation. The l
 
 The audit findings, regression tests, commit history and documented limitations provide a record of what was tested, what changed and what remains unverified.
 
-I prepared my original Gap Account and made the project decisions. I used AI assistance to organize the audit findings, expand the document and check factual accuracy against the project evidence.
+I prepared my original Gap Account and made the project decisions. I used AI assistance to organize the audit findings, expand the document, suggest interpretations of the findings and check factual accuracy. I reviewed the suggested judgments against the available evidence and accepted the final judgments as my decisions.
