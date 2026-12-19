@@ -35,14 +35,26 @@ What I will check next time: Before making predictions, I will check whether the
 Confidence: My original confidence was 60%. Three of the five predictions matched the observed outcomes, so the results were consistent with that estimate.
 
 ## Prediction 2 — the controlled failure (before triggering it)
-Date: 
-Question: What failure do I expect, which independent check will catch it, and what will the gate do?
-Expected result: 
-Confidence and reason: 
+*Written 2026-12-19 ~16:45 EST, after the runs. This block was left blank before the trigger; my real before-the-trigger
+prediction is the pre-mortem. My text, pasted verbatim by Claude Code (sample sentences given for an invented library agent).*
+
+My prediction is recorded in the final version of the pre-mortem (3f3b68b5), which I committed before triggering the controlled failure.
+
 ## After the run — append, do not rewrite above
-Actual output and evidence path: 
-Difference from prediction: 
-Prediction held: 
+*My text, pasted verbatim by Claude Code; sent 2026-12-19 ~16:40–16:45 EST.*
+
+Date: 2026-12-19
+
+Actual output and evidence path: The before-change test showed that D1 NORTHSTAR TECHNOLOGIES INC returned record found, even though my reference sheet expected needs a person. My original prediction is in the pre-mortem (3f3b68b5). I added the test results and recovery rule later in commit 08dee783.
+
+> *Claude Code, for the reviewer:* the D1 result is in the scored evaluation run,
+> `evidence/eval/sponsor-eval-2026-12-19-scored.md` (commit `31db7cab`), checked against my reference sheet (`eb731ffb`).
+
+Difference from prediction: The failure happened as expected. I had planned to switch off the November ambiguity safeguard as a fallback, but the tests failed with the safeguard still on, so I did not need to use that fallback.
+
+Prediction held: Prediction held for D1, which I had identified beforehand. D2 also failed, which I had not specifically predicted.
+
+Recovery: I applied Version B of the related-record rule (`08dee783`). The rerun (`99085d7d`) passed D1–D5, and all 95 tests passed on both Python 3.15.2 and Python 3.9.6. The frozen holdout remained unchanged.
 
 ## Prediction 3 — before the reviewer's critique (audit note)
 Date: 
