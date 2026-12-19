@@ -6,6 +6,7 @@ The working system is this folder. Exact commands are in [`README.md`](../README
 |---|---|
 | command line | [`stringwatch/cli.py`](../stringwatch/cli.py) |
 | loop, budget, tools | [`stringwatch/loop.py`](../stringwatch/loop.py) |
+| who picks the next step (rule or Claude) | [`stringwatch/driver.py`](../stringwatch/driver.py) |
 | permission policy | [`stringwatch/policy.py`](../stringwatch/policy.py) |
 | index of defined names | [`stringwatch/index.py`](../stringwatch/index.py) |
 | C# reference scanner | [`stringwatch/scan.py`](../stringwatch/scan.py) |

@@ -16,7 +16,7 @@ Limit: git shows when files entered the repository, not when they were written. 
 
 ## Fixture output (deterministic; anyone can re-run)
 
-**Tests.** `python3 -m pytest -q` → `57 passed` (Linux, Python 3.13; and on my Mac, below).
+**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11): `64 passed`.
 
 **Evaluation, rule suggester** (`python3 eval/run_eval.py <split>`, run on commit `e0a2862d`):
 

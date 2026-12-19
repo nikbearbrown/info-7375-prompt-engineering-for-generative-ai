@@ -1,6 +1,7 @@
 """Command line.
 
     python3 -m stringwatch check  <project> --out <dir> [--suggester rule|claude|replay]
+                                  [--driver rule|claude]
     python3 -m stringwatch show   g1|g2 --out <dir>
     python3 -m stringwatch decide g1|g2 --out <dir> --decision approve|refuse|defer
                                   --approver NAME --reason TEXT --fingerprint PREFIX
@@ -15,6 +16,7 @@ import sys
 from pathlib import Path
 
 from . import gate
+from .driver import ClaudeDriver
 from .errors import GateBlocked, PolicyRefused
 from .loop import Agent
 from .policy import Policy
@@ -29,6 +31,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("project", type=Path)
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--suggester", choices=("rule", "claude", "replay"), default="rule")
+    c.add_argument("--driver", choices=("rule", "claude"), default="rule",
+                   help="who picks the next step; code still enforces every limit")
     c.add_argument("--replay-file", type=Path,
                    help="for --suggester replay: JSON mapping a written name to a fix")
 
@@ -55,7 +59,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.cmd == "check":
             replay = json.loads(a.replay_file.read_text()) if a.replay_file else None
-            state = Agent(a.project, a.out, a.suggester, replay=replay).run()
+            agent = Agent(a.project, a.out, a.suggester, replay=replay)
+            if a.driver == "claude":
+                agent.driver = ClaudeDriver(agent.policy)
+            state = agent.run()
             print(f"exit: {state.exit}  findings: {len(state.findings)}  "
                   f"scripts: {len(state.scripts_checked)}  used: {state.used}")
             if state.exit_detail:

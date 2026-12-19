@@ -3,7 +3,7 @@
 Produced by `python3 -m packet.linkcheck`.
 
 - documents: 16
-- links and citations checked: 72, failed: 0
+- links and citations checked: 75, failed: 0
 
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` exists
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` contains `report only, by choice rather than for lack of time`
@@ -15,6 +15,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/03-action-surface.md` -> `../stringwatch/policy.py` contains `write inside the Unity project refused`
 - ok   `packet/03-action-surface.md` -> `../tests/test_policy.py` contains `def test_refuses_the_model_call_without_g1`
 - ok   `packet/04-plan.md` -> `../stringwatch/loop.py` exists
+- ok   `packet/04-plan.md` -> `../stringwatch/driver.py` exists
 - ok   `packet/04-plan.md` -> `../config/budget.json` exists
 - ok   `packet/04-plan.md` -> `../stringwatch/loop.py` contains `A model is never asked whether the work is finished.`
 - ok   `packet/04-plan.md` -> `../config/budget.json` contains `"tool_calls": 200`
@@ -36,6 +37,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/08-artifact.md` -> `../README.md` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/cli.py` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/loop.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/driver.py` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/policy.py` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/index.py` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/scan.py` exists
@@ -53,6 +55,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `README.md` -> `../final-project-film/` exists
 - ok   `README.md` -> `stringwatch/loop.py` exists
 - ok   `README.md` -> `config/budget.json` exists
+- ok   `README.md` -> `stringwatch/driver.py` exists
 - ok   `README.md` -> `stringwatch/policy.py` exists
 - ok   `README.md` -> `stringwatch/gate.py` exists
 - ok   `README.md` -> `packet/07-evidence.md` exists

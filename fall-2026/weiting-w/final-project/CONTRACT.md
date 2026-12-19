@@ -145,3 +145,20 @@ rejection is written to the trace. The model never gets to decide that a name ex
 - Never report a fix that is not in the project's index.
 - Never edit an evaluation case to make the checker pass. A case changes only if the
   case itself is wrong, in its own commit, with the reason in `FRICTIONAL.md`.
+
+## 11. Amendment A1 (2026-12-19): Claude may drive the loop
+
+Added after the checker code was committed (`e0a2862d`), so it is an amendment, not part
+of the original contract. Nothing in sections 1 to 10 changes; `--driver rule` stays the
+default and behaves exactly as before.
+
+- With `--driver claude`, the model chooses the next step. It chooses only from a list of
+  legal moves the code builds from the agent's state (read one of the unread scripts, ask
+  the suggester, write the report, stop), by number.
+- A number not on the list is refused. `stop` is refused while the agent's own state says
+  work remains. Both refusals are written to the trace. Three refusals in a row end the run
+  with exit `refused`.
+- Mechanical steps (checking each name in a script, the rule suggester) are not choices.
+- The driver is sent relative script paths, counts and the move list. Never code. So it
+  does not need G1; G1 still guards every call that sends code.
+- Budget: at most 30 driver calls per run (`config/budget.json`, version 2).

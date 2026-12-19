@@ -87,6 +87,16 @@ class Policy:
             raise PolicyRefused("model call refused: gate G1 has not approved these snippets")
         return url
 
+    def check_driver_request(self, method: str, url: str) -> str:
+        """The driver sends paths and counts, never code, so it needs no G1; the host,
+        method, scheme and port rules are the same."""
+        parts = urlsplit(url)
+        host = (parts.hostname or "").casefold()
+        if method != "POST" or parts.scheme != "https" or host != ALLOWED_HOST \
+                or parts.port not in (None, 443):
+            raise PolicyRefused(f"network request refused: {method} {url}")
+        return url
+
     # Convenience wrappers so callers cannot forget the check.
 
     def read_text(self, path: str | Path) -> str:

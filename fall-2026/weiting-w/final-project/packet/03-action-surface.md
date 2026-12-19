@@ -11,6 +11,8 @@ Every action, and what authority it needs. Each row is enforced by
 | write | `write_report`, gate records | only `report.json`, `report.md`, `trace.jsonl`, `g1-request.json`, `g2-request.json`, `gate-g1.json`, `gate-g2.json`, inside `--out` | the user choosing `--out` |
 | write inside the Unity project | — | anywhere under the project | **refused**, and `--out` inside the project is refused at start |
 | send | `suggest_model` | `POST https://api.anthropic.com/v1/messages`, port 443 | G1 approved for those exact items |
+| send (driver) | `--driver claude` choosing a step | same host; paths and counts only | the user passing `--driver claude` |
+| choose a step not on the legal list, or stop early | — | — | **refused** and recorded; 3 in a row end the run |
 | send anywhere else | — | any other host, method, scheme or port | **refused** |
 | mark report reviewed | `review` | `report.md` header | G2 approved for that exact list of findings |
 

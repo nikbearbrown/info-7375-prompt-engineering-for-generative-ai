@@ -22,6 +22,7 @@ policy enforced in code, and two human gates. It is still report-only.
 | requirement | where |
 |---|---|
 | loop: observe, decide, act, record, stop; exits; budget | [`stringwatch/loop.py`](stringwatch/loop.py) (`Agent.decide`, `Agent.run`), [`config/budget.json`](config/budget.json) |
+| a model deciding the next step | [`stringwatch/driver.py`](stringwatch/driver.py): with `--driver claude`, Claude picks from the legal moves the code lists; off-list picks and early stops are refused |
 | tools and an enforced permission policy | tools in `Agent.tools`; policy in [`stringwatch/policy.py`](stringwatch/policy.py) |
 | state | `State` in `loop.py`; every step in `out/trace.jsonl` |
 | stop condition not decided by a model | `decide()` returns nothing when its own list of scripts is empty |
@@ -69,15 +70,19 @@ cat out-cf/report.md
 python3 -m packet.linkcheck
 ```
 
-Optional, with a key: `--suggester claude` stops at gate G1 first.
+Optional, with a key. `--driver claude` lets Claude choose each step;
+`--suggester claude` asks Claude for fixes and stops at gate G1 first.
 
 ```bash
 export ANTHROPIC_API_KEY=...
-python3 -m stringwatch check fixtures/demo_project --out out-claude --suggester claude
+python3 -m stringwatch check fixtures/demo_project --out out-claude \
+    --driver claude --suggester claude
 python3 -m stringwatch show g1 --out out-claude
 python3 -m stringwatch decide g1 --out out-claude --project fixtures/demo_project \
     --decision approve --approver "Your Name" --reason "..." --fingerprint <12 chars>
-python3 -m stringwatch check fixtures/demo_project --out out-claude --suggester claude
+python3 -m stringwatch check fixtures/demo_project --out out-claude \
+    --driver claude --suggester claude
+grep '"tool": "driver"' out-claude/trace.jsonl   # each step Claude chose, and why
 ```
 
 ## What ran, and what did not
@@ -86,13 +91,13 @@ Details and raw outputs: [`packet/07-evidence.md`](packet/07-evidence.md).
 
 | | result |
 |---|---|
-| tests | 57 passed: Linux / Python 3.13 and 3.10, macOS / Python 3.14 |
+| tests | 64 passed on Linux / Python 3.13; 57 passed on macOS / Python 3.14 before the driver amendment |
 | dev cases (rule) | 22 / 22 |
 | held-out cases (rule), run once | 15 / 15 |
 | my own held-out cases (rule), run once | 8 / 8 |
 | wrong checkers caught by the cases | 6 of 6 |
 | controlled failure | predicted, triggered, caught by the verifier |
-| live Claude suggester | not yet run |
+| live Claude driver and suggester | not yet run |
 
 **Not covered by version 1:** `Animator.Play` / `CrossFade` state names; names in prefabs,
 `const string` fields or Addressables; calls on an object whose type cannot be read from the

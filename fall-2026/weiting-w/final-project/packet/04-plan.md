@@ -17,8 +17,13 @@ The agent's plan, as the loop runs it ([`stringwatch/loop.py`](../stringwatch/lo
 | 8. stop | `decide` returns nothing | last trace line: `{"exit": "done"}` | |
 | 9. person reviews | 7, and G2 | `gate-g2.json`; `review` re-checks the fingerprint | G2 stale → report stays "Not reviewed" |
 
+**Who picks the next step.** Steps 1, 2, 4 and 5a are mechanical. At 3, 5b, 7 and 8 the
+driver chooses from the legal moves: the fixed rule by default, or Claude with
+`--driver claude` ([`stringwatch/driver.py`](../stringwatch/driver.py)). A choice off the
+list, or `stop` before the work is complete, is refused and recorded.
+
 **Budget** ([`config/budget.json`](../config/budget.json)): 200 tool calls, 100 scripts,
-10 model calls, 120 seconds. No command-line flag raises them.
+10 suggester calls, 30 driver calls, 120 seconds. No command-line flag raises them.
 
 ## Links out of this document
 
