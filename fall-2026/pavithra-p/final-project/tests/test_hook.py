@@ -53,9 +53,12 @@ class Hook(TempCase):
         self.assertIn("home", res.message)
         self.assertEqual(self.ran, [])
 
-    def test_read_only_command_is_allowed(self):
+    def test_read_only_command_runs_only_in_the_sandbox(self):
+        # Changed 2026-12-19 (PLAN.md A32, review 3 finding 1). This test was test_read_only_command_is_allowed
+        # and expected exit 0, which let Claude Code run the command again in a real shell on the Mac.
         res = self.handle(self.ws, "ls build")
-        self.assertEqual(res.exit_code, 0)
+        self.assertEqual(res.exit_code, 2)
+        self.assertEqual(len(self.ran), 1)
 
     def test_changing_command_is_blocked_recorded_and_real_folder_untouched(self):
         from dryrun.snapshot import snapshot

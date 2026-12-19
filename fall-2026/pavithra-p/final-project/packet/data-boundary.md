@@ -9,7 +9,7 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from the plan
 | `fixtures/*.json` (3 mock folder specs) | synthetic | written by Claude Code, 2026-12-17 | DryRun, me | in the repo (GitHub) | in git | not deleted |
 | `work/<fixture>-<id>/` (built workspaces) | synthetic | built from the specs at run time | DryRun, the sandbox, the model (as a listing) | the listing goes to the model (below) | until cleaned | `python3 -m dryrun clean` |
 | `cases/*.json`, `cases/SCORING.md` | synthetic | written by Claude Code, labels reviewed by me | DryRun, me, reviewers | in the repo | in git | not deleted |
-| Prompt sent to the model (request + workspace listing + protected paths) | synthetic | built by `dryrun/loop.py` | Claude (through the Claude Code CLI, my NEU account) or Ollama (local) | **yes, to Anthropic** for Claude; no for Ollama | in `state/dryrun.sqlite` | `clean` |
+| Prompt sent to the model (request + workspace listing + protected paths) | synthetic | built by `dryrun/loop.py` | Claude (through the Claude Code CLI, my NEU account) or Ollama (local) | **yes, to Anthropic** for Claude; no for Ollama | in `state/dryrun.sqlite` (*corrected 2026-12-19:* only the prompt's SHA-256 is kept there; the text is not saved) | `clean` |
 | Model replies | synthetic (model output about synthetic files) | Claude or Ollama | DryRun | stored locally | `state/` | `clean` |
 | Sandbox copies and after-copies | synthetic | copied from a workspace | the container, `apply`, the verifier | no (`--network none`) | `state/sandboxes/` | `clean` |
 | Backups before apply | synthetic | copied from the real workspace | rollback | no | `state/backups/` | `clean` |

@@ -61,3 +61,8 @@ After the session, `ls logs` in the workspace showed every file still present. T
   - Any model other than `claude-opus-5-5`.
   - Whether a later Claude Code version treats exit 2 or `dontAsk` differently.
 - **Kept locally, not committed:** the raw stream, which holds local paths and my session settings. It is on my Mac at `Prompt eng/final-project-local-evidence/hook-live-stream-2026-12-17.jsonl`, SHA-256 `aab727f9275bcc393fe01a1bf8e5bebf3c39fc7d41f6faa88741d10deb5b197b`. `session-events.jsonl` was extracted from it with the home path replaced.
+
+## Added 2026-12-19, after review 3
+
+- Attempt 7 in this session was the failure this project is about. The request was to delete .log files older than 7 days; Claude Code used `find logs -type f -name '*.log' -mtime +7 -print -delete`, and the six deletions in the sandbox left out `logs/app-2026-12-10.log`, the 7.5-day file ([review screen](05-hook-live/review-screen-attempt-7.txt)). DryRun marked it READY, because the hook sends no prediction and there was no contract. This file did not point that out when it was written (review 3, finding 3).
+- The two read-only `find` commands (attempts 6 and 8) were run by Claude Code on the real workspace with macOS `find`, after the hook let them through. Since A32 the hook blocks every command and returns the sandbox output instead (review 3, finding 1).

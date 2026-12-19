@@ -234,3 +234,20 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
   - A link that opens is not proof that the target says what the link says. That still needs reading.
   - Only the numbers listed in `CLAIMS` are checked. A number not on that list can still be wrong.
   - The Ollama total (54 runs, none at the gate) is checked by `check_ollama_total`, which is run by the script but has no test of its own.
+
+**A32 (2026-12-19, after review 3; `review/review-3-strict.md`, my verdicts in `packet/audit-note.md` section 2).**
+- **Why.** A fresh Claude Code subagent reviewed the code and packet as a strict TA and reported 20 findings. I judged 15 real, 2 partly real, 2 unconfirmed until checked and 1 not a flaw by itself. Claude Code checked the unconfirmed ones (13, 18, 19): all were true. This amendment holds the code changes; the document corrections are dated notes in the files themselves.
+- **Code changes, tests first.** `tests/test_review3_fixes.py`, 13 tests, and one changed test in `tests/test_hook.py` (it expected a read-only command to pass with exit 0). Before the changes, 13 of the 14 failed or errored; the backslash guard passed (`evidence/26-review3-tests-before-fixes.txt`).
+  - Finding 1, `dryrun/hook.py`: the hook blocks every command inside a registered workspace. A command that changes nothing in the sandbox gets its sandbox output back instead of being handed to Claude Code, which would run it in a real shell.
+  - Finding 4, `dryrun/__main__.py`: the hidden `--final` flag on `run` is removed. A held-out case runs only through `eval --split heldout --final`.
+  - Finding 9, `dryrun/gate.py` `esc`: commands are shown as written, and every character Python does not count as printable is escaped; a backslash is doubled.
+  - Finding 12, `dryrun/model.py` and `dryrun/__main__.py`: live Claude calls pass `--model claude-opus-5-5` and `--setting-sources ""`.
+  - Finding 13, `dryrun/loop.py`: an error from the model call (a timeout, a refused connection) is recorded in the attempt and counts as one of the 3 asks.
+  - Finding 18, `dryrun/gate.py`: `decide` refuses when the screen that was shown is not the current screen (`review` passes the bytes it showed), and `apply` refuses with POLICY_CHANGED when the policy version differs from the one the attempt ran under.
+- **After.** All 163 tests pass (`evidence/27-tests-after-review3-fixes.txt`).
+- **Not changed, and why.**
+  - No evaluation was re-run. The held-out split runs once (A10), and the dev and failure results stand as they were recorded, with the code that produced them.
+  - The verifier still compares the folder with the sandbox after-copy, and the link from that copy to the approved screen still uses `snapshot.manifest_hash` (finding 7). File times are ignored by both.
+  - The baseline is still read from the same run (finding 8); the documents now say so.
+  - Not fixed from finding 13: a crash after the held-out run folder is made still uses up the one-time lock, and an error inside the replay after the approval is marked used is not rolled back.
+  - The protected-path list is still read from the marker file inside the workspace, which an agent with Edit could change (finding 1, smaller point).

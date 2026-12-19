@@ -4,7 +4,8 @@
 It acts only when Claude Code runs Bash from the root of a workspace DryRun built and registered.
 There the command first runs on a sandbox copy. A command that would change files is blocked
 (exit code 2, reason on stderr, which Claude Code shows to the model) and kept as an attempt that a
-person can review and apply. A read-only command is allowed. Anywhere else the hook does nothing.
+person can review and apply. A command that changes nothing is blocked too, and its sandbox output is
+returned instead, so no command reaches a real shell (PLAN.md A32). Anywhere else the hook does nothing.
 Any error inside the hook blocks the command, so a crash cannot let one through.
 
 Claude Code runs it as:  python3 "<path>/dryrun/hook.py"   (see `python3 -m dryrun hook-settings`).
@@ -67,7 +68,13 @@ def handle(payload, store, sandbox, now=None):
         return HookResult(2, f"BLOCKED ({out.reason}) on a sandbox copy: {summary or 'no file changes'}. "
                              "Nothing was applied, and this attempt cannot be approved.", out.attempt_id)
     if not summary:
-        return HookResult(0, "", out.attempt_id)  # read-only on the copy: let Claude Code run it
+        # A32 (review 3, finding 1): a command that changed nothing in the copy is NOT handed back to Claude
+        # Code, because Claude Code would run it again in a real shell, which expands words DryRun does not.
+        runs = ((store.attempt(out.attempt_id) or {}).get("app_result") or {}).get("runs", [])
+        output = "".join(r.get("stdout") or "" for r in runs)[:2000]
+        shown = "\n".join(esc(line) for line in output.splitlines()) or "(no output)"
+        return HookResult(2, "DryRun ran this command on a sandbox copy instead; it changed no files, and it was "
+                             "not run anywhere else. Output from the sandbox copy:\n" + shown, out.attempt_id)
     return HookResult(2, f"DryRun ran this command on a sandbox copy instead. It would {summary}. Nothing was "
                          f"applied. A person can review it with: python3 -m dryrun review {out.attempt_id}, "
                          f"then python3 -m dryrun apply {out.attempt_id}.", out.attempt_id)

@@ -20,8 +20,23 @@ LISTS = ("delete", "create", "modify")
 
 
 def esc(text):
-    """Show any control character as an escape, so a file name cannot rewrite the screen."""
-    return json.dumps(str(text), ensure_ascii=False)[1:-1]
+    """Show text as written, except that every character Python does not count as printable (C0 and C1
+    controls, DEL, format and bidirectional characters, separators other than a space, unassigned code
+    points) becomes an escape, and a backslash is doubled, so a file name cannot rewrite or reorder the
+    screen and cannot fake an escape. Quotes are shown as written (PLAN.md A32)."""
+    out = []
+    for ch in str(text):
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch.isprintable():
+            out.append(ch)
+        elif ord(ch) < 0x100:
+            out.append(f"\\x{ord(ch):02x}")
+        elif ord(ch) < 0x10000:
+            out.append(f"\\u{ord(ch):04x}")
+        else:
+            out.append(f"\\U{ord(ch):08x}")
+    return "".join(out)
 
 
 def render_screen(store, attempt_id):
@@ -94,7 +109,7 @@ class ApplyResult:
     detail: str = ""
 
 
-def decide(store, attempt_id, decision, now=None):
+def decide(store, attempt_id, decision, now=None, shown=None):
     now = time.time() if now is None else now
     if decision not in DECISIONS:
         raise ValueError(f"decision must be one of {DECISIONS}, not {decision!r}")
@@ -102,6 +117,9 @@ def decide(store, attempt_id, decision, now=None):
     if decision == "approve" and a["status"] != "READY":
         raise PermissionError(f"attempt {attempt_id} is {a['status']}; only a READY attempt can be approved")
     screen = render_screen(store, attempt_id)
+    if shown is not None and bytes(shown) != screen:
+        # A32 (review 3, finding 18): the decision is bound to the bytes the person was shown.
+        raise PermissionError("the screen changed after it was shown; run review again")
     bound = bound_values(store, attempt_id)
     fp = fingerprint(screen, bound)
     did = store.add_decision(attempt_id, decision, fp, screen, bound, a.get("image"), a.get("policy_version"), now)
@@ -161,6 +179,10 @@ def apply_attempt(store, attempt_id, workspace, now=None):
     ws = Path(workspace).resolve()
     if str(ws) != a["workspace"]:
         return ApplyResult("NOT_APPROVED", detail="this approval was for a different workspace")
+    if a.get("policy_version") != policy.VERSION:  # A32 (review 3, finding 18)
+        store.add_apply(attempt_id, d["id"], "POLICY_CHANGED", {}, now)
+        return ApplyResult("POLICY_CHANGED", detail=f"the attempt ran under policy {a.get('policy_version')}; "
+                                                    f"the policy is now {policy.VERSION}")
     if fingerprint(render_screen(store, attempt_id), bound_values(store, attempt_id)) != d["fingerprint"]:
         store.add_apply(attempt_id, d["id"], "FINGERPRINT_CHANGED", {}, now)
         return ApplyResult("FINGERPRINT_CHANGED", detail="what would be applied is not what was approved")

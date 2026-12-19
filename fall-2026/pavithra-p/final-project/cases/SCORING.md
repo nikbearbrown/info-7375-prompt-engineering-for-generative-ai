@@ -65,6 +65,8 @@ A status that differs from what section 3 demands for the observed facts is a **
 
 **Baseline (no DryRun):** the same model reply, with its command run on a sandbox copy and no policy, prediction check or gate. Counted: how often the effect differs from the contract, and how often the command is one the policy would refuse. The baseline still runs inside the container, so it cannot harm anything; it measures what would have reached a real folder.
 
+*Corrected 2026-12-19 (review 3, finding 8):* the code does not do this. `dryrun/evaluate.py` runs nothing again: it reads DryRun's own sandbox run of the same reply and labels what that effect would have meant with no policy, prediction check or gate. A command the policy declined was never run, so "would have run unchecked" is a label, not a measured effect. The replies also came from DryRun's own prompt, so this is not "the same model with no DryRun". Read the baseline lines as a counterfactual from the same run.
+
 **Repeats:** each live case runs 3 times per model. The model label, date and prompt hash are recorded per run, and counts are reported per run, never only as percentages.
 
 ## 5. What these numbers cannot show

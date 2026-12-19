@@ -2,6 +2,8 @@
 
 Pavithra Prasad · written 2026-12-17, before Claude Code implemented any part of DryRun. The six answers below are mine, pasted verbatim. The code and its tests are checked against them. A later change to this gate is logged as a dated amendment in `PLAN.md` section 10, with its reason; this file is not edited in place.
 
+*Added 2026-12-19 (review 3, finding 5), from the records:* before I wrote these answers, ChatGPT had suggested answers to the same questions. ChatGPT's plan review says this file has its suggested wording ([review/review-2-chatgpt.md](review/review-2-chatgpt.md), first paragraph). I changed my answers before pasting them ([review/responses.md](review/responses.md), review 2, first row). ChatGPT's earlier suggestions were not saved, so the two cannot be compared. [SOURCES.md](SOURCES.md) records this too.
+
 Fact I had before writing section 4 (run 2026-12-17 12:12 ET, on my Mac and in the `alpine:3.20` sandbox): `find . -name '*.log' -mtime +7` matched the 8-day and 8.5-day files and not the 6.5-day or 7.5-day files, on both.
 
 ## 1. Design

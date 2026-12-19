@@ -1,6 +1,6 @@
 # plan
 
-Written 2026-12-17, before any DryRun code. The full plan, its two reviews and its 20 amendments are in [PLAN.md](../PLAN.md); this is the packet view: steps, what each depends on, the evidence each leaves, and where it stops or refuses. Drafted by Claude Code.
+Written 2026-12-17, before any DryRun code. The full plan, its two reviews and its 20 amendments (20 when this was written; A1 to A32 now) are in [PLAN.md](../PLAN.md); this is the packet view: steps, what each depends on, the evidence each leaves, and where it stops or refuses. Drafted by Claude Code.
 
 ## Steps of one task
 
@@ -28,7 +28,7 @@ L0 (this commit): gate, packet 1â€“6, cases, scoring rules, tests. L1: steps 0â€
 
 - A dev run shows a scoring rule is wrong (not the model): I review it, log an amendment, and rerun dev before held-out. Held-out results never trigger a change before the report is written.
 - L4 or L5 not working by Dec 19 14:00 ET: recorded as deferred with its reason (PLAN.md A12).
-- Docker unavailable on the stranger's machine: the README's offline route (fake sandbox, labelled) is what they run, and STRANGER-RUN.md says so.
+- Docker unavailable on the stranger's machine: the README's offline route (fake sandbox, labelled) is what they run, and STRANGER-RUN.md says so. *Corrected 2026-12-19 (review 3, finding 15):* the command line has no fake-sandbox route; without Docker only the tests run (the Docker tests skip).
 
 ## Packet map
 

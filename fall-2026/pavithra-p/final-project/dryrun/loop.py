@@ -3,6 +3,7 @@ cases/SCORING.md section 3). Every exit is decided here, by Python, never by the
 import hashlib
 import json
 import shutil
+import subprocess
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -98,7 +99,13 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
                 return finish("BUDGET", f"wall-time budget of {budget.max_seconds} s used")
             prompt = build_prompt(request, before, protected, now=now, retry_note=retry_note, review_note=review_note)
             mr["prompts_sha256"].append(hashlib.sha256(prompt.encode()).hexdigest())
-            text = model.ask(prompt)
+            try:
+                text = model.ask(prompt)
+            except (subprocess.SubprocessError, OSError) as e:  # A32 (review 3, finding 13)
+                mr["model"] = getattr(model, "label", type(model).__name__)
+                mr["errors"].append(f"model call failed: {type(e).__name__}: {e}")
+                reply = predicted = None
+                continue
             mr["model"] = getattr(model, "label", type(model).__name__)
             mr["meta"] = getattr(model, "last_meta", None)
             mr["replies"].append(text)

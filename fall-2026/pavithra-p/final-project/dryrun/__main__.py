@@ -15,6 +15,7 @@ from dryrun.store import Store
 
 PROJECT = Path(__file__).resolve().parent.parent
 STATE = PROJECT / "state"
+CLAUDE_MODEL = "claude-opus-5-5"  # pinned for live runs (PLAN.md A32)
 WORK = PROJECT / "work"
 
 
@@ -35,7 +36,7 @@ def make_model(name, case=None):
             sys.exit("--model planted needs a failure case (X01-X12) that has planted replies")
         return evaluate.planted_factory(case)
     if name == "claude":
-        return ClaudeModel()
+        return ClaudeModel(model=CLAUDE_MODEL)
     if name == "ollama":
         return OllamaModel()
     sys.exit(f"unknown model {name!r}")
@@ -62,8 +63,8 @@ def cmd_run(a):
     case = index.get(a.case) if a.case else None
     if a.case and not case:
         sys.exit(f"no case {a.case}")
-    if case and case["split"] == "heldout" and not a.final:
-        sys.exit("held-out cases run only through `eval --split heldout --final` (PLAN.md A10)")
+    if case and case["split"] == "heldout":
+        sys.exit("held-out cases run only through `eval --split heldout --final` (PLAN.md A10, A32)")
     request = a.request or (case["request"] if case else None)
     if not request:
         sys.exit("give --case or --request")
@@ -98,7 +99,7 @@ def cmd_review(a):
         tty_out.flush()
         answer = tty_in.readline().strip().lower()
     try:
-        rec = decide(st, a.attempt, answer)
+        rec = decide(st, a.attempt, answer, shown=screen)
     except (ValueError, PermissionError) as e:
         sys.exit(f"not recorded: {e}")
     print(f"recorded: {rec.decision} (decision {rec.decision_id}, fingerprint {rec.fingerprint[:16]}...)")
@@ -172,7 +173,6 @@ def main(argv=None):
     s.add_argument("--workspace")
     s.add_argument("--model", default="claude", choices=["planted", "claude", "ollama"])
     s.add_argument("--no-contract", action="store_true", help="run a case without its contract")
-    s.add_argument("--final", action="store_true", help=argparse.SUPPRESS)
     s.set_defaults(func=cmd_run)
     s = sub.add_parser("show", help="print an attempt's review screen")
     s.add_argument("attempt", type=int)

@@ -37,7 +37,7 @@ class ClaudeModel:
         self.prompts.append(prompt)
         self.calls += 1
         cmd = ["claude", "-p", "--tools", "", "--output-format", "json", "--no-session-persistence",
-               "--strict-mcp-config"]
+               "--strict-mcp-config", "--setting-sources", ""]  # no user, project or local settings (A32)
         if self.model:
             cmd += ["--model", self.model]
         with tempfile.TemporaryDirectory(prefix="dryrun-claude-") as empty:

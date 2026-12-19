@@ -30,7 +30,7 @@ Still mine to write: the prediction and judgments in [packet/audit-note.md](pack
 ## What Claude Code contributed
 
 - All code in `dryrun/` and all tests in `tests/`. The tests for each change were written and run before the code, and saved failing and passing in `evidence/`.
-- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A30.
+- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A32.
 - Drafts of the ten packet documents, apart from the lines marked as mine.
 - The fixtures, the cases and their first labels, and [cases/SCORING.md](cases/SCORING.md). I reviewed every label.
 - Pre-mortem entries P2 to P12.
