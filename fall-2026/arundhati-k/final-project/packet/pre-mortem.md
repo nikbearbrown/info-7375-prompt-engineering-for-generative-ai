@@ -57,4 +57,34 @@ I trigger it on purpose by putting both synthetic employer names into a test inp
 
 If my matcher handles the look-alike employers correctly on its own, I will trigger the failure on purpose by switching off the November ambiguity safeguard for one test-only run. This setting will never be used in a real run. I will run the synthetic look-alike employer cases and check whether my independent reference sheet catches an incorrect `record found` result. After that, I will switch the safeguard back on, rerun the same cases, and confirm that the matcher returns `needs a person` and my check passes again.
 
+### 4. What happened, and my recovery rule
+
+*Facts recorded by Claude Code, 2026-12-19 16:17 EST.* The failure fired with the November safeguard **on**, so the
+switch-off fallback above was not needed. Scored run `evidence/eval/sponsor-eval-2026-12-19-scored.md` (commit
+31db7cab): D1 NORTHSTAR TECHNOLOGIES INC → `record found` (line 2), my reference sheet (eb731ffb) expected
+`needs a person` → **FAIL**. D2 ACME PAYMENTS LLC also FAIL for the same reason. D3–D5 passed.
+
+**My recovery rule, version A** (verbatim, sent 2026-12-19 ~16:15 EST, after Claude Code declined to write a sample and
+gave a fill-in-the-blank plus a library-agent example):
+
+> Even if the matcher finds exactly one name, I will send it for human review if the dataset shows signs of a related or competing legal entity, such as a similar company name, parent/subsidiary relationship, or conflicting entity information. An exact name match alone isn't enough to prove that it's the correct legal employe
+
+**Version B** (verbatim, sent right after):
+
+> Even when exactly one row matches the employer name, the tool should send it for human review when the dataset contains another related or competing company record that could make the match misleading. A single exact name match is not enough if the surrounding records suggest a possible relationship or identity conflict.
+
+**Which version counts:** Version B (my choice, sent 2026-12-19 16:25 EST: "I'd choose Version B.")
+
+**How the code reads it (Claude Code's translation, for me to check):** the dataset holds only company names — no
+parent, address or ownership fields — so the one sign of a related or competing record the code can see is *another
+row whose name starts with the same first word*. An exact single match with such a row → `needs a person`, with the
+matched row and the others listed as candidates. "Parent/subsidiary" and "conflicting entity information" beyond the
+name cannot be checked in this dataset; that limit goes in the evaluation.
+
+**The trade-off I accept** (verbatim, sent 2026-12-19 16:25 EST; the 12,283 / 30,369 count and the Microsoft/Stripe/Figma
+check were computed by Claude Code before my message, see evidence/logs/05-recovery-tests-after-code.txt and the
+recovery run):
+
+> The related-record safeguard makes the sponsor matcher more cautious, but it also increases the number of employers that need manual review. In the 80 Days dataset, 12,283 out of 30,369 rows (about 40%) have another row starting with the same first word. As a result, some exact employer matches that would previously return `record found` are now sent for human review. Microsoft, Stripe and Figma still return `record found`, and my held-out results remain unchanged. I accept this trade-off because avoiding an incorrect legal-entity match is more important than automatically approving every exact name match.
+
 ## Revisions

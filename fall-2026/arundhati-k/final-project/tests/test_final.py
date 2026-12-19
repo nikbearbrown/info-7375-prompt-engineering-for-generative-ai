@@ -240,5 +240,26 @@ class ActRechecksSponsor(unittest.TestCase):  # GATES Q3: a changed sponsor resu
         self.assertEqual(self.live_calls, [])
 
 
+class RelatedRecord(unittest.TestCase):  # packet/pre-mortem.md §4, my recovery rule (written after the D1 FAIL, 31db7cab)
+    def test_exact_match_next_to_a_related_looking_record_needs_a_person(self):
+        r = tool().check("Orvale Technologies")
+        self.assertEqual(r["result"], "needs a person")
+        self.assertIsNone(r["legal_entity"])
+        self.assertEqual({c["company_name"] for c in r["candidates"]},
+                         {"ORVALE TECHNOLOGIES INC", "ORVALE TECHNOLOGY GROUP INC"})
+
+    def test_exact_match_with_no_related_record_is_still_record_found(self):
+        self.assertEqual(tool().check("Zephyrline Software")["result"], "record found")
+
+    def test_related_record_check_stays_on_when_the_november_safeguard_is_off(self):
+        self.assertEqual(tool(safeguard=False).check("Orvale Technologies")["result"], "needs a person")
+
+    def test_the_matched_row_is_marked_among_the_candidates(self):
+        r = tool().check("Orvale Technologies")
+        found_by = {c["company_name"]: c["found_by"] for c in r["candidates"]}
+        self.assertEqual(found_by["ORVALE TECHNOLOGIES INC"], "exact name")
+        self.assertIn("same first word", found_by["ORVALE TECHNOLOGY GROUP INC"])
+
+
 if __name__ == "__main__":
     unittest.main()

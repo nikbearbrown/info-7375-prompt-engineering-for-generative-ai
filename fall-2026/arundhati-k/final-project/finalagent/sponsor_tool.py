@@ -10,6 +10,10 @@ The matcher's matching logic is NOT changed here. This wrapper only:
         no-sponsorship-record  -> unknown          (row exists, approvals blank/zero; its line kept)
   - looks each distinct employer up once per run, at most LOOKUP_BUDGET of them
   - validates every result before it can reach a proposal (plan point 6)
+  - RELATED-RECORD CHECK (recovery, 2026-12-19, Arundhati's rule in packet/pre-mortem.md §4, written after the D1
+    FAIL in commit 31db7cab): an exact single match is sent to a person when another row starts with the same first
+    word. The dataset has only names, so that is the one sign of a related or competing record the code can see.
+    This check does not depend on `safeguard`.
 
 safeguard=False exists for ONE purpose: the pre-mortem's test-only fallback (packet/pre-mortem.md). It makes an
 ambiguous result come back as a wrong "record found" (top row by approvals) so the independent reference sheet can
@@ -21,6 +25,7 @@ from pathlib import Path
 from . import policy
 
 LOOKUP_BUDGET = 25
+MAX_SHOWN = 10  # related rows listed for the person; the count is always given
 RESULTS = ("record found", "unknown", "needs a person")
 NOT_CHECKED = "not checked (budget)"
 
@@ -66,6 +71,17 @@ class SponsorTool:
         self.idx = matcher.load_sponsor_index(str(csv_path))
         self.aliases = matcher.load_aliases(str(alias_path) if alias_path else None)
         self.lookups = 0
+        self.by_first = {}
+        for rows in self.idx.values():
+            for row in rows:
+                w = matcher.norm_name(row["company_name"]).split()
+                if w:
+                    self.by_first.setdefault(w[0], []).append(row)
+
+    def related(self, row):
+        """Other rows whose name starts with the same first word as `row` (the recovery rule)."""
+        w = matcher.norm_name(row["company_name"]).split()
+        return [r for r in self.by_first.get(w[0], []) if r["_line"] != row["_line"]] if w else []
 
     def check(self, name):
         if not name or not name.strip():
@@ -77,8 +93,20 @@ class SponsorTool:
                "dataset": self.csv_path.name}
         if st == "matched":
             row = ev["rows"][0]
-            out.update(result="record found", legal_entity=row["csv_name"], csv_line=row["csv_line"],
-                       note=f"one exact row; Total Approvals {ev['total_approvals']['value']:g}")
+            others = self.related({"company_name": row["csv_name"], "_line": row["csv_line"]})
+            if others:
+                first = matcher.norm_name(row["csv_name"]).split()[0]
+                out["candidates"] = [{"company_name": row["csv_name"], "csv_line": row["csv_line"],
+                                      "found_by": "exact name"}] + \
+                    [{"company_name": r["company_name"], "csv_line": r["_line"],
+                      "found_by": f"same first word {first} (related-record check)"} for r in others[:MAX_SHOWN]]
+                out.update(result="needs a person", related_records=len(others),
+                           note=(f"one exact row, but {len(others)} other row(s) start with {first}: a related or "
+                                 "competing record may make the match misleading (recovery rule, pre-mortem §4)"
+                                 + (f"; first {MAX_SHOWN} shown" if len(others) > MAX_SHOWN else "")))
+            else:
+                out.update(result="record found", legal_entity=row["csv_name"], csv_line=row["csv_line"],
+                           note=f"one exact row; Total Approvals {ev['total_approvals']['value']:g}")
         elif st == "ambiguous":
             out["candidates"] = [{"company_name": r["company_name"], "csv_line": r["csv_line"],
                                   "found_by": r["found_by"]} for r in ev["rows"]]
