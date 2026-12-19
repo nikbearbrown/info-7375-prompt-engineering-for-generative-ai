@@ -7,7 +7,8 @@
 | pytest | tests | MIT |
 | MCP Python SDK (`mcp==2.3.0`) | v2 server and test client | MIT |
 | Claude Code CLI | the model calls (my college seat) | Anthropic terms |
-| FastAPI, Uvicorn, a Postgres driver (see [service/](service/)) | the breakable service | MIT / BSD (✍️ PAVAN: confirm against service requirements) |
+| FastAPI 0.115, Uvicorn 0.32, httpx 0.28 ([service/requirements.txt](service/requirements.txt)) | the breakable service | MIT (FastAPI); BSD-3-Clause (Uvicorn, httpx) |
+| psycopg 3.2 (binary) and psycopg_pool 3.2 | the service's Postgres driver and connection pool | LGPL-3.0, used unmodified; the binary package bundles libpq (PostgreSQL License) |
 | PostgreSQL (Docker image) | the service database | PostgreSQL License |
 | Docker Desktop, Docker Compose | running the service to create incidents | Docker terms |
 
