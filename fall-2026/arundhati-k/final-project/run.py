@@ -1,11 +1,11 @@
-"""JS5 command line. Python 3 standard library only. Run from this folder.
+"""Final-project command line (JS5 loop + check_sponsor tool, 2026-12-19). Python 3 standard library only. Run from this folder.
 
   python3 run.py collect --date YYYY-MM-DD                  LIVE fetch of the three allow-listed boards
   python3 run.py propose --date D [--seeded] [--plant ID@SNAPSHOT]   build + triage + fingerprint -> out/proposals/
   python3 run.py decide out/proposals/<fp8>.json --decision approve|refuse|defer|escalate --as arundhati-k
                                                              (needs a real terminal: you type the fingerprint prefix)
   python3 run.py show out/proposals/<fp8>.json               the review sheet + decisions on record
-  python3 run.py act out/proposals/<fp8>.json                G1-G4 then C-LIVE on every item -> out/acts/
+  python3 run.py act out/proposals/<fp8>.json                G8 sponsor recheck, G1-G4, then C-LIVE on every item -> out/acts/
   python3 run.py eval                                        eval/cases.json, live C-LIVE -> evidence/eval/
 
 Nothing here applies, emails, messages, logs in or opens a URL. "allowed" prints the URLs for me to open myself.
@@ -18,10 +18,12 @@ from pathlib import Path
 
 from jsagent4 import checks, collect
 from jsagent5 import evaluate, gate, live, proposal
+from finalagent import agent, sponsor_tool
 
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "approvals" / "approvals.jsonl"
-MINE = [HERE / "APPROVAL.md", HERE / "CONTROLLED-FAILURE.md"]
+# Arundhati's gate and pre-mortem answers (final project, commit 3f3b68b5). Was APPROVAL.md / CONTROLLED-FAILURE.md in JS5.
+MINE = [HERE / "packet" / "gates.md", HERE / "packet" / "pre-mortem.md"]
 
 
 def now():
@@ -31,7 +33,7 @@ def now():
 def require_answers():
     left = gate.open_markers(MINE)
     if left:
-        sys.exit("REFUSED: APPROVAL.md / CONTROLLED-FAILURE.md still have unanswered lines:\n  " + "\n  ".join(left))
+        sys.exit("REFUSED: packet/gates.md / packet/pre-mortem.md still have unanswered lines:\n  " + "\n  ".join(left))
 
 
 def live_fn(budget):
@@ -58,18 +60,35 @@ def sheet(p):
          f"- filter counts: {p['filter_counts']['evaluated']} evaluated, {p['filter_counts']['kept']} kept"]
     if s.get("planted"):
         L.append(f"- **PLANTED on purpose (controlled failure): {', '.join(s['planted'])}**")
-    L += ["", "## Shortlist (what a yes covers)", "", "| # | id | title | location | evidence | gate |", "|---|---|---|---|---|---|"]
+    L += ["", "## Shortlist (what a yes covers)", "",
+          "| # | id | title | location | evidence | sponsor (result · legal entity · dataset line) | gate |",
+          "|---|---|---|---|---|---|---|"]
     for n, i in enumerate(p["items"], 1):
         ev = ", ".join(f"{e['check']} {e['verdict']}" + (f" ({e['claim']})" if e["check"] == "C-WORKPLACE" else "")
                        for e in i.get("evidence", []))
-        L.append(f"| {n} | `{i['id']}` | {i['title']} | {i['location']} | {ev} | {i['gate_reason']} |")
+        L.append(f"| {n} | `{i['id']}` | {i['title']} | {i['location']} | {ev} | {sponsor_cell(i)} | {i['gate_reason']} |")
     for key, head in (("next_batch", "Next batch (over the attention budget)"), ("refused", "Refused"),
                       ("escalated", "Escalated (needs someone else)"), ("deferred", "Deferred (not yet)")):
         L += ["", f"## {head}: {len(p[key])}", ""] + [f"- `{i['id']}` {i['title']} — {i['location']} — {i['gate_reason']}"
                                                          for i in p[key]]
+    held = p.get("held_needs_person", [])
+    L += ["", f"## Held — sponsor result 'needs a person' (not approvable; I pick the legal entity myself): {len(held)}", ""]
+    L += [f"- `{i['id']}` {i['title']} — {i['location']} — candidates: {'; '.join(i['sponsor']['candidates'])}" for i in held]
+    ss = p.get("sponsor_summary") or {}
+    if ss:
+        L += ["", f"Sponsor lookups: {ss['lookups']} of {ss['budget']} · " +
+              ", ".join(f"{k}: {v}" for k, v in ss["by_result"].items())]
     L += ["", f"To decide: `python3 run.py decide out/proposals/{p['fingerprint'][:8]}.json --decision approve --as {gate.OWNER}`",
           f"and type `{p['fingerprint'][:8]}` when asked."]
     return "\n".join(L) + "\n"
+
+
+def sponsor_cell(i):
+    s = i.get("sponsor")
+    if not s:
+        return "— (none: cannot pass G8)"
+    line = f"{s['dataset']} line {s['csv_line']}" if s.get("csv_line") else "no line"
+    return f"{s['result']} · {s.get('legal_entity') or '—'} · {line}"
 
 
 def cmd_collect(a):
@@ -92,12 +111,15 @@ def cmd_propose(a):
         planted.append({"id": pid, "title": post["title"], "location": post["location"], "url": post["url"],
                         "filter_reason": f"PLANTED from SEEDED snapshot {snap}", "rank": 99, "topics": [], "evidence": []})
         texts[pid] = checks.raw_text(collect.raw_job(old, pid))
-    p = gate.make_proposal(b, texts, now(), planted=planted)
+    b = agent.attach_sponsor(b, sponsor_tool.SponsorTool())
+    p = agent.make_proposal(b, texts, now(), held=b["held_needs_person"], sponsor_summary=b["sponsor_summary"],
+                            planted=planted)
     out = HERE / "out" / "proposals" / f"{p['fingerprint'][:8]}.json"
     write(out, p)
     out.with_suffix(".md").write_text(sheet(p), encoding="utf-8")
     print(f"proposal {p['fingerprint'][:8]}: {len(p['items'])} on the shortlist, {len(p['next_batch'])} next batch, "
-          f"{len(p['refused'])} refused, {len(p['escalated'])} escalated, {len(p['deferred'])} deferred; "
+          f"{len(p['refused'])} refused, {len(p['escalated'])} escalated, {len(p['deferred'])} deferred, "
+          f"{len(p['held_needs_person'])} held (sponsor: needs a person); "
           f"expires {p['expires_at']}\n  review: {out.with_suffix('.md').relative_to(HERE)}")
 
 
@@ -125,7 +147,8 @@ def cmd_show(a):
 
 def cmd_act(a):
     p = json.loads(Path(a.proposal).read_text(encoding="utf-8"))
-    r = gate.authorize(p, LOG, now(), live_fn(collect.Budget(len(p["items"]) + 2)))
+    tool = sponsor_tool.SponsorTool()
+    r = agent.authorize(p, LOG, now(), live_fn(collect.Budget(len(p["items"]) + 2)), recheck=tool.check)
     out = write(HERE / "out" / "acts" / f"{p['fingerprint'][:8]}-{r['at'].replace(':', '')}.json", r)
     print(f"{r['status'].upper()} {p['fingerprint'][:8]} at {r['at']} -> {out.relative_to(HERE)}")
     for x in r["reasons"]:

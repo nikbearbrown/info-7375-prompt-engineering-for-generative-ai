@@ -31,3 +31,18 @@ request 3 ok
 request 4 REFUSED: request budget 3 used up before: x3
 non-allowlisted host REFUSED: host not on allow-list: example.com
 ```
+
+## Update 2026-12-19 evening — the "not built" rows, after the build (Claude Code)
+
+Built tests-first (failing run: `02-final-tests-before-code.txt`; passing run: `03-final-tests-after-code.txt`):
+
+| Plan claim | Now | Where |
+|---|---|---|
+| check_sponsor wired into propose, once per distinct employer | built | `finalagent/agent.py::attach_sponsor`, `finalagent/sponsor_tool.py::check_all`; `run.py cmd_propose` |
+| 25-employer budget, rest "not checked (budget)" | built | `sponsor_tool.LOOKUP_BUDGET`; test `test_budget_25_marks_the_rest_not_checked` |
+| no employer → skipped "no employer" | built | `attach_sponsor`; test `test_posting_without_employer_is_skipped_with_reason` |
+| "record found" must name one entity + line | built | `sponsor_tool.validate`; three `Validation` tests |
+| sponsor result in the fingerprint | built | `agent.make_proposal`; test `test_sponsor_result_is_inside_the_fingerprint` |
+| sponsor recheck at act (G8), before any live call | built | `agent.authorize`; `run.py cmd_act`; two `ActRechecksSponsor` tests |
+| read-only permission policy, no tool may send | built | `finalagent/policy.py`; six `Policy` tests |
+| 4th board request refused | test copied back from JS4 | `tests/test_final.py::RequestBudget` |
