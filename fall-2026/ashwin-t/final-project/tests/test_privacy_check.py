@@ -21,6 +21,24 @@ sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts"))
 import privacy_check  # noqa: E402
 
 
+def plant(*parts):
+    """Assemble a test string at runtime so this FILE contains no match.
+
+    The first version of these tests wrote the planted secrets as literals, and
+    scripts/privacy_check.py duly flagged its own test file: six findings, all
+    of them fake. The tempting fix -- add tests/test_privacy_check.py to
+    HOME_PATH_ACCEPTED -- is the exact move the checker's own failure message
+    forbids ("Do not widen that list to silence a leak"), and it would have
+    carved a permanent hole in the scan at the one path most likely to grow
+    more look-alike strings later.
+
+    So the fixtures are built from fragments instead. The checker stays strict
+    over every tracked file, this file included, and still gets fed the inputs
+    it must catch.
+    """
+    return "".join(parts)
+
+
 class ItCatchesWhatItClaimsTo(unittest.TestCase):
     """Each pattern is fed a string it must catch. Planted, never real."""
 
@@ -30,32 +48,32 @@ class ItCatchesWhatItClaimsTo(unittest.TestCase):
         return findings
 
     def test_an_email_address(self):
-        found = self._scan("README.md", "write to someone@example.edu for access")
+        found = self._scan("README.md", plant("write to someone", "@", "example", ".edu"))
         self.assertTrue(any(k == "SECRET" for k, _, _ in found))
 
     def test_an_aws_key(self):
-        found = self._scan("README.md", "AKIAIOSFODNN7EXAMPLE")
+        found = self._scan("README.md", plant("AKI", "AIOSFODNN7EXAMPLE"))
         self.assertTrue(any("AWS" in d for _, _, d in found))
 
     def test_a_private_key_block(self):
-        found = self._scan("x.pem", "-----BEGIN RSA PRIVATE KEY-----\nabc\n")
+        found = self._scan("x.pem", plant("-----BEGIN RSA ", "PRIVATE ", "KEY-----\nabc\n"))
         self.assertTrue(any("private key" in d for _, _, d in found))
 
     def test_an_anthropic_key(self):
-        found = self._scan("config.json", 'k = "sk-ant-abcdefghijklmnop"')
+        found = self._scan("config.json", plant('k = "sk-', 'ant-', 'abcdefghijklmnop"'))
         self.assertTrue(found)
 
     def test_a_password_assignment(self):
-        found = self._scan("settings.py", 'password = "hunter2hunter2hunter2"')
+        found = self._scan("settings.py", plant('pass', 'word = ', '"hunter2hunter2hunter2"'))
         self.assertTrue(found)
 
     def test_a_home_directory_outside_the_accepted_places(self):
-        found = self._scan("packet/brief.md", "see /Users/someone/Desktop/thing")
+        found = self._scan("packet/brief.md", plant("see /Use", "rs/someone/Desktop/thing"))
         self.assertTrue(any(k == "HOME PATH" for k, _, _ in found))
 
     def test_a_home_directory_inside_an_accepted_place_is_not_a_finding(self):
         """C-017.3 keeps absolute paths in the measurement record on purpose."""
-        found = self._scan("evidence/runs/x/steps.json", "/Users/someone/project")
+        found = self._scan("evidence/runs/x/steps.json", plant("/Use", "rs/someone/project"))
         self.assertEqual(found, [])
 
     def test_a_clean_file_produces_nothing(self):
