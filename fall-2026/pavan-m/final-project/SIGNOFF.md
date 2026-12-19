@@ -12,6 +12,7 @@ Packet index: [README](README.md#the-packet)
 | The gate binds decisions to what I saw | controlled failure A; 12 real decisions, each with its card hash |
 | The premortem's failure is caught | controlled failure D, predicted first |
 | Every flagged card | read each one and decided it myself ([docs/05](docs/05-gates.md)) |
+| The packet's links | `scripts/check_links.py`: 0 broken; I read every linked target on 2026-12-19 |
 
 ## Not checked
 - The answer keys of 16 of the 17 original incidents and all 10 of held-out set 2, beyond the pattern rules that compute them (only dev-02 was read by hand).
@@ -21,7 +22,6 @@ Packet index: [README](README.md#the-packet)
 - What Anthropic retains from the prompts under my college account.
 - The service code beyond what the incidents show (including the pool timer, found only through dev-07).
 - That `grep_log` helps on long logs: v2 mostly read whole logs.
-- Every link's target in full, beyond the link checker and my reading (✍️ PAVAN: update after your link pass).
 
 ## What I am not claiming
 - That it works on real incidents, other services, or other log formats.
@@ -30,5 +30,4 @@ Packet index: [README](README.md#the-packet)
 - That the gate is tamper-proof.
 
 ## Signed or withheld
-✍️ PAVAN: write **Signed** or **Withheld**, with one sentence of reason, your name and the date. *(Signing is
-consistent with a "narrow" decision if you sign for the narrow use only.)*
+**Signed**, for the narrow use in [docs/10-transfer-reflection.md](docs/10-transfer-reflection.md) only: the evidence supports deploying v2 as an advisory, human-in-the-loop triage assistant for short synthetic logs (up to 108 lines) matching this service's format, with all unchecked items and limits above still open. — Pavan Jayant Majji, 2026-12-19
