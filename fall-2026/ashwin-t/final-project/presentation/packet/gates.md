@@ -13,13 +13,27 @@ the project asks a person for permission.
 
 ## 0. State of the record
 
-**No approval has ever been granted.** `evidence/approvals/` contains one file,
-[gate-log.jsonl](../evidence/approvals/gate-log.jsonl), and its single line is a
-`show` event for run `demo-integration` on 2026-12-14. There is no `ap-0001.json`
-and no `approve` event anywhere in this repository.
+**Updated 2026-12-19.** This section read, from 2026-12-14 until 2026-12-17:
 
-Everything that follows describes implemented code and the tests that exercise
-it. It does not describe an approval that happened, because none has.
+> **No approval has ever been granted.** `evidence/approvals/` contains one file,
+> [gate-log.jsonl](../evidence/approvals/gate-log.jsonl), and its single line is a `show` event
+> for run `demo-integration` on 2026-12-14. There is no `ap-0001.json` and no `approve` event
+> anywhere in this repository.
+
+That is no longer true, and the paragraph is kept because a document that quietly updates its own
+history is not evidence of anything. **One approval has been granted**, by Ashwin at a real
+terminal on 2026-12-17, and the interesting part is what happened to it afterwards:
+
+| | event | outcome |
+|---|---|---|
+| 1 | `approve` | `ap-0001` granted against fingerprint `1840cf23…` |
+| 2 | `release` after an unrelated deploy landed | **refused**, `fingerprint_changed` — the world moved under the approval |
+| 3 | `release` after the evidence was restored byte for byte | **refused**, `approval_spent` — restoring evidence is not restoring authorization |
+
+All three are in [gate-log.jsonl](../evidence/approvals/gate-log.jsonl), which is append-only. No
+`release` has ever succeeded for any run, and the happy path of `approve` is still not scripted
+anywhere: it refuses when stdin is not a terminal, deliberately, so nothing in this repository can
+produce an approval without a person.
 
 ---
 

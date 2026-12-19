@@ -361,6 +361,10 @@ OK
 
 ### With Docker down — the refusal is clean
 
+*Captured 2026-12-16, when the daemon was down. Kept because the clean refusal is the thing being
+demonstrated and it is still what happens with Docker stopped. The stack itself has since been run:
+see [the live run](#needs-docker--the-live-service) below.*
+
 ```
 $ ./scripts/service-up.sh
 The Docker daemon is not running, so Postgres and Redis cannot start.
@@ -384,19 +388,24 @@ unable to get image 'postgres:16-alpine': Cannot connect to the Docker daemon at
 
 ### Needs Docker — the live service
 
-Everything in this list is **unverified**. It has never been executed here, because the daemon was
-never running and there is no Redis on this machine at all. `service/README.md` carries the same
-table; this repeats it so no reader of this document has to go and find it.
+**Run on 2026-12-19.** Until then this section held a table of seven things that had never been
+executed, because the daemon was never running and there was no Redis on the machine. All seven
+have now been run. The full account is in
+[docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md); the short version:
 
-| Not verified | Why not |
+| Was unverified | What happened |
 |---|---|
-| `docker compose up` starting Postgres and Redis, health checks passing | daemon not running |
-| `scripts/service-up.sh` past the daemon check | same |
-| Any Redis path at all — cache hit, cache fill, invalidation, queue push, queue pop | no Redis on this machine |
-| The worker role — `PriceWorker` has never run | needs Redis |
-| `GET /price/{id}` returning 200 | needs Redis |
-| Faults 1 (stale cache), 2 (slow query), 3 (pool exhaustion) and 5 (queue backlog) producing the evidence described | needs Redis; fault 3 also needs load |
-| The exact `CannotGetJdbcConnectionException` text under pool exhaustion | not reproduced |
+| `docker compose up` starting Postgres and Redis, health checks passing | both healthy in under 5 s |
+| `scripts/service-up.sh` past the daemon check | ran end to end; API answered `/actuator/health` with `db: PostgreSQL` |
+| Any Redis path at all — cache hit, cache fill, invalidation, queue push, queue pop | all five exercised |
+| The worker role — `PriceWorker` has never run | ran; dequeued and applied updates |
+| `GET /price/{id}` returning 200 | repeatedly |
+| Faults 1, 2, 3 and 5 producing the evidence described | 1, 2 and 5 as documented. **Fault 3 produced nothing** — the injected latency held no connection, so a pool of one could not be starved. Fixed; the recipe now yields 19 failures of 20 |
+| The exact `CannotGetJdbcConnectionException` text under pool exhaustion | reproduced after that fix: `tracecase-pool - Connection is not available, request timed out after 251ms (total=1, active=1, idle=0, waiting=13)` |
+
+Two further defects surfaced in the same run: the worker logged an ERROR every two seconds against
+a healthy Redis, and the bad-config deploy record was written twice under two different ids. Both
+are fixed and both are described in the document linked above.
 
 What **was** verified against a real JVM, by the service workstream and re-verified here where the
 command was cheap: the jar builds, the Maven Wrapper works with no Maven installed, the emitters

@@ -59,8 +59,9 @@ separate and has its own stack.
 | demo service | Maven | **3.9.9**, via the Maven Wrapper only | there is no Maven and no Gradle installed; `./mvnw` fetches it into `~/.m2/wrapper` |
 | demo service | Spring Boot | **3.3.5** | pinned in `service/pom.xml` |
 | demo service | OpenTelemetry SDK | **1.43.0** | real tracer, real spans; the on-disk shape is the contract's, not OTel's |
-| dependencies | PostgreSQL / Redis | 16-alpine / 7-alpine in `service/docker-compose.yml` | **never started — see below** |
-| dependencies | Docker | client **29.2.1** | **daemon not running on this machine** |
+| dependencies | PostgreSQL / Redis | 16-alpine / 7-alpine in `service/docker-compose.yml` | started and exercised 2026-12-19 — [docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFICATION.md) |
+| dependencies | Docker | **29.10.2**, daemon running | was 29.2.1 with the daemon down when this table was written |
+| console | Node / React / Vite | **26.12.0** / 19 / 7 | read-only; the adapter has no write path (C-014) |
 
 ---
 
@@ -83,20 +84,52 @@ python3 -m agent tools
 python3 -m agent tools --call rm_rf --args '{}'
 
 # the human gate, against an existing run folder under evidence/runs/
-python3 -m agent.gate show demo-integration
-python3 -m agent.gate approve demo-integration      # refuses without a terminal
-python3 -m agent.gate release demo-integration
+python3 -m agent.gate show dev-stale-cache-01-live-06
+python3 -m agent.gate approve dev-stale-cache-01-live-06   # refuses without a terminal
+python3 -m agent.gate release dev-stale-cache-01-live-06   # refuses: the approval is spent
 
 # the fault catalogue
 python3 faults/generate.py --list
 python3 faults/generate.py --all --check            # prove determinism, write nothing
 
-# the evaluation
-python3 eval/harness.py --split held-out --out results/eval-held-out.json
+# the evaluation — reads what is on disk, never runs a model
+python3 eval/harness.py --split dev --experiment A --out /tmp/dev-A.json
+
+# the freeze: 19 files, hashed, compared against freeze-1-2026-12-18
+python3 scripts/verify_freeze.py
+
+# the read-only console: an adapter on 8787 and the UI on 5173
+python3 -m api.server --port 8787 &
+npm --prefix web install && npm --prefix web run dev
+# then open http://localhost:5173
 ```
+
+**`localhost`, not `127.0.0.1`.** Vite binds the IPv6 loopback only, so
+`curl 127.0.0.1:5173` returns nothing while `curl localhost:5173` returns the page. That is Vite's
+behaviour, not a broken install. The adapter on 8787 answers on both.
+
+**The adapter does not reload.** It reads `api/` once at startup, so after editing anything under
+`api/` you have to restart it or the console will quietly serve the old code. This cost an hour on
+2026-12-19 when an end-to-end test disagreed with source that plainly said otherwise.
 
 Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` partial · `2` refused ·
 `3` not ready · `4` check failed. `claimcheck` uses only `0` and `1`.
+
+**What I ran on 2026-12-19, and what came back:**
+
+| Command | Result |
+|---|---|
+| `python3 -m unittest` | `Ran 1015 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
+| `python3 scripts/claimcheck.py` | `478 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
+| `python3 -m agent.gate show dev-stale-cache-01-live-06` | exit `0`; a grounded proposal, fingerprint `1840cf232a7c…` |
+| `python3 -m agent.gate release dev-stale-cache-01-live-06` | exit `2`, `refused: approval ap-0001 was already refused for a changed fingerprint and cannot be used again` |
+| `python3 -m agent.gate approve … < /dev/null` | exit `2`, `refused: approve needs an interactive terminal` |
+| `npx playwright test` (in `web/`) | `68 passed` |
+| `npx vitest run` (in `web/`) | `38 passed` |
+
+The same caution applies to this table as to the one below it: run the commands rather than quoting
+it. The suite count in particular moves whenever a test lands.
 
 **What I ran on 2026-12-16, and what came back:**
 
@@ -108,7 +141,7 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 | `python3 -m agent tools` | the three read-only tools, and nothing else |
 | `python3 -m agent tools --call rm_rf --args '{}'` | `REFUSED: tool 'rm_rf' refused: not in the v1 allow-list`, exit `2` |
 | `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds`, exit `0` |
-| `python3 eval/harness.py --split held-out …` | ran; **0 runs found for 7 scenarios** — no evaluation has been performed yet |
+| `python3 eval/harness.py --split held-out …` | ran; **0 runs found for 7 scenarios** — no evaluation had been performed at that date. The held-out set was run on 2026-12-19, after the freeze; see [eval/HELD-OUT-ATTEMPT-1.md](eval/HELD-OUT-ATTEMPT-1.md) and `results/held-out-*.json` |
 
 **Do not quote that table.** Both counts moved repeatedly on the day it was written, as documents
 and tests were still landing: the suite went 363 → 459 → 539 → 580 inside an hour, and the link
@@ -132,11 +165,14 @@ the check is on the channel rather than on who claims to be using it. The approv
 
 ## What runs and what does not
 
-**The Docker daemon was not running on the machine this was built on, and there is no Redis on it at
-all.** Neither of those was worked around, and nothing in this repository pretends otherwise.
+*This section said, until 2026-12-19, that the Docker daemon was not running and there was no Redis
+on the machine, and listed the Redis paths, the worker and four of the five faults as unverified.
+That was true for the five days it stood. The stack has since been run end to end and the list below
+is what replaces it.*
 
 Everything below is a summary. The authority is the two tables in
-[service/README.md § What is verified and what is not](service/README.md#what-is-verified-and-what-is-not).
+[service/README.md § What is verified and what is not](service/README.md#what-is-verified-and-what-is-not)
+and the account in [docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFICATION.md).
 
 **Runs, and has been seen to run:**
 
@@ -149,18 +185,20 @@ Everything below is a summary. The authority is the two tables in
   answering `GET`/`POST /admin/faults`.
 - `scripts/service-up.sh` refusing cleanly with the daemon down, and `scripts/service-down.sh` being
   safe with it down.
+- **The whole live stack, 2026-12-19.** `docker compose up` to two healthy containers, the API and
+  the worker from one jar, every Redis path, and all five faults producing the evidence the service
+  README describes. The 23 contract shape checks pass against bytes the running service wrote.
+- **The console**, end to end: 68 Playwright tests against the adapter and the UI.
 
 **Does not run here, and is therefore unverified:**
 
-- **Every Redis path** — cache hit, cache fill, invalidation, queue push, queue pop. There is no
-  Redis on this machine.
-- **The worker role in its entirety.** `PriceWorker` has never been started. It needs Redis.
-- **`docker compose up`**, and therefore `scripts/service-up.sh` past its daemon check.
-- **Four of the five faults** (stale cache, slow query, exhausted pool, queue backlog) producing the
-  evidence the service README describes. Only the bad-config deploy record and the admin endpoint
-  were actually exercised. Where a fault's evidence is described, that description is read off the
-  code, not off a run.
-- **`GET /price/{id}` ever returning 200.** It needs Redis.
+- **Any of it on a machine that is not this one.** One Mac, one Docker, one Homebrew Python.
+  [STRANGER-RUN.md](STRANGER-RUN.md) is the only thing that can speak to this.
+- **The service's own correctness.** `service/src/test` is empty — there are no Java tests, and
+  `./mvnw test` runs nothing. Three defects in it were found by running it, not by testing it.
+- **Reliability of anything above.** Each fault was exercised once.
+- **The agent against live evidence.** The 18 scenarios are generated; nothing has yet pointed the
+  agent at a run folder this service produced.
 
 Three more limits that matter as much as the Docker one:
 
@@ -168,13 +206,18 @@ Three more limits that matter as much as the Docker one:
   `faults/generate.py`, not emitted by a running service. The shapes are the real shapes and the
   ground truth is genuinely ground truth, but synthetic evidence contains only the noise its author
   thought to write. See [faults/README.md](faults/README.md#synthetic-and-why-that-is-fine).
-- **No evaluation has been run and nothing has been scored.** `eval/harness.py` works and reports
-  `0 runs found`; `eval/labels/` holds a template and a how-to and no filled-in label file. There is
-  no accuracy number anywhere in this repository, and any that appears later must carry its counts
-  and the 7-scenario caveat with it (see
-  [eval/README.md § Honest limits](eval/README.md#honest-limits--read-this-before-quoting-any-number)).
-- **No approval has ever been granted.** `evidence/approvals/gate-log.jsonl` holds one `show` event
-  and no `approve`.
+- **The evaluation has run; the human half is not finished.** Four reports sit in `results/`, two
+  splits by two experiments, each with a C-023 corrected companion beside it. Citation validity is
+  computed. **Claim support and diagnosis accuracy are judged by a person and 11 claims and 5
+  verdicts on the held-out split are still unjudged** — the harness reports those as `unscored`,
+  which is not a pass. Any number quoted from here must carry its counts and the 7-scenario caveat
+  (see [eval/README.md § Honest limits](eval/README.md#honest-limits--read-this-before-quoting-any-number)).
+  *This item used to read "No evaluation has been run and nothing has been scored"; that was true
+  on 2026-12-16.*
+- **One approval has been granted, by a person at a terminal, and then spent.** `ap-0001` was
+  approved, refused on a changed fingerprint, and refused again after the evidence was restored —
+  the three events are in `evidence/approvals/gate-log.jsonl`. *This item used to read "No approval
+  has ever been granted."*
 
 ---
 
@@ -188,8 +231,10 @@ eval/         RUBRIC.md, harness.py, baseline.py, labels/ — the three numbers,
 evidence/     run folders, saved transcripts, the approval log
 faults/       catalogue.json, generate.py, scenarios/ — 18 scenarios, 5 traps, 3 unanswerable
 packet/       the ten documents
-results/      computed results a document cites (empty: nothing has been computed yet)
-scripts/      claimcheck.py, service-up.sh, service-down.sh
+results/      the four harness reports and their C-023 corrected companions
+api/          the read-only adapter the console reads through (no write path, C-014)
+web/          the console: React, Vite, Playwright
+scripts/      claimcheck.py, verify_freeze.py, privacy_check.py, service-up.sh, service-down.sh
 service/      the demo service that breaks (Java, own stack)
 tests/        the test suite
 sandbox/      scratch; never cited by a document

@@ -4,10 +4,10 @@
 
 **Document 9 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **DRAFT — five of six rulings recorded, F6 still open.** Claude Code drafted this from the
-> project record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
-> `RULING: [ ]` and must be judged genuine or false positive by me, in my words, before this is
-> submitted. F1 to F5 are ruled, in my own words, dated 2026-12-19. **F6 is still open.** The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
+> **All six rulings recorded, 2026-12-19.** Claude Code drafted the findings in §2 from the project
+> record; **the rulings on them are mine, not Claude's**, and F1 to F6 are now each ruled genuine or
+> false positive in my own words, dated 2026-12-19. One thing in this document is still open: the Gap
+> Account in §4 needs my sign-off on what I am claiming not to know.
 
 ---
 
@@ -86,9 +86,15 @@ inside `freeze-1-2026-12-18` and the evaluation is already frozen.
 `RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The three implementations currently produce identical output, but their consistency depends on developers maintaining the same serialization rules independently. A formatting change could incorrectly invalidate genuine evidence and undermine confidence in the verification system.
 
 **F6 — `datetime.utcnow()` is deprecated and returns a naive datetime.**
-Raised during a clock sweep. Not a live failure; it breaks on a future Python and conflicts with the
-contract's UTC-with-Z requirement.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+Raised during a clock sweep — the sweep that F4 prompted, landed in the same commit (`c1dc56d7`,
+2026-12-16). Not a live failure; it breaks on a future Python and conflicts with the contract's
+UTC-with-Z requirement.
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The original implementation used a deprecated method that returned a timezone-naive datetime. Although it had not caused an observed failure, relying on it introduced an avoidable compatibility and timestamp-handling risk. I agree with using timezone-aware UTC values and converting non-UTC timestamps before applying the Z suffix. Classify this as a preventive correction rather than an observed production failure.
+
+*Classification, per that ruling:* **a preventive correction, not an observed production failure.**
+F6 is the only one of the six findings that never broke anything that was run. F1–F5 each had a
+demonstrated or demonstrable failure behind them; F6 is a risk that was removed before it could
+produce one, and it should not be counted alongside them as evidence that the system failed in use.
 
 ## 3. Failed cases
 
@@ -153,9 +159,33 @@ unsupported. A machine check that passes 18 of 18 and a human who finds 5 of the
 item made concrete.*
 
 **G3 — Shared blind spots.** Reviewers drawn from one model share its habits. Three of the six findings
-above (F2, F3, F4) are of one kind — *a success report that was not earned* — and all three were found
-by accident rather than by anyone looking for that category. There is no reason to think we found all of
-them.
+above (F2, F3, F4) are of one kind — *a success report that was not earned*. Ashwin's ruling on F6
+asked for a sharper distinction here, between a defect stumbled into and a defect gone looking for, and
+for the discovery history to be checked before that distinction is stated as fact. Checked against
+`FRICTIONAL.md`, `docs/CONTRACT-CHANGES.md` and the git log, the record is:
+
+| finding | how it was actually found | source |
+|---|---|---|
+| F1 | raised while implementing §2.3, when two contract clauses could not both be satisfied | C-001, *Raised by* |
+| F2 | a cross-module test written to prove something else | `FRICTIONAL.md`, 2026-12-14 |
+| F3 | **not recorded** | — |
+| F4 | the defect announced itself: a test written on 2026-12-14 turned the suite red on 2026-12-16 | `FRICTIONAL.md`, 2026-12-16 |
+| F5 | **not recorded** | — |
+| F6 | a deliberate clock sweep, in the same commit as F4's fix | §2 above; `c1dc56d7` |
+
+*Correction, 2026-12-19:* Claude previously told Ashwin that F4 was found by the clock sweep. It was
+not. F4 fired on its own; the sweep is what F4 prompted, and F6 is what the sweep found. The sentence
+that used to stand here — that F2, F3 and F4 were "all three found by accident" — was wrong about F4
+for the same reason, and claimed a route for F3 that nothing in the record establishes.
+
+With that corrected, Ashwin's distinction holds in the form he gave it. **F2 and F3 exposed gaps that
+individual component checks missed** — each module was passing its own tests while the system as a
+whole was broken, so no amount of component-level diligence would have surfaced them. **F4 and F6
+demonstrate the value of systematically investigating a particular failure category** — once one
+clock defect was visible, sweeping for the rest of its kind found another. **Neither approach
+establishes that every remaining defect has been found.** A gap that no component check crosses and
+no sweep is aimed at is still invisible, and two of the six discovery routes above are not even
+written down.
 
 **G4 — Whether three read-only tools are the right surface.** Nobody challenged the tool set. An agent
 limited to logs, traces and deploys cannot see configuration, metrics, or the state of the database, and

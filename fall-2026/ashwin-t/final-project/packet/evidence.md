@@ -529,7 +529,10 @@ one and then citing it here would have been precisely the fabrication the gate e
 So the happy path of `approve` is not demonstrated in this packet, and `release` has never succeeded
 for any run.
 
-**FIXTURE OUTPUT.** The state of the repository confirms that no approval has ever been granted:
+**FIXTURE OUTPUT, 2026-12-14.** At the time this was written the repository held no approval at
+all. It holds one now — granted by Ashwin at a terminal on 2026-12-17, then refused twice, as
+[gates.md § 0](gates.md) sets out. The paragraph above still stands: `release` has never succeeded,
+and the happy path of `approve` is still not scripted. What follows is the state on 2026-12-14:
 
 ```
 $ ls evidence/approvals/
