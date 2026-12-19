@@ -35,8 +35,8 @@ The agent never decides, approves, refuses or revokes, and it calls no model ([N
 | Rewording: my development expected outcomes; my held-out variants, sealed | — | `rewording-dev.csv`; `rewording-heldout.sha256` | Done: expected outcomes `23729089`; held-out variants sealed `1f582733` |
 | Development key map unsealed | Development labels committed | `evaluation/dev/key_map.json`, checked against its seal | Done (`7f35e895`); `seal.py check`: matches |
 | Tuning, development only | The three rows above | One commit per change, naming the development case or variant | Done: `04610dd0`, one commit naming RD01–RD05, RD08 and RD09 (see below) |
-| Unsealing | The tuning commits | Held-out key map, labels and variants committed; seal checks pass | Not done |
-| Held-out evaluation, once | Unsealing | `evaluation/results/heldout.json` and `rewording-heldout.json`, create-only | Not done |
+| Unsealing | The tuning commits | Held-out key map, labels and variants committed; seal checks pass | Done (`113243cf`); every seal check: matches |
+| Held-out evaluation, once | Unsealing | `evaluation/results/heldout.json` and `rewording-heldout.json`, create-only | Done once: 21 of 30 agree; rewording 3 of 10 ([evidence.md §2](evidence.md#2-fixture-output-synthetic-historical-or-simulated-data-no-network)) |
 
 Refusals: [evaluate.py](../evaluation/evaluate.py) and [rewording.py](../evaluation/rewording.py) compute nothing unless every seal matches and every input is committed. Held-out results are written once, and a second run is refused.
 
