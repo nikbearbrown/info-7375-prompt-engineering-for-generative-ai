@@ -26,14 +26,14 @@
 |---|---|---|
 | `policy.py` | JS2 `policy.py` | 2026-12-16 |
 | `pause.py` | JS5 `pause.py` (fixes F10; AM12 on 2026-12-17: pausing needs an approver) | 2026-12-16 |
-| `proposal.py` | JS5 `proposal.py`: `assemble()` on 2026-12-16; `classify()` on 2026-12-17, using the JS3 rules, unchanged. On 2026-12-18 `classify()` gained an optional `auth` pattern pair, used only by `evaluation/rewording.py`; the authorization patterns themselves are still JS5's | 2026-12-16 to 12-18 |
+| `proposal.py` | JS5 `proposal.py`: `assemble()` on 2026-12-16; `classify()` on 2026-12-17, using the JS3 rules, unchanged. On 2026-12-18 `classify()` gained an optional `auth` pattern pair, used only by `evaluation/rewording.py`. Later on 2026-12-18 the authorization patterns were widened on the development variants RD01–RD05, RD08 and RD09 only; a comment in `proposal.py` names the variant behind each added alternative | 2026-12-16 to 12-18 |
 | `wrong_versions.py` | JS5 `wrong_versions.py`: the runner only; every wrong version is new | 2026-12-16 |
 | `agent.py` | JS5 `run_js5.py` and `js5_worker.py`, and the fetch-and-retry step (`s2_fetch`) of JS4 `watcher.py` | 2026-12-17 |
 | `evaluation/evaluate.py` | JS5 `evaluation_set.py` (`35e67247`): how an outcome is computed for one of JS5's 53 cases; everything else is new | 2026-12-18 |
 
 **Departures from the plan:**
 
-- **The rules file keeps its JS3 name,** `rules/filter_rules.json`, not `filter_rules.v1.2.json`. `job_filter.py` loads that exact name, and renaming it would have turned a COPY into an ADAPT. The rules are JS3 v1.2, unchanged. No tuning has been done.
+- **The rules file keeps its JS3 name,** `rules/filter_rules.json`, not `filter_rules.v1.2.json`. `job_filter.py` loads that exact name, and renaming it would have turned a COPY into an ADAPT. The rules are JS3 v1.2, unchanged. The tuning of 2026-12-18 changed only the authorization patterns in `proposal.py`.
 - **`watcher.py`, `providers.py` and `config/watch.json` were not copied.** `agent.py` took only the watcher's fetch-and-retry step. The two board URLs are in `liveness.py` (`LISTING_URLS`), and the allowed hosts are in `policy.py` (`ALLOWED_HOSTS`).
 - **JS4's `shared_memory.py` and `s12_checks.py` were not carried over.** There is no `memory.py` and no `run_checks.py`. A later run compares contents through the shortlist entries (`Gate.mark_changed`, C9.3). The single-posting lookups are done by the liveness check and by `gate_cli.py verify`, with their evidence in `liveness/`.
 - **`tests/helpers.py` was not adapted.** The test harness (`tests/gate_harness.py`, `tests/regression_support.py`) was written new.

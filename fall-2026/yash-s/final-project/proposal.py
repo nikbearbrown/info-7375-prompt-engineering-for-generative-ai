@@ -23,8 +23,9 @@ What changed from JS5, and why:
   * Deferred items use the CONTRACT reason code `attention_budget`.
   * classify() takes an optional `auth` pattern pair (2026-12-18), so that evaluation/rewording.py can compute the
     same posting's outcome with JS5's patterns and with the current ones. The default is this module's patterns.
-The authorization patterns are JS5's, unchanged. Widening them is planned on the development set only
-(REUSE-MAP.md; evaluation/EVALUATION-DESIGN.md).
+The authorization patterns are JS5's, widened on 2026-12-18 on the development variants only (EVALUATION-DESIGN.md
+section 5; README step 9). Each added alternative names the development variant behind it in a comment below; the
+held-out variants were sealed (1f582733) before this change and were not read.
 
 A proposal approves nothing. This module never writes or reads decision records.
 """
@@ -53,13 +54,19 @@ AUTH_EXPLICIT = re.compile(
     r"U\.?S\.? citizenship (?:is )?required|must be (?:a )?U\.?S\.? citizens?|U\.?S\.? citizens? only"
     r"|requires? (?:U\.?S\.? )?citizenship|(?:active|current) (?:TS(?:/SCI)?|top secret|secret) (?:security )?clearance"
     r"|security clearance (?:is )?required|must (?:hold|have|possess|obtain|be able to obtain) (?:an? )?(?:active )?"
-    r"(?:U\.?S\.? )?(?:government )?security clearance", re.I)
+    r"(?:U\.?S\.? )?(?:government )?security clearance"
+    r"|must (?:hold|have|possess) (?:U\.?S\.? )?citizenship"           # 2026-12-18, RD05 (expected skip)
+    r"|(?:limited|restricted) to U\.?S\.? persons\b", re.I)             # 2026-12-18, RD08 (expected skip)
 # Wording that MAY exclude her: escalate for qualified human advice.
 AUTH_UNCERTAIN = re.compile(
     r"\bU\.?S\.? persons?\b|\bITAR\b|deemed exports?|without (?:the need for )?(?:current or future |future )?(?:visa )?sponsorship"
-    r"|(?:will|can|do|does)\s?not (?:provide |offer )?(?:visa )?sponsor|unable to (?:provide |offer )?(?:visa )?sponsor"
+    r"|(?:will|can|do|does)\s?not (?:provide |offer )?(?:visa )?sponsor"
+    r"|(?:unable|not able) to (?:provide |offer )?(?:visa )?sponsor"   # 'not able': 2026-12-18, RD01 (expected escalate)
     r"|\bno (?:visa )?sponsorship\b|not eligible for (?:visa )?sponsorship|permanent residen(?:t|cy) (?:status )?required"
-    r"|\bgreen card\b", re.I)
+    r"|\bgreen card\b"
+    r"|sponsorship (?:is )?not (?:available|offered|provided)"         # 2026-12-18, RD02 (expected escalate)
+    r"|(?:eligible for|ability to obtain) (?:an? )?(?:U\.?S\.? )?(?:government )?security clearance"  # RD03, RD04
+    r"|\bexport (?:control )?regulations?\b", re.I)                    # 2026-12-18, RD09 (expected escalate)
 
 
 def iso(dt):
