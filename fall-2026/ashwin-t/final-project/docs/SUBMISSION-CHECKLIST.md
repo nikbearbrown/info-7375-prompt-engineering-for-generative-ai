@@ -122,12 +122,12 @@ voice was blocked, correctly, and is recorded in `SOURCES.md`.
 | Criterion | Evidence | Status |
 |---|---|---|
 | correct location | `fall-2026/ashwin-t/final-project/` | ✅ |
-| complete, organised; caches omitted | **1,171 tracked files**; **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
+| complete, organised; caches omitted | **1,185 tracked files** (at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
 | usable README | [`README.md`](../README.md) | ⚠️ gate walkthrough uses the failed `demo-integration` run — see item 2 |
 | identifiable submitted revision, **pushed** | **44 commits local, 0 pushed** | ❌ 👤 push is yours to authorise |
 | Canvas names the exact commit + run instructions | not yet submitted | ❌ 👤 |
 | recording link, filename, checksum | no recording | ❌ 👤 |
-| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,171 tracked files. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
+| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,185 tracked files. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
 | machine-specific paths | deliberate per C-017.3; `presentation/` copies are clean | ✅ see below |
 
 **The absolute-path finding, corrected.** My first reading of this called it an open issue. It
