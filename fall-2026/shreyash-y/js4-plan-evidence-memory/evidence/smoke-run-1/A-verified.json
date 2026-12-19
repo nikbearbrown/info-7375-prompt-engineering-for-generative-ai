@@ -1,0 +1,258 @@
+[
+ {
+  "claim": "greenhouse:klaviyo:7696724003#still_listed",
+  "posting": "greenhouse:klaviyo:7696724003",
+  "type": "still_listed",
+  "result": "not-checked",
+  "check": "lookup: the posting's own endpoint, asked again (P6)",
+  "establishes": "nothing",
+  "reason": "seeded: no lookup can be made as that day",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:7696724003#new",
+  "posting": "greenhouse:klaviyo:7696724003",
+  "type": "new",
+  "result": "verified",
+  "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+  "establishes": "new=True relative to notes v0000; no previous check of this board, so 'newly posted' is not established",
+  "reason": "",
+  "evidence": {
+   "notes_version": 0,
+   "in_today_ids": true,
+   "in_notes_before": false,
+   "board_date": "2026-04-10T12:45:29-04:00",
+   "previous_check": null,
+   "posted_after_previous_check": null
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:7696724003#location",
+  "posting": "greenhouse:klaviyo:7696724003",
+  "type": "location",
+  "result": "verified",
+  "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+  "establishes": "every quote is in the posting and no sentence in it restricts the place of work to somewhere else (the posting's words, not where the job really is)",
+  "reason": "",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:7696724003#sponsorship",
+  "posting": "greenhouse:klaviyo:7696724003",
+  "type": "sponsorship",
+  "result": "failed",
+  "check": "the whole posting (every field and section) searched with a wider term list",
+  "establishes": "nothing",
+  "reason": "the posting does say something about work authorization",
+  "evidence": {
+   "sentences": [
+    "We do not discriminate on the basis of race, ethnicity, citizenship, national origin, color, religion or religious creed, age, sex (including pregnancy), gender identity, sexual orientation, physical or mental disability, veteran or active "
+   ]
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:7696724003#pay",
+  "posting": "greenhouse:klaviyo:7696724003",
+  "type": "pay",
+  "result": "verified",
+  "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+  "establishes": "the posting states 148,000-222,000 in this sentence",
+  "reason": "",
+  "evidence": {
+   "min": 148000.0,
+   "max": 222000.0
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:8041054003#still_listed",
+  "posting": "greenhouse:klaviyo:8041054003",
+  "type": "still_listed",
+  "result": "not-checked",
+  "check": "lookup: the posting's own endpoint, asked again (P6)",
+  "establishes": "nothing",
+  "reason": "seeded: no lookup can be made as that day",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:8041054003#new",
+  "posting": "greenhouse:klaviyo:8041054003",
+  "type": "new",
+  "result": "verified",
+  "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+  "establishes": "new=True relative to notes v0000; no previous check of this board, so 'newly posted' is not established",
+  "reason": "",
+  "evidence": {
+   "notes_version": 0,
+   "in_today_ids": true,
+   "in_notes_before": false,
+   "board_date": "2026-10-22T00:08:51-04:00",
+   "previous_check": null,
+   "posted_after_previous_check": null
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:8041054003#location",
+  "posting": "greenhouse:klaviyo:8041054003",
+  "type": "location",
+  "result": "verified",
+  "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+  "establishes": "every quote is in the posting and no sentence in it restricts the place of work to somewhere else (the posting's words, not where the job really is)",
+  "reason": "",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:8041054003#sponsorship",
+  "posting": "greenhouse:klaviyo:8041054003",
+  "type": "sponsorship",
+  "result": "failed",
+  "check": "the whole posting (every field and section) searched with a wider term list",
+  "establishes": "nothing",
+  "reason": "the posting does say something about work authorization",
+  "evidence": {
+   "sentences": [
+    "We do not discriminate on the basis of race, ethnicity, citizenship, national origin, color, religion or religious creed, age, sex (including pregnancy), gender identity, sexual orientation, physical or mental disability, veteran or active "
+   ]
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:8041054003#pay",
+  "posting": "greenhouse:klaviyo:8041054003",
+  "type": "pay",
+  "result": "verified",
+  "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+  "establishes": "the posting states 116,000-174,000 in this sentence",
+  "reason": "",
+  "evidence": {
+   "min": 116000.0,
+   "max": 174000.0
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:8199437003#still_listed",
+  "posting": "greenhouse:klaviyo:8199437003",
+  "type": "still_listed",
+  "result": "not-checked",
+  "check": "lookup: the posting's own endpoint, asked again (P6)",
+  "establishes": "nothing",
+  "reason": "seeded: no lookup can be made as that day",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:8199437003#new",
+  "posting": "greenhouse:klaviyo:8199437003",
+  "type": "new",
+  "result": "verified",
+  "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+  "establishes": "new=True relative to notes v0000; no previous check of this board, so 'newly posted' is not established",
+  "reason": "",
+  "evidence": {
+   "notes_version": 0,
+   "in_today_ids": true,
+   "in_notes_before": false,
+   "board_date": "2026-11-12T17:18:27-05:00",
+   "previous_check": null,
+   "posted_after_previous_check": null
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:8199437003#location",
+  "posting": "greenhouse:klaviyo:8199437003",
+  "type": "location",
+  "result": "verified",
+  "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+  "establishes": "every quote is in the posting and no sentence in it restricts the place of work to somewhere else (the posting's words, not where the job really is)",
+  "reason": "",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:8199437003#sponsorship",
+  "posting": "greenhouse:klaviyo:8199437003",
+  "type": "sponsorship",
+  "result": "failed",
+  "check": "the whole posting (every field and section) searched with a wider term list",
+  "establishes": "nothing",
+  "reason": "the posting does say something about work authorization",
+  "evidence": {
+   "sentences": [
+    "We do not discriminate on the basis of race, ethnicity, citizenship, national origin, color, religion or religious creed, age, sex (including pregnancy), gender identity, sexual orientation, physical or mental disability, veteran or active "
+   ]
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:8199437003#pay",
+  "posting": "greenhouse:klaviyo:8199437003",
+  "type": "pay",
+  "result": "verified",
+  "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+  "establishes": "the posting states 116,000-174,000 in this sentence",
+  "reason": "",
+  "evidence": {
+   "min": 116000.0,
+   "max": 174000.0
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:7792539003#still_listed",
+  "posting": "greenhouse:klaviyo:7792539003",
+  "type": "still_listed",
+  "result": "not-checked",
+  "check": "lookup: the posting's own endpoint, asked again (P6)",
+  "establishes": "nothing",
+  "reason": "seeded: no lookup can be made as that day",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:7792539003#new",
+  "posting": "greenhouse:klaviyo:7792539003",
+  "type": "new",
+  "result": "verified",
+  "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+  "establishes": "new=True relative to notes v0000; no previous check of this board, so 'newly posted' is not established",
+  "reason": "",
+  "evidence": {
+   "notes_version": 0,
+   "in_today_ids": true,
+   "in_notes_before": false,
+   "board_date": "2026-07-08T11:57:28-04:00",
+   "previous_check": null,
+   "posted_after_previous_check": null
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:7792539003#location",
+  "posting": "greenhouse:klaviyo:7792539003",
+  "type": "location",
+  "result": "verified",
+  "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+  "establishes": "every quote is in the posting and no sentence in it restricts the place of work to somewhere else (the posting's words, not where the job really is)",
+  "reason": "",
+  "evidence": {}
+ },
+ {
+  "claim": "greenhouse:klaviyo:7792539003#sponsorship",
+  "posting": "greenhouse:klaviyo:7792539003",
+  "type": "sponsorship",
+  "result": "failed",
+  "check": "the whole posting (every field and section) searched with a wider term list",
+  "establishes": "nothing",
+  "reason": "the posting does say something about work authorization",
+  "evidence": {
+   "sentences": [
+    "We do not discriminate on the basis of race, ethnicity, citizenship, national origin, color, religion or religious creed, age, sex (including pregnancy), gender identity, sexual orientation, physical or mental disability, veteran or active "
+   ]
+  }
+ },
+ {
+  "claim": "greenhouse:klaviyo:7792539003#pay",
+  "posting": "greenhouse:klaviyo:7792539003",
+  "type": "pay",
+  "result": "verified",
+  "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+  "establishes": "the posting states 116,000-174,000 in this sentence",
+  "reason": "",
+  "evidence": {
+   "min": 116000.0,
+   "max": 174000.0
+  }
+ }
+]

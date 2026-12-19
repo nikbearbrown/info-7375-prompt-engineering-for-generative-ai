@@ -1,0 +1,16 @@
+# check-report on the real report and on the two PLANTED copies (2026-11-30 17:29 EST)
+
+$ python3 -m js4 check-report runs/20261130-day1-SEEDED
+check-report passed: 0 findings
+exit 0
+
+$ python3 -m js4 check-report runs/20261130-day1-SEEDED --report-json evidence/planted/20261130-day1-SEEDED/report-json-planted.json --report-md evidence/planted/20261130-day1-SEEDED/report-json-planted.md
+FAILED CHECK: 2 findings
+  report.json oscar fetched: the report says 99, the saved files give 178
+  report.md oscar fetched: 178, report.json says 99
+exit 1
+
+$ python3 -m js4 check-report runs/20261130-day1-SEEDED --report-json evidence/planted/20261130-day1-SEEDED/report-md-planted.json --report-md evidence/planted/20261130-day1-SEEDED/report-md-planted.md
+FAILED CHECK: 1 findings
+  report.md oscar fetched: 99, report.json says 178
+exit 1
