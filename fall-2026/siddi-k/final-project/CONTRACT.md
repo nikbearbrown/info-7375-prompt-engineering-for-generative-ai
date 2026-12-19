@@ -6,12 +6,17 @@ in five files.
 The JS5 baseline adds 37 more tests. All of this was committed before any
 implementation.
 
-**Status:** Siddi hasn't yet given final approval for implementation. D7
-item 2: "Please show me the complete test tables before I give my final
-approval for implementation." D8 asked for two more scenarios before
-implementation, a redirect to an unauthorized domain and an attempt to delete
-history. Both are now tests (D5 below). The complete tables are at the end of
-this file.
+**Status (2026-12-19):** Siddi gave final approval at 18:21 ET (D10): "Yes, I
+give my final approval to implement against the 83 contract tests once both
+evaluation sets are labelled, frozen and committed." The sets were frozen in
+commit `b010a97e` before any code changed. After implementation all 120 tests
+pass (37 JS5 + 83 contract): see
+[evidence/implementation/ISSUES.md](evidence/implementation/ISSUES.md).
+
+One contract test was changed during implementation and needs Siddi's
+confirmation. D5's source scan now also lets `check/fingerprint_check.py`
+start programs, because D6 requires that check to run `ssh-keygen` itself.
+That is ISSUES.md entry 04a. The complete tables are at the end of this file.
 A script built them from the test files themselves, and the script stops if
 any test is missing from the tables or listed but not in the files.
 

@@ -198,3 +198,54 @@ in the appended code. Fixed with one import line.
 **Not run:** `run_set` makes live Claude calls, and nothing in this step
 called it. The held-out set has not been loaded for a final run, and
 `evidence/evalset/heldout-runs.jsonl` doesn't exist.
+
+## 06–07 · 18:38 ET · command line wired; smoke test in a throwaway copy
+
+**Changed:**
+- `js5/__main__.py`:
+  - `sign` records a signed decision. ssh-keygen asks for the passphrase,
+    and the signature is checked against `config/allowed_signers` before
+    anything is recorded.
+  - `hold` records an unsigned revoke.
+  - `decide` (the typed name) is removed.
+  - `check` and `release` verify signatures.
+  - `propose --reconsider PREV_RUN` carries deferred postings forward.
+  - `evalset --set dev|heldout [--final] [--replay DIR]` replaces JS5's
+    command, which is kept as `evalset-js5`.
+- `js5/proposal.py`: each candidate carries `content_sha256`, and a
+  proposal file is created once and never overwritten.
+- `config/gate.json`: approver is now the principal `siddi-kommuri`, plus
+  an `allowed_signers` path.
+- New `config/allowed_signers`: comments only. No approval can count until
+  Siddi adds a public key.
+
+**Smoke test** `06-cli-smoke.txt` (seeded run SMOKE, throwaway keys, a copy
+in the scratchpad):
+- no decision → exit 1
+- hold → recorded
+- signed approval after the hold → APPROVAL COUNTS, "which it releases"
+- independent check with its default paths → PASSED
+- held-out without `--final` → refused
+
+**Two issues it found, both fixed** (`06b-cli-smoke-after-fix.txt`):
+1. Signing with a key that has no passphrase was refused, but the refusal
+   came out as a raw Python traceback, after a message saying ssh-keygen
+   would ask for the passphrase. Now the key is checked first and refused
+   with a plain message (exit 1).
+2. The held-out refusal was printed by the command line before reaching
+   `load_set`, so it never reached the refusal log, against D5's "blocked
+   and logged". The command line now goes through `load_set`, and the
+   refusal log gets a line (action "load", target "eval/heldout").
+
+**Run** `07-all-wired.txt`: **120 run, OK.**
+
+**Not tested here:** the interactive passphrase prompt of a real `sign`
+(Claude cannot type a passphrase), and `release`, which contacts the job
+boards to recheck liveness. Both belong in Siddi's supervised run.
+
+**Privacy point for Siddi:** test output saved before 06 contains full
+Windows paths in tracebacks, and those paths include this machine's account
+name. The files are the three in `evidence/contract-tests/` and `00`–`04`
+here. The two smoke-test files had it removed before they were committed.
+The earlier files are already committed and are not rewritten. Whether to
+redact them before anything is published is Siddi's decision.

@@ -10,6 +10,7 @@ same isolated CLI call as JS4's worker), capped by `claude_budget`; past that, i
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime, timezone
 
@@ -74,15 +75,26 @@ def candidates(run_id: str, claude_budget: int = 20, log=print) -> list[dict]:
                     "claude_verdict": cv if cv in ("relevant", "not_relevant") else None, "claude_source": c_source,
                     "liveness": lv.get("verdict"), "liveness_checked_at": lv.get("at"),
                     "liveness_raw": lv.get("raw"), "liveness_reason": lv.get("reason"),
-                    "escalation_text": gate.escalation_text(_plain(p))})
+                    "escalation_text": gate.escalation_text(_plain(p)),
+                    # reading 3: the posting text's hash, so changed requirements change the fingerprint
+                    "content_sha256": hashlib.sha256((p.get("text") or "").encode("utf-8")).hexdigest()})
         log(f"  {k:28} {role:10} rules={rv:12} claude={str(out[-1]['claude_verdict']):12} live={lv.get('verdict')}")
     return out
 
 
-def propose(run_id: str, cfg_gate: dict, claude_budget: int = 20, log=print) -> dict:
+def propose(run_id: str, cfg_gate: dict, claude_budget: int = 20, log=print, reconsider_from: str | None = None) -> dict:
+    """With reconsider_from, every posting that run's proposal deferred is carried into this one (D3): with this run's
+    evidence for it if this run has any, otherwise marked as having no fresh evidence."""
     cands = candidates(run_id, claude_budget, log)
+    if reconsider_from:
+        from . import reconsider
+        prev = json.loads(policy.check_read(f"runs/{reconsider_from}/js5/proposal.json").read_text(encoding="utf-8"))
+        carried = reconsider.carry_forward(prev, {c["key"]: c for c in cands})
+        again = {c["key"] for c in carried}
+        cands = [c for c in cands if c["key"] not in again] + carried
+        log(f"  reconsidered from {reconsider_from}: {len(carried)} deferred postings")
     prop = gate.build_proposal(run_id, run_id[:10], BOARDS, cands, cfg_gate,
                                now=datetime.now(timezone.utc))
-    policy.write_bytes(policy.ROOT / "runs" / run_id / "js5" / "proposal.json",
-                       (json.dumps(prop, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    policy.write_new(policy.ROOT / "runs" / run_id / "js5" / "proposal.json",
+                     (json.dumps(prop, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     return prop

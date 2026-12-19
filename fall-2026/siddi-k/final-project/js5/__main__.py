@@ -1,12 +1,18 @@
-"""The gate's commands. Only `decide` records a human decision, and only Siddi runs it.
+"""The gate's commands. Only `sign` records a decision that can count, and only Siddi can run it: ssh-keygen asks
+for the passphrase of Siddi's own key in Siddi's own terminal (D4).
 
-    python -m js5 propose <run_id>                       build runs/<run>/js5/proposal.json from the run
+    python -m js5 propose <run_id> [--reconsider PREV_RUN]   build runs/<run>/js5/proposal.json from the run; with
+                                                         --reconsider, every posting PREV_RUN deferred is looked at again
     python -m js5 show <run_id> [--proposal PATH]        print the shortlist and its evidence for review
-    python -m js5 decide <run_id> approve|refuse|defer|escalate|revoke --by "Siddi Kommuri" [--note TEXT]
+    python -m js5 sign <run_id> approve|refuse|defer|escalate|revoke --key PATH [--note TEXT]   a SIGNED decision
+    python -m js5 hold <run_id> [--note TEXT]            an UNSIGNED revoke: holds release as a precaution until a
+                                                         signed approval made after it, or a signed revoke (reading 8)
     python -m js5 check <run_id> [--proposal PATH]       does an approval count for this proposal right now?
     python -m js5 release <run_id> [--proposal PATH]     write the released shortlist ONLY if an approval counts
     python -m js5 rebuild <run_id> --proposal PATH --out PATH   classify again from the evidence as it is now;
                                                          a new fingerprint that needs a new decision
+    python -m js5 evalset --set dev [--replay DIR]       run the agent over the frozen development set
+    python -m js5 evalset --set heldout --final          the held-out set: final runs only, each one logged
 """
 from __future__ import annotations
 
@@ -17,13 +23,27 @@ from pathlib import Path
 
 from js4 import policy
 
-from . import gate, proposal
+from . import gate, proposal, signing
 
 APPROVALS = "evidence/approvals/approvals.jsonl"
 
 
 def _cfg() -> dict:
     return json.loads(policy.check_read("config/gate.json").read_text(encoding="utf-8"))
+
+
+def _gate_cfg(cfg: dict) -> dict:
+    """The gate config with the allowed signers file as a real path (checked by the read policy)."""
+    return {**cfg, "allowed_signers": str(policy.check_read(cfg.get("allowed_signers", "config/allowed_signers")))}
+
+
+def _record(rec: dict, prop: dict, proposal_file: str) -> None:
+    """Append a decision to the approval log (append-only) and keep the decided evidence beside it, once."""
+    rec["proposal_file"] = proposal_file
+    policy.append_line(APPROVALS, json.dumps(rec, ensure_ascii=False))
+    snap = policy.ROOT / "evidence" / "approvals" / f"{rec['fingerprint']}.json"
+    if not snap.exists():
+        policy.write_new(snap, (json.dumps(prop, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
 def _load(run_id: str, path: str | None) -> dict:
@@ -93,22 +113,32 @@ def main(argv=None) -> int:
     sub.add_parser("claims")
     sub.add_parser("links")
     e = sub.add_parser("evalset")
-    e.add_argument("name", help="output folder under evidence/evalset/")
+    e.add_argument("--set", required=True, choices=("dev", "heldout"))
+    e.add_argument("--final", action="store_true", help="the one purpose the held-out set may be used for")
+    e.add_argument("--replay", help="reuse the Claude judgments saved in this earlier evalset folder (no live calls)")
+    ej = sub.add_parser("evalset-js5")
+    ej.add_argument("name", help="JS5's original set (config/evalset.json); output folder under evidence/evalset/")
     for name in ("propose", "show", "check", "release"):
         c = sub.add_parser(name)
         c.add_argument("run_id")
         if name != "propose":
             c.add_argument("--proposal")
+        else:
+            c.add_argument("--reconsider", metavar="PREV_RUN", help="look again at every posting PREV_RUN deferred")
     rb = sub.add_parser("rebuild")
     rb.add_argument("run_id")
     rb.add_argument("--proposal", required=True)
     rb.add_argument("--out", required=True)
-    d = sub.add_parser("decide")
-    d.add_argument("run_id")
-    d.add_argument("decision", choices=("approve", "refuse", "defer", "escalate", "revoke"))
-    d.add_argument("--by", required=True)
-    d.add_argument("--note", default="")
-    d.add_argument("--proposal")
+    s = sub.add_parser("sign")
+    s.add_argument("run_id")
+    s.add_argument("decision", choices=signing.DECISIONS)
+    s.add_argument("--key", required=True, help="Siddi's passphrase-protected private key (kept outside this folder)")
+    s.add_argument("--note", default="")
+    s.add_argument("--proposal")
+    hd = sub.add_parser("hold")
+    hd.add_argument("run_id")
+    hd.add_argument("--note", default="")
+    hd.add_argument("--proposal")
     a = ap.parse_args(argv)
     cfg = _cfg()
 
@@ -126,33 +156,71 @@ def main(argv=None) -> int:
         for r in rows:
             print(f"  {r['status']:12} {r['id']:5} {r['text'][:70]}  ({r['detail']})")
         return 0 if all(r["status"] == "SUPPORTED" for r in rows) else 1
-    if a.cmd == "evalset":
+    if a.cmd == "evalset-js5":
         from . import evalset
         r = evalset.run(a.name)
         print(f"evaluation set: {r['evaluated']} evaluated, {r['skipped']} skipped, {r['fooled']} FOOLED the agent")
         return 0
+    if a.cmd == "evalset":
+        from . import evalset
+        try:
+            r = evalset.run_set(a.set, "final" if a.final else "development", replay=a.replay)
+        except evalset.HeldOutRefused as e:              # load_set has already written it to the refusal log
+            print(f"refused: {e}; develop and tune on --set dev")
+            return 1
+        except evalset.EvalSetChanged as e:
+            print(f"refused: {e}")
+            return 1
+        s = r["score"]
+        rate = lambda v: "n/a" if v is None else f"{v:.2f}"
+        print(f"{a.set}: {s['total']} postings; suitable and live {s['suitable_live']}: found {s['found']} "
+              f"{s['found_ids']}, incorrectly rejected {s['incorrectly_rejected']} {s['incorrectly_rejected_ids']}, "
+              f"held for a person {s['held_for_a_person']} {s['held_for_a_person_ids']}; recall {rate(s['recall'])}, "
+              f"false-rejection rate {rate(s['false_rejection_rate'])}; false keeps {s['false_keeps']} "
+              f"{s['false_keep_ids']}; correct {s['correct']}/{s['total']}")
+        if r.get("final_run"):
+            fr = r["final_run"]
+            print(f"final run #{fr['number']}" + (f"; FLAGGED: the agent changed since the first final run "
+                                                 f"({', '.join(fr['changed_files'])}), so this is not a clean "
+                                                 "held-out measure" if fr["agent_changed_since_first_final_run"] else ""))
+        print(f"saved: {r['out_dir']}/results.json  (Claude judgments: {r['claude_judgments']})")
+        return 0
     if a.cmd == "propose":
-        show(proposal.propose(a.run_id, cfg))
+        show(proposal.propose(a.run_id, cfg, reconsider_from=a.reconsider))
         return 0
     prop = _load(a.run_id, getattr(a, "proposal", None))
     if a.cmd == "show":
         show(prop)
         return 0
-    if a.cmd == "decide":
-        rec = gate.record(a.decision, prop, a.by, a.note)
-        rec["proposal_file"] = a.proposal or f"runs/{a.run_id}/js5/proposal.json"
-        path = policy.check_write(APPROVALS)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        # The approved evidence itself, kept beside the record, so an independent check can say WHAT changed later.
-        # Named by the fingerprint recomputed from the evidence, not the file's stored field (controlled-failure fix).
-        snap = policy.ROOT / "evidence" / "approvals" / f"{rec['fingerprint']}.json"
-        if not snap.exists():
-            policy.write_bytes(snap, (json.dumps(prop, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    pfile = getattr(a, "proposal", None) or f"runs/{a.run_id}/js5/proposal.json"
+    if a.cmd == "sign":
+        # The approved evidence is kept beside the record, so an independent check can say WHAT changed later; it is
+        # named by the fingerprint recomputed from the evidence, not the file's stored field (JS5 controlled failure).
+        try:
+            if not signing.key_is_encrypted(a.key):
+                print(f"refused: {a.key} has no passphrase; approvals must be signed with a passphrase-protected key")
+                return 1
+            rec = signing.unsigned_record(a.decision, prop, cfg["approvers"][0], a.note)
+            print(f"signing as {rec['approver']}: {a.decision} for run {rec['run_id']}, fingerprint "
+                  f"{rec['fingerprint'][:16]}…, at {rec['signed_at']}; ssh-keygen will ask for your key's passphrase")
+            rec["signature"] = signing.sign(signing.payload(rec), a.key)
+        except signing.SigningRefused as e:
+            print(f"refused: {e}")
+            return 1
+        ok, msg = signing.verify(rec, _gate_cfg(cfg)["allowed_signers"])
+        if not ok:
+            print(f"not recorded: the signature does not verify against config/allowed_signers ({msg})")
+            return 1
+        _record(rec, prop, pfile)
         if rec["fingerprint"] != prop["fingerprint"]:
             print("warning: this file's stored fingerprint is stale; the record names the evidence as it is now")
-        print(f"recorded: {a.decision} by {a.by} for fingerprint {rec['fingerprint'][:16]}… at {rec['at']}")
+        print(f"recorded: signed {a.decision} by {rec['approver']} ({msg})")
+        return 0
+    if a.cmd == "hold":
+        rec = signing.unsigned_record("revoke", prop, cfg["approvers"][0], a.note)
+        _record(rec, prop, pfile)
+        print(f"recorded: UNSIGNED revoke at {rec['signed_at']}: release of this proposal is held as a precaution "
+              "until a signed approval made after it, or a signed revoke makes it permanent")
         return 0
     if a.cmd == "rebuild":
         new = gate.rebuild(prop, cfg)
@@ -167,7 +235,7 @@ def main(argv=None) -> int:
     # existed only in a unit test (reviewer finding 4, evidence/audit/reviewer-findings.md).
     sources = json.loads(policy.check_read("config/sources.json").read_text(encoding="utf-8"))
     in_scope = [f"{b['board']}:{b['system']}" for b in sources["boards"]]
-    counts, why = gate.approval_counts(_records(), prop, cfg["approvers"], boards_in_scope=in_scope)
+    counts, why = gate.approval_counts(_records(), prop, _gate_cfg(cfg), boards_in_scope=in_scope)
     print(("APPROVAL COUNTS: " if counts else "NO VALID APPROVAL: ") + " | ".join(why))
     if a.cmd == "check":
         return 0 if counts else 1
