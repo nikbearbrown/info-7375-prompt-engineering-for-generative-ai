@@ -1,0 +1,119 @@
+# Stringwatch — final project
+
+**Weiting Wang** · INFO 7375 Prompt Engineering for Generative AI · Fall 2026 · Final Project
+· `fall-2026/weiting-w/final-project`
+
+Stringwatch is a command-line agent that checks the names Unity C# refers to only as
+strings (animator parameters, shader properties, tags, layers, Input Actions) against the
+names the project actually defines, and writes a report. It never edits the Unity project.
+Optionally, Claude suggests what a wrong name was meant to be; every suggestion is checked
+against the project's own names before it can appear.
+
+Language: Python. License: MIT ([`LICENSE`](LICENSE)).
+
+## Changed since the October pitch
+
+The pitch film and brief are in [`../final-project-film/`](../final-project-film/). The pitch
+was a one-pass script. This version is a loop with a budget, tools behind a permission
+policy enforced in code, and two human gates. It is still report-only.
+
+## Where each agentic part lives
+
+| requirement | where |
+|---|---|
+| loop: observe, decide, act, record, stop; exits; budget | [`stringwatch/loop.py`](stringwatch/loop.py) (`Agent.decide`, `Agent.run`), [`config/budget.json`](config/budget.json) |
+| tools and an enforced permission policy | tools in `Agent.tools`; policy in [`stringwatch/policy.py`](stringwatch/policy.py) |
+| state | `State` in `loop.py`; every step in `out/trace.jsonl` |
+| stop condition not decided by a model | `decide()` returns nothing when its own list of scripts is empty |
+| human gate bound to what was seen | [`stringwatch/gate.py`](stringwatch/gate.py): G1 before sending code to Claude, G2 before the report is marked reviewed |
+
+## Toolchain
+
+- Python 3.10 or newer. The tool itself uses only the standard library.
+- `pytest` for the tests: `python3 -m pip install -r requirements-dev.txt`
+- Only for `--suggester claude`: an Anthropic API key in `ANTHROPIC_API_KEY`.
+
+## Run it (from a fresh clone)
+
+```bash
+git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai/fall-2026/weiting-w/final-project
+python3 -m pip install -r requirements-dev.txt
+
+# 1. tests
+python3 -m pytest -q
+
+# 2. run the agent on the demo project (rule mode, no network, no key)
+python3 -m stringwatch check fixtures/demo_project --out out
+cat out/report.md
+
+# 3. gate G2: see what you are approving, then decide
+python3 -m stringwatch show g2 --out out
+python3 -m stringwatch decide g2 --out out --project fixtures/demo_project \
+    --decision approve --approver "Your Name" --reason "checked each line" \
+    --fingerprint <first 12 characters shown above>
+python3 -m stringwatch review fixtures/demo_project --out out
+cat out/report.md
+
+# 4. evaluation
+python3 eval/run_eval.py dev
+python3 eval/run_eval.py heldout
+python3 eval/run_eval.py heldout_mine
+
+# 5. the controlled failure: a suggester invents a name; the verifier rejects it
+python3 -m stringwatch check fixtures/demo_project --out out-cf \
+    --suggester replay --replay-file eval/replay/invented-fix.json
+cat out-cf/report.md
+
+# 6. packet link check
+python3 -m packet.linkcheck
+```
+
+Optional, with a key: `--suggester claude` stops at gate G1 first.
+
+```bash
+export ANTHROPIC_API_KEY=...
+python3 -m stringwatch check fixtures/demo_project --out out-claude --suggester claude
+python3 -m stringwatch show g1 --out out-claude
+python3 -m stringwatch decide g1 --out out-claude --project fixtures/demo_project \
+    --decision approve --approver "Your Name" --reason "..." --fingerprint <12 chars>
+python3 -m stringwatch check fixtures/demo_project --out out-claude --suggester claude
+```
+
+## What ran, and what did not
+
+Details and raw outputs: [`packet/07-evidence.md`](packet/07-evidence.md).
+
+| | result |
+|---|---|
+| tests | 57 passed: Linux / Python 3.13 and 3.10, macOS / Python 3.14 |
+| dev cases (rule) | 22 / 22 |
+| held-out cases (rule), run once | 15 / 15 |
+| my own held-out cases (rule), run once | 8 / 8 |
+| wrong checkers caught by the cases | 6 of 6 |
+| controlled failure | predicted, triggered, caught by the verifier |
+| live Claude suggester | not yet run |
+
+**Not covered by version 1:** `Animator.Play` / `CrossFade` state names; names in prefabs,
+`const string` fields or Addressables; calls on an object whose type cannot be read from the
+same file (listed in the report under "Calls not checked", not guessed); Windows.
+
+## Contents
+
+| | |
+|---|---|
+| [`CONTRACT.md`](CONTRACT.md) | what the checker must do, committed before any checker code |
+| [`packet/`](packet/) | the ten documents: [brief](packet/01-brief.md), [data boundary](packet/02-data-boundary.md), [action surface](packet/03-action-surface.md), [plan](packet/04-plan.md), [gates](packet/05-gates.md), [premortem](packet/06-premortem.md), [evidence](packet/07-evidence.md), [artifact](packet/08-artifact.md), [audit note](packet/09-audit-note.md), [transfer reflection](packet/10-transfer-reflection.md) |
+| [`stringwatch/`](stringwatch/) | the agent |
+| [`tests/`](tests/) | unit and behaviour tests |
+| [`eval/`](eval/) | cases (dev, held-out, my own held-out), the runner, saved results |
+| [`fixtures/`](fixtures/) | synthetic Unity projects |
+| [`evidence/`](evidence/) | saved raw outputs |
+| [`SIGNOFF.md`](SIGNOFF.md) | what I checked, what I did not, and whether I signed |
+| [`STRANGER-RUN.md`](STRANGER-RUN.md) | someone else ran it from this README |
+| [`SOURCES.md`](SOURCES.md) | what I wrote, what Claude contributed, what I used |
+| [`FRICTIONAL.md`](FRICTIONAL.md) | what went wrong along the way |
+
+## Demo recording
+
+Filename, link and SHA-256: to be added after recording. The MP4 is not in GitHub.
