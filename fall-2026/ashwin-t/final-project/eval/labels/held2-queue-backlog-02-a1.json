@@ -1,0 +1,43 @@
+{
+  "label_file_version": "1",
+  "run_id": "held2-queue-backlog-02-a1",
+  "scenario_id": "queue-backlog-02",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The change in `max.poll.records` from 100 to 5000 occurred around the same time as the symptoms started.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0053",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0001"
+          },
+          "content": "{\"change\":\"max.poll.records 100 -> 5000\",\"deploy_id\":\"dp-0001\",\"service\":\"worker\",\"ts\":\"2026-12-04T02:08:00Z\",\"version\":\"1.14.0\"}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "configuration change in `max.poll.records`",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

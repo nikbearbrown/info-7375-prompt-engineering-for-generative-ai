@@ -1,6 +1,7 @@
 # Submission checklist — every requirement, its evidence, and its status
 
-Audited 2026-12-19 against
+**Re-audited 2026-12-19, after the held-out run, the C-023 corrections and all six audit
+rulings.** Audited against
 [`assignments/assignment-final-project.md`](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/assignments/assignment-final-project.md)
 and the four linked grading policies:
 [ai-policy](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/prerequisites/ai-policy.md) ·
@@ -32,7 +33,7 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **memory or state** | the run folder is the state: `evidence.json`, `claims.json`, `steps.json`, `manifest.json`, and the snapshot of `logs/ traces/ deploys/` | ✅ |
 | a **stop condition that is not "the model said it was done"** | budgets and the checker; `supported` still requires every citation to resolve | ✅ |
 | **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3 | ⚠️ never executed on a second machine — see F4 below and G6 |
-| **tests** | 962, `python3 -m unittest`; floor checked externally by `scripts/verify_suite.py` | ✅ |
+| **tests** | **1,008**, `python3 -m unittest`; floor checked externally by `scripts/verify_suite.py`; clean under `-W error::DeprecationWarning` on Python 3.12 and 3.15 | ✅ |
 
 **Gaps:** the fresh-clone claim has only ever been exercised on this Mac.
 
@@ -42,13 +43,21 @@ is what this folder is. Where the two disagree, the assignment governs.
 |---|---|---|
 | **a held-out set** set aside before tuning | 7 of 18 scenarios, `split: held-out` in [`faults/catalogue.json`](../faults/catalogue.json), written before any run | ✅ |
 | run **after** a freeze | `freeze-1-2026-12-18`, 19 files, [`eval/FREEZE.md`](../eval/FREEZE.md), `scripts/verify_freeze.py` | ✅ |
-| held-out actually run | attempt 1 lost to system sleep ([`eval/HELD-OUT-ATTEMPT-1.md`](../eval/HELD-OUT-ATTEMPT-1.md)); attempt 2 in progress | ⚠️ in flight |
-| **at least five deliberate failure cases** | `deliberate_failure: true` on `bad-config-deploy-02`, `exhausted-connection-pool-02`, `stale-cache-02` (dev) and `queue-backlog-02`, `slow-query-02` (held-out) | ⚠️ 5 declared; individual verification write-up outstanding |
+| held-out actually run | attempt 1 lost to system sleep ([`eval/HELD-OUT-ATTEMPT-1.md`](../eval/HELD-OUT-ATTEMPT-1.md), preserved in full); **attempt 2 clean — 0 s asleep, 42 live calls, 0 failed calls** — [`results/held-out-A.json`](../results/held-out-A.json), [`results/held-out-B.json`](../results/held-out-B.json) | ✅ both attempts reported separately |
+| **at least five deliberate failure cases** | `deliberate_failure: true` on `bad-config-deploy-02`, `exhausted-connection-pool-02`, `stale-cache-02` (dev) and `queue-backlog-02`, `slow-query-02` (held-out); all five have now run | ⚠️ 5 declared and run; **individual expected-vs-observed write-up still outstanding** |
 | **honest statement of what the sample can and cannot show** | [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md) limitations, 7 items | ✅ |
 | **claims no stronger than the evidence** | three numbers never merged; `unscored` is 0 in every arm; a test fails the build on a headline percentage | ✅ |
 
-**Gaps:** two of the five deliberate failures are held-out, so their verification cannot be
-written until attempt 2 lands.
+**Gaps:** the per-case write-up is no longer blocked — attempt 2 landed — but it is not written.
+The held-out A **baseline** arm is not reportable as clean: 7 of 7 records truncated at the 8192
+context ceiling, producing 7 parse failures. That is recorded in the report's own
+`not_cleanly_reportable` field rather than hidden.
+
+**Two reporting defects Ashwin found in the frozen harness** (C-023) are corrected in separate
+`*-corrected.json` companions, never in place: a missing diagnosis was being scored as a confident
+wrong one (D4 applied before checking a draft existed), and dev model calls were being counted into
+held-out totals (108/102 reported against 42/41 actual). The frozen originals are untouched and
+20 regression tests pin both defects.
 
 ### A3. Control — 30 points
 
@@ -68,7 +77,7 @@ written until attempt 2 lands.
 | **triggered on purpose** | `python3 -m tracecase change-demo` | ✅ |
 | **caught by an independent check** | release refused `fingerprint_changed`, then `approval_spent` on retry | ✅ |
 | **recovered with review** | [`docs/CONTROLLED-FAILURE-RECOVERY.md`](CONTROLLED-FAILURE-RECOVERY.md); Ashwin performed the recovery himself | ✅ |
-| **audit note** with findings judged by you | [`packet/audit-note.md`](../packet/audit-note.md) §2 | ⚠️ **F1–F3 ruled; F4, F5, F6 open** 👤 |
+| **audit note** with findings judged by you | [`packet/audit-note.md`](../packet/audit-note.md) §2 | ✅ **all six ruled in your own words, 2026-12-19**; F6 classified a preventive correction |
 | **Gap Account** | §4, G1–G6 | ⚠️ needs your sign-off on what you are claiming not to know 👤 |
 
 ### A5. Packet integrity and the decision — 15 points
@@ -76,7 +85,7 @@ written until attempt 2 lands.
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — 450 links, 0 broken | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **471 links, 0 broken**; 62 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | no `SIGNOFF.md` exists | ❌ 👤 |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ⚠️ needs the update in item 7 |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) | ❌ 👤 the decision is yours |
@@ -101,7 +110,7 @@ written until attempt 2 lands.
 | friction and response, not invented | same | 👤 |
 | human and AI contributions | same + [`SOURCES.md`](../SOURCES.md) | ⚠️ |
 | learning and uncertainty | same | 👤 |
-| traceable to commits, prompts, tests | dated entries; 37 commits | ⚠️ |
+| traceable to commits, prompts, tests | dated entries; **44 commits** | ⚠️ |
 
 **Claude must not write these.** An earlier attempt to draft first-person entries in Ashwin's
 voice was blocked, correctly, and is recorded in `SOURCES.md`.
@@ -113,12 +122,12 @@ voice was blocked, correctly, and is recorded in `SOURCES.md`.
 | Criterion | Evidence | Status |
 |---|---|---|
 | correct location | `fall-2026/ashwin-t/final-project/` | ✅ |
-| complete, organised; caches omitted | 1,125 tracked files; **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
+| complete, organised; caches omitted | **1,171 tracked files**; **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
 | usable README | [`README.md`](../README.md) | ⚠️ gate walkthrough uses the failed `demo-integration` run — see item 2 |
-| identifiable submitted revision, **pushed** | **37 commits local, 0 pushed** | ❌ 👤 push is yours to authorise |
+| identifiable submitted revision, **pushed** | **44 commits local, 0 pushed** | ❌ 👤 push is yours to authorise |
 | Canvas names the exact commit + run instructions | not yet submitted | ❌ 👤 |
 | recording link, filename, checksum | no recording | ❌ 👤 |
-| no credentials, restricted data, private conversations | `git grep` finds **no email address, no credential, no token** | ✅ |
+| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,171 tracked files. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
 | machine-specific paths | deliberate per C-017.3; `presentation/` copies are clean | ✅ see below |
 
 **The absolute-path finding, corrected.** My first reading of this called it an open issue. It
@@ -151,8 +160,8 @@ where this project stands:
 
 | What reviewers compare | Where it is strong | Where it is weak |
 |---|---|---|
-| specificity and contribution | 22 numbered contract changes, each with the rejected alternative | — |
-| execution and evidence | 962 tests, a live 7B model, a human scoring pass, a freeze that verifies | n = 11 dev, no variance, single rater |
+| specificity and contribution | **24** numbered contract changes, each with the rejected alternative | — |
+| execution and evidence | **1,008** tests, a live 7B model, a human scoring pass, a freeze that verifies, **a held-out run after that freeze with the failed first attempt preserved** | n = 11 dev + 7 held-out, no variance, single rater |
 | understanding and judgment | the three numbers never merged; the citation ladder | the agent's diagnosis accuracy is low and is reported as such |
 | refinement and communication | ten linked documents, 0 broken links, a console | no recording yet |
 | honesty about verification | the withdrawn latency claim, the preserved failed attempt, the corrected audit note | — |
@@ -169,25 +178,68 @@ where this project stands:
 | able to explain any line | 👤 yours |
 | `SOURCES.md` names what Claude contributed | ⚠️ needs the item-7 update |
 | third-party licences | ⚠️ Python is stdlib-only; the web app has npm dependencies that are not yet listed |
+| **frontend/backend integration** | ⚠️ see §G — four defects found and fixed on 2026-12-19, one class still unguarded |
 
 ---
 
-## F. What is left, in order
+## F. Frontend and backend integration — the findings you raised
+
+These are not rubric line items of their own; they feed A1 (a working system), A5 (packet
+integrity) and A6 (a README that survives a stranger). Every one of them is a case where two
+components each passed their own tests and failed when connected — the same shape as audit
+finding F2, which is why they are collected here rather than scattered.
+
+| # | Finding | How it was found | State |
+|---|---|---|---|
+| I1 | **The API chose which evaluation report to show by file modification time.** A corrected companion is always newer than the frozen original, so the console would have shown a corrected report labelled as the frozen one — silently, and in exactly the place the project's whole claim rests. | Ashwin, reviewing the C-023 correction | **Fixed.** [`api/reader.py`](../api/reader.py) now chooses the original **by rule, never by date**, and says so in the `chosen_because` field it returns. |
+| I2 | **The frontend had no way to tell a frozen report from a corrected one.** Both were just rows. | same review | **Fixed.** [`web/src/pages/Evaluation.tsx`](../web/src/pages/Evaluation.tsx) derives `frozenReports` and `correctedCompanion` separately and renders an amber `correction-notice` banner: *"You are reading the frozen report, not the corrected one."* Pinned by a Playwright test, *the frozen report and its corrected companion are never confused*. |
+| I3 | **`results/heldout-2-sleep-audit.json` was being served as a "frozen harness report."** The reader globbed `results/*.json` and trusted the directory. | caught while fixing I1 | **Fixed.** A row is a report only if it carries `harness_version`. |
+| I4 | **The running API server kept serving stale code after `api/reader.py` changed.** The e2e suite saw `chosen_is_corrected: undefined` against source that plainly set it. | the e2e failure itself | **Fixed for this machine** (server restarted) and **it is a stranger-run hazard**: the README must say the API has no reload. Not yet written into the README — see §H. |
+| I5 | **Vite binds IPv6 `localhost` only.** `curl 127.0.0.1:5173` returns `000` while `curl localhost:5173` returns `200`. | the first health check | **Understood, not a defect.** It will read as a broken install to a stranger who tries the dotted address. Belongs in the README's troubleshooting line — see §H. |
+
+**What is still unguarded.** I1 through I3 are each pinned by a test now (6 API tests in
+`ACorrectedReportIsNeverShownAsTheFrozenOne`, 1 Playwright test). I4 and I5 are *operational*
+integration facts with no test that can catch them, because no test starts the servers the way a
+stranger would. The clean-clone run in §H item 4 is the only thing that would.
+
+---
+
+## G. What is left, in order
 
 | # | Item | Owner |
 |---|---|---|
-| F1 | attempt 2 finishes; report held-out separately from dev | Claude |
-| F2 | verify the five deliberate failure cases individually | Claude (2 of 5 blocked on F1) |
-| F3 | replace the `demo-integration` walkthrough with a verified one | Claude |
-| F4 | clean-clone verification into a temp directory | Claude |
-| F5 | reconcile README + ten packet docs with the implementation | Claude |
-| F6 | "what changed since the October pitch and why" | Claude drafts facts, 👤 you own the reasons |
-| F7 | `SOURCES.md`: contribution boundaries, licences | Claude |
-| F8 | packaging checklist, five-minute demo plan, stranger-run instructions | Claude |
-| F9 | **F4, F5, F6 audit rulings** | 👤 |
-| F10 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
-| F11 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
-| F12 | **ship / narrow / defer / stop** | 👤 |
-| F13 | **the recording** | 👤 |
-| F14 | **the stranger run** | 👤 |
-| F15 | **push, and the Canvas submission with the commit hash** | 👤 |
+| G1 | verify the five deliberate failure cases individually — expected, observed, evidence | Claude |
+| G2 | replace the `demo-integration` walkthrough in `README.md` with a verified one | Claude |
+| G3 | reconcile README + the ten packet docs with the implementation | Claude |
+| G4 | clean-clone verification into a temp directory, including I4 and I5 above | Claude |
+| G5 | "what changed since the October pitch and why" | Claude drafts facts, 👤 you own the reasons |
+| G6 | `SOURCES.md`: contribution boundaries, npm licences | Claude |
+| G7 | packaging checklist, five-minute demo plan, stranger-run instructions | Claude |
+| G8 | **held-out claim support — 11 claims, pass 1, ground truth closed** | 👤 in progress |
+| G9 | **held-out diagnosis verdicts — 5 awaiting you** (4 in A, 1 in B) | 👤 after G8 |
+| G10 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
+| G11 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
+| G12 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
+| G13 | **ship / narrow / defer / stop** | 👤 |
+| G14 | **the recording** | 👤 |
+| G15 | **the stranger run** | 👤 |
+| G16 | **push, and the Canvas submission with the commit hash** | 👤 |
+
+---
+
+## H. Points at risk, honestly
+
+| Band | Points | At risk | Why |
+|---|---|---|---|
+| A1 working system | 40 | low | everything demonstrable except fresh-clone on another machine |
+| A2 evaluation | 30 | low–medium | held-out ran clean; the per-case failure write-up (G1) and the two human passes (G8, G9) are the remainder |
+| A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
+| A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (G10) left |
+| A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist and the ship/narrow/defer/stop decision is unmade — both yours |
+| A6 demo + stranger run | 15 | **high** | neither the recording nor the stranger run exists |
+| B Frictional | 25 | **high** | two sections pending in your voice; Claude must not write them |
+| C GitHub posting | 25 | **high** | nothing is pushed |
+| D Relative quartile | 50 | n/a | instructor's judgment |
+
+The three Claude-owned items that move the most: **G1** (A2), **G2/G3** (A5 and C), **G4** (A6
+and A1). Everything in the high-risk rows above is 👤 and cannot be done for you.

@@ -1,0 +1,62 @@
+{
+  "label_file_version": "1",
+  "run_id": "held2-stale-cache-03-a1",
+  "scenario_id": "stale-cache-03",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "400 Bad Request errors occurred after the logging starter update.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0002",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 2
+          },
+          "content": "{\"ts\": \"2026-11-09T08:30:10Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"GET /api/v1/catalog/SKU-3317 400\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/catalog/{sku}\", \"http.status\": 400, \"duration_ms\": 23, \"trace_id\": \"bf3c425decb3bf44\"}}"
+        },
+        {
+          "evidence_id": "ev-0003",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 3
+          },
+          "content": "{\"ts\": \"2026-11-09T08:30:12Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0004",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 4
+          },
+          "content": "{\"ts\": \"2026-11-09T08:30:20Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "Validation failure in request body after logging starter update",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}
