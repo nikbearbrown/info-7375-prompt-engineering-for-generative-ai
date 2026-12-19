@@ -13,8 +13,14 @@ after `Label (keep or skip):` and `Reason:` under each posting.
 - You can send your labels in the chat instead. Claude will then copy them in
   word for word and add a note saying it did.
 
-Labelled by:
-Date labelled:
+Labelled by: Siddi Kommuri
+Date labelled: 2026-12-19
+
+*These labels and reasons were given by Siddi in the chat at 18:21:28 ET on
+2026-12-19 and copied in by Claude word for word. The original message is
+D10 in `DECISIONS.md`. Siddi's basis: "I've based my decisions on Jordan's
+experience, qualifications, preferred locations and actual job
+responsibilities, assuming each posting is open."*
 
 ---
 
@@ -28,8 +34,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). Our team fore
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The forecasting, classification and experimentation responsibilities align with Jordan's interests, and the experience requirements are suitable.
 
 ---
 
@@ -119,8 +125,8 @@ Preferred qualifications
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: The role requires five or more years of production ML experience, technical leadership and mentoring responsibilities beyond Jordan's current experience.
 
 ---
 
@@ -134,8 +140,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The role matches Jordan's educational background and ML interests. It accepts substantial project experience and provides mentorship.
 
 ---
 
@@ -191,8 +197,8 @@ Preferred qualifications
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: Although the technical responsibilities are relevant, the five-year experience requirement and specialized transaction data knowledge exceed Jordan's qualifications.
 
 ---
 
@@ -206,8 +212,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: The role primarily involves teaching and grading assignments, which falls outside Jordan's career objectives.
 
 ---
 
@@ -221,8 +227,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The machine learning responsibilities, Python requirements, Boston location and experience range make this a suitable opportunity.
 
 ---
 
@@ -288,8 +294,8 @@ Preferred qualifications
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: Although the analytical responsibilities are relevant, the minimum three years of experience and emphasis on sales operations make it a weaker fit for Jordan.
 
 ---
 
@@ -303,8 +309,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: Despite the Data Engineer title, the actual responsibilities involve hardware installation and data center maintenance.
 
 ---
 
@@ -318,8 +324,8 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Skip
+Reason: The entry-level title is misleading. The role requires a PhD, six years of postdoctoral industry experience and research leadership.
 
 ---
 
@@ -333,7 +339,7 @@ SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll d
 
 </details>
 
-Label (keep or skip): 
-Reason: 
+Label (keep or skip): Keep
+Reason: The SQL, Python and Tableau responsibilities align with Jordan's interests, and the location and experience requirements are suitable.
 
 ---

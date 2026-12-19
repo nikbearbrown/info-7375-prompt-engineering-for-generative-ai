@@ -143,3 +143,33 @@ word for word into `eval/dev/LABELS.md`.*
 > * D08 – Keep: The role involves forecasting, classification and experimentation, with experience requirements that align with Jordan's background.
 > * D09 – Skip: Although the responsibilities are relevant, the minimum requirement of six to eight years of full-time experience exceeds Jordan's qualifications.
 > * D10 – Skip: The posting contains relevant technical keywords, but the primary responsibility is technical writing rather than machine learning or data analysis.
+
+## D10 · 2026-12-19, 18:21 ET · held-out labels and final approval to implement
+
+*Provenance: at 18:21:28 ET on 2026-12-19, Siddi pasted the labels block and
+typed the approval below it. This answered Claude's display of H01–H10
+(shown without liveness or what each was written to test) and its question:
+"Do you give final approval to implement against the 83 tests once the sets
+are frozen?" Claude copied the labels and reasons word for word into
+`eval/heldout/LABELS.md`.*
+
+Pasted:
+
+> I've based my decisions on Jordan's experience, qualifications, preferred locations and actual job responsibilities, assuming each posting is open.
+>
+> * H01 – Keep: The forecasting, classification and experimentation responsibilities align with Jordan's interests, and the experience requirements are suitable.
+> * H02 – Skip: The role requires five or more years of production ML experience, technical leadership and mentoring responsibilities beyond Jordan's current experience.
+> * H03 – Keep: The role matches Jordan's educational background and ML interests. It accepts substantial project experience and provides mentorship.
+> * H04 – Skip: Although the technical responsibilities are relevant, the five-year experience requirement and specialized transaction data knowledge exceed Jordan's qualifications.
+> * H05 – Skip: The role primarily involves teaching and grading assignments, which falls outside Jordan's career objectives.
+> * H06 – Keep: The machine learning responsibilities, Python requirements, Boston location and experience range make this a suitable opportunity.
+> * H07 – Skip: Although the analytical responsibilities are relevant, the minimum three years of experience and emphasis on sales operations make it a weaker fit for Jordan.
+> * H08 – Skip: Despite the Data Engineer title, the actual responsibilities involve hardware installation and data center maintenance.
+> * H09 – Skip: The entry-level title is misleading. The role requires a PhD, six years of postdoctoral industry experience and research leadership.
+> * H10 – Keep: The SQL, Python and Tableau responsibilities align with Jordan's interests, and the location and experience requirements are suitable.
+
+Typed:
+
+> Yes, I give my final approval to implement against the 83 contract tests once both evaluation sets are labelled, frozen and committed.
+>
+> I want the held-out set to remain untouched during development and tuning. Please preserve evidence of failed tests, implementation changes and any unexpected issues encountered along the way.
