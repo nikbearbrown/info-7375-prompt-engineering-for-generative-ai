@@ -109,8 +109,8 @@ func requireKind(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	if err := exec.CommandContext(ctx, "kubectl", "--context", "kind-kind", "get", "--raw", "/readyz").Run(); err != nil {
-		t.Skipf("no kind cluster (context kind-kind): %v", err)
+	if err := exec.CommandContext(ctx, "kubectl", "--context", KubeContext, "get", "--raw", "/readyz").Run(); err != nil {
+		t.Skipf("no kind cluster (context %s): %v", KubeContext, err)
 	}
 }
 
@@ -154,7 +154,7 @@ func TestKindLifecycle(t *testing.T) {
 	if r.Stdout != "hi\n" || r.ExitCode != 0 {
 		t.Errorf("echo hi: stdout=%q exit=%d stderr=%q", r.Stdout, r.ExitCode, r.Stderr)
 	}
-	want := []string{"kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "exec", k.PodName(), "--", "echo", "hi"}
+	want := []string{"kubectl", "--context", KubeContext, "-n", "apg-sandbox", "exec", k.PodName(), "--", "echo", "hi"}
 	if !slices.Equal(r.Args, want) {
 		t.Errorf("Args = %q, want %q", r.Args, want)
 	}

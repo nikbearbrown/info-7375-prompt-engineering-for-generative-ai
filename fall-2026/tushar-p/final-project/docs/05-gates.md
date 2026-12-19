@@ -1,7 +1,7 @@
 # 05 — Gates
 
 Drafted by Claude Code, reviewed by Tushar
-Date: Dec 11, 2026
+Date: Dec 11, 2026; updated Dec 17, 2026 (T7.6 link check)
 
 This project has two kinds of gate:
 - **The run gate:** the human approval that every change must pass before it leaves the sandbox.
@@ -121,7 +121,7 @@ These two traces record `interactive: true`, the same as the human-answered ones
 
 - **Symlinks and file modes** travel as notes or not at all. A symlink becomes one line, and the executable bit is not in the patch ([docs/03](03-action-surface-map.md)).
 - **A late approval** fails the rebuild and is void. A pod older than its one-hour deadline (`activeDeadlineSeconds: 3600`, [internal/sandbox/kind.go](../internal/sandbox/kind.go)) is gone. Not tried in a real run.
-- **No real run approved a diff after a deferral.** `pending.patch` files are for later review, and no `apg` command applies them. One was applied by hand, outside the sandbox (see "Pending patches" below).
+- **No real run approved a diff after a deferral.** `pending.patch` files are for later review, and no `apg` command applies them. One was applied by hand, outside the sandbox (see "Pending patches" above).
 
 ## The build gates
 

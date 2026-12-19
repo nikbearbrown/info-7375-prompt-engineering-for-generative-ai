@@ -1,7 +1,7 @@
 # 01 — Brief
 
 Drafted by Claude Code, reviewed by Tushar
-Date: Nov 3, 2026; updated Dec 11, 2026 (one sentence, D38)
+Date: Nov 3, 2026; updated Dec 11, 2026 (one sentence, D38) and Dec 17, 2026 (one sentence, T7.6)
 
 Adapted from the pitch's `PROJECT-BRIEF.md` (course repo, `fall-2026/tushar-p/final-project-film/`) and the current decisions in `PLAN.md`. Written before the build (Nov 3, 2026) as the plan; everything below describes what the project was going to do. What was built and run is in [docs/07-evidence.md](07-evidence.md) and [docs/08-artifact.md](08-artifact.md).
 
@@ -19,6 +19,8 @@ Tools that cover one piece already exist (E2B for sandboxes, Langfuse for traces
 
 Tushar Patel, as the INFO7375 final project. Tushar owns the task contracts and checks, the policy, stop and gate rules and their tests, the dev/held-out split, the premortem choice, FRICTIONAL.md, and sign-off. Claude Code builds the code and drafts the packet docs for Tushar's review (D14, D17).
 
+What the system must never do, and how each rule is enforced, tested and shown in a run, is in [docs/03, "What it must never do"](03-action-surface-map.md#what-it-must-never-do).
+
 ## Who is affected
 
 - **Tushar:** builds, runs, and answers for every claim.
@@ -29,7 +31,7 @@ Tushar Patel, as the INFO7375 final project. Tushar owns the task contracts and 
 
 ## What success looks like
 
-Each item is a "Done when" line in `PLAN.md`; none has happened yet.
+Each item is a "Done when" line in `PLAN.md`; none had happened when this was written (Nov 3, 2026).
 
 - `apg run 001` will print one result line (task, PASS/FAIL, steps, exit reason) and write `traces/<run_id>.json` listing every step.
 - Denied tool calls will appear in the trace and never execute.
