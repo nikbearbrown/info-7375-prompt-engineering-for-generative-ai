@@ -84,19 +84,41 @@ contract's UTC-with-Z requirement.
 
 ## 3. Failed cases
 
-**The evaluation has not been run against a live model.** The agent's decision step currently replays
-`evidence/transcripts/stale-cache-01.json`, which is **hand-written, not a recording of a model**; the
-file says so in its own `note` field. Eighteen scenarios scored against one hand-written script would
-measure the script, not the agent. No accuracy number is reported anywhere in this packet, and
-`eval/harness.py` has a test that fails the build if a headline percentage appears in its output.
+**~~The evaluation has not been run against a live model.~~** *Overtaken by events, 2026-12-19. The
+original paragraph is kept below because it was true when written and the Gap Account is worthless if
+it is quietly updated to flatter the project.*
+
+> *Written 2026-12-16:* The evaluation has not been run against a live model. The agent's decision
+> step currently replays `evidence/transcripts/stale-cache-01.json`, which is **hand-written, not a
+> recording of a model**; the file says so in its own `note` field. Eighteen scenarios scored against
+> one hand-written script would measure the script, not the agent. No accuracy number is reported
+> anywhere in this packet, and `eval/harness.py` has a test that fails the build if a headline
+> percentage appears in its output.
+
+**As of 2026-12-19:** every development scenario has been run against `qwen2.5:7b` through ollama, in
+both experiment arms, and the results are in [../eval/DEV-RESULTS.md](../eval/DEV-RESULTS.md). The
+replay transcript is still the offline default and is still hand-written; it is no longer what the
+reported numbers come from. Accuracy **is** now reported — as counts per arm, never as a single
+figure, and the test that fails the build on a headline percentage still passes. The held-out seven
+were run after the freeze; the first attempt was lost to system sleep and is preserved and reported
+alongside the second ([../eval/HELD-OUT-ATTEMPT-1.md](../eval/HELD-OUT-ATTEMPT-1.md)).
 
 **Large parts of the service have never run.** The Docker daemon was down on the build machine and
 there is no Redis on it. Every Redis path — cache hit, fill, invalidate — and the worker role have never
 executed. [service/README.md](../service/README.md) carries a verified / not-verified table.
 
-**No human has yet approved or refused a real proposal.** One `gate show` is recorded in
-`evidence/approvals/gate-log.jsonl`. A fixture approval was exercised interactively but against test
-data, not a real investigation.
+**~~No human has yet approved or refused a real proposal.~~** *Overtaken by events, 2026-12-18.*
+
+> *Written 2026-12-16:* No human has yet approved or refused a real proposal. One `gate show` is
+> recorded in `evidence/approvals/gate-log.jsonl`. A fixture approval was exercised interactively but
+> against test data, not a real investigation.
+
+**As of 2026-12-18:** Ashwin completed a live gate sequence himself on a real investigation.
+`evidence/approvals/gate-log.jsonl` now holds 13 `show`, 1 `approve` and 9 `refused` entries. The
+approval on `dev-stale-cache-01-live-06` was granted, the world was then changed underneath it, and
+release was refused `fingerprint_changed` and then `approval_spent` — the second refusal standing even
+after the original evidence was restored. That sequence is the project's central claim exercised by a
+person rather than by a test, and it is the one failed case in this section that has genuinely closed.
 
 ## 4. Gap Account — what a reviewer of this kind could never reach
 
@@ -111,8 +133,16 @@ contract that is wrong but *self-consistent* would have passed every review here
 **G2 — Whether the diagnoses are any good.** Every check in this project verifies that a citation
 resolves, never that the evidence supports the conclusion. That split is deliberate and is the project's
 central claim, but it means no automated part of this system can tell a good diagnosis from a confident
-wrong one. Only the human scoring pass against [eval/RUBRIC.md](../eval/RUBRIC.md) can, and it has not
-been run.
+wrong one. Only the human scoring pass against [eval/RUBRIC.md](../eval/RUBRIC.md) can.
+
+*Updated 2026-12-19: the closing words of this item used to be "and it has not been run." It has now.
+Ashwin scored 24 claims against the rubric and 21 diagnoses against ground truth, in two separate
+passes, with the ground truth hidden during the first. The gap it describes is unchanged — the system
+still cannot do this for itself, and the scoring is a single rater with no inter-rater agreement, which
+is recorded as its own limitation in [../eval/DEV-RESULTS.md](../eval/DEV-RESULTS.md). What changed is
+that the number exists: 18 of 18 citations verified in experiment A, and 5 of those 18 claims judged
+unsupported. A machine check that passes 18 of 18 and a human who finds 5 of them unsupported is this
+item made concrete.*
 
 **G3 — Shared blind spots.** Reviewers drawn from one model share its habits. Three of the six findings
 above (F2, F3, F4) are of one kind — *a success report that was not earned* — and all three were found

@@ -1,0 +1,34 @@
+########## held-out attempt 2 ##########
+Sat Dec 19 11:50:37 EST 2026
+gate 1 ok: freeze-1-2026-12-18 verified
+gate 2 ok: all 74 attempt-1 files unchanged
+Held-out rerun preflight
+scenario used for live checks: bad-config-deploy-01 (development split)
+
+the freeze
+  [ok] frozen files unchanged             result produced now is comparable with one produced then.
+
+power and sleep -- this is what attempt 1 got wrong
+  [ok] connected to AC power              AC Power, 97%
+  [ok] lid open                           open
+  [ok] sleep settings read                disablesleep=0 (AC + lid open is enough)
+
+the model
+  [ok] ollama reachable                   1 model(s)
+  [ok] qwen2.5:7b present                 qwen2.5:7b
+
+disk
+  [ok] free space                         94.1 GB
+
+live calls through the frozen adapter (both context lengths)
+  [ok] num_ctx 8192                       2.8 s (development median was 26.1 s)
+  [ok] num_ctx 32768                      3.5 s (development median was 26.1 s)
+
+READY. 9 checks passed.
+Keep the lid open and the power connected until the runner prints DONE.
+gate 3 ok: preflight passed
+gate 4 ok: no attempt-2 output exists yet
+started_at 2026-12-19T16:50:44Z
+scenarios: bad-config-deploy-03 exhausted-connection-pool-03 gc-pause-02 queue-backlog-02 slow-query-02 slow-query-03 stale-cache-03
+
+=== A / agent     (full bundle, the development defaults)
