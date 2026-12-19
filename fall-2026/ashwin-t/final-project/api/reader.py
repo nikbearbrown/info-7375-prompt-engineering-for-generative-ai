@@ -1125,11 +1125,41 @@ def approvals(root: Any = None) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def evaluation(root: Any = None) -> Dict[str, Any]:
-    """The frozen harness reports in ``results/``, or honest absence.
+def _harness_report(body: Any) -> bool:
+    """Check the report fields consumed by the console before indexing a file."""
+    if not isinstance(body, dict) or body.get("split") not in ("dev", "held-out"):
+        return False
+    if body.get("experiment") not in ("A", "B"):
+        return False
+    if not all(isinstance(body.get(k), str) and body[k] for k in ("harness_version", "rubric_version")):
+        return False
+    if type(body.get("reportable_as_clean")) is not bool or not isinstance(body.get("freeze"), dict) or not isinstance(body.get("arms"), dict):
+        return False
+    if "correction" in body and not isinstance(body["correction"], dict):
+        return False
+    for key in ("problems", "caveats"):
+        if not isinstance(body.get(key), list) or any(not isinstance(x, str) for x in body[key]):
+            return False
+    for name in ("agent", "baseline"):
+        arm = body["arms"].get(name)
+        if not isinstance(arm, dict) or not isinstance(arm.get("diagnosis"), dict):
+            return False
+        if not all(type(arm.get(k)) is int and arm[k] >= 0 for k in ("runs_found", "scenarios_in_set")):
+            return False
+        if not all(type(n) is int and n >= 0 for n in arm["diagnosis"].values()):
+            return False
+        if not {"correct", "incorrect", "unscored", "no_answer"} <= arm["diagnosis"].keys():
+            return False
+    agent = body["arms"]["agent"]
+    return all(isinstance(agent.get(k), dict) and type(agent[k].get(field)) is int
+               for k, field in (("claim_support", "unscored"), ("citation_validity", "verified")))
 
-    There is more than one now -- one per experiment -- and WHICH ONE the
-    console shows is a question with a wrong answer.  This used to take
+
+def evaluation(root: Any = None) -> Dict[str, Any]:
+    """Every harness report in ``results/``, or honest absence.
+
+    There is more than one now -- one per experiment per split -- and WHICH ONE
+    the console shows first is a question with a wrong answer.  This once took
     ``sorted(...)[-1]``, so the arrival of ``dev-B.json`` beside ``dev-A.json``
     silently changed what the evaluation page was describing, on no better
     grounds than B sorting after A.  That is the exact rule ``eval/RUN-POLICY.md``
@@ -1137,10 +1167,9 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
     prefer one experimental result over another."  It is no better a reason
     here.
 
-    So every report is returned, each labelled with its experiment, and the
-    one rendered first is chosen with the basis stated in the payload.  A
-    client is free to show them all; what it may not do is show one and call
-    it "the" evaluation.
+    So every report is returned, each labelled with its split and experiment,
+    and the console carries a selector over all eight combinations.  What no
+    client may do is show one and call it "the" evaluation.
 
     CORRECTED COMPANIONS, and why modification time alone is not a rule.
     C-023 added ``results/<name>-corrected.json`` beside each frozen report:
@@ -1152,11 +1181,18 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
     the two-file arrangement exists to prevent.  Ashwin caught that on
     2026-12-19 before it shipped.
 
-    The rule now: ``report`` is never a corrected companion.  Corrections are
-    reachable, labelled ``corrected: true``, and linked from the report they
-    correct via ``corrected_by`` / ``corrects``.  A client that wants the
-    corrected numbers must ask for them by name, which means a reader always
-    knows which of the two they are looking at.
+    The rule now: the default is the first ORIGINAL under a total order on
+    ``(split, experiment, corrected, file)`` -- deterministic, and derived from
+    no timestamp at all.  Corrections are reachable, labelled
+    ``corrected: true``, and linked both ways via ``corrected_by``/``corrects``.
+    A reader always knows which of the two they are looking at.
+
+    Each row also carries a ``summary``: the aggregate fields the console
+    renders, so a selector over eight reports does not ship eight whole
+    reports.  ``_harness_report`` decides what is a report at all -- by shape,
+    not by filename, because ``results/`` also holds things that are not
+    harness output and labelling those "frozen harness report" would be a
+    small lie told by a dropdown.
     """
     base = os.path.join(_root(root), RESULTS_DIR)
     reports = []
@@ -1169,7 +1205,7 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
             # results/ also holds things that are not harness reports at all --
             # results/heldout-2-sleep-audit.json, for one. Labelling those
             # "frozen harness report" would be a small lie told by a dropdown.
-            if not body.get("harness_version"):
+            if not _harness_report(body):
                 continue
             is_corrected = bool(body.get("correction")) or name.endswith("-corrected.json")
             reports.append(
@@ -1202,12 +1238,7 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
         if row["corrected"] and row["corrects"] in by_file:
             by_file[row["corrects"]]["corrected_by"] = row["file"]
 
-    reports.sort(key=lambda row: row["modified_at"] or "", reverse=True)
-
-    # NEVER a corrected companion. See the docstring: a companion is always
-    # written after the thing it corrects, so modification time alone would
-    # pick it every time and the console would show a corrected report while
-    # calling it the frozen one.
+    reports.sort(key=lambda row: (row["split"], row["experiment"], row["corrected"], row["file"]))
     originals = [row for row in reports if not row["corrected"]]
     chosen = originals[0] if originals else None
     return {
@@ -1219,10 +1250,12 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
         "chosen_is_corrected": False if chosen else None,
         "chosen_corrected_by": chosen["corrected_by"] if chosen else None,
         "chosen_because": (
-            "most recently written of the %d FROZEN reports in %s (%d corrected "
-            "companion(s) excluded from this choice by rule, never by date: a "
-            "companion is always newer than what it corrects). Experiments are "
-            "scored separately and their numbers are never combined."
+            "first of the %d FROZEN reports in %s under a total order on "
+            "(split, experiment, corrected, file) -- by rule, never by date. "
+            "%d corrected companion(s) are excluded from this choice because a "
+            "companion is always newer than what it corrects. Splits and "
+            "experiments are scored separately and their numbers are never "
+            "combined."
             % (len(originals), RESULTS_DIR, len(reports) - len(originals))
             if chosen
             else None
@@ -1232,7 +1265,16 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
             for row in reports if row["corrected"]
         ],
         "reports": [
-            {k: v for k, v in row.items() if k != "report"} for row in reports
+            dict({k: v for k, v in row.items() if k != "report"},
+                 summary={**{key: row["report"][key] for key in (
+                     "split", "experiment", "harness_version", "rubric_version",
+                     "problems", "caveats", "reportable_as_clean")},
+                     "arms": {arm: {key: value for key, value in fields.items()
+                                    if key in ("runs_found", "scenarios_in_set", "diagnosis",
+                                               "reportable_as_clean", "model", "claim_support",
+                                               "citation_validity")}
+                              for arm, fields in row["report"]["arms"].items()}})
+            for row in reports
         ],
         "available": sorted(os.listdir(base)) if os.path.isdir(base) else [],
         "provenance": provenance.evaluation_provenance(
@@ -1255,7 +1297,7 @@ def overview(root: Any = None) -> Dict[str, Any]:
     stops: Dict[str, int] = {}
     for run in runs:
         stops[run.get("stop_reason")] = stops.get(run.get("stop_reason"), 0) + 1
-    evaluation_state = evaluation(root)["provenance"]["state"]
+    reports = evaluation(root)
     covered = {
         (run.get("selection") or {}).get("scenario_id")
         for run in runs
@@ -1316,48 +1358,66 @@ def overview(root: Any = None) -> Dict[str, Any]:
                 )
             ),
         },
-        "not_measured": _not_measured(root, evaluation_state),
+        "not_measured": _not_measured(root, reports),
     }
 
 
-def _not_measured(root: Any, evaluation_state: str) -> List[Dict[str, Any]]:
+def _not_measured(root: Any, reports: Dict[str, Any]) -> List[Dict[str, Any]]:
     """What this project does not know, given the same weight as what it does."""
-    labels_dir = os.path.join(_root(root), "eval", "labels")
-    scored = []
-    if os.path.isdir(labels_dir):
-        scored = [
-            n
-            for n in os.listdir(labels_dir)
-            if n.endswith(".json") and not n.startswith("TEMPLATE")
-        ]
-    baseline = os.path.isdir(os.path.join(_root(root), "results", "baseline"))
+    evaluation_state = reports["provenance"]["state"]
+    rows = reports["reports"]
+    held = [r for r in rows if r["split"] == "held-out" and not r["corrected"]]
+    completed = {r["experiment"] for r in held if all(
+        a["runs_found"] == a["scenarios_in_set"] > 0 for a in r["summary"]["arms"].values())}
+    # COVERAGE IS NOT A RESULT. A run folder for every scenario says the
+    # scenarios ran, nothing more: held-out experiment A's baseline arm has a
+    # record for all 7 and every one of them truncated. So a split is only
+    # "reported" when every arm also declares itself reportable as clean AND
+    # no human judgement is still outstanding on it. Otherwise "partial",
+    # which is the honest word for "it ran and you may not quote it yet".
+    clean = all(r["summary"]["reportable_as_clean"] for r in held)
+    pending_held = sum(
+        r["summary"]["arms"]["agent"][field]["unscored"]
+        for r in held for field in ("claim_support", "diagnosis")
+        if isinstance(r["summary"]["arms"]["agent"].get(field), dict)
+        and "unscored" in r["summary"]["arms"]["agent"][field]
+    )
+    if not held:
+        status = provenance.NOT_RUN
+    elif len(completed) == 2 and clean and not pending_held:
+        status = "reported"
+    else:
+        status = "partial"
+    current = [r["summary"] for r in rows if not r["corrected_by"]]
+    agents = [report["arms"]["agent"] for report in current]
+
+    def progress(field):
+        if not agents:
+            return provenance.NOT_RUN
+        pending = sum(a[field]["unscored"] for a in agents)
+        return "partial" if pending else "reported"
+
     return [
-        {
-            "what": "claim support",
-            "state": provenance.UNSCORED if not scored else "partial",
-            "detail": "%d label file(s) in eval/labels/. Claim support is scored by a "
-            "person against eval/RUBRIC.md and is never computed." % len(scored),
-        },
-        {
-            "what": "diagnosis accuracy",
-            "state": provenance.UNSCORED if not scored else "partial",
-            "detail": "Scored by a person against the catalogue's true_cause. "
-            "Unscored is not a pass.",
-        },
-        {
-            "what": "baseline arm",
-            "state": "reported" if baseline else provenance.NOT_RUN,
-            "detail": "results/baseline/ does not exist, so the comparison has one arm."
-            if not baseline
-            else "results/baseline/ is present. Experiment A's baseline was "
-            "truncated on all 11 runs, so its comparison does not hold; "
-            "experiment B's does. See eval/DEV-RESULTS.md.",
-        },
-        {
-            "what": "held-out evaluation",
-            "state": provenance.NOT_RUN,
-            "detail": "7 held-out scenarios, to be run only after the freeze.",
-        },
+        {"what": "claim support", "state": progress("claim_support"),
+         "detail": "Judged by a person against eval/RUBRIC.md and NEVER computed by "
+                   "the harness. %d claim(s) still carry no human label; unscored is "
+                   "not a pass. See Evaluation, per split."
+                   % sum(a["claim_support"]["unscored"] for a in agents)},
+        {"what": "diagnosis accuracy", "state": progress("diagnosis"),
+         "detail": "Judged by a person against the catalogue's true_cause, in a "
+                   "second pass after claim support. The harness grades only "
+                   "abstentions, mechanically. %d verdict(s) outstanding; unscored "
+                   "is not a pass."
+                   % sum(a["diagnosis"]["unscored"] for a in agents)},
+        {"what": "baseline arm", "state": "reported" if current else provenance.NOT_RUN,
+         "detail": "Present in every report, and present is not sound: experiment A's "
+                   "baseline truncated on all 11 dev runs and all 7 held-out runs at "
+                   "the 8192-token ceiling, so its comparison does not hold. "
+                   "Experiment B's does. See eval/DEV-RESULTS.md."},
+        {"what": "held-out evaluation", "state": status,
+         "detail": "%d of 2 experiments have a record for every scenario in both arms. "
+                   "Coverage is not a result: it does not imply a clean comparison or "
+                   "a completed human pass." % len(completed)},
         {
             "what": "evaluation report",
             "state": evaluation_state,

@@ -157,7 +157,7 @@ export function Overview() {
         <section>
           <SectionHead
             title="Not measured"
-            note="Given the same space as the figures above, because a reader who skims only the numbers would otherwise leave with the wrong impression."
+            note="Given the same space as the figures above, because a reader who skims only the numbers would otherwise leave with the wrong impression. Coverage is listed here too: a run folder for every scenario is not a result."
             right={<Badge tone="mismatch">{data.not_measured.length}</Badge>}
           />
           <div className="grid gap-3 md:grid-cols-2">

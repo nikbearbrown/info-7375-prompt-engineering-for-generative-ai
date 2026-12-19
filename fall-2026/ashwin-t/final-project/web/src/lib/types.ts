@@ -483,6 +483,11 @@ export interface EvaluationPayload {
  * the two must never be shown as if they were the same thing.
  */
 export interface EvaluationReportRow {
+  summary: Pick<NonNullable<EvaluationPayload["report"]>,
+    "experiment" | "split" | "harness_version" | "rubric_version" | "caveats" | "problems" | "reportable_as_clean"
+  > & { arms: Record<string, Pick<NonNullable<EvaluationPayload["report"]>["arms"][string],
+    "citation_validity" | "claim_support" | "diagnosis" | "runs_found" | "scenarios_in_set"> &
+    { model?: { live_model_calls?: number }; reportable_as_clean?: boolean }> };
   file: string;
   experiment: string | null;
   split: string | null;

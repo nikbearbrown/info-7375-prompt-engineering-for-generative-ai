@@ -18,9 +18,10 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: process.env.TRACECASE_UI ?? "http://localhost:5173",
     // Use the Chrome already on this machine rather than downloading one.
-    channel: "chrome",
+    channel: process.env.TRACECASE_BROWSER_PATH ? undefined : "chrome",
+    launchOptions: { executablePath: process.env.TRACECASE_BROWSER_PATH },
     colorScheme: "dark",
     screenshot: "off",
   },

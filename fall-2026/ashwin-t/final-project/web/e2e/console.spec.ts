@@ -186,7 +186,7 @@ test.describe("investigation detail", () => {
     // reads plant.json and history.jsonl from disk, so it follows the run
     // folder rather than a state hard-coded when the demo was written.
     const data = await (
-      await page.request.get(`http://127.0.0.1:8787/api/runs/${LIVE}/controlled-failure`)
+      await page.request.get(`/api/runs/${LIVE}/controlled-failure`)
     ).json();
     expect(data.planted).toBe(false);
     expect(data.history.map((h: { event: string }) => h.event)).toEqual([
@@ -289,9 +289,10 @@ test.describe("overview", () => {
     await page.setViewportSize({ width: 1440, height: 980 });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Not measured" })).toBeVisible();
-    // UNSCORED is rendered as a state, never as a number.
-    await expect(page.getByText("UNSCORED").first()).toBeVisible();
     await expect(page.getByText("baseline arm")).toBeVisible();
+    // Coverage is reported here too, and must never be phrased as a result.
+    await expect(page.getByText(/of 2 experiments have a record/)).toBeVisible();
+    await expect(page.getByText(/Coverage is not a result/)).toBeVisible();
   });
 });
 
@@ -402,7 +403,7 @@ test.describe("evaluation", () => {
     await page.goto("/evaluation");
 
     const data = await (
-      await page.request.get("http://127.0.0.1:8787/api/evaluation")
+      await page.request.get("/api/evaluation")
     ).json();
     expect(data.reports.length).toBeGreaterThan(1);
     expect(data.chosen_experiment).toBeTruthy();
@@ -421,7 +422,7 @@ test.describe("evaluation", () => {
     await page.goto("/evaluation");
 
     const data = await (
-      await page.request.get("http://127.0.0.1:8787/api/evaluation")
+      await page.request.get("/api/evaluation")
     ).json();
     const agent = data.report?.arms?.agent;
     const claimsUnscored = Number(agent?.claim_support?.unscored ?? 0);
@@ -444,12 +445,12 @@ test.describe("evaluation", () => {
     // person has not judged this yet and still could" -- false here, and it
     // made a finished scoring pass look abandoned.
     const data = await (
-      await page.request.get("http://127.0.0.1:8787/api/evaluation")
+      await page.request.get("/api/evaluation")
     ).json();
     for (const report of data.reports ?? []) {
       for (const armName of ["agent", "baseline"]) {
-        const arm = report?.report?.arms?.[armName] ?? report?.arms?.[armName];
-        if (!arm?.diagnosis) continue;
+        const arm = report.summary.arms[armName];
+        expect(arm.diagnosis).toBeDefined();
         const d = arm.diagnosis;
         const buckets =
           (d.correct ?? 0) +
@@ -513,7 +514,7 @@ test.describe("genuine gate activity is counted apart from test contamination", 
   });
 
   test("the headline refusal figure is smaller than the raw total", async ({ page }) => {
-    const log = await (await page.request.get("http://127.0.0.1:8787/api/gate-log")).json();
+    const log = await (await page.request.get("/api/gate-log")).json();
     expect(log.refusals_flagged).toBeGreaterThan(0);
     expect(log.refusals_genuine).toBeLessThan(
       log.refusals_genuine + log.refusals_flagged,
@@ -561,7 +562,7 @@ test.describe("genuine gate activity is counted apart from test contamination", 
 test.describe("restored evidence is not restored authorization", () => {
   test("the payload reports evidence and standing as separate facts", async ({ page }) => {
     const data = await (
-      await page.request.get("http://127.0.0.1:8787/api/approvals")
+      await page.request.get("/api/approvals")
     ).json();
     const restored = data.approvals.filter(
       (a: { restored_after_spend: boolean }) => a.restored_after_spend,
@@ -618,7 +619,7 @@ test("the frozen report and its corrected companion are never confused", async (
   // companion is always newer than what it corrects, so a most-recently-written
   // rule would have rendered corrections under the frozen report's name.
   const payload = await page
-    .request.get("http://127.0.0.1:8787/api/evaluation")
+    .request.get("/api/evaluation")
     .then((r) => r.json());
 
   if (!payload.chosen_file) test.skip();
@@ -643,4 +644,94 @@ test("the frozen report and its corrected companion are never confused", async (
   if (body.includes("-corrected.json")) {
     expect(body).toContain("corrected");
   }
+});
+
+// ---------------------------------------------------------------------------
+// The report selector. Added by an independent review on 2026-12-19, which
+// verified all eight combinations by hand but shipped no test for them. Eight
+// reports behind one dropdown is exactly the arrangement where a silent
+// mis-selection goes unnoticed, so the combinations are pinned here.
+// ---------------------------------------------------------------------------
+
+test.describe("the evaluation selector reaches every report and mislabels none", () => {
+  test("the API offers all eight: two splits x two experiments x frozen/corrected", async ({
+    page,
+  }) => {
+    const payload = await page.request.get("/api/evaluation").then((r) => r.json());
+    const combos = new Set(
+      payload.reports.map(
+        (r: { split: string; experiment: string; corrected: boolean }) =>
+          `${r.split}/${r.experiment}/${r.corrected}`,
+      ),
+    );
+    for (const split of ["dev", "held-out"]) {
+      for (const experiment of ["A", "B"]) {
+        for (const corrected of [false, true]) {
+          expect(combos).toContain(`${split}/${experiment}/${corrected}`);
+        }
+      }
+    }
+    expect(payload.reports).toHaveLength(8);
+  });
+
+  test("a file that is not a harness report is never offered as one", async ({ page }) => {
+    const payload = await page.request.get("/api/evaluation").then((r) => r.json());
+    const files = payload.reports.map((r: { file: string }) => r.file);
+    // results/ also holds results/heldout-2-sleep-audit.json, which has no
+    // harness_version, no arms and no split. A dropdown that listed it would
+    // be telling a small lie.
+    expect(files.some((f: string) => f.includes("sleep-audit"))).toBe(false);
+    expect(payload.available.some((f: string) => f.includes("sleep-audit"))).toBe(true);
+  });
+
+  test("every row carries the aggregates the page renders", async ({ page }) => {
+    const payload = await page.request.get("/api/evaluation").then((r) => r.json());
+    for (const row of payload.reports) {
+      expect(row.summary).toBeTruthy();
+      expect(row.summary.split).toBe(row.split);
+      expect(row.summary.experiment).toBe(row.experiment);
+      for (const arm of ["agent", "baseline"]) {
+        expect(row.summary.arms[arm].diagnosis).toBeDefined();
+        expect(typeof row.summary.arms[arm].runs_found).toBe("number");
+      }
+      expect(typeof row.summary.arms.agent.claim_support.unscored).toBe("number");
+      expect(typeof row.summary.arms.agent.citation_validity.verified).toBe("number");
+    }
+  });
+
+  test("switching to the corrected version says so, and switching back says so", async ({
+    page,
+  }) => {
+    await page.goto("/evaluation");
+    await page.waitForLoadState("networkidle");
+
+    const notice = page.getByTestId("correction-notice");
+    await expect(notice).toContainText("frozen report, not the corrected one");
+
+    const version = page.locator("select").nth(2);
+    await version.selectOption({ label: "Corrected · C-023" });
+    await expect(notice).toContainText("C-023 correction of");
+    await expect(notice).toContainText("-corrected.json");
+
+    await version.selectOption({ label: "Frozen original" });
+    await expect(notice).toContainText("frozen report, not the corrected one");
+    await expect(notice).not.toContainText("C-023 correction of");
+  });
+
+  test("the corrected held-out reports show the live call counts C-023 fixed", async ({
+    page,
+  }) => {
+    // The frozen harness reported 108 and 102 live model calls for held-out A
+    // and B; the manifests show 42 and 41. If the selector ever renders one
+    // report's numbers under another's name, this is where it shows.
+    const payload = await page.request.get("/api/evaluation").then((r) => r.json());
+    const calls = (file: string) =>
+      payload.reports.find((r: { file: string }) => r.file === file)?.summary?.arms?.agent
+        ?.model?.live_model_calls;
+
+    expect(calls("results/held-out-A.json")).toBe(108);
+    expect(calls("results/held-out-A-corrected.json")).toBe(42);
+    expect(calls("results/held-out-B.json")).toBe(102);
+    expect(calls("results/held-out-B-corrected.json")).toBe(41);
+  });
 });

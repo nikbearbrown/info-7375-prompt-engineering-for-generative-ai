@@ -1,24 +1,29 @@
 /**
- * The frozen harness report, read from disk. Never run from here.
+ * The harness reports, read from disk. Never run from here.
  *
  * THREE NUMBERS, NEVER MERGED. That rule is the whole design of this page:
  *
  *   citation validity   computed by agent.checker. A real number.
- *   claim support       judged by a person against a frozen rubric.
- *                       Nobody has judged these. It is UNSCORED, and
- *                       unscored is not a pass.
- *   diagnosis accuracy  judged against the catalogue's recorded cause.
- *                       Also unscored, except the one abstention the
- *                       harness can grade mechanically.
+ *   claim support       judged by a person against a frozen rubric. The dev
+ *                       split is scored; the held-out split is not yet.
+ *   diagnosis accuracy  judged against the catalogue's recorded cause, in a
+ *                       second pass, except the abstentions the harness can
+ *                       grade mechanically.
  *
  * Averaging them would produce a single impressive figure that means
- * nothing, so they are three panels that never touch. The unscored two are
+ * nothing, so they are three panels that never touch. Whatever is unscored is
  * rendered with a diagonal hatch and no digit anywhere, because a reader
  * skimming must not be able to mistake an absence for a result.
  *
- * The baseline arm is absent. It is shown as absent rather than omitted.
+ * THE SELECTOR. There are eight reports: two splits x two experiments x
+ * (frozen original, C-023 corrected companion). The page shows exactly one and
+ * names it. The default is a frozen original, chosen by rule and never by
+ * modification time -- a companion is always newer than what it corrects, so a
+ * newest-wins rule would have rendered corrections under the frozen report's
+ * name. Ashwin caught that on 2026-12-19. See api/reader.py evaluation().
  */
 
+import { useState } from "react";
 import { AlertTriangle, FileWarning, Terminal } from "lucide-react";
 import { useEvaluation } from "../lib/api";
 import { PageHeader } from "../components/Shell";
@@ -38,6 +43,9 @@ import {
 export function Evaluation() {
   const { data, isLoading, error } = useEvaluation();
 
+  const [selected, select] = useState<string>();
+  const rows = data?.reports ?? [];
+  const candidate = rows.find(r => r.file === (selected ?? data?.chosen_file)) ?? rows[0];
   if (error) {
     return (
       <>
@@ -50,9 +58,9 @@ export function Evaluation() {
   }
   if (isLoading) return <Loading what="the evaluation report" />;
 
-  const report = data?.report ?? null;
+  const report = candidate?.summary;
 
-  if (!report) {
+  if (!report || !candidate) {
     return (
       <>
         <PageHeader title="Evaluation" subtitle="No frozen report on disk." />
@@ -62,7 +70,7 @@ export function Evaluation() {
             icon={<FileWarning className="h-3.5 w-3.5" />}
             detail={
               <>
-                {data?.provenance.note}
+                {data?.provenance?.note}
                 <br />
                 <span className="text-fg-faint">
                   This adapter cannot run the harness: it has no write path (C-014).
@@ -75,17 +83,27 @@ export function Evaluation() {
     );
   }
 
-  // A C-023 corrected companion is a SEPARATE file. The console shows the
-  // frozen report and says the companion exists; it never silently swaps one
-  // for the other, which is what a most-recently-written rule would have done.
-  const frozenReports = (data?.reports ?? []).filter((r) => !r.corrected);
-  const correctedCompanion =
-    (data?.corrected_companions ?? []).find(
-      (r) => r.corrects === data?.chosen_file,
-    ) ?? null;
-
+  const current = candidate;
+  function picker(label: string, key: "split" | "experiment" | "corrected") {
+    const choices = Array.from(new Set(rows.map(r => String(r[key]))));
+    return <label className="flex min-w-0 flex-col gap-1 text-xs text-fg-muted">
+      {label}
+      <select className="rounded-md border border-white/15 bg-zinc-900 px-3 py-2 text-sm text-fg"
+        value={String(current[key])} onChange={event => {
+          const options = rows.filter(r => String(r[key]) === event.target.value);
+          const score = (r: typeof current) => Number(r.split === current.split) * 4 +
+            Number(r.experiment === current.experiment) * 2 + Number(r.corrected === current.corrected);
+          select(options.sort((a,b) => score(b)-score(a))[0]?.file);
+        }}>
+        {choices.map(v => <option key={v} value={v}>{key === "corrected"
+          ? v === "true" ? "Corrected · C-023" : "Frozen original"
+          : v === "dev" ? "Development" : v === "held-out" ? "Held-out" : v}</option>)}
+      </select>
+    </label>;
+  }
+  const frozenReports = rows.filter(r => !r.corrected);
   const agent = report.arms?.agent;
-  const baselinePresent = Boolean(report.arms?.baseline);
+  const baseline = report.arms.baseline;
   const citations = agent?.citation_validity as Record<string, number> | undefined;
   const diagnosis = agent?.diagnosis;
   const claims = agent?.claim_support as Record<string, unknown> | undefined;
@@ -101,65 +119,31 @@ export function Evaluation() {
 
   return (
     <>
-      {correctedCompanion ? (
-        <div
-          data-testid="correction-notice"
-          className="border-b border-amber-500/30 bg-amber-500/5 px-6 py-3 text-[12.5px] leading-relaxed"
-        >
-          <span className="font-medium text-fg">
-            You are reading the frozen report, not the corrected one.
-          </span>{" "}
-          <span className="text-fg-muted">
-            <code className="mono">{data?.chosen_file}</code> is exactly what the
-            frozen harness emitted. Two reporting defects in it are recorded as
-            C-023 and corrected in a separate file,{" "}
-            <code className="mono">{correctedCompanion.file}</code>, which is
-            never shown here in its place.
-            {correctedCompanion.correction_notes?.length ? (
-              <>
-                {" "}Corrections:{" "}
-                {correctedCompanion.correction_notes.join("; ")}.
-              </>
-            ) : null}
-          </span>
-        </div>
-      ) : null}
-
-      <PageHeader
-        title="Evaluation"
-        subtitle={
-          <>
-            Split <span className="mono text-fg">{report.split}</span> · experiment{" "}
-            <span className="mono text-fg">{report.experiment}</span> ·{" "}
-            <span className="mono">{report.harness_version}</span> /{" "}
-            <span className="mono">{report.rubric_version}</span>
-            {frozenReports.length > 1 ? (
-              <>
-                {" · "}
-                <span className="text-fg-muted">
-                  one of {frozenReports.length} frozen reports —{" "}
-                  {frozenReports
-                    .map((r) => `${r.split} ${r.experiment} (${r.problems} problems)`)
-                    .join(", ")}
-                  . Scored separately; the numbers are never combined.
-                </span>
-              </>
-            ) : null}
-          </>
-        }
-        right={
-          <code className="mono text-fg-faint text-[11.5px]">
-            {data?.provenance.path}
-          </code>
-        }
-      />
-
+      <PageHeader title="Evaluation" subtitle={
+        <>Split {report.split} · experiment {report.experiment} · one of {frozenReports.length} frozen reports
+          and {rows.length - frozenReports.length} corrections, never combined.</>} />
+      <div className="grid gap-3 px-6 pt-5 sm:grid-cols-3">
+        {picker("Split", "split")}{picker("Experiment", "experiment")}{picker("Version", "corrected")}
+      </div>
+      <div data-testid="correction-notice" className={
+        "mx-6 mt-4 break-words rounded-md border p-3 text-xs " +
+        (current.corrected_by
+          ? "border-amber-500/30 bg-amber-500/5"
+          : "border-white/10 bg-white/5")}>
+        <code className="break-all">{current.file}</code>
+        <p className="mt-1 text-fg-muted">{current.corrected
+          ? "C-023 correction of " + current.corrects
+          : current.corrected_by ? "You are reading the frozen report, not the corrected one. Two reporting defects in it are recorded as C-023 and corrected in a separate file, " + current.corrected_by + ", which is never shown here in its place."
+          : "Original harness output."}</p>
+        <p className="mt-2" data-testid="agent-calls">Agent model calls · {agent?.model?.live_model_calls ?? "unavailable"}</p>
+        {!report.reportable_as_clean && <p className="mt-2 text-amber-400">Comparison limited. Check truncation and failures below.</p>}
+      </div>
       <div className="min-w-0 space-y-6 p-6">
         {/* ---- the three numbers, side by side, never summed -------------- */}
         <section>
           <SectionHead
             title="Three numbers, never merged"
-            note="One is computed, two are human judgements nobody has made. They are reported separately because an average of the three would be a figure with no meaning."
+            note="One is computed by code; two are human judgements against a frozen rubric. They are reported separately because an average of the three would be a figure with no meaning."
           />
           <div className="grid gap-3 lg:grid-cols-3">
             <NumberPanel
@@ -234,7 +218,7 @@ export function Evaluation() {
                     detail="No person has scored these claims against the rubric. This is not a zero and not a pass."
                   />
                   <p className="text-fg-muted mt-3 max-w-[40ch] text-[12px] leading-relaxed">
-                    {String(claims?.claims_total ?? 0)} claims await a human label. The harness
+                    {String(claims?.unscored ?? 0)} claims await a human label. The harness
                     refuses to compute this number; the file it would read is{" "}
                     <code className="mono text-fg-faint">eval/labels/</code>.
                   </p>
@@ -311,9 +295,14 @@ export function Evaluation() {
             title="Baseline arm"
             note="The comparison this evaluation exists to make."
           />
-          {baselinePresent ? (
+          {baseline ? (
             <Panel>
-              <p className="text-fg-muted text-[12.5px]">Baseline arm reported.</p>
+              <p className="text-sm">{baseline.runs_found} of {baseline.scenarios_in_set} records
+                {baseline.reportable_as_clean === false && " · comparison limited"}</p>
+              <dl className="mono mt-3 grid gap-x-8 gap-y-2 text-xs sm:grid-cols-2">
+                {Object.entries(baseline.diagnosis).map(([key, count]) =>
+                  <Line key={key} label={key.replaceAll("_"," ")} value={count} bad={false}/>)}
+              </dl>
             </Panel>
           ) : (
             <Panel className="border-mismatch/25">
@@ -373,7 +362,7 @@ export function Evaluation() {
 
         <Note>
           <Terminal className="mr-1.5 -mt-0.5 inline h-3.5 w-3.5" />
-          This page reads a frozen JSON report. It never invokes the harness — the adapter
+          This page reads saved JSON reports. It never invokes the harness — the adapter
           has no write path, so a number shown here was produced by a command a person ran
           and can run again.
         </Note>
