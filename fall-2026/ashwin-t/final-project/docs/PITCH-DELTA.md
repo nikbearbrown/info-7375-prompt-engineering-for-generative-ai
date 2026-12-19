@@ -112,9 +112,12 @@ Both are flagged with ⚠️ in the film's own script, which anticipated they mi
 
 - **B18** — *"Model access is the open question."* It is no longer open: a local model was chosen
   on 2026-12-16 and every result in this repository came from it.
-- **B24** — *"No TraceCase code exists yet."* There are now 1,044 tests, 58 commits, a frozen
-  19-file implementation and twelve evaluation reports — four frozen originals, four C-023
-  corrected companions and four scored.
+- **B24** — *"No TraceCase code exists yet."* There are now 1,047 Python tests, 3 Java integration
+  tests, 60 commits, a frozen 19-file implementation and twelve evaluation reports — four frozen
+  originals, four C-023 corrected companions and four scored. **That line is also the project's
+  best piece of evidence about itself**: B24 was committed on 2026-11-23, 21 days before the first
+  commit to touch `final-project/`, which is what makes the premortem's prediction datable rather
+  than merely asserted ([`../packet/premortem.md`](../packet/premortem.md) §1).
 
 Neither is an error in the film — both were true when it was cut, and the script marked them as
 things to re-check. They are listed here so the gap between the film and the submission is stated

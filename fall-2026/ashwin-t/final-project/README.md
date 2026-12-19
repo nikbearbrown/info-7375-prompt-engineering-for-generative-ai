@@ -139,8 +139,8 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 1044 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
-| `python3 scripts/claimcheck.py` | `529 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 -m unittest` | `Ran 1047 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
+| `python3 scripts/claimcheck.py` | `0 broken links; 13 expected files, 0 missing` — the link count moves with every document added, so read "0 broken" rather than matching a number |
 | `python3 scripts/make_scored_reports.py --check` | `4 of 4 scored reports up to date` |
 | `python3 scripts/scoring_progress.py` | `35 of 35 claims scored` · `30 of 30 runs judged` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
@@ -149,6 +149,7 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 | `python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null` | exit `2`, `refused: approve needs an interactive terminal` |
 | `npx playwright test` (in `web/`) | `70 passed`, 0 skipped |
 | `npx vitest run` (in `web/`) | `38 passed` |
+| `./mvnw test` (in `service/`) | `Tests run: 3, Failures: 0, Errors: 0, Skipped: 0` — **needs a Docker daemon**; skipped, not failed, without one |
 
 The three gate rows were produced through the sandbox, which is why they are spelled that way. The
 underlying commands are `python3 -m agent.gate <command> <run>`; the exit codes and messages are
@@ -221,8 +222,13 @@ and the account in [docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFIC
 
 - **Any of it on a machine that is not this one.** One Mac, one Docker, one Homebrew Python.
   [STRANGER-RUN.md](STRANGER-RUN.md) is the only thing that can speak to this.
-- **The service's own correctness.** `service/src/test` is empty — there are no Java tests, and
-  `./mvnw test` runs nothing. Three defects in it were found by running it, not by testing it.
+- **Most of the service's own correctness.** This bullet said *"`service/src/test` is empty — there
+  are no Java tests, and `./mvnw test` runs nothing"* until 2026-12-19. It is now
+  `LiveDefectRegressionTest`: **3 integration tests, 0 failures**, booting the real application
+  against Postgres and Redis in Testcontainers, mutation-checked against all three fixes
+  ([docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFICATION.md)). They cover the three
+  defects a live run found and **nothing else** — not the HTTP layer, not the other four faults.
+  Those three defects were still found by running the service, not by testing it.
 - **Reliability of anything above.** Each fault was exercised once.
 - **The agent against live evidence.** The 18 scenarios are generated; nothing has yet pointed the
   agent at a run folder this service produced.

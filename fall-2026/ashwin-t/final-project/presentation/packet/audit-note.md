@@ -37,9 +37,18 @@ project went. They carry no predictive weight and should not be credited as a pr
 | O4 | Documentation lagged the code badly: on 2026-12-16, four days out, there were 363 passing tests and `packet/` was empty |
 
 The one genuine pre-registered prediction in this project is the controlled failure in
-[premortem.md](premortem.md) §1, which was written into `contracts/CONTRACT.md` §6 before any module
-was implemented. Its traceability is itself weaker than I would like, and premortem.md §1 says so: the
-contract and the first code landed in the same commit, so git does not independently prove the ordering.
+[premortem.md](premortem.md) §1 — approve fix A, let the evidence move, and the system must refuse.
+
+*Traceability restated accurately, 2026-12-19.* This paragraph used to say only that the prediction
+"was written into `contracts/CONTRACT.md` §6 before any module was implemented," and then that git
+could not prove the ordering because the contract and the first code landed in one commit
+(`59f58b24`). Both halves were about the wrong file. The prediction itself is in this repository in
+two commits that contain no TraceCase code: `814c7d20` (**2026-10-13**, the film project brief §6)
+and `c997c6ec` (**2026-11-23**, the film script B23, whose B24 says on camera that no TraceCase code
+exists yet). `59f58b24` (2026-12-14) is the first commit to touch the project directory at all, so
+git proves a **62-day** gap. What git still cannot prove is the ordering *inside* `59f58b24` — that
+the contract file was written before the modules beside it. [premortem.md](premortem.md) §1 sets out
+both halves and the three things the October evidence does not cover.
 
 ## 2. Findings, and my ruling on each
 
@@ -117,9 +126,31 @@ figure, and the test that fails the build on a headline percentage still passes.
 were run after the freeze; the first attempt was lost to system sleep and is preserved and reported
 alongside the second ([../eval/HELD-OUT-ATTEMPT-1.md](../eval/HELD-OUT-ATTEMPT-1.md)).
 
-**Large parts of the service have never run.** The Docker daemon was down on the build machine and
-there is no Redis on it. Every Redis path — cache hit, fill, invalidate — and the worker role have never
-executed. [service/README.md](../service/README.md) carries a verified / not-verified table.
+**~~Large parts of the service have never run.~~** *Overtaken by events, 2026-12-19.*
+
+> *Written 2026-12-16:* Large parts of the service have never run. The Docker daemon was down on
+> the build machine and there is no Redis on it. Every Redis path — cache hit, fill, invalidate —
+> and the worker role have never executed. [service/README.md](../service/README.md) carries a
+> verified / not-verified table.
+
+**As of 2026-12-19:** the whole stack was started for the first time — Postgres and Redis in Docker
+(`postgres:16-alpine`, `redis:7-alpine`), the API and the worker on the host, all five faults
+exercised. Every Redis path ran: cache miss, fill, hit, and the invalidation the stale-cache fault
+removes. The worker ran, drained the queue and applied price updates. The 23 shape checks in
+`tests/test_service_shapes.py` passed against bytes a running service produced rather than against
+the committed samples. What happened is in
+[../docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md).
+
+**This one closed badly, which is the interesting part.** The live run found three defects that no
+amount of reading the code had found: the worker logged an ERROR every two seconds against a
+healthy Redis, the exhausted-pool fault could not fire at all, and the bad-config deploy record was
+written twice under two different ids. All three are fixed, and all three are now pinned by Java
+integration tests that start Postgres and Redis and assert the behaviour, not the source text
+(`service/src/test/java/.../LiveDefectRegressionTest.java`, added 2026-12-19).
+
+**What is still not verified about the service:** it has run once, on one Mac, with one set of
+containers; only the three seeded SKUs exist; and the agent has never read evidence this service
+produced — the 18 evaluation scenarios are generated, not recorded from it.
 
 **~~No human has yet approved or refused a real proposal.~~** *Overtaken by events, 2026-12-18.*
 
@@ -127,12 +158,19 @@ executed. [service/README.md](../service/README.md) carries a verified / not-ver
 > recorded in `evidence/approvals/gate-log.jsonl`. A fixture approval was exercised interactively but
 > against test data, not a real investigation.
 
-**As of 2026-12-18:** Ashwin completed a live gate sequence himself on a real investigation.
-`evidence/approvals/gate-log.jsonl` now holds 13 `show`, 1 `approve` and 9 `refused` entries. The
-approval on `dev-stale-cache-01-live-06` was granted, the world was then changed underneath it, and
-release was refused `fingerprint_changed` and then `approval_spent` — the second refusal standing even
-after the original evidence was restored. That sequence is the project's central claim exercised by a
-person rather than by a test, and it is the one failed case in this section that has genuinely closed.
+**Closed 2026-12-17/18:** Ashwin completed a live gate sequence himself on a real investigation. The
+approval on `dev-stale-cache-01-live-06` was granted at **2026-12-17T17:10:24Z**, the world was then
+changed underneath it, and release was refused `fingerprint_changed` at 17:11:38Z and then
+`approval_spent` at 2026-12-18T01:38:11Z — the second refusal standing even after the original
+evidence was restored. That sequence is the project's central claim exercised by a person rather
+than by a test, and it is the one failed case in this section that has genuinely closed.
+
+*Counts corrected 2026-12-19.* This paragraph said the log held "13 `show`, 1 `approve` and 9
+`refused` entries," which was true of a 23-entry log on 2026-12-18. It now holds **30 entries — 15
+`show`, 1 `approve`, 14 `refused`** — the seven added being a tool's walkthrough on 2026-12-19,
+disclosed in [gates.md](gates.md) §9 and in `evidence/approvals/gate-log-provenance.json`. The
+`approve` count has not moved and structurally cannot: `agent/gate.py` refuses with `not_a_tty` when
+stdin is not a terminal, and two of the seven new entries are exactly that refusal.
 
 ## 4. Gap Account — what a reviewer of this kind could never reach
 
@@ -189,8 +227,21 @@ written down.
 
 **G4 — Whether three read-only tools are the right surface.** Nobody challenged the tool set. An agent
 limited to logs, traces and deploys cannot see configuration, metrics, or the state of the database, and
-a whole class of real incidents is therefore invisible to it by construction. I predicted this objection
-(P3) and then did not raise it against myself until writing this document.
+a whole class of real incidents is therefore invisible to it by construction.
+
+*Reconciled with §1, 2026-12-19.* This item used to end: *"I predicted this objection (P3) and then
+did not raise it against myself until writing this document."* That sentence contradicted §1 of this
+same document, which says the four items once numbered P1–P4 were **not** predictions — they were
+composed on 2026-12-16 after the findings were already known, and are relabelled O1–O4 for exactly
+that reason. An item cannot be withdrawn as a prediction in §1 and then cited as one in §4. There is
+no `P3` anywhere in this repository; the item meant is **O3**, and O3 is a retrospective observation.
+
+Stated accurately: **nobody challenged the three-tool surface, including me.** The first time it was
+written down as a limitation is this document, on 2026-12-16 — the same day as the observation that
+notices it. The observation and the gap it describes are the same event, not a prediction and its
+outcome, and nothing in the record gives this item any predictive credit. The one genuine
+pre-registered prediction in this project is the controlled failure in [premortem.md](premortem.md)
+§1, and §1 above already says so.
 
 **G5 — The fingerprint's remaining blindness.** It covers the cited evidence and the deploy list, and
 nothing else. A configuration change made outside the deploy log — a feature flag flipped, an

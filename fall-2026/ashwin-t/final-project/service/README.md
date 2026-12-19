@@ -411,7 +411,7 @@ What replaces it is shorter and, this time, is about things that genuinely have 
 
 | Claim | Why not |
 |---|---|
-| The service has any test of its own | `service/src/test` is empty and `./mvnw test` runs nothing. The 23 shape checks read its output, which is a different claim, and none of them would have caught the three defects the live run found. `tests/test_service_live_defects.py` pins those three at source level only. |
+| Anything beyond the three defects a live run found | **Corrected 2026-12-19.** This row said `service/src/test` is empty and `./mvnw test` runs nothing. It now runs `LiveDefectRegressionTest`: **3 tests, 0 failures**, booting this application against a real Postgres and a real Redis and asserting the behaviour of all three defects, each mutation-checked. What is still untested here: the HTTP layer, the other four faults, and the span shapes (those are `tests/test_service_shapes.py`, which reads output rather than exercising behaviour). |
 | Any fault is reliable rather than observed once | Each was exercised once, on one Mac, against containers started once. Nothing here speaks to flakiness. |
 | This works on anything but macOS with Docker Desktop | One machine, one OS, one Docker. Colima is untried. |
 | The agent has ever investigated evidence this service produced | The 18 evaluation scenarios are generated, not recorded from this service. Connecting the two is future work and is not a claim this project makes. |

@@ -13,14 +13,30 @@ code.
 |---|---|
 | **CODE INSPECTION** | Read from the source. No program was run. Establishes what the code is written to do, not that it does it. |
 | **FIXTURE OUTPUT** | A program ran against committed fixtures or synthetic scenarios. Deterministic. Says nothing about a real service or a real model. |
-| **MODEL OUTPUT** | Text produced by a language model. **There is none in this project.** Every "model turn" is a replayed hand-written transcript, which is labelled FIXTURE OUTPUT, because that is what it is. |
+| **MODEL OUTPUT** | Text produced by a language model. **There is none in this document** — every "model turn" below is a replayed hand-written transcript, labelled FIXTURE OUTPUT because that is what it is. *(This row said "none in this project" until 2026-12-19; see the correction below.)* |
 | **HUMAN OBSERVATION** | A person looked at something and reports what they saw. Carries a judgement that no program made. |
 
 The distinction that matters most here is the third. `evidence/transcripts/stale-cache-01.json`
 contains six turns that look like model replies. Its own `note` field reads: *"HAND-WRITTEN, not a
-recording of a live model."* So every agent run in this document is FIXTURE OUTPUT. The row
-**MODEL OUTPUT is empty for this entire project** and will stay empty until someone runs with
-`--adapter anthropic` and an API key.
+recording of a live model."* So every agent run in this document is FIXTURE OUTPUT.
+
+> **Corrected 2026-12-19.** The MODEL OUTPUT row said *"There is none in this project,"* and the
+> paragraph above used to end *"The row **MODEL OUTPUT is empty for this entire project** and will
+> stay empty until someone runs with `--adapter anthropic` and an API key."* **Both are now false
+> as statements about the project**, and both remain true as statements about *this document*.
+>
+> MODEL OUTPUT exists: on 2026-12-17 an `ollama` adapter was added
+> ([../docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-006) and all 18 scenarios were run
+> against a local `qwen2.5:7b`. **60 of the 61 manifests under `evidence/runs/` record
+> `"model_adapter": "ollama"`** with non-zero call counts. The prediction about *which* adapter
+> would end the drought was also wrong: `--adapter anthropic` has still never been used.
+>
+> **Nothing below this line changes.** Every command in this document was run on 2026-12-16, before
+> any of that, and every agent run shown here is still a replay of the hand-written transcript —
+> still FIXTURE OUTPUT, correctly labelled. The project's reported numbers do not come from this
+> document; they come from `results/*-scored.json` and
+> [../eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md). §9 carries the same reconciliation for the
+> three summary rows it affects.
 
 **Paths used below.**
 
@@ -656,7 +672,14 @@ refused on every appended log line would teach people to route around it.
 **HUMAN OBSERVATION.** Sections 6.1–6.3 show that the fingerprint moves on exactly the changes it
 should and not on the ones it should not, computed through `agent.gate._recompute` — the same
 function `release` calls, on the same files. What they do **not** show is `release` itself printing
-a refusal, because that needs an approval on file and no human has granted one.
+a refusal, because that needs an approval on file and, on 2026-12-16, no human had granted one.
+
+> *Closed 2026-12-19.* One has since been granted. Ashwin approved `dev-stale-cache-01-live-06` at
+> a terminal at 2026-12-17T17:10:24Z; `release` then printed a real `fingerprint_changed` refusal
+> 74 seconds later and a real `approval_spent` refusal at 2026-12-18T01:38:11Z, the second standing
+> even after the original evidence was restored. The gap this paragraph names is the one thing in
+> this document that closed by someone doing the thing rather than by a test — see
+> [gates.md](gates.md) §9 and `evidence/approvals/gate-log.jsonl`.
 
 The end-to-end path is covered by the suite instead:
 
@@ -900,13 +923,18 @@ transcript rather than an investigation.
 | A cited line changing moves the fingerprint | FIXTURE OUTPUT | Yes |
 | C-001 req 1: an uncited deploy moves it | FIXTURE OUTPUT | Yes |
 | C-001 req 2: uncited log noise does not | FIXTURE OUTPUT | Yes |
-| `release` printing a refusal end to end | — | **Not demonstrated** — needs a human approval; covered only by tests |
-| CONTRACT §6's `python3 -m tracecase change-demo` | CODE INSPECTION | **Not implemented** — no `tracecase` package exists |
+| `release` printing a refusal end to end | — | **Not demonstrated on 2026-12-16** — needs a human approval; covered only by tests. **Demonstrated 2026-12-17/18:** a real approval, then `fingerprint_changed`, then `approval_spent` — [gates.md](gates.md) §9 |
+| CONTRACT §6's `python3 -m tracecase change-demo` | CODE INSPECTION | **Not implemented on 2026-12-16** — no `tracecase` package existed. **Implemented since:** `tracecase/changedemo.py`, with `--restore` and `--status` |
 | Generator determinism, 18 scenarios | FIXTURE OUTPUT | Yes |
 | All seven counts in `faults/README.md` | FIXTURE OUTPUT | Yes, all seven |
 | Jar builds with no Maven installed | FIXTURE OUTPUT | Yes |
 | Emitters write §2.6 shapes the agent can read | FIXTURE OUTPUT | Yes |
 | Scripts fail cleanly with the daemon down | FIXTURE OUTPUT | Yes |
-| Any Redis path, the worker role, any container | — | **Unverified**, and cannot be verified on this machine |
-| Any live model behaviour | — | **Never run.** No MODEL OUTPUT exists in this project |
-| Any claim-support or diagnosis-accuracy number | — | **Does not exist.** `eval/labels/` is empty of scored files; the agent arm has 0 of 7 held-out runs |
+| Any Redis path, the worker role, any container | — | **Unverified on 2026-12-16**, and the reason given — *"cannot be verified on this machine"* — turned out to be wrong. **All verified 2026-12-19** in Docker: [../docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md) |
+| Any live model behaviour | — | **Never run as of 2026-12-16.** **Run since:** 18 scenarios against a local `qwen2.5:7b` through the `ollama` adapter; still never against a hosted API |
+| Any claim-support or diagnosis-accuracy number | — | **Did not exist on 2026-12-16.** **Both exist now and both passes are closed:** 35 of 35 claims labelled, 30 of 30 diagnosis verdicts recorded — and the result is poor: 1 correct of 22 on dev, 0 of 14 held out ([../eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md)) |
+
+**The last five rows were corrected on 2026-12-19 and nothing above them moved.** Each one stated a
+true fact about 2026-12-16 that had since stopped being true about the project. The dated column
+is the point of this document: a row that said "Never run" in the present tense was making a claim
+this document has no standing to make, because this document is a record of one day.

@@ -11,7 +11,7 @@ Back to the [project README](../README.md).
 
 ## Status, and how to re-check it
 
-The **Present** column below was true when this index was last edited, on **2026-12-16**. It is a
+The **Present** column below was true when this index was last edited, on **2026-12-19**. It is a
 snapshot typed by a person, so it can go stale the moment somebody adds a file. Do not trust it —
 re-derive it:
 
@@ -54,12 +54,18 @@ that overstates it, and it was found in a documentation audit on 2026-12-19, not
 
 What is still outstanding is narrower and is Ashwin's, not Claude's:
 
-| Document | Outstanding |
-|---|---|
-| 1 `brief.md` | drafted by Claude from `MY-WORDS.md` and the November film brief; §1 framing and §6 judgement need confirming in his own words |
-| 6 `premortem.md` | drafted; needs his sign-off |
-| 9 `audit-note.md` | all six findings ruled by him; **§4 Gap Account still needs his sign-off** |
-| 10 `transfer-reflection.md` | §3 **ship / narrow / defer / stop** is blank and stays blank until he writes it |
+| # | Document | Outstanding — one place each | Tracked as |
+|---|---|---|---|
+| 1 | `brief.md` | §1 *The need* (framing) and §6 *What would make it inappropriate* (judgement), drafted by Claude from `MY-WORDS.md` and the November film brief | R1 |
+| 6 | `premortem.md` | the draft banner, §2 *Why I expected this particular failure*, §5 *Predictions I got wrong* — all reconstructions. §1's traceability evidence is now git-checkable and is not waiting on him | R2 |
+| 9 | `audit-note.md` | **§4 Gap Account only.** F1–F6 are ruled in his own words, dated 2026-12-19 | R3 |
+| 10 | `transfer-reflection.md` | §3 **ship / narrow / defer / stop** and its two *Pending* paragraphs, plus §4 and §5 | R4 |
+
+The other six documents need nothing from him. Outside the packet, four more are his:
+`FRICTIONAL.md`'s two pending sections (R5), `SIGNOFF.md` which does not exist (R6),
+`docs/RECORDING.md`'s five values (R7), and the recording, the stranger run and the push
+themselves (R8–R10). The full list with its current state is in
+[docs/SUBMISSION-CHECKLIST.md](../docs/SUBMISSION-CHECKLIST.md) under *Still open*.
 
 No document that exists should be read as standing in for a judgement that has not been made.
 
@@ -71,8 +77,8 @@ These are not part of the ten, but every one of the ten is held against them:
 
 | File | Why it matters |
 |---|---|
-| [contracts/CONTRACT.md](../contracts/CONTRACT.md) | Written 2026-12-14, **before implementation**. Every module is built against it. |
-| [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) | Every amendment to the contract after v1, with the reason it was needed. Three so far. |
+| [contracts/CONTRACT.md](../contracts/CONTRACT.md) | Its header dates it 2026-12-14, before implementation, and every module is built against it. **That ordering is asserted, not proven** — the contract and the first code landed in one commit. What git *does* prove, and what it does not, is set out in [premortem.md](premortem.md) §1. |
+| [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) | Every amendment to the contract after v1, with the reason it was needed. **28 so far** (C-001 to C-028) — this row said "three" until 2026-12-19. |
 | [eval/RUBRIC.md](../eval/RUBRIC.md) | The claim-support rubric, frozen before any run. A human scores against it; no code does. |
 | [eval/README.md](../eval/README.md) | How the three numbers are computed, and the limits on quoting any of them. |
 | [faults/README.md](../faults/README.md) | The 18 scenarios, the five traps, the three unanswerable cases — and the disclosure that all of it is synthetic. |

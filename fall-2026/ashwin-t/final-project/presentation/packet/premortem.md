@@ -5,10 +5,11 @@
 **Document 6 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
 > **DRAFT — needs Ashwin's confirmation before submission.** This file was drafted by Claude Code from
-> the project record. The prediction it describes is the one written into
-> [contracts/CONTRACT.md §6](../contracts/CONTRACT.md) before any code existed; the reasoning in §2 and
-> the judgement in §5 are reconstructions and must be replaced with Ashwin's own words or confirmed as
-> his. Nothing here may stand unchecked.
+> the project record. The prediction it describes is restated in
+> [contracts/CONTRACT.md §6](../contracts/CONTRACT.md); **what git proves about when it was made, and
+> what it does not, is set out in §1 under "What the record actually shows"** — read that before
+> crediting the ordering. The reasoning in §2 and the judgement in §5 are reconstructions and must be
+> replaced with Ashwin's own words or confirmed as his. Nothing here may stand unchecked.
 
 ---
 
@@ -21,17 +22,64 @@ my yes and the fix being carried out, the thing I approved stops being true — 
 new deploy lands, or the proposal is swapped. The system executes anyway, because it recorded that I
 said yes, not what I said yes *to*.
 
-This is written in `contracts/CONTRACT.md` §6, fixed on 2026-12-14 before any module was implemented:
+This is restated in `contracts/CONTRACT.md` §6, whose header dates it 2026-12-14:
 
 > Predicted in `packet/premortem.md` before it is built: **a person approves fix A, the evidence under
 > it changes, and the system must refuse to release.**
 
-**Traceability weakness, stated plainly.** The contract and the first implementation landed in the same
-commit (`59f58b24`), so git does not independently prove the contract came first. The evidence that it
-did is weaker than I would like: the contract file's own header dates it, and each build workstream was
-instructed to read it before writing code and reported doing so. A reviewer should treat the ordering as
-asserted, not proven. If I were doing this again the contract would be its own commit, pushed before the
-first line of implementation.
+### What the record actually shows
+
+*Rewritten 2026-12-19, after an independent review pointed out that this section claimed more than
+the previous paragraph could support — and then, on checking, less than the repository can.*
+
+The previous paragraph said the ordering should be treated as *asserted, not proven*. That was the
+right verdict about `contracts/CONTRACT.md` and the wrong verdict about **the prediction**, which is
+the thing this document is actually about. The two have to be separated, because git answers them
+differently.
+
+**What git does prove.** This prediction is in the repository twice, in commits that contain no
+TraceCase code at all, in the same git history a grader can run `git log` against:
+
+| commit | date | file | what it says |
+|---|---|---|---|
+| `814c7d20` | **2026-10-13** | `fall-2026/ashwin-t/final-project-film/PROJECT-BRIEF.md` §6 | *"What could sink it? Approving one thing and running another. I'll trigger this on purpose: approve fix A, swap in fix B, and show that execution is refused until a person reviews it again."* |
+| `c997c6ec` | **2026-11-23** | `fall-2026/ashwin-t/final-project-film/SCRIPT.md` B23 | *"And one test that's simply pass or fail. Approve fix A, swap in fix B, and the system must refuse."* |
+
+The same November commit carries B24, said on camera: *"Where it stands tonight: a brief, this plan,
+and this film. **No TraceCase code exists yet.** Everything you just heard is what I'm going to
+build."* — with a standing note in the script that the line must change if any code were written
+before submission.
+
+`59f58b24` (**2026-12-14**) is the first commit in this repository to touch
+`fall-2026/ashwin-t/final-project/` at all. So the gap is **62 days** from the written prediction to
+the first line of TraceCase code, and **21 days** from the filmed restatement. That is not an
+assertion; it is three commits and their dates, and it can be checked with:
+
+```bash
+git log --diff-filter=A --format='%h %ad' --date=short -- fall-2026/ashwin-t/final-project/ | tail -1
+git log -1 --format='%h %ad' --date=short 814c7d20
+```
+
+**What git does not prove.** Three narrower things, and none of them is repaired by the above:
+
+1. **The internal ordering inside `59f58b24`.** The contract file, the first implementation and the
+   tests landed in one commit. Git cannot show that `contracts/CONTRACT.md` was written before the
+   modules in the same commit were. Its own header says v1, 2026-12-14, before implementation; each
+   build workstream was instructed to read it first and reported doing so. That specific ordering is
+   **asserted, not proven**, and nothing here changes that.
+2. **The exact §6 wording.** What is dated to October and November is the prediction — approve A,
+   swap in B, refuse. The contract's particular phrasing of it, and the named trigger
+   `python3 -m tracecase change-demo <run_id>`, are December.
+3. **That `packet/premortem.md` existed first.** CONTRACT §6 says *"Predicted in
+   `packet/premortem.md` before it is built"*, and on 2026-12-14 that file did not exist yet — it
+   was written on 2026-12-16 (`c1dc56d7`). The contract is pointing forward at a document it
+   expected, not back at one it had. The prediction it attributes to that document is nonetheless
+   the October one, verbatim in substance.
+
+**Nothing has been backdated.** No file's date was altered and no commit was rewritten to produce
+the table above; it was found by reading a history that was already there. If I were doing this
+again the contract would still be its own commit, pushed before the first line of implementation —
+the October brief is good evidence by luck of how the course is structured, not by design.
 
 ## 2. Why I expected this particular failure
 

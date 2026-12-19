@@ -165,12 +165,23 @@ This section argues the claim from code rather than asserting it.
 
 ### 6.1 No scraped data
 
-Nothing in this repository fetches a web page, a feed, or a dataset. One
-outbound HTTP call exists in the whole Python codebase, and it is a POST to the
-Anthropic Messages API, not a fetch:
-[agent/model.py:255-268](../agent/model.py). A grep for `urllib`, `socket`,
-`http.client`, `requests` and `smtplib` across the non-test Python returns that
-call, some docstrings describing it, and one further hit that is the literal
+Nothing in this repository fetches a web page, a feed, or a dataset.
+
+**Corrected 2026-12-19.** This paragraph said *"One outbound HTTP call exists in the whole Python
+codebase, and it is a POST to the Anthropic Messages API."* That was true on 2026-12-16 and is not
+true now: the `ollama` adapter was added on 2026-12-17
+([docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-006) and it is a second HTTP call. **Two
+outbound HTTP calls exist, and neither is a fetch:**
+
+| Call | Destination | Ever made? |
+|---|---|---|
+| `agent/model.py::_call_anthropic` | `https://api.anthropic.com/v1/messages` — leaves the machine | **never.** `ANTHROPIC_API_KEY` was never set here |
+| `agent/model.py::call_ollama` | `http://localhost:11434` — loopback, never leaves the machine | **yes**, every live evaluation run |
+
+The distinction is the whole point of this section and survives the correction: the only HTTP call
+this project has actually made goes to a daemon on the same machine. A grep for `urllib`, `socket`,
+`http.client`, `requests` and `smtplib` across the non-test Python returns those two
+calls, some docstrings describing them, and one further hit that is the literal
 string `"http.client"` used as a span *name* in
 [faults/generate.py:1093](../faults/generate.py) — data, not a call. The Java
 service makes no outbound HTTP call at all — no
@@ -280,10 +291,12 @@ Three consequences, stated plainly because they are unresolved:
   and the callers in this repository pass skus, prices, pool statistics and
   durations. A future caller could pass anything. Nothing in the code prevents
   it. This is **unverified** for any code not in this repository.
-- Whether the `anthropic` adapter has ever been used. Every manifest committed
-  records `"model_adapter": "replay"` and `"runtime_model_calls": 0`
-  ([evidence/runs/demo-integration/manifest.json](../evidence/runs/demo-integration/manifest.json)),
-  so no committed artifact shows evidence leaving the machine — but absence of a
-  record is not proof that no one ever ran it.
+- Whether the `anthropic` adapter has ever been used. *Restated 2026-12-19:* this bullet used to
+  say that **every** manifest records `"model_adapter": "replay"` and `"runtime_model_calls": 0`.
+  That is no longer true — the manifests under `evidence/runs/` written on and after 2026-12-17
+  record `"ollama"` and non-zero call counts, because the evaluation ran against a local
+  `qwen2.5:7b`. No committed manifest records `"anthropic"`, so **no committed artifact shows
+  evidence leaving the machine**, which is the claim this bullet exists to make and is unchanged.
+  Absence of a record is still not proof that no one ever ran it.
 - The provenance of `~/.m2` and the Docker images beyond their coordinates. They
   are **public** by their nature and **unknown** in their exact contents.

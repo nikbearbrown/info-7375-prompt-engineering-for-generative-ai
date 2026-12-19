@@ -20,7 +20,7 @@ long if you ad-lib — the others have room. If you overrun, cut the second half
 
 ```bash
 python3 scripts/verify_freeze.py        # UNCHANGED
-python3 -m unittest                     # 1044 tests, OK
+python3 -m unittest                     # 1047 tests, OK
 python3 -m api.server --port 8787 &     # the read-only adapter
 npm --prefix web run dev                # the console on 5173
 ```

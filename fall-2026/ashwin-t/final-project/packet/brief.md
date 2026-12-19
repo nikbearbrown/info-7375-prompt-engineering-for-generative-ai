@@ -95,6 +95,12 @@ data would be a different project with a different brief.
 evaluation has run and no diagnosis has been scored. Until then the honest claim is about the
 machinery, not about the quality of the answers.
 
+> *Factual note added 2026-12-19, not a change to the judgement above, which is still Ashwin's to
+> confirm:* "at the time of writing" was 2026-12-16. The evaluation has since run and the diagnoses
+> have since been scored (§7). The condition the paragraph states is unchanged — it now reaches a
+> measurement that exists: **1 correct diagnosis of 22 on dev, 0 of 14 held out**, and **2 of 11**
+> held-out claims judged supported. The honest claim is still about the machinery.
+
 ## 7. What exists today
 
 A working agentic system — budgeted loop, three read-only tools behind an allow-list enforced in code,
@@ -102,5 +108,26 @@ a citation checker, an approval gate with fingerprint invalidation and an action
 plus 18 fault scenarios with ground truth fixed before any run, an evaluation harness that keeps three
 numbers apart, and a Spring Boot demo service.
 
-What does not exist: a completed evaluation, a human scoring pass, a real approval, and any Redis path
-or the worker role. [evidence.md](evidence.md) separates what was run from what was only inspected.
+**What did not exist when this was drafted, 2026-12-16:**
+
+> What does not exist: a completed evaluation, a human scoring pass, a real approval, and any Redis path
+> or the worker role. [evidence.md](evidence.md) separates what was run from what was only inspected.
+
+**All four of those have since happened. Corrected 2026-12-19;** the sentence above is kept because
+it was true when written and a brief that quietly updates itself is worth less than one that shows
+what moved.
+
+| Claimed missing | Status on 2026-12-19 | Where to check |
+|---|---|---|
+| a completed evaluation | run — all 18 scenarios, both arms, both experiments, against `qwen2.5:7b` through ollama | [eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md) |
+| a human scoring pass | closed — **35 of 35** claims labelled, **30 of 30** diagnosis verdicts recorded | `python3 scripts/scoring_progress.py` |
+| a real approval | granted — one `approve` in a 30-entry gate log, then release refused `fingerprint_changed` and `approval_spent` | `evidence/approvals/gate-log.jsonl`, [gates.md](gates.md) |
+| any Redis path or the worker role | executed — the whole stack ran in Docker on 2026-12-19, and three defects only a live run could find were fixed | [docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md) |
+
+[evidence.md](evidence.md) still separates what was run from what was only inspected, as of its own
+date of 2026-12-16. §4 of that document and §7 of [artifact.md](artifact.md) carry the same
+reconciliation.
+
+**What still does not exist**, on 2026-12-19: a second rater for the scoring pass, a run on any
+machine but this one ([audit-note.md](audit-note.md) G6), and any contact between the agent and
+evidence a real service produced — the 18 scenarios are generated, not recorded.

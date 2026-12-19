@@ -231,32 +231,61 @@ anything being rewritten. Covered by
 Stated here rather than left to be inferred, because a plan that only describes the paths it has
 walked is a description of a wish.
 
-1. **Step 4 has never run successfully, anywhere in this project.**
-   `evidence/approvals/` holds `gate-log.jsonl` and nothing else, and that log holds exactly one
-   event — a `show` on 2026-12-14. There is no `ap-*.json`. Therefore step 5 has never run
-   successfully either, and the end-to-end chain 1 → 2 → 3 → 4 → 5 has never been completed by a
-   person. The refusal behaviour at the edge 4 → 5 is demonstrated through the gate's own
-   recomputation and through `tests.test_gate`, and that is a weaker thing than a real approval
-   followed by a real refusal.
+**Written 2026-12-16; reconciled 2026-12-19.** Three of these five have closed, one has changed
+shape, and one is unchanged. Each original is preserved under its own heading and the current
+status is stated beneath it.
 
-2. **Step 1 has only ever run on a hand-written transcript.** The decide phase is a replay of
-   `evidence/transcripts/stale-cache-01.json`, whose own `note` says it is not a recording of a live
-   model. The plan above describes a loop whose decisions come from a model; no model has ever made
-   one. With `--adapter anthropic` and a key the same loop would run, the same checks would apply,
-   and none of this document's structure would change — but nothing here is evidence about how a
-   model behaves inside it.
+1. **~~Step 4 has never run successfully, anywhere in this project.~~** **It has.** Ashwin approved
+   `dev-stale-cache-01-live-06` at a real terminal at 2026-12-17T17:10:24Z; `ap-0001.json` is on
+   disk; the gate log holds 30 entries. Step 5 then ran and **refused**, twice — `fingerprint_changed`
+   at 17:11:38Z and `approval_spent` at 2026-12-18T01:38:11Z — which is the chain
+   1 → 2 → 3 → 4 → 5 completed by a person and ending exactly where the contract says it should.
+   `release` has still never *succeeded*: no `"applied": true` record exists anywhere, by design.
 
-3. **Step 0 has only ever been fed fixtures and synthetic scenarios.** `tests/fixtures/`,
-   `faults/scenarios/` (synthetic, by `faults/generate.py`) and `service/samples/run-selfcheck/`
-   (real JVM output, but from a self-check with no database, no Redis and no container). No run
-   folder in this repository came from a service that was actually failing.
+   > *Written 2026-12-16:* `evidence/approvals/` holds `gate-log.jsonl` and nothing else, and that
+   > log holds exactly one event — a `show` on 2026-12-14. There is no `ap-*.json`. Therefore step 5
+   > has never run successfully either, and the end-to-end chain 1 → 2 → 3 → 4 → 5 has never been
+   > completed by a person. The refusal behaviour at the edge 4 → 5 is demonstrated through the
+   > gate's own recomputation and through `tests.test_gate`, and that is a weaker thing than a real
+   > approval followed by a real refusal.
 
-4. **`time_budget` has never fired.** Every run in this packet finished in under a second against a
-   60-second budget. The code path is covered by `tests.test_loop` with an injected clock; it has
-   never been reached by elapsed time.
+2. **~~Step 1 has only ever run on a hand-written transcript.~~** **A model has made these
+   decisions.** All 18 scenarios ran against `qwen2.5:7b` through the `ollama` adapter
+   ([../docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-006), both experiment arms,
+   temperature 0.0, seed 0 — 61 run folders under `evidence/runs/`, with the baseline arms recorded
+   separately under `results/`. The replay transcript is still
+   the offline default and is still hand-written; it is no longer where the reported numbers come
+   from. The guess in the original — that none of this document's structure would change — held:
+   it did not.
 
-5. **CONTRACT §6's trigger does not exist.** `python3 -m tracecase change-demo <run_id>` is named in
-   the contract and implemented nowhere; there is no `tracecase` package. The change was planted by
-   hand for [evidence.md §6](evidence.md#6-the-invalidation-demonstration), which does what the
-   contract describes, but the named entry point is missing and the contract has not been amended to
-   say so.
+   > *Written 2026-12-16:* The decide phase is a replay of
+   > `evidence/transcripts/stale-cache-01.json`, whose own `note` says it is not a recording of a
+   > live model. The plan above describes a loop whose decisions come from a model; no model has
+   > ever made one. With `--adapter anthropic` and a key the same loop would run, the same checks
+   > would apply, and none of this document's structure would change — but nothing here is evidence
+   > about how a model behaves inside it.
+
+3. **Step 0 has still only ever been fed fixtures and synthetic scenarios** — but the parenthesis
+   is now wrong. `tests/fixtures/`, `faults/scenarios/` (synthetic, by `faults/generate.py`) and
+   `service/samples/run-selfcheck/`. That last was described as *"real JVM output, but from a
+   self-check with no database, no Redis and no container"*; the service has since run with all
+   three ([../docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md)), writing
+   its evidence to a temporary folder outside the repository. **No run folder in this repository
+   still came from a service that was actually failing**, and connecting the two is future work.
+
+4. **`time_budget` has never fired.** Unchanged for the runs in this packet. Note that the live
+   evaluation runs used a far longer per-call deadline
+   ([../docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-017 §4) and are not covered by this
+   sentence; the 60-second budget path is still only reached by `tests.test_loop` with an injected
+   clock.
+
+5. **~~CONTRACT §6's trigger does not exist.~~** **It exists.** `python3 -m tracecase change-demo
+   <run_id>` is implemented in `tracecase/changedemo.py`, with `--restore` and `--status`.
+   [evidence.md §6](evidence.md#6-the-invalidation-demonstration) records the demonstration as it
+   was done on 2026-12-16, by hand, before the entry point existed.
+
+   > *Written 2026-12-16:* `python3 -m tracecase change-demo <run_id>` is named in
+   > the contract and implemented nowhere; there is no `tracecase` package. The change was planted by
+   > hand for [evidence.md §6](evidence.md#6-the-invalidation-demonstration), which does what the
+   > contract describes, but the named entry point is missing and the contract has not been amended to
+   > say so.

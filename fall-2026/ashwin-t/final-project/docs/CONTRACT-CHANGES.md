@@ -1930,3 +1930,96 @@ validity is 35 of 35, claim support is 2 of 11 on held-out, diagnosis accuracy i
 held-out, and in experiment B — the only experiment whose baseline survived truncation — **the
 baseline scored 1 correct against the agent's 0, on both splits**. The reporting machinery works.
 The thing it measured did not.
+
+---
+
+## C-028 — Java integration tests for the service, and the recording's carrier file
+
+**Raised by:** Ashwin, 2026-12-19, in a nine-item review of commit `120382ba`.
+
+> "Add meaningful Java integration regression tests for the three live service defects previously
+> discovered, if this can be done without changing frozen evaluation logic. Source-text assertions
+> alone are insufficient."
+>
+> "docs/PACKAGING.md uses git archive, which excludes the recording. The assignment requests the
+> recording AND a link, filename and SHA-256 while keeping MP4s out of GitHub. Correct the Canvas
+> packaging procedure accordingly."
+
+### 1. The service gets a test harness
+
+CONTRACT §0.2 restricts `agent/`, `eval/`, `api/`, `tests/` and `scripts/` to the Python standard
+library and explicitly exempts the service: *"The demo service is separate and may use its own
+stack."* Two test-scoped Maven dependencies were therefore added to `service/pom.xml` —
+`org.testcontainers:junit-jupiter` and `org.testcontainers:postgresql`, both at the version the
+Spring Boot parent manages. Nothing was added to the runtime classpath and no Python changed.
+
+`service/src/test/java/edu/neu/tracecase/service/LiveDefectRegressionTest.java` boots the real
+application against `postgres:16-alpine` and `redis:7-alpine` — the images
+`service/docker-compose.yml` already names — and asserts the behaviour behind the three defects the
+first live run found on 2026-12-19:
+
+| Test | Without the fix |
+|---|---|
+| an idle worker writes no ERROR lines, and still drains the queue | two `QueryTimeoutException: Redis command timed out` lines in 8 idle seconds |
+| 20 concurrent cold reads starve a pool of 1 | zero errors — the fault cannot fire |
+| API and worker sharing a run folder write one `cache ttl` record | two records a reader cannot tell apart |
+
+**All three were mutation-checked**: each fix was reverted in the main source in turn, only the
+matching test went red, and all three were restored. `./mvnw test` reports `Tests run: 3,
+Failures: 0, Errors: 0, Skipped: 0` in about 14 seconds.
+
+**Nothing frozen was touched.** `service/` is not in `freeze-1-2026-12-18`,
+`scripts/verify_freeze.py` still reports `UNCHANGED` over its 19 files, the evaluation does not
+read `service/`, and the 18 scenarios in `faults/catalogue.json` are generated rather than recorded
+from it. No evaluation number can move because of this change, and none did.
+
+**Rejected alternative: keeping only `tests/test_service_live_defects.py`.** That file greps the
+Java source for `POP_TIMEOUT = Duration.ofSeconds(2)` and friends. It would catch a careless edit
+and it would not catch a correct-looking rewrite that reintroduces the behaviour — which is the
+same objection this project raises against a citation that resolves but does not support the
+claim. It was kept rather than replaced, because it runs with no Docker, no JVM and no network,
+and because it pins the *configuration relationship* (`REDIS_TIMEOUT` must exceed
+`PriceWorker.POP_TIMEOUT`) that a behavioural test can only observe at one pair of values.
+
+**Rejected alternative: `@SpringBootTest` with mocks for Redis and Postgres.** Every one of the
+three defects lives in the interaction with a real dependency — a client-side command timeout
+racing a server-side blocking pop, a Hikari pool with one connection, and two processes writing
+one file. A mock cannot produce any of them, and a test that passes against a mock here would be
+the third accidentally-fabricated green signal this project has produced (premortem §5).
+
+**One implementation detail worth recording,** because it cost an hour and will cost a grader the
+same: docker-java 3.x, which Testcontainers 1.19.x pins, defaults to Docker Engine API **1.32**.
+Docker 29's `MinAPIVersion` is 1.40, so it answers 1.32 with HTTP 400 and Testcontainers reports
+*"Could not find a valid Docker environment"* on a machine where `docker info` works perfectly. The
+test class sets `api.version=1.41` in a static block — before the `@EnabledIf` condition runs —
+rather than requiring an environment variable the next person would have to know about.
+
+The tests are **skipped, not failed, when no Docker daemon is present**, so a clean clone on a
+machine without Docker still gets a green `./mvnw test`. A test that silently passes when it could
+not run is audit finding F3 all over again; a test that is reported as skipped is not.
+
+### 2. `docs/RECORDING.md`, and why `git archive` made it necessary
+
+`docs/PACKAGING.md` stage 4 builds the Canvas ZIP with
+`git archive --format=zip ... HEAD`, which reads **the commit**, not the working directory. Stage 1
+step 5 said to put the recording's filename and SHA-256 "in `README.md` or `SIGNOFF.md`" — with no
+ordering constraint, so a hash written after the ZIP was built would have been present in the
+GitHub folder and **absent from the ZIP**. The assignment's GitHub-posting rubric scores exactly
+that: *"the recording's link, filename, and checksum, and what you submit matches what is
+posted"* (7 points).
+
+Three things changed. `docs/RECORDING.md` is a committed stub with five blanks — filename, size,
+SHA-256, duration, link — and it is the artifact that carries the recording into both the GitHub
+folder and the ZIP, since the MP4 is in neither. Stage 1 now says to fill it in and commit it
+**before** stage 3, and stage 4 greps it for the word `pending`. And `.gitignore` gained `*.mp4`
+and `*.mov`, so a stray `git add -A` at 23:00 cannot put a 100 MB file into a submission the
+assignment requires to be free of it.
+
+**Rejected alternative: zipping the working directory instead of the commit.** It would make the
+ordering problem disappear and it would also sweep in `service/target/`, `web/node_modules/`,
+`__pycache__/` and every `.DS_Store` on the machine — and, worse, it would let the ZIP and the
+posted commit differ in ways nobody could audit. `git archive` is the right tool; it just needed
+its consequences written down.
+
+**The five values are Ashwin's.** A plausible-looking SHA-256 would be a well-formed citation that
+resolves to nothing, which is the failure this entire project is built to detect.

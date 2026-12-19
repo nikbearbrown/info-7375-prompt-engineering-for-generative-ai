@@ -194,7 +194,7 @@ where this project stands:
 | third-party licences | ✅ [`SOURCES.md`](../SOURCES.md) §3 — every direct npm package with version and licence (16 MIT, 2 Apache-2.0, 1 ISC, 2 OFL-1.1), the Java side, the container images, and a note that transitive deps are not audited |
 | **frontend/backend integration** | ✅ see §F — five findings, three now pinned by tests, two operational and documented in the README |
 | **live service integration** | ✅ Docker, Postgres, Redis, Spring Boot, the worker and all five faults run 2026-12-19; three defects found and fixed — [`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md) |
-| **the service has no tests of its own** | ⚠️ `service/src/test` is empty; the three fixes are pinned at source level only, by [`tests/test_service_live_defects.py`](../tests/test_service_live_defects.py) |
+| **the service's test coverage is narrow** | ✅/⚠️ `service/src/test` held nothing until 2026-12-19; it now holds `LiveDefectRegressionTest` — **3 integration tests, 0 failures**, real Postgres and Redis via Testcontainers, mutation-checked against all three fixes ([`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md)). They cover the three live defects only: no HTTP-layer test, no test for the other four faults. [`tests/test_service_live_defects.py`](../tests/test_service_live_defects.py) keeps the source-level guards, which run with no Docker and no JVM |
 
 ---
 
@@ -225,7 +225,8 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 > **Two different `G` series exist in this project and they are not the same list.**
 > `packet/audit-note.md` §4 numbers the **Gap Account** G1–G6 — things nobody can rule out. The
 > open items below used to continue that numbering from G7, which read as if they were more Gap
-> Account entries. They are not, so they are **R1–R7** ("remaining"). Any `G<n>` anywhere in this
+> Account entries. They are not, so they are the **R** series ("remaining"), R1–R10 since
+> 2026-12-19. Any `G<n>` anywhere in this
 > repository means the Gap Account.
 
 **Done since the last pass:**
@@ -254,15 +255,27 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 **Still open:**
 
-| # | Item | Owner |
-|---|---|---|
-| R1 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
-| R2 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
-| R3 | **`FRICTIONAL.md`** — the two pending sections | 👤 |
-| R4 | **ship / narrow / defer / stop** | 👤 |
-| R5 | **the recording** | 👤 walkthrough written, every command in it verified |
-| R6 | **the stranger run** | 👤 handoff written |
-| R7 | **push, and the Canvas submission with the commit hash** | 👤 |
+**Expanded 2026-12-19 from seven rows to nine, each naming one file and one place in it.**
+The old R1–R7 bundled several distinct confirmations under single labels — "the recording" hid
+five values in a file that did not exist, and `brief.md` and `premortem.md` were not in the list
+at all even though both carry a `DRAFT — needs Ashwin's confirmation` banner. A checklist that is
+vaguer than the thing it tracks is the same failure as a packet index that understates its packet.
+
+| # | Item | File and place | What is there now |
+|---|---|---|---|
+| R1 | **The brief's framing and its judgement** | [`packet/brief.md`](../packet/brief.md) §1 *The need* and §6 *What would make it inappropriate* | Claude's draft from `MY-WORDS.md` and the November film brief. §6's factual sentence has been dated and corrected; **the judgement in it has not been touched** |
+| R2 | **Premortem sign-off** | [`packet/premortem.md`](../packet/premortem.md) — the banner, plus §2 *Why I expected this* and §5 *Predictions I got wrong* | Reconstructions from the project record. §1 now carries the git evidence for the prediction's date; §2 and §5 are still Claude's words about your reasoning |
+| R3 | **Gap Account sign-off** | [`packet/audit-note.md`](../packet/audit-note.md) §4, G1–G6 | All six gaps drafted; G2, G3 and G4 updated 2026-12-19. F1–F6 are already ruled in your words — **§4 is the one thing left in that document** |
+| R4 | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | Four unticked boxes and three *Pending*. The facts block above §3 was refreshed 2026-12-19 — decide against **1 correct of 22 dev, 0 of 14 held out**, not the old numbers |
+| R5 | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | Both read `*Ashwin, pending.*` and nothing else. Worth 5 and 8 points respectively under the Frictional rubric |
+| R6 | **`SIGNOFF.md`** | does not exist | What you checked, what you did not, what you are not claiming. The rubric asks for **real "Not checked" entries** — an empty one scores worse than an honest one |
+| R7 | **The recording's five values** | [`docs/RECORDING.md`](RECORDING.md) | Stub committed 2026-12-19 with filename, size, SHA-256, duration and link all `pending`. **Commit it before you push**, or the Canvas ZIP will not contain it — see [`PACKAGING.md`](PACKAGING.md) stage 1 |
+| R8 | **The recording itself**, ≤ 5:00 | [`docs/DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | Walkthrough written and timed at 236 s of narration; every command in it has been run |
+| R9 | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | Protocol and handoff written; §4 *What happened* and §5 *What I changed because of it* are empty. §"If I cannot find a stranger" is the honest fallback |
+| R10 | **Push, and the Canvas submission** | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
+
+Ten rows, not nine: R8 and R10 are acts rather than documents, and they are listed because the
+Frictional and GitHub-posting rubrics score them separately from the code.
 
 ---
 
@@ -273,10 +286,10 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 | A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
 | A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that two of four reports are not `reportable_as_clean` and experiment A has no baseline |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
-| A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (**R1**) left |
-| A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist (**R2**) and ship/narrow/defer/stop is unmade (**R4**) — both yours |
+| A4 failure + audit | 20 | low | all six findings ruled; only your Gap Account sign-off (**R3**) left |
+| A5 packet + decision | 15 | **high** | `SIGNOFF.md` does not exist (**R6**), ship/narrow/defer/stop is unmade (**R4**), and `brief.md` (**R1**) and `premortem.md` (**R2**) still carry draft banners — all four yours |
 | A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
-| B Frictional | 25 | **high** | two sections pending in your voice; Claude must not write them |
+| B Frictional | 25 | **high** | two sections pending in your voice (**R5**); Claude must not write them |
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
 
@@ -285,5 +298,7 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
 reconciled to the final numbers.
 
-**Everything remaining is 👤** — R1 through R7. Of those, the two that cost the most for the
-least effort are **the recording** (R5) and **the push** (R7).
+**Everything remaining is 👤** — R1 through R10. Of those, the three that cost the most for the
+least effort are **the recording** (R8), **its five values in `docs/RECORDING.md`** (R7), and
+**the push** (R10). R7 takes two minutes and it has to happen *before* R10, or the Canvas ZIP and
+the GitHub folder disagree about the recording — which the GitHub-posting rubric scores directly.

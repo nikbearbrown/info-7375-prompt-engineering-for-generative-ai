@@ -1,11 +1,24 @@
 """The three defects the first live run of the service exposed, 2026-12-19.
 
-service/src/test is EMPTY. There are no Java tests, so nothing in this project
-compiles the service's intent into an assertion -- the 23 checks in
-tests/test_service_shapes.py read its *output*, which is a different thing and
-would not have caught any of the three faults below. Until the service has a
-test harness of its own, these are source-level guards: crude, but they fail
-loudly if someone reintroduces a defect that took a live stack to find.
+These are SOURCE-LEVEL guards and they are the weaker half of a pair. As of
+2026-12-19 the service also has real Java integration tests:
+
+    service/src/test/java/edu/neu/tracecase/service/LiveDefectRegressionTest.java
+
+which boots the application against a real Postgres and a real Redis in
+Testcontainers and asserts the *behaviour* -- an idle worker that writes no
+ERROR lines, an exhausted-pool fault that actually exhausts the pool, and one
+bad-config deploy record rather than two. All three were mutation-checked on
+2026-12-19: reverting each fix in the main source turns exactly the matching
+Java test red, and the first one reproduces the original
+"QueryTimeoutException: Redis command timed out" lines verbatim.
+
+The file below still earns its place for two reasons. It runs with no Docker,
+no JVM and no network, so it is part of the suite a grader gets on a clean
+clone; and it pins the *configuration relationship* (REDIS_TIMEOUT must exceed
+PriceWorker.POP_TIMEOUT) that a behavioural test can only observe at one pair
+of values. The 23 checks in tests/test_service_shapes.py read the service's
+*output*, which is a third thing again and would not have caught any of these.
 
 Each one is written against the symptom that was actually observed, and the
 observation is recorded in docs/LIVE-SERVICE-VERIFICATION.md.
@@ -131,22 +144,63 @@ class TheBadConfigDeployIsRecordedOnce(unittest.TestCase):
         )
 
 
-class TheServiceStillHasNoTestsOfItsOwn(unittest.TestCase):
-    """Not a defect to fix here -- a gap to keep visible. If someone adds a
-    Java test harness, this test fails and should be deleted along with the
-    paragraph it is named after in docs/LIVE-SERVICE-VERIFICATION.md."""
+class TheServiceHasATestHarnessOfItsOwn(unittest.TestCase):
+    """This class used to be TheServiceStillHasNoTestsOfItsOwn, and it asserted
+    that service/src/test was empty -- a gap kept visible on purpose, with a
+    message telling whoever closed it to delete the test. On 2026-12-19 it
+    fired exactly as designed, so it is inverted rather than removed: the gap
+    is closed and a test that checks nothing is worse than no test.
 
-    def test_service_src_test_is_empty(self):
-        tests = os.path.join(SERVICE, "src", "test")
-        found = []
-        for base, _dirs, files in os.walk(tests):
-            found += [os.path.join(base, f) for f in files if f.endswith(".java")]
-        self.assertEqual(
-            found,
-            [],
-            "service/src/test now holds Java tests. Good -- delete this test and "
-            "update docs/LIVE-SERVICE-VERIFICATION.md, which says there are none.",
+    What it cannot check is whether the Java tests pass -- that needs Maven, a
+    JVM and a Docker daemon, none of which this suite is allowed to require
+    (CONTRACT 0.5). It checks that the harness is there and still aimed at the
+    three defects, so that deleting it is a deliberate act rather than a quiet
+    one."""
+
+    HARNESS = os.path.join(
+        SERVICE, "src", "test", "java", "edu", "neu", "tracecase", "service",
+        "LiveDefectRegressionTest.java",
+    )
+
+    def test_the_java_harness_exists(self):
+        self.assertTrue(
+            os.path.isfile(self.HARNESS),
+            "service/src/test/java/.../LiveDefectRegressionTest.java is gone. "
+            "docs/LIVE-SERVICE-VERIFICATION.md, README.md, service/README.md and "
+            "docs/SUBMISSION-CHECKLIST.md all say the service has one.",
         )
+
+    def test_the_harness_covers_all_three_live_defects(self):
+        src = read(self.HARNESS)
+        for name, needle in (
+            ("the idle worker's ERROR lines", "anIdleWorkerIsSilentAndStillDrainsTheQueue"),
+            ("the exhausted pool", "aSlowQueryHoldsAConnectionAndStarvesThePool"),
+            ("the duplicate deploy record",
+             "theBadConfigDeployRecordIsWrittenOnceNotOncePerProcess"),
+        ):
+            self.assertIn(
+                needle, src,
+                "the Java harness no longer has a test for %s" % name,
+            )
+
+    def test_the_harness_uses_real_dependencies_not_mocks(self):
+        """Every one of the three defects lives in the interaction with a real
+        Redis or a real Postgres. A harness that mocked them would pass while
+        the service was broken, which is the failure mode this whole project
+        is about."""
+        src = read(self.HARNESS)
+        self.assertIn("postgres:16-alpine", src)
+        self.assertIn("redis:7-alpine", src)
+        self.assertNotIn("@MockBean", src)
+        self.assertNotIn("Mockito", src)
+
+    def test_the_harness_skips_rather_than_fails_without_docker(self):
+        """A stranger cloning this on a machine with no Docker daemon must
+        still get a green ./mvnw test, and a test that cannot run must say so
+        rather than pass. That is audit finding F3 restated."""
+        src = read(self.HARNESS)
+        self.assertIn('@EnabledIf("dockerIsAvailable")', src)
+        self.assertIn("isDockerAvailable()", src)
 
 
 if __name__ == "__main__":

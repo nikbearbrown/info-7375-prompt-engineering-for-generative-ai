@@ -30,14 +30,27 @@ Beside them: `faults/` (18 synthetic scenarios and their generator), `eval/` (th
 single-prompt baseline, the human rubric), and `service/` (a Spring Boot demo service — a separate
 stack, and the only part of the repository that is not reproducible on this machine).
 
-**The model.** `agent/model.py` has exactly two adapters. `replay` reads a recorded transcript and is
-the offline default; `anthropic` is a live HTTPS call that needs `ANTHROPIC_API_KEY`. Everything in
-this document ran on `replay`.
+**The model.** *As written on 2026-12-16:* `agent/model.py` has exactly two adapters. `replay` reads
+a recorded transcript and is the offline default; `anthropic` is a live HTTPS call that needs
+`ANTHROPIC_API_KEY`. Everything in this document ran on `replay`.
 
 > **The transcript is hand-written.** `evidence/transcripts/stale-cache-01.json` is the only
 > transcript in the repository and its own `note` field says: *"HAND-WRITTEN, not a recording of a
 > live model."* No live model call has ever been made by this project. Every agent run shown below
 > replays turns a person typed. Nothing here measures a model.
+
+> **Corrected 2026-12-19 — two of those statements are now false.** There are **three** adapters,
+> not two: `ollama` was added on 2026-12-17 under
+> [C-006](../docs/CONTRACT-CHANGES.md), a live HTTP call to a local daemon on `localhost:11434`
+> needing no key. And live model calls **have** been made — every one of the 18 scenarios was run
+> against `qwen2.5:7b` through that adapter, in both experiment arms
+> ([../eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md)).
+>
+> What is still true, and is the part that matters for this document: the transcript is still
+> hand-written, it is still the offline default, and **everything shown below this line still ran on
+> `replay`**, on 2026-12-16, before any live run existed. No pasted output in this document is model
+> output. The three numbers the project reports do not come from anything on this page — they come
+> from the run records under `evidence/runs/` and the reports in `results/`.
 
 ---
 
@@ -313,8 +326,18 @@ Set `ANTHROPIC_API_KEY` and pass `--adapter anthropic` and the loop sends the pr
 - a failed call — DNS, timeout, HTTP error, no text block — degrades to `replay` for that step and
   the manifest records `replay`. `complete()` never raises and never hangs.
 
-**This has never been done.** No live call has been made in this project, by anyone, ever.
-`runtime_model_calls` is `0` in every manifest in the repository.
+**This has never been done** — *as written on 2026-12-16, and still true of the `anthropic` adapter
+specifically.* No call has ever been made to `api.anthropic.com` by this project; the key was never
+set, and [../docs/DATA-POLICY.md](../docs/DATA-POLICY.md) §1 is why.
+
+> **Corrected 2026-12-19.** The second sentence — *"`runtime_model_calls` is `0` in every manifest
+> in the repository"* — is no longer true, and the first sentence must not be read as covering live
+> calls in general. The evaluation ran against a **local** model, `qwen2.5:7b`, through the `ollama`
+> adapter added in [C-006](../docs/CONTRACT-CHANGES.md): no key, no network beyond loopback, and no
+> evidence content leaving the machine. Manifests under `evidence/runs/` record non-zero call counts
+> for those runs. The distinction the paragraph above draws is unchanged: a prompt sent to a hosted
+> API is a different data-boundary question from a prompt sent to `localhost:11434`, and only the
+> second one ever happened.
 
 ---
 
@@ -420,23 +443,59 @@ a run.** Anyone who gets them working should correct `service/README.md` where i
 
 ## 7. What was not run
 
-Stated plainly, because a reader must not infer these from silence.
+### 7a. What was not run, as written on 2026-12-16
 
-1. **No live model call, ever.** Every agent run in this packet replays
-   `evidence/transcripts/stale-cache-01.json`, which the file itself labels hand-written. No number
-   in this packet is a measurement of a model.
-2. **No human approval, ever.** `evidence/approvals/` contains only `gate-log.jsonl`, and that log
-   holds exactly one event — a `show` on 2026-12-14. There is no `ap-0001.json` in the repository, so
-   `gate release` has never succeeded for any run. The gate's refusal behaviour is demonstrated in
-   `evidence.md` by the recomputation the gate itself performs and by the named tests that cover the
-   end-to-end path; the `approve` step itself is left to a person, by design.
-3. **Nothing involving Redis, the worker role, or a container.** See the table above.
-4. **No claim-support scoring.** `eval/labels/` contains `TEMPLATE.label.json` and
-   `_HOW-TO-SCORE.md` and nothing else, so every claim in the system is `unscored`. The harness says
-   so, loudly, and `unscored` is not a pass.
-5. **The `tracecase` package named in CONTRACT §0.1 and §6 does not exist.** The entry points are
-   `python3 -m agent` and `python3 -m agent.gate`. `agent/__main__.py` flags the divergence in its
-   own docstring rather than resolving it unilaterally. In particular
-   `python3 -m tracecase change-demo <run_id>` — the contract's named trigger for the controlled
-   failure — is not implemented anywhere in the repository; `evidence.md` plants the change by hand
-   instead and says so.
+Preserved exactly as it stood. **Every one of these five statements is now out of date**, and §7b
+says what each one reads today. The original is kept rather than rewritten because this document's
+whole premise is that it shows a dated run, and a "what was not run" list that silently becomes a
+"what was run" list is the same dishonesty in the other direction.
+
+> Stated plainly, because a reader must not infer these from silence.
+>
+> 1. **No live model call, ever.** Every agent run in this packet replays
+>    `evidence/transcripts/stale-cache-01.json`, which the file itself labels hand-written. No number
+>    in this packet is a measurement of a model.
+> 2. **No human approval, ever.** `evidence/approvals/` contains only `gate-log.jsonl`, and that log
+>    holds exactly one event — a `show` on 2026-12-14. There is no `ap-0001.json` in the repository, so
+>    `gate release` has never succeeded for any run. The gate's refusal behaviour is demonstrated in
+>    `evidence.md` by the recomputation the gate itself performs and by the named tests that cover the
+>    end-to-end path; the `approve` step itself is left to a person, by design.
+> 3. **Nothing involving Redis, the worker role, or a container.** See the table above.
+> 4. **No claim-support scoring.** `eval/labels/` contains `TEMPLATE.label.json` and
+>    `_HOW-TO-SCORE.md` and nothing else, so every claim in the system is `unscored`. The harness says
+>    so, loudly, and `unscored` is not a pass.
+> 5. **The `tracecase` package named in CONTRACT §0.1 and §6 does not exist.** The entry points are
+>    `python3 -m agent` and `python3 -m agent.gate`. `agent/__main__.py` flags the divergence in its
+>    own docstring rather than resolving it unilaterally. In particular
+>    `python3 -m tracecase change-demo <run_id>` — the contract's named trigger for the controlled
+>    failure — is not implemented anywhere in the repository; `evidence.md` plants the change by hand
+>    instead and says so.
+
+### 7b. Current status, 2026-12-19 — reconciliation, statement by statement
+
+| # | Said on 2026-12-16 | Status today | The command that settles it |
+|---|---|---|---|
+| 1 | No live model call, ever | **False now.** All 18 scenarios ran against `qwen2.5:7b` through the `ollama` adapter ([C-006](../docs/CONTRACT-CHANGES.md)), in both experiment arms, temperature 0.0, seed 0. Still true that no call ever went to a hosted API, and still true that **every run shown in §4 of this document** replays the hand-written transcript | `cat ../eval/FINAL-RESULTS.md` |
+| 2 | No human approval, ever; one log event; no `ap-0001.json` | **False now.** `evidence/approvals/` holds `ap-0001.json`, `gate-log.jsonl` (**30 entries: 15 `show`, 1 `approve`, 14 `refused`**), a provenance file and a signed review note. Ashwin granted one approval on `dev-stale-cache-01-live-06` on 2026-12-18, the world was then moved underneath it, and release refused `fingerprint_changed` and then `approval_spent` | `wc -l evidence/approvals/gate-log.jsonl` |
+| 3 | Nothing involving Redis, the worker role, or a container | **False now.** Postgres and Redis ran in Docker on 2026-12-19, API and worker on the host, all five faults exercised; three defects only a live run could surface were found and fixed | `cat ../docs/LIVE-SERVICE-VERIFICATION.md` |
+| 4 | No claim-support scoring; `eval/labels/` holds two files | **False now.** `eval/labels/` holds 85 files and both human passes are closed: **35 of 35** applicable claims labelled, **30 of 30** applicable diagnosis verdicts recorded | `python3 scripts/scoring_progress.py` |
+| 5 | The `tracecase` package does not exist; `change-demo` is not implemented | **False now.** `tracecase/` exists with `__main__.py` and `changedemo.py`, and `python3 -m tracecase change-demo <run_id>` is the contract's named trigger, implemented with `--restore` and `--status` | `python3 -m tracecase --help` |
+
+**Four of the five closed well and one did not.** Statement 1 closed into a **poor** result, not a
+good one: 1 correct diagnosis of 22 on dev and 0 of 14 held out. The list above records that these
+things now happened, not that they succeeded.
+
+### 7c. What is still not run, on 2026-12-19
+
+Stated plainly, for the same reason §7a was.
+
+1. **No call has ever gone to a hosted model API.** The `anthropic` adapter is implemented, tested
+   and has never been used; `ANTHROPIC_API_KEY` was never set on this machine.
+2. **The agent has never read evidence a real service produced.** The 18 scenarios in
+   `faults/catalogue.json` are generated. The live service run on 2026-12-19 wrote its evidence to a
+   temporary folder outside the repository and nothing was scored against it.
+3. **Nothing here has run on a second machine.** One Mac, one Homebrew Python, one Docker.
+   [../STRANGER-RUN.md](../STRANGER-RUN.md) is the only thing that can speak to it, and at the time
+   of writing it has not happened.
+4. **The scoring has one rater and no inter-rater agreement.** Both human passes were Ashwin's
+   alone.

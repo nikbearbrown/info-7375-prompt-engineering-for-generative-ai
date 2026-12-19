@@ -146,7 +146,23 @@ Three checks, each repeatable:
 | `agent/model.py::_call_anthropic` | `https://api.anthropic.com/v1/messages` ([agent/model.py:44](../agent/model.py)) | the prompt built by `loop.build_prompt`, which embeds every collected EvidenceRecord's `content` truncated to 400 characters ([agent/loop.py:220-236](../agent/loop.py)) | `ANTHROPIC_API_KEY` in the environment | `--adapter anthropic` **and** a key is set ([agent/model.py:83-85](../agent/model.py), [agent/model.py:121-126](../agent/model.py)) |
 | `eval/baseline.py` via the same adapter | same URL | the whole evidence bundle: logs, traces and deploys in one prompt, up to 200,000 characters ([eval/baseline.py:36](../eval/baseline.py), [eval/baseline.py:222-229](../eval/baseline.py)) | same | `--adapter anthropic` and a key ([eval/baseline.py:334](../eval/baseline.py)) |
 | the demo service | local Postgres, local Redis | SQL and Redis commands | `POSTGRES_URL`, `REDIS_HOST` | the service is started |
-| `scripts/service-up.sh` | Docker Hub, via `docker compose` | image pulls | a running Docker daemon | never executed past the daemon check ([service/README.md:371](../service/README.md)) |
+| `scripts/service-up.sh` | Docker Hub, via `docker compose` | image pulls | a running Docker daemon | **executed end to end on 2026-12-19** ([docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md)); this row read "never executed past the daemon check" until that date |
+
+**Two rows added 2026-12-19.** The table above was written on 2026-12-16 and did not cover the
+`ollama` adapter, which was added the next day under
+[docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-006 — and which is the only send surface
+in this table that has ever actually carried evidence content. A send-surface map that omits the
+one surface that was used is the map's own failure mode, so it is stated here rather than folded
+into the rows above:
+
+| Sender | Destination | Payload | Authority required | Reached when |
+|---|---|---|---|---|
+| `agent/model.py::call_ollama` | `http://localhost:11434` — **loopback only; nothing leaves the machine** ([agent/model.py:72](../agent/model.py)) | the same prompt `loop.build_prompt` builds, evidence `content` truncated to 400 characters | none. **No key, no account, no credential** — only a running local daemon | `--adapter ollama`. **Reached, repeatedly:** 60 of the 61 manifests under `evidence/runs/` record `"model_adapter": "ollama"` |
+| `eval/baseline.py` via the same adapter | same loopback URL | the whole evidence bundle in one prompt, bounded by `num_ctx` rather than by a character cap ([eval/baseline.py:1283](../eval/baseline.py)) | none, as above | the baseline arm of any live run |
+
+The authority column is the part worth reading twice. The `anthropic` rows need a secret and send
+to a third party; the `ollama` rows need neither and send nowhere. **Every live model call this
+project has made is in the second pair of rows**, and no committed manifest records `"anthropic"`.
 
 ### 3.3 What is nevertheless true, and worth saying precisely
 

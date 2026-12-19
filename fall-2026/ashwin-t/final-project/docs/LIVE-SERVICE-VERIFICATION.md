@@ -152,10 +152,39 @@ this whole system exists to detect.
 
 ## What is still not verified
 
-- **The service has no tests of its own.** `service/src/test` is empty; `./mvnw test` runs
-  nothing and says so. The 23 shape checks read its *output*, which is a different claim, and
-  none of the three defects above would have been caught by them. `tests/test_service_live_defects.py`
-  pins the three fixes at source level — crude, and not a substitute for a Java test harness.
+- **~~The service has no tests of its own.~~** *Closed 2026-12-19, later the same day.*
+
+  > *Written earlier on 2026-12-19:* `service/src/test` is empty; `./mvnw test` runs nothing and
+  > says so. The 23 shape checks read its *output*, which is a different claim, and none of the
+  > three defects above would have been caught by them. `tests/test_service_live_defects.py` pins
+  > the three fixes at source level — crude, and not a substitute for a Java test harness.
+
+  `service/src/test/java/edu/neu/tracecase/service/LiveDefectRegressionTest.java` now boots the
+  real application against a real Postgres and a real Redis — the same `postgres:16-alpine` and
+  `redis:7-alpine` images `docker-compose.yml` names, started by Testcontainers — and asserts the
+  behaviour of all three defects above. `./mvnw test` reports **3 tests, 0 failures** in about 14
+  seconds.
+
+  | Test | Asserts | What it does without the fix |
+  |---|---|---|
+  | `anIdleWorkerIsSilentAndStillDrainsTheQueue` | 8 seconds idle against a healthy Redis writes **zero** ERROR lines, and the worker still applies a queued price update afterwards | **fails** with the original message: `QueryTimeoutException` / `Redis command timed out`, twice |
+  | `aSlowQueryHoldsAConnectionAndStarvesThePool` | 20 concurrent cold reads, pool of 1, 250 ms timeout, 1500 ms query → at least one `CannotGetJdbcConnectionException` | **fails**: zero errors, which is exactly what was observed live |
+  | `theBadConfigDeployRecordIsWrittenOnceNotOncePerProcess` | API then worker into **one shared run folder** → exactly one `cache ttl` record, and each role's own rollout record still present | **fails**: two indistinguishable TTL records |
+
+  **Mutation-checked, not assumed.** Each fix was reverted in the main source in turn and only the
+  matching test went red; all three were restored and the suite is green. A regression test that
+  has never been shown to fail is a claim, not a check — the same standard `tests/test_canon.py`
+  is held to.
+
+  Two things to know about running them. They are **skipped, not failed, with no Docker daemon**,
+  so a clean clone on a machine without Docker still gets a green `./mvnw test`. And the test
+  class sets `api.version=1.41` before Testcontainers starts: docker-java 3.x defaults to Docker
+  Engine API 1.32, which Docker 29 rejects with HTTP 400 even though `docker info` works, and
+  without that line Testcontainers reports "Could not find a valid Docker environment" on a
+  perfectly healthy machine.
+
+  **What they still do not cover:** the HTTP layer, the other four faults, the OpenTelemetry span
+  shapes (those are `tests/test_service_shapes.py`'s job), and anything about a second machine.
 - **Only the three seeded SKUs exist** (`sku-884`, `sku-885`, `sku-886`). The README's
   concurrency recipe cycles those three, and with a warm cache most of its 20 requests never
   reach Postgres at all. Flush Redis first, or the fault looks absent when it is merely cached.

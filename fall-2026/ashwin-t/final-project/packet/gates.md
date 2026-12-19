@@ -509,27 +509,54 @@ itself so `main()` does not have to guess
 
 ## 11. What is not implemented or not verified
 
-- **`python3 -m tracecase change-demo <run_id>` does not exist.**
-  [contracts/CONTRACT.md:252-253](../contracts/CONTRACT.md) names it as the
-  trigger for the controlled failure. There is no `tracecase` package in this
-  repository and `python3 -m agent` offers only `run` and `tools`
-  ([agent/__main__.py:41-60](../agent/__main__.py)); the discrepancy is flagged
-  in the source ([agent/__main__.py:12-17](../agent/__main__.py)). The
-  invalidation behaviour is demonstrated by
-  `tests/test_gate.py::ControlledFailureTests`
-  ([tests/test_gate.py:516-662](../tests/test_gate.py)) instead, which plants
-  the change directly in a temporary copy of the run folder.
-- **The gate has never run against a live service run folder.** Every folder it
-  has been exercised against is either a test fixture
-  ([tests/fixtures_gate/sample-run/](../tests/fixtures_gate/sample-run)) or a
-  run over synthetic evidence
-  ([faults/scenarios/README.md:1-5](../faults/scenarios/README.md)). The
-  service's own Redis paths and worker role have never been executed at all
-  ([service/README.md:372-373](../service/README.md)).
-- **The configuration-change gap in §4 is unverified.** It is known from reading
-  [agent/fingerprint.py:215-220](../agent/fingerprint.py), not from a test or a
-  demonstration.
-- **No approval exists.** Repeated here because it is the most important thing
-  this document could not show: there is no approver name, no statement, and no
-  release record anywhere in this repository. Everything in §1 describes code
-  that has been run only by the test suite.
+**Three of the four items below were written on 2026-12-16 and have since closed.
+Corrected 2026-12-19**, because two of them flatly contradicted §9 of this same document, which
+records a real approval and a 30-entry gate log. The originals are preserved under each heading.
+
+- **~~`python3 -m tracecase change-demo <run_id>` does not exist.~~** **It exists.** The
+  `tracecase/` package is in the repository with `__main__.py` and `changedemo.py`, and
+  `python3 -m tracecase change-demo <run_id>` is the contract's named trigger with `--restore` and
+  `--status`. Verify with `python3 -m tracecase --help`.
+
+  > *Written 2026-12-16:* [contracts/CONTRACT.md:252-253](../contracts/CONTRACT.md) names it as the
+  > trigger for the controlled failure. There is no `tracecase` package in this
+  > repository and `python3 -m agent` offers only `run` and `tools`
+  > ([agent/__main__.py:41-60](../agent/__main__.py)); the discrepancy is flagged
+  > in the source ([agent/__main__.py:12-17](../agent/__main__.py)). The
+  > invalidation behaviour is demonstrated by
+  > `tests/test_gate.py::ControlledFailureTests`
+  > ([tests/test_gate.py:516-662](../tests/test_gate.py)) instead, which plants
+  > the change directly in a temporary copy of the run folder.
+
+- **The gate has still never run against a live service run folder** — but the reason given in the
+  original is now wrong. Every folder the gate has been exercised against is a test fixture
+  ([tests/fixtures_gate/sample-run/](../tests/fixtures_gate/sample-run)) or a run over synthetic
+  evidence ([faults/scenarios/README.md:1-5](../faults/scenarios/README.md)), and that has not
+  changed. What has changed is the clause that followed it:
+
+  > *Written 2026-12-16:* The service's own Redis paths and worker role have never been executed at
+  > all ([service/README.md:372-373](../service/README.md)).
+
+  The service ran on 2026-12-19 — Postgres and Redis in Docker, the API and the worker on the host,
+  every Redis path exercised
+  ([../docs/LIVE-SERVICE-VERIFICATION.md](../docs/LIVE-SERVICE-VERIFICATION.md)). Its evidence went
+  to a temporary folder outside the repository and the gate was not pointed at it. So the gap is
+  real and narrower than it was: **the service can now produce a live run folder, and nobody has
+  yet run the gate against one.**
+
+- **The configuration-change gap in §4 is unverified.** Unchanged. It is known from reading
+  [agent/fingerprint.py:215-220](../agent/fingerprint.py), not from a test or a demonstration.
+
+- **~~No approval exists.~~** **One does.** See §9 of this document: Ashwin approved
+  `dev-stale-cache-01-live-06` at a real terminal at **2026-12-17T17:10:24Z**, the world was moved
+  underneath the approval, and release refused `fingerprint_changed` 74 seconds later and then
+  `approval_spent` at 2026-12-18T01:38:11Z. The log at `evidence/approvals/gate-log.jsonl` holds
+  **30 entries — 15 `show`, 1 `approve`, 14 `refused`** — and `ap-0001.json` is on disk beside it.
+
+  > *Written 2026-12-16:* Repeated here because it is the most important thing
+  > this document could not show: there is no approver name, no statement, and no
+  > release record anywhere in this repository. Everything in §1 describes code
+  > that has been run only by the test suite.
+
+  The committed approver identity is the declared fictional one
+  ([../docs/DATA-POLICY.md](../docs/DATA-POLICY.md) §4), not Ashwin's name.
