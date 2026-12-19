@@ -22,7 +22,7 @@ else
 fi
 if [ ! -f models/daythread-checker/model.safetensors ]; then
   echo "DayThread: no checker in models/daythread-checker/. Checks will stay incomplete until you install"
-  echo "  the model archive (README, 'Install and run', step 3), then press Reload checker on the Overview page."
+  echo "  the model archive (README, 'The trained model', option A), then press Reload checker on the Overview page."
 fi
 echo "DayThread: http://127.0.0.1:${DAYTHREAD_PORT:-8765}  (Ctrl-C to stop)"
 exec .venv/bin/python -m server

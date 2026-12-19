@@ -616,3 +616,81 @@ Claude. Aditya has not reviewed it.
 **Reviewer or automated checker:** automated (link script, `curl`, Frictional), run by Claude. Aditya's own Frictional run is the independent check that found the problems.
 
 **What would falsify the claim:** a link in an extraction that leaves the folder or returns an error, or a Frictional report on this commit with fewer than 3 outcomes marked.
+
+---
+
+## V-16 — The stranger-run evidence supports the recorded run, and matches the acceptance criteria (2026-12-19)
+
+**Claim:** The supplied screenshots and report show, on a second machine: a matching model checksum; 122 of 122 tests passing; the dashboard serving the fine-tuned checker; and the full controlled-failure and reviewed-recovery sequence of packet/artifact.md, with three refusals and one simulated receipt.
+
+**Candidate revision or content identifier:** the run used snapshot `abcb45e1067aafb7908ec21d5b0b088c5e504777`, made from source commit `d5ebf11cab767e04dd1e58c339f062d802c06925` (by its commit message). The evidence was committed in `fda36573` under `runs/stranger-run/2026-12-19/`, byte-identical to the supplied files ([SHA256SUMS](runs/stranger-run/2026-12-19/SHA256SUMS)).
+
+**Input sources / fixtures:** eight PNG screenshots and STRANGER-RUN-OBSERVATIONS.md, supplied by Aditya. The tester's database, server log and phase A logs were not supplied.
+
+**Environment and exact commands:** Claude read every image and the report. `shasum -a 256` on the originals and the copies gave identical hashes. A PNG chunk scan found only a "Screenshot" EXIF comment and pixel dimensions, with no location or device data.
+
+**Acceptance criteria:** the brief's stranger-run fields (who, what they did, where they got stuck, what changed); [packet/artifact.md](packet/artifact.md) steps 1–8 with their expected results; README test counts 19/67/28/8 with 0 skipped; model SHA-256 `e0ef44ca…53f1`.
+
+**Expected result:** every artifact.md step shows its expected outcome; the test counts match; the checksum matches.
+
+**Observed result:**
+- Phase A (report and screenshot 01): checksum match, size 332,062,720; install verified; 19/19, 67/67, 28/28, 8/8, 0 skipped; HTTP 200; checker loaded with threshold 0.05.
+- Screenshot 02: the "Fine-tuned checker loaded" banner.
+- Phase B (screenshots 03–07): all eight steps as expected, plus an unscripted `no_decision` refusal (event 11). The audit trail has 14 events from 18:41:30Z to 18:51:14Z. Its digests match those shown on the review page (04b: `59cbc4db…79011`).
+
+**Checks that failed and subsequent revision:** none in the evidence for the application. The 13:18:16 EST terminal block ("no such file", "not a git repository", HTTP 000) ran in the home folder before any clone. It is recorded as a pre-installation diagnostic, not as a failure. The report lists two tester-side slips (zsh `PIPESTATUS`; test lines split by a progress bar), each resolved.
+
+**Shared assumptions:** the screenshots are unedited and come from the tester's machine. The audit trail in screenshot 07 is the database's own view.
+
+**Remaining limits:**
+- The install was done by a Claude Code session, the same model family as the developer, on a warm cache. It is not a by-hand, clean-machine install.
+- Phase B rests on screenshots, not on a copy of the database.
+- That the tester clicked is Aditya's account; the reviewer label is typed.
+- The equality of `abcb45e1` and `d5ebf11c`'s project files was not checked here (the bundle is not on this machine).
+
+**Reviewer or automated checker:** Claude (development session) read and cross-checked the evidence. The report itself was written by the Claude Code session on the tester's machine.
+
+**What would falsify the claim:** a tree hash of `abcb45e1:fall-2026/aditya-r/final-project` that differs from `d5ebf11c`'s, or any screenshot shown to be edited.
+
+---
+
+## V-17 — The corrected README works from a fresh extraction, and the packaged checker needs no download (2026-12-19)
+
+**Claim:** Following the corrected README quick start top to bottom on a fresh extraction gives the documented results. `start.sh` behaves as the README says, and the app and tests need nothing from Hugging Face. **This recheck is Claude's, on the development machine, not Kshitij's.**
+
+**Candidate revision or content identifier:** `git archive fda36573:fall-2026/aditya-r/final-project`, extracted to an empty scratch folder. The `start.sh` hint fix that followed is in the commit with this entry.
+
+**Input sources / fixtures:** the model archive at `release/daythread-checker-20261218T193357Z.tar` (standing in for `~/Downloads`); a scratch database; port 8771.
+
+**Environment and exact commands:** macOS arm64, uv 0.11.26, Python 3.12.13 from uv. The quick start steps 1–5 as written. Then:
+- `env PATH=/usr/bin:/bin bash ./start.sh` with no `.venv`;
+- `./start.sh` before the model was installed;
+- the acceptance and reference suites and `./start.sh` with `HF_HOME` set to an empty folder and `HF_HUB_OFFLINE=1`.
+
+**Acceptance criteria:**
+- the documented outputs at each step;
+- the new `start.sh` messages;
+- with an empty Hugging Face home and offline mode, tests passing, the checker loading and nothing written to that home.
+
+**Expected result:** all met.
+
+**Observed result:**
+- Archive hash `e0ef44ca…53f1`; packages installed (torch 2.15.0, transformers 5.27.1, fastapi 0.128.0, uvicorn 0.40.0, Python 3.12.13).
+- Model: "installed and verified against eval/FREEZE.json", then "OK: matches eval/FREEZE.json".
+- Tests: 19, 67, 28 and 8, all OK.
+- Server: "DayThread: http://127.0.0.1:8771"; GET / 200; checker loaded with the frozen revision and 0.05.
+- `start.sh` without Python 3.12: the two-line advice and exit 1. Before the model: the reuse notice, the no-checker warning, then the server with `checker.loaded` false.
+- Empty Hugging Face home, offline: acceptance 19 OK, reference 67 OK, checker loaded, 0 files written to that home.
+- Aditya's demo database unchanged (`c8226cba…`).
+
+**Checks that failed and subsequent revision:**
+- The first scripted attempt used `${PIPESTATUS[0]}`, which zsh does not set, and stopped under `set -u` after the install. The install was then checked by importing the packages.
+- The no-checker warning pointed to "'Install and run', step 3"; the model is step 2 there. The message now names "'The trained model', option A".
+
+**Shared assumptions:** this machine's uv cache and Hugging Face cache stand in for a clean machine; they do not.
+
+**Remaining limits:** not a clean machine and not a person reading the README. The Drive download step was not exercised; it needs an invited Google account in a browser. Linux was not tried.
+
+**Reviewer or automated checker:** automated commands run by Claude.
+
+**What would falsify the claim:** a fresh extraction where any documented step gives a different output, or a Hugging Face file request with the packaged checker.

@@ -427,3 +427,34 @@ not been pushed yet, so those commits resolve only in a clone that has the branc
 - **Unknown:** how often real indirect wording would fall into that gap.
 
 **Evidence and next step:** [eval/results/final/REPORT.md](eval/results/final/REPORT.md), [eval/results/posthoc/heldout_posthoc.json](eval/results/posthoc/heldout_posthoc.json), [VERIFICATION.md](VERIFICATION.md) V-12, commits `25b6c787` and `dbb4601b`. Next: Aditya's mark for P-02 and his decision in the transfer reflection.
+
+---
+
+## 2026-12-19 — The stranger run passed, but an agent did the install, and the README hid four things a person would need (Claude's observation)
+
+**Date and what I was working on:** 2026-12-19 — recording Kshitij's stranger run from the evidence Aditya supplied, and fixing what it found. Account: Claude's observation, in the development session. The run itself was done on Kshitij's machine, partly by a different Claude Code session.
+
+**I tried / expected:** Claude expected the evidence to show a person following the README by hand. It actually shows two phases. In phase A, a separate Claude Code session installed the project, checked the model, ran the 122 tests and wrote the report; the tester "typed no installation or test commands themselves". In phase B, by Aditya's account, the tester did the controlled failure and the reviewed recovery in the dashboard.
+
+**What happened:**
+- **Everything passed:** 122/122 tests, the model checksum, the dashboard banner, and the full recovery sequence in the audit trail: `superseded_proposal`, `no_decision`, a fresh approval, `rcpt-0001`, then `already_executed`.
+- **The run still found seven README gaps.** Three could have stopped a person: the archive's location, the install order, and how to get Python 3.12. The agent got past each one using knowledge the README does not give: it passed the full path, read `packet/artifact.md`, and used the Python 3.12 that uv already had.
+- **The diagnostic block.** A block run at 13:18 EST from the tester's home folder, before any clone, printed "no such file", "not a git repository" and HTTP 000. Those outputs are expected there and are not app failures.
+- **My own recheck failed twice before passing.**
+  - It hit the same zsh `PIPESTATUS` slip the tester's agent had.
+  - It found that the new `start.sh` warning pointed to the wrong README step.
+
+**What I did (my response):**
+- Copied the evidence unchanged and wrote STRANGER-RUN.md with the disclosure first. Left the facts the evidence does not show for Aditya.
+- Rewrote the README install path in one order, with the archive passed by path, the Python 3.12 options, a resources section, when Hugging Face downloads happen, and the bundle/snapshot hashes.
+- Made `start.sh` say when it reuses `.venv`, stop clearly when no Python 3.12 exists, and warn when no checker is installed.
+- Fixed the wrong step reference.
+- Tested the "option A downloads nothing" claim with an empty Hugging Face home in offline mode.
+
+**What Claude or another person contributed:** Kshitij ran the stranger run (Aditya's account). A separate Claude Code session on his machine did the install, the tests and the report. Aditya supplied the evidence and the tester's identity. Claude (development session) indexed the evidence, wrote the record and made the fixes.
+
+**What I understand now / still do not understand:**
+- **What the run showed:** an agent with a warm cache gets through gaps that would stop a person, so "122/122" says more about the code than about the README.
+- **Still unknown:** whether a person with no uv cache, following the corrected README by hand, would finish, and how long it would take.
+
+**Evidence and next step:** [STRANGER-RUN.md](STRANGER-RUN.md), [runs/stranger-run/2026-12-19/INDEX.md](runs/stranger-run/2026-12-19/INDEX.md), [VERIFICATION.md](VERIFICATION.md) V-16 and V-17, commit `fda36573`. Next: Aditya states the open facts in STRANGER-RUN.md and writes his note.
