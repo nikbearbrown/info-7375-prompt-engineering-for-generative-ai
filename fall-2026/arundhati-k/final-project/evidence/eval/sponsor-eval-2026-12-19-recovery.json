@@ -1,0 +1,149 @@
+{
+  "ran_at": "2026-12-19T21:26:35+00:00",
+  "holdout": {
+    "label": "REAL dataset (80 Days columns CSV); labels from eval/HOLDOUT.md",
+    "summary": {
+      "rows": 5,
+      "automatic": 1,
+      "automatic_correct": 1,
+      "entity_precision": "1/1",
+      "dataset_coverage": "1/5",
+      "to_a_person": 1,
+      "unknown": 3,
+      "wrong_automatic": 0
+    },
+    "rows": [
+      {
+        "id": "H1",
+        "name": "Apple",
+        "kind": "other",
+        "label": "APPLE INC",
+        "label_raw": "APPLE INC (CIK 0000320193)",
+        "result": "needs a person",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [
+          "APPLE BEACH COUNTY LTD LIABILITY CO (line 1928, first word(s) of the name)",
+          "APPLE BOYS MUSICAL NYC LLC (line 1929, first word(s) of the name)",
+          "APPLE ISPORTS GROUP INC (line 1930, first word(s) of the name)",
+          "APPLE RIDGE HOLDINGS LLC (line 1931, first word(s) of the name)",
+          "APPLE SEEDS LLC (line 1932, first word(s) of the name)"
+        ],
+        "verdict": "to a person (label NOT among candidates)"
+      },
+      {
+        "id": "H2",
+        "name": "Apple Hospitality",
+        "kind": "look-alike",
+        "label": "APPLE HOSPITALITY REIT INC",
+        "label_raw": "APPLE HOSPITALITY REIT INC (CIK 0001418121)",
+        "result": "unknown",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [],
+        "verdict": "unknown"
+      },
+      {
+        "id": "H3",
+        "name": "Facebook",
+        "kind": "former name",
+        "label": "META PLATFORMS INC",
+        "label_raw": "META PLATFORMS INC (CIK 0001326801)",
+        "result": "unknown",
+        "legal_entity": null,
+        "csv_line": 9383,
+        "candidates": [],
+        "verdict": "unknown"
+      },
+      {
+        "id": "H4",
+        "name": "Microsoft",
+        "kind": "other",
+        "label": "MICROSOFT CORP",
+        "label_raw": "MICROSOFT CORP (CIK 0000789019)",
+        "result": "record found",
+        "legal_entity": "MICROSOFT CORP",
+        "csv_line": 16757,
+        "candidates": [],
+        "verdict": "correct"
+      },
+      {
+        "id": "H5",
+        "name": "Akamai",
+        "kind": "other",
+        "label": "AKAMAI TECHNOLOGIES INC",
+        "label_raw": "AKAMAI TECHNOLOGIES INC (CIK 0001086222)",
+        "result": "unknown",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [],
+        "verdict": "unknown"
+      }
+    ]
+  },
+  "d_cases": {
+    "label": "SYNTHETIC fixture eval/fixtures/d-cases-synthetic.csv; expected from eval/reference-sheet.csv",
+    "scored": true,
+    "rows": [
+      {
+        "input": "NORTHSTAR TECHNOLOGIES INC",
+        "result": "needs a person",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [
+          "NORTHSTAR TECHNOLOGIES INC",
+          "NORTHSTAR TECHNOLOGY GROUP INC"
+        ],
+        "expected": "needs a person",
+        "expected_legal_entity": "",
+        "verdict": "pass"
+      },
+      {
+        "input": "ACME PAYMENTS LLC",
+        "result": "needs a person",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [
+          "ACME PAYMENTS LLC",
+          "ACME HOLDINGS INC"
+        ],
+        "expected": "needs a person",
+        "expected_legal_entity": "",
+        "verdict": "pass"
+      },
+      {
+        "input": "BLUEPEAK SYSTEMS INC",
+        "result": "unknown",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [],
+        "expected": "unknown|needs a person",
+        "expected_legal_entity": "",
+        "verdict": "pass"
+      },
+      {
+        "input": "QUICKPAY",
+        "result": "needs a person",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [
+          "QUICKPAY HOLDINGS LLC",
+          "QUICKPAY SERVICES INC"
+        ],
+        "expected": "needs a person",
+        "expected_legal_entity": "",
+        "verdict": "pass"
+      },
+      {
+        "input": "CEDARBRIDGE TECHNOLOGIES INC",
+        "result": "unknown",
+        "legal_entity": null,
+        "csv_line": null,
+        "candidates": [],
+        "expected": "unknown",
+        "expected_legal_entity": "",
+        "verdict": "pass"
+      }
+    ]
+  }
+}
