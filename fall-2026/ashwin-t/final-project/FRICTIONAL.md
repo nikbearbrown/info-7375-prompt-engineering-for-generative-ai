@@ -385,7 +385,7 @@ not written yet.
 | every run, including the failures | `evidence/runs/`, 61 folders; `eval/RUN-MANIFEST.json` names which one counts and why each other is excluded |
 | the gate's whole history | `evidence/approvals/gate-log.jsonl`, 30 entries, append-only, 15 `show` · 1 `approve` · 14 `refused` |
 | the suites | `python3 -m unittest -q` → 1047 OK · `cd service && ./mvnw test` → 3 OK, 0 skipped · `cd web && npx vitest run` → 38 · `npx playwright test` → 70, 0 skipped |
-| that the links mean what they say | `python3 scripts/claimcheck.py` → 606 links, 0 broken |
+| that the links mean what they say | `python3 scripts/claimcheck.py` → 611 links, 0 broken |
 
 ### What is still unresolved, as of 2026-12-19
 

@@ -52,6 +52,7 @@ blocked, correctly, and not repeated.
 | **D6** | the decision that `P-1` stays the default |
 | **The six audit rulings** | see `packet/audit-note.md` |
 | **`FRICTIONAL.md` reflections** | mine |
+| **Confirming the packet's two drafted judgements** | the brief's framing and withdrawal conditions ([packet/brief.md](packet/brief.md) §6.1) and the premortem ([packet/premortem.md](packet/premortem.md) §6), both confirmed 2026-12-19 in my words, with the scope narrowed and the retrospective parts labelled as such |
 | **Ship / narrow / defer / stop** | `SIGNOFF.md` |
 | **Authorising the held-out run, and the freeze** | mine |
 

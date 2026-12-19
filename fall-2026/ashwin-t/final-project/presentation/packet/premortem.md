@@ -4,12 +4,19 @@
 
 **Document 6 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **DRAFT — needs Ashwin's confirmation before submission.** This file was drafted by Claude Code from
-> the project record. The prediction it describes is restated in
-> [contracts/CONTRACT.md §6](../contracts/CONTRACT.md); **what git proves about when it was made, and
-> what it does not, is set out in §1 under "What the record actually shows"** — read that before
-> crediting the ordering. The reasoning in §2 and the judgement in §5 are reconstructions and must be
-> replaced with Ashwin's own words or confirmed as his. Nothing here may stand unchecked.
+> **CONFIRMED by Ashwin, 2026-12-19, with a clarification.** His words are in §6 below, unedited.
+> **This document did not exist before implementation and does not claim to.** What is dated before
+> any TraceCase code is *the prediction*, in two commits that contain no TraceCase code at all; the
+> reasoning in §2 and the lessons in §5 are **retrospective, written after implementation**, and each
+> section now says so in its own first line. §1 "What the record actually shows" sets out the exact
+> git chronology and the three things git does **not** prove. Read it before crediting any ordering.
+>
+> *The banner this replaced, preserved:* **DRAFT — needs Ashwin's confirmation before submission.**
+> This file was drafted by Claude Code from the project record. The prediction it describes is
+> restated in [contracts/CONTRACT.md §6](../contracts/CONTRACT.md); what git proves about when it was
+> made, and what it does not, is set out in §1 under "What the record actually shows" — read that
+> before crediting the ordering. The reasoning in §2 and the judgement in §5 are reconstructions and
+> must be replaced with Ashwin's own words or confirmed as his. Nothing here may stand unchecked.
 
 ---
 
@@ -83,6 +90,11 @@ the October brief is good evidence by luck of how the course is structured, not 
 
 ## 2. Why I expected this particular failure
 
+> **Retrospective. Written 2026-12-16, after implementation, and confirmed by Ashwin on 2026-12-19
+> (§6).** What is dated to October and November is the prediction itself — approve A, swap in B,
+> refuse — not this reasoning about it. Do not read this section as a document that existed before
+> the code.
+
 Because it is the failure that an approval gate *invites*. A gate that only records the fact of consent
 is worse than no gate: it produces an audit trail that looks like control and is not. The person's name
 sits next to an action they never saw. And it fails silently — nothing errors, nothing logs, the fix just
@@ -108,6 +120,10 @@ proposal, and ask a person again. The old approval is never repaired or extended
 gate log records the refusal with both fingerprints and which version moved.
 
 ## 5. Predictions I got wrong, and ones I did not make
+
+> **Retrospective. Written after implementation and confirmed by Ashwin on 2026-12-19 (§6).** Every
+> item below is a judgement reached *because* the code exists and was run. None of it is a
+> pre-registration, and none of it is dated to October.
 
 Recorded here because a premortem that only lists hits is worthless.
 
@@ -136,3 +152,67 @@ of accidentally fabricated evidence about the system itself.
 
 That belongs in the Gap Account in [audit-note.md](audit-note.md), and it is the most useful thing I
 learned here.
+
+---
+
+## 6. Ashwin's confirmation, 2026-12-19
+
+Recorded in his own words, unedited.
+
+> R2 — Confirmed, with the following clarification.
+>
+> Section 2 reflects why I considered this failure important. My concern was that a person could
+> review and approve a specific action, but the underlying evidence or proposed action could change
+> before execution. Recording that someone approved something is insufficient unless the system can
+> establish exactly what they approved and whether it remains valid at release.
+>
+> The controlled failure demonstrated why this matters. Even after I restored the original evidence,
+> I expected the previous approval to remain invalid because a fresh human review was necessary.
+>
+> Section 5 reflects my judgment after implementation. I initially underestimated the importance of
+> tracking deployment changes independently of cited evidence. I also did not anticipate the
+> non-self-contained run folders, zero-test discovery failure or date-dependent tests.
+>
+> The biggest lesson for me was that a system can report success while failing to establish the
+> condition it claims to verify. I would now prioritize testing false-success conditions alongside
+> explicit failure conditions.
+
+### What in this document is October, and what is December
+
+He asked for the chronology to be kept exact and the two kinds of material kept apart. They are:
+
+| | dated | evidence |
+|---|---|---|
+| **The prediction** — approve A, swap in B, the system must refuse | **2026-10-13**, restated on camera **2026-11-23** | `814c7d20`, `c997c6ec`; both commits contain no TraceCase code, and `59f58b24` (2026-12-14) is the first that does |
+| **This document** | **2026-12-16** | `c1dc56d7` |
+| **§2, the reasoning** | 2026-12-16, retrospective | written after implementation; confirmed above |
+| **§5, the lessons** | 2026-12-16 onward, retrospective | each item is a consequence of running the code |
+| **§1's "what git does not prove"** | 2026-12-19 | the three limits are stated, not worked around |
+
+**The complete premortem document did not exist before implementation**, and nothing in this file
+claims it did. What existed 62 days before the first line of TraceCase code is the prediction.
+
+### The clarification his confirmation adds
+
+His §2 clarification is narrower and more exact than the section it confirms. §2 argues that a gate
+recording only the *fact* of consent produces an audit trail that looks like control. He states the
+operative condition: **the system must be able to establish exactly what was approved, and whether
+that is still valid at release.** Those are the two halves the implementation actually has —
+`evidence_version` + `world_version` + the diagnosis and action, hashed into one fingerprint at
+`show`, recompared at `release`, and C-008's re-grounding for the one case no version covers.
+
+His second paragraph is the part the record demonstrates rather than argues. On 2026-12-18 he
+restored the planted evidence byte for byte, the fingerprint returned to its approved value, and he
+expected the approval to stay dead anyway. It did: gate-log entry 23, `approval_spent`, naming entry
+22's timestamp as what killed it. That is C-015, and it is the one prediction in this project that
+was stated before the behaviour was built and then held when tested
+([MY-WORDS.md](../MY-WORDS.md), [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-015).
+
+His closing lesson — *"a system can report success while failing to establish the condition it claims
+to verify"* — is §5's conclusion stated as a testing principle rather than as a regret. The project
+has three instances of it on record: the suite that ran zero tests and printed `OK`, the
+`citation_status: "missing"` placeholder that made a real citation read as a failed one, and the
+`dp-0007` proposal that passed every check the system had. What he would now do differently —
+**test false-success conditions alongside failure conditions** — is not implemented here and is not
+claimed to be; `scripts/verify_suite.py` is the one piece of the project built on that principle,
+and its own docstring records that its floor of 200 is a collapse detector and not a ratchet.

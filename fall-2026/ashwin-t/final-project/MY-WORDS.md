@@ -265,6 +265,37 @@ the agent got **0 of 14** held-out diagnoses right while **35 of 35** of its Cla
 evidence that resolves.
 
 
+## 2026-12-19 — R2: I confirm the premortem, and say what is retrospective in it
+
+> R2 — Confirmed, with the following clarification.
+>
+> Section 2 reflects why I considered this failure important. My concern was that a person could
+> review and approve a specific action, but the underlying evidence or proposed action could change
+> before execution. Recording that someone approved something is insufficient unless the system can
+> establish exactly what they approved and whether it remains valid at release.
+>
+> The controlled failure demonstrated why this matters. Even after I restored the original evidence,
+> I expected the previous approval to remain invalid because a fresh human review was necessary.
+>
+> Section 5 reflects my judgment after implementation. I initially underestimated the importance of
+> tracking deployment changes independently of cited evidence. I also did not anticipate the
+> non-self-contained run folders, zero-test discovery failure or date-dependent tests.
+>
+> The biggest lesson for me was that a system can report success while failing to establish the
+> condition it claims to verify. I would now prioritize testing false-success conditions alongside
+> explicit failure conditions.
+
+His instruction with it: preserve the exact git chronology, keep the October prediction apart from
+the reasoning and lessons written after implementation, and do not imply that the complete premortem
+document existed before the code. [packet/premortem.md](packet/premortem.md) §6 carries all three —
+§2 and §5 now open by saying they are retrospective, and §1 keeps both what git proves and what it
+does not.
+
+The second paragraph is the same decision he recorded on 2026-12-18 after running the recovery
+sequence himself, reached a second time from the other direction: there he stated the rule, here he
+confirms he expected it before the system did it.
+
+
 ## Still mine to do
 
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
@@ -284,8 +315,8 @@ that proves it.*
 | 6 | Ship / narrow / defer / stop, with reasons | [packet/transfer-reflection.md](packet/transfer-reflection.md) | pending (R4) |
 | 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | pending (R6) — an unsigned draft exists and says so |
 | 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | pending (R5) — both sections still read *Ashwin, pending* |
-| 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | pending (R2) |
+| 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | **done** — confirmed 2026-12-19, recorded above and in §6 of that file |
 | 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
 
 **The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
-list was written.
+list was written. R2, row 9, was confirmed the same day.
