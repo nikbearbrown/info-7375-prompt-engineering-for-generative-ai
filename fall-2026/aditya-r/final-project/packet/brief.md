@@ -12,13 +12,13 @@ passing, such as a fall, when they work from a summary instead of the client's w
 a local, synthetic-data prototype that keeps the raw check-in intact and checks it independently.
 It shows the coordinator the client's exact words and context, and it lets the coordinator approve,
 refuse or defer any response. Source: the October pitch brief
-([PROJECT-BRIEF §1–2](../../final-project-film/PROJECT-BRIEF.md)) and the Film 2 plan
-([APPENDIX §2–5](../../final-project-film-2/APPENDIX.md)).
+([PROJECT-BRIEF §1–2](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/PROJECT-BRIEF.md)) and the Film 2 plan
+([APPENDIX §2–5](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/APPENDIX.md)).
 
 Why the summary matters, from the only experiment run so far: in the October replay (synthetic,
 one fictional client, 10 Claude summaries), all 10 summaries kept the fall, and 9 of 10 turned "I
 don't want my daughter fussing about it" into a disclosure prohibition, by Aditya's review
-([replay RESULTS](../../final-project-film/replay/RESULTS.md)). A summary that keeps an event can
+([replay RESULTS](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/RESULTS.md)). A summary that keeps an event can
 still change its meaning, so the coordinator must see the source.
 
 The intended benefit, that a coordinator understands changes without rebuilding several
@@ -58,7 +58,7 @@ Clinical advice, triage or diagnosis. Real client, patient or care data. Autonom
 anyone; the only possible effect is a local simulated receipt. Emergency monitoring. Judging
 whether a client is truthful. Voice calls and cloud deployment, which stay out of scope.
 Evaluating any commercial product: Lifeline and DailyCall are described only from their own
-documentation ([Film 2 SOURCES](../../final-project-film-2/SOURCES.md)), and neither was tested.
+documentation ([Film 2 SOURCES](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/SOURCES.md)), and neither was tested.
 
 ## Inappropriate use
 

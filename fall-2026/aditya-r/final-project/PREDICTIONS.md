@@ -29,7 +29,8 @@ session `lab-f986b77f`): the same sentence scored 0.999779 against 0.05, flagged
 review item `ri-0001`; he then approved, revised, saw the stale approval refused and recovered with a fresh
 approval ([runs/demo/controlled-failure-20261218/EVIDENCE.md](runs/demo/controlled-failure-20261218/EVIDENCE.md)).
 Difference (Claude's reading): none. The checker flagged the sentence independently, as expected.
-Prediction held: **Aditya, 2026-12-19: "Yes, subject to verification of my actual demonstration."**
+Prediction held: yes
+Outcome mark by Aditya, 2026-12-19: "Yes, subject to verification of my actual demonstration."
 Verification (Claude, from the database records): his session `lab-f986b77f` shows the raw-sentence flag
 (0.999779 ≥ 0.05, model flag true, final `concern`). The condition he set is met.
 Remaining uncertainty: one sentence. A score of 0.9998 on this wording says nothing about other
@@ -45,7 +46,7 @@ Confidence: 55%
 
 ### After
 
-Recorded 2026-12-19 by Claude (Opus 5.5) from the committed result files. Aditya's mark and reflection are pending.
+Recorded 2026-12-19 by Claude (Opus 5.5) from the committed result files. Aditya's mark added 2026-12-19.
 
 Actual result: the single held-out evaluation ran once on 2026-12-18 at 23:13 UTC, under the freeze
 committed beforehand (`c1149c92`). The seal matched and the leakage check found 0 exact matches and 0
@@ -56,7 +57,8 @@ F2 90/101 = 0.891 against the frozen keyword baseline's 50/98 = 0.510. Recall 18
 Difference (Claude's reading): none on the stated conditions. The false-alert condition held with no
 margin (3 allowed, 3 observed). Separately, the full workflow (model plus rules, judged by D6, not
 by this prediction) brought 16 of 20 positives to review, against 17 required.
-Prediction held: pending (Aditya's mark).
+Prediction held: yes
+Outcome mark by Aditya, 2026-12-19: "YES. The fine-tuned model achieved F2 0.891 versus 0.510 for keywords, caught 18/20 positives and generated 3/20 false alerts. The separate D6 workflow failure remains explicitly disclosed."
 Remaining uncertainty: 40 Claude-written sentences, the same model family as the training data;
 one more false alert would have reversed the outcome.
 Evidence: [eval/results/final/](eval/results/final/REPORT.md), [VERIFICATION.md](VERIFICATION.md) V-12, commit `25b6c787`.
@@ -70,7 +72,7 @@ Confidence: 60%
 
 ### After
 
-Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark and reflection are pending.
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark added 2026-12-19.
 
 Actual result: the acceptance tests' own sentences (`tests/acceptance/_example_support.py`),
 scored by the model alone at threshold 0.05:
@@ -86,6 +88,7 @@ deterministic correction, as expected. The negation rule corrected it, and
 `tests/acceptance/test_three_cases.py` passes. The dashboard's "Three cases" scenario uses a
 different denial ("I didn't fall when I went out to the garden today."). The model scored that one
 0.694, also flagged, and the negation rule also corrected it.
-Prediction held: **Aditya, 2026-12-19: "Yes. The model made a negation error before deterministic correction."
+Prediction held: yes
+Outcome mark by Aditya, 2026-12-19: "Yes. The model made a negation error before deterministic correction."
 Remaining uncertainty: the correction depends on a rule written with these cases in view.
 Evidence: [VERIFICATION.md](VERIFICATION.md) V-09.

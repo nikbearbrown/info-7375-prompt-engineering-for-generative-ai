@@ -50,8 +50,8 @@ Design, contract and evidence:
 - **The record:** [VERIFICATION.md](VERIFICATION.md), [FRICTIONAL.md](FRICTIONAL.md),
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [PREDICTIONS.md](PREDICTIONS.md) and [SOURCES.md](SOURCES.md).
 
-Earlier work: the [October pitch and replay](../final-project-film/README.md) and the
-[November plan film](../final-project-film-2/README.md). The project changed since October in two
+Earlier work: the [October pitch and replay](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/README.md) and the
+[November plan film](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/README.md). The project changed since October in two
 ways. The checker is now a fine-tuned DistilRoBERTa model, not a Claude prompt. The dashboard is
 React. FRICTIONAL.md records both changes.
 

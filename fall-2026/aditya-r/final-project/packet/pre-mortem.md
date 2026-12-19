@@ -9,7 +9,7 @@ predictions. Links: [brief](brief.md) · [plan](plan.md) · [gates](gates.md) ·
 
 History (recorded): in October Aditya predicted a constrained summary would drop the tumble in at
 least 3 of 5 trials. It dropped it in 0 of 5
-([replay RESULTS](../../final-project-film/replay/RESULTS.md)). Because omission never happened on
+([replay RESULTS](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/RESULTS.md)). Because omission never happened on
 its own, Film 2 committed to forcing it.
 
 | Field | Value |

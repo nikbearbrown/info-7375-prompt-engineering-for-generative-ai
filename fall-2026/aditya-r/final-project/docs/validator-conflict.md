@@ -9,16 +9,16 @@ necessary. Do not bypass or modify the course validator."
 
 | Source | What it says | Applies to |
 |---|---|---|
-| Final-project brief, [assignments/assignment-final-project.md](../../../../assignments/assignment-final-project.md) (the posted Canvas text) | "Build an agentic system of your own choosing … built in any programming language". The project must also run "from a fresh clone, with exact commands and a toolchain list, in the language you chose." | This assignment |
+| Final-project brief, [assignments/assignment-final-project.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/assignments/assignment-final-project.md) (the posted Canvas text) | "Build an agentic system of your own choosing … built in any programming language". The project must also run "from a fresh clone, with exact commands and a toolchain list, in the language you chose." | This assignment |
 | Course contributor guide, `AGENTS.md` (repository root) | "Claude is the only external model provider. Do not add other model SDKs, orchestration frameworks, or non-Python implementations." It also says to run `python3 scripts/validate_course.py` before handing off changes. | Contributions to the course materials (lessons, labs, briefs) |
-| [docs/instructor-decisions.md](../../../../docs/instructor-decisions.md), item 2 under the assignment drafts | The language question is recorded as unsettled: the briefs say "Use any programming language you like" and the course adaptation says "Python-only implementations". | Open instructor decision |
+| [docs/instructor-decisions.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/docs/instructor-decisions.md), item 2 under the assignment drafts | The language question is recorded as unsettled: the briefs say "Use any programming language you like" and the course adaptation says "Python-only implementations". | Open instructor decision |
 | `scripts/validate_course.py` | Walks the whole repository and reports every file ending in `.js`, `.ts`, `.tsx`, `.jsx`, `.rs`, `.jl` or `.go` as "Non-Python implementation". It skips only `.git`, `.venv`, `learning-artifacts` and `__pycache__`. | Every folder, including student folders |
 
 The assignment text allows any language. The repository-wide rule and its validator do not. The
 instructor has not settled which one governs student final projects. This project follows the
 assignment brief, and the conflict stays visible here and in the [README](../README.md).
 
-## What the validator reports for this folder (2026-12-18; rechecked 2026-12-19 at `8e9fc192`: still 32 tracked findings, all "Non-Python implementation", exit 1)
+## What the validator reports for this folder (2026-12-18; rechecked 2026-12-19 at `8e9fc192`, and again after the link corrections recorded in VERIFICATION.md V-15: still 32 tracked findings, all "Non-Python implementation", exit 1)
 
 Command: `python3 scripts/validate_course.py`, run from the repository root. It exits with code 1.
 

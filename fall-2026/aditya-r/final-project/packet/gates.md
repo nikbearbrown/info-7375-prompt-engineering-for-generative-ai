@@ -8,7 +8,7 @@ technical facts marked *design fact*. Links: [brief](brief.md) · [plan](plan.md
 
 ## 5.1 The delegation contract (Aditya)
 
-One testable condition per handoff, from Film 2 ([APPENDIX §2](../../final-project-film-2/APPENDIX.md)),
+One testable condition per handoff, from Film 2 ([APPENDIX §2](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/APPENDIX.md)),
 written before Claude implements anything.
 
 | Handoff | Condition that must hold (Aditya) | Success test | Broken-input test(s) | Wrong behaviour the tests must catch (Aditya) |

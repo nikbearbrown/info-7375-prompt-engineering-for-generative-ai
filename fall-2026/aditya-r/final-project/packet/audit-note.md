@@ -52,7 +52,7 @@ findings are listed for completeness.
 | HO-028, HO-038 | false alerts reached review (scores 0.9998, 0.9997) | same | a coordinator would see them and could refuse. They count against D6's ≤ 3 limit (2 used) |
 | D4 FPR | 3/20: passed with no margin | REPORT | Aditya kept the cap knowingly (D-01, 2026-12-19) |
 | CH-3 "I didn't fall…", CH-5 "I fell asleep…" | the model flagged both (development challenges) | [runs/eval/challenges/](../runs/eval/challenges/finetuned.json) | CH-3 was corrected by the negation rule at run time; CH-5 by `other_sense` |
-| October prediction (Film 1) | Aditya predicted ≥ 3 of 5 omissions; there were 0 of 5 | [replay RESULTS](../../final-project-film/replay/RESULTS.md) | led to forcing the omission (PM-1) |
+| October prediction (Film 1) | Aditya predicted ≥ 3 of 5 omissions; there were 0 of 5 | [replay RESULTS](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/RESULTS.md) | led to forcing the omission (PM-1) |
 | First held-out generation attempt | its text was exposed to the development assistant through a screenshot | FRICTIONAL 2026-12-17 | discarded before sealing; regenerated in isolation |
 
 ## 9.4 Corrections made after testing (recorded)

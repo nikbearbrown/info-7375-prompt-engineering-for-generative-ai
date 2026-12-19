@@ -1,7 +1,7 @@
 # 4. Plan
 
 Status: pre-build draft, 2026-12-16 (Claude, Opus 5.5), from Film 2's order of work
-([APPENDIX §7](../../final-project-film-2/APPENDIX.md)). Budget values are set (C8, 2026-12-17); the contract is transcribed in [gates §5.1](gates.md).
+([APPENDIX §7](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/APPENDIX.md)). Budget values are set (C8, 2026-12-17); the contract is transcribed in [gates §5.1](gates.md).
 Links: [brief](brief.md) · [gates](gates.md) · [pre-mortem](pre-mortem.md) ·
 [action-surface-map](action-surface-map.md).
 

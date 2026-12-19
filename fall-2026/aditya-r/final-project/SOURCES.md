@@ -20,8 +20,8 @@ Quoted from the record; a summary of his account, not a substitute for it.
   label review of the held-out set, and the decisions D-01 and D-02.
 - **By his account:** the training run, and the controlled-failure demonstration as the fictional
   coordinator.
-- **The earlier films:** the October pitch and the November plan ([../final-project-film/](../final-project-film/README.md),
-  [../final-project-film-2/](../final-project-film-2/README.md)).
+- **The earlier films:** the October pitch and the November plan ([final-project-film/ (course base 5a2d1cb)](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/README.md),
+  [final-project-film-2/ (course base 5a2d1cb)](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/README.md)).
 
 ## What Claude contributed
 

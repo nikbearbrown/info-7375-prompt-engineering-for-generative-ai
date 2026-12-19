@@ -5,6 +5,17 @@ the DayThread system will be added as it is built. Field labels follow the Frict
 VERIFICATION fields (`course_evidence.py` @ ad1df6f); the course repo has no VERIFICATION
 template. Related: [FRICTIONAL.md](FRICTIONAL.md) · [packet/](packet/brief.md).
 
+External revisions in this file. Two identifiers here are not commits of this folder, so a history check
+run on `fall-2026/aditya-r/final-project` does not find them. The course base is
+`5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c`, the commit of the course repository's `origin/main`
+(2026-12-16 14:20 −05:00) from which branch `aditya-r/final-project` starts
+([course repository at that commit](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c)). Links from this folder to the earlier
+films and to course pages are pinned to it. The Frictional revision is
+`ad1df6f110f1aa4a0853dd769cd9fefd281c1be4` (version 0.2.0), a commit of the separate Frictional
+repository, used only as an external review tool ([nikbearbrown/frictional at that commit](https://github.com/nikbearbrown/frictional/tree/ad1df6f110f1aa4a0853dd769cd9fefd281c1be4)).
+Every other hash in this file is a commit on branch `aditya-r/final-project`. That branch has
+not been pushed yet, so those commits resolve only in a clone that has the branch.
+
 ---
 
 ## V-01 — The October replay records are unchanged since their pre-run hashes (2026-12-16)

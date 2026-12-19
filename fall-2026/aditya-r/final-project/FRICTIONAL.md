@@ -1,14 +1,25 @@
 # FRICTIONAL — DayThread final project
 
 Dated log, kept as the work happens. Entries use the course template prompts
-([prerequisites/frictional.md](../../../prerequisites/frictional.md)). Each entry says whose account
+([prerequisites/frictional.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/prerequisites/frictional.md)). Each entry says whose account
 it is. **Claude's observations** are what Claude (Opus 5.5, in Claude Code) did and saw. **Aditya's
 account** is written by Aditya or quoted from him with the date. Retrospective entries are labelled.
-Earlier logs: [Film 1](../final-project-film/FRICTIONAL.md) · [Film 2](../final-project-film-2/FRICTIONAL.md).
+Earlier logs: [Film 1](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/FRICTIONAL.md) · [Film 2](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/FRICTIONAL.md).
 
 The template's "What I did:" prompt is written here as "What I did (my response):". The Frictional
 tool's parser counts a response only under labels containing "my response", "did next" or "what I
 changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise the template's.
+
+External revisions in this log. Two identifiers here are not commits of this folder, so a history check
+run on `fall-2026/aditya-r/final-project` does not find them. The course base is
+`5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c`, the commit of the course repository's `origin/main`
+(2026-12-16 14:20 −05:00) from which branch `aditya-r/final-project` starts
+([course repository at that commit](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c)). Links from this folder to the earlier
+films and to course pages are pinned to it. The Frictional revision is
+`ad1df6f110f1aa4a0853dd769cd9fefd281c1be4` (version 0.2.0), a commit of the separate Frictional
+repository, used only as an external review tool ([nikbearbrown/frictional at that commit](https://github.com/nikbearbrown/frictional/tree/ad1df6f110f1aa4a0853dd769cd9fefd281c1be4)).
+Every other hash in this log is a commit on branch `aditya-r/final-project`. That branch has
+not been pushed yet, so those commits resolve only in a clone that has the branch.
 
 ---
 
@@ -16,9 +27,9 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 
 **Date and what I was working on:** 2026-12-16 (retrospective, written 2026-12-16) — summary of the October and November records, written before any final-project code. Account: Claude's reading of the saved records; Aditya has not reviewed this entry yet.
 
-**I tried / expected:** In October Aditya predicted a summary told to focus on mood, meals and activities would drop Peg's "just a little tumble" in at least 3 of 5 trials ([PRE-RUN.md](../final-project-film/replay/PRE-RUN.md), written before the run).
+**I tried / expected:** In October Aditya predicted a summary told to focus on mood, meals and activities would drop Peg's "just a little tumble" in at least 3 of 5 trials ([PRE-RUN.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/PRE-RUN.md), written before the run).
 
-**What happened:** It dropped it in 0 of 5. All 10 summaries kept the fall, and 9 of 10 turned "I don't want my daughter fussing about it" into a disclosure prohibition, by Aditya's review ([RESULTS.md](../final-project-film/replay/RESULTS.md)). Film 2 (2026-11-23) responded with a plan: force the omission, add a fine-tuned DistilRoBERTa checker and a delegation contract H1–H5 ([APPENDIX.md](../final-project-film-2/APPENDIX.md)).
+**What happened:** It dropped it in 0 of 5. All 10 summaries kept the fall, and 9 of 10 turned "I don't want my daughter fussing about it" into a disclosure prohibition, by Aditya's review ([RESULTS.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/RESULTS.md)). Film 2 (2026-11-23) responded with a plan: force the omission, add a fine-tuned DistilRoBERTa checker and a delegation contract H1–H5 ([APPENDIX.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film-2/APPENDIX.md)).
 
 **What I did (my response):** Claude rechecked today that the replay's inputs still match the hashes recorded before that run (VERIFICATION.md, V-01). This final project keeps the Film 2 commitments: Aditya's contract and tests before implementation, a student fine-tuned checker, and a forced omission.
 
@@ -26,7 +37,7 @@ changed" (`course_evidence.py`, Frictional @ ad1df6f). The wording is otherwise 
 
 **What I understand now / still do not understand:** Open, carried from October: a checker that flags concerning sentences does not judge whether a paraphrase kept the meaning. How the daughter case will be tested separately is not designed yet.
 
-**Evidence and next step:** [replay RESULTS](../final-project-film/replay/RESULTS.md), [aditya_review.json](../final-project-film/replay/runs/20261025T135900/aditya_review.json). Next: Aditya's account of what he wants to change since Film 2.
+**Evidence and next step:** [replay RESULTS](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/RESULTS.md), [aditya_review.json](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/replay/runs/20261025T135900/aditya_review.json). Next: Aditya's account of what he wants to change since Film 2.
 
 ---
 
