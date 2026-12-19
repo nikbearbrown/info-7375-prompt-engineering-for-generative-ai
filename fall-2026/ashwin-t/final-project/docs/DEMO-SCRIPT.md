@@ -64,18 +64,33 @@ python3 -m agent tools --call rm_rf --args '{}'
 
 This is the centre of the demonstration. Do not rush it.
 
-> **Why the commands say `gate_sandbox.py`.** Changed 2026-12-19, and it is your call to change
-> back. The three real gate commands append to `evidence/approvals/gate-log.jsonl`, which is
-> submitted evidence. Recording this demonstration with them would put three more entries in the
-> log minutes before the repository is pushed, and they would look exactly like a person reviewing
-> a proposal — which is the contamination C-025 is about. The sandbox runs the same gate against a
-> throwaway copy; the output and the exit codes below are byte-identical, verified. If you would
-> rather demonstrate the real command, run it and add the entries to
-> `evidence/approvals/gate-log-provenance.json` afterwards.
+> **Why the commands say `gate_sandbox.py`.** Approved by Ashwin, 2026-12-19.
 >
-> There is a good half-sentence in this, if you want it on camera: *"I am running these through a
-> sandbox, because the real ones would write to the audit log I am about to submit — which is a
-> thing the project caught itself doing yesterday."*
+> **What the sandbox is, stated exactly.** `scripts/gate_sandbox.py` executes **the real gate
+> implementation** — the same `agent/gate.py` that ships, reached by symlink rather than copied,
+> so it cannot drift from the frozen original — against **a temporary copy of the preserved
+> evidence**. Nothing is mocked, stubbed or reimplemented. The run folder and the approvals
+> directory are copied into a throwaway directory, the gate reads and writes there, and the
+> directory is deleted afterwards. The proposal, the fingerprint, the refusal reasons and the exit
+> codes are the real ones, verified byte-identical against the real tree.
+>
+> **The one difference, which is the whole point.** The real commands append to
+> `evidence/approvals/gate-log.jsonl`, which is submitted evidence. Recording this demonstration
+> with them would put three more entries in that log minutes before the repository is pushed, and
+> they would look exactly like a person reviewing a proposal. That is the contamination C-025 is
+> about, and it has already happened once. The sandbox writes those entries into the copy instead,
+> and verifies by sha256 on exit that the real log did not move.
+>
+> **Say this on camera, near the start of this section.** It is the honest disclosure and it is
+> also the best thing you can say about the project:
+>
+> > *"These run the real gate against a temporary copy of the evidence — same code, same exit
+> > codes, nothing stubbed. I am using the copy because the real command writes to the audit log
+> > I am about to submit, and yesterday the project caught itself doing exactly that seven times.
+> > Those seven entries are still in the log, annotated rather than deleted."*
+>
+> If you would rather demonstrate the real command, run it and add the entries to
+> `evidence/approvals/gate-log-provenance.json` afterwards.
 
 ```bash
 python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06

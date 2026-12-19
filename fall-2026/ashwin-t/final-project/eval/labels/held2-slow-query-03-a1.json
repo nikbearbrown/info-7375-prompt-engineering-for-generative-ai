@@ -5,7 +5,7 @@
   "arm": "agent",
   "rubric_version": "rubric-v1",
   "scored_by": "Ashwin",
-  "scored_at": "2026-12-19T20:04:46Z",
+  "scored_at": "2026-12-19T21:05:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -74,7 +74,7 @@
     }
   ],
   "diagnosis_text": "a recent deploy to the 'api' service may have introduced a database query bottleneck",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis attributes the bottleneck to an API deployment. The actual cause was a long-running worker transaction holding database locks and blocking API writes.",
   "abstained_override": null
 }

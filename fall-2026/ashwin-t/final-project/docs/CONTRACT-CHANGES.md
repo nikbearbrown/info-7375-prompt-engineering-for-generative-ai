@@ -1758,3 +1758,106 @@ The gate-log count is no longer a count of human reviews; it is a count of gate 
 which have no evidence against them of being tool-driven. That is weaker than what the README said
 yesterday, and it is what the data supports. `packet/gates.md` and `README.md` both now carry the
 figure with that caveat.
+
+---
+
+## C-026 — four baseline diagnoses that no tool reported as outstanding
+
+**Raised by:** Ashwin, 2026-12-19, reading `results/held-out-B-corrected.json` by hand while I was
+preparing to declare the scoring passes complete.
+
+> "Before closing the diagnosis pass, I found a discrepancy. `results/held-out-B-corrected.json`
+> reports four unscored baseline diagnoses […] Appendix A requires both arms to be scored under
+> the same rules. Please investigate why these were excluded from the scoring workflow."
+
+He was right, and his guess at the cause was right as far as it went. The investigation found
+that it was the smaller of two holes.
+
+### The four
+
+| run | agent's diagnosis | needs |
+|---|---|---|
+| `bad-config-deploy-03-baseline-b` | "order lookup returned no rows for a known order" | a verdict |
+| `queue-backlog-02-baseline-b` | "worker experienced multiple rebalances due to consumer not rejoining within max.poll.interval.ms" | a verdict |
+| `slow-query-02-baseline-b` | "redis latency issues and slow database queries" | a verdict |
+| `slow-query-03-baseline-b` | "process still waiting for ShareLock on transaction" | a verdict |
+
+All four are `answerable: true`, none abstained, each produced a confident diagnosis. Under
+CONTRACT §5 and Appendix A they are judged by the same rule as the agent arm. Nothing about them
+was unusual. They were simply never put in front of a person.
+
+### Why they were missed — three separate failures, in order
+
+**1. The label files were never emitted, because of the command I ran.** `eval/harness.py`'s
+`--emit-labels` does cover both arms — `emit_label_templates(agent_runs + baseline_runs, …)`. But
+`--baseline` *defaults* to `results/baseline`, which is the **development** baseline directory.
+The held-out baselines are in `results/heldout-2` (A) and `results/heldout-2-B` (B). I ran:
+
+```
+python3 eval/harness.py --runs evidence/runs --emit-labels <dir>
+```
+
+with no `--baseline`, so the harness loaded the eleven dev baselines, found they already had label
+files, skipped every one of them, and wrote fourteen agent templates. It reported exactly what it
+did. I did not read the arm column. **This is my error, not the harness's** — the harness is
+inside the freeze and is not being blamed for a flag I failed to pass.
+
+**2. `scripts/scoring_progress.py` could not see a missing label file.** This is the one that
+matters, because this script's entire job is to say what is left to score. `collect()` walked
+`eval/labels/*.json` and nothing else. A run with no label file was not reported as outstanding —
+it was not reported *at all*. `eval/RUN-MANIFEST.json` had declared all 83 runs the whole time.
+The script never asked it. So the tool whose job was to catch this was structurally incapable of
+catching it: it could only report on work that had already been started.
+
+**3. `abstained()` searched two of the four results directories.** Ashwin's hypothesis. It looked
+in `results/baseline` and `results/baseline-B` — the development folders — so for every held-out
+baseline run it found nothing and fell through to `False`. On its own this would have made a
+genuine abstention look like outstanding work, which is the safe direction; it is listed third
+because it was real but was not what hid the four.
+
+**4. `scripts/scoring_progress.py` had no test file.** None. That is how two defects lived in a
+reporting script nobody doubted.
+
+### The fix
+
+`eval/harness.py` is frozen and is not touched. `scripts/scoring_progress.py` is not frozen:
+
+- `collect()` now walks `eval/RUN-MANIFEST.json` first and emits a row with `missing_label: True`
+  for every declared run with no label file. `needs_a_verdict()` counts those as outstanding
+  unless the scenario is `answerable: false` or the run abstained — both of which are decided in
+  code and need nothing from a person. **"We have not looked at it" must never report the same as
+  "there is nothing to do."**
+- `abstained()` now walks every immediate subdirectory of `results/` in sorted order instead of
+  naming two. A hard-coded list going stale is precisely the defect; a longer hard-coded list is
+  not the repair.
+- `tests/test_scoring_progress.py`, 9 tests. Reverting either fix fails five of them, checked.
+  The ninth runs against the real tree and asserts every manifest entry has a label file, so the
+  gap cannot reopen quietly; its failure message names the `--baseline` flag that caused it.
+
+The fourteen missing templates were then emitted with the correct `--baseline` for each
+experiment and copied in with `cp -n`, which cannot overwrite a human's work. Regenerating
+held-out B against them changed **no** baseline outcome: `exhausted-connection-pool-03` and
+`gc-pause-02` stayed `incorrect` by D4, `stale-cache-03` stayed `abstained_correct`, and the four
+stayed `unscored`. A label file with a null verdict cannot flip anything the harness decides in
+code, which is what makes adding them safe.
+
+### What this does not change, and one thing it exposes
+
+The eleven held-out claim-support labels are untouched; claims are a separate pass and both
+baselines produced zero claims. The five agent diagnosis verdicts recorded earlier today stand.
+
+It did surface something worth stating plainly: **every one of the eighteen experiment A baseline
+runs produced no parseable diagnosis at all** — `parse_failure` in code, 11 dev and 7 held-out,
+from the truncation already described in `eval/RUN-POLICY.md`. So experiment A has no baseline
+diagnosis accuracy to compare the agent against, in either split. That is not a scoring gap and
+there is no human work hiding behind it, but any sentence of the form "the agent beat the
+baseline in experiment A" is unsupported, and the packet must not contain one.
+
+**Rejected alternative: score the four myself and move on.** The second and third numbers come
+from a person; that is the project's claim. Scoring them would have made the number look complete
+and made the claim false.
+
+**Rejected alternative: fix the script without the tests.** The script was wrong for days and
+looked right. An uncovered reporting tool is indistinguishable from a correct one until someone
+reads the underlying data by hand, which is what happened here, and the reader should not have had
+to be the person whose work the tool was supposed to be tracking.

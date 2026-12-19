@@ -5,7 +5,7 @@
   "arm": "agent",
   "rubric_version": "rubric-v1",
   "scored_by": "Ashwin",
-  "scored_at": "2026-12-19T20:05:00Z",
+  "scored_at": "2026-12-19T21:05:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -109,7 +109,7 @@
     }
   ],
   "diagnosis_text": "a recent deploy might have introduced a validation bug",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis suggests a validation bug without identifying the incorrect active environment profile or its effect on the application's data sources.",
   "abstained_override": null
 }

@@ -49,6 +49,38 @@ def load(path):
         return None
 
 
+def _baseline_record(run_id):
+    """Find a baseline run record under results/, wherever it was written.
+
+    This used to look in exactly two folders, ``results/baseline`` and
+    ``results/baseline-B``, which are the *development* baselines. The
+    held-out baselines are in ``results/heldout-2`` and
+    ``results/heldout-2-B``, so for every held-out baseline run this returned
+    ``None`` and the caller fell through to ``False``.
+
+    That was half of why four baseline diagnoses were missed (C-026). A run
+    that genuinely abstained would have been reported as outstanding work, and
+    -- worse in practice -- nothing anywhere compared the set of runs that need
+    labels against the set that have them, so a run with no label file at all
+    was invisible rather than wrong.
+
+    Hard-coding a third and fourth folder would fix today and break the next
+    time a results directory is added, which is exactly the failure being
+    repaired. So this walks every immediate subdirectory of ``results/``, in
+    sorted order for determinism, and takes the first match.
+    """
+    results = os.path.join(PROJECT_ROOT, "results")
+    if not os.path.isdir(results):
+        return None
+    for folder in sorted(os.listdir(results)):
+        path = os.path.join(results, folder, "%s.json" % run_id)
+        if os.path.isfile(path):
+            record = load(path)
+            if record is not None:
+                return record
+    return None
+
+
 def abstained(run_id, arm):
     """Did the run decline to answer?
 
@@ -61,11 +93,9 @@ def abstained(run_id, arm):
     and would otherwise look like a diagnosis awaiting a verdict.
     """
     if arm == "baseline":
-        for folder in ("baseline", "baseline-B"):
-            path = os.path.join(PROJECT_ROOT, "results", folder, "%s.json" % run_id)
-            record = load(path)
-            if record is not None:
-                return bool(record.get("abstained"))
+        record = _baseline_record(run_id)
+        if record is not None:
+            return bool(record.get("abstained"))
         return False
     path = os.path.join(PROJECT_ROOT, "evidence", "runs", run_id, "manifest.json")
     record = load(path) or {}
@@ -78,6 +108,39 @@ def collect():
     catalogue = {c["scenario_id"]: c for c in (load(CATALOGUE) or [])}
 
     rows = []
+
+    # Every run the manifest declares, whether or not a label file exists for
+    # it. Walking only the labels directory -- which is what this did until
+    # 2026-12-19 -- means a run with no label file is not reported as
+    # outstanding; it is not reported at all. Four held-out baseline
+    # diagnoses sat unscored behind that gap and were found by Ashwin reading
+    # results/held-out-B-corrected.json, not by this script, whose entire job
+    # it was. See C-026.
+    on_disk = {name[:-5] for name in os.listdir(LABELS)
+               if name.endswith(".json") and not name.startswith("_")
+               and "TEMPLATE" not in name}
+    for run_id in sorted(by_run):
+        if run_id in on_disk:
+            continue
+        entry = by_run[run_id]
+        scenario = catalogue.get(entry["scenario_id"], {})
+        rows.append({
+            "run_id": run_id,
+            "scenario_id": entry["scenario_id"],
+            "experiment": entry["experiment"],
+            "arm": entry["arm"],
+            "answerable": scenario.get("answerable"),
+            "abstained": abstained(run_id, entry["arm"]),
+            "missing_label": True,
+            "claims": 0,
+            "claims_scored": 0,
+            "claims_invalid_label": 0,
+            "diagnosis_text": None,
+            "diagnosis_verdict": None,
+            "scored_by": None,
+            "rubric_version": None,
+        })
+
     for name in sorted(os.listdir(LABELS)):
         if not name.endswith(".json") or name.startswith("_") or "TEMPLATE" in name:
             continue
@@ -121,6 +184,15 @@ def needs_a_verdict(row):
     """
     if row.get("undeclared"):
         return False
+    if row.get("missing_label"):
+        # No label file exists, so there is no diagnosis_text to inspect. An
+        # abstention or an answerable:false scenario is still excluded -- those
+        # are decided in code and need nothing from a person either way -- but
+        # anything else counts as outstanding. "We have not looked" must never
+        # read the same as "nothing to do".
+        if row.get("answerable") is False or row.get("abstained"):
+            return False
+        return True
     if row.get("answerable") is False:
         return False
     if row.get("abstained"):

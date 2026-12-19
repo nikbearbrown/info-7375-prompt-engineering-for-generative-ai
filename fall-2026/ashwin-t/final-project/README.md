@@ -138,8 +138,8 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 1024 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
-| `python3 scripts/claimcheck.py` | `513 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 -m unittest` | `Ran 1033 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
+| `python3 scripts/claimcheck.py` | `514 links checked, 0 broken; 13 expected files, 0 missing` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
 | `python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06` | exit `0`; a grounded proposal, fingerprint `1840cf232a7c…` |
 | `python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06` | exit `2`, `refused: approval ap-0001 was already refused for a changed fingerprint and cannot be used again` |
@@ -175,7 +175,7 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the current run reports **427 links checked, 0 broken**. They were left broken rather than
+and the run that day reported **427 links checked, 0 broken**; the current run reports **514**. They were left broken rather than
 unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,

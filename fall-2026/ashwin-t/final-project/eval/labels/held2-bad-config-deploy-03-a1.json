@@ -5,7 +5,7 @@
   "arm": "agent",
   "rubric_version": "rubric-v1",
   "scored_by": "Ashwin",
-  "scored_at": "2026-12-19T19:51:07Z",
+  "scored_at": "2026-12-19T21:05:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -73,7 +73,7 @@
     }
   ],
   "diagnosis_text": "Validation logic change in the latest deploy",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis attributes the failure to validation logic, but the actual cause was the staging profile being carried into deployment, connecting the application to the wrong database and Redis environment.",
   "abstained_override": null
 }
