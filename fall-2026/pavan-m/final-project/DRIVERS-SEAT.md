@@ -22,5 +22,4 @@ Packet index: [README](README.md#the-packet)
 - Ran every command on my machine, read every output, and chose **narrow** ([docs/10](docs/10-transfer-reflection.md)).
 
 ## Why that part stays mine
-✍️ PAVAN: 3–5 sentences, your own words. Why should a person, not the agent, own the decisions, the
-predictions and the gate in a system like this?
+A person has to own the decisions, predictions, and gate because accountability stays with the engineer when a wrong diagnosis sends on-call down the wrong path. If the same agent building the system also wrote its own expectations after the fact, the predictions would stop being a real test and become rationalization—just like Claude's wrong guess about why v2 fixed dev-07. The gate matters for the gray areas no simple rule handles cleanly, such as judging whether the api: slow-query lines on abl-04 or the postgres-replica:5432 startup line on abl-07 actually support the claimed cause. Keeping the answer keys, held-out sets, and final narrow verdict in my hands ensures the evidence is graded against what was fixed beforehand rather than reshaped to fit the output.
