@@ -1,0 +1,48 @@
+{
+  "mode": "actual clean ZIP extraction and offline replay",
+  "node": "v20.20.2",
+  "claude": "nonfunctional temporary stub; no model/network calls",
+  "tests": {
+    "exit": 0,
+    "summary": [
+      "# tests 250",
+      "# pass 250",
+      "# fail 0"
+    ]
+  },
+  "evidence_check": {
+    "exit": 0,
+    "result": {
+      "check": "independent-python-record-recomputation",
+      "checks": {
+        "count_evaluated": true,
+        "count_skipped": true,
+        "skip_fraction": true,
+        "source_sha256": true,
+        "listing_trace": true,
+        "no_model_calls": true,
+        "attention_limit": true,
+        "no_real_approval": true,
+        "selected_single_posting_200": true,
+        "selected_in_source": true,
+        "adversarial_recomputed": true,
+        "controlled_failure_rejected": true,
+        "final_tests_pass": true,
+        "actual_processes_distinct": true,
+        "stale_merge_gone": true
+      },
+      "ok": true,
+      "limitations": "Saved records can be forged by an operator; this checks consistency, not consent or current employer availability."
+    }
+  },
+  "link_check": {
+    "exit": 0,
+    "result": {
+      "ok": true,
+      "documents": 21,
+      "opened_targets": 137,
+      "failures": []
+    }
+  },
+  "note": "This replay tested committed code in the first ZIP. Later edits correct development metadata and add this portability record; executable code is unchanged."
+}

@@ -1,0 +1,9 @@
+# Artifact and report
+
+The delivered artifact is the code, tests, exact [live proposal](../evidence/final/proposal.json), [gate result](../evidence/final/gate-result.json), and linked evidence in this folder. The three proposed items are Stripe 7586413 (Terminal Developer Experiences), 7984866 (Identity), and 8186541 (Connected Account Onboarding Experiences). Each has a saved single-posting HTTP 200. Each has unknown sponsorship; none is released or represented as personally suitable.
+
+Relevance filtering rejected 722 of 730 Stripe postings (98.90%). Five were kept and three remained uncertain; three of the kept items are shown and two are overflow. Skips count only rejects, not overflow or deferrals. Spotify is excluded from the denominator because its response failed an inherited nonempty-list edge. A high skip rate is evidence of selectivity only; it might conceal false negatives. The constructed evaluation separately skipped 6/12, deferred 3, and produced 3 candidate controls. See [claim graph](../CLAIMS.md) for the evidence supporting every number.
+
+The controlled failure shows that changing one posting after a simulated yes invalidates the fingerprint. The real operational outcome is ESCALATE, with human approval absent. Aravind chose to use the agent for finding postings and checking liveness. He will verify sponsorship himself and decide which jobs to pursue. [Owner decision](transfer-reflection.md)
+
+All execution commands and toolchain details are in [README](../README.md). Aravind signed off on the recovery review only and withheld live release pending his own sponsorship verification. [Sign-off](../SIGNOFF.md). This artifact does not demonstrate new live Claude extraction, pay verification against a new model claim, future job availability, sponsorship eligibility or third-party consent.

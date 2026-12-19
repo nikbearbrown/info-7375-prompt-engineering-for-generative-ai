@@ -1,0 +1,18 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {proposal,yes,NOW} from '../test/gate-fixtures.mjs';
+import {checkGate} from '../src/gate.mjs';
+const dir='evidence/controlled-failure';mkdirSync(dir,{recursive:true});
+const save=(n,x)=>writeFileSync(`${dir}/${n}.json`,JSON.stringify(x,null,2)+'\n');
+const original=proposal(),approval=yes(original),changed=structuredClone(original);
+changed.items[0].title+=' UNREVIEWED CHANGE';
+save('original',original);save('synthetic-approval',approval);save('mutated',changed);
+const independent=n=>{const r=spawnSync('python3',['tools/independent_digest.py',`${dir}/${n}.json`,`${dir}/synthetic-approval.json`],{encoding:'utf8'});return {exit:r.status,stdout:r.stdout,stderr:r.stderr};};
+const caught={js:checkGate(changed,approval,{now:NOW}),python:independent('mutated')};
+assert.equal(caught.js.outcome,'REFUSE');assert.equal(caught.python.exit,2);
+save('restored',original);
+const recovered={js:checkGate(original,approval,{now:NOW}),python:independent('restored')};
+assert.equal(recovered.js.outcome,'APPROVE');assert.equal(recovered.python.exit,0);
+const record={mode:'synthetic',executed_at:new Date().toISOString(),verification_time:new Date(NOW).toISOString(),prediction:'packet/premortem.md, committed before this command',controlled_failure:'changed one posting title after simulated yes',caught,recovered,recovery_review:'Machine replay only. See CONTROLLED-FAILURE.md for the dated owner decision about the saved run.',real_owner_approval:false};
+save('record',record);console.log(JSON.stringify(record,null,2));

@@ -1,0 +1,32 @@
+{
+  "run_kind": "Offline replay of an earlier issue with synthetic posting evidence",
+  "executed_at_utc": "2026-12-14T00:23:49.689Z",
+  "node_version": "v24.22.3",
+  "submitted_remote_commit": "10e42ba846d39d019f0c71a1caa79c9eb121ed47",
+  "results": [
+    {
+      "label": "earlier_control_refusal_only",
+      "local_git_commit": "e5e4c01e01398df7a47104a53d7a8af37f6861e4",
+      "text": "We do not offer visa sponsorship for this role.",
+      "meaning": "no",
+      "gate_outcome": "REFUSE",
+      "gate_reason": "source denies sponsorship: synthetic:1"
+    },
+    {
+      "label": "earlier_refusal_with_accommodation",
+      "local_git_commit": "e5e4c01e01398df7a47104a53d7a8af37f6861e4",
+      "text": "We do not offer visa sponsorship for this role. If you need an accommodation during the interview process, please contact us.",
+      "meaning": "unknown",
+      "gate_outcome": "ESCALATE",
+      "gate_reason": "sponsorship meaning requires a person: synthetic:1"
+    },
+    {
+      "label": "submitted_refusal_with_accommodation",
+      "local_git_commit": "f463ace46dd97688d2d850c25f909d19a309cc6d",
+      "text": "We do not offer visa sponsorship for this role. If you need an accommodation during the interview process, please contact us.",
+      "meaning": "no",
+      "gate_outcome": "REFUSE",
+      "gate_reason": "source denies sponsorship: synthetic:1"
+    }
+  ]
+}

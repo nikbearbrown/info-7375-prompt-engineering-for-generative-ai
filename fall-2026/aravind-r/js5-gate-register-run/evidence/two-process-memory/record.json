@@ -1,0 +1,87 @@
+{
+  "executed_at": "2026-12-13T23:19:40.354Z",
+  "data_mode": "synthetic fixed observations",
+  "execution": "two real OS processes, coordinated IPC; not independent model judgments",
+  "events": [
+    {
+      "event": "read",
+      "pid": 2501,
+      "version": 1
+    },
+    {
+      "event": "read",
+      "pid": 2502,
+      "version": 1
+    },
+    {
+      "event": "written",
+      "pid": 2501,
+      "version": 2,
+      "content_hash": "554fd203d28752055a4ea55188f4b8820b7d45aef99be0a6073a26ba638ba5e0"
+    },
+    {
+      "event": "stale_rejected",
+      "pid": 2502,
+      "code": "STALE_WRITE",
+      "expected": 1,
+      "current": 2
+    },
+    {
+      "event": "merged",
+      "pid": 2502,
+      "status": "gone",
+      "version": 3,
+      "content_hash": "554fd203d28752055a4ea55188f4b8820b7d45aef99be0a6073a26ba638ba5e0"
+    }
+  ],
+  "final": {
+    "schema": "js4-memory/1",
+    "version": 3,
+    "updated_by_run": "2026-12-13T11:00:00.000Z",
+    "updated_at": "2026-12-13T23:19:40.353Z",
+    "content_hash": "554fd203d28752055a4ea55188f4b8820b7d45aef99be0a6073a26ba638ba5e0",
+    "postings": {
+      "gh-stripe:1": {
+        "board": "gh-stripe",
+        "id": "1",
+        "title": "Product Manager",
+        "location": "SF",
+        "url": null,
+        "status": "gone",
+        "first_seen_run": "2026-12-13T10:00:00.000Z",
+        "last_seen_run": "2026-12-13T10:00:00.000Z",
+        "provenance": [
+          {
+            "fact": "title",
+            "board": "gh-stripe",
+            "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+            "fetched_at": "2026-12-13T10:00:00.000Z",
+            "run_id": "2026-12-13T10:00:00.000Z",
+            "method": "api",
+            "source_file": "SYNTHETIC"
+          },
+          {
+            "fact": "location",
+            "board": "gh-stripe",
+            "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+            "fetched_at": "2026-12-13T10:00:00.000Z",
+            "run_id": "2026-12-13T10:00:00.000Z",
+            "method": "api",
+            "source_file": "SYNTHETIC"
+          },
+          {
+            "fact": "status",
+            "board": "gh-stripe",
+            "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1",
+            "fetched_at": "2026-12-13T12:01:00.000Z",
+            "run_id": "2026-12-13T12:00:00.000Z",
+            "method": "check",
+            "source_file": "liveness.json",
+            "note": "single-posting HTTP 404"
+          }
+        ],
+        "gone_since_run": "2026-12-13T12:00:00.000Z"
+      }
+    }
+  }
+}

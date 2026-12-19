@@ -1,0 +1,25 @@
+{
+  "check": "independent-python-record-recomputation",
+  "checks": {
+    "count_evaluated": true,
+    "count_skipped": true,
+    "skip_fraction": true,
+    "source_sha256": true,
+    "listing_trace": true,
+    "no_model_calls": true,
+    "attention_limit": true,
+    "no_real_approval": true,
+    "selected_single_posting_200": true,
+    "selected_in_source": true,
+    "adversarial_recomputed": true,
+    "controlled_failure_rejected": true,
+    "all_fixture_decisions": true,
+    "overflow_ids": true,
+    "restored_bytes_and_check": true,
+    "final_tests_pass": true,
+    "actual_processes_distinct": true,
+    "stale_merge_gone": true
+  },
+  "ok": true,
+  "limitations": "Saved records can be forged by an operator; this checks consistency, not consent or current employer availability."
+}

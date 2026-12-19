@@ -1,0 +1,22 @@
+{"at":"2026-12-13T23:17:53.880Z","event":"run_start","run_id":"20261213T231753Z-js5-public-no-model","mode":"live","seed":null}
+{"at":"2026-12-13T23:17:53.880Z","event":"edge","name":"E_config","from":"load_config","to":"read_memory, fetch_listing","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.881Z","event":"read_memory","path":"state/memory.json","version":0,"content_hash":null,"baseline":true}
+{"at":"2026-12-13T23:17:53.881Z","event":"edge","name":"E_memory_read","from":"read_memory","to":"diff","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.903Z","event":"steps_stopped","steps":["normalize[gh-stripe]","score[gh-stripe]","diff[gh-stripe]","verify_liveness[gh-stripe]"],"why":"listing for gh-stripe failed: transport"}
+{"at":"2026-12-13T23:17:53.903Z","event":"listing","board":"gh-stripe","ok":false,"ids":[],"method":"api","url":"https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true","fetched_at":"2026-12-13T23:17:53.881Z","http_status":null,"sha256":null,"raw_file":"evidence/runs/20261213T231753Z-js5-public-no-model/raw/gh-stripe.json","error":"transport"}
+{"at":"2026-12-13T23:17:53.904Z","event":"steps_stopped","steps":["normalize[lv-spotify]","score[lv-spotify]","diff[lv-spotify]","verify_liveness[lv-spotify]"],"why":"listing for lv-spotify failed: transport"}
+{"at":"2026-12-13T23:17:53.904Z","event":"listing","board":"lv-spotify","ok":false,"ids":[],"method":"api","url":"https://api.lever.co/v0/postings/spotify?mode=json","fetched_at":"2026-12-13T23:17:53.903Z","http_status":null,"sha256":null,"raw_file":"evidence/runs/20261213T231753Z-js5-public-no-model/raw/lv-spotify.json","error":"transport"}
+{"at":"2026-12-13T23:17:53.905Z","event":"score","postings":0,"keep":0,"cannot_tell":0,"reject":0,"shortlist":[]}
+{"at":"2026-12-13T23:17:53.905Z","event":"edge","name":"E_scores","from":"score","to":"extract_claims","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.905Z","event":"claims","total":0,"by_method":{"model":0,"rule":0}}
+{"at":"2026-12-13T23:17:53.905Z","event":"edge","name":"E_claims","from":"extract_claims","to":"verify_claims","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.906Z","event":"diff_excluded","boards":["gh-stripe","lv-spotify"]}
+{"at":"2026-12-13T23:17:53.906Z","event":"edge","name":"E_diff","from":"diff","to":"verify_liveness, commit_memory","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.906Z","event":"edge","name":"E_liveness","from":"verify_liveness","to":"commit_memory","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.906Z","event":"edge","name":"E_verdicts","from":"verify_claims","to":"commit_memory","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.907Z","event":"memory_commit","path":"state/memory.json","attempt":1,"version_before":0,"version_after":1,"content_hash":"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+{"at":"2026-12-13T23:17:53.907Z","event":"edge","name":"E_commit","from":"commit_memory","to":"summarize","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.907Z","event":"summary_written"}
+{"at":"2026-12-13T23:17:53.907Z","event":"edge","name":"E_summary","from":"summarize","to":"verify_summary","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.908Z","event":"edge","name":"E_summary_checked","from":"verify_summary","to":"report","ok":true,"failures":[]}
+{"at":"2026-12-13T23:17:53.908Z","event":"run_end","status":"incomplete","exit":10}

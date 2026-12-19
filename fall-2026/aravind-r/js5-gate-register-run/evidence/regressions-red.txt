@@ -1,0 +1,166 @@
+✖ JS5: obedient injected sponsorship text is not evidence of sponsorship (2.167458ms)
+✖ JS5: a verbatim denial contradicts a positive sponsorship claim (0.253667ms)
+✖ JS5: clear positive and negative meanings are supported, ambiguous marketing deferred (0.107792ms)
+✖ JS5: positive quote carved from a negative or conditional sentence cannot support yes (0.082542ms)
+✖ JS5: empty pay claim cannot pass by vacuous truth (0.653959ms)
+✖ JS5: older same-posting listing cannot revive newer gone status on merge (1.973ms)
+✖ JS5: listing alone cannot revive gone; newer single-posting 200 can (0.205625ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.753833
+
+✖ failing tests:
+
+test at test/js5-regressions.test.mjs:8:1
+✖ JS5: obedient injected sponsorship text is not evidence of sponsorship (2.167458ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'supported'
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:10:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'supported',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/js5-regressions.test.mjs:12:1
+✖ JS5: a verbatim denial contradicts a positive sponsorship claim (0.253667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'supported'
+  - 'contradicted'
+  
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:14:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'contradicted',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/js5-regressions.test.mjs:16:1
+✖ JS5: clear positive and negative meanings are supported, ambiguous marketing deferred (0.107792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'supported'
+  - 'unsupported'
+  
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:19:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'unsupported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/js5-regressions.test.mjs:21:1
+✖ JS5: positive quote carved from a negative or conditional sentence cannot support yes (0.082542ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'supported'
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:24:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'supported',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/js5-regressions.test.mjs:27:1
+✖ JS5: empty pay claim cannot pass by vacuous truth (0.653959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'supported'
+  - 'unsupported'
+  
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:28:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'supported',
+    expected: 'unsupported',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/js5-regressions.test.mjs:31:1
+✖ JS5: older same-posting listing cannot revive newer gone status on merge (1.973ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'live' !== 'gone'
+  
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:35:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'live',
+    expected: 'gone',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/js5-regressions.test.mjs:38:1
+✖ JS5: listing alone cannot revive gone; newer single-posting 200 can (0.205625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'live' !== 'gone'
+  
+      at TestContext.<anonymous> (file://[home]/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/Assignments/JS5/js5-gate-register-run/test/js5-regressions.test.mjs:41:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'live',
+    expected: 'gone',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
