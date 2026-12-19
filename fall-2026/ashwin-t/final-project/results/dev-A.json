@@ -4,7 +4,7 @@
   "generated_at": null,
   "split": "dev",
   "freeze": {
-    "freeze_id": "freeze-1-2026-12-18",
+    "freeze_id": null,
     "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
     "rubric_version": "rubric-v1",
     "harness_version": "harness-v1",
@@ -247,7 +247,7 @@
         "adapters_that_served": [
           "ollama"
         ],
-        "live_model_calls": 66
+        "live_model_calls": 108
       },
       "refused": {
         "refused_tool_calls": 0,
@@ -2904,6 +2904,13 @@
     "slow-query-01-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
     "stale-cache-01-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
     "stale-cache-02-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "run manifest names bad-config-deploy-03-baseline for scenario bad-config-deploy-03 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names exhausted-connection-pool-03-baseline for scenario exhausted-connection-pool-03 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names gc-pause-02-baseline for scenario gc-pause-02 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names queue-backlog-02-baseline for scenario queue-backlog-02 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names slow-query-02-baseline for scenario slow-query-02 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names slow-query-03-baseline for scenario slow-query-03 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names stale-cache-03-baseline for scenario stale-cache-03 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
     "bad-config-deploy-01-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
     "bad-config-deploy-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
     "dependency-timeout-01-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",

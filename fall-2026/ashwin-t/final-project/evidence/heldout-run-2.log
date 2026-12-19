@@ -63,3 +63,37 @@ scenarios: bad-config-deploy-03 exhausted-connection-pool-03 gc-pause-02 queue-b
   B agent exhausted-connection-pool-03 exit=0
   B agent gc-pause-02 exit=1
   B agent queue-backlog-02 exit=1
+  B agent slow-query-02 exit=1
+  B agent slow-query-03 exit=1
+  B agent stale-cache-03 exit=1
+
+=== post-run checks
+saved evidence/heldout-attempt-2-pmset.txt
+run                                            wall   asleep    awake  %asleep  calls
+held2-bad-config-deploy-03-a1                   154        0      154       0%      7
+held2-exhausted-connection-pool-03-a1            53        0       53       0%      3
+held2-gc-pause-02-a1                            119        0      119       0%      6
+held2-queue-backlog-02-a1                       154        0      154       0%      7
+held2-slow-query-02-a1                          155        0      155       0%      7
+held2-slow-query-03-a1                          137        0      137       0%      6
+held2-stale-cache-03-a1                         133        0      133       0%      6
+TOTAL                                           905        0      905       0%
+
+successful calls: n=42  median 23.56s  min 4.85  max 32.45
+failed calls:     none
+
+CLEAN: the machine did not sleep at any point inside these runs.
+wrote results/heldout-2-sleep-audit.json
+UNCHANGED. All 74 attempt-1 files hash to what they did before the rerun.
+
+=== summary
+  attempt 1 intact : yes
+  stayed awake     : yes
+  missing subsets  : 0
+
+There is no third attempt. Whatever is above is the held-out result,
+and it is reported as it stands.
+Sat Dec 19 12:44:58 EST 2026
+
+=== ALL HELD-OUT ARMS DONE
+EXIT=0

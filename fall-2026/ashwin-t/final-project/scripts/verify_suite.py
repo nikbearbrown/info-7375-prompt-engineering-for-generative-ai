@@ -19,6 +19,27 @@ count out of the real output, and fails if the count is zero, missing, or far
 below what the project should have. It does not import the tests, and it works
 even when discovery is completely broken.
 
+WHAT THIS STILL DOES NOT CATCH
+------------------------------
+The floor is a collapse detector, not a completeness check. Ashwin, 2026-12-19:
+
+    "The minimum threshold of 200 would still allow a substantial reduction
+     from the current 962 tests."
+
+That is correct and it is a real limit. A change that deleted two thirds of the
+suite would leave ~320 tests, clear the floor, and print OK. The floor was set
+low on purpose -- it is meant to fire when discovery breaks, not whenever
+somebody legitimately removes a test -- but "low on purpose" and "weak" are the
+same property described twice, and the second description is the honest one.
+
+What would be stronger, and is NOT implemented here: pinning the per-module test
+counts, so a collapse in any one file is caught even while the total stays high;
+or comparing against the count recorded at the freeze and requiring a deliberate
+update when it drops. Either turns this from a floor into a ratchet. Deferred
+until after the held-out run on Ashwin's instruction, because changing what
+counts as a passing suite in the middle of an evaluation is exactly the kind of
+mid-flight change the freeze exists to prevent.
+
 USAGE
     python3 scripts/verify_suite.py              # checks the default invocations
     python3 scripts/verify_suite.py --min 300    # override the floor

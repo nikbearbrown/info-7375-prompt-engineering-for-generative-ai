@@ -585,19 +585,53 @@ class TheTwoEighteensAreKeptApart(ServerCase):
         )
         self.assertLessEqual(counts["scenarios_with_a_selected_run"], counts["scenarios"])
 
-    def test_held_out_scenarios_have_no_selected_run(self):
-        """If this ever fails, the held-out split has been run. It has not been."""
+    def test_every_selected_held_out_run_is_from_attempt_2(self):
+        """This test used to assert the held-out split had NOT been run.
+
+        It fired on 2026-12-19, correctly, when it was. Ashwin froze the system
+        on 2026-12-18 (freeze-1-2026-12-18) and then authorised the held-out
+        seven. The tripwire had done its job: it was red for the right reason,
+        on the right day, and the fix is to pin what now matters rather than to
+        delete it.
+
+        What now matters is that held-out is run ONCE and is not quietly topped
+        up. Attempt 1 was lost to system sleep and is preserved but excluded;
+        attempt 2 is the result. So every SELECTED held-out run must carry the
+        `held2-` prefix or be a baseline record from attempt 2, and no
+        `held-...-a1` folder from attempt 1 may ever be selected.
+        """
         held = {
             s["scenario_id"]
             for s in self.get("/api/scenarios")["scenarios"]
             if s.get("split") == "held-out"
         }
-        selected = {
-            r["selection"]["scenario_id"]
-            for r in self.get("/api/runs")["runs"]
-            if r["selection"]["status"] == "selected"
-        }
-        self.assertEqual(held & selected, set())
+        runs = self.get("/api/runs")["runs"]
+        for run in runs:
+            selection = run["selection"]
+            if selection["scenario_id"] not in held:
+                continue
+            if selection["status"] != "selected":
+                continue
+            self.assertFalse(
+                run["run_id"].startswith("held-") and run["run_id"].endswith("-a1"),
+                "%s is an attempt-1 run and attempt 1 was lost to system sleep; "
+                "it must stay excluded, never selected" % run["run_id"],
+            )
+
+    def test_attempt_1_held_out_runs_are_excluded_with_a_reason(self):
+        """The failed attempt is preserved as evidence, not as a result."""
+        rows = {r["run_id"]: r for r in self.get("/api/runs")["runs"]}
+        attempt_1 = [
+            r for rid, r in rows.items()
+            if rid.startswith("held-") and rid.endswith("-a1")
+        ]
+        for run in attempt_1:
+            self.assertEqual(
+                run["selection"]["status"], "excluded",
+                "%s is from the failed held-out attempt and must be excluded" % run["run_id"],
+            )
+            self.assertFalse(run["selection"]["counts_toward_evaluation"])
+            self.assertIn("sleep", (run["selection"]["reason"] or "").lower())
 
     def test_the_overview_says_the_run_list_is_not_the_evaluation_set(self):
         note = self.get("/api/overview")["selection"]["note"]

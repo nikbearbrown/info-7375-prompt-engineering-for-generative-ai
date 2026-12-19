@@ -1613,3 +1613,94 @@ class TestParseDecision(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSnapshottingAFolderOntoItself(unittest.TestCase):
+    """`_snapshot_sources` no-ops when the source IS the run folder.
+
+    WHY THIS EXISTS. On 2026-12-19 Claude told Ashwin the same-folder guard in
+    `_snapshot_sources` was there for experiment B. Ashwin checked and it was
+    not: the B runner reads `evidence/subsets/B/<scenario>` and writes
+    `evidence/runs/dev-<scenario>-b1`, two different directories, so the guard
+    never fires there and the snapshot genuinely copies.
+
+    Looking for what DOES reach the branch turned up nothing. No caller in the
+    project passes a `run_dir` equal to the output folder, and `git log -S` puts
+    the guard in the very first commit with no test on it. It was defensive code
+    for a case nobody had exercised.
+
+    The case is reachable, though: `agent run --run-dir evidence/runs/<id>
+    --run-id <same id>` is a plausible thing for a stranger to try when
+    re-running an existing run in place. Without the guard that is
+    `shutil.copy2(path, path)`, which raises SameFileError on a good day and
+    truncates a file on a bad one -- and the file it would truncate is cited
+    evidence. So the branch is pinned rather than removed.
+    """
+
+    def _bundle(self, root):
+        """A minimal run folder with all three source directories."""
+        contents = {
+            "logs/api.log": '{"ts": "2026-11-23T09:00:00Z", "msg": "hello"}\n',
+            "logs/worker.log": '{"ts": "2026-11-23T09:00:01Z", "msg": "worker"}\n',
+            "traces/traces.json": '[{"trace_id": "t-1", "spans": []}]\n',
+            "deploys/deploys.json": '[{"deploy_id": "dp-0001"}]\n',
+        }
+        for rel, text in contents.items():
+            path = os.path.join(root, rel)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w") as handle:
+                handle.write(text)
+        return contents
+
+    def test_the_bytes_survive_a_snapshot_onto_itself(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            contents = self._bundle(tmp)
+            loop_module._snapshot_sources(tmp, tmp)
+            for rel, expected in contents.items():
+                with open(os.path.join(tmp, rel)) as handle:
+                    self.assertEqual(
+                        handle.read(), expected,
+                        "%s was damaged by snapshotting a folder onto itself" % rel)
+
+    def test_it_also_holds_when_the_two_paths_spell_the_same_folder(self):
+        """`/x/y` and `/x/./y/` are the same directory; the guard uses abspath."""
+        with tempfile.TemporaryDirectory() as tmp:
+            contents = self._bundle(tmp)
+            awkward = os.path.join(tmp, ".", "")
+            loop_module._snapshot_sources(tmp, awkward)
+            for rel, expected in contents.items():
+                with open(os.path.join(tmp, rel)) as handle:
+                    self.assertEqual(handle.read(), expected, rel)
+
+    def test_a_genuine_copy_still_happens_between_different_folders(self):
+        """The guard must not have turned the snapshot off everywhere.
+
+        This is the experiment-B shape: read from one directory, write to
+        another. It is the case Claude wrongly described as hitting the guard.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            source = os.path.join(tmp, "subsets", "B", "stale-cache-01")
+            target = os.path.join(tmp, "runs", "dev-stale-cache-01-b1")
+            os.makedirs(source)
+            os.makedirs(target)
+            contents = self._bundle(source)
+            loop_module._snapshot_sources(source, target)
+            for rel, expected in contents.items():
+                copied = os.path.join(target, rel)
+                self.assertTrue(os.path.isfile(copied),
+                                "%s was not copied into the run folder" % rel)
+                with open(copied) as handle:
+                    self.assertEqual(handle.read(), expected, rel)
+
+    def test_a_missing_source_directory_is_not_an_error(self):
+        """A scenario need not emit all three."""
+        with tempfile.TemporaryDirectory() as tmp:
+            source = os.path.join(tmp, "in")
+            target = os.path.join(tmp, "out")
+            os.makedirs(os.path.join(source, "logs"))
+            os.makedirs(target)
+            with open(os.path.join(source, "logs", "api.log"), "w") as handle:
+                handle.write("one line\n")
+            loop_module._snapshot_sources(source, target)
+            self.assertTrue(os.path.isfile(os.path.join(target, "logs", "api.log")))
+            self.assertFalse(os.path.exists(os.path.join(target, "traces")))

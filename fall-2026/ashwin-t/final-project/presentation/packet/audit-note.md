@@ -4,10 +4,11 @@
 
 **Document 9 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **DRAFT — needs Ashwin's rulings before submission.** Claude Code drafted this from the project
-> record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
+> **DRAFT — three of six rulings recorded, three still open.** Claude Code drafted this from the
+> project record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
 > `RULING: [ ]` and must be judged genuine or false positive by me, in my words, before this is
-> submitted. The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
+> submitted. F1, F2 and F3 are ruled, in my own words, dated 2026-12-19. **F4, F5 and F6 are still
+> open.** The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
 
 ---
 
@@ -52,19 +53,19 @@ only, so an uncited deploy could never move it. Raised by the gate workstream wh
 Fixed in [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-001 by versioning the deploy list
 separately. The design of hashing every backing file was considered and rejected: a live service appends
 log lines constantly, so every approval would expire on grant and people would learn to bypass the gate.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The original fingerprint only covered cited evidence, so a new deployment could change the environment without invalidating an existing approval. I agree with tracking the deployment list separately because hashing every log file would unnecessarily invalidate approvals during normal operation. Configuration changes outside the deployment history remain a limitation.
 
 **F2 — Run folders were not self-contained.**
 Citations resolved relative to the run folder, but the loop left the source files where it had read
 them. Every citation in every run would have resolved to nothing and the gate would have refused every
 proposal. Found by a cross-module test, not by inspection.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The contract already required a self-contained run folder, but the implementation failed to preserve the source files needed for independent verification. Both modules could pass their own tests while failing when connected. This is an integration failure, and it demonstrates why I cannot rely on isolated passing tests as proof that the complete system works.
 
 **F3 — `python3 -m unittest` ran zero tests and printed `OK`.**
 `tests/__init__.py` was missing, so the bare command documented in the contract discovered nothing and
 exited 0. Every workstream was truthfully reporting a green suite; the command a grader types checked
 nothing. Fixed, plus `tests/test_suite_is_discoverable.py` so it fails loudly if it recurs.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** A successful exit code is meaningless if the documented command discovers zero tests. The original guard had the same dependency on test discovery as the suite it was intended to protect. I consider the external verifier necessary because it independently checks whether meaningful verification actually occurred.
 
 **F4 — A test that passed on 2026-12-14 failed on 2026-12-16.**
 `gate.main()` was the one entry point of four without an injectable clock, so a fixture with fixed
@@ -86,19 +87,41 @@ contract's UTC-with-Z requirement.
 
 ## 3. Failed cases
 
-**The evaluation has not been run against a live model.** The agent's decision step currently replays
-`evidence/transcripts/stale-cache-01.json`, which is **hand-written, not a recording of a model**; the
-file says so in its own `note` field. Eighteen scenarios scored against one hand-written script would
-measure the script, not the agent. No accuracy number is reported anywhere in this packet, and
-`eval/harness.py` has a test that fails the build if a headline percentage appears in its output.
+**~~The evaluation has not been run against a live model.~~** *Overtaken by events, 2026-12-19. The
+original paragraph is kept below because it was true when written and the Gap Account is worthless if
+it is quietly updated to flatter the project.*
+
+> *Written 2026-12-16:* The evaluation has not been run against a live model. The agent's decision
+> step currently replays `evidence/transcripts/stale-cache-01.json`, which is **hand-written, not a
+> recording of a model**; the file says so in its own `note` field. Eighteen scenarios scored against
+> one hand-written script would measure the script, not the agent. No accuracy number is reported
+> anywhere in this packet, and `eval/harness.py` has a test that fails the build if a headline
+> percentage appears in its output.
+
+**As of 2026-12-19:** every development scenario has been run against `qwen2.5:7b` through ollama, in
+both experiment arms, and the results are in [../eval/DEV-RESULTS.md](../eval/DEV-RESULTS.md). The
+replay transcript is still the offline default and is still hand-written; it is no longer what the
+reported numbers come from. Accuracy **is** now reported — as counts per arm, never as a single
+figure, and the test that fails the build on a headline percentage still passes. The held-out seven
+were run after the freeze; the first attempt was lost to system sleep and is preserved and reported
+alongside the second ([../eval/HELD-OUT-ATTEMPT-1.md](../eval/HELD-OUT-ATTEMPT-1.md)).
 
 **Large parts of the service have never run.** The Docker daemon was down on the build machine and
 there is no Redis on it. Every Redis path — cache hit, fill, invalidate — and the worker role have never
 executed. [service/README.md](../service/README.md) carries a verified / not-verified table.
 
-**No human has yet approved or refused a real proposal.** One `gate show` is recorded in
-`evidence/approvals/gate-log.jsonl`. A fixture approval was exercised interactively but against test
-data, not a real investigation.
+**~~No human has yet approved or refused a real proposal.~~** *Overtaken by events, 2026-12-18.*
+
+> *Written 2026-12-16:* No human has yet approved or refused a real proposal. One `gate show` is
+> recorded in `evidence/approvals/gate-log.jsonl`. A fixture approval was exercised interactively but
+> against test data, not a real investigation.
+
+**As of 2026-12-18:** Ashwin completed a live gate sequence himself on a real investigation.
+`evidence/approvals/gate-log.jsonl` now holds 13 `show`, 1 `approve` and 9 `refused` entries. The
+approval on `dev-stale-cache-01-live-06` was granted, the world was then changed underneath it, and
+release was refused `fingerprint_changed` and then `approval_spent` — the second refusal standing even
+after the original evidence was restored. That sequence is the project's central claim exercised by a
+person rather than by a test, and it is the one failed case in this section that has genuinely closed.
 
 ## 4. Gap Account — what a reviewer of this kind could never reach
 
@@ -113,8 +136,16 @@ contract that is wrong but *self-consistent* would have passed every review here
 **G2 — Whether the diagnoses are any good.** Every check in this project verifies that a citation
 resolves, never that the evidence supports the conclusion. That split is deliberate and is the project's
 central claim, but it means no automated part of this system can tell a good diagnosis from a confident
-wrong one. Only the human scoring pass against [eval/RUBRIC.md](../eval/RUBRIC.md) can, and it has not
-been run.
+wrong one. Only the human scoring pass against [eval/RUBRIC.md](../eval/RUBRIC.md) can.
+
+*Updated 2026-12-19: the closing words of this item used to be "and it has not been run." It has now.
+Ashwin scored 24 claims against the rubric and 21 diagnoses against ground truth, in two separate
+passes, with the ground truth hidden during the first. The gap it describes is unchanged — the system
+still cannot do this for itself, and the scoring is a single rater with no inter-rater agreement, which
+is recorded as its own limitation in [../eval/DEV-RESULTS.md](../eval/DEV-RESULTS.md). What changed is
+that the number exists: 18 of 18 citations verified in experiment A, and 5 of those 18 claims judged
+unsupported. A machine check that passes 18 of 18 and a human who finds 5 of them unsupported is this
+item made concrete.*
 
 **G3 — Shared blind spots.** Reviewers drawn from one model share its habits. Three of the six findings
 above (F2, F3, F4) are of one kind — *a success report that was not earned* — and all three were found

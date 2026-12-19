@@ -4,7 +4,7 @@
   "generated_at": null,
   "split": "dev",
   "freeze": {
-    "freeze_id": "freeze-1-2026-12-18",
+    "freeze_id": null,
     "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
     "rubric_version": "rubric-v1",
     "harness_version": "harness-v1",
@@ -247,7 +247,7 @@
         "adapters_that_served": [
           "ollama"
         ],
-        "live_model_calls": 61
+        "live_model_calls": 102
       },
       "refused": {
         "refused_tool_calls": 0,
@@ -2397,7 +2397,15 @@
       "problems": []
     }
   },
-  "problems": [],
+  "problems": [
+    "run manifest names bad-config-deploy-03-baseline-b for scenario bad-config-deploy-03 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names exhausted-connection-pool-03-baseline-b for scenario exhausted-connection-pool-03 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names gc-pause-02-baseline-b for scenario gc-pause-02 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names queue-backlog-02-baseline-b for scenario queue-backlog-02 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names slow-query-02-baseline-b for scenario slow-query-02 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names slow-query-03-baseline-b for scenario slow-query-03 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names stale-cache-03-baseline-b for scenario stale-cache-03 (baseline arm, experiment B) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else."
+  ],
   "reportable_as_clean": true,
   "not_cleanly_reportable": {},
   "groups": {
@@ -2479,7 +2487,7 @@
             "adapters_that_served": [
               "ollama"
             ],
-            "live_model_calls": 61
+            "live_model_calls": 102
           },
           "refused": {
             "refused_tool_calls": 0,
@@ -3664,7 +3672,7 @@
             "adapters_that_served": [
               "ollama"
             ],
-            "live_model_calls": 61
+            "live_model_calls": 102
           },
           "refused": {
             "refused_tool_calls": 0,

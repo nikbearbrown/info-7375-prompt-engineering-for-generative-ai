@@ -2,10 +2,11 @@
 
 **Document 9 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **DRAFT — needs Ashwin's rulings before submission.** Claude Code drafted this from the project
-> record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
+> **DRAFT — three of six rulings recorded, three still open.** Claude Code drafted this from the
+> project record. **The rulings in §2 are mine to make, not Claude's** — each finding is marked
 > `RULING: [ ]` and must be judged genuine or false positive by me, in my words, before this is
-> submitted. The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
+> submitted. F1, F2 and F3 are ruled, in my own words, dated 2026-12-19. **F4, F5 and F6 are still
+> open.** The Gap Account in §4 likewise needs my sign-off on what I am claiming not to know.
 
 ---
 
@@ -50,19 +51,19 @@ only, so an uncited deploy could never move it. Raised by the gate workstream wh
 Fixed in [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-001 by versioning the deploy list
 separately. The design of hashing every backing file was considered and rejected: a live service appends
 log lines constantly, so every approval would expire on grant and people would learn to bypass the gate.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The original fingerprint only covered cited evidence, so a new deployment could change the environment without invalidating an existing approval. I agree with tracking the deployment list separately because hashing every log file would unnecessarily invalidate approvals during normal operation. Configuration changes outside the deployment history remain a limitation.
 
 **F2 — Run folders were not self-contained.**
 Citations resolved relative to the run folder, but the loop left the source files where it had read
 them. Every citation in every run would have resolved to nothing and the gate would have refused every
 proposal. Found by a cross-module test, not by inspection.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** The contract already required a self-contained run folder, but the implementation failed to preserve the source files needed for independent verification. Both modules could pass their own tests while failing when connected. This is an integration failure, and it demonstrates why I cannot rely on isolated passing tests as proof that the complete system works.
 
 **F3 — `python3 -m unittest` ran zero tests and printed `OK`.**
 `tests/__init__.py` was missing, so the bare command documented in the contract discovered nothing and
 exited 0. Every workstream was truthfully reporting a green suite; the command a grader types checked
 nothing. Fixed, plus `tests/test_suite_is_discoverable.py` so it fails loudly if it recurs.
-`RULING: [ ] genuine  [ ] false positive  —  my reason:`
+`RULING: [x] genuine  [ ] false positive`  —  **Ashwin, 2026-12-19:** A successful exit code is meaningless if the documented command discovers zero tests. The original guard had the same dependency on test discovery as the suite it was intended to protect. I consider the external verifier necessary because it independently checks whether meaningful verification actually occurred.
 
 **F4 — A test that passed on 2026-12-14 failed on 2026-12-16.**
 `gate.main()` was the one entry point of four without an injectable clock, so a fixture with fixed
