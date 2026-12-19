@@ -158,9 +158,17 @@ These are my human-reviewed and finalized development labels.
 
 I personally reviewed and labeled all 30 held-out postings using their job descriptions and Priya Nair's fictional profile. I wrote and confirmed my own labels and explanations.
 
-I sealed the held-out labels; only the hash was committed (20cccf28). The held-out labels remained sealed until development tuning was completed.
+The held-out labels were sealed on December 18, 2026, before development tuning. They will remain sealed until all development evaluation and tuning changes have been finalized and committed.
 
 The evaluation will use the labels exactly as committed and sealed. These are my human-reviewed and finalized held-out labels.
+
+### 2026-12-18: Development evaluation and authorization tuning
+
+The baseline evaluation agreed with all 10 new development labels and all 53 JS5 regression labels. However, the authorization rewording evaluation matched only 3 of 10 expected outcomes.
+
+Seven mismatches (RD01–RD05, RD08 and RD09) motivated targeted changes to the authorization patterns in `proposal.py`. After these changes, all 10 development authorization variants matched their expected outcomes, while the development and JS5 regression results remained unchanged.
+
+The held-out datasets were not accessed during development tuning. The final held-out evaluation will be performed only after the tuning changes are committed.
 
 ### 2026-12-__: Work completed and decisions made
 
