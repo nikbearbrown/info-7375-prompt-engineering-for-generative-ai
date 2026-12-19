@@ -178,3 +178,72 @@ claims from one reviewer and one additional environment.
 STRANGER-RUN.md; review/frictional_baseline_2026-12-11.md;
 review/frictional_run2_2026-12-18.md; FRICTIONAL-RESPONSES.md.
 Next: complete the packet documents and final verification.
+
+### 2026-12-19 — Completing the submission documentation
+
+**Date and what I was working on:** 2026-12-19 —
+completing the supporting documentation, sign-off
+and final README updates.
+
+**I tried / expected:** I wanted the final
+documentation to explain what was actually
+demonstrated, rather than simply satisfy the
+submission checklist.
+
+**What happened:** The document critique found
+that the README still described completed
+documents as missing and incorrectly stated
+that the agent runs on a schedule. It also
+identified an overly broad approval-record
+condition and a missing claim-audit measurement.
+
+The README and gate description were corrected.
+The missing measurement was retained as a
+limitation in the audit note.
+
+**What I did next:** I accepted the audit findings,
+recorded the outcomes of the three document-audit
+predictions and retained my NARROW decision.
+I completed the supporting documentation and
+committed it in FINAL-CP74.
+
+**What Claude or another person contributed:**
+AI-assisted drafting and review helped consolidate
+the existing evidence, identify inconsistencies
+and prepare the documentation. I reviewed the
+content and retained responsibility for the
+rulings and release decision.
+
+**What I understand now / still do not understand:**
+A document can have working links and still make
+an unsupported claim. Verification must examine
+what the evidence establishes, not merely whether
+the evidence exists.
+
+**Evidence and next step:** FINAL-CP72 to FINAL-CP74;
+packet/audit-note.md; SIGN-OFF.md; VERIFICATION.md.
+Next: final link review, demo recording and
+submission verification.
+
+## Unresolved at submission
+
+- The held-out evaluation cannot establish reliable
+  fit detection because no suitable postings
+  remained after the label recheck.
+- Mechanical field validation cannot ensure that
+  a claim fairly represents its source.
+- The aggregate count of struck claims promised
+  in the premortem was not produced.
+- The standalone ZIP excludes the sibling corpus,
+  so two verification checks cannot run.
+- The standalone folder has no separate LICENSE.
+- Container verification and a live Claude-client
+  MCP session were not performed.
+- The original cause of the cache files observed
+  on December 12 was not independently established,
+  although the later verifier demonstrated
+  unchanged project trees.
+
+These limitations are why I decided to narrow
+WorthLoop's scope rather than present it as a
+production-ready application agent.
