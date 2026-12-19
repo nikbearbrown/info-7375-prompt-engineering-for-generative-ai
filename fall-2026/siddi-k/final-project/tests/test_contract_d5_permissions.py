@@ -227,7 +227,11 @@ class TestD5NoWayToSendOrContact(unittest.TestCase):
     NEVER = {"smtplib", "ftplib", "telnetlib", "poplib", "imaplib", "requests", "httpx", "aiohttp", "http.client",
              "xmlrpc", "webbrowser"}
     ONLY_IN = {"urllib.request": {"js4/http.py"}, "socket": {"js4/http.py"},
-               "subprocess": {"js4/claude_cli.py", "js4/run.py", "js5/signing.py"}}
+               "subprocess": {"js4/claude_cli.py", "js4/run.py", "js5/signing.py",
+                              # Added 2026-12-19 during implementation (evidence/implementation/ISSUES.md, step 04):
+                              # D6 requires the independent check to verify signatures itself with ssh-keygen while
+                              # importing nothing from the agent, which this list as first written did not allow.
+                              "check/fingerprint_check.py"}}
 
     def imports(self, path):
         tree = ast.parse(path.read_text(encoding="utf-8"))

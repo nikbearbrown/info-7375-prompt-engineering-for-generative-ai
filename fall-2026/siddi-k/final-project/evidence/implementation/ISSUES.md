@@ -141,3 +141,32 @@ key):
 **Note:** in scenario 1 the change list shows no liveness change. That is
 correct: R1's snapshot had the posting live, and R3 has it live. The deferral
 happened in R2, which R1's approval never saw.
+
+## 04a · 18:33 ET · correction: one D5 test failed after step 04, and two contract tests conflicted
+
+**Correction to entry 04.** Entry 04 says "What fails now is D7 only." That
+was wrong. The run saved with it (`04-independent-check.txt`) also shows **1
+D5 failure**: `test_no_code_can_send_mail_post_forms_or_open_a_browser`,
+with "check/fingerprint_check.py imports subprocess". Commit `c558fa1f` went
+in with that failure. Claude wrote entry 04 before reading the failure list.
+
+**Cause: a conflict between two contract tests.** Claude wrote both, on
+2026-12-17.
+- D6 requires the independent check to verify signatures itself with
+  ssh-keygen, while importing nothing from js4 or js5. So it can't use
+  `js5/signing.py` and must start `ssh-keygen` itself.
+- D5's source scan allowed `subprocess` in only three agent files.
+- Both can't pass as written.
+
+**Change made:** `check/fingerprint_check.py` was added to D5's
+`subprocess` list, with a comment pointing here. The check's only program
+call is `ssh-keygen -Y verify` (line 86). This is a change to a test Siddi
+approved on 2026-12-19 18:21. **It needs Siddi's confirmation.**
+
+**Considered and not done:** verifying the signature format and ed25519 in
+pure standard-library Python, so the check needs no program. That would leave
+the D5 test untouched, but it would be new cryptographic code, written in a
+hurry, for the check that is supposed to be the trustworthy one.
+
+**Run after the fix:** D5 19 of 19 pass. The next full run is saved with step
+05.
