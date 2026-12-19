@@ -10,6 +10,8 @@
 
 ## What Claude Code (claude-opus-5-5) contributed
 - 2026-12-13: the folder skeleton — file names, headings, and questions quoted from the assignment brief. No answers.
+- 2026-12-19 15:24 EST: draft answers to plan points 1–6 (sponsor-check step, steps 1–2 matching the code, budgets, release, ambiguous employer, edge checks), given at my request; I reworded them in packet/plan.md draft 2 and made the decisions.
+- 2026-12-19: a filled example row set, a sample prediction and a sample plan, all about invented companies or an invented library agent, as format references.
 - 2026-12-13: copied JS5 and the sponsor matcher in unchanged, reduced the sponsor CSV to six columns, ran the copied tests (PROVENANCE.md).
 
 ## Other AI tools
