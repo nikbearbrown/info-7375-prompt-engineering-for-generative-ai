@@ -74,10 +74,10 @@ class Store:
                 f.write(body)
             tmp = self.path.with_suffix(".tmp")
             tmp.write_bytes(body)
-            os.replace(tmp, self.path)
+            policy.replace_file(tmp, self.path)       # D8: files are moved or removed only through the policy
             return current + 1
         finally:
             try:
-                os.remove(self.lock)
+                policy.remove(self.lock)
             except FileNotFoundError:
                 pass

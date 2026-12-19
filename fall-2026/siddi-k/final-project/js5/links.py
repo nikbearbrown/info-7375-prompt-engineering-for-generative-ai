@@ -3,7 +3,7 @@ what the link says"). Every Markdown link in packet/*.md to a local file carries
 target must contain:  [JS4's budgets](../../js4-plan-evidence-memory/config/budgets.json "expects: requests_per_run")
 This opens each target and checks that text is there. A link with no "expects:" is reported as UNCHECKED.
 
-    python -m js5 links      -> evidence/LINKS.md
+    python -m js5 links      -> reports/LINKS.md
 """
 from __future__ import annotations
 
@@ -47,5 +47,6 @@ def check(packet_dir: str = "packet") -> list[dict]:
     for r in rows:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
     lines += ["", "Totals: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))]
-    policy.write_bytes(policy.ROOT / "evidence" / "LINKS.md", ("\n".join(lines) + "\n").encode("utf-8"))
+    policy.write_bytes(policy.ROOT / "reports" / "LINKS.md",          # regenerated: reports/, not evidence/ (D5)
+                       ("\n".join(lines) + "\n").encode("utf-8"))
     return rows

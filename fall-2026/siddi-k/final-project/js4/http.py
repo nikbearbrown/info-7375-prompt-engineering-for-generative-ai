@@ -10,7 +10,7 @@ from . import policy
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise policy.Refused(f"redirect {code} to {newurl!r} refused: redirects are never followed")
+        policy.refuse_redirect(code, newurl)     # logged, then raised (D8: redirect to an unauthorized domain)
 
 
 def fetch(url: str, timeout: float) -> tuple[int, bytes]:

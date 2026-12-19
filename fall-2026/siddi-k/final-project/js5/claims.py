@@ -9,7 +9,7 @@ Check types:
   jsonl_count  {"record", "where": {...}, "equals": n}               lines of a .jsonl file matching all fields
   contains     {"record", "text": "..."}                             the file contains this exact text
 
-    python -m js5 claims      -> CLAIMS-GRAPH.md
+    python -m js5 claims      -> reports/CLAIMS-GRAPH.md
 """
 from __future__ import annotations
 
@@ -75,5 +75,6 @@ def build(path: str = "evidence/claims.json") -> list[dict]:
     if removed:
         lines += ["", "## Claims removed from the report", "", "| Claim | Why it was removed |", "|---|---|"]
         lines += [f"| {x['text']} | {x['why']} |" for x in removed]
-    policy.write_bytes(policy.ROOT / "evidence" / "CLAIMS-GRAPH.md", ("\n".join(lines) + "\n").encode("utf-8"))
+    policy.write_bytes(policy.ROOT / "reports" / "CLAIMS-GRAPH.md",   # regenerated: reports/, not evidence/ (D5)
+                       ("\n".join(lines) + "\n").encode("utf-8"))
     return rows

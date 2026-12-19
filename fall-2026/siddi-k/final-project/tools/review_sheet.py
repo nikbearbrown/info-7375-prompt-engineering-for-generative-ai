@@ -2,7 +2,7 @@
 proposal's claim beside the raw source for each field (board list, per-posting lookup, both judges' own words).
 Written by Claude. Prints nothing new about the postings; it only lays saved records side by side.
 
-    python tools/review_sheet.py <run_id>   -> evidence/review/<run_id>-sheet.md
+    python tools/review_sheet.py <run_id>   -> reports/review/<run_id>-sheet.md
 """
 import gzip
 import json
@@ -59,7 +59,7 @@ def main(run_id: str) -> None:
                 f"| work-authorization wording | {x.get('escalation_text')} | (searched in the full text) | |", "",
                 f"Lines that mention years: " + (" / ".join(y.strip()[:160] for y in years) or "none"), "",
                 f"Posting page (open it yourself): {p.get('url') or lv_raw.get('absolute_url')}", ""]
-    path = policy.ROOT / "evidence" / "review" / f"{run_id}-sheet.md"
+    path = policy.ROOT / "reports" / "review" / f"{run_id}-sheet.md"    # regenerated: reports/, not evidence/ (D5)
     policy.write_bytes(path, ("\n".join(out) + "\n").encode("utf-8"))
     print(path.relative_to(policy.ROOT).as_posix())
 

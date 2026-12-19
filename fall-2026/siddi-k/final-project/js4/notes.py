@@ -63,9 +63,10 @@ class NaiveStore(Store):
     def write(self, data: dict, expected_version: int, writer: str) -> int:
         current, _ = self.read()
         import json
-        import os
+
+        from . import policy
         new = dict(data, version=current + 1, base_version=expected_version, written_by=writer)
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(new, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-        os.replace(tmp, self.path)
+        policy.replace_file(tmp, self.path)
         return current + 1
