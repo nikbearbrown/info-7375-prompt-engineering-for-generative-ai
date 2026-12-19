@@ -44,14 +44,28 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **a held-out set** set aside before tuning | 7 of 18 scenarios, `split: held-out` in [`faults/catalogue.json`](../faults/catalogue.json), written before any run | ✅ |
 | run **after** a freeze | `freeze-1-2026-12-18`, 19 files, [`eval/FREEZE.md`](../eval/FREEZE.md), `scripts/verify_freeze.py` | ✅ |
 | held-out actually run | attempt 1 lost to system sleep ([`eval/HELD-OUT-ATTEMPT-1.md`](../eval/HELD-OUT-ATTEMPT-1.md), preserved in full); **attempt 2 clean — 0 s asleep, 42 live calls, 0 failed calls** — [`results/held-out-A.json`](../results/held-out-A.json), [`results/held-out-B.json`](../results/held-out-B.json) | ✅ both attempts reported separately |
-| **at least five deliberate failure cases** | [`docs/DELIBERATE-FAILURES.md`](DELIBERATE-FAILURES.md) — each one's trap, expected behaviour, observed behaviour, evidence. Of the three judged: **all four agent diagnoses `incorrect`, every citation verified**; one of the three decoys actually caught the agent, and both baselines took theirs whole | ✅ three complete; the two held-out cases finish when the claim-support pass closes |
+| **at least five deliberate failure cases** | [`docs/DELIBERATE-FAILURES.md`](DELIBERATE-FAILURES.md) — each one's trap, expected behaviour, observed behaviour, evidence. **All five complete, 2026-12-19.** Six agent diagnoses scored across them, **all six `incorrect`, every citation verified**; two of the five decoys caught the agent; on `queue-backlog-02` the **baseline scored `correct` where the agent did not** | ✅ all five |
 | **honest statement of what the sample can and cannot show** | [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md) limitations, 7 items | ✅ |
-| **claims no stronger than the evidence** | three numbers never merged; `unscored` is 0 in every arm; a test fails the build on a headline percentage | ✅ |
+| **claims no stronger than the evidence** | three numbers never merged; `unscored` is 0 in every arm of every scored report; a test fails the build on a headline percentage | ✅ |
+| **both human passes closed** | **35 of 35 applicable claims labelled, 30 of 30 applicable verdicts recorded**, by Ashwin against the frozen rubric; `python3 scripts/scoring_progress.py` prints it | ✅ |
+| **the result, reported whatever it is** | [`eval/FINAL-RESULTS.md`](../eval/FINAL-RESULTS.md): citation validity 35/35, claim support 2 of 11 on held-out, **diagnosis accuracy 0 of 14 on held-out**, and in experiment B **the baseline beat the agent 1–0 on both splits** | ✅ reported, not buried |
 
-**Gaps:** the per-case write-up is no longer blocked — attempt 2 landed — but it is not written.
-The held-out A **baseline** arm is not reportable as clean: 7 of 7 records truncated at the 8192
-context ceiling, producing 7 parse failures. That is recorded in the report's own
-`not_cleanly_reportable` field rather than hidden.
+**Gaps:** two of the four reports are still **not reportable as clean**: dev A and held-out A,
+because all 18 experiment A baseline runs truncated at the 8192 context ceiling and produced
+parse failures. That is recorded in each report's own `not_cleanly_reportable` field rather than
+hidden, and it means **experiment A has no baseline comparison in either split**. Scoring being
+complete and a comparison being clean are different things, and the console reports held-out as
+`partial` for exactly this reason.
+
+**Three versions of every report** (C-027), never merged: the frozen original, its C-023
+corrected companion, and a scored report regenerated against the completed labels. No model was
+re-run to produce the third — `scripts/make_scored_reports.py` rebuilds from the preserved run
+records with the frozen harness and then applies C-023, and hashes all eight preserved files
+before and after to prove it wrote beside them. Two defects were caught building it: the
+correction script writes a `-corrected` sibling rather than correcting in place, and the harness
+echoes its `--labels` path into every `decided_by`, which put an absolute home-directory path
+into a committed report that `privacy_check.py` is structurally unable to see (C-017.3 exempts
+`results/`). Both pinned by `tests/test_scored_reports.py`.
 
 **Two reporting defects Ashwin found in the frozen harness** (C-023) are corrected in separate
 `*-corrected.json` companions, never in place: a missing diagnosis was being scored as a confident
@@ -219,10 +233,16 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 | ✅ | stranger-run handoff | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §3a, with three traps deliberately withheld |
 | ✅ | the independent review's patch, reviewed and integrated | commit *Integrate the independent review's reporting patch…* |
 | ✅ | the live service: Docker, Postgres, Redis, Spring Boot, worker, five faults | [`docs/LIVE-SERVICE-VERIFICATION.md`](LIVE-SERVICE-VERIFICATION.md) |
-| ✅ | the Playwright suite the review could not launch | 68 passed |
+| ✅ | the Playwright suite the review could not launch | **70 passed, 0 skipped** |
 | ✅ | the five deliberate failure cases, individually | [`docs/DELIBERATE-FAILURES.md`](DELIBERATE-FAILURES.md) |
 | ✅ | `SOURCES.md`: scoring protocol, review assistance, every licence | [`SOURCES.md`](../SOURCES.md) §1 and §3 |
-| ✅ | held-out claim support, batches 1 and 2 | 8 of 11 labelled, transcribed verbatim and read back |
+| ✅ | **held-out claim support, all three batches** | **11 of 11 labelled**, transcribed verbatim and read back |
+| ✅ | **held-out diagnosis verdicts** | **9 recorded** — 5 agent, 4 baseline — transcribed verbatim and read back |
+| ✅ | **the four baseline diagnoses no tool reported as outstanding** | C-026; found by Ashwin reading the report, fixed in `scripts/scoring_progress.py` with 9 tests |
+| ✅ | **the scored reports** | `results/*-scored.json` ×4, C-027, `make_scored_reports.py --check` |
+| ✅ | **the two held-out deliberate-failure cases** | [`docs/DELIBERATE-FAILURES.md`](DELIBERATE-FAILURES.md) §4 and §5 |
+| ✅ | **the final results write-up** | [`eval/FINAL-RESULTS.md`](../eval/FINAL-RESULTS.md) |
+| ✅ | the gate-log contamination, annotated not deleted | C-025; `scripts/gate_sandbox.py` + 9 tripwire tests |
 | ✅ | what changed since the October pitch | [`docs/PITCH-DELTA.md`](PITCH-DELTA.md) |
 | ✅ | the Canvas packaging checklist | [`docs/PACKAGING.md`](PACKAGING.md) |
 
@@ -230,10 +250,6 @@ stranger would. The clean-clone run in §H item 4 is the only thing that would.
 
 | # | Item | Owner |
 |---|---|---|
-| G1 | finish the two held-out deliberate-failure cases | Claude, once G3 closes |
-| G2 | the scored reports, written **beside** the frozen originals and their companions, never over them | Claude, once G3 and G4 close |
-| G3 | **held-out claim support — 3 of 11 left**, batch 3 is in front of you | 👤 |
-| G4 | **held-out diagnosis verdicts — 5 awaiting you** (4 in A, 1 in B) | 👤 after G3 |
 | G7 | **Gap Account sign-off** in `packet/audit-note.md` §4 | 👤 |
 | G8 | **`SIGNOFF.md`** — what you checked, what you did not, what you are not claiming | 👤 |
 | G9 | **`FRICTIONAL.md`** — the two pending sections | 👤 |

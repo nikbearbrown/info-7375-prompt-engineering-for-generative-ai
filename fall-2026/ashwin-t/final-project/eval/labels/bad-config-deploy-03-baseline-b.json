@@ -4,8 +4,8 @@
   "scenario_id": "bad-config-deploy-03",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T22:10:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "order lookup returned no rows for a known order",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis describes the failed order lookup but does not identify the staging profile configuration that connected the application to the wrong database and Redis environment.",
   "abstained_override": null
 }

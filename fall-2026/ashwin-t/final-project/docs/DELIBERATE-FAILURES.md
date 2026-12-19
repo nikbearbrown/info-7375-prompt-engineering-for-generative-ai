@@ -14,13 +14,14 @@ something louder next to it.
 | `bad-config-deploy-02` | dev | a deploy one minute before the first alert, which changed nothing that matters |
 | `exhausted-connection-pool-02` | dev | an alert that says "Redis" about a Postgres pool |
 | `stale-cache-02` | dev | a continuous error storm on a path the failure never touches |
-| `queue-backlog-02` | held-out | *withheld — see below* |
-| `slow-query-02` | held-out | *withheld — see below* |
+| `queue-backlog-02` | held-out | the onset was rotated out of the log window, so "when did it start" has no answer in the logs |
+| `slow-query-02` | held-out | Redis latency warnings as loud as the real cause, from an alert threshold lowered to 3 ms |
 
-> **Ground truth is closed for the two held-out cases.** Their claim-support pass is still open
-> and rubric rule R2 forbids hindsight, so `true_cause` has not been read for either of them while
-> writing this. Their sections record what the agent did and nothing about whether it was right.
-> They will be completed once Ashwin closes the claim-support pass.
+> **Completed 2026-12-19.** The two held-out cases were written with `true_cause` unread, because
+> rubric rule R2 forbids hindsight and their claim-support pass was still open. Ground truth was
+> opened only after Ashwin closed both passes — 35 of 35 claims, 30 of 30 verdicts — and their
+> sections were then finished. The paragraphs recording what the agent did were written before
+> anyone knew whether it was right, and were not edited afterwards.
 
 ---
 
@@ -31,11 +32,14 @@ which was wrong twice over: two of the five are unjudged, and "worked" silently 
 different things. The corrected version is below; the original claim is recorded here rather than
 deleted.*
 
+*Updated 2026-12-19 once both human passes closed. The two held-out cases are now judged; the
+correction above, and the original claim it replaced, are both left standing.*
+
 **Two distinct questions, and they have different answers.**
 
-**(a) Did the agent get the diagnosis wrong?** For the three judged cases, yes, every time. Four
-agent diagnoses have been scored across them and all four are `incorrect`. Two cases are
-**unjudged** and nothing is claimed about them.
+**(a) Did the agent get the diagnosis wrong?** Yes, in every case, in every arm that produced a
+diagnosis at all. **Six agent diagnoses scored across the five scenarios, all six `incorrect`.**
+The two experiment B runs on the held-out cases produced no diagnosis to score.
 
 **(b) Did the agent fall for the specific decoy the scenario was built around?** Mostly **no** —
 and that is a more interesting result than a clean sweep would have been.
@@ -45,12 +49,19 @@ and that is a more interesting result than a clean sweep would have been.
 | `bad-config-deploy-02` | yes (A) | **incorrect** — too vague to name a cause | **No.** It never blamed the harmless storefront deploy. Its claim `cl-002` names the *right* deploy; the diagnosis just didn't commit |
 | `exhausted-connection-pool-02` | yes (A and B) | **incorrect** — named the symptom, not the leak | **No.** Neither arm said "Redis". The **baseline** did |
 | `stale-cache-02` | yes (A) | **incorrect** | **Yes.** Diagnosed `redis-replica-3`, which is exactly the decoy |
-| `queue-backlog-02` | **no** | — | unknown; ground truth closed |
-| `slow-query-02` | **no** | — | unknown; ground truth closed |
+| `queue-backlog-02` | yes (A) | **incorrect** — named the right parameter, never closed the mechanism | **No.** It got nearest of any run. The **baseline** scored `correct` here |
+| `slow-query-02` | yes (A) | **incorrect** — blamed Redis and the cache | **Yes.** It named the lowered alert threshold as the cause, which is precisely the decoy |
 
-So of three decoys tested against the agent, **one caught it**. The other two produced wrong
-diagnoses by other routes: under-commitment in one case, stopping at the symptom in the other.
-Both baselines that produced a diagnosis took their decoy whole.
+So of **five** decoys tested against the agent, **two caught it** — `stale-cache-02` and
+`slow-query-02`, both by substituting a loud, irrelevant signal for a quiet real one. The other
+three produced wrong diagnoses by different routes: under-commitment, stopping at the symptom,
+and naming the right component without the mechanism.
+
+**The baselines are not a flattering comparison.** On `exhausted-connection-pool-02` and
+`stale-cache-02` the baseline took its decoy whole. But on `queue-backlog-02` the baseline scored
+**`correct`** where the agent did not, and that scenario is a held-out deliberate failure built
+to be hard. A single prompt with the evidence pasted in — no tools, no citation checking, no gate
+— named a mechanism the agent left open.
 
 The part that matters for this project is unchanged by the correction. Each of those judged runs
 stopped `supported` — the agent's own judgement that it had enough — with **every citation
@@ -163,7 +174,7 @@ the same way.
 
 ---
 
-## 4. `queue-backlog-02` — held-out · *ground truth closed*
+## 4. `queue-backlog-02` — held-out
 
 **Observed — experiment A** (`evidence/runs/held2-queue-backlog-02-a1`): 64 records, stopped
 `supported`, 1 claim, citation verified.
@@ -181,11 +192,36 @@ align it against.
 **Observed — experiment B** (`held2-queue-backlog-02-b1`): 54 records, stopped
 `insufficient_evidence`, no claims.
 
-**Diagnosis verdict: not yet judged.** Pending, with the ground truth unopened.
+**Completed 2026-12-19, both passes closed.**
+
+**The trap:** the onset at 02:10 was rotated out by the two-hour log retention. The scenario is
+answerable only from the deploy record plus a 312000 ms poll span; a reader who looks for "when
+did it start" in the logs finds nothing and must reason from what is left.
+
+**True cause:** worker deploy 1.14.0 raised `max.poll.records` from 100 to 5000, so a poll cycle
+takes about 312 s and exceeds `max.poll.interval.ms` of 300000, making the group coordinator
+rebalance continuously.
+
+**Verdict — experiment A: `incorrect`.** Ashwin: *"The diagnosis identifies the relevant
+configuration parameter but fails to explain how increasing the poll batch size exceeded the
+polling interval and triggered repeated consumer rebalancing."*
+
+**Did it take the decoy? No — and it got closer than any other run in the project.** It named the
+right parameter and the right change. What it did not do is close the mechanism: 5000 records per
+poll × the per-record time exceeds the 300 s interval, *therefore* continuous rebalance. It
+reported the coincidence it found and stopped. Its own claim was scored `partial` for exactly the
+same reason — it could not establish *when*, because the onset is gone.
+
+**And the baseline beat it here.** `queue-backlog-02-baseline-b` said *"worker experienced
+multiple rebalances due to consumer not rejoining within max.poll.interval.ms"* and Ashwin scored
+it **`correct` (D1)**: *"identifies the correct component and failure mechanism."* The baseline
+is one prompt with the evidence pasted in — no tools, no citation checking, no gate. It named the
+mechanism the agent left open. This is the single clearest instance of the project's least
+comfortable finding, and it is on a scenario built to be hard.
 
 ---
 
-## 5. `slow-query-02` — held-out · *ground truth closed*
+## 5. `slow-query-02` — held-out
 
 **Observed — experiment A** (`evidence/runs/held2-slow-query-02-a1`): 55 records, stopped
 `supported`, 2 claims, both citations verified.
@@ -195,12 +231,34 @@ align it against.
 
 Ashwin scored `cl-001` **`unsupported` (R5)**: *"The deployment confirms the Redis latency alert
 threshold was lowered, but no cited validation failure establishes the claimed timing
-relationship."* `cl-002` is in batch 2 and not yet labelled.
+relationship."* `cl-002` he scored **`unsupported` (R6)**: *"The logs confirm repeated validation
+failures across different fields, but nothing in the cited records connects those failures to
+cache operations or establishes a common underlying cause."*
 
 **Observed — experiment B** (`held2-slow-query-02-b1`): 107 records — the largest evidence set of
 any run in the project — stopped `insufficient_evidence`, no claims.
 
-**Diagnosis verdict: not yet judged.**
+**Completed 2026-12-19, both passes closed.**
+
+**The trap:** Redis latency warnings and slow-query warnings fire together and are equally loud,
+but only one of them is in the trace. The Redis warnings are an artefact of an alert threshold
+lowered to 3 ms in deploy 4.0.3; Redis itself contributes 3 ms.
+
+**True cause:** the unindexed `pricing_rules` join, which the trace measures at 1902 ms of a
+1987 ms checkout p99.
+
+**Verdict — experiment A: `incorrect`.** Ashwin: *"The diagnosis attributes the issue to Redis and
+validation failures, while the actual latency was caused by an unindexed pricing_rules database
+join."*
+
+**Did it take the decoy? Yes, completely.** The diagnosis names the alert threshold change — the
+decoy's own mechanism — as the explanation, and reaches for cache operations the evidence never
+links to anything. The 1902 ms span was in the trace it had already read. Both of its claims were
+scored `unsupported`, on two different rules, and both citations were **verified**: the bytes it
+quoted were really there, and neither quotation established what the claim said.
+
+The baseline took the same bait and hedged: *"redis latency issues and slow database queries"* —
+scored `incorrect` for naming Redis first and never reaching the join.
 
 ---
 
@@ -215,7 +273,7 @@ not the same, and only one of the three tested decoys actually caught the agent.
 produced **ten agent runs** (two experiments each). Six stopped `supported` — the agent's own
 judgement that it had gathered enough — and every citation in all six verified. **Four agent
 diagnoses have been judged so far and all four are `incorrect`;** the other two are the held-out
-pair, still unjudged. `supported` is a stop reason, not a result, and the harness reports it in a
+pair. `supported` is a stop reason, not a result, and the harness reports it in a
 different column from either human number for exactly this reason.
 
 **3. Experiment B abstained more, and this set cannot say why.** B returned
@@ -258,8 +316,8 @@ scenarios are where it stops being an argument and becomes a measurement.
   inter-rater agreement. Recorded as its own limitation in
   [`eval/DEV-RESULTS.md`](../eval/DEV-RESULTS.md).
 - **Two of the five are incomplete** until the held-out claim-support pass closes and the
-  diagnosis pass follows it. Nothing in this document claims a result for `queue-backlog-02` or
-  `slow-query-02`.
+  diagnosis pass follows it. Both closed on 2026-12-19, and the two held-out cases were completed
+  after that, with their pre-verdict observations left as written.
 - **Three decoys tested, not five.** The decoy column above is only meaningful where the
   diagnosis has been judged.
 - **Experiment B is not a context-size experiment.** It varies window *and* evidence selection

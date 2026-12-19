@@ -4,8 +4,8 @@
   "scenario_id": "queue-backlog-02",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T22:10:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "worker experienced multiple rebalances due to consumer not rejoining within max.poll.interval.ms",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "correct",
+  "diagnosis_note": "D1 | The diagnosis identifies the worker consumer exceeding max.poll.interval.ms and the resulting repeated rebalances. It misses the configuration change that triggered this behaviour but identifies the correct component and failure mechanism.",
   "abstained_override": null
 }

@@ -1861,3 +1861,72 @@ and made the claim false.
 looked right. An uncovered reporting tool is indistinguishable from a correct one until someone
 reads the underlying data by hand, which is what happened here, and the reader should not have had
 to be the person whose work the tool was supposed to be tracking.
+
+---
+
+## C-027 — a third version of every report, and the two defects caught building it
+
+**Raised by:** Ashwin, 2026-12-19, closing the diagnosis pass.
+
+> "Generate fresh reports from the preserved execution evidence and current labels using the
+> frozen scoring logic, then apply C-023 corrections to those reports. Do not execute the model
+> again. Preserve the original frozen reports and their corrected companions separately."
+
+### Why the order is forced
+
+Ashwin had already checked `eval/report_correction.py` and noticed it states that no label is
+read, written or changed. That is accurate — the `label` in its source is a *group* label, a
+string naming an arm container, not a human label file. So the correction pass can never inject a
+verdict. Human labels enter only through `eval/harness.py`, which is the one thing that reads
+`eval/labels/`, and the correction must come after it or the fresh report would carry the two
+C-023 defects the corrected companions exist to remove.
+
+`scripts/make_scored_reports.py` does exactly that, per report: frozen harness over the preserved
+run records and baseline records plus the current labels, then `report_correction.py`, then write
+`results/<name>-scored.json`. **No model is called.** The agent's answers are fixed history; only
+the human judgment of them is new.
+
+Three versions now sit side by side and are never merged. The frozen originals still report what
+was unscored on 2026-12-18. That is not a stale number — it is the record of what was known
+before anybody had judged anything, and `tests/test_scored_reports.py` fails if one ever reads
+zero. The script hashes all eight preserved files before and after and refuses to finish if any
+moved.
+
+### Two defects, neither visible in the script's own output
+
+**1. `report_correction.py` does not correct in place.** `corrected_path()` appends `-corrected`
+to the name it is given and writes a sibling. The first build read back the path it had *passed
+in* — the uncorrected harness output — and exited 0. The scored reports carried
+`live_model_calls` of 108 where the corrected companions said 42, and carried **no `correction`
+block at all**. Found by diffing the three versions' model counts, not by any check. The script
+now reads the sibling, fails if it is absent, and fails if the result has no `correction` block.
+
+**2. The harness echoes `--labels` into every `decided_by`.** Passing an absolute path put
+`/Users/<name>/…` — the operator's home directory and their name — into a committed report, where
+the corrected companions say `eval/labels/…`. **`scripts/privacy_check.py` would not have caught
+it:** `results/` is an accepted-by-policy location exempt from the home-path scan under C-017.3,
+and it duly reported CLEAN with the leak present. Fixed by passing relative paths with
+`cwd=ROOT`, plus a guard in the script that refuses to write a report containing the project root
+or the home directory.
+
+`tests/test_scored_reports.py`, 10 tests, pins both defects and the preservation property.
+
+**Rejected alternative: correct the frozen report a second time instead of regenerating.**
+`report_correction.py` reads no labels, so this cannot work — it would produce a report with the
+right model counts and the old `unscored` verdicts.
+
+**Rejected alternative: overwrite the corrected companions.** Then the only record of what the
+numbers were before the human passes would be a git history nobody reads beside the file.
+
+**Rejected alternative: re-run the evaluation now that the labels exist.** It would change the
+agent's answers, which are the thing being measured, two days before the deadline, and every
+number in the packet would become uncomparable with every document describing it.
+
+### What the finished numbers say
+
+Reported in full in [eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md). The short version, because
+a contract-changes entry that only described machinery would be hiding behind it: citation
+validity is 35 of 35, claim support is 2 of 11 on held-out, diagnosis accuracy is **0 of 14** on
+held-out, and in experiment B — the only experiment whose baseline survived truncation — **the
+baseline scored 1 correct against the agent's 0, on both splits**. The reporting machinery works.
+The thing it measured did not.

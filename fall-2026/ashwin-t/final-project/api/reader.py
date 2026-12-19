@@ -1275,7 +1275,7 @@ def evaluation(root: Any = None) -> Dict[str, Any]:
     # Link each frozen report to its correction, so a reader of one is told the
     # other exists rather than having to notice the filename.
     by_file = {row["file"]: row for row in reports}
-    ORDER = {"frozen": 0, "corrected": 1, "scored": 2}
+    ORDER = _VERSION_ORDER
     for row in reports:
         row["corrected_by"] = None
         row["scored_by_file"] = None
@@ -1418,11 +1418,37 @@ def overview(root: Any = None) -> Dict[str, Any]:
     }
 
 
+#: frozen < corrected < scored. One definition, shared by the report linker
+#: and by _not_measured, because two copies of a ranking are a defect waiting
+#: for someone to add a fourth version to one of them.
+_VERSION_ORDER = {"frozen": 0, "corrected": 1, "scored": 2}
+
+
 def _not_measured(root: Any, reports: Dict[str, Any]) -> List[Dict[str, Any]]:
     """What this project does not know, given the same weight as what it does."""
     evaluation_state = reports["provenance"]["state"]
     rows = reports["reports"]
-    held = [r for r in rows if r["split"] == "held-out" and not r["corrected"]]
+
+    def latest(candidates):
+        """The most-scored version of each (split, experiment).
+
+        Human scoring lands in results/<name>-scored.json; the frozen report
+        and its corrected companion are preserved records of what was known
+        before those labels existed. Counting outstanding work off the frozen
+        report is how this page kept saying "11 claim(s) still carry no human
+        label" after the eleventh had been labelled. The frozen numbers are
+        still true of 2026-12-18 and are still shown on the Evaluation page --
+        they are just not the answer to "what is left to do".
+        """
+        best = {}
+        for row in candidates:
+            key = (row["split"], row["experiment"])
+            rank = _VERSION_ORDER.get(row.get("version"), 0)
+            if key not in best or rank > _VERSION_ORDER.get(best[key].get("version"), 0):
+                best[key] = row
+        return [best[key] for key in sorted(best)]
+
+    held = latest([r for r in rows if r["split"] == "held-out"])
     completed = {r["experiment"] for r in held if all(
         a["runs_found"] == a["scenarios_in_set"] > 0 for a in r["summary"]["arms"].values())}
     # COVERAGE IS NOT A RESULT. A run folder for every scenario says the
@@ -1432,11 +1458,14 @@ def _not_measured(root: Any, reports: Dict[str, Any]) -> List[Dict[str, Any]]:
     # no human judgement is still outstanding on it. Otherwise "partial",
     # which is the honest word for "it ran and you may not quote it yet".
     clean = all(r["summary"]["reportable_as_clean"] for r in held)
+    # BOTH arms. Appendix A judges the baseline under the same rules as the
+    # agent, and counting only the agent is how four baseline diagnoses sat
+    # unscored while every tool reported the pass complete (C-026).
     pending_held = sum(
-        r["summary"]["arms"]["agent"][field]["unscored"]
-        for r in held for field in ("claim_support", "diagnosis")
-        if isinstance(r["summary"]["arms"]["agent"].get(field), dict)
-        and "unscored" in r["summary"]["arms"]["agent"][field]
+        arm[field]["unscored"]
+        for r in held for arm in r["summary"]["arms"].values()
+        for field in ("claim_support", "diagnosis")
+        if isinstance(arm.get(field), dict) and "unscored" in arm[field]
     )
     if not held:
         status = provenance.NOT_RUN
@@ -1444,27 +1473,33 @@ def _not_measured(root: Any, reports: Dict[str, Any]) -> List[Dict[str, Any]]:
         status = "reported"
     else:
         status = "partial"
-    current = [r["summary"] for r in rows if not r["corrected_by"]]
-    agents = [report["arms"]["agent"] for report in current]
+    current = [r["summary"] for r in latest(rows)]
+    # Every arm of the most-scored version of every report, not just the agent.
+    arms = [arm for report in current for arm in report["arms"].values()]
+
+    def outstanding(field):
+        return sum(
+            arm[field]["unscored"] for arm in arms
+            if isinstance(arm.get(field), dict) and "unscored" in arm[field]
+        )
 
     def progress(field):
-        if not agents:
+        if not arms:
             return provenance.NOT_RUN
-        pending = sum(a[field]["unscored"] for a in agents)
-        return "partial" if pending else "reported"
+        return "partial" if outstanding(field) else "reported"
 
     return [
         {"what": "claim support", "state": progress("claim_support"),
          "detail": "Judged by a person against eval/RUBRIC.md and NEVER computed by "
                    "the harness. %d claim(s) still carry no human label; unscored is "
                    "not a pass. See Evaluation, per split."
-                   % sum(a["claim_support"]["unscored"] for a in agents)},
+                   % outstanding("claim_support")},
         {"what": "diagnosis accuracy", "state": progress("diagnosis"),
          "detail": "Judged by a person against the catalogue's true_cause, in a "
                    "second pass after claim support. The harness grades only "
                    "abstentions, mechanically. %d verdict(s) outstanding; unscored "
                    "is not a pass."
-                   % sum(a["diagnosis"]["unscored"] for a in agents)},
+                   % outstanding("diagnosis")},
         {"what": "baseline arm", "state": "reported" if current else provenance.NOT_RUN,
          "detail": "Present in every report, and present is not sound: experiment A's "
                    "baseline truncated on all 11 dev runs and all 7 held-out runs at "

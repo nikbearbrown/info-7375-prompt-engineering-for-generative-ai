@@ -868,12 +868,21 @@ class ACorrectedReportIsNeverShownAsTheFrozenOne(ServerCase):
         self.assertIn("by rule, never by date", payload["chosen_because"])
 
     def test_every_report_says_which_kind_it_is(self):
+        # Three kinds since the human passes closed (C-026): the frozen
+        # original, the C-023 corrected companion, and the scored report.
+        # "corrected" stays True for both companions -- it means "not the
+        # frozen original" -- and "version" is what distinguishes them.
+        kinds = {
+            "frozen harness report",
+            "corrected companion (C-023)",
+            "scored report (human passes applied)",
+        }
         for row in self.get("/api/evaluation")["reports"]:
             self.assertIn("corrected", row)
             self.assertIsInstance(row["corrected"], bool)
-            self.assertIn(row["kind"],
-                          {"frozen harness report", "corrected companion (C-023)"})
-            self.assertEqual(row["corrected"], row["kind"].startswith("corrected"))
+            self.assertIn(row["kind"], kinds)
+            self.assertIn(row["version"], {"frozen", "corrected", "scored"})
+            self.assertEqual(row["corrected"], row["version"] != "frozen")
 
     def test_a_corrected_companion_names_what_it_corrects(self):
         rows = self.get("/api/evaluation")["reports"]
@@ -887,16 +896,35 @@ class ACorrectedReportIsNeverShownAsTheFrozenOne(ServerCase):
                           "%s corrects a file that is not served" % row["file"])
 
     def test_a_frozen_report_with_a_correction_says_so(self):
+        # A frozen report can now have two companions, and they are announced
+        # through two different fields: corrected_by for the C-023 companion,
+        # scored_by_file for the scored one. Asserting both against
+        # corrected_by was how this started failing when the scored reports
+        # landed -- the test was right about the principle and wrong about the
+        # field.
         rows = {r["file"]: r for r in self.get("/api/evaluation")["reports"]}
-        companions = [r for r in rows.values() if r["corrected"]]
+        field = {"corrected": "corrected_by", "scored": "scored_by_file"}
+        companions = [r for r in rows.values() if r["version"] in field]
         if not companions:
-            self.skipTest("no corrected companions on disk")
+            self.skipTest("no companions on disk")
         for row in companions:
             original = rows[row["corrects"]]
             self.assertEqual(
-                original["corrected_by"], row["file"],
-                "a reader of %s must be told %s exists"
-                % (original["file"], row["file"]))
+                original[field[row["version"]]], row["file"],
+                "a reader of %s must be told %s exists, via %s"
+                % (original["file"], row["file"], field[row["version"]]))
+
+    def test_a_frozen_report_never_hides_either_companion(self):
+        rows = self.get("/api/evaluation")["reports"]
+        frozen = [r for r in rows if r["version"] == "frozen"]
+        if not frozen:
+            self.skipTest("no frozen reports on disk")
+        versions = set(self.get("/api/evaluation")["versions_present"])
+        for row in frozen:
+            if "corrected" in versions:
+                self.assertTrue(row["corrected_by"], row["file"])
+            if "scored" in versions:
+                self.assertTrue(row["scored_by_file"], row["file"])
 
     def test_things_in_results_that_are_not_harness_reports_are_not_listed(self):
         """results/ also holds the sleep audit. It is not an evaluation."""

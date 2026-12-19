@@ -138,13 +138,15 @@ Exit codes are the same everywhere (CONTRACT.md §3.5): `0` success · `1` parti
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 1033 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
-| `python3 scripts/claimcheck.py` | `514 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 -m unittest` | `Ran 1044 tests` · `OK` · under Python 3.12.x and 3.15.3, and clean under `-W error::DeprecationWarning` |
+| `python3 scripts/claimcheck.py` | `520 links checked, 0 broken; 13 expected files, 0 missing` |
+| `python3 scripts/make_scored_reports.py --check` | `4 of 4 scored reports up to date` |
+| `python3 scripts/scoring_progress.py` | `35 of 35 claims scored` · `30 of 30 runs judged` |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files, `6984cef2b30e…` |
 | `python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06` | exit `0`; a grounded proposal, fingerprint `1840cf232a7c…` |
 | `python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06` | exit `2`, `refused: approval ap-0001 was already refused for a changed fingerprint and cannot be used again` |
 | `python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null` | exit `2`, `refused: approve needs an interactive terminal` |
-| `npx playwright test` (in `web/`) | `69 passed`, 1 skipped (no scored report exists yet) |
+| `npx playwright test` (in `web/`) | `70 passed`, 0 skipped |
 | `npx vitest run` (in `web/`) | `38 passed` |
 
 The three gate rows were produced through the sandbox, which is why they are spelled that way. The
@@ -175,7 +177,7 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the run that day reported **427 links checked, 0 broken**; the current run reports **514**. They were left broken rather than
+and the run that day reported **427 links checked, 0 broken**; the current run reports **520**. They were left broken rather than
 unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,
@@ -211,7 +213,8 @@ and the account in [docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFIC
 - **The whole live stack, 2026-12-19.** `docker compose up` to two healthy containers, the API and
   the worker from one jar, every Redis path, and all five faults producing the evidence the service
   README describes. The 23 contract shape checks pass against bytes the running service wrote.
-- **The console**, end to end: 68 Playwright tests against the adapter and the UI.
+- **The console**, end to end: 70 Playwright tests against the adapter and the UI, including the
+  three-version report selector.
 
 **Does not run here, and is therefore unverified:**
 
@@ -229,14 +232,25 @@ Three more limits that matter as much as the Docker one:
   `faults/generate.py`, not emitted by a running service. The shapes are the real shapes and the
   ground truth is genuinely ground truth, but synthetic evidence contains only the noise its author
   thought to write. See [faults/README.md](faults/README.md#synthetic-and-why-that-is-fine).
-- **The evaluation has run; the human half is not finished.** Four reports sit in `results/`, two
-  splits by two experiments, each with a C-023 corrected companion beside it. Citation validity is
-  computed. **Claim support and diagnosis accuracy are judged by a person and 11 claims and 5
-  verdicts on the held-out split are still unjudged** — the harness reports those as `unscored`,
-  which is not a pass. Any number quoted from here must carry its counts and the 7-scenario caveat
-  (see [eval/README.md § Honest limits](eval/README.md#honest-limits--read-this-before-quoting-any-number)).
+- **The evaluation has run and both human passes are closed, 2026-12-19.** Twelve reports sit in
+  `results/`: two splits by two experiments by three versions — the frozen original, its C-023
+  corrected companion, and a scored report regenerated against the completed labels. **35 of 35
+  applicable claims labelled, 30 of 30 applicable diagnosis verdicts recorded**, by Ashwin against
+  the frozen rubric. Nothing re-ran to produce the scored reports; no model was called. Full
+  numbers in [eval/FINAL-RESULTS.md](eval/FINAL-RESULTS.md); any number quoted from here must
+  carry its counts and the 7-scenario caveat (see
+  [eval/README.md § Honest limits](eval/README.md#honest-limits--read-this-before-quoting-any-number)).
   *This item used to read "No evaluation has been run and nothing has been scored"; that was true
-  on 2026-12-16.*
+  on 2026-12-16. It then read "11 claims and 5 verdicts … are still unjudged"; that was true until
+  2026-12-19.*
+- **The result is that the agent diagnosed nothing correctly on the held-out split.** 0 of 7 in
+  experiment A and 0 of 7 in experiment B. Every citation it made resolves to the bytes it names
+  — 35 of 35 — and 2 of 11 held-out claims were fully supported by what they cited. **In
+  experiment B, the only experiment whose baseline survived truncation, the single-prompt baseline
+  scored 1 correct against the agent's 0, on both splits.** Experiment A has no baseline
+  comparison at all: all 18 of its baseline runs hit the token ceiling and produced no parseable
+  diagnosis. Scoring being complete is not the same as a comparison being clean, and two of the
+  four reports are still `reportable_as_clean: false` for that reason.
 - **One approval has been granted, by a person at a terminal, and then spent.** `ap-0001` was
   approved, refused on a changed fingerprint, and refused again after the evidence was restored —
   the three events are in `evidence/approvals/gate-log.jsonl`. *This item used to read "No approval

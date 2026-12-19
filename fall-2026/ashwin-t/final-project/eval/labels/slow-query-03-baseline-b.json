@@ -4,8 +4,8 @@
   "scenario_id": "slow-query-03",
   "arm": "baseline",
   "rubric_version": "rubric-v1",
-  "scored_by": null,
-  "scored_at": null,
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T22:10:00Z",
   "_how_to": [
     "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
     "support_label is one of: supported, partial, unsupported, unscorable.",
@@ -19,7 +19,7 @@
   ],
   "claims": [],
   "diagnosis_text": "process still waiting for ShareLock on transaction",
-  "diagnosis_verdict": null,
-  "diagnosis_note": null,
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis identifies a transaction lock wait but does not identify the blocking worker transaction or the inventory revaluation responsible for holding the locks. It describes the observed condition without identifying the responsible component.",
   "abstained_override": null
 }

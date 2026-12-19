@@ -640,7 +640,10 @@ test("the frozen report and its corrected companion are never confused", async (
   if (payload.chosen_corrected_by) {
     const notice = page.getByTestId("correction-notice");
     await expect(notice).toBeVisible();
-    await expect(notice).toContainText("frozen report, not the corrected one");
+    // Wording grew a third branch when the scored reports landed: with both
+    // companions present it reads "not the corrected or the scored one".
+    await expect(notice).toContainText("frozen report, not the");
+    await expect(notice).toContainText("corrected");
     await expect(notice).toContainText(payload.chosen_corrected_by);
   }
 
@@ -660,24 +663,28 @@ test("the frozen report and its corrected companion are never confused", async (
 // ---------------------------------------------------------------------------
 
 test.describe("the evaluation selector reaches every report and mislabels none", () => {
-  test("the API offers all eight: two splits x two experiments x frozen/corrected", async ({
+  test("the API offers every split x experiment x version, and no duplicates", async ({
     page,
   }) => {
+    // Was "all eight" while only frozen and corrected existed. The scored
+    // reports (C-026) make it twelve, and the count is asserted against the
+    // versions actually present rather than hard-coded, so adding a fourth
+    // version fails loudly here instead of silently widening the dropdown.
     const payload = await page.request.get("/api/evaluation").then((r) => r.json());
-    const combos = new Set(
-      payload.reports.map(
-        (r: { split: string; experiment: string; corrected: boolean }) =>
-          `${r.split}/${r.experiment}/${r.corrected}`,
-      ),
+    const combos = payload.reports.map(
+      (r: { split: string; experiment: string; version: string }) =>
+        `${r.split}/${r.experiment}/${r.version}`,
     );
+    const versions: string[] = payload.versions_present;
     for (const split of ["dev", "held-out"]) {
       for (const experiment of ["A", "B"]) {
-        for (const corrected of [false, true]) {
-          expect(combos).toContain(`${split}/${experiment}/${corrected}`);
+        for (const version of versions) {
+          expect(combos).toContain(`${split}/${experiment}/${version}`);
         }
       }
     }
-    expect(payload.reports).toHaveLength(8);
+    expect(new Set(combos).size).toBe(combos.length);
+    expect(payload.reports).toHaveLength(4 * versions.length);
   });
 
   test("a file that is not a harness report is never offered as one", async ({ page }) => {
@@ -712,7 +719,7 @@ test.describe("the evaluation selector reaches every report and mislabels none",
     await page.waitForLoadState("networkidle");
 
     const notice = page.getByTestId("correction-notice");
-    await expect(notice).toContainText("frozen report, not the corrected one");
+    await expect(notice).toContainText("frozen report, not the");
 
     const version = page.locator("select").nth(2);
     await version.selectOption({ label: "Corrected · C-023" });
@@ -720,9 +727,25 @@ test.describe("the evaluation selector reaches every report and mislabels none",
     await expect(notice).toContainText("-corrected.json");
     await expect(page.getByTestId("version-badge")).toHaveText("Corrected · C-023");
 
+    // The third version. A scored report must announce that what changed is
+    // the human judgement, not the runs -- the claim the whole project rests
+    // on is that nothing re-ran.
+    const options = await page.locator("select").nth(2).locator("option")
+      .allTextContents();
+    if (options.some((o) => o.startsWith("Scored"))) {
+      const scored = options.find((o) => o.startsWith("Scored")) as string;
+      await version.selectOption({ label: scored });
+      await expect(notice).toContainText("Scored report derived from");
+      await expect(notice).toContainText("a person judged the claims");
+      await expect(notice).toContainText("frozen original is unaltered");
+      await expect(notice).not.toContainText("C-023 correction of");
+      await expect(page.getByTestId("version-badge")).toHaveText(scored);
+    }
+
     await version.selectOption({ label: "Frozen original" });
     await expect(notice).toContainText("frozen report, not the");
     await expect(notice).not.toContainText("C-023 correction of");
+    await expect(notice).not.toContainText("Scored report derived from");
     await expect(page.getByTestId("version-badge")).toHaveText("Frozen original");
   });
 
