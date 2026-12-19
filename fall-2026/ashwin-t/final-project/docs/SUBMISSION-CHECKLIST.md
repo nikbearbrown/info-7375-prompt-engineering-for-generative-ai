@@ -119,24 +119,30 @@ voice was blocked, correctly, and is recorded in `SOURCES.md`.
 | Canvas names the exact commit + run instructions | not yet submitted | ❌ 👤 |
 | recording link, filename, checksum | no recording | ❌ 👤 |
 | no credentials, restricted data, private conversations | `git grep` finds **no email address, no credential, no token** | ✅ |
-| machine-specific paths | `/Users/ashwinthankachan` in **5 tracked files** | ⚠️ see below |
+| machine-specific paths | deliberate per C-017.3; `presentation/` copies are clean | ✅ see below |
 
-**The absolute-path finding, stated precisely.** Three are pasted terminal output in
-`packet/artifact.md` (a Maven home and two Docker socket errors) — real output, and the honesty
-rule says show what you actually got. Two are `run_source` fields in `results/dev-A.json` and
-`results/dev-B.json`, **emitted by the frozen harness**. Making them relative means editing
-`eval/harness.py`, which is inside `freeze-1-2026-12-18`; doing that before the held-out run
-would break the comparability the freeze exists to create. This is a decision for you, not a
-cleanup for Claude. Options in rough order of cost:
+**The absolute-path finding, corrected.** My first reading of this called it an open issue. It
+is not: **C-017.3 already decided it deliberately on 2026-12-17.** Files on disk keep their
+absolute paths on purpose — *"the originals are the measurement record, and a record someone has
+been through with a text editor is not evidence of anything"* — and three mechanisms carry the
+submitted surface instead:
 
-1. Leave both and say so here. No privacy leak — the path contains your name, which is on the
-   submission anyway — but it is machine-specific and a reviewer will notice.
-2. Redact the three in `packet/artifact.md` to `/Users/<user>` with a visible note naming the
-   single edit. Costs nothing and touches no frozen file.
-3. Make `run_source` relative after the held-out run, as a numbered contract change, and
-   regenerate every report under a second freeze. Correct, and expensive.
+| mechanism | covers |
+|---|---|
+| `api/server.py` collapses the home prefix to `~` over the whole serialized body | every API response, at the one point they all pass through |
+| `web/e2e/console.spec.ts` | asserts no screen renders a `/Users/` path |
+| `scripts/sanitize_presentation.py` | writes sanitised **copies** under `presentation/`, with `--check` failing if one is stale |
 
----
+What *was* genuinely wrong: the sanitiser's `SUBMITTED` list named `results/dev-A.json` by hand,
+so `results/dev-B.json` and both held-out reports had no sanitised copy and the list stayed
+correct-looking while three went missing. Fixed 2026-12-19 by building the list from the
+directory, which cannot fall behind. `presentation/` now holds all four reports and all eleven
+packet documents, and `grep -r "/Users/ashwinthankachan" presentation/` returns nothing.
+
+Remaining, and genuinely a judgement call: the three pasted terminal lines in
+`packet/artifact.md` (a Maven home and two Docker socket errors). The sanitised copy at
+`presentation/packet/artifact.md` already redacts them; the original keeps them because it is
+quoted output. Nothing further is needed unless you want the tracked original changed too.
 
 ## D. Relative Quartile — 50 points
 

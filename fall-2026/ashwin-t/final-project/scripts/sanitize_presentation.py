@@ -33,10 +33,17 @@ OUT_DIR = os.path.join(ROOT, "presentation")
 #: Reports that get submitted.  Everything else keeps its absolute paths:
 #: evidence/ is evidence, and sandbox/ and service/samples/ are fixtures no
 #: one reads as a report.
+#: Every report in results/ is submitted, so the list is built from the
+#: directory rather than naming one file. On 2026-12-19 the held-out reports
+#: landed and dev-B.json had been there since 2026-12-18, and none of the three
+#: was covered: the list named results/dev-A.json alone and silently stayed
+#: correct-looking while three sanitised copies went missing. A directory
+#: listing cannot fall behind that way.
 SUBMITTED = sorted(
     ["packet/" + name for name in os.listdir(os.path.join(ROOT, "packet"))
      if name.endswith(".md")]
-    + ["results/dev-A.json"]
+    + ["results/" + name for name in os.listdir(os.path.join(ROOT, "results"))
+       if name.endswith(".json") and not name.endswith("-sleep-audit.json")]
 )
 
 #: What replaces what.  Longest first, so the project root is matched before
