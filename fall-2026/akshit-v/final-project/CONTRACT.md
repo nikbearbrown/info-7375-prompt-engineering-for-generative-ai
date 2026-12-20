@@ -489,4 +489,4 @@ Signed by : Akshit Verma on 12/19/2026
 
 ## Amendments (dated)
 
-_(none yet)_
+2026-12-19: Stage 2 can also end with permission-denied. This happens when a decision is attempted outside an interactive terminal, and then no decision is recorded (TC-39).
