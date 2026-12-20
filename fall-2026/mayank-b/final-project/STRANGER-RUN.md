@@ -118,7 +118,7 @@ python3 -I scripts/mutations.py
 - **--budget:** Usage now says what the number counts, and how it relates to the caps in config/run.json.
 - **Reviewer ids:** the reviewer section now names which ids are on config/reviewers.json for the demo.
 - **When to use release:** the README now says release is only for approvals, and that a reject sends the fallback straight away.
-- **Approve example:** changed to a ticket where approving makes sense, or it now says plainly that approving DV7 would send a wrong promise and is only there to show the command.
+- **Approve example:** changed from DV7 to DV8. DV8's text is correct and it was held only for a missing booking date, so approving it makes sense.
 - **sweep and restart:** each now has one line saying what it does and when you'd use it.
 - **Mutation script:** Tests now says how long it takes and what the last line looks like when everything is caught.
 - **FP-CP labels:** replaced with the real commit hashes, with the labels kept in brackets.
