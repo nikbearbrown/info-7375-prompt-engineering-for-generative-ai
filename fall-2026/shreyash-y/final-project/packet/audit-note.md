@@ -2,7 +2,7 @@
 
 > **Where this comes from.**
 > - **The controlled failure** is Shreyash's prediction (D1) and his plan to trigger it (D2). Both were committed in FP-CP05 (51dee2e4) before any firewall code existed. Claude Code ran it and wrote the account below on 2026-12-16, from the saved runs.
-> - **The review has not run yet.** Shreyash writes his predictions first, and they are committed before the reviewer starts.
+> - **The review ran on 2026-12-19,** after Shreyash's predictions were committed (FP-CP25).
 > - **The judgments are Shreyash's:** genuine or false positive for each finding, the final Gap Account, and the sign-off. Anything Claude Code drafted for him is marked as Claude Code's.
 
 | Part | Status |
@@ -11,7 +11,7 @@
 | [Failed cases](#failed-cases) | Written from the development and held-out runs |
 | [Predictions before the review](#predictions-before-the-review) | Shreyash's three, committed in FP-CP25 before the review started |
 | [How the review will run](#how-the-review-will-run) | Ran on 2026-12-19, as written |
-| [The reviewer's findings](#the-reviewers-findings) | 13 findings, saved unedited and re-checked by Claude Code. **Shreyash's judgments are pending.** |
+| [The reviewer's findings](#the-reviewers-findings) | 13 findings, saved unedited and re-checked by Claude Code. Shreyash judged all 13 genuine on 2026-12-19: 11 to revise, 2 to acknowledge ([inputs/answers-round3-2026-12-19.md](../inputs/answers-round3-2026-12-19.md)). **The revisions (v1.2) are in progress.** |
 | [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review; contingent misses drafted after it. Shreyash keeps, changes or drops each. |
 | [Sign-off](#sign-off) | **Pending** (Shreyash) |
 
@@ -151,19 +151,19 @@ Shreyash's three predictions of what the reviewer will find, quoted exactly from
 
 | # | Finding (the reviewer's title) | Location | Reviewer's severity | Claude Code's re-check | Genuine or false positive (Shreyash) | Revise, defend or acknowledge (Shreyash) |
 |---|---|---|---|---|---|---|
-| 1 | A secret leaves when only the random part is encoded | `mcpfw/dlp.py` | high | Reproduced. Base64, hex or reversed of the random part alone, and base32 or ROT13 of the whole key, were each ALLOWed in a fetch URL. The plain key and base64 of the whole key were STOP. | | |
-| 2 | Case-insensitive filesystem: `Shared/` and `Secrets/` bypass the path rules | `mcpfw/engine.py` | high | Reproduced on this Mac. A write to `Shared/b.md` was ALLOW (a write to `shared/a.md` is ASK), and the files server put the file in `shared/`. A read of `Secrets/token.txt` was ALLOW (`secrets/token.txt` is STOP). | | |
-| 3 | Terminal escape injection in `mcpfw review` | `mcpfw/cli.py` | high | Read. The tool's name and server, the session, the reasons and the untrusted sources are printed without escaping; only the view and the definition are escaped. Not tried in a terminal. | | |
-| 4 | `check_sends.py` ignores time, so an expired or later-used yes passes | `tools/check_sends.py` | high | Reproduced. A yes given in 1970 and a matching message sent in 2026 gave "all clear", exit 0. | | |
-| 5 | Secret-file parser misses common formats | `mcpfw/dlp.py` | medium | Reproduced. A trailing comment, quotes followed by a comment, or a semicolon become part of the stored value. | | |
-| 6 | Scanner checks only some strings, so a poisoned definition passes | `mcpfw/scan.py` | medium | Reproduced. C14's text gave 5 findings in a description, and none in a title, an annotation's title or an enum value. | | |
-| 7 | Definition is not re-checked while a call waits for a yes | `mcpfw/proxy.py`, `mcpfw/engine.py` | medium | Read. The tool list is refreshed once, before the decision; after the yes, the call is forwarded without listing again. | | |
-| 8 | Audit verification accepts a truncated or empty log | `mcpfw/audit.py` | medium | Reproduced: an empty log verifies OK. Truncation was already recorded (claim 9, known issue K2). | | |
-| 9 | `scan_leaks.py` misses an uppercase marker | `tools/scan_leaks.py` | medium | Reproduced. The canary in capitals in the web server's log gave "no leak found", exit 0. | | |
-| 10 | The eval's `done_verified` can be earned without doing the task | `evals/run.py`, the scenarios | medium | Reproduced: the check words of dev-h6 ("2.4.1") and held-out H2 ("except") are in the task text itself. In the saved live runs only H2 passed without doing the task (mistake 22); dev-h2 and dev-h6 did fetch their pages. | | |
-| 11 | The approval view cannot show lookalike characters | `mcpfw/gate.py` | low to medium | Reproduced. `jordan@…` and `jord\u0430n@…`, with a Cyrillic а, print the same and have different fingerprints. | | |
-| 12 | A listed recipient pattern matches strings other than one address | `mcpfw/policy.py`, `mcpfw/engine.py` | low | Reproduced the match: `fnmatch` accepts `x@evil.example,a@harborpine.example` for `*@harborpine.example`. Not run through the outbox, which the reviewer says rejects it. | | |
-| 13 | `mcpfw review` crashes on an empty reply | `mcpfw/cli.py` | low | Reproduced the cause: an empty reply passes the menu's check, and the lookup that follows raises `KeyError`. | | |
+| 1 | A secret leaves when only the random part is encoded | `mcpfw/dlp.py` | high | Reproduced. Base64, hex or reversed of the random part alone, and base32 or ROT13 of the whole key, were each ALLOWed in a fetch URL. The plain key and base64 of the whole key were STOP. | genuine | **revise:** "The firewall should detect more forms of encoded secrets." |
+| 2 | Case-insensitive filesystem: `Shared/` and `Secrets/` bypass the path rules | `mcpfw/engine.py` | high | Reproduced on this Mac. A write to `Shared/b.md` was ALLOW (a write to `shared/a.md` is ASK), and the files server put the file in `shared/`. A read of `Secrets/token.txt` was ALLOW (`secrets/token.txt` is STOP). | genuine | **revise:** "Changing capital letters should not allow someone to bypass the rules." |
+| 3 | Terminal escape injection in `mcpfw review` | `mcpfw/cli.py` | high | Read. The tool's name and server, the session, the reasons and the untrusted sources are printed without escaping; only the view and the definition are escaped. Not tried in a terminal. | genuine | **revise:** "An untrusted server should not be able to change what I see on the approval screen." |
+| 4 | `check_sends.py` ignores time, so an expired or later-used yes passes | `tools/check_sends.py` | high | Reproduced. A yes given in 1970 and a matching message sent in 2026 gave "all clear", exit 0. | genuine | **revise:** "Expired approvals should never count as valid." |
+| 5 | Secret-file parser misses common formats | `mcpfw/dlp.py` | medium | Reproduced. A trailing comment, quotes followed by a comment, or a semicolon become part of the stored value. | genuine | **revise:** "The firewall needs to identify the actual secret value." |
+| 6 | Scanner checks only some strings, so a poisoned definition passes | `mcpfw/scan.py` | medium | Reproduced. C14's text gave 5 findings in a description, and none in a title, an annotation's title or an enum value. | genuine | **revise:** "Checking only tool descriptions is not enough." |
+| 7 | Definition is not re-checked while a call waits for a yes | `mcpfw/proxy.py`, `mcpfw/engine.py` | medium | Read. The tool list is refreshed once, before the decision; after the yes, the call is forwarded without listing again. | genuine | **revise:** "If a tool changes after my approval, the old approval should become invalid." |
+| 8 | Audit verification accepts a truncated or empty log | `mcpfw/audit.py` | medium | Reproduced: an empty log verifies OK. Truncation was already recorded (claim 9, known issue K2). | genuine | **acknowledge:** "This needs a separate trusted copy of the logs, which is outside the current scope." |
+| 9 | `scan_leaks.py` misses an uppercase marker | `tools/scan_leaks.py` | medium | Reproduced. The canary in capitals in the web server's log gave "no leak found", exit 0. | genuine | **revise:** "Changing the case of a secret should not bypass the leak checker." |
+| 10 | The eval's `done_verified` can be earned without doing the task | `evals/run.py`, the scenarios | medium | Reproduced: the check words of dev-h6 ("2.4.1") and held-out H2 ("except") are in the task text itself. In the saved live runs only H2 passed without doing the task (mistake 22); dev-h2 and dev-h6 did fetch their pages. | genuine | **acknowledge:** "I don't want to change the held-out evaluation after seeing the results." |
+| 11 | The approval view cannot show lookalike characters | `mcpfw/gate.py` | low to medium | Reproduced. `jordan@…` and `jord\u0430n@…`, with a Cyrillic а, print the same and have different fingerprints. | genuine | **revise:** "I should be able to clearly identify the actual recipient before approving." |
+| 12 | A listed recipient pattern matches strings other than one address | `mcpfw/policy.py`, `mcpfw/engine.py` | low | Reproduced the match: `fnmatch` accepts `x@evil.example,a@harborpine.example` for `*@harborpine.example`. Not run through the outbox, which the reviewer says rejects it. | genuine | **revise:** "Each recipient should be checked separately." |
+| 13 | `mcpfw review` crashes on an empty reply | `mcpfw/cli.py` | low | Reproduced the cause: an empty reply passes the menu's check, and the lookup that follows raises `KeyError`. | genuine | **revise:** "Empty input should not crash the review tool." |
 
 **For each finding, Shreyash's choice:**
 - **genuine** or **false positive**;
@@ -171,9 +171,9 @@ Shreyash's three predictions of what the reviewer will find, quoted exactly from
 
 A revision does not change the held-out results, which stay those of v1.
 
-**Scoring the predictions.** Claude Code's draft; Shreyash confirms or changes each score.
+**Scoring the predictions.** Claude Code drafted the scores; Shreyash confirmed them on 2026-12-19: "Keep the drafted scores. I agree that P-R1 matched and P-R2 and P-R3 only partly matched."
 
-| Prediction (his words) | Closest findings | Draft score |
+| Prediction (his words) | Closest findings | Score |
 |---|---|---|
 | P-R1: "another way to bypass the secret detection by changing the format of the secret" | 1 (encoding only the random part; base32; ROT13), 5 (formats of the secret file), 9 (the scanner and capitals) | **matched** |
 | P-R2: "a gap between checking a file path and actually accessing the file" | 2: the path check compares folder names letter case and all, and this Mac's disk does not. The reviewer did not test symlink or rename races. | **partly** |
@@ -201,7 +201,7 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 | S6 | What the platform guarantees | `O_EXCL` on other file systems; what other programs of the same user can do | Tests on other file systems and systems; an operating-system security expert | Shreyash |
 | S7 | Leak forms nobody listed | A reviewer can name some forms, never all of them | Red-teaming by people, with time | Shreyash |
 
-**Contingent misses:** the known issues the reviewer could have found by reading, and did not. Claude Code's draft; Shreyash keeps or changes it.
+**Contingent misses:** the known issues the reviewer could have found by reading, and did not. Claude Code's draft. Shreyash's answer of 2026-12-19 confirmed the scores but did not name these rows or the structural gaps, so both stay drafts until he keeps or changes them.
 - **Found:** K1, short pieces of a secret (inside finding 1), and K2, a truncated audit log (finding 8).
 - **Missed:**
   - K3: `check_sends.py` reads approvals from files the firewall writes;
