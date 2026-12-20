@@ -2,7 +2,7 @@
 
 **Purpose.** Source Check checks a support chatbot's policy answer against the company's current policy documents before the answer reaches the customer, and holds it for a human when it can't find support. (From my October brief, [PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md), 2026-10-14.)
 
-Mayank Bhadrasen · INFO 7375 Final Project · Python 3.10+, standard library only · Claude (through `claude -p`) is the only model.
+Mayank Bhadrasen · INFO 7375 Final Project · Python 3.9+, standard library only · Claude (through `claude -p`) is the only model.
 
 ## Why this project
 
@@ -57,7 +57,7 @@ The ten Chapter 15 documents are in [packet/](packet/README.md): brief, data bou
 
 ## Install
 
-Needs Python 3.10 or newer. There are no packages to install.
+Needs Python 3.9 or newer. The full test suite passes on 3.9.6 (the macOS system Python) and 3.13.12, and the offline container run uses 3.12. There are no packages to install.
 
 ```sh
 git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git

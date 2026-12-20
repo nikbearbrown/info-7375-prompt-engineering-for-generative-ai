@@ -4,7 +4,7 @@ Compiled by Claude Code on 2026-12-20.
 
 ## What it is
 
-**Source Check** checks an airline support bot's draft answer against dated policy records before the customer sees it. It sends what matches and holds the rest for a supervisor. It is Python 3.10+ with the standard library only, and Claude (through `claude -p`) is the only model. Claude only extracts claims; plain code decides.
+**Source Check** checks an airline support bot's draft answer against dated policy records before the customer sees it. It sends what matches and holds the rest for a supervisor. It is Python 3.9+ with the standard library only, and Claude (through `claude -p`) is the only model. Claude only extracts claims; plain code decides.
 
 ## Where it is
 

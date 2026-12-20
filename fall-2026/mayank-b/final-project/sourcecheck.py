@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source Check command line. Standard library only; Python 3.10+.
+"""Source Check command line. Standard library only; Python 3.9+.
 
   python3 sourcecheck.py load data/dev_inbox.json          put drafts in the inbox
   python3 sourcecheck.py run --budget N --replay DIR        process the inbox with saved Claude replies (offline)
