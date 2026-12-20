@@ -278,4 +278,4 @@ A number I was given turned out wrong when I checked it against the records: "al
 - The code checks rule 7 before rule 4. For a company with a recent filing and no approved board, the code reports rule 7 where the contract's order says rule 4: 41 cards, 26 development and 15 held-out. The verdict is NETWORK either way, and the code stays as it is so the committed run still replays.
 - Everything is one morning's snapshot (2026-12-20). Postings may have closed since.
 - No result says any employer will sponsor or hire Jack.
-- Not yet done or checked at the time of this draft: the stranger run, the demo, the zip search, each provider's terms of service, and live-1's crash cause.
+- Not yet done or checked at the time of this draft: the demo, the zip search, each provider's terms of service, and live-1's crash cause.
