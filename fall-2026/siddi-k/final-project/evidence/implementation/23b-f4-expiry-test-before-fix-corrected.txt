@@ -1,0 +1,57 @@
+# Review finding 4 regression test, CORRECTED (stdout capture), run against the code BEFORE the fix (fix stashed). Evidence 23's sign-test error came from the capture, not from reaching the key.
+# when: 2026-12-20 04:16:47 Eastern Standard Time   commit before: 91680d6c
+# command: python -m unittest discover -s tests -p test_review_f4_expiry.py -v
+# exit code: 1
+
+test_sign_refuses_and_never_reaches_the_key (test_review_f4_expiry.SigningRefusesAnExpiredProposal.test_sign_refuses_and_never_reaches_the_key) ... FAIL
+test_a_recent_approval_of_an_expired_proposal_does_not_count (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_a_recent_approval_of_an_expired_proposal_does_not_count)
+Signed 20 h after the proposal was built, checked at 25 h: the approval is 5 h old, the proposal expired. ... FAIL
+test_an_approval_inside_the_window_counts (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_approval_inside_the_window_counts) ... ok
+test_an_approval_signed_after_the_proposal_expired_does_not_count (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_approval_signed_after_the_proposal_expired_does_not_count) ... FAIL
+test_an_edited_expires_at_cannot_extend_the_window (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_edited_expires_at_cannot_extend_the_window) ... FAIL
+
+======================================================================
+FAIL: test_sign_refuses_and_never_reaches_the_key (test_review_f4_expiry.SigningRefusesAnExpiredProposal.test_sign_refuses_and_never_reaches_the_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f4_expiry.py", line 103, in test_sign_refuses_and_never_reaches_the_key
+    code = cli.main(["sign", "R", "approve", "--key", str(self.root / "unused-key")])
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__main__.py", line 222, in main
+    rec["signature"] = signing.sign(signing.payload(rec), a.key)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f4_expiry.py", line 99, in must_not_sign
+    raise AssertionError("sign() was called for an expired proposal")
+AssertionError: sign() was called for an expired proposal
+
+======================================================================
+FAIL: test_a_recent_approval_of_an_expired_proposal_does_not_count (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_a_recent_approval_of_an_expired_proposal_does_not_count)
+Signed 20 h after the proposal was built, checked at 25 h: the approval is 5 h old, the proposal expired.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f4_expiry.py", line 61, in test_a_recent_approval_of_an_expired_proposal_does_not_count
+    self.assertFalse(counts, why)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: True is not false : ['approved by siddi-kommuri at 2026-12-19T11:00:00+00:00 for fingerprint 19a0c3d60e33 (signed)']
+
+======================================================================
+FAIL: test_an_approval_signed_after_the_proposal_expired_does_not_count (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_approval_signed_after_the_proposal_expired_does_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f4_expiry.py", line 67, in test_an_approval_signed_after_the_proposal_expired_does_not_count
+    self.assertFalse(counts, why)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: True is not false : ['approved by siddi-kommuri at 2026-12-21T15:00:00+00:00 for fingerprint 19a0c3d60e33 (signed)']
+
+======================================================================
+FAIL: test_an_edited_expires_at_cannot_extend_the_window (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_edited_expires_at_cannot_extend_the_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f4_expiry.py", line 73, in test_an_edited_expires_at_cannot_extend_the_window
+    self.assertFalse(counts, why)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: True is not false : ['approved by siddi-kommuri at 2026-12-19T11:00:00+00:00 for fingerprint 19a0c3d60e33 (signed)']
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.269s
+
+FAILED (failures=4)

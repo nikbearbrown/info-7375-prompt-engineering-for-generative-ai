@@ -16,6 +16,13 @@ from datetime import timedelta
 from pathlib import Path
 from unittest import mock
 
+
+class _Out(io.StringIO):
+    """Captured stdout: js5's main() calls reconfigure() on stdout, which StringIO lacks."""
+
+    def reconfigure(self, **kw):
+        pass
+
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT))
 import contract_helpers as h  # noqa: E402
@@ -90,7 +97,7 @@ class SigningRefusesAnExpiredProposal(unittest.TestCase):
     def test_sign_refuses_and_never_reaches_the_key(self):
         def must_not_sign(*a, **k):
             raise AssertionError("sign() was called for an expired proposal")
-        out = io.StringIO()
+        out = _Out()
         with mock.patch.object(signing, "key_is_encrypted", lambda k: True), \
                 mock.patch.object(signing, "sign", must_not_sign), redirect_stdout(out):
             code = cli.main(["sign", "R", "approve", "--key", str(self.root / "unused-key")])
