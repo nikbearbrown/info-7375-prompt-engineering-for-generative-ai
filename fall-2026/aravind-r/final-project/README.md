@@ -14,7 +14,7 @@ In the LIVE, SEEDED-base held-out comparison, agreement fell from 6/6 on the vag
 
 Requires Python 3.9+ and Git. The commands below are for a macOS or Linux shell. The app uses the Python standard library. The Claude CLI and an authorized account are needed only for live mode. Start with the offline FIXTURE workflow.
 
-Once the project branch has been published to the fork, clone it with these commands. If you already have the branch locally, start in its `fall-2026/aravind-r/final-project` folder.
+Clone the project branch from the fork. This downloads the whole course repository. During the stranger run the transfer was about 1.44 GiB. If you already have the branch locally, start in its `fall-2026/aravind-r/final-project` folder.
 
 ```sh
 git clone --branch final-project-aravind-r https://github.com/aravindravi7/prompt-engineering-and-agentic-ai.git readback-review
@@ -23,7 +23,7 @@ cd readback-review/fall-2026/aravind-r/final-project
 
 ## Usage
 
-From the final-project folder, run the fixture and generate a report:
+From the final-project folder, run the fixture and generate a report. Use the same terminal window for all the commands below so `$run` stays set.
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1
@@ -34,7 +34,21 @@ python3 -m readback report --run "$run"
 printf '%s\n' "$run/report.html"
 ```
 
-Open the printed path in a browser. Then try a wrong digest:
+Open the report in your default browser. Run the command for your operating system in the same terminal.
+
+macOS:
+
+```sh
+open "$run/report.html"
+```
+
+Linux with a desktop session:
+
+```sh
+xdg-open "$run/report.html"
+```
+
+If the file is not found, run `echo "$run"` in that terminal and check that the report command printed a path under that directory. Then try a wrong digest:
 
 ```sh
 python3 -m readback gate --run "$run" --card r0-C4-1 --sha 0000 --approve --answer A
@@ -90,7 +104,7 @@ The LIVE dev run stopped without a card after a C4 self-flip. The LIVE evaluatio
 
 Known defect: the held-out ledger's `all_clauses_agree` stop string contradicts the saved scores. The evaluator uses this string whenever scoring completes normally, even when the judges disagree. Read the saved agreement figures for the outcome. [Artifact](packet/08-artifact.md) · [Held-out result](out/heldout-eval/result.json).
 
-The interactive `serve` command was not built, Windows was not tested, and the public clone and stranger run are unverified. [Gate status](packet/05-gates.md). Open the [Start here report index](out/index.html) for saved LIVE and SEEDED evidence. Run `python3 -m readback report --index out` only in a clone when you want to regenerate the tracked index. For the current workflow see [Design](DESIGN.md), [Evaluation plan](EVAL-PLAN.md), and [Claims](CLAIMS.md).
+The interactive `serve` command was not built, Windows was not tested, and the [stranger run](STRANGER-RUN.md) completed the macOS fixture workflow after one report-opening intervention. [Gate status](packet/05-gates.md). Open the [Start here report index](out/index.html) for saved LIVE and SEEDED evidence. Run `python3 -m readback report --index out` only in a clone when you want to regenerate the tracked index. For the current workflow see [Design](DESIGN.md), [Evaluation plan](EVAL-PLAN.md), and [Claims](CLAIMS.md).
 
 ## Submission packet
 
