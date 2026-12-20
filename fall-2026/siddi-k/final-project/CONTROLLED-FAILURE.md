@@ -100,4 +100,11 @@ All consoles and files go to `evidence/controlled-failure/`, and unexpected beha
   the saved texts, not by the checker.
 - The checker also lists `liveness_checked_at`, which for the gate is not new evidence on its own (reading 6).
 
-**Recovery:** waiting for Siddi's review of the R3 changes and their decision (D17).
+**R3a and R3b, as Siddi asked in D19:**
+- **R3a is the actual judgment** of the modified posting by the agent's judges: deferred, because the judges disagree.
+- **R3b is a seeded scenario only.** Claude's verdict is seeded `relevant`, so the recovery through a fresh signature
+  can be shown.
+
+**Recovery decision (Siddi, D19, 23:42 ET):** "My recovery decision is to approve R3b for the controlled failure
+experiment only. ... My approval of R3b is strictly to demonstrate recovery through a fresh signature." Signature and
+checks: below, once made.

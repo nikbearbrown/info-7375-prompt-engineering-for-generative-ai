@@ -335,3 +335,23 @@ Siddi signs it with their own key in their own terminal. This entry is not the s
 > I'm satisfied with the separation of seeded and real approval records. Please preserve the original failing test and the subsequent fix as evidence in the audit note and FRICTIONAL.md.
 >
 > Give me the exact PowerShell command to sign R1. Once I sign, verify that the approval counts exclusively for the seeded proposal before proceeding with the controlled failure.
+
+## D19 · 2026-12-19, 23:42 ET · recovery: approve the seeded R3b, for the controlled failure only
+
+*Provenance: pasted by Siddi at 23:42:47 ET on 2026-12-19, nothing typed around it. It answers Claude's report of run
+B, the seeded R3 (R3a as judged, R3b with Claude's verdict seeded) and the trigger (`CONTROLLED-FAILURE.md` §4). It is a
+decision about a SEEDED proposal; Siddi signs it with their own key in their own terminal. This entry is not the
+signature. "your relevance judgment" means Claude's judgment inside the agent (judge_v1, `claude-sonnet-5-5`).*
+
+> My recovery decision is to approve R3b for the controlled failure experiment only.
+> The results confirm my original prediction that an existing approval should become invalid when the proposal changes. I'm satisfied that both the gate and independent checker caught the attempted reuse, including the relabelled approval.
+> What surprised me was that reducing the experience requirement from four years to two didn't change your relevance judgment. This shows that experience alone wasn't the deciding factor. The location and nature of the responsibilities still influenced your decision.
+> I want R3a preserved as the actual judgment of the modified posting and R3b clearly identified as a seeded scenario. My approval of R3b is strictly to demonstrate recovery through a fresh signature.
+> Please give me the exact PowerShell command to sign R3b. After I sign, verify that:
+>
+> * The fresh approval counts exclusively for R3b.
+> * The independent checker passes.
+> * Any successful release is confined to the controlled-failure folder.
+> * My original real-world refusal remains unchanged.
+>
+> Please also document the checker's limitation of identifying changed hashes without explaining the actual textual differences, along with the unexpected relevance judgment, in the audit note and FRICTIONAL.md.

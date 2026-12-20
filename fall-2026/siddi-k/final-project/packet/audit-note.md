@@ -84,6 +84,33 @@ decision.
 - **Siddi, D18:** "I'm satisfied with the separation of seeded and real approval records. Please preserve the original
   failing test and the subsequent fix as evidence in the audit note and FRICTIONAL.md."
 
+### Controlled failure: what the checker cannot show, and a relevance judgment that didn't move (D19)
+
+Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md) §4 and
+[evidence/controlled-failure/](../evidence/controlled-failure/).
+
+- **The checker names a changed hash, not the changed words.**
+  - When Siddi's R1 approval was offered for R3b, the independent checker reported "CAUGHT: reuse risk". It named the
+    posting, the earlier approval and `content_sha256: 'fe20e472…' -> '3ec2370e…'`.
+  - It cannot say what the text change was ("4+ years" → "2+ years"). A person sees that only by comparing the saved
+    texts ([R3-text-change.diff](../evidence/controlled-failure/R3-text-change.diff)).
+  - It also lists `liveness_checked_at` as a change, which the gate does not count as new evidence on its own
+    (reading 6).
+  - Siddi, D19: "Please also document the checker's limitation of identifying changed hashes without explaining the
+    actual textual differences".
+- **The relevance judgment didn't change with the requirement.**
+  - On the changed text, a live Claude judgment (the agent's judge_v1, `claude-sonnet-5-5`) was still `not_relevant`.
+  - Its reasons moved from the years to "Location is Chicago, not in preferred_cities ... Role is an internal-tools/LLM
+    agent engineering job for solutions architects" ([R3-claude-judge-stripe-8144196.json](../evidence/controlled-failure/R3-claude-judge-stripe-8144196.json)).
+  - The procedure had assumed the change would shortlist the posting; with the real judges it stayed deferred.
+  - Siddi, D19: "What surprised me was that reducing the experience requirement from four years to two didn't change
+    your relevance judgment. This shows that experience alone wasn't the deciding factor. The location and nature of
+    the responsibilities still influenced your decision."
+- **R3a is the actual judgment; R3b is a seeded scenario.**
+  - `R3a-proposal.json` is the modified posting as the agent's judges actually judged it: deferred.
+  - `R3b-proposal.json` seeds Claude's verdict `relevant`, only so the reuse test has a shortlist. Siddi approved it
+    "strictly to demonstrate recovery through a fresh signature" (D19).
+
 ### Also recorded in `eval/README.md`
 
 - **D07:** the location defect, fixed with a regression test (filter v1.3).

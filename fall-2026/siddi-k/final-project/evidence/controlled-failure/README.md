@@ -18,7 +18,7 @@ The procedure and Siddi's prediction are in [CONTROLLED-FAILURE.md](../../CONTRO
 | `2-R1-signed-verification.txt` | Siddi's signed approval of R1, and the checks that it counts for R1 only |
 | `R3-seeded-posting.json`, `R3-text-change.diff` | The posting with the one seeded line ("4+ years" → "2+ years"), and the diff |
 | `R3-claude-judge-stripe-8144196.json` | The live Claude judgment of the seeded text: not_relevant |
-| `R3-seed-input.json`, `R3a-proposal.json` | R3a: copy of run B's proposal reduced to the posting, judged as the judges said (deferred) |
-| `R3b-seed-input.json`, `R3b-proposal.json` | R3b: as R3a with Claude's verdict seeded relevant, as in R1 (proposed) |
+| `R3-seed-input.json`, `R3a-proposal.json` | **R3a: the ACTUAL judgment of the modified posting** (D19). A copy of run B's proposal reduced to the posting, with the seeded text, judged by the agent's own judges: deferred |
+| `R3b-seed-input.json`, `R3b-proposal.json` | **R3b: a SEEDED SCENARIO only** (D19). As R3a, with Claude's verdict seeded relevant as in R1: proposed. Approved by Siddi "strictly to demonstrate recovery through a fresh signature" |
 | `3-relabelled-R1-approval.jsonl` | R1's approval with R3b's run ID, fingerprint and created_at: a forged trigger, given only to the checker |
 | `4-run-B-R3-trigger-console.txt` | Run B, its proposal, the R3 build, the rebuilds and the trigger |
