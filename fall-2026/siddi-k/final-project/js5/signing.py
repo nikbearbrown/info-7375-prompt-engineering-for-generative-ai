@@ -11,6 +11,7 @@ Changing any of them breaks the signature.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -95,14 +96,21 @@ def key_is_encrypted(key_path) -> bool:
 
 def sign(data: bytes, key_path) -> str:
     """Sign `data` with the key; ssh-keygen prompts for the passphrase in the terminal. Returns the armored signature.
-    Refuses a key without a passphrase (D4: "a passphrase-protected private key")."""
+    Refuses a key without a passphrase (D4: "a passphrase-protected private key").
+
+    Review finding 10b (Siddi, D24: "I want each approval to require deliberate interaction from me"): ssh-keygen
+    signs through an ssh-agent that holds the key, with no passphrase typed. So the call gets SSH_AUTH_SOCK pointing at
+    a socket that does not exist: no agent can be reached, and ssh-keygen must load the key file, which asks for its
+    passphrase. Setting it (rather than removing it) also stops Windows' OpenSSH from trying its default agent pipe."""
     if not key_is_encrypted(key_path):
-        raise SigningRefused(f"{key_path}: this key has no passphrase; approvals must be signed with a "
+        raise SigningRefused(f"{Path(key_path).name}: this key has no passphrase; approvals must be signed with a "
                              "passphrase-protected key")
     with tempfile.TemporaryDirectory() as d:
         msg = Path(d) / "approval-payload"
         msg.write_bytes(data)
-        r = subprocess.run([_keygen(), "-Y", "sign", "-f", str(key_path), "-n", NAMESPACE, str(msg)])
+        env = {k: v for k, v in os.environ.items() if k not in ("SSH_AUTH_SOCK", "SSH_AGENT_PID")}
+        env["SSH_AUTH_SOCK"] = str(Path(d) / "no-agent-is-used-for-approvals")
+        r = subprocess.run([_keygen(), "-Y", "sign", "-f", str(key_path), "-n", NAMESPACE, str(msg)], env=env)
         sig = Path(f"{msg}.sig")
         if r.returncode != 0 or not sig.exists():
             raise SigningRefused(f"ssh-keygen did not sign (exit {r.returncode})")
