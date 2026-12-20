@@ -1,6 +1,6 @@
 # Stranger run (T7.3)
 
-On Dec 18, 2026, Harshit ran Agent Proving Ground on his own Mac, following only the README. He is a Northeastern student who did not help build the project and had no context about it. Tushar sat beside him.
+On Dec 18, 2026, Harshit ran Agent Proving Ground on his own Mac, following the README, with Tushar's help at the API key step. He is a Northeastern student who did not help build the project and had no context about it. Tushar sat beside him. Harshit gave Tushar permission to name him in this public write-up.
 
 **Labels**, as in [docs/07](docs/07-evidence.md):
 - **model output:** the one run of task 001 with `claude-haiku-5-5`, run `20261219T041451Z-c860c163` (the run ID is in UTC, so it reads Dec 19)
@@ -21,7 +21,7 @@ Tool versions come from demo.sh's prerequisite check ([demo transcript](evidence
 
 ## What he did
 
-He followed the README only.
+He followed the README. Tushar helped only at the API key step.
 
 1. **Set the API key** (README step 2). This is where he got stuck ([below](#where-he-got-stuck-the-api-key)).
 2. **Got the code** with the README's step 3 `git clone`, from GitHub. At the time, main was at `5e7d3ba`, so he followed the README of that commit.
@@ -48,7 +48,7 @@ He followed the README only.
 - the trace, [evidence/traces/20261219T041451Z-c860c163.json](evidence/traces/20261219T041451Z-c860c163.json). It decodes under the strict v1 decoder (`TestEvidenceTraces`, run Dec 18, 2026).
 - the approved patch, [evidence/patches/20261219T041451Z-c860c163.approved.patch](evidence/patches/20261219T041451Z-c860c163.approved.patch). Its SHA-256, `cbdbe61d2d21943c509b3222d45779dd5492255c4ff61a162d7216ae86ae9850`, equals the trace's `gate.diff_sha256` (checked Dec 18, 2026).
 
-Tushar copied both transcripts from Harshit's terminal and pasted them through the claude.ai chat, so their whitespace may differ from the terminal. Their headers say so too.
+Tushar copied both transcripts from Harshit's terminal and pasted them through the claude.ai chat, so their whitespace may differ from the terminal. Their headers say so too. On Dec 19, 2026 the shell prompt, which showed his user name and machine name, was removed from both; the commands and their output are unchanged.
 
 ## Where he got stuck: the API key
 
@@ -71,11 +71,11 @@ The saved evidence leaves out the failed export line and the history output, bec
 
 ## His answers
 
-Tushar asked three questions. These are his notes of what Harshit said, quoted as written.
+Tushar asked three questions. Below is a paraphrase of Tushar's notes of Harshit's answers; his exact words are not published.
 
-1. **What does this project do?** "The project basically is a tool to check how good does an agent run in a sandbox environment."
-2. **What confused you?** "I understood the project clearly, but if I had to give my own tasks ran by own agent, I would not know how to as there is no easy way to do it like a frontend and UI."
-3. **What would you change in the README?** "The README is pretty good and clear."
+1. **What does this project do?** He described it as a tool for checking how well an agent performs when it runs in a sandbox.
+2. **What confused you?** He said he understood the project, but would not know how to run his own tasks with his own agent, because there is no easy way to do that, such as a frontend or UI.
+3. **What would you change in the README?** He said the README was good and clear, and suggested no change.
 
 ## What was not recorded
 
@@ -85,4 +85,4 @@ Tushar asked three questions. These are his notes of what Harshit said, quoted a
 ## What changed because of this run
 
 - **README, step 2 "Get an API key":** it now says that the Console shows the key next to an example command, so you copy only the key (it starts with `sk-ant-`). It also gives a check, `echo ${#ANTHROPIC_API_KEY}`. That prints the key's length, not the key, and `0` means the key is not set. Nobody has followed the changed step yet.
-- **Not fixed: running your own tasks with your own agent** (his answer 2). There is still no easy way to do this, and there is no frontend. This is deferred until after submission: [docs/10, section 3](docs/10-transfer-reflection.md#3-my-decision--narrow-the-submission-and-keep-building).
+- **Not fixed: running your own tasks with your own agent** (his answer 2). There is still no easy way to do this, and there is no frontend. This is deferred until after submission: [docs/10, section 3](docs/10-transfer-reflection.md#3-my-decision--narrow).

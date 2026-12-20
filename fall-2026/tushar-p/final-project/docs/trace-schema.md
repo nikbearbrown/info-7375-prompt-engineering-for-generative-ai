@@ -1,6 +1,6 @@
 # Trace schema v1
 
-Drafted by Claude Code, reviewed by Tushar
+Drafted by Claude Code and reviewed by Tushar.
 Date: Nov 13, 2026 (T2.5)
 
 A trace is one run of one task: `traces/<run_id>.json`, written by `apg run` at the end of the run (`internal/trace.Write`). It records every host command the harness ran, every agent step, every check run, the budget, and the human gate, so a PASS or FAIL can be checked afterward without rerunning anything.

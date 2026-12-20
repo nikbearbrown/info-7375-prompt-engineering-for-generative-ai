@@ -1,6 +1,6 @@
 # 06 — Premortem
 
-Drafted by Claude Code, reviewed by Tushar
+Drafted by Claude Code and reviewed by Tushar.
 Date: Nov 3, 2026; notes added Dec 9, 2026; updated Dec 17, 2026 (T7.6 link check)
 
 Written before the build. Each entry is a prediction, not a result. Tushar chose P1 as the Phase 6 controlled failure (final until D32, Dec 9, 2026: see P2).

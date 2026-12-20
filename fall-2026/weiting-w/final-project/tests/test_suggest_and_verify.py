@@ -36,3 +36,12 @@ def test_verifier_drops_a_fix_of_another_kind(index):
 
 def test_verifier_drops_a_non_string(index):
     assert verify_fix("animator_param", ["Jump"], index)[0] is None
+
+
+def test_a_fix_from_a_model_is_labelled_in_the_report(project, tmp_path):
+    # review finding 11: a model fix is only checked to exist, so the report says whose it is
+    from stringwatch.loop import Agent
+    from tests.conftest import add_script
+    add_script(project, 'animator.SetFloat("MoveSpeed", 1f);')
+    Agent(project, tmp_path / "out", "replay", replay={"MoveSpeed": "Speed"}).run()
+    assert "Speed (from replay; check it)" in (tmp_path / "out" / "report.md").read_text()

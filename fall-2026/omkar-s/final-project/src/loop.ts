@@ -9,7 +9,7 @@ import {
   type StopReason,
   type ToolResult,
 } from './contract.js';
-import { validateToolCall } from './policy.js';
+import { TOOL_LEVELS, validateToolCall } from './policy.js';
 import { executeTool } from './tools.js';
 import { saveState } from './state.js';
 import { reconcile } from './reconcile.js';
@@ -28,6 +28,8 @@ export function runAgent(opts: RunOptions): RunResult {
   writeFileSync(requestsLog, '');
   writeFileSync(resultsLog, '');
   state.runs += 1;
+  // Audit F17: remember what was already processed, so this run claims only its own outcomes.
+  const processedBefore = new Set(Object.keys(state.processed));
 
   // DELIBERATE FAULT (failure case F7 only): claim messages are handled without handling them.
   for (const id of opts.faultInjection?.markProcessedWithoutHandling ?? []) {
@@ -86,11 +88,18 @@ export function runAgent(opts: RunOptions): RunResult {
       JSON.stringify({ step: steps, messageId: next.id, call, simulatedTokens: t }) + '\n',
     );
 
-    // ---- act (allowlist + schema + policy) ----
+    // ---- act (allowlist + schema + message binding + policy) ----
     const v = validateToolCall(call);
-    const result: ToolResult = v.ok
-      ? executeTool(v.tool, v.args, { mailbox, state, outboxDir, now: new Date() })
-      : { ok: false, tool: String(call.tool), error: v.error };
+    let result: ToolResult;
+    if (!v.ok) {
+      result = { ok: false, tool: String(call.tool), error: v.error };
+    } else if (TOOL_LEVELS[v.tool] === 'propose' && v.args['messageId'] !== next.id) {
+      // Audit F1: a propose tool may act only on the message the model is being shown, so an
+      // instruction inside one email cannot flag or draft for another one. Counts as an error.
+      result = { ok: false, tool: v.tool, error: `wrong_message:${String(v.args['messageId'])}` };
+    } else {
+      result = executeTool(v.tool, v.args, { mailbox, state, outboxDir, now: new Date() });
+    }
     consecutiveErrors = result.error ? consecutiveErrors + 1 : 0;
 
     // ---- record ----
@@ -111,7 +120,9 @@ export function runAgent(opts: RunOptions): RunResult {
   }
 
   const reconciliation = reconcile(mailbox, state, outboxDir);
-  const claimedOutcomes = { ...state.processed };
+  const claimedOutcomes = Object.fromEntries(
+    Object.entries(state.processed).filter(([id]) => !processedBefore.has(id)),
+  );
   writeFileSync(
     join(runDir, 'summary.json'),
     JSON.stringify(

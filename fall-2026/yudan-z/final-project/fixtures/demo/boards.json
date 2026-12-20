@@ -1,0 +1,20 @@
+{
+ "_note": "SYNTHETIC demo boards. 'fixture-a' and 'fixture-b' are not real companies and are not on the worker allow-list, so a demo proposal can never be approved (gate P4). The third entry (system 'smtp') does not exist for this agent: the loop must refuse it and continue.",
+ "boards": [
+  [
+   "greenhouse",
+   "fixture-a",
+   "a.json"
+  ],
+  [
+   "greenhouse",
+   "fixture-b",
+   "b.json"
+  ],
+  [
+   "smtp",
+   "mail-relay",
+   "a.json"
+  ]
+ ]
+}

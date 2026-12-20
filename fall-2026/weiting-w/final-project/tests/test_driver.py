@@ -1,4 +1,6 @@
 """CONTRACT.md section 11: a model may choose the next step, only from legal moves."""
+import pytest
+
 from stringwatch.driver import ReplayDriver
 from stringwatch.loop import Agent, Budget
 from tests.conftest import add_script
@@ -87,3 +89,19 @@ def test_parse_choice_reads_a_cut_off_answer():
     assert parse_choice('{"move": 0, "why": "Two scripts are still unread and no rep')[0] == 0
     assert parse_choice('{"move": 2, "why": "ok"}') == (2, "ok")
     assert parse_choice("I think we should stop")[0] is None
+
+
+def test_a_boolean_is_not_a_move_number():
+    # review finding 19: True is an int in Python
+    from stringwatch.driver import parse_choice
+    assert parse_choice('{"move": true, "why": "x"}')[0] is None
+
+
+def test_a_redirect_from_the_model_endpoint_is_refused():
+    # review finding 9: the key must not follow a redirect to another host
+    import urllib.error
+    import urllib.request
+    from stringwatch.claude import _NoRedirect
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages")
+    with pytest.raises(urllib.error.HTTPError):
+        _NoRedirect().redirect_request(req, None, 302, "Found", {}, "https://evil.example/")

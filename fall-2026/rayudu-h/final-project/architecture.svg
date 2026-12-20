@@ -10,7 +10,7 @@
   <!-- you -->
   <rect x="20" y="60" width="210" height="858" rx="14" fill="#fafafb" stroke="#d5d7dc"/>
   <text x="125" y="86" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle">You</text>
-  <text x="125" y="104" font-size="12" fill="#5c5c62" text-anchor="middle">browser on your own computer</text>
+  <text x="125" y="104" font-size="12" fill="#5c5c62" text-anchor="middle">terminal on your own computer</text>
   <rect x="36" y="110" width="178" height="48" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/>
   <text x="125" y="130" font-size="13" font-weight="700" fill="#1d1d1f" text-anchor="middle">Upload your bill</text>
   <text x="125" y="148" font-size="12" fill="#5c5c62" text-anchor="middle">PDF or phone photo</text>
@@ -29,13 +29,13 @@
 
   <!-- app boundary -->
   <rect x="250" y="60" width="650" height="858" rx="14" fill="#f5f6f8" stroke="#c9ccd2"/>
-  <text x="268" y="86" font-size="14" font-weight="700" fill="#1d1d1f">Fair Rate app: runs on your computer (Python, in a container)</text>
+  <text x="268" y="86" font-size="14" font-weight="700" fill="#1d1d1f">Fair Rate app: runs on your computer (Python, commands)</text>
 
   <!-- controller rail -->
   <rect x="268" y="110" width="50" height="736" rx="10" fill="#e4e6ea"/>
   <text transform="translate(285,478) rotate(-90)" font-size="12.5" font-weight="700" fill="#1d1d1f" text-anchor="middle">Controller loop: one step at a time</text>
   <text transform="translate(300,478) rotate(-90)" font-size="11.5" fill="#3a3a40" text-anchor="middle">budget you set: model calls · steps · seconds</text>
-  <text transform="translate(314,478) rotate(-90)" font-size="11.5" fill="#3a3a40" text-anchor="middle">exits: done · already on basic · mover estimate · can't verify · out of scope · deferred · refused · over budget</text>
+  <text transform="translate(314,478) rotate(-90)" font-size="11.5" fill="#3a3a40" text-anchor="middle">exits: done · already on basic · can't verify · out of scope · deferred · refused · over budget</text>
 
   <!-- steps: blue stripe = code, rust stripe = language model, thick box = human gate -->
   <g font-size="12" fill="#5c5c62">
@@ -86,7 +86,7 @@
     <rect x="340" y="798" width="300" height="48" rx="8" fill="#eef4fa" stroke="#2E6DA4"/>
     <rect x="340" y="798" width="7" height="48" fill="#2E6DA4"/>
     <text x="358" y="818" font-size="13" font-weight="700" fill="#1d1d1f">answer + switch_back</text>
-    <text x="358" y="836" font-size="11.5">cheaper offers (you choose) · how to switch</text>
+    <text x="358" y="836">steps, phone numbers, where to complain</text>
   </g>
 
   <!-- step-to-step arrows -->
@@ -172,8 +172,8 @@
   <text x="944" y="459" font-size="12" fill="#5c5c62">deferred runs: deleted after 12 h</text>
 
   <rect x="930" y="490" width="250" height="56" rx="10" fill="#ffffff" stroke="#2E6DA4"/>
-  <text x="944" y="512" font-size="13" font-weight="700" fill="#1d1d1f">rate_table.csv + offers/</text>
-  <text x="944" y="530" font-size="12" fill="#5c5c62">prices + Energy Switch offers, dated</text>
+  <text x="944" y="512" font-size="13" font-weight="700" fill="#1d1d1f">rate_table.csv</text>
+  <text x="944" y="530" font-size="12" fill="#5c5c62">4 price zones, each row dated + cited</text>
 
   <rect x="930" y="736" width="250" height="134" rx="10" fill="#ffffff" stroke="#2E6DA4"/>
   <text x="944" y="758" font-size="13" font-weight="700" fill="#1d1d1f">Evaluation harness</text>

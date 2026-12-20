@@ -5,12 +5,15 @@
     "cases": 15,
     "passed": 15,
     "failure_cases_passed": "3/3",
-    "expected_findings": 11,
-    "expected_findings_matched": 11,
+    "expected_findings": 10,
+    "expected_findings_matched": 10,
     "unexpected_findings": 0,
     "clean_cases_with_a_false_positive": 0,
-    "clean_cases": 5,
-    "failed_ids": []
+    "clean_cases": 6,
+    "failed_ids": [],
+    "fixes_given_and_right": 6,
+    "fixes_given_and_wrong": 0,
+    "suggestions_rejected_by_verifier": 0
   },
   "results": [
     {
@@ -22,6 +25,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Dance",
+          "error",
+          null
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -33,6 +44,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -44,6 +56,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "speed",
+          "error",
+          "Speed"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -55,6 +75,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "\"Attack\" + n",
+          "unverifiable",
+          null
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -66,6 +94,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -77,6 +106,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Enemy",
+          "error",
+          null
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -88,6 +125,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -99,6 +137,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -110,6 +149,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Gorund",
+          "error",
+          "Ground"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -121,6 +168,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Projectiles",
+          "error",
+          null
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -132,6 +187,20 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Jupm",
+          "error",
+          "Jump"
+        ],
+        [
+          "shader_prop",
+          "_BaseColour",
+          "error",
+          "_BaseColor"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -143,6 +212,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_OutlineWidht",
+          "error",
+          "_OutlineWidth"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -154,6 +231,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -165,6 +243,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -176,6 +255,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "tag",
+          "Pickups",
+          "error",
+          "Pickup"
+        ]
+      ],
       "rejected_suggestions": []
     }
   ]

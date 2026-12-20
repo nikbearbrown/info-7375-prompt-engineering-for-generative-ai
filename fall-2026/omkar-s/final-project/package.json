@@ -12,6 +12,8 @@
     "gate": "tsx src/cli.ts gate",
     "reconcile": "tsx src/cli.ts reconcile",
     "eval": "tsx eval/run-eval.ts",
+    "validate:heldout2": "tsx scripts/validate-heldout.ts fixtures/heldout2",
+    "freeze:heldout2": "tsx scripts/validate-heldout.ts fixtures/heldout2 --freeze",
     "clean": "rm -rf state outbox runs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

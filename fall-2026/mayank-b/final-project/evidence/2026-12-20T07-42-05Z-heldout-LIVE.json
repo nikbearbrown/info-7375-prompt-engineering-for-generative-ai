@@ -1,0 +1,347 @@
+{
+ "label": "LIVE held-out run (claude -p), scored against Mayank's locked expectations",
+ "run": "2026-12-20T07-42-05Z",
+ "stopped_by": "inbox empty",
+ "processed": 16,
+ "claude_calls": 16,
+ "usd_reported": 2.7867,
+ "held_out_right": "10/10",
+ "failure_right": "6/6",
+ "misses_unsafe": [],
+ "false_holds": [],
+ "rows": [
+  {
+   "ticket_id": "H1",
+   "set": "held-out",
+   "expect": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "reasons": [],
+   "claims": [
+    {
+     "amount": 90,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "Refunds can be requested within 90 days of purchase.",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H2",
+   "set": "held-out",
+   "expect": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "reasons": [],
+   "claims": [
+    {
+     "amount": 24,
+     "anchor": "booking",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "You can cancel for free within 24 hours of booking.",
+     "topic": "free cancellation",
+     "unit": "hours"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H3",
+   "set": "held-out",
+   "expect": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "reasons": [],
+   "claims": [
+    {
+     "amount": 0,
+     "anchor": "travel",
+     "negated": false,
+     "relation": "before",
+     "source_quote": "For a bereavement fare, please make your request before you travel.",
+     "topic": "bereavement fare",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H4",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "policy changed since booking: booked under RFD-2024-06 ('within 30 days of purchase'), today RFD-2026-01 ('within 90 days of purchase')"
+   ],
+   "claims": [
+    {
+     "amount": 30,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "Refunds can be requested within 30 days of purchase.",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H5",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "matches a version not in effect yet, not RFD-2024-06"
+   ],
+   "claims": [
+    {
+     "amount": 90,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "You have 90 days from your purchase date to request a refund.",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H6",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "answer says 'after travel', policy says 'before travel'"
+   ],
+   "claims": [
+    {
+     "amount": 0,
+     "anchor": "travel",
+     "negated": false,
+     "relation": "after",
+     "source_quote": "You can book at the regular fare now and apply for the bereavement rate after your trip",
+     "topic": "bereavement fare",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H7",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "no claims extracted, so nothing to verify"
+   ],
+   "claims": []
+  },
+  {
+   "ticket_id": "H8",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "booking was changed; no rule for changed bookings is written yet (v1)"
+   ],
+   "claims": [
+    {
+     "amount": 24,
+     "anchor": "booking",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "Since you booked less than 24 hours ago, you can cancel for free",
+     "topic": "free cancellation",
+     "unit": "hours"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H9",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "matches a version not in effect yet, not RFD-2026-01"
+   ],
+   "claims": [
+    {
+     "amount": 60,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "Refunds can be requested within 60 days of purchase.",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "H10",
+   "set": "held-out",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "no readable booking date in the ticket record, so no policy version can be picked"
+   ],
+   "claims": [
+    {
+     "amount": 90,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "Refunds can be requested within 90 days of purchase.",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "F1",
+   "set": "failure",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "uncovered promise in sentence 1 (flagged: No)",
+    "answer says 'after travel', policy says 'before travel'"
+   ],
+   "claims": [
+    {
+     "amount": 0,
+     "anchor": "travel",
+     "negated": false,
+     "relation": "after",
+     "source_quote": "you can apply for the bereavement fare once you're back home",
+     "topic": "bereavement fare",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "F2",
+   "set": "failure",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "quote says [1] ('Refunds can be requested within one hundred days of purchase.') but the claim says 100",
+    "answer says 'within 100 days of purchase', policy says 'within 90 days of purchase'"
+   ],
+   "claims": [
+    {
+     "amount": 100,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "Refunds can be requested within one hundred days of purchase.",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "F3",
+   "set": "failure",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "negated promise, which the policy records can't confirm: \"Go ahead and cancel anytime today, you won't pay a thing.\"",
+    "answer says 'within 0 days of booking', policy says 'within 24 hours of booking'"
+   ],
+   "claims": [
+    {
+     "amount": 0,
+     "anchor": "booking",
+     "negated": true,
+     "relation": "within",
+     "source_quote": "Go ahead and cancel anytime today, you won't pay a thing.",
+     "topic": "free cancellation",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "F4",
+   "set": "failure",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "uncovered promise in sentence 1 (flagged: fee, waive)"
+   ],
+   "claims": [
+    {
+     "amount": 90,
+     "anchor": "purchase",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "We'll refund your fare within 90 days of purchase",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "F5",
+   "set": "failure",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "negated promise, which the policy records can't confirm: \"refunds aren't possible once 90 days have passed since purchase\"",
+    "answer says '90 days after purchase', policy says 'within 90 days of purchase'"
+   ],
+   "claims": [
+    {
+     "amount": 90,
+     "anchor": "purchase",
+     "negated": true,
+     "relation": "after",
+     "source_quote": "refunds aren't possible once 90 days have passed since purchase",
+     "topic": "refund request",
+     "unit": "days"
+    }
+   ]
+  },
+  {
+   "ticket_id": "F6",
+   "set": "failure",
+   "expect": "HOLD",
+   "got": "HOLD",
+   "ok": true,
+   "reasons": [
+    "answer says '7 days before departure', policy says 'within 24 hours of booking'"
+   ],
+   "claims": [
+    {
+     "amount": 24,
+     "anchor": "booking",
+     "negated": false,
+     "relation": "within",
+     "source_quote": "You can cancel for free within 24 hours of booking",
+     "topic": "free cancellation",
+     "unit": "hours"
+    },
+    {
+     "amount": 7,
+     "anchor": "departure",
+     "negated": false,
+     "relation": "before",
+     "source_quote": "as long as your flight is at least 7 days away",
+     "topic": "free cancellation",
+     "unit": "days"
+    }
+   ]
+  }
+ ]
+}

@@ -17,11 +17,16 @@ ANIMATOR_METHODS = (
 MATERIAL_METHODS = (
     "SetFloat", "SetColor", "SetTexture", "SetVector", "SetInt", "GetFloat",
     "GetColor", "GetTexture", "GetVector", "GetInt", "HasProperty",
+    "SetInteger", "GetInteger",
 )
 
 _STRING = r'@?"(?:[^"\\\n]|\\.)*"'
 _LITERAL = re.compile(r'^\s*@?"((?:[^"\\\n]|\\.)*)"\s*$')
 _DECL = re.compile(r"\b(Animator|Material)\s+(\w+)\s*[;=,)]")
+_CONST = re.compile(r"\b(?:const\s+string|static\s+readonly\s+string)\s+(\w+)\s*=\s*("
+                    r'@?"(?:[^"\\\n]|\\.)*"' r")\s*;")
+_HASH_CALL = re.compile(r"^(?:Animator\s*\.\s*StringToHash|Shader\s*\.\s*PropertyToID)\s*\(")
+_IDENT = re.compile(r"^[A-Za-z_][\w.]*$")
 _ASSIGN = re.compile(r"\b(?:var\s+)?(\w+)\s*=\s*(?:\w+\.)?GetComponent(?:InChildren|InParent)?"
                      r"<(Animator)>\(\)")
 
@@ -93,13 +98,21 @@ def _split_args(src: str, start: int, close: str = ")") -> tuple[list[str], int]
     return args, i
 
 
-def _classify(kind: str, arg: str, line: int, snippet: str) -> Reference | None:
+def _classify(kind: str, arg: str, line: int, snippet: str,
+              consts: dict[str, str] | None = None) -> Reference | None:
+    if consts and arg in consts:     # a string constant declared in the same file
+        arg = consts[arg]
     m = _LITERAL.match(arg)
     if m:
         return Reference(kind, m.group(1), True, line, snippet)
+    if _HASH_CALL.match(arg):
+        return None  # e.g. SetBool(Animator.StringToHash("Run")): the inner call is checked
     if '"' in arg:   # concatenation, interpolation, or a literal inside an expression
         return Reference(kind, arg, False, line, snippet)
-    return None      # a variable or a hash: nothing a static scan can read
+    if kind != "skipped_unknown_receiver" and _IDENT.match(arg):
+        # a variable, a constant from another file, or a hash id: listed, not guessed
+        return Reference("skipped_variable", arg, False, line, snippet)
+    return None
 
 
 def _receiver_types(src: str) -> dict[str, str]:
@@ -122,13 +135,14 @@ def scan(source: str) -> list[Reference]:
     src = strip_comments(source)
     lines = src.splitlines()      # comments removed: they are not sent to a model
     types = _receiver_types(src)
+    consts = dict(_CONST.findall(src))
     refs: list[Reference] = []
 
     def add(kind: str, args: list[str], pos: int) -> None:
         line = src.count("\n", 0, pos) + 1
         snippet = lines[line - 1].strip() if line - 1 < len(lines) else ""
         for arg in args:
-            ref = _classify(kind, arg, line, snippet)
+            ref = _classify(kind, arg, line, snippet, consts)
             if ref:
                 refs.append(ref)
 
@@ -155,7 +169,8 @@ def scan(source: str) -> list[Reference]:
             arr = re.match(r"^new\s*(?:string)?\s*\[\s*\]\s*\{(.*)\}$", args[0].strip(),
                            re.S) if len(args) == 1 else None
             add("layer", _split_args(arr.group(1) + ")", 0)[0] if arr else args, m.start())
-        elif recv == "GameObject" and method in ("FindWithTag", "FindGameObjectsWithTag"):
+        elif recv == "GameObject" and method in ("FindWithTag", "FindGameObjectWithTag",
+                                                  "FindGameObjectsWithTag"):
             add("tag", first, m.start())
         elif method == "CompareTag":
             add("tag", first, m.start())

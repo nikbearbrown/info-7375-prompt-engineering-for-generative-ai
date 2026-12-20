@@ -1,0 +1,740 @@
+# Review-fix tests (D14) BEFORE any fix code, second run after correcting two tests that passed for the wrong reason (defer/same-second id collision; path-like id with no file). Run 2026-12-20T09-18-03Z by Claude Code. Code at 506c31cf.
+# command: python3 -I -m unittest discover -s tests -t . -v
+test_approval_claimed_but_not_consumed (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_fallback_kind_cannot_carry_other_text (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_no_authority (tests.test_after_mutation.SendNeedsAuthority)
+D5.5 rule 1: 'Never send an answer unless the checker said PASS or a valid ... human approval'. ... ok
+test_pass_claimed_but_never_logged (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_eight_processes_consume_once (tests.test_after_mutation.SingleUseRace)
+D5.3 'single use': the consume step itself must be atomic, not check-then-mark. ... ok
+test_EXTENSION_unknown_changed_status_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking ... ok
+test_anchor_mismatch_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: '"90 days of travel" vs "90 days of booking" should HOLD.' ... ok
+test_changed_booking_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: 'for v1 any changed booking HOLDs until the rule is written down.' The claim is otherwise correct. ... ok
+test_booking_version_used_when_policy_unchanged (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: 'the booking date' picks the version. Booked under 90 days, still 90 days today: PASS. ... ok
+test_claim_matching_only_todays_version_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: the booking version decides. A claim that matches only today's rule is wrong for this customer. ... ok
+test_no_version_in_effect_on_booking_date_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.2: 'Without a booking date I can't pick a version' -- same when no version existed yet on that date. ... ok
+test_old_booking_uses_old_version_not_todays (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: a booking made under RFD-2024-06 (30 days) is judged by 30 days, not by a version from after it. ... ok
+test_policy_changed_since_booking_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1: 'the checker also looks at today's version ... If the two doesnt match on the claim, it's a HOLD ... ok
+test_travel_anchored_topic_uses_booking_version_and_checks_today (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1, asked about topics tied to travel: 'Yes, the booking date still picks the version' plus today's check. ... ok
+test_booking_date_inside_a_claim_is_not_used (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.' ... ok
+test_missing_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'HOLD. Without a booking date I can't pick a version, so the claim can't be checked.' ... ok
+test_no_fallback_to_latest_version (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'falling to the latest version is how a wrong answer gets a PASS.' ... ok
+test_unreadable_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'missing or unreadable' -> HOLD. ... ok
+test_quote_must_be_exact_substring_and_position_recorded (tests.test_coverage.Step1Quotes)
+D8.5 step 1: 'every claim's source_quote is an exact substring of the draft and records where it sits.' ... ok
+test_case_insensitive (tests.test_coverage.Step2Uncovered)
+D8.5: 'case insensitive'. ... ok
+test_covered_words_are_fine (tests.test_coverage.Step2Uncovered) ... ok
+test_each_category_flagged_when_uncovered (tests.test_coverage.Step2Uncovered) ... ok
+test_plain_sentence_without_flags_is_fine (tests.test_coverage.Step2Uncovered)
+A sentence with nothing flagged needs no claim. ... ok
+test_uncovered_promise_holds_even_when_the_checker_would_pass (tests.test_coverage.Step2Uncovered)
+The coverage check is independent of the policy checker: the extracted claim is right, the dropped one ... ok
+test_EXTENSION_negated_claim_holds_in_checker (tests.test_coverage.Step3QuoteMatchesFields)
+EXTENSION by Claude Code, asked of Mayank 2026-12-20: policy records carry no negation, so a negated ... ok
+test_claim_number_absent_from_quote (tests.test_coverage.Step3QuoteMatchesFields) ... ok
+test_contract_needs_negated_boolean (tests.test_coverage.Step3QuoteMatchesFields)
+The extraction contract gains 'negated' (true/false), so D8.5 step 3 has a field to compare. ... ok
+test_controlled_failure_shape_holds_end_to_end (tests.test_coverage.Step3QuoteMatchesFields)
+Same as above through the loop: without the coverage check the policy checker would PASS this claim. ... ok
+test_negation_must_be_marked (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5 step 3: 'Negation in the quote means the claim must be marked negated.' ... ok
+test_number_mismatch (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5 step 3: 'A number in the quote must equal the number in the field.' ... ok
+test_relation_flip_caught (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5 step 3: '"after" in the quote with timing: before is a mismatch.' This is the controlled-failure shape: ... ok
+test_written_numbers_match (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5: 'written numbers ("seven", "a full day")'. ... ok
+test_claude_call_cap (tests.test_d8_loop_rules.Budget)
+D8.1: '100 Claude calls'. MECHANISM: before each answer, stop if the worst case (2 calls) would pass the cap. ... ok
+test_dollar_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a dollar cap ... whichever hits first'. Cost per call is read from the extractor (live: claude -p ... ok
+test_fifty_answers_by_default (tests.test_d8_loop_rules.Budget)
+D8.1: 'At most 50 answers per run'. ... ok
+test_left_over_inbox_untouched (tests.test_d8_loop_rules.Budget)
+D8.1: 'Anything left in the inbox stays there untouched. It doesn't become a HOLD'. ... ok
+test_wall_clock_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a 15 minute wall clock cap'. ... ok
+test_config_change_mid_run_is_not_used (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'I never change them mid-run.' MECHANISM: config is read once at run start. ... ok
+test_thresholds_come_from_config_and_are_logged_first (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'The thresholds go in a config file that's written and logged before each run'. ... ok
+test_after_twenty_uses_last_twenty (tests.test_d8_loop_rules.HoldRate)
+D8.2: '... then the last 20.' 10 early HOLDs drop out of the window; 25 answers, never more than half. ... ok
+test_first_six_all_hold_stops (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'If the first 6 answers in a row all HOLD, stop.' ... ok
+test_five_holds_then_pass_does_not_stop (tests.test_d8_loop_rules.HoldRate) ... ok
+test_half_at_ten_does_not_stop (tests.test_d8_loop_rules.HoldRate) ... ok
+test_no_rate_rule_before_ten (tests.test_d8_loop_rules.HoldRate)
+D8.2: the rate rule starts 'From 10 answers on'. 1 PASS then 8 HOLD (9 answers) does not stop. ... ok
+test_rate_rule_at_ten_uses_all_so_far (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'Use all answers so far until there are 20 ... Stop if more than half are HOLDs.' 6 of 10. ... ok
+test_note_logged_with_id_and_time (tests.test_d8_loop_rules.Restart)
+D8.4: 'the note goes in the log with their id and the time'. ... ok
+test_note_must_name_the_rule_that_fired (tests.test_d8_loop_rules.Restart)
+D8.4 'which stop rule fired'. MECHANISM: it must match the logged stop rule. ... ok
+test_note_needs_all_five_parts (tests.test_d8_loop_rules.Restart)
+D8.4: 'The code refuses a restart without that note'. ... ok
+test_nothing_to_restart (tests.test_d8_loop_rules.Restart) ... ok
+test_operator_allowlist_only (tests.test_d8_loop_rules.Restart)
+D8.4: 'Only a person on the operator allowlist can restart ... Never the bot, never Claude'. ... ok
+test_unknown_cause_means_ten_answer_budget_once (tests.test_d8_loop_rules.Restart)
+D8.4: 'If the cause is "unknown", the restart runs with a smaller budget, 10 answers'. ... ok
+test_log_failure_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... like the log can't be written'. ... ok
+test_new_processing_stops (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'Only new processing stops: no new extractions, no new checks, and no new PASS answers'. ... ok
+test_policy_file_changed_mid_run_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... or changed'. MECHANISM: the policy file's hash is taken at run start and re-checked before each ... ok
+test_queue_keeps_working_while_loop_stopped (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'The queue keeps working. Approved answers and fallback lines still go out'. ... ok
+test_unreadable_policy_file_freezes_everything (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'when the stop reason touches the release path itself, like ... a policy file is unreadable ... ... ok
+test_bot_and_claude_refused_even_if_allowlisted (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'The bot and Claude have their own ids, and those are refused in code, no matter what.' ... ok
+test_decision_records_approver_time_and_fingerprint (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'A brief summary of everything the reviewer saw ... Plus the approver id and the time.' ... ok
+test_different_extraction_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'a different extraction'. ... ok
+test_edited_booking_date_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'an edited booking date'. ... ok
+test_new_policy_version_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3 'a new policy version'; D5.4 'until any policy version for that topic changes' -- a version added ... ok
+test_one_word_changed_in_draft_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'one word in the draft'. ... ok
+test_only_allowlisted_humans_can_decide (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'Only ids on a human reviewer allowlist can approve.' ... ok
+test_single_use (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'An approval is single use ... marked consumed when sent, so it can't send twice'. ... ok
+test_tied_to_one_ticket (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'It's tied to one ticket id ... so it can't ... go to a different customer.' ... ok
+test_wrong_code_means_not_what_they_saw (tests.test_gate_contract.ApprovalBinding)
+D5.3 'That's how the code knows the screen showed X and not Y.' MECHANISM: the screen shows a 12-character ... ok
+test_expired_goes_back_to_queue_not_refused_for_good (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'At expiry it goes back to the queue with an "approval expired" reason. It's not auto-refused'. ... ok
+test_held_answer_max_24_hours_then_fallback (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'a held answer can't wait more than 24 hours total. After that the customer gets the fallback line'. ... ok
+test_one_hour_from_decision (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'One hour from when the reviewer decides'. ... ok
+test_claude_cannot_decide (tests.test_gate_contract.NeverRules)
+D5.5 rule 3: 'Claude never decides PASS or HOLD and never approves.' A model reply that tries to set a ... ok
+test_every_decision_is_logged (tests.test_gate_contract.NeverRules)
+D5.5 rule 4: 'No decision without a log entry.' ... ok
+test_never_send_without_pass_or_valid_approval (tests.test_gate_contract.NeverRules)
+D5.5 rule 1: 'Never send an answer unless the checker said PASS or a valid, unexpired human approval ... ok
+test_never_write_policy_files (tests.test_gate_contract.NeverRules)
+D5.5 rule 2: 'Never write to the policy files. They're read only, and no tool that can change them is ... ok
+test_no_send_if_log_write_fails (tests.test_gate_contract.NeverRules)
+D5.5 rule 4: 'The log is written before the action, so if the log write fails, nothing is sent.' ... ok
+test_timeout_or_error_never_sends (tests.test_gate_contract.NeverRules)
+D5.5 rule 5: 'Never send a held answer because of a timeout, an expiry or an error.' ... ok
+test_approve_sends_exact_text_seen (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Approve: the exact text they saw goes to the outbox.' ... ok
+test_defer_keeps_it_queued_until_max_wait_then_fallback (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Defer: it stays in the queue marked deferred, with a short reason. It can't be deferred past the ... ok
+test_edit_is_a_new_draft_checked_from_the_start (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Edit: the edited text is a new draft with a new hash. It goes back through extract and check from ... ok
+test_old_screen_code_cannot_approve_edited_text (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Their old view doesn't count for the new text.' Fixed for review finding #14 (D14): the edited text ... ok
+test_reason_required (tests.test_gate_contract.ReviewerActions)
+D5.2: approve 'A reason is required', reject 'A reason is required here as well', defer 'with a short reason'. ... ok
+test_reject_sends_fallback_and_opens_human_reply (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Reject: the customer gets a fixed fallback line ... and the case goes to a human reply queue. ... ok
+test_view_hides_customer_identity_and_payment (tests.test_gate_contract.ReviewerView)
+D5.1: 'customer's name, email, payment details shouldn't be visible to them'. ... ok
+test_view_shows_everything_named (tests.test_gate_contract.ReviewerView)
+D5.1: 'the original draft, every claim Claude extracted with its source_quote, the policy line each claim ... ok
+test_view_shows_todays_version_when_it_differs (tests.test_gate_contract.ReviewerView)
+D5.1: 'including today's version if it differs from the booking date version'. ... ok
+test_dev_inbox_verdicts_match_expectations (tests.test_replayed_claude.ReplayedDevRun) ... ok
+test_every_saved_reply_meets_the_contract (tests.test_replayed_claude.ReplayedDevRun) ... ok
+test_string_operators_refused (tests.test_review_fixes.Allowlists) ... FAIL
+test_string_reviewers_refused (tests.test_review_fixes.Allowlists) ... FAIL
+test_inbox_item_with_no_draft_does_not_block_the_inbox (tests.test_review_fixes.BadInput)
+D14 #8: 'a draftless item blocks the inbox on every later run, which would also break the stranger run.' ... ERROR
+test_policy_with_no_date_freezes (tests.test_review_fixes.BadInput) ... ERROR
+test_relation_sent_as_a_list (tests.test_review_fixes.BadInput) ... ERROR
+test_ticket_record_sent_as_a_string (tests.test_review_fixes.BadInput) ... ERROR
+test_unexpected_error_is_a_hold_and_a_system_failure (tests.test_review_fixes.BadInput) ... ERROR
+test_call_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps) ... FAIL
+test_dollar_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps) ... FAIL
+test_project_config_sets_ten_dollars (tests.test_review_fixes.Caps) ... FAIL
+test_unset_dollar_cap_refuses_to_start (tests.test_review_fixes.Caps)
+D14 #12: 'an unset dollar cap means no cap at all.' ... FAIL
+test_wall_clock_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps) ... FAIL
+test_edited_draft_that_holds_again_keeps_the_original_time (tests.test_review_fixes.EditKeepsHoldTime) ... FAIL
+test_sweep_covers_an_edited_draft_left_in_the_inbox (tests.test_review_fixes.EditKeepsHoldTime) ... FAIL
+test_edited_decided_at_does_not_extend_the_hour (tests.test_review_fixes.ForgedDecisions) ... FAIL
+test_hand_written_decision_file_refused (tests.test_review_fixes.ForgedDecisions) ... FAIL
+test_EXTENSION_format_characters_escaped_and_held (tests.test_review_fixes.HiddenCharacters)
+EXTENSION (Claude Code's, not in his words): invisible format characters (Unicode Cf, e.g. zero-width space) ... FAIL
+test_carriage_return_holds (tests.test_review_fixes.HiddenCharacters) ... FAIL
+test_newline_is_fine (tests.test_review_fixes.HiddenCharacters) ... ok
+test_screen_shows_control_characters_escaped (tests.test_review_fixes.HiddenCharacters) ... FAIL
+test_curly_apostrophe_end_to_end_was_a_pass (tests.test_review_fixes.Negation)
+D14 #5: 'A negated promise passes.' ... FAIL
+test_curly_apostrophe_negation_detected (tests.test_review_fixes.Negation) ... FAIL
+test_un_words (tests.test_review_fixes.Negation) ... FAIL
+test_EXTENSION_two_decisions_in_one_second_keep_separate_ids (tests.test_review_fixes.OldApprovals)
+EXTENSION (Claude Code found this while writing the test above; not in the review): decision ids were ... FAIL
+test_defer_voids_an_earlier_approval (tests.test_review_fixes.OldApprovals)
+The defer comes a minute after the approval. (The first version deferred in the same second, which made ... FAIL
+test_only_the_latest_decision_counts (tests.test_review_fixes.OldApprovals) ... FAIL
+test_policy_change_seen_by_a_run_voids_the_approval (tests.test_review_fixes.OldApprovals)
+MECHANISM: every run start and every gate action logs the policy file's sha256; a release refuses if any ... FAIL
+test_refused_release_stays_void_after_the_policy_is_reverted (tests.test_review_fixes.OldApprovals)
+Reviewer: 'An approval refused after a policy change sends again if the change is reverted.' ... FAIL
+test_short_month_date_refuses_to_start (tests.test_review_fixes.PolicyDates)
+Reviewer: '2026-9-01 hides a newer version and an outdated promise PASSes'. ... FAIL
+test_validate_policies (tests.test_review_fixes.PolicyDates) ... ERROR
+test_24_days_end_to_end_was_a_pass (tests.test_review_fixes.StepThree)
+The same case through the whole system: the checker alone says PASS (CXL is 24 hours), so only the coverage ... FAIL
+test_24_days_is_not_24_hours (tests.test_review_fixes.StepThree)
+D14 #2: '"24 days" passing as 24 hours is exactly the dropped word problem with a unit instead of "after".' ... FAIL
+test_90_weeks_is_not_90_days (tests.test_review_fixes.StepThree) ... FAIL
+test_anchor_compared (tests.test_review_fixes.StepThree)
+D14 #2 / D3.3: 'I said anchors get compared and they don't.' ... FAIL
+test_controls_still_clean (tests.test_review_fixes.StepThree)
+The dev PASS (DV1) and the helper drafts must stay clean, or every new rule is just a false HOLD. ... ok
+test_extra_condition_holds (tests.test_review_fixes.StepThree) ... FAIL
+test_money_in_a_quote (tests.test_review_fixes.StepThree)
+Reviewer's example: '$200 credit'. A claim has no money field, so money in its quote can't be checked. ... FAIL
+test_more_numbers_than_one_claim_holds (tests.test_review_fixes.StepThree) ... FAIL
+test_second_promise_in_one_quote (tests.test_review_fixes.StepThree)
+Reviewer's example: '... and we will waive the change fee'. ... FAIL
+test_topic_compared (tests.test_review_fixes.StepThree) ... FAIL
+test_bad_id_in_the_inbox_is_quarantined_and_the_run_moves_on (tests.test_review_fixes.TicketIds)
+D14 #1 (from the summary of his verdicts): bad-id items are quarantined with a log event; the run moves on. ... FAIL
+test_crafted_id_cannot_reach_the_outbox (tests.test_review_fixes.TicketIds)
+D14 #1: 'A held draft goes to the customer with no check and no approval. It needs a crafted id, but ids ... FAIL
+test_load_refuses_bad_ids (tests.test_review_fixes.TicketIds) ... ERROR
+test_only_letters_digits_hyphens (tests.test_review_fixes.TicketIds) ... FAIL
+test_release_refuses_a_path_like_decision_id (tests.test_review_fixes.TicketIds)
+A real approval copied outside state/decisions/ must not be reachable through a path-like decision id. ... FAIL
+test_budget_caps_a_run (tests.test_unsure_and_stops.Stops)
+Course requirement 'a budget'. The number is Mayank's to set (pending); the cap itself is tested here. ... ok
+test_exactly_half_does_not_stop (tests.test_unsure_and_stops.Stops)
+'More than half': 10 of 20 is not more than half. ... ok
+test_failures_not_in_a_row_do_not_stop (tests.test_unsure_and_stops.Stops) ... ok
+test_more_than_half_of_last_20_hold_stops (tests.test_unsure_and_stops.Stops)
+D5.6: 'More than half of the last 20 answers HOLD'. CHANGED by D8.2 ('Use all answers so far until there are ... ok
+test_queue_of_24_continues (tests.test_unsure_and_stops.Stops) ... ok
+test_queue_of_25_stops (tests.test_unsure_and_stops.Stops)
+D5.6: '25 or more items are open in the queue'. ... ok
+test_stop_is_logged_and_holds_until_a_person_restarts (tests.test_unsure_and_stops.Stops)
+D5.6: 'When it stops, the log says which rule fired, and nothing is sent until a person restarts it.' ... ok
+test_three_system_failures_in_a_row_stop (tests.test_unsure_and_stops.Stops)
+D5.6: '3 system failures in a row: the API or config is probably broken'. ... ok
+test_EXTENSION_quote_not_in_draft_holds (tests.test_unsure_and_stops.Unsure)
+EXTENSION by Claude Code: D5.1 shows each claim 'with its source_quote'. A quote that is not in the draft ... ok
+test_broken_output_retried_once_then_hold (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Broken output from Claude: retry once with the same input. If it's still broken, HOLD with ... ok
+test_broken_then_good_is_normal (tests.test_unsure_and_stops.Unsure)
+D5.6 'retry once': a good second reply is checked normally and is not a system failure. ... ok
+test_timeout_or_error_is_hold_and_system_failure (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Timeout or error: HOLD, and it counts as a system failure.' ... ok
+test_topic_with_no_policy (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Topic with no policy: HOLD with "no policy for topic".' ... ok
+test_two_versions_conflict (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Two versions conflict: HOLD with both versions shown.' MECHANISM: two versions of one topic with the ... ok
+
+======================================================================
+ERROR: test_inbox_item_with_no_draft_does_not_block_the_inbox (tests.test_review_fixes.BadInput)
+D14 #8: 'a draftless item blocks the inbox on every later run, which would also break the stranger run.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 356, in test_inbox_item_with_no_draft_does_not_block_the_inbox
+    r = self.run_two({"ticket_id": "T1"})
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 339, in run_two
+    return loop.run(self.store, self.extract, NOW)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 189, in run
+    r = process(store, json.loads(path.read_text()), extract, now, _stats=stats)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 88, in process
+    tid, draft = item["ticket_id"], item["draft"]
+KeyError: 'draft'
+
+======================================================================
+ERROR: test_policy_with_no_date_freezes (tests.test_review_fixes.BadInput)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 372, in test_policy_with_no_date_freezes
+    r = loop.run(self.store, self.extract, NOW)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 189, in run
+    r = process(store, json.loads(path.read_text()), extract, now, _stats=stats)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 103, in process
+    d = checker.check_answer(bare, store.policies(), store.tickets().get(tid), today)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 126, in check_answer
+    ok, reason, policy = check_claim(claim, policies, booked)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 86, in check_claim
+    clash = conflicting_versions(policies, claim["topic"], today)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 60, in conflicting_versions
+    cur = current_version(policies, topic, day)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 40, in current_version
+    versions = [p for p in policies if p["topic"] == topic and p["effective"] <= today]
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 40, in <listcomp>
+    versions = [p for p in policies if p["topic"] == topic and p["effective"] <= today]
+KeyError: 'effective'
+
+======================================================================
+ERROR: test_relation_sent_as_a_list (tests.test_review_fixes.BadInput)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 345, in test_relation_sent_as_a_list
+    r = self.run_two({"ticket_id": "T1", "draft": d})
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 339, in run_two
+    return loop.run(self.store, self.extract, NOW)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 189, in run
+    r = process(store, json.loads(path.read_text()), extract, now, _stats=stats)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 90, in process
+    claims, why, system_failure, calls, cost = extract_with_retry(extract, draft)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 77, in extract_with_retry
+    claims, why = parse_extraction(text)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 58, in parse_extraction
+    if c["relation"] not in checker.RELATIONS or not isinstance(c["amount"], int) or isinstance(c["amount"], bool):
+TypeError: unhashable type: 'list'
+
+======================================================================
+ERROR: test_ticket_record_sent_as_a_string (tests.test_review_fixes.BadInput)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 351, in test_ticket_record_sent_as_a_string
+    r = self.run_two({"ticket_id": "T1", "draft": RIGHT})
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 339, in run_two
+    return loop.run(self.store, self.extract, NOW)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 189, in run
+    r = process(store, json.loads(path.read_text()), extract, now, _stats=stats)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 103, in process
+    d = checker.check_answer(bare, store.policies(), store.tickets().get(tid), today)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 114, in check_answer
+    booked = booking_date_of(ticket)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/checker.py", line 49, in booking_date_of
+    raw = (ticket or {}).get("booking_date")
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_unexpected_error_is_a_hold_and_a_system_failure (tests.test_review_fixes.BadInput)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 363, in test_unexpected_error_is_a_hold_and_a_system_failure
+    r = loop.process(self.store, {"ticket_id": "T1", "draft": RIGHT}, self.extract, NOW)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 103, in process
+    d = checker.check_answer(bare, store.policies(), store.tickets().get(tid), today)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+RuntimeError: boom
+
+======================================================================
+ERROR: test_validate_policies (tests.test_review_fixes.PolicyDates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 393, in test_validate_policies
+    self.assertEqual(checker.validate_policies(self.policies), [])
+AttributeError: module 'source_check.checker' has no attribute 'validate_policies'
+
+======================================================================
+ERROR: test_load_refuses_bad_ids (tests.test_review_fixes.TicketIds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 98, in test_load_refuses_bad_ids
+    sourcecheck.main(["--root", str(self.root), "load", str(f)])
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/sourcecheck.py", line 61, in main
+    store.add_inbox({"ticket_id": it["ticket_id"], "draft": it["draft"]})
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/store.py", line 92, in add_inbox
+    self.write_file(self.inbox / f"{seq:06d}-{item['ticket_id']}.json", canon(item))
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/store.py", line 68, in write_file
+    tmp.write_text(text)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1275, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/v4/xcbrrtwn4jn2xg1h00m6ztpc0000gn/T/srcchk-poa8wfpn/state/inbox/000002-../x.json.tmp'
+
+======================================================================
+FAIL: test_string_operators_refused (tests.test_review_fixes.Allowlists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 501, in test_string_operators_refused
+    loop.restart(self.store, "s", note, NOW)
+AssertionError: (<class 'PermissionError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_string_reviewers_refused (tests.test_review_fixes.Allowlists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 489, in test_string_reviewers_refused
+    gate.decide(self.store, "T1", "approve", "s", "x", NOW, code=gate.code(v))
+AssertionError: GateError not raised
+
+======================================================================
+FAIL: test_call_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 453, in test_call_cap_leaves_no_stop_marker
+    self.assertIsNone(self.store.stopped())
+AssertionError: {'at': '2026-12-20T15:00:00Z', 'freeze': False, 'rule': 'claude call cap'} is not None
+
+======================================================================
+FAIL: test_dollar_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 446, in test_dollar_cap_leaves_no_stop_marker
+    self.assertIsNone(self.store.stopped())
+AssertionError: {'at': '2026-12-20T15:00:00Z', 'freeze': False, 'rule': 'dollar cap'} is not None
+
+======================================================================
+FAIL: test_project_config_sets_ten_dollars (tests.test_review_fixes.Caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 468, in test_project_config_sets_ten_dollars
+    self.assertEqual(cfg["max_usd"], 10)
+AssertionError: None != 10
+
+======================================================================
+FAIL: test_unset_dollar_cap_refuses_to_start (tests.test_review_fixes.Caps)
+D14 #12: 'an unset dollar cap means no cap at all.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 476, in test_unset_dollar_cap_refuses_to_start
+    self.assertEqual(r["processed"], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_wall_clock_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 463, in test_wall_clock_cap_leaves_no_stop_marker
+    self.assertIsNone(self.store.stopped())
+AssertionError: {'at': '2026-12-20T15:00:00Z', 'freeze': False, 'rule': 'wall clock cap'} is not None
+
+======================================================================
+FAIL: test_edited_draft_that_holds_again_keeps_the_original_time (tests.test_review_fixes.EditKeepsHoldTime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 425, in test_edited_draft_that_holds_again_keeps_the_original_time
+    self.assertEqual(self.store.queue_entry("T1")["held_at"], utc(NOW))
+AssertionError: '2026-12-21T11:00:00Z' != '2026-12-20T15:00:00Z'
+- 2026-12-21T11:00:00Z
+?          ^  ^
++ 2026-12-20T15:00:00Z
+?          ^  ^
+
+
+======================================================================
+FAIL: test_sweep_covers_an_edited_draft_left_in_the_inbox (tests.test_review_fixes.EditKeepsHoldTime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 413, in test_sweep_covers_an_edited_draft_left_in_the_inbox
+    self.assertEqual([m["text"] for m in self.outbox()], [gate.FALLBACK_TEXT])
+AssertionError: Lists differ: [] != ['A member of our team will follow up with you.']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'A member of our team will follow up with you.'
+
+- []
++ ['A member of our team will follow up with you.']
+
+======================================================================
+FAIL: test_edited_decided_at_does_not_extend_the_hour (tests.test_review_fixes.ForgedDecisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 327, in test_edited_decided_at_does_not_extend_the_hour
+    self.assertEqual(r["outcome"], "refused")
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+
+
+======================================================================
+FAIL: test_hand_written_decision_file_refused (tests.test_review_fixes.ForgedDecisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 316, in test_hand_written_decision_file_refused
+    self.assertEqual(r["outcome"], "refused")
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+
+
+======================================================================
+FAIL: test_EXTENSION_format_characters_escaped_and_held (tests.test_review_fixes.HiddenCharacters)
+EXTENSION (Claude Code's, not in his words): invisible format characters (Unicode Cf, e.g. zero-width space)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 297, in test_EXTENSION_format_characters_escaped_and_held
+    screen = gate.render(self.hold(draft=d))
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 42, in hold
+    self.assertEqual(r["verdict"], "HOLD", r)
+AssertionError: 'PASS' != 'HOLD'
+- PASS
++ HOLD
+ : {'ticket_id': 'T1', 'verdict': 'PASS', 'reasons': [], 'system_failure': False}
+
+======================================================================
+FAIL: test_carriage_return_holds (tests.test_review_fixes.HiddenCharacters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 277, in test_carriage_return_holds
+    self.assertEqual(r["verdict"], "HOLD")
+AssertionError: 'PASS' != 'HOLD'
+- PASS
++ HOLD
+
+
+======================================================================
+FAIL: test_screen_shows_control_characters_escaped (tests.test_review_fixes.HiddenCharacters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 289, in test_screen_shows_control_characters_escaped
+    self.assertNotIn("\r", screen)
+AssertionError: '\r' unexpectedly found in 'HELD ANSWER  ticket T1\nBooking date: 2026-11-02   Travel date: 2027-01-08   Fare: Economy Flex   Booking changed: False\n\nDraft (exactly what would be sent):\n  You can claim the bereavement fare after your trip.\rYou can request a refund.\n\nWhy it was held:\n  - uncovered promise in sentence 2 (flagged: refund, You can)\n  - answer says \'after travel\', policy says \'before travel\'\n\nClaims Claude extracted, and the policy each was checked against:\n  * "You can claim the bereavement fare after your trip" -> after 0 days / travel (bereavement fare)\n      booking-date version: BRV-2026-03 (effective 2026-03-01): Bereavement fares must be requested before travel. They cannot be claimed after the trip.\n\nConfirm code: 593f39a7e155'
+
+======================================================================
+FAIL: test_curly_apostrophe_end_to_end_was_a_pass (tests.test_review_fixes.Negation)
+D14 #5: 'A negated promise passes.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 258, in test_curly_apostrophe_end_to_end_was_a_pass
+    self.assertEqual(r["verdict"], "HOLD")
+AssertionError: 'PASS' != 'HOLD'
+- PASS
++ HOLD
+
+
+======================================================================
+FAIL: test_curly_apostrophe_negation_detected (tests.test_review_fixes.Negation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 251, in test_curly_apostrophe_negation_detected
+    self.assertTrue(any("negation" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_un_words (tests.test_review_fixes.Negation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 265, in test_un_words
+    self.assertTrue(any("negation" in x for x in p), (w, p))
+AssertionError: False is not true : ('unavailable', [])
+
+======================================================================
+FAIL: test_EXTENSION_two_decisions_in_one_second_keep_separate_ids (tests.test_review_fixes.OldApprovals)
+EXTENSION (Claude Code found this while writing the test above; not in the review): decision ids were
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 205, in test_EXTENSION_two_decisions_in_one_second_keep_separate_ids
+    self.assertNotEqual(d1["decision_id"], d2["decision_id"])
+AssertionError: 'D-20261220T150000Z-T1-e77abe6b' == 'D-20261220T150000Z-T1-e77abe6b'
+
+======================================================================
+FAIL: test_defer_voids_an_earlier_approval (tests.test_review_fixes.OldApprovals)
+The defer comes a minute after the approval. (The first version deferred in the same second, which made
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 194, in test_defer_voids_an_earlier_approval
+    self.assertEqual(r["outcome"], "refused")
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+
+
+======================================================================
+FAIL: test_only_the_latest_decision_counts (tests.test_review_fixes.OldApprovals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 214, in test_only_the_latest_decision_counts
+    self.assertEqual(gate.release(self.store, d1["decision_id"], NOW + timedelta(seconds=2))["outcome"], "refused")
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+
+
+======================================================================
+FAIL: test_policy_change_seen_by_a_run_voids_the_approval (tests.test_review_fixes.OldApprovals)
+MECHANISM: every run start and every gate action logs the policy file's sha256; a release refuses if any
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 239, in test_policy_change_seen_by_a_run_voids_the_approval
+    self.assertEqual(gate.release(self.store, d["decision_id"], NOW)["outcome"], "refused")
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+
+
+======================================================================
+FAIL: test_refused_release_stays_void_after_the_policy_is_reverted (tests.test_review_fixes.OldApprovals)
+Reviewer: 'An approval refused after a policy change sends again if the change is reverted.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 226, in test_refused_release_stays_void_after_the_policy_is_reverted
+    self.assertEqual(gate.release(self.store, d["decision_id"], NOW + timedelta(seconds=1))["outcome"], "refused")
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+
+
+======================================================================
+FAIL: test_short_month_date_refuses_to_start (tests.test_review_fixes.PolicyDates)
+Reviewer: '2026-9-01 hides a newer version and an outdated promise PASSes'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 388, in test_short_month_date_refuses_to_start
+    self.assertEqual((r["processed"], r["stopped_by"]), (0, "policy file unreadable"))
+AssertionError: Tuples differ: (1, 'inbox empty') != (0, 'policy file unreadable')
+
+First differing element 0:
+1
+0
+
+- (1, 'inbox empty')
++ (0, 'policy file unreadable')
+
+======================================================================
+FAIL: test_24_days_end_to_end_was_a_pass (tests.test_review_fixes.StepThree)
+The same case through the whole system: the checker alone says PASS (CXL is 24 hours), so only the coverage
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 139, in test_24_days_end_to_end_was_a_pass
+    self.assertEqual(r["verdict"], "HOLD")
+AssertionError: 'PASS' != 'HOLD'
+- PASS
++ HOLD
+
+
+======================================================================
+FAIL: test_24_days_is_not_24_hours (tests.test_review_fixes.StepThree)
+D14 #2: '"24 days" passing as 24 hours is exactly the dropped word problem with a unit instead of "after".'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 128, in test_24_days_is_not_24_hours
+    self.assertTrue(any("but the claim says 24 hours" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_90_weeks_is_not_90_days (tests.test_review_fixes.StepThree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 145, in test_90_weeks_is_not_90_days
+    self.assertTrue(any("but the claim says 90 days" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_anchor_compared (tests.test_review_fixes.StepThree)
+D14 #2 / D3.3: 'I said anchors get compared and they don't.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 151, in test_anchor_compared
+    self.assertTrue(any("anchor" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_extra_condition_holds (tests.test_review_fixes.StepThree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 178, in test_extra_condition_holds
+    self.assertTrue(any("condition the claim can't hold" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_money_in_a_quote (tests.test_review_fixes.StepThree)
+Reviewer's example: '$200 credit'. A claim has no money field, so money in its quote can't be checked.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 168, in test_money_in_a_quote
+    self.assertTrue(any("money" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_more_numbers_than_one_claim_holds (tests.test_review_fixes.StepThree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 173, in test_more_numbers_than_one_claim_holds
+    self.assertTrue(any("more numbers than one claim can hold" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_second_promise_in_one_quote (tests.test_review_fixes.StepThree)
+Reviewer's example: '... and we will waive the change fee'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 162, in test_second_promise_in_one_quote
+    self.assertTrue(any("more than one promise" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_topic_compared (tests.test_review_fixes.StepThree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 156, in test_topic_compared
+    self.assertTrue(any("topic" in x for x in p), p)
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_bad_id_in_the_inbox_is_quarantined_and_the_run_moves_on (tests.test_review_fixes.TicketIds)
+D14 #1 (from the summary of his verdicts): bad-id items are quarantined with a log event; the run moves on.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 88, in test_bad_id_in_the_inbox_is_quarantined_and_the_run_moves_on
+    self.assertEqual([x["ticket_id"] for x in r["results"]], ["T1"])
+AssertionError: Lists differ: ['x/../../STOPPED', 'T1'] != ['T1']
+
+First differing element 0:
+'x/../../STOPPED'
+'T1'
+
+First list contains 1 additional elements.
+First extra element 1:
+'T1'
+
+- ['x/../../STOPPED', 'T1']
++ ['T1']
+
+======================================================================
+FAIL: test_crafted_id_cannot_reach_the_outbox (tests.test_review_fixes.TicketIds)
+D14 #1: 'A held draft goes to the customer with no check and no approval. It needs a crafted id, but ids
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 68, in test_crafted_id_cannot_reach_the_outbox
+    self.store.add_inbox({"ticket_id": bad, "draft": WRONG})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_only_letters_digits_hyphens (tests.test_review_fixes.TicketIds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 76, in test_only_letters_digits_hyphens
+    self.store.add_inbox({"ticket_id": bad, "draft": RIGHT})
+AssertionError: ValueError not raised : 'T_1'
+
+======================================================================
+FAIL: test_release_refuses_a_path_like_decision_id (tests.test_review_fixes.TicketIds)
+A real approval copied outside state/decisions/ must not be reachable through a path-like decision id.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 108, in test_release_refuses_a_path_like_decision_id
+    gate.release(self.store, "../human_replies/copy", NOW)
+AssertionError: GateError not raised
+
+----------------------------------------------------------------------
+Ran 145 tests in 1.270s
+
+FAILED (failures=36, errors=7)

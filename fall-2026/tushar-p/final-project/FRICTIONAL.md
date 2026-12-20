@@ -88,7 +88,7 @@ I wrote five predictions before a fresh, read-only Claude Code review. It found 
 
 ## Dec 11–16 — The final docs had to say who did what
 
-I wrote the Gap Account and asked Claude Code to put it in the file. The document credited the draft to Claude Code, then the chat took that label at face value and suggested I rewrite my scoring. I corrected the attribution. I also corrected the sign-off language around the scripted T2.4 answers. The build instructions had failed to require a human response. I hadn’t told Claude Code to answer for me. The current docs now record both distinctions. The earlier commit messages are still in the history, including the one that calls the Gap Account a Claude Code draft.
+I wrote the Gap Account and asked Claude Code to put it in the file. The document credited the draft to Claude Code, then the chat took that label at face value and suggested I rewrite my scoring. I asked for the label to reflect my account. The earlier commit messages still describe the text as a Claude Code draft, so I left that discrepancy visible in the packet. I also corrected the sign-off language around the scripted T2.4 answers. The build instructions had failed to require a human response. I hadn’t told Claude Code to answer for me. The sign-off records my account of the scripted answers alongside the original commit message.
 
 [Gap Account label correction](https://github.com/tushar-patel28/agent-proving-ground/commit/9ff89e9) · [Sign-off record](https://github.com/tushar-patel28/agent-proving-ground/commit/1c976be) · [Current wording](https://github.com/tushar-patel28/agent-proving-ground/commit/bad4aa5)
 

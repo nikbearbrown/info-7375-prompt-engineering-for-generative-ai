@@ -30,8 +30,25 @@ def test_interpolation_is_unverifiable():
     assert names('animator.SetTrigger($"Attack{n}");')[0][2] is False
 
 
-def test_a_hash_variable_is_not_read():
-    assert names("animator.SetTrigger(h);") == []
+def test_a_variable_is_listed_as_not_checked_not_dropped():
+    # review finding 5: before, a variable argument vanished without a trace
+    assert names("animator.SetTrigger(h);") == [("skipped_variable", "h", False)]
+
+
+def test_a_string_constant_in_the_same_file_is_read():
+    src = 'const string P = "Jmup"; animator.SetTrigger(P);'
+    assert names(src) == [("animator_param", "Jmup", True)]
+
+
+def test_a_hash_call_inside_a_call_is_checked_once():
+    # review finding 4: the outer call used to add a false "unverifiable"
+    assert names('animator.SetBool(Animator.StringToHash("Run"), true);') == [
+        ("animator_param", "Run", True)]
+
+
+def test_find_game_object_with_tag_and_material_set_integer_are_read():
+    src = 'GameObject.FindGameObjectWithTag("Plyer"); mat.SetInteger("_Mode", 1);'
+    assert names(src) == [("tag", "Plyer", True), ("shader_prop", "_Mode", True)]
 
 
 def test_every_get_mask_argument_is_checked():
