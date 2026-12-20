@@ -5,18 +5,18 @@ Every claim the README and packet make, traced to the record that supports it. C
 
 | # | Claim (where it is made) | Record that supports it | Kind | Riya's judgment |
 |---|---|---|---|---|
-| C1 | 38 tests pass; 35 were written before the code (README) | `tests/test_contract.py`; git order `b30970b` (tests, failing) before `81974ce` (code); clean-clone transcripts | fixture + git | |
-| C2 | 6/6 wrong versions caught (README) | `tools/check_wrong_versions.py` output; evidence/clean-clone/2-after-fix-cb76fe2.txt | fixture | |
+| C1 | 38 tests pass; 35 were written before the code (README) | `tests/test_contract.py`; git order `92af8f8` (tests, failing) before `7eaec04` (code); clean-clone transcripts | fixture + git | |
+| C2 | 6/6 wrong versions caught (README) | `tools/check_wrong_versions.py` output; evidence/clean-clone/2-after-fix-dce6eb2.txt | fixture | |
 | C3 | 30/30 gold answers agree with an independent recompute (README) | `python3 eval/recompute.py`; eval/FROZEN.md | fixture | |
 | C4 | I hand-checked 8 gold answers against raw rows, 8/8 (README) | eval/hand-check.md, eval/spot-check.json | human | |
 | C5 | Live dev 10/10 in 4 runs (README) | runs/20261216-dev-live-1/2/3, runs/20261220-dev-live-v11 card.json | model output | |
 | C6 | Held-out run once: 20/20 at 1 attempt and 20/20 at 3 attempts, no retry needed (README) | runs/20261220-heldout-live-1attempt, runs/20261220-heldout-live-3attempts (summary.model_calls = 20) | model output | |
-| C7 | The controlled failure was predicted before code and caught by an independent check, 4.62× (README, 06-premortem) | CONTRACT.md §7 in `59d2b67`; controlled-failure/1-…, 2-… | SEEDED + git | |
+| C7 | The controlled failure was predicted before code and caught by an independent check, 4.62× (README, 06-premortem) | CONTRACT.md §7 in `a0927ee`; controlled-failure/1-…, 2-… | SEEDED + git | |
 | C8 | Recovered and re-checked (README) | controlled-failure/3-…, 4-…, 5-…; tests T12 | SEEDED | |
 | C9 | The policy blocks writes in the real run path (03-action-surface-map) | runs/20261216-failures-SEEDED-policy (DELETE refused), runs/20261220-failures-SEEDED-policy-v11 (DROP refused), db_unchanged true | SEEDED | |
 | C10 | The live model had no tools (03) | evidence/probe-no-tools.json; control evidence/probe-control-with-write.json | model output | |
 | C11 | REPORT.md was published only after my approval; replay and wrong card refused (05-gates) | published/gate-log.jsonl, published/decisions/ | human + code | |
-| C12 | Runs from a fresh clone on Python 3.9+ (README) | evidence/clean-clone/2-after-fix-cb76fe2.txt (3.9.6 and 3.13.7) | fixture | |
+| C12 | Runs from a fresh clone on Python 3.9+ (README) | evidence/clean-clone/2-after-fix-dce6eb2.txt (3.9.6 and 3.13.7) | fixture | |
 | C13 | The questions were too easy to say no to Claude (README, F9) | same records as C6 | model output | |
 
 **Unsupported claims (no record):** none left after the removals below.

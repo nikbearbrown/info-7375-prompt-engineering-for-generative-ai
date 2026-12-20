@@ -3,8 +3,8 @@
 Three devices from the chapters, each with where it lives.
 
 ## 1. The gate before code: CONTRACT.md + tests
-[CONTRACT.md](../CONTRACT.md) (commit `59d2b67`) and `tests/test_contract.py` (commit `b30970b`, failing) were committed
-**before** the implementation (`81974ce`). `tools/check_wrong_versions.py` drops 6 wrong versions into the code; the
+[CONTRACT.md](../CONTRACT.md) (commit `a0927ee`) and `tests/test_contract.py` (commit `92af8f8`, failing) were committed
+**before** the implementation (`7eaec04`). `tools/check_wrong_versions.py` drops 6 wrong versions into the code; the
 tests catch **6/6**. Three tests were added later, in the recovery, and are labeled as such (`T12RecoveryV11`); one
 pre-code test was changed because it contradicted the contract (FINDINGS F7).
 
