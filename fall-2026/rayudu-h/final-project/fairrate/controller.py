@@ -91,8 +91,8 @@ class Run:
     def _ask(self, kind: str, system: str, user: str, schema: dict) -> dict:
         if self.calls >= MAX_CALLS:
             raise OverBudget(f"model calls: {MAX_CALLS} used")
-        self.calls += 1
         r = self.client.call(kind, system, user, schema)
+        self.calls += 1                                   # counted only once a reply exists
         self.cost += float(r.cost_usd)
         self._append("model_calls.jsonl", {"kind": kind, "model": r.model, "key": r.key, "from_replay": r.from_replay,
                                             "input_tokens": r.input_tokens, "output_tokens": r.output_tokens,
@@ -117,6 +117,12 @@ class Run:
             outcome, detail = "cant_verify", f"no saved model answer: {e}"
         except model.OverCap as e:
             outcome, detail = "over_budget", str(e)
+        except model.NoKey as e:
+            outcome, detail = "cant_verify", f"Claude API error: {e}"
+        except Exception as e:  # anthropic.AnthropicError and network errors: the call failed, nothing decided
+            if type(e).__module__.split(".")[0] != "anthropic":
+                raise
+            outcome, detail = "cant_verify", f"Claude API error: {type(e).__name__}: {str(e)[:160]}"
         if outcome != "deferred":
             self.state.update(status=outcome, detail=detail, finished=dt.datetime.now().isoformat(timespec="seconds"))
             self._write("state.json", self.state)

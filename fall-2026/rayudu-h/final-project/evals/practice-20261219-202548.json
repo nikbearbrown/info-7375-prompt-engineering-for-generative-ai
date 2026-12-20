@@ -1,0 +1,92 @@
+{
+ "summary": {
+  "set": "practice",
+  "at": "2026-12-19T20:25:48",
+  "model": "claude-haiku-5-5",
+  "live": false,
+  "gates": "accept as read (evaluation only)",
+  "bills": 3,
+  "right": 0,
+  "wrong_number": 0,
+  "wrong_outcome": 3,
+  "outcomes": {
+   "cant_verify": 3
+  },
+  "seconds_median": 0.02,
+  "seconds_max": 1.11,
+  "under_60s": 3,
+  "cost_usd": "0.0000",
+  "model_calls": 3
+ },
+ "rows": [
+  {
+   "id": "P001",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "P001.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "114.63",
+    "basic_cost": "124.22",
+    "difference": "-9.59"
+   },
+   "outcome": "cant_verify",
+   "detail": "no saved model answer: no saved answer for this form request (dacbf0c35c60); run with --live to ask Claude",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "wrong_outcome",
+   "calls": 1,
+   "seconds": 0.02,
+   "cost_usd": "0.0000",
+   "flagged": []
+  },
+  {
+   "id": "P002",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "P002.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "79.91",
+    "basic_cost": "64.45",
+    "difference": "15.46"
+   },
+   "outcome": "cant_verify",
+   "detail": "no saved model answer: no saved answer for this form request (d4b14267b6c1); run with --live to ask Claude",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "wrong_outcome",
+   "calls": 1,
+   "seconds": 0.01,
+   "cost_usd": "0.0000",
+   "flagged": []
+  },
+  {
+   "id": "P003",
+   "kind": "other_state",
+   "zone": "other_state",
+   "file": "P003.jpg",
+   "expect": {
+    "outcome": "out_of_scope"
+   },
+   "outcome": "cant_verify",
+   "detail": "no saved model answer: no saved answer for this form request (5426bbc16f5b); run with --live to ask Claude",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "wrong_outcome",
+   "calls": 1,
+   "seconds": 1.11,
+   "cost_usd": "0.0000",
+   "flagged": []
+  }
+ ]
+}

@@ -134,8 +134,22 @@ def make_spec(rng: random.Random, prices, bill_id: str, zone: str, kind: str, st
     return spec
 
 
+def _smudge_kwh(c, x: float, y: float, text: str, kwh: int) -> None:
+    """Controlled failure (D7): blot the first digit of the kWh so OCR misreads it."""
+    i = text.find(f"{kwh} kWh")
+    if i < 0:
+        return
+    x0 = x + c.stringWidth(text[:i], "Helvetica", 10)
+    w = c.stringWidth(str(kwh)[0], "Helvetica", 10)
+    c.saveState()
+    c.setFillColorRGB(0.45, 0.45, 0.45)
+    c.rect(x0 - 0.5, y - 2.5, w + 1.5, 11, stroke=0, fill=1)
+    c.restoreState()
+
+
 def draw_pdf(spec: dict, path: Path) -> None:
     c = canvas.Canvas(str(path), pagesize=letter)
+    smudge = spec.get("smudge_kwh", False)
     W, H = letter
     z = spec["zone"]
     c.setFont("Helvetica-Bold", 8)
@@ -174,6 +188,8 @@ def draw_pdf(spec: dict, path: Path) -> None:
         total_d += amt
         text = lbl if rate_d is None else f"{lbl}  {kwh} kWh x ${rate_d}"
         c.drawString(56, y - 18 - 15 * i, text)
+        if smudge:
+            _smudge_kwh(c, 56, y - 18 - 15 * i, text, kwh)
         c.drawRightString(W - 60, y - 18 - 15 * i, f"${amt}")
     c.setFont("Helvetica-Bold", 10)
     c.drawString(56, y - 90, "Total Delivery Services")
@@ -206,6 +222,8 @@ def draw_pdf(spec: dict, path: Path) -> None:
             c.setFont("Helvetica", 10)
             c.drawString(56, y - 18, f"Supplier phone: {spec['supplier_phone']}")
             c.drawString(56, y - 33, f"Generation Charge  {kwh} kWh x ${price}")
+            if smudge:
+                _smudge_kwh(c, 56, y - 33, f"Generation Charge  {kwh} kWh x ${price}", kwh)
         c.drawRightString(W - 60, y - 33, f"${supply}")
         last = y - 33
     c.setFont("Helvetica-Bold", 10)
@@ -298,3 +316,19 @@ def verify_seal(out: Path = BILLS) -> list[str]:
         if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
             bad.append(rel)
     return bad
+
+
+def make_controlled_failure(out: Path = BILLS / "controlled") -> dict:
+    """One photo bill, outside the practice and test sets, with the kWh blotted on every line."""
+    out.mkdir(parents=True, exist_ok=True)
+    prices = load_prices()
+    rng = random.Random(7)
+    spec = make_spec(rng, prices, "CF1", "national_grid", "regular", date(2026, 7, 17))
+    spec["smudge_kwh"] = True
+    pdf = out / "CF1.pdf"
+    draw_pdf(spec, pdf)
+    photo_of(pdf, out / "CF1.jpg", rng, blur=0.6)
+    pdf.unlink()
+    spec["file"] = "CF1.jpg"
+    (out / "CF1.key.json").write_text(json.dumps(spec, indent=1))
+    return spec

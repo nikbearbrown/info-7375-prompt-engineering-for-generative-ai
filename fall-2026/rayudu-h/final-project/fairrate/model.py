@@ -26,7 +26,23 @@ PRICES = {
     "claude-sonnet-5-5": (Decimal("2.00"), Decimal("10.00")),
     "claude-haiku-5-5": (Decimal("0.10"), Decimal("0.50")),
 }
-DEFAULT_MODEL = os.environ.get("FAIRRATE_MODEL", "claude-opus-5-5")
+def load_env(path=ROOT / ".env") -> None:
+    """Read KEY=VALUE lines from final-project/.env into the environment (never printed or logged)."""
+    try:
+        for line in path.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                if v.strip() and not os.environ.get(k.strip()):
+                    os.environ[k.strip()] = v.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+
+
+load_env()
+# Hemanth, Dec 19: Haiku 5.5 for the first run, "so that we detect problems before we spend more
+# money and later we can switch to sonnet 5.5 based on the performance". Override with --model.
+DEFAULT_MODEL = os.environ.get("FAIRRATE_MODEL", "claude-haiku-5-5")
 
 
 class NoReplay(Exception):
@@ -35,6 +51,10 @@ class NoReplay(Exception):
 
 class OverCap(Exception):
     """The $15 spending cap would be passed."""
+
+
+class NoKey(Exception):
+    """--live without a key: put ANTHROPIC_API_KEY in final-project/.env (see .env.example)."""
 
 
 @dataclass
@@ -83,7 +103,7 @@ class ClaudeClient:
         self.policy, self.live, self.model, self.effort = policy, live, model, effort
         self._client = None
 
-    def call(self, kind: str, system: str, user: str, schema: dict, max_tokens: int = 4000) -> Reply:
+    def call(self, kind: str, system: str, user: str, schema: dict, max_tokens: int = 8000) -> Reply:
         key = request_key(kind, self.model, system, user, schema)
         path = REPLAY / kind / f"{key}.json"
         if path.exists():
@@ -94,6 +114,8 @@ class ClaudeClient:
             raise NoReplay(f"no saved answer for this {kind} request ({key[:12]}); run with --live to ask Claude")
         if spent() >= CAP_USD - Decimal("0.25"):
             raise OverCap(f"spent ${spent():.2f} of the ${CAP_USD} cap")
+        if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+            raise NoKey("no API key: put ANTHROPIC_API_KEY=... in final-project/.env (copy .env.example)")
         import anthropic
         if self._client is None:
             self._client = anthropic.Anthropic()

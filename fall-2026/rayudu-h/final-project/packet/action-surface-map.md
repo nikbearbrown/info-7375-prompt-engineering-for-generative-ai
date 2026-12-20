@@ -24,7 +24,7 @@ The **permission policy is enforced in code**: every read, write and network cal
 
 ## Evaluation mode
 
-- Both gates use **"accept as read"**, which works only in evaluation. The web app refuses it, and the policy enforces that.
+- Both gates use **"accept as read"**, which works only in evaluation; the policy refuses it everywhere else (test: `test_accept_as_read_outside_evaluation_is_refused`).
 - Every score names this setting.
 - The model calls use `replay/` unless `--live` is given. *(Claude's proposal, from the design review.)*
 

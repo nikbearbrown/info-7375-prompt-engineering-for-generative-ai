@@ -145,6 +145,9 @@ def cmd_eval(a) -> int:
                      ("supplier_cost", "basic_cost", "difference")}, "verdict": verdict, "calls": res.calls,
                      "seconds": res.seconds, "cost_usd": res.cost_usd, "flagged": res.flagged})
         print(f"{k['id']} {k['kind']:11} {res.outcome:13} {verdict:13} {res.seconds:5.1f}s calls {res.calls}")
+        if res.detail.startswith("Claude API error") or res.detail.startswith("no saved model answer"):
+            print(f"Stopped: {res.detail}")
+            return 3
     n = len(rows)
     summary = {
         "set": a.set, "at": dt.datetime.now().isoformat(timespec="seconds"), "model": a.model, "live": a.live,
@@ -179,7 +182,8 @@ def main(argv=None) -> int:
     r = sub.add_parser("resume"); r.add_argument("run_id"); r.add_argument("--live", action="store_true"); r.add_argument("--show-image", action="store_true")
     e = sub.add_parser("eval"); e.add_argument("--set", choices=["practice", "test"], required=True)
     e.add_argument("--live", action="store_true"); e.add_argument("--limit", type=int, default=0); e.add_argument("--again", action="store_true")
-    sub.add_parser("make-bills"); sub.add_parser("seal"); sub.add_parser("verify-seal")
+    mb = sub.add_parser("make-bills"); mb.add_argument("--force", action="store_true")
+    sub.add_parser("seal"); sub.add_parser("verify-seal")
     a = ap.parse_args(argv)
     purge_expired(RUNS)
     if a.cmd == "check":
@@ -191,6 +195,8 @@ def main(argv=None) -> int:
     if a.cmd == "eval":
         return cmd_eval(a)
     if a.cmd == "make-bills":
+        if (ROOT / "bills" / "TEST-SET.sha256").exists() and not a.force:
+            print("Refused: the test set is sealed (bills/TEST-SET.sha256). Regenerating would change it."); return 2
         print(json.dumps(generator.build(), indent=1)); return 0
     if a.cmd == "seal":
         print(generator.seal()); return 0
