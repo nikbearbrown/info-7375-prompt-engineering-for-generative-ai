@@ -114,3 +114,58 @@ A held-out run is flagged when a file matching `config/*.json`,
 run. A change to Python code alone (for example `js4/location.py`) would not
 be flagged. Filter v1.3 came with a new config file, so it would be. No
 held-out run had happened when v1.3 was added.
+
+## Unresolved limitations, left as they are (D13)
+
+Siddi, D13: "I don't want to make additional changes at this stage. Please document the missing analyst-related
+keywords and the inconsistency in your verdict as unresolved limitations. I want to avoid overfitting the agent to
+the development set."
+
+### 1. "Analyst" is not a target title, for either judge
+
+- The persona's `target_title_keywords` in `data/persona_resume.json` are:
+  "machine learning", "ml", "data engineer", "data engineering", "data
+  platform", "data scientist" and "ai".
+- Filter v1.3's `role_words` are the same seven. "Analyst" is in neither
+  list.
+- Siddi's development labels judge analyst roles on their content:
+
+  | Posting | Title | Label |
+  |---|---|---|
+  | D02 | "Entry-Level Data Analyst" | keep |
+  | D07 | "Data Analyst" | keep |
+  | D04 | "Data Analyst I" | skip |
+  | D09 | "Data Analyst" | skip |
+
+- **Effects:**
+  - The rules filter gives an analyst title no role points. It keeps D07 on
+    skills and topics alone.
+  - Claude's second D07 answer gave the title as its main reason:
+    "matches none of the target_title_keywords ... the role mismatch
+    dominates".
+- **Why the gate can't cover it:** both judges read the same list, so they
+  can be wrong together. When they agree, the gate defers nothing.
+- **Not changed:** the persona, the role words and the judge prompt.
+
+### 2. Claude's verdict on the same posting changed between runs
+
+- **What happened:** Claude's judgment of D07 was `relevant` in the 19:18 run
+  and `not_relevant` in the 21:22 run.
+  - Same model (`claude-sonnet-5-5`), judge prompt, persona and posting text.
+  - The only difference between the runs was the rules filter, which Claude
+    does not see.
+  - The other 9 verdicts were the same in both runs.
+- **What the agent does:** it asks Claude once per posting. It doesn't repeat
+  the call or reconcile answers, so a borderline posting can land on either
+  side.
+- **How to read the scores:**
+  - **0.67 is the measured live recall** after the fix
+    (`dev-development-20261220T022221Z`).
+  - **1.00 is the replay** (`dev-development-20261220T022315Z-replay`). It
+    reuses the 19:18 run's Claude answers to show the location fix alone. It
+    is not a live measurement.
+  - Siddi, D13: "The actual live recall remains 0.67, while the replay
+    demonstrates the effect of the location fix in isolation."
+- **For the held-out run:** it is also one run with one Claude answer per
+  posting, so its numbers carry the same variation.
+- **Not changed:** the number of Claude calls per posting and the gate rule.
