@@ -35,6 +35,58 @@ def quote_matches(quote, source_text, source):
     return q in normalize(source_text, source)
 
 
+def locate(quote, source_text, source):
+    """Every (start, end) span, half-open, where the normalized quote occurs in the normalized source.
+
+    Overlapping occurrences are all returned. An empty or unlocatable quote gives [].
+    """
+    if not isinstance(quote, str) or not isinstance(source_text, str):
+        return []
+    q = normalize(quote, source)
+    if not q:
+        return []
+    hay = normalize(source_text, source)
+    spans, start = [], hay.find(q)
+    while start != -1:
+        spans.append((start, start + len(q)))
+        start = hay.find(q, start + 1)
+    return spans
+
+
+def shared_evidence(cites_a, cites_b, read):
+    """True when some quote of A and some quote of B, both located in the same source, overlap.
+
+    Decision recorded by the PM (CONTRACT-NOTES.md): shared evidence means overlapping located
+    spans in normalized text; containment and identity are special cases. Spans are half-open,
+    so adjacent quotes do not overlap. Unlocatable quotes, quotes from different sources and
+    sources the reader refuses count as not shared.
+    """
+    from .policy import PolicyDenied
+
+    texts = {}
+
+    def spans(cite):
+        source = cite.get("source")
+        if source not in texts:
+            try:
+                texts[source] = read(source)
+            except PolicyDenied:
+                texts[source] = None
+        if texts[source] is None:
+            return source, []
+        return source, locate(cite.get("quote"), texts[source], source)
+
+    located_a = [spans(c) for c in cites_a]
+    located_b = [spans(c) for c in cites_b]
+    for src_a, sa in located_a:
+        for src_b, sb in located_b:
+            if src_a != src_b:
+                continue
+            if any(a0 < b1 and b0 < a1 for a0, a1 in sa for b0, b1 in sb):
+                return True
+    return False
+
+
 def check_cites(cites, read):
     """Check every citation against its declared source.
 

@@ -21,7 +21,7 @@ from pathlib import Path
 
 from .attribution import WORDING, agreement, check_edit, classify, clears, probe_order
 from .canon import canonical, sha256_hex
-from .grounding import check_cites, normalize
+from .grounding import check_cites, shared_evidence
 from .inputs import InputError, load_dataset, load_rubric
 from .ledger import Ledger, LedgerError
 from .policy import GuardedReader, GuardedWriter, PolicyDenied
@@ -260,27 +260,37 @@ class Engine(object):
                     out[(c, i, j)] = self.grade(rubric, c, i, j, purpose, round)
         return out
 
-    def propose(self, clause, clause_text, item, reading_a, reading_b):
+    def propose(self, clause, clause_text, item, reading_a, reading_b, attempt=1):
+        """Analyst proposal, cached by prompt hash. The attempt number is part of the key, so the
+        retry after a rejected edit is a fresh call rather than the cached rejected answer."""
         prompt = analyst_prompt(clause, clause_text, item, reading_a, reading_b)
-        self.reserve()
-        self.ledger.append("analyst.call", {"clause": clause, "item": item, "provider": self.provider.name,
-                                            "model": self.provider.model("analyst"),
-                                            "prompt_sha256": sha256_hex(prompt)})
-        obj, err = parse_analyst(self.provider.analyst(clause, clause_text, item, reading_a, reading_b, prompt))
-        return obj, err
+        model = self.provider.model("analyst")
+        psha = sha256_hex(prompt)
+        ckey = sha256_hex("%s|%s|analyst|%d|%s" % (self.provider.name, model, attempt, psha))
+        meta = {"clause": clause, "item": item, "provider": self.provider.name, "model": model,
+                "prompt_sha256": psha, "attempt": attempt}
+        cached = self._cache_get(ckey)
+        if cached is not None:
+            self.ledger.append("analyst.cached", meta)
+            raw = cached["raw"]
+        else:
+            self.reserve()
+            self.ledger.append("analyst.call", meta)
+            raw = self.provider.analyst(clause, clause_text, item, reading_a, reading_b, prompt)
+            if isinstance(raw, str):
+                self._cache_put(ckey, {"raw": raw})
+        return parse_analyst(raw)
 
 
 def _reading(r):
     return {"judge": r["judge"], "model": r["model"], "test": r["test"], "verdict": r["verdict"], "cites": r["cites"]}
 
 
-def _flags(a0, b0, a1, b1):
+def _flags(a0, b0, a1, b1, read):
+    """`read(source)` returns the permitted source text for this clause and item."""
     valid = a1["valid"] and b1["valid"]
     flip = (a1["valid"] and a1["verdict"] != a0["verdict"]) or (b1["valid"] and b1["verdict"] != b0["verdict"])
-    same_evidence = False
-    if valid:
-        ev = [{(c["source"], normalize(c["quote"], c["source"])) for c in r["cites"]} for r in (a1, b1)]
-        same_evidence = bool(ev[0] & ev[1])
+    same_evidence = valid and shared_evidence(a1["cites"], b1["cites"], read)
     same_test = valid and _norm(a1["test"]) == _norm(b1["test"])
     return {"policy_denied": any(r["denied"] for r in (a0, b0, a1, b1)), "self_flip": flip,
             "same_test": same_test, "same_evidence": same_evidence, "distinct_readings": valid and not same_test}
@@ -319,7 +329,7 @@ def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRE
         wording = None
         for i in splits:
             a0, b0, a1, b1 = (results[(c, i, "A")], results[(c, i, "B")], regrade[(c, i, "A")], regrade[(c, i, "B")])
-            flags = _flags(a0, b0, a1, b1)
+            flags = _flags(a0, b0, a1, b1, lambda s, c=c, i=i: engine.reader.read(c, i, s))
             cls = classify(**flags)
             e = led.append("attribution", dict(flags, clause=c, item=i, round=round, **{"class": cls}))
             if cls == WORDING and wording is None:
@@ -333,7 +343,7 @@ def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRE
         for n in range(1, PROBES + 1):
             if n > 1:
                 led.append("probe", {"clause": c, "round": round, "n": n, "items": [i], "action": "analyst_retry"})
-            prop, err = engine.propose(c, old, i, _reading(a1), _reading(b1))
+            prop, err = engine.propose(c, old, i, _reading(a1), _reading(b1), attempt=n)
             legal = (prop is not None and check_edit(old, prop["phrase"], prop["proposed_text"])
                      and "|" not in prop["proposed_text"] and "\n" not in prop["proposed_text"])
             if not legal:
