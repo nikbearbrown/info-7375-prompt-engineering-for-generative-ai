@@ -31,20 +31,33 @@ MUTATIONS = [
      "elif now is not None and now is not policy", "elif False and now is not None and now is not policy"),
 ]
 
-survivors = 0
-for name, rel, old, new in MUTATIONS:
+COPY = ("source_check", "tests", "data", "fixtures", "config")
+
+
+def run_copy(mutation=None):
     with tempfile.TemporaryDirectory() as tmp:
-        for d in ("source_check", "tests"):
+        for d in COPY:
             shutil.copytree(ROOT / d, Path(tmp) / d)
-        f = Path(tmp) / rel
-        src = f.read_text()
-        assert old in src, (name, "pattern not found")
-        f.write_text(src.replace(old, new, 1))
+        if mutation:
+            _, rel, old, new = mutation
+            f = Path(tmp) / rel
+            src = f.read_text()
+            assert old in src, (mutation[0], "pattern not found")
+            f.write_text(src.replace(old, new, 1))
         r = subprocess.run([sys.executable, "-I", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
                            cwd=tmp, capture_output=True, text=True)
-        last = (r.stderr.strip().splitlines() or ["?"])[-1]
-        caught = r.returncode != 0
-        survivors += not caught
-        print(f"{'CAUGHT  ' if caught else 'SURVIVED'} {name}: {last}")
+        return r.returncode, (r.stderr.strip().splitlines() or ["?"])[-1]
+
+
+code, last = run_copy()
+print(f"BASELINE (no mutation): {last}")
+if code != 0:
+    sys.exit("baseline copy fails, so mutation results would mean nothing")
+survivors = 0
+for m in MUTATIONS:
+    code, last = run_copy(m)
+    caught = code != 0
+    survivors += not caught
+    print(f"{'CAUGHT  ' if caught else 'SURVIVED'} {m[0]}: {last}")
 print(f"\n{len(MUTATIONS) - survivors}/{len(MUTATIONS)} mutations caught")
 sys.exit(1 if survivors else 0)
