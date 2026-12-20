@@ -1,0 +1,126 @@
+"""The agent's tools. Each one checks the permission policy before acting.
+
+Network tools make public GETs to the Greenhouse job-board API (no key, no login). The full
+posting text is never saved: only the dated facts the rules need, plus a SHA-256 of the text so
+a later run can tell the posting changed.
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+import re
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from . import common, policy
+
+API = "https://boards-api.greenhouse.io/v1/boards"
+UA = "optc/1.0 (INFO 7375 course project; read-only)"
+TIMEOUT = 20
+
+# Ported from opt-countdown v0.2 lib.mjs (2026-10-21), unchanged except for Python syntax.
+SPONSORSHIP_EXCLUSION_PATTERNS = [
+    r"not (?:be )?eligible for (?:any )?(?:immigration |visa |h-?1b )?sponsorship",
+    r"(?:unable|not able) to (?:offer|provide|support) (?:any )?(?:immigration |visa |h-?1b )?sponsorship",
+    r"(?:(?:does|do|will|can|is|are) not|cannot|can't|won't|don't|doesn't) (?:currently )?(?:offer|provide|support) (?:any )?(?:immigration |visa |h-?1b )?sponsorship",
+    r"(?:(?:does|do|will|can|is|are) not|cannot|can't|won't|don't|doesn't|unable to) (?:currently )?sponsor (?:any )?(?:applicants|candidates|employment visas|visas|h-?1b)",
+    r"without (?:the )?(?:need|requirement) for (?:current or future |now or in the future )?(?:immigration |visa )?sponsorship",
+    r"no (?:immigration |visa |h-?1b )?sponsorship (?:is |will be )?(?:available|offered|provided)",
+    r"(?:u\.?s\.? citizenship|us citizen(?:ship)?) (?:is )?required",
+]
+YEARS_RE = r"(\d{1,2})\s*(?:\+|[-–—]|to)?\s*(?:\d{1,2}\s*)?\+?\s*years?(?: of)?[^.]{0,60}?experience"
+
+
+def html_to_text(s: str = "") -> str:
+    s = html.unescape(html.unescape(s or ""))
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = s.replace("\u2019", "'").replace("\u2018", "'")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _clip(s: str, n: int = 160) -> str:
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def extract_facts(text: str) -> dict:
+    excl = None
+    for pat in SPONSORSHIP_EXCLUSION_PATTERNS:
+        m = re.search(pat, text, re.I)
+        if m:
+            excl = m
+            break
+    yrs = re.search(YEARS_RE, text, re.I)
+    return {
+        "sponsorship_exclusion": {"matched": True, "phrase": _clip(excl.group(0))} if excl else {"matched": False},
+        "years_required": {"min": int(yrs.group(1)), "phrase": _clip(yrs.group(0))} if yrs else {"min": None},
+        "mentions_sponsorship": bool(re.search(r"sponsor", text, re.I)),
+    }
+
+
+def _get(tool: str, url: str) -> tuple[int, dict | None]:
+    policy.check(tool, url=url, method="GET")
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"}, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return r.status, json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return e.code, None
+
+
+def fetch_posting(board: str, job_id: str) -> dict:
+    """Observe one posting. Returns dated evidence; never the full text."""
+    url = f"{API}/{board}/jobs/{job_id}"
+    status, body = _get("fetch_posting", url)
+    ev = {"uid": f"greenhouse:{board}:{job_id}", "board": board, "job_id": str(job_id),
+          "checked_at": common.iso(), "http_status": status, "source": common.SRC_RECORD, "api_url": url}
+    if status == 200 and body:
+        text = html_to_text(body.get("content", ""))
+        ev.update({
+            "title": body.get("title"),
+            "location": (body.get("location") or {}).get("name"),
+            "company_name": body.get("company_name"),
+            "first_published": body.get("first_published"),
+            "updated_at": body.get("updated_at"),
+            "absolute_url": body.get("absolute_url"),
+            "content_sha256": common.sha256_text(text),
+            "facts": extract_facts(text),
+        })
+    return ev
+
+
+def list_board(board: str) -> list[dict]:
+    status, body = _get("list_board", f"{API}/{board}/jobs")
+    if status != 200 or not body:
+        return []
+    return [{"job_id": str(j["id"]), "title": j.get("title"), "location": (j.get("location") or {}).get("name"),
+             "absolute_url": j.get("absolute_url")} for j in body.get("jobs", [])]
+
+
+_SPONSORS: dict | None = None
+
+
+def lookup_sponsor(name: str) -> dict | None:
+    """Exact-name lookup in the MA H-1B extract. No fuzzy matching: a miss means a person checks."""
+    global _SPONSORS
+    p = common.DATA / "sponsors-ma.csv"
+    policy.check("lookup_sponsor", path=p)
+    if _SPONSORS is None:
+        with p.open(encoding="utf-8") as f:
+            _SPONSORS = {r["company_name"].strip().upper(): r for r in csv.DictReader(f)}
+    return _SPONSORS.get(name.strip().upper())
+
+
+def read_json(path: Path | str):
+    policy.check("read_file", path=path)
+    return common.load_json(path)
+
+
+def write_text(path: Path | str, text: str, *, append: bool = False, tool: str = "write_file") -> Path:
+    p = Path(path)
+    policy.check(tool, path=p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a" if append else "w", encoding="utf-8") as f:
+        f.write(text)
+    return p

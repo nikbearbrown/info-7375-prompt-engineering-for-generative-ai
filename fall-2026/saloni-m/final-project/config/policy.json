@@ -1,0 +1,21 @@
+{
+  "_note": "Permission policy, enforced in optc/policy.py. Only Saloni edits this file. Anything not listed is refused.",
+  "version": "1.0",
+  "tools": {
+    "fetch_posting": {"effect": "read", "method": "GET", "hosts": ["boards-api.greenhouse.io"], "authority": "none (public API, no key)"},
+    "list_board":    {"effect": "read", "method": "GET", "hosts": ["boards-api.greenhouse.io"], "authority": "none (public API, no key)"},
+    "lookup_sponsor":{"effect": "read", "paths": ["data/"], "authority": "local file"},
+    "read_file":     {"effect": "read", "paths": ["config/", "data/", "eval/", "out/"], "authority": "local file"},
+    "write_file":    {"effect": "write", "paths": ["out/"], "authority": "local file, agent's own output folder only"},
+    "export_shortlist": {"effect": "write", "paths": ["out/shortlist/"], "authority": "a valid human approval record (gate A1-A7)"}
+  },
+  "never": [
+    "submit an application",
+    "send an email, message or connection request",
+    "log in to any site or store a credential",
+    "call any HTTP method other than GET",
+    "write outside out/",
+    "change config/ (rules, policy, gate, persona)",
+    "call a model at run time"
+  ]
+}

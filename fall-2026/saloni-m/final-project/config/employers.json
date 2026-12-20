@@ -1,0 +1,18 @@
+{
+  "_note": "Greenhouse board -> exact company_name in data/sponsors-ma.csv, and the hiring-lag GUESS used by the timeline rule. hiring_lag_days are Saloni's guesses by company-size band from the October pitch (large 60, mid 45, small 30). They are your-input, NOT measured: no dataset of time-to-hire was available. The size band is also a guess.",
+  "lag_source": "your-input",
+  "employers": {
+    "pathai":          {"csv_name": "PATHAI INC",            "band": "mid",   "hiring_lag_days": 45},
+    "formlabs":        {"csv_name": "FORMLABS INC",          "band": "mid",   "hiring_lag_days": 45},
+    "coherehealth":    {"csv_name": "COHERE HEALTH INC",     "band": "mid",   "hiring_lag_days": 45},
+    "klaviyo":         {"csv_name": "KLAVIYO INC",           "band": "large", "hiring_lag_days": 60},
+    "everquote":       {"csv_name": "EVERQUOTE INC",         "band": "mid",   "hiring_lag_days": 45},
+    "abacusinsights":  {"csv_name": "ABACUS INSIGHTS INC",   "band": "small", "hiring_lag_days": 30},
+    "cargurus":        {"csv_name": "CARGURUS INC",          "band": "mid",   "hiring_lag_days": 45},
+    "iterativehealth": {"csv_name": "ITERATIVE SCOPES INC",  "band": "small", "hiring_lag_days": 30,
+                        "alias_basis": "Iterative Scopes renamed itself Iterative Health in 2023 (company announcement); asserted by Saloni 2026-10-03"},
+    "toast":           {"csv_name": "TOAST INC",             "band": "large", "hiring_lag_days": 60},
+    "ginkgobioworks":  {"csv_name": "GINKGO BIOWORKS INC",   "band": "large", "hiring_lag_days": 60},
+    "recordedfuture":  {"csv_name": "RECORDED FUTURE INC",   "band": "mid",   "hiring_lag_days": 45}
+  }
+}
