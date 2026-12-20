@@ -122,6 +122,16 @@ What Claude or another person contributed: Claude read how the tool recognises t
 What I understand now / still do not understand: A clean audit only means the record is easy to check, not that the work is right; the judgments in the log still have to be mine.
 Evidence, commit, and next step: `evidence/frictional/report-1.md`, `evidence/frictional/report-2.md`, commit `d63e49b4`.
 
+## 2026-12-20 — the stranger run, on Windows
+
+Date (mark retrospective entries): 2026-12-20
+What I tried and expected: A friend who is not a programmer followed the README on their own Windows computer. I had only tested on macOS and Linux and expected some trouble, but not this much.
+What happened / what I found difficult or checked: The demo, G2, controlled failure and link check worked. But 2 tests failed, every evaluation set matched 0 expected findings, and the real-project run crashed with a PermissionError.
+What I did next: Sent the results to Claude. The cause was one line of thinking repeated in several places: file paths were written with the system's separator, so on Windows `Assets\Scripts\X.cs` never matched `Assets/Scripts/X.cs`. Paths are now always written with `/`; the harness now deletes git's read-only files.
+What Claude or another person contributed: My friend ran everything and reported exact numbers; Claude found the cause and made the fix; I found the person and wrote down what happened.
+What I understand now / still do not understand: "Works on my machine" includes the operating system. I do not know yet whether anything else differs on Windows until it is run again there.
+Evidence, commit, and next step: `STRANGER-RUN.md`; next, ask my friend to run the evaluation again on Windows.
+
 ## Unresolved
 Still open:
 - `Animator.StringToHash` used for state names, and shaders or input actions defined in
@@ -131,6 +141,7 @@ Still open:
   someone who can write to the output folder.
 - Recall on real (not planted) mistakes is unmeasured: the two real projects had none.
 - Claude's 15/15 on the hard cases is one run; a re-run may answer differently.
+- The Windows fix has not yet been re-run on Windows.
 - Held-out (rule) was run again after the `input-01` correction, so it is no longer an
   untouched first run.
 

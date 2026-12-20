@@ -125,7 +125,7 @@ built into Unity (not indexed); names in prefabs, scenes or Addressables; consta
 other files and calls on an object whose type cannot be read from the same file (both
 listed in the report under "Calls not checked", not guessed); names are pooled across the
 project, so a name valid in another controller passes; with `--driver claude` at most 30
-scripts are read; Windows. The full list is in [`packet/09-audit-note.md`](packet/09-audit-note.md).
+scripts are read. Windows: one stranger run found a path problem, now fixed but not yet re-run there ([`STRANGER-RUN.md`](STRANGER-RUN.md)). The full list is in [`packet/09-audit-note.md`](packet/09-audit-note.md).
 
 ## License and AI use
 

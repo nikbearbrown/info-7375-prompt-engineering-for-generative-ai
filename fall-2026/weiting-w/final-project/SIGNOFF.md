@@ -28,7 +28,7 @@
 - Prefabs, scenes, constants from other files, Addressables: not parsed at all.
 - `Animator.StringToHash` used for state names, and shaders or input actions defined in
   `Packages/` or built into Unity: known to give false errors (audit #2, #3), not fixed.
-- Windows. Only macOS and Linux.
+- Windows after the path fix. A stranger run on Windows found the path problem (`STRANGER-RUN.md`); the fix is tested only on macOS and Linux.
 - Whether the Claude driver's choice of order helps on a project bigger than three scripts.
 - Whether Claude would invent a name on cases harder than my 15 hard cases; it did not on
   the demo, held-out or hard cases.
