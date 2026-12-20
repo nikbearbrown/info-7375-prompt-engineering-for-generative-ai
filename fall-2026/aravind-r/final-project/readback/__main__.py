@@ -58,6 +58,7 @@ def build():
     p = evs.add_parser("heldout")
     p.add_argument("--data", required=True)
     p.add_argument("--provider", required=True, choices=["fixture", "claude-cli"])
+    p.add_argument("--rubric-v0", help="base rubric (default: the dataset's rubric-v0.md)")
     p.add_argument("--rubric-v1", required=True)
     p.add_argument("--approve-sha", required=True)
     p.add_argument("--out-root", required=True)
@@ -90,7 +91,7 @@ def main(argv=None):
     if args.cmd == "eval" and args.which == "heldout":
         from .heldout import run_heldout
         return run_heldout(args.data, args.provider, args.rubric_v1, args.approve_sha, args.out_root,
-                           budget=args.budget)
+                           budget=args.budget, rubric_v0=args.rubric_v0)
     if args.cmd == "eval" and args.which == "planted":
         from .planted import run_planted
         return run_planted(args.data, args.cases, args.split, args.provider, args.out_root,
