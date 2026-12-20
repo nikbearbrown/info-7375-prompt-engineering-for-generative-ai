@@ -34,12 +34,12 @@ Siddi's instructions for the review (same message, verbatim):
 - **Independence:** `c62ff99a` is the commit before Siddi's predictions were saved (`00f9db1d`), and
   `packet/audit-note.md` was removed from the export. The export contained no prediction text; Claude searched it before
   starting.
-- **Its instructions:** [evidence/audit/reviewer-brief.txt](../evidence/audit/reviewer-brief.txt). They name no specific
+- **Its instructions:** [evidence/audit/reviewer-brief.txt](../evidence/audit/reviewer-brief.txt "expects: You are an independent reviewer"). They name no specific
   weakness and ask for evidence, file locations, reproduction steps and consequences, and no fixes.
 - **Tool log:** 72 calls, all inside the export. One search pattern failed to parse
-  ([evidence/audit/reviewer-tool-log.txt](../evidence/audit/reviewer-tool-log.txt)).
+  ([evidence/audit/reviewer-tool-log.txt](../evidence/audit/reviewer-tool-log.txt "expects: Reviewer tool log (72 calls)")).
 - **Findings:** 14 problems, ranked by severity:
-  [evidence/audit/reviewer-findings.md](../evidence/audit/reviewer-findings.md "expects: the reviewer's final answer, verbatim, with 14 numbered findings").
+  [evidence/audit/reviewer-findings.md](../evidence/audit/reviewer-findings.md "expects: the reviewer's findings, verbatim").
 - **Not yet done:** nothing has been fixed. Siddi judges each finding first (D20).
 
 ## 3. Siddi's judgment of each finding (2026-12-20 03:59 ET, D21)
@@ -234,7 +234,7 @@ the differences between the gate and checker documented clearly."
 ### Unexpected behaviour in the supervised run (Siddi, D15: preserve it; the proposal is not modified)
 
 Run `2026-12-20T02-52-00Z`, proposal fingerprint `7174258a…`. Details are in
-[evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md) entry 15. None of the three changed a gate
+[evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md "expects: ## 15 · 21:52–21:54 ET · supervised run and its proposal") entry 15. None of the three changed a gate
 decision.
 
 1. **A false "change" in reconsideration.**
@@ -256,7 +256,7 @@ decision.
   `stripe:8379544`, and it said the same on 2026-12-13. The posting text contains neither "remote" nor "hybrid", and
   its location field is only "US".
 - **The rules filter kept the posting at exactly its keep line:** score 4 of 4, with 0 for the title.
-- Detail: [evidence/supervised-run/stripe-8379544-detail.md](../evidence/supervised-run/stripe-8379544-detail.md).
+- Detail: [evidence/supervised-run/stripe-8379544-detail.md](../evidence/supervised-run/stripe-8379544-detail.md "expects: Technical Operations Engineer, Revenue").
 
 ### Usability: a placeholder run as written (D15)
 
@@ -279,28 +279,28 @@ decision.
   apart on disk.
 - **The failing test, kept:** `tests/test_seeded_separation.py`, run before the change.
   - 3 of 4 failed, including "AssertionError: True is not false : a seeded record reached the real approval log".
-  - Output: [evidence/implementation/17-seeded-separation-test-before-change.txt](../evidence/implementation/17-seeded-separation-test-before-change.txt).
+  - Output: [evidence/implementation/17-seeded-separation-test-before-change.txt](../evidence/implementation/17-seeded-separation-test-before-change.txt "expects: run BEFORE the change").
     Commit `794c9764`.
 - **The fix**, commit `5c39db8c`:
   - A proposal with a `_seeded_change` label records into `evidence/controlled-failure/approvals/` and releases under
     `evidence/controlled-failure/<run>/`.
   - The gate reads only the register of the proposal's kind.
   - 4 of 4 then passed and the full suite had 130 tests OK:
-    [evidence/implementation/18-seeded-separation-after.txt](../evidence/implementation/18-seeded-separation-after.txt).
-  - Recorded in [ISSUES.md](../evidence/implementation/ISSUES.md) entry 20.
+    [evidence/implementation/18-seeded-separation-after.txt](../evidence/implementation/18-seeded-separation-after.txt "expects: Seeded-separation change (D17): after").
+  - Recorded in [ISSUES.md](../evidence/implementation/ISSUES.md "expects: ## 20 · 23:05–23:15 ET · seeded evidence kept separate") entry 20.
 - **Siddi, D18:** "I'm satisfied with the separation of seeded and real approval records. Please preserve the original
   failing test and the subsequent fix as evidence in the audit note and FRICTIONAL.md."
 
 ### Controlled failure: what the checker cannot show, and a relevance judgment that didn't move (D19)
 
-Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md) §4 and
+Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md "expects: ## 4. What happened") §4 and
 [evidence/controlled-failure/](../evidence/controlled-failure/).
 
 - **The checker names a changed hash, not the changed words.**
   - When Siddi's R1 approval was offered for R3b, the independent checker reported "CAUGHT: reuse risk". It named the
     posting, the earlier approval and `content_sha256: 'fe20e472…' -> '3ec2370e…'`.
   - It cannot say what the text change was ("4+ years" → "2+ years"). A person sees that only by comparing the saved
-    texts ([R3-text-change.diff](../evidence/controlled-failure/R3-text-change.diff)).
+    texts ([R3-text-change.diff](../evidence/controlled-failure/R3-text-change.diff "expects: 2+ years of experience")).
   - It also lists `liveness_checked_at` as a change, which the gate does not count as new evidence on its own
     (reading 6).
   - Siddi, D19: "Please also document the checker's limitation of identifying changed hashes without explaining the
@@ -308,7 +308,7 @@ Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md) §4 and
 - **The relevance judgment didn't change with the requirement.**
   - On the changed text, a live Claude judgment (the agent's judge_v1, `claude-sonnet-5-5`) was still `not_relevant`.
   - Its reasons moved from the years to "Location is Chicago, not in preferred_cities ... Role is an internal-tools/LLM
-    agent engineering job for solutions architects" ([R3-claude-judge-stripe-8144196.json](../evidence/controlled-failure/R3-claude-judge-stripe-8144196.json)).
+    agent engineering job for solutions architects" ([R3-claude-judge-stripe-8144196.json](../evidence/controlled-failure/R3-claude-judge-stripe-8144196.json "expects: not_relevant")).
   - The procedure had assumed the change would shortlist the posting; with the real judges it stayed deferred.
   - Siddi, D19: "What surprised me was that reducing the experience requirement from four years to two didn't change
     your relevance judgment. This shows that experience alone wasn't the deciding factor. The location and nature of
@@ -327,4 +327,4 @@ Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md) §4 and
 - **The held-out score:** 10 of 10 with only 2 suitable live postings is too small a sample to show reliability.
 
 The evaluation results are in [evidence/evalset/](../evidence/evalset/). The issue log is
-[evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md).
+[evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md "expects: before any implementation").
