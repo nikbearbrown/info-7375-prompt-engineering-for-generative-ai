@@ -182,17 +182,38 @@ test.describe("investigation detail", () => {
   }) => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto(`/runs/${LIVE}`);
-    // Planted 2026-12-17T17:11:30Z, restored 2026-12-18T01:37:57Z. The page
-    // reads plant.json and history.jsonl from disk, so it follows the run
-    // folder rather than a state hard-coded when the demo was written.
+    // The page reads plant.json and history.jsonl from disk, so it follows the
+    // run folder rather than a state hard-coded when the demo was written.
+    //
+    // Until 2026-12-20 this test asserted the history was exactly
+    // ["planted", "restored"] -- which is the very thing its name says it must
+    // not do. It broke when a rehearsal of the recording appended a second
+    // plant/restore pair on 2026-12-20 (docs/EVIDENCE-APPEND-2026-12-20.md,
+    // Gap Account G8). The entries are truthful and append-only, so they were
+    // kept and this assertion was replaced by the invariant it should always
+    // have checked: the file grows, it never shrinks, and it always comes to
+    // rest restored.
     const data = await (
       await page.request.get(`/api/runs/${LIVE}/controlled-failure`)
     ).json();
+    const events = data.history.map((h: { event: string }) => h.event);
+
+    // Current state, read from disk.
     expect(data.planted).toBe(false);
-    expect(data.history.map((h: { event: string }) => h.event)).toEqual([
-      "planted",
-      "restored",
-    ]);
+
+    // Every plant is answered by a restore, in order, and the run is at rest.
+    expect(events.length).toBeGreaterThanOrEqual(2);
+    expect(events.length % 2).toBe(0);
+    events.forEach((event: string, i: number) =>
+      expect(event).toBe(i % 2 === 0 ? "planted" : "restored"),
+    );
+
+    // The original controlled failure is still the first pair. An append may
+    // add to this file; nothing may remove what the ruling of 2026-12-18
+    // describes.
+    expect(data.history[0].planted_at).toBe("2026-12-17T17:11:30Z");
+    expect(data.history[1].restored_at).toBe("2026-12-18T01:37:57Z");
+    expect(data.history[data.history.length - 1].back_to_approved).toBe(true);
   });
 
   test("selecting a step changes the centre panel", async ({ page }) => {
