@@ -1,15 +1,85 @@
 # Final Project — co-op job-search agent with a sponsor check
 
-Arundhati K · INFO 7375 · due 2026-12-20
+Arundhati K · INFO 7375 · due 2026-12-20 · persona: fictional (Rohan Desai, see SOURCES.md)
 
-> **Status 2026-12-13: skeleton only. Nothing is built or run in this folder yet.** The project choice (2026-12-09,
-> mine): grow the JS5 job-search agent (loop, gate, register) by adding my co-op sponsor check as a tool, and evaluate
-> it on a held-out set of look-alike employer names that I label myself.
+An agent that collects software-engineering postings from three public job boards, filters and triages them, checks
+each employer against a public H-1B sponsorship dataset with a **read-only `check_sponsor` tool**, and puts a short,
+fingerprinted proposal in front of me. Nothing happens until I approve it at a terminal. `act` then re-checks the
+sponsor result (G8), re-checks every posting live (G5–G7), and **prints the URLs for me to open myself**. It never
+applies, emails, messages or logs in.
 
-Language, toolchain, exact commands, what ran and what did not: filled in as each piece is built and run.
+> README written by Claude Code 2026-12-19 from the commits and run records listed below. The packet documents,
+> labels, predictions, rules and decisions are mine (see SOURCES.md for who wrote what).
 
-## Order of work
-1. Mine first: packet/brief.md, eval/HOLDOUT.md (labels + commit), PREDICTIONS.md 1, packet/plan.md, packet/gates.md,
-   packet/pre-mortem.md. Find the stranger for STRANGER-RUN.md.
-2. Then the build, tests first, against my plan and gates.
-3. Then the runs, the controlled failure, the review, the audit note, the sign-off, the demo.
+## Toolchain
+
+- Python 3 standard library only — no `pip install`. Tested on **Python 3.15.2** and on macOS's **/usr/bin/python3 3.9.6**.
+- macOS, git. Offline except `run.py collect` and `run.py act`/`eval` live checks (allow-listed hosts only).
+- Run every command **from this folder** (`fall-2026/arundhati-k/final-project/`).
+
+## Commands
+
+```bash
+# 1. All tests (offline): 64 from JS5 + 31 final-project tests
+python3 -m unittest discover -s tests -t .
+
+# 2. Sponsor evaluation (offline): held-out H1–H5 on the real dataset + D1–D5 on the SYNTHETIC fixture
+python3 eval/run_sponsor_eval.py --tag mine          # writes evidence/eval/sponsor-eval-<date>-mine.md/.json
+
+# 3. Build a proposal from a SEEDED snapshot (offline; saved data from 2026-12-11)
+python3 run.py propose --date 2026-12-11 --seeded    # writes out/proposals/<fp8>.json and .md (the review sheet)
+
+# 4. Review it, decide (only the owner, at a real terminal, typing the fingerprint prefix), then act
+python3 run.py show out/proposals/<fp8>.json
+python3 run.py decide out/proposals/<fp8>.json --decision approve --as arundhati-k
+python3 run.py act out/proposals/<fp8>.json          # G8 sponsor recheck, G1–G4, then LIVE C-LIVE per item
+
+# 5. LIVE collection of the three allow-listed boards (network; 3 requests max)
+python3 run.py collect --date YYYY-MM-DD
+```
+
+`decide` refuses unless stdin is a terminal and the approver is `arundhati-k`. A stranger can run 1–3 and `show`; 4–5
+need me or the network.
+
+## What is where
+
+| Path | What |
+|---|---|
+| `packet/` | the ten Chapter 15 documents (brief, data-boundary, action-surface-map, plan, gates, pre-mortem, evidence, artifact, audit-note, transfer-reflection) |
+| `finalagent/` | the final-project code: `policy.py` (permission policy), `sponsor_tool.py` (check_sponsor), `agent.py` (wiring, G8) |
+| `jsagent3/ jsagent4/ jsagent5/ filter/ persona/` | JS5 code copied unchanged from `e0bbe33e` (PROVENANCE.md) |
+| `sponsor/` | the November sponsor matcher, copied unchanged (PROVENANCE.md) |
+| `data/sponsor/` | 6 columns of the public 80 Days to Stay CSV (MIT), personal columns dropped |
+| `eval/` | HOLDOUT.md (my labels, frozen `f7e979c2`), reference-sheet.csv (mine), fixtures (SYNTHETIC), run_sponsor_eval.py |
+| `evidence/` | logs (tests before/after code) and evaluation runs |
+| `PREDICTIONS.md`, `FRICTIONAL.md`, `SOURCES.md`, `STRANGER-RUN.md`, `SIGNOFF.md` | mine |
+
+## What ran (past tense = it ran; who ran it)
+
+| Run | Who | Result | Record |
+|---|---|---|---|
+| Final tests before any code | Claude Code | 25 errors, 2 pass (expected) | `evidence/logs/02-final-tests-before-code.txt` |
+| Tests after the build, Python 3.15.2 and 3.9.6 | Claude Code | 91 OK | `evidence/logs/03-final-tests-after-code.txt` (`5fb3aa8b`) |
+| `run.py propose --date 2026-12-11 --seeded` | Claude Code | proposal 54ff582f: 0 shortlist, 2 deferred (no pay), 2 held (Notion: needs a person) | `out/proposals/54ff582f.md` |
+| Sponsor eval, first run | me | holdout scored; D cases unscored (reference sheet empty) | `evidence/eval/sponsor-eval-2026-12-19.md` (`41f37193`) |
+| Sponsor eval, scored | me | holdout precision 1/1, coverage 1/5; **D1, D2 FAIL** (controlled failure caught) | `…-scored.md` (`31db7cab`) |
+| Recovery tests before / after my rule | Claude Code | 3 fail → 95 OK on both Pythons | `evidence/logs/04-…`, `05-…` (`08dee783`) |
+| Sponsor eval, recovery | me | D1–D5 all pass; holdout unchanged | `…-recovery.md` (`99085d7d`) |
+| Fresh clone of the local repo at `0082aae3`: tests (both Pythons), eval, seeded propose | Claude Code | 95 OK ×2; eval identical to recovery; propose same counts | `evidence/logs/06-fresh-clone-test.txt` (not the stranger run) |
+
+## What did not run (yet)
+
+- `run.py collect` (live) in this folder — the postings are SEEDED snapshots collected during JS5.
+- `run.py decide` / `act` in this folder — no approval has been recorded for a final-project proposal; `approvals/`
+  and `out/acts/` do not exist yet.
+- The stranger run (STRANGER-RUN.md) — scheduled for after the full push.
+- The demo recording.
+
+## Known limits
+
+- The sponsor dataset lacks many large employers (APPLE INC, AKAMAI, META PLATFORMS, APPLE HOSPITALITY REIT); `unknown`
+  means "not in this dataset", never "does not sponsor".
+- My related-record rule sends any exact match that shares a first word with another row to a person: 12,283 of
+  30,369 rows (~40%). I accepted that trade-off (packet/pre-mortem.md §4).
+- The holdout is five rows; it cannot show the matcher works for employers in general (eval/HOLDOUT.md).
+- `sponsor/tests` `FullRun` errors on the fork's repo layout; left unfixed on purpose (`evidence/logs/00-copied-code-tests.txt`).

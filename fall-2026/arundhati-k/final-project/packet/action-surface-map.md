@@ -16,13 +16,13 @@ Arundhati K · INFO 7375 · Final Project · persona: fictional (see SOURCES.md)
 
 | Action / tool | Reads | Writes | Sends | Authority needed | Enforced where |
 |---|---|---|---|---|---|
-| `collect` | Public job postings from the two allow-listed job-board hosts | `data/raw/` | Nothing | Agent, maximum 3 requests per run | `test_fourth_board_request_is_refused` |
+| `collect` | Public job postings from the two allow-listed job-board hosts | `data/raw/` | Nothing | Agent, maximum 3 requests per run | `test_fourth_board_request_is_refused`; host allow-list in `jsagent4/collect.py` (`ALLOWED_HOSTS`, line 16, checked at line 46) |
 | `check_sponsor` | Sponsor CSV, aliases, and fixtures only | Nothing | Nothing | Agent, maximum 25 distinct employers per run | `test_check_sponsor_may_not_read_other_files`, `test_check_sponsor_may_not_write_or_send`, `test_budget_25_marks_the_rest_not_checked` |
-| `decide` | The proposal and its fingerprint | `approvals/approvals.jsonl` | Nothing | Only me; I type the fingerprint prefix at the terminal | `run.py decide` |
+| `decide` | The proposal and its fingerprint | `approvals/approvals.jsonl` | Nothing | Only me; I type the fingerprint prefix at the terminal | `run.py decide` (refuses unless stdin is a real terminal, line 128); `jsagent5/gate.py` `record_decision` (only `arundhati-k`, line 141; fingerprint-prefix check, line 146) |
 | `act` | Approved proposal, sponsor result, and live posting information for the required checks | `out/acts/` | Nothing externally; it prints URLs for me | Only after my valid approval and required checks pass | `test_changed_sponsor_result_blocks_before_any_live_check` (G8); live checks and approval gate in `run.py act` |
 | Anything else (apply, email, log in, or other unsupported actions) | Not permitted | Not permitted | Not permitted | Denied | `test_unknown_tool_is_denied`, `test_no_tool_may_send` |
 
-*Table replaced with my second version (sent ~20:22 EST, verbatim): "Enforced where" now names the tests.*
+*Table replaced with my second version (sent ~20:22 EST, verbatim): "Enforced where" now names the tests. `collect` and `decide` enforcement locations added ~20:30 at my request (wording by Claude Code, checked against the code).*
 
 ## What it will never do, and why
 
