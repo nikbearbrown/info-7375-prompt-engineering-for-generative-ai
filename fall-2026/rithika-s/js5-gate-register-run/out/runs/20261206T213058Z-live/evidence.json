@@ -1,0 +1,549 @@
+{
+  "claims": [
+    {
+      "check": "C6",
+      "detail": "trace raw_postings = 160",
+      "index": 0,
+      "posting_id": null,
+      "result": "pass",
+      "text": "This run fetched 160 raw postings from the job board.",
+      "type": "count",
+      "value": {
+        "n": 160,
+        "of": "raw_postings"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace memory_postings_before = 169",
+      "index": 1,
+      "posting_id": null,
+      "result": "pass",
+      "text": "Before this run, memory held 169 postings.",
+      "type": "count",
+      "value": {
+        "n": 169,
+        "of": "memory_postings_before"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace new = 20",
+      "index": 2,
+      "posting_id": null,
+      "result": "pass",
+      "text": "20 postings were new in this run.",
+      "type": "count",
+      "value": {
+        "n": 20,
+        "of": "new"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace still_listed = 140",
+      "index": 3,
+      "posting_id": null,
+      "result": "pass",
+      "text": "140 previously seen postings are still listed.",
+      "type": "count",
+      "value": {
+        "n": 140,
+        "of": "still_listed"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace newly_gone = 29",
+      "index": 4,
+      "posting_id": null,
+      "result": "pass",
+      "text": "29 postings disappeared from the board in this run.",
+      "type": "count",
+      "value": {
+        "n": 29,
+        "of": "newly_gone"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace reappeared = 0",
+      "index": 5,
+      "posting_id": null,
+      "result": "pass",
+      "text": "No previously gone postings reappeared.",
+      "type": "count",
+      "value": {
+        "n": 0,
+        "of": "reappeared"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace worker_a_scored = 20",
+      "index": 6,
+      "posting_id": null,
+      "result": "pass",
+      "text": "Worker A rule-scored 20 postings.",
+      "type": "count",
+      "value": {
+        "n": 20,
+        "of": "worker_a_scored"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace worker_a_kept = 0",
+      "index": 7,
+      "posting_id": null,
+      "result": "pass",
+      "text": "Worker A kept none of the postings it scored.",
+      "type": "count",
+      "value": {
+        "n": 0,
+        "of": "worker_a_kept"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace worker_b_judged = 10",
+      "index": 8,
+      "posting_id": null,
+      "result": "pass",
+      "text": "Worker B judged 10 postings.",
+      "type": "count",
+      "value": {
+        "n": 10,
+        "of": "worker_b_judged"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace not_judged_budget = 10",
+      "index": 9,
+      "posting_id": null,
+      "result": "pass",
+      "text": "10 postings were not judged by Worker B because of the budget limit.",
+      "type": "count",
+      "value": {
+        "n": 10,
+        "of": "not_judged_budget"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace worker_b_rejected = 0",
+      "index": 10,
+      "posting_id": null,
+      "result": "pass",
+      "text": "The worker_b_rejected count for this run is 0.",
+      "type": "count",
+      "value": {
+        "n": 0,
+        "of": "worker_b_rejected"
+      }
+    },
+    {
+      "check": "C6",
+      "detail": "trace injection_flagged = 0",
+      "index": 11,
+      "posting_id": null,
+      "result": "pass",
+      "text": "No postings were flagged for prompt injection.",
+      "type": "count",
+      "value": {
+        "n": 0,
+        "of": "injection_flagged"
+      }
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'Detroit, MI; Huntsville, AL'",
+      "index": 12,
+      "posting_id": 4753822005,
+      "result": "pass",
+      "text": "The Army Account Executive posting is listed in Detroit and Huntsville, though its content asks for Washington, DC.",
+      "type": "location",
+      "value": "Detroit, MI; Huntsville, AL"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'San Francisco, CA; Seattle, WA; New York, NY'",
+      "index": 13,
+      "posting_id": 4760481005,
+      "result": "pass",
+      "text": "The NeurIPS 2026 application posting lists San Francisco, Seattle, and New York.",
+      "type": "location",
+      "value": "San Francisco, CA; Seattle, WA; New York, NY"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'Dubai, UAE'",
+      "index": 14,
+      "posting_id": 4759479005,
+      "result": "pass",
+      "text": "The HR Ops Generalist posting is in Dubai.",
+      "type": "location",
+      "value": "Dubai, UAE"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'Dubai, UAE'",
+      "index": 15,
+      "posting_id": 4758824005,
+      "result": "pass",
+      "text": "The HR Generalist posting is in Dubai.",
+      "type": "location",
+      "value": "Dubai, UAE"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'London, UK'",
+      "index": 16,
+      "posting_id": 4565769005,
+      "result": "pass",
+      "text": "The Staff Product Designer posting is in London.",
+      "type": "location",
+      "value": "London, UK"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'San Francisco, CA'",
+      "index": 17,
+      "posting_id": 4760224005,
+      "result": "pass",
+      "text": "The Executive Assistant, Enterprise GTM posting is in San Francisco.",
+      "type": "location",
+      "value": "San Francisco, CA"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'London, UK'",
+      "index": 18,
+      "posting_id": 4644742005,
+      "result": "pass",
+      "text": "The Forward Deployed Product Manager posting is in London.",
+      "type": "location",
+      "value": "London, UK"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'San Francisco, CA'",
+      "index": 19,
+      "posting_id": 4759798005,
+      "result": "pass",
+      "text": "The Chief of Staff to the CEO posting is in San Francisco.",
+      "type": "location",
+      "value": "San Francisco, CA"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'San Francisco, CA'",
+      "index": 20,
+      "posting_id": 4758377005,
+      "result": "pass",
+      "text": "The Senior Quality Software Engineer, Agentic Applications posting is in San Francisco.",
+      "type": "location",
+      "value": "San Francisco, CA"
+    },
+    {
+      "check": "C3",
+      "detail": "raw location 'San Francisco, CA; New York, NY'",
+      "index": 21,
+      "posting_id": 4758383005,
+      "result": "pass",
+      "text": "The Senior Director, Solutions Architecture posting lists San Francisco and New York.",
+      "type": "location",
+      "value": "San Francisco, CA; New York, NY"
+    },
+    {
+      "check": "C5",
+      "detail": "all numbers found: ['176000', '2026']",
+      "index": 22,
+      "posting_id": 4760481005,
+      "result": "pass",
+      "text": "The NeurIPS 2026 posting's San Francisco base salary range starts at $176,000.",
+      "type": "pay",
+      "value": "$176,000"
+    },
+    {
+      "check": "C5",
+      "detail": "all numbers found: ['151200']",
+      "index": 23,
+      "posting_id": 4760224005,
+      "result": "pass",
+      "text": "The Executive Assistant posting's base salary range starts at $151,200.",
+      "type": "pay",
+      "value": "$151,200"
+    },
+    {
+      "check": "C5",
+      "detail": "all numbers found: ['342400']",
+      "index": 24,
+      "posting_id": 4759798005,
+      "result": "pass",
+      "text": "The Chief of Staff posting's San Francisco base salary range starts at $342,400.",
+      "type": "pay",
+      "value": "$342,400"
+    },
+    {
+      "check": "C4",
+      "detail": "quote found in raw content",
+      "index": 25,
+      "posting_id": 4759479005,
+      "result": "pass",
+      "text": "The HR Ops Generalist posting requires existing right to work in the UAE.",
+      "type": "sponsorship",
+      "value": "Based in Dubai, with the right to work in the UAE, and able to attend government offices in person."
+    },
+    {
+      "check": "C1",
+      "detail": "on live board now: True",
+      "index": 26,
+      "posting_id": 4758377005,
+      "result": "pass",
+      "text": "The Senior Quality Software Engineer, Agentic Applications posting was live in this run.",
+      "type": "live",
+      "value": true
+    },
+    {
+      "check": "C1",
+      "detail": "on live board now: True",
+      "index": 27,
+      "posting_id": 4644742005,
+      "result": "pass",
+      "text": "The Forward Deployed Product Manager posting was live in this run.",
+      "type": "live",
+      "value": true
+    }
+  ],
+  "mode": "live",
+  "run_id": "20261206T213058Z-live",
+  "totals": {
+    "fail": 0,
+    "not-checked": 0,
+    "pass": 28
+  },
+  "worker_b_entries": [
+    {
+      "check": "C7",
+      "posting_id": 4753822005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760481005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759479005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758824005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4565769005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760224005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4644742005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759798005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758377005,
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758383005,
+      "result": "pass"
+    }
+  ],
+  "worker_b_quotes": [
+    {
+      "check": "C7",
+      "posting_id": 4753822005,
+      "quote": "<li><strong>Clearance:</strong> Active TS/SCI is strongly desired; active Secret at a minimum.</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4753822005,
+      "quote": "<li><strong>Technically credible:</strong> You aren't a software engineer, but you can explain the difference between RAG and agentic reasoning to a skeptical technical evaluator.</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760481005,
+      "quote": "This posting is for candidates who attended NeurIPS",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760481005,
+      "quote": "someone from our team reaches out if there",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760481005,
+      "quote": "one of our open roles",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759479005,
+      "quote": "You will be our on-the-ground HR Operations point of contact for the region.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759479005,
+      "quote": "<li>5+ years in HR operations or mobility, ideally at a fast-growing startup.</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759479005,
+      "quote": "<li>Hands-on experience with at least UAE or Qatar immigration and visa processes; Exposure to other countries is a plus.</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758824005,
+      "quote": "<li>5+ years in HR operations or mobility, ideally at a fast-growing startup.</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758824005,
+      "quote": "You will be our on-the-ground HR Operations point of contact for the region.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758824005,
+      "quote": "<li>Hands-on experience with at least UAE or Qatar immigration and visa processes; Exposure to other countries is a plus.</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4565769005,
+      "quote": "As a Product Designer, you’ll design scalable AI applications that can serve public sector clients across the world",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4565769005,
+      "quote": "A <strong>portfolio</strong> showcasing ownership of end-to-end product design",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4565769005,
+      "quote": "Familiarity with <strong>modern design tools</strong> (e.g., Figma, v0, Cursor)",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760224005,
+      "quote": "Scale AI is looking for a highly skilled Executive Assistant to support our VP, Enterprise Go-To-Market, with ad-hoc support for the Enterprise GTM leadership team.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4760224005,
+      "quote": "<li>5+ years of experience as an executive assistant in a fast-paced environment, ideally supporting sales, GTM, or revenue leaders in tech or AI</li>",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4644742005,
+      "quote": "We are seeking an experienced product manager to join our team and play a pivotal role in building AI solutions with and for our customers.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4644742005,
+      "quote": "Own end-to-end product development by understanding customer pain points, defining product requirements, managing development, testing, and launches.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4644742005,
+      "quote": "Some coding experience (Python)",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759798005,
+      "quote": "The Chief of Staff to the CEO is a VP-level role that extends Francis deSouza's reach: you represent him with customers and senior external audiences, assist with partnership requests, and run strategic initiatives that cut across product, go-to-market, and corporate development.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759798005,
+      "quote": "15+ years of experience in strategy, operations, or go-to-market roles at a fast-growing technology company, startup, or top consulting firm.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4759798005,
+      "quote": "Sales, go-to-market, or alliance experience (a technical background is not required)",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758377005,
+      "quote": "6+ years in quality engineering, SDET or test automation",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758377005,
+      "quote": "You'll sit on the Enterprise team, partnering closely with AI/ML engineers, platform engineers and product managers.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758377005,
+      "quote": "Design, build and maintain internal frameworks for functional, regression and performance testing",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758383005,
+      "quote": "This is a senior operator role, reporting to the Global VP of GTM, Enterprise.",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758383005,
+      "quote": "Lead, hire and grow the Solutions Architect team supporting Enterprise GTM",
+      "result": "pass"
+    },
+    {
+      "check": "C7",
+      "posting_id": 4758383005,
+      "quote": "At least 5 years leading and developing technical teams, including hiring and developing managers",
+      "result": "pass"
+    }
+  ]
+}

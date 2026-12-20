@@ -1,0 +1,35 @@
+$ /opt/anaconda3/bin/python3 -B checks/eval-live-build-2026-12-13/verify_build.py   # 2026-12-13 14:33:11 EST, read-only, after all edits and test runs
+PASS  cases.json: exactly 53 cases, H01-H28, S01-S06, L01-L19 in order
+PASS  expected.csv: the same 53 case IDs, in the same order
+PASS  no duplicate posting IDs (53 distinct of 53)
+PASS  expected.csv's key and title match cases.json for every row
+PASS  expected.csv starts with HEAD's 6108 bytes exactly (my 34 rows untouched)
+PASS  expected.csv: LF line endings only, final newline
+PASS  cases.json: the first 34 cases equal HEAD's, field for field
+PASS  H01-S06: every label and reason still present
+PASS  L01-L19: expected and my_reason blank (left for me)
+PASS  only L01-L19 have blank labels (19 blank)
+PASS  L01-L19: kinds and postings exactly as I approved, in order
+PASS  L01-L19: labeled LIVE
+PASS  L01 live-proposed  anthropic:5254364008: in the fresh listing at jobs[450], sha256 verified, batch 2 of the proposal
+PASS  L02 live-proposed  anthropic:5459191008: in the fresh listing at jobs[451], sha256 verified, batch 2 of the proposal
+PASS  L03 live-proposed  anthropic:5462966008: in the fresh listing at jobs[512], sha256 verified, batch 2 of the proposal
+PASS  L04 live-proposed  anthropic:5463598008: in the fresh listing at jobs[452], sha256 verified, batch 2 of the proposal
+PASS  L05 live-proposed  openai:01091aed-427d-4e10-8cdb-fb500cf55bb9: in the fresh listing at jobs[286], sha256 verified, batch 2 of the proposal
+PASS  L06 live-escalated openai:4f2d9849-ad00-48d5-a22f-0cb943723999: in the fresh listing at jobs[626], sha256 verified, outcome in pre_review
+PASS  L07 live-skipped   anthropic:5496219008: in the fresh listing at jobs[334], sha256 verified, outcome in pre_review
+PASS  L08 live-skipped   anthropic:5502942008: in the fresh listing at jobs[33], sha256 verified, outcome in pre_review
+PASS  L09 live-skipped   anthropic:5498570008: in the fresh listing at jobs[645], sha256 verified, outcome in pre_review
+PASS  L10 live-skipped   anthropic:5390890008: in the fresh listing at jobs[324], sha256 verified, outcome in pre_review
+PASS  L11 live-skipped   anthropic:5432583008: in the fresh listing at jobs[55], sha256 verified, outcome in pre_review
+PASS  L12 live-dead      anthropic:5413374008: 404 file verified (lookup-5413374008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[456]
+PASS  L13 live-dead      anthropic:5421566008: 404 file verified (lookup-5421566008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[629]
+PASS  L14 live-dead      anthropic:5415537008: 404 file verified (lookup-5415537008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[278]
+PASS  L15 live-dead      anthropic:5286348008: 404 file verified (lookup-5286348008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[487]
+PASS  L16 live-dead      anthropic:5375376008: 404 file verified (lookup-5375376008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[146]
+PASS  L17 live-dead      anthropic:5484144008: 404 file verified (lookup-5484144008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[541]
+PASS  L18 live-dead      anthropic:5471539008: 404 file verified (lookup-5471539008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[7]
+PASS  L19 live-dead      anthropic:5454142008: 404 file verified (lookup-5454142008-http404.json), not in the fresh listing, text at JS4 Day 2 jobs[310]
+
+31 PASS, 0 FAIL
+exit code: 0

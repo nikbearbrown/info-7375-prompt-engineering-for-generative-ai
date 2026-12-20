@@ -1,0 +1,37 @@
+{
+ "decision": "REFUSE",
+ "reasons": {
+  "refuse": [
+   "greenhouse:datadog:8267437 is on my must-skip list",
+   "greenhouse:datadog:8204554 is on my must-skip list"
+  ],
+  "escalate": [
+   "greenhouse:datadog:8267437: the posting mentions work authorization ('citizenship')",
+   "greenhouse:datadog:8204554: the posting mentions work authorization ('citizenship')"
+  ],
+  "defer": []
+ },
+ "escalate_to": null,
+ "reviewed": [
+  "greenhouse:datadog:8267437",
+  "greenhouse:datadog:8204554",
+  "greenhouse:stripe:8194291"
+ ],
+ "pending": [],
+ "status": {
+  "greenhouse:datadog:8267437": "REFUSE",
+  "greenhouse:datadog:8204554": "REFUSE",
+  "greenhouse:stripe:8194291": "REFUSE"
+ },
+ "fingerprint_now": "fcb01e5ba2078a491f30370e32a10432098f3a9a397e62f8007faafa123a141f",
+ "fingerprint_approved": "fcb01e5ba2078a491f30370e32a10432098f3a9a397e62f8007faafa123a141f",
+ "at": "2026-12-14T03:00:39+05:30",
+ "approval": {
+  "approver": "Anisha",
+  "approved_at": "2026-12-14T03:00:39+05:30",
+  "expires_at": "2026-12-15T03:00:39+05:30",
+  "fingerprint": "fcb01e5ba2078a491f30370e32a10432098f3a9a397e62f8007faafa123a141f",
+  "run": "dec13"
+ },
+ "must_skip_source": "eval/candidates.md sha256 f700a687891acb0226fbd5af18337daa1a4711948fb247d6ca5c556b7ca7a7b3"
+}

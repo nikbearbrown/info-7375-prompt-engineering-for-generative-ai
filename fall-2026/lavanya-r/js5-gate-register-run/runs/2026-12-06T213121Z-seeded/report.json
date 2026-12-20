@@ -1,0 +1,128 @@
+{
+  "stamp": "2026-12-06T213121Z",
+  "kind": "seeded",
+  "source": "replay of saved responses from runs/2026-11-24T220432Z-live",
+  "exit": "finished",
+  "exit_code": 0,
+  "exit_reason": "every board fetched, parsed, non-empty, state saved",
+  "escalate": [],
+  "budget_used": {
+    "boards": 6,
+    "requests": 6,
+    "seconds": 0.63
+  },
+  "limits": {
+    "boards": 10,
+    "requests": 20,
+    "seconds": 120,
+    "request_timeout_seconds": 20,
+    "retry_wait_seconds": 2
+  },
+  "jobs_total_ok_boards": 3117,
+  "boards_counted": [
+    "greenhouse/databricks",
+    "ashby/notion",
+    "lever/palantir",
+    "greenhouse/anthropic",
+    "ashby/openai",
+    "lever/zoox"
+  ],
+  "boards": [
+    {
+      "ats": "greenhouse",
+      "board": "databricks",
+      "status": "ok",
+      "reason": "890 jobs",
+      "jobs": 890,
+      "new_count": null,
+      "new": null,
+      "baseline": null,
+      "state_written": null,
+      "attempts": 1,
+      "raw": [
+        "runs/2026-12-06T213121Z-seeded/raw/greenhouse-databricks-attempt1-http200.body.gz"
+      ],
+      "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true"
+    },
+    {
+      "ats": "ashby",
+      "board": "notion",
+      "status": "ok",
+      "reason": "172 jobs",
+      "jobs": 172,
+      "new_count": null,
+      "new": null,
+      "baseline": null,
+      "state_written": null,
+      "attempts": 1,
+      "raw": [
+        "runs/2026-12-06T213121Z-seeded/raw/ashby-notion-attempt1-http200.body.gz"
+      ],
+      "url": "https://api.ashbyhq.com/posting-api/job-board/notion"
+    },
+    {
+      "ats": "lever",
+      "board": "palantir",
+      "status": "ok",
+      "reason": "305 jobs",
+      "jobs": 305,
+      "new_count": null,
+      "new": null,
+      "baseline": null,
+      "state_written": null,
+      "attempts": 1,
+      "raw": [
+        "runs/2026-12-06T213121Z-seeded/raw/lever-palantir-attempt1-http200.body.gz"
+      ],
+      "url": "https://api.lever.co/v0/postings/palantir?mode=json"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "anthropic",
+      "status": "ok",
+      "reason": "632 jobs",
+      "jobs": 632,
+      "new_count": null,
+      "new": null,
+      "baseline": null,
+      "state_written": null,
+      "attempts": 1,
+      "raw": [
+        "runs/2026-12-06T213121Z-seeded/raw/greenhouse-anthropic-attempt1-http200.body.gz"
+      ],
+      "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"
+    },
+    {
+      "ats": "ashby",
+      "board": "openai",
+      "status": "ok",
+      "reason": "872 jobs",
+      "jobs": 872,
+      "new_count": null,
+      "new": null,
+      "baseline": null,
+      "state_written": null,
+      "attempts": 1,
+      "raw": [
+        "runs/2026-12-06T213121Z-seeded/raw/ashby-openai-attempt1-http200.body.gz"
+      ],
+      "url": "https://api.ashbyhq.com/posting-api/job-board/openai"
+    },
+    {
+      "ats": "lever",
+      "board": "zoox",
+      "status": "ok",
+      "reason": "246 jobs",
+      "jobs": 246,
+      "new_count": null,
+      "new": null,
+      "baseline": null,
+      "state_written": null,
+      "attempts": 1,
+      "raw": [
+        "runs/2026-12-06T213121Z-seeded/raw/lever-zoox-attempt1-http200.body.gz"
+      ],
+      "url": "https://api.lever.co/v0/postings/zoox?mode=json"
+    }
+  ]
+}

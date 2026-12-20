@@ -1,0 +1,27 @@
+# Read-only checks of the PM1 trigger's saved results, 2026-12-13T20:37:13Z
+PASS  1. control: both approved items added ['anthropic:5364804008', 'openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c']
+PASS  1. control: the 8 refused by me stay refused by my decision
+PASS  1. control shortlist v1: the 2 approved items, category 'review', the approved fingerprint
+PASS  1. control: the gate's recomputed fingerprint equals my approval's
+PASS  2. mutated: all 10 batch-1 items refused, each first for 'P2: fingerprint mismatch'
+PASS  2. mutated: no reason other than P2 (not expiry, scope, approver, batch or liveness)
+PASS  2. mutated: the gate recomputed 7028a424a17f…, not the approved f39a3a95d419…
+PASS  3. bytes: the only differing bytes are the location value (offset 9226); every other byte is equal
+PASS  3. items[2] is anthropic:5364804008, location 'London, UK'
+PASS  3. the control proposal is byte-identical to the genuine one
+PASS  4. independent checker (before the gate): exit 0; mismatch confirmed 7028a424a17f… vs f39a3a95d419…
+PASS  4. independent checker (after the gate): exit 0; mismatch confirmed 7028a424a17f… vs f39a3a95d419…
+PASS  4. this check, the independent checker and the gate agree on the mutated fingerprint
+PASS  5. mutated: 0 requests
+PASS  5. mutated: no shortlist version; it wrote only its log
+PASS  5. mutated log: 10 'refused' lines, nothing added
+PASS  control: its 2 requests were the two listing URLs, answered by the SYNTHETIC network
+PASS  6. genuine records unchanged per result.json (6 files)
+PASS  6. git: proposals/, approvals/, shortlist/, config/ and packet/ have no changes against HEAD
+PASS  6. js1-contract-and-watch: every byte unchanged
+PASS  6. js2-loop-tools-diff: every byte unchanged
+PASS  6. js3-filter-tool-score: every byte unchanged
+PASS  6. js4-plan-evidence-memory: every byte unchanged
+PASS  6. git: JS1-JS4 have no changes
+
+24 PASS, 0 FAIL

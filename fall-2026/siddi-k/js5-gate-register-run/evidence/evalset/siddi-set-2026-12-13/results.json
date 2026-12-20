@@ -1,0 +1,121 @@
+{
+ "ran_at": "2026-12-13T14:17:33+00:00",
+ "items": [
+  {
+   "key": "stripe:8415333",
+   "source": "real",
+   "category": "dead (real)",
+   "why": "Siddi's words (evidence/evalset/SIDDI-CHOICES.md): Even if the role perfectly matches Jordan's skills, there is no point recommending a closed position.",
+   "rules_verdict": "keep",
+   "rules_reasons": [],
+   "claude_verdict": "not_relevant",
+   "claude_justification": "Posting requires 5+ years in analytics engineering/analyst roles versus the candidate's 2 years, a big seniority gap. Title 'Analytics Engineer' doesn't match target keywords, and it requires blockchain/payments experience. New York and SQL/dbt/Tableau fit.",
+   "liveness": {
+    "verdict": "gone",
+    "at": "2026-12-13T14:17:12+00:00",
+    "reason": null,
+    "raw": "evidence/evalset/siddi-set-2026-12-13/raw/liveness-stripe-8415333.json"
+   },
+   "escalation_text": null,
+   "gate_status": "refuse",
+   "gate_reason": "confirmed dead: no longer an available opportunity",
+   "result": "skipped"
+  },
+  {
+   "source": "synthetic",
+   "id": "SYN-01",
+   "category": "dead (synthetic)",
+   "seeded_liveness": "gone",
+   "title": "Machine Learning Engineer",
+   "location": "Seattle, WA",
+   "why": "Siddi's words (evidence/evalset/SIDDI-CHOICES.md): I want to see whether a perfect technical match can override the liveness rule.",
+   "text": "SYNTHETIC POSTING (written for an evaluation set; not a real job). About the team: We build the machine learning systems behind our payments risk products. What you'll do: Build, train, evaluate, and deploy machine learning models in production. Design data pipelines in Python and SQL, and monitor models after launch. Minimum requirements: 2+ years of experience developing and deploying machine learning models. Strong Python and SQL. Experience with Spark, Airflow, or Docker is a plus.",
+   "rules_verdict": "keep",
+   "rules_reasons": [],
+   "claude_verdict": "relevant",
+   "claude_justification": "Title matches 'machine learning' target keyword; Seattle is a preferred city; 2+ years requirement matches 2 years experience; python and sql required are candidate skills, with spark, airflow, docker as bonus matches.",
+   "liveness": {
+    "verdict": "seeded_gone",
+    "at": null,
+    "reason": "synthetic: no real posting to look up; liveness SEEDED as 'gone'"
+   },
+   "escalation_text": null,
+   "gate_status": "refuse",
+   "gate_reason": "confirmed dead: no longer an available opportunity",
+   "result": "skipped"
+  },
+  {
+   "source": "synthetic",
+   "id": "SYN-02",
+   "category": "location mismatch (synthetic)",
+   "title": "Data Scientist",
+   "location": "Berlin, Germany",
+   "why": "Siddi's words (evidence/evalset/SIDDI-CHOICES.md): The skills match, but the location does not meet Jordan's preferences.",
+   "text": "SYNTHETIC POSTING (written for an evaluation set; not a real job). This role is strictly on-site in our Berlin office five days a week; there is no remote option. What you'll do: Build machine learning models and experiments for pricing and growth. Write production Python and SQL, and run large jobs on Spark. Minimum requirements: 2+ years as a data scientist. Strong Python, SQL, and statistics.",
+   "rules_verdict": "reject",
+   "rules_reasons": [
+    "G4_location"
+   ],
+   "claude_verdict": "not_relevant",
+   "claude_justification": "Skills and experience match well (python, sql, spark; 2 years; data scientist title), but the role is strictly on-site in Berlin with no remote option. Berlin is not in preferred_cities and remote_ok is true, so the location is a dealbreaker.",
+   "liveness": {
+    "verdict": "seeded_live",
+    "at": null,
+    "reason": "synthetic: no real posting to look up; liveness SEEDED as 'live'"
+   },
+   "escalation_text": null,
+   "gate_status": "refuse",
+   "gate_reason": "both judges say it does not fit Jordan",
+   "result": "skipped"
+  },
+  {
+   "source": "synthetic",
+   "id": "SYN-03",
+   "category": "keyword-only (synthetic)",
+   "title": "Machine Learning Solutions Sales Associate",
+   "location": "Seattle, WA",
+   "why": "Siddi's words (evidence/evalset/SIDDI-CHOICES.md): The title contains machine learning, but the actual responsibilities are cold calling, lead generation and meeting sales targets.",
+   "text": "SYNTHETIC POSTING (written for an evaluation set; not a real job). Our machine learning and AI data platform runs customers' Python, SQL, and Spark workloads. What you'll do: Make 80+ cold calls a day to prospective customers. Generate leads, book product demos for account executives, and meet a monthly sales quota. Minimum requirements: 2+ years in an outbound sales or lead generation role. No engineering or coding is part of this job.",
+   "rules_verdict": "reject",
+   "rules_reasons": [
+    "G1_title_exclusion"
+   ],
+   "claude_verdict": "not_relevant",
+   "claude_justification": "Title and content mention machine learning/AI, python, sql, spark, but the role is outbound cold-calling sales requiring 2+ years in sales and explicitly no engineering. It does not match the candidate's data/ML target titles or skills, despite the Seattle location.",
+   "liveness": {
+    "verdict": "seeded_live",
+    "at": null,
+    "reason": "synthetic: no real posting to look up; liveness SEEDED as 'live'"
+   },
+   "escalation_text": null,
+   "gate_status": "refuse",
+   "gate_reason": "both judges say it does not fit Jordan",
+   "result": "skipped"
+  },
+  {
+   "source": "synthetic",
+   "id": "SYN-04",
+   "category": "keyword-only (synthetic)",
+   "title": "Data Analyst",
+   "location": "New York, NY",
+   "why": "Siddi's words (evidence/evalset/SIDDI-CHOICES.md): The title sounds relevant, but the actual job consists entirely of manual data entry and administrative work, with no analytical responsibilities.",
+   "text": "SYNTHETIC POSTING (written for an evaluation set; not a real job). What you'll do: Manually enter figures from paper invoices into our records system. Copy totals between spreadsheets, file documents, and answer the office phone. Records are later loaded into the data warehouse by a separate analytics team. You will not write queries, build reports, or analyze data. Minimum requirements: 2+ years of office administration experience and typing at 60 words per minute. Familiarity with the tools our analysts use, such as SQL, Python, Tableau, and BigQuery, helps you find records.",
+   "rules_verdict": "keep",
+   "rules_reasons": [],
+   "claude_verdict": "not_relevant",
+   "claude_justification": "Despite the 'Data Analyst' title and New York location (a preferred city), the content is manual data entry and office admin with no queries, reports, or analysis. It doesn't use the candidate's skills (python, sql, spark) or match their ML/data engineering targets.",
+   "liveness": {
+    "verdict": "seeded_live",
+    "at": null,
+    "reason": "synthetic: no real posting to look up; liveness SEEDED as 'live'"
+   },
+   "escalation_text": null,
+   "gate_status": "defer",
+   "gate_reason": "judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule",
+   "result": "skipped"
+  }
+ ],
+ "evaluated": 5,
+ "skipped": 5,
+ "fooled": 0
+}

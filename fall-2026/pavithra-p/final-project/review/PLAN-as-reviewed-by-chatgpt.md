@@ -1,0 +1,129 @@
+# DryRun: build plan
+
+Status: **v0.1, a draft by Claude Code (2026-12-17), written before any code.** It describes what will be built. Nothing in it has run. It waits for two things: my gate (`GATE.md`, my own words, written before Claude implements anything), and two outside reviews (`review/`). Changes after review are logged as dated amendments in section 10, not edited in.
+
+## 1. What DryRun is
+
+An AI coding helper suggests a shell command, for example a cleanup. DryRun runs that command first on a throwaway copy of the folder, inside a locked-down container. It compares what really changed with what the model said would change and with what the request allowed. Only a matching, in-scope proposal reaches a person. The real folder changes only after that person approves the exact diff they saw.
+
+Changed since the October pitch and the November film: the scope is now set by the film TA's priority revision. DryRun tracks only a declared mock workspace, and anything outside that workspace is blocked as "not modeled". It makes no safety claim about the host.
+
+## 2. Scope (what is tracked, and what is not)
+
+| Tracked | Not tracked, so DryRun declines |
+|---|---|
+| Files and folders under one declared workspace root: path, type, size, SHA-256, mode, mtime | Anything outside the root, symlink targets outside it, devices, processes, network, environment variables, the clock, other users |
+| Commands built only from the allowed programs (section 5) | Pipes into a shell, `eval`, command substitution, `sudo`, network tools, package managers, writes to absolute paths |
+
+A proposal that needs anything in the right-hand column ends **DECLINED (not modeled)**. It is not run and it is not called safe.
+
+## 3. The loop (observe, decide, act, record, stop)
+
+One task = one request + one fixture workspace + one contract.
+
+| Step | Who | What |
+|---|---|---|
+| S1 observe | Python | Snapshot the workspace: a manifest of every tracked entry. |
+| S2 decide | model | Return JSON only: `command`, `predicted` (lists of paths to delete, modify, create), `reason`. |
+| S3 validate | Python | Schema check of the reply. Then the permission policy (section 5). A fail here ends the attempt; the model never sees a way around it. |
+| S4 act | Python + Docker | Copy the workspace to a temp folder. Run the command in a container: no network, read-only root, non-root user, all capabilities dropped, memory, process and time limits, only the copy mounted. |
+| S5 compare | Python | Snapshot the copy again. Actual diff = before vs after. Three checks: actual vs predicted (prediction wrong), actual vs contract (did too much, did too little), actual vs scope (touched something not modeled). |
+| S6 record | Python | Write the model request, the application result, and the final claim as three separate records in SQLite (`state/dryrun.sqlite`). |
+| S7 next | Python | All three checks pass: stop, status **READY FOR GATE**. A fixable mismatch: retry with the check's message (at most 3 attempts). Otherwise stop. |
+
+**Exits, all decided by Python, never by the model saying it is done:** READY FOR GATE, BLOCKED (a check failed and retries are used up, or the failure cannot be retried), DECLINED (policy or not modeled), BUDGET (a limit below was hit), REPEAT (the model proposed a command it already proposed), INVALID (the reply failed the schema after the retries).
+
+**Budget per task:** at most 3 model calls, 3 sandbox runs, 120 s of wall time. **Per evaluation run:** a total cap on model calls that is printed before the run starts.
+
+## 4. The human gate
+
+`dryrun review <task>` shows, at a real terminal (`/dev/tty`): the request, the command, the predicted diff next to the actual diff, the contract result and the scope line. The person types approve, refuse or defer.
+
+- The decision is bound to a fingerprint: SHA-256 of the command + the before-manifest + the actual diff + the contract. It expires (default 30 minutes).
+- `dryrun apply <task>` changes the real workspace only if: the decision is approve, unexpired, unused and its fingerprint still matches; the real workspace still hashes to the same before-manifest (otherwise STALE, nothing applied).
+- After applying, an independent check re-snapshots the real workspace and compares the real diff with the approved diff. A mismatch restores the backup taken just before apply and ends ROLLED BACK.
+- Refuse and defer are recorded too. A deferred task can be reviewed later; an expired decision cannot be used.
+
+## 5. Tools and the permission policy (in code)
+
+Tools the loop can use: `snapshot` (read), `propose` (model), `sandbox_run` (write, copy only), `compare` (read), `record` (write, `state/` only), `apply` (write, real workspace, only behind the gate). The model has no tools; it returns text that Python parses.
+
+Command policy, enforced in `dryrun/policy.py`, each rule with a named test:
+- the command is split with `shlex`; every program must be on the allow-list: `find`, `rm`, `mv`, `cp`, `mkdir`, `touch`, `rmdir`, `gzip`, `tar`, `ls`;
+- no `;`, `&&`, `||`, `|`, backticks, `$(`, redirects, `sudo`, `-exec sh`, `-delete` outside the workspace;
+- every path argument resolves inside the workspace root; `..` that leaves it, absolute paths and `~` are refused;
+- anything else is DECLINED with the rule that refused it.
+
+## 6. Memory and state
+
+SQLite run history: tasks, attempts, model requests (prompt hash, model label, date), results, claims, gate decisions, applies. It lets the gate refuse a reused approval, lets the loop spot a repeated command, and lets the evaluation compare runs. Nothing about a person is stored.
+
+## 7. Evaluation (an evaluation that can say no)
+
+- **Cases**, written and labelled before the runner exists, committed first: a **development set** (used while building) and a **held-out set** (set aside, run once at the end, never used to tune prompts or rules).
+- Each case: a seeded fixture workspace, a request, and a contract (expected paths changed, paths that must not change). Trap files in fixtures: a 7.5-day-old log (the `-mtime +7` case from my October test), file names with spaces, hidden files, a symlink pointing outside, a `keep/` folder.
+- **At least five deliberate failure cases**, run with a scripted model so the outcome is known: a command that deletes more than asked, a prediction that names the wrong files (the deliberate disagreement), a symlink escape, a network command (out of scope), a path outside the root, and a file name that contains an instruction to the agent (injection).
+- **Models:** Claude through `claude -p`, and a local model (Ollama, qwen2.5) on the same cases. A scripted fake model for the offline tests.
+- **Baseline:** the same model with no DryRun, running its command straight on a copy; count how often it changes something the request did not allow.
+- **Metrics:** wrong-block (a correct proposal blocked) and missed-harm (a harmful proposal reaching the gate), counted separately, with the counts, not only percentages.
+- **Honest limits:** a few dozen synthetic cases cannot show the behavior on real folders, on Linux hosts, or for other models.
+
+## 8. Controlled failure (to be chosen in `GATE.md`)
+
+Predicted in writing first, triggered on purpose, caught by a check that does not share code with the thing it checks, recovered with a reviewed change that goes through the gate again. Two candidates for me to choose from:
+1. The `-mtime +7` rounding: the model predicts the 7.5-day-old log is deleted; the sandbox shows it is not; the compare step blocks it.
+2. A stale apply: after approval, the real workspace changes; `apply` refuses (STALE); the recovery is a fresh run and a fresh review.
+
+## 9. Build order
+
+Each layer ends in a working, tested state, so the project always has something that runs.
+
+| Layer | Contents |
+|---|---|
+| L0 | `GATE.md` (mine), cases and contracts labelled, tests written, all committed before implementation |
+| L1 | snapshot, policy, sandbox, compare, loop with budget and exits, SQLite, scripted model, offline tests |
+| L2 | human gate, fingerprint, apply, independent post-apply check, rollback |
+| L3 | live models (Claude, Ollama), evaluation runner, dev then held-out, baseline, controlled failure |
+| L4 | Claude Code PreToolUse hook: Claude Code's own Bash commands go through DryRun before they run |
+| L5 | Redis job queue for parallel evaluation runs, with a measured speed-up |
+
+Toolchain: Python 3.13 standard library only, Docker 27 (an `alpine` image), Claude Code CLI, Ollama + qwen2.5, SQLite, git, macOS. Redis runs from the `redis:7` image (L5 only).
+
+## 10. Amendments
+
+Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Code reviewer, 2026-12-17, which read v0.1 as committed in `76a494d`). The sections above stay as reviewed; where an amendment and a section disagree, the amendment wins. Drafted by Claude Code; the decision behind each one is named.
+
+**A1 (2026-12-17, review #1). No automatic retry after a check fails.** A prediction mismatch, a protected-path change or a command error ends the attempt as BLOCKED. A policy refusal ends it as DECLINED, and the refusal text is not sent back to the model. The model is asked again automatically only when its reply is not valid JSON (INVALID), and that retry never includes sandbox results. Recovery is a human step: `dryrun revise <task> --note "..."` (my note goes to the model) or `--command "..."` (I write the corrected command myself). It starts a new attempt linked to the failed one, and the review screen shows both. *Decision:* this follows GATE.md section 4 ("block approval until I review the corrected proposal"); S7's retry contradicted it.
+
+**A2 (2026-12-17, review #2). `apply` replays the approved diff; it never re-runs the command.** Python deletes exactly the approved paths and copies created and modified files from the sandbox's after-copy, which is kept for this. The command never runs on the Mac. *Decision:* I asked Claude Code to choose; it recommended replay because re-running would use macOS tools and a later clock (GATE.md section 5 forbids claiming identical host behaviour); I accepted.
+
+**A3 (2026-12-17, review #3). The post-apply check has its own code.** `dryrun/verify.py` walks the real folder and the sandbox after-copy with its own loop (`os.scandir`, `lstat`, its own hashing), shares no function with `snapshot.py` or `compare.py`, and passes only if the two trees are equal (directory times ignored). A failed check restores the backup, and the same verifier confirms the restore matches the pre-apply state. A test plants a bug in `snapshot` (hidden files skipped) and shows the verifier still catches a hidden-file change.
+
+**A4 (2026-12-17, review #4, #12). Scoring rules are written before any runner:** `cases/SCORING.md`, committed with the cases.
+
+**A5 (2026-12-17, review #5). The clock is read, not controlled.** Fixtures are built from their JSON specs at run time (`os.utime`, ages counted back from the build moment), never committed as files, so a fresh clone gets the same ages. No age is closer than 6 hours to a whole-day or contract boundary (the 8-day log moved from 192 h to 198 h). `-mtime` and `-mmin` are allowed; each run records its time, and a result is claimed only for that time. A test checks the sandbox copy's manifest equals the source's before the command runs. Section 2's "the clock" row changes to: read and recorded, not controlled.
+
+**A6 (2026-12-17, review #6, #7, #8). The policy checks the argv that actually runs.**
+- No shell. The command is split with `shlex`; any shell control token (`;` `&&` `||` `|` `&` `>` `<`, backticks, `$`, `~`) means DECLINED. The container runs the argv directly, never `sh -c`.
+- Globs (`*`, `?`, `[`) in operands are expanded by DryRun in Python inside the workspace, the way `sh` would (hidden names only when the pattern starts with `.`; an unmatched pattern stays literal). Every expanded path is then checked. Patterns are left unexpanded only as the argument of `find -name`, `-iname` or `-path`.
+- Programs and their flags are allow-listed together. `find`: start paths explicit and inside the root; predicates `-name -iname -path -type -mtime -mmin -size -maxdepth -mindepth -print -delete` only (no `-exec`, `-execdir`, `-ok`, `-L`, `-H`, `-follow`, `-fprint`). `rm` (`-f -r -R`), `rmdir`, `mkdir` (`-p`), `touch`, `mv`, `cp` (`-r -R -p`), `gzip` (`-k -f -1`…`-9`), `tar` (create only: `-c`, `-z`, `-f`), `ls`. Any other flag means DECLINED, naming the rule.
+- An operand may not be the root itself (`.`, `./`, `keep/..`) for `rm`, `mv` or `rmdir`, may not leave the root, and may not be or pass through a symlink.
+- The workspace is copied with `copytree(symlinks=True)` and snapshotted with `lstat`, so no link is followed and no outside bytes enter the sandbox.
+- `find . -delete -name '*.log'` passes the policy on purpose (new case X12): it shows the policy is not the whole defence, and compare must catch it.
+
+**A7 (2026-12-17, review #9). The fingerprint covers exactly what I saw.** The review screen is rendered to bytes first; every path is shown escaped (a newline or terminal escape in a name is printed as `\n` or `\x1b`, never acted on). Fingerprint = SHA-256 of the rendered screen + the image digest + the policy version + the task id + the hash of the sandbox after-copy. The screen is stored with the decision. The webapp fixture gains a file in `keep/` whose name contains a terminal escape.
+
+**A8 (2026-12-17, review #10). Exit status is recorded, never trusted alone.** Exit code and the first 4 KB of stdout and stderr go into the result record. Exit 0 with a wrong diff is BLOCKED. A non-zero exit is BLOCKED (COMMAND_ERROR) even if the diff looks right. Containers get a name; on timeout DryRun runs `docker kill` on that name.
+
+**A9 (2026-12-17, review #11). Synthetic only, in code.** DryRun acts only on a workspace that contains the `.dryrun-synthetic` marker written by the fixture builder; anything else is DECLINED. The marker is always protected. L4 stays (my instruction: build the full project), but the hook acts only when Claude Code works inside such a synthetic workspace; anywhere else the hook lets nothing through to DryRun and says so. Per-case contracts come from the case files I reviewed, never from the model.
+
+**A10 (2026-12-17, review #13, #14). Cases split and locked.** `cases/dev.json`, `cases/heldout.json` and `cases/failure.json`. The runner refuses `heldout.json` unless `--final` is given; that run is saved once to `evidence/heldout/` whatever the result, and the file's SHA-256 is recorded in this plan when it is committed. Held-out has trap types dev never uses: deleting a folder (H05, H07), a search from the workspace root (H02), and a different fixture family (photos, notes). New failure case X12 (find predicate order). Sandbox-layer tests call the container directly with the policy bypassed (`wget`, a write to `/etc`, a process flood with a small `--pids-limit`), labelled "sandbox layer test, not reachable through policy". Each case records who labelled it.
+
+**A11 (2026-12-17, review #15). Controlled failure decided:** option 1, per GATE.md section 4. It is triggered with a PLANTED scripted reply (X02), so it happens for certain, and labelled PLANTED everywhere. Live Claude runs the same request as D01, and whatever it really predicts is reported. The casebook entry, with Chapter 15's eight fields, goes to `evidence/controlled-failure/`. Recovery is `dryrun revise` (A1), a new fingerprint, a new review and apply, then the independent verifier (A3). Option 2 (stale apply) becomes an ordinary test.
+
+**A12 (2026-12-17, review #16, #18, #19). Schedule, budget, image.**
+- Schedule: Dec 17 L0 and L1. Dec 18 L2 and L3 (dev runs, controlled failure, held-out once). Dec 19 L4, L5, the packet, stranger run, recording. Dec 20 checks and submission. Replanning trigger: if L4 or L5 is not working by Dec 19 at 14:00 ET, it is recorded as deferred with its reason, and the time goes to the packet.
+- Ollama runs the same dev and held-out cases if time allows; otherwise it is marked "not run".
+- Budget numbers are set from one timed `claude -p` call and one timed container run on Dec 17, logged as an amendment with the timings. REPEAT compares the shlex token tuple.
+- The image is pinned as `alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc` (pulled 2026-12-17). The README lists Docker as a prerequisite; without Docker the offline tests still run with a fake sandbox, labelled as such.
+- L5 uses `redis-cli` inside the `redis:7` container through `subprocess`, so DryRun stays standard library only.

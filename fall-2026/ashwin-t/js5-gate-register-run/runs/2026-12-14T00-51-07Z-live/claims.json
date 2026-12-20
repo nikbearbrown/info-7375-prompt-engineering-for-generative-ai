@@ -1,0 +1,124 @@
+[
+ {
+  "claim_id": "count-klaviyo",
+  "kind": "count",
+  "posting_key": null,
+  "semantics": "counts of board-qualified ids in this run's list response versus memory",
+  "source": {
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "new": 7,
+   "not_observed": 12,
+   "observed": 126,
+   "still_listed": 119
+  }
+ },
+ {
+  "claim_id": "klaviyo-8041054003-listed",
+  "kind": "listed",
+  "posting_key": "greenhouse/klaviyo/8041054003",
+  "semantics": "the id was in the board's list response at this time",
+  "source": {
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "observed_in_list_utc": "2026-12-14T00:51:07Z"
+  }
+ },
+ {
+  "claim_id": "klaviyo-8041054003-new",
+  "kind": "new",
+  "posting_key": "greenhouse/klaviyo/8041054003",
+  "semantics": "absent from the memory baseline; not 'newly published'",
+  "source": {
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "memory_revision": 1,
+   "new_vs_memory": false
+  }
+ },
+ {
+  "claim_id": "klaviyo-8041054003-location",
+  "kind": "location",
+  "posting_key": "greenhouse/klaviyo/8041054003",
+  "semantics": "the structured location field",
+  "source": {
+   "field": "location.name",
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "location_name": "Boston, MA"
+  }
+ },
+ {
+  "claim_id": "klaviyo-8041054003-remote",
+  "kind": "remote",
+  "posting_key": "greenhouse/klaviyo/8041054003",
+  "semantics": "whether the location field says remote; the description is not read for this",
+  "source": {
+   "field": "location.name",
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "remote_in_location_field": false
+  }
+ },
+ {
+  "claim_id": "klaviyo-8041054003-pay",
+  "kind": "pay",
+  "posting_key": "greenhouse/klaviyo/8041054003",
+  "semantics": "pay ranges stated in the description text; none found means unknown, not unpaid",
+  "source": {
+   "field": "content",
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "ranges": [
+    {
+     "currency": "USD",
+     "max": 174000,
+     "min": 116000,
+     "unit": null
+    }
+   ]
+  }
+ },
+ {
+  "claim_id": "klaviyo-8041054003-sponsorship",
+  "kind": "sponsorship",
+  "posting_key": "greenhouse/klaviyo/8041054003",
+  "semantics": "employer wording only; what it means for Supriya needs human review",
+  "source": {
+   "field": "content",
+   "raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "sha256": "b95b287998bd0d36d8229ff8d09707ce31c3fb70b6e46003e07a595d3db509b2"
+  },
+  "value": {
+   "sentences": []
+  }
+ },
+ {
+  "claim_id": "count-hubspotjobs",
+  "kind": "count",
+  "posting_key": null,
+  "semantics": "counts of board-qualified ids in this run's list response versus memory",
+  "source": {
+   "raw": "raw/list__greenhouse__hubspotjobs__attempt-1.json",
+   "sha256": "11c1c677874138f1052bde31073b34763492d920e2f9db9611c25081e1a456da"
+  },
+  "value": {
+   "new": 11,
+   "not_observed": 23,
+   "observed": 51,
+   "still_listed": 40
+  }
+ }
+]

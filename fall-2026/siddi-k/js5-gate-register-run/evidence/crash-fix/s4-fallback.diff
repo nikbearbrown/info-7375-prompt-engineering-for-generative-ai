@@ -1,0 +1,46 @@
+diff --git a/fall-2026/siddi-k/js5-gate-register-run/js4/run.py b/fall-2026/siddi-k/js5-gate-register-run/js4/run.py
+index e0b927f9..c3ca8ca7 100644
+--- a/fall-2026/siddi-k/js5-gate-register-run/js4/run.py
++++ b/fall-2026/siddi-k/js5-gate-register-run/js4/run.py
+@@ -169,9 +169,22 @@ def s4(run: Run, d: dict, summary: dict, today: list[dict], day1: list[dict], a:
+        cfg: dict) -> dict:
+     today_by = {memory.key(p): p for p in today}
+     day1_by = {memory.key(p): p for p in day1}
++    # JS5 fix (Siddi approved 2026-12-13 after the day-3 run crashed on stripe:8421102): a remembered posting first
++    # seen on day 2 is in neither today's nor day 1's collection, so its lookup is built from the memory record.
++    mem_posts = jload(MEMORY)["postings"]
++    systems = {bx["board"]: bx["system"] for bx in summary["boards"]}
++
++    def posting(k):
++        p = today_by.get(k) or day1_by.get(k)
++        if p is None:
++            r = mem_posts[k]
++            p = {"board": r["board"], "id": r["id"], "system": systems[r["board"]], "title": r["title"],
++                 "location": {"name": r.get("location") or "", "country": None, "remote": None, "other": []}}
++        return p
++
+     complete = {bn for bn, x in d["boards"].items() if x["status"] == "diffed"}
+     on_list = {}
+-    for k in set(today_by) | set(day1_by):
++    for k in set(today_by) | set(day1_by) | set(mem_posts):
+         bn = k.split(":", 1)[0]
+         on_list[k] = (k in today_by) if bn in complete else None
+     new_keys = [k for bx in d["boards"].values() for k in bx.get("new", [])]
+@@ -179,7 +192,7 @@ def s4(run: Run, d: dict, summary: dict, today: list[dict], day1: list[dict], a:
+                     or (b or {}).get(k, {}).get("verdict") == "relevant"]
+     day1_kept = sorted(memory.key(p) for p in day1 if flt.evaluate(cfg, p)["verdict"] == "keep")
+     left = min(run.budgets["s4_lookups_max"], run.budgets["requests_per_run"] - summary["requests_used"])
+-    needs_request = lambda k: liveness.lookup_url((today_by.get(k) or day1_by[k])["system"], k.split(":")[0], k.split(":", 1)[1]) is not None  # noqa: E731
++    needs_request = lambda k: liveness.lookup_url(posting(k)["system"], k.split(":")[0], k.split(":", 1)[1]) is not None  # noqa: E731
+     first = list(dict.fromkeys(selected_new + day1_kept))
+     room = max(0, left - sum(1 for k in first if needs_request(k)))
+     not_listed = sorted(k for bn in ("stripe", "Canva") for k in d["boards"].get(bn, {}).get("not_listed", []))
+@@ -187,7 +200,7 @@ def s4(run: Run, d: dict, summary: dict, today: list[dict], day1: list[dict], a:
+     order = list(dict.fromkeys(first + sample))
+     roles = {k: [r for r, s in (("selected_new", selected_new), ("day1_kept", day1_kept), ("not_listed_sample", sample))
+                  if k in s] for k in order}
+-    recs = liveness.check([today_by.get(k) or day1_by[k] for k in order], on_list, run.dir,
++    recs = liveness.check([posting(k) for k in order], on_list, run.dir,
+                           liveness.Budget(left))
+     for r in recs:
+         r["roles"] = roles[r["key"]]

@@ -1,0 +1,101 @@
+{
+ "all_open": false,
+ "checked_at": "2026-12-12T18:17:01Z",
+ "requests": 7,
+ "results": {
+  "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f": {
+   "key": "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+   "list_only": true,
+   "outcome": "open",
+   "routes": {
+    "list": {
+     "in_list": true,
+     "status": 200,
+     "url": "https://api.ashbyhq.com/posting-api/job-board/ramp"
+    }
+   },
+   "why": "in the list, same title and location (list only)"
+  },
+  "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040": {
+   "key": "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040",
+   "list_only": true,
+   "outcome": "open",
+   "routes": {
+    "list": {
+     "in_list": true,
+     "status": 200,
+     "url": "https://api.ashbyhq.com/posting-api/job-board/ramp"
+    }
+   },
+   "why": "in the list, same title and location (list only)"
+  },
+  "greenhouse:figma:5552530004": {
+   "key": "greenhouse:figma:5552530004",
+   "list_only": false,
+   "outcome": "open",
+   "routes": {
+    "list": {
+     "in_list": true,
+     "status": 200,
+     "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs"
+    },
+    "posting": {
+     "status": 200,
+     "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5552530004"
+    }
+   },
+   "why": "answered 200, same id, same title and location, and in the list"
+  },
+  "greenhouse:figma:5691911004": {
+   "key": "greenhouse:figma:5691911004",
+   "list_only": false,
+   "outcome": "open",
+   "routes": {
+    "list": {
+     "in_list": true,
+     "status": 200,
+     "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs"
+    },
+    "posting": {
+     "status": 200,
+     "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5691911004"
+    }
+   },
+   "why": "answered 200, same id, same title and location, and in the list"
+  },
+  "greenhouse:figma:5802956004": {
+   "key": "greenhouse:figma:5802956004",
+   "list_only": false,
+   "outcome": "open",
+   "routes": {
+    "list": {
+     "in_list": true,
+     "status": 200,
+     "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs"
+    },
+    "posting": {
+     "status": 200,
+     "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5802956004"
+    }
+   },
+   "why": "answered 200, same id, same title and location, and in the list"
+  },
+  "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c": {
+   "key": "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c",
+   "list_only": false,
+   "outcome": "closed",
+   "routes": {
+    "list": {
+     "in_list": false,
+     "status": 200,
+     "url": "https://api.lever.co/v0/postings/spotify?mode=json"
+    },
+    "posting": {
+     "status": 404,
+     "url": "https://api.lever.co/v0/postings/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c"
+    }
+   },
+   "why": "the posting URL answered 404 and the list does not have it (https://api.lever.co/v0/postings/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c)"
+  }
+ }
+}

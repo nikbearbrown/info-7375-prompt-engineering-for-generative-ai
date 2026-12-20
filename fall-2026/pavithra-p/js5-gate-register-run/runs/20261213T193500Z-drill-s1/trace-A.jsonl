@@ -1,0 +1,16 @@
+{"t": 0.004, "watcher": "A", "step": "S1", "decision": "read memory version 1", "version": 1}
+{"t": 0.026, "watcher": "A", "step": "S2", "action": "REPLAY evidence/raw/20261125T204144Z-greenhouse-pinterest-a1.json", "board": "greenhouse:pinterest", "jobs": 167, "decision": "checked (REPLAY)"}
+{"t": 0.043, "watcher": "A", "step": "S2", "action": "REPLAY evidence/raw/20261125T204144Z-greenhouse-figma-a1.json", "board": "greenhouse:figma", "jobs": 143, "decision": "checked (REPLAY)"}
+{"t": 0.043, "watcher": "A", "step": "S3", "board": "greenhouse:pinterest", "new": 0, "still_listed": 167, "missing": 0}
+{"t": 0.316, "watcher": "A", "step": "S3", "board": "greenhouse:figma", "new": 0, "still_listed": 143, "missing": 0}
+{"t": 0.555, "watcher": "A", "step": "S4", "shortlist": [{"key": "greenhouse:figma:5691911004", "score": 6}, {"key": "greenhouse:pinterest:7838591", "score": 6}, {"key": "greenhouse:figma:5552530004", "score": 5}, {"key": "greenhouse:figma:5802956004", "score": 5}], "kept": 5}
+{"t": 0.672, "watcher": "A", "step": "S6", "posting": "greenhouse:figma:5691911004", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.672, "watcher": "A", "step": "S7", "posting": "greenhouse:figma:5691911004", "results": {"listed": "supported"}}
+{"t": 0.672, "watcher": "A", "step": "S6", "posting": "greenhouse:pinterest:7838591", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.672, "watcher": "A", "step": "S7", "posting": "greenhouse:pinterest:7838591", "results": {"listed": "supported"}}
+{"t": 0.672, "watcher": "A", "step": "S6", "posting": "greenhouse:figma:5552530004", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.673, "watcher": "A", "step": "S7", "posting": "greenhouse:figma:5552530004", "results": {"listed": "supported"}}
+{"t": 0.673, "watcher": "A", "step": "S6", "posting": "greenhouse:figma:5802956004", "result": "not asked", "reused": null, "reason": "REPLAY run without Claude"}
+{"t": 0.673, "watcher": "A", "step": "S7", "posting": "greenhouse:figma:5802956004", "results": {"listed": "supported"}}
+{"t": 0.684, "watcher": "A", "step": "S8", "decision": "write rejected: version 2 exists (state.v2.json)", "version_read": 1}
+{"t": 0.7, "watcher": "A", "step": "S8", "decision": "re-read version 2, re-applied only my own changes, wrote version 3", "version_written": 3, "sha256": "43c33650113090d44a95d9a2db1c995d56247c4740b78ae4da31c3d5c7de594c"}

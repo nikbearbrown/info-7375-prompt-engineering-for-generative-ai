@@ -1,0 +1,184 @@
+{
+  "links": [
+    {
+      "doc": "packet/01-brief.md",
+      "text": "Candidate rules come from the persona's profile",
+      "target": "data/profile.example.yml",
+      "must_contain": "needs_sponsorship: true"
+    },
+    {
+      "doc": "packet/01-brief.md",
+      "text": "What the gate does not prove",
+      "target": "APPROVAL.md",
+      "must_contain": "What this gate does not prove"
+    },
+    {
+      "doc": "packet/01-brief.md",
+      "text": "The decision",
+      "target": "DECISION.md",
+      "must_contain": "Decision: NARROW"
+    },
+    {
+      "doc": "packet/02-data-boundary.md",
+      "text": "Data inventory, generated from the files",
+      "target": "REGISTER.md",
+      "must_contain": "## 1. Data"
+    },
+    {
+      "doc": "packet/02-data-boundary.md",
+      "text": "The never-list",
+      "target": "REGISTER.md",
+      "must_contain": "The agent may never"
+    },
+    {
+      "doc": "packet/02-data-boundary.md",
+      "text": "The allow-list in code",
+      "target": "agent/policy.py",
+      "must_contain": "ALLOWED_HOSTS"
+    },
+    {
+      "doc": "packet/03-action-surface-map.md",
+      "text": "Only GET is allowed",
+      "target": "agent/policy.py",
+      "must_contain": "ALLOWED_METHODS = frozenset({\"GET\"})"
+    },
+    {
+      "doc": "packet/03-action-surface-map.md",
+      "text": "Approval needs the fingerprint prefix",
+      "target": "js5/approve.py",
+      "must_contain": "--confirm"
+    },
+    {
+      "doc": "packet/03-action-surface-map.md",
+      "text": "No apply, email, message or login",
+      "target": "REGISTER.md",
+      "must_contain": "Apply to a job, email, message, or log in"
+    },
+    {
+      "doc": "packet/04-plan.md",
+      "text": "JS4 plan, earlier work",
+      "target": "PLAN.md",
+      "must_contain": "Compare with memory"
+    },
+    {
+      "doc": "packet/04-plan.md",
+      "text": "JS5 interpretations fixed before code",
+      "target": "APPROVAL.md",
+      "must_contain": "Interpretations fixed before code"
+    },
+    {
+      "doc": "packet/04-plan.md",
+      "text": "Build prompt for the independent verifier",
+      "target": "prompts/js5-build-gate.md",
+      "must_contain": "INDEPENDENT verifier"
+    },
+    {
+      "doc": "packet/05-gates.md",
+      "text": "The gate",
+      "target": "js5/gate.py",
+      "must_contain": "def check_approval"
+    },
+    {
+      "doc": "packet/05-gates.md",
+      "text": "The independent verifier",
+      "target": "checks/verify_approval.py",
+      "must_contain": "def verify"
+    },
+    {
+      "doc": "packet/05-gates.md",
+      "text": "Over-budget items can only be deferred (test)",
+      "target": "tests/test_js5_gate.py",
+      "must_contain": "test_t7_items_past_budget_are_defer_and_cannot_be_approved"
+    },
+    {
+      "doc": "packet/05-gates.md",
+      "text": "Pause stops the verifier too",
+      "target": "evidence/js5/pause-check-verifier.txt",
+      "must_contain": "predicate 5: FAIL"
+    },
+    {
+      "doc": "packet/05-gates.md",
+      "text": "Known gaps after the audit",
+      "target": "APPROVAL.md",
+      "must_contain": "Gaps found by the audit"
+    },
+    {
+      "doc": "packet/06-premortem.md",
+      "text": "Controlled-failure prediction",
+      "target": "evidence/js5/controlled-failure/PREDICTION.md",
+      "must_contain": "## Predicted result"
+    },
+    {
+      "doc": "packet/06-premortem.md",
+      "text": "Prediction vs what happened",
+      "target": "evidence/js5/controlled-failure/RESULT.md",
+      "must_contain": "Prediction vs observed"
+    },
+    {
+      "doc": "packet/06-premortem.md",
+      "text": "Audit prediction",
+      "target": "evidence/js5/audit/PREDICTION.md",
+      "must_contain": "I predict the reviewer's most serious finding"
+    },
+    {
+      "doc": "packet/07-evidence.md",
+      "text": "Claim-to-evidence graph",
+      "target": "CLAIMS.md",
+      "must_contain": "## Orphan claim removed"
+    },
+    {
+      "doc": "packet/07-evidence.md",
+      "text": "Claim check after the audit",
+      "target": "evidence/js5/claims-check-after-audit.txt",
+      "must_contain": "unsupported claims still in the report: 0"
+    },
+    {
+      "doc": "packet/07-evidence.md",
+      "text": "JS4 evidence, earlier work: fresh is not true",
+      "target": "EVIDENCE.md",
+      "must_contain": "Fresh is not true"
+    },
+    {
+      "doc": "packet/07-evidence.md",
+      "text": "Evaluation run with skip rate",
+      "target": "evidence/js5/eval-run-20261213T214544Z.txt",
+      "must_contain": "skip rate: 17/17 = 100.0%"
+    },
+    {
+      "doc": "packet/08-artifact.md",
+      "text": "Filter result on the real Dec 6 board",
+      "target": "evidence/js5/board-scores-20261206.txt",
+      "must_contain": "KEPT: 7 of 160"
+    },
+    {
+      "doc": "packet/08-artifact.md",
+      "text": "Evaluation set with my fit labels",
+      "target": "eval/EVAL_SET.json",
+      "must_contain": "rithika_read_fit"
+    },
+    {
+      "doc": "packet/08-artifact.md",
+      "text": "Controlled failure, SIMULATED data",
+      "target": "evidence/js5/controlled-failure/RUN2-20261213T215346Z.txt",
+      "must_contain": "failed predicates=[2, 7]"
+    },
+    {
+      "doc": "packet/09-audit-note.md",
+      "text": "Audit note and Gap Account",
+      "target": "AUDIT.md",
+      "must_contain": "## 6. Gap Account"
+    },
+    {
+      "doc": "packet/09-audit-note.md",
+      "text": "Reviewer output, exactly as received",
+      "target": "evidence/js5/audit/review-claude-code-20261213T220933Z.md",
+      "must_contain": "I found 8 problems"
+    },
+    {
+      "doc": "packet/10-transfer-reflection.md",
+      "text": "Decision and transfer",
+      "target": "DECISION.md",
+      "must_contain": "## Transfer"
+    }
+  ]
+}

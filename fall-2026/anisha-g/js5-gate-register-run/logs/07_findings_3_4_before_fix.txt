@@ -1,0 +1,8 @@
+# 2026-12-14 03:41 IST: tests for review findings #3 and #4 (my choice C), BEFORE the fix
+$ python3 -m unittest tests.test_claimcheck
+ERROR: test_3_record_older_than_2_hours_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_3_record_older_than_2_hours_CONTRADICTED)
+ERROR: test_4_claim_with_a_different_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_with_a_different_time_CONTRADICTED)
+ERROR: test_4_claim_without_a_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_without_a_time_CONTRADICTED)
+ERROR: test_fresh_record_with_its_time_SUPPORTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_fresh_record_with_its_time_SUPPORTED)
+Ran 4 tests in 0.011s
+FAILED (errors=4)

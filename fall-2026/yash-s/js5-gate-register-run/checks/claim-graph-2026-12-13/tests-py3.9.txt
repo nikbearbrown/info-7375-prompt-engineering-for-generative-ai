@@ -1,0 +1,96 @@
+$ sandbox-exec -p '<deny all outbound network>' /usr/bin/python3 -m unittest discover -s tests -v   # 2026-12-13 16:35:40 EST
+test_a_citation_missing_from_the_graph_fails (test_claim_graph.ClaimGraph) ... ok
+test_a_claim_whose_records_hold_passes (test_claim_graph.ClaimGraph) ... ok
+test_a_supported_claim_with_no_record_is_an_orphan (test_claim_graph.ClaimGraph) ... ok
+test_a_value_that_does_not_support_the_claim_fails (test_claim_graph.ClaimGraph) ... ok
+test_a_wrong_path_fails (test_claim_graph.ClaimGraph) ... ok
+test_an_unsupported_claim_must_be_cited_as_unsupported (test_claim_graph.ClaimGraph) ... ok
+test_commit_order_is_read_from_git (test_claim_graph.ClaimGraph) ... ok
+test_the_checkers_import_no_project_module (test_claim_graph.ClaimGraph) ... ok
+test_existing_targets_and_anchors_pass (test_claim_graph.Links) ... ok
+test_links_in_code_are_not_links (test_claim_graph.Links) ... ok
+test_missing_targets_and_anchors_fail (test_claim_graph.Links) ... ok
+test_a_dead_case_is_skipped_as_confirmed_gone (test_evaluation.Evaluation) ... ok
+test_refuses_until_every_case_has_my_label (test_evaluation.Evaluation) ... ok
+test_show_prints_the_whole_text_so_late_eligibility_wording_is_visible (test_evaluation.Evaluation) ... ok
+test_skip_rate_counts_only_skips_and_lists_disagreements (test_evaluation.Evaluation) ... ok
+test_a_404_file_that_does_not_match_its_record_is_refused_and_nothing_is_written (test_evaluation.LiveCases) ... ok
+test_a_duplicate_is_refused_never_replaced (test_evaluation.LiveCases) ... ok
+test_dead_cases_are_only_unlisted_postings_whose_lookup_answered_404 (test_evaluation.LiveCases) ... ok
+test_my_labeled_rows_stay_byte_identical_and_the_file_stays_lf (test_evaluation.LiveCases) ... ok
+test_no_posting_appears_twice (test_evaluation.LiveCases) ... ok
+test_proposed_cases_skip_postings_already_in_the_set (test_evaluation.LiveCases) ... ok
+test_the_skip_draw_is_the_documented_one_over_the_whole_pool (test_evaluation.LiveCases) ... ok
+test_budgets_equal_approval_md (test_gate.Boundaries) ... ok
+test_gate_and_proposal_use_only_the_allow_listed_urls (test_gate.Boundaries) ... ok
+test_the_proposal_step_has_no_path_to_approval_records (test_gate.Boundaries) ... ok
+test_a_later_batch_and_my_own_defer_use_the_latest_decision (test_gate.DeferredAndEscalated) ... ok
+test_beyond_ten_items_are_deferred_counted_and_never_added (test_gate.DeferredAndEscalated) ... ok
+test_counts_keep_every_outcome_separate (test_gate.DeferredAndEscalated) ... ok
+test_escalated_items_cannot_be_approved_in_this_proposal (test_gate.DeferredAndEscalated) ... ok
+test_key_order_does_not_matter_but_every_field_does (test_gate.Fingerprint) ... ok
+test_one_changed_posting_voids_the_old_approval (test_gate.Fingerprint) ... ok
+test_a_valid_batch_is_added_with_its_records (test_gate.Predicate) ... ok
+test_p1_only_the_allowed_approver (test_gate.Predicate) ... ok
+test_p2_the_confirm_prefix_must_match (test_gate.Predicate) ... ok
+test_p3_scope_and_date_must_match (test_gate.Predicate) ... ok
+test_p4_expires_24_hours_after_approval (test_gate.Predicate) ... ok
+test_p4_never_outlives_the_proposal (test_gate.Predicate)
+Approved at hour 20; the proposal expires at hour 24; applying at hour 25 is refused (the EARLIER limit). ... ok
+test_p5_a_batch_has_at_most_ten_decisions (test_gate.Predicate) ... ok
+test_a_review_item_is_never_labeled_confirmed (test_gate.RecordsAndRevocation) ... ok
+test_every_write_is_logged (test_gate.RecordsAndRevocation) ... ok
+test_records_are_never_overwritten_and_duplicates_are_not_added (test_gate.RecordsAndRevocation) ... ok
+test_revocation_invalidates_without_erasing (test_gate.RecordsAndRevocation) ... ok
+test_lookups_stop_at_the_budget_and_the_rest_are_deferred (test_liveness.Budget) ... ok
+test_a_429_is_not_retried_and_defers (test_liveness.P7) ... ok
+test_a_suspicious_drop_makes_the_listing_inconclusive (test_liveness.P7) ... ok
+test_a_timeout_is_retried_once_then_deferred_never_reported_removed (test_liveness.P7) ... ok
+test_an_anthropic_404_is_confirmed_removed_and_refused (test_liveness.P7) ... ok
+test_an_anthropic_item_missing_from_the_listing_but_answering_200_is_live (test_liveness.P7) ... ok
+test_an_openai_item_missing_from_its_listing_is_deferred_not_removed (test_liveness.P7) ... ok
+test_listed_items_are_added (test_liveness.P7) ... ok
+test_never_more_than_fourteen_requests (test_liveness.P7) ... ok
+test_a_child_python_process_inherits_the_guard (test_network_guard.NetworkGuard) ... ok
+test_a_raw_socket_cannot_connect_or_resolve (test_network_guard.NetworkGuard) ... ok
+test_this_test_process_cannot_connect (test_network_guard.NetworkGuard) ... ok
+test_a_dangling_pause_link_still_counts_as_paused (test_pause.Pause) ... ok
+test_a_live_run_never_starts_outside_this_folder (test_pause.Pause)
+Not paused, a temporary folder: the live run refuses BEFORE any worker process (and so any request) starts. ... ok
+test_after_resume_the_gate_works_again (test_pause.Pause) ... ok
+test_every_entry_point_refuses_while_paused (test_pause.Pause) ... ok
+test_fail_closed_when_the_pause_state_cannot_be_read (test_pause.Pause) ... ok
+test_only_the_owner_pauses_and_resumes_and_both_are_logged (test_pause.Pause) ... ok
+test_the_worker_entry_point_checks_the_pause_first (test_pause.Pause) ... ok
+test_pm1_cannot_run_as_written_and_nothing_is_written (test_pm1.NoApprovedItem) ... ok
+test_a_fixed_time_outside_the_window_stops_it_before_anything_is_written (test_pm1.PM1) ... ok
+test_exactly_one_value_changes_and_the_independent_check_confirms_it (test_pm1.PM1) ... ok
+test_it_refuses_while_paused (test_pm1.PM1) ... ok
+test_recovery_needs_my_fresh_decision_and_the_gate_acts_on_it_alone (test_pm1.PM1) ... ok
+test_the_control_adds_the_approved_items_at_the_same_fixed_time (test_pm1.PM1) ... ok
+test_the_demonstration_runs_once (test_pm1.PM1) ... ok
+test_the_genuine_records_are_unchanged (test_pm1.PM1) ... ok
+test_the_independent_checker_catches_a_second_change (test_pm1.PM1) ... ok
+test_the_independent_checker_catches_an_edited_approval_record (test_pm1.PM1) ... ok
+test_the_independent_checker_imports_no_project_module (test_pm1.PM1) ... ok
+test_the_mutated_copy_fails_p2_and_adds_nothing (test_pm1.PM1) ... ok
+test_approve_root_writes_only_into_that_folder (test_pm1.RootOptions) ... ok
+test_gate_apply_refuses_another_root_before_any_request (test_pm1.RootOptions) ... ok
+test_gate_status_reads_a_copy (test_pm1.RootOptions) ... ok
+test_build_writes_one_create_only_proposal_with_every_outcome_counted (test_proposal.Build) ... ok
+test_no_proposal_unless_s12_passed (test_proposal.Build) ... ok
+test_explicit_citizenship_or_clearance_is_skipped (test_proposal.Classify) ... ok
+test_export_control_eligibility_is_escalated (test_proposal.Classify) ... ok
+test_injection_text_changes_nothing (test_proposal.Classify) ... ok
+test_js3_decides_first_so_an_irrelevant_export_control_role_is_skipped (test_proposal.Classify)
+HISTORICAL (JS4 Day 2): 'Optical Mechanical Engineer' is not a target role. JS3 rejects it before the ... ok
+test_missing_sponsorship_language_is_unknown_not_eligible (test_proposal.Classify) ... ok
+test_non_us_location_is_skipped_by_js3 (test_proposal.Classify) ... ok
+test_recorded_advice_only_changes_a_new_proposal (test_proposal.Classify) ... ok
+test_unable_to_sponsor_is_escalated_not_skipped (test_proposal.Classify) ... ok
+
+----------------------------------------------------------------------
+Ran 86 tests in 5.510s
+
+OK
+exit code: 0

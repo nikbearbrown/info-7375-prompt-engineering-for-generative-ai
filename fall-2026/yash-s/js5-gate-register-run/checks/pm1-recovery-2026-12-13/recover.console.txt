@@ -1,0 +1,15 @@
+$ PYTHONDONTWRITEBYTECODE=1 sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' /opt/anaconda3/bin/python3 -B pm1_demo.py recover   # 2026-12-13 15:39:41 EST, run once
+SYNTHETIC demonstration of PM1 on copies (packet/pre-mortem.md; the prediction was committed in ca35be66, before any trigger): recovery, after my fresh decision
+mutated: gate at 2026-12-13T20:39:41Z, fingerprint 7028a424a17f…, 0 SYNTHETIC request(s), shortlist version 0, files written []
+  anthropic:4613568008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:4952051008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5364804008                           refused   my decision in approval 2: refuse
+  anthropic:5424111008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5438030008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5458420008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c    refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  openai:9d4d2727-27f3-4a63-857c-a96466130645    refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  openai:edfaa3d2-3434-4e51-af74-3945d63ad871    refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+  anthropic:5224564008                           refused   P2: fingerprint mismatch (the proposal is not the version that was approved)
+genuine records unchanged: True (6 files)
+exit code: 0

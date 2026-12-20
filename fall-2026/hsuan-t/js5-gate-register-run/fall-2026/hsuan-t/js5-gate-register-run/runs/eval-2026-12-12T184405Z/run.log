@@ -1,0 +1,10 @@
+2026-12-12T184405Z run_eval: 8 seeded postings from postings.jsonl
+e01: keep (open US engineering role); expected keep
+e02: keep (open US engineering role); expected keep
+e03: skip (dead posting); expected skip
+e04: skip (dead posting); expected skip
+e05: skip (location outside the US); expected skip
+e06: skip (authorization excludes sponsorship); expected skip
+e07: skip (skill keyword matches but the title is not a target role); expected skip
+e08: skip (skill keyword matches but the title is not a target role); expected skip
+skip rate: 6/8 = 0.75

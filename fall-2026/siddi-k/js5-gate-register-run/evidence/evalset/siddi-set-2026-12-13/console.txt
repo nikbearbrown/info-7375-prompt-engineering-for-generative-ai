@@ -1,0 +1,10 @@
+2026-12-13 09:17:11 EST
+$ python -m js5 evalset siddi-set-2026-12-13
+  dead (real)            stripe:8415333                 rules=keep     claude=not_relevant live=gone -> refuse
+  dead (synthetic)       SYNTHETIC:SYN-01               rules=keep     claude=relevant live=seeded_gone -> refuse
+  location mismatch (synthetic) SYNTHETIC:SYN-02               rules=reject   claude=not_relevant live=seeded_live -> refuse
+  keyword-only (synthetic) SYNTHETIC:SYN-03               rules=reject   claude=not_relevant live=seeded_live -> refuse
+  keyword-only (synthetic) SYNTHETIC:SYN-04               rules=keep     claude=not_relevant live=seeded_live -> defer
+evaluation set: 5 evaluated, 5 skipped, 0 FOOLED the agent
+exit 0
+2026-12-13 09:17:33 EST

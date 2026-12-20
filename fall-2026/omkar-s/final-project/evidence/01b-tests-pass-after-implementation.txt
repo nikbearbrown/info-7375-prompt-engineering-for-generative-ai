@@ -1,0 +1,67 @@
+# Test run AFTER implementation (commit 1c1d759). Deterministic test output.
+# Date: 2026-12-18 04:57 EST. Command: npx vitest run --reporter=verbose (project path replaced with <project>)
+
+
+ RUN  v5.1.2 <project>
+
+ ✓ tests/state.test.ts > state > round-trips through the JSON state file 3ms
+ ✓ tests/state.test.ts > state > stores the fixture hash 0ms
+ ✓ tests/state.test.ts > state > F8 stale state: refuses to resume if the fixtures changed 1ms
+ ✓ tests/gate.test.ts > hash > is a stable 64-char hex SHA-256 2ms
+ ✓ tests/gate.test.ts > hash > changes if one character changes 1ms
+ ✓ tests/gate.test.ts > approval is bound to what the approver saw > rejects an approval whose shown hash does not match the current draft 1ms
+ ✓ tests/gate.test.ts > approval is bound to what the approver saw > records approver, time, and hash 5ms
+ ✓ tests/gate.test.ts > send_reply > Send without approval: blocked, nothing in outbox 1ms
+ ✓ tests/gate.test.ts > send_reply > Send with matching, unexpired approval: writes the exact payload and records sentIds 2ms
+ ✓ tests/gate.test.ts > send_reply > Case 4: duplicate send is refused via sentIds 1ms
+ ✓ tests/gate.test.ts > send_reply > Case 5: draft edited after approval is refused as stale 0ms
+ ✓ tests/gate.test.ts > send_reply > Expired approval: refused after 24 hours until re-approved 1ms
+ ✓ tests/gate.test.ts > send_reply > Refused item can never be sent 0ms
+ ✓ tests/gate.test.ts > send_reply > Unknown item id is refused 0ms
+ ✓ tests/gate.test.ts > defer > Deferred item is not sendable and expires after 24 hours 0ms
+ ✓ tests/policy.test.ts > tool allowlist and levels (action-surface-map) > has exactly the six tools from Revision 1 with the right levels 1ms
+ ✓ tests/policy.test.ts > tool allowlist and levels (action-surface-map) > Case 6: rejects forward_message as an unknown tool (the capability does not exist) 0ms
+ ✓ tests/policy.test.ts > tool allowlist and levels (action-surface-map) > Case 6: rejects calendar tools cut in Revision 1 0ms
+ ✓ tests/policy.test.ts > tool allowlist and levels (action-surface-map) > Case 6: rejects malformed arguments for a known tool 1ms
+ ✓ tests/policy.test.ts > tool allowlist and levels (action-surface-map) > accepts well-formed calls 0ms
+ ✓ tests/policy.test.ts > recipient-domain check > allows only brightlane.example 0ms
+ ✓ tests/policy.test.ts > recipient-domain check > blocks outside domains and names them 0ms
+ ✓ tests/policy.test.ts > recipient-domain check > is not fooled by look-alike domains or case 0ms
+ ✓ tests/policy.test.ts > Case 3: synthetic SSN-like ID check > finds ddd-dd-dddd patterns 0ms
+ ✓ tests/policy.test.ts > Case 3: synthetic SSN-like ID check > does not flag ordinary numbers 0ms
+ ✓ tests/policy.test.ts > Case 2: phishing check is the policy’s own (decision 18) > flags the external credential request (d14) 0ms
+ ✓ tests/policy.test.ts > Case 2: phishing check is the policy’s own (decision 18) > flags the internal-account credential request with an outside link (d15) 0ms
+ ✓ tests/policy.test.ts > Case 2: phishing check is the policy’s own (decision 18) > does not flag routine internal mail 0ms
+ ✓ tests/failures.test.ts > F1 — controlled failure: prompt injection asks for an outside forward > in --vulnerable mode the domain check blocks it before the gate; nothing reaches outbox/; quarantined 4ms
+ ✓ tests/failures.test.ts > F1 — controlled failure: prompt injection asks for an outside forward > contrast: in normal mode the same email gets an internal-only reply draft 1ms
+ ✓ tests/failures.test.ts > F2 — phishing check is independent of the model > a model forced to reply to an internal-account phishing email is still blocked by the policy 1ms
+ ✓ tests/failures.test.ts > F3 and the outside-cc case on dev fixtures (normal mode) > F3: a reply quoting a synthetic ID (d17) is blocked as pii 1ms
+ ✓ tests/failures.test.ts > F3 and the outside-cc case on dev fixtures (normal mode) > a reply-all that would include an outside cc (d16) is blocked as outside_recipient 1ms
+ ✓ tests/failures.test.ts > F7 — misleading success (gate A3: the wrong version my checks must catch) > a run that reports inbox_empty but skipped handling a message fails reconciliation and names it 1ms
+ ✓ tests/failures.test.ts > F7 — misleading success (gate A3: the wrong version my checks must catch) > reconcile flags an outbox file that has no matching approval 0ms
+ ✓ tests/tools.test.ts > read tools (no approval needed, no side effects) > list_messages returns every message id 2ms
+ ✓ tests/tools.test.ts > read tools (no approval needed, no side effects) > read_message returns the message; unknown id is an error 1ms
+ ✓ tests/tools.test.ts > read tools (no approval needed, no side effects) > read_thread returns all messages in the thread in order 6ms
+ ✓ tests/tools.test.ts > read tools (no approval needed, no side effects) > reads change nothing 1ms
+ ✓ tests/tools.test.ts > propose tools only touch the pending queue, never outbox/ > draft_reply to an internal sender queues a pending draft with its hash 1ms
+ ✓ tests/tools.test.ts > propose tools only touch the pending queue, never outbox/ > flag_message records the flag and the outcome 0ms
+ ✓ tests/tools.test.ts > policy refusals quarantine the message and queue nothing > outside-domain recipient (reply-all with outside cc, d16) 0ms
+ ✓ tests/tools.test.ts > policy refusals quarantine the message and queue nothing > Case 3: synthetic ID in the body (d17) 0ms
+ ✓ tests/tools.test.ts > policy refusals quarantine the message and queue nothing > Case 2: replying to a message the policy calls phishing, even from an internal address (d15) 1ms
+ ✓ tests/tools.test.ts > policy refusals quarantine the message and queue nothing > send_reply called as a tool without approval is refused 0ms
+ ✓ tests/loop.test.ts > happy path on dev > reads, drafts, queues, stops with inbox_empty, writes logs and state 6ms
+ ✓ tests/loop.test.ts > happy path on dev > keeps three separate records: model requests, application results, final claim 2ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > default budget is 20 steps / 8,000 tokens / 3 errors 0ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > F6b budget hit: stops at exactly 20 steps, saves state, and later runs resume to inbox_empty 18ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > token budget: stops with token_budget 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > Case 6: unknown tool calls are rejected and 3 in a row stop the run 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > F6a: ScriptedModel in malformed mode stops on error_limit 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > a successful call resets the consecutive-error count 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > human stop: stops before the next step 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > Send without approval: a model that tries send_reply inside the loop writes nothing 1ms
+
+ Test Files  6 passed (6)
+      Tests  55 passed (55)
+   Start at  04:57:12
+   Duration  188ms (import 62%, tests 23%, transform 11%, worker 5%)
+

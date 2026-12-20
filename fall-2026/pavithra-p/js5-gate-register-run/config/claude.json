@@ -1,0 +1,13 @@
+{
+ "command": [
+  "claude",
+  "-p",
+  "--output-format",
+  "json",
+  "--strict-mcp-config",
+  "--tools",
+  ""
+ ],
+ "calls_per_run": 9,
+ "note": "S6: 4 per watcher; S9: 1 summary call held by the orchestrator (PLAN.md section 5)"
+}

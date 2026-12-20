@@ -1,0 +1,15 @@
+# SEEDED: a copy of the real proposal and my real decision; one posting's location changed in the copy
+$ python3 -m js5.gate status x --proposal gate-evidence/one-posting-changed/proposal.json
+fingerprint now 5e89f58eef643f3bded0706952fc75b63343c012c11accab13757df7d8e8586e (stored f7fa1cc0f5c7810c9b9fb0a288077bb108afb1926e1dbd3c14d6c1bda38d8d03); expires 2026-12-15T00:51:22+00:00; paused False
+decision decision-f7fa1cc0f5c7.json: bound to f7fa1cc0f5c7810c, {'approve': 3, 'refuse': 0, 'defer': 0, 'escalate': 7}
+$ python3 -m js5.gate apply x --proposal gate-evidence/one-posting-changed/proposal.json --recheck 2026-12-14T012158Z
+FAIL A2  decision bound to f7fa1cc0f5c7810c; proposal now 5e89f58eef643f3b; stored f7fa1cc0f5c7810c
+PASS A3  now 2026-12-14T01:22:11+00:00, expires 2026-12-15T00:51:22+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A5  10 items, 10 decided, by Varnika M, terminal True
+PASS A6  approved items with an escalation flag: none
+PASS A7  re-check run 2026-12-14T012158Z (live, started 2026-12-14T01:21:58+00:00; decided 2026-12-14T01:12:37+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False
+apply: REFUSED, nothing written
+exit 1

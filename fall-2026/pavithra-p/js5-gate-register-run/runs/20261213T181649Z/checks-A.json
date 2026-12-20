@@ -1,0 +1,454 @@
+[
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "posting lookup",
+    "reason": "the posting's own URL answered 200 with the same id (https://boards-api.greenhouse.io/v1/boards/figma/jobs/5691911004?pay_transparency=true)",
+    "result": "supported"
+   },
+   "location": {
+    "check": "C3-loc",
+    "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+    "result": "supported"
+   },
+   "pay": {
+    "check": "C5",
+    "reason": "matches the board's pay_input_ranges: 153000 to 376000 USD per year",
+    "result": "supported",
+    "structured": [
+     {
+      "currency": "USD",
+      "field": "pay_input_ranges",
+      "max": 376000.0,
+      "min": 153000.0,
+      "period": "year"
+     }
+    ]
+   },
+   "remote": {
+    "check": "C3",
+    "fields": "Greenhouse has no workplace field",
+    "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+    "result": "cannot tell"
+   },
+   "sponsorship": {
+    "check": "C4",
+    "false_friends": [],
+    "reason": "the fixed phrase lists read the text as not stated",
+    "result": "supported",
+    "sentence": "",
+    "text_says": "not stated"
+   },
+   "work_authorization": {
+    "check": "C4-auth",
+    "reason": "the text has no work-authorization phrase",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:23Z",
+   "envelope": "claude/greenhouse_figma_5691911004.envelope.json",
+   "fields": {
+    "location": {
+     "check": "C3-loc",
+     "method": "Claude claim (2026-12-05T23:18:23Z), checked by C3-loc",
+     "quote": "Location: San Francisco, CA • New York, NY • United States",
+     "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+     "result": "supported",
+     "value": "San Francisco, CA; New York, NY; United States"
+    },
+    "pay": {
+     "check": "C5",
+     "method": "Claude claim (2026-12-05T23:18:23Z), checked by C5",
+     "quote": "Annual Base Salary Range: $153,000 — $376,000 USD",
+     "reason": "matches the board's pay_input_ranges: 153000 to 376000 USD per year",
+     "result": "supported",
+     "value": {
+      "currency": "USD",
+      "max": 376000,
+      "min": 153000,
+      "period": "year"
+     }
+    },
+    "remote": {
+     "check": "C3",
+     "method": "Claude claim (2026-12-05T23:18:23Z), checked by C3",
+     "quote": "This is a full-time role that can be held from one of our US hubs or remotely in the United States.",
+     "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+     "result": "cannot tell",
+     "value": "remote"
+    },
+    "sponsorship": {
+     "check": "C4",
+     "method": "Claude claim (2026-12-05T23:18:23Z), checked by C4",
+     "quote": "",
+     "reason": "the fixed phrase lists read the text as not stated",
+     "result": "supported",
+     "value": "not stated"
+    },
+    "work_authorization": {
+     "check": "C4-auth",
+     "method": "Claude claim (2026-12-05T23:18:23Z), checked by C4-auth",
+     "quote": "",
+     "reason": "the text has no work-authorization phrase",
+     "result": "supported",
+     "value": "not stated"
+    }
+   },
+   "prompt_sha256": "668a0f15429bd4f4f61da8bcc5f2a4bf5e99627c76c7e75d5f47caf75050bddf",
+   "result": "asked",
+   "reused": true
+  },
+  "posting": "greenhouse:figma:5691911004",
+  "score": 6,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "pay_input_ranges",
+     "max": 376000.0,
+     "min": 153000.0,
+     "period": "year"
+    }
+   ],
+   "workplace": "Greenhouse has no workplace field"
+  },
+  "title": "Software Engineer - Full Stack",
+  "url": "https://boards.greenhouse.io/figma/jobs/5691911004?gh_jid=5691911004"
+ },
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "posting lookup",
+    "reason": "the posting's own URL answered 200 with the same id (https://boards-api.greenhouse.io/v1/boards/figma/jobs/5552530004?pay_transparency=true)",
+    "result": "supported"
+   },
+   "location": {
+    "check": "C3-loc",
+    "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+    "result": "supported"
+   },
+   "pay": {
+    "check": "C5",
+    "reason": "matches the board's pay_input_ranges: 153000 to 376000 USD per year",
+    "result": "supported",
+    "structured": [
+     {
+      "currency": "USD",
+      "field": "pay_input_ranges",
+      "max": 376000.0,
+      "min": 153000.0,
+      "period": "year"
+     }
+    ]
+   },
+   "remote": {
+    "check": "C3",
+    "fields": "Greenhouse has no workplace field",
+    "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+    "result": "cannot tell"
+   },
+   "sponsorship": {
+    "check": "C4",
+    "false_friends": [],
+    "reason": "the fixed phrase lists read the text as not stated",
+    "result": "supported",
+    "sentence": "",
+    "text_says": "not stated"
+   },
+   "work_authorization": {
+    "check": "C4-auth",
+    "reason": "the text has no work-authorization phrase",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:29Z",
+   "envelope": "claude/greenhouse_figma_5552530004.envelope.json",
+   "fields": {
+    "location": {
+     "check": "C3-loc",
+     "method": "Claude claim (2026-12-05T23:18:29Z), checked by C3-loc",
+     "quote": "Location: San Francisco, CA • New York, NY • United States",
+     "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+     "result": "supported",
+     "value": "San Francisco, CA • New York, NY • United States"
+    },
+    "pay": {
+     "check": "C5",
+     "method": "Claude claim (2026-12-05T23:18:29Z), checked by C5",
+     "quote": "Annual Base Salary Range: $153,000 — $376,000 USD",
+     "reason": "matches the board's pay_input_ranges: 153000 to 376000 USD per year",
+     "result": "supported",
+     "value": {
+      "currency": "USD",
+      "max": 376000,
+      "min": 153000,
+      "period": "year"
+     }
+    },
+    "remote": {
+     "check": "C3",
+     "method": "Claude claim (2026-12-05T23:18:29Z), checked by C3",
+     "quote": "This is a full-time role that can be held from one of our US hubs or remotely in the United States.",
+     "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+     "result": "cannot tell",
+     "value": "remote"
+    },
+    "sponsorship": {
+     "check": "C4",
+     "method": "Claude claim (2026-12-05T23:18:29Z), checked by C4",
+     "quote": "",
+     "reason": "the fixed phrase lists read the text as not stated",
+     "result": "supported",
+     "value": "not stated"
+    },
+    "work_authorization": {
+     "check": "C4-auth",
+     "method": "Claude claim (2026-12-05T23:18:29Z), checked by C4-auth",
+     "quote": "",
+     "reason": "the text has no work-authorization phrase",
+     "result": "supported",
+     "value": "not stated"
+    }
+   },
+   "prompt_sha256": "199263741a67e1835ff7a4292817b35803bb3bba7ee3972d190f4d14a479884b",
+   "result": "asked",
+   "reused": true
+  },
+  "posting": "greenhouse:figma:5552530004",
+  "score": 5,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "pay_input_ranges",
+     "max": 376000.0,
+     "min": 153000.0,
+     "period": "year"
+    }
+   ],
+   "workplace": "Greenhouse has no workplace field"
+  },
+  "title": "Software Engineer - C++",
+  "url": "https://boards.greenhouse.io/figma/jobs/5552530004?gh_jid=5552530004"
+ },
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "posting lookup",
+    "reason": "the posting's own URL answered 200 with the same id (https://boards-api.greenhouse.io/v1/boards/figma/jobs/5802956004?pay_transparency=true)",
+    "result": "supported"
+   },
+   "location": {
+    "check": "C3-loc",
+    "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+    "result": "supported"
+   },
+   "pay": {
+    "check": "C5",
+    "reason": "matches the board's pay_input_ranges: 169000 to 245000 USD per year",
+    "result": "supported",
+    "structured": [
+     {
+      "currency": "USD",
+      "field": "pay_input_ranges",
+      "max": 245000.0,
+      "min": 169000.0,
+      "period": "year"
+     }
+    ]
+   },
+   "remote": {
+    "check": "C3",
+    "fields": "Greenhouse has no workplace field",
+    "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+    "result": "cannot tell"
+   },
+   "sponsorship": {
+    "check": "C4",
+    "false_friends": [],
+    "reason": "the fixed phrase lists read the text as not stated",
+    "result": "supported",
+    "sentence": "",
+    "text_says": "not stated"
+   },
+   "work_authorization": {
+    "check": "C4-auth",
+    "reason": "the text has no work-authorization phrase",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:33Z",
+   "envelope": "claude/greenhouse_figma_5802956004.envelope.json",
+   "fields": {
+    "location": {
+     "check": "C3-loc",
+     "method": "Claude claim (2026-12-05T23:18:33Z), checked by C3-loc",
+     "quote": "Location: San Francisco, CA • New York, NY • United States",
+     "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+     "result": "supported",
+     "value": "San Francisco, CA • New York, NY • United States"
+    },
+    "pay": {
+     "check": "C5",
+     "method": "Claude claim (2026-12-05T23:18:33Z), checked by C5",
+     "quote": "Annual Base Salary Range: $169,000 — $245,000 USD",
+     "reason": "matches the board's pay_input_ranges: 169000 to 245000 USD per year",
+     "result": "supported",
+     "value": {
+      "currency": "USD",
+      "max": 245000,
+      "min": 169000,
+      "period": "year"
+     }
+    },
+    "remote": {
+     "check": "C3",
+     "method": "Claude claim (2026-12-05T23:18:33Z), checked by C3",
+     "quote": "This is a full-time role that can be held from one of our US hubs or remotely in the United States.",
+     "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+     "result": "cannot tell",
+     "value": "remote"
+    },
+    "sponsorship": {
+     "check": "C4",
+     "method": "Claude claim (2026-12-05T23:18:33Z), checked by C4",
+     "quote": "",
+     "reason": "the fixed phrase lists read the text as not stated",
+     "result": "supported",
+     "value": "not stated"
+    },
+    "work_authorization": {
+     "check": "C4-auth",
+     "method": "Claude claim (2026-12-05T23:18:33Z), checked by C4-auth",
+     "quote": "",
+     "reason": "the text has no work-authorization phrase",
+     "result": "supported",
+     "value": "not stated"
+    }
+   },
+   "prompt_sha256": "3b1130ee3f92e826de99acd2edd500404e442c161e641f8a318d7c0a5deceae2",
+   "result": "asked",
+   "reused": true
+  },
+  "posting": "greenhouse:figma:5802956004",
+  "score": 5,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "pay_input_ranges",
+     "max": 245000.0,
+     "min": 169000.0,
+     "period": "year"
+    }
+   ],
+   "workplace": "Greenhouse has no workplace field"
+  },
+  "title": "Support Engineer, AI & Automations",
+  "url": "https://boards.greenhouse.io/figma/jobs/5802956004?gh_jid=5802956004"
+ },
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "posting lookup",
+    "reason": "the posting's own URL answered 200 with the same id (https://boards-api.greenhouse.io/v1/boards/figma/jobs/6280180004?pay_transparency=true)",
+    "result": "supported"
+   },
+   "location": {
+    "check": "C3-loc",
+    "reason": "San, Francisco, New, York is in the source location 'San Francisco, CA • New York, NY • United States'",
+    "result": "supported"
+   },
+   "pay": {
+    "check": "C5",
+    "reason": "matches the board's pay_input_ranges: 127000 to 296000 USD per year",
+    "result": "supported",
+    "structured": [
+     {
+      "currency": "USD",
+      "field": "pay_input_ranges",
+      "max": 296000.0,
+      "min": 127000.0,
+      "period": "year"
+     }
+    ]
+   },
+   "remote": {
+    "check": "C3",
+    "fields": "Greenhouse has no workplace field",
+    "reason": "the source states no workplace field (Greenhouse has no workplace field)",
+    "result": "cannot tell"
+   },
+   "sponsorship": {
+    "check": "C4",
+    "false_friends": [],
+    "reason": "the fixed phrase lists read the text as not stated",
+    "result": "supported",
+    "sentence": "",
+    "text_says": "not stated"
+   },
+   "work_authorization": {
+    "check": "C4-auth",
+    "reason": "the text has no work-authorization phrase",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-13T18:16:54Z",
+   "envelope": "claude/greenhouse_figma_6280180004.envelope.json",
+   "fields": {
+    "location": {
+     "quote": "Location: San Francisco, CA • New York, NY • United States",
+     "value": "San Francisco, CA • New York, NY • United States"
+    },
+    "pay": {
+     "quote": "Annual Base Salary Range: $127,000 — $296,000 USD",
+     "value": {
+      "currency": "USD",
+      "max": 296000,
+      "min": 127000,
+      "period": "year"
+     }
+    },
+    "remote": {
+     "quote": "This is a full time role that can be held from one of our US hubs or remotely in the United States.",
+     "value": "remote"
+    },
+    "sponsorship": {
+     "quote": "",
+     "value": "not stated"
+    },
+    "work_authorization": {
+     "quote": "",
+     "value": "not stated"
+    }
+   },
+   "prompt_sha256": "e490a6678c23337de8f7569606ca582af1cb2bfd636a998d3f21ee1ed4935ad8",
+   "result": "asked",
+   "reused": false
+  },
+  "posting": "greenhouse:figma:6280180004",
+  "score": 4,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "pay_input_ranges",
+     "max": 296000.0,
+     "min": 127000.0,
+     "period": "year"
+    }
+   ],
+   "workplace": "Greenhouse has no workplace field"
+  },
+  "title": "Marketing Engineer, GTM",
+  "url": "https://boards.greenhouse.io/figma/jobs/6280180004?gh_jid=6280180004"
+ }
+]

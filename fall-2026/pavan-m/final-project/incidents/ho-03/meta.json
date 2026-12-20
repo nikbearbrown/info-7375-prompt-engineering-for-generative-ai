@@ -1,0 +1,29 @@
+{
+  "scenario": "ho-03",
+  "captured_at": "2026-12-15T15:19:49Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "1"
+  },
+  "fault": {
+    "type": "redeploy",
+    "service": "payments",
+    "env": {
+      "PAYMENTS_MODE": "error500"
+    }
+  },
+  "traffic": {
+    "orders": 3,
+    "checkouts": 3,
+    "concurrency": 2
+  },
+  "services_captured": [
+    "payments",
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "payments returned 5\\d\\d|payments call timed out|card processor|cannot reach payments",
+    "evidence": "payments returned 5\\d\\d|payments call timed out|card processor|cannot reach payments"
+  },
+  "repo_commit": "a8737a38"
+}

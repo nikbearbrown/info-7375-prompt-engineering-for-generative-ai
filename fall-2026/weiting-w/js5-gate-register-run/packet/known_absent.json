@@ -1,0 +1,34 @@
+{
+  "what_this_is": "Backticked filenames referenced on purpose that are not files in this folder. Every entry needs a reason. Anything not in here and not resolvable is a failure in reports/linkcheck.md. The list is the point: a checker with no way to say 'deliberately' either drowns in noise or gets switched off.",
+  "categories": {
+    "sibling": "a file in JS1-JS4 or in JS3's packages, cited by its own path",
+    "produced-by-the-run": "written by the supervised run; absent until it has been performed, and absent again in a fresh clone",
+    "cited-as-an-error": "a name that is wrong, quoted because being wrong is the point. reports/fingerprint-demo.txt is the file APPROVAL.md section 3.3 promised and never produced; AUDIT.md is the audit note's name before it moved into the packet; jobfilter/scorer.py is a path I got wrong in a citation.",
+    "would-be-written": "named by a rule as where something would go if that branch were taken; the branch has not been taken"
+  },
+  "names": {
+    "js3-filter-tool-score/data/resume.persona.json": "sibling",
+    "jobfilter/pipeline.py": "sibling",
+    "jobfilter/score.py": "sibling",
+    "jobfilter/gates.py": "sibling",
+    "jobfilter/corpus.py": "sibling",
+    "inherited/rule.py": "sibling",
+    "plan/plan.json": "sibling",
+    "plan/runner.py": "sibling",
+    "plan/caps.py": "sibling",
+    "plan/netguard.py": "sibling",
+    "evidence/decisions.json": "sibling",
+    "approval/approval.json": "produced-by-the-run",
+    "approval/spent.jsonl": "produced-by-the-run",
+    "out/apply_later.md": "produced-by-the-run",
+    "out/review_sheet.md": "produced-by-the-run",
+    "reports/controlled-failure.md": "produced-by-the-run",
+    "out/escalated.md": "would-be-written",
+    "out/unreviewed.json": "would-be-written",
+    "jobfilter/scorer.py": "cited-as-an-error",
+    "out/review_sheet-6b63c2fc.md": "cited-as-an-error",
+    "AUDIT.md": "cited-as-an-error",
+    "scorer.py": "cited-as-an-error",
+    "reports/fingerprint-demo.txt": "cited-as-an-error"
+  }
+}

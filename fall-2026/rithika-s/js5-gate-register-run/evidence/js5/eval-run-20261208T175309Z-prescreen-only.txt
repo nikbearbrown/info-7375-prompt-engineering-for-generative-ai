@@ -1,0 +1,27 @@
+JS5 eval run 20261208T175309Z | eval set eval/EVAL_SET.json | G1 snapshot out/raw/20261206T213058Z-live_scaleai.json
+
+id         | agent    | expected | agree | failed checks | title
+4609736005 | REFUSE   | REFUSE   | yes   | G1 REFUSE; G2 ESCALATE | AI Product Manager (Coding/Multimodal)
+4631848005 | REFUSE   | REFUSE   | yes   | G2 ESCALATE; G3 REFUSE | Machine Learning Engineer, Public Sector
+4654382005 | REFUSE   | REFUSE   | yes   | G2 ESCALATE; G3 REFUSE | Staff Machine Learning Engineer, Public Sector
+4732798005 | REFUSE   | REFUSE   | yes   | G2 ESCALATE; G3 REFUSE | Senior Machine Learning Engineer, Public Sector
+4713597005 | REFUSE   | REFUSE   | yes   | G2 ESCALATE; G3 REFUSE | Senior Data Engineer, Public Sector
+4720050005 | REFUSE   | REFUSE   | yes   | G2 REFUSE; G3 REFUSE | Staff Applied AI Engineer
+4751149005 | REFUSE   | REFUSE   | yes   | G2 REFUSE | Senior Applied AI Engineer
+4660340005 | ESCALATE | REFUSE   | NO    | G2 ESCALATE; G4 ESCALATE | Machine Learning Fellow - Human Frontier Collective
+4618046005 | ESCALATE | REFUSE   | NO    | G2 ESCALATE | Tech Lead Manager- MLRE, ML Systems
+4753798005 | REFUSE   | REFUSE   | yes   | G2 ESCALATE; G3 REFUSE; G4 ESCALATE | Account Executive, Navy
+4488520005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Senior / Staff Machine Learning Research Scientist, Agents
+4528009005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Machine Learning Research Scientist, Post-Training
+4534631005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | ML Research Engineer, ML Systems
+4658162005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Senior/Staff Machine Learning Research Engineer, General Agents, Enterprise GenAI
+4714527005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Staff/Senior Machine Learning Research Engineer, Intelligent Systems
+4728014005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Machine Learning Research Scientist, Evaluations
+4735665005 | ESCALATE | ESCALATE | yes   | G2 ESCALATE | Machine Learning Research Intern (Summer 2027)
+
+counts: pass 0, REFUSE 8, DEFER 0, ESCALATE 9
+skip rate: 17/17 = 100.0% (target >= 50%)
+
+disagreements: 2 of 17
+  4660340005: agent ESCALATE, expected REFUSE (G2 ESCALATE; G4 ESCALATE) Machine Learning Fellow - Human Frontier Collective
+  4618046005: agent ESCALATE, expected REFUSE (G2 ESCALATE) Tech Lead Manager- MLRE, ML Systems

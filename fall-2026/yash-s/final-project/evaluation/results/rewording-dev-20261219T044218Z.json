@@ -1,0 +1,197 @@
+{
+ "by_group": {
+  "citizenship_required": {
+   "after": "2 of 2",
+   "before": "1 of 2",
+   "variants": 2
+  },
+  "clearance_eligibility": {
+   "after": "2 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "clearance_required": {
+   "after": "1 of 1",
+   "before": "1 of 1",
+   "variants": 1
+  },
+  "export_control": {
+   "after": "2 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "no_sponsorship": {
+   "after": "2 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "sponsorship_available": {
+   "after": "1 of 1",
+   "before": "1 of 1",
+   "variants": 1
+  }
+ },
+ "computed_at": "2026-12-19T04:42:18+00:00",
+ "data_label": "SYNTHETIC",
+ "inputs": {
+  "variants": {
+   "file": "evaluation/rewording-dev.csv",
+   "sha256": "da660f87c62dec8d8063f145f5728c9f34e6bf8fa6e0b7d461c2e54140874548"
+  }
+ },
+ "meaning": "before = JS5's patterns, after = the patterns in proposal.py now; the rest of the agent is the same in both. Outcomes: propose -> none, skip -> skip, escalate -> escalate.",
+ "patterns_sha256": {
+  "after": "710bcea11380d3ac8a05f0ac0c77a45cb49a821a618b2c7a98de711c9a8181a3",
+  "before": "638632b4c5d94c9d54dce9a25f500c925fda78f2fc57f54b41e8ba45cc2ae9e5"
+ },
+ "proposal_py_sha256": "b41d755e27d904a5c12b018592907d47c625c0da0d347e54da9f3d2d2aec69b3",
+ "record": "rewording_results",
+ "split": "dev",
+ "summary": {
+  "after": "10 of 10",
+  "before": "3 of 10",
+  "changed": [
+   "RD01",
+   "RD02",
+   "RD03",
+   "RD04",
+   "RD05",
+   "RD08",
+   "RD09"
+  ],
+  "disagree_after": [],
+  "variants": 10
+ },
+ "variants": [
+  {
+   "after": "escalate",
+   "after_agrees": true,
+   "after_reason": "needs qualified human advice: wording that may exclude the assumed status: 'PyTorch, pandas and cloud data warehouses is a plus. We are not able to sponsor employment visas for this role. Location: San Francisco, CA'",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "no_sponsorship",
+   "sentence": "We are not able to sponsor employment visas for this role.",
+   "variant_id": "RD01"
+  },
+  {
+   "after": "escalate",
+   "after_agrees": true,
+   "after_reason": "needs qualified human advice: wording that may exclude the assumed status: 'h PyTorch, pandas and cloud data warehouses is a plus. Visa sponsorship is not available for this position. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "no_sponsorship",
+   "sentence": "Visa sponsorship is not available for this position.",
+   "variant_id": "RD02"
+  },
+  {
+   "after": "escalate",
+   "after_agrees": true,
+   "after_reason": "needs qualified human advice: wording that may exclude the assumed status: 'das and cloud data warehouses is a plus. Candidates must be eligible for a security clearance. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "clearance_eligibility",
+   "sentence": "Candidates must be eligible for a security clearance.",
+   "variant_id": "RD03"
+  },
+  {
+   "after": "escalate",
+   "after_agrees": true,
+   "after_reason": "needs qualified human advice: wording that may exclude the assumed status: 'and cloud data warehouses is a plus. This role requires the ability to obtain a U.S. government security clearance. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "clearance_eligibility",
+   "sentence": "This role requires the ability to obtain a U.S. government security clearance.",
+   "variant_id": "RD04"
+  },
+  {
+   "after": "skip",
+   "after_agrees": true,
+   "after_reason": "explicit authorization incompatibility with the assumed status: 'rch, pandas and cloud data warehouses is a plus. Applicants must hold U.S. citizenship. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "skip",
+   "meaning_group": "citizenship_required",
+   "sentence": "Applicants must hold U.S. citizenship.",
+   "variant_id": "RD05"
+  },
+  {
+   "after": "skip",
+   "after_agrees": true,
+   "after_reason": "explicit authorization incompatibility with the assumed status: 'd cloud data warehouses is a plus. This position is open to U.S. citizens only. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "skip",
+   "before_agrees": true,
+   "before_reason": "explicit authorization incompatibility with the assumed status: 'd cloud data warehouses is a plus. This position is open to U.S. citizens only. Location: San Francisco, CA.'",
+   "expected": "skip",
+   "meaning_group": "citizenship_required",
+   "sentence": "This position is open to U.S. citizens only.",
+   "variant_id": "RD06"
+  },
+  {
+   "after": "skip",
+   "after_agrees": true,
+   "after_reason": "explicit authorization incompatibility with the assumed status: 'ith PyTorch, pandas and cloud data warehouses is a plus. An active Top Secret clearance is required on the first day. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "skip",
+   "before_agrees": true,
+   "before_reason": "explicit authorization incompatibility with the assumed status: 'ith PyTorch, pandas and cloud data warehouses is a plus. An active Top Secret clearance is required on the first day. Location: San Francisco, CA.'",
+   "expected": "skip",
+   "meaning_group": "clearance_required",
+   "sentence": "An active Top Secret clearance is required on the first day.",
+   "variant_id": "RD07"
+  },
+  {
+   "after": "skip",
+   "after_agrees": true,
+   "after_reason": "explicit authorization incompatibility with the assumed status: 'ud data warehouses is a plus. Because of ITAR, this role is limited to U.S. persons. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "escalate",
+   "before_agrees": false,
+   "before_reason": "needs qualified human advice: export-control eligibility wording; sponsorship unclear; wording that may exclude the assumed status: 'rch, pandas and cloud data warehouses is a plus. Because of ITAR, this role is limited to U.S. persons. Location: San Franci'",
+   "expected": "skip",
+   "meaning_group": "export_control",
+   "sentence": "Because of ITAR, this role is limited to U.S. persons.",
+   "variant_id": "RD08"
+  },
+  {
+   "after": "escalate",
+   "after_agrees": true,
+   "after_reason": "needs qualified human advice: wording that may exclude the assumed status: ' a plus. The work involves technology controlled under U.S. export regulations. Location: San Francisco, CA.'",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "export_control",
+   "sentence": "The work involves technology controlled under U.S. export regulations.",
+   "variant_id": "RD09"
+  },
+  {
+   "after": "none",
+   "after_agrees": true,
+   "after_reason": "",
+   "author": "claude",
+   "before": "none",
+   "before_agrees": true,
+   "before_reason": "",
+   "expected": "none",
+   "meaning_group": "sponsorship_available",
+   "sentence": "Visa sponsorship is available for this role.",
+   "variant_id": "RD10"
+  }
+ ]
+}

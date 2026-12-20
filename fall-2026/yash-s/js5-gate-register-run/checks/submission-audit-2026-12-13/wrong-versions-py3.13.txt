@@ -1,0 +1,170 @@
+$ sandbox-exec -p '<deny all outbound network>' /opt/anaconda3/bin/python3 -u wrong_versions.py   # 2026-12-13 19:00:11 EST
+baseline (no change): 86 tests, all pass
+
+WV1: The fingerprint covers posting IDs only
+  CAUGHT - 6 of 86 tests failed
+    ERROR test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+    ERROR test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+    FAIL test_pm1.PM1.test_exactly_one_value_changes_and_the_independent_check_confirms_it
+    FAIL test_gate.Fingerprint.test_key_order_does_not_matter_but_every_field_does
+    FAIL test_gate.Fingerprint.test_one_changed_posting_voids_the_old_approval
+    FAIL test_pm1.PM1.test_recovery_needs_my_fresh_decision_and_the_gate_acts_on_it_alone
+
+WV2: Approval expiry ignores the proposal's expiry (24 h after approval only)
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_gate.Predicate.test_p4_never_outlives_the_proposal
+
+WV3: P1: the approver is not checked by the gate
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_gate.Predicate.test_p1_only_the_allowed_approver
+
+WV4: P2: the --confirm prefix is not checked by the gate
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_gate.Predicate.test_p2_the_confirm_prefix_must_match
+
+WV5: P5: a batch of 11 is accepted
+  CAUGHT - 2 of 86 tests failed
+    FAIL test_gate.Boundaries.test_budgets_equal_approval_md
+    FAIL test_gate.Predicate.test_p5_a_batch_has_at_most_ten_decisions
+
+WV6: P7: an inconclusive liveness check is reported as removed (refused)
+  CAUGHT - 4 of 86 tests failed
+    FAIL test_liveness.P7.test_a_429_is_not_retried_and_defers
+    FAIL test_liveness.P7.test_a_suspicious_drop_makes_the_listing_inconclusive
+    FAIL test_liveness.P7.test_a_timeout_is_retried_once_then_deferred_never_reported_removed
+    FAIL test_liveness.P7.test_an_openai_item_missing_from_its_listing_is_deferred_not_removed
+
+WV7: P7: an OpenAI item missing from its listing is treated as removed
+  CAUGHT - 3 of 86 tests failed
+    FAIL test_liveness.P7.test_a_429_is_not_retried_and_defers
+    FAIL test_liveness.P7.test_a_timeout_is_retried_once_then_deferred_never_reported_removed
+    FAIL test_liveness.P7.test_an_openai_item_missing_from_its_listing_is_deferred_not_removed
+
+WV8: Fail-open: the gate's apply does not check the pause
+  CAUGHT - 3 of 86 tests failed
+    ERROR test_pause.Pause.test_fail_closed_when_the_pause_state_cannot_be_read
+    FAIL test_pause.Pause.test_a_dangling_pause_link_still_counts_as_paused
+    FAIL test_pause.Pause.test_every_entry_point_refuses_while_paused
+
+WV9: Fail-open: an unreadable pause state counts as running
+  CAUGHT - 2 of 86 tests failed
+    ERROR test_pause.Pause.test_fail_closed_when_the_pause_state_cannot_be_read
+    FAIL test_pause.Pause.test_fail_closed_when_the_pause_state_cannot_be_read
+
+WV10: A revocation is ignored by apply
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_gate.RecordsAndRevocation.test_revocation_invalidates_without_erasing
+
+WV11: A deferred item with no decision is treated as approved
+  CAUGHT - 13 of 86 tests failed
+    FAIL test_gate.Predicate.test_a_valid_batch_is_added_with_its_records
+    FAIL test_gate.DeferredAndEscalated.test_beyond_ten_items_are_deferred_counted_and_never_added
+    FAIL test_gate.DeferredAndEscalated.test_escalated_items_cannot_be_approved_in_this_proposal
+    FAIL test_gate.Fingerprint.test_one_changed_posting_voids_the_old_approval
+    FAIL test_gate.Predicate.test_p1_only_the_allowed_approver
+    FAIL test_gate.Predicate.test_p2_the_confirm_prefix_must_match
+    FAIL test_gate.Predicate.test_p3_scope_and_date_must_match
+    FAIL test_gate.Predicate.test_p4_expires_24_hours_after_approval
+    FAIL test_gate.Predicate.test_p4_never_outlives_the_proposal
+    FAIL test_gate.Predicate.test_p5_a_batch_has_at_most_ten_decisions
+    FAIL test_gate.RecordsAndRevocation.test_revocation_invalidates_without_erasing
+    FAIL test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+    FAIL test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+
+WV12: A review item is labeled confirmed on the shortlist
+  CAUGHT - 2 of 86 tests failed
+    FAIL test_gate.RecordsAndRevocation.test_a_review_item_is_never_labeled_confirmed
+    FAIL test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+
+WV13: Uncertain authorization is proposed instead of escalated
+  CAUGHT - 3 of 86 tests failed
+    FAIL test_proposal.Classify.test_export_control_eligibility_is_escalated
+    FAIL test_evaluation.Evaluation.test_skip_rate_counts_only_skips_and_lists_disagreements
+    FAIL test_proposal.Classify.test_unable_to_sponsor_is_escalated_not_skipped
+
+WV14: Explicit citizenship or clearance wording is not skipped
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_proposal.Classify.test_explicit_citizenship_or_clearance_is_skipped
+
+WV15: The proposal step gains a path to approval records
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_gate.Boundaries.test_the_proposal_step_has_no_path_to_approval_records
+
+WV16: A live run may start on a folder other than this project
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_pause.Pause.test_a_live_run_never_starts_outside_this_folder
+
+WV17: PM1: the demonstration writes the changed proposal over the genuine one
+  CAUGHT - 6 of 86 tests failed
+    ERROR test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+    ERROR test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+    FAIL test_pm1.PM1.test_exactly_one_value_changes_and_the_independent_check_confirms_it
+    FAIL test_pm1.PM1.test_recovery_needs_my_fresh_decision_and_the_gate_acts_on_it_alone
+    FAIL test_pm1.PM1.test_the_genuine_records_are_unchanged
+    FAIL test_pm1.PM1.test_the_independent_checker_catches_a_second_change
+
+WV18: PM1: the mutation changes a second value
+  CAUGHT - 4 of 86 tests failed
+    ERROR test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+    ERROR test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+    FAIL test_pm1.PM1.test_exactly_one_value_changes_and_the_independent_check_confirms_it
+    FAIL test_pm1.PM1.test_the_independent_checker_catches_a_second_change
+
+WV19: PM1: the independent checker reuses the production fingerprint code
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_pm1.PM1.test_the_independent_checker_imports_no_project_module
+
+WV20: PM1: the fixed time is outside my approval's validity window
+  CAUGHT - 8 of 86 tests failed
+    ERROR test_pm1.PM1.test_exactly_one_value_changes_and_the_independent_check_confirms_it
+    ERROR test_pm1.PM1.test_recovery_needs_my_fresh_decision_and_the_gate_acts_on_it_alone
+    ERROR test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+    ERROR test_pm1.PM1.test_the_demonstration_runs_once
+    ERROR test_pm1.PM1.test_the_genuine_records_are_unchanged
+    ERROR test_pm1.PM1.test_the_independent_checker_catches_a_second_change
+    ERROR test_pm1.PM1.test_the_independent_checker_catches_an_edited_approval_record
+    ERROR test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+
+WV21: P2: the gate trusts the fingerprint stored in the approval instead of recomputing it
+  CAUGHT - 3 of 86 tests failed
+    FAIL test_gate.Fingerprint.test_one_changed_posting_voids_the_old_approval
+    FAIL test_pm1.PM1.test_recovery_needs_my_fresh_decision_and_the_gate_acts_on_it_alone
+    FAIL test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+
+WV22: PM1: the mutated copy is evaluated at a different time from the control
+  CAUGHT - 2 of 86 tests failed
+    FAIL test_pm1.PM1.test_the_control_adds_the_approved_items_at_the_same_fixed_time
+    FAIL test_pm1.PM1.test_the_mutated_copy_fails_p2_and_adds_nothing
+
+WV23: approve.py ignores --root and writes this project's records
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_pm1.RootOptions.test_approve_root_writes_only_into_that_folder
+
+WV24: gate.py apply --live accepts another project folder
+  CAUGHT - 1 of 86 tests failed
+    ERROR test_pm1.RootOptions.test_gate_apply_refuses_another_root_before_any_request
+
+WV25: Claim graph: a failing record is reported as ok
+  CAUGHT - 2 of 86 tests failed
+    FAIL test_claim_graph.ClaimGraph.test_a_value_that_does_not_support_the_claim_fails
+    FAIL test_claim_graph.ClaimGraph.test_a_wrong_path_fails
+
+WV26: Claim graph: a value that does not support the claim passes
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_claim_graph.ClaimGraph.test_a_value_that_does_not_support_the_claim_fails
+
+WV27: Claim graph: an orphan claim (supported, with no record) passes
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_claim_graph.ClaimGraph.test_a_supported_claim_with_no_record_is_an_orphan
+
+WV28: Claim graph: a citation of a claim missing from the graph passes
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_claim_graph.ClaimGraph.test_a_citation_missing_from_the_graph_fails
+
+WV29: Links: a link to a missing file passes
+  CAUGHT - 1 of 86 tests failed
+    FAIL test_claim_graph.Links.test_missing_targets_and_anchors_fail
+
+29 of 29 wrong versions caught
+network guard: 120 blocked connection attempts in all copies, 0 to anything other than 127.0.0.1 (the guard's own self-tests use 127.0.0.1)
+exit code: 0

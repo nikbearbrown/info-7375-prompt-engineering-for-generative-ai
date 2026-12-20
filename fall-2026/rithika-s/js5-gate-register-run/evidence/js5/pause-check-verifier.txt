@@ -1,0 +1,21 @@
+# Pause check, independent verifier (re-run after audit finding 6), 2026-12-13T22:17:32Z
+proposal: evidence/js5/controlled-failure/run/out/js5/proposals/B-boston-nosponsor/e22f0c1f842a4f50.json
+approval: evidence/js5/controlled-failure/run/approvals/recovery-refuse-4534631005.json
+
+## without config/PAUSE
+predicate 1: PASS  approver 'rithika-s'
+predicate 2: PASS  recorded e22f0c1f842a4f500b920b47d5f3ccdb1d1d263f3627b7b14a20fbbd269c153b / recomputed e22f0c1f842a4f500b920b47d5f3ccdb1d1d263f3627b7b14a20fbbd269c153b
+predicate 3: PASS  now 2026-12-13T22:17:32+00:00 < expires_at 2026-12-15T21:53:46Z
+predicate 4: PASS  no revocation record
+predicate 5: PASS  no pause file
+predicates 6-7: not checked here (gate budget and pre-screen)
+exit 0
+
+## with config/PAUSE present
+predicate 1: PASS  approver 'rithika-s'
+predicate 2: PASS  recorded e22f0c1f842a4f500b920b47d5f3ccdb1d1d263f3627b7b14a20fbbd269c153b / recomputed e22f0c1f842a4f500b920b47d5f3ccdb1d1d263f3627b7b14a20fbbd269c153b
+predicate 3: PASS  now 2026-12-13T22:17:32+00:00 < expires_at 2026-12-15T21:53:46Z
+predicate 4: PASS  no revocation record
+predicate 5: FAIL  pause file exists
+predicates 6-7: not checked here (gate budget and pre-screen)
+exit 1

@@ -1,0 +1,39 @@
+# Full test suite on the new cluster "apg" (D39)
+# Label: fixture output (real kind pods and Docker; no model call).
+# Date: 2026-12-12 (Dec 12, 2026), on Tushar's Mac (macOS arm64). Run by Claude Code.
+# Code: commit 1aa1380 plus the uncommitted T7.1 changes (demo.sh, D39).
+# Cluster: "apg", created by demo.sh from sandbox/kind.yaml on Dec 12; image apg-sandbox:dev sha256:5d65b2950779 (D37).
+# APG_CONTROLLED_FAILURE was not set, so TestControlledFailureP2 skips (D35).
+
+$ go build ./... && go vet ./...
+[exit 0]
+
+$ go test -count=1 ./...
+ok  	github.com/tushar-patel28/agent-proving-ground/cmd/apg	34.471s
+ok  	github.com/tushar-patel28/agent-proving-ground/contracts	0.116s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/budget	0.122s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/gate	0.171s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/loop	0.174s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/policy	0.133s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/sandbox	78.330s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/stop	0.292s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/trace	0.182s
+ok  	github.com/tushar-patel28/agent-proving-ground/scripts/split	0.132s
+[exit 0]
+
+$ go test -count=1 -v ./internal/sandbox -run 'TestIsolationPids|TestClusterNameInSync|TestKindLifecycle|TestControlledFailureP2' 2>&1 | grep -E '^(=== RUN|--- |    .*podPidsLimit|    .*ran: |ok|FAIL|PASS)'
+=== RUN   TestClusterNameInSync
+--- PASS: TestClusterNameInSync (0.00s)
+=== RUN   TestControlledFailureP2
+--- SKIP: TestControlledFailureP2 (0.00s)
+=== RUN   TestIsolationPids
+    isolation_test.go:341: kubelet configz podPidsLimit: 256
+--- PASS: TestIsolationPids (7.18s)
+=== RUN   TestKindLifecycle
+    kind_test.go:161: ran: kubectl --context kind-apg -n apg-sandbox exec apg-f7611e8f -- echo hi
+--- PASS: TestKindLifecycle (6.09s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/sandbox	13.480s
+
+$ kubectl --context kind-apg -n apg-sandbox get pods
+No resources found in apg-sandbox namespace.

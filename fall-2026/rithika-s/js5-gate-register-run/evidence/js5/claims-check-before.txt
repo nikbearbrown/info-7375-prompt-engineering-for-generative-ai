@@ -1,0 +1,42 @@
+JS5 claim check 2026-12-13T22:07:38Z
+C1   SUPPORTED   | in report                  | Filter v1.1 kept 7 of the 160 postings on the Dec 6 Scale AI board (95.6% skipped).
+     record: evidence/js5/board-scores-20261206.txt
+     check: all expected text present
+C2   SUPPORTED   | in report                  | The full pipeline skipped 17 of the 17 evaluation postings (100%), with 0 disagreements with my expected outcomes.
+     record: evidence/js5/eval-run-20261213T214544Z.txt
+     check: all expected text present
+C3   SUPPORTED   | in report                  | All 28 gate tests pass.
+     record: evidence/js5/tests-after-code-v2.txt
+     check: all patterns match
+C4   SUPPORTED   | in report                  | The full suite (421 tests, 393 inherited) passes.
+     record: evidence/js5/full-suite-v2.txt
+     check: all patterns match
+C5   SUPPORTED   | in report                  | The tests for APPROVAL.md section 10 items 8, 9 and 11 failed against the code before those items were built.
+     record: evidence/js5/tests-before-items-8-11.txt
+     check: all expected text present
+C6   SUPPORTED   | in report                  | The gate tests were committed before the gate code.
+     record: git: df17a5b6 is an ancestor of c202585b
+     check: git merge-base --is-ancestor df17a5b6 c202585b -> exit 0
+C7   SUPPORTED   | in report                  | One changed posting invalidated an approval: the gate failed predicates [2, 7] (SIMULATED data).
+     record: evidence/js5/controlled-failure/RUN2-20261213T215346Z.txt
+     check: all expected text present
+C8   SUPPORTED   | in report                  | The independent verifier, which imports only the standard library, also failed predicate 2 on that stale approval.
+     record: evidence/js5/controlled-failure/RUN2-20261213T215346Z.txt
+     check: all expected text present
+C9   SUPPORTED   | in report                  | The controlled-failure prediction was committed before the failure was triggered.
+     record: git: 8138c2bf is an ancestor of 23eae012
+     check: git merge-base --is-ancestor 8138c2bf 23eae012 -> exit 0
+C10  SUPPORTED   | in report                  | Posting 4609736005 was on the Nov 10 board and is gone from the Dec 6 fetch.
+     record: out/raw/20261110T183029Z_scaleai_a1.json vs out/raw/20261206T213058Z-live_scaleai.json
+     check: in out/raw/20261110T183029Z_scaleai_a1.json: True; in out/raw/20261206T213058Z-live_scaleai.json: False
+C11  SUPPORTED   | in report                  | There were 0 Boston or remote role postings on the Dec 6 Scale AI board and the Dec 8 OpenAI board.
+     record: evidence/js5/eeo-citizenship-context.txt + evidence/js5/openai-strict-remote-probe-20261208.txt
+     check: all files contain the text
+O1   UNSUPPORTED | in report                  | Every shortlisted job is live.
+     record: None
+     check: G1 checks only that the id is in the Dec 6 snapshot; nothing re-fetches a posting at approval time, so 'live now' has no record.
+O2   UNSUPPORTED | REMOVED/kept out of report | The gate tests also pass on Python 3.11.
+     record: None
+     check: Claude Code reported a 3.11 run on Dec 8, but no 3.11 output was saved; I did not run it myself. Kept out of the report.
+
+unsupported claims still in the report: 1

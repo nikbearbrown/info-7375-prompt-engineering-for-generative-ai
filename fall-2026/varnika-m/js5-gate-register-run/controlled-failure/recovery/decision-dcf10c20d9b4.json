@@ -1,0 +1,116 @@
+{
+  "proposal": "controlled-failure/recovery/proposal.json",
+  "proposal_run": "2026-12-14T004551Z",
+  "fingerprint": "dcf10c20d9b4eadc892624ebed38e41635480fda194cfcbd1df3108b70ae1a82",
+  "decided_by": "Varnika M",
+  "terminal": true,
+  "decided_at": "2026-12-14T01:21:30+00:00",
+  "expires_at": "2026-12-15T01:14:27+00:00",
+  "whole": "per item",
+  "previous": "runs/2026-12-14T004551Z/decision-f7fa1cc0f5c7.json",
+  "items": [
+    {
+      "rank": 1,
+      "board": "lever/palantir",
+      "id": "ab7e3425-81d5-4705-a7b5-cd60c8a45cdb",
+      "title": "Backend Software Engineer - Application Development",
+      "raw_job_sha256": "646901ef9f2f5c599fa210136495382b807339e0747a34b222cb9de52b4a4fea",
+      "flagged": false,
+      "decision": "approve",
+      "reason": "still fits: backend Python/Java, clearance not needed; re-checked after posting 3 was removed"
+    },
+    {
+      "rank": 2,
+      "board": "lever/palantir",
+      "id": "1345438c-ebfc-4fa5-b545-30c1414f317c",
+      "title": "Backend Software Engineer - Defense",
+      "raw_job_sha256": "fb43525c28324b948c2a66d963ccce490a8365813ddffa67db5f95392b7d400d",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs a security clearance; Aarav must decide"
+    },
+    {
+      "rank": 4,
+      "board": "lever/palantir",
+      "id": "fb2d3222-dbd8-4e03-8d39-47b820e9509c",
+      "title": "Backend Software Engineer - Infrastructure, Foundations",
+      "raw_job_sha256": "320412ddada4b393191b014e402752dd49134ae72821a9a4d6e4ca8fb3bf4f17",
+      "flagged": false,
+      "decision": "approve",
+      "reason": "still fits: infrastructure + Python/Java, clearance not needed"
+    },
+    {
+      "rank": 5,
+      "board": "lever/palantir",
+      "id": "51ea4a3b-7764-4c87-96e4-310e19c856d5",
+      "title": "DevOps Engineer",
+      "raw_job_sha256": "f197fd11bb846c3671ce9e7ccc26e1aa220862cb894ed490e87e456b48f72d39",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs eligibility for a U.S. security clearance; Aarav must decide"
+    },
+    {
+      "rank": 6,
+      "board": "lever/palantir",
+      "id": "c3f40e41-6258-4233-a7f9-091bf67df30b",
+      "title": "DevOps Engineer",
+      "raw_job_sha256": "8323dd095be7722df15e59260b380ed3cb57e3ca8edc5162daa16abca0e925fb",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs eligibility for a U.S. security clearance; Aarav must decide"
+    },
+    {
+      "rank": 7,
+      "board": "lever/palantir",
+      "id": "8aba5995-653d-4805-96e8-24488e6abf37",
+      "title": "Forward Deployed Software Engineer - Japan Forward Deployed",
+      "raw_job_sha256": "432209cf5f801d0a35937d9005347aa890089f0d86a3a6fa9c06effbbf5c417e",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs an active Top Secret clearance; Aarav must decide"
+    },
+    {
+      "rank": 8,
+      "board": "lever/palantir",
+      "id": "a39bf84c-6648-4871-bd07-9b882d401c4c",
+      "title": "Forward Deployed Software Engineer - Korea Forward Deployed",
+      "raw_job_sha256": "8b36d00692b6b1ebc850debd0d7f2b274e33687d0a3e0d350c4acae7c832a680",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs an active Top Secret clearance; Aarav must decide"
+    },
+    {
+      "rank": 9,
+      "board": "lever/palantir",
+      "id": "3d0d9d92-0321-4459-a17d-fa1a76636a43",
+      "title": "Forward Deployed Software Engineer - Tactical Edge",
+      "raw_job_sha256": "b07d263d941e140fc2684c2df51104602ccf0a047bc00648faaea9b35ce0e270",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs an active Top Secret clearance; Aarav must decide"
+    },
+    {
+      "rank": 10,
+      "board": "lever/palantir",
+      "id": "29630180-0f10-4826-801f-12e226d3c7f1",
+      "title": "Forward Deployed Software Engineer - US Government",
+      "raw_job_sha256": "707b155be1ddc1230b0a1352d8346337b7bb7a0a6e565de12d1eb24d763e4a7c",
+      "flagged": true,
+      "decision": "escalate",
+      "needs": "the candidate (work authorization unknown)",
+      "reason": "still needs an active Top Secret clearance; Aarav must decide"
+    }
+  ],
+  "counts": {
+    "approve": 2,
+    "refuse": 0,
+    "defer": 0,
+    "escalate": 7
+  }
+}

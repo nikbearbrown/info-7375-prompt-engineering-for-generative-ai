@@ -1,0 +1,298 @@
+{
+  "stop_reason": "completed",
+  "calls": 10,
+  "prompt_version": "v1",
+  "prompt_sha256": "f11e8790b2c745e54ef4baf835beaa58cef8d7186d055ee8345aeac952d71ad6",
+  "incidents": {
+    "abl-01": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            17,
+            18,
+            21,
+            22,
+            25
+          ],
+          "reason": "16 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ],
+    "abl-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "reason": "21 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ],
+    "abl-03": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            16,
+            19
+          ],
+          "reason": "6 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ],
+    "abl-04": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "reason": "13 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ],
+    "abl-05": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "reason": "14 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ],
+    "ho-01": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            17,
+            18,
+            19,
+            20,
+            23
+          ],
+          "reason": "28 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      }
+    ],
+    "ho-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "reason": "21 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": false,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      }
+    ],
+    "ho-03": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "reason": "12 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "ho-04": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "reason": "25 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      }
+    ],
+    "ho-05": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            16,
+            26,
+            27,
+            30,
+            31
+          ],
+          "reason": "23 line(s) matched dependency_failure keywords"
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": false,
+          "abstention": null,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "review": {
+    "abl-01": [
+      "the checker failed a run"
+    ],
+    "abl-02": [
+      "the checker failed a run"
+    ],
+    "abl-03": [
+      "the checker failed a run"
+    ],
+    "abl-04": [
+      "the checker failed a run"
+    ],
+    "abl-05": [
+      "the checker failed a run"
+    ],
+    "ho-01": [
+      "the checker failed a run"
+    ],
+    "ho-02": [
+      "the checker failed a run"
+    ],
+    "ho-03": [],
+    "ho-04": [
+      "the checker failed a run"
+    ],
+    "ho-05": [
+      "the checker failed a run"
+    ]
+  }
+}

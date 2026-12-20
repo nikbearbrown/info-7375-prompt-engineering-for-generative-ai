@@ -1,0 +1,390 @@
+{
+ "plan": "PLAN.md version 1.1 (section 1 table and section 2 graph, as data for step S0)",
+ "external_inputs": [
+  "config/boards.json",
+  "config/budgets.json",
+  "config/hosts.json",
+  "config/claude.json",
+  "config/watchers.json",
+  "config/day0.json",
+  "plan.json",
+  "memory"
+ ],
+ "steps": [
+  {
+   "id": "I0",
+   "inputs": [
+    "config/day0.json"
+   ],
+   "outputs": [
+    "memory/state.v1.json"
+   ],
+   "network": [],
+   "writes": [
+    "memory"
+   ],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "once",
+   "once": true
+  },
+  {
+   "id": "S0",
+   "inputs": [
+    "plan.json",
+    "config/budgets.json",
+    "config/hosts.json",
+    "config/claude.json",
+    "config/watchers.json"
+   ],
+   "outputs": [
+    "runs/<run>/plan-check.txt"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "orchestrator"
+  },
+  {
+   "id": "O",
+   "inputs": [
+    "S0",
+    "config/watchers.json"
+   ],
+   "outputs": [
+    "two watcher processes"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [
+    "watcher_deadline_seconds",
+    "kill_grace_seconds"
+   ],
+   "claude_calls": 0,
+   "runs_in": "orchestrator"
+  },
+  {
+   "id": "S1",
+   "inputs": [
+    "O",
+    "memory"
+   ],
+   "outputs": [
+    "version n"
+   ],
+   "network": [],
+   "writes": [],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S2",
+   "inputs": [
+    "O",
+    "config/boards.json"
+   ],
+   "outputs": [
+    "raw list bodies"
+   ],
+   "network": [
+    "boards-api.greenhouse.io",
+    "api.lever.co",
+    "api.ashbyhq.com"
+   ],
+   "writes": [
+    "evidence",
+    "runs"
+   ],
+   "budgets": [
+    "list_timeout_seconds",
+    "retry_wait_seconds"
+   ],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S3",
+   "inputs": [
+    "S1",
+    "S2"
+   ],
+   "outputs": [
+    "new, still listed, missing"
+   ],
+   "network": [],
+   "writes": [],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S4",
+   "inputs": [
+    "S2"
+   ],
+   "outputs": [
+    "shortlist of at most 4"
+   ],
+   "network": [],
+   "writes": [],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S5",
+   "inputs": [
+    "S3",
+    "S4"
+   ],
+   "outputs": [
+    "lookup status per posting"
+   ],
+   "network": [
+    "boards-api.greenhouse.io",
+    "api.lever.co",
+    "jobs.example.com"
+   ],
+   "writes": [
+    "evidence",
+    "runs"
+   ],
+   "budgets": [
+    "lookups_per_watcher",
+    "lookup_timeout_seconds"
+   ],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S6",
+   "inputs": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "outputs": [
+    "claims"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [
+    "claude_calls_per_watcher",
+    "claude_timeout_seconds"
+   ],
+   "claude_calls": 4,
+   "runs_in": "watcher",
+   "claude_per": "watcher"
+  },
+  {
+   "id": "S7",
+   "inputs": [
+    "S2",
+    "S3",
+    "S5",
+    "S6"
+   ],
+   "outputs": [
+    "runs/<run>/checks-<watcher>.json"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S8",
+   "inputs": [
+    "S1",
+    "S2",
+    "S3",
+    "S5",
+    "S7"
+   ],
+   "outputs": [
+    "memory/state.v<n+1>.json",
+    "runs/<run>/exit-<watcher>.json"
+   ],
+   "network": [],
+   "writes": [
+    "memory",
+    "runs"
+   ],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "watcher"
+  },
+  {
+   "id": "S9",
+   "inputs": [
+    "S8"
+   ],
+   "outputs": [
+    "runs/<run>/summary.json"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [
+    "claude_summary_calls",
+    "claude_timeout_seconds"
+   ],
+   "claude_calls": 1,
+   "runs_in": "orchestrator",
+   "claude_per": "run"
+  },
+  {
+   "id": "S10",
+   "inputs": [
+    "S8",
+    "S9"
+   ],
+   "outputs": [
+    "runs/<run>/report.md"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "orchestrator"
+  },
+  {
+   "id": "S11",
+   "inputs": [
+    "S9",
+    "S10"
+   ],
+   "outputs": [
+    "runs/<run>/planted-check.txt"
+   ],
+   "network": [],
+   "writes": [
+    "runs"
+   ],
+   "budgets": [],
+   "claude_calls": 0,
+   "runs_in": "orchestrator"
+  }
+ ],
+ "edges": [
+  [
+   "I0",
+   "S1"
+  ],
+  [
+   "S0",
+   "O"
+  ],
+  [
+   "O",
+   "S1"
+  ],
+  [
+   "O",
+   "S2"
+  ],
+  [
+   "S1",
+   "S3"
+  ],
+  [
+   "S1",
+   "S6"
+  ],
+  [
+   "S1",
+   "S8"
+  ],
+  [
+   "S2",
+   "S3"
+  ],
+  [
+   "S2",
+   "S4"
+  ],
+  [
+   "S2",
+   "S6"
+  ],
+  [
+   "S2",
+   "S7"
+  ],
+  [
+   "S2",
+   "S8"
+  ],
+  [
+   "S3",
+   "S5"
+  ],
+  [
+   "S3",
+   "S7"
+  ],
+  [
+   "S3",
+   "S8"
+  ],
+  [
+   "S4",
+   "S5"
+  ],
+  [
+   "S4",
+   "S6"
+  ],
+  [
+   "S5",
+   "S7"
+  ],
+  [
+   "S5",
+   "S8"
+  ],
+  [
+   "S6",
+   "S7"
+  ],
+  [
+   "S7",
+   "S8"
+  ],
+  [
+   "S8",
+   "S9"
+  ],
+  [
+   "S8",
+   "S10"
+  ],
+  [
+   "S9",
+   "S10"
+  ],
+  [
+   "S9",
+   "S11"
+  ],
+  [
+   "S10",
+   "S11"
+  ]
+ ],
+ "_broken_on_purpose": "tests/fixtures/plan-broken.json: the same graph, still acyclic, but S5 now needs jobs.example.com, which is not on the allow-list in config/hosts.json. S0 must refuse it: acyclic is not runnable."
+}

@@ -1,0 +1,18 @@
+Offline tests for PLAN.md A8 (gate fixes written after L2), run by Claude Code on 2026-12-14T00:34:40Z. No network, no Claude call; constructed proposals only. No live run or release used this code.
+
+test_a8_a_missing_scope_hash_is_refused (tests.test_js5_gate.AfterL2.test_a8_a_missing_scope_hash_is_refused) ... ok
+test_a8_a_proposal_changed_during_the_live_check_writes_nothing (tests.test_js5_gate.AfterL2.test_a8_a_proposal_changed_during_the_live_check_writes_nothing) ... ok
+test_a8_expiry_during_the_live_check_writes_nothing (tests.test_js5_gate.AfterL2.test_a8_expiry_during_the_live_check_writes_nothing) ... ok
+test_a8_pause_or_revoke_during_the_live_check_writes_nothing (tests.test_js5_gate.AfterL2.test_a8_pause_or_revoke_during_the_live_check_writes_nothing) ... ok
+test_a8_a_country_change_with_the_same_cities_is_changed (tests.test_js5_parts.IndependentCheck.test_a8_a_country_change_with_the_same_cities_is_changed)
+PLAN.md A8, after L2: on Ashby and Lever the country tag was dropped, so US to Canada with the same cities ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
+
+Full suite:
+Ran 267 tests in 10.032s
+
+OK

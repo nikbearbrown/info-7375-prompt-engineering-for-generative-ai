@@ -1,0 +1,32 @@
+OK    packet/01-brief.md -> data/profile.example.yml: contains "needs_sponsorship: true" = True
+OK    packet/01-brief.md -> APPROVAL.md: contains "What this gate does not prove" = True
+OK    packet/01-brief.md -> DECISION.md: contains "Decision: NARROW" = True
+OK    packet/02-data-boundary.md -> REGISTER.md: contains "## 1. Data" = True
+OK    packet/02-data-boundary.md -> REGISTER.md: contains "The agent may never" = True
+OK    packet/02-data-boundary.md -> agent/policy.py: contains "ALLOWED_HOSTS" = True
+OK    packet/03-action-surface-map.md -> agent/policy.py: contains "ALLOWED_METHODS = frozenset({"GET"})" = True
+OK    packet/03-action-surface-map.md -> js5/approve.py: contains "--confirm" = True
+OK    packet/03-action-surface-map.md -> REGISTER.md: contains "Apply to a job, email, message, or log in" = True
+OK    packet/04-plan.md -> PLAN.md: contains "Compare with memory" = True
+OK    packet/04-plan.md -> APPROVAL.md: contains "Interpretations fixed before code" = True
+OK    packet/04-plan.md -> prompts/js5-build-gate.md: contains "INDEPENDENT verifier" = True
+OK    packet/05-gates.md -> js5/gate.py: contains "def check_approval" = True
+OK    packet/05-gates.md -> checks/verify_approval.py: contains "def verify" = True
+OK    packet/05-gates.md -> tests/test_js5_gate.py: contains "test_t7_items_past_budget_are_defer_and_cannot_be_approved" = True
+OK    packet/05-gates.md -> evidence/js5/pause-check-verifier.txt: contains "predicate 5: FAIL" = True
+OK    packet/05-gates.md -> APPROVAL.md: contains "Gaps found by the audit" = True
+OK    packet/06-premortem.md -> evidence/js5/controlled-failure/PREDICTION.md: contains "## Predicted result" = True
+OK    packet/06-premortem.md -> evidence/js5/controlled-failure/RESULT.md: contains "Prediction vs observed" = True
+OK    packet/06-premortem.md -> evidence/js5/audit/PREDICTION.md: contains "I predict the reviewer's most serious finding" = True
+OK    packet/07-evidence.md -> CLAIMS.md: contains "## Orphan claim removed" = True
+OK    packet/07-evidence.md -> evidence/js5/claims-check-after-audit.txt: contains "unsupported claims still in the report: 0" = True
+OK    packet/07-evidence.md -> EVIDENCE.md: contains "Fresh is not true" = True
+OK    packet/07-evidence.md -> evidence/js5/eval-run-20261213T214544Z.txt: contains "skip rate: 17/17 = 100.0%" = True
+OK    packet/08-artifact.md -> evidence/js5/board-scores-20261206.txt: contains "KEPT: 7 of 160" = True
+OK    packet/08-artifact.md -> eval/EVAL_SET.json: contains "rithika_read_fit" = True
+OK    packet/08-artifact.md -> evidence/js5/controlled-failure/RUN2-20261213T215346Z.txt: contains "failed predicates=[2, 7]" = True
+OK    packet/09-audit-note.md -> AUDIT.md: contains "## 6. Gap Account" = True
+OK    packet/09-audit-note.md -> evidence/js5/audit/review-claude-code-20261213T220933Z.md: contains "I found 8 problems" = True
+OK    packet/10-transfer-reflection.md -> DECISION.md: contains "## Transfer" = True
+
+30 links checked, 0 failures

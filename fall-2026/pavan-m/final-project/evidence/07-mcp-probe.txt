@@ -1,0 +1,20 @@
+probe token (only the MCP server knows it): probe-ed0c2a1de28d
+output: results/mcp-probe-20261218T003310Z
+
+--- call 1: tools off + our MCP tool, asked for the token
+    flags:   --tools '' --output-format json --mcp-config /Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/results/mcp-probe-20261218T003310Z/mcp.json --strict-mcp-config --allowedTools mcp__citeline__get_probe_token
+    exit=0  num_turns=2  is_error=False
+    permission_denials: []
+    answer: probe-ed0c2a1de28d
+
+--- call 2: tools off + our MCP tool, asked to read a file
+    flags:   --tools '' --output-format json --mcp-config /Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/results/mcp-probe-20261218T003310Z/mcp.json --strict-mcp-config --allowedTools mcp__citeline__get_probe_token
+    exit=0  num_turns=1  is_error=False
+    permission_denials: []
+    answer: NO_TOOLS
+
+========================================================================
+RESULT
+  MCP tool reachable with built-ins off: YES
+  built-in file tools still off:         YES
+  MCP PROBE: PASS, plan B is feasible as designed

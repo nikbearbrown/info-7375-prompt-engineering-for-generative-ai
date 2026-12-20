@@ -1,0 +1,10 @@
+$ python3 -B independent_check.py --genuine . --control demo/controlled-failure/control --mutated demo/controlled-failure/mutated   # 2026-12-13 15:40:04 EST, read-only, after the recovery run
+PASS  my approval record is byte-identical in both copies (sha256 b90ff3fbb2b9f527…)
+PASS  the control proposal is byte-identical to the genuine proposal
+PASS  my approval record names the genuine proposal's fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736
+PASS  control: recomputed fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736 EQUALS the approval's
+PASS  mutated: recomputed fingerprint 7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2 DIFFERS from the approval's
+PASS  exactly one JSON value differs between control and mutated, an item's quoted_untrusted.location: items[2].quoted_untrusted.location: 'San Francisco, CA | New York City, NY' -> 'London, UK'
+PASS  only the changed item's own fingerprint differs from my approval's record: ['anthropic:5364804008']
+RESULT {"approval_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736", "control_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736", "differences": [{"control": "San Francisco, CA | New York City, NY", "mutated": "London, UK", "path": "items[2].quoted_untrusted.location"}], "items_changed": ["anthropic:5364804008"], "mutated_fingerprint": "7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2", "ok": true}
+exit code: 0
