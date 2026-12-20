@@ -85,12 +85,17 @@ need me or the network.
 | Fresh clone of the local repo at `0082aae3`: tests (both Pythons), eval, seeded propose | Claude Code | 95 OK ×2; eval identical to recovery; propose same counts | `evidence/logs/06-fresh-clone-test.txt` (not the stranger run) |
 | Stranger run: a classmate cloned the pushed repo at `f4a63960` on their own Mac (macOS 26.7.3, Python 3.15.2) | classmate | 104 OK; eval identical to recovery (precision 1/1, coverage 1/5, 0 wrong, D1–D5 pass); no stuck points | `STRANGER-RUN.md`, `evidence/stranger/eval-output-pasted-via-teams-2026-12-19.md` (`322bf852`) |
 
+## Demo recording
+
+- **File:** `Kandelkar_Arundhati_INFO7375_FinalProject_demo.mp4` (4:54; in the Canvas zip, not in GitHub)
+- **SHA-256:** `ce5702e7126e3e5c6a9f514dbc9493f850efb41a5d7ef806d277983e84f31e6f`
+- **Link:** [OneDrive (Northeastern sign-in)](https://northeastern-my.sharepoint.com/:v:/g/personal/kandelkar_a_northeastern_edu/IQB479z8STYqRLMbP88fajIWAWgnYHftSZivouTkXlZxFvU?e=nFUrqG)
+
 ## What did not run (yet)
 
 - `run.py collect` (live) in this folder — the postings are SEEDED snapshots collected during JS5.
 - `run.py decide` / `act` in this folder — no approval has been recorded for a final-project proposal; `approvals/`
   and `out/acts/` do not exist yet.
-- The demo recording.
 
 ## Known limits
 
