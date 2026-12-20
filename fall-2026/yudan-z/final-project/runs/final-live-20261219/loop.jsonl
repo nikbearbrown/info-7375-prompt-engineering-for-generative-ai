@@ -1,0 +1,23 @@
+{"t": 0.003, "step": "observe", "event": "start", "run": "final-live-20261219", "mode": "live", "rules": "v5", "boards": ["greenhouse/pinterest", "greenhouse/databricks", "ashby/ramp", "lever/palantir"], "memory_version": 1, "remembered_rejections": 3, "limits": {"max_requests": 12, "max_lookups": 15, "max_seconds": 180, "attention_budget": 10}}
+{"t": 0.328, "step": "observe", "event": "fetch", "board": "greenhouse/pinterest", "url": "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs?content=true", "status": 200, "bytes": 1550985, "sha256": "af32e784925f53a5599b833856b67770e80cd832dc722e201b2cc0027fe1e8d6"}
+{"t": 0.405, "step": "observe", "event": "parsed", "board": "greenhouse/pinterest", "postings": 129}
+{"t": 0.757, "step": "observe", "event": "fetch", "board": "greenhouse/databricks", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "status": 200, "bytes": 8233300, "sha256": "17d4ac1a761919a6b3aeec5f4b2e893490fd3a2d82712b9d5d3c410184cc4849"}
+{"t": 1.106, "step": "observe", "event": "parsed", "board": "greenhouse/databricks", "postings": 745}
+{"t": 1.358, "step": "observe", "event": "fetch", "board": "ashby/ramp", "url": "https://api.ashbyhq.com/posting-api/job-board/ramp", "status": 200, "bytes": 3120753, "sha256": "1a220bba9e1e9a56454e3a9b054fed821aab0d3ad4742c0f978dd8f4445f9d5e"}
+{"t": 1.45, "step": "observe", "event": "parsed", "board": "ashby/ramp", "postings": 183}
+{"t": 2.654, "step": "observe", "event": "fetch", "board": "lever/palantir", "url": "https://api.lever.co/v0/postings/palantir?mode=json", "status": 200, "bytes": 6236985, "sha256": "69ee3315408534a5caabd12f4fa0699c57b47d0db490ce569b7bd7cd59c9014c"}
+{"t": 2.798, "step": "observe", "event": "parsed", "board": "lever/palantir", "postings": 315}
+{"t": 16.469, "step": "decide", "rules": "v5", "run_date": "2026-12-20", "evaluated": 1372, "skipped": 1253, "escalated": 1, "candidates": 118}
+{"t": 16.606, "step": "act", "event": "lookup", "key": "greenhouse/pinterest/8213988", "kind": "lookup", "status": 200}
+{"t": 16.606, "step": "act", "event": "lookup", "key": "ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956", "kind": "listing-only", "status": null}
+{"t": 17.104, "step": "act", "event": "lookup", "key": "lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4", "kind": "lookup", "status": 200}
+{"t": 17.27, "step": "act", "event": "lookup", "key": "greenhouse/databricks/6866538002", "kind": "lookup", "status": 200}
+{"t": 17.396, "step": "act", "event": "lookup", "key": "greenhouse/pinterest/8138097", "kind": "lookup", "status": 200}
+{"t": 17.518, "step": "act", "event": "lookup", "key": "greenhouse/pinterest/8140217", "kind": "lookup", "status": 200}
+{"t": 18.12, "step": "act", "event": "lookup", "key": "lever/palantir/bc087dba-1e41-49e0-83bd-36832122363d", "kind": "lookup", "status": 200}
+{"t": 19.018, "step": "act", "event": "lookup", "key": "lever/palantir/e0ab8226-b928-4e3a-bf87-08fe7b1ea595", "kind": "lookup", "status": 200}
+{"t": 22.592, "step": "act", "event": "lookup", "key": "lever/palantir/8c95f750-9d42-456e-91fd-464ad87e4b83", "kind": "lookup", "status": 200}
+{"t": 22.593, "step": "act", "event": "lookup", "key": "ashby/ramp/d8925f84-562f-470c-a5bd-4f6c20009361", "kind": "listing-only", "status": null}
+{"t": 22.615, "step": "act", "event": "write", "proposal": "runs/final-live-20261219/proposal.json", "items": 10, "fingerprint": "93aa3f07eb5c630df927c7fdd5f2a18294125cd7f7bd87c4784f00a747d39639"}
+{"t": 22.633, "step": "record", "memory": "runs/final-state/memory.json", "memory_version_before": 1, "memory_version_after": 2, "seen_total": 1372}
+{"t": 22.633, "step": "stop", "exit": "attention-full", "requests": 4, "lookups": 8, "items": 10, "seconds": 22.6}
