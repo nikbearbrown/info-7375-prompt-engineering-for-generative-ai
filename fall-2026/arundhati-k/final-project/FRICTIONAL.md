@@ -59,3 +59,22 @@ What Claude or another person contributed: Claude Code helped with the test and 
 What I understand now / still do not understand: I understand that `unknown` means the employer was not matched in the dataset; it does not mean the company does not sponsor international students. I also understand that the dataset only contains company names, so it cannot confirm parent-company relationships.
 
 Evidence, commit, and next step: `evidence/eval/sponsor-eval-2026-12-19-scored.md` (`31db7cab`); recovery run `99085d7d`. Next: document the dataset limitations and keep the holdout separate from development tests.
+
+## Dated entry
+
+*My entry, sent in chat 2026-12-19, before 20:36 EST, and pasted verbatim by Claude Code (Claude gave a format-only sample for an
+invented library agent and a table of dated commits from git log; no wording from it).*
+
+Date (mark retrospective entries): 2026-12-19 (retrospective entry, written after the review and follow-up work)
+
+What I tried and expected: After pushing the project, I used an independent reviewer to critique it. Before the review, I recorded my third prediction. I expected it to identify the related-record volume and small holdout limitations, and possibly question the order in which I prepared the evaluation evidence.
+
+What happened / what I found difficult or checked: The reviewer reported eight findings, including two HIGH findings: forgeable approvals (#1) and the permission policy not being consulted by the execution path (#2). It also raised my concerns about the evaluation process (#4 and #6). I reproduced finding #2 using grep. The biggest surprise was that I had not predicted the approval-security and policy-enforcement issues.
+
+What I did next: I chose to address finding #1 first. I asked for tests to fail before the change, then checked the signed-approval implementation and the passing tests afterwards. I documented the other findings rather than claiming they were fixed. I also updated the action map, audit note, sign-off, and Prediction 3 after the review.
+
+What Claude or another person contributed: Claude Code helped run the review workflow, implement the approval-gate change, write tests, and update documentation. ChatGPT helped me compare my predictions with the reviewer findings and draft wording for the reflection. I chose which issue to fix, reproduced finding #2 myself, reviewed the findings, and made the final decisions.
+
+What I understand now / still do not understand: I understand that having an approval step is not enough if the approval record can be forged, and that a permission policy is not effective unless the execution path actually checks it. I also understand that passing tests and a small holdout do not establish broad sponsor-matching accuracy. I still need to verify the remaining unresolved findings and see how the project works for another person.
+
+Evidence, commit, and next step: Prediction 3 `f36683f6`; reviewer critique `evidence/review/critique-2026-12-19.md`; approval-gate change `41f008c1`; grep reproduction `2f26521c`; audit note `4b475c51`; sign-off `a2cd9bd7`; Prediction 3 after the run `05d1eb99`. Next: complete the stranger run, record the demo, and finish the submission.
