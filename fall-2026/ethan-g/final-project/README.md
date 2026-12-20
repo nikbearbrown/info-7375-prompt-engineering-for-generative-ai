@@ -62,7 +62,8 @@ opened before it was scored.
 ## Setup (from a fresh clone)
 
 **Toolchain:**
-- macOS or Linux, with Python 3.11.
+- macOS or Linux, with Python 3.11. Check with `python3.11 --version`; if it's missing, on macOS install it with
+  `brew install python@3.11` (or from python.org).
 - The packages pinned in [requirements.txt](requirements.txt): pandas 2.3.3, numpy 2.4.6, pyarrow 26.0.0, pandera
   0.29.0, mcp 2.3.0, rank_bm25 0.2.2, snowballstemmer 3.0.1 and pypdf 7.4.1. duckdb, dbt-core, dbt-duckdb and
   great_expectations are there only for the October comparison.
@@ -111,7 +112,22 @@ python3.11 -m venv .venv
 **During a live run:**
 - **It takes about 3–5 minutes,** plus the stop-point pause: 3 minutes before the writer's first round.
 - **At the pause:** press Enter to continue, or create a file named `STOP` in the run folder to stop the run.
+- **When it ends,** it prints its stop reason and its folder (`record: runs/<the run folder>/`). Use that folder in the
+  gate command.
 - **`--table green`** runs the green table.
+
+**At the gate** (in your own terminal; it refuses inside a Claude Code session or with no terminal attached):
+- **It opens only for a run that met the pass line.** For any other run it refuses with "nothing to approve: this run
+  stopped with …". That is expected.
+- **It shows the gate view** (also saved in `runs/<the run folder>/gate/`), then asks for:
+  - a decision: `approve`, `refuse` or `defer`;
+  - your reason, in your own words;
+  - to approve: the first 8 characters of the checks' sha256, which the prompt shows you;
+  - to refuse or defer a yellow run: whether the yellow October result influenced your decision (`y` or `n`).
+- **Approving in your clone** writes `approved/<the run folder>/` and adds a line to `approved/gate-log.jsonl`, in your
+  copy only.
+- **`datasentry.final` will then refuse June 2026,** because June has already been scored once, with yellow-v2-2's
+  checks. That is the "scored once" rule working, not an error.
 
 **The after-approval sets here are already used.** June 2026 has been scored once, and green October can only be
 scored after an approval of a green run.
