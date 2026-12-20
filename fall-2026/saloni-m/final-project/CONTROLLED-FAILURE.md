@@ -131,4 +131,7 @@ The live decision in [evidence §5](packet/evidence.md#5-live-run-and-gate) uses
 **My prediction, scored:** two of three right (the senior role marked network first; caught by I3 at A5). Wrong on the
 audit trail: the refused attempt was not recorded until the §4(b) fix.
 
-SALONI-WRITES: one or two sentences, your own words: do you accept the audit-log fix in evidence/controlled-failure/recovery-audit-log.diff, and what did getting that part of the prediction wrong teach you?
+**Saloni (2026-12-20, dictated; wording corrected with Claude's help after Claude pointed out that her first draft reversed her own prediction):**
+I accept the audit-log fix because the refusal is now persisted in `out/decisions.jsonl` and the regression test verifies that behavior. My prediction that the refusal would be recorded was wrong for the original implementation and only became true after the fix. This taught me not to assume a safeguard records its own refusals without checking; the original gap and the fix both belong in the evidence.
+
+**Still a limit (audit finding 10):** the fix is shown by a unit test. No end-to-end replay of a refused gate attempt was made after the fix.
