@@ -33,13 +33,33 @@ def company_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")[:80] or "company"
 
 
+# Windows: a virus scanner or file watcher can hold a just-written file open for a moment, and replacing it then
+# fails with "Access is denied" (live-1 and live-2, 2026-12-20). Retry for up to about 10 seconds before giving up.
+RETRIES = 40
+RETRY_SLEEP = 0.25
+
+
+def _retry(fn):
+    for i in range(RETRIES):
+        try:
+            return fn()
+        except PermissionError:
+            if i == RETRIES - 1:
+                raise
+            time.sleep(RETRY_SLEEP)
+
+
 def write_bytes(path, data: bytes, out_root) -> Path:
     p = policy.check_write(path, out_root)
     p.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".tmp-")
     with os.fdopen(fd, "wb") as f:
         f.write(data)
-    os.replace(tmp, p)
+    try:
+        _retry(lambda: os.replace(tmp, p))
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
     return p
 
 
@@ -50,8 +70,12 @@ def write_json(path, obj, out_root) -> Path:
 def append_jsonl(path, obj, out_root) -> None:
     p = policy.check_write(path, out_root)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+    line = json.dumps(obj, ensure_ascii=False) + "\n"
+
+    def append():
+        with p.open("a", encoding="utf-8") as f:
+            f.write(line)
+    _retry(append)
 
 
 def read_json(path):

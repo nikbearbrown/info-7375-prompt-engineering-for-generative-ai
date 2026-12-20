@@ -71,6 +71,40 @@ class AllowLists(unittest.TestCase):
         self.assertFalse((tmp / "elsewhere.txt").exists())
         self.assertFalse((tmp / "escape.txt").exists())
 
+    def test_a_briefly_locked_file_is_retried(self):
+        """live-1/live-2: Windows held manifest.json open for a moment and os.replace failed."""
+        tmp = Path(tempfile.mkdtemp(prefix="ss-lock-"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        real, calls = util.os.replace, []
+
+        def flaky(a, b):
+            calls.append(1)
+            if len(calls) < 3:
+                raise PermissionError(5, "Access is denied")
+            return real(a, b)
+        with mock.patch.object(util.os, "replace", side_effect=flaky), mock.patch.object(util, "RETRY_SLEEP", 0):
+            util.write_bytes(tmp / "out" / "manifest.json", b"{}", tmp / "out")
+        self.assertEqual((tmp / "out" / "manifest.json").read_bytes(), b"{}")
+        self.assertEqual(len(calls), 3)
+        self.assertEqual([f.name for f in (tmp / "out").iterdir()], ["manifest.json"])   # no temp file left
+
+    def test_a_crash_is_written_to_the_run_log(self):
+        env = Env()
+        self.addCleanup(env.__exit__)
+        env.g0()
+        real, n = util.os.replace, []
+
+        def locked_after_setup(a, b):          # like live-2: the first saves work, a later one is locked
+            n.append(1)
+            if len(n) > 4:
+                raise PermissionError(5, "Access is denied")
+            return real(a, b)
+        with mock.patch.object(util, "RETRIES", 1), mock.patch.object(util.os, "replace", side_effect=locked_after_setup):
+            with self.assertRaises(PermissionError):
+                env.fetch([company("Alder")])
+        crashes = [e for e in util.read_jsonl(env.run.path("run_log.jsonl")) if e["kind"] == "crash"]
+        self.assertTrue(crashes and "PermissionError" in crashes[0]["error"])
+
 
 NETWORK_JOBS = [{"title": "Senior Data Engineer"}]
 

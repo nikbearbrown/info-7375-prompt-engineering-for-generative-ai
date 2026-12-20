@@ -153,6 +153,9 @@ def stage_fetch(run, companies, known, lca_snapshot, transport, llm_runner, cana
                         break
     except StopRun as e:
         reason, detail = e.reason, e.detail
+    except Exception as e:                 # not a designed stop: record what happened, then let it surface
+        log("crash", error=f"{type(e).__name__}: {e}"[:500])
+        raise
     finally:
         b.end_stage()
         _save_budget(run, b)
@@ -228,6 +231,9 @@ def stage_verdict(run, transport, llm_runner, sec_user_agent=None, heldout=False
                 cards[n]["funding"] = rec
     except StopRun as e:
         reason, detail = e.reason, e.detail
+    except Exception as e:                 # not a designed stop: record what happened, then let it surface
+        log("crash", error=f"{type(e).__name__}: {e}"[:500])
+        raise
     finally:
         b.end_stage()
         _save_budget(run, b)
