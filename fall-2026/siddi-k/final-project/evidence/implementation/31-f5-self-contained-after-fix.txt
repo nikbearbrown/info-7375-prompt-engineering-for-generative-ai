@@ -1,0 +1,41 @@
+# Review finding 5 tests AFTER the fix, then the whole suite (Git Bash ssh-keygen: OpenSSH_9.8p1)
+# at: 2026-12-20 06:32:15 EST ; commit b586e791 plus the uncommitted fix ; command: python -m unittest discover -s tests -p "test_review_f5_self_contained.py" -v
+test_day1_collection_is_read_from_inside_this_folder (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_day1_collection_is_read_from_inside_this_folder) ... ok
+test_reads_outside_this_folder_are_refused (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_reads_outside_this_folder_are_refused) ... ok
+test_the_copy_is_byte_for_byte_what_js3_recorded (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_the_copy_is_byte_for_byte_what_js3_recorded) ... ok
+test_claims_with_no_claims_is_a_failure_not_a_pass (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_claims_with_no_claims_is_a_failure_not_a_pass) ... ok
+test_claims_without_a_claims_file_refuses_with_a_reason (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_claims_without_a_claims_file_refuses_with_a_reason) ... ok
+test_links_opens_the_readme_too (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_links_opens_the_readme_too) ... ok
+test_links_with_no_documents_is_a_failure_not_a_pass (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_links_with_no_documents_is_a_failure_not_a_pass) ... ok
+test_readme_names_the_test_command_the_claude_binary_and_the_toolchain (test_review_f5_self_contained.TheReadmeGivesTheCommands.test_readme_names_the_test_command_the_claude_binary_and_the_toolchain) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.133s
+
+OK
+exit: 0
+
+# whole suite: python -m unittest discover -s tests
+Ran 162 tests in 29.865s
+OK
+
+# python -m js5 links (at this commit; the 13 audit-note links are fixed with the packet)
+  UNCHECKED packet/audit-note.md: [evidence/audit/reviewer-brief.txt](../evidence/audit/reviewer-brief.txt)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [evidence/audit/reviewer-tool-log.txt](../evidence/audit/reviewer-tool-log.txt)  no 'expects:' text given
+  MISMATCH  packet/audit-note.md: [evidence/audit/reviewer-findings.md](../evidence/audit/reviewer-findings.md)  target does not contain "the reviewer's final answer, verbatim, with 14 numbered findings"
+  UNCHECKED packet/audit-note.md: [evidence/implementation/29-regression-after-priority-1.txt](../evidence/implementation/29-regression-after-priority-1.txt)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [evidence/supervised-run/stripe-8379544-detail.md](../evidence/supervised-run/stripe-8379544-detail.md)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [evidence/implementation/17-seeded-separation-test-before-change.txt](../evidence/implementation/17-seeded-separation-test-before-change.txt)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [evidence/implementation/18-seeded-separation-after.txt](../evidence/implementation/18-seeded-separation-after.txt)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [ISSUES.md](../evidence/implementation/ISSUES.md)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [R3-text-change.diff](../evidence/controlled-failure/R3-text-change.diff)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [R3-claude-judge-stripe-8144196.json](../evidence/controlled-failure/R3-claude-judge-stripe-8144196.json)  no 'expects:' text given
+  UNCHECKED packet/audit-note.md: [evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md)  no 'expects:' text given
+8 documents, 39 links, 13 not OK
+exit: 1
+
+# python -m js5 claims
+not OK: evidence/claims.json not found, so no claim was checked
+exit: 1

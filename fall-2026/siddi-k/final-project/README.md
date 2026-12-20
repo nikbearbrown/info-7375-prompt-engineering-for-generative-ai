@@ -1,0 +1,123 @@
+# Final project: a job-search agent with a signed human gate
+
+Siddi Kommuri · INFO 7375 · December 2026. The agent watches three public job boards for a fictional job-seeker,
+Jordan Lee (`data/persona_resume.json`, synthetic). It proposes a short list to one person, Siddi, who approves,
+refuses, defers, escalates or revokes it with a signature from Siddi's own SSH key. Nothing is released without a
+signature that counts for exactly the evidence Siddi saw. The agent never applies, emails, messages or logs in.
+
+**How this changed from the October pitch.** In Siddi's words (D1 in [DECISIONS.md](DECISIONS.md "expects: My original October pitch, Sponsor Triage")):
+"My original October pitch, Sponsor Triage, focused on helping F-1 students identify relevant job opportunities based
+on sponsorship history, posting availability, and OPT timelines. However, as I progressed through the course, I became
+more interested in how an agent makes decisions, handles uncertainty, and earns human trust."
+
+**Status (2026-12-20).** This README was written by Claude during the Priority 2 review fixes (D22). The ten-document
+packet, STRANGER-RUN.md, the demo, FRICTIONAL.md and Siddi's sign-off and ship decision are not finished yet. Only
+[packet/audit-note.md](packet/audit-note.md "expects: written before the reviewer looked") exists in `packet/`.
+
+## Where each agentic part lives
+
+| Part the brief asks for | Where |
+|---|---|
+| A loop that observes, decides, acts, records and stops, with a budget | `js4/run.py` (steps S0–S9, one evidence file per step under `runs/<run>/`); budgets in [config/budgets.json](config/budgets.json "expects: claude_calls_per_run") |
+| Tools, with a permission policy enforced in code | board collection `js4/collect.py`, `js4/http.py`; liveness `js4/liveness.py`; Claude `js4/claude_cli.py`; the policy [js4/policy.py](js4/policy.py "expects: ALLOWED_HOSTS") (https GET to three hosts only; reads only inside this folder; history never overwritten or deleted; every refusal logged) |
+| Memory or state | `js4/memory.py`, `js4/notes.py`, `js4/store.py` (versioned, append-only history in `state/versions/`, `notes/versions/`) |
+| A stop condition that is not "the model said it was done" | the budgets above, and fixed exits in `js4/run.py` (for example S8 stops the run if a planted error is not caught) |
+| A human gate bound to what the approver saw | [js5/gate.py](js5/gate.py "expects: FINGERPRINT_FIELDS") (17 signed fields per posting), `js5/signing.py` (`ssh-keygen -Y sign`), `js5/__main__.py` (`sign`, `check`, `release`); the independent check [check/fingerprint_check.py](check/fingerprint_check.py "expects: imports nothing") |
+
+## Language and toolchain
+
+- **Python 3** (tested with Python 3.13.2), standard library only. No packages to install.
+- **OpenSSH `ssh-keygen`** for signed decisions and for the tests that sign with throwaway keys. Tested with
+  OpenSSH_9.8p1 (Git for Windows' Git Bash) and OpenSSH_for_Windows_9.5p2 (Windows' built-in, used by PowerShell).
+- **Claude Code CLI**, logged in, only for live runs (`python -m js4 run`, `python -m js5 propose`, a live
+  `evalset`). The agent calls model `claude-sonnet-5-5` with its tools turned off (`js4/claude_cli.py`). Set
+  `CLAUDE_BIN` to the `claude` executable if it is not on `PATH`. The tests and the offline commands below need no
+  Claude access.
+- **Network**, only for live runs: GET requests to `boards-api.greenhouse.io`, `api.ashbyhq.com` and
+  `api.smartrecruiters.com`.
+- Run every command from this folder (`fall-2026/siddi-k/final-project/`).
+
+## Commands
+
+Offline (no network, no Claude); these work from a fresh clone:
+
+```bash
+python -m unittest discover -s tests -v          # the whole suite; needs ssh-keygen on PATH
+python -m js5 show 2026-12-20T02-52-00Z           # the supervised run's proposal and its evidence
+python -m js5 check 2026-12-20T02-52-00Z          # does an approval count right now? (exits 1: Siddi refused it)
+python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json    # the independent check
+python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z   # dev set, saved judgments
+python -m js5 links                               # opens every local link in the packet and the records
+python -m js5 claims                              # checks evidence/claims.json (not written yet, so it says so)
+```
+
+The tests must be run with discovery (`-s tests`): the contract tests import `tests/contract_helpers.py` as a plain
+module, so naming one module by its dotted path fails with "No module named 'contract_helpers'".
+
+Live (network and Claude):
+
+```bash
+python -m js4 run                                 # one supervised watch run; prints its run id
+python -m js5 propose <run_id>                    # build runs/<run_id>/js5/proposal.json
+python -m js5 propose <run_id> --reconsider <earlier_run_id>   # also look again at what the earlier run deferred
+```
+
+Replace `<run_id>` with the id the run printed, for example `2026-12-20T02-52-00Z`.
+
+Decisions (Siddi only, in Siddi's own terminal). `sign` takes exactly one of `approve|refuse|defer|escalate|revoke`,
+and ssh-keygen asks for the key's passphrase:
+
+```bash
+python -m js5 sign <run_id> refuse --key "$HOME/.ssh/info7375_approval_key" --note "why, in your words"
+python -m js5 hold <run_id> --note "why"          # an UNSIGNED revoke: holds release until a later signed approval
+python -m js5 release <run_id>                    # writes the shortlist only if a signed approval counts now
+```
+
+Write the decision word itself: `approve`, not `DECISION` or `<decision>` (ISSUES 16 records a placeholder run as
+written). `sign` refuses a key without a passphrase, a key whose protection cannot be established, and an expired
+proposal; nothing is signed in those cases.
+
+The held-out set has one purpose, a final run, and it has already been used once (D13). Do not run
+`python -m js5 evalset --set heldout --final` again: Siddi decided against another held-out run (D14).
+
+## What ran
+
+All times ET. Commits are on branch `siddi-k/final-project`. The details are in
+[evidence/implementation/ISSUES.md](evidence/implementation/ISSUES.md "expects: before any implementation"), [eval/README.md](eval/README.md "expects: Evaluation sets") and
+[CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md "expects: Siddi's prediction").
+
+| When | What | Commit |
+|---|---|---|
+| 12-17 18:41–20:23 | contract tests from Siddi's D3–D8, before any implementation | `ca6a3979`, `f8368cf1`, `45f59457` |
+| 12-19 18:24–18:39 | the implementation against those tests | `c2f820a4` … `9e8974cd` |
+| 12-19 19:20 | development set with live Claude calls, before tuning | `94fa3070` |
+| 12-19 21:19–21:23 | D07 regression test, filter v1.3 fix, dev set rerun (live recall 0.67; replay of saved judgments 1.00) | `4ed99010`, `44212669`, `5b9e71e0` |
+| 12-19 21:40–21:41 | implementation record, then the held-out set's single final run (10/10; H10 missed by both judges) | `e0ffdc8a`, `b49bde1c` |
+| 12-19 21:57 | supervised run `2026-12-20T02-52-00Z` and its proposal | `318d80e6` |
+| 12-19 23:00 | Siddi's signed refusal of that proposal | `ce47fdb4` |
+| 12-19 23:11–23:45 | controlled failure: seeded R1, run B, seeded R3, the trigger caught, recovery released only into `evidence/controlled-failure/` | `77887b27` … `c62ff99a` |
+| 12-20 00:52 | independent review by a separate Claude session: 14 findings | `673d3534` |
+| 12-20 04:10–04:25 | Priority 1 fixes (findings 1, 2, 4, 6, 10a), each test-first; 154 tests pass | `63fa6d6e` … `49546a47` |
+
+## What did not run
+
+- No stranger has run this README yet (STRANGER-RUN.md is not written).
+- A live `python -m js4 run` has not been run from a fresh clone; only the offline commands were.
+- The held-out set has not been run again, by Siddi's decision (D14).
+- Review findings 3, 7, 8, 11 (Priority 2) and 9, 12, 13 (Priority 3) were not fixed when this README was written;
+  see [packet/audit-note.md](packet/audit-note.md "expects: How each finding is addressed (D22)").
+
+## Data
+
+- `data/js3-day1/`: JS3's saved collection of 2026-11-26, copied byte for byte with its provenance
+  ([data/js3-day1/PROVENANCE.md](data/js3-day1/PROVENANCE.md "expects: Where it came from")). Public postings.
+- `data/collections/`: the agent's own collections from public board APIs.
+- `eval/`: the frozen development and held-out sets (real postings copied unaltered, and synthetic ones).
+- No personal data, credentials or private keys are in this folder. Siddi's private key stays in `~/.ssh/`; only its
+  public half is in `config/allowed_signers`.
+
+## Who wrote what
+
+Every judgment is Siddi's, saved verbatim with its time in [DECISIONS.md](DECISIONS.md "expects: D22"). Claude
+(Claude Code, `claude-opus-5-5`) wrote the code, the tests and this README under those decisions. Which decisions an
+assistant helped draft, in Siddi's words, is in [SOURCES.md](SOURCES.md "expects: Who helped draft Siddi's decisions").

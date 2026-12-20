@@ -160,15 +160,23 @@ def main(argv=None) -> int:
 
     if a.cmd == "links":
         from . import links
+        docs = links.documents()
         rows = links.check()
-        bad = [r for r in rows if r["status"] in ("BROKEN", "MISMATCH", "UNCHECKED")]
+        bad = [r for r in rows if r["status"] in links.NOT_OK]
         for r in bad:
             print(f"  {r['status']:9} {r['doc']}: [{r['text']}]({r['target']})  {r['detail']}")
-        print(f"{len(rows)} links, {len(bad)} not OK")
+        print(f"{len(docs)} documents, {len(rows)} links, {len(bad)} not OK")
+        if not docs:                                      # review finding 5 (D22): nothing checked is not a pass
+            print("not OK: no documents found, so no link was checked")
+            return 1
         return 1 if bad else 0
     if a.cmd == "claims":
         from . import claims
-        rows = claims.build()
+        try:
+            rows = claims.build()
+        except claims.NothingToCheck as e:              # review finding 5 (D22): a reason, not a traceback
+            print(f"not OK: {e}")
+            return 1
         for r in rows:
             print(f"  {r['status']:12} {r['id']:5} {r['text'][:70]}  ({r['detail']})")
         return 0 if all(r["status"] == "SUPPORTED" for r in rows) else 1

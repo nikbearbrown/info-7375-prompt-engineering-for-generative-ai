@@ -51,8 +51,17 @@ def evaluate(claim: dict) -> tuple[str, str]:
     return ("SUPPORTED" if ok else "CONTRADICTED"), f"record shows {got!r}" + ("" if ok else f", claim says {chk['equals']!r}")
 
 
+class NothingToCheck(Exception):
+    """No claims file, or one that lists no claims: nothing was checked, so it is not a pass (review finding 5)."""
+
+
 def build(path: str = "evidence/claims.json") -> list[dict]:
-    spec = json.loads(policy.check_read(path).read_text(encoding="utf-8"))
+    real = policy.check_read(path)
+    if not real.is_file():
+        raise NothingToCheck(f"{path} not found, so no claim was checked")
+    spec = json.loads(real.read_text(encoding="utf-8"))
+    if not spec.get("claims"):
+        raise NothingToCheck(f"{path} lists no claims, so no claim was checked")
     rows = []
     for c in spec["claims"]:
         status, detail = evaluate(c)

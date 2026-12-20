@@ -28,8 +28,9 @@ SECRET_RE = re.compile(r"""^(?:\.env(?:\..+)?                 # .env, .env.local
                             |id_(?:rsa|dsa|ecdsa|ed25519)(?:_sk)?   # SSH private keys
                             |.+_key                           # approval_key
                             |.+\.(?:key|pem|p12|pfx))$""", re.X | re.I)
-# JS3's saved collection is day 1; it is read, never written.
-READ_ALSO = (ROOT.parent / "js3-filter-tool-score" / "data" / "collections",)
+# Nothing outside this folder is read. JS3's saved collection (day 1) was read from the sibling folder until review
+# finding 5 (D22); it is now copied into data/js3-day1/ with its provenance.
+READ_ALSO: tuple = ()
 
 
 class Refused(Exception):
@@ -90,7 +91,7 @@ def is_history(path) -> bool:
 def check_read(path) -> Path:
     real = _real(path, "read")
     if not (real.is_relative_to(ROOT.resolve()) or any(real.is_relative_to(r.resolve()) for r in READ_ALSO)):
-        _refuse("read", path, f"{path!s}: reads are allowed only inside this folder and JS3's saved collections")
+        _refuse("read", path, f"{path!s}: reads are allowed only inside this folder")
     if _under(real, NO_READ_ROOTS):
         _refuse("read", path, f"{path!s}: private/ is never read")
     if real.name in SECRET_NAMES or SECRET_RE.match(real.name):

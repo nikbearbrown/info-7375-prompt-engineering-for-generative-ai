@@ -10,7 +10,9 @@ from . import collect, policy
 
 SCHEMA = "js4-memory-v1"
 DAY1_RUN = "2026-11-26T02-59-56Z"
-DAY1_DIR = policy.ROOT.parent / "js3-filter-tool-score" / "data" / "collections" / DAY1_RUN
+# Review finding 5 (D22): a byte-for-byte copy inside this folder (data/js3-day1/PROVENANCE.md), so a fresh clone of
+# the project folder runs on its own. It is read, never written: data/js3-day1 is outside the write roots.
+DAY1_DIR = policy.ROOT / "data" / "js3-day1" / DAY1_RUN
 ON_BOARD = ("listed", "live", "conflicting")      # statuses that mean "memory thinks it is on the board"
 
 

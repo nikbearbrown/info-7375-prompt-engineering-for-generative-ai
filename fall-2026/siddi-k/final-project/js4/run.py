@@ -389,6 +389,9 @@ def main(run_id: str | None = None) -> dict:
     run = Run(run_id or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ"), budgets)
     run.log("run", "start", plan="PLAN.md v2", budgets=budgets)
     cfg = jload(flt.CONFIG)
+    # Review finding 5 (D22): read the day-1 collection before any board request or Claude call, so a missing file
+    # stops the run before it writes notes for a run that cannot finish.
+    day1 = collect.load_postings(memory.DAY1_DIR)
     s1(run)
     pre = s0(run)
     summary, today = s2(run)
@@ -399,7 +402,6 @@ def main(run_id: str | None = None) -> dict:
     ta = threading.Thread(target=lambda: results.__setitem__("a", s5(run, cfg, new)))
     tb = threading.Thread(target=lambda: results.__setitem__("b", s6(run, cfg, new, pre)))
     ta.start(); tb.start(); ta.join(); tb.join()                                        # noqa: E702
-    day1 = collect.load_postings(memory.DAY1_DIR)
     live = s4(run, d, summary, today, day1, results["a"], results["b"], cfg)
     claim_results, numbers = s7_s8(run, d, base, summary, today, day1, results["a"], results["b"], live)
     v = s9(run, d, base, summary, today, live)
