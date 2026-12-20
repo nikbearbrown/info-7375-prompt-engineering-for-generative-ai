@@ -93,10 +93,16 @@ whether they find these from the README alone is the test:
 |---|---|---|
 | 1 | `curl 127.0.0.1:5173` returns nothing while `localhost:5173` works. Vite binds IPv6 only. | README § Running it, the `localhost` note |
 | 2 | The adapter on 8787 does not reload. Edit `api/` and the console silently serves the old code. | same note |
-| 3 | `docker compose up` publishes Postgres on **5432**, and the service defaults to `localhost:5432`. On a machine that already runs its own Postgres, taking the defaults connects the demo service to somebody's real database and runs `ddl-auto: update` against it. Both `POSTGRES_PORT` and `POSTGRES_URL` have to be overridden together. | `docs/LIVE-SERVICE-VERIFICATION.md` § How it was run |
+| 3 | ~~`docker compose up` publishes Postgres on **5432**, and the service defaults to `localhost:5432`. On a machine that already runs its own Postgres, taking the defaults connects the demo service to somebody's real database and runs `ddl-auto: update` against it.~~ **Closed 2026-12-19 — this trap no longer exists.** `docker-compose.yml` now publishes `127.0.0.1:55432` and `127.0.0.1:56379`, and `scripts/service-up.sh` **derives** `POSTGRES_URL` from `POSTGRES_PORT` and refuses a URL that disagrees with it. What remains to watch for is whether a stranger can tell *why* those ports are unusual | `service/README.md`; `docs/LIVE-SERVICE-VERIFICATION.md` |
 
-Trap 3 is the serious one. If the stranger hits it, that is a documentation defect in
-`service/README.md`, not a mistake they made.
+**Trap 3 was the serious one and it is now fixed in code rather than in prose.** It was found by an
+independent review on 2026-12-19, and the fix is recorded in commit `6ba5799b`: the old defaults did
+not *fail* on a machine with its own Postgres — they silently connected the demo to it. Two traps
+remain live, and a third thing worth watching is whether `scripts/service-up.sh`'s explanation of
+the ports reads as paranoia or as a reason.
+
+*The preserved original of trap 3 is struck through above rather than deleted, because a
+prediction list that quietly drops the entries that got fixed is not a prediction list.*
 
 ---
 
