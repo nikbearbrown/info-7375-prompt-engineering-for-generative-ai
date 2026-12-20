@@ -214,3 +214,32 @@ Typed:
 > Yes, I approve the history cleanup as proposed. Preserve the private backup, commit chronology, original evidence apart from the necessary redactions, and the mapping between old and new commit hashes.
 >
 > Verify that the personal information has been removed from the sanitized branch history, the frozen evaluation hashes remain unchanged, and the complete test suite still passes.
+
+## D13 · 2026-12-19, 21:38 ET · no further tuning; held-out run approved
+
+*Provenance: pasted by Siddi at 21:38:11 ET on 2026-12-19, nothing typed around it. It answers Claude's report of
+the D07 fix, the live rerun in which Claude's D07 verdict changed, the replay, the D05/D10 write-up and the
+history-cleanup checks, and the question "Do you approve running the held-out evaluation now?"*
+
+> 1. D07 fix
+>
+> I'm satisfied with the location fix and the regression tests. What stood out to me was that even after correcting the location filter, your verdict changed on the same posting. This made me realize that fixing a deterministic rule doesn't guarantee consistent model behavior.
+>
+> I want to preserve both live results and the replay separately. The actual live recall remains 0.67, while the replay demonstrates the effect of the location fix in isolation.
+>
+> 2. Further tuning
+>
+> I don't want to make additional changes at this stage. Please document the missing analyst-related keywords and the inconsistency in your verdict as unresolved limitations. I want to avoid overfitting the agent to the development set.
+>
+> 3. Held-out evaluation
+>
+> Yes, I approve proceeding with the held-out evaluation. Before running it, record the current Git commit, Python source hashes and configuration hashes so I can verify exactly which implementation was evaluated.
+>
+> Run the held-out evaluation once and preserve all raw results, including failures and disagreements. Show me the individual outcomes, recall, false rejection rate, false keeps and deferred postings. Do not make any tuning changes based on the held-out results.
+>
+> 4. History cleanup
+>
+> I'm satisfied with the cleanup and verification results. Continue committing locally and do not push anything without my explicit approval.
+
+*Note: "your verdict" is Claude's judgment inside the agent (judge_v1, `claude-sonnet-5-5`), the second of the two
+judges.*
