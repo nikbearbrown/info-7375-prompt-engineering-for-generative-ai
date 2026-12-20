@@ -694,3 +694,73 @@ Claude. Aditya has not reviewed it.
 **Reviewer or automated checker:** automated commands run by Claude.
 
 **What would falsify the claim:** a fresh extraction where any documented step gives a different output, or a Hugging Face file request with the packaged checker.
+
+---
+
+## V-18 — After the R2 remediation the suites pass, nothing frozen changed, links resolve and Frictional finds nothing to fix (2026-12-20)
+
+**Claim:** The corrections for R2-01 to R2-14 changed documentation, the dashboard banner and `start.sh` only. They did not touch the model, the frozen evaluation files, the thresholds, the rules or the original predictions. Afterwards:
+- the four suites pass with the trained model;
+- the supplementary PM-5 and PM-6 checks pass;
+- the rebuilt dashboard works with and without a model;
+- every Markdown link resolves from a fresh extraction;
+- Frictional validates with no P0 or P1 next step.
+
+**Candidate revision or content identifier:** commits `d50035f6`, `3a4bdca1`, `fcebf4e5`, `480d845e` and `0b96f7f7`, with this entry and REMEDIATION.md in the commit that follows. Dashboard bundle `web/dist/assets/index-DJm_AQup.js`.
+
+**Input sources / fixtures:** the repository; the installed checker; scratch databases on ports 8772 (no model) and 8773 (model); two fictional fixtures for PM-5 and PM-6; `runs/eval/challenges/*.json` for the challenge workflow outcomes. Aditya's demonstration database was not opened for writing.
+
+**Environment and exact commands:** macOS arm64, `.venv` Python 3.12.13.
+- **Tests:** `.venv/bin/python -B -m unittest discover -s tests/<suite> -t .` for acceptance, claude, unit, server and supplementary.
+- **Model:** `scripts/model_package.py verify`.
+- **Frozen files:** SHA-256 of every repository file named in `eval/FREEZE.json`.
+- **Supplementary checks:** `.venv/bin/python -B -m eval.supplementary_checks --out runs/supplementary/pm5-pm6-20261220`.
+- **Challenge workflow:** the frozen `rules.evaluate` and `rules.route` applied to each challenge sentence with its recorded fine-tuned score, using the same final-status logic as `_score_rows`.
+- **Dashboard:** `npx tsc -b`, `npx oxlint src`, `npm run build`; `DAYTHREAD_CHECKER=<missing dir> ./start.sh` and `./start.sh` on scratch databases; Chrome through DevTools, Overview screenshot and console.
+- **Notices:** a source-map build to a scratch folder, then `scripts/third_party_notices.py`.
+- **Links and audits:** the stdlib link check on `git archive 0b96f7f7`; `frictional audit … --mode student` (Git and standalone), then `frictional validate`; `python3 scripts/validate_course.py`.
+
+**Acceptance criteria:**
+- 19/67/28/8 OK with 0 skipped; supplementary 3 OK;
+- the model verifies;
+- every frozen repository file matches;
+- the new banner shows when no model is loaded;
+- 0 inaccessible links once REMEDIATION.md exists;
+- both Frictional reports valid with no P0 or P1;
+- the validator shows only the known 32 "Non-Python implementation" findings for tracked files.
+
+**Expected result:** all met.
+
+**Observed result:**
+- **Tests:** acceptance 19 OK, reference 67 OK, unit 28 OK, server 8 OK, supplementary 3 OK; 0 skipped. Model: "OK: matches eval/FREEZE.json". The 24 project files named in FREEZE.json match. Demo database SHA-256 still `c8226cba…`.
+- **Supplementary checks:**
+  - PM-5: both interpretations accepted for the same exact quote.
+  - PM-6: 0 decisions and 0 receipts with the instruction alone. After a fall, 1 proposal stayed `pending`. Tool calls were only `record_turn`, `verify_raw` and `run_checks`.
+- **Challenge workflow outcomes:** CH-1 and CH-2 `concern` (`fall`); CH-3 `no_concern` (negation); CH-4 `no_concern` (model 0.000361; `other_person` also fired); CH-5 `no_concern` (`other_sense`).
+- **Dashboard:**
+  - `tsc` clean and `oxlint` exit 0; build `index-DJm_AQup.js`.
+  - No model: GET / 200 serving that bundle, and the banner reads "…install the model archive (README, 'The trained model', option A), then press Reload checker." The console was empty.
+  - With the model: checker loaded (frozen revision, 0.05), and the Lab endpoint answers.
+- **Notices:** 33 bundled package directories plus 4 other copied assets. Licenses: 24 MIT, 10 ISC, 1 MIT/ISC/BSD-3-Clause, 1 Apache-2.0 (class-variance-authority), 1 OFL-1.1 (Geist). Every package had a license file.
+- **Frictional on `0b96f7f7`:**
+  - Git mode: valid, **no next steps**. CONTRIBUTIONS 7 of 7, outcomes marked in 3, VERIFICATION 11 of 11, 20 entries.
+  - Standalone: valid; P2 commit-history only (an extraction has no Git history).
+- **Links:** 410 links. The 2 inaccessible ones were the not-yet-written REMEDIATION.md, so the check is repeated after this commit.
+- **Validator:** exit 1. Tracked findings: 32 "Non-Python implementation", plus the same 2 links to REMEDIATION.md.
+
+**Checks that failed and subsequent revision:**
+- My frozen-file script matched the key `/base_model_files/README.md` against the project README and reported a change; re-reading FREEZE.json showed the key belongs to the base model's snapshot.
+- I first wrote that P-01 and PM-1 were committed in the same commit. PM-1 was in fact committed in `368c3f15` on 2026-12-17, and the audit note was corrected before commit.
+- `start.sh` ignored `DAYTHREAD_CHECKER` when warning about a missing model; fixed.
+
+**Shared assumptions:** the source-map build includes the same packages as the committed bundle; the dependencies are unchanged, so it should.
+
+**Remaining limits:**
+- The supplementary checks were written after R2, by Claude.
+- PM-5's human comparison is pending.
+- The browser check covered one view in one theme; the other views did not change.
+- Tests ran on this machine only.
+
+**Reviewer or automated checker:** automated commands run by Claude.
+
+**What would falsify the claim:** any frozen file differing from FREEZE.json, a failing suite, an inaccessible link in an extraction of the final commit, or a Frictional P0/P1.
