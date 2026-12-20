@@ -14,6 +14,9 @@ Siddi's decisions are saved in [DECISIONS.md](DECISIONS.md).
 | D7: contract review, AI help, evaluation set (19:57 ET) | At 20:11:56 ET: "No not entirely no assistant helped me"; then, asked which was meant, at 20:18:42 ET: "An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me.." |
 | D8: readings 8–10, two more scenarios, labelling (20:18 ET) | Same message, at 20:18:42 ET: "An assistant is only helping me summarize our contents so that i stay in track, however every decision is made by me.." |
 
+For D9–D23, Siddi's standing statement of 2026-12-17, 20:18:42 ET applies. Each decision's provenance line in
+DECISIONS.md says whether it was typed or pasted.
+
 ChatGPT, and the assistant Siddi mentions for D7–D8, were used by Siddi
 outside this repository and this Claude Code session. Neither is part of the
 agent, and nothing in this folder calls either one.
@@ -28,8 +31,11 @@ wrote these from Siddi's decisions:
 - the saved test runs in `evidence/contract-tests/`
 - the synthetic evaluation postings
 
-The implementation that follows will be Claude's too. Every commit Claude made
-ends with a `Co-Authored-By: Claude Opus 5.5` line.
+The same Claude session (updated 2026-12-20) also wrote the implementation against those tests, every fix after
+the independent review with its regression tests, `README.md`, `data/js3-day1/PROVENANCE.md`,
+`CONTROLLED-FAILURE.md` (apart from Siddi's quoted prediction and assessment), `evidence/implementation/ISSUES.md`,
+`packet/audit-note.md` (apart from Siddi's quoted predictions and judgments) and the saved runs in
+`evidence/`. Every commit Claude made ends with a `Co-Authored-By: Claude Opus 5.5` line.
 
 Inside the agent, the only model is Claude, called through the `claude` command
 line in `js4/claude_cli.py` with its tools turned off (inherited from JS4/JS5).
@@ -45,9 +51,13 @@ commit `ad56ef0f`.
 
 - **Persona:** `data/persona_resume.json`, the fictional Jordan Lee (inherited
   from JS4/JS5). No real person's résumé is used.
-- **Job postings:** public postings that the agent collected from the public
-  job-board APIs of three companies on 2026-12-13
-  (`data/collections/2026-12-13T11-29-30Z`, inherited from JS5).
+- **Job postings:** public postings from the public job-board APIs of three companies (Greenhouse for Stripe, Ashby
+  for Notion, SmartRecruiters for Canva):
+  - `data/js3-day1/2026-11-26T02-59-56Z`: JS3's collection of 2026-11-26, the agent's first memory. Copied into this
+    folder on 2026-12-20 from JS3's commit `40f9ea3e`, byte for byte (`data/js3-day1/PROVENANCE.md`).
+  - `data/collections/2026-12-13T11-26-29Z` and `2026-12-13T11-29-30Z`: JS5's two runs, inherited from JS5 (the first
+    crashed and is kept).
+  - `data/collections/2026-12-20T02-52-00Z` and `2026-12-20T04-34-57Z`: this project's supervised runs A and B.
 - **Evaluation set:** real public postings taken from that collection, plus
   synthetic postings that Claude wrote on 2026-12-17. Every synthetic posting
   starts with "SYNTHETIC POSTING" and names no real company. The count and
@@ -65,9 +75,35 @@ commit `ad56ef0f`.
   No external documentation is cited yet.
 - **Python 3.13.2,** standard library only.
 
-## To add before submission
+## The independent review
 
-- The independent review session.
-- Every Claude response shown in the packet or the demo, each with the date it
-  was received.
-- Any outside documentation consulted later.
+A separate Claude Code process (Claude Code 2.1.353, model `claude-opus-5-5`), started by Claude at Siddi's request
+(D20), ran from 2026-12-20 00:44:45 to 00:51:44 EST. It had read-only tools (Glob, Grep, Read) and reviewed an
+export of commit `c62ff99a`, without Siddi's predictions or the audit note. Its brief, its findings (verbatim) and its
+tool log are in `evidence/audit/`.
+
+## Claude output inside the agent, and where it is saved
+
+The agent's Claude judgments (model `claude-sonnet-5-5`, tools off) are saved unmodified, with the run they belong
+to:
+- `runs/<run>/worker_b_claude.jsonl` and `runs/<run>/js5/claude/`: the supervised runs (2026-12-13, 2026-12-20).
+- `evidence/evalset/`: the development runs (live 2026-12-19 19:18 and 21:22 ET) and the held-out run (21:40 ET).
+- `evidence/controlled-failure/R3-claude-judge-stripe-8144196.json`: the live judgment of the changed posting
+  (2026-12-19).
+
+The demo is not recorded yet; any Claude output it shows will be listed here with its date.
+
+## Outside documentation
+
+None is cited. The behaviour of `ssh-keygen` that the code relies on was established by running it (above, and the
+tests in `tests/`).
+
+## Licenses
+
+- No third-party code or packages are included: the agent uses Python's standard library only.
+- Python (PSF License) and OpenSSH's `ssh-keygen` (BSD-style licence) are used as installed tools and are not
+  redistributed here.
+- The job postings are public listings served by the companies' public board APIs. They are kept in this repository
+  as evidence for this coursework. No record here shows that each board's terms of use were checked for keeping such
+  copies.
+- The course repository's own `LICENSE` (MIT) and `ATTRIBUTION.md` are at the repository root and are unchanged.

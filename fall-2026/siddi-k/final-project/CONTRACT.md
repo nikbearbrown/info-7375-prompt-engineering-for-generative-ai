@@ -1,5 +1,27 @@
 # The contract and its tests (written before implementation)
 
+**Update, 2026-12-20 (review finding 9; Siddi, D22: "Separate the original 83 pre-implementation tests from
+subsequent additions. Update the current totals ... and preserve the original development history").** Everything
+below this note is kept as written on 2026-12-17 and 2026-12-19. It is the record of the contract before
+implementation. Four of its statements are out of date:
+
+- "After implementation all 120 tests pass" was true at `9e8974cd` (2026-12-19 18:39 ET). The suite now has
+  **193 tests**:
+  - the 37 JS5 baseline tests;
+  - **the 83 contract tests written before implementation**, unchanged in number;
+  - 73 added since: 1 in the D5 file (`c18e3138`, D11), 5 for the D07 location fix, 4 for seeded separation (D17),
+    and 63 from the independent review (24 for Priority 1, 37 for Priority 2, and 2 that check this inventory).
+- The D5 table below lists 19 tests; the file now has 20. The 20th,
+  `test_the_independent_check_starts_only_ssh_keygen_verify`, was added at `c18e3138` (2026-12-19 19:18 ET), after
+  implementation began. ISSUES 08 records it as "Contract tests: 83 → 84".
+- "A script built them from the test files themselves, and the script stops if any test is missing": no such script
+  was committed, so this cannot be checked. The inventory at the end of this file is built by
+  `tests/contract_inventory.py` and checked by `tests/test_contract_inventory.py`, which fails if a test is missing
+  from it.
+- The descriptions in the tables below cover the 83 contract tests only. The tests added since are listed by name and
+  commit in the inventory; what each checks is in its file's docstring and in
+  [evidence/implementation/ISSUES.md](evidence/implementation/ISSUES.md).
+
 Siddi's words are in [DECISIONS.md](DECISIONS.md): D3–D6 (2026-12-17, 18:32 ET),
 D7 (19:57 ET) and D8 (20:18 ET). Claude wrote **83 contract tests** from them,
 in five files.
@@ -340,3 +362,117 @@ headed by the words of Siddi's that its tests check.
 | 19 | `the_held_out_set_has_the_five_deliberate_failure_cases` | The held-out set covers all five failure cases you named. The expired one is gone and the unknown-liveness one is unknown. |
 | 20 | `every_posting_says_where_it_came_from` | Each synthetic posting starts "SYNTHETIC POSTING" and says Claude wrote it, and when. Each real posting names its board, ID and collection, and its text is identical to the collected original. |
 | 21 | `liveness_states_are_fixtures_not_observations` | Every liveness is live, gone or unknown, and is marked as a fixture, not an observation. |
+
+## Test inventory (2026-12-20): every test, and when it was added
+
+<!-- inventory:start -->
+
+Built by `python tests/contract_inventory.py` from the test files and git; checked by
+`tests/test_contract_inventory.py`. Before implementation = present at `45f59457` (2026-12-17 20:23 ET).
+
+| File | Tests now | JS5 baseline (`ad56ef0f`) | Contract, before implementation (`45f59457`) | Added later |
+|---|---|---|---|---|
+| `tests/test_contract_d3_deferred.py` | 11 | 0 | 11 | 0 |
+| `tests/test_contract_d4_signed_approval.py` | 24 | 0 | 24 | 0 |
+| `tests/test_contract_d5_permissions.py` | 20 | 0 | 19 | 1 |
+| `tests/test_contract_d6_premortem.py` | 8 | 0 | 8 | 0 |
+| `tests/test_contract_d7_evalset.py` | 21 | 0 | 21 | 0 |
+| `tests/test_contract_inventory.py` | 2 | 0 | 0 | 2 |
+| `tests/test_fingerprint_check.py` | 6 | 6 | 0 | 0 |
+| `tests/test_gate.py` | 18 | 18 | 0 | 0 |
+| `tests/test_location_gate.py` | 5 | 0 | 0 | 5 |
+| `tests/test_release_recheck.py` | 4 | 4 | 0 | 0 |
+| `tests/test_review_f10a_key_check.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f11_naive_times.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f1_release_text.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f2_legacy_revoke.py` | 4 | 0 | 0 | 4 |
+| `tests/test_review_f2_signed_fields.py` | 4 | 0 | 0 | 4 |
+| `tests/test_review_f3_earlier_decisions.py` | 7 | 0 | 0 | 7 |
+| `tests/test_review_f4_expiry.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f5_self_contained.py` | 8 | 0 | 0 | 8 |
+| `tests/test_review_f6_checker_revokes.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f7_refusals_logged.py` | 6 | 0 | 0 | 6 |
+| `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
+| `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
+| `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
+| **Total** | **193** | **37** | **83** | **73** |
+
+Tests added after implementation began, with the commit that first added each (date, ET):
+
+| File | Test | First commit |
+|---|---|---|
+| `test_contract_d5_permissions.py` | `TestD5NoWayToSendOrContact.test_the_independent_check_starts_only_ssh_keygen_verify` | `c18e3138 12-19 19:18` |
+| `test_contract_inventory.py` | `TheContractInventoryMatchesTheTestFiles.test_every_test_file_and_every_added_test_is_in_the_inventory` | `a5e7fe1f 12-20 06:56` |
+| `test_contract_inventory.py` | `TheContractInventoryMatchesTheTestFiles.test_the_83_contract_tests_from_before_implementation_are_counted_apart` | `a5e7fe1f 12-20 06:56` |
+| `test_location_gate.py` | `StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter` | `4ed99010 12-19 21:19` |
+| `test_location_gate.py` | `StateCodeFollowedByANote.test_v1_2_rejected_all_of_them` | `4ed99010 12-19 21:19` |
+| `test_location_gate.py` | `NotesDoNotMakeAPlaceUS.test_each_keeps_its_result` | `4ed99010 12-19 21:19` |
+| `test_location_gate.py` | `NoPlaceNamesAdded.test_the_agents_place_names_are_v1_2s` | `4ed99010 12-19 21:19` |
+| `test_location_gate.py` | `NoPlaceNamesAdded.test_nothing_else_in_the_config_changed` | `4ed99010 12-19 21:19` |
+| `test_review_f10a_key_check.py` | `OnlyARealPassphraseAnswerCounts.test_a_protected_key_is_protected` | `ab21f956 12-20 04:21` |
+| `test_review_f10a_key_check.py` | `OnlyARealPassphraseAnswerCounts.test_an_unprotected_key_is_not` | `ab21f956 12-20 04:21` |
+| `test_review_f10a_key_check.py` | `OnlyARealPassphraseAnswerCounts.test_a_file_that_is_not_a_key_is_refused` | `ab21f956 12-20 04:21` |
+| `test_review_f10a_key_check.py` | `OnlyARealPassphraseAnswerCounts.test_a_public_key_file_is_refused` | `ab21f956 12-20 04:21` |
+| `test_review_f10a_key_check.py` | `SignRefusesWithAClearReason.test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs` | `ab21f956 12-20 04:21` |
+| `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_an_unsigned_hold_without_a_timezone_holds_with_a_reason` | `5988ddfc 12-20 06:48` |
+| `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_a_signed_approval_without_a_timezone_does_not_count_and_says_why` | `5988ddfc 12-20 06:48` |
+| `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so` | `5988ddfc 12-20 06:48` |
+| `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_check_refuses_instead_of_crashing` | `5988ddfc 12-20 06:48` |
+| `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_the_checker_does_not_crash_either` | `5988ddfc 12-20 06:48` |
+| `test_review_f1_release_text.py` | `RecheckComparesTheText.test_the_record_carries_the_approved_and_the_current_hash` | `63fa6d6e 12-20 04:10` |
+| `test_review_f1_release_text.py` | `RecheckComparesTheText.test_no_text_on_the_board_list_means_no_current_hash` | `63fa6d6e 12-20 04:10` |
+| `test_review_f1_release_text.py` | `ReleaseIsBlocked.test_changed_text_blocks_the_release` | `63fa6d6e 12-20 04:10` |
+| `test_review_f1_release_text.py` | `ReleaseIsBlocked.test_text_that_cannot_be_compared_blocks_the_release` | `63fa6d6e 12-20 04:10` |
+| `test_review_f1_release_text.py` | `ReleaseIsBlocked.test_unchanged_text_still_releases` | `63fa6d6e 12-20 04:10` |
+| `test_review_f2_legacy_revoke.py` | `ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_signed_eight_field_revoke_is_still_permanent` | `3d8f2a7c 12-20 06:47` |
+| `test_review_f2_legacy_revoke.py` | `ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_an_unsigned_eight_field_hold_still_holds` | `3d8f2a7c 12-20 06:47` |
+| `test_review_f2_legacy_revoke.py` | `ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_the_checker_agrees` | `3d8f2a7c 12-20 06:47` |
+| `test_review_f2_legacy_revoke.py` | `ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_revoke_of_a_different_proposal_still_does_not_apply` | `3d8f2a7c 12-20 06:47` |
+| `test_review_f2_signed_fields.py` | `EveryDisplayedFieldIsFingerprinted.test_the_gate_and_the_checker_list_the_same_fields` | `3b46da32 12-20 04:12` |
+| `test_review_f2_signed_fields.py` | `EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint` | `3b46da32 12-20 04:12` |
+| `test_review_f2_signed_fields.py` | `EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint` | `3b46da32 12-20 04:12` |
+| `test_review_f2_signed_fields.py` | `TheReviewersScenario.test_a_changed_url_voids_the_approval` | `3b46da32 12-20 04:12` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_names_the_earlier_refusal_its_time_and_the_reason` | `a22b8184 12-20 06:36` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_what_changed_since_that_decision` | `a22b8184 12-20 06:36` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_when_nothing_changed` | `a22b8184 12-20 06:36` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_it_is_not_a_permanent_rejection` | `a22b8184 12-20 06:36` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_sign_shows_the_earlier_refusal_before_signing` | `a22b8184 12-20 06:36` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision` | `a22b8184 12-20 06:36` |
+| `test_review_f3_earlier_decisions.py` | `AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change` | `a22b8184 12-20 06:36` |
+| `test_review_f4_expiry.py` | `TheGateEnforcesTheProposalWindow.test_an_approval_inside_the_window_counts` | `91680d6c 12-20 04:15` |
+| `test_review_f4_expiry.py` | `TheGateEnforcesTheProposalWindow.test_a_recent_approval_of_an_expired_proposal_does_not_count` | `91680d6c 12-20 04:15` |
+| `test_review_f4_expiry.py` | `TheGateEnforcesTheProposalWindow.test_an_approval_signed_after_the_proposal_expired_does_not_count` | `91680d6c 12-20 04:15` |
+| `test_review_f4_expiry.py` | `TheGateEnforcesTheProposalWindow.test_an_edited_expires_at_cannot_extend_the_window` | `91680d6c 12-20 04:15` |
+| `test_review_f4_expiry.py` | `SigningRefusesAnExpiredProposal.test_sign_refuses_and_never_reaches_the_key` | `91680d6c 12-20 04:15` |
+| `test_review_f5_self_contained.py` | `TheJS3CollectionIsInsideThisFolder.test_day1_collection_is_read_from_inside_this_folder` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheJS3CollectionIsInsideThisFolder.test_the_copy_is_byte_for_byte_what_js3_recorded` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheJS3CollectionIsInsideThisFolder.test_reads_outside_this_folder_are_refused` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheLinkAndClaimChecksCheckSomething.test_links_with_no_documents_is_a_failure_not_a_pass` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheLinkAndClaimChecksCheckSomething.test_links_opens_the_readme_too` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheLinkAndClaimChecksCheckSomething.test_claims_without_a_claims_file_refuses_with_a_reason` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheLinkAndClaimChecksCheckSomething.test_claims_with_no_claims_is_a_failure_not_a_pass` | `92919772 12-20 06:26` |
+| `test_review_f5_self_contained.py` | `TheReadmeGivesTheCommands.test_readme_names_the_test_command_the_claude_binary_and_the_toolchain` | `92919772 12-20 06:26` |
+| `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_a_plain_approval_passes_both` | `91b9408c 12-20 04:19` |
+| `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate` | `91b9408c 12-20 04:19` |
+| `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_is_permanent_even_after_a_newer_approval` | `91b9408c 12-20 04:19` |
+| `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate` | `91b9408c 12-20 04:19` |
+| `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_a_signed_approval_made_after_the_hold_releases_it_in_both` | `91b9408c 12-20 04:19` |
+| `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_a_release_without_a_counting_approval_is_logged` | `adcab068 12-20 06:38` |
+| `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_a_release_blocked_by_the_recheck_is_logged` | `adcab068 12-20 06:38` |
+| `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_signing_an_expired_proposal_is_logged` | `adcab068 12-20 06:38` |
+| `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_signing_with_a_key_without_a_passphrase_is_logged_by_file_name_only` | `adcab068 12-20 06:38` |
+| `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_a_signature_that_does_not_verify_is_logged` | `adcab068 12-20 06:38` |
+| `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_a_seeded_proposal_is_logged_with_the_seeded_evidence` | `adcab068 12-20 06:38` |
+| `test_review_f8_not_recorded.py` | `AFieldTheEarlierRunDidNotRecordIsNotAChange.test_a_missing_hash_is_not_recorded_not_a_change` | `eaf72e9b 12-20 06:43` |
+| `test_review_f8_not_recorded.py` | `AFieldTheEarlierRunDidNotRecordIsNotAChange.test_it_is_therefore_no_new_evidence` | `eaf72e9b 12-20 06:43` |
+| `test_review_f8_not_recorded.py` | `AFieldTheEarlierRunDidNotRecordIsNotAChange.test_a_real_change_is_still_a_change` | `eaf72e9b 12-20 06:43` |
+| `test_review_f8_not_recorded.py` | `ShowSaysNotRecordedForAStoredHistoricalProposal.test_show_prints_not_recorded_instead_of_none` | `eaf72e9b 12-20 06:43` |
+| `test_review_f8_not_recorded.py` | `AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_gate_says_the_evidence_is_unchanged` | `eaf72e9b 12-20 06:43` |
+| `test_review_f8_not_recorded.py` | `AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_checker_says_the_evidence_is_unchanged` | `eaf72e9b 12-20 06:43` |
+| `test_review_f8_not_recorded.py` | `AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_checker_lists_a_field_the_snapshot_lacks_as_not_recorded` | `eaf72e9b 12-20 06:43` |
+| `test_seeded_separation.py` | `SeededEvidenceIsSeparate.test_a_seeded_record_goes_to_the_controlled_failure_register_only` | `794c9764 12-19 23:07` |
+| `test_seeded_separation.py` | `SeededEvidenceIsSeparate.test_a_real_record_stays_in_the_real_register` | `794c9764 12-19 23:07` |
+| `test_seeded_separation.py` | `SeededEvidenceIsSeparate.test_the_gate_reads_only_the_register_of_the_proposals_kind` | `794c9764 12-19 23:07` |
+| `test_seeded_separation.py` | `SeededEvidenceIsSeparate.test_a_seeded_release_is_written_outside_the_real_run_folder` | `794c9764 12-19 23:07` |
+
+<!-- inventory:end -->
