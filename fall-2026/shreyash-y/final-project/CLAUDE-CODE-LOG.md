@@ -24,7 +24,7 @@
 | FP-CP18 1a179567 | 12-19 20:52 | The README's clone now fetches only this folder, with its history (mistake 20). The light clone was tested locally, including the v0 step. | — |
 | FP-CP19 to FP-CP21 | 12-19 20:59–21:05 | Saved Shreyash's held-out cases word for word, after v1 was frozen in FP-CP18 (FP-CP19); converted them, with bench additions only (FP-CP20); saved his confirmation and R11 (FP-CP21) | His six cases; his confirmation |
 | FP-CP22 270fca21 | 12-19 21:08 | Ran the held-out set: scripted 6 of 6 as expected; the live attempt never reached the model (expired sign-in) and was kept as evidence. Fixed the runner's live verdict (mistake 21). | He asked that the firewall not be changed on the results, and that failures be recorded as they are |
-| FP-CP23 | 12-19 | Ran the held-out set live after he signed the `claude` command in again, then replayed it. Recorded what the model did in each case, including H2's false pass (mistake 22). Scored the held-out prediction in the pre-mortem without editing it. No firewall change. | He signed in again |
+| FP-CP23 258f52e5 | 12-19 21:21 | Ran the held-out set live after he signed the `claude` command in again, then replayed it. Recorded what the model did in each case, including H2's false pass (mistake 22). Scored the held-out prediction in the pre-mortem without editing it. No firewall change. | He signed in again |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
