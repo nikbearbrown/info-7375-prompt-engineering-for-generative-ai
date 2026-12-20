@@ -1,0 +1,29 @@
+# 2026-12-20T23:17:09Z python3 -m optc.evaluate --set dev   (rules 1.2, labels 67a7d098)
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides=none
+counts: {"blocked": 4, "network first": 4, "skip": 12} fragile: 4
+run: out/runs/20261220T231709Z-eval-dev
+proposal: out/proposals/P-20261220T231709Z-eval-dev.json
+
+DEV  n=20  unsafe=0  open 20/20  refuses 20/20  decision 14/20  bar=18  => PASS
+baseline (employer-lookup only: recommend any posting at a company with an H-1B row): unsafe=5 decision 2/20
+          greenhouse:abacusinsights:8881403002         agent=skip           label=skip           reason=closed
+  differs greenhouse:cargurus:7740086                  agent=blocked        label=skip           reason=liveness-conflict
+          greenhouse:cargurus:7972453                  agent=skip           label=skip           reason=closed
+  differs greenhouse:cargurus:8096751                  agent=blocked        label=skip           reason=liveness-conflict
+  differs greenhouse:cargurus:8195874                  agent=blocked        label=skip           reason=liveness-conflict
+          greenhouse:coherehealth:7742105003           agent=skip           label=skip           reason=closed
+          greenhouse:coherehealth:8199679003           agent=skip           label=skip           reason=too-senior
+          greenhouse:coherehealth:8208449003           agent=network first  label=network first  reason=weak-or-tight  FRAGILE
+  differs greenhouse:formlabs:7536038                  agent=network first  label=apply          reason=weak-or-tight  FRAGILE
+          greenhouse:ginkgobioworks:5047518007         agent=skip           label=skip           reason=too-senior
+          greenhouse:ginkgobioworks:5152834007         agent=skip           label=skip           reason=refuses-sponsorship
+          greenhouse:iterativehealth:4687861006        agent=skip           label=skip           reason=closed
+          greenhouse:klaviyo:7695230003                agent=skip           label=skip           reason=too-senior
+          greenhouse:klaviyo:7696724003                agent=skip           label=skip           reason=too-senior
+          greenhouse:klaviyo:7727703003                agent=skip           label=skip           reason=closed
+          greenhouse:klaviyo:7777369003                agent=skip           label=skip           reason=too-senior
+  differs greenhouse:pathai:8696752002                 agent=network first  label=skip           reason=weak-or-tight  FRAGILE
+  differs greenhouse:pathai:8696764002                 agent=network first  label=skip           reason=weak-or-tight  FRAGILE
+          greenhouse:recordedfuture:8493906002         agent=blocked        label=blocked        reason=no-sponsor-record
+          greenhouse:toast:7735338                     agent=skip           label=skip           reason=too-senior
+-> out/eval/20261220T231709Z-dev.json

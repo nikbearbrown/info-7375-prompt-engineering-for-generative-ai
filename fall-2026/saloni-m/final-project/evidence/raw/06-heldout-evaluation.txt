@@ -1,0 +1,29 @@
+# 2026-12-20T23:17:14Z python3 -m optc.evaluate --set heldout   (rules 1.2 committed 7dc9f6fd; labels 67a7d098; prediction 67a7d098)
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides=none
+counts: {"blocked": 3, "network first": 1, "skip": 16} fragile: 1
+run: out/runs/20261220T231714Z-eval-heldout
+proposal: out/proposals/P-20261220T231714Z-eval-heldout.json
+
+HELDOUT  n=20  unsafe=0  open 16/20  refuses 17/20  decision 16/20  bar=18  => FAIL
+baseline (employer-lookup only: recommend any posting at a company with an H-1B row): unsafe=9 decision 1/20
+          greenhouse:abacusinsights:8770716002         agent=skip           label=skip           reason=refuses-sponsorship
+  differs greenhouse:cargurus:8237274                  agent=blocked        label=skip           reason=liveness-conflict
+          greenhouse:coherehealth:7979875003           agent=skip           label=skip           reason=too-senior
+          greenhouse:everquote:8008555003              agent=skip           label=skip           reason=closed
+          greenhouse:everquote:8020201003              agent=skip           label=skip           reason=refuses-sponsorship
+          greenhouse:everquote:8020215003              agent=skip           label=skip           reason=refuses-sponsorship
+  differs greenhouse:formlabs:7506561                  agent=network first  label=apply          reason=weak-or-tight  FRAGILE
+          greenhouse:formlabs:7527177                  agent=skip           label=skip           reason=too-senior
+          greenhouse:formlabs:7710896                  agent=skip           label=skip           reason=too-senior
+          greenhouse:formlabs:7954978                  agent=skip           label=skip           reason=closed
+          greenhouse:formlabs:8262437                  agent=skip           label=skip           reason=closed
+          greenhouse:iterativehealth:4715414006        agent=skip           label=skip           reason=too-senior
+          greenhouse:klaviyo:7597868003                agent=skip           label=skip           reason=too-senior
+          greenhouse:klaviyo:7737707003                agent=skip           label=skip           reason=closed
+          greenhouse:pathai:8696763002                 agent=skip           label=skip           reason=too-senior
+          greenhouse:pathai:8696773002                 agent=skip           label=skip           reason=too-senior
+  differs greenhouse:recordedfuture:8652561002         agent=blocked        label=skip           reason=no-sponsor-record
+  differs greenhouse:recordedfuture:8917984002         agent=blocked        label=skip           reason=no-sponsor-record
+          greenhouse:toast:8048663                     agent=skip           label=skip           reason=too-senior
+          greenhouse:toast:8131117                     agent=skip           label=skip           reason=too-senior
+-> out/eval/20261220T231714Z-heldout.json

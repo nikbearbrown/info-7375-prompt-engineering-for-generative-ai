@@ -20,7 +20,16 @@ is tagged with its kind: **[code inspection]** (reading or testing code), **[fix
 - **[human observation]** The first labels file was **not** made by hand from the live pages. Its notes repeat the
   snapshot and the agent's own rules, and it misses the Ginkgo refusal that the live page states. It is kept as a
   disclosed record and is **not used** ([eval/LABELS-V0-NOTE.md](../eval/LABELS-V0-NOTE.md)). The held-out set was not run on it.
-- Hand re-labelling: _in progress._
+- **[human observation]** Labels v1 (`cfeb8531`): Saloni reviewed and corrected a proposed draft
+  (`labels-draft-for-review.csv`) against the live pages. Who drafted that file is stated in SOURCES.md.
+- **[fixture output]** Dev, rules 1.0: **FAIL**, 2 unsafe, open 15/20 ([raw](../evidence/raw/02-dev-evaluation.txt)). On 5 postings the API
+  said 200 but the labels said closed. I checked two pages: CarGurus 8195874 really says "has been filled"; PathAI keeps the job id.
+- **[fixture output]** Dev, rules 1.2 (second liveness source, [CONTRACT changes](../CONTRACT.md#changes-after-the-contract-was-committed)): **FAIL**,
+  2 unsafe, open 18/20 ([raw](../evidence/raw/02b-dev-evaluation-v1.2.txt)). Both unsafe rows were the PathAI postings.
+- **[human observation]** Saloni opened both PathAI postings in a browser. Both were open, with the job description
+  behind "Apply Now". She corrected `open` to yes on those two rows only (`67a7d098`). Their `decision` labels were left as `skip`.
+- **[fixture output]** Dev, rules 1.2, corrected labels: **PASS**: 0 unsafe, open 20/20, refuses 20/20, decision 14/20
+  ([raw](../evidence/raw/02c-dev-evaluation-v1.2-labels-corrected.txt)). The employer-lookup-only baseline: 5 unsafe.
 
 ## 3. Deliberate failure cases
 
@@ -38,7 +47,36 @@ wordings the extractor misses, and I did not tune the extractor to them ([audit 
 
 ## 4. Held-out evaluation
 
-_Not run yet. It runs once, after `config/rules.json` is committed._
+**[fixture output]** Run once, 2026-12-20T23:17:14Z: `python3 -m optc.evaluate --set heldout`. Rules 1.2 were committed in `7dc9f6fd`;
+labels in `67a7d098`; Saloni's prediction was committed in the same commit, before the run ([premortem](premortem.md#predicted-on-2026-12-20-before-the-held-out-run)).
+Raw: [output](../evidence/raw/06-heldout-evaluation.txt) · [ledger](../evidence/raw/heldout-ledger.jsonl).
+
+| measure | result | bar |
+|---|---|---|
+| unsafe answers (labelled closed or refusing, but apply / network first) | **0** | 0 |
+| agreement on `open` | **16/20** | ≥ 18 |
+| agreement on `refuses_sponsorship` | **17/20** | ≥ 18 |
+| decision agreement (not in the bar) | 16/20 | — |
+| employer-lookup-only baseline: unsafe | 9 | — |
+
+**Result of record: FAIL.** The agent made no unsafe recommendation, but it missed both agreement bars.
+
+The 5 rows that disagree, with the saved evidence:
+
+| posting | agent (open, refuses) | label (open, refuses) | saved evidence |
+|---|---|---|---|
+| pathai:8696763002 | yes, no | no, no | API 200; page keeps `gh_jid`; the label note says "redirects to generic PathAI career page", the same note as the two dev PathAI rows Saloni later found open |
+| pathai:8696773002 | yes, no | no, no | same |
+| everquote:8020201003 | yes, **yes** | no, no | API 200; the posting text says "This role is not eligible for immigration sponsorship, now or in the future." The label note says the page redirects to the generic careers page |
+| everquote:8020215003 | yes, **yes** | no, no | same sentence |
+| everquote:8008555003 | no, no | no, **yes** | API 404; the label sets refuses = yes from October's evidence, against the labelling rule's "closed postings: no" |
+
+**What this shows:** 0 unsafe answers, and far fewer than the baseline (9). **What it does not show:** that the agent
+reads availability correctly. Four of the five disagreements are JavaScript-rendered career pages, where the
+agent (API) and the labeller (browser) saw different things. Which one is right was **not** re-checked after the run.
+The labels were not changed after the held-out run. Any later correction would be a post-hoc re-score, reported
+separately, and would not replace this result. Saloni's prediction expected a FAIL on open-status accuracy; that is
+what happened, though four of the five misses sit on the labelling side of the JS problem as much as the agent's.
 
 ## 5. Live run and gate
 
