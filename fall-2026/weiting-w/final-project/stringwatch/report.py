@@ -30,6 +30,7 @@ def write_report(agent) -> dict:
         "scripts_not_checked": [str(p.relative_to(agent.project)) for p in s.queue],
         "index": s.index.as_json() if s.index else None,
         "index_sources": s.index.sources if s.index else [],
+        "index_unreadable": s.index.unreadable if s.index else {},
         "budget_used": s.used,
         "findings": s.findings,
         "skipped": s.skipped,
@@ -53,6 +54,12 @@ def render_md(report: dict, record: dict | None, review_state: str) -> str:
     lines += ["", f"Exit: `{report['exit']}`" + (" (partial)" if report["partial"] else ""),
               f"Scripts checked: {len(report['scripts_checked'])}, "
               f"not checked: {len(report['scripts_not_checked'])}", ""]
+    if report.get("index_unreadable"):
+        lines += ["**Index incomplete.** Some definition files could not be read, so names "
+                  "of these kinds are reported as unverifiable, not as errors:", ""]
+        for kind, why in report["index_unreadable"].items():
+            lines.append(f"- {kind}: {'; '.join(why)}")
+        lines.append("")
     if not report["findings"]:
         lines.append("No findings.")
     else:

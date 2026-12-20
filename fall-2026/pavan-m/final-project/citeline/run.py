@@ -51,6 +51,7 @@ def main(argv=None):
     results = ROOT / "results" / f"{label}-{a.model}{'-v2' if v2 else ''}-{stamp}"
     results_root = ROOT / "results"
 
+    failures = []                                       # model calls that failed (not bad answers: failed calls)
     if a.model == "baseline":
         canned = {build_prompt(i["log_text"]): json.dumps(keyword_answer(i["log_text"])) for i in incidents}
         model_fn = canned.__getitem__
@@ -62,6 +63,8 @@ def main(argv=None):
                 return text
             except ModelError as e:                      # a failed call counts as a broken answer
                 safe_write(results / "envelopes.jsonl", json.dumps({"error": str(e)}) + "\n", results_root, append=True)
+                failures.append(str(e))
+                print(f"model call failed: {str(e)[:200]}", file=sys.stderr)
                 return ""
 
     hooks = {}
@@ -77,6 +80,8 @@ def main(argv=None):
                 except ModelError as e:                  # a failed call counts as a broken answer, nothing seen
                     safe_write(results / "envelopes.jsonl", json.dumps({"incident": inc["id"], "error": str(e)}) + "\n",
                                results_root, append=True)
+                    failures.append(str(e))
+                    print(f"model call failed: {str(e)[:200]}", file=sys.stderr)
                     return "", set()
             return safe
 
@@ -93,6 +98,12 @@ def main(argv=None):
         report += v2_lines(summary, results)
     safe_write(results / "report.md", report, results_root)
     print(report)
+    if failures:                                        # found by the stranger run: say why, don't hide it
+        print(f"\nWARNING: {len(failures)} of {summary['calls']} model call(s) FAILED, so their runs show as "
+              f"CONTRACT BROKEN. This is not a bad answer. First error: {failures[0][:300]}", file=sys.stderr)
+        print('Check that the claude CLI works and is logged in:  claude -p "say ok"', file=sys.stderr)
+        if len(failures) >= summary["calls"]:
+            sys.exit(1)
 
 
 def v2_lines(summary: dict, results: Path) -> str:

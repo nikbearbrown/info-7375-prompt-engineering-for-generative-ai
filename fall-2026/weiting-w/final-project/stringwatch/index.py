@@ -29,6 +29,8 @@ _SHADER_PROP = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*(_\w+)\s*\(")
 class Index:
     names: dict[str, set[str]] = field(default_factory=lambda: {k: set() for k in KINDS})
     sources: list[str] = field(default_factory=list)
+    #: kinds whose definitions could not be read (e.g. a Git LFS pointer), with why
+    unreadable: dict[str, list[str]] = field(default_factory=dict)
 
     def defines(self, kind: str, name: str) -> bool:
         return name in self.names[kind]
@@ -121,6 +123,13 @@ def parse_input_actions(text: str) -> set[str]:
     return names
 
 
+_KINDS_FROM = {
+    ".controller": ("animator_param",), ".shader": ("shader_prop",),
+    ".shadergraph": ("shader_prop",), ".inputactions": ("input_action",),
+    "TagManager.asset": ("tag", "layer"),
+}
+
+
 def build_index(policy: Policy, files: list[Path]) -> Index:
     index = Index()
     index.names["tag"] |= BUILTIN_TAGS
@@ -129,7 +138,14 @@ def build_index(policy: Policy, files: list[Path]) -> Index:
         if path.suffix == ".cs":
             continue
         text = policy.read_text(path)
-        index.sources.append(str(path.relative_to(policy.project_root)))
+        rel = str(path.relative_to(policy.project_root))
+        index.sources.append(rel)
+        if text.startswith("version https://git-lfs.github.com/spec/"):
+            # Found on a real project (Boss Room): the file is a Git LFS pointer, not
+            # the asset. Reading it as the asset would make every name look undefined.
+            for kind in _KINDS_FROM.get(path.suffix, _KINDS_FROM.get(path.name, ())):
+                index.unreadable.setdefault(kind, []).append(f"{rel} is a Git LFS pointer")
+            continue
         if path.suffix == ".controller":
             index.names["animator_param"] |= parse_controller(text)
         elif path.suffix == ".shader":

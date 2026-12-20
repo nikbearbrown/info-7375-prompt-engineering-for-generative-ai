@@ -1,0 +1,15 @@
+# Recovery-rule tests AFTER the code change (finalagent/sponsor_tool.py related-record check) — Claude Code 2026-12-19 16:18 EST. Before: 04-recovery-tests-before-code.txt.
+
+## $ python3 --version
+Python 3.15.2
+## $ python3 -m unittest discover -s tests -t .
+Ran 95 tests in 0.337s
+
+OK
+
+## $ /usr/bin/python3 --version
+Python 3.9.6
+## $ /usr/bin/python3 -m unittest discover -s tests -t .
+Ran 95 tests in 0.340s
+
+OK

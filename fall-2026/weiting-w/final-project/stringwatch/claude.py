@@ -45,7 +45,7 @@ def ask(policy: Policy, items: list[dict], g1_approved: bool, timeout: float = 6
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set; use --suggester rule")
     body = json.dumps({
-        "model": MODEL, "max_tokens": 1024, "system": SYSTEM,
+        "model": MODEL, "max_tokens": 4096, "system": SYSTEM,
         "messages": [{"role": "user", "content": json.dumps({"items": items})}],
     }).encode("utf-8")
     req = urllib.request.Request(url, data=body, method="POST", headers={
@@ -54,7 +54,7 @@ def ask(policy: Policy, items: list[dict], g1_approved: bool, timeout: float = 6
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     text = "".join(b.get("text", "") for b in data.get("content", []))
-    return parse_answer(text), text
+    return parse_answer(text), f"[stop_reason={data.get('stop_reason')}] {text}"
 
 
 def parse_answer(text: str) -> dict:

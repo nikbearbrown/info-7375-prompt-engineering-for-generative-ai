@@ -120,7 +120,7 @@ def _receiver(src: str, dot: int) -> str:
 
 def scan(source: str) -> list[Reference]:
     src = strip_comments(source)
-    lines = source.splitlines()
+    lines = src.splitlines()      # comments removed: they are not sent to a model
     types = _receiver_types(src)
     refs: list[Reference] = []
 
@@ -150,7 +150,11 @@ def scan(source: str) -> list[Reference]:
         elif recv == "LayerMask" and method == "NameToLayer":
             add("layer", first, m.start())
         elif recv == "LayerMask" and method == "GetMask":
-            add("layer", args, m.start())
+            # GetMask(params string[]): also read an inline array of literals.
+            # Found on a real project (Boss Room), where every call used new[] { ... }.
+            arr = re.match(r"^new\s*(?:string)?\s*\[\s*\]\s*\{(.*)\}$", args[0].strip(),
+                           re.S) if len(args) == 1 else None
+            add("layer", _split_args(arr.group(1) + ")", 0)[0] if arr else args, m.start())
         elif recv == "GameObject" and method in ("FindWithTag", "FindGameObjectsWithTag"):
             add("tag", first, m.start())
         elif method == "CompareTag":

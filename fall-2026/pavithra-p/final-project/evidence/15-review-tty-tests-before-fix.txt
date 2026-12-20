@@ -1,0 +1,34 @@
+# Tests written before the fix (PLAN.md A28). Run 2026-12-18 16:55 EST at commit 453ee1d9, before dryrun/__main__.py was changed.
+# Command: python3 -m unittest tests.test_review_tty -v
+# Note, added after this run: both tests failed with the message seen in the drill ("review needs a real terminal").
+# Cause, checked the same day in a pseudo-terminal: open('/dev/tty', 'r+') raises io.UnsupportedOperation
+# ("File or stream is not seekable"), a subclass of OSError, so the except branch printed the wrong reason.
+# open('/dev/tty', 'r') and open('/dev/tty', 'w') separately both work.
+
+test_review_asks_and_records_approve_on_a_real_terminal (tests.test_review_tty.ReviewOnARealTerminal.test_review_asks_and_records_approve_on_a_real_terminal) ... FAIL
+test_review_of_a_blocked_attempt_shows_the_screen_and_refuses_approve (tests.test_review_tty.ReviewOnARealTerminal.test_review_of_a_blocked_attempt_shows_the_screen_and_refuses_approve) ... FAIL
+
+======================================================================
+FAIL: test_review_asks_and_records_approve_on_a_real_terminal (tests.test_review_tty.ReviewOnARealTerminal.test_review_asks_and_records_approve_on_a_real_terminal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review_tty.py", line 83, in test_review_asks_and_records_approve_on_a_real_terminal
+    self.assertIn("then Enter: ", text, text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'then Enter: ' not found in 'review needs a real terminal (it reads /dev/tty). Run it in Terminal, not through a pipe or an agent.\r\n' : review needs a real terminal (it reads /dev/tty). Run it in Terminal, not through a pipe or an agent.
+
+
+======================================================================
+FAIL: test_review_of_a_blocked_attempt_shows_the_screen_and_refuses_approve (tests.test_review_tty.ReviewOnARealTerminal.test_review_of_a_blocked_attempt_shows_the_screen_and_refuses_approve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review_tty.py", line 92, in test_review_of_a_blocked_attempt_shows_the_screen_and_refuses_approve
+    self.assertIn("then Enter: ", text, text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'then Enter: ' not found in 'review needs a real terminal (it reads /dev/tty). Run it in Terminal, not through a pipe or an agent.\r\n' : review needs a real terminal (it reads /dev/tty). Run it in Terminal, not through a pipe or an agent.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.096s
+
+FAILED (failures=2)

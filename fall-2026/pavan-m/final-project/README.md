@@ -32,15 +32,21 @@ only to **create** incidents; running the agent needs only Python.
 Toolchain: macOS or Linux, git, **Python 3.10+** with `venv`, and for live model runs the **Claude Code CLI**
 (`claude`), logged in. Docker is only needed to rebuild incidents. Versions used: [evidence/17](evidence/17-toolchain.txt).
 
+Check first: `python3 --version` must say **3.10 or newer**. The macOS system Python is often 3.9, which cannot
+install `mcp==2.3.0`; install a newer Python from python.org or Homebrew.
+
+The course repository is large (about 6 GB, a few minutes to clone in full). This fetches only this project:
 ```bash
-git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
-cd info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project
+git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai
+git sparse-checkout set fall-2026/pavan-m/final-project
+cd fall-2026/pavan-m/final-project
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q                                   # expect: 114 passed
 ```
 
-Without Claude Code (no model calls):
+Without Claude Code (no model calls; the baseline's report counts its keyword answers as "model calls"):
 ```bash
 .venv/bin/python -m citeline.run --split dev --model baseline   # keyword baseline, same checker
 .venv/bin/python scripts/controlled_failure_tamper.py           # gate rejects a changed card
@@ -48,9 +54,11 @@ Without Claude Code (no model calls):
 .venv/bin/python scripts/controlled_failure_premortem.py        # the premortem, caught (then review the folder it prints)
 ```
 
-With Claude Code (real model calls; each makes a new results folder):
+With Claude Code (real model calls; each makes a new results folder). First check that the CLI works and is
+logged in: `claude -p "say ok"` should print a reply (if not, run `claude auth login`). If model calls fail, the
+run prints each error and a warning, and exits non-zero when every call failed.
 ```bash
-.venv/bin/python -m citeline.run --ids dev-02 --runs 1 --version v2   # one v2 diagnosis, about a minute
+.venv/bin/python -m citeline.run --ids dev-02 --runs 1 --version v2   # one v2 diagnosis, under a minute
 .venv/bin/python -m citeline.run --split dev --version v2             # 21 calls
 .venv/bin/python -m citeline.review results/<run-folder>              # the human gate
 ```
@@ -79,4 +87,7 @@ Also: [DECISIONS.md](DECISIONS.md) · [PREDICTIONS.md](PREDICTIONS.md) · [FRICT
 [SOURCES.md](SOURCES.md) · [STRANGER-RUN.md](STRANGER-RUN.md)
 
 ## The demo
-✍️ PAVAN: after recording: link, filename, SHA-256 (`shasum -a 256 <file>`). The MP4 is not in GitHub.
+- **Recording:** [Google Drive](https://drive.google.com/file/d/1mepU6HNO7XkmTp4VLqstDC2EsxU03fpd/view?usp=sharing) (3 min 42 s, narrated by me)
+- **Filename:** `Majji_Pavan_INFO7375_FinalProject_demo.mov` (not in GitHub)
+- **SHA-256:** `7bcb30fa046c92545d996955af2b26c381fed8171b10778d362586d1e076ec49`
+- **Shows:** where the loop, tools, state, stop condition and gate live (docs/03); a live v2 run on dev-02 with its seen record; controlled failure D caught and refused at the gate; the narrow decision

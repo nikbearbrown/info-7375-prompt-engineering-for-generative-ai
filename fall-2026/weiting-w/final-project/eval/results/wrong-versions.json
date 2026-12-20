@@ -1,0 +1,67 @@
+{
+  "real checker": {
+    "passed": 37,
+    "of": 37,
+    "failed": []
+  },
+  "W1 comments are scanned as code": {
+    "passed": 36,
+    "of": 37,
+    "failed": [
+      "fail-03"
+    ]
+  },
+  "W2 no Unity built-in tags": {
+    "passed": 36,
+    "of": 37,
+    "failed": [
+      "fail-01"
+    ]
+  },
+  "W3 always suggests the closest name": {
+    "passed": 31,
+    "of": 37,
+    "failed": [
+      "anim-08",
+      "shader-05",
+      "layer-04",
+      "input-04",
+      "fail-06",
+      "fail-08"
+    ]
+  },
+  "W4 names compared without case": {
+    "passed": 33,
+    "of": 37,
+    "failed": [
+      "anim-02",
+      "shader-02",
+      "tag-05",
+      "input-01"
+    ]
+  },
+  "W5 a concatenation read as its first string": {
+    "passed": 36,
+    "of": 37,
+    "failed": [
+      "fail-02"
+    ]
+  },
+  "W6 verifier off, suggester invents names when unsure": {
+    "passed": 31,
+    "of": 37,
+    "failed": [
+      "anim-08",
+      "shader-05",
+      "layer-04",
+      "input-04",
+      "fail-06",
+      "fail-08"
+    ]
+  },
+  "control: suggester invents names, verifier on": {
+    "passed": 37,
+    "of": 37,
+    "failed": []
+  }
+}

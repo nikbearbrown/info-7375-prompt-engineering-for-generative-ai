@@ -1,0 +1,22 @@
+{
+  "name": "row31",
+  "constructed": false,
+  "source": "../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-25.json",
+  "source_sha256": "de04ad85474172a2b7124b92943265efa8a9aff0644793f96af90a927e17d055",
+  "attempt": 1,
+  "file": "row31.txt",
+  "model": "Sonnet-5.5",
+  "prompt_version": "judge-v2",
+  "prompt_sha256": "0ae2a70f9ba600d5d5fea854d349cf16418dbe6dcb8db0f5dd07362965c79491",
+  "chat": "fresh incognito chat on claude.ai, web search off, prompt pasted unchanged, nothing else typed",
+  "collected": "2026-12-16T15:23:56-05:00 (UTC 2026-12-16T20:23:56Z)",
+  "reply_sha256": "218c07f441f7503fe626a823916e3e6e347aa5581c69b965bb6dcc5542be2c14",
+  "checker": "invalid",
+  "checker_rule": "judge-v2, D6 (2026-12-15)",
+  "verdict": null,
+  "problems": [
+    "line 1 is not a §6 line: 'python3.13 -B tools/pair.py save row31 --model \"Sonnet-5.5\" --chat \"fresh incognito chat on claude.ai, web search off, prompt pasted unchanged, nothing else typed\"'",
+    "lines are not exactly one VERDICT, then one or more RESUME_FIELD, then one or more POSTING_FIELD, then one REASON (§6)",
+    "citations not checked: format failed"
+  ]
+}

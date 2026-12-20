@@ -18,6 +18,7 @@ from .errors import BudgetExhausted, GateBlocked, PolicyRefused
 from .index import Index, build_index
 from .policy import Policy
 from .scan import Reference, scan
+from .driver import MAX_REFUSED, RuleDriver
 from .suggest import suggest_rule, verify_fix
 
 VERSION = "1.0"
@@ -30,11 +31,13 @@ class Budget:
     scripts: int
     model_calls: int
     seconds: float
+    driver_calls: int = 30
 
     @classmethod
     def load(cls, path: Path = DEFAULT_BUDGET) -> "Budget":
         data = json.loads(path.read_text(encoding="utf-8"))
-        return cls(data["tool_calls"], data["scripts"], data["model_calls"], data["seconds"])
+        return cls(data["tool_calls"], data["scripts"], data["model_calls"], data["seconds"],
+                   data.get("driver_calls", 30))
 
 
 @dataclass
@@ -52,7 +55,8 @@ class State:
     scripts_checked: list[str] = field(default_factory=list)
     report_written: bool = False
     used: dict = field(default_factory=lambda: {"tool_calls": 0, "scripts": 0,
-                                                "model_calls": 0})
+                                                "model_calls": 0, "driver_calls": 0})
+    refused_choices: int = 0
     exit: str | None = None
     exit_detail: str = ""
 
@@ -60,7 +64,7 @@ class State:
 class Agent:
     def __init__(self, project: Path, out: Path, suggester: str = "rule",
                  budget: Budget | None = None, replay: dict | None = None,
-                 clock=time.monotonic):
+                 clock=time.monotonic, driver=None):
         self.project = Path(project).resolve()
         self.out = Path(out).resolve()
         self.policy = Policy(self.project, self.out)
@@ -68,6 +72,8 @@ class Agent:
         self.replay = replay or {}
         self.budget = budget or Budget.load()
         self.clock = clock
+        self.driver = driver or RuleDriver()
+        self.started = None
         self.state = State()
         self.trace: list[dict] = []
         self.tools = {
@@ -92,13 +98,56 @@ class Agent:
             return "check_name", {"ref": s.pending_refs[0]}
         if s.needs_fix and self.suggester == "rule":
             return "suggest_rule", {"item": s.needs_fix[0]}
-        if s.queue:
-            return "read_script", {"path": s.queue[0]}
-        if s.needs_fix and not s.model_asked:
-            return "suggest_model", {}
-        if not s.report_written:
-            return "write_report", {}
-        return None
+        moves = self.legal_moves()
+        if moves == [{"tool": "stop"}]:
+            return None                       # complete by the agent's own state
+        return self.ask_driver(moves)
+
+    def legal_moves(self) -> list[dict]:
+        """Every move the driver may choose now, built by code from the state."""
+        s = self.state
+        moves = [{"tool": "read_script", "path": str(p.relative_to(self.project))}
+                 for p in s.queue]
+        if not s.queue and s.needs_fix and not s.model_asked:
+            moves.append({"tool": "suggest_model"})
+        if not s.queue and not (s.needs_fix and not s.model_asked) and not s.report_written:
+            moves.append({"tool": "write_report"})
+        moves.append({"tool": "stop"})
+        return moves
+
+    def observation(self) -> dict:
+        s = self.state
+        return {"scripts_unread": len(s.queue), "scripts_read": len(s.scripts_checked),
+                "names_not_defined_so_far": sum(f["verdict"] == "error" for f in s.findings),
+                "names_waiting_for_a_suggestion": len(s.needs_fix),
+                "report_written": s.report_written,
+                "budget_left": {k: getattr(self.budget, k) - v for k, v in s.used.items()}}
+
+    def ask_driver(self, moves: list[dict]) -> tuple[str, dict]:
+        s = self.state
+        while True:
+            if not isinstance(self.driver, RuleDriver):
+                if s.used["driver_calls"] >= self.budget.driver_calls:
+                    raise BudgetExhausted(f"driver-call limit of {self.budget.driver_calls}"
+                                          " reached")
+                s.used["driver_calls"] += 1
+            pick, why, raw = self.driver.choose(self.observation(), moves)
+            problem = None
+            if not isinstance(pick, int) or not 0 <= pick < len(moves):
+                problem = f"move {pick!r} is not on the list of {len(moves)} legal moves"
+            elif moves[pick]["tool"] == "stop":
+                problem = "stop refused: the work is not complete by the agent's own state"
+            self._record("driver", {"driver": self.driver.name, "moves": moves},
+                         {"pick": pick, "why": why, "refused": problem, "raw": raw})
+            if not problem:
+                s.refused_choices = 0
+                move = moves[pick]
+                if move["tool"] == "read_script":
+                    return "read_script", {"path": self.project / move["path"]}
+                return move["tool"], {}
+            s.refused_choices += 1
+            if s.refused_choices >= MAX_REFUSED:
+                raise PolicyRefused(f"{MAX_REFUSED} refused choices in a row; last: {problem}")
 
     # ---- run ------------------------------------------------------------
 
@@ -123,7 +172,9 @@ class Agent:
             s.exit, s.exit_detail = "refused", str(exc)
         except GateBlocked as exc:
             s.exit, s.exit_detail = self._gate_exit(str(exc)), str(exc)
-        if not s.report_written and s.exit != "refused":
+        except (OSError, RuntimeError) as exc:   # no key, no network, TLS failure, HTTP error
+            s.exit, s.exit_detail = "model_unavailable", f"{type(exc).__name__}: {exc}"
+        if not s.report_written:
             self.tool_write_report()
             self._record("write_report", {}, "partial report")
         self._record("stop", {}, {"exit": s.exit, "detail": s.exit_detail})
@@ -193,7 +244,7 @@ class Agent:
                                   "why": "receiver type unknown; not guessed"})
             else:
                 refs.append(r)
-        s.queue.pop(0)
+        s.queue.remove(path)
         s.used["scripts"] += 1
         s.scripts_checked.append(rel)
         s.pending_refs.extend((rel, r) for r in refs)
@@ -209,6 +260,12 @@ class Agent:
             return "unverifiable"
         if s.index.defines(r.kind, r.name):
             return "defined"
+        if r.kind in s.index.unreadable:
+            # Cannot tell "does not exist" from "could not read where it is defined".
+            s.findings.append({**base, "verdict": "unverifiable", "fix": None,
+                               "suggested_by": None,
+                               "why": "; ".join(s.index.unreadable[r.kind])})
+            return "unverifiable: definitions unreadable"
         finding = {**base, "verdict": "error", "fix": None, "suggested_by": None}
         s.findings.append(finding)
         s.needs_fix.append({"finding": finding, "snippet": r.snippet})

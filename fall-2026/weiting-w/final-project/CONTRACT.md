@@ -98,7 +98,7 @@ Stops, and records which exit it took:
 - `gate_refused` / `gate_deferred`: a person said no or not now.
 
 Budget (version 1): 200 tool calls, 100 scripts, 10 model calls, 120 seconds.
-There is no command-line flag that raises a limit.
+There is no command-line flag that raises a limit. (Limits raised by Amendment A2, section 12.)
 
 ## 6. Tools and the permission policy (enforced in code)
 
@@ -145,3 +145,40 @@ rejection is written to the trace. The model never gets to decide that a name ex
 - Never report a fix that is not in the project's index.
 - Never edit an evaluation case to make the checker pass. A case changes only if the
   case itself is wrong, in its own commit, with the reason in `FRICTIONAL.md`.
+
+## 11. Amendment A1 (2026-12-19): Claude may drive the loop
+
+Added after the checker code was committed (`e0a2862d`), so it is an amendment, not part
+of the original contract. Nothing in sections 1 to 10 changes; `--driver rule` stays the
+default and behaves exactly as before.
+
+- With `--driver claude`, the model chooses the next step. It chooses only from a list of
+  legal moves the code builds from the agent's state (read one of the unread scripts, ask
+  the suggester, write the report, stop), by number.
+- A number not on the list is refused. `stop` is refused while the agent's own state says
+  work remains. Both refusals are written to the trace. Three refusals in a row end the run
+  with exit `refused`.
+- Mechanical steps (checking each name in a script, the rule suggester) are not choices.
+- The driver is sent relative script paths, counts and the move list. Never code. So it
+  does not need G1; G1 still guards every call that sends code.
+- Budget: at most 30 driver calls per run (`config/budget.json`, version 2).
+
+## 12. Amendment A2 (2026-12-19): real projects
+
+Added after running Stringwatch on two real, public Unity projects (`eval/real_project.py`,
+results in `eval/results/real-project.json`). Sections 1 to 11 still hold except where
+this section says otherwise.
+
+- **Budget version 3.** Section 5 said 200 tool calls and 100 scripts. Both real projects
+  stopped at exit `budget` after 100 scripts (Chop Chop has 311 scripts, Boss Room 204),
+  so the report covered only a third to a half of the code. The limits are now 2000 tool
+  calls and 500 scripts. The model, driver and time limits do not change. The two
+  projects used 350 and 230 tool calls. There is still no command-line flag that raises a
+  limit.
+- **Definition files stored with Git LFS.** If a definition file is a Git LFS pointer
+  (the file starts with `version https://git-lfs.github.com/spec/`), its real content is
+  not on disk. The names of the kinds it defines (for `TagManager.asset`: tags and layers)
+  are reported `unverifiable`, with the reason, never `error`. The report lists the file
+  under "Index incomplete". Found on Boss Room, where it had caused 16 false errors.
+- **`LayerMask.GetMask(new[] { "A", "B" })`.** The names inside an inline array are read
+  like separate arguments.
