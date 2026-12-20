@@ -1,0 +1,14 @@
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides=none
+counts: {"blocked": 4, "network first": 4, "skip": 12} fragile: 4
+run: out/runs/20261220T232646Z-cf-recover
+proposal: out/proposals/P-20261220T232646Z-cf-recover.json
+INDEPENDENT CHECK after recovery: 0 violation(s)
+6 decision(s) changed (before -> after):
+  greenhouse:coherehealth:8199679003         network first/weak-or-tight -> skip/too-senior  Manager, Business Analytics - Data Platform 
+  greenhouse:klaviyo:7695230003              skip/timeline -> skip/too-senior  Senior Software Engineer, Applied AI (Customer Agent)
+  greenhouse:klaviyo:7696724003              skip/timeline -> skip/too-senior  Senior Software Engineer - Growth
+  greenhouse:klaviyo:7777369003              skip/timeline -> skip/too-senior  Senior Software Engineer - Infrastructure Security
+  greenhouse:toast:7735338                   skip/timeline -> skip/too-senior  Staff Software Engineer, Android
+  greenhouse:ginkgobioworks:5047518007       skip/timeline -> skip/too-senior  Senior Software Engineer, Full Stack
+
+next (a person): review every changed line above against the posting, then write §5 of CONTROLLED-FAILURE.md.

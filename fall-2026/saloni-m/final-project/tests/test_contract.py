@@ -340,6 +340,15 @@ class TestGate(TmpOut):
                 gate.decide(p, "approve", by="Saloni M", reviewed=fp[:12], reason="x")
         self.assertIn(cm.exception.code, ("A5", "A6"))
 
+    def test_refused_attempt_is_logged_in_the_audit_trail(self):
+        # regression test for the controlled failure of 2026-12-20: a refused approval left no record
+        gate, p, prop = self.make()
+        fp = gate.fingerprint(prop)
+        with self.assertRaises(gate.GateRefused):
+            gate.decide(p, "approve", by="Saloni M", reviewed=fp[:12], reason="x")      # A3: never shown
+        rec = json.loads((common.OUT / "decisions.jsonl").read_text().splitlines()[-1])
+        self.assertEqual((rec["decision"], rec["code"]), ("approve REFUSED BY GATE", "A3"))
+
     def test_A7_refuse_needs_reason(self):
         gate, p, _ = self.make()
         fp = gate.show(p, by="Saloni M")["fingerprint"]

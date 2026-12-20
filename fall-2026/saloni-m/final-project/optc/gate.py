@@ -102,7 +102,27 @@ def _persona() -> dict:
     return tools.read_json(common.CONFIG / "persona.json")
 
 
+def _log_refused(path, decision: str, by: str, reason: str, err: "GateRefused") -> None:
+    """Audit trail for refused attempts (added 2026-12-20 after the controlled failure showed a refused
+    approval left no record): every GateRefused is appended to out/decisions.jsonl before it is raised."""
+    try:
+        pid = _load(path).get("proposal_id")
+    except Exception:                                   # a missing or unreadable proposal is still logged
+        pid = str(path)
+    tools.write_text(common.OUT / "decisions.jsonl", json.dumps({
+        "at": common.iso(), "by": by, "decision": f"{decision} REFUSED BY GATE", "code": err.code,
+        "refused": str(err), "reason": reason, "proposal_id": pid}) + "\n", append=True)
+
+
 def decide(path, decision: str, *, by: str, reviewed: str, reason: str) -> Path:
+    try:
+        return _decide(path, decision, by=by, reviewed=reviewed, reason=reason)
+    except GateRefused as e:
+        _log_refused(path, decision, by, reason, e)
+        raise
+
+
+def _decide(path, decision: str, *, by: str, reviewed: str, reason: str) -> Path:
     cfg = _cfg()
     prop = _load(path)
     if decision not in cfg["decisions"]:

@@ -81,12 +81,41 @@ GATE REFUSED [A5] independent check found 1 violation(s): I3 greenhouse:coherehe
 | the independent check catches it as I3 at gate A5 and refuses the approval | **yes**: `GATE REFUSED [A5] … I3` |
 | the failure and the gate's refusal are recorded in the audit trail | **no**. `out/decisions.jsonl` did not exist after the attempt, and no approval record was written. The gate raises `GateRefused` before writing anything, so a refused attempt left no trace except my own `tee` file. The process exited with code 6, but piping into `tee` hid that, so the command looked as if it succeeded. |
 
-## 4. Recovery (output pasted from `python3 scripts/controlled_failure.py recover`)
+## 4. Recovery
 
-_Not run yet._
+**(a) The rule back on.** **[fixture output]** `python3 scripts/controlled_failure.py recover`: the same dev
+snapshot, with `config/rules.json` as committed (v1.2, `experience_rule: true`). Saved: [raw](evidence/raw/09-controlled-failure-recover.txt) ·
+[recover.json](evidence/controlled-failure/recover.json).
+
+```text
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides=none
+counts: {"blocked": 4, "network first": 4, "skip": 12} fragile: 4
+run: out/runs/20261220T232646Z-cf-recover
+proposal: out/proposals/P-20261220T232646Z-cf-recover.json
+INDEPENDENT CHECK after recovery: 0 violation(s)
+6 decision(s) changed (before -> after):
+  greenhouse:coherehealth:8199679003         network first/weak-or-tight -> skip/too-senior  Manager, Business Analytics - Data Platform 
+  greenhouse:klaviyo:7695230003              skip/timeline -> skip/too-senior  Senior Software Engineer, Applied AI (Customer Agent)
+  greenhouse:klaviyo:7696724003              skip/timeline -> skip/too-senior  Senior Software Engineer - Growth
+  greenhouse:klaviyo:7777369003              skip/timeline -> skip/too-senior  Senior Software Engineer - Infrastructure Security
+  greenhouse:toast:7735338                   skip/timeline -> skip/too-senior  Staff Software Engineer, Android
+  greenhouse:ginkgobioworks:5047518007       skip/timeline -> skip/too-senior  Senior Software Engineer, Full Stack
+
+next (a person): review every changed line above against the posting, then write §5 of CONTROLLED-FAILURE.md.
+```
+
+The posting that caused the violation went back to **skip / too-senior**, and the independent check found 0 violations.
+The other five changed lines matter just as much. With the rule off, five senior roles (5–8 years, Senior/Staff
+titles) were skipped **only because of the hiring-lag guess** (`timeline`: Klaviyo, Toast and Ginkgo have 60-day guesses).
+With a shorter guess, they would have been recommended too. That is B6's real shape: without R7, a guess was hiding the problem.
+
+**(b) The gap my prediction exposed: refused attempts were not in the audit trail.** Claude changed
+`optc/gate.py` so that every `GateRefused` is appended to `out/decisions.jsonl` (decision `"<x> REFUSED BY GATE"`, the
+code, the message, the reason) before it is raised. It added the regression test
+`test_refused_attempt_is_logged_in_the_audit_trail`. Diff: [recovery-audit-log.diff](evidence/controlled-failure/recovery-audit-log.diff).
+Tests after the change: 68/68 OK. Claude did not replay my approval attempt under my name; the test covers it, and
+re-running the attempt is mine to do (§5).
 
 ## 5. My review of the recovery
 
-SALONI-WRITES: for every changed line in §4, open the posting. Is the new decision right? Was my §1
-prediction right, and where was it wrong? Then refuse the rule-off proposal at the gate (§3) and paste
-the decision line.
+SALONI-WRITES: (1) open the Coherehealth Manager posting (and any of the other five you like): is skip / too-senior right? (2) Read the diff in evidence/controlled-failure/recovery-audit-log.diff: do you accept the audit-log fix, and why? (3) Where was your §1 prediction right, and where was it wrong (the audit trail)? (4) Paste the line from out/decisions.jsonl after you refuse the rule-off proposal (and, if you re-run your approval attempt, the new "REFUSED BY GATE" line).
