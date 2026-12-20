@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 /** Independent review R2: the item id becomes a file name, so it must be a plain name. */
-const SAFE_ITEM_ID = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+// Deep pass V4b: also bounded in length, so a very long id is refused instead of crashing the write.
+const SAFE_ITEM_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/;
 import { checkRecipients, containsSyntheticId } from './policy.js';
 import { join } from 'node:path';
 import {

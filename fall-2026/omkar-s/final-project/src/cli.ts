@@ -27,10 +27,15 @@ import { reconcile } from './reconcile.js';
 const STATE_PATH = join('state', 'state.json');
 // Deep end-to-end pass V1: output piped into a command that stops reading early (`| head`) is not a
 // crash. The command still finishes its work and keeps its own exit code; only the output is lost.
+// V1b: but the review prompt must never decide anything once its output is lost (see `review`).
+let outputLost = false;
 for (const stream of [process.stdout, process.stderr])
   stream.on('error', (e: NodeJS.ErrnoException) => {
     if (e.code !== 'EPIPE' && e.code !== 'ERR_STREAM_DESTROYED') throw e;
+    if (stream === process.stdout) outputLost = true;
   });
+/** True once the person can no longer see what this command prints (deep pass V1b). */
+const cannotShow = () => outputLost || process.stdout.destroyed;
 const OUTBOX = 'outbox';
 // The approver must be named on every decision (packet/gates.md). There is no default and no
 // environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
@@ -126,6 +131,9 @@ function loadMailbox(arg: string | undefined): Mailbox {
   for (const { id } of data.messages) {
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id))
       fail(`${file}: message id "${visible(id)}" must be letters, digits, _ or - only`);
+    // Deep pass V4b: a very long id made `gate send` crash (file name too long).
+    if (id.length > 100)
+      fail(`${file}: message id "${visible(id.slice(0, 20))}…" must be at most 100 characters`);
     if (seen.has(id.toLowerCase()))
       fail(`${file}: message id "${visible(id)}" differs from another id only in upper/lower case`);
     seen.add(id.toLowerCase());
@@ -407,12 +415,26 @@ async function cmdGate(args: string[]) {
             );
         }
         if (choice === 'q') break;
+        // Deep pass V1b: a decision counts only if the draft could be seen. If the output is gone
+        // (e.g. `| head` stopped reading), stop here and decide nothing, not even this answer.
+        if (cannotShow()) {
+          process.exitCode = 1;
+          console.error(
+            'error: the review output was lost; stopped without deciding anything more',
+          );
+          break;
+        }
         if (choice === 'a')
           console.log(
             approve(state, p.id, who, shownHash, new Date()).ok ? '→ approved' : '→ NOT approved',
           );
         if (choice === 'r') {
-          refuse(state, p.id, (await ask('reason > '))?.trim() || 'refused at gate');
+          const reason = (await ask('reason > '))?.trim() || 'refused at gate';
+          if (cannotShow()) {
+            process.exitCode = 1;
+            break;
+          }
+          refuse(state, p.id, reason);
           console.log('→ refused');
         }
         if (choice === 'd')

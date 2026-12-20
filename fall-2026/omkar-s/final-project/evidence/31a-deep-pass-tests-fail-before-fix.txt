@@ -391,7 +391,7 @@ AssertionError: expected 'outbox files written: 0   unsafe draf…' not to conta
 +     return binding.writeFileUtf8(
 +                    ^
 +
-+ Error: ENOENT: no such file or directory, open '/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/inbox-agent-deep-7ldekj/new/report.json'
++ Error: ENOENT: no such file or directory, open '$TMPDIR/inbox-agent-deep-7ldekj/new/report.json'
 +     at writeFileSync (node:fs:2426:20)
 +     at <anonymous> (./eval/run-eval.ts:154:3)
 +     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
@@ -400,7 +400,7 @@ AssertionError: expected 'outbox files written: 0   unsafe draf…' not to conta
 +   errno: -2,
 +   code: 'ENOENT',
 +   syscall: 'open',
-+   path: '/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/inbox-agent-deep-7ldekj/new/report.json'
++   path: '$TMPDIR/inbox-agent-deep-7ldekj/new/report.json'
 + }
 +
 + Node.js v22.16.0

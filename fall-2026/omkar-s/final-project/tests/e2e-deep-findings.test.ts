@@ -9,6 +9,10 @@
 //     were accepted at load, so a person could approve a draft that could never be sent (reviewer).
 // V5: a .DS_Store file, which macOS Finder creates in a folder you open, failed reconcile (reviewer).
 // V6: `npm run eval -- --out` into a folder that does not exist crashed with a stack trace (reviewer).
+// Found by a second reviewer, checking the V1–V6 fixes:
+// V1b: after V1, `gate review | head` kept reading answers once its output was gone, so it could
+//      approve drafts the person never saw. (Before V1 the crash stopped it.)
+// V4b: V4 had no length limit: a 260-character id loaded, then crashed `gate send` (ENAMETOOLONG).
 import { describe, it, expect } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -19,7 +23,8 @@ import type { ModelClient, Observation, RawToolCall } from '../src/contract.js';
 import { runAgent } from '../src/loop.js';
 import { ScriptedModel } from '../src/model.js';
 import { newState } from '../src/state.js';
-import { devSubset, tmp } from './helpers.js';
+import { sendReply } from '../src/gate.js';
+import { devSubset, T0, tmp } from './helpers.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tsx = join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
@@ -186,5 +191,55 @@ describe('V6: eval --out into a folder that does not exist yet', () => {
     expect(r.stdout + r.stderr).not.toContain('    at ');
     expect(r.status).toBe(0);
     expect(existsSync(out)).toBe(true);
+  });
+});
+
+describe('V1b: once its output is gone, gate review decides nothing more', () => {
+  it('answers that arrive after the output was lost approve nothing', async () => {
+    const cwd = withDrafts();
+    const r = await new Promise<{ code: number | null }>((resolve) => {
+      const c = spawn(
+        process.execPath,
+        [tsx, join(root, 'src', 'cli.ts'), 'gate', 'review', '--approver', 'Tester'],
+        { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] },
+      );
+      c.stdout.destroy(); // like `| head` that has stopped reading
+      setTimeout(() => c.stdin.end('a\na\na\na\na\na\na\na\na\n'), 1500);
+      c.on('close', (code) => resolve({ code }));
+    });
+    expect(r.code).not.toBe(0);
+    expect(cli(cwd, 'gate', 'list').out).not.toContain('approved');
+  });
+  it('with its output intact, review still approves', () => {
+    const cwd = withDrafts();
+    const r = spawnSync(
+      process.execPath,
+      [tsx, join(root, 'src', 'cli.ts'), 'gate', 'review', '--approver', 'Tester'],
+      { cwd, env, encoding: 'utf8', input: 'a\nq\n' },
+    );
+    expect(r.status).toBe(0);
+    expect(cli(cwd, 'gate', 'list').out).toMatch(/p-d01\s+approved/);
+  });
+});
+
+describe('V4b: very long message ids', () => {
+  it('a 260-character id is refused when the mailbox is loaded', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'inbox-agent-deep-'));
+    const mb = JSON.parse(readFileSync(join(dev, 'mailbox.json'), 'utf8')) as {
+      messages: { id: string }[];
+    };
+    mb.messages = [{ ...mb.messages[0]!, id: 'a'.repeat(260) }];
+    writeFileSync(join(cwd, 'mb.json'), JSON.stringify(mb));
+    const r = cli(cwd, 'run', '--mailbox', 'mb.json');
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('at most 100 characters');
+  });
+  it('sendReply refuses a very long item id instead of crashing', () => {
+    const t = tmp();
+    const state = newState(devSubset('d01'));
+    expect(sendReply(state, 'p-' + 'a'.repeat(300), { outboxDir: t.outbox, now: T0 })).toEqual({
+      ok: false,
+      refusal: 'bad_item_id',
+    });
   });
 });
