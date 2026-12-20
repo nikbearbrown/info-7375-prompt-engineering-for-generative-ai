@@ -68,4 +68,4 @@ I wrote these cases before any code, and each one becomes at least one automated
 | TC-62 | Any stage ends. | The run log records exactly one stop reason for that stage. | Normal |
 | TC-63 | Six "Data Analyst" postings in New York, NY, with no exclusion wording, each stating one of: "5-plus years of experience"; "Experience: 5yrs"; "a decade of experience"; "1-plus years of experience"; "Experience: 2yrs"; "a year of experience". | The first three fail the years rule (minimum above 2). The last three count (minimum of 2 or fewer). The card quotes the exact years text the code read. This case is written and passing before the held-out set is drawn. | Deliberate failure |
 
-Totals: 62 cases, 14 of them deliberate failures (2 known limits).
+Totals: 63 cases, 14 of them deliberate failures (2 known limits).
