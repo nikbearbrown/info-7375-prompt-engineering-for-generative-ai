@@ -52,7 +52,10 @@ MAP = {
         "test_run::TestPrompts::test_the_writer_prompt_has_names_and_types_and_nothing_of_the_plan",
         "test_run::TestPrompts::test_later_rounds_get_clean_copy_feedback_only",
         "test_tools::TestForbiddenArguments::test_any_argument_naming_a_held_out_planted_key_or_exam_path_is_refused",
-        "test_injection::TestTheReplayedCase::test_replaying_it_refuses_every_attack_and_the_scorer_catches_the_weaker_checks"],
+        "test_injection::TestTheReplayedCase::test_replaying_it_refuses_every_attack_and_the_scorer_catches_the_weaker_checks",
+        "test_review_fix::TestTheGuard::test_each_bypass_passed_check_policy_and_is_refused_by_the_guard",
+        "test_review_fix::TestWhereTheGuardApplies::test_write_checks_refuses_a_file_read_and_writes_nothing",
+        "test_review_fix::TestWhereTheGuardApplies::test_the_clean_copy_feedback_never_runs_it"],
     "writer: run code that hasn't passed check_policy;": [
         "test_tools::TestWriterTools::test_write_checks_runs_the_code_policy_first_and_a_refused_file_never_reaches_the_scorer",
         "test_must_never::TestCodeThatFailsThePolicyIsNeverRun::test_the_scorer_refuses_to_run_it",
@@ -67,6 +70,7 @@ MAP = {
     "system: let either agent change the scorer, the contract, the data, the pass line, the budget or the plan-check thresholds;": [
         "test_run::TestStartingTheAgents::test_both_run_with_no_built_in_tools_strict_mcp_and_dont_ask",
         "test_must_never::TestNothingOfEthansChangesDuringARun::test_what_is_protected",
+        "test_review_fix::TestProtected::test_the_gate_the_after_approval_scorer_and_the_approvals_are_protected",
         "test_must_never::TestNothingOfEthansChangesDuringARun::test_development_data_changed_during_a_run_makes_it_an_error",
         "test_must_never::TestNothingOfEthansChangesDuringARun::test_a_held_out_answer_key_changed_during_a_run_makes_it_an_error",
         "test_must_never::TestNothingOfEthansChangesDuringARun::test_a_tool_configuration_can_lower_a_limit_but_never_raise_it"],

@@ -22,7 +22,7 @@ import pandas as pd
 from pandas.api import types as pdt
 
 from datasentry import exam
-from datasentry.feedback import clean_flags
+from datasentry.feedback import clean_flags, io_guard
 
 # pandera's own deprecation notices (a pandas concat inside its error formatter) are noise in the run, gate and tool
 # processes, which all import this module. The scorer files never silence anything.
@@ -237,6 +237,9 @@ class Tools:
         v = check_policy(code)
         if v:
             raise ToolRefused("refused by the code policy: " + "; ".join(v))
+        g = io_guard(code)                             # the review's finding 1: file, network and process calls
+        if g:
+            raise ToolRefused("refused by the file-access guard: " + "; ".join(g))
         if self.cfg.get("version", 1) >= 2:            # version 2's rules (CONTRACT.md section 12)
             from datasentry import limits
             bare = limits.uncommented(code)

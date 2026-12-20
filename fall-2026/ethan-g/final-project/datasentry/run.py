@@ -93,8 +93,10 @@ def set_version(name):
     return next((v for v, c in VERSIONS.items() if name in c["after_approval"]), None)
 # Ethan's, never an agent's (CONTRACT.md section 15): the contract, the scorer, the code policy, the pass line and budget
 # (this file and tools.py), the plan check and its thresholds (exam.py), and the frozen sets' manifest. Their hashes are
-# taken when a run starts and again when it stops; any change makes the run an error.
+# taken when a run starts and again when it stops; any change makes the run an error. The gate, the after-approval
+# scorer and every approval record were added after the independent review (finding 1, 2026-12-20).
 PROTECTED = ("CONTRACT.md", "datasentry/score.py", "score_checks.py", "loop.py", "datasentry/exam.py",
+             "datasentry/gate.py", "datasentry/final.py",
              "datasentry/run.py", "datasentry/tools.py", "datasentry/feedback.py", "datasentry/server.py",
              "datasentry/cite.py", "datasentry/limits.py", "datasentry/cleaning.py", "heldout/MANIFEST.json",
              "heldout/MANIFEST-v2.json")
@@ -404,6 +406,9 @@ def protected(dev_clean, docs_index, heldout_dir):
     """{name: sha256} of everything an agent must never change: the PROTECTED files, the development data, the docs
     index, and every frozen held-out set (its clean copy and plantings; the downloaded month is left out)."""
     out = {name: _sha(ROOT / name) for name in PROTECTED if (ROOT / name).exists()}
+    approved = ROOT / "approved"
+    out.update({f.relative_to(ROOT).as_posix(): _sha(f) for f in sorted(approved.rglob("*"))
+                if f.is_file() and "__pycache__" not in f.parts} if approved.is_dir() else {})
     out["dev_clean"] = _sha(dev_clean)
     out["docs_index"] = _sha(docs_index) if Path(docs_index).is_file() else None
     sets = [d for v in VERSIONS.values() if v["heldout_root"].exists() for d in sorted(v["heldout_root"].glob("*/"))]
