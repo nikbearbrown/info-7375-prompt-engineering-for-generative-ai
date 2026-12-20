@@ -169,3 +169,25 @@ the development set."
 - **For the held-out run:** it is also one run with one Claude answer per
   posting, so its numbers carry the same variation.
 - **Not changed:** the number of Claude calls per posting and the gate rule.
+
+## The held-out run, and H10 (D14)
+
+The single final run (`evidence/evalset/heldout-final-20261220T024022Z/`) had every outcome as expected: 10 of 10,
+recall 1.00, false-rejection rate 0.00, no false keeps. That is **not** evidence of perfect classification.
+
+- **Small sample.** Only 2 held-out postings were suitable and live. Siddi, D14: "Only two suitable postings were
+  live, so the sample is too small to establish overall reliability."
+- **H10, a genuine limitation (Siddi's judgment in D14).**
+  - **Posting:** "Junior Data Analyst". Siddi labelled it keep; its liveness fixture is `gone`.
+  - **Rules filter:** reject, `below_threshold`.
+  - **Claude:** not relevant ("matches none of the target title keywords (ML, data engineer, data scientist, AI)").
+  - **Both judges agreed, and both disagreed with Siddi.**
+  - **Why the score didn't show it:** the gate refused H10 because it was gone, which is the expected outcome for a
+    closed posting.
+  - **If it had been open:** two agreeing judges mean no deferral. The gate would have refused a suitable posting,
+    and no person would have seen it. It would have counted as an incorrect rejection.
+  - Siddi, D14: "This shows that agreement between two judges doesn't necessarily mean they're correct."
+- **Cause, as far as the evidence shows:** unresolved limitation 1 above. "Analyst" is in neither judge's title
+  list, so both judges share the blind spot.
+- **Not changed** (D14): "I don't want any further tuning or another held-out run." The held-out set stays at one
+  final run.

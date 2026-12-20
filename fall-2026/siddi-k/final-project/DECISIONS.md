@@ -243,3 +243,28 @@ history-cleanup checks, and the question "Do you approve running the held-out ev
 
 *Note: "your verdict" is Claude's judgment inside the agent (judge_v1, `claude-sonnet-5-5`), the second of the two
 judges.*
+
+## D14 · 2026-12-19, 21:50 ET · H10 as a genuine limitation; supervised run and controlled failure
+
+*Provenance: pasted by Siddi at 21:50:12 ET on 2026-12-19, nothing typed around it. It answers Claude's report of
+the single held-out run (`evidence/implementation/ISSUES.md` entry 14).*
+
+> 1. Held-out evaluation
+>
+> I'm satisfied with the results, but I don't want to present the 10/10 outcome as evidence of perfect classification. Only two suitable postings were live, so the sample is too small to establish overall reliability.
+>
+> 2. H10 finding
+>
+> What concerns me most is H10. Both your judgment and the rules filter disagreed with my label, and the closed status prevented that mistake from affecting the final score. This shows that agreement between two judges doesn't necessarily mean they're correct.
+>
+> Please document this as a genuine limitation in the evaluation and audit note. I don't want any further tuning or another held-out run.
+>
+> 3. Supervised run
+>
+> Let's proceed with the supervised run. I want to review the shortlisted, deferred, refused and reconsidered postings, along with the evidence behind each decision, before signing anything.
+>
+> I'll make the approval decision myself and sign it through my own terminal.
+>
+> 4. Controlled failure
+>
+> After the supervised run, let's reproduce my original D6 premortem scenario. I want to see whether the agent rejects the reused approval, whether the independent checker identifies exactly what changed, and whether a fresh approval resolves the issue. Preserve all evidence, including any unexpected behavior.
