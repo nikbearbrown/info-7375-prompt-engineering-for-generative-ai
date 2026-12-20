@@ -16,7 +16,7 @@ The recording is kept out of GitHub. The script is [`DEMO_SCRIPT.md`](DEMO_SCRIP
 
 ## Stranger run
 
-PLACEHOLDER: see [`STRANGER-RUN.md`](STRANGER-RUN.md).
+Gnanasudharsana Ashokumar ran the project on December 19, 2026. pytest was not available (pip not in PATH). The loop ran correctly. See STRANGER-RUN.md.
 
 ## Language and toolchain
 

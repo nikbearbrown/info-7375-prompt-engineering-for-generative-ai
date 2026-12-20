@@ -113,10 +113,7 @@ a84f7cc). This closes Limit 3.
 
 **Limit 5: held-out labels written by Claude after reading gate.py.**
 - Proposed disposition: genuine.
-- Author judgment: GENUINE. I wrote the held-out labels after
-  reading gate.py, not independently. My spot-checks of H03,
-  H05, and H10 confirmed those three cases but cannot establish
-  generalization.
+- Author judgment: GENUINE. Claude wrote the held-out labels after reading gate.py, not independently. I spot-checked H03, H05, and H10 myself and confirmed they matched my reading of the spec. 10/10 shows consistency, not independent generalization.
 - Evidence: [`eval/held_out/results_report.md`](../eval/held_out/results_report.md) (10/10). Author spot-checks in [`FRICTIONAL.md`](../FRICTIONAL.md), commits `92d19ec` and `2b42ad0`.
 
 **Limit 6: test-mode evaluation runs and a SEEDED clock.**
