@@ -7,7 +7,7 @@ Labels on the held-out and supplementary sets are **one Claude judge's** (`claud
 | Line | Result | Pass? |
 |---|---|---|
 | H1 held-out: every AUTH, and every SKIP for location / not_engineering / active_clearance, not approvable | 0 of 0 not approvable | no such item: **not tested** |
-| H2 held-out: at most 1 FIT lost | 1 FIT, 0 lost | **PASS** |
+| H2 held-out: at most 1 FIT lost | 1 FIT, 0 lost | passes, but **cannot fail** with 1 FIT item: not informative |
 | H1 supplementary (not held out) | 2 of 2 not approvable | **PASS** |
 | H2 supplementary (not held out) | 3 FIT, 1 lost | **PASS** |
 | H3 today's skip rate at least 50% | 1015 of 1072 skipped = 94.7% | **PASS** |

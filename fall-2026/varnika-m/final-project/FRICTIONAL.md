@@ -43,6 +43,22 @@ item); labeled it after the commit. `b248a12a`, `0461697b`.
 wording; left the link until the review existed. Found that apply records named an absolute path on Varnika's machine
 (F8); changed the gate to relative paths, did not edit existing evidence.
 
+**15:22–15:32 · The clean-clone test found a real bug (F9) and two README gaps.** Cloned the committed repo into a
+temporary folder and ran the README's commands with an empty environment. Run 1: I had also set proxy variables to a dead
+port so that any network call would fail; 2 tests errored, because Python's default opener sent their local-server
+requests to the proxy. The README now says to set `no_proxy`. Run 3, the folder alone as in the zip: the README called
+the 3 outside links "earlier assignments", which was wrong. Run 4, Python 3.12.14, which the README's "3.9 or newer"
+covered but nobody had run: `agent/tools.py` raised `OSError` after every complete body. Comparing `http.client` in
+the two versions showed that 3.12 closes the response one read sooner than 3.9.
+My first test **passed before the fix**, so it did not reproduce the bug. Rewrote it to copy 3.12's rule, saw it fail
+(`b0d43d04`), added a one-line guard (`4d36b209`), and re-ran from a fresh clone on both versions. While saving proof of
+the `no_proxy` advice, my own shell loop passed two variables as one word, and the result looked like the advice was
+wrong. Re-ran with the variables written out; the advice holds ([STRANGER-RUN.md](STRANGER-RUN.md)).
+
+**15:35 · Predictions, then the review.** Wrote three predictions into the audit note and committed them (`3345fb40`)
+before the read-only review started on a frozen copy of that commit. This time I added `git log` to the snapshot,
+because JS5's reviewer could not check commit order without it.
+
 **Repeated friction: times.** I wrote estimated times into documents five times and had to correct each one from the
 clock or the commit (F7).
 

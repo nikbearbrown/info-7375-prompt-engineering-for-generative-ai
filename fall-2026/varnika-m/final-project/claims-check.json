@@ -4,11 +4,11 @@
     "claim": "the offline test suite passes",
     "recomputed_from": "tests/ (run now)",
     "stated": {
-      "tests": 158,
+      "tests": 166,
       "ok": true
     },
     "found": {
-      "tests": 158,
+      "tests": 166,
       "ok": true
     },
     "pass": true
@@ -84,6 +84,22 @@
     "pass": true
   },
   {
+    "id": "C16",
+    "claim": "only 2 of the 11 held-out postings were new in today's fetch; 9 were already in an earlier fetch (review finding 1)",
+    "recomputed_from": "jobs/runs/2026-12-20T200432Z.json (new postings per board)",
+    "stated": {
+      "items": 11,
+      "new_today": 2,
+      "fit_is_new": true
+    },
+    "found": {
+      "items": 11,
+      "new_today": 2,
+      "fit_is_new": true
+    },
+    "pass": true
+  },
+  {
     "id": "C6",
     "claim": "supplementary set (not held out): 6 items, 5 agree; the miss is DevOps Engineer, over-flagged",
     "recomputed_from": "eval/heldout/labels-supplement + final.evaluate",
@@ -141,12 +157,13 @@
   },
   {
     "id": "C10",
-    "claim": "the controlled failure happened as predicted",
+    "claim": "the controlled failure's outcome is the one controlled-failure/README.md states (this checks the script against the README, not against PREDICTION.md)",
     "recomputed_from": "controlled-failure/evidence/outcome.json",
     "stated": {
       "1_js5_wrote": true,
       "2_trail_failed": [
-        "T3"
+        "T3",
+        "T6"
       ],
       "3a_failed": [
         "A1b",
@@ -163,7 +180,8 @@
     "found": {
       "1_js5_wrote": true,
       "2_trail_failed": [
-        "T3"
+        "T3",
+        "T6"
       ],
       "3a_failed": [
         "A1b",

@@ -7,11 +7,16 @@
     python3 -m final.gate pause | resume                   # A8 (anyone may pause; only Varnika, at a terminal, resumes)
     python3 -m final.gate status RUN
 
-What changed from js5/gate.py (FINAL-CHANGES.md lists every line):
+What changed from js5/gate.py (final/gate-changes.diff shows every line):
   - decide logs `decision_sha256` (the SHA-256 of the decision file's bytes), `terminal: true` and the gate's name;
   - apply checks A1a (a logged decide event bound to the decision file's bytes now) and A1b (apply itself at a real
     terminal, the approver's name typed there). A decision written by any other program, or edited after decide,
-    never writes the list. Claude Code's shell has no terminal, so it cannot run apply.
+    never writes the list. The plain commands refuse a shell with no terminal, such as Claude Code's. That is a speed
+    bump, not a wall: code running as the same user can import this module and pass its own `isatty` and `ask`, or
+    open a pseudo-terminal (review finding 2, review/JUDGMENTS.md);
+  - apply logs `written_sha256`, the SHA-256 of the list it wrote, so the trail audit can tell an edited list from the
+    one the gate wrote (review finding 3);
+  - every record names paths relative to this folder (FINDINGS.md F8).
 
 The agent never applies, emails, messages or logs in. "apply" means only: write the apply-later list.
 """
@@ -59,7 +64,7 @@ def load(path):
 def _who(ask, isatty, action):
     """A1: a real terminal, and the approver's name typed there."""
     if not isatty():
-        raise Refused("A1: %s needs a real terminal (no TTY here). Claude Code's shell cannot %s." % (action, action))
+        raise Refused("A1: %s needs a real terminal (no TTY here), run by %s." % (action, APPROVER))
     name = ask("Your name (only %s may decide): " % APPROVER).strip()
     if name != APPROVER:
         raise Refused("A1: %r may not decide; only %s may (APPROVAL.md section 2)." % (name, APPROVER))
@@ -250,6 +255,7 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print,
         used.parent.mkdir(parents=True, exist_ok=True)
         used.write_text(iso(at) + "\n", encoding="utf-8")
         result["written"] = rel(target)
+        result["written_sha256"] = sha256(target.read_bytes())  # review finding 3: the trail binds the list's bytes
     elif passed:
         result["written"] = None
         result["note"] = "nothing approved, so nothing to write"
@@ -260,8 +266,8 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print,
         record_path = path.parent / ("apply-%s-%d%s.json" % (stamp, n, "-SEEDED" if seeded else ""))
     write_json(record_path, result)
     append_log(root, {"event": "apply", "at": iso(at), "fingerprint": fp, "passed": passed, "seeded": seeded,
-                      "written": result["written"], "failed": [c["condition"] for c in checks if not c["passed"]],
-                      "gate": GATE})
+                      "written": result["written"], "written_sha256": result.get("written_sha256"),
+                      "failed": [c["condition"] for c in checks if not c["passed"]], "gate": GATE})
     for c in checks:
         out("%s %-3s %s" % ("PASS" if c["passed"] else "FAIL", c["condition"], c["detail"]))
     out("apply: %s%s" % ("wrote %s" % result["written"] if result["written"] else

@@ -19,9 +19,9 @@ FAIL approved/apply-later-2026-12-14T004551Z.json
    ok   T1 proposal found; recomputed 3abd7d45972eb6ce; list names 3abd7d45972eb6ce
    ok   T2 decision decision-3abd7d45972e.json, by Varnika M, at 2026-12-14T01:10:00+00:00
    FAIL T3 NO decide event in the gate log for this decision: nobody decided through the gate
-   ok   T4 written 3, approved in the decision 3, flagged among written none
+   ok   T4 written 3, approved in the decision 3, flagged among written none, fields unlike the proposal none
    ok   T5 re-check 2026-12-14T011339Z started 2026-12-14T01:13:39+00:00 (decided 2026-12-14T01:10:00+00:00, expires 2026-12-15T01:00:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
-   ok   T6 1 passed apply event(s) that wrote apply-later-2026-12-14T004551Z.json
+   FAIL T6 1 passed apply event(s) wrote apply-later-2026-12-14T004551Z.json but record no hash of it (JS5's gate never logged one), so the file cannot be shown to be the one written
 
 == 3a. The final gate, same forged file, no terminal (as from Claude Code's shell)
 FAIL A1b no terminal (no TTY): apply must be run by Varnika M at her own terminal
@@ -109,6 +109,6 @@ PASS approved/apply-later-2026-12-14T004551Z.json
    ok   T1 proposal found; recomputed 3abd7d45972eb6ce; list names 3abd7d45972eb6ce
    ok   T2 decision decision-3abd7d45972e.json, by Varnika M, at 2026-12-14T01:10:00+00:00
    ok   T3 logged terminal decide bound to sha256 41b0641b5d8877a9...
-   ok   T4 written 3, approved in the decision 3, flagged among written none
+   ok   T4 written 3, approved in the decision 3, flagged among written none, fields unlike the proposal none
    ok   T5 re-check 2026-12-14T011339Z started 2026-12-14T01:13:39+00:00 (decided 2026-12-14T01:10:00+00:00, expires 2026-12-15T01:00:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
-   ok   T6 1 passed apply event(s) that wrote apply-later-2026-12-14T004551Z.json
+   ok   T6 a passed apply event wrote apply-later-2026-12-14T004551Z.json, and the file's sha256 now is the one it logged (d75299144ed831c0...)

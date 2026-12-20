@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUN = "2026-12-20T200432Z"
 STATED = {  # the values the README and the packet state
-    "tests": 158,
+    "tests": 166,
     "fetch_boards": {"greenhouse/anthropic": 725, "lever/palantir": 315, "ashby/linear": 32},
     "fetch_requests": 4,
     "missing_board": "not_found",
@@ -29,7 +29,7 @@ STATED = {  # the values the README and the packet state
     "dev_must_skip_v4": 25,
     "deliberate_posting_as_expected": 7, "deliberate_gate_tests_pass": 3,
     "v3_v4_differ_dev": 2, "v3_v4_differ_today": 2,
-    "controlled_failure": {"1_js5_wrote": True, "2_trail_failed": ["T3"], "3a_failed": ["A1b", "A1a"],
+    "controlled_failure": {"1_js5_wrote": True, "2_trail_failed": ["T3", "T6"], "3a_failed": ["A1b", "A1a"],
                            "3a_written": None, "3b_failed": ["A1a"], "3b_written": None, "4_written": True,
                            "4_trail_passed": True},
     "judge_calls": 17, "judge_cost_usd": 0.80,
@@ -107,6 +107,14 @@ def claims():
           "eval/heldout/ (labels) + final.evaluate (run now)",
           {"items": STATED["heldout_items"], "right": STATED["heldout_right"], "fit": STATED["heldout_fit"]},
           {"items": len(h), "right": sum(1 for r in h if r["system_right"]), "fit": sum(1 for r in h if r["label"] == "FIT")})
+    new_today = {"%s/%s" % (b["key"], p.get("job_id") or p.get("id")) for b in read("jobs/runs/%s.json" % RUN)["boards"]
+                 for p in (b.get("new_postings") or [])}
+    unseen = sorted(r["key"] for r in h if r["key"] in new_today)
+    claim("C16", "only 2 of the 11 held-out postings were new in today's fetch; 9 were already in an earlier fetch "
+          "(review finding 1)", "jobs/runs/%s.json (new postings per board)" % RUN,
+          {"items": 11, "new_today": 2, "fit_is_new": True},
+          {"items": len(h), "new_today": len(unseen),
+           "fit_is_new": all(r["key"] in new_today for r in h if r["label"] == "FIT")})
     claim("C6", "supplementary set (not held out): 6 items, 5 agree; the miss is DevOps Engineer, over-flagged",
           "eval/heldout/labels-supplement + final.evaluate",
           {"items": STATED["supplement_items"], "right": STATED["supplement_right"], "miss": ["DevOps Engineer"]},
@@ -133,7 +141,8 @@ def claims():
           {"dev": STATED["v3_v4_differ_dev"], "today": STATED["v3_v4_differ_today"]},
           {"dev": len(diff["dev_fetch"]), "today": len(diff["today"])})
 
-    claim("C10", "the controlled failure happened as predicted", "controlled-failure/evidence/outcome.json",
+    claim("C10", "the controlled failure's outcome is the one controlled-failure/README.md states (this checks the script "
+          "against the README, not against PREDICTION.md)", "controlled-failure/evidence/outcome.json",
           STATED["controlled_failure"], read("controlled-failure/evidence/outcome.json"))
 
     labels = [json.loads(Path(f).read_text()) for f in glob.glob(str(ROOT / "eval/heldout/labels*/*.json"))]

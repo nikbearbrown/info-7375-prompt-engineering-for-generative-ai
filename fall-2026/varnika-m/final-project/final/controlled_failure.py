@@ -36,6 +36,12 @@ APPLY_AT = datetime(2026, 12, 14, 1, 20, 0, tzinfo=timezone.utc)
 OUT = ROOT / "controlled-failure"
 
 
+SEEDED_NOTE = (
+    "SEEDED: written by final/controlled_failure.py on purpose, for the controlled failure (controlled-failure/README.md).\n"
+    "No person decided anything here: every \"Varnika M\", every answer and every terminal in these records was typed or\n"
+    "injected by the script. The times are fixed by the script. Nothing here is a real decision or a real list.\n")
+
+
 def sandbox(name):
     root = Path(tempfile.mkdtemp(prefix="SEEDED-%s-" % name))
     SANDBOXES.append(root)
@@ -102,6 +108,11 @@ def keep(root, name):
     for folder in ("runs", "state", "approved"):
         if (root / folder).exists():
             shutil.copytree(root / folder, dest / folder)
+    # review finding 6: the records inside say "Varnika M", typed by this script. Mark every kept folder so that a
+    # file taken out of this folder is still read as what it is.
+    dest.mkdir(parents=True, exist_ok=True)
+    for where in [dest] + ([dest / "approved"] if (dest / "approved").exists() else []):
+        (where / "SEEDED.txt").write_text(SEEDED_NOTE, encoding="utf-8")
     for path in dest.rglob("*"):
         if path.is_file() and path.suffix in (".json", ".jsonl", ".md"):
             path.write_text(scrub(path.read_text(encoding="utf-8")), encoding="utf-8")

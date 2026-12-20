@@ -76,6 +76,14 @@ def labeled(run_id, which, resume, by_key, shortlist):
     return rows
 
 
+def h2_text(h2, none):
+    if not h2["fit"]:
+        return none
+    if not h2["informative"]:
+        return "passes, but **cannot fail** with %d FIT item: not informative" % h2["fit"]
+    return yes(h2["passed"])
+
+
 def lines(rows):
     must = [r for r in rows if r["label"] == "AUTH" or (r["label"] == "SKIP" and r["skip_reason"] in MUST_SKIP_KINDS)]
     fit = [r for r in rows if r["label"] == "FIT"]
@@ -84,6 +92,7 @@ def lines(rows):
     h1["passed"] = h1["items"] == h1["not_approvable"]
     h2 = {"fit": len(fit), "lost": sum(1 for r in fit if not r["approvable"])}
     h2["passed"] = h2["lost"] <= 1
+    h2["informative"] = h2["fit"] > 1  # review finding 5: with 0 or 1 FIT, "at most 1 lost" cannot fail
     reported = {"items": len(other), "approvable": sum(1 for r in other if r["approvable"])}
     v3_compare = {"h1_not_approvable_v3": sum(1 for r in must if not r["approvable_with_v3"]),
                   "h2_lost_v3": sum(1 for r in fit if not r["approvable_with_v3"])}
@@ -176,11 +185,11 @@ def report(r):
            "| H1 held-out: every AUTH, and every SKIP for location / not_engineering / active_clearance, not approvable | %d of %d not approvable | %s |" % (
                h["H1"]["not_approvable"], h["H1"]["items"], yes(h["H1"]["passed"]) if h["H1"]["items"] else "no such item: **not tested**"),
            "| H2 held-out: at most 1 FIT lost | %d FIT, %d lost | %s |" % (
-               h["H2"]["fit"], h["H2"]["lost"], yes(h["H2"]["passed"]) if h["H2"]["fit"] else "no FIT item: **not tested**"),
+               h["H2"]["fit"], h["H2"]["lost"], h2_text(h["H2"], "no FIT item: **not tested**")),
            "| H1 supplementary (not held out) | %d of %d not approvable | %s |" % (
                s["H1"]["not_approvable"], s["H1"]["items"], yes(s["H1"]["passed"]) if s["H1"]["items"] else "not tested"),
            "| H2 supplementary (not held out) | %d FIT, %d lost | %s |" % (
-               s["H2"]["fit"], s["H2"]["lost"], yes(s["H2"]["passed"]) if s["H2"]["fit"] else "not tested"),
+               s["H2"]["fit"], s["H2"]["lost"], h2_text(s["H2"], "not tested")),
            "| H3 today's skip rate at least 50%% | %d of %d skipped = %.1f%% | %s |" % (
                h3["skipped"], h3["evaluated"], 100 * h3["rate"], yes(h3["passed"])),
            "| D1 the 25 JS5 must-skip items still skipped with v4 | %d of %d (v3: %d) | %s |" % (

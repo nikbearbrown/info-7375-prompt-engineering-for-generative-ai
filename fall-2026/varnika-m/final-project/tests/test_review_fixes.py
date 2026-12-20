@@ -84,7 +84,7 @@ class Finding6SeededEvidenceSaysSo(unittest.TestCase):
             for where in [folder] + ([folder / "approved"] if (folder / "approved").exists() else []):
                 marker = where / "SEEDED.txt"
                 self.assertTrue(marker.exists(), "%s has no SEEDED.txt" % where.relative_to(ROOT))
-                self.assertIn("no person decided", marker.read_text(encoding="utf-8"))
+                self.assertIn("no person decided", marker.read_text(encoding="utf-8").lower())
 
 
 if __name__ == "__main__":

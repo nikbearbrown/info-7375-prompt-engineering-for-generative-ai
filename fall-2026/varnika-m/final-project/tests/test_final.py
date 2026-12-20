@@ -176,7 +176,9 @@ class TrailTests(unittest.TestCase):
         self.assertEqual(len(results), 1)
         self.assertFalse(results[0]["passed"])
         bad = [c["check"] for c in results[0]["checks"] if not c["passed"]]
-        self.assertEqual(bad, ["T3"])
+        # T3 catches the forgery. Since the review (finding 3), T6 also fails: JS5's gate never logged the hash of
+        # the list it wrote, so the file cannot be shown to be that list. Before the fix this was ["T3"].
+        self.assertEqual(bad, ["T3", "T6"])
 
     def test_the_trail_passes_a_list_written_through_the_final_gate(self):
         from final import trail

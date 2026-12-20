@@ -64,6 +64,8 @@ otherwise two of JS2's tests, which talk to a small local server, fail ([STRANGE
 | 15:05–15:08 | 17 Claude judge labels (`claude -p`, no tools) | all accepted; USD 0.80 | `eval/heldout/labels*/` |
 | 15:09 | evaluation | see below | [eval/RESULTS.md](eval/RESULTS.md) |
 | 15:15 | `decide` and `apply` from Claude Code's shell | both refused (A1; A1b, A1a, A2); nothing written | [evidence/](evidence/claude-shell-cannot-decide-or-apply.txt) |
+| 15:22–15:32 | clean-clone runs in place of a stranger (Python 3.9.6 and 3.12.14; the folder alone) | found a Python 3.12 bug in the fetch tool, fixed test first; 158 tests OK on both; `git status` clean | [STRANGER-RUN.md](STRANGER-RUN.md), `b0d43d04`, `4d36b209`; [FINDINGS F9](FINDINGS.md) |
+| 15:35 | predictions committed, then one read-only Claude review of that commit | see the audit note | `3345fb40`, [review/](review/), [packet/09-audit-note.md](packet/09-audit-note.md) |
 
 **Evaluation (pass lines fixed before tuning, [eval/PLAN.md](eval/PLAN.md)):** H1 on the held-out set **not tested**
 (no item of those kinds was drawn) · H2 held-out pass (1 FIT, 0 lost) · supplementary (not held out) H1 pass, H2 pass

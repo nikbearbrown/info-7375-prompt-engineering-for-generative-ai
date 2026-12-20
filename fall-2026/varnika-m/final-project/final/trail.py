@@ -2,7 +2,9 @@
 
 It runs after the fact, on the files, and imports nothing from agent/, js3/, js4/, js5/ or final/: only Python's
 standard library. It recomputes the proposal fingerprint, reads the raw board bodies and hashes each job itself.
-It SHARES one assumption with the gate: the gate log. A forged log line fools both (CONTRACT.md section 2).
+It SHARES one assumption with the gate: the gate log. A forged log line fools both (CONTRACT.md section 2). It also
+trusts the log's `terminal: true`, which the gate writes itself: code that imports the gate and injects a terminal
+produces a log the audit cannot tell from a real one (review finding 2).
 
     python3 -m final.trail                 # audits approved/*.json in this folder
     python3 -m final.trail --root DIR      # audits another folder (e.g. a controlled-failure sandbox)
@@ -11,9 +13,10 @@ Checks, for each list:
   T1  the proposal exists and its fingerprint, recomputed here, equals the one the list names
   T2  a decision file bound to that fingerprint, by the approver, at the time the list names
   T3  a decide event in state/gate-log.jsonl, written at a terminal, whose decision_sha256 equals that file's hash now
-  T4  every written posting was approved in that decision and carried no flag; nothing else was written
+  T4  every written posting was approved in that decision and carried no flag; nothing else was written; each
+      written posting's title, location, url, board, id and raw hash equal the proposal's item (review finding 3)
   T5  the re-check run started after the decision and before expiry, and its raw bodies list every posting unchanged
-  T6  an apply event that passed and wrote this list
+  T6  an apply event that passed, wrote this list, and logged the SHA-256 the file has now (review finding 3)
 """
 
 import argparse
@@ -25,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
+COPIED_FIELDS = ("title", "location", "url", "board", "id", "raw_job_sha256")  # what the gate copies into a list
 APPROVER = "Varnika M"
 FINGERPRINTED = ("scope", "items", "created_at", "expires_at")
 
@@ -121,9 +125,12 @@ def audit_list(root, list_path):
         approved_ids = {i for i, r in rows.items() if r.get("decision") == "approve"}
         written = [p["id"] for p in listed.get("postings", [])]
         flagged = [i for i in written if (items.get(i) or {}).get("escalate")]
-        check("T4", set(written) == approved_ids and not flagged and all(i in items for i in written),
-              "written %d, approved in the decision %d, flagged among written %s" % (
-                  len(written), len(approved_ids), flagged or "none"))
+        # review finding 3: each written posting must say what the proposal's item said, field by field
+        differs = ["%s.%s" % (str(p.get("id"))[:8], f) for p in listed.get("postings", []) for f in COPIED_FIELDS
+                   if p.get("id") in items and p.get(f) != items[p["id"]].get(f)]
+        check("T4", set(written) == approved_ids and not flagged and all(i in items for i in written) and not differs,
+              "written %d, approved in the decision %d, flagged among written %s, fields unlike the proposal %s" % (
+                  len(written), len(approved_ids), flagged or "none", differs or "none"))
     else:
         check("T4", False, "cannot compare: proposal or decision missing")
 
@@ -147,7 +154,20 @@ def audit_list(root, list_path):
 
     applied = [e for e in events if e.get("event") == "apply" and e.get("fingerprint") == fp and e.get("passed")
                and str(e.get("written") or "").endswith(list_path.name)]
-    check("T6", bool(applied), "%d passed apply event(s) that wrote %s" % (len(applied), list_path.name))
+    list_sha = _sha(list_path.read_bytes())
+    same_bytes = [e for e in applied if e.get("written_sha256") == list_sha]
+    if same_bytes:
+        detail = "a passed apply event wrote %s, and the file's sha256 now is the one it logged (%s...)" % (
+            list_path.name, list_sha[:16])
+    elif applied and not any(e.get("written_sha256") for e in applied):
+        detail = ("%d passed apply event(s) wrote %s but record no hash of it (JS5's gate never logged one), so the "
+                  "file cannot be shown to be the one written" % (len(applied), list_path.name))
+    elif applied:
+        detail = "a passed apply event wrote %s, but the file was changed since (sha256 now %s...)" % (
+            list_path.name, list_sha[:16])
+    else:
+        detail = "no passed apply event wrote %s" % list_path.name
+    check("T6", bool(same_bytes), detail)
     return {"list": str(list_path.relative_to(root)) if list_path.is_relative_to(root) else str(list_path),
             "checks": checks, "passed": all(c["passed"] for c in checks)}
 
