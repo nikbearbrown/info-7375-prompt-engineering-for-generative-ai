@@ -329,3 +329,39 @@ hashes all match. Full suite: 121 tests, OK
 The record, with the old → new hash table, is `evidence/HISTORY-SANITIZED.md`.
 Hashes quoted above this entry are old hashes. They are left as written;
 the table translates them. From this entry on, hashes are new ones.
+
+## 11 · 21:20–21:30 ET · D07: root cause of the location reject, and a failing regression test
+
+Siddi asked in D12 why G4_location rejected D07 ("Boston, MA (hybrid, three
+days a week in the office)") and whether the hybrid note affected it.
+
+**Root cause:** yes, the note caused it. G4 (`js4/location.py`
+`part_place`) recognises a place as US by:
+- a US word
+- a place name in `us_place_names`
+- a two-letter state code that is the **last** thing in the location
+  (`TRAILING_CODE_RE`, `,\s*([a-z]{2})\s*$`)
+- a full state name
+
+Boston is not in `us_place_names`, so "Boston, MA" passes only through the
+state code. In D07 the code is followed by "(hybrid, ...)", so it isn't
+last, and a place the gate does not recognise is `not_us`. Run directly:
+`"Boston, MA"` → us; `"Boston, MA (hybrid)"`, `"Boston, MA - Hybrid"`,
+`"Austin, TX (on-site)"` → not_us. `"Seattle, WA (hybrid)"` passes only
+because Seattle is in the list.
+
+G4 asks only whether a posting is in the US. Jordan's preferred cities are not
+part of the rules filter. Claude's judgment uses them; its D07 justification
+says "Boston is a preferred city".
+
+**Regression test, before any fix:** `tests/test_location_gate.py`.
+- Nine US locations whose state code is followed by a note or a ZIP code,
+  D07's among them. None of their cities is in `us_place_names`.
+- Guards: a note never makes a non-US place US (Toronto, ON; London with ", in
+  office"); the old cases keep their result; the fix adds no place names.
+- Run against the filter the agent runs (still v1.2): the 9 cases fail and
+  every guard passes. Saved as `11-d07-regression-test-before-fix.txt`.
+
+To make that possible, the filter version the agent runs is now named in one
+place (`js4/filter.py` `CONFIG`; commit `7448c3d4`, no behaviour change,
+121 tests pass).
