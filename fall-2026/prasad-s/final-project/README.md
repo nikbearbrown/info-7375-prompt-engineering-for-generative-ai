@@ -4,7 +4,7 @@
 > files and commits in this folder, then reviewed line by line
 > by Prasad. The project change, license and release decision
 > sections reflect Prasad's own decisions.
-> The demo details will be added by Prasad after recording.
+> Demo details and the supporting documentation were added on 2026-12-19.
 
 ## What it is, in one screen
 
@@ -178,7 +178,6 @@ Each row below points to its record. My predictions were written before these ru
 - **No real posting's packet has been handed off.** All three files in `outbox/` are constructed packets. [DECISIONS.md](DECISIONS.md) D7 states this limit and gives the reasons.
 - **Film item 6**, comparing one posting across approaches, did not run. [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §1 records why.
 - **Remaining submission steps (2026-12-19):**
-  - Record and upload the demo; add its link, filename and SHA-256.
   - Complete the final Frictional audit and record responses.
   - Repeat verification and check the published submission against the final commit.
 
@@ -293,7 +292,7 @@ The rows are quoted word for word from the brief's "Implementation and explanati
 | **Control:** the human gate bound to what the approver saw, the data boundary, the action-surface map, ownership and the things it must never do | 30 | [tools/approve.py](tools/approve.py), [tools/gate.py](tools/gate.py), [tools/handoff.py](tools/handoff.py); [APPROVAL.md](APPROVAL.md); [GATE.md](GATE.md) §5; [REGISTER.md](REGISTER.md); [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §2–§3 and §8. [Data boundary](packet/data-boundary.md); [Action-surface map](packet/action-surface-map.md); [Gates](packet/gates.md). | verify checks 7 to 10 |
 | **The controlled failure and the audit:** predicted first, triggered, caught by an independent check, recovered with review; the audit note and the Gap Account | 20 | FINAL-CP48 to FINAL-CP55 under [What ran](#what-ran); [packet/premortem.md](packet/premortem.md). [Audit note and Gap Account](packet/audit-note.md); [Evidence](packet/evidence.md). | `git log --oneline -- .` shows the commit order |
 | **Packet integrity and the decision:** ten linked documents whose links hold, the sign-off with real "Not checked" entries, the driver's seat, and an evidence-based ship / narrow / defer / stop decision | 15 | [Final project packet](#final-project-packet); [Transfer reflection](packet/transfer-reflection.md). [Sign-off and driver's seat](SIGN-OFF.md). | Follow the packet links and check the dated decision |
-| **The demo and the stranger run:** the recording shows what it claims; a README that survives a stranger | 15 | [STRANGER-RUN.md](STRANGER-RUN.md); [Demo](#demo), recording pending. | [Saved verifier output](review/stranger_run_terminal_2026-12-18.txt) |
+| **The demo and the stranger run:** the recording shows what it claims; a README that survives a stranger | 15 | [STRANGER-RUN.md](STRANGER-RUN.md); [Demo](#demo), recorded 2026-12-19. | [Saved verifier output](review/stranger_run_terminal_2026-12-18.txt) |
 
 ## Agentic parts
 
@@ -377,7 +376,20 @@ repository, whose existing LICENSE and attribution are preserved.
 
 ### Recording: link, file name and SHA-256
 
-Not recorded yet as of 2026-12-19. The recording's link, file name
-and SHA-256 will be added here after recording and upload.
+- **Recording:** [WorthLoop — final project demo](https://youtu.be/6eeJt8JjYx0) (unlisted YouTube video).
+- **Recorded:** 2026-12-19, narrated by Prasad.
+- **File name:** `worthloop-final-demo.mp4`
+- **Duration:** 4 minutes 41 seconds (280.6 seconds).
+- **SHA-256:** `477d52135abb7a806f1c651abb0251f239e34f4cadf501a559583d7c704c76a8`
 
-The recording is not committed to GitHub.
+The demonstration uses a disposable copy of FINAL-CP75 (7007d789)
+and two constructed job-board responses. It shows the bounded loop,
+state progression, a new posting, packet creation, typed human
+approval, local handoff and a held handoff after changing one
+character in the approved packet's location. These demo seeds are
+not part of the held-out evaluation. The final video includes
+embedded captions; the original narration is unchanged.
+
+The MP4 will be included in the Canvas submission ZIP, not committed
+to GitHub. The checksum identifies the local captioned MP4 used
+for the upload and intended for submission.

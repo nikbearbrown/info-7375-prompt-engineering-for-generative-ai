@@ -131,3 +131,12 @@ LICENSE file. This remains a documented limitation.
 Tools and media dependencies used for the earlier film
 are documented in that film's sources. They are not
 runtime dependencies of WorthLoop.
+
+## 7. Final demo — 2026-12-19
+
+I recorded and narrated the final demonstration in Loom using a
+disposable copy of WorthLoop and constructed job-board responses.
+The OpenAI assistant helped rehearse the commands, correct clear
+transcription errors and prepare embedded captions using FFmpeg
+and Pillow. The recording retains my original narration. The
+captioned MP4 will be submitted through Canvas, not GitHub.
