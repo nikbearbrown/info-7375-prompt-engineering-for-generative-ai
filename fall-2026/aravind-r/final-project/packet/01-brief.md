@@ -4,7 +4,7 @@ I built Readback for PMs who rely on AI judges to apply a rubric consistently. M
 
 I own the wording decision and the gate in this project. Teams whose features are graded, and users who rely on those features, can be affected when a score reflects a judge's interpretation rather than the intended rule. [Gates](05-gates.md).
 
-I set the SEEDED pass bar at five of five planted clauses detected and zero of five control false flags. I plan to compare agreement on the approved clause across six unseen meetings. Neither measure establishes rubric correctness. [Evaluation plan](../EVAL-PLAN.md).
+I set the SEEDED pass bar at five of five planted clauses detected and zero of five control false flags. I compared agreement on the approved C2 rewrite against the SEEDED base across six held-out meetings. Agreement fell from 6/6 to 4/6. [Held-out result](../out/heldout-eval/result.json). Neither measure establishes rubric correctness. [Evaluation plan](../EVAL-PLAN.md).
 
 I use Readback to stress-test existing clauses. I would avoid relying on it to certify a feature, fill in missing requirements, make high-stakes decisions, or send confidential inputs to a provider. [Data boundary](02-data-boundary.md).
 

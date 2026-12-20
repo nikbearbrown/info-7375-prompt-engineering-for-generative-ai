@@ -2,13 +2,15 @@
 
 **Aravind Ravi · INFO 7375 · Final project**
 
+## What it is
+
 I built Readback to help a product manager decide whether an AI evaluation rubric means the same thing to two judges. It compares their scores, checks their citations and probes disagreements before proposing an edit. The PM controls whether any wording becomes a new rubric version. I designed the input format for rubrics beyond this example. I evaluated only AI recaps of AMI meetings.
 
 **Result:** 1/5 planted hits and 0/5 false flags against a frozen bar of 5/5 and 0/5. The evaluation failed the bar.
 
-My approved C2 rewrite lowered held-out agreement from 6/6 to 4/6. **Recommendation: narrow.** [Transfer reflection](packet/10-transfer-reflection.md).
+In the LIVE, SEEDED-base held-out comparison, agreement fell from 6/6 on the vague C2 variant to 4/6 on my approved rewrite. **Recommendation: narrow.** [Transfer reflection](packet/10-transfer-reflection.md).
 
-## Quick start
+## Install
 
 Requires Python 3.9+ and Git. The commands below are for a macOS or Linux shell. The app uses the Python standard library. The Claude CLI and an authorized account are needed only for live mode. Start with the offline FIXTURE workflow.
 
@@ -19,12 +21,12 @@ git clone --branch final-project-aravind-r https://github.com/aravindravi7/promp
 cd readback-review/fall-2026/aravind-r/final-project
 ```
 
-Run the fixture checks and generate a report:
+## Usage
+
+From the final-project folder, run the fixture and generate a report:
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1
-python3 -m unittest discover -s tests/contract
-python3 -m unittest discover -s tests/unit
 runroot=$(mktemp -d /tmp/readback-review.XXXXXX)
 run="$runroot/check"
 python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root "$runroot" --run-id check
@@ -32,7 +34,7 @@ python3 -m readback report --run "$run"
 printf '%s\n' "$run/report.html"
 ```
 
-Open the printed path in a browser. The FIXTURE report should show `awaiting_human`, **43 of 150** calls and C4 card `r0-C4-1`. Try a wrong digest:
+Open the printed path in a browser. Then try a wrong digest:
 
 ```sh
 python3 -m readback gate --run "$run" --card r0-C4-1 --sha 0000 --approve --answer A
@@ -40,7 +42,7 @@ echo "exit=$?"
 test ! -e "$run/rubric-v1.md" && echo "No rubric-v1.md"
 ```
 
-The expected FIXTURE result is `refused_hash_mismatch`, exit `2` and no new version. The next command extracts the digest as a fixture convenience. For a real decision, read the card and digest on screen and type the digest yourself.
+The next command extracts the digest as a fixture convenience. For a real decision, read the card and digest on screen and type the digest yourself.
 
 ```sh
 digest=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["card_sha256"])' "$run/cards/r0-C4-1.json")
@@ -48,11 +50,27 @@ python3 -m readback gate --run "$run" --card r0-C4-1 --sha "$digest" --approve -
 test -f "$run/rubric-v1.md" && echo "Fixture v1 created"
 ```
 
+For custom inputs, see the [dataset format](CONTRACT.md) and the [action surface](packet/03-action-surface.md). Do not pass private context to the live provider.
+
+## Example
+
+- The FIXTURE report shows `awaiting_human`, **43 of 150 calls**, and C4 card `r0-C4-1`.
+- The wrong digest yields `refused_hash_mismatch`, exit `2`, and no rubric version.
+- Matching approval yields `applied` and creates `rubric-v1.md`.
+
 After approval, a FIXTURE run resumed with the original run arguments plus `--resume` can produce a second C4 card. The fixture intentionally repeats the scripted split.
 
-I reproduced the FIXTURE quick start at `cf8b158ab`: 16 contract and 62 unit tests passed, the wrong digest exited 2, matching approval wrote v1, and answer B was refused with `refused_answer_mismatch`. [My sign-off](SIGN-OFF.md). A separate AI-assisted check verified the workflow in a fresh local clone at `7f8193dae`. At `b6cc5c1b0`, the current offline test run passed **16 contract and 65 unit tests**. I have not verified the public-fork clone step.
+## Tests
 
-For custom inputs, see the [dataset format](CONTRACT.md) and the [action surface](packet/03-action-surface.md). Do not pass private context to the live provider.
+Run both suites from the final-project folder:
+
+```sh
+export PYTHONDONTWRITEBYTECODE=1
+python3 -m unittest discover -s tests/contract
+python3 -m unittest discover -s tests/unit
+```
+
+My personal FIXTURE session used code at `cf8b158ab` and the commands later committed in this README. All 16 contract and 62 unit tests passed, wrong-digest approval exited 2, matching approval wrote v1, and answer B was refused with `refused_answer_mismatch`. [My sign-off](SIGN-OFF.md). The independent review of `822afae8` ran the quick start in a clean copy and reported **16 contract and 65 unit tests passed**. I have not recorded a personal public-clone test. [Review](evidence/audit/review-2026-12-20.md).
 
 ## What's in this folder
 
@@ -89,6 +107,12 @@ The interactive `serve` command was not built, Windows was not tested, and the p
 
 [Sign-off](SIGN-OFF.md) · [Driver's seat](DRIVERS-SEAT.md) · [Stranger run](STRANGER-RUN.md) · [Frictional](FRICTIONAL.md) · [Sources and AMI credit](SOURCES.md)
 
-**Credits.** I used Claude Code for implementation, tests and evidence tooling, and Claude.ai for planning, review feedback, wording and formatting polish. The starting case study uses the AMI Meeting Corpus. [Full credits and data provenance](SOURCES.md).
+## AI use
+
+I used Claude Code for implementation, tests and evidence tooling, and Claude.ai for planning, review feedback, wording and formatting polish. The starting case study uses the AMI Meeting Corpus. [Full credits and data provenance](SOURCES.md).
+
+## License
+
+The Readback code and documentation are licensed under [MIT](LICENSE). The AMI Meeting Corpus material remains under [CC BY 4.0](data/ami/meetings/README.md). I recorded the decision in [FRICTIONAL.md](FRICTIONAL.md).
 
 **Submission details:** I have not added the final commit, published folder or PR link, or recording link, filename and SHA-256.
