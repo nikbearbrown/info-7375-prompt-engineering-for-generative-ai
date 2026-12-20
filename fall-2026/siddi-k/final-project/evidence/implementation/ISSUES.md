@@ -1319,3 +1319,25 @@ would show.
     driver's seat.
 - **REGISTER §2–5:** not confirmed. Siddi asked to see them beside the current
   policies first.
+
+## 49 · 08:52–08:56 ET (git log) · D26: missing fields deferred; the other three decisions kept
+
+- D26 recorded verbatim, apart from D25 (`1c06048e`, 08:53:00).
+- **Test** `test_d26_missing_fields_deferred.py` (`e26a1824`, 08:53:33),
+  run before the change: 3 of 7 fail ("refuse" != "defer"). The gone guard
+  and the three kept decisions pass (evidence 64).
+- **Change** `61ee6870` (08:55:50): `classify` refuses a confirmed-gone
+  posting first, then defers a missing title or location until it is
+  available.
+- **One JS5 baseline assertion changed** by Siddi's decision: in
+  `test_gate.py` `Classify.test_refuse_defer_escalate_propose`, an empty
+  location now expects "defer". JS5's expectation is kept in a comment and in
+  CONTRACT.md's update note.
+- 7 of 7; 218 tests OK (evidence 65).
+- **Claude's choice, not confirmed by Siddi:** the missing-field check comes
+  after "confirmed gone".
+- **Docs:** `packet/gates.md` (the order, Siddi's four decisions verbatim)
+  and `packet/brief.md`.
+- **STRANGER-RUN.md created.** It keeps the stranger run, Siddi's own
+  verification and Claude's pre-release check in separate sections. Siddi's
+  two sections are marked "Not written yet".

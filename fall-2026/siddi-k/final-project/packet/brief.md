@@ -58,7 +58,9 @@ Also D5 ([D5](../DECISIONS.md "expects: ### D5 · Permissions")) and JS5's
 >
 > If uncertainty remains, the posting stays deferred. If it is confirmed gone, it is refused. If it becomes eligible for the shortlist, it requires fresh approval.
 
-How the gate applies it, and where it differs (noted by Claude for Siddi on 2026-12-20, not changed):
-[gates.md](gates.md "expects: Deferral in the code").
+Siddi clarified four points of it in D26 ([DECISIONS.md D26](../DECISIONS.md "expects: ## D26 · 2026-12-20, 08:52 ET")): a missing title or location is deferred, not refused; unknown
+liveness with both judges rejecting is refused; work-authorization or legal wording is escalated; missing history
+reads "not recorded". How the gate applies each:
+[gates.md](gates.md "expects: Deferral in the code, against Siddi's D25 §5 and D26").
 
 Next: [data-boundary.md](data-boundary.md "expects: # data-boundary").

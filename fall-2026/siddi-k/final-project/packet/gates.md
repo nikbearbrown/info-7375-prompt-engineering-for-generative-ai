@@ -36,11 +36,11 @@ invalidate it." ([D4](../DECISIONS.md "expects: ### D4 · Approval check"))
 
 No real proposal has been approved, so no real shortlist has been released.
 
-## Deferral in the code, against Siddi's D25 §5
+## Deferral in the code, against Siddi's D25 §5 and D26
 
 How `js5/gate.py` `classify` decides, in order ([js5/gate.py](../js5/gate.py "expects: def classify")):
-1. missing title or location: refuse;
-2. confirmed gone: refuse;
+1. confirmed gone: refuse;
+2. missing title or location: **defer** until it is available (since D26; JS5 refused);
 3. both judges say no: refuse;
 4. work-authorization or legal wording: escalate;
 5. liveness not confirmed: defer;
@@ -48,19 +48,18 @@ How `js5/gate.py` `classify` decides, in order ([js5/gate.py](../js5/gate.py "ex
 7. both judges yes: propose;
 8. judges disagree: Siddi's rule, defer.
 
-Matches D25 §5:
-- unknown liveness, a split verdict or a missing verdict defers;
-- a new check time alone is not new evidence;
-- a field an earlier run never recorded is shown as "not recorded";
-- a posting deferred only for the review budget comes back next run;
-- confirmed gone is refused;
-- an eligible posting needs a fresh approval under the new fingerprint.
+Claude noted four differences between D25 §5 and this code. Siddi decided each one in D26 ([DECISIONS.md D26](../DECISIONS.md "expects: ## D26 · 2026-12-20, 08:52 ET"), item 1, pasted,
+verbatim):
 
-Differs, noted by Claude on 2026-12-20 for Siddi to decide, and not changed:
-- a posting missing its title or location is refused, not deferred (JS5 APPROVAL.md §4a);
-- a posting with unknown liveness that both judges reject is refused, not deferred;
-- work-authorization or legal wording is escalated, a JS5 rule (REGISTER.md §5) that D25 §5 does not mention;
-- the display says "not recorded" where D25 says "unavailable".
+> * Missing title or location: I prefer deferral because incomplete information doesn't necessarily make a posting unsuitable. It should be reconsidered when the missing information becomes available.
+> * Unknown liveness with both judges rejecting: I agree with refusing the posting because both judges have independently determined that it doesn't match Jordan's profile. Confirming liveness wouldn't resolve the relevance issue.
+> * Work authorization or legal wording: I want to retain the existing escalation policy. These decisions require human judgment and fall outside the agent's authority.
+> * Missing history: I'm comfortable with the wording "not recorded." It accurately communicates that historical evidence is missing.
+
+- **Done:** the first is implemented test-first (`tests/test_d26_missing_fields_deferred.py`, evidence 64 and 65).
+  The other three keep the code as it was, and the same test file guards them.
+- **Placement, Claude's choice:** the missing-field check comes after "confirmed gone", so a closed posting is still
+  refused when a field is missing too. Siddi has not confirmed this placement.
 
 ## Other gates Siddi held
 

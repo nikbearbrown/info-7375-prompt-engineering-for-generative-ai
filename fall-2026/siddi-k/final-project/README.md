@@ -10,9 +10,12 @@ signature that counts for exactly the evidence Siddi saw. The agent never applie
 on sponsorship history, posting availability, and OPT timelines. However, as I progressed through the course, I became
 more interested in how an agent makes decisions, handles uncertainty, and earns human trust."
 
-**Status (2026-12-20).** This README was written by Claude during the Priority 2 review fixes (D22). The ten-document
-packet, STRANGER-RUN.md, the demo, FRICTIONAL.md and Siddi's sign-off and ship decision are not finished yet. Only
-[packet/audit-note.md](packet/audit-note.md "expects: written before the reviewer looked") exists in `packet/`.
+**Status (2026-12-20).** Claude wrote this README during the review fixes (D22–D26). All ten packet documents now
+exist ([packet/audit-note.md](packet/audit-note.md "expects: written before the reviewer looked") and the nine
+others). Siddi's decision is NARROW, and Siddi withholds the final submission sign-off until the remaining tasks are
+done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Still to come:
+the stranger run and Siddi's own verification ([STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run")),
+the demo, and FRICTIONAL.md.
 
 ## Where each agentic part lives
 
@@ -62,7 +65,8 @@ cd fall-2026/siddi-k/final-project
 ```
 
 **3. The tests** (offline, about a minute): `python -m unittest discover -s tests`
-Expect `Ran 211 tests ... OK`. With Windows' built-in ssh-keygen first on PATH, expect `OK (skipped=2)`: those two
+Expect `OK` on the last line (`Ran 218 tests` when this README was last updated). With Windows' built-in ssh-keygen
+first on PATH, expect `OK (skipped=2)`: those two
 tests need Git for Windows' ssh-agent. Some tests print lines such as `APPROVAL COUNTS: approved (test fixture)` or
 `released 1 postings -> runs/R/...` along the way. Those come from synthetic proposals in temporary folders and are
 expected; nothing is written to your copy's `runs/`.
