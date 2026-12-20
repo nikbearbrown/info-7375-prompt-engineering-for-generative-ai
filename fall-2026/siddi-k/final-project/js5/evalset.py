@@ -31,7 +31,7 @@ def _postings(run_ids: list[str]) -> dict:
 
 def run(out_name: str, log=print) -> dict:
     spec = json.loads(policy.check_read("config/evalset.json").read_text(encoding="utf-8"))
-    cfg = json.loads(policy.check_read("config/filter.v1.2.json").read_text(encoding="utf-8"))
+    cfg = json.loads(policy.check_read(flt.CONFIG).read_text(encoding="utf-8"))
     gcfg = json.loads(policy.check_read("config/gate.json").read_text(encoding="utf-8"))
     persona = json.loads(policy.check_read("data/persona_resume.json").read_text(encoding="utf-8"))
     template = policy.check_read("prompts/judge_v1.md").read_text(encoding="utf-8")
@@ -238,7 +238,7 @@ def run_set(name: str, purpose: str, replay: str | None = None, log=print) -> di
     replay), the set's fixed liveness, the work-authorization wording check, then the gate. Scores against Siddi's
     labels. Every raw Claude answer and the results are saved under evidence/evalset/ and never overwritten."""
     s = load_set(name, purpose)
-    cfg = json.loads(policy.check_read("config/filter.v1.2.json").read_text(encoding="utf-8"))
+    cfg = json.loads(policy.check_read(flt.CONFIG).read_text(encoding="utf-8"))
     gcfg = json.loads(policy.check_read("config/gate.json").read_text(encoding="utf-8"))
     persona = json.loads(policy.check_read("data/persona_resume.json").read_text(encoding="utf-8"))
     template = policy.check_read("prompts/judge_v1.md").read_text(encoding="utf-8")

@@ -12,6 +12,10 @@ YEARS_RE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2}\+?)?\s*y
 DEGREE_RE = re.compile(r"(?<![a-z0-9])(?:ms|m\.s\.|master's|masters|phd|ph\.d\.?|doctorate)(?![a-z0-9])")
 EXPERIENCE_RE = whole_word("experience")
 
+# The filter version the agent uses, in a supervised run (js4/run.py, js5/proposal.py) and in evaluation
+# (js5/evalset.py). One place, so a test can check the version the agent actually runs.
+CONFIG = "config/filter.v1.2.json"
+
 # Filter v1.2 (Siddi's decision after the JS5 evaluation set, evidence/evalset/siddi-set-2026-12-13/REPORT.md): an
 # experience requirement need not contain the word "experience" ("5+ years in an analytics engineering or data analyst
 # role" passed v1.1's G3). Used only when the config sets "years_without_experience_word": true, so v1.1 is unchanged.
