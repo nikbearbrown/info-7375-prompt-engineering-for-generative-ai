@@ -99,14 +99,16 @@ All times ET. Commits are on branch `siddi-k/final-project`. The details are in
 | 12-20 00:52 | independent review by a separate Claude session: 14 findings | `673d3534` |
 | 12-20 04:10–04:25 | Priority 1 fixes (findings 1, 2, 4, 6, 10a), each test-first; 154 tests pass | `63fa6d6e` … `49546a47` |
 | 12-20 06:26–06:53 | Priority 2 fixes (findings 5, 3, 7, 8, 11, and a follow-up to 2), each test-first; 191 tests pass with both ssh-keygen builds | `92919772` … `e8eaf222` |
+| 12-20 06:54–07:10 | Priority 3 (findings 9, 13, 12; 10b reproduced; 14 documented) and two privacy follow-ups, each test-first | `8a14ac39` … `505ee22d` |
 
 ## What did not run
 
 - No stranger has run this README yet (STRANGER-RUN.md is not written).
 - A live `python -m js4 run` has not been run from a fresh clone; only the offline commands were.
 - The held-out set has not been run again, by Siddi's decision (D14).
-- Review findings 9, 12 and 13 (Priority 3) were not addressed when this README was last updated; Priority 1 and 2
-  are fixed. See [packet/audit-note.md](packet/audit-note.md "expects: How each finding is addressed (D22)").
+- Review finding 10b is reproduced but not fixed: while ssh-agent holds a passphrase-protected key, `sign` signs with
+  no passphrase typed. Every other finding is fixed or documented; see
+  [packet/audit-note.md](packet/audit-note.md "expects: How each finding is addressed (D22)").
 
 ## Data
 

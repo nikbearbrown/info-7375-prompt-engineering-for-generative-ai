@@ -1186,3 +1186,94 @@ already (evidence 42).
 - The real refusal still refuses: `check` reports no approval for run A.
 - In every case the stored 8-field fingerprint equals the 8-field fingerprint
   of the snapshot kept beside the record.
+
+## 41 · 06:54–06:59 ET (git log) · review finding 9: CONTRACT.md and SOURCES.md (D22, Priority 3)
+
+- Every audit-note link now quotes text its target contains (`8a14ac39`,
+  06:54:39). `python -m js5 links`: 42 links, 0 not OK.
+- **Test first:** `a5e7fe1f` (06:56:31), 2 of 2 fail because there is no
+  inventory (evidence 46). It adds `tests/contract_inventory.py`, which builds
+  the inventory from the test files and git. It lives in `tests/`, since the
+  D5 scan allows no code in `tools/` to start programs.
+- **Done:** `c0b7422d` (06:59:49), evidence 47.
+  - CONTRACT.md keeps its 2026-12-17/19 text under a dated update note.
+  - The inventory: 37 JS5 baseline tests and the 83 contract tests from before
+    implementation (`45f59457`), counted apart from the 73 added since. Each
+    later test is listed with its first commit.
+- **Correction of CONTRACT.md's own claim:** "a script … stops if any test is
+  missing" was never committed, so it could not be checked. The new test makes
+  that true from now on. It caught the missing finding-13 file the first time
+  it ran.
+- **SOURCES.md:** every data source, including the JS3 copy and the 2026-12-20
+  collections; the review session; where the agent's Claude output is saved;
+  outside documentation (none cited); licenses. One fact was written down
+  rather than assumed: nothing records that the boards' terms of use were
+  checked for keeping copies.
+
+## 42 · 07:01–07:02 ET (git log) · review finding 13: code hashes in final held-out runs (D22, Priority 3)
+
+Test `cafc85cf` (07:01:01): 3 of 5 fail (evidence 48). Fix `db6d1ffe`
+(07:02:17): 5 of 5, 198 tests OK (evidence 49).
+- Each final run records `agent_code_sha256` for `js4/`, `js5/` and `check/`
+  and compares it with the first final run.
+- A first run without code hashes, like the one real run, makes a later run
+  "not clean".
+- The held-out set was not loaded. `evidence/evalset/heldout-runs.jsonl` is
+  byte-for-byte unchanged (sha256 `8fe8d50e…`, 1 line); a test checks this.
+
+## 43 · 07:02–07:04 ET (clock, git log) · review finding 10b reproduced with a throwaway key
+
+D22: "Leave this explicitly marked as unverified unless you can safely
+reproduce it using a temporary key." Done in a scratch folder with a
+throwaway key and a throwaway `ssh-agent` on its own socket. Siddi's key,
+Siddi's agents and Windows' ssh-agent service were not used. Both agents were
+stopped by pid, and the key was deleted afterwards (evidence 50, `6aa541bf`).
+
+**Attempt 1 failed on my side:** the agent's settings were read with an
+unquoted path containing a space, so it was never reached. Nothing was signed;
+the log is kept.
+
+**Attempt 2:**
+- With no agent, signing fails without the passphrase.
+- With the agent holding the key, `ssh-keygen -Y sign` signs with no
+  passphrase typed, from `-f tmp_key` and from `-f tmp_key.pub`.
+- `js5`'s key check refuses the `.pub` path (10a).
+- `signing.sign` with the private-key path returned a signature with no
+  passphrase typed.
+
+So D4's "passphrase-protected" doesn't mean a passphrase is typed at signing
+time when an agent holds the key. Not fixed; D22 decided "Document".
+
+## 44 · 07:04–07:05 ET (git log) · follow-up to findings 7 and 10a: no folder path in refusals
+
+Found in attempt 2's output. Git's ssh-keygen prints a key path with doubled
+backslashes, which the clean-up did not match, so the folder path (with the
+account name) reached the refusal message and would have reached
+`evidence/refusals.jsonl`. That file does not exist in the project, so nothing
+real was written.
+- Test `7ed92024` (07:04:21): 3 of 3 fail (evidence 51).
+- Fix `38e7d525` (07:05:46): `signing.scrub()` reduces any quoted path to its
+  file name and the home folder to `~`. 3 of 3 pass with both ssh-keygen
+  builds; 201 tests OK (evidence 52).
+
+## 45 · 07:06–07:08 ET (git log) · review finding 12: interrupted store writes (D22, Priority 3)
+
+Test `2111a556` (07:06:59): 3 errors. They show the reviewer's stuck store
+(FileExistsError) and that no InterruptedWrite refusal exists yet (evidence
+53). Fix `475eef89` (07:08:17): 5 of 5, 206 tests OK (evidence 54).
+- A write with the same content as the uninstalled snapshot installs the
+  existing snapshot's bytes and logs a recovery.
+- Any other write raises InterruptedWrite, changes nothing and logs a
+  rejection.
+- The manual procedure is in `js4/store.py`.
+
+**My reading, not confirmed by Siddi:** "identical" means the same content
+apart from the writer's `written_at`/`written_by` stamp. Every write stamps its
+own time, so byte-identical would never happen.
+
+## 46 · 07:08–07:10 ET (git log) · the checker prints no home-folder path
+
+Test `9c8164a9` (07:08:56): 1 of 1 fails (evidence 55). Fix `505ee22d`
+(07:10:06): paths inside the project are printed relative to it, others by
+file name. 207 tests OK (evidence 56). The checker's output is what the demo
+would show.

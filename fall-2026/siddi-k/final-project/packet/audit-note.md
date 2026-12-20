@@ -130,7 +130,7 @@ Totals: 12 genuine, 1 partially genuine, 1 false positive.
 >
 > I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.
 
-## 4. How each finding is addressed (D22): status at 2026-12-20 06:53 ET
+## 4. How each finding is addressed (D22): status at 2026-12-20 07:10 ET
 
 Everything in §2 and the evaluation, controlled-failure and review evidence was produced **before** these fixes and is
 kept unchanged. The fixes are verified **after**, by regression tests written first (each failing run is kept) and,
@@ -151,11 +151,11 @@ for finding 1, by re-running the controlled-failure release. Summaries:
 | 8 | Fix | **Fixed** (`1eb5b076`). A field an earlier record lacks is "not recorded"; 8-field fingerprints are named as such |
 | 2 follow-up | (found while fixing 8) | **Fixed** (`26ce3468`). A revoke made under the 8-field fingerprint stays permanent in the gate |
 | 11 | Fix | **Fixed** (`e8eaf222`). A time without a timezone never counts, with a reason; no crash |
-| 9 | Update | Not started |
-| 10b | Document | Recorded as unverified. Its first step, a `.pub` path, now fails the key check (ISSUES 31) |
-| 12 | Fix if time permits | Not started |
-| 13 | Update | Not started |
-| 14 | Document | Recorded in §3; the backups stay outside the submission |
+| 9 | Update | **Done** (`c0b7422d`). CONTRACT.md keeps its original text under a dated note and gains a generated inventory: 37 JS5 baseline, 83 contract tests before implementation, every later test with its first commit; a test fails if they disagree. SOURCES.md completed |
+| 10b | Document | **Reproduced, no longer unverified** (evidence 50), with a throwaway key and a throwaway ssh-agent: while the agent holds a passphrase-protected key, `ssh-keygen -Y sign` signs with no passphrase typed, from the private-key path and from the `.pub` path. `js5 sign` refuses the `.pub` path (10a), but signs from the private-key path with no passphrase typed. Not fixed: D22 decided "Document"; tested with Git's OpenSSH only, not Windows' ssh-agent service |
+| 12 | Fix if time permits | **Fixed** (`475eef89`). An interrupted write is completed only with an identical snapshot, otherwise it stops with a reason; manual procedure in `js4/store.py`. "Identical" is Claude's reading: the same content apart from the writer's own `written_at`/`written_by` stamp, since every write stamps its own time. Siddi has not confirmed this reading |
+| 13 | Update | **Done** (`db6d1ffe`). Future final runs record the Python source hashes and flag a code change; the held-out set was not run and its log is unchanged |
+| 14 | Document | **Documented** below. Backups stay outside the submission |
 
 Full suite after Priority 1: 154 tests OK with Git's ssh-keygen and with Windows' (130 before). After Priority 2:
 191 OK with both.
@@ -202,6 +202,24 @@ Neither one alone is complete. The gate decides; the checker is a second reading
 an approval the gate refuses on time grounds. Siddi, D23: "I also want the historical fingerprint incompatibility and
 the differences between the gate and checker documented clearly." 
 
+### Privacy (finding 14) and what else was found
+
+- **Siddi, D21:** "I don't consider identifying the course through the User-Agent a personal data violation. ... I
+  acknowledge that the private backups must remain outside the submission and that the reviewer's access to the
+  account name through its working environment is a privacy consideration."
+- **The backups:** the unredacted bundle from the history cleanup and `refs/original/refs/heads/siddi-k/final-project`
+  are on Siddi's machine only. The bundle is under `learning-artifacts/`, which the repository's `.gitignore`
+  excludes. `refs/original/` is not sent by an ordinary branch push; a `--mirror` push would send it. Neither is in
+  this folder or the zip.
+- **The reviewer's environment:** the reviewer's own search patterns contained the account name, taken from the path
+  of the folder it ran in. It is redacted in the saved tool log (calls 34 and 40).
+- **Found and fixed since the review:**
+  - Refusal messages and the refusal log could carry a folder path with the account name, because Git's ssh-keygen
+    prints paths with doubled backslashes (`38e7d525`).
+  - The independent checker printed absolute paths, which the demo would show (`505ee22d`).
+  - Saved terminal output is redacted to `<USER>`. ssh-keygen also prints its temporary file's path, in the 8.3
+    short form, while signing; that appears only on the screen.
+
 ### Limitations accepted or still open after Priority 2
 
 - **Canva (SmartRecruiters) postings are always blocked at release.** Their board list carries no posting text, so
@@ -210,8 +228,7 @@ the differences between the gate and checker documented clearly."
 - **Still open:** the "not found in the fresh run" wording is wrong for postings that are still listed (ISSUES 15); a
   released seeded file has no top-level seeded label; the gate's refusal does not name an earlier approval (the
   checker and, since fix 3, `show` do).
-- **Not addressed in code:** findings 9, 12 and 13 (Priority 3) and 10b (documented as unverified); finding 14 needs
-  only documentation.
+- **Not addressed in code:** 10b, now reproduced (above). Priority 3 findings 9, 12, 13 and 14 are done (table).
 
 ## Failed cases and limitations from the evaluation
 
