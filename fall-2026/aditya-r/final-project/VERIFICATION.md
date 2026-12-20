@@ -764,3 +764,53 @@ Claude. Aditya has not reviewed it.
 **Reviewer or automated checker:** automated commands run by Claude.
 
 **What would falsify the claim:** any frozen file differing from FREEZE.json, a failing suite, an inaccessible link in an extraction of the final commit, or a Frictional P0/P1.
+
+---
+
+## V-19 — The public Drive folder serves the frozen model archive and the exact stranger-run snapshot; R2 second pass checked (2026-12-20)
+
+**Claim:** Anyone with the link can download the model archive from "DayThread - INFO 7375 - Final Submission" without signing in. The downloaded archive is byte-identical to the frozen release archive. The Git bundle's project tree equals `d5ebf11c`'s. After the R2 second pass, the links, the suites, Frictional and the validator are as stated below.
+
+**Candidate revision or content identifier:** commit `35b9b792`; Drive folder `1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz`; archive SHA-256 `e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1`.
+
+**Input sources / fixtures:** the public Drive folder, downloaded to an empty scratch folder outside the repository; `release/daythread-checker-20261218T193357Z.tar` (the copy packed on 2026-12-18).
+
+**Environment and exact commands:**
+- **Access:** `curl` on the folder URL with no credentials.
+- **Download:** `uvx gdown "<folder URL>" -O <scratch>/`, the README's command.
+- **Checksums:** `shasum -a 256` and `shasum -a 256 -c daythread-checker-20261218T193357Z.tar.sha256`; `cmp` against the release copy.
+- **Bundle:** `git clone <bundle>`, then `git rev-parse HEAD:fall-2026/aditya-r/final-project` against `git rev-parse d5ebf11c:fall-2026/aditya-r/final-project`.
+- **Checks:** the link check on `git archive 35b9b792`; Frictional (Git and standalone, student mode) with `validate`; `scripts/validate_course.py`; the five test suites.
+
+**Acceptance criteria:**
+- HTTP 200 without sign-in;
+- the three files present;
+- the archive hash equal to the README's, and `cmp` identical;
+- equal tree hashes;
+- 0 inaccessible links;
+- both Frictional reports valid with no P0 or P1;
+- the validator at its known 32 findings;
+- all suites OK.
+
+**Expected result:** all met.
+
+**Observed result:**
+- **Access:** HTTP 200, page title "DayThread - INFO 7375 - Final Submission - Google Drive". On 2026-12-19 the same URL redirected to sign-in, when the folder was restricted.
+- **Download:** `gdown` exit 0. It fetched `daythread-checker-20261218T193357Z.tar` (332,062,720 bytes), its `.sha256` file (105 bytes) and `DayThread-d5ebf11c.bundle` (772,797 bytes, SHA-256 `6d758efbdcde727c2fdc3d64f748331ec82085c3260c545595e9404a8a15cf5d`) into a subfolder named after the Drive folder. The README's path now includes that subfolder.
+- **Checksums:** archive SHA-256 `e0ef44ca…53f1`; `shasum -c` OK; `cmp` identical to the release copy.
+- **Bundle:** head `abcb45e1067aafb7908ec21d5b0b088c5e504777` (refs `HEAD` and `stranger-run`). Project tree `29f6690d6637f5a7c7263ac0a35bb607ea316a87` for both the snapshot and `d5ebf11c`.
+- **Recording:** none in the folder.
+- **Links:** 420, 0 inaccessible.
+- **Frictional:** Git mode valid, no next steps, CONTRIBUTIONS 7 of 7, outcomes marked in 3, VERIFICATION 11 of 11. Standalone valid, P2 commit-history only.
+- **Validator:** exit 1; only the 32 "Non-Python implementation" findings for tracked files.
+- **Tests:** acceptance 19, reference 67, unit 28, server 8 and supplementary 3, all OK.
+
+**Checks that failed and subsequent revision:** the README's earlier `gdown` example would have left `ARCHIVE` pointing at the wrong folder, because `gdown` adds a subfolder named after the Drive folder. The README now gives the full path.
+
+**Shared assumptions:** the Drive copy stays as uploaded. A later re-upload would need this check repeated.
+
+**Remaining limits:** the demonstration recording does not exist yet, so nothing about it is verified. A public link can be copied by anyone; Aditya's retention policy (data-boundary D16) governs revocation, and copies already downloaded are outside his control.
+
+**Reviewer or automated checker:** automated commands run by Claude.
+
+**What would falsify the claim:** a Drive download whose SHA-256 differs from `e0ef44ca…53f1`, or a bundle whose project tree differs from `d5ebf11c`'s.
