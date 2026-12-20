@@ -1,0 +1,42 @@
++ python3 --version
+Python 3.9.6
++ python3 -m unittest discover -s tests
++ tail -3
+Ran 38 tests in 0.211s
+
+FAILED (errors=2)
++ python3 tools/check_wrong_versions.py
++ tail -1
+baseline: 38 tests, 2 failing ['T12RecoveryV11.test_hidden_drop_refused_without_retry', 'T1Policy.test_two_statements_refused']
++ python3 eval/recompute.py
++ tail -1
+30/30 gold answers agree with the plain-Python recompute
++ python3 -m gtsql.cli run --set dev --offline-gold --run-id my-offline-test
++ sed -n 1,3p
+wrote runs/my-offline-test/card.json
+run my-offline-test  set=dev  model=scripted gold replay (not Claude)  attempts=3
+{
++ python3 -m gtsql.cli review --run my-offline-test
+wrote runs/my-offline-test/review.html  (open it in a browser)
++ python3 tools/stage_failure.py my-fanout
++ grep -E '"stop"|"grade"|"cause"'
+ "stop": "could_not_answer",
+ "grade": "FAIL",
+ "cause": "budget",
++ python3 tools/independent_check.py my-fanout
++ tail -2
+D10  skipped (stop=could_not_answer)
+independent check: 0 disagreement(s)
++ echo exit=0
+exit=0
++ python3 tools/stage_failure.py my-recovery --then-correct
++ grep -E '"stop"|"attempts"|"grade"'
+ "stop": "answered",
+ "attempts": 2,
+ "grade": "PASS",
++ python3 tools/independent_check.py my-recovery
++ tail -1
+independent check: 0 disagreement(s)
++ python3 -m gtsql.cli run --set heldout --offline-gold --run-id x
++ tail -1
+  H20  answered          PASS att=1 

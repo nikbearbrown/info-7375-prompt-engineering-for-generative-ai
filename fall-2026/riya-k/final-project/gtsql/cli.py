@@ -3,6 +3,7 @@
   python3 -m gtsql.cli probe                                  # live: prove claude -p has no tools
   python3 -m gtsql.cli run --set dev --attempts 3 --run-id X  # live Claude (needs Claude Code login)
   python3 -m gtsql.cli run --set dev --offline-gold --run-id X  # offline: a scripted model that returns gold SQL
+  python3 -m gtsql.cli ask "How many tracks are longer than five minutes?"   # one question, live, prints the loop
   python3 -m gtsql.cli summary --run X
   python3 -m gtsql.cli review --run X                         # writes runs/X/review.html
   python3 -m gtsql.cli publish --run X --decision path.json   # the gate: writes published/X/REPORT.md or refuses
@@ -41,6 +42,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="gtsql")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("probe")
+    k = sub.add_parser("ask")
+    k.add_argument("question")
     r = sub.add_parser("run")
     r.add_argument("--set", required=True, choices=["dev", "heldout", "failures"])
     r.add_argument("--attempts", type=int, default=3, choices=[1, 2, 3])
@@ -71,6 +74,29 @@ def main(argv=None):
         path = harness.run(a.set, mdl, a.attempts, a.run_id)
         print(f"wrote {path.relative_to(ROOT)}")
         summary(a.run_id)
+        return 0
+    if a.cmd == "ask":
+        from . import agent, policy
+        def show(e):
+            ev = e["event"]
+            if ev == "observe":
+                print(f"OBSERVE  question: {e['question']}  (budget: {e['max_attempts']} attempts)")
+            elif ev == "decide":
+                print(f"DECIDE   attempt {e['attempt']}, model {e['model']} replied:\n" +
+                      "\n".join("         " + l for l in e["reply"].strip().splitlines()))
+            elif ev == "act":
+                print(f"ACT      run_sql -> {e['kind']}, {e['n_rows']} row(s){'  ' + e['error'] if e['error'] else ''}")
+            elif ev == "check":
+                print(f"CHECK    own check {'passed' if e['passed'] else 'FAILED'}: {e['why']}")
+            elif ev == "stop":
+                print(f"STOP     {e['stop']}" + (f"  ({e.get('why')})" if e.get("why") else ""))
+        if not model.claude_cli_probe()["passed"]:
+            sys.exit("no-tools probe FAILED, refusing to run")
+        print("no-tools probe passed")
+        con = policy.connect(harness.DB)
+        out = agent.answer(a.question, con, model.ClaudeCLI(), model.CallBudget(), policy.schema(harness.DB), log=show)
+        for r in out["rows"][:10]:
+            print("         ", r)
         return 0
     if a.cmd == "summary":
         summary(a.run)
