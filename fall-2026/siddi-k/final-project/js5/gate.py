@@ -154,10 +154,25 @@ def is_seeded(proposal: dict) -> bool:
 
 
 def _when(r: dict) -> datetime | None:
+    """A record's time, timezone-aware; None if it has none, cannot be read, or has no timezone (review finding 11:
+    a naive time cannot be compared with the others, so it never counts)."""
     try:
-        return datetime.fromisoformat(r.get("signed_at") or r.get("at"))
+        t = datetime.fromisoformat(r.get("signed_at") or r.get("at"))
     except (TypeError, ValueError):
         return None
+    return t if t.tzinfo is not None else None
+
+
+def _time_problem(r: dict) -> str:
+    """Why a record's time does not count (review finding 11, D22: "provide a clear reason")."""
+    raw = r.get("signed_at") or r.get("at")
+    if not raw:
+        return "no signing time"
+    try:
+        naive = datetime.fromisoformat(raw).tzinfo is None
+    except (TypeError, ValueError):
+        return f"its signing time {raw!r} cannot be read"
+    return f"its signing time {raw!r} has no timezone, so it cannot be compared" if naive else ""
 
 
 def proposal_expiry(proposal: dict) -> datetime | None:
@@ -167,7 +182,7 @@ def proposal_expiry(proposal: dict) -> datetime | None:
         created = datetime.fromisoformat(proposal["created_at"])
     except (KeyError, TypeError, ValueError):
         return None
-    if created.tzinfo is None:
+    if created.tzinfo is None:                      # review finding 11: expired_reason names this
         return None
     end = created + EXPIRY
     try:
@@ -183,6 +198,14 @@ def expired_reason(proposal: dict, now: datetime) -> str | None:
     """Why this proposal can no longer be signed, checked or released; None while its window is open."""
     end = proposal_expiry(proposal)
     if end is None:
+        raw = proposal.get("created_at")
+        try:
+            naive = raw is not None and datetime.fromisoformat(raw).tzinfo is None
+        except (TypeError, ValueError):
+            naive = False
+        if naive:                                   # review finding 11 (D22): a clear reason, not a crash
+            return (f"the proposal's creation time {raw!r} has no timezone, so its 24-hour review window cannot be "
+                    "checked; a fresh proposal is needed")
         return "the proposal has no valid creation time, so its 24-hour review window cannot be checked"
     if now >= end:
         return (f"the proposal expired at {_iso(end)} (24 hours after it was built): a fresh proposal and a fresh review "
@@ -237,9 +260,14 @@ def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetim
                        "this proposal; no approval of it counts again, and a new proposal needs its own approval"]
     holds = [r for r in revokes if r not in signed_revokes]
     hold_at = max((_when(r) or datetime.max.replace(tzinfo=timezone.utc)) for r in holds) if holds else None
-    hold_why = (f"held: an unsigned revoke at {_iso(hold_at) if hold_at.year < 9999 else 'an unknown time'} holds "
-                "release as a precaution, awaiting a signed confirmation; only a signed approval made after it "
-                "releases it") if holds else None
+    unreadable = [_time_problem(r) for r in holds if _when(r) is None]
+    hold_why = None
+    if holds and hold_at.year < 9999:
+        hold_why = (f"held: an unsigned revoke at {_iso(hold_at)} holds release as a precaution, awaiting a signed "
+                    "confirmation; only a signed approval made after it releases it")
+    elif holds:                                     # review finding 11: the safe side, with the reason
+        hold_why = (f"held: an unsigned revoke whose time does not count ({unreadable[0]}) holds release with no end, "
+                    "since no approval can be shown to come after it; a fresh proposal and approval are needed")
 
     approvals = [r for r in mine if r.get("decision") == "approve"]
     for r in sorted(approvals, key=lambda r: _when(r) or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
@@ -266,7 +294,7 @@ def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetim
                        else "a real approval cannot authorize a seeded proposal")
         when = _when(r)
         if when is None:
-            why.append("no signing time")
+            why.append(_time_problem(r) or "no signing time")
         else:
             if when > now:
                 why.append("signed at a time in the future")
