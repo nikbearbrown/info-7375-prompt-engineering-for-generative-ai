@@ -897,3 +897,28 @@ tests OK.
 
 **Observed, not changed:** the gate's message says the file's "evidence
 changed after it was built". For these records only the field list changed.
+
+## 29 · 04:21–04:28 ET · review finding 4 fixed: proposal expiry enforced
+
+D22: "Enforce expiration during signing, gate verification and release. An
+expired proposal should require a fresh review."
+
+**Test first:** `tests/test_review_f4_expiry.py`.
+- The first before-fix run (`23-f4-expiry-test-before-fix.txt`, `91680d6c`)
+  had 3 failures and 1 error. **The error was my test's fault:** it captured
+  stdout with `StringIO`, which lacks the `reconfigure()` that `main()`
+  calls, so the sign test failed for the wrong reason.
+- Corrected and re-run against the pre-fix code, with the fix stashed
+  (`23b-…-corrected.txt`, `d0b62698`): 4 of 5 fail for the right reasons.
+  Approvals of expired proposals count, an edited `expires_at` extends the
+  window, and "sign() was called for an expired proposal".
+
+**Fix:**
+- `gate.proposal_expiry`: `created_at` (which the approval signs) plus 24
+  hours; the stored `expires_at` can only shorten it. `gate.expired_reason`.
+- `approval_counts` checks it first, which covers `check` and `release`.
+- `sign` refuses an expired proposal before the key is touched: "refused:
+  the proposal expired at … a fresh proposal and a fresh review are needed;
+  nothing was signed".
+
+**After** (`24-f4-expiry-after-fix.txt`): 5 of 5; full suite 144 tests OK.

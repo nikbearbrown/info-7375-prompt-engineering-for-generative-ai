@@ -147,6 +147,36 @@ def _when(r: dict) -> datetime | None:
         return None
 
 
+def proposal_expiry(proposal: dict) -> datetime | None:
+    """Review finding 4 (Siddi, D22): when the proposal's 24-hour review window ends. Computed from `created_at`, which
+    every approval signs; the stored `expires_at` can only shorten it, never extend it. None if it cannot be read."""
+    try:
+        created = datetime.fromisoformat(proposal["created_at"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if created.tzinfo is None:
+        return None
+    end = created + EXPIRY
+    try:
+        stored = datetime.fromisoformat(proposal.get("expires_at") or "")
+        if stored.tzinfo is not None and stored < end:
+            end = stored
+    except ValueError:
+        pass
+    return end
+
+
+def expired_reason(proposal: dict, now: datetime) -> str | None:
+    """Why this proposal can no longer be signed, checked or released; None while its window is open."""
+    end = proposal_expiry(proposal)
+    if end is None:
+        return "the proposal has no valid creation time, so its 24-hour review window cannot be checked"
+    if now >= end:
+        return (f"the proposal expired at {_iso(end)} (24 hours after it was built): a fresh proposal and a fresh review "
+                "are needed")
+    return None
+
+
 def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetime | None = None,
                     boards_in_scope: list[str] | None = None) -> tuple[bool, list[str]]:
     """Does any approval count for THIS proposal right now? Returns (counts, reasons it does or does not).
@@ -159,6 +189,9 @@ def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetim
     """
     from . import signing
     now = now or _now()
+    expired = expired_reason(proposal, now)          # review finding 4 (D22): checked first, for check and release
+    if expired:
+        return False, [expired]
     allowed = list(cfg.get("approvers") or [])
     signers = cfg.get("allowed_signers")
     reasons: list[str] = []

@@ -212,6 +212,10 @@ def main(argv=None) -> int:
     if a.cmd == "sign":
         # The approved evidence is kept beside the record, so an independent check can say WHAT changed later; it is
         # named by the fingerprint recomputed from the evidence, not the file's stored field (JS5 controlled failure).
+        expired = gate.expired_reason(prop, gate._now())      # review finding 4 (D22): before the key is touched
+        if expired:
+            print(f"refused: {expired}; nothing was signed")
+            return 1
         try:
             if not signing.key_is_encrypted(a.key):
                 print(f"refused: {a.key} has no passphrase; approvals must be signed with a passphrase-protected key")
