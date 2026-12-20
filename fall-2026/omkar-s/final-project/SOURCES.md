@@ -60,8 +60,8 @@ wrote it.)
   (G1), test first, on my "Yes, fix it".
 - 2026-12-20 — On my request, Claude ran an end-to-end check from a fresh copy and a separate
   read-only Claude agent hunted for bugs; Claude wrote the tests and fixes (`tests/e2e-*.test.ts`,
-  `src/lock.ts`, changes in `src/`), test first; a second separate review agent checked those
-  fixes and Claude reworked the ones it found wrong. One of those tests reached live mode by mistake and
+  `src/lock.ts`, changes in `src/`), test first; a second and a third separate review agent
+  checked those fixes and Claude reworked the ones they found wrong. One of those tests reached live mode by mistake and
   made 20 real calls to `claude-sonnet-5-5` on synthetic fixtures (disclosed in
   `packet/audit-note.md`).
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into

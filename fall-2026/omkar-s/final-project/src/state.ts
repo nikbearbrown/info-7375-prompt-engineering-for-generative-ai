@@ -61,8 +61,11 @@ export function assertStateShape(x: unknown): asserts x is AgentState {
         typeof p.status === 'string' &&
         typeof p.payload === 'object' &&
         p.payload !== null &&
+        typeof p.payload.messageId === 'string' &&
         Array.isArray(p.payload.to) &&
+        p.payload.to.every((a) => typeof a === 'string') &&
         Array.isArray(p.payload.cc) &&
+        p.payload.cc.every((a) => typeof a === 'string') &&
         typeof p.payload.subject === 'string' &&
         typeof p.payload.body === 'string',
     );

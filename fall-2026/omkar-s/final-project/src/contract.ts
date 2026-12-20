@@ -53,7 +53,13 @@ export type FlagReason = 'phishing' | 'no_reply' | 'external';
  * R1, second review S1). If the message alone is too large it is never shown to the model; otherwise
  * it was shown in the steps that ran before the budget ran out.
  */
-export type QuarantineReason = 'outside_recipient' | 'pii' | 'phishing_reply' | 'too_large';
+export type QuarantineReason =
+  | 'outside_recipient'
+  | 'pii'
+  | 'phishing_reply'
+  | 'too_large'
+  /** Third review T2: the message was not finished within one run's whole step budget. */
+  | 'too_many_steps';
 export type Outcome =
   'reply_drafted' | 'flagged_no_reply' | 'flagged_external' | 'flagged_phishing' | 'quarantined';
 

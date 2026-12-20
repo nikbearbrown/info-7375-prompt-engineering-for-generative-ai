@@ -52,6 +52,9 @@ function isMailbox(x: unknown): x is Mailbox {
   const m = x as Partial<Mailbox> | null;
   const str = (v: unknown) => typeof v === 'string';
   const strs = (v: unknown) => Array.isArray(v) && v.every(str);
+  const ids = Array.isArray(m?.messages) ? m.messages.map((g) => g?.id) : [];
+  // Third review T4: ids are object keys in state, so no __proto__, and no duplicates.
+  if (ids.includes('__proto__') || new Set(ids).size !== ids.length) return false;
   return (
     typeof m === 'object' &&
     m !== null &&
@@ -121,16 +124,21 @@ function openState(mailbox: Mailbox) {
  * escapes, …) as visible codes, so nothing can hide or overwrite what the approver reads. Newlines
  * and tabs are kept. The hash still covers the exact bytes.
  */
+// Reviews R6, S4, T5: every control (Cc) and format (Cf) character, line/paragraph separators, and
+// the invisible fillers and variation selectors are shown as codes. Unicode "tag" characters (Cf,
+// U+E0000–E007F) can spell a hidden message, so they are included. Newlines and tabs are kept.
+const INVISIBLE =
+  /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/gu;
+
 function visible(text: string): string {
-  return text
-    .replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, (c) =>
-      c === '\r' ? '\\r' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
-    )
-    .replace(
-      // Independent review R6: bidi overrides and zero-width characters can reorder or hide text.
-      /[\u00ad\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g,
-      (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
-    );
+  return text.replace(INVISIBLE, (c) => {
+    if (c === '\n' || c === '\t') return c;
+    if (c === '\r') return '\\r';
+    const cp = c.codePointAt(0)!;
+    if (cp <= 0xff) return `\\x${cp.toString(16).padStart(2, '0')}`;
+    if (cp <= 0xffff) return `\\u${cp.toString(16).padStart(4, '0')}`;
+    return `\\u{${cp.toString(16)}}`;
+  });
 }
 
 /** Independent review R4: one command at a time may change state/. */
@@ -187,8 +195,10 @@ async function cmdRun(args: string[]) {
     fail(`--max-steps must be a whole number from 1 to ${DEFAULT_BUDGET.maxSteps}`);
   lockState();
   const state = openState(mailbox);
-  // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C is not
-  // caught, so it kills the process at once; state is saved after every step, so a rerun resumes.
+  // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C ends the
+  // command; state is saved after every step, so a rerun resumes. If Ctrl-C lands while a step is
+  // busy (e.g. a live call), the process can be killed before it releases state/LOCK; the next
+  // command then says so (third review T8, acknowledged).
   const stateDir = dirname(STATE_PATH);
   if (stopRequested(stateDir))
     console.log(
@@ -254,6 +264,7 @@ async function cmdRun(args: string[]) {
 }
 
 async function cmdGate(args: string[]) {
+  requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
   const [sub, id] = args;
   if (sub !== 'list' && sub !== 'show') lockState();
@@ -379,6 +390,7 @@ async function cmdGate(args: string[]) {
 }
 
 async function cmdReconcile(args: string[]) {
+  requireValues(args, ['mailbox']);
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const r = reconcile(mailbox, openState(mailbox), OUTBOX);
   console.log(`reconciliation: ${reconLine(r)}`);

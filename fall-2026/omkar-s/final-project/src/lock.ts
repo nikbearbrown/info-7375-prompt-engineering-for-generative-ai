@@ -29,7 +29,15 @@ export function acquireLock(stateDir: string): LockResult {
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        linkSync(tmp, path);
+        try {
+          linkSync(tmp, path);
+        } catch (e) {
+          // Third review T7: a filesystem without hard links (e.g. FAT32). Fall back to an
+          // exclusive create; the pid is written right after, a very short window.
+          const code = (e as NodeJS.ErrnoException).code;
+          if (code !== 'ENOTSUP' && code !== 'EPERM' && code !== 'ENOSYS') throw e;
+          writeFileSync(path, me, { flag: 'wx' });
+        }
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
         let text: string;

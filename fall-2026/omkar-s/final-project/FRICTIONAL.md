@@ -291,7 +291,9 @@ three audit predictions before any review; run the held-out evaluation once.
   into the audit table with an extra column, so GitHub would not have shown them; fixed.
 - A second separate review of those fixes found that two of Claude's own fixes were wrong (the
   oversized-email rule and the link check) and that the new lock had races; Claude reworked them
-  test first (`evidence/26a`–`26b`).
+  test first (`evidence/26a`–`26b`). A third review found smaller cases of the same problems; Claude
+  fixed eight and wrote one down as a limit (`evidence/27a`–`27b`). Each round found fewer and
+  smaller bugs, which is not the same as proving there are none.
 - While testing, one of Claude's new tests went live through the very bug it was testing and made
   20 real calls to Claude Sonnet on the synthetic fixtures (about $0.40, estimated). Claude stopped
   it from happening again and disclosed it in `packet/audit-note.md`.

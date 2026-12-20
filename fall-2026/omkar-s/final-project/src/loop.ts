@@ -41,8 +41,29 @@ export function runAgent(opts: RunOptions): RunResult {
   let consecutiveErrors = 0;
   let currentId: string | undefined;
   let currentStartedAtZero = false;
+  let currentStartedAtStepZero = false;
   let lastResult: ToolResult | undefined;
   let stopReason: StopReason;
+
+  // A message that has used a whole run's budget without being finished is quarantined for a
+  // person, so no single message can stop every run before the rest of the inbox (reviews R1, S1,
+  // T1, T2). Any other message that does not fit stops the run; the next run starts it afresh.
+  const park = (id: string, reason: 'too_large' | 'too_many_steps') => {
+    state.processed[id] = { outcome: 'quarantined', reason };
+    if (!state.quarantined.includes(id)) state.quarantined.push(id);
+    appendFileSync(
+      resultsLog,
+      JSON.stringify({
+        step: steps,
+        messageId: id,
+        tool: null,
+        ok: false,
+        refusal: reason,
+        outcome: state.processed[id],
+      }) + '\n',
+    );
+    if (statePath) saveState(statePath, state);
+  };
 
   for (;;) {
     // ---- stop checks (all in code) ----
@@ -55,11 +76,20 @@ export function runAgent(opts: RunOptions): RunResult {
       stopReason = 'inbox_empty';
       break;
     }
+    const startedHere = next.id === currentId; // this message was started earlier in this run
     if (steps >= budget.maxSteps) {
+      if (startedHere && currentStartedAtStepZero) {
+        park(next.id, 'too_many_steps');
+        continue;
+      }
       stopReason = 'step_budget';
       break;
     }
     if (tokens >= budget.maxTokens) {
+      if (startedHere && currentStartedAtZero) {
+        park(next.id, 'too_large');
+        continue;
+      }
       stopReason = 'token_budget';
       break;
     }
@@ -71,7 +101,8 @@ export function runAgent(opts: RunOptions): RunResult {
     // ---- observe ----
     if (next.id !== currentId) {
       currentId = next.id;
-      currentStartedAtZero = tokens === 0; // this message has this run's whole budget
+      currentStartedAtZero = tokens === 0; // this message has this run's whole token budget
+      currentStartedAtStepZero = steps === 0; // ... and its whole step budget
       lastResult = undefined;
     }
     const observation = {
@@ -94,20 +125,7 @@ export function runAgent(opts: RunOptions): RunResult {
     }
     if (aloneTooLarge || wouldOverrun) {
       steps += 1;
-      state.processed[next.id] = { outcome: 'quarantined', reason: 'too_large' };
-      if (!state.quarantined.includes(next.id)) state.quarantined.push(next.id);
-      appendFileSync(
-        resultsLog,
-        JSON.stringify({
-          step: steps,
-          messageId: next.id,
-          tool: null,
-          ok: false,
-          refusal: 'too_large',
-          outcome: state.processed[next.id],
-        }) + '\n',
-      );
-      if (statePath) saveState(statePath, state);
+      park(next.id, 'too_large');
       continue;
     }
 

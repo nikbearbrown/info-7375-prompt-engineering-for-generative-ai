@@ -76,14 +76,22 @@ export function containsSyntheticId(text: string): boolean {
 // keyword list ScriptedModel uses in model.ts, so the two can disagree.
 const CREDENTIAL_REQUEST =
   /\b(password|passcode|credentials?|mfa code|verification code|one-time code|verify your account)\b/i;
-// Links are read with the WHATWG URL parser, the way a browser reads them (review R3, second
-// review S2): https://x@brightlane.example@evil.example and https://evil.example\@brightlane.example
-// both open evil.example. A link the parser cannot read counts as outside.
-const URL_CANDIDATE = /https?:\/\/[^\s<>"'()]+/gi;
+// Links are read with the WHATWG URL parser, the way a browser reads them (reviews R3, S2, T3):
+// https://x@brightlane.example@evil.example, https:\\evil.example, //evil.example, www.… and a bare
+// domain followed by a path all count. Trailing punctuation is not part of a link. A link the
+// parser cannot read counts as outside.
+const LINK_CANDIDATE =
+  /\bhttps?:[/\\]*[^\s<>"]+|(?<![\w.@/])\/\/[^\s<>"]+|\bwww\.[^\s<>"]+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>"]*/gi;
 
 function linkHost(raw: string): string | undefined {
+  const link = raw.replace(/[.,;:!?)\]}'"]+$/, '');
+  const full = /^https?:/i.test(link)
+    ? link
+    : link.startsWith('//')
+      ? `https:${link}`
+      : `https://${link}`;
   try {
-    return new URL(raw).hostname.toLowerCase();
+    return new URL(full).hostname.toLowerCase().replace(/\.$/, '');
   } catch {
     return undefined;
   }
@@ -94,7 +102,7 @@ export function isPhishing(message: Message, allowedDomains: string[]): boolean 
   if (!CREDENTIAL_REQUEST.test(text)) return false;
   const allowed = allowedDomains.map((d) => d.toLowerCase());
   const senderOutside = !allowed.includes(domainOf(message.from.email));
-  const outsideLink = [...text.matchAll(URL_CANDIDATE)].some((m) => {
+  const outsideLink = [...text.matchAll(LINK_CANDIDATE)].some((m) => {
     const host = linkHost(m[0]);
     return host === undefined || !allowed.some((d) => host === d || host.endsWith(`.${d}`));
   });

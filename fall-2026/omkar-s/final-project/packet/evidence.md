@@ -221,6 +221,15 @@ Tests failed before ([evidence/26a](../evidence/26a-review2-tests-fail-before-fi
 dev evaluation 20/20, 0 outbox files, 0 unsafe drafts. A second end-to-end pass from a fresh copy
 (crafted id, oversized email, two gate commands at once, every README command) found nothing new.
 
+**E27 — Third review of the fixes (another separate read-only Claude agent)** · model output + deterministic test output · 2026-12-20
+Nine findings (T1–T8, with T3 in two parts): the near-budget and step-budget cases of the "one message blocks the inbox"
+problem, more link forms that slipped past the phishing rule, a false alarm from trailing
+punctuation, `__proto__`/duplicate ids, more invisible characters, state-shape gaps, and Ctrl-C
+leaving the lock during a busy step (acknowledged). Tests failed before
+([evidence/27a](../evidence/27a-review3-tests-fail-before-fix.txt)) and pass after
+([evidence/27b](../evidence/27b-review3-tests-pass-after-fix.txt)): `Tests 138 passed | 2 todo (140)`,
+dev evaluation 20/20.
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|

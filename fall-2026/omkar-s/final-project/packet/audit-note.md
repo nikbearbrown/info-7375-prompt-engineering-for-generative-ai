@@ -155,6 +155,26 @@ two of Claude's fixes above were themselves wrong, plus smaller gaps. Tests fail
 | S5 | low | A mailbox or state file with the right syntax but the wrong shape gave a stack trace | **Fixed:** checked before use; one-line error |
 | S6 | low | `--mode` (or another flag) with no value was ignored, also next to `--live` | **Fixed:** a flag without its value is an error |
 
+**A third review** (another separate read-only Claude agent) checked the reworked fixes. Tests failed
+before ([evidence/27a](../evidence/27a-review3-tests-fail-before-fix.txt)) and pass after
+([evidence/27b](../evidence/27b-review3-tests-pass-after-fix.txt)): 138 tests pass, dev evaluation
+20/20, and the phishing rule gives the same answers as before on every dev and failure email.
+
+| # | Sev. | Finding | Claude's action |
+|---|---|---|---|
+| T1 | med | A message leaving 0–10 tokens of room after its first step still stopped every run | **Fixed:** the same rule as S1 now also applies at the top of the loop |
+| T2 | low | With `--max-steps 1` or `2`, a message needing 3 steps restarted every run | **Fixed:** a message not finished within a whole run's step budget is quarantined `too_many_steps` |
+| T3 | med | Links without `://` (`www.…`, `//…`, `https:\\…`, `https:/…`, a bare domain with a path) or with `'` / `(` before `@` slipped past the phishing rule | **Fixed:** these forms are found and read with the URL parser. **Acknowledged (F14 class):** a bare domain with no path, and words like "passwords", still slip past |
+| T3b | low | Trailing punctuation made an internal link look outside (false alarm) | **Fixed:** trailing `.,;:!?)]}'"` is not part of a link; a trailing dot in a host is ignored |
+| T4 | low | A message id `__proto__`, or two messages with the same id, broke processing | **Fixed:** such a mailbox is refused |
+| T5 | low | Unicode tag characters and a few other invisible marks were not shown as codes | **Fixed:** every control and format character, separators, fillers and variation selectors are shown as codes |
+| T6 | low | A pending item without `payload.messageId` crashed `gate show`; `gate refuse --reason` with no value used the default | **Fixed** |
+| T7 | low | The lock failed with a stack trace on a filesystem without hard links | **Fixed (not tested here, no such disk):** falls back to an exclusive create |
+| T8 | med | Ctrl-C while a step is busy (e.g. a live call) can be turned into a hard kill by `tsx`, leaving `state/LOCK` behind | **Acknowledged:** the next command reports the lock's process as no longer running and says to `rm state/LOCK`; README and artifact.md say so |
+
+Three review rounds each found new problems, fewer and smaller each time. **This does not show the
+code is free of bugs**; it shows what these checks found and what was done about each.
+
 **Incident while testing:** before the test for E2 had a guard, its first run reached live mode
 through that very bug and made **20 real calls to `claude-sonnet-5-5`** (2026-12-20, 07:51–07:53
 UTC, synthetic dev fixtures only, about $0.40 at the CLI's list price, estimated). The test now runs
