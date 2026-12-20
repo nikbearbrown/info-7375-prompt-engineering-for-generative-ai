@@ -1,7 +1,9 @@
 """The held-out set of eval/PLAN.md section 2: drawn from a fetch made after flag v4, labeled by a fresh Claude call.
 
     python3 -m final.heldout select RUN     # writes eval/heldout/items.json (commit it before labeling)
+    python3 -m final.heldout supplement RUN # amendment 1: 6 from today's shortlist, NOT held out
     python3 -m final.heldout judge RUN      # one `claude -p` per item, no tools, empty folder; never re-asks
+    python3 -m final.heldout judge-supplement RUN
 
 The draw never looks at the judge, and the judge never sees the system's verdict.
 """
@@ -100,6 +102,24 @@ def select(run_id, root=ROOT):
     return result
 
 
+def supplement(run_id, root=ROOT, size=6, seed=SEED):
+    """eval/PLAN.md amendment 1: postings from today's shortlist, titles seen while tuning. NOT held out."""
+    from js5.common import read_json
+    root = Path(root)
+    by_key = {p["key"]: p for p in _today(run_id, root)}
+    held = {i["key"] for i in json.loads((OUT / "items.json").read_text())["items"]}
+    shown = []
+    for name in ("proposal.json", "queue.json"):
+        shown += [item for item in read_json(root / "runs" / run_id / name)["items"]]
+    keys = sorted("%s/%s" % (i["board"], i["id"]) for i in shown if "%s/%s" % (i["board"], i["id"]) not in held)
+    take = random.Random(seed).sample(keys, min(size, len(keys)))
+    items = [{"key": k, "board": by_key[k]["board"], "id": by_key[k]["id"], "title": by_key[k]["title"],
+              "location": by_key[k]["location"]["name"], "stratum": "S1-seen", "text_sha256": by_key[k]["text_sha256"]}
+             for k in take]
+    return {"run_id": run_id, "seed": seed, "about": "Supplementary set (eval/PLAN.md amendment 1): drawn from today's "
+            "shortlist; titles seen while tuning, so NOT held out. Committed before any label.", "items": items}
+
+
 def _clean(text):
     return re.sub(r"\s+", " ", re.sub(r"[\"'“”‘’…]|\.\.\.", "", text or "")).strip().lower()
 
@@ -124,22 +144,23 @@ def validate(reply, posting_text):
     return True, value
 
 
-def judge(run_id, root=ROOT, ask=None, workers=4):
+def judge(run_id, root=ROOT, ask=None, workers=4, which="items"):
     from agent.resume import check_resume
     from js3 import claude_judge
     from js5.common import PERSONA, iso, now_utc, sha256
     root = Path(root)
-    items = json.loads((OUT / "items.json").read_text(encoding="utf-8"))
+    items = json.loads((OUT / ("%s.json" % which)).read_text(encoding="utf-8"))
     if items["run_id"] != run_id:
         raise SystemExit("items.json was drawn from %s, not %s" % (items["run_id"], run_id))
     by_key = {p["key"]: p for p in _today(run_id, root)}
     resume = check_resume((root / PERSONA).read_text(encoding="utf-8"))
     ask = ask or claude_judge.ask_claude_cli
-    (OUT / "labels").mkdir(parents=True, exist_ok=True)
+    labels = OUT / ("labels" if which == "items" else "labels-%s" % which)
+    labels.mkdir(parents=True, exist_ok=True)
 
     def one(numbered):
         n, item = numbered
-        path = OUT / "labels" / ("%02d-%s.json" % (n, item["id"]))
+        path = labels / ("%02d-%s.json" % (n, item["id"]))
         if path.exists():
             return "kept %s (never re-asked)" % path.name
         posting = by_key[item["key"]]
@@ -165,7 +186,7 @@ def judge(run_id, root=ROOT, ask=None, workers=4):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("select", "judge"))
+    parser.add_argument("command", choices=("select", "supplement", "judge", "judge-supplement"))
     parser.add_argument("run_id")
     args = parser.parse_args(argv)
     if args.command == "select":
@@ -178,7 +199,15 @@ def main(argv=None):
         print("held-out: %d items from a pool of %d; shortfall %s" % (len(result["items"]), result["pool"],
                                                                    result["shortfall"] or "none"))
         return 0
-    judge(args.run_id)
+    if args.command == "supplement":
+        if (OUT / "supplement.json").exists():
+            print("refused: eval/heldout/supplement.json exists; the draw is never redone", file=sys.stderr)
+            return 2
+        result = supplement(args.run_id)
+        (OUT / "supplement.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("supplement (NOT held out): %d items" % len(result["items"]))
+        return 0
+    judge(args.run_id, which="items" if args.command == "judge" else "supplement")
     return 0
 
 

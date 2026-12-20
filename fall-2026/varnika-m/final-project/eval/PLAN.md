@@ -70,3 +70,14 @@ kept to show the evaluation can say no.
 - The labels are one Claude judge's reading of Varnika's rules, once, not a person's labels and not ground truth.
   The judge and the system's builder are the same model family; they share no context, but may share blind spots.
 - One fetch on one day, three boards, one fictional candidate.
+
+## Amendment 1 — 2026-12-20, about 15:07 Eastern, after the draw and before any label (Claude Code)
+
+The draw (`a6e3bb2d`) gave **10** items, not 16: stratum S1 was **empty** (shortfall 6). Every title on today's
+shortlist is the title of a development item, mostly the 44 JS5 shortlist postings read while tuning flag v2/v3. So the
+held-out set cannot say anything about what the system actually puts in front of a person. (The commit message of
+`a6e3bb2d` says "draw of 16"; that is wrong, and is corrected here rather than by rewriting history.)
+
+**Added, not held out:** a **supplementary** set of 6 postings drawn from today's shortlist (batch and queue), seed
+20261220, labeled by the same Claude judge in the same way, and reported **separately** under the heading "seen titles,
+not held out". H2 (at most 1 FIT lost) is reported on both sets. Nothing in sections 1–5 above is changed.
