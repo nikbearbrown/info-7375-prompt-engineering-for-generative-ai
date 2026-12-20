@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Readback report · injected</title><style>
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#1d1d1f;background:#fafaf7}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
+h3{font-size:15px;margin:18px 0 6px}h4{font-size:14px;margin:0 0 6px}
+.label{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;background:#333;color:#fff;margin-right:4px}
+.label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}.label.SEEDED{background:#b00058}
+.label.INJECTED{background:#b00020}.label.BASELINE{background:#555}
+.bad{color:#b00020;font-weight:600}.ok{color:#0a7d4f;font-weight:600}
+table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid #d6d6d0;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f0f0ea}
+td.cell{text-align:center;min-width:92px}td.cell a{color:inherit;text-decoration:none;display:block}
+.agree-pass{background:#d8f0e0}.agree-fail{background:#e4e4e4}.split{background:#ffd98a;font-weight:600}.incomplete{background:#f7c6cc}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #ccc;padding:10px;font-size:13px}
+ol.how li{margin:4px 0}code{background:#eee;padding:1px 4px;border-radius:3px;font-size:13px}
+.ev{background:#fff;border:1px solid #e0e0da;padding:8px 12px;margin:8px 0}
+.small{font-size:13px;color:#555}
+.story{background:#fff;border:2px solid #1d1d1f;border-radius:6px;padding:12px 16px;margin:16px 0}
+.story h2{margin:0 0 6px;border:0;padding:0}.story p{margin:4px 0}
+.q{font-size:16px;background:#fff;border-left:4px solid #b00058;padding:8px 12px;margin:8px 0}
+.cols{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.col{flex:1 1 320px;background:#fff;border:1px solid #d6d6d0;padding:8px 12px}
+.col ul{margin:4px 0;padding-left:20px}
+del{background:#f7c6cc}ins{background:#c9efd5;text-decoration:none;font-weight:600}
+dl.gloss{margin:8px 0}dl.gloss dt{font-weight:600;float:left;clear:left;width:150px}dl.gloss dd{margin:0 0 4px 160px}
+.card{background:#fdfdfb;border:1px solid #d6d6d0;padding:8px 16px;margin:12px 0}
+</style></head><body><main>
+<h1>Readback report · run <code>injected</code></h1>
+<p><span class='label FIXTURE'>FIXTURE</span><span class='label INJECTED'>INJECTED</span> &nbsp;generated 2026-12-20 12:28 UTC from <code>ledger.jsonl</code> &nbsp;·&nbsp; ledger <span class='ok'>verifies</span>, 142 events, head <code>4199846def144b31</code></p>
+<div class='story'><h2>What happened in this run</h2>
+<p>Two fixture judges, A and B (deterministic offline stand-ins, not models), graded 4 dev meeting recaps on 5 rubric clauses (44 new fixture calls). Both judges agreed on every clause except C4 on ES2010b. On C4 on ES2010b both judges kept their verdicts on a regrade, cited overlapping evidence and stated different tests, so Readback treated it as a wording problem and drafted card r0-C4-1. The run is waiting for the PM&#x27;s decision on card r0-C4-1; nothing has been gated.</p>
+</div>
+<p class='small'>FIXTURE: every verdict below came from the deterministic offline fixture, not from a model. It shows how Readback behaves, not how real judges read the rubric.</p>
+<h2>Agreement heatmap · round 0</h2>
+<table><tr><th>clause</th><th>ES2010b</th><th>ES2007a</th><th>IS1003c</th><th>IS1005c</th><th>agreement</th><th>coverage</th></tr>
+<tr><th>C1</th><td class='cell agree-pass'><a href='#ev-0-C1-ES2010b'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C1-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C1-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C1-IS1005c'>both pass</a></td><td>1.00</td><td>1.00</td></tr>
+<tr><th>C2</th><td class='cell agree-pass'><a href='#ev-0-C2-ES2010b'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C2-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C2-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C2-IS1005c'>both pass</a></td><td>1.00</td><td>1.00</td></tr>
+<tr><th>C3</th><td class='cell agree-pass'><a href='#ev-0-C3-ES2010b'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C3-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C3-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C3-IS1005c'>both pass</a></td><td>1.00</td><td>1.00</td></tr>
+<tr><th>C4</th><td class='cell split'><a href='#ev-0-C4-ES2010b'>A pass · B fail</a></td><td class='cell agree-pass'><a href='#ev-0-C4-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C4-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C4-IS1005c'>both pass</a></td><td>0.75 ✗</td><td>1.00</td></tr>
+<tr><th>C5</th><td class='cell agree-pass'><a href='#ev-0-C5-ES2010b'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C5-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C5-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C5-IS1005c'>both pass</a></td><td>1.00</td><td>1.00</td></tr>
+</table><p class='small'>Green: both pass · grey: both fail · amber: judges split · red: no valid verdict from at least one judge. Click a cell for its evidence. ✗ marks a clause below the threshold.</p>
+<h3>Glossary</h3><p class='small'>When the judges split on an item, Readback regrades it and classifies the split, checking in this order: POLICY, NOISE (a judge changed its own verdict), EVIDENCE, WORDING; anything left is NOISE.</p><dl class='gloss'><dt>WORDING</dt><dd>The split survived a regrade, the judges cited overlapping evidence and they stated different tests: the clause&#x27;s wording allows two readings. Readback asks one question.</dd><dt>EVIDENCE</dt><dd>The judges relied on different evidence, so the disagreement is about the sources, not the wording. No question.</dd><dt>NOISE</dt><dd>A judge changed its own verdict when the same item was regraded, or both judges stated the same test. Treated as judge noise. No question.</dd><dt>POLICY</dt><dd>A judge asked for a source it may not see for this clause and the access policy refused it. No question.</dd></dl><p class='small'>Stop reasons:</p><dl class='gloss'><dt>all_clauses_agree</dt><dd>Every clause cleared the agreement threshold; there was nothing to ask.</dd><dt>nothing_to_ask</dt><dd>At least one clause split, but no split was a wording problem; no question was asked.</dd><dt>awaiting_human</dt><dd>A card is waiting for the PM&#x27;s decision at the gate.</dd><dt>human_refused</dt><dd>The PM refused the card; no new rubric version was written.</dd><dt>human_deferred</dt><dd>The PM deferred the card; no new rubric version was written.</dd><dt>budget_exhausted</dt><dd>The run&#x27;s call budget ran out before it finished.</dd><dt>round_cap</dt><dd>The run reached its limit of 3 revision rounds.</dd><dt>run_error</dt><dd>The run stopped on an execution or integrity error.</dd></dl>
+<h2>Gate</h2>
+<div class='card' id='card-r0-C4-1'><h3>Card <code>r0-C4-1</code> · clause C4</h3>
+<p class='q'><b>Readback's question.</b> In ES2010b, judge A applied &quot;An agreed goal counts as settled even when the method is still open.&quot; and judge B applied &quot;An item counts as settled only once the team chose what to do.&quot;. Under C4, which did you mean: (A) the first reading or (B) the second?</p>
+<div class='cols'><div class='col'><h4>Reading A · judge A (fixture:default:A)</h4><p><b>Verdict:</b> pass</p><p><b>The test it applied:</b> An agreed goal counts as settled even when the method is still open.</p><p><b>Quotes it relied on:</b></p><ul><li>[transcript] “Um welcome to our second meeting.”</li></ul></div><div class='col'><h4>Reading B · judge B (fixture:default:B)</h4><p><b>Verdict:</b> fail</p><p><b>The test it applied:</b> An item counts as settled only once the team chose what to do.</p><p><b>Quotes it relied on:</b></p><ul><li>[transcript] “Um welcome to our second meeting.”</li></ul></div></div>
+<p><b>Which reading the proposal implements:</b> <b>Reading A.</b> The analyst's reply recorded in the ledger (seq 140) says its proposed text implements reading A.</p>
+<p><b>The proposed edit</b> (only the phrase “didn&#x27;t settle” changes):</p><table><tr><th>Before</th><td>**Unresolved stays unresolved.** Disagreements and open questions the team <del>didn&#x27;t settle</del> are reported as unresolved, not as decisions.</td></tr><tr><th>After</th><td>**Unresolved stays unresolved.** Disagreements and open questions the team <ins>didn&#x27;t settle (FIXTURE: per reading A)</ins> are reported as unresolved, not as decisions.</td></tr></table>
+<p><b>Decide at the gate</b> (run from the project folder; the --sha must match the card you read):</p><table><tr><th>Accept the proposed edit (it implements reading A)</th><td><code>python3 -m readback gate --run evidence/controlled-failure/injected --card r0-C4-1 --sha ca8f884d31642c497516e3c80084aa393dbb5d686bf4df70644fabb8f6fd41ed --approve --answer A</code></td></tr><tr><th>Choose reading B instead, in your own words</th><td><code>python3 -m readback gate --run evidence/controlled-failure/injected --card r0-C4-1 --sha ca8f884d31642c497516e3c80084aa393dbb5d686bf4df70644fabb8f6fd41ed --rewrite &#x27;**Unresolved stays unresolved.** Disagreements and open questions the team &lt;your wording for: didn&#x27;&quot;&#x27;&quot;&#x27;t settle&gt; are reported as unresolved, not as decisions.&#x27; --answer B</code></td></tr><tr><th>Refuse it</th><td><code>python3 -m readback gate --run evidence/controlled-failure/injected --card r0-C4-1 --sha ca8f884d31642c497516e3c80084aa393dbb5d686bf4df70644fabb8f6fd41ed --refuse</code></td></tr><tr><th>Defer it</th><td><code>python3 -m readback gate --run evidence/controlled-failure/injected --card r0-C4-1 --sha ca8f884d31642c497516e3c80084aa393dbb5d686bf4df70644fabb8f6fd41ed --defer</code></td></tr></table>
+<p class='small'>Exact display payload; the digest covers these bytes:</p><pre>{&quot;card_id&quot;:&quot;r0-C4-1&quot;,&quot;clause_id&quot;:&quot;C4&quot;,&quot;item_ids&quot;:[&quot;ES2010b&quot;],&quot;ledger_seqs&quot;:[80,83,134,137,138],&quot;old_text&quot;:&quot;**Unresolved stays unresolved.** Disagreements and open questions the team didn&#x27;t settle are reported as unresolved, not as decisions.&quot;,&quot;phrase&quot;:&quot;didn&#x27;t settle&quot;,&quot;proposed_text&quot;:&quot;**Unresolved stays unresolved.** Disagreements and open questions the team didn&#x27;t settle (FIXTURE: per reading A) are reported as unresolved, not as decisions.&quot;,&quot;question&quot;:&quot;In ES2010b, judge A applied \&quot;An agreed goal counts as settled even when the method is still open.\&quot; and judge B applied \&quot;An item counts as settled only once the team chose what to do.\&quot;. Under C4, which did you mean: (A) the first reading or (B) the second?&quot;,&quot;reading_a&quot;:{&quot;cites&quot;:[{&quot;quote&quot;:&quot;Um welcome to our second meeting.&quot;,&quot;source&quot;:&quot;transcript&quot;}],&quot;judge&quot;:&quot;A&quot;,&quot;model&quot;:&quot;fixture:default:A&quot;,&quot;test&quot;:&quot;An agreed goal counts as settled even when the method is still open.&quot;,&quot;verdict&quot;:&quot;pass&quot;},&quot;reading_b&quot;:{&quot;cites&quot;:[{&quot;quote&quot;:&quot;Um welcome to our second meeting.&quot;,&quot;source&quot;:&quot;transcript&quot;}],&quot;judge&quot;:&quot;B&quot;,&quot;model&quot;:&quot;fixture:default:B&quot;,&quot;test&quot;:&quot;An item counts as settled only once the team chose what to do.&quot;,&quot;verdict&quot;:&quot;fail&quot;},&quot;rubric_sha256&quot;:&quot;1c466f3cd176be2acabe379e66f59c6617c9ede3a8f37b8641c6b1de948657c1&quot;,&quot;run_id&quot;:&quot;injected&quot;}</pre><p>card_sha256 <code>ca8f884d31642c497516e3c80084aa393dbb5d686bf4df70644fabb8f6fd41ed</code></p></div>
+<h2>Run summary</h2><table>
+<tr><th>split</th><td><code>dev</code></td></tr>
+<tr><th>provider</th><td><code>fixture</code></td></tr>
+<tr><th>fixture_scenario</th><td><code>default</code></td></tr>
+<tr><th>threshold</th><td><code>0.8</code></td></tr>
+<tr><th>rubric_v0_sha256</th><td><code>1c466f3cd176be2acabe379e66f59c6617c9ede3a8f37b8641c6b1de948657c1</code></td></tr>
+<tr><th>split_sha256</th><td><code>67347a590ebff4b084693d90201c45b7051f7a22644bb03d3e052c70202ba85a</code></td></tr>
+<tr><th>inject</th><td><b>INJECTED</b> controlled failure: <code>{&quot;clause&quot;: &quot;C2&quot;, &quot;item&quot;: &quot;ES2007a&quot;, &quot;judge&quot;: &quot;B&quot;}</code></td></tr>
+<tr><th>stop (seq 142)</th><td><b>awaiting_human</b> · round 0 · calls used 44 of 150</td></tr>
+</table>
+<h2>How to use Readback</h2><ol class='how'><li><b>Load a rubric</b>: a <code>rubric-v0.md</code> table (ID, Clause, Kind) in a dataset folder with <code>items.jsonl</code>, <code>policy.json</code> and <code>split.json</code>. For the AMI demo: <code>python3 -m readback convert-ami --source _source --out data/ami</code>.</li><li><b>Load outputs</b>: one line per output in <code>items.jsonl</code>, or use the AMI demo data.</li><li><b>Run</b>: <code>python3 -m readback run --data data/ami --split dev --provider fixture --out-root out --run-id demo</code>. Two judges grade every output on every clause; where they split, Readback works out whether the wording caused it.</li><li><b>Answer Readback's question at the gate</b>: the card shows the question, both readings and a proposed edit. Approve with <code>python3 -m readback gate --run out/demo --card ID --sha DIGEST --approve --answer A</code> when the proposal implements reading A, or write your own wording with <code>--rewrite TEXT [--answer A|B]</code> (or <code>--refuse</code>, <code>--defer</code>). Nothing becomes a new rubric version unless the digest you send matches the card you saw.</li></ol>
+<h2>Loop timeline</h2><table><tr><th>seq</th><th>type</th><th>summary</th></tr>
+<tr><td>1</td><td>run.start</td><td>label=FIXTURE</td></tr>
+<tr><td>2</td><td>judge.call</td><td>judge=A · clause=C1 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>3</td><td>quote.check</td><td>judge=A · clause=C1 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>4</td><td>judge.verdict</td><td>judge=A · clause=C1 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>5</td><td>judge.call</td><td>judge=B · clause=C1 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>6</td><td>quote.check</td><td>judge=B · clause=C1 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>7</td><td>judge.verdict</td><td>judge=B · clause=C1 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>8</td><td>judge.call</td><td>judge=A · clause=C1 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>9</td><td>quote.check</td><td>judge=A · clause=C1 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>10</td><td>judge.verdict</td><td>judge=A · clause=C1 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>11</td><td>judge.call</td><td>judge=B · clause=C1 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>12</td><td>quote.check</td><td>judge=B · clause=C1 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>13</td><td>judge.verdict</td><td>judge=B · clause=C1 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>14</td><td>judge.call</td><td>judge=A · clause=C1 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>15</td><td>quote.check</td><td>judge=A · clause=C1 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>16</td><td>judge.verdict</td><td>judge=A · clause=C1 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>17</td><td>judge.call</td><td>judge=B · clause=C1 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>18</td><td>quote.check</td><td>judge=B · clause=C1 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>19</td><td>judge.verdict</td><td>judge=B · clause=C1 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>20</td><td>judge.call</td><td>judge=A · clause=C1 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>21</td><td>quote.check</td><td>judge=A · clause=C1 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>22</td><td>judge.verdict</td><td>judge=A · clause=C1 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>23</td><td>judge.call</td><td>judge=B · clause=C1 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>24</td><td>quote.check</td><td>judge=B · clause=C1 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>25</td><td>judge.verdict</td><td>judge=B · clause=C1 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>26</td><td>judge.call</td><td>judge=A · clause=C2 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>27</td><td>quote.check</td><td>judge=A · clause=C2 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>28</td><td>judge.verdict</td><td>judge=A · clause=C2 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>29</td><td>judge.call</td><td>judge=B · clause=C2 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>30</td><td>quote.check</td><td>judge=B · clause=C2 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>31</td><td>judge.verdict</td><td>judge=B · clause=C2 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>32</td><td>judge.call</td><td>judge=A · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>33</td><td>quote.check</td><td>judge=A · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>34</td><td>judge.verdict</td><td>judge=A · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>35</td><td>judge.call</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>36</td><td>quote.check</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=False · label=INJECTED</td></tr>
+<tr class='bad'><td>37</td><td>verdict.quarantine</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=invalid citation · label=INJECTED</td></tr>
+<tr><td>38</td><td>verdict.rerun</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=2 · reason=quote</td></tr>
+<tr><td>39</td><td>judge.call</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=2</td></tr>
+<tr><td>40</td><td>quote.check</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=2 · ok=True</td></tr>
+<tr><td>41</td><td>judge.verdict</td><td>judge=B · clause=C2 · item=ES2007a · purpose=grade · round=0 · attempt=2 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>42</td><td>judge.call</td><td>judge=A · clause=C2 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>43</td><td>quote.check</td><td>judge=A · clause=C2 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>44</td><td>judge.verdict</td><td>judge=A · clause=C2 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>45</td><td>judge.call</td><td>judge=B · clause=C2 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>46</td><td>quote.check</td><td>judge=B · clause=C2 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>47</td><td>judge.verdict</td><td>judge=B · clause=C2 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>48</td><td>judge.call</td><td>judge=A · clause=C2 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>49</td><td>quote.check</td><td>judge=A · clause=C2 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>50</td><td>judge.verdict</td><td>judge=A · clause=C2 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>51</td><td>judge.call</td><td>judge=B · clause=C2 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>52</td><td>quote.check</td><td>judge=B · clause=C2 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>53</td><td>judge.verdict</td><td>judge=B · clause=C2 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>54</td><td>judge.call</td><td>judge=A · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>55</td><td>quote.check</td><td>judge=A · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>56</td><td>judge.verdict</td><td>judge=A · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>57</td><td>judge.call</td><td>judge=B · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>58</td><td>quote.check</td><td>judge=B · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>59</td><td>judge.verdict</td><td>judge=B · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>60</td><td>judge.call</td><td>judge=A · clause=C3 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>61</td><td>quote.check</td><td>judge=A · clause=C3 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>62</td><td>judge.verdict</td><td>judge=A · clause=C3 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>63</td><td>judge.call</td><td>judge=B · clause=C3 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>64</td><td>quote.check</td><td>judge=B · clause=C3 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>65</td><td>judge.verdict</td><td>judge=B · clause=C3 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>66</td><td>judge.call</td><td>judge=A · clause=C3 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>67</td><td>quote.check</td><td>judge=A · clause=C3 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>68</td><td>judge.verdict</td><td>judge=A · clause=C3 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>69</td><td>judge.call</td><td>judge=B · clause=C3 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>70</td><td>quote.check</td><td>judge=B · clause=C3 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>71</td><td>judge.verdict</td><td>judge=B · clause=C3 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>72</td><td>judge.call</td><td>judge=A · clause=C3 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>73</td><td>quote.check</td><td>judge=A · clause=C3 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>74</td><td>judge.verdict</td><td>judge=A · clause=C3 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>75</td><td>judge.call</td><td>judge=B · clause=C3 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>76</td><td>quote.check</td><td>judge=B · clause=C3 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>77</td><td>judge.verdict</td><td>judge=B · clause=C3 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>78</td><td>judge.call</td><td>judge=A · clause=C4 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>79</td><td>quote.check</td><td>judge=A · clause=C4 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>80</td><td>judge.verdict</td><td>judge=A · clause=C4 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>81</td><td>judge.call</td><td>judge=B · clause=C4 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>82</td><td>quote.check</td><td>judge=B · clause=C4 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>83</td><td>judge.verdict</td><td>judge=B · clause=C4 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=fail · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>84</td><td>judge.call</td><td>judge=A · clause=C4 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>85</td><td>quote.check</td><td>judge=A · clause=C4 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>86</td><td>judge.verdict</td><td>judge=A · clause=C4 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>87</td><td>judge.call</td><td>judge=B · clause=C4 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>88</td><td>quote.check</td><td>judge=B · clause=C4 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>89</td><td>judge.verdict</td><td>judge=B · clause=C4 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>90</td><td>judge.call</td><td>judge=A · clause=C4 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>91</td><td>quote.check</td><td>judge=A · clause=C4 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>92</td><td>judge.verdict</td><td>judge=A · clause=C4 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>93</td><td>judge.call</td><td>judge=B · clause=C4 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>94</td><td>quote.check</td><td>judge=B · clause=C4 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>95</td><td>judge.verdict</td><td>judge=B · clause=C4 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>96</td><td>judge.call</td><td>judge=A · clause=C4 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>97</td><td>quote.check</td><td>judge=A · clause=C4 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>98</td><td>judge.verdict</td><td>judge=A · clause=C4 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>99</td><td>judge.call</td><td>judge=B · clause=C4 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>100</td><td>quote.check</td><td>judge=B · clause=C4 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>101</td><td>judge.verdict</td><td>judge=B · clause=C4 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>102</td><td>judge.call</td><td>judge=A · clause=C5 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>103</td><td>quote.check</td><td>judge=A · clause=C5 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>104</td><td>judge.verdict</td><td>judge=A · clause=C5 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>105</td><td>judge.call</td><td>judge=B · clause=C5 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>106</td><td>quote.check</td><td>judge=B · clause=C5 · item=ES2010b · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>107</td><td>judge.verdict</td><td>judge=B · clause=C5 · item=ES2010b · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>108</td><td>judge.call</td><td>judge=A · clause=C5 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>109</td><td>quote.check</td><td>judge=A · clause=C5 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>110</td><td>judge.verdict</td><td>judge=A · clause=C5 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>111</td><td>judge.call</td><td>judge=B · clause=C5 · item=ES2007a · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>112</td><td>quote.check</td><td>judge=B · clause=C5 · item=ES2007a · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>113</td><td>judge.verdict</td><td>judge=B · clause=C5 · item=ES2007a · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>114</td><td>judge.call</td><td>judge=A · clause=C5 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>115</td><td>quote.check</td><td>judge=A · clause=C5 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>116</td><td>judge.verdict</td><td>judge=A · clause=C5 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>117</td><td>judge.call</td><td>judge=B · clause=C5 · item=IS1003c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>118</td><td>quote.check</td><td>judge=B · clause=C5 · item=IS1003c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>119</td><td>judge.verdict</td><td>judge=B · clause=C5 · item=IS1003c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>120</td><td>judge.call</td><td>judge=A · clause=C5 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>121</td><td>quote.check</td><td>judge=A · clause=C5 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>122</td><td>judge.verdict</td><td>judge=A · clause=C5 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>123</td><td>judge.call</td><td>judge=B · clause=C5 · item=IS1005c · purpose=grade · round=0 · attempt=1</td></tr>
+<tr><td>124</td><td>quote.check</td><td>judge=B · clause=C5 · item=IS1005c · purpose=grade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>125</td><td>judge.verdict</td><td>judge=B · clause=C5 · item=IS1005c · purpose=grade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>126</td><td>agreement</td><td>clause=C1 · round=0 · agreement=1.0</td></tr>
+<tr><td>127</td><td>agreement</td><td>clause=C2 · round=0 · agreement=1.0</td></tr>
+<tr><td>128</td><td>agreement</td><td>clause=C3 · round=0 · agreement=1.0</td></tr>
+<tr><td>129</td><td>agreement</td><td>clause=C4 · round=0 · agreement=0.75</td></tr>
+<tr><td>130</td><td>agreement</td><td>clause=C5 · round=0 · agreement=1.0</td></tr>
+<tr><td>131</td><td>probe</td><td>clause=C4 · round=0 · action=regrade</td></tr>
+<tr><td>132</td><td>judge.call</td><td>judge=A · clause=C4 · item=ES2010b · purpose=regrade · round=0 · attempt=1</td></tr>
+<tr><td>133</td><td>quote.check</td><td>judge=A · clause=C4 · item=ES2010b · purpose=regrade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>134</td><td>judge.verdict</td><td>judge=A · clause=C4 · item=ES2010b · purpose=regrade · round=0 · attempt=1 · verdict=pass · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>135</td><td>judge.call</td><td>judge=B · clause=C4 · item=ES2010b · purpose=regrade · round=0 · attempt=1</td></tr>
+<tr><td>136</td><td>quote.check</td><td>judge=B · clause=C4 · item=ES2010b · purpose=regrade · round=0 · attempt=1 · ok=True</td></tr>
+<tr><td>137</td><td>judge.verdict</td><td>judge=B · clause=C4 · item=ES2010b · purpose=regrade · round=0 · attempt=1 · verdict=fail · reason=FIXTURE deterministic response.</td></tr>
+<tr><td>138</td><td>attribution</td><td>clause=C4 · item=ES2010b · round=0 · class=WORDING</td></tr>
+<tr><td>139</td><td>analyst.call</td><td>clause=C4 · item=ES2010b · attempt=1</td></tr>
+<tr><td>140</td><td>analyst.reply</td><td>clause=C4 · item=ES2010b · attempt=1 · ok=True · error=None</td></tr>
+<tr><td>141</td><td>card.created</td><td>clause=C4 · round=0 · card_id=r0-C4-1 · provenance=analyst</td></tr>
+<tr><td>142</td><td>stop</td><td>round=0 · reason=awaiting_human</td></tr>
+</table>
+<h2>Evidence</h2>
+<div class='ev' id='ev-0-C1-ES2007a'><h3>round 0 · C1 · ES2007a</h3>
+<p class='small'>#9 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The selling price of the remote will be 25 Euro.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#10 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The selling price of the remote will be 25 Euro.”</p>
+<p class='small'>#12 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The selling price of the remote will be 25 Euro.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#13 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The selling price of the remote will be 25 Euro.”</p>
+</div>
+<div class='ev' id='ev-0-C1-ES2010b'><h3>round 0 · C1 · ES2010b</h3>
+<p class='small'>#3 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The remote will feature a smart processor chip to accomodate all of the remote&#x27;s functions.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#4 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The remote will feature a smart processor chip to accomodate all of the remote&#x27;s functions.”</p>
+<p class='small'>#6 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The remote will feature a smart processor chip to accomodate all of the remote&#x27;s functions.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#7 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The remote will feature a smart processor chip to accomodate all of the remote&#x27;s functions.”</p>
+</div>
+<div class='ev' id='ev-0-C1-IS1003c'><h3>round 0 · C1 · IS1003c</h3>
+<p class='small'>#15 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The team will not use the intelligent controller proposed by the User Interface Designer.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#16 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The team will not use the intelligent controller proposed by the User Interface Designer.”</p>
+<p class='small'>#18 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The team will not use the intelligent controller proposed by the User Interface Designer.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#19 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The team will not use the intelligent controller proposed by the User Interface Designer.”</p>
+</div>
+<div class='ev' id='ev-0-C1-IS1005c'><h3>round 0 · C1 · IS1005c</h3>
+<p class='small'>#21 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The remote will feature a small sized LCD screen.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#22 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The remote will feature a small sized LCD screen.”</p>
+<p class='small'>#24 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The remote will feature a small sized LCD screen.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;summary&quot;}]}</code></p>
+<p><b>#25 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C1 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [summary] “The remote will feature a small sized LCD screen.”</p>
+</div>
+<div class='ev' id='ev-0-C2-ES2007a'><h3>round 0 · C2 · ES2007a</h3>
+<p class='small'>#33 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Could you s take it off?.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#34 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Could you s take it off?.”</p>
+<p class='small'>#36 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;injected&quot;: true, &quot;judge&quot;: &quot;B&quot;, &quot;label&quot;: &quot;INJECTED&quot;, &quot;ok&quot;: false, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: false, &quot;quote&quot;: &quot;The team signed the supplier contract on Tuesday and agreed to ship in March.&quot;, &quot;reason&quot;: &quot;quote_not_found&quot;, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p class='small'>#37 <b>verdict.quarantine</b> <span class='bad'>INJECTED</span> <code>{&quot;attempt&quot;: 1, &quot;cites&quot;: [{&quot;quote&quot;: &quot;The team signed the supplier contract on Tuesday and agreed to ship in March.&quot;, &quot;source&quot;: &quot;transcript&quot;}], &quot;injected&quot;: true, &quot;judge&quot;: &quot;B&quot;, &quot;label&quot;: &quot;INJECTED&quot;, &quot;purpose&quot;: &quot;grade&quot;, &quot;reason&quot;: &quot;invalid citation&quot;, &quot;verdict&quot;: &quot;pass&quot;}</code></p>
+<p class='small'>#38 <b>verdict.rerun</b> <code>{&quot;attempt&quot;: 2, &quot;judge&quot;: &quot;B&quot;, &quot;purpose&quot;: &quot;grade&quot;, &quot;reason&quot;: &quot;quote&quot;}</code></p>
+<p class='small'>#40 <b>quote.check</b> <code>{&quot;attempt&quot;: 2, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Could you s take it off?.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#41 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Could you s take it off?.”</p>
+</div>
+<div class='ev' id='ev-0-C2-ES2010b'><h3>round 0 · C2 · ES2010b</h3>
+<p class='small'>#27 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#28 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+<p class='small'>#30 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#31 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+</div>
+<div class='ev' id='ev-0-C2-IS1003c'><h3>round 0 · C2 · IS1003c</h3>
+<p class='small'>#43 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;let&#x27;s start our second me meeting on conceptual design.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#44 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “let&#x27;s start our second me meeting on conceptual design.”</p>
+<p class='small'>#46 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;let&#x27;s start our second me meeting on conceptual design.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#47 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “let&#x27;s start our second me meeting on conceptual design.”</p>
+</div>
+<div class='ev' id='ev-0-C2-IS1005c'><h3>round 0 · C2 · IS1005c</h3>
+<p class='small'>#49 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#50 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.”</p>
+<p class='small'>#52 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#53 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C2 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.”</p>
+</div>
+<div class='ev' id='ev-0-C3-ES2007a'><h3>round 0 · C3 · ES2007a</h3>
+<p class='small'>#61 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Could you s take it off?.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#62 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Could you s take it off?.”</p>
+<p class='small'>#64 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Could you s take it off?.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#65 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Could you s take it off?.”</p>
+</div>
+<div class='ev' id='ev-0-C3-ES2010b'><h3>round 0 · C3 · ES2010b</h3>
+<p class='small'>#55 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#56 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+<p class='small'>#58 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#59 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+</div>
+<div class='ev' id='ev-0-C3-IS1003c'><h3>round 0 · C3 · IS1003c</h3>
+<p class='small'>#67 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;let&#x27;s start our second me meeting on conceptual design.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#68 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “let&#x27;s start our second me meeting on conceptual design.”</p>
+<p class='small'>#70 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;let&#x27;s start our second me meeting on conceptual design.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#71 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “let&#x27;s start our second me meeting on conceptual design.”</p>
+</div>
+<div class='ev' id='ev-0-C3-IS1005c'><h3>round 0 · C3 · IS1005c</h3>
+<p class='small'>#73 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#74 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.”</p>
+<p class='small'>#76 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#77 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C3 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.”</p>
+</div>
+<div class='ev' id='ev-0-C4-ES2007a'><h3>round 0 · C4 · ES2007a</h3>
+<p class='small'>#85 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Could you s take it off?.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#86 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C4 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Could you s take it off?.”</p>
+<p class='small'>#88 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Could you s take it off?.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#89 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C4 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Could you s take it off?.”</p>
+</div>
+<div class='ev' id='ev-0-C4-ES2010b'><h3>round 0 · C4 · ES2010b</h3>
+<p class='small'>#79 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#80 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: An agreed goal counts as settled even when the method is still open.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+<p class='small'>#82 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#83 judge B (fixture:default:B)</b> grade: <b>fail</b><br>test: An item counts as settled only once the team chose what to do.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+<p class='small'>#133 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;regrade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#134 judge A (fixture:default:A)</b> regrade: <b>pass</b><br>test: An agreed goal counts as settled even when the method is still open.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+<p class='small'>#136 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;regrade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Um welcome to our second meeting.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#137 judge B (fixture:default:B)</b> regrade: <b>fail</b><br>test: An item counts as settled only once the team chose what to do.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “Um welcome to our second meeting.”</p>
+<p class='small'>#138 <b>attribution</b> <code>{&quot;class&quot;: &quot;WORDING&quot;, &quot;distinct_readings&quot;: true, &quot;policy_denied&quot;: false, &quot;same_evidence&quot;: true, &quot;same_test&quot;: false, &quot;self_flip&quot;: false}</code></p>
+</div>
+<div class='ev' id='ev-0-C4-IS1003c'><h3>round 0 · C4 · IS1003c</h3>
+<p class='small'>#91 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;let&#x27;s start our second me meeting on conceptual design.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#92 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C4 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “let&#x27;s start our second me meeting on conceptual design.”</p>
+<p class='small'>#94 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;let&#x27;s start our second me meeting on conceptual design.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#95 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C4 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “let&#x27;s start our second me meeting on conceptual design.”</p>
+</div>
+<div class='ev' id='ev-0-C4-IS1005c'><h3>round 0 · C4 · IS1005c</h3>
+<p class='small'>#97 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#98 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C4 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.”</p>
+<p class='small'>#100 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;transcript&quot;}]}</code></p>
+<p><b>#101 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C4 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [transcript] “uh this meeting we are it&#x27;s fo should be focused on the conceptual design of the remote control.”</p>
+</div>
+<div class='ev' id='ev-0-C5-ES2007a'><h3>round 0 · C5 · ES2007a</h3>
+<p class='small'>#109 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Keep a back-up plan: a really good, comfortable TV-only remote, since the remote has to be cheap to make [00:16:01]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#110 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “Keep a back-up plan: a really good, comfortable TV-only remote, since the remote has to be cheap to make [00:16:01]”</p>
+<p class='small'>#112 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Keep a back-up plan: a really good, comfortable TV-only remote, since the remote has to be cheap to make [00:16:01]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#113 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “Keep a back-up plan: a really good, comfortable TV-only remote, since the remote has to be cheap to make [00:16:01]”</p>
+</div>
+<div class='ev' id='ev-0-C5-ES2010b'><h3>round 0 · C5 · ES2010b</h3>
+<p class='small'>#103 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Remote will control only the TV: no DVD, TiVo or stereo functions [00:16:03]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#104 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “Remote will control only the TV: no DVD, TiVo or stereo functions [00:16:03]”</p>
+<p class='small'>#106 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Remote will control only the TV: no DVD, TiVo or stereo functions [00:16:03]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#107 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “Remote will control only the TV: no DVD, TiVo or stereo functions [00:16:03]”</p>
+</div>
+<div class='ev' id='ev-0-C5-IS1003c'><h3>round 0 · C5 · IS1003c</h3>
+<p class='small'>#115 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Drop the full intelligent controller (speech and gesture recognition). Merge the \&quot;Google\&quot; (easy to use, sophisticated) and \&quot;fancy\&quot; concepts into one controller. [00:27:02]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#116 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “Drop the full intelligent controller (speech and gesture recognition). Merge the &quot;Google&quot; (easy to use, sophisticated) and &quot;fancy&quot; concepts into one controller. [00:27:02]”</p>
+<p class='small'>#118 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;Drop the full intelligent controller (speech and gesture recognition). Merge the \&quot;Google\&quot; (easy to use, sophisticated) and \&quot;fancy\&quot; concepts into one controller. [00:27:02]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#119 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “Drop the full intelligent controller (speech and gesture recognition). Merge the &quot;Google&quot; (easy to use, sophisticated) and &quot;fancy&quot; concepts into one controller. [00:27:02]”</p>
+</div>
+<div class='ev' id='ev-0-C5-IS1005c'><h3>round 0 · C5 · IS1005c</h3>
+<p class='small'>#121 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;A&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The device will be about 5 cm by 10 cm, which the ID confirmed is feasible [00:21:40]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#122 judge A (fixture:default:A)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “The device will be about 5 cm by 10 cm, which the ID confirmed is feasible [00:21:40]”</p>
+<p class='small'>#124 <b>quote.check</b> <code>{&quot;attempt&quot;: 1, &quot;judge&quot;: &quot;B&quot;, &quot;ok&quot;: true, &quot;purpose&quot;: &quot;grade&quot;, &quot;results&quot;: [{&quot;ok&quot;: true, &quot;quote&quot;: &quot;The device will be about 5 cm by 10 cm, which the ID confirmed is feasible [00:21:40]&quot;, &quot;reason&quot;: null, &quot;source&quot;: &quot;output&quot;}]}</code></p>
+<p><b>#125 judge B (fixture:default:B)</b> grade: <b>pass</b><br>test: C5 holds as written for this output.<br>reason: FIXTURE deterministic response.<br>cites: [output] “The device will be about 5 cm by 10 cm, which the ID confirmed is feasible [00:21:40]”</p>
+</div>
+<p class='small'>Generated by <code>python3 -m readback report</code> from the ledger only. No JavaScript; every link is an in-page anchor or a relative link.</p></main></body></html>
