@@ -64,7 +64,7 @@ switch-off fallback above was not needed. Scored run `evidence/eval/sponsor-eval
 31db7cab): D1 NORTHSTAR TECHNOLOGIES INC → `record found` (line 2), my reference sheet (eb731ffb) expected
 `needs a person` → **FAIL**. D2 ACME PAYMENTS LLC also FAIL for the same reason. D3–D5 passed.
 
-**My recovery rule, version A** (verbatim, sent 2026-12-19 ~16:15 EST, after Claude Code declined to write a sample and
+**My recovery rule, version A** (verbatim, sent 2026-12-19 between 16:15 EST (commit 31db7cab) and 16:25 EST, after Claude Code declined to write a sample and
 gave a fill-in-the-blank plus a library-agent example):
 
 > Even if the matcher finds exactly one name, I will send it for human review if the dataset shows signs of a related or competing legal entity, such as a similar company name, parent/subsidiary relationship, or conflicting entity information. An exact name match alone isn't enough to prove that it's the correct legal employe

@@ -10,7 +10,7 @@ Arundhati K · INFO 7375 · Final Project · persona: fictional (see SOURCES.md)
 
 **[ARUNDHATI]**
 
-*My text, sent in chat 2026-12-19 ~20:20 EST, pasted verbatim by Claude Code (format sample for an invented library agent; facts list and test names from Claude).*
+*My text, sent in chat 2026-12-19, before 19:38 EST (commit 0082aae3), pasted verbatim by Claude Code (format sample for an invented library agent; facts list and test names from Claude).*
 
 ## What the system can read, write, and send
 
@@ -22,7 +22,7 @@ Arundhati K · INFO 7375 · Final Project · persona: fictional (see SOURCES.md)
 | `act` | Approved proposal, sponsor result, and live posting information for the required checks | `out/acts/` | Nothing externally; it prints URLs for me | Only after my valid approval and required checks pass | `test_changed_sponsor_result_blocks_before_any_live_check` (G8); live checks and approval gate in `run.py act` |
 | Anything else (apply, email, log in, or other unsupported actions) | Not permitted | Not permitted | Not permitted | Denied | `test_unknown_tool_is_denied`, `test_no_tool_may_send` |
 
-*Table replaced with my second version (sent ~20:22 EST, verbatim): "Enforced where" now names the tests. `collect` and `decide` enforcement locations added ~20:30 at my request (wording by Claude Code, checked against the code).*
+*Table replaced with my second version (sent before 19:38 EST, verbatim): "Enforced where" now names the tests. `collect` and `decide` enforcement locations added at my request before 19:39 EST (commit 73123c34) (wording by Claude Code, checked against the code).*
 
 ## What it will never do, and why
 

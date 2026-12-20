@@ -14,8 +14,8 @@ Arundhati K · INFO 7375 · Final Project · persona: fictional (see SOURCES.md)
 
 ## Policy I used
 
-*Final version: policy section from my second message (2026-12-19 ~18:10 EST); table and "could not classify" from my
-first (~18:00); classification sentence from my third (~18:15). All verbatim; markers are Claude Code's, for me to resolve.*
+*Final version: policy section from my second message (2026-12-19); table and "could not classify" from my
+first; classification sentence from my third; all sent before 19:31 EST (commit da41ace0). All verbatim; markers were Claude Code's and are resolved.*
 
 Name: Northeastern University — Policy on Protecting Confidential Information (Policy 702), and Northeastern University — Data Classification Guidelines, "Categorizing and Securing Institutional Data."
 Policy URL: https://policies.northeastern.edu/policy702/
@@ -37,7 +37,7 @@ A small but important correction: Synthetic is not an official Northeastern risk
 
 ## Every source and file
 
-*"Northeastern reference" column moved in from my separate mapping table (sent ~18:25 EST), which was removed 2026-12-19 ~19:45 at my request to avoid duplication; values unchanged. SEC EDGAR row added at my request ~19:50; its deletion wording and "No Risk" filled in by Claude Code to match how the project actually stores it (URLs only) and my other public rows.*
+*"Northeastern reference" column moved in from my separate mapping table (sent before 19:31 EST), which was removed 2026-12-19 at my request (before 19:36 EST, commit 08e5b201) to avoid duplication; values unchanged. SEC EDGAR row added at my request (same commit); its deletion wording and "No Risk" filled in by Claude Code to match how the project actually stores it (URLs only) and my other public rows.*
 
 | File / source | Label (project category) | Northeastern reference | Why | Kept for | Deleted when / how |
 |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ A small but important correction: Synthetic is not an official Northeastern risk
 | `approvals/approvals.jsonl` | Internal | Limited Risk | Records my approval decisions, written by `run.py decide`. | Project audit and grading | Delete after grading and any required review. |
 | `out/proposals/` | Internal | Limited Risk | Generated agent proposals. | Development and evaluation | Delete generated files when no longer needed. |
 | `out/acts/` | Internal | Limited Risk | Generated agent action records. | Development and evaluation | Delete generated files when no longer needed. |
-| Raw Safari screenshots | Personal | High Risk, depending on contents | May show personal browser tabs and other personal information. | On my own laptop only; none are in the repository (checked 2026-12-19) | Kept out of Git: `evidence/screenshots-raw/` is in `.gitignore`. Deletion (my plan, sent 2026-12-19 ~20:00 EST): “I’ll keep the screenshots on my laptop only while debugging, keep them out of Git, and delete the local copies once debugging is complete.” |
+| Raw Safari screenshots | Personal | High Risk, depending on contents | May show personal browser tabs and other personal information. | On my own laptop only; none are in the repository (checked 2026-12-19) | Kept out of Git: `evidence/screenshots-raw/` is in `.gitignore`. Deletion (my plan, sent 2026-12-19 before 19:36 EST, commit 08e5b201): “I’ll keep the screenshots on my laptop only while debugging, keep them out of Git, and delete the local copies once debugging is complete.” |
 
 ## Anything I could not classify
 

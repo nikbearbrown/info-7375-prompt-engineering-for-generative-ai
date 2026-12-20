@@ -35,13 +35,13 @@ What I will check next time: Before making predictions, I will check whether the
 Confidence: My original confidence was 60%. Three of the five predictions matched the observed outcomes, so the results were consistent with that estimate.
 
 ## Prediction 2 — the controlled failure (before triggering it)
-*Written 2026-12-19 ~16:45 EST, after the runs. This block was left blank before the trigger; my real before-the-trigger
+*Written 2026-12-19 after the runs, before 16:30 EST (commit c6ab3fd7). This block was left blank before the trigger; my real before-the-trigger
 prediction is the pre-mortem. My text, pasted verbatim by Claude Code (sample sentences given for an invented library agent).*
 
 My prediction is recorded in the final version of the pre-mortem (3f3b68b5), which I committed before triggering the controlled failure.
 
 ## After the run — append, do not rewrite above
-*My text, pasted verbatim by Claude Code; sent 2026-12-19 ~16:40–16:45 EST.*
+*My text, pasted verbatim by Claude Code; sent 2026-12-19, before 16:30 EST (commit c6ab3fd7).*
 
 Date: 2026-12-19
 
@@ -57,10 +57,23 @@ Prediction held: Prediction held for D1, which I had identified beforehand. D2 a
 Recovery: I applied Version B of the related-record rule (`08dee783`). The rerun (`99085d7d`) passed D1–D5, and all 95 tests passed on both Python 3.15.2 and Python 3.9.6. The frozen holdout remained unchanged.
 
 ## Prediction 3 — before the reviewer's critique (audit note)
-Date: 
-Question: What will a reviewer find, and what will they miss?
-Expected result: 
-Confidence and reason: 
+*My text, pasted verbatim by Claude Code from two messages (main prediction shortly before; "might miss" items 19:42 EST), sent
+before the reviewer was started. Claude gave format samples for an invented library agent. The Date line's placeholder
+was replaced with the time I sent it.*
+
+Date: 2026-12-19 19:42 EST (time the complete prediction was sent in chat)
+
+Question: What will a reviewer find, and what might they miss?
+
+Expected result: I expect the reviewer to find three weaknesses: (1) the related-record safeguard can send many employers to human review, which reduces how much time the agent saves; (2) the holdout contains only five companies, so it is too small to support a broad claim that the sponsor matcher works reliably; and (3) the agent only prints job URLs and does not submit applications or contact employers. I also expect the reviewer to question whether the evaluation evidence was prepared independently and in the right order.
+
+What the reviewer might miss:
+
+1. I expect the reviewer might miss that the holdout results are different from what I predicted. Three of the five companies returned unknown, and that means the employer was not found in the sponsor dataset, not that the company does not sponsor visas.
+
+2. I expect the reviewer might miss that the sponsor dataset contains company names but does not provide enough information to verify parent-company or subsidiary relationships. The matcher can flag possible related records, but it cannot confirm the legal relationship.
+
+Confidence and reason: 55%. I am fairly confident about the first two limitations because they are visible in the design and evaluation. I am less certain about what else the reviewer will identify, especially whether the documentation makes the limits of the agent and the timing of the reference sheet clear enough.
 ## After the run — append, do not rewrite above
 Actual output and evidence path: 
 Difference from prediction: 
