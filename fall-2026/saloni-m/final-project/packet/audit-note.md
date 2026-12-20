@@ -19,7 +19,7 @@ Saloni, 2026-12-20, dictated and pasted word for word, committed before the revi
 ## 2. The reviewer's findings and my verdicts
 
 **[model output]** One `claude -p` call, started 2026-12-20T23:33:26Z, model `claude-sonnet-5-5` (the CLI also reported
-`claude-haiku-4-5-20251001` in its usage, presumably for its own internal steps). 12 findings, saved unedited:
+`claude-haiku-4-5-20251001` in its usage; this packet did not ask for it). 12 findings, saved unedited:
 [review/claude-review-20261220T233458Z.json](../review/claude-review-20261220T233458Z.json). Its overall verdict, verbatim:
 "The strongest seams are an \"independent\" check that shares its extractor and thresholds with the rules, and a held-out
 evaluation whose isolation was compromised by label leakage and a deletable once-only ledger, scored against labels that
