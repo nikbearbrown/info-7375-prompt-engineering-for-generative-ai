@@ -432,3 +432,53 @@ labelled replay. D07 is proposed: found 3, held 0, recall 1.00, 10 of 10.
   posting; D07 is one.
 - No change was made because of it. Console output:
   `13-dev-rerun-after-fix-console.txt`. Held-out set not loaded.
+
+## 14 · 21:40 ET · held-out evaluation, the single final run (D13)
+
+Siddi approved it in D13: "Run the held-out evaluation once and preserve all
+raw results, including failures and disagreements."
+
+**Before the run:**
+- `evidence/evalset/heldout-implementation-record-20261219T214004.json`,
+  recorded at 21:40:04 ET at commit `2b41bfe1` with no uncommitted changes.
+- It holds the git blob id and SHA-256 of 41 Python files, 12 configuration
+  files and 8 evaluation-set files.
+- It also holds the judge model (`claude-sonnet-5-5`), Claude Code 2.1.353,
+  filter v1.3, and the frozen check (all 6 files match).
+- It was committed alone as `e0ffdc8a`.
+- `evidence/evalset/heldout-runs.jsonl` didn't exist: the held-out set had
+  never been loaded.
+
+**Run:**
+- `python -m js5 evalset --set heldout --final`, 21:40:21–21:40:54 ET,
+  exit 0.
+- 10 live calls, each `success`, model `claude-sonnet-5-5`.
+- Logged as final run #1 with `agent_changed_since_first_final_run: false`.
+- Saved unaltered: `evidence/evalset/heldout-final-20261220T024022Z/`
+  (`results.json`, `claude/judge-H01…H10.json`) and the log line.
+
+**After the run:** every recorded file was re-hashed and is unchanged.
+Console and check: `14-heldout-final-run-console.txt`.
+
+**Score:**
+- 2 suitable live postings: found 2 (H01, H03), incorrectly rejected 0, held
+  for a person 0.
+- Recall 1.00, false-rejection rate 0.00, false keeps 0.
+- 10 of 10 outcomes as expected.
+- Deferred: H06, because its liveness is unknown. Both judges said it fits.
+
+**Disagreements:**
+- The two judges agreed on all 10 postings.
+- They disagreed with Siddi's label on H10 ("Junior Data Analyst", label
+  keep):
+  - The rules filter rejected it as `below_threshold`.
+  - Claude said not relevant: "matches none of the target title keywords
+    (ML, data engineer, data scientist, AI)".
+  - This is unresolved limitation 1 in `eval/README.md` (no "analyst" for
+    either judge).
+  - The outcome, refuse, was right only because H10's liveness fixture is
+    `gone`. Had it been live, both judges would have agreed on reject, the
+    gate would have refused it, and it would have counted as an incorrect
+    rejection.
+
+**Not done:** no change of any kind based on these results.
