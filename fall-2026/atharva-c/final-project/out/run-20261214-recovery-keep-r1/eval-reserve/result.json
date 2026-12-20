@@ -1,0 +1,1320 @@
+{
+  "suite_size": 29,
+  "other_slice": "reserve",
+  "seeds": 1,
+  "dev_faults_on_dev": {
+    "clean": "dev",
+    "faults": {
+      "D01": {
+        "caught": true,
+        "by": [
+          "fare_amount_not_null"
+        ],
+        "fires_but_noisy": [],
+        "kind": "null_burst",
+        "column": "fare_amount",
+        "detectable": true
+      },
+      "D02": {
+        "caught": true,
+        "by": [
+          "no_duplicate_rows"
+        ],
+        "fires_but_noisy": [],
+        "kind": "duplicate_rows",
+        "column": null,
+        "detectable": true
+      },
+      "D03": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "swap_columns",
+        "column": "tpep_pickup_datetime",
+        "detectable": true
+      },
+      "D04": {
+        "caught": true,
+        "by": [
+          "payment_type_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "payment_type",
+        "detectable": true
+      },
+      "D05": {
+        "caught": true,
+        "by": [
+          "pulocationid_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "PULocationID",
+        "detectable": true
+      },
+      "D06": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "shift_time",
+        "column": "tpep_pickup_datetime",
+        "detectable": true
+      },
+      "D07": {
+        "caught": true,
+        "by": [
+          "trip_distance_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "negate",
+        "column": "trip_distance",
+        "detectable": true
+      },
+      "D08": {
+        "caught": true,
+        "by": [
+          "fare_amount_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "scale",
+        "column": "fare_amount",
+        "detectable": true
+      }
+    },
+    "caught": 6,
+    "n": 8,
+    "rate_ci95": [
+      0.409,
+      0.929
+    ],
+    "detectable": 8,
+    "caught_of_detectable": 6,
+    "noisy": [],
+    "false_alarm_rate": 0.0,
+    "clean_rows": 5000,
+    "counts": {
+      "vendorid_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "vendorid_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tpep_pickup_datetime_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tpep_dropoff_datetime_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "passenger_count_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "trip_distance_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "trip_distance_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 30,
+        "D08": 0
+      },
+      "ratecodeid_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "store_and_fwd_flag_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "pulocationid_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "pulocationid_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 30,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "dolocationid_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "dolocationid_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "payment_type_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "payment_type_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 30,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_not_null": {
+        "clean": 0,
+        "D01": 50,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 17
+      },
+      "extra_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "mta_tax_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "mta_tax_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tip_amount_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tolls_amount_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "improvement_surcharge_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "improvement_surcharge_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "total_amount_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "congestion_surcharge_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "airport_fee_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "no_duplicate_rows": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 40,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "row_count_band": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      }
+    }
+  },
+  "heldout_faults_on_other": {
+    "clean": "reserve",
+    "faults": {
+      "H01": {
+        "caught": true,
+        "by": [
+          "dolocationid_not_null"
+        ],
+        "fires_but_noisy": [],
+        "kind": "null_burst",
+        "column": "DOLocationID",
+        "detectable": true
+      },
+      "H02": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "VendorID",
+        "detectable": true
+      },
+      "H03": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [
+          "trip_distance_range"
+        ],
+        "kind": "set_value",
+        "column": "trip_distance",
+        "detectable": true
+      },
+      "H04": {
+        "caught": true,
+        "by": [
+          "store_and_fwd_flag_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "store_and_fwd_flag",
+        "detectable": true
+      },
+      "H05": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "shift_time",
+        "column": "tpep_pickup_datetime",
+        "detectable": true
+      },
+      "H06": {
+        "caught": true,
+        "by": [
+          "passenger_count_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "passenger_count",
+        "detectable": true
+      },
+      "H07": {
+        "caught": true,
+        "by": [
+          "row_count_band"
+        ],
+        "fires_but_noisy": [],
+        "kind": "drop_rows",
+        "column": null,
+        "detectable": true
+      },
+      "H08": {
+        "caught": true,
+        "by": [
+          "mta_tax_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "mta_tax",
+        "detectable": true
+      }
+    },
+    "caught": 5,
+    "n": 8,
+    "rate_ci95": [
+      0.306,
+      0.863
+    ],
+    "detectable": 8,
+    "caught_of_detectable": 5,
+    "noisy": [
+      {
+        "id": "trip_distance_range",
+        "clean_failing": 2,
+        "error_if": 0
+      },
+      {
+        "id": "fare_amount_range",
+        "clean_failing": 2,
+        "error_if": 0
+      },
+      {
+        "id": "improvement_surcharge_values",
+        "clean_failing": 2,
+        "error_if": 0
+      }
+    ],
+    "false_alarm_rate": 0.1034,
+    "clean_rows": 5000,
+    "counts": {
+      "vendorid_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "vendorid_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "tpep_pickup_datetime_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "tpep_dropoff_datetime_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "passenger_count_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 10,
+        "H07": 0,
+        "H08": 0
+      },
+      "trip_distance_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "trip_distance_range": {
+        "clean": 2,
+        "H01": 2,
+        "H02": 2,
+        "H03": 12,
+        "H04": 2,
+        "H05": 2,
+        "H06": 2,
+        "H07": 1,
+        "H08": 2
+      },
+      "ratecodeid_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "store_and_fwd_flag_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 20,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "pulocationid_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "pulocationid_range": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "dolocationid_not_null": {
+        "clean": 0,
+        "H01": 20,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "dolocationid_range": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "payment_type_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "payment_type_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "fare_amount_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "fare_amount_range": {
+        "clean": 2,
+        "H01": 2,
+        "H02": 2,
+        "H03": 2,
+        "H04": 2,
+        "H05": 2,
+        "H06": 2,
+        "H07": 2,
+        "H08": 2
+      },
+      "extra_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "mta_tax_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "mta_tax_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 20
+      },
+      "tip_amount_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "tolls_amount_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "improvement_surcharge_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "improvement_surcharge_values": {
+        "clean": 2,
+        "H01": 2,
+        "H02": 2,
+        "H03": 2,
+        "H04": 2,
+        "H05": 2,
+        "H06": 2,
+        "H07": 2,
+        "H08": 2
+      },
+      "total_amount_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "congestion_surcharge_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "airport_fee_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "no_duplicate_rows": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "row_count_band": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 1,
+        "H08": 0
+      }
+    }
+  },
+  "dev_faults_on_other": {
+    "clean": "reserve",
+    "faults": {
+      "D01": {
+        "caught": true,
+        "by": [
+          "fare_amount_not_null"
+        ],
+        "fires_but_noisy": [],
+        "kind": "null_burst",
+        "column": "fare_amount",
+        "detectable": true
+      },
+      "D02": {
+        "caught": true,
+        "by": [
+          "no_duplicate_rows"
+        ],
+        "fires_but_noisy": [],
+        "kind": "duplicate_rows",
+        "column": null,
+        "detectable": true
+      },
+      "D03": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "swap_columns",
+        "column": "tpep_pickup_datetime",
+        "detectable": true
+      },
+      "D04": {
+        "caught": true,
+        "by": [
+          "payment_type_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "payment_type",
+        "detectable": true
+      },
+      "D05": {
+        "caught": true,
+        "by": [
+          "pulocationid_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "PULocationID",
+        "detectable": true
+      },
+      "D06": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "shift_time",
+        "column": "tpep_pickup_datetime",
+        "detectable": true
+      },
+      "D07": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [
+          "trip_distance_range"
+        ],
+        "kind": "negate",
+        "column": "trip_distance",
+        "detectable": true
+      },
+      "D08": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [
+          "fare_amount_range"
+        ],
+        "kind": "scale",
+        "column": "fare_amount",
+        "detectable": true
+      }
+    },
+    "caught": 4,
+    "n": 8,
+    "rate_ci95": [
+      0.215,
+      0.785
+    ],
+    "detectable": 8,
+    "caught_of_detectable": 4,
+    "noisy": [
+      {
+        "id": "trip_distance_range",
+        "clean_failing": 2,
+        "error_if": 0
+      },
+      {
+        "id": "fare_amount_range",
+        "clean_failing": 2,
+        "error_if": 0
+      },
+      {
+        "id": "improvement_surcharge_values",
+        "clean_failing": 2,
+        "error_if": 0
+      }
+    ],
+    "false_alarm_rate": 0.1034,
+    "clean_rows": 5000,
+    "counts": {
+      "vendorid_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "vendorid_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tpep_pickup_datetime_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tpep_dropoff_datetime_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "passenger_count_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "trip_distance_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "trip_distance_range": {
+        "clean": 2,
+        "D01": 2,
+        "D02": 2,
+        "D03": 2,
+        "D04": 2,
+        "D05": 2,
+        "D06": 2,
+        "D07": 32,
+        "D08": 2
+      },
+      "ratecodeid_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "store_and_fwd_flag_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "pulocationid_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "pulocationid_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 30,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "dolocationid_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "dolocationid_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "payment_type_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "payment_type_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 30,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_not_null": {
+        "clean": 0,
+        "D01": 50,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_range": {
+        "clean": 2,
+        "D01": 2,
+        "D02": 2,
+        "D03": 2,
+        "D04": 2,
+        "D05": 2,
+        "D06": 2,
+        "D07": 2,
+        "D08": 22
+      },
+      "extra_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "mta_tax_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "mta_tax_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tip_amount_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "tolls_amount_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "improvement_surcharge_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "improvement_surcharge_values": {
+        "clean": 2,
+        "D01": 2,
+        "D02": 2,
+        "D03": 2,
+        "D04": 2,
+        "D05": 2,
+        "D06": 2,
+        "D07": 2,
+        "D08": 2
+      },
+      "total_amount_not_null": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "congestion_surcharge_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "airport_fee_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "no_duplicate_rows": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 40,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "row_count_band": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      }
+    }
+  },
+  "seed_spread": {
+    "dev_faults_on_dev": [
+      6
+    ],
+    "heldout_faults_on_other": [
+      5
+    ],
+    "dev_faults_on_other": [
+      4
+    ]
+  },
+  "per_fault_catch_count": {
+    "dev_faults_on_dev": {
+      "D01": 1,
+      "D02": 1,
+      "D03": 0,
+      "D04": 1,
+      "D05": 1,
+      "D06": 0,
+      "D07": 1,
+      "D08": 1
+    },
+    "heldout_faults_on_other": {
+      "H01": 1,
+      "H02": 0,
+      "H03": 0,
+      "H04": 1,
+      "H05": 0,
+      "H06": 1,
+      "H07": 1,
+      "H08": 1
+    }
+  },
+  "not_detectable_on_some_seed": {
+    "dev_faults_on_dev": [],
+    "heldout_faults_on_other": [],
+    "dev_faults_on_other": []
+  },
+  "run_id": "run-20261214-recovery-keep-r1",
+  "fingerprint": "c9f2b0532e8adf3fd6bc1dad67a07f96b90715052baf64d330a607f6e816a26a",
+  "status": "APPROVED and exported",
+  "at": "2026-12-14T04:34:25Z",
+  "baseline_file": null,
+  "baseline_sha256": null
+}

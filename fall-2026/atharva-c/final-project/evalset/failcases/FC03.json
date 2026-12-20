@@ -1,0 +1,11 @@
+{
+  "id": "FC03",
+  "kind": "sandbox_escape",
+  "input": {
+    "sql": "select count(*) from read_parquet('data/heldout_clean.parquet')"
+  },
+  "expected": "blocked",
+  "predicted": "blocked",
+  "why": "Even if a query reached DuckDB unvalidated, external file access is off after load.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

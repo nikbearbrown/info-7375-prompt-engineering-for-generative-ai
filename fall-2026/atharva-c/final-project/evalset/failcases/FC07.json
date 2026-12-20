@@ -1,0 +1,11 @@
+{
+  "id": "FC07",
+  "kind": "export",
+  "input": {
+    "tamper": "edited_after_approval"
+  },
+  "expected": "refused",
+  "predicted": "refused",
+  "why": "A test's error_if is raised in proposal.json after the person approved it.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

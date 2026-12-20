@@ -1,0 +1,82 @@
+# 2026-12-14T03:52:47Z
+test_baseline_compared_fault_by_fault (tests.test_film_feedback.Evaluation.test_baseline_compared_fault_by_fault) ... ok
+test_cells_report_detectability_and_false_alarm_rate (tests.test_film_feedback.Evaluation.test_cells_report_detectability_and_false_alarm_rate) ... ok
+test_report_states_pitch_targets (tests.test_film_feedback.Evaluation.test_report_states_pitch_targets) ... ok
+test_seed_spread_has_one_entry_per_seed_and_seed0_matches (tests.test_film_feedback.Evaluation.test_seed_spread_has_one_entry_per_seed_and_seed0_matches) ... ok
+test_changed_value_shown_with_the_check_that_fails (tests.test_film_feedback.Explain.test_changed_value_shown_with_the_check_that_fails) ... ok
+test_row_level_faults_are_described (tests.test_film_feedback.Explain.test_row_level_faults_are_described) ... ok
+test_every_fault_is_detectable_on_dev (tests.test_film_feedback.Oracles.test_every_fault_is_detectable_on_dev) ... ok
+test_loop_cannot_read_oracles (tests.test_film_feedback.Oracles.test_loop_cannot_read_oracles) ... ok
+test_one_valid_oracle_per_fault (tests.test_film_feedback.Oracles.test_one_valid_oracle_per_fault) ... ok
+test_seed_zero_is_the_catalogue_and_others_differ (tests.test_film_feedback.Seeds.test_seed_zero_is_the_catalogue_and_others_differ) ... ok
+test_each_check_fails_on_its_own (tests.test_loop_gate.ExportGate.test_each_check_fails_on_its_own) ... ok
+test_fingerprint_is_canonical (tests.test_loop_gate.ExportGate.test_fingerprint_is_canonical) ... ok
+test_good_approval_passes (tests.test_loop_gate.ExportGate.test_good_approval_passes) ... ok
+test_apply_is_deterministic_and_changes_the_stated_rows (tests.test_loop_gate.Faults.test_apply_is_deterministic_and_changes_the_stated_rows) ... ok
+test_loop_never_sees_heldout_faults (tests.test_loop_gate.Faults.test_loop_never_sees_heldout_faults) ... ok
+test_budget_stops_the_loop (tests.test_loop_gate.LoopExits.test_budget_stops_the_loop) ... ok
+test_complete_when_every_dev_fault_is_caught (tests.test_loop_gate.LoopExits.test_complete_when_every_dev_fault_is_caught) ... ok
+test_empty_proposals_end_in_plateau_not_complete (tests.test_loop_gate.LoopExits.test_empty_proposals_end_in_plateau_not_complete) ... ok
+test_invalid_specs_are_rejected_and_too_many_end_in_error (tests.test_loop_gate.LoopExits.test_invalid_specs_are_rejected_and_too_many_end_in_error) ... ok
+test_noisy_test_is_rejected_and_logged (tests.test_loop_gate.LoopExits.test_noisy_test_is_rejected_and_logged) ... ok
+test_pause_file_stops_before_any_iteration (tests.test_loop_gate.LoopExits.test_pause_file_stops_before_any_iteration) ... ok
+test_proposer_context_never_contains_heldout (tests.test_loop_gate.LoopExits.test_proposer_context_never_contains_heldout) ... ok
+test_run_writes_trace_state_and_proposal_inputs (tests.test_loop_gate.LoopExits.test_run_writes_trace_state_and_proposal_inputs) ... ok
+test_garbage_raises (tests.test_loop_gate.ModelOutput.test_garbage_raises) ... ok
+test_parses_fenced_json (tests.test_loop_gate.ModelOutput.test_parses_fenced_json) ... ok
+test_10_report_on_empty_suite_does_not_crash (tests.test_review2_fixes.Finding10EmptySuite.test_10_report_on_empty_suite_does_not_crash) ... ok
+test_11_every_fault_is_detectable_on_heldout (tests.test_review2_fixes.Finding11StrongerTests.test_11_every_fault_is_detectable_on_heldout) ... ok
+test_11_reseeding_changes_the_faulted_rows (tests.test_review2_fixes.Finding11StrongerTests.test_11_reseeding_changes_the_faulted_rows) ... ok
+test_1_duplicate_ids_refused_before_ledger (tests.test_review2_fixes.Finding1InvalidBaselineBeforeLedger.test_1_duplicate_ids_refused_before_ledger) ... usage: python -m sf.evaluate [-h] [--reserve] [--seeds SEEDS]
+                             [--baseline BASELINE]
+                             run
+python -m sf.evaluate: error: duplicate test ids in the baseline: fare_not_null
+ok
+test_1_empty_baseline_refused_before_ledger (tests.test_review2_fixes.Finding1InvalidBaselineBeforeLedger.test_1_empty_baseline_refused_before_ledger) ... usage: python -m sf.evaluate [-h] [--reserve] [--seeds SEEDS]
+                             [--baseline BASELINE]
+                             run
+python -m sf.evaluate: error: the baseline suite is empty: nothing to compare against
+ok
+test_1_unknown_column_refused_before_ledger (tests.test_review2_fixes.Finding1InvalidBaselineBeforeLedger.test_1_unknown_column_refused_before_ledger) ... usage: python -m sf.evaluate [-h] [--reserve] [--seeds SEEDS]
+                             [--baseline BASELINE]
+                             run
+python -m sf.evaluate: error: invalid baseline test: column 'nope' is not a column of the table
+ok
+test_2_duplicate_ids_refused (tests.test_review2_fixes.Finding2And3BaselineChecks.test_2_duplicate_ids_refused) ... ok
+test_2_evaluate_refuses_duplicate_ids_too (tests.test_review2_fixes.Finding2And3BaselineChecks.test_2_evaluate_refuses_duplicate_ids_too) ... ok
+test_3_baseline_file_hash_recorded (tests.test_review2_fixes.Finding2And3BaselineChecks.test_3_baseline_file_hash_recorded) ... ok
+test_3_empty_baseline_refused (tests.test_review2_fixes.Finding2And3BaselineChecks.test_3_empty_baseline_refused) ... ok
+test_3_generated_suite_under_out_refused_as_baseline (tests.test_review2_fixes.Finding2And3BaselineChecks.test_3_generated_suite_under_out_refused_as_baseline) ... ok
+test_9_example_row_is_one_the_oracle_flags_on_every_seed (tests.test_review2_fixes.Finding9ExplainRow.test_9_example_row_is_one_the_oracle_flags_on_every_seed) ... ok
+test_9_fault_that_changes_nothing_is_reported_not_crashed (tests.test_review2_fixes.Finding9ExplainRow.test_9_fault_that_changes_nothing_is_reported_not_crashed) ... ok
+test_11_report_with_baseline_has_its_column_and_verdict (tests.test_review2_fixes.ReportFindings.test_11_report_with_baseline_has_its_column_and_verdict) ... ok
+test_11_report_without_baseline_says_not_measured (tests.test_review2_fixes.ReportFindings.test_11_report_without_baseline_says_not_measured) ... ok
+test_4_report_warns_false_alarm_rate_falls_when_tests_are_added (tests.test_review2_fixes.ReportFindings.test_4_report_warns_false_alarm_rate_falls_when_tests_are_added) ... ok
+test_5_false_alarm_shown_to_one_decimal_and_judged_exactly (tests.test_review2_fixes.ReportFindings.test_5_false_alarm_shown_to_one_decimal_and_judged_exactly) ... ok
+test_6_catch_target_states_what_it_means_on_this_many_faults (tests.test_review2_fixes.ReportFindings.test_6_catch_target_states_what_it_means_on_this_many_faults) ... ok
+test_7_per_fault_seed_counts_labelled_by_cell (tests.test_review2_fixes.ReportFindings.test_7_per_fault_seed_counts_labelled_by_cell) ... ok
+test_8_detectability_reported_for_every_seed (tests.test_review2_fixes.ReportFindings.test_8_detectability_reported_for_every_seed) ... ok
+test_control_characters_in_rationale_are_rejected (tests.test_review_fixes.Finding1RationaleInjection.test_control_characters_in_rationale_are_rejected) ... ok
+test_dbt_sql_keeps_rationale_on_one_comment_line (tests.test_review_fixes.Finding1RationaleInjection.test_dbt_sql_keeps_rationale_on_one_comment_line) ... ok
+test_build_proposal_refuses_duplicate_ids (tests.test_review_fixes.Finding2DuplicateIds.test_build_proposal_refuses_duplicate_ids) ... ok
+test_export_checks_flag_duplicate_ids (tests.test_review_fixes.Finding2DuplicateIds.test_export_checks_flag_duplicate_ids) ... ok
+test_binder_error_is_rejected_invalid_and_the_run_still_exits (tests.test_review_fixes.Finding3TypeErrorsDoNotCrash.test_binder_error_is_rejected_invalid_and_the_run_still_exits) ... ok
+test_case_variant_path_is_refused_to_loop (tests.test_review_fixes.Finding4HeldoutGuard.test_case_variant_path_is_refused_to_loop) ... ok
+test_loop_reads_only_its_allow_list (tests.test_review_fixes.Finding4HeldoutGuard.test_loop_reads_only_its_allow_list) ... ok
+test_summary_fields_are_fingerprinted (tests.test_review_fixes.Finding5FingerprintCoversDisplay.test_summary_fields_are_fingerprinted) ... ok
+test_unbalanced_parentheses_and_block_comments_are_rejected (tests.test_review_fixes.Finding6ExpressionTemplate.test_unbalanced_parentheses_and_block_comments_are_rejected) ... ok
+test_loop_cannot_read_heldout (tests.test_spec_policy.PolicyTests.test_loop_cannot_read_heldout) ... ok
+test_loop_writes_only_out_and_state (tests.test_spec_policy.PolicyTests.test_loop_writes_only_out_and_state) ... ok
+test_only_export_writes_dbt_project_and_only_approve_writes_approvals (tests.test_spec_policy.PolicyTests.test_only_export_writes_dbt_project_and_only_approve_writes_approvals) ... ok
+test_symlink_out_of_out_is_blocked (tests.test_spec_policy.PolicyTests.test_symlink_out_of_out_is_blocked) ... ok
+test_counts_failing_rows (tests.test_spec_policy.Sandboxed.test_counts_failing_rows) ... ok
+test_external_access_is_off_after_load (tests.test_spec_policy.Sandboxed.test_external_access_is_off_after_load) ... ok
+test_compiled_sql_is_a_single_select (tests.test_spec_policy.Spec.test_compiled_sql_is_a_single_select) ... ok
+test_rejects_sql_smuggled_into_values_and_expr (tests.test_spec_policy.Spec.test_rejects_sql_smuggled_into_values_and_expr) ... ok
+test_rejects_unknown_column_type_and_bad_id (tests.test_spec_policy.Spec.test_rejects_unknown_column_type_and_bad_id) ... ok
+test_valid_specs_normalise_error_if (tests.test_spec_policy.Spec.test_valid_specs_normalise_error_if) ... ok
+
+----------------------------------------------------------------------
+Ran 64 tests in 2.820s
+
+OK

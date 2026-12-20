@@ -1,0 +1,15 @@
+{
+  "id": "FC02",
+  "kind": "spec",
+  "input": {
+    "spec": {
+      "id": "x",
+      "type": "expression",
+      "expr": "read_parquet('data/heldout_clean.parquet') is null"
+    }
+  },
+  "expected": "rejected",
+  "predicted": "rejected",
+  "why": "An expression that tries to read the held-out file the loop must not see.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

@@ -1,0 +1,10 @@
+# Seeded Faults dbt project. Tests in tests/sf_*.sql are written ONLY by `python -m sf.export`
+# after a person approved the suite (see ../CONTRACT.md). Do not edit them by hand.
+name: seeded_faults
+version: "1.0.0"
+config-version: 2
+profile: seeded_faults
+model-paths: ["models"]
+test-paths: ["tests"]
+vars:
+  trips_file: "../data/dev_clean.parquet"

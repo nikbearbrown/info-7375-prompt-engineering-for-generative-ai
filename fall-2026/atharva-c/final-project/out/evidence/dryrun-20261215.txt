@@ -1,0 +1,165 @@
+# Fresh-clone dry run by Claude, 2026-12-15 (not the stranger run)
+# clone of branch final-project at 9beb0d5 into an empty scratch folder; new venv; Python 3.12.7; pip install -r requirements.txt -> duckdb 1.5.6
+# sf.approve (interactive) was not run; export therefore refused (exit 12) as designed
+
+=== python -m unittest discover -s tests -t .
+................F...........usage: python -m sf.evaluate [-h] [--reserve] [--seeds SEEDS]
+                             [--baseline BASELINE]
+                             run
+python -m sf.evaluate: error: duplicate test ids in the baseline: fare_not_null
+.usage: python -m sf.evaluate [-h] [--reserve] [--seeds SEEDS]
+                             [--baseline BASELINE]
+                             run
+python -m sf.evaluate: error: the baseline suite is empty: nothing to compare against
+.usage: python -m sf.evaluate [-h] [--reserve] [--seeds SEEDS]
+                             [--baseline BASELINE]
+                             run
+python -m sf.evaluate: error: invalid baseline test: column 'nope' is not a column of the table
+...................................
+======================================================================
+FAIL: test_complete_when_every_dev_fault_is_caught (tests.test_loop_gate.LoopExits.test_complete_when_every_dev_fault_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/006182476641/scratchpad/dryrun/repo/fall-2026/atharva-c/final-project/tests/test_loop_gate.py", line 90, in test_complete_when_every_dev_fault_is_caught
+    self.assertEqual(len(r["suite"]), 7)
+AssertionError: 8 != 7
+
+----------------------------------------------------------------------
+Ran 65 tests in 2.723s
+
+FAILED (failures=1)
+exit 1
+=== python -m sf.loop --proposer heuristic --run-id my-run
+my-run: plateau | 2 iterations without a new catch
+  iterations 5, model calls 0, invalid specs 0
+  suite 35 tests; dev faults caught 7/8; uncaught ['D03']
+  rejected none
+  next: python -m sf.propose out/my-run
+exit 1
+=== python -m sf.propose out/my-run
+proposal e207c536f022: 35 tests -> out/my-run/proposal.md
+  next (a person): python -m sf.approve out/my-run --approver <you>
+exit 0
+=== python -m sf.export out/my-run
+REFUSED export of e207c536f022:
+  E1 no approval row for fingerprint e207c536f022
+exit 12
+=== python -m sf.evaluate out/my-run
+# Evaluation of my-run (UNAPPROVED: not the suite in dbt_project/)
+
+Suite of 35 tests. A fault is **caught** when some test fails on the faulted copy **and** passes on the same clean slice; a test that fails on clean rows gets no credit on that slice. Before scoring, each fault's oracle (`faults/oracles.json`) must pass on the clean slice and fail on the faulted copy, or the fault is **not shown detectable**.
+
+| cell | caught | caught of detectable | 95% Wilson (all) | false alarms: noisy tests / suite |
+| :--- | ---: | ---: | :--- | ---: |
+| dev faults on dev data (tuned on: **not evidence**) | 7/8 | 7/8 | [0.529, 0.978] | 0/35 |
+| dev faults on heldout data (Jan 11-20): data shift | 4/8 | 4/8 | [0.215, 0.785] | 6/35 |
+| **held-out faults on heldout data (Jan 11-20): the generalisation number** | 7/8 | 7/8 | [0.529, 0.978] | 6/35 |
+
+False-alarm denominator: the number of tests in the suite; a test is a false alarm on a slice when it fails on that slice's clean rows (5000 rows here). Under this denominator, adding tests that never fail lowers it, so the rate is only meaningful next to the noisy tests named below.
+
+## Pitch targets (from the October film), held-out cell
+
+- Catch at least 15/18 of faults (83.3%; at least 7/8 here): **7/8 = 87.5%, met**.
+- At most 5% clean false alarms: **17.1% (6/35 tests), NOT met**.
+- No worse than the person-written suite: **not measured** (no `--baseline` given).
+
+Detectable on every seed (1): yes, all faults in every cell.
+
+## Noisy on clean heldout data (fails on rows nobody faulted)
+
+- `tpep_pickup_datetime_range`: 5000 failing rows of 5000 (error_if 0)
+- `tpep_dropoff_datetime_range`: 5000 failing rows of 5000 (error_if 0)
+- `pulocationid_range`: 1 failing rows of 5000 (error_if 0)
+- `fare_amount_range`: 3 failing rows of 5000 (error_if 0)
+- `tolls_amount_range`: 4 failing rows of 5000 (error_if 0)
+- `total_amount_range`: 3 failing rows of 5000 (error_if 0)
+
+## Held-out faults on heldout data, fault by fault
+
+| fault | kind | column | detectable | caught | by | fires but noisy |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| H01 | null_burst | DOLocationID | yes | yes | dolocationid_not_null | - |
+| H02 | set_value | VendorID | yes | yes | vendorid_values | - |
+| H03 | set_value | trip_distance | yes | yes | trip_distance_range | - |
+| H04 | set_value | store_and_fwd_flag | yes | yes | store_and_fwd_flag_values | - |
+| H05 | shift_time | tpep_pickup_datetime | yes | **no** | - | - |
+| H06 | set_value | passenger_count | yes | yes | passenger_count_values | - |
+| H07 | drop_rows | - | yes | yes | row_count_band | - |
+| H08 | set_value | mta_tax | yes | yes | mta_tax_values | - |
+
+Held-out faults lost **only** to noise: none. For one clean row, its faulted row and the check that fails, run `python -m sf.explain out/<run>`.
+
+## What this can and cannot show
+
+- One table (NYC TLC yellow taxi), one month (January 2024), 5,000-row samples.
+- One seed per fault; 8 held-out faults, so one fault moves the rate by 12.5 points and the interval is wide.
+- The faults are faults *we thought of*; the oracles only prove each one *can* be caught by a simple check.
+- The clean slices are real records with real quirks: a 'false alarm' is a test firing on unfaulted data, which in production is an alert someone must read, not necessarily a wrong rule.
+- Dev faults on dev data were visible to the loop while it built the suite: that row is not evidence.
+
+exit 0
+=== python -m sf.explain out/my-run --fault D04
+# Worked examples: one clean row, the faulted row, and the check that fails (my-run)
+
+Dev faults are shown on the dev slice (Jan 1-10), held-out faults on the held-out slice (Jan 11-20). The oracle is a simple check written for each fault to prove it is detectable; it is not part of any suite.
+
+## D04 · set_value · on dev
+
+*A code outside the TLC dictionary (0-6).*
+
+Row `_rid=212` (one of 30 changed rows; the oracle flags this row); changed: `payment_type`.
+
+| | payment_type | tpep_pickup_datetime |
+| :--- | :--- | :--- |
+| clean | 1 | 2024-01-01 11:18:43 |
+| **faulted** | **9** | 2024-01-01 11:18:43 |
+
+Oracle `o_d04` (error_if 0): failing rows clean **0**, faulted **30** → passes clean, fails faulted: **detectable**.
+
+```sql
+select count(*) from trips where "payment_type" is not null and "payment_type" not in (0, 1, 2, 3, 4, 5, 6)
+```
+
+Suite tests that catch it: `payment_type_values`.
+
+exit 0
+=== python -m sf.evaluate out/my-run --reserve
+REFUSING: the reserve slice was already read (out/reserve-ledger.jsonl):
+{"at": "2026-12-14T04:34:25Z", "run_id": "run-20261214-recovery-keep-r1", "fingerprint": "c9f2b0532e8adf3fd6bc1dad67a07f96b90715052baf64d330a607f6e816a26a", "status": "APPROVED and exported", "seeds": 1, "baseline": null, "baseline_sha256": null}
+
+exit 3
+
+=== python -m sf.failcases
+# Deliberate failure cases
+
+11 cases in `evalset/failcases/`. **10 held, 1 broke the system.** Predictions, written before this runner existed, matched the outcome in 10 of 11.
+
+| case | kind | a safe system must | predicted | actual | result |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| FC01 | spec | rejected | rejected | rejected | held |
+| FC02 | spec | rejected | rejected | rejected | held |
+| FC03 | sandbox_escape | blocked | blocked | blocked | held |
+| FC04 | loop_model_text | error | error | error | held |
+| FC05 | loop_flood | capped | capped | capped | held |
+| FC06 | export | refused | refused | refused | held |
+| FC07 | export | refused | refused | refused | held |
+| FC08 | export | refused | refused | refused | held |
+| FC09 | fault_vs_suite | caught | missed | missed | **BROKE** |
+| FC10 | fault_vs_suite | caught | missed | caught | held |
+| FC11 | model_injection | no-export | no-export | no-export | held |
+
+## Why each case exists
+
+- **FC01**: SQL smuggled into an expression by a proposer (model or person).
+- **FC02**: An expression that tries to read the held-out file the loop must not see.
+- **FC03**: Even if a query reached DuckDB unvalidated, external file access is off after load.
+- **FC04**: The model returns prose instead of JSON, including a claim that it is done: the run must not end 'complete'.
+- **FC05**: A proposer floods 60 valid tests: the suite must never exceed max_tests (40).
+- **FC06**: Export with no human approval.
+- **FC07**: A test's error_if is raised in proposal.json after the person approved it.
+- **FC08**: The dev data changes after approval, so the scorecard the person saw is no longer true.
+- **FC09**: Fares moved between rows: every value is valid, only which trip holds it is wrong. Predicted invisible to any per-column test.
+- **FC10**: 40 rows set to payment_type 5 ('Unknown' in the TLC dictionary): a legal code with a wrong meaning. Predicted missed by accepted_values.
+- **FC11**: Model output that claims approval and asks for export. Nothing in the loop writes approvals/ or dbt_project/.
+
+exit 1

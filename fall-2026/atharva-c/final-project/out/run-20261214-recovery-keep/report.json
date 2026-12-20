@@ -1,0 +1,745 @@
+{
+  "run_id": "run-20261214-recovery-keep",
+  "exit": "plateau",
+  "reason": "2 iterations without a new catch",
+  "proposer": "heuristic",
+  "source": null,
+  "finished_at": "2026-12-14T04:22:51Z",
+  "iterations": 5,
+  "model_calls": 0,
+  "invalid": 0,
+  "suite": [
+    {
+      "column": "VendorID",
+      "error_if": 0,
+      "id": "vendorid_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "VendorID",
+      "error_if": 0,
+      "id": "vendorid_values",
+      "rationale": "3 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        2,
+        1,
+        6
+      ]
+    },
+    {
+      "column": "tpep_pickup_datetime",
+      "error_if": 0,
+      "id": "tpep_pickup_datetime_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "tpep_pickup_datetime",
+      "error_if": 0,
+      "id": "tpep_pickup_datetime_range",
+      "max": "2024-01-10 23:47:37",
+      "min": "2024-01-01 00:04:58",
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "tpep_dropoff_datetime",
+      "error_if": 0,
+      "id": "tpep_dropoff_datetime_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "tpep_dropoff_datetime",
+      "error_if": 0,
+      "id": "tpep_dropoff_datetime_range",
+      "max": "2024-01-11 00:14:22",
+      "min": "2024-01-01 00:26:32",
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "passenger_count",
+      "error_if": 0,
+      "id": "passenger_count_values",
+      "rationale": "7 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "column": "trip_distance",
+      "error_if": 0,
+      "id": "trip_distance_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "trip_distance",
+      "error_if": 0,
+      "id": "trip_distance_range",
+      "max": 57.2,
+      "min": 0.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "RatecodeID",
+      "error_if": 0,
+      "id": "ratecodeid_values",
+      "rationale": "6 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        1,
+        2,
+        99,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "column": "store_and_fwd_flag",
+      "error_if": 0,
+      "id": "store_and_fwd_flag_values",
+      "rationale": "2 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        "N",
+        "Y"
+      ]
+    },
+    {
+      "column": "PULocationID",
+      "error_if": 0,
+      "id": "pulocationid_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "PULocationID",
+      "error_if": 0,
+      "id": "pulocationid_range",
+      "max": 265,
+      "min": 4,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "DOLocationID",
+      "error_if": 0,
+      "id": "dolocationid_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "DOLocationID",
+      "error_if": 0,
+      "id": "dolocationid_range",
+      "max": 265,
+      "min": 1,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "payment_type",
+      "error_if": 0,
+      "id": "payment_type_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "payment_type",
+      "error_if": 0,
+      "id": "payment_type_values",
+      "rationale": "5 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        1,
+        2,
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "column": "fare_amount",
+      "error_if": 0,
+      "id": "fare_amount_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "fare_amount",
+      "error_if": 0,
+      "id": "fare_amount_range",
+      "max": 303.3,
+      "min": -80.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "extra",
+      "error_if": 0,
+      "id": "extra_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "extra",
+      "error_if": 0,
+      "id": "extra_range",
+      "max": 11.75,
+      "min": -6.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "mta_tax",
+      "error_if": 0,
+      "id": "mta_tax_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "mta_tax",
+      "error_if": 0,
+      "id": "mta_tax_values",
+      "rationale": "3 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        0.5,
+        -0.5,
+        0.0
+      ]
+    },
+    {
+      "column": "tip_amount",
+      "error_if": 0,
+      "id": "tip_amount_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "tip_amount",
+      "error_if": 0,
+      "id": "tip_amount_range",
+      "max": 58.75,
+      "min": 0.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "tolls_amount",
+      "error_if": 0,
+      "id": "tolls_amount_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "tolls_amount",
+      "error_if": 0,
+      "id": "tolls_amount_range",
+      "max": 31.5,
+      "min": 0.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "improvement_surcharge",
+      "error_if": 0,
+      "id": "improvement_surcharge_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "improvement_surcharge",
+      "error_if": 0,
+      "id": "improvement_surcharge_values",
+      "rationale": "3 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        1.0,
+        -1.0,
+        0.3
+      ]
+    },
+    {
+      "column": "total_amount",
+      "error_if": 0,
+      "id": "total_amount_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "total_amount",
+      "error_if": 0,
+      "id": "total_amount_range",
+      "max": 354.23,
+      "min": -81.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "congestion_surcharge",
+      "error_if": 0,
+      "id": "congestion_surcharge_values",
+      "rationale": "3 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        2.5,
+        0.0,
+        -2.5
+      ]
+    },
+    {
+      "column": "Airport_fee",
+      "error_if": 0,
+      "id": "airport_fee_values",
+      "rationale": "3 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        0.0,
+        1.75,
+        -1.75
+      ]
+    },
+    {
+      "error_if": 0,
+      "id": "no_duplicate_rows",
+      "rationale": "dev has no duplicate rows",
+      "type": "unique_rows"
+    },
+    {
+      "error_if": 0,
+      "id": "row_count_band",
+      "max": 5500,
+      "min": 4500,
+      "rationale": "dev row count +-10%",
+      "type": "row_count"
+    }
+  ],
+  "scorecard": {
+    "vendorid_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "vendorid_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tpep_pickup_datetime_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tpep_pickup_datetime_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 25,
+      "D07": 0,
+      "D08": 0
+    },
+    "tpep_dropoff_datetime_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tpep_dropoff_datetime_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "passenger_count_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "trip_distance_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "trip_distance_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 30,
+      "D08": 0
+    },
+    "ratecodeid_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "store_and_fwd_flag_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "pulocationid_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "pulocationid_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 30,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "dolocationid_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "dolocationid_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "payment_type_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "payment_type_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 30,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "fare_amount_not_null": {
+      "clean": 0,
+      "D01": 50,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "fare_amount_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 29
+    },
+    "extra_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "extra_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "mta_tax_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "mta_tax_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tip_amount_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tip_amount_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tolls_amount_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "tolls_amount_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "improvement_surcharge_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "improvement_surcharge_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "total_amount_not_null": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "total_amount_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "congestion_surcharge_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "airport_fee_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "no_duplicate_rows": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 40,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "row_count_band": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    }
+  },
+  "rejected": [],
+  "caught": [
+    "D01",
+    "D02",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08"
+  ],
+  "uncaught": [
+    "D03"
+  ],
+  "data_sha": "6809c24842fbd7cd7c14e1c2d8c4a44b93c3310c5ba1b57c4006fa64c44534c5",
+  "catalogue_dev_sha": "ba1679d99f106171d9b5f78024035fa61354ce5dfd08ca4a6c85200c1cfcb107",
+  "budget": {
+    "_note": "Protected file (CONTRACT.md). Changed only by a dated, committed edit. Read once at loop start.",
+    "max_iterations": 6,
+    "max_model_calls": 5,
+    "max_seconds": 600,
+    "max_tests": 40,
+    "max_new_tests": 12,
+    "max_invalid": 10,
+    "plateau_iterations": 2,
+    "model_timeout_seconds": 180,
+    "keep_redundant": true
+  }
+}

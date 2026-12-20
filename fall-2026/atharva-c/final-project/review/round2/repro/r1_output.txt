@@ -1,0 +1,26 @@
+slice dev rows 5000
+  D01 oracle clean=0 err_if=0 faulted per seed=[50, 50, 50, 50, 50, 50, 50, 50, 50, 50] changed=[50, 50, 50, 50, 50, 50, 50, 50, 50, 50] all_det=True distinct_tables=10
+  D02 oracle clean=0 err_if=0 faulted per seed=[40, 40, 40, 40, 40, 40, 40, 40, 40, 40] changed=[40, 40, 40, 40, 40, 40, 40, 40, 40, 40] all_det=True distinct_tables=10
+  D03 oracle clean=1 err_if=5 faulted per seed=[31, 31, 31, 31, 31, 31, 31, 31, 31, 31] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D04 oracle clean=0 err_if=0 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D05 oracle clean=0 err_if=0 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D06 oracle clean=0 err_if=0 faulted per seed=[25, 25, 25, 25, 25, 25, 25, 25, 25, 25] changed=[25, 25, 25, 25, 25, 25, 25, 25, 25, 25] all_det=True distinct_tables=10
+  D07 oracle clean=0 err_if=0 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D08 oracle clean=0 err_if=0 faulted per seed=[17, 18, 20, 17, 18, 19, 17, 19, 19, 23] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+slice heldout rows 5000
+  D01 oracle clean=0 err_if=0 faulted per seed=[50, 50, 50, 50, 50, 50, 50, 50, 50, 50] changed=[50, 50, 50, 50, 50, 50, 50, 50, 50, 50] all_det=True distinct_tables=10
+  D02 oracle clean=0 err_if=0 faulted per seed=[40, 40, 40, 40, 40, 40, 40, 40, 40, 40] changed=[40, 40, 40, 40, 40, 40, 40, 40, 40, 40] all_det=True distinct_tables=10
+  D03 oracle clean=0 err_if=5 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D04 oracle clean=0 err_if=0 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D05 oracle clean=0 err_if=0 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D06 oracle clean=0 err_if=0 faulted per seed=[25, 25, 25, 25, 25, 25, 25, 25, 25, 25] changed=[25, 25, 25, 25, 25, 25, 25, 25, 25, 25] all_det=True distinct_tables=10
+  D07 oracle clean=0 err_if=0 faulted per seed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  D08 oracle clean=0 err_if=0 faulted per seed=[19, 17, 22, 19, 22, 20, 20, 9, 18, 18] changed=[30, 30, 30, 30, 30, 30, 30, 30, 30, 30] all_det=True distinct_tables=10
+  H01 oracle clean=0 err_if=0 faulted per seed=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20] changed=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20] all_det=True distinct_tables=10
+  H02 oracle clean=0 err_if=0 faulted per seed=[15, 15, 15, 15, 15, 15, 15, 15, 15, 15] changed=[15, 15, 15, 15, 15, 15, 15, 15, 15, 15] all_det=True distinct_tables=10
+  H03 oracle clean=0 err_if=0 faulted per seed=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10] changed=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10] all_det=True distinct_tables=10
+  H04 oracle clean=0 err_if=0 faulted per seed=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20] changed=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20] all_det=True distinct_tables=10
+  H05 oracle clean=0 err_if=0 faulted per seed=[15, 15, 15, 15, 15, 15, 15, 15, 15, 15] changed=[15, 15, 15, 15, 15, 15, 15, 15, 15, 15] all_det=True distinct_tables=10
+  H06 oracle clean=0 err_if=0 faulted per seed=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10] changed=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10] all_det=True distinct_tables=10
+  H07 oracle clean=0 err_if=0 faulted per seed=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1] changed=[2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000] all_det=True distinct_tables=10
+  H08 oracle clean=0 err_if=0 faulted per seed=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20] changed=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20] all_det=True distinct_tables=10

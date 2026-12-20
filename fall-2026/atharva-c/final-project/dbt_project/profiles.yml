@@ -1,0 +1,7 @@
+seeded_faults:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ":memory:"
+      threads: 1

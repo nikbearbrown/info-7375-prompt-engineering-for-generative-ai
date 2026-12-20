@@ -1,0 +1,13 @@
+Independence of worker A (rules-v1.2: title+location+text) and worker B (title-loc-v1: title+location only)
+Day 1 notes v2 (SEEDED Nov 23 data) vs 90 hand labels (JS3 dev 45 + heldout 45)
+  A: tp 11 fp 4 fn 0 tn 75  errors 4
+  B: tp 5 fp 10 fn 6 tn 69  errors 16
+  errors made by both: 4;  only A: 0;  only B: 12
+  if errors were independent, expected both-wrong ≈ 0.7 of 90; observed 4
+  P(A wrong | B wrong) = 4/16   vs   P(A wrong) = 4/90
+    both wrong: robinhood:7263592  my label reject  A keep True  B keep True  | Software Engineer, Backend
+    both wrong: robinhood:8258305  my label reject  A keep True  B keep True  | Software Engineer, Web3 Backend
+    both wrong: robinhood:8385931  my label reject  A keep True  B keep True  | Software Engineer, Backend - Government Products
+    both wrong: wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e  my label reject  A keep True  B keep True  | iOS Engineer
+  A and B agree on 78/90 labeled postings
+Day 2 live (notes v4, 399 postings): A keeps 16, B keeps 17, both keep 10, agree on 386/399

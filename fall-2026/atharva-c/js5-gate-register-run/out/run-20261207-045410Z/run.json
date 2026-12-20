@@ -1,0 +1,141 @@
+{
+  "run_id": "run-20261207-045410Z",
+  "prev_raw_dir": "out/run-20261130-044309Z",
+  "prev_ok": [
+    "affirm",
+    "robinhood",
+    "wealthfront"
+  ],
+  "ok_boards": [
+    "affirm",
+    "robinhood",
+    "wealthfront"
+  ],
+  "exit": "finished",
+  "log": [
+    {
+      "step": "S0 load",
+      "at": "04:54:10",
+      "boards": 3
+    },
+    {
+      "edge": "S0->S1,S2,S5,S6 config",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S1 recall",
+      "at": "04:54:10",
+      "base_version": 2,
+      "stored_version": 2,
+      "remembered": 422,
+      "as_of": null
+    },
+    {
+      "edge": "S1->S4,S5,S7,S8,S9 memory",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S2 collect",
+      "at": "04:54:12",
+      "exit": "finished",
+      "used": {
+        "boards": 3,
+        "requests": 3,
+        "seconds": 1.8
+      }
+    },
+    {
+      "edge": "S2->S3,S4,S7,S8 raw/report/trace",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S3 parse",
+      "at": "04:54:12",
+      "postings": 422
+    },
+    {
+      "edge": "S3->S4,S6,S7,S9 postings",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S4 diff",
+      "at": "04:54:12",
+      "new": 55,
+      "relisted": 1,
+      "still_listed": 366,
+      "not_listed": 33,
+      "unobserved": 0
+    },
+    {
+      "edge": "S4->S5,S7,S9 diff",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S5 liveness",
+      "at": "04:54:25",
+      "targets": 20,
+      "checked": 20,
+      "not_checked": 0
+    },
+    {
+      "edge": "S5->S7,S8,S9 liveness",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S6 workers",
+      "at": "04:54:25",
+      "A": {
+        "version": 7,
+        "rejected": 0,
+        "count": 422
+      },
+      "B": {
+        "version": 8,
+        "rejected": 0,
+        "count": 422
+      },
+      "notes_version": 8
+    },
+    {
+      "edge": "S6->S7,S9 notes",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S7 claims",
+      "at": "04:54:25",
+      "claims": 151
+    },
+    {
+      "edge": "S7->S8 claims",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S8 verify",
+      "at": "04:54:25",
+      "status": "WITHHELD",
+      "fails": 2
+    },
+    {
+      "edge": "S8->S9 verdict",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S9 commit",
+      "at": "04:54:25",
+      "version": 3
+    }
+  ],
+  "summary": "WITHHELD",
+  "seeded": false,
+  "captured_at": "2026-12-07T04:54:10Z",
+  "base_version": 2
+}

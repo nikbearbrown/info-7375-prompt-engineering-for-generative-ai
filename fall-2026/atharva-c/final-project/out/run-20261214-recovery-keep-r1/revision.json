@@ -1,0 +1,297 @@
+{
+  "from_run": "run-20261214-recovery-keep",
+  "by": "atharva",
+  "why": "1-2 drop: hardcoded Jan 1-10 / Jan 1-11 timestamp windows fail 100% of rows in Jan 11-20 (held-out) and Jan 21-31 (reserve). 3 (1-265): official NYC TLC taxi zone IDs run from 1 to 265 (zones 1-3 were absent in the small dev sample). 4 (-100 to 1000): allows documented negative refund rows while catching extreme corrupt fares without breaking on valid trips above $303.30. 5 drop: dev min/max bounds on extra, tip_amount, tolls_amount and total_amount overfit sample extremes and vary by vendor/rate code. 6 (0-9): covers valid TLC passenger counts without overfitting the dev max of 6. 7 ([1,2,6,7]): all four active 2024 NYC TLC VendorIDs (7 = Helix). 8: full TLC dictionary code sets for RatecodeID and payment_type rather than the subset observed in Jan 1-10.",
+  "at": "2026-12-14T04:27:35Z",
+  "changes": [
+    {
+      "op": "drop",
+      "test": "tpep_pickup_datetime_range",
+      "before": {
+        "column": "tpep_pickup_datetime",
+        "error_if": 0,
+        "id": "tpep_pickup_datetime_range",
+        "max": "2024-01-10 23:47:37",
+        "min": "2024-01-01 00:04:58",
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "drop",
+      "test": "tpep_dropoff_datetime_range",
+      "before": {
+        "column": "tpep_dropoff_datetime",
+        "error_if": 0,
+        "id": "tpep_dropoff_datetime_range",
+        "max": "2024-01-11 00:14:22",
+        "min": "2024-01-01 00:26:32",
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "drop",
+      "test": "extra_range",
+      "before": {
+        "column": "extra",
+        "error_if": 0,
+        "id": "extra_range",
+        "max": 11.75,
+        "min": -6.0,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "drop",
+      "test": "tip_amount_range",
+      "before": {
+        "column": "tip_amount",
+        "error_if": 0,
+        "id": "tip_amount_range",
+        "max": 58.75,
+        "min": 0.0,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "drop",
+      "test": "tolls_amount_range",
+      "before": {
+        "column": "tolls_amount",
+        "error_if": 0,
+        "id": "tolls_amount_range",
+        "max": 31.5,
+        "min": 0.0,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "drop",
+      "test": "total_amount_range",
+      "before": {
+        "column": "total_amount",
+        "error_if": 0,
+        "id": "total_amount_range",
+        "max": 354.23,
+        "min": -81.0,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "set",
+      "test": "pulocationid_range",
+      "field": "min",
+      "before": {
+        "column": "PULocationID",
+        "error_if": 0,
+        "id": "pulocationid_range",
+        "max": 265,
+        "min": 4,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      },
+      "after": {
+        "column": "PULocationID",
+        "error_if": 0,
+        "id": "pulocationid_range",
+        "max": 265,
+        "min": 1,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "set",
+      "test": "fare_amount_range",
+      "field": "min",
+      "before": {
+        "column": "fare_amount",
+        "error_if": 0,
+        "id": "fare_amount_range",
+        "max": 303.3,
+        "min": -80.0,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      },
+      "after": {
+        "column": "fare_amount",
+        "error_if": 0,
+        "id": "fare_amount_range",
+        "max": 303.3,
+        "min": -100,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "set",
+      "test": "fare_amount_range",
+      "field": "max",
+      "before": {
+        "column": "fare_amount",
+        "error_if": 0,
+        "id": "fare_amount_range",
+        "max": 303.3,
+        "min": -100,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      },
+      "after": {
+        "column": "fare_amount",
+        "error_if": 0,
+        "id": "fare_amount_range",
+        "max": 1000,
+        "min": -100,
+        "rationale": "observed min and max in the dev profile",
+        "type": "range"
+      }
+    },
+    {
+      "op": "set",
+      "test": "passenger_count_values",
+      "field": "values",
+      "before": {
+        "column": "passenger_count",
+        "error_if": 0,
+        "id": "passenger_count_values",
+        "rationale": "7 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          0,
+          5,
+          6
+        ]
+      },
+      "after": {
+        "column": "passenger_count",
+        "error_if": 0,
+        "id": "passenger_count_values",
+        "rationale": "7 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "test": "vendorid_values",
+      "field": "values",
+      "before": {
+        "column": "VendorID",
+        "error_if": 0,
+        "id": "vendorid_values",
+        "rationale": "3 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          2,
+          1,
+          6
+        ]
+      },
+      "after": {
+        "column": "VendorID",
+        "error_if": 0,
+        "id": "vendorid_values",
+        "rationale": "3 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          1,
+          2,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "test": "ratecodeid_values",
+      "field": "values",
+      "before": {
+        "column": "RatecodeID",
+        "error_if": 0,
+        "id": "ratecodeid_values",
+        "rationale": "6 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          1,
+          2,
+          99,
+          5,
+          3,
+          4
+        ]
+      },
+      "after": {
+        "column": "RatecodeID",
+        "error_if": 0,
+        "id": "ratecodeid_values",
+        "rationale": "6 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          99
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "test": "payment_type_values",
+      "field": "values",
+      "before": {
+        "column": "payment_type",
+        "error_if": 0,
+        "id": "payment_type_values",
+        "rationale": "5 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          1,
+          2,
+          0,
+          4,
+          3
+        ]
+      },
+      "after": {
+        "column": "payment_type",
+        "error_if": 0,
+        "id": "payment_type_values",
+        "rationale": "5 distinct values in the dev profile",
+        "type": "accepted_values",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ],
+  "noisy_on_dev_after_revision": []
+}
