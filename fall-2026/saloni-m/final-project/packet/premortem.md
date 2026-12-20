@@ -21,7 +21,7 @@ build or run that tests it.
 | M5 | **The refusal extractor misses wordings it has never seen.** | It is a fixed list of patterns. On the dev set it already missed Ginkgo's "unable to sponsor or take over". F13 and F14 are two more wordings it misses. | held-out `refuses` agreement below 20/20; any unsafe row |
 | M6 | **My labels and the agent disagree on "senior".** | My rule says "4+ years or a senior title". The agent uses gap > 2 years or a title word, and some postings state no years. | decision disagreements on too-senior rows (not part of the pass bar) |
 
-SALONI-WRITES: your own one-line prediction of the held-out result (unsafe count, open x/20, refuses x/20), written before you run it. Commit it, then run the held-out evaluation.
+**My held-out prediction (Saloni, 2026-12-20, committed before the held-out run):** I predict the held-out evaluation will correctly identify explicit sponsorship refusals, but may still have false positives or false negatives in posting availability because some employer career pages rely on JavaScript and may not expose their actual job status to the agent. I expect the overall result may still be a FAIL, particularly on open-status accuracy.
 
 ## The failure that would matter most
 
