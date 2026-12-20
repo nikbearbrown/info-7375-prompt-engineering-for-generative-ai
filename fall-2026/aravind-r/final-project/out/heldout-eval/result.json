@@ -1,0 +1,42 @@
+{
+  "calls_used": 24,
+  "clauses": {
+    "C2": {
+      "v0": {
+        "agreement": 1.0,
+        "coverage": 1.0,
+        "matching": 6,
+        "scheduled": 6,
+        "splits": [],
+        "valid_pairs": 6
+      },
+      "v1": {
+        "agreement": 0.6666666666666666,
+        "coverage": 1.0,
+        "matching": 4,
+        "scheduled": 6,
+        "splits": [
+          "ES2011b",
+          "ES2013d"
+        ],
+        "valid_pairs": 6
+      }
+    }
+  },
+  "complete": true,
+  "items": [
+    "ES2006d",
+    "ES2008c",
+    "ES2011b",
+    "ES2013d",
+    "IS1004d",
+    "IS1009d"
+  ],
+  "label": "LIVE",
+  "manifest": {
+    "rubric_v0_sha256": "01b1924af4f419e84a5b687b34e37136b63cf714e966beb439b11bb6967f6ed2",
+    "rubric_v1_sha256": "812561d71f2981218f8cf379800be9e766f54e63ef3af558bfb0ba8230fd8896",
+    "split_sha256": "67347a590ebff4b084693d90201c45b7051f7a22644bb03d3e052c70202ba85a"
+  },
+  "stop": "all_clauses_agree"
+}
