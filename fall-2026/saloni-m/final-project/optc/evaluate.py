@@ -65,7 +65,9 @@ def load_labels(split: str) -> dict:
         for r in csv.DictReader(f):
             if r["split"] != split:
                 continue
-            r = {k: (v or "").strip().lower() if k in ("open", "refuses_sponsorship", "decision") else v for k, v in r.items()}
+            # normalise spelling only ("network_first" == "network first"); the label itself is never changed
+            r = {k: (v or "").strip().lower().replace("_", " ") if k in ("open", "refuses_sponsorship", "decision") else v
+                 for k, v in r.items()}
             missing = [k for k in ("open", "refuses_sponsorship", "decision") if not r[k]]
             if missing:
                 raise SystemExit(f"labels incomplete for {r['uid']}: {missing} (eval/labels.csv)")
