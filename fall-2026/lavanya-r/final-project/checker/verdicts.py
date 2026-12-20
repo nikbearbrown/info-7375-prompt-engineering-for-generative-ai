@@ -87,8 +87,13 @@ def parse_claude_reply(text: str, step: Step) -> dict:
     except json.JSONDecodeError as e:
         raise ContractError(f"reply is not valid JSON: {e}") from None
     keys = {"verdict", "readme_line", "quote", "reason"}
-    if set(obj) != keys:
-        raise ContractError(f"reply fields must be exactly {sorted(keys)}, got {sorted(obj)}")
+    if not isinstance(obj, dict) or not (set(obj) == keys or set(obj) == keys | {"paths"}):
+        raise ContractError(f"reply fields must be exactly {sorted(keys)} plus optional 'paths', "
+                            f"got {sorted(obj) if isinstance(obj, dict) else type(obj).__name__}")
+    paths = obj.get("paths", [])
+    if not isinstance(paths, list) or not all(isinstance(x, str) for x in paths):
+        raise ContractError("paths must be a list of text")
+    obj["paths"] = paths
     if obj["verdict"] not in ("fail", "blocked"):
         raise ContractError(f"verdict must be fail or blocked, got {obj['verdict']!r}")
     if not isinstance(obj["readme_line"], int) or obj["readme_line"] != step.readme_line:
@@ -98,8 +103,10 @@ def parse_claude_reply(text: str, step: Step) -> dict:
     return obj
 
 
-def decide(step: Step, receipt: Receipt, claude_reply: Optional[dict]) -> Verdict:
-    """Verdict for a step that ran. claude_reply is only needed when the command failed."""
+def decide(step: Step, receipt: Receipt, claude_reply: Optional[dict], files: Optional[dict] = None) -> Verdict:
+    """Verdict for a step that ran. claude_reply is only needed when the command failed.
+    files: the project's file list taken when the step failed (d04 fix,
+    notes/2026-12-19-recovery-and-d04-decisions.md item 3); every path Claude cites must be in it."""
     out = receipt.output
     net = find_network_signal(out)
     ev = {"readme_line": step.readme_line, "command": receipt.command,
@@ -140,6 +147,14 @@ def decide(step: Step, receipt: Receipt, claude_reply: Optional[dict]) -> Verdic
                 and claude_reply["readme_line"] == step.readme_line
                 and receipt.command == step.command)
     ev["citation_verified"] = verified
+    cited = claude_reply.get("paths") or []
+    if cited:
+        listed = set((files or {}).get("paths") or [])
+        missing = [x for x in cited if x not in listed]
+        ev["claude_paths"], ev["paths_verified"] = cited, not missing and files is not None
+        if not ev["paths_verified"]:
+            return Verdict("blocked", "citation failed: cited path(s) not in the project's file list: "
+                           + ", ".join(missing or cited), ev, ran=True, claude_original="fail")
     if not verified:
         return Verdict("blocked", "citation failed: Claude's quote, line or command does not match the receipt",
                        ev, ran=True, claude_original="fail")

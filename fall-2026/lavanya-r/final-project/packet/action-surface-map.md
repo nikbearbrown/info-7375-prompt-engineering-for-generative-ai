@@ -1,6 +1,6 @@
 # Action-surface map
 
-> **DRAFT by Claude, 2026-12-17**, from the code at commit `318041a2`. Lavanya R checks it.
+> **DRAFT by Claude, 2026-12-17, updated 2026-12-20** to the code that ran on 2026-12-20. Lavanya R checks it.
 > Capability means what the code can do; authority means who or what has to allow it first.
 
 | Action | Kind | Capability (where in code) | Authority needed | Reversible? |
@@ -11,11 +11,13 @@
 | Create a container, copy the fixture in | write (sandbox) | `checker/sandbox.py` `Sandbox`, `copy_in` | **an approval** that matches what is on disk now (`check_before_run`, `check_fixture_before_run`) | yes: the container is deleted at the end |
 | Run each README command inside the container | write (sandbox) | `checker/loop.py` `run_loop` → `Sandbox.run` | the same approval; one run per approval; preflight refuses `sudo`, `su`, DBeaver, `aws configure`, `docker`, `systemctl` and literal `<placeholders>` (`checker/verdicts.py`) | yes: nothing leaves the container |
 | Start the local package index and its internal network | write (sandbox) | `checker/services.py` `LocalIndex` | only for fixtures whose environment on the approved screen says index-up or index-down | yes: removed afterwards |
-| Send a failed step's receipt to Claude for judging | **send (external)** | `checker/loop.py` `judge_with_retry` | inside an approved run; counted in the 40-call budget | no |
-| Override Claude's verdict | decide | `checker/verdicts.py` `decide`: quote must appear in the receipt; a network signal turns "fail" into blocked | code, always; Claude's original verdict is kept | n/a |
+| List the project's files when a step fails | read (sandbox) | `checker/sandbox.py` `list_files` (names only, at most 200) | inside an approved run; shown on the gate screen since 2026-12-19 | n/a |
+| Send a failed step's receipt, nearby README lines, working directory and file names to Claude for judging | **send (external)** | `checker/loop.py` `judge_with_retry` | inside an approved run; listed under permissions on the gate screen; counted in the 40-call budget | no |
+| Override Claude's verdict | decide | `checker/verdicts.py` `decide`: quote must appear in the receipt; every cited file must be in the list; a network signal turns "fail" into blocked | code, always; Claude's original verdict is kept | n/a |
 | Write receipts, report, trace | write (local) | `checker/report.py`, `cmd_run`, `cmd_run_batch` | inside an approved run | yes (delete the folder) |
 | Run the baseline | write (sandbox) | `checker/baseline.py` | **no gate**: runs only fixtures named in a manifest in this repo, same sandbox limits | yes |
-| Add a phrase to a signal list | change behaviour | `checker/signals.py` `ADDITIONS` | Lavanya R reviews and approves each phrase (planned for the controlled failure) | yes (remove it) |
+| Add a phrase to a signal list | change behaviour | `checker/signals.py` `ADDITIONS` | Lavanya R reviews and approves each phrase; used once, 2026-12-19, for three phrases ([decision](../notes/2026-12-19-recovery-and-d04-decisions.md)) | yes (remove it) |
+| Replay a saved receipt with a stand-in reply | decide (offline) | `checker/replay.py`: no Docker, no Claude; output labelled SEEDED | none: reads saved files only | yes |
 
 ## What it can never do
 

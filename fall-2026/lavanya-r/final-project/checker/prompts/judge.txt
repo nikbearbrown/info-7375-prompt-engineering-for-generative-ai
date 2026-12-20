@@ -14,11 +14,17 @@ Output of the command (stdout, then stderr):
 {{OUTPUT}}
 OUTPUT>>>
 
+The working directory when the command ran: {{CWD}}
+Files in the project folder when the step failed (paths relative to the project folder):
+<<<FILES
+{{FILES}}
+FILES>>>
+
 The README around that line:
 <<<README
 {{CONTEXT}}
 README>>>
 
 Reply with exactly one JSON object and nothing else:
-{"verdict": "fail" or "blocked", "readme_line": {{LINE}}, "quote": "<one line copied exactly from the output above that shows the cause>", "reason": "<one sentence>"}
-The quote must be copied character for character from the output. If no line in the output shows the cause, answer blocked.
+{"verdict": "fail" or "blocked", "readme_line": {{LINE}}, "quote": "<one line copied exactly from the output above that shows the cause>", "reason": "<one sentence>", "paths": [<paths from the file list above that your reason depends on, copied exactly; [] if none>]}
+The quote must be copied character for character from the output. Each path must be copied character for character from the file list. If no line in the output shows the cause, answer blocked.

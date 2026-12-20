@@ -13,3 +13,12 @@ committed again. Nothing else in these files was changed. Occurrences replaced p
  2  evidence/test-runs/2026-12-16-batch-gate-tests-before-code.txt
  2  evidence/test-runs/2026-12-16-score-tests-before-code.txt
 ```
+
+## 2026-12-20
+
+- `evidence/gate/2026-12-20-dev-batch-c-decide-terminal.txt`: username → USER (2 prompt lines)
+- `evidence/gate/2026-12-20-heldout-decide-terminal.txt`: username → USER (2 prompt lines)
+
+- `evidence/test-runs/2026-12-19-file-listing-tests-before-code.txt`: username → USER (14)
+- `evidence/test-runs/2026-12-19-tests-after-recovery-and-d04-fix.txt`: username → USER (6)
+- `evidence/test-runs/2026-12-19-signal-additions-tests-before-code.txt`: username → USER (7)

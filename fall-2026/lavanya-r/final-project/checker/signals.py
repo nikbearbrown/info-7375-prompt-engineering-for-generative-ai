@@ -11,8 +11,17 @@ from typing import Optional
 WARNING_SIGNALS = ["WARNING", "npm WARN", "deprecated", "EBADENGINE"]
 NETWORK_SIGNALS = ["ENOTFOUND", "EAI_AGAIN", "ETIMEDOUT", "ECONNREFUSED", "HTTP 503"]
 
-# (signal, list, date approved, fixture output that showed the need)
-ADDITIONS: list = []
+# (signal, "network" or "warning", date approved, reason with the receipt that showed the need)
+ADDITIONS: list = [
+    ("Temporary failure in name resolution", "network", "2026-12-19",
+     "pip's DNS failure text in the real f16 outage receipt (out/dev-2026-12-19-b/f16-greeter-a); "
+     "the original list matched nothing in it (controlled failure, notes/2026-12-19-recovery-and-d04-decisions.md)"),
+    ("Failed to establish a new connection", "network", "2026-12-19",
+     "pip/urllib3 connection failure text in the same f16 receipt"),
+    ("DeprecationWarning", "warning", "2026-12-19",
+     "Python's joined-word warning in the d05 output (out/dev-2026-12-19-b/d05-formatter); "
+     "the whole-signal rule does not match it with 'deprecated' or 'WARNING'"),
+]
 
 
 def _pattern(signal: str) -> re.Pattern:
@@ -27,9 +36,17 @@ def _find(text: str, signals: list) -> Optional[str]:
     return None
 
 
+def warning_signals() -> list:
+    return WARNING_SIGNALS + [a[0] for a in ADDITIONS if a[1] == "warning"]
+
+
+def network_signals() -> list:
+    return NETWORK_SIGNALS + [a[0] for a in ADDITIONS if a[1] == "network"]
+
+
 def find_warning_signal(text: str) -> Optional[str]:
-    return _find(text, WARNING_SIGNALS)
+    return _find(text, warning_signals())
 
 
 def find_network_signal(text: str) -> Optional[str]:
-    return _find(text, NETWORK_SIGNALS)
+    return _find(text, network_signals())

@@ -1,7 +1,7 @@
 # Sources
 
-> **DRAFT by Claude, 2026-12-17.** Lavanya R checks every line, especially "What Lavanya R wrote",
-> and adds anything missing. Updated as the project continues.
+> **DRAFT by Claude, 2026-12-17, updated 2026-12-20.** Lavanya R checks every line, especially "What Lavanya R wrote",
+> and adds anything missing.
 
 ## What was used
 
@@ -25,7 +25,12 @@ All saved unchanged, with dates, in [`notes/`](notes/):
 - the loop budget and stop rules, and the gate rules (what the approver sees, the three choices, expiry)
 - the fixture table, expected verdicts, scoring targets, the batch-gate rule, and the plan for the pip signals (2026-12-15)
 - the gate decision on the smoke run, typed by Lavanya R in their own terminal (2026-12-15)
-- **[Lavanya R adds]** later decisions, the packet sections in Lavanya R's own words, FRICTIONAL.md
+- the answer-key decisions: row 17, flag lines, false alarms, rows 3/13, approval scope, redaction (2026-12-19)
+- refusing the first dev gate screen, and the rule that prerequisites are not steps (2026-12-19)
+- the controlled-failure method, approval of the three signal phrases, and the d04 file-list fix (2026-12-19)
+- the cited-path rule, the tuning freeze, and the audit predictions, written before the reviewer ran (2026-12-20)
+- every gate approval, typed in Lavanya R's own terminal (2026-12-15, 12-19, 12-20 ×2)
+- **[Lavanya R adds]** the packet sections in Lavanya R's own words, FRICTIONAL.md entries, STRANGER-RUN.md, the demo narration
 
 ## What Claude contributed (Claude Code, model Claude Opus 5.5, 2026-12-13 onward)
 
@@ -39,6 +44,13 @@ All saved unchanged, with dates, in [`notes/`](notes/):
 - Checking Lavanya R's drafts for gaps and conflicts (questions only, no answer text), the fixture review
   sheet, the answer-key template (Lavanya R's rows copied in, Lavanya R's decisions left blank), the README
   skeleton, and first drafts of data-boundary, action-surface map, gates and artifact.
+
+- After 2026-12-17: the seeded replay tool (`checker/replay.py`), the file-list check, the signal
+  additions code, the batch runs and scoring, [eval/RESULTS.md](eval/RESULTS.md), first drafts of
+  plan and evidence, the FRICTIONAL facts table, the demo shot list, and the templates (headings and
+  questions only) for the sections Lavanya R writes.
+- The reviewer in the audit note was a separate Claude Code subagent (same model), given read-only access
+  to this folder and not shown Lavanya R's predictions (2026-12-20).
 
 ## Claude responses shown in this project
 

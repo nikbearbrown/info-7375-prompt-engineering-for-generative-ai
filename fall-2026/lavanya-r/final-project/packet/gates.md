@@ -3,7 +3,7 @@
 > **DRAFT by Claude, 2026-12-17**, from Lavanya R's gate rules
 > ([notes/2026-12-15-loop-and-gate-rules.md](../notes/2026-12-15-loop-and-gate-rules.md), items 4–6, and
 > [notes/2026-12-15-fixture-plan-v1.md](../notes/2026-12-15-fixture-plan-v1.md), section 2) and the code at
-> commit `318041a2`. Lavanya R checks it.
+> commit `318041a2`; updated 2026-12-20 to what was used. Lavanya R checks it.
 
 ## Gate 1: run approval (one README)
 
@@ -31,13 +31,16 @@
 - A fixture that changed since approval needs a fresh approval.
   Only the changed fixture is blocked; the others stay approved while they and their settings remain identical
   (Lavanya R's decision 6a, [notes/2026-12-19-answer-key-decisions.md](../notes/2026-12-19-answer-key-decisions.md)).
-- Tests: [`tests/test_batch_gate.py`](../tests/test_batch_gate.py). Not yet used on a real batch.
+- Tests: [`tests/test_batch_gate.py`](../tests/test_batch_gate.py).
+- **Used:** 2026-12-19, first dev screen (`80db0a4a`) refused in writing ([refused](../out/dev-2026-12-19/REFUSED.md)); `24a2fa2b` approved and run; 2026-12-20, `67187aee` (dev rerun) and `0d736e53` (held-out, run once) approved and run ([transcripts](../evidence/gate/)).
+- The screen lists what Claude is sent when a step fails (output, nearby README lines, working directory, file names), so adding that flow on 2026-12-19 changed every fingerprint and needed new approvals.
 
 ## Gate 3: signal-list changes
 
 Adding a phrase to a warning or network list changes verdicts, so each addition needs Lavanya R's
-review and approval, recorded with the reason. Planned for the controlled failure
-([premortem draft](../notes/2026-12-14-rules-and-premortem-draft1.md)). Not yet used.
+review and approval, recorded with the reason. Used once, 2026-12-19, after the controlled failure: three phrases approved
+([decision](../notes/2026-12-19-recovery-and-d04-decisions.md), item 2), recorded in `ADDITIONS` in [`checker/signals.py`](../checker/signals.py).
+Tuning was frozen on 2026-12-20 before the held-out run ([freeze](../notes/2026-12-20-path-rule-freeze-audit-predictions.md), item 2).
 
 ## What is not gated
 

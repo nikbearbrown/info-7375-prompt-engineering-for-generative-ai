@@ -19,7 +19,9 @@ from .verdicts import preflight
 CHOICES = ("approve", "refuse", "defer")
 SANDBOX_RULES = ["no host folders mounted (the fixture is copied in)",
                  "no host environment variables passed in",
-                 "container deleted when the run ends"]
+                 "container deleted when the run ends",
+                 "when a step fails, Claude is sent its output, the README lines around it, the "
+                 "working directory and the project's file paths (up to 200; names only, no contents)"]
 
 
 class GateError(RuntimeError):

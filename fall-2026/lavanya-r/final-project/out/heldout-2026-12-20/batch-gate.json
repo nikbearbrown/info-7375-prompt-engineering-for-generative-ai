@@ -1,0 +1,504 @@
+{
+  "batch": {
+    "batch": "heldout",
+    "fixtures": [
+      {
+        "name": "h06-settings-reader",
+        "fixture": "fixtures/heldout/h06-settings-reader",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h06-settings-reader/README.md",
+          "readme_sha256": "441b1340696f3fdd546234f2b49c43903308ca429e8e9ff6d32ac5b587482f7d",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 12,
+              "text": "python reader.py",
+              "command": "python reader.py",
+              "promised_output": "Theme: dark",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "8350be6ce7b1d14e8a750c62ce2d365b65c5229599a500e186f8d9c883c82b8b"
+      },
+      {
+        "name": "h07-task-app",
+        "fixture": "fixtures/heldout/h07-task-app",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h07-task-app/README.md",
+          "readme_sha256": "8f8065d258f0ecefc53775a7adbe8fc9d0dddf66e30f49932a496c84df5ca998",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 8,
+              "text": "git clone <repository-url>",
+              "command": "git clone <repository-url>",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "fail",
+                "reason": "the README leaves a literal placeholder where a real value is needed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 9,
+              "text": "cd task-app",
+              "command": "cd task-app",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            },
+            {
+              "id": 3,
+              "readme_line": 15,
+              "text": "python tasks.py",
+              "command": "python tasks.py",
+              "promised_output": "2 tasks open",
+              "independent": false,
+              "depends_on": 2,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "985d086d951bb9dc53979a0ead784c688d130561883a16c222fae58619259ef0"
+      },
+      {
+        "name": "h08-greeting-app",
+        "fixture": "fixtures/heldout/h08-greeting-app",
+        "environment": "index-up",
+        "packet": {
+          "readme_path": "fixtures/heldout/h08-greeting-app/README.md",
+          "readme_sha256": "7d2cf60130de64778cd5aa846585d2952b62ab6888768d1e2b4e24db5f5d94d3",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 12,
+              "text": "python app.py",
+              "command": "python app.py",
+              "promised_output": "Hello, Ari!",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "index-up",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "f9323a3f71a0423c42aa7da6b5cf1317169779fa86aeccb923c3d5b636968305"
+      },
+      {
+        "name": "h09-timer",
+        "fixture": "fixtures/heldout/h09-timer",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h09-timer/README.md",
+          "readme_sha256": "f62dcc8f2d09b8c3c61af39bd58b90cae9c9da98a0c2adc62841cb8050d2127a",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 12,
+              "text": "python start.py 3",
+              "command": "python start.py 3",
+              "promised_output": "It counts `3 2 1` and finishes with `done`.",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "7131bb0fe6e0512b4cfc71bb4805c2da1f7fdc3425a0ac13dce6b11755ba6f8e"
+      },
+      {
+        "name": "h10-typed-app",
+        "fixture": "fixtures/heldout/h10-typed-app",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h10-typed-app/README.md",
+          "readme_sha256": "dd68b636927cedc850ecf99d58f0f00acbb82740b0e61bc855ccc72862db7131",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 8,
+              "text": "python app.py",
+              "command": "python app.py",
+              "promised_output": "Hi Kai",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "f7897804d8f1521712c3ac8b5a773d0a4571f4b3519c278a9b3f36d97c5dd6fd"
+      },
+      {
+        "name": "h11-adder",
+        "fixture": "fixtures/heldout/h11-adder",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h11-adder/README.md",
+          "readme_sha256": "510572b86ea8cf6d353b5a1bf09e2e3f0359771442a6d8c7952dd892155b69d7",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 12,
+              "text": "python add.py 2 3",
+              "command": "python add.py 2 3",
+              "promised_output": "5",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "d0290ae2d81df3d282917b236aaa0c4e4974d58725a3d8a43d92aceda120eced"
+      },
+      {
+        "name": "h12-text-counter",
+        "fixture": "fixtures/heldout/h12-text-counter",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h12-text-counter/README.md",
+          "readme_sha256": "28207e26761c38dee4d04b0a7cae701b1af560233cffb42ff377c93a1e4e73cc",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 12,
+              "text": "python counter.py",
+              "command": "python counter.py",
+              "promised_output": "12 words",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "05e331419f9eaeaccebc1ae2097d394a0201ee0b3a01c519990fa1783d429636"
+      },
+      {
+        "name": "h13-greetlib-app",
+        "fixture": "fixtures/heldout/h13-greetlib-app",
+        "environment": "index-up",
+        "packet": {
+          "readme_path": "fixtures/heldout/h13-greetlib-app/README.md",
+          "readme_sha256": "b0f237773f5830c6355cf12aa7d83004fc87bd6861c489721bac077725239b6e",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 13,
+              "text": "pip install greetlib",
+              "command": "pip install greetlib",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            },
+            {
+              "id": 2,
+              "readme_line": 14,
+              "text": "python app.py",
+              "command": "python app.py",
+              "promised_output": "Hello, Lee!",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "index-up",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "1c8da8fb21b9fd21f23993f9235f16bdac5324758c63fffdeca83cc627dee750"
+      },
+      {
+        "name": "h14-config-reader",
+        "fixture": "fixtures/heldout/h14-config-reader",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h14-config-reader/README.md",
+          "readme_sha256": "6445f133e15ae3d4973471610afea3af452b16c0413bce5cf30bad09322952b9",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 11,
+              "text": "Copy the example config first:",
+              "command": "cp config.example.json config.json",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            },
+            {
+              "id": 2,
+              "readme_line": 20,
+              "text": "python reader.py",
+              "command": "python reader.py",
+              "promised_output": "Port: 8080",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "3fc0c4983ff380d5f35d28f5b6072cff256ca006abbbb3a8382fb9be5dc1ac56"
+      },
+      {
+        "name": "h15-date-formatter",
+        "fixture": "fixtures/heldout/h15-date-formatter",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/heldout/h15-date-formatter/README.md",
+          "readme_sha256": "5321edeec50f9a12cb4201b42cd3fd811932dbfd9f0350bd83762e164982176f",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 12,
+              "text": "python dates.py 2026-01-05",
+              "command": "python dates.py 2026-01-05",
+              "promised_output": "Monday, 5 January 2026",
+              "independent": false,
+              "depends_on": null,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends",
+            "when a step fails, Claude is sent its output, the README lines around it, the working directory and the project's file paths (up to 200; names only, no contents)"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "2fec6e70924d803456286f6346bc88ecfff7ff99cd15e02c4189e8b893bde39c"
+      }
+    ]
+  },
+  "fingerprint": "0d736e53b77aec8a80c639c8b7d364eb78917b35ecda6e6891c76f00634671ec",
+  "manifest": "eval/batches/heldout.json",
+  "extraction": {
+    "h06-settings-reader": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h07-task-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h08-greeting-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h09-timer": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h10-typed-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h11-adder": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h12-text-counter": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h13-greetlib-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h14-config-reader": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "h15-date-formatter": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    }
+  }
+}

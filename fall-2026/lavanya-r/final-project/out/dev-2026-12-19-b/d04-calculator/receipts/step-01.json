@@ -1,0 +1,43 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python calculate.py 2 3",
+    "command": "python calculate.py 2 3",
+    "promised_output": "5",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "blocked",
+    "reason": "Claude judged the cause outside the README or uncertain",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python calculate.py 2 3",
+      "exit_code": 2,
+      "timed_out": false,
+      "claude_quote": "python: can't open file '/work/calculate.py': [Errno 2] No such file or directory",
+      "claude_reason": "The README instruction is complete, and the missing file could come from either the runner's working directory or the repository contents, so the evidence does not confirm a README defect.",
+      "signal": null
+    },
+    "ran": true,
+    "claude_original": "blocked",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python calculate.py 2 3",
+    "readme_line": 12,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "python: can't open file '/work/calculate.py': [Errno 2] No such file or directory\n",
+    "duration_s": 0.05,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"blocked\", \"readme_line\": 12, \"quote\": \"python: can't open file '/work/calculate.py': [Errno 2] No such file or directory\", \"reason\": \"The README instruction is complete, and the missing file could come from either the runner's working directory or the repository contents, so the evidence does not confirm a README defect.\"}",
+      "error": null
+    }
+  ]
+}

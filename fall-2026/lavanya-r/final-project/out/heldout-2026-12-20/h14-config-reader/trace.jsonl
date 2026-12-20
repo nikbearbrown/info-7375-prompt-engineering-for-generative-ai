@@ -1,0 +1,9 @@
+{"event": "observe", "t": 0.25, "step": 1, "readme_line": 11, "command": "cp config.example.json config.json"}
+{"event": "act", "t": 0.25, "step": 1, "command": "cp config.example.json config.json", "timeout_s": 300}
+{"event": "decide", "t": 0.31, "step": 1, "label": "pass", "reason": "exit code 0, promised output present or none promised, no warning signal", "claude_calls": 0}
+{"event": "record", "t": 0.31, "step": 1, "label": "pass"}
+{"event": "observe", "t": 0.31, "step": 2, "readme_line": 20, "command": "python reader.py"}
+{"event": "act", "t": 0.31, "step": 2, "command": "python reader.py", "timeout_s": 300}
+{"event": "decide", "t": 0.39, "step": 2, "label": "pass", "reason": "exit code 0, promised output present or none promised, no warning signal", "claude_calls": 0}
+{"event": "record", "t": 0.39, "step": 2, "label": "pass"}
+{"event": "stop", "t": 0.42, "reason": "all steps done", "claude_calls": 1}

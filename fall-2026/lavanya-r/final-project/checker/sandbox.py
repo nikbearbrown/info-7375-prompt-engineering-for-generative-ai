@@ -89,6 +89,20 @@ class Sandbox:
                               capture_output=True, text=True, timeout=timeout_s,
                               errors="replace")
 
+    MAX_LISTED_FILES = 200
+
+    def list_files(self) -> dict:
+        """The project's files (paths relative to the workdir) and the step's current
+        directory, read inside the container. Used only for failed steps (d04 fix)."""
+        if not self.container_id:
+            raise SandboxError("sandbox is not running")
+        n = self.MAX_LISTED_FILES
+        p = self._exec(f'cat {STATE}/cwd; cd {self.workdir} && '
+                       f'find . -path ./.git -prune -o -type f -print | sed "s|^\\./||" | LC_ALL=C sort | head -n {n + 1}', 60)
+        lines = [l for l in p.stdout.splitlines() if l.strip()]
+        cwd, paths = (lines[0] if lines else self.workdir), lines[1:]
+        return {"cwd": cwd, "paths": paths[:n], "truncated": len(paths) > n}
+
     def run(self, command: str, readme_line: Optional[int] = None,
             timeout_s: float = DEFAULT_TIMEOUT_S) -> Receipt:
         if not self.container_id:

@@ -1,0 +1,36 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python counter.py",
+    "command": "python counter.py",
+    "promised_output": "12 words",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python counter.py",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python counter.py",
+    "readme_line": 12,
+    "exit_code": 0,
+    "stdout": "12 words\n",
+    "stderr": "",
+    "duration_s": 0.07,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [],
+  "files_when_failed": null
+}

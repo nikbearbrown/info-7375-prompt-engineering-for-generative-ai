@@ -27,6 +27,7 @@ def write_run(out_dir, readme_path, rows, notes):
                 "verdict": v.__dict__ if v else None,
                 "receipt": r.to_dict() if r else None,
                 "claude_attempts": row.get("attempts", []),
+                "files_when_failed": row.get("files"),
             }, f, indent=2)
         cmd = (s.command or s.text).replace("|", "\\|")
         code = str(r.exit_code) if r else "not run" if row["status"] == "not run" else "—"

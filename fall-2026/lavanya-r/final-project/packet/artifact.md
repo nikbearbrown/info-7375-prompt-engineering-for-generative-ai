@@ -1,6 +1,6 @@
 # Artifact
 
-> **DRAFT by Claude, 2026-12-17.** Lavanya R checks it.
+> **DRAFT by Claude, 2026-12-17, updated 2026-12-20.** Lavanya R checks it.
 
 The artifact is the README Checker itself: the Python package in [`checker/`](../checker/) with its
 tests in [`tests/`](../tests/). It is run from the command line; there is no hosted version.
@@ -11,6 +11,7 @@ tests in [`tests/`](../tests/). It is run from the command line; there is no hos
   `approval.json` (the decision), `claude/NN-*.json` (every prompt and raw Claude reply),
   `receipts/step-NN.json` (one per step), `trace.jsonl` (observe, act, decide, record, stop events),
   and `report.md`.
-- **A real example**: [out/smoke-gate-2026-12-15/report.md](../out/smoke-gate-2026-12-15/report.md).
+- **Real examples**: [smoke run](../out/smoke-gate-2026-12-15/report.md); the professor's case B, incorrect config path ([f17 report](../out/dev-2026-12-19-c/f17-greeter-b/report.md)); a wrong filename caught with the file-list check ([d04 report](../out/dev-2026-12-19-c/d04-calculator/report.md)); the outage kept as blocked ([f16 report](../out/dev-2026-12-19-c/f16-greeter-a/report.md)).
+- **Its use** in this project: scored against a locked answer key, with a baseline for comparison ([results](../eval/RESULTS.md)).
 - **Fresh-clone check**: [evidence/test-runs/2026-12-17-fresh-clone-same-machine.txt](../evidence/test-runs/2026-12-17-fresh-clone-same-machine.txt)
-  (same machine only; the stranger run is separate).
+  (same machine only; the stranger run is separate: [STRANGER-RUN.md](../STRANGER-RUN.md)).

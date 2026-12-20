@@ -2,9 +2,12 @@
 
 **Lavanya R · INFO 7375 Final Project · Fall 2026**
 
-> DRAFT (skeleton written by Claude on 2026-12-16). Sections marked **[Lavanya R writes]** are left
-> for the author's own words. Everything under "What ran" is limited to runs that exist in `out/`
-> or `evidence/` with that date.
+> Sections marked **[Lavanya R writes]** are the author's own words. Everything under "What ran" is
+> limited to runs that exist in `out/` or `evidence/` with that date.
+
+**Results in one line:** on 10 held-out fixtures, run once, the checker caught 5 of 5 planted problems with
+0 false alarms, and so did a naive baseline. The checker differs from the baseline only where the cause
+matters (an outage, `sudo`, missing promised output): 4 of 4 vs 1 of 4. Details: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## What it is
 
@@ -77,6 +80,18 @@ python3 -m checker decide out/dev-run
 python3 -m checker run-batch out/dev-run
 ```
 
+Replay the controlled failure (SEEDED: a real saved receipt with a stand-in "fail" reply; no Docker, no Claude):
+
+```bash
+python3 -m checker.replay out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json --quote-contains "ERROR:" --out /tmp/replay.json
+```
+
+Check that the held-out set is unchanged since it was sealed:
+
+```bash
+python3 -m checker.seal check
+```
+
 Baseline (runs every code-block command, flags the first failure; no Claude, no gate) and scoring:
 
 ```bash
@@ -96,17 +111,34 @@ python3 -m checker.score eval/answer-key.json out/dev-run --label checker
 | Tools and the permission policy enforced in code | `checker/sandbox.py` (container flags), `checker/verdicts.py` (`Policy`, `preflight`) |
 | State | the container's working folder and exported variables carry between steps (`checker/sandbox.py`); every run writes `trace.jsonl`, receipts and `report.md` |
 | Human gate bound to what the approver saw | `checker/gate.py`, `checker/batch.py`; the typed code is the first 8 characters of the screen's fingerprint |
-| Independent check on Claude | `checker/verdicts.py` `decide`: quote must appear in the receipt; a network signal overrides Claude's "fail" |
+| Independent check on Claude | `checker/verdicts.py` `decide`: quote must appear in the receipt; cited files must be in the file list; a network signal overrides Claude's "fail" |
+| Memory and state across runs | none needed beyond each run's folder: every run starts from a clean container, and approvals are stored per run (`approval.json`) |
 
 ## What ran (dated)
 
 - 2026-12-15: first gated run on `fixtures/smoke`: approved at the gate by Lavanya R, steps 1–2
   pass, step 3 fail with Claude's quote found in the receipt; 2 of 40 Claude calls; 5.06 s
   (`out/smoke-gate-2026-12-15/report.md`, `evidence/gate/2026-12-15-smoke-decide-terminal.txt`).
-- Test runs are saved in `evidence/test-runs/` with their dates.
+- 2026-12-19: first dev batch screen refused (`out/dev-2026-12-19/REFUSED.md`); prompt tuned on dev only.
+- 2026-12-19: approved dev and failure batch, 10 fixtures, 32 s (`out/dev-2026-12-19-b/`): dev 1 of 3 caught, failure cases 4 of 4.
+- 2026-12-19: controlled failure: seeded replay before and after the reviewed recovery, plus 5 real Claude
+  judgments of the same receipt ([evidence/controlled-failure/](evidence/controlled-failure/README.md)).
+- 2026-12-20: dev and failure rerun after tuning (`out/dev-2026-12-19-c/`): dev 3 of 3, failure 4 of 4, 0 false alarms.
+- 2026-12-20: held-out batch, run once after tuning was frozen (`out/heldout-2026-12-20/`): 5 of 5, 0 false alarms.
+- 2026-12-20: baseline on both sets (`out/baseline-*-2026-12-20/`): held-out 5 of 5, dev 2 of 3, failure 1 of 4.
+- Test runs are saved in `evidence/test-runs/` with their dates; latest: 126 tests OK on 2026-12-19.
 
-## What has not run yet
+## What did not run, or is not shown
 
-- The dev-and-failure batch, the controlled failure, the held-out batch, the baseline on any
-  fixture set, and scoring. The answer key (`eval/answer-key.json`) is a draft and not locked.
-- Any system other than macOS on Apple silicon.
+- Any real README (all fixtures are synthetic Python projects), any other language or installer, any README that needs the internet.
+- A README written to manipulate Claude (prompt injection): no such fixture was run.
+- Any system other than macOS on Apple silicon; a machine where the Docker image is not already pulled was not tried by the author (see [STRANGER-RUN.md](STRANGER-RUN.md)).
+- Claude's verdicts were sampled once per held-out fixture; no rate is claimed.
+
+## The packet
+
+[brief](packet/brief.md) · [data-boundary](packet/data-boundary.md) · [action-surface-map](packet/action-surface-map.md) ·
+[plan](packet/plan.md) · [gates](packet/gates.md) · [pre-mortem](packet/pre-mortem.md) · [evidence](packet/evidence.md) ·
+[artifact](packet/artifact.md) · [audit-note](packet/audit-note.md) · [transfer-reflection](packet/transfer-reflection.md)
+
+Also: [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md) · [STRANGER-RUN.md](STRANGER-RUN.md) · [DEMO.md](DEMO.md)
