@@ -5,8 +5,9 @@ Each entry: what I worked on · tried/expected · what happened · what I did ·
 what Claude or others contributed · what I understand / don't · evidence and next step.
 
 > **Authorship note:** Facts in each entry (what was run, what was decided, what Claude
-> produced) come from the session record. Lines marked `✍️ YOU` are for me to write in my
-> own words — Claude does not fill those in.
+> produced) come from the session record. Lines starting with `Me:` are mine, in my own words;
+> Claude pasted them in as I wrote them and did not fill them in. Any `✍️ YOU` line left is one I
+> have not written yet.
 
 ---
 
@@ -126,7 +127,7 @@ and the frozen held-out split.
 **Claude contributed / I accepted, changed, rejected:**
 - Accepted: the hash-check correction; keeping misleading-success and stale-state pre-mortem rows.
 - Changed: tool set, budget, failure list (above).
-- ✍️ YOU: did any other AI tool help write either version of the gate answers?
+- Did any other AI tool help write either version of the gate answers? Me: the ideas were all mine. No, no tool helped.
 
 **Understand now / still don't:**
 - Me: Get it now the hash check only tells you if the file changed, while the domain check is what actually stops the injection. Still not 100% on every edge case in live runs since I haven't read every line of code.
@@ -261,3 +262,30 @@ three audit predictions before any review; run the held-out evaluation once.
 
 **Claude contributed / I accepted, changed, rejected:**
 - Me: Mostly fine with it since I told it to keep working and ended up agreeing with F4–F17 anyway. Still, next time I'd rather look at the findings before the fixes go in so I'm actually making the call.
+
+---
+
+## 2026-12-20 — Push, human gate session, and my audit sections
+
+**What happened:**
+- On my "Yes, push now", Claude merged the latest course `main` into my branch (no rebase) and
+  pushed it (`40dcd4ef`); only `fall-2026/omkar-s/final-project` differed.
+- Claude drafted Memo A (its ship/narrow/defer/stop comparison; it recommends narrow).
+- My first real gate session (`evidence/22`). My commands kept running in my home folder, so Claude
+  typed the setup commands into my terminal tab; I read each draft and made every decision:
+  approved p-d04, p-d07, p-d19; refused p-d02 and p-d18; skipped p-d03 and p-d05; quit at p-d20.
+  For p-d01 I typed `approve` instead of `a` and the gate skipped it without saying so (G1).
+- On my "Yes, fix it", Claude fixed the review prompt test first (`evidence/23a` → `23b`):
+  89 tests pass.
+- I wrote the transfer reflection, my F2/F3 and F4–F17 judgments, the Gap Account, Memo B, the
+  decision (narrow), the sign-off, part 2 of my recovery review, and my lines in this file. Claude
+  asked questions and pointed out gaps (a missing evidence citation, the word "genuine" missing,
+  wording that did not match the record, an unclear answer about other AI tools); I made the
+  changes I agreed with, and Claude saved my text as written.
+- Claude added a dated addendum to Memo A, because Memo A was written a few minutes before my gate
+  session and still said no human had used the gate.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU
+
+**Next step:** stranger run, demo recording, then the final push and the Canvas zip.
