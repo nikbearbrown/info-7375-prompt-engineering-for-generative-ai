@@ -10,14 +10,35 @@ and `*.mov`. GitHub carries this record. The Canvas ZIP also includes the actual
 
 ## The record
 
+**Recorded 2026-12-20.** Five of the six values below are measured from the file itself and are
+final. The sixth, the link, is the only one still outstanding and is the last thing that has to be
+filled in before `scripts/package_canvas.py` will build the Canvas ZIP.
+
 | | |
 |---|---|
-| Filename | *pending — Ashwin* |
-| Size in bytes | *pending — Ashwin* |
-| SHA-256 | *pending — Ashwin* |
-| Duration | *pending — Ashwin* (the ceiling is **5:00** and it is firm) |
-| Link | *pending — Ashwin* |
-| Recorded against commit | *pending — Ashwin*, full 40 characters |
+| Filename | `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4` |
+| Size in bytes | 11406493 |
+| SHA-256 | `cdbb54c054d63485393d323809daaaf36d5bfcab71e9bd1be2ca4f1381054ad8` |
+| Duration | 3:21 (the ceiling is **5:00** and it is firm) |
+| Link | *pending -- Ashwin*, must begin `https://` |
+| Recorded against commit | `20cddd43a47f3765d53d8487be4ad8d0a3f37c59` |
+
+### How this file got its shape
+
+The camera wrote a `.mov`. `scripts/package_canvas.py` requires an `.mp4`, so the recording was
+converted; the values above describe the converted file and nothing else. Two things were found
+while checking it and are recorded here rather than left for a grader to notice:
+
+- The original filename misspelled the author's surname. The submitted file does not.
+- The source carried non-monotonic timestamps in **both** streams -- the recording was assembled
+  from more than one take. A straight remux would have shipped them. The file above is a full
+  re-encode (H.264 + AAC, 1080p30) which decodes with no warnings; a full-resolution frame was
+  compared afterwards to confirm the terminal text is still legible.
+
+The narration was reviewed independently against the picture on 2026-12-20: the replay beat names
+deploy `dp-0007` and reads six of eight steps with eight evidence records, the live investigation
+names `dp-0002`, the evaluation figures are stated correctly, and the NARROW decision is said out
+loud. No re-recording was required.
 
 ```bash
 # produces the filename, the size and the hash in one line each

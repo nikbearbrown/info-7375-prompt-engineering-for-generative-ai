@@ -29,7 +29,7 @@ Nothing further is worth doing until these are done. They are in dependency orde
 |---|---|---|
 | ~~1~~ | ~~**Gap Account sign-off**~~ | ✅ done 2026-12-19 — `packet/audit-note.md` §5, six gaps accepted and **G7 added** |
 | ~~2~~ | ~~**`SIGNOFF.md`**~~ | ✅ **SIGNED — NARROW**, 2026-12-19 |
-| 2b | **[`docs/RECORDING.md`](RECORDING.md)** — six fields: filename, size, SHA-256, duration, link and recorded commit. **Commit it before stage 3**, or the Canvas ZIP will not contain it | stub exists, values pending |
+| 2b | **[`docs/RECORDING.md`](RECORDING.md)** — six fields: filename, size, SHA-256, duration, link and recorded commit. **Commit it before stage 3**, or the Canvas ZIP will not contain it | ⚠️ **five of six filled 2026-12-20** from the recording itself; **the link is the only value still blank**, and the stage-4 command validates all six |
 | ~~3~~ | ~~**`FRICTIONAL.md`** — the two sections marked *Ashwin, pending*~~ | ✅ both written 2026-12-19 |
 | ~~4~~ | ~~**Ship / narrow / defer / stop**~~ | ✅ decided 2026-12-19 — **NARROW** — `packet/transfer-reflection.md` §3 |
 | 5 | **The stranger run**, or the fallback stated plainly | `STRANGER-RUN.md` §4 and §5 |

@@ -15,7 +15,7 @@ premortem's reasoning, the Gap Account sign-off and the transfer decision (**NAR
 on her own Mac, and four of her findings changed the repository, including a test that stopped and
 waited for a human. [STRANGER-RUN.md](STRANGER-RUN.md) section 4 is her account and section 5 is
 what changed. What is still open is the recording, its six values and the push --
-[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks them as R7, R8 and R10.
+[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks them. The recording (R8) was made on 2026-12-20; what is left is the link in [docs/RECORDING.md](docs/RECORDING.md) and the push (R10).
 
 ---
 
@@ -475,9 +475,10 @@ directory.
   the quoted historical text below, which is why it is written down here rather than done
   quietly. `§` and `·` are kept: they are Latin-1 and they did not box.
 - What is still open is listed in [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md):
-  the recording's six values in [docs/RECORDING.md](docs/RECORDING.md) (R7), the recording itself
-  (R8) and the push and Canvas upload (R10). The stranger run (R9) was performed on 2026-12-20 and
-  is written up in [STRANGER-RUN.md](STRANGER-RUN.md) §4 and §5.
+  **the recording link** in [docs/RECORDING.md](docs/RECORDING.md), and the push and Canvas upload
+  (R10). The recording itself (R8) was made on 2026-12-20 -- 3:21, narrated by Ashwin -- and the
+  other five of R7's six values are measured from it and filled in. The stranger run (R9) was
+  performed on 2026-12-20 and is written up in [STRANGER-RUN.md](STRANGER-RUN.md) §4 and §5.
 
 > **Preserved, because an honesty section that quietly rewrites itself is worth less than one that
 > does not.** Until 2026-12-19 the three bullets above read:

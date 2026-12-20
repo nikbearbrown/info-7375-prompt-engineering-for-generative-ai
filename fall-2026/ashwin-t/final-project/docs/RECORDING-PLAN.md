@@ -1,5 +1,10 @@
 # R8 — the recording: the operational plan
 
+> **R8 is done.** The recording was made on 2026-12-20: 3:21, narrated by Ashwin, verified against
+> both its picture and its audio. Its filename, byte count, SHA-256 and the commit it was recorded
+> against are in [RECORDING.md](RECORDING.md). This plan is kept as the document it was -- what was
+> intended before the thing existed -- and has not been rewritten to match the result.
+
 **Ashwin records this. Claude cannot and must not.** Written 2026-12-19, **revised the same day
 after Ashwin found five errors in the first version** — see §8. Every command below was executed
 from the project root on 2026-12-19 and the outputs quoted are what came back.
