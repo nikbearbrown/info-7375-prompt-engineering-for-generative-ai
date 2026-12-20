@@ -749,7 +749,7 @@ def write_report(run, out=None, stream=None):
         stream.write("refused: %s\n" % err)
         return 2
     os.chmod(str(target), 0o644)
-    stream.write("wrote %s\n" % target)
+    stream.write("wrote %s\n" % project_relative(target))
     return 0
 
 
@@ -875,5 +875,5 @@ def write_index(out_root, out=None, stream=None):
         stream.write("refused: %s\n" % err)
         return 2
     os.chmod(str(target), 0o644)
-    stream.write("wrote %s (%d uncommitted run folder%s not listed)\n" % (target, skipped, "" if skipped == 1 else "s"))
+    stream.write("wrote %s (%d uncommitted run folder%s not listed)\n" % (project_relative(target), skipped, "" if skipped == 1 else "s"))
     return 0
