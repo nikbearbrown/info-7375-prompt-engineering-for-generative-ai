@@ -14,7 +14,27 @@ Siddi changed. If no one was available, Siddi says so here.*
 
 ## 2. Siddi's own clean-clone verification
 
-*Not written yet. Siddi's to write: what Siddi ran, on which copy, and what each step printed.*
+**Siddi, 2026-12-20 11:21 ET (typed, verbatim):** "Here is the terminal I think we got everything as expected"
+
+- **Siddi's terminal output, as Siddi pasted it** (the account name redacted):
+  [evidence 67](evidence/implementation/67-siddi-clean-clone-verification-terminal.txt "expects: Siddi's own clean-clone verification").
+- **The copy:** a zip of commit `a6286ac0` that Siddi built with `git archive`, extracted into a new folder on the
+  Desktop at 11:18 ET. Run in Windows PowerShell with Python 3.13.2.
+
+*Compared by Claude, step by step, with the expected lines in README.md's "First run on a clean machine":*
+
+| Step | What Siddi's terminal printed | As expected? |
+|---|---|---|
+| 1 | `Python 3.13.2` | yes |
+| 3 | `Ran 218 tests in 31.655s`, `OK (skipped=2)` | yes (Windows' ssh-keygen; the 2 skipped tests need Git's ssh-agent) |
+| 4 | `evaluated 15: propose 1, refuse 3, defer 11, escalate 0` | yes |
+| 5 | not in the paste: `python -m js5 check` was not run | — (step 7 printed the same gate answer, `NO VALID APPROVAL: no approve decision for this run`) |
+| 6 | `NO APPROVAL names this proposal … nothing authorizes it` | yes |
+| 7 | `release refused: the shortlist is not released without a counting approval`; one line in `evidence/refusals.jsonl` at 16:20:06Z | yes |
+| 8 | `found 3 ['D03', 'D06', 'D07'] … recall 1.00 … correct 10/10` | yes |
+| 9 | `18 documents, 147 links, 0 not OK`; 18 claims `SUPPORTED` | yes |
+
+*Anything more about this run is Siddi's to add, in Siddi's own words.*
 
 ## 3. Claude's pre-release check (not a stranger run, and not Siddi's verification)
 

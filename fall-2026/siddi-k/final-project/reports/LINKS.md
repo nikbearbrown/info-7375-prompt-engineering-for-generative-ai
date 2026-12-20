@@ -137,6 +137,7 @@ Documents: 18 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | README.md | data/js3-day1/PROVENANCE.md | `data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
 | README.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
 | README.md | SOURCES.md | `SOURCES.md` | OK | target contains the expected text |
+| STRANGER-RUN.md | evidence 67 | `evidence/implementation/67-siddi-clean-clone-verification-terminal.txt` | OK | target contains the expected text |
 | STRANGER-RUN.md | evidence 63 | `evidence/implementation/63-readme-first-run-in-clean-extraction.txt` | OK | target contains the expected text |
 | STRANGER-RUN.md | evidence 66 | `evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt` | OK | target contains the expected text |
 | STRANGER-RUN.md | evidence 32 | `evidence/implementation/32-fresh-export-c52751e7.txt` | OK | target contains the expected text |
@@ -154,4 +155,4 @@ Documents: 18 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, OK 134
+Totals: EXISTS 13, OK 135

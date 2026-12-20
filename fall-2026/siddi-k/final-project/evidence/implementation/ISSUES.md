@@ -1341,3 +1341,21 @@ would show.
 - **STRANGER-RUN.md created.** It keeps the stranger run, Siddi's own
   verification and Claude's pre-release check in separate sections. Siddi's
   two sections are marked "Not written yet".
+
+## 50 · 11:21 ET (clock, prompt log) · Siddi's own clean-clone verification
+
+- **What Siddi did** (Windows PowerShell): built a zip of HEAD `a6286ac0` with
+  `git archive`, extracted it into a new Desktop folder at 11:18 ET, and ran
+  README.md's "First run on a clean machine" steps.
+- **Saved:** Siddi pasted the terminal output at 11:21:59 ET. It is saved
+  unchanged, account name redacted, as evidence 67.
+- **Steps 1, 3, 4 and 6–9:** each printed its expected line.
+  - Tests: 218, OK (skipped=2).
+  - Dev replay: 10/10.
+  - Links: 0 not OK; claims: 18 SUPPORTED.
+  - The release refusal was logged in the copy.
+- **Step 5** (`check`) does not appear in the paste. Step 7 printed the same
+  gate answer.
+- **Siddi's own words** are in STRANGER-RUN.md §2. That section is apart from
+  §1 (the stranger run, not yet written) and §3 (Claude's pre-release
+  checks).
