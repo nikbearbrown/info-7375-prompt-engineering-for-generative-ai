@@ -8,6 +8,10 @@ fingerprinted proposal in front of me. Nothing happens until I approve it at a t
 sponsor result (G8), re-checks every posting live (G5–G7), and **prints the URLs for me to open myself**. It never
 applies, emails, messages or logs in.
 
+**Changed since the October pitch:** the pitch was the co-op sponsor check on its own (`final-project-film/`,
+`1dcd25c`); it is now the `check_sponsor` tool inside the JS5 job-search agent, with a permission policy, a G8
+recheck and a G9 signed approval gate. How and why, in my words: [packet/brief.md §7](packet/brief.md#7-how-has-the-project-changed-since-the-october-pitch).
+
 > README written by Claude Code 2026-12-19 from the commits and run records listed below. The packet documents,
 > labels, predictions, rules and decisions are mine (see SOURCES.md for who wrote what).
 

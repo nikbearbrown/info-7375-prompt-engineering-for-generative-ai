@@ -6,7 +6,9 @@
 - 2026-12-13 16:34 EST: packet/brief.md §1–7. Asked whether any AI tool helped, I answered "No, all mine" (my answer in chat, recorded here by Claude Code).
 - 2026-12-13: eval/HOLDOUT.md — row count, D1–D5 table, "What this sample can and cannot show". Asked whether a tool helped, I answered "own word" (2026-12-13 16:40 EST).
 - 2026-12-19 14:24 EST: holdout companies and sources — my statement in chat, verbatim: "I independently selected and verified the company examples, labels, and source information."
-- **[ARUNDHATI]** (more as I write them)
+*Next line: my text, sent in chat 2026-12-20, pasted verbatim by Claude Code (Claude gave a format sample for an invented
+library agent and pointed out that "the evaluation" could be read as the eval script, which Claude wrote).*
+* 2026-12-13 to 2026-12-20: I wrote and revised the final project packet, including the evaluation documents, holdout labels, reference sheet, audit note, transfer reflection, SIGNOFF, PREDICTIONS, FRICTIONAL, and demo script. The README table "What is where" describes the packet files, and sections contributed by Claude Code are labelled in the relevant documents.
 
 ## What Claude Code (claude-opus-5-5) contributed
 - 2026-12-13: the folder skeleton — file names, headings, and questions quoted from the assignment brief. No answers.

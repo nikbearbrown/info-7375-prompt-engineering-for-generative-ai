@@ -79,3 +79,42 @@ What Claude or another person contributed: Claude Code helped run the review wor
 What I understand now / still do not understand: I understand that having an approval step is not enough if the approval record can be forged, and that a permission policy is not effective unless the execution path actually checks it. I also understand that passing tests and a small holdout do not establish broad sponsor-matching accuracy. I still need to verify the remaining unresolved findings and see how the project works for another person.
 
 Evidence, commit, and next step: Prediction 3 `f36683f6`; reviewer critique `evidence/review/critique-2026-12-19.md`; approval-gate change `41f008c1`; grep reproduction `2f26521c`; audit note `4b475c51`; sign-off `a2cd9bd7`; Prediction 3 after the run `05d1eb99`. Next: complete the stranger run, record the demo, and finish the submission.
+
+## Dated entry
+
+*My entry, sent in chat 2026-12-20, before 14:34 EST, and pasted verbatim by Claude Code (Claude gave a format sample
+for an invented library agent and pointed out four slips in my first draft — attribution of checks, which "sync",
+a pronoun, missing labels; no wording from it).*
+
+### Date (mark retrospective entries):
+2026-12-20
+
+### What I tried and expected:
+I wanted to complete the stranger run, record the final demo, and prepare the project for submission. I expected the classmate's independent run to confirm that the project worked outside my own environment.
+
+### What happened / what I found difficult or checked:
+My classmate cloned the pushed project on his own Mac and got the same 104 passing tests and evaluation results.
+
+I recorded the demo twice before settling on the final version. I also noticed a screen-and-voice synchronization problem. Claude Code helped fix it. There was also a separate Git merge involving 112 new commits, which I reviewed as part of the final sync.
+
+### What I did next:
+I requested a title card for the demo and changed the synthetic voice to `af_heart`. I kept the synthetic voice and disclosed that it was a synthetic reading of my own script.
+
+I reviewed the README structure and decided not to include the long "how it was made" section. I preferred to keep the README focused on the project, its evidence, and how to navigate the packet.
+
+### What Claude or another person contributed:
+My classmate performed the independent clone and test run and shared his results.
+
+Claude Code helped resolve the demo synchronization issue. It also checked the ZIP contents, checked for private keys and other sensitive files, and compared Git status and commit history. I reviewed the results rather than claiming those checks as my own manual work.
+
+### What I understand now / still do not understand:
+The stranger run gave me additional evidence that the project works in another environment. I also learned that final submission work needs the same care as the implementation: the recording, documentation, Git history, and packaged files all need to agree.
+
+The assignment does not explicitly require us to use our own recorded voice. I wrote the demo script myself and used a synthetic voice to narrate the demo video.
+
+### Evidence, commit, and next step:
+Commits: `8107cb10` and `6a0c3ec1`.
+
+The final demo is 4:54. The MP4 is included in the ZIP but not in GitHub. Claude Code checked the ZIP contents and README evidence, and I reviewed the results.
+
+Next: finish the README and SOURCES.md updates, rebuild the ZIP, and update the Canvas submission with the new SHA-256 hash.
