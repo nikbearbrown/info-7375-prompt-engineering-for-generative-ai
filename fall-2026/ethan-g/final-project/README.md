@@ -62,8 +62,16 @@ opened before it was scored.
 ## Setup (from a fresh clone)
 
 **Toolchain:**
-- macOS or Linux, with Python 3.11. Check with `python3.11 --version`; if it's missing, on macOS install it with
-  `brew install python@3.11` (or from python.org).
+- **macOS 12 (Monterey) or later,** on Apple Silicon or Intel, **or Linux**, with Python 3.11. Every pinned package has a
+  ready-made install for both kinds of Mac from macOS 12 on; on macOS 11 or older, `pip install` fails (pyarrow 26.0.0).
+  Check with `python3.11 --version`. If it's missing: on macOS, `brew install python@3.11` (or from python.org); on
+  Ubuntu, `sudo add-apt-repository ppa:deadsnakes/ppa && sudo apt update && sudo apt install python3.11 python3.11-venv`.
+- **Windows: use WSL** (Windows Subsystem for Linux). In PowerShell run `wsl --install`, restart, open Ubuntu, and
+  follow the Linux steps below inside it, including installing git, Python 3.11 and, for live runs, Claude Code there.
+  Native Windows isn't supported: the commands below are for macOS and Linux, `run_tests.sh` and `run_demo.sh` are
+  bash scripts, and the live run's stop-point pause reads the keyboard in a way only macOS and Linux allow.
+- **Tested on:** macOS on Apple Silicon (three fresh clones). Linux and WSL are expected to work the same way but
+  haven't been tested.
 - The packages pinned in [requirements.txt](requirements.txt): pandas 2.3.3, numpy 2.4.6, pyarrow 26.0.0, pandera
   0.29.0, mcp 2.3.0, rank_bm25 0.2.2, snowballstemmer 3.0.1 and pypdf 7.4.1. duckdb, dbt-core, dbt-duckdb and
   great_expectations are there only for the October comparison.
