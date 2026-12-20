@@ -112,6 +112,16 @@ What Claude or another person contributed: Claude checked each finding in the co
 What I understand now / still do not understand: My predictions found the expected weaknesses, but not the most serious one.
 Evidence, commit, and next step: `packet/09-audit-note.md`, commit `9b8f5ea3`.
 
+## 2026-12-20 — the Frictional audit
+
+Date (mark retrospective entries): 2026-12-20
+What I tried and expected: Ran the course's Frictional audit on my folder before submitting, as required; I expected it to find gaps in what someone else could verify.
+What happened / what I found difficult or checked: Report 1 had no P0 or P1 steps, only P2: my log entries were written as paragraphs, so most of the template rows (what I tried, who contributed what, what I learned, evidence) could not be found, and the README had no Install section.
+What I did next: Rewrote every log entry in the course template, adding for each one who did what, what I understand now, and the commit; added Install, Purpose and "License and AI use" sections to the README. Report 2 had no next steps.
+What Claude or another person contributed: Claude read how the tool recognises the template and restructured the log and README; I read the reports and checked that each entry says what actually happened.
+What I understand now / still do not understand: A clean audit only means the record is easy to check, not that the work is right; the judgments in the log still have to be mine.
+Evidence, commit, and next step: `evidence/frictional/report-1.md`, `evidence/frictional/report-2.md`, commit `d63e49b4`.
+
 ## Unresolved
 Still open:
 - `Animator.StringToHash` used for state names, and shaders or input actions defined in
