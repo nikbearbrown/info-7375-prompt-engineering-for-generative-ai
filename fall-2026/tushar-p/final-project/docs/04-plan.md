@@ -1,6 +1,6 @@
 # 04 — Plan of one run
 
-Drafted by Claude Code, reviewed by Tushar
+Drafted by Claude Code and reviewed by Tushar.
 Date: Dec 11, 2026; updated Dec 16, 2026 (State; last full run) and Dec 17, 2026 (T7.6 link check)
 
 This is the packet's plan for one run of the system, from loading the task contract to exporting a patch (or not). It is not [PLAN.md](../PLAN.md), the build plan. It lists:

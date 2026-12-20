@@ -1,7 +1,7 @@
 # 05 — Gates
 
-Drafted by Claude Code, reviewed by Tushar
-Date: Dec 11, 2026; updated Dec 17, 2026 (T7.6 link check)
+Drafted by Claude Code and reviewed by Tushar.
+Date: Dec 11, 2026; updated Dec 17, 2026 (T7.6 link check) and Dec 19, 2026 (tests-first attribution)
 
 This project has two kinds of gate:
 - **The run gate:** the human approval that every change must pass before it leaves the sandbox.
@@ -127,7 +127,9 @@ These two traces record `interactive: true`, the same as the human-answered ones
 
 ### Tests committed before their implementation
 
-For three parts of the harness, the tests were committed first and the implementation after. Claude Code wrote those tests. Tushar reviewed them before the implementation was written (the working loop in [PLAN.md](../PLAN.md), step 1).
+For three parts of the harness, the test commits preceded the implementation commits. Claude Code wrote those tests and implemented the three parts. Tushar reviewed the tests (his account; see below).
+
+**Where the acceptance criteria came from.** The criteria for T2.1, T2.3 and T2.4 are in [PLAN.md](../PLAN.md) and were first committed on Oct 23, 2026 ([`96375d2`](https://github.com/tushar-patel28/agent-proving-ground/commit/96375d2)). The claude.ai Project chat drafted that plan, and Tushar edited it ([SOURCES.md, "Models"](../SOURCES.md#models)). That plan assigned the tests to Tushar: each of the three tasks was headed "Tushar writes the tests first", and its working loop began "Tushar writes first: the contract, the tests, or the spec". D18 (Nov 11, 2026) changed that: Claude Code implements everything, and Tushar reviews and approves ([PLAN.md decision log](../PLAN.md#decision-log)). The assignment asks for a contract and tests the student wrote before Claude implemented. Here the tests are Claude Code's, and Tushar's part was editing the plan's criteria and reviewing the tests.
 
 *Code inspection* of the git history (`git log`, `git show --stat`). Times are Nov 13, 2026, US Eastern:
 
@@ -139,7 +141,8 @@ For three parts of the harness, the tests were committed first and the implement
 
 What this shows and does not show:
 - **The order.** Each implementation file first appears in its implementation commit, after its tests: `internal/policy/policy.go` in `a57fb64`, `internal/stop/stop.go` in `10abc03`, `internal/gate/gate.go` in `65a44bf`.
-- **The review.** That Tushar reviewed the tests before the implementation is his record of the working loop. The git history shows the order, not the review.
+- **The review.** That Tushar reviewed the tests is his record of the working loop. The git history shows the commit order, not the review or when it happened.
+- **When the code was written.** Git records when each commit was made, not when its code was written. Each implementation commit came 6 to 10 minutes after its tests and added 2,050 to 2,395 lines across 11 to 13 files, so the history cannot show whether the implementation was written after the tests were reviewed.
 - **Existing tests.** The stop and gate test commits also edited existing test files, as listed. The four one-line edits in `38c30d2` are in `seeded_run_test.go`, `stop_kind_test.go`, `stop_test.go` and `timeout_kind_test.go`, and there is a 6-line change to `exits_test.go`.
 - **Other parts.** The other parts of the harness (the loop, budget, sandbox, trace, eval, show, compare) did not have a separate tests-first commit.
 

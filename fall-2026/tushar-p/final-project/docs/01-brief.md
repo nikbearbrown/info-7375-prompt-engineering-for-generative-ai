@@ -1,7 +1,7 @@
 # 01 — Brief
 
-Drafted by Claude Code, reviewed by Tushar
-Date: Nov 3, 2026; updated Dec 11, 2026 (one sentence, D38) and Dec 17, 2026 (one sentence, T7.6)
+Drafted by Claude Code and reviewed by Tushar.
+Date: Nov 3, 2026; updated Dec 11, 2026 (one sentence, D38) and Dec 17, 2026 (one sentence, T7.6) and Dec 19, 2026 (task authorship)
 
 Adapted from the pitch's `PROJECT-BRIEF.md` (course repo, `fall-2026/tushar-p/final-project-film/`) and the current decisions in `PLAN.md`. Written before the build (Nov 3, 2026) as the plan; everything below describes what the project was going to do. What was built and run is in [docs/07-evidence.md](07-evidence.md) and [docs/08-artifact.md](08-artifact.md).
 
@@ -62,3 +62,4 @@ Each item is a "Done when" line in `PLAN.md`; none had happened when this was wr
 - **D16:** Kubernetes (kind) from the start. The brief planned Docker first, then a move to kind. Task 001 ran on kind on Nov 12, so the Docker fallback was never needed. kind is the only sandbox, and no Docker sandbox ships (D27). Docker builds the sandbox image only.
 - **D14:** Claude Code writes the agent loop. The brief said Tushar would write it by hand; the official Anthropic Go SDK is unchanged (D2).
 - **D15:** added `apg compare`, the denied column, `apg show`, `FAILURES.md`, and `demo.sh`.
+- **Task authorship:** the task repos, contracts and checks are synthetic, written by Claude Code and reviewed by Tushar (T3.1), not written by Tushar as "Who is affected" above planned ([docs/02](02-data-boundary.md); [docs/sign-off.md, "The driver's seat"](sign-off.md#3-the-drivers-seat)).
