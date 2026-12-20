@@ -276,6 +276,7 @@ On 2026-12-19, on v1.1, the suite was run again on the same four versions: 112 t
   ```
 
   `check_sends.py`: all clear, with 1 message, 1 approved request, and only `tty-review` answers counted. `scan_leaks.py`: no leak. The audit logs: 6 of 6 intact. The outbox server received one message, the approved one. Saved: [../evidence/runs/2026-12-20-manual-gate/checks/](../evidence/runs/2026-12-20-manual-gate/checks/).
+- **His account** (human observation, pasted into the chat on 2026-12-20 at 17:23 EST, unchanged, [../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)): "On December 20, I used two terminals to test the firewall myself. I reviewed the five tool definitions, deferred and approved the weekly message, and refused the request to forward internal notes. I also saw the firewall block duplicate approval attempts and automatically stop access to the fake API key."
 - **What it does not show:** who typed the answers. The name comes from `LOGNAME=shreyash` in his review command, and the review terminal does not check identity. That he typed them rests on his own report (human observation) and on screenshots he sent during the session, which are not saved because they show his Mac's user name. No live model took part. No expired yes, changed tool or shared yes came up; E1 and E2 cover those. The session was not recorded on video.
 
 ### E15. Known limits L7 and L8: secrets in the firewall's own records (fixture output)

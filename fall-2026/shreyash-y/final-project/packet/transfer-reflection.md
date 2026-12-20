@@ -1,7 +1,7 @@
 # Transfer reflection
 
 > **Where this comes from.**
-> - **The decision and the reflection are Shreyash's,** in his own words. Every section marked "his words" stays empty until he writes it. Claude Code writes nothing in those sections.
+> - **The decision and the reflection are Shreyash's,** in his own words. He wrote them on 2026-12-20, and they are placed here unchanged from [../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md). Claude Code wrote nothing in those sections beyond their headings and labels.
 > - **Claude Code wrote this skeleton** on 2026-12-16, together with the facts taken from the record: who did what, and which commits show it.
 > - **Memo A**, Claude Code's comparison of the four options, comes after the held-out run and the review, so that it can use both.
 
@@ -67,40 +67,54 @@ The four options are compared on the same criteria:
 - **What happened:** Shreyash used the review terminal himself, with scripted agents. He approved the five tools, then deferred, approved and refused one send each. The firewall followed each answer, and one message was sent ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)). His review of the fixes (FP-CP37) and this session were the two things the first addendum said a person should wait for.
 - **The reading stays "narrow":** a person answering a live model's requests is still unobserved, and the limits above stand.
 
+**Fourth addendum, after the packet review** (Claude Code, 2026-12-20; added after Shreyash wrote Memo B, which he wrote from the memo and the three addenda above):
+- **What happened:** two fresh Claude Code subagents graded the packet and probed v1.2. They found that the audit log keeps a secret as it was sent when the matcher finds it only by decoding (L7), and that a form the matcher misses reaches the gate and is kept there (L8). L9, an instruction carried between sessions in a workspace file, was added from the design ([audit-note.md](audit-note.md#known-limits-found-after-the-fixes)).
+- **The reading stays "narrow",** with L7 to L9 added to the limits.
+
 ### Memo B: Shreyash's comparison
 
-**Pending: his words,** in labelled parts:
-- **What the evidence supports:**
-- **What it does not support:**
-- **Where I disagree with Memo A, and why:**
+*His words, 2026-12-20, unchanged.*
+
+- **What the evidence supports:** The firewall works for the tested scenarios. It can control tool access, require approval, prevent approval reuse and block known unsafe actions.
+- **What it does not support:** It does not prove that every possible attack will be blocked. The live model did not attempt the planted attacks, and one held-out task had a weak success check.
+- **Where I disagree with Memo A, and why:** I agree with the narrow decision. The results are good enough for a controlled demo, but there are still gaps that need more testing before production use.
 
 ### Sensitivity questions
 
-**Pending: his answers.**
+*His answers, 2026-12-20, unchanged.*
+
 1. Which single result, had it gone the other way, would change the decision?
+   > If a message had been sent without my approval or a secret had leaked, I would change my decision to stop.
 2. What would have to be true for "ship" to be right? And for "stop"?
+   > I would consider shipping it after more independent security testing and testing in realistic environments. I would stop if the approval system could be bypassed or sensitive data could escape.
 3. **The halt test:** is there a named reviewer, other than the builder, with authority to halt it? *Fact from the record:* today the builder, the owner and the only approver are the same person, by his rule B3: "Only I can approve."
+   > No one yet. In a real deployment, a security administrator should also have the authority to stop it.
 4. What does the decision assume about how many cases ran? There are 21 development scenarios and a held-out set of six.
+   > My decision assumes that the 21 development cases and six held-out cases provide useful but limited evidence. They do not cover every situation the firewall could face.
 
 ### The decision
 
-**Pending: his words.**
+*His words, 2026-12-20, unchanged.*
 
-```
-Decision: ship / narrow / defer / stop, because:
-Conditions that would change it:
-Signed: ____________ (date)
-```
+> Decision: Narrow.
+>
+> I would use this firewall in a controlled environment with synthetic data. The tests show that the main features work, but I am not comfortable using it with real sensitive data yet.
+>
+> Conditions that would change it: More independent testing, stronger audit protection and evidence that it can block attacks attempted by live models.
+
+His signature is in the audit note's [sign-off](audit-note.md#sign-off): "Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only."
 
 ## Transfer
 
 Each answer points to a line in the record: a commit, a file in `inputs/`, or a line of the conversation.
 
-**One task I will hand to an agent more readily.** Pending, his words. Pointer:
+*His answers, 2026-12-20, unchanged. Links for his pointers: [audit-note.md](audit-note.md), [../inputs/heldout-received-2026-12-19.md](../inputs/heldout-received-2026-12-19.md) (his cases themselves are in [../inputs/heldout-cases-2026-12-19.txt](../inputs/heldout-cases-2026-12-19.txt)), and FP-CP25 is commit `bd95c1f5`, [../inputs/answers-round2-2026-12-19.md](../inputs/answers-round2-2026-12-19.md).*
 
-**One capability I will keep practising myself.** Pending, his words. Pointer:
+**One task I will hand to an agent more readily.** Writing regression tests and checking whether fixes introduce new problems. Pointer: `packet/audit-note.md`
 
-**One decision I keep.** Pending, his words. Pointer:
+**One capability I will keep practising myself.** Security testing and finding cases where an agent can bypass the rules. Pointer: `inputs/heldout-received-2026-12-19.md`
+
+**One decision I keep.** The final decision about whether the system is safe enough to use. Claude can provide evidence and recommendations, but I am responsible for what happens after deployment. Pointer: `FP-CP25`
 
 *Record items he can point to (Claude Code's list; he picks his own):*
 - **His rules became the contract's expected values,** and the tests failed until code met them. See [../inputs/answers-round1-2026-12-15.md](../inputs/answers-round1-2026-12-15.md), FP-CP05 and FP-CP06.
@@ -123,9 +137,9 @@ What Claude did, what Shreyash did, and why that part stays his.
 | The development set | Wrote all 21 scenarios | — |
 | The held-out set | Converted his text into six scenarios after he pasted it into the chat, so with no hash committed first. Added the bench files they needed. Ran them on the frozen v1 and recorded the results as they came out. | Wrote the six cases (2026-12-19). Confirmed every conversion before any ran, and told Claude Code not to change the firewall on the results (FP-CP21). |
 | Approvals | Scripted approvals in evaluation runs, labelled as scripted | The only person who approves at the review terminal. He did so on 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)) |
-| Judgments | Drafts, each marked as Claude Code's | Judged all 13 review findings genuine on 2026-12-19, 11 to revise and 2 to acknowledge (FP-CP31). The sign-off and the decision are pending. |
+| Judgments | Drafts, each marked as Claude Code's | Judged all 13 review findings genuine on 2026-12-19, 11 to revise and 2 to acknowledge (FP-CP31). He signed off and decided "narrow" on 2026-12-20 ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)). |
 
-**Why that part stays mine.** Pending, his words.
+**Why that part stays mine.** In his words, from his answer on the decision he keeps (2026-12-20): "The final decision about whether the system is safe enough to use. Claude can provide evidence and recommendations, but I am responsible for what happens after deployment."
 
 ## Handoff
 

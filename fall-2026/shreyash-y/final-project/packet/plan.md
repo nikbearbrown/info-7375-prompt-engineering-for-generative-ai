@@ -21,7 +21,7 @@ Each step names the evidence it produces. The next step starts only when that ev
 | 11 | Shreyash approves and refuses at the review terminal in a live session | 9 | The run folder with `tty-review` answers; the demo | The session ran on 2026-12-20, 01:03–01:11 EST, with scripted agents ([../evidence/runs/2026-12-20-manual-gate/](../evidence/runs/2026-12-20-manual-gate/README.md)). The demo recording is **pending** |
 | 12 | A read-only review by a separate Claude session. Shreyash writes his predictions first, then judges each finding. | 10 | [audit-note.md](audit-note.md) | ran on 2026-12-19, after his predictions (FP-CP25): 13 findings, re-checked by Claude Code. Judged by him the same day: all 13 genuine, 11 revise, 2 acknowledge (FP-CP31). The 11 fixed as v1.2, tests first (FP-CP32 to FP-CP35, [evidence.md, E12](evidence.md#e12-firewall-v12-the-code-review-fixes-fixture-output)); approved by him on 2026-12-20 on the reported evidence, with the gaps found during his review noted as known limits L1 to L6 (FP-CP37, [audit-note.md](audit-note.md#known-limits-found-after-the-fixes)) |
 | 13 | Stranger run, then README fixes, then a second run | 9 | [../STRANGER-RUN.md](../STRANGER-RUN.md) | **pending** |
-| 14 | Sign-off, the decision, the demo, submission | 10–13 | [audit-note.md](audit-note.md) (sign-off), [transfer-reflection.md](transfer-reflection.md), [artifact.md](artifact.md) | **pending** |
+| 14 | Sign-off, the decision, the demo, submission | 10–13 | [audit-note.md](audit-note.md) (sign-off), [transfer-reflection.md](transfer-reflection.md), [artifact.md](artifact.md) | The sign-off and the decision (narrow) were written on 2026-12-20; the demo and the submission are **pending** |
 
 ## Stop and refusal paths in the build
 

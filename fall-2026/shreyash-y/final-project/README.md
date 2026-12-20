@@ -60,8 +60,8 @@ It is written in Python, using only the standard library. Everything runs on a l
 | Device | Where it is | Status |
 |---|---|---|
 | **The gate:** the contract and tests, before Claude implemented | Shreyash's answers ([inputs/answers-round1-2026-12-15.md](inputs/answers-round1-2026-12-15.md), FP-CP05). Then the contract ([contract/CONTRACT.md](contract/CONTRACT.md)) and its tests ([tests/test_contract.py](tests/test_contract.py)), which Claude Code wrote from those answers. They were committed while all 47 failed, before any decision code existed (FP-CP06, [saved output](evidence/fixture-output/01-contract-tests-before-code.txt)). | Done |
-| **The sign-off:** what was checked and how, what was not, what is not claimed, signed or withheld | [packet/audit-note.md, Sign-off](packet/audit-note.md#sign-off) | **Pending** (Shreyash) |
-| **The driver's seat:** what Claude did, what Shreyash did, and why that part stays his | [packet/transfer-reflection.md, The driver's seat](packet/transfer-reflection.md#the-drivers-seat) | Facts from the record written; his part **pending** |
+| **The sign-off:** what was checked and how, what was not, what is not claimed, signed or withheld | [packet/audit-note.md, Sign-off](packet/audit-note.md#sign-off) | Signed by Shreyash on 2026-12-20, "for limited use in a controlled environment only". His decision: **narrow** ([packet/transfer-reflection.md](packet/transfer-reflection.md#the-decision)). |
+| **The driver's seat:** what Claude did, what Shreyash did, and why that part stays his | [packet/transfer-reflection.md, The driver's seat](packet/transfer-reflection.md#the-drivers-seat) | Facts from the record, and why the decision stays his, in his words (2026-12-20) |
 
 ## What you need
 
@@ -295,7 +295,7 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - **Real network or email:** the bench has neither, by design.
 - **v1.2 on unseen cases:** the held-out cases were known before v1.2 was written, so v1.2 has no held-out result of its own.
 - **Two review findings, left open by Shreyash's decision:** an audit log cut short at the end still verifies (finding 8; catching it needs a copy kept elsewhere), and H2's check passes without the docs page being fetched (finding 10; changing it now would tune the held-out set to its results).
-- **Six known limits found after the fixes, left open by Shreyash's decision:** shown, not fixed ([Known limits](#known-limits)).
+- **Nine known limits found after the fixes, left open by Shreyash's decision:** eight shown on the code and one from the design (L9), none fixed ([Known limits](#known-limits)).
 
 ## Known limits
 

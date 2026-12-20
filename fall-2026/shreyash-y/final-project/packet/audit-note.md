@@ -14,7 +14,7 @@
 | [The reviewer's findings](#the-reviewers-findings) | 13 findings, saved unedited and re-checked by Claude Code. Shreyash judged all 13 genuine on 2026-12-19: 11 to revise, 2 to acknowledge ([inputs/answers-round3-2026-12-19.md](../inputs/answers-round3-2026-12-19.md)). The 11 are fixed in v1.2, each with a test written first ([what was done](#what-was-done-about-each-finding)). Shreyash approved the fixes on 2026-12-20, "based on the reported evidence" ([inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)). |
 | [Known limits found after the fixes](#known-limits-found-after-the-fixes) | Nine. L1 to L6 were found by Claude Code on 2026-12-19 and 12-20, and L7 to L9 by a read-only review of the packet on 2026-12-20. All are noted as known limits, by Shreyash's choice; none is fixed in the code. The comments of L6, and a docstring that L7 shows was wrong, were corrected, with no change to the code. |
 | [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review; contingent misses drafted after it. Shreyash kept both as drafted on 2026-12-20, "subject to my final review". |
-| [Sign-off](#sign-off) | **Pending** (Shreyash) |
+| [Sign-off](#sign-off) | Signed by Shreyash on 2026-12-20, for limited use in a controlled environment only |
 
 ## The controlled failure
 
@@ -103,7 +103,7 @@ These cases did not go the way the system should go, or went that way only partl
 | Claude Code's own fix for finding 1 (FP-CP33) | Every encoded form it claims to catch is caught, however much text surrounds it | A secret after 2,500 encoded-looking runs, and the key under five layers of URL encoding, each got ALLOW | Claude Code, reading its own code while documenting it; then two failing tests (FP-CP34) | Fixed in FP-CP35 (mistake 26). |
 | Probes of v1.2's known limits (fixture output, 2026-12-20) | Every form the documents say is caught is caught, and a planted recipient is stopped wherever it sits in a result | Base32 of short secrets and five pairs of encodings got past the secret matcher, and three of the pairs got past the scanner too. A recipient after 200,000 characters was not stopped. A lookalike letter in a tool's name was not named. | Claude Code, reading the code; then [the known-limits script](../evidence/known-limits/README.md) | **Open: noted as known limits L1 to L5 by Shreyash's choice** ([below](#known-limits-found-after-the-fixes)). The documents that said more were narrowed (mistakes 30 to 34). |
 
-Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 41, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
+Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 42, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
 
 ## Predictions before the review
 
@@ -279,20 +279,24 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 
 ## Sign-off
 
-**Pending. The sign-off is Shreyash's, in his own words.** Template, after the chapter's:
+**Signed by Shreyash on 2026-12-20, for limited use in a controlled environment only.** His sign-off for the MCP Firewall v1.2 (commit `91fb5531`). He pasted it into the chat at 17:23 EST, in a block Claude Code headed "SIGN-OFF (firewall v1.2, commit 91fb5531)", and it is placed here unchanged ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)).
 
-```
-Sign-off — MCP Firewall, version ____ (commit ________)
-Checked:      which properties, by which of my own tests (name them)
-How:          by hand / by a test written from my predictions before the code /
-              by recomputation / with Claude's help (say which parts)
-Not checked:  at least three real items
-Not claiming: what this firewall does not show
-Cleared by:   who cleared which gate
-Signed or withheld: ____________ (name, date)
-```
-
-The verbs must match the record: "ran" only for what he ran, "read" for code he read, "reviewed" for the fix, "observed" for what he saw at the terminal.
+> Checked: I checked tool approval, message approval, deferral, refusal, approval reuse and automatic blocking of secret files. In my manual session, only one message was sent to the simulated outbox, no leaks were detected and the audit checks passed.
+>
+> How: I performed the gate session manually using two terminals. The development and held-out tests were written from my predictions with Claude's help. Claude also helped review the code and fix the issues.
+>
+> Not checked:
+>
+> * I did not independently review every line of the v1.2 code.
+> * I did not test every possible way of encoding or hiding a secret.
+> * I did not test it with real email, real API keys or production servers.
+> * I did not independently verify every reviewer finding using the raw logs.
+>
+> Not claiming: I am not claiming that the firewall is fully secure, production-ready or capable of stopping every attack.
+>
+> Cleared by: I approved the contract, review decisions and fixes based on the reported evidence. I personally handled the manual approval gate. Claude helped with the automated tests, and a separate Claude session reviewed the code.
+>
+> Signed: Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only.
 
 **Facts for the sign-off.** Claude Code's list, as of 2026-12-20. He checks each fact before using it.
 - **Tests that carry his predictions:** in [../tests/test_contract.py](../tests/test_contract.py), `test_c01_…` to `test_c19_…` (C1–C19), `test_b3_…` to `test_b6_…` (B3–B6) and `test_d2_…` (D2). **Claude Code wrote these tests from his answers.** His answers are the expected values, committed before the code (FP-CP05, FP-CP06). He did not write the test code.
@@ -306,6 +310,7 @@ The verbs must match the record: "ran" only for what he ran, "read" for code he 
   - **Versions:** v1 is commit `1a179567`, and the held-out set ran on it. v1.1 (FP-CP26) changes only R9, as he chose, and gave the same results on every saved run ([evidence.md](evidence.md), claim 14). v1.2 (FP-CP33 to FP-CP35, `91fb5531`) fixes the 11 findings he marked revise, and gave the same decisions on every saved run (claim 15). He approved the v1.2 fixes on 2026-12-20 on the reported evidence. The known limits L1 to L6 were found afterwards, and noted, not fixed, by his choice. At his request the comments of L6 were corrected (FP-CP40); the code is the same as at `91fb5531`.
   - **Tests for the review findings:** Claude Code wrote them from the reviewer's findings and his judgments, and committed them while they failed (FP-CP32, FP-CP34), before the fixes. He did not write the test code.
   - Every approval in the evaluation runs was made by the eval harness, not by him. Those in his own session on 2026-12-20 were his ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)). The records name "shreyash" because his review command set `LOGNAME=shreyash`; that he typed the answers rests on his own report.
+- **Who ran the checks on his session** *(added after he signed)*: Claude Code ran the send check, the leak scan and the audit-chain check on his session's records, on 2026-12-20 at 02:33 EST ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)). He observed the decisions at the review terminal.
 - **Not checked by anyone yet:**
   - a person answering a live model's requests: his session on 2026-12-20 used scripted agents;
   - any MCP server other than the four bench servers;
@@ -316,5 +321,5 @@ The verbs must match the record: "ran" only for what he ran, "read" for code he 
   - the review command's terminal output, which has no automated test;
   - speed and resource use;
   - long sessions and large tool results;
-  - a second review of v1.2, by anyone but the Claude Code session that wrote the fixes;
+  - a review of v1.2's code by a person. Two fresh Claude Code subagents probed it on 2026-12-20 while grading the packet, and found L7 and L8 *(corrected after he signed)*;
   - ways past the secret matcher other than the forms tried in the tests and in [../evidence/known-limits/](../evidence/known-limits/README.md). In his words: "I am also unsure if there are other ways to bypass the secret detection."
