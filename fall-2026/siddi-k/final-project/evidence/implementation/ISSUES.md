@@ -573,3 +573,31 @@ project for the first time."):
 **Not modified:** the proposal. `runs/2026-12-20T02-52-00Z/js5/proposal.json`
 SHA-256 `fd8be6a0a9ce908fe586b64b6f10e4a8df9bf7cdf1dd70ff888457ea59f4ddb7`,
 as at the start of this entry.
+
+## 17 · 22:53–22:54 ET · first real signature refused: the approval key has no passphrase
+
+**What happened:** Siddi ran the filled-in command
+`python -m js5 sign 2026-12-20T02-52-00Z refuse --key "$HOME\.ssh\info7375_approval_key" --note "..."`
+in PowerShell (screenshot, Terminal tab 7, exit 1). The agent answered:
+"refused: C:\Users\<USER>\.ssh\info7375_approval_key has no passphrase;
+approvals must be signed with a passphrase-protected key". Nothing was
+recorded: there is still no `evidence/approvals/`.
+
+**Is the check right?** Claude didn't open Siddi's private key. To test the
+check itself, it made two throwaway keys in its scratchpad with Windows'
+`C:\Windows\System32\OpenSSH\ssh-keygen.exe` (the one PowerShell uses),
+one with a passphrase and one without. `signing.key_is_encrypted` returned
+True and False, as it should. The keys were deleted. The D4 contract test
+checks the same with both ssh-keygen versions on this machine.
+
+**Most likely cause:** the key was saved with an empty passphrase at 18:51
+(LOG 12). ssh-keygen asks twice whether or not anything is typed, so the
+screenshot then couldn't show it. Claude's comment in
+`config/allowed_signers` already avoided claiming a passphrase (LOG 12).
+
+**Safeguard:** it worked as D4 requires ("a passphrase-protected private key
+that only I control").
+
+**Fix, on Siddi's side only:** add a passphrase to the same key with
+`ssh-keygen -p`. The public key and its fingerprint don't change, so
+`config/allowed_signers` stays right. The proposal is unchanged.
