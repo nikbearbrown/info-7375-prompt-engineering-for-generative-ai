@@ -61,7 +61,7 @@ Claude Code (Anthropic), in VS Code, worked with me from 2026-12-14 to 2026-12-1
 
 **Model output in this folder:** the independent review's response, saved verbatim ([review/independent-review-2026-12-19.response.md](review/independent-review-2026-12-19.response.md)): Claude Opus 5.5 through Claude Code 2.1.353, on 2026-12-19, at a cost of $4.23 ([metadata](review/independent-review-2026-12-19.meta.json)). It is output about the project, not output of the system. **The agent itself calls no model:** no Claude API and no OpenAI API.
 
-**The demo:** Claude drafted the script, [DEMO-SCRIPT.md](DEMO-SCRIPT.md), and rehearsed it in a scratch copy on 2026-12-19: first by sending the requests from the command line, then with `verification/scripts/demo_rehearsal.py` in headless Chrome (saved). The copies were deleted. The recording and the narration are mine (not made yet).
+**The demo:** Claude Code created the final Brutalist-style video using real offline application captures, saved verification evidence, generated graphics, synthetic Kokoro narration and captions. The simulated decisions shown were submitted by Claude Code's capture script in a separate temporary copy. The recording was not personally narrated by me. My TA confirmed that synthetic narration was acceptable. Its filename, duration, SHA-256 and sharing link are documented in README.md.
 
 ## What is mine
 
