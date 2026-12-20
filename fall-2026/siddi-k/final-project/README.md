@@ -75,7 +75,9 @@ expected; nothing is written to your copy's `runs/`.
 Expect 15 postings: 1 proposed, 3 refused, 11 deferred, and a RECONSIDERED list.
 
 **5. Does an approval count?** `python -m js5 check 2026-12-20T02-52-00Z`
-Expect `NO VALID APPROVAL` and exit code 1: Siddi refused this proposal.
+Expect `NO VALID APPROVAL` and exit code 1. Until 2026-12-21 02:54 UTC (21:54 ET on 12-20) the reason is "no approve
+decision for this run": Siddi refused this proposal. After that, the reason is that the proposal expired, 24 hours
+after it was built (D4: "Any changes or expiration should invalidate it"). Either way, nothing can be released.
 
 **6. The independent check:** `python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json`
 Expect `NO APPROVAL names this proposal` and exit code 1.
@@ -108,7 +110,7 @@ Offline (no network, no Claude); these work from a fresh clone:
 ```bash
 python -m unittest discover -s tests -v          # the whole suite; needs ssh-keygen on PATH
 python -m js5 show 2026-12-20T02-52-00Z           # the supervised run's proposal and its evidence
-python -m js5 check 2026-12-20T02-52-00Z          # does an approval count right now? (exits 1: Siddi refused it)
+python -m js5 check 2026-12-20T02-52-00Z          # does an approval count right now? (exits 1: refused, then expired)
 python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json    # the independent check
 python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z   # dev set, saved judgments
 python -m js5 links                               # opens every local link in the packet and the records
