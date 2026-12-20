@@ -3,6 +3,8 @@
 **Weiting Wang** · INFO 7375 Prompt Engineering for Generative AI · Fall 2026 · Final Project
 · `fall-2026/weiting-w/final-project`
 
+## Purpose
+
 Stringwatch is a command-line agent that checks the names Unity C# refers to only as
 strings (animator parameters, shader properties, tags, layers, Input Actions) against the
 names the project actually defines, and writes a report. It never edits the Unity project.
@@ -28,19 +30,23 @@ policy enforced in code, and two human gates. It is still report-only.
 | stop condition not decided by a model | `decide()` returns nothing when its own list of scripts is empty |
 | human gate bound to what was seen | [`stringwatch/gate.py`](stringwatch/gate.py): G1 before sending code to Claude, G2 before the report is marked reviewed |
 
-## Toolchain
+## Install
 
-- Python 3.10 or newer. The tool itself uses only the standard library.
-- `pytest` for the tests: `python3 -m pip install -r requirements-dev.txt`
-- Only for `--suggester claude`: an Anthropic API key in `ANTHROPIC_API_KEY`.
-
-## Run it (from a fresh clone)
+Needs Python 3.10 or newer and git. The tool itself uses only the standard library;
+`pytest` is needed for the tests. An Anthropic API key is needed only for
+`--driver claude` / `--suggester claude`.
 
 ```bash
 git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/weiting-w/final-project
 python3 -m pip install -r requirements-dev.txt
+```
 
+## Run it: tests, demo, evaluation
+
+From the `final-project` folder:
+
+```bash
 # 1. tests
 python3 -m pytest -q
 
@@ -120,6 +126,12 @@ other files and calls on an object whose type cannot be read from the same file 
 listed in the report under "Calls not checked", not guessed); names are pooled across the
 project, so a name valid in another controller passes; with `--driver claude` at most 30
 scripts are read; Windows. The full list is in [`packet/09-audit-note.md`](packet/09-audit-note.md).
+
+## License and AI use
+
+MIT ([`LICENSE`](LICENSE)). AI use: Claude (Opus 5.5, in Claude Code) drafted the code,
+tests and documents under my direction; what I wrote, decided, accepted and rejected is in
+[`SOURCES.md`](SOURCES.md) and [`FRICTIONAL.md`](FRICTIONAL.md).
 
 ## Contents
 
