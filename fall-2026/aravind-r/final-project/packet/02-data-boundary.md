@@ -11,7 +11,7 @@ I use public meeting data and constructed examples for live evaluation. I keep p
 | Ledgers, reports and cards | Evaluation records with public excerpts and generated results | Local by default. Selected evidence is tracked. The original LIVE dev ledger includes an absolute macOS path containing a local account name and directory layout. That is personal metadata. The preserved ledger is hash-chained and was not redacted. Later runs use relative paths after `3a64a28be`. |
 | Cache and live-call state | Internal operational files | Local and ignored via `out/`. Clear the cache locally when no longer needed. Preserve the state for an active evaluation so the budget and one-shot record remain meaningful. |
 | Private chat context and session transcripts | Personal | I keep these outside the project submission and do not publish them with the packet. |
-| Stranger notes | Personal | I will record only the agreed role and observations with consent. I will omit contact information. |
+| Stranger notes | Personal | Atharva Kadhe consented to his name, two browser screenshots and a redacted terminal transcript. Raw logs and identifying screenshots stay out of the repository. |
 | Demo recording | Personal voice and screen plus project evidence | I will publish it by link once ready. Host and retention have not been recorded. I will keep the recording out of GitHub. |
 | Authentication material | Personal or internal | Auth stays with the configured provider tooling. No credentials belong in the repository or in saved evidence. |
 

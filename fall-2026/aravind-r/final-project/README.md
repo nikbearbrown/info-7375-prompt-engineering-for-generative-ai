@@ -2,7 +2,7 @@
 
 **Aravind Ravi · INFO 7375 · Final project**
 
-## What it is
+## Purpose
 
 I built Readback to help a product manager decide whether an AI evaluation rubric means the same thing to two judges. It compares their scores, checks their citations and probes disagreements before proposing an edit. The PM controls whether any wording becomes a new rubric version. I designed the input format for rubrics beyond this example. I evaluated only AI recaps of AMI meetings.
 
@@ -84,7 +84,7 @@ python3 -m unittest discover -s tests/contract
 python3 -m unittest discover -s tests/unit
 ```
 
-My personal FIXTURE session used code at `cf8b158ab` and the commands later committed in this README. All 16 contract and 62 unit tests passed, wrong-digest approval exited 2, matching approval wrote v1, and answer B was refused with `refused_answer_mismatch`. [My sign-off](SIGN-OFF.md). The independent review of `822afae8` ran the quick start in a clean copy and reported **16 contract and 65 unit tests passed**. I have not recorded a personal public-clone test. [Review](evidence/audit/review-2026-12-20.md).
+My personal FIXTURE session used code at `cf8b158ab` and the commands later committed in this README. All 16 contract and 62 unit tests passed, wrong-digest approval exited 2, matching approval wrote v1, and answer B was refused with `refused_answer_mismatch`. [My sign-off](SIGN-OFF.md). The independent review of `822afae8` ran the quick start in a clean copy and reported **16 contract and 65 unit tests passed**. [My GitHub clone check](STRANGER-RUN.md#my-own-clean-clone-checks) used `aab4b80ed`. The checkout folder was created at **11:51:52 EST** on Dec 20. All **16 contract and 65 unit tests passed**. [Review](evidence/audit/review-2026-12-20.md).
 
 ## What's in this folder
 
@@ -123,7 +123,7 @@ The interactive `serve` command was not built, Windows was not tested, and the [
 
 ## AI use
 
-I used Claude Code for implementation, tests and evidence tooling, and Claude.ai for planning, review feedback, wording and formatting polish. The starting case study uses the AMI Meeting Corpus. [Full credits and data provenance](SOURCES.md).
+I used Claude Code for implementation, tests and evidence tooling; Claude.ai for planning, review feedback and editing; and Codex, at my direction, for editing my documents' grammar, formatting and phrasing and for several checks. The starting case study uses the AMI Meeting Corpus. Full credits and data provenance.
 
 ## License
 

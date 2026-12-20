@@ -1,0 +1,391 @@
+Readback stranger run — readable redacted terminal transcript
+Terminal controls and repetitive transfer progress removed. The report-opening command was reconstructed from its recorded backspace.
+
+%
+<user>@<host> ~ % sw_vers
+sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+%
+<user>@<host> ~ % python3 --version
+python3 --version
+Python 3.9.6
+%
+<user>@<host> ~ % git --versiongit --version
+git version 2.54.0 (Apple Git-157)
+%
+<user>@<host> ~ % git clone --branch final-project-aravind-r https://github.com/aravindravi7/prompt-engineering-and-agentic-ai.git readback-review
+git clone --branch final-project-aravind-r https://github.com/aravindravi7/prompt-engineering-and-agentic-ai.git readback-review
+Cloning into 'readback-review'...
+remote: Enumerating objects: 54460, done.
+remote: Counting objects:   0% (1/415)
+remote: Counting objects:   1% (5/415)
+remote: Counting objects:   2% (9/415)
+remote: Counting objects:   3% (13/415)
+remote: Counting objects:   4% (17/415)
+remote: Counting objects:   5% (21/415)
+remote: Counting objects:   6% (25/415)
+remote: Counting objects:   7% (30/415)
+remote: Counting objects:   8% (34/415)
+remote: Counting objects:   9% (38/415)
+remote: Counting objects:  10% (42/415)
+remote: Counting objects:  11% (46/415)
+remote: Counting objects:  12% (50/415)
+remote: Counting objects:  13% (54/415)
+remote: Counting objects:  14% (59/415)
+remote: Counting objects:  15% (63/415)
+remote: Counting objects:  16% (67/415)
+remote: Counting objects:  17% (71/415)
+remote: Counting objects:  18% (75/415)
+remote: Counting objects:  19% (79/415)
+remote: Counting objects:  20% (83/415)
+remote: Counting objects:  21% (88/415)
+remote: Counting objects:  22% (92/415)
+remote: Counting objects:  23% (96/415)
+remote: Counting objects:  24% (100/415)
+remote: Counting objects:  25% (104/415)
+remote: Counting objects:  26% (108/415)
+remote: Counting objects:  27% (113/415)
+remote: Counting objects:  28% (117/415)
+remote: Counting objects:  29% (121/415)
+remote: Counting objects:  30% (125/415)
+remote: Counting objects:  31% (129/415)
+remote: Counting objects:  32% (133/415)
+remote: Counting objects:  33% (137/415)
+remote: Counting objects:  34% (142/415)
+remote: Counting objects:  35% (146/415)
+remote: Counting objects:  36% (150/415)
+remote: Counting objects:  37% (154/415)
+remote: Counting objects:  38% (158/415)
+remote: Counting objects:  39% (162/415)
+remote: Counting objects:  40% (166/415)
+remote: Counting objects:  41% (171/415)
+remote: Counting objects:  42% (175/415)
+remote: Counting objects:  43% (179/415)
+remote: Counting objects:  44% (183/415)
+remote: Counting objects:  45% (187/415)
+remote: Counting objects:  46% (191/415)
+remote: Counting objects:  47% (196/415)
+remote: Counting objects:  48% (200/415)
+remote: Counting objects:  49% (204/415)
+remote: Counting objects:  50% (208/415)
+remote: Counting objects:  51% (212/415)
+remote: Counting objects:  52% (216/415)
+remote: Counting objects:  53% (220/415)
+remote: Counting objects:  54% (225/415)
+remote: Counting objects:  55% (229/415)
+remote: Counting objects:  56% (233/415)
+remote: Counting objects:  57% (237/415)
+remote: Counting objects:  58% (241/415)
+remote: Counting objects:  59% (245/415)
+remote: Counting objects:  60% (249/415)
+remote: Counting objects:  61% (254/415)
+remote: Counting objects:  62% (258/415)
+remote: Counting objects:  63% (262/415)
+remote: Counting objects:  64% (266/415)
+remote: Counting objects:  65% (270/415)
+remote: Counting objects:  66% (274/415)
+remote: Counting objects:  67% (279/415)
+remote: Counting objects:  68% (283/415)
+remote: Counting objects:  69% (287/415)
+remote: Counting objects:  70% (291/415)
+remote: Counting objects:  71% (295/415)
+remote: Counting objects:  72% (299/415)
+remote: Counting objects:  73% (303/415)
+remote: Counting objects:  74% (308/415)
+remote: Counting objects:  75% (312/415)
+remote: Counting objects:  76% (316/415)
+remote: Counting objects:  77% (320/415)
+remote: Counting objects:  78% (324/415)
+remote: Counting objects:  79% (328/415)
+remote: Counting objects:  80% (332/415)
+remote: Counting objects:  81% (337/415)
+remote: Counting objects:  82% (341/415)
+remote: Counting objects:  83% (345/415)
+remote: Counting objects:  84% (349/415)
+remote: Counting objects:  85% (353/415)
+remote: Counting objects:  86% (357/415)
+remote: Counting objects:  87% (362/415)
+remote: Counting objects:  88% (366/415)
+remote: Counting objects:  89% (370/415)
+remote: Counting objects:  90% (374/415)
+remote: Counting objects:  91% (378/415)
+remote: Counting objects:  92% (382/415)
+remote: Counting objects:  93% (386/415)
+remote: Counting objects:  94% (391/415)
+remote: Counting objects:  95% (395/415)
+remote: Counting objects:  96% (399/415)
+remote: Counting objects:  97% (403/415)
+remote: Counting objects:  98% (407/415)
+remote: Counting objects:  99% (411/415)
+remote: Counting objects: 100% (415/415)
+remote: Counting objects: 100% (415/415), done.
+remote: Compressing objects:   1% (1/94)
+remote: Compressing objects:   2% (2/94)
+remote: Compressing objects:   3% (3/94)
+remote: Compressing objects:   4% (4/94)
+remote: Compressing objects:   5% (5/94)
+remote: Compressing objects:   6% (6/94)
+remote: Compressing objects:   7% (7/94)
+remote: Compressing objects:   8% (8/94)
+remote: Compressing objects:   9% (9/94)
+remote: Compressing objects:  10% (10/94)
+remote: Compressing objects:  11% (11/94)
+remote: Compressing objects:  12% (12/94)
+remote: Compressing objects:  13% (13/94)
+remote: Compressing objects:  14% (14/94)
+remote: Compressing objects:  15% (15/94)
+remote: Compressing objects:  17% (16/94)
+remote: Compressing objects:  18% (17/94)
+remote: Compressing objects:  19% (18/94)
+remote: Compressing objects:  20% (19/94)
+remote: Compressing objects:  21% (20/94)
+remote: Compressing objects:  22% (21/94)
+remote: Compressing objects:  23% (22/94)
+remote: Compressing objects:  24% (23/94)
+remote: Compressing objects:  25% (24/94)
+remote: Compressing objects:  26% (25/94)
+remote: Compressing objects:  27% (26/94)
+remote: Compressing objects:  28% (27/94)
+remote: Compressing objects:  29% (28/94)
+remote: Compressing objects:  30% (29/94)
+remote: Compressing objects:  31% (30/94)
+remote: Compressing objects:  32% (31/94)
+remote: Compressing objects:  34% (32/94)
+remote: Compressing objects:  35% (33/94)
+remote: Compressing objects:  36% (34/94)
+remote: Compressing objects:  37% (35/94)
+remote: Compressing objects:  38% (36/94)
+remote: Compressing objects:  39% (37/94)
+remote: Compressing objects:  40% (38/94)
+remote: Compressing objects:  41% (39/94)
+remote: Compressing objects:  42% (40/94)
+remote: Compressing objects:  43% (41/94)
+remote: Compressing objects:  44% (42/94)
+remote: Compressing objects:  45% (43/94)
+remote: Compressing objects:  46% (44/94)
+remote: Compressing objects:  47% (45/94)
+remote: Compressing objects:  48% (46/94)
+remote: Compressing objects:  50% (47/94)
+remote: Compressing objects:  51% (48/94)
+remote: Compressing objects:  52% (49/94)
+remote: Compressing objects:  53% (50/94)
+remote: Compressing objects:  54% (51/94)
+remote: Compressing objects:  55% (52/94)
+remote: Compressing objects:  56% (53/94)
+remote: Compressing objects:  57% (54/94)
+remote: Compressing objects:  58% (55/94)
+remote: Compressing objects:  59% (56/94)
+remote: Compressing objects:  60% (57/94)
+remote: Compressing objects:  61% (58/94)
+remote: Compressing objects:  62% (59/94)
+remote: Compressing objects:  63% (60/94)
+remote: Compressing objects:  64% (61/94)
+remote: Compressing objects:  65% (62/94)
+remote: Compressing objects:  67% (63/94)
+remote: Compressing objects:  68% (64/94)
+remote: Compressing objects:  69% (65/94)
+remote: Compressing objects:  70% (66/94)
+remote: Compressing objects:  71% (67/94)
+remote: Compressing objects:  72% (68/94)
+remote: Compressing objects:  73% (69/94)
+remote: Compressing objects:  74% (70/94)
+remote: Compressing objects:  75% (71/94)
+remote: Compressing objects:  76% (72/94)
+remote: Compressing objects:  77% (73/94)
+remote: Compressing objects:  78% (74/94)
+remote: Compressing objects:  79% (75/94)
+remote: Compressing objects:  80% (76/94)
+remote: Compressing objects:  81% (77/94)
+remote: Compressing objects:  82% (78/94)
+remote: Compressing objects:  84% (79/94)
+remote: Compressing objects:  85% (80/94)
+remote: Compressing objects:  86% (81/94)
+remote: Compressing objects:  87% (82/94)
+remote: Compressing objects:  88% (83/94)
+remote: Compressing objects:  89% (84/94)
+remote: Compressing objects:  90% (85/94)
+remote: Compressing objects:  91% (86/94)
+remote: Compressing objects:  92% (87/94)
+remote: Compressing objects:  93% (88/94)
+remote: Compressing objects:  94% (89/94)
+remote: Compressing objects:  95% (90/94)
+remote: Compressing objects:  96% (91/94)
+remote: Compressing objects:  97% (92/94)
+remote: Compressing objects:  98% (93/94)
+remote: Compressing objects: 100% (94/94)
+remote: Compressing objects: 100% (94/94), done.
+remote: Total 54460 (delta 333), reused 321 (delta 321), pack-reused 54045 (from 2)
+Receiving objects: 100% (54460/54460), 1.43 GiB | 90.95 MiB/s
+Receiving objects: 100% (54460/54460), 1.44 GiB | 87.85 MiB/s, done.
+Resolving deltas: 100% (29991/29991)
+Resolving deltas: 100% (29991/29991), done.
+Updating files:  12% (3635/30112)
+Updating files:  13% (3915/30112)
+Updating files:  14% (4216/30112)
+Updating files:  15% (4517/30112)
+Updating files:  16% (4818/30112)
+Updating files:  17% (5120/30112)
+Updating files:  18% (5421/30112)
+Updating files:  19% (5722/30112)
+Updating files:  20% (6023/30112)
+Updating files:  21% (6324/30112)
+Updating files:  22% (6625/30112)
+Updating files:  22% (6776/30112)
+Updating files:  23% (6926/30112)
+Updating files:  24% (7227/30112)
+Updating files:  25% (7528/30112)
+Updating files:  26% (7830/30112)
+Updating files:  27% (8131/30112)
+Updating files:  28% (8432/30112)
+Updating files:  29% (8733/30112)
+Updating files:  29% (8958/30112)
+Updating files:  30% (9034/30112)
+Updating files:  31% (9335/30112)
+Updating files:  32% (9636/30112)
+Updating files:  33% (9937/30112)
+Updating files:  34% (10239/30112)
+Updating files:  35% (10540/30112)
+Updating files:  36% (10841/30112)
+Updating files:  37% (11142/30112)
+Updating files:  38% (11443/30112)
+Updating files:  39% (11744/30112)
+Updating files:  39% (11877/30112)
+Updating files:  40% (12045/30112)
+Updating files:  41% (12346/30112)
+Updating files:  42% (12648/30112)
+Updating files:  43% (12949/30112)
+Updating files:  44% (13250/30112)
+Updating files:  45% (13551/30112)
+Updating files:  46% (13852/30112)
+Updating files:  47% (14153/30112)
+Updating files:  48% (14454/30112)
+Updating files:  49% (14755/30112)
+Updating files:  50% (15056/30112)
+Updating files:  51% (15358/30112)
+Updating files:  51% (15621/30112)
+Updating files:  52% (15659/30112)
+Updating files:  53% (15960/30112)
+Updating files:  54% (16261/30112)
+Updating files:  55% (16562/30112)
+Updating files:  56% (16863/30112)
+Updating files:  57% (17164/30112)
+Updating files:  58% (17465/30112)
+Updating files:  59% (17767/30112)
+Updating files:  60% (18068/30112)
+Updating files:  61% (18369/30112)
+Updating files:  62% (18670/30112)
+Updating files:  63% (18971/30112)
+Updating files:  64% (19272/30112)
+Updating files:  64% (19537/30112)
+Updating files:  65% (19573/30112)
+Updating files:  66% (19874/30112)
+Updating files:  67% (20176/30112)
+Updating files:  68% (20477/30112)
+Updating files:  69% (20778/30112)
+Updating files:  70% (21079/30112)
+Updating files:  71% (21380/30112)
+Updating files:  72% (21681/30112)
+Updating files:  73% (21982/30112)
+Updating files:  74% (22283/30112)
+Updating files:  74% (22549/30112)
+Updating files:  75% (22584/30112)
+Updating files:  76% (22886/30112)
+Updating files:  77% (23187/30112)
+Updating files:  78% (23488/30112)
+Updating files:  79% (23789/30112)
+Updating files:  80% (24090/30112)
+Updating files:  81% (24391/30112)
+Updating files:  82% (24692/30112)
+Updating files:  83% (24993/30112)
+Updating files:  84% (25295/30112)
+Updating files:  85% (25596/30112)
+Updating files:  86% (25897/30112)
+Updating files:  87% (26198/30112)
+Updating files:  88% (26499/30112)
+Updating files:  88% (26724/30112)
+Updating files:  89% (26800/30112)
+Updating files:  90% (27101/30112)
+Updating files:  91% (27402/30112)
+Updating files:  92% (27704/30112)
+Updating files:  93% (28005/30112)
+Updating files:  94% (28306/30112)
+Updating files:  95% (28607/30112)
+Updating files:  96% (28908/30112)
+Updating files:  97% (29209/30112)
+Updating files:  98% (29510/30112)
+Updating files:  99% (29811/30112)
+Updating files: 100% (30112/30112)
+Updating files: 100% (30112/30112), done.
+%
+<user>@<host> ~ % cd readback-review/fall-2026/aravind-r/final-project
+cd readback-review/fall-2026/aravind-r/final-project
+%
+<user>@<host> final-project % export PYTHONDONTWRITEBYTECODE=1
+runroot=$(mktemp -d /tmp/readback-review.XXXXXX)
+run="$runroot/check"
+python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root "$runroot" --run-id check
+python3 -m readback report --run "$run"
+printf '%s\n' "$run/report.html"export PYTHONDONTWRITEBYTECODE=1
+runroot=$(mktemp -d /tmp/readback-review.XXXXXX)
+run="$runroot/check"
+python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root "$runroot" --run-id check
+python3 -m readback report --run "$run"
+printf '%s\n' "$run/report.html"
+Readback run check · FIXTURE · split dev (4 items) · rubric 1c466f3cd176 (v0)
+Threshold 0.80: a clause clears only with 4/4 matching valid pairs (unanimous).
+  C1 agreement 1.00 coverage 1.00 clears
+  C2 agreement 1.00 coverage 1.00 clears
+  C3 agreement 1.00 coverage 1.00 clears
+  C4 agreement 0.75 coverage 1.00 below threshold
+  C5 agreement 1.00 coverage 1.00 clears
+stop: awaiting_human · calls used 43 of 150
+Card awaiting your decision. Exact display payload (the digest covers these bytes):
+{"card_id":"r0-C4-1","clause_id":"C4","item_ids":["ES2010b"],"ledger_seqs":[76,79,130,133,134],"old_text":"**Unresolved stays unresolved.** Disagreements and open questions the team didn't settle are reported as unresolved, not as decisions.","phrase":"didn't settle","proposed_text":"**Unresolved stays unresolved.** Disagreements and open questions the team didn't settle (FIXTURE: per reading A) are reported as unresolved, not as decisions.","question":"In ES2010b, judge A applied \"An agreed goal counts as settled even when the method is still open.\" and judge B applied \"An item counts as settled only once the team chose what to do.\". Under C4, which did you mean: (A) the first reading or (B) the second?","reading_a":{"cites":[{"quote":"Um welcome to our second meeting.","source":"transcript"}],"judge":"A","model":"fixture:default:A","test":"An agreed goal counts as settled even when the method is still open.","verdict":"pass"},"reading_b":{"cites":[{"quote":"Um welcome to our second meeting.","source":"transcript"}],"judge":"B","model":"fixture:default:B","test":"An item counts as settled only once the team chose what to do.","verdict":"fail"},"rubric_sha256":"1c466f3cd176be2acabe379e66f59c6617c9ede3a8f37b8641c6b1de948657c1","run_id":"check"}
+card_sha256: 8831e72f0b7b887030e9911ca396c4eefa2d225e402b69913206f0650e072fe2
+Decide with: python3 -m readback gate --run <run dir> --card r0-C4-1 --sha 8831e72f0b7b887030e9911ca396c4eefa2d225e402b69913206f0650e072fe2 (--approve --answer A|B | --refuse | --defer | --rewrite TEXT)
+wrote /private/tmp/readback-review.ggd8Xx/check/report.html
+/tmp/readback-review.ggd8Xx/check/report.html
+%
+<user>@<host> final-project % open "$run/report.html"
+%
+<user>@<host> final-project % python3 -m readback gate --run "$run" --card r0-C4-1 --sha 0000 --approve --answer A
+echo "exit=$?"
+test ! -e "$run/rubric-v1.md" && echo "No rubric-v1.md"python3 -m readback gate --run "$run" --card r0-C4-1 --sha 0000 --approve --answer A
+echo "exit=$?"
+test ! -e "$run/rubric-v1.md" && echo "No rubric-v1.md"
+refused_hash_mismatch: the digest does not match the card's display bytes
+exit=2
+No rubric-v1.md
+%
+<user>@<host> final-project % digest=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["card_sha256"])' "$run/cards/r0-C4-1.json")
+python3 -m readback gate --run "$run" --card r0-C4-1 --sha "$digest" --approve --answer A
+test -f "$run/rubric-v1.md" && echo "Fixture v1 created"digest=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["card_sha256"])' "$run/cards/r0-C4-1.json")
+python3 -m readback gate --run "$run" --card r0-C4-1 --sha "$digest" --approve --answer A
+test -f "$run/rubric-v1.md" && echo "Fixture v1 created"
+applied
+wrote rubric-v1.md (sha256 43eea5284c01f421fb70f5cb72fb02ebfb75b407069bb2221eb6e6fcfa8f27d7)
+Continue with: python3 -m readback run ... --run-id <same> --resume
+Fixture v1 created
+%
+<user>@<host> final-project % export PYTHONDONTWRITEBYTECODE=1
+python3 -m unittest discover -s tests/contract
+python3 -m unittest discover -s tests/unitexport PYTHONDONTWRITEBYTECODE=1
+python3 -m unittest discover -s tests/contract
+python3 -m unittest discover -s tests/unit
+................
+----------------------------------------------------------------------
+Ran 16 tests in 2.966s
+OK
+.................................................................
+----------------------------------------------------------------------
+Ran 65 tests in 18.117s
+OK
+%
+<user>@<host> final-project % eexit
+Saving session...
+...copying shared history...
+...saving history...truncating history files...
+...completed.
+Deleting expired sessions...       7 completed.

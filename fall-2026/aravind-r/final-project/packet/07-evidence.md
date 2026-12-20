@@ -51,6 +51,6 @@ The five controls produced no new wording flags. Control C4 split and flipped at
 
 ## What I saw
 
-On Dec 20 I opened the `check1` FIXTURE report, saw the card and stop, then personally ran the wrong-hash check at 05:49:56 EST. I saw exit 2 and no new rubric. The pre-run freeze hash check and later loader check were tool outputs. I also saw the fixture approval apply, the fixture answer B refusal, and approved the SEEDED C2 rewrite at 08:04:32 EST. I completed the injected-retry relevance review on Dec 20, 2026, at 10:26 EST and rejected the recovered pass. The stranger run is still unrecorded. [Sign-off](../SIGN-OFF.md).
+On Dec 20 I opened the check1 FIXTURE report, saw the card and stop, then personally ran the wrong-hash check at 05:49:56 EST. I saw exit 2 and no new rubric. The pre-run freeze hash check was a Claude Code check, and the 06:40:52 loader check was run by Codex. I also saw the fixture approval apply, the fixture answer B refusal, and approved the SEEDED C2 rewrite at 08:04:32 EST. I completed the injected-retry relevance review at 10:26 EST and rejected the recovered pass, then checked judge A's pass at seq 33–34 and found it cites the same unsupported remark. My GitHub clone check passed at 11:51:52 EST, and I observed the stranger run at about 17:00–17:20 EST. Sign-off.
 
 [← Previous: Premortem](06-premortem.md) | [Next: Artifact →](08-artifact.md)

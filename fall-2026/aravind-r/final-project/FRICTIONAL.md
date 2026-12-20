@@ -5,7 +5,7 @@ I am recording these episodes retrospectively on December 20, 2026, from the com
 ### 2026-12-19 (time not recorded) — Staying with the rubric problem
 
 - **I tried / expected:** I wanted to keep building when university Claude Code access was interrupted. I also considered changing the project to meeting-note fact checking.
-- **What I did:** I stayed with the rubric problem to keep the corpus and the pitch question. I tried Codex briefly; its SIGN-OFF draft was not used. I returned to Claude Code once access was re-approved.
+- **What I did:** I stayed with the rubric problem to keep the corpus and the pitch question. I used Codex during the access outage and afterwards, at my direction, to edit my documents' wording and to run several checks (see Sources). I returned to Claude Code for implementation once access was re-approved.
 
 ### 2026-12-19 (before commit 73d370db3) — Contract missing from the worktree
 
@@ -82,7 +82,7 @@ I am recording these episodes retrospectively on December 20, 2026, from the com
 ### 2026-12-20 about 08:13 EST — The approved rewrite reduced agreement
 
 - **I tried / expected:** I expected the clarified C2 wording to raise agreement on held-out meetings.
-- **What happened:** In the LIVE, SEEDED-base comparison, agreement fell from 6/6 to 4/6. Opus failed ES2011b and ES2013d under the narrower window while Sonnet passed both.
+- **What happened:** In the LIVE, SEEDED-base comparison, agreement fell from 6/6 to 4/6. Under v1, Opus changed to fail on ES2011b, and Sonnet changed to pass on ES2013d.
 - **What I understand now / still do not understand:** “The turns directly before and after it” may still be read differently. That is a hypothesis from two meetings.
 - **What I did:** I decided against shipping this rewrite as an improvement.
 - **Evidence and next step:** [Ledger, seq 60–66](out/heldout-eval/ledger.jsonl) · [Result](out/heldout-eval/result.json), `16494d34a`.
@@ -100,7 +100,7 @@ I am recording these episodes retrospectively on December 20, 2026, from the com
 - **I tried / expected:** I checked whether the retry's real quote actually supported C2.
 - **What happened:** The INJECTED FIXTURE check caught and quarantined the fabricated quote at seq 36–37. The scripted B retry cited a real opening remark at 00:00:44. It did not support the C2 pass.
 - **What I did:** I rejected the recovered pass and left the pair incomplete for review. The saved ledger still records the automatic pass.
-- **What I understand now / still do not understand:** The independent audit also found that A cites the same opening remark at seq 33–34. That finding is separate from my 10:26 review of B. A source match cannot establish relevance.
+- **What I understand now / still do not understand:** The independent audit also found that A cites the same opening remark at seq 33–34. After the stranger run I checked seq 33–34 myself and reached the same conclusion: it is grounded but does not support C2. A source match cannot establish relevance.
 - **Evidence and next step:** [My sign-off](SIGN-OFF.md) · [Controlled-failure ledger](evidence/controlled-failure/injected/ledger.jsonl) · [Audit finding 5](evidence/audit/review-2026-12-20.md).
 
 ### 2026-12-20 10:36–10:41 EST — Froze the audit predictions
@@ -130,3 +130,11 @@ I am recording these episodes retrospectively on December 20, 2026, from the com
 - **What happened:** It counted 17 dated entries instead of zero, found the project license and recognized Install, Usage, Example, Tests, License and AI use. The heuristic still did not recognize the purpose heading or the filled predictions. It also reported missing optional fields in some log entries.
 - **What I understand now / still do not understand:** The P1 dated-entry flag cleared. The remaining coverage counts show what the parser could recognize, so fields with no relevant evidence should stay blank instead of being invented.
 - **Evidence and next step:** [Run 1](evidence/audit/frictional-run1/report.md) · [Run 2](evidence/audit/frictional-run2/report.md) · [Run 2 command and hashes](evidence/audit/frictional-run2/README.md). Run 2 was a static scan of the log before this entry was added.
+
+### 2026-12-20 about 17:00–17:20 EST — Stranger run exposed a README gap
+
+- **I tried / expected:** I asked Atharva Kadhe to follow the README at `64c62b90a` on his own MacBook Air.
+- **What happened:** At about 17:11 he got stuck on opening the printed report path. After one intervention, he completed the FIXTURE report, both gate checks and all 81 tests.
+- **What I did:** I gave him `open "$run/report.html"` in the same terminal. The README fix at `29e82286c` adds the macOS and Linux open commands, explains why the same terminal matters and warns about the 1.44 GiB clone transfer.
+- **What I understand now / still do not understand:** Printing a report path does not tell a Terminal newcomer how to open it. Atharva completed the original workflow with help and did not repeat the revised instructions.
+- **Evidence and next step:** [Stranger run](STRANGER-RUN.md) · [Redacted transcript](evidence/stranger-run/terminal-transcript.txt).

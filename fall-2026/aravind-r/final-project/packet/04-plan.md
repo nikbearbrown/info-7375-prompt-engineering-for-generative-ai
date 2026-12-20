@@ -10,7 +10,7 @@ I sequenced the work so permissions, evidence and the frozen split came before l
 | Freeze plants and forecast, then score dev | Cases `25147fdb3`, predictions `2cf3b5f3a`, and live evidence `6c03beaa0`. The run used 89 calls of its 188 allowance. [Result](../out/planted-dev/result.json). |
 | Bind the answer to the proposal | At `b31df053b` the gate began checking the recorded reading against the approver's answer. The legacy C2 card required my rewrite. At `7f8193dae` the static reports gained a plain-language summary and [index](../out/index.html). |
 | Approve a SEEDED card and score held-out once | I approved `r0-C2-4` at 08:04:32 EST (`b3cae0369`). The LIVE comparison used 24 calls and agreement fell to 4/6 (`16494d34a`). [Gates](05-gates.md) · [Result](../out/heldout-eval/result.json). |
-| Finish the packet | I still need to record a final sign-off, independent audit, clean checkout, stranger evidence and recording. [Artifact](08-artifact.md) · [Stranger run](../STRANGER-RUN.md). |
+| Finish the packet | Done: independent audit, my GitHub clean-clone check (checkout folder created at 11:51:52 EST), stranger run. Remaining: recording and final sign-off. |
 
 Normal loop stops include `all_clauses_agree`, `budget_exhausted`, `round_cap`, `nothing_to_ask`, `awaiting_human`, `human_refused` and `human_deferred`. Fatal execution errors can record `run_error`. Policy denials, a mismatched card hash and a duplicate held-out start each have refusal paths. [Contract](../CONTRACT.md) · [Action surface](03-action-surface.md).
 

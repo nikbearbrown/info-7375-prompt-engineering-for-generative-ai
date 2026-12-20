@@ -2,8 +2,6 @@
 
 The [independent review](../evidence/audit/review-2026-12-20.md) ran Dec 20, 2026, about 10:50–10:56 EST against `822afae8`. Predictions were committed first at `ffd3ac858` (10:41:08 EST). The review copy excluded this note and the builder instructions.
 
-I would ask the reviewer to start with the four LIVE SEEDED misses. C1, C3 and C4 never split; C5 flipped on regrade. The C4 variant increased agreement from 3/4 to 4/4, counter to the plant's aim. [Live dev ledger](../out/dev-live-1/ledger.jsonl) · [Planted results](../out/planted-dev/result.json).
-
 ## My predictions before the independent review
 
 Written Dec 20, 2026, 10:36 EST, before running the review.
@@ -25,6 +23,8 @@ Written Dec 20, 2026, 10:36 EST, before running the review.
 | 3. Held-out stop contradicts scores | Match (#8). It traced the label to the evaluator and noted the disclosure. |
 | 4. Reviewer may miss dev-informed plant design | Match under the stated criterion. The review flagged sample size and the seeded held-out base but did not connect dev-informed plant construction to the limits of the planted score. |
 
+I did not predict five of the review's findings: the duplicate irrelevant citation and the missing human-rejection event (#5), the inconsistent contribution record (#6), the limits of retrospective timestamps (#7), checks resting on uncommitted scratch files (#10) and the missing map of the five agentic requirements (#12).
+
 ## Findings and fixes
 
 The table gives the current evidence assessment. An open item is not a completed check or a final personal sign-off.
@@ -32,21 +32,25 @@ The table gives the current evidence assessment. An open item is not a completed
 | Audit finding | Assessment and response |
 |---|---|
 | 1. Recording and submission identifiers | Genuine, open. The [README](../README.md) leaves the recording, final commit and posting details unfilled. |
-| 2. Stranger and clean clone | Genuine. The test at `cf8b158ab` used the workflow before the README was committed. The reviewer independently ran it in a clean copy of `822afae8`. This is now separate from the unrecorded personal public-clone test and stranger run. [Stranger run](../STRANGER-RUN.md). |
+| 2. Stranger and clean clone | Genuine. The test at `cf8b158ab` used the workflow before the README was committed. The reviewer independently ran it in a clean copy of `822afae8`. My GitHub clone check passed (checkout folder created at 11:51:52 EST). The stranger run completed at about 17:00–17:20 EST with one intervention. [Stranger run](../STRANGER-RUN.md). |
 | 3. Sign or withhold | Genuine, open. [Sign-off](../SIGN-OFF.md) still needs the final personal decision. |
 | 4. Approval trail | Genuine. Full timestamps give 6.75 seconds. The terminal obtained the digest from the card file, and seq 87 records refusal of the placeholder digest. [Gate record](05-gates.md) · [Sign-off](../SIGN-OFF.md). |
-| 5. Recovery limits | Genuine. B's retry remained counted in the fixture. A's pass used the same irrelevant citation. [Premortem](06-premortem.md) records the scope of the review. |
-| 6. Attribution | Open for explicit review. No attribution changes were made in this pass. |
+| 5. Recovery limits | Genuine. B's retry remained counted in the fixture. My own check of seq 33–34 against ES2007a confirmed that A's scripted pass also cited the 00:00:44 opening remark. It exists in the transcript but does not support C2, just like the quote in B's retry. [Controlled-failure ledger](../evidence/controlled-failure/injected/ledger.jsonl) · [Transcript](../data/ami/meetings/ES2007a/transcript.txt). [Premortem](06-premortem.md) records the scope of the review. |
+| 6. Attribution | Genuine. Resolved: SOURCES, DRIVERS-SEAT, SIGN-OFF, FRICTIONAL and the PREMORTEM note now attribute drafting, editing and each check consistently. [Sources](../SOURCES.md) · [Driver's seat](../DRIVERS-SEAT.md). |
 | 7. Document history | Genuine. Retrospective prose cannot be independently timed from its first commit. See the Gap Account below. |
 | 8. Held-out stop label | Genuine, disclosed. The saved ledger is unchanged. The [result](../out/heldout-eval/result.json) contains two splits despite the completion label. |
 | 9. Held-out scope | Genuine. The README headline now says LIVE, SEEDED-base. The result covers six items on one clause. Five v0 pairs were agreeing fails. |
-| 10. Scratch evidence | Genuine. The reproducible committed fixtures remain distinct from the personal scratch ledgers. Packaging the scratch runs needs a separate review. The unsupported later loader-check detail was removed. |
+| 10. Scratch evidence | Genuine. My scratch ledgers stayed local and are not committed. The committed failure cases reproduce the same behaviours, and the sign-off names which checks rest on scratch files. The 06:40:52 loader check is now attributed to Codex in the sign-off. |
 | 11. Test counts | Genuine as a presentation issue. [Evidence](07-evidence.md) now separates the 59-, 62- and 65-unit-test snapshots. |
 | 12. Agentic map and resume | Genuine as a documentation gap. [Artifact](08-artifact.md) now maps all five elements. The budget-stop resume is unit-tested, while abrupt interruption remains untested. |
-| 13. Missing audit note | Expected exclusion, not a broken link in the project. It was removed from the review copy to keep predictions hidden. |
+| 13. Missing audit note | False positive by design. I removed this note from the review copy so the reviewer could not see my predictions; the links resolve in the project. |
 | 14. Private path in a saved ledger | Genuine, disclosed. The original ledger still contains the recorded account name and folder layout. [Data boundary](02-data-boundary.md). |
-| 15. Small text defects | The sources link and brief tense are corrected. The public-clone check remains open. [Contract notes](../CONTRACT-NOTES.md) describes the later held-out base choice, and the artifact discloses the unbuilt `serve` command. |
+| 15. Small text defects | The sources link and brief tense are corrected. [Contract notes](../CONTRACT-NOTES.md) describes the later held-out base choice, and the artifact discloses the unbuilt `serve` command. |
 | 16. Supported claims | The freeze order, failed planted bar, budget arithmetic and saved deliberate failures remain reported with their evidence. |
+
+## Frictional audit
+
+[Run 1](../evidence/audit/frictional-run1/report.md) (Claude Code, 11:43 EST) asked for dated log entries, a project licence and an Install section. I converted [FRICTIONAL.md](../FRICTIONAL.md) to dated template entries, added [LICENSE](../LICENSE) and added the README sections. [Run 2](../evidence/audit/frictional-run2/report.md) (Codex, 11:53 EST, working tree) cleared those three steps and listed blank optional log fields. Both runs flagged `PREDICTIONS.md` as having no filled prediction. I judge that a false positive caused by the tool's expected format: the frozen forecast contains expected results and confidence ratings, and I did not edit it after commit `2cf3b5f3a`.
 
 ## Gap Account
 
@@ -55,6 +59,7 @@ The table gives the current evidence assessment. An open item is not a completed
 - A grounded citation only proves presence. The FIXTURE card cites a greeting and cannot substantiate either reading. On Dec 20, 2026, at 10:26 EST, I compared the scripted retry with the ES2007a transcript. “Could you s take it off?.” occurs at 00:00:44, but the opening remark does not support C2. I rejected the recovered pass and left the pair incomplete for review. The fixture ledger still records the automatic pass. The P1 distinction matters: the deterministic check rejected fabrication, but only the relevance review rejected the scripted retry. [Sign-off](../SIGN-OFF.md) · [Injected sequence map](../evidence/controlled-failure/seqs.json).
 - The controlled-failure ledger has no event for a person rejecting a verdict. B’s scripted retry still counts in the saved fixture, and A's pass at seq 33–34 cites the same unrelated line. The relevance judgment is in the sign-off, and no score was recomputed. [Controlled-failure ledger](../evidence/controlled-failure/injected/ledger.jsonl).
 - The packet and device files first appear together in `552abec4`. Git establishes the order of committed snapshots. A timestamp in a retrospective note is not independently established by Git. The ledger can establish event order and recorded event times.
+- A stop label computed in code contradicted the saved scores: the held-out ledger records `all_clauses_agree` while v1 has 4/6 agreement. Only reading the label and the scores side by side caught it. [Held-out ledger, seq 76](../out/heldout-eval/ledger.jsonl).
 - I can verify internal ledger consistency. A chain alone cannot prove provider liveness or detect truncation against an unknown endpoint. I can compare against the separately saved event counts and whole-file digests in the [manifest](../evidence/manifest.json).
 - I cannot infer usefulness to a PM from a code review. The small sample, one regrade, two judges from the same family and reuse of cached events limit what the result can establish. The lock prevents an accidental second run within the same output state but is removable. The system also cannot find requirements the rubric omits, such as the 250-word PRD limit. [PRD](../data/ami/constructed/recap-prd.md) · [Held-out code](../readback/heldout.py).
 

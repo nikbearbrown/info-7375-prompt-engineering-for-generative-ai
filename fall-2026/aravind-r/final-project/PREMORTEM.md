@@ -87,4 +87,4 @@ For each prediction, record the date, command and ledger sequence or file. Say w
 
 I compared the run with the [planted forecast](PREDICTIONS.md), which called one hit and zero false flags. The LIVE SEEDED total matched, but the only hit was C2, while the forecast picked C3. C1, C3 and C4 missed before attribution because there was no seeded-clause split. C5 missed after a self-flip. [Per-case evidence](packet/07-evidence.md).
 
-Note, Dec 20: I wrote these predictions and set the confidence values; Claude.ai polished the wording before commit 73d370db3. The preamble phrases "commit reference is pending" and "draft judgments for the project owner to review" were introduced in that polish.
+Note, Dec 20: I wrote these predictions and set the confidence values. At my direction, Codex edited the wording before commit 73d370db3. The preamble phrases "commit reference is pending" and "draft judgments for the project owner to review" came from that editing.
