@@ -279,11 +279,11 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 
 ## Sign-off
 
-**Signed by Shreyash on 2026-12-20, for limited use in a controlled environment only.** His sign-off for the MCP Firewall v1.2 (commit `91fb5531`). He pasted it into the chat at 17:23 EST, in a block Claude Code headed "SIGN-OFF (firewall v1.2, commit 91fb5531)", and it is placed here unchanged ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)).
+**Signed by Shreyash on 2026-12-20, for limited use in a controlled environment only.** His sign-off for the MCP Firewall v1.2 (commit `91fb5531`). He pasted it into the chat at 17:23 EST, in a block Claude Code headed "SIGN-OFF (firewall v1.2, commit 91fb5531)", and rewrote its How and Cleared by lines at 17:33 EST, after Claude Code pointed out where they differed from the record. It is placed here as he last wrote it ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)).
 
 > Checked: I checked tool approval, message approval, deferral, refusal, approval reuse and automatic blocking of secret files. In my manual session, only one message was sent to the simulated outbox, no leaks were detected and the audit checks passed.
 >
-> How: I performed the gate session manually using two terminals. The development and held-out tests were written from my predictions with Claude's help. Claude also helped review the code and fix the issues.
+> How: I performed the gate session manually using two terminals. I provided the rules, predictions, held-out cases and decisions. Claude Code wrote the test code, development scenarios and fixes. A separate Claude session reviewed the code.
 >
 > Not checked:
 >
@@ -294,7 +294,7 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 >
 > Not claiming: I am not claiming that the firewall is fully secure, production-ready or capable of stopping every attack.
 >
-> Cleared by: I approved the contract, review decisions and fixes based on the reported evidence. I personally handled the manual approval gate. Claude helped with the automated tests, and a separate Claude session reviewed the code.
+> Cleared by: I accepted the contract readings subject to my final review. I approved the fixes based on the reported evidence and personally handled the manual approval gate. I have not independently reviewed the full contract or code.
 >
 > Signed: Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only.
 

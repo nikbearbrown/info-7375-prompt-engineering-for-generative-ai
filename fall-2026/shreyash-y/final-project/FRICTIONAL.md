@@ -6,7 +6,7 @@ I picked this project because AI agents are getting access to more tools, but I 
 
 ## Entry 2 — December 19, 2026
 
-I expected the live held-out tests to show how the firewall blocks attacks. The safety checks passed, but the model did not actually attempt most of the attacks. I also found out that one task passed because its success check was too weak. I accepted Claude's suggestion to document the results without changing the held-out evaluation.
+I expected the live held-out tests to show how the firewall blocks attacks. The safety checks passed, but the live model did not actually attempt any of the three attacks. I also found out that one task passed because its success check was too weak. I accepted Claude's suggestion to document the results without changing the held-out evaluation.
 
 Pointer: `FP-CP23`, `FP-CP24`
 
@@ -19,3 +19,5 @@ Pointer: `FP-CP30`, `packet/audit-note.md`
 ## Entry 4 — December 20, 2026
 
 I ran the firewall manually using two terminals. I deferred a message, approved it later, tried reusing the approval and refused an unsafe request. The firewall also stopped the secret-file request automatically. This helped me understand how the human gate works in practice. I decided to keep the project limited to a controlled environment because passing these tests does not mean it is fully secure.
+
+Pointer: Evidence E14 and FP-CP42.
