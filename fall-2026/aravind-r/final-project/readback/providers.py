@@ -94,7 +94,7 @@ class FixtureProvider(object):
         proposed = clause_text.replace(phrase, phrase + " (FIXTURE: per reading A)", 1)
         question = ("In %s, judge A applied \"%s\" and judge B applied \"%s\". Under %s, which did you mean: "
                     "(A) the first reading or (B) the second?" % (item, reading_a["test"], reading_b["test"], clause))
-        return json.dumps({"phrase": phrase, "question": question, "proposed_text": proposed})
+        return json.dumps({"phrase": phrase, "question": question, "proposed_text": proposed, "implements": "A"})
 
 
 class ClaudeCliProvider(object):

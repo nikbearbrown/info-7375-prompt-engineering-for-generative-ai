@@ -111,8 +111,8 @@ def gate_cmd(args):
     from .policy import PolicyDenied
 
     action = "approve" if args.approve else "refuse" if args.refuse else "defer" if args.defer else "rewrite"
-    if args.answer and action != "approve":
-        print("refused: --answer goes with --approve only")
+    if args.answer and action not in ("approve", "rewrite"):
+        print("refused: --answer goes with --approve or --rewrite only")
         return 2
     try:
         gate = Gate(args.run)
@@ -129,6 +129,8 @@ def gate_cmd(args):
         return 2
     print(("SEEDED · " if gate.seeded else "") + result)
     if result == "rewritten":
+        print("author: human · implements: %s" % (
+            args.answer or "not declared (your --answer at approval is recorded as your declaration)"))
         print_card(info, sys.stdout)
     elif result == "applied":
         print("wrote %s (sha256 %s)" % (info["rubric_version"], info["rubric_sha256"]))

@@ -14,8 +14,9 @@ REGRADE_NOTE = ("This is an independent second grading of the same clause and ou
                 "state precisely, in `test`, the reading of the clause you applied, and cite the evidence you relied on.")
 
 ANALYST_SYSTEM = """Two judges applied the same rubric clause differently. You help the rubric's author clarify it.
+Reading A is reading_a in the input; reading B is reading_b.
 Reply with one JSON object and nothing else:
-{"phrase":"<the shortest span of the clause, copied exactly, whose meaning the two readings disagree on>","question":"<one question to the author offering (A) the first reading or (B) the second, quoting the item lines that caused the split>","proposed_text":"<the whole clause with only that phrase replaced by a clearer wording; every other character unchanged>"}"""
+{"phrase":"<the shortest span of the clause, copied exactly, whose meaning the two readings disagree on>","question":"<one question to the author offering (A) the first reading or (B) the second, quoting the item lines that caused the split>","proposed_text":"<the whole clause with only that phrase replaced by a clearer wording; every other character unchanged>","implements":"<A or B: the reading your proposed_text makes the clause say>"}"""
 
 
 def judge_prompt(clause_id, clause_text, sources, purpose):
@@ -84,7 +85,10 @@ def parse_analyst(raw):
     obj, err = _load_object(raw)
     if err:
         return None, err
-    if set(obj) != {"phrase", "question", "proposed_text"} or not all(
-            isinstance(obj[k], str) and obj[k].strip() for k in obj):
-        return None, "keys must be exactly phrase, question, proposed_text (nonempty strings)"
+    if set(obj) != {"phrase", "question", "proposed_text", "implements"}:
+        return None, "keys must be exactly phrase, question, proposed_text, implements"
+    if not all(isinstance(obj[k], str) and obj[k].strip() for k in ("phrase", "question", "proposed_text")):
+        return None, "phrase, question and proposed_text must be nonempty strings"
+    if obj["implements"] not in ("A", "B"):
+        return None, 'implements must be "A" or "B"'
     return obj, None

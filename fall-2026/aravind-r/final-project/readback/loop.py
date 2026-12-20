@@ -25,7 +25,7 @@ from .grounding import check_cites, shared_evidence
 from .inputs import InputError, Rubric, load_dataset, load_rubric, project_relative
 from .ledger import Ledger, LedgerError
 from .policy import GuardedReader, GuardedWriter, PolicyDenied
-from .prompts import JUDGE_SYSTEM, analyst_prompt, judge_prompt, parse_analyst, parse_judge
+from .prompts import ANALYST_SYSTEM, JUDGE_SYSTEM, analyst_prompt, judge_prompt, parse_analyst, parse_judge
 from .providers import make_provider
 
 THRESHOLD = 0.80
@@ -261,11 +261,15 @@ class Engine(object):
         return out
 
     def propose(self, clause, clause_text, item, reading_a, reading_b, attempt=1):
-        """Analyst proposal, cached by prompt hash. The attempt number is part of the key, so the
-        retry after a rejected edit is a fresh call rather than the cached rejected answer."""
+        """Analyst proposal. Returns (proposal or None, error, seq of its analyst.reply).
+
+        The full reply is logged as analyst.reply; the gate reads the proposal's reading
+        ("implements") from that entry, never from the card. Valid replies only are cached, keyed
+        by provider, model, attempt and the hash of system prompt plus prompt, so the retry is a
+        fresh call and a changed system prompt never reuses an old reply."""
         prompt = analyst_prompt(clause, clause_text, item, reading_a, reading_b)
         model = self.provider.model("analyst")
-        psha = sha256_hex(prompt)
+        psha = sha256_hex(ANALYST_SYSTEM + "\n" + prompt)
         ckey = sha256_hex("%s|%s|analyst|%d|%s" % (self.provider.name, model, attempt, psha))
         meta = {"clause": clause, "item": item, "provider": self.provider.name, "model": model,
                 "prompt_sha256": psha, "attempt": attempt}
@@ -277,9 +281,15 @@ class Engine(object):
             self.reserve()
             self.ledger.append("analyst.call", meta)
             raw = self.provider.analyst(clause, clause_text, item, reading_a, reading_b, prompt)
-            if isinstance(raw, str):
-                self._cache_put(ckey, {"raw": raw})
-        return parse_analyst(raw)
+        obj, err = parse_analyst(raw)
+        text = raw if isinstance(raw, str) else repr(raw)
+        e = self.ledger.append("analyst.reply", {"clause": clause, "item": item, "attempt": attempt,
+                                                 "cached": cached is not None, "reply": text,
+                                                 "reply_sha256": sha256_hex(text), "ok": obj is not None,
+                                                 "error": err})
+        if obj is not None and cached is None:
+            self._cache_put(ckey, {"raw": raw})
+        return obj, err, e["seq"]
 
 
 def _reading(r):
@@ -343,15 +353,22 @@ def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRE
             return "round_cap", cards
         i, a1, b1, seqs = wording
         old = rubric.clause(c).text
+        last_err = None
         for n in range(1, PROBES + 1):
             if n > 1:
                 led.append("probe", {"clause": c, "round": round, "n": n, "items": [i], "action": "analyst_retry"})
-            prop, err = engine.propose(c, old, i, _reading(a1), _reading(b1), attempt=n)
-            legal = (prop is not None and check_edit(old, prop["phrase"], prop["proposed_text"])
+            prop, err, reply_seq = engine.propose(c, old, i, _reading(a1), _reading(b1), attempt=n)
+            if prop is None:  # malformed reply, including a missing or invalid "implements"
+                last_err = err
+                led.append("probe", {"clause": c, "round": round, "n": n, "items": [i],
+                                     "outcome": "analyst_malformed", "error": err, "reply_seq": reply_seq})
+                continue
+            legal = (check_edit(old, prop["phrase"], prop["proposed_text"])
                      and "|" not in prop["proposed_text"] and "\n" not in prop["proposed_text"])
             if not legal:
+                last_err = "edit is not limited to one unique phrase"
                 led.append("probe", {"clause": c, "round": round, "n": n, "items": [i], "outcome": "edit_rejected",
-                                     "error": err or "edit is not limited to one unique phrase"})
+                                     "error": last_err, "reply_seq": reply_seq})
                 continue
             n_cards += 1
             display = {"card_id": "r%d-%s-%d" % (round, c, n_cards), "run_id": run_id,
@@ -361,9 +378,14 @@ def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRE
                        "item_ids": [i], "ledger_seqs": seqs}
             card, digest = write_card(writer, led, run_dir, display, seeded=seeded)
             led.append("card.created", dict({"card_id": display["card_id"], "card_sha256": digest, "clause": c,
-                                             "round": round, "item_ids": [i]}, **({"label": "SEEDED"} if seeded else {})))
+                                             "round": round, "item_ids": [i], "provenance": "analyst",
+                                             "author": "analyst", "analyst_reply_seq": reply_seq},
+                                            **({"label": "SEEDED"} if seeded else {})))
             cards.append(card)
             break
+        else:
+            led.append("analyst.error", {"clause": c, "item": i, "round": round, "attempts": PROBES,
+                                         "error": last_err})
         if cards and stop_at_card:
             return "awaiting_human", cards
     return ("awaiting_human" if cards else "nothing_to_ask"), cards

@@ -87,7 +87,8 @@ class StubProvider(object):
 
     def analyst(self, clause, clause_text, item, reading_a, reading_b, prompt):
         self.calls += 1
-        return json.dumps({"phrase": "didn't settle", "question": "Q?", "proposed_text": "had not agreed on"})
+        return json.dumps({"phrase": "didn't settle", "question": "Q?", "proposed_text": "had not agreed on",
+                           "implements": "A"})
 
 
 class AnalystCacheTests(unittest.TestCase):
@@ -99,8 +100,8 @@ class AnalystCacheTests(unittest.TestCase):
             engine = Engine(ds, prov, ledger, None, 10, Path(t) / "cache")
             reading = {"judge": "A", "model": "m", "test": "t", "verdict": "pass", "cites": []}
             args = ("C4", "old text", "ES2010b", reading, dict(reading, judge="B", verdict="fail"))
-            first, err = engine.propose(*args)
-            again, _ = engine.propose(*args)
+            first, err, _ = engine.propose(*args)
+            again, _, _ = engine.propose(*args)
             self.assertIsNone(err)
             self.assertEqual(first, again)
             self.assertEqual((prov.calls, engine.calls), (1, 1))
@@ -109,7 +110,8 @@ class AnalystCacheTests(unittest.TestCase):
             engine.propose("C4", "other text", "ES2010b", reading, args[4])  # new prompt, new call
             self.assertEqual(prov.calls, 3)
             types = [e["type"] for e in Ledger.read(ledger.path)]
-            self.assertEqual(types, ["analyst.call", "analyst.cached", "analyst.call", "analyst.call"])
+            self.assertEqual(types, ["analyst.call", "analyst.reply", "analyst.cached", "analyst.reply",
+                                     "analyst.call", "analyst.reply", "analyst.call", "analyst.reply"])
             # A resumed engine counts only real calls.
             self.assertEqual(Engine(ds, prov, ledger, None, 10, Path(t) / "cache").calls, 3)
 
