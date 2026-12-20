@@ -5,8 +5,9 @@ subsequent additions. Update the current totals ... and preserve the original de
 below this note is kept as written on 2026-12-17 and 2026-12-19. It is the record of the contract before
 implementation. Four of its statements are out of date:
 
-- "After implementation all 120 tests pass" was true at `9e8974cd` (2026-12-19 18:39 ET). The suite now has
-  **193 tests**:
+- "After implementation all 120 tests pass" was true at `9e8974cd` (2026-12-19 18:39 ET). When this note was
+  written (`c0b7422d`, 2026-12-20 06:59 ET) the suite had **193 tests**; the generated inventory at the end of this
+  file always has the current totals:
   - the 37 JS5 baseline tests;
   - **the 83 contract tests written before implementation**, unchanged in number;
   - 73 added since: 1 in the D5 file (`c18e3138`, D11), 5 for the D07 location fix, 4 for seeded separation (D17),
@@ -384,6 +385,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_release_recheck.py` | 4 | 4 | 0 | 0 |
 | `tests/test_review_f10a_key_check.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f11_naive_times.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f13_code_hashes.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f1_release_text.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f2_legacy_revoke.py` | 4 | 0 | 0 | 4 |
 | `tests/test_review_f2_signed_fields.py` | 4 | 0 | 0 | 4 |
@@ -395,7 +397,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
 | `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
 | `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
-| **Total** | **193** | **37** | **83** | **73** |
+| **Total** | **198** | **37** | **83** | **78** |
 
 Tests added after implementation began, with the commit that first added each (date, ET):
 
@@ -419,6 +421,11 @@ Tests added after implementation began, with the commit that first added each (d
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so` | `5988ddfc 12-20 06:48` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_check_refuses_instead_of_crashing` | `5988ddfc 12-20 06:48` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_the_checker_does_not_crash_either` | `5988ddfc 12-20 06:48` |
+| `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_a_final_run_records_every_python_source_file_of_the_agent` | `cafc85cf 12-20 07:01` |
+| `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_a_run_after_a_code_change_is_flagged_and_names_the_file` | `cafc85cf 12-20 07:01` |
+| `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean` | `cafc85cf 12-20 07:01` |
+| `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_an_unchanged_agent_is_still_clean` | `cafc85cf 12-20 07:01` |
+| `test_review_f13_code_hashes.py` | `TheRealHeldOutRecordIsUntouched.test_the_real_log_still_has_its_single_final_run` | `cafc85cf 12-20 07:01` |
 | `test_review_f1_release_text.py` | `RecheckComparesTheText.test_the_record_carries_the_approved_and_the_current_hash` | `63fa6d6e 12-20 04:10` |
 | `test_review_f1_release_text.py` | `RecheckComparesTheText.test_no_text_on_the_board_list_means_no_current_hash` | `63fa6d6e 12-20 04:10` |
 | `test_review_f1_release_text.py` | `ReleaseIsBlocked.test_changed_text_blocks_the_release` | `63fa6d6e 12-20 04:10` |

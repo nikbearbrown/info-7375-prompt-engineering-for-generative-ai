@@ -260,9 +260,12 @@ def main(argv=None) -> int:
               f"{s['false_keep_ids']}; correct {s['correct']}/{s['total']}")
         if r.get("final_run"):
             fr = r["final_run"]
+            why = ", ".join(fr["changed_files"]) + ("; the first final run recorded no code hashes, so a code change "
+                                                    "cannot be ruled out" if fr.get("code_not_recorded_in_first_final_run")
+                                                    else "")
             print(f"final run #{fr['number']}" + (f"; FLAGGED: the agent changed since the first final run "
-                                                 f"({', '.join(fr['changed_files'])}), so this is not a clean "
-                                                 "held-out measure" if fr["agent_changed_since_first_final_run"] else ""))
+                                                 f"({why.strip('; ')}), so this is not a clean held-out measure"
+                                                 if fr["agent_changed_since_first_final_run"] else ""))
         print(f"saved: {r['out_dir']}/results.json  (Claude judgments: {r['claude_judgments']})")
         return 0
     if a.cmd == "propose":

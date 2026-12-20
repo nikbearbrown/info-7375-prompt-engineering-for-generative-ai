@@ -96,6 +96,9 @@ SETS = ("dev", "heldout")
 SET_FILES = ("postings.json", "LABELS.md", "written-as.json")
 HELDOUT_LOG = "evidence/evalset/heldout-runs.jsonl"
 AGENT_CONFIG_GLOBS = ("config/*.json", "prompts/*.md", "data/persona_resume.json")
+# Review finding 13 (Siddi, D22): "Include Python source hashes in future implementation records." The agent's code,
+# so a final run on changed code is flagged too. The one real final run (2026-12-20 02:40Z) was logged before this.
+AGENT_CODE_GLOBS = ("js4/*.py", "js5/*.py", "check/*.py")
 
 
 class EvalSetChanged(Exception):
@@ -175,9 +178,9 @@ def verify_frozen() -> list[str]:
     return [rel for rel, digest in frozen.items() if not (root / rel).exists() or _sha(root / rel) != digest]
 
 
-def _agent_config() -> dict:
+def _agent_config(globs=AGENT_CONFIG_GLOBS) -> dict:
     root = policy.ROOT
-    files = sorted({p for g in AGENT_CONFIG_GLOBS for p in root.glob(g) if p.is_file()})
+    files = sorted({p for g in globs for p in root.glob(g) if p.is_file()})
     return {p.relative_to(root).as_posix(): _sha(p) for p in files}
 
 
@@ -205,15 +208,21 @@ def load_set(name: str, purpose: str) -> dict:
         log = policy.ROOT / HELDOUT_LOG
         before = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()] \
             if log.exists() else []
-        now_cfg = _agent_config()
+        now_cfg, now_code = _agent_config(), _agent_config(AGENT_CODE_GLOBS)
         first = before[0]["agent_config_sha256"] if before else now_cfg
         changed_files = sorted(k for k in set(first) | set(now_cfg) if first.get(k) != now_cfg.get(k))
+        # A first run logged without code hashes cannot rule out a code change, so a later run is not clean.
+        not_recorded = bool(before) and "agent_code_sha256" not in before[0]
+        first_code = (before[0].get("agent_code_sha256") or {}) if before else now_code
+        if not not_recorded:
+            changed_files += sorted(k for k in set(first_code) | set(now_code) if first_code.get(k) != now_code.get(k))
         entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "purpose": "final",
-                 "number": len(before) + 1, "agent_config_sha256": now_cfg,
-                 "agent_changed_since_first_final_run": bool(changed_files), "changed_files": changed_files}
+                 "number": len(before) + 1, "agent_config_sha256": now_cfg, "agent_code_sha256": now_code,
+                 "agent_changed_since_first_final_run": bool(changed_files) or not_recorded,
+                 "changed_files": changed_files, "code_not_recorded_in_first_final_run": not_recorded}
         policy.append_line(log, json.dumps(entry, ensure_ascii=False))
         data["final_run"] = {k: entry[k] for k in ("number", "agent_changed_since_first_final_run", "changed_files",
-                                                   "at")}
+                                                   "code_not_recorded_in_first_final_run", "at")}
     return data
 
 
