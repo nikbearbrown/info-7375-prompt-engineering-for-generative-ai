@@ -255,7 +255,7 @@ archive` of the committed tree — the same archive the stranger receives. Also 
 |---|---|
 | `python3 -m unittest` | `Ran 1047 tests` · `OK` |
 | `python3 scripts/verify_suite.py` | `OK (2 invocations, floor 200)`, 1047 bare + 1047 discover |
-| `python3 scripts/claimcheck.py` | `648 checked, 0 broken`; 13 expected files, 0 missing |
+| `python3 scripts/claimcheck.py` | **0 broken**; 13 expected files, 0 missing (the link total rises with every document and is not pinned here) |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |
 | `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | `evidence_count: 8`, `proposal_id: pr-0001`, `exit_code: 0` |
 | `python3 -m agent tools --call rm_rf --args '{}'` | exit `2`, refused, allow-list named |
@@ -283,6 +283,12 @@ archive either, and those are still the steps a stranger is expected to get stuc
 **This pass is the only reason trap 4 above is closed.** Running the README's block in order, in
 one extraction, is what produced the two red results; a check that runs the commands in a
 convenient order would not have found it.
+
+**Re-walked 2026-12-20**, on a freshly rebuilt archive, in a new empty directory with a new empty
+`HOME`, the whole *Running it* block top to bottom in order. Everything above held, and the two
+commands that went red on 2026-12-19 are green: `python3 -m unittest` → `OK` and
+`python3 scripts/verify_suite.py` → `OK (2 invocations, floor 200)` **after** the replay has run,
+with `evidence/runs/` still at 61 because the replay now writes to `/tmp/tracecase-demo`.
 
 **The gate row went through `scripts/gate_sandbox.py`, and that is now the rule.** `agent.gate
 show` appends to `evidence/approvals/gate-log.jsonl`, which is submitted evidence; a verification
