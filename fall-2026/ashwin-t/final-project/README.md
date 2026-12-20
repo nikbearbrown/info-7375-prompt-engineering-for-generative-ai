@@ -31,8 +31,13 @@ told me where it was unclear. Everything in this section is in the order she nee
 | a GitHub clone | `fall-2026/ashwin-t/final-project/` |
 | a zip | the single `tracecase/` folder the zip unpacks into. Its name is `tracecase`, not `final-project`; where the text below says "final-project", read "the folder with this README in it" |
 
-**You need** Python 3.9 or newer. That is all, for everything in step 1. Node 20 or newer only for
-step 2. No API key, no account, no Docker, no network.
+**You need** Python 3.9 or newer. That is all, for everything in step 1: no API key, no account,
+no Docker, **no network**.
+
+**Step 2 is different and the difference matters.** It needs **Node 22.12 or newer**, and
+`npm --prefix web ci` **needs working network access** the first time, to fetch the packages.
+After that install the console runs offline. (Vite 7 also accepts Node 20.19+, but Vitest 4
+excludes odd-numbered majors, so 22.12 is the clean floor. Tested on Node 22.23.5 and 26.12.0.)
 
 ### Step 1 - the offline checks, in this order
 
@@ -174,7 +179,8 @@ separate and has its own stack.
 The short version is the [Quick start](#quick-start) above. This is the full list.
 
 **Start in the folder holding this README.** The Python side needs no key, no network and no
-Docker. For the console, use Node 20+, run `npm --prefix web ci` once with network access, then
+Docker. For the console, use **Node 22.12 or newer**, run `npm --prefix web ci` once **with
+network access** -- that is the only step in this project that reaches the internet -- then
 `bash scripts/dev-ui.sh` and open http://localhost:5173. Stop with Ctrl+C.
 
 The checks below are independent and may be run in any order. **The refusal examples exit `2` on

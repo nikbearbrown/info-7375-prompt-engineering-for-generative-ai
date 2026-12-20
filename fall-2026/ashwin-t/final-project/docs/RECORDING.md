@@ -25,11 +25,12 @@ cell holds only `M:SS`.
 | Size in bytes | 11406493 |
 | SHA-256 | cdbb54c054d63485393d323809daaaf36d5bfcab71e9bd1be2ca4f1381054ad8 |
 | Duration | 3:21 |
-| Link | PENDING |
+| Link | https://drive.google.com/file/d/1CISmH0jFzW28NUKfLtf05k3t-VsKh62q/view |
 | Recorded against commit | 20cddd43a47f3765d53d8487be4ad8d0a3f37c59 |
 
-Replace `PENDING` with the sharing URL. It must match `https://[^\s]+` and nothing else may share
-the cell.
+The link opens Google Drive's preview page; the file downloads from the button there. Anonymous
+download and a SHA-256 match against the original were verified independently on 2026-12-20, which
+is the check the "How a grader checks this" section below describes.
 
 ### How this file got its shape
 

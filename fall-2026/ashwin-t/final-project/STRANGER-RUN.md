@@ -117,6 +117,13 @@ trying to measure.
 > You need Python 3.9 or newer and, for the later steps, Node 20+, Docker and about 6 GB free.
 > No API key. No account. The first six steps work with the network off.
 
+*Two corrections to the message above, 2026-12-20. It is left as it was sent, because it is a
+record of what she was told, not a template. **"Node 20+" was wrong**: Vite 7 needs 20.19+ and
+Vitest 4 excludes odd-numbered majors, so the floor is **Node 22.12**. She happened to be on
+22.23.5, so it did not bite. And **`npm --prefix web ci` needs the network**; "the first six steps
+work with the network off" is true of the six Python steps she was pointed at, but anyone reading
+it as covering the console would be misled. Both are fixed in the README.*
+
 **Why a zip and not a clone.** As of 2026-12-19 the work is committed locally and not yet pushed,
 so there is no URL a stranger could clone. The archive is built with `git archive` from the
 committed tree, which means it contains exactly what the commit contains and nothing from the

@@ -98,7 +98,9 @@ this forced.
 
 *Addendum, 2026-12-20: this file is unedited above this line. `history.jsonl` now holds four
 entries rather than the two the Preservation list describes — a second plant/restore pair written
-by `change-demo` during the recording session, kept because the file is append-only. The account
+by `change-demo`, timestamped inside the recording session of that day, kept because the file is
+append-only. The file records no actor, so the session is inferred from the clock and not
+attributed to anyone. The account
 is in [../../../docs/EVIDENCE-APPEND-2026-12-20.md](../../../docs/EVIDENCE-APPEND-2026-12-20.md)
 and the gap it exposes is G8 in [../../../packet/audit-note.md](../../../packet/audit-note.md).
 The evidence itself is byte-identical to the approved state.*

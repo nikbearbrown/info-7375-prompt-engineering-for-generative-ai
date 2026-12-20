@@ -380,7 +380,10 @@ exactly the kind the other seven describe.*
 On 2026-12-20 an independent review found that
 [../evidence/controlled-failure/dev-stale-cache-01-live-06/history.jsonl](../evidence/controlled-failure/dev-stale-cache-01-live-06/history.jsonl)
 had grown from two entries to four: a `planted` at 20:16:12Z and a `restored` at 20:16:15Z,
-written by `change-demo` during the recording session. The evidence itself is byte-identical to
+written by `change-demo`. Placing them *in the recording session* is an inference from two clocks
+-- the entries fall 66 and 69 seconds after a fingerprint the recording displays -- and not an
+attribution: `history.jsonl` records no user, host or terminal, which is **G7**'s limitation
+applied to a second file. The evidence itself is byte-identical to
 the approved state, the gate log is untouched at 30 entries, and no evaluation number moved --
 the full account is in
 [../docs/EVIDENCE-APPEND-2026-12-20.md](../docs/EVIDENCE-APPEND-2026-12-20.md).

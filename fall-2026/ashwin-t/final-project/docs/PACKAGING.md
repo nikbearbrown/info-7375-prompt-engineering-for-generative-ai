@@ -229,7 +229,7 @@ the package, and say in Canvas what you did.
 |---|---|
 | 1 | The **repository URL**, and the path within it: `fall-2026/ashwin-t/final-project/` |
 | 2 | The **exact commit hash** from stage 3 — full 40 characters, not a branch name. A branch moves; a hash does not |
-| 3 | **Run instructions**: clone, then `python3 -m unittest` and `python3 scripts/claimcheck.py` from `final-project/`. No API key, no network, no Docker needed for either |
+| 3 | **Run instructions**: clone, then `python3 -m unittest` and `python3 scripts/claimcheck.py` from `final-project/`. Python 3.9+, no API key, no network, no Docker needed for either. The console is separate: **Node 22.12 or newer**, and `npm --prefix web ci` **needs network access** the first time |
 | 4 | The **recording link**, its filename, and the SHA-256 — copied from [`docs/RECORDING.md`](RECORDING.md), which is committed, so Canvas and the repository cannot drift apart |
 | 5 | The **ZIP** from stage 4, named exactly `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
 | 6 | One line saying where the AI-assistance disclosure lives: [`SOURCES.md`](../SOURCES.md), with [`FRICTIONAL.md`](../FRICTIONAL.md) as the dated process log |

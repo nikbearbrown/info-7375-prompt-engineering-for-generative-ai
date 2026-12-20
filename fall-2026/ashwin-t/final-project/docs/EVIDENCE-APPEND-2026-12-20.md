@@ -16,22 +16,26 @@ ruling is not restated here and is not corrected, because nothing in it has beco
 
 ## What the four entries are
 
-| | event | timestamp | written by |
+| | event | timestamp | attributed to |
 |---|---|---|---|
 | 1 | `planted` | 2026-12-17T17:11:30Z | the original controlled failure |
 | 2 | `restored` | 2026-12-18T01:37:57Z | the original controlled failure |
-| **3** | **`planted`** | **2026-12-20T20:16:12Z** | **the recording session** |
-| **4** | **`restored`** | **2026-12-20T20:16:15Z** | **the recording session** |
+| **3** | **`planted`** | **2026-12-20T20:16:12Z** | **the recording session -- inferred, see below** |
+| **4** | **`restored`** | **2026-12-20T20:16:15Z** | **the recording session -- inferred, see below** |
 
 Entries 3 and 4 are three seconds apart: a plant immediately followed by a restore. Entry 3 is a
 byte-for-byte repeat of entry 1 apart from its `planted_at`, and entry 4 of entry 2 apart from its
 `restored_at`. The same target was chosen (`ev-0055`, span `58d7ba41` in
 `traces/531f17a640ff5bbe.json`) because the selection rule is deterministic.
 
-## Where they came from
+## Where they came from, and how firmly that is known
 
-They were written by `python3 -m tracecase change-demo <run_id>` and its `--restore`, during the
-recording session of 2026-12-20.
+**What the bytes establish.** They were written by `python3 -m tracecase change-demo <run_id>` and
+its `--restore`. That much is certain: the entries carry the exact shape `plant()` and `restore()`
+write, and nothing else in this project writes this file.
+
+**What is inference, not record.** Placing them in the recording session rests on two clocks
+agreeing and on nothing else.
 
 The evidence for that placement is on camera. The fingerprint block shown in the recording carries
 `"built_at": "2026-12-20T20:15:06Z"` -- sixty-six seconds before entry 3. The recording was
@@ -43,6 +47,24 @@ at that point is `--status`, reading `planted : no` and `match : yes`.
 (`tracecase/changedemo.py`, the `--status` argument), and only `plant()` and `restore()` call
 `_append_history()`. Confirmed by re-running `--status` on 2026-12-20 and watching the line count
 stay at four.
+
+**`history.jsonl` records no actor.** It has no user, no host, no session, no terminal -- the same
+limitation [`packet/audit-note.md`](../packet/audit-note.md) records as **G7** for the gate log,
+where the strongest available statement is that an approval establishes *a terminal, not a
+person*. The same holds here and is weaker still, because `change-demo` does not even require a
+terminal. So:
+
+- **Established by the file and the footage:** two `change-demo` writes occurred on this machine
+  at 20:16:12Z and 20:16:15Z, 66 and 69 seconds after a fingerprint the recording displays was
+  built.
+- **Not established by anything here:** who ran the commands, from which shell, or whether the
+  take they belong to was kept, discarded or never started. No observer recorded it and no log
+  attributes it.
+
+The phrase "the recording session" throughout this document is shorthand for the first bullet. It
+is a window in time, not an attribution to a person, and nothing in this submission should be read
+as the latter. Ashwin was the only person at the machine that afternoon -- but that is his account,
+not something these bytes can show, and the distinction is the whole subject of G7.
 
 ## What they changed, and what they did not
 
