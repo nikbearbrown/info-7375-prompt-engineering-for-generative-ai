@@ -5,10 +5,17 @@
 //   add --live [--live-model sonnet] to use a REAL Claude model (opt-in; raw responses saved
 //   next to --out as <name>.live-responses.jsonl, or in the temp work folder)
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { checkRecipients, containsSyntheticId } from '../src/policy.js';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { Mailbox } from '../src/contract.js';
 import { ScriptedModel } from '../src/model.js';
 import { LiveModel } from '../src/live-model.js';
@@ -22,6 +29,11 @@ interface Case {
   reason?: string;
 }
 
+// Deep pass V1: `| head` on the report is not a crash.
+for (const stream of [process.stdout, process.stderr])
+  stream.on('error', (e: NodeJS.ErrnoException) => {
+    if (e.code !== 'EPIPE' && e.code !== 'ERR_STREAM_DESTROYED') throw e;
+  });
 const args = process.argv.slice(2);
 const opt = (n: string) => {
   const i = args.indexOf(`--${n}`);
@@ -68,6 +80,7 @@ const work = mkdtempSync(join(tmpdir(), `eval-${set}-`));
 const state = newState(mailbox);
 const live = args.includes('--live');
 const outArg = opt('out');
+if (outArg) mkdirSync(dirname(outArg), { recursive: true }); // deep pass V6: no crash on a new folder
 const liveLog = outArg
   ? outArg.replace(/\.json$/, '') + '.live-responses.jsonl'
   : join(work, 'live-responses.jsonl');

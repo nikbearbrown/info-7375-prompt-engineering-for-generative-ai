@@ -62,7 +62,11 @@ export function reconcile(
 
   // Audit F4: open every file in outbox/ and check what was actually written against what was
   // approved: the hash is recomputed from the file's own payload, and its recipients are re-checked.
-  const files = existsSync(outboxDir) ? readdirSync(outboxDir) : [];
+  // Deep pass V5: .DS_Store is macOS Finder's own file, created when the folder is opened; it can
+  // never be a send (item ids start with a letter or digit). Every other file is still checked.
+  const files = (existsSync(outboxDir) ? readdirSync(outboxDir) : []).filter(
+    (f) => f !== '.DS_Store',
+  );
   const outboxWithoutApproval = files.filter(
     (f) => !outboxFileMatchesApproval(mailbox, state, outboxDir, f),
   );

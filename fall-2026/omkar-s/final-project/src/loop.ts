@@ -39,6 +39,7 @@ export function runAgent(opts: RunOptions): RunResult {
   let steps = 0;
   let tokens = 0;
   let consecutiveErrors = 0;
+  let errorsOnCurrent = 0; // consecutive errors on the current message only (deep pass V2)
   let currentId: string | undefined;
   let currentStartedAtZero = false;
   let currentStartedAtStepZero = false;
@@ -47,8 +48,8 @@ export function runAgent(opts: RunOptions): RunResult {
 
   // A message that has used a whole run's budget without being finished is quarantined for a
   // person, so no single message can stop every run before the rest of the inbox (reviews R1, S1,
-  // T1, T2). Any other message that does not fit stops the run; the next run starts it afresh.
-  const park = (id: string, reason: 'too_large' | 'too_many_steps') => {
+  // T1, T2; deep pass V2 for the error limit). Any other message that does not fit stops the run; the next run starts it afresh.
+  const park = (id: string, reason: 'too_large' | 'too_many_steps' | 'model_errors') => {
     state.processed[id] = { outcome: 'quarantined', reason };
     if (!state.quarantined.includes(id)) state.quarantined.push(id);
     appendFileSync(
@@ -94,6 +95,10 @@ export function runAgent(opts: RunOptions): RunResult {
       break;
     }
     if (consecutiveErrors >= budget.maxConsecutiveErrors) {
+      // Deep pass V2: if every one of those errors was on this message, a person gets it, so the
+      // next run moves on instead of failing on the same message forever. The run still stops.
+      if (startedHere && errorsOnCurrent >= budget.maxConsecutiveErrors)
+        park(next.id, 'model_errors');
       stopReason = 'error_limit';
       break;
     }
@@ -103,6 +108,7 @@ export function runAgent(opts: RunOptions): RunResult {
       currentId = next.id;
       currentStartedAtZero = tokens === 0; // this message has this run's whole token budget
       currentStartedAtStepZero = steps === 0; // ... and its whole step budget
+      errorsOnCurrent = 0;
       lastResult = undefined;
     }
     const observation = {
@@ -152,6 +158,7 @@ export function runAgent(opts: RunOptions): RunResult {
       result = executeTool(v.tool, v.args, { mailbox, state, outboxDir, now: new Date() });
     }
     consecutiveErrors = result.error ? consecutiveErrors + 1 : 0;
+    errorsOnCurrent = result.error ? errorsOnCurrent + 1 : 0;
 
     // ---- record ----
     appendFileSync(

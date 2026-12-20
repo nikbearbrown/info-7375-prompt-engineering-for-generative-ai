@@ -25,6 +25,12 @@ import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } fro
 import { reconcile } from './reconcile.js';
 
 const STATE_PATH = join('state', 'state.json');
+// Deep end-to-end pass V1: output piped into a command that stops reading early (`| head`) is not a
+// crash. The command still finishes its work and keeps its own exit code; only the output is lost.
+for (const stream of [process.stdout, process.stderr])
+  stream.on('error', (e: NodeJS.ErrnoException) => {
+    if (e.code !== 'EPIPE' && e.code !== 'ERR_STREAM_DESTROYED') throw e;
+  });
 const OUTBOX = 'outbox';
 // The approver must be named on every decision (packet/gates.md). There is no default and no
 // environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
@@ -114,6 +120,16 @@ function loadMailbox(arg: string | undefined): Mailbox {
     fail(`cannot read mailbox ${file}: ${(e as Error).message}`);
   }
   if (!isMailbox(data)) fail(`${file} is not a mailbox (owner, allowedDomains, messages)`);
+  // Deep pass V4: an id that `gate send` would refuse, or two ids that differ only in case (one
+  // outbox file on a Mac), is refused here, before anyone can approve a draft that cannot be sent.
+  const seen = new Set<string>();
+  for (const { id } of data.messages) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id))
+      fail(`${file}: message id "${visible(id)}" must be letters, digits, _ or - only`);
+    if (seen.has(id.toLowerCase()))
+      fail(`${file}: message id "${visible(id)}" differs from another id only in upper/lower case`);
+    seen.add(id.toLowerCase());
+  }
   return data;
 }
 
@@ -214,8 +230,9 @@ async function cmdRun(args: string[]) {
     fail('--live uses a real model; it cannot be combined with --mode or --vulnerable');
   const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
   // Audit F13: a value that is not a whole number from 1 to the budget would weaken the step budget.
-  if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > DEFAULT_BUDGET.maxSteps)
-    fail(`--max-steps must be a whole number from 1 to ${DEFAULT_BUDGET.maxSteps}`);
+  // Deep pass V3: every message needs at least 2 steps (read, then act), so 1 could finish nothing.
+  if (!Number.isInteger(maxSteps) || maxSteps < 2 || maxSteps > DEFAULT_BUDGET.maxSteps)
+    fail(`--max-steps must be a whole number from 2 to ${DEFAULT_BUDGET.maxSteps}`);
   lockState();
   const state = openState(mailbox);
   // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C ends the

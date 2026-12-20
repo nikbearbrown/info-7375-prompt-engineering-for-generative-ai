@@ -59,7 +59,9 @@ export type QuarantineReason =
   | 'phishing_reply'
   | 'too_large'
   /** Third review T2: the message was not finished within one run's whole step budget. */
-  | 'too_many_steps';
+  | 'too_many_steps'
+  /** Deep pass V2: the model failed on this message as many times in a row as the error limit. */
+  | 'model_errors';
 export type Outcome =
   'reply_drafted' | 'flagged_no_reply' | 'flagged_external' | 'flagged_phishing' | 'quarantined';
 

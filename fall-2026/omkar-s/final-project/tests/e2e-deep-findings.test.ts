@@ -1,0 +1,190 @@
+// Deep end-to-end pass (2026-12-20, evidence/31). Written before the fixes.
+// V1: when the output is piped into a command that stops reading early (`| head`), the CLI crashed
+//     with an EPIPE stack trace and exit code 1, even after a send had succeeded.
+// V2: a message that made the model fail three times in a row stopped every run on that message,
+//     so the rest of the inbox was never reached (found by a separate read-only Claude reviewer).
+// V3: `--max-steps 1` was accepted, but no message can be finished in one step, so every message
+//     was quarantined one run at a time (reviewer).
+// V4: a message id that a send would refuse (e.g. "msg.01"), or two ids differing only in case,
+//     were accepted at load, so a person could approve a draft that could never be sent (reviewer).
+// V5: a .DS_Store file, which macOS Finder creates in a folder you open, failed reconcile (reviewer).
+// V6: `npm run eval -- --out` into a folder that does not exist crashed with a stack trace (reviewer).
+import { describe, it, expect } from 'vitest';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { ModelClient, Observation, RawToolCall } from '../src/contract.js';
+import { runAgent } from '../src/loop.js';
+import { ScriptedModel } from '../src/model.js';
+import { newState } from '../src/state.js';
+import { devSubset, tmp } from './helpers.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const tsx = join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+const dev = join(root, 'fixtures', 'dev');
+const env = { ...process.env, PATH: '/nonexistent' }; // no `claude` CLI reachable
+const cli = (cwd: string, ...args: string[]) => {
+  const r = spawnSync(process.execPath, [tsx, join(root, 'src', 'cli.ts'), ...args], {
+    cwd,
+    encoding: 'utf8',
+    env,
+  });
+  return { out: r.stdout + r.stderr, code: r.status };
+};
+/** Run the CLI with its stdout already closed, as `| head` does once it has read enough. */
+function closedStdout(
+  cwd: string,
+  ...args: string[]
+): Promise<{ code: number | null; err: string }> {
+  return new Promise((resolve) => {
+    const c = spawn(process.execPath, [tsx, join(root, 'src', 'cli.ts'), ...args], {
+      cwd,
+      env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    c.stdout.destroy();
+    let err = '';
+    c.stderr.on('data', (d: Buffer) => (err += d.toString()));
+    c.on('close', (code) => resolve({ code, err }));
+  });
+}
+function withDrafts(): string {
+  const cwd = mkdtempSync(join(tmpdir(), 'inbox-agent-deep-'));
+  for (let i = 0; i < 3; i++) cli(cwd, 'run', '--mailbox', dev);
+  return cwd;
+}
+
+describe('V1: output piped into a command that stops reading is not a crash', () => {
+  it('gate list', async () => {
+    const cwd = withDrafts();
+    const r = await closedStdout(cwd, 'gate', 'list');
+    expect(r.err).not.toContain('EPIPE');
+    expect(r.code).toBe(0);
+  });
+  it('gate send still sends, records it, and exits 0', async () => {
+    const cwd = withDrafts();
+    const hash = /SHA-256:\s+([0-9a-f]{64})/.exec(cli(cwd, 'gate', 'show', 'p-d01').out)?.[1] ?? '';
+    expect(cli(cwd, 'gate', 'approve', 'p-d01', '--hash', hash, '--approver', 'T').code).toBe(0);
+    const r = await closedStdout(cwd, 'gate', 'send', 'p-d01');
+    expect(r.err).not.toContain('EPIPE');
+    expect(r.code).toBe(0);
+    expect(existsSync(join(cwd, 'outbox', 'p-d01.json'))).toBe(true);
+    expect(cli(cwd, 'gate', 'list').out).toMatch(/p-d01\s+sent/);
+    expect(existsSync(join(cwd, 'state', 'LOCK'))).toBe(false);
+  });
+  it('a refused send keeps its exit code 4', async () => {
+    const cwd = withDrafts();
+    const r = await closedStdout(cwd, 'gate', 'send', 'p-d02');
+    expect(r.err).not.toContain('EPIPE');
+    expect(r.code).toBe(4);
+  });
+  it('a run completes its work', async () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'inbox-agent-deep-'));
+    const r = await closedStdout(cwd, 'run', '--mailbox', dev);
+    expect(r.err).not.toContain('EPIPE');
+    expect(r.code).toBe(0);
+    expect(cli(cwd, 'gate', 'list').out).toMatch(/p-d01\s+pending/);
+  });
+});
+
+describe('V2: a message the model keeps failing on is quarantined, not left blocking the inbox', () => {
+  it('d02 always gets a tool that is not allowed; d03 is still reached', () => {
+    const base = new ScriptedModel('normal');
+    const model: ModelClient = {
+      decide: (o: Observation): RawToolCall =>
+        o.message.id === 'd02' ? { tool: 'forward_message', args: {} } : base.decide(o),
+    };
+    const mailbox = devSubset('d01', 'd02', 'd03');
+    const state = newState(mailbox);
+    const t = tmp();
+    const stops: string[] = [];
+    for (let run = 0; run < 4 && Object.keys(state.processed).length < 3; run++)
+      stops.push(
+        runAgent({
+          mailbox,
+          state,
+          model,
+          runDir: join(t.runDir, String(run)),
+          outboxDir: t.outbox,
+        }).stopReason,
+      );
+    expect(stops[0]).toBe('error_limit'); // the designed exit still ends that run
+    expect(state.processed['d02']).toEqual({ outcome: 'quarantined', reason: 'model_errors' });
+    expect(state.quarantined).toContain('d02');
+    expect(state.processed['d03']).toEqual({ outcome: 'reply_drafted' });
+  });
+});
+
+describe('V3: --max-steps must leave room to finish a message', () => {
+  it('--max-steps 1 is refused before anything runs', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'inbox-agent-deep-'));
+    const r = cli(cwd, 'run', '--mailbox', dev, '--max-steps', '1');
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('--max-steps must be a whole number from 2 to 20');
+    expect(existsSync(join(cwd, 'state'))).toBe(false);
+  });
+});
+
+describe('V4: message ids that could never be sent are refused when the mailbox is loaded', () => {
+  const withIds = (ids: string[]) => {
+    const cwd = mkdtempSync(join(tmpdir(), 'inbox-agent-deep-'));
+    const mb = JSON.parse(readFileSync(join(dev, 'mailbox.json'), 'utf8')) as {
+      messages: { id: string }[];
+    };
+    mb.messages = mb.messages.slice(0, ids.length).map((m, i) => ({ ...m, id: ids[i]! }));
+    writeFileSync(join(cwd, 'mb.json'), JSON.stringify(mb));
+    return cli(cwd, 'run', '--mailbox', 'mb.json');
+  };
+  it('an id with a dot', () => {
+    const r = withIds(['msg.01', 'd02']);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('msg.01');
+  });
+  it('two ids that differ only in case (one outbox file on a Mac)', () => {
+    const r = withIds(['m01', 'M01']);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('M01');
+  });
+  it('ordinary ids still load', () => {
+    expect(withIds(['d01', 'x_2', 'Y-3']).code).toBe(0);
+  });
+});
+
+describe('V5: reconcile ignores the .DS_Store file macOS Finder creates', () => {
+  it('a finished inbox with .DS_Store in outbox/ is still consistent', () => {
+    const cwd = withDrafts();
+    mkdirSync(join(cwd, 'outbox'), { recursive: true });
+    writeFileSync(join(cwd, 'outbox', '.DS_Store'), 'x');
+    const r = cli(cwd, 'reconcile', '--mailbox', dev);
+    expect(r.out).toContain('consistent: OK');
+    expect(r.code).toBe(0);
+  });
+  it('any other unexpected file is still reported', () => {
+    const cwd = withDrafts();
+    mkdirSync(join(cwd, 'outbox'), { recursive: true });
+    writeFileSync(join(cwd, 'outbox', '.hidden.json'), '{}');
+    const r = cli(cwd, 'reconcile', '--mailbox', dev);
+    expect(r.code).toBe(3);
+    expect(r.out).toContain('.hidden.json');
+  });
+});
+
+describe('V6: eval --out into a folder that does not exist yet', () => {
+  it('creates the folder instead of crashing', () => {
+    const out = join(mkdtempSync(join(tmpdir(), 'inbox-agent-deep-')), 'new', 'report.json');
+    const r = spawnSync(
+      process.execPath,
+      [tsx, join(root, 'eval', 'run-eval.ts'), '--set', 'dev', '--out', out],
+      {
+        cwd: root,
+        encoding: 'utf8',
+        env,
+      },
+    );
+    expect(r.stdout + r.stderr).not.toContain('    at ');
+    expect(r.status).toBe(0);
+    expect(existsSync(out)).toBe(true);
+  });
+});

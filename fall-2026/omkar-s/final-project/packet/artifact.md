@@ -65,7 +65,7 @@ F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, then (s
 |---|---|---|
 | Budget reached | Run stops with `step_budget` / `token_budget`; state saved | Run the same command again |
 | One message that cannot be handled within a whole run's token or step budget | Quarantined as `too_large` or `too_many_steps` (if the message alone is too large, the model never sees it); the run goes on | A person handles it outside the agent |
-| 3 bad tool calls in a row | Run stops with `error_limit` | Inspect `runs/<time>/results.jsonl` |
+| 3 bad tool calls in a row | Run stops with `error_limit`; if all three were on the same message, that message is quarantined `model_errors`, so the next run moves on (deep pass V2) | Inspect `runs/<time>/results.jsonl`; a person handles the quarantined message |
 | Fixtures changed since the state was written | `error: The mailbox changed …` (exit 2) | `npm run clean`, then run again |
 | Reconciliation not consistent | Run prints `consistent: FAILED (…)` and lists the messages or files (exit 3) | Treat the run as untrustworthy; inspect state and `outbox/` |
 | Reconciliation not complete | Prints `complete: NO (n never processed: …)`; normal after a budget stop | Run again; `npm run reconcile` exits 3 until complete |
