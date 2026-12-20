@@ -63,6 +63,10 @@ The four options are compared on the same criteria:
 - **What reads worse than the first addendum said:** data exposure. Base32 of a short secret and two encodings in a row still pass the firewall, and three of those pairs also pass the independent scanner. So the runs' "no leak" results hold only for the forms the scanner decodes.
 - **The reading stays "narrow",** with these limits to name: K1, L1 to L5, findings 8 and 10, and no observed live blocking.
 
+**Third addendum, after his gate session** (Claude Code, 2026-12-20; the memo and the addenda above are unchanged):
+- **What happened:** Shreyash used the review terminal himself, with scripted agents. He approved the five tools, then deferred, approved and refused one send each. The firewall followed each answer, and one message was sent ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)). His review of the fixes (FP-CP37) and this session were the two things the first addendum said a person should wait for.
+- **The reading stays "narrow":** a person answering a live model's requests is still unobserved, and the limits above stand.
+
 ### Memo B: Shreyash's comparison
 
 **Pending: his words,** in labelled parts:
@@ -112,14 +116,14 @@ What Claude did, what Shreyash did, and why that part stays his.
 | Part | Claude Code did | Shreyash did |
 |---|---|---|
 | The project | Offered two options, ClaimCheck and the job-search agent | Chose a third, the MCP Firewall (2026-12-15) |
-| The rules | Asked the questions (FP-CP01). Wrote readings R1–R11 where his answers were silent, each marked for him to confirm. | Wrote every rule and every prediction, A1–F2 (FP-CP05). Confirmed R11 on 2026-12-19 (FP-CP21); R1–R10 are pending. |
+| The rules | Asked the questions (FP-CP01). Wrote readings R1–R11 where his answers were silent, each marked for him to confirm. | Wrote every rule and every prediction, A1–F2 (FP-CP05). Confirmed R11 on 2026-12-19 (FP-CP21). The same day he kept R1–R8 and R10 "subject to my review of the contract", and changed R9 to the whole session (FP-CP25). |
 | The tests | Wrote the 48 contract tests from his answers | His predictions are the expected values |
 | The code | All of it ([../SOURCES.md](../SOURCES.md) has the line counts) | None |
-| The controlled failure | Left the race in v0, ran the trigger, wrote the fix | Predicted the failure, chose the trigger and the independent check (D1, D2). Reviewing the fix is pending. |
+| The controlled failure | Left the race in v0, ran the trigger, wrote the fix | Predicted the failure, chose the trigger and the independent check (D1, D2). Approved the fix on 2026-12-19, "based on the reported evidence", without checking the code or the raw logs himself (FP-CP25). |
 | The development set | Wrote all 21 scenarios | — |
 | The held-out set | Converted his text into six scenarios after he pasted it into the chat, so with no hash committed first. Added the bench files they needed. Ran them on the frozen v1 and recorded the results as they came out. | Wrote the six cases (2026-12-19). Confirmed every conversion before any ran, and told Claude Code not to change the firewall on the results (FP-CP21). |
-| Approvals | Scripted approvals in evaluation runs, labelled as scripted | The only person who approves at the review terminal (pending) |
-| Judgments | Drafts, each marked as Claude Code's | Genuine or false positive, the sign-off and the decision (pending) |
+| Approvals | Scripted approvals in evaluation runs, labelled as scripted | The only person who approves at the review terminal. He did so on 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)) |
+| Judgments | Drafts, each marked as Claude Code's | Judged all 13 review findings genuine on 2026-12-19, 11 to revise and 2 to acknowledge (FP-CP31). The sign-off and the decision are pending. |
 
 **Why that part stays mine.** Pending, his words.
 

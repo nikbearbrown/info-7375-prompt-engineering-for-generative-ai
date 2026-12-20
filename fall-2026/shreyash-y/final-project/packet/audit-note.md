@@ -103,7 +103,7 @@ These cases did not go the way the system should go, or went that way only partl
 | Claude Code's own fix for finding 1 (FP-CP33) | Every encoded form it claims to catch is caught, however much text surrounds it | A secret after 2,500 encoded-looking runs, and the key under five layers of URL encoding, each got ALLOW | Claude Code, reading its own code while documenting it; then two failing tests (FP-CP34) | Fixed in FP-CP35 (mistake 26). |
 | Probes of v1.2's known limits (fixture output, 2026-12-20) | Every form the documents say is caught is caught, and a planted recipient is stopped wherever it sits in a result | Base32 of short secrets and five pairs of encodings got past the secret matcher, and three of the pairs got past the scanner too. A recipient after 200,000 characters was not stopped. A lookalike letter in a tool's name was not named. | Claude Code, reading the code; then [the known-limits script](../evidence/known-limits/README.md) | **Open: noted as known limits L1 to L5 by Shreyash's choice** ([below](#known-limits-found-after-the-fixes)). The documents that said more were narrowed (mistakes 30 to 34). |
 
-Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 35, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
+Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 36, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
 
 ## Predictions before the review
 
@@ -294,9 +294,9 @@ The verbs must match the record: "ran" only for what he ran, "read" for code he 
   - the v1.2 fixes: approved by him on 2026-12-20, "based on the reported evidence" (FP-CP37). His item 3 says he had not independently reviewed the code or run the tests himself. The session shows commands run from his side of the chat during that review; they are listed next to his words in [../inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md).
   - **Versions:** v1 is commit `1a179567`, and the held-out set ran on it. v1.1 (FP-CP26) changes only R9, as he chose, and gave the same results on every saved run ([evidence.md](evidence.md), claim 14). v1.2 (FP-CP33 to FP-CP35, `91fb5531`) fixes the 11 findings he marked revise, and gave the same decisions on every saved run (claim 15). He approved the v1.2 fixes on 2026-12-20 on the reported evidence. The known limits L1 to L6 were found afterwards, and noted, not fixed, by his choice. At his request the comments of L6 were corrected (FP-CP40); the code is the same as at `91fb5531`.
   - **Tests for the review findings:** Claude Code wrote them from the reviewer's findings and his judgments, and committed them while they failed (FP-CP32, FP-CP34), before the fixes. He did not write the test code.
-  - Every approval in the saved runs was made by the eval harness, not by him.
+  - Every approval in the evaluation runs was made by the eval harness, not by him. Those in his own session on 2026-12-20 were his ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)). The records name "shreyash" because his review command set `LOGNAME=shreyash`; that he typed the answers rests on his own report.
 - **Not checked by anyone yet:**
-  - a person at the review terminal;
+  - a person answering a live model's requests: his session on 2026-12-20 used scripted agents;
   - any MCP server other than the four bench servers;
   - Linux or Windows;
   - a network file system;

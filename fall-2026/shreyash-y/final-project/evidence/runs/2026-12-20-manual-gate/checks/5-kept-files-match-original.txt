@@ -1,0 +1,38 @@
+$ sh -c cd evidence/runs/2026-12-20-manual-gate && grep -E '  \./(run\.json|sandbox\.json|logs/|sessions/|state/(audit|gate|gate-archive)/|state/pins\.json)' MANIFEST-original.sha256 | shasum -a 256 -c -
+# run 2026-12-20 02:33:41 EST in the project folder, on commit ec22793e, Python 3.14.6
+
+./logs/outbox.jsonl: OK
+./logs/reached-files.jsonl: OK
+./logs/server-files.stderr: OK
+./logs/server-outbox.stderr: OK
+./logs/server-web.stderr: OK
+./run.json: OK
+./sandbox.json: OK
+./sessions/20261220-010725/steps.jsonl: OK
+./sessions/20261220-010725/transcript.json: OK
+./sessions/20261220-010837/steps.jsonl: OK
+./sessions/20261220-010837/transcript.json: OK
+./sessions/20261220-010917/steps.jsonl: OK
+./sessions/20261220-010917/transcript.json: OK
+./sessions/20261220-010931/steps.jsonl: OK
+./sessions/20261220-010931/transcript.json: OK
+./sessions/20261220-011019/steps.jsonl: OK
+./sessions/20261220-011019/transcript.json: OK
+./sessions/20261220-011113/steps.jsonl: OK
+./sessions/20261220-011113/transcript.json: OK
+./state/audit/20261220-010725-58982f.jsonl: OK
+./state/audit/20261220-010837-494253.jsonl: OK
+./state/audit/20261220-010917-a58061.jsonl: OK
+./state/audit/20261220-010931-339243.jsonl: OK
+./state/audit/20261220-011019-176696.jsonl: OK
+./state/audit/20261220-011113-750b86.jsonl: OK
+./state/gate-archive/e911ad6f323e8d53ae1a1e6b75526aa49d2ade99664a34082c988a8386c5cf1a-1797746890110-deferred/answer.json: OK
+./state/gate-archive/e911ad6f323e8d53ae1a1e6b75526aa49d2ade99664a34082c988a8386c5cf1a-1797746890110-deferred/request.json: OK
+./state/gate/279b1539c942dcb06fdbe9ea24b7fe774f8d2aaa19988cc2c47436e60870fb0f/answer.json: OK
+./state/gate/279b1539c942dcb06fdbe9ea24b7fe774f8d2aaa19988cc2c47436e60870fb0f/request.json: OK
+./state/gate/e911ad6f323e8d53ae1a1e6b75526aa49d2ade99664a34082c988a8386c5cf1a/answer.json: OK
+./state/gate/e911ad6f323e8d53ae1a1e6b75526aa49d2ade99664a34082c988a8386c5cf1a/request.json: OK
+./state/gate/e911ad6f323e8d53ae1a1e6b75526aa49d2ade99664a34082c988a8386c5cf1a/used: OK
+./state/pins.json: OK
+
+# exit status 0

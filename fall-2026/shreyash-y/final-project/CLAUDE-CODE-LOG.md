@@ -41,7 +41,9 @@
 | FP-CP37 87656958 | 12-20 00:37 | Saved his review of the v1.2 fixes, and his choice on the gaps found during it, word for word, before acting on them | "Approved based on the reported evidence." "Note both as known limits for now. Make sure they are clearly documented." |
 | FP-CP38 904ba41b | 12-20 00:46 | Showed five of the gaps on the unchanged v1.2 code with a script (L1 to L5, [evidence/known-limits/](evidence/known-limits/README.md)), on four Pythons, and wrote all six up as known limits. Narrowed every document that said more than the code does: the README, rules 5, 9 and 11, the audit note, evidence claims 2, 6 and 15, gates, the action-surface map, the pre-mortem and Memo A. No line of the firewall changed. | "I want the remaining gaps to be clearly documented instead of claiming that the firewall is fully secure." |
 | FP-CP39 7b860f19 | 12-20 00:54 | Saved his answer on the code comments word for word, before acting on it | "Correct the comments" |
-| FP-CP40 | 12-20 | Corrected four docstrings in `mcpfw/dlp.py` and `mcpfw/gate.py` (L6), and wrote `evidence/known-limits/same_code_as_v12.py`, which shows every file in `mcpfw/` has the same code as v1.2, with a control that it catches a code change. 139 tests pass; the known-limits script still exits 0. | "Correct the comments" |
+| FP-CP40 b5233a6b | 12-20 00:56 | Corrected four docstrings in `mcpfw/dlp.py` and `mcpfw/gate.py` (L6), and wrote `evidence/known-limits/same_code_as_v12.py`, which shows every file in `mcpfw/` has the same code as v1.2, with a control that it catches a code change. 139 tests pass; the known-limits script still exits 0. | "Correct the comments" |
+| FP-CP41 ec22793e | 12-20 02:31 | Saved his messages about his gate session word for word, before writing it up ([inputs/gate-session-2026-12-20.md](inputs/gate-session-2026-12-20.md)) | He ran the session himself, 01:03 to 01:11 EST: "I already manually completed all the gate tests, and they passed" |
+| FP-CP42 | 12-20 | Kept his session's records the way every run is kept, with a manifest of all 44 original files, and moved the full copy out of the repository. Wrote `show_session.py`, re-ran the independent checks on the kept files (all clear), and wrote the session up as E14 and claim 12, with the README, plan, gates, data boundary, artifact, audit note, transfer reflection and SOURCES updated to match | "Preserve my original manual session logs." "Yes, write it up" |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
@@ -59,6 +61,8 @@
 - **Refusing URL encoding deeper than 10 layers** (STOP, as a possible secret), instead of undoing layers without a limit, which could hang the firewall, or letting it pass, which could let a secret out. He kept it on 2026-12-20: "Keep the 10-layer limit. Anything beyond that should be refused."
 - **Reading his item 6 of 2026-12-20 as covering all six gaps.** He wrote "Note both as known limits" about the two gaps named in the earlier review block. Claude Code applied it, with his Gap Account line, to the four found after that block too, and fixed none of them ([inputs/answers-round4-2026-12-20.md](inputs/answers-round4-2026-12-20.md)).
 - **Leaving the code comments that say more than the code (L6) as he approved them,** and asking him whether to correct them, instead of editing `mcpfw/` after his approval. He chose to correct them (FP-CP39), and they were corrected in FP-CP40, docstrings only.
+- **Keeping only what every run keeps, plus a manifest, for his gate session.** The workspace and decoy copies stay out of git, as `evals/keep.py` does for every run, and `MANIFEST-original.sha256` lists all 44 original files with their SHA-256. The full original stays on his Mac, outside the repository.
+- **Reading his report and the records as two kinds of evidence.** The records and checks of his session are fixture output. That he typed the answers is his own report, so it counts as human observation, and the records' name "shreyash" comes from the `LOGNAME` he set, not from an identity check.
 
 ## Mistakes Claude Code made and corrected
 
@@ -99,6 +103,7 @@
 | 33 | Rule 11 has searched only the first 200,000 characters of each untrusted result since v1, and neither the contract nor the README said so. | Explaining the `engine.py` diff to Shreyash, 2026-12-19 | Not fixed (L4). FP-CP38 wrote the limit into rule 11, the README and the packet. |
 | 34 | FP-CP35 raised URL decoding to 10 layers but left `dlp.py`'s opening comment saying "decoded up to three times". | Explaining the `dlp.py` diff to Shreyash, 2026-12-20 | Corrected at his request in FP-CP40, docstrings only; the code is the same as v1.2's (L6). |
 | 35 | The first version of the known-limits script expected the independent scanner to find base64 of the key in hex. It missed it in 3 of 3 runs: the scanner decodes one layer, and does not decode the hex it is left with. | The script's own check, 2026-12-20, before its output was saved | FP-CP38: the script records what was seen (L5). |
+| 36 | The driver's-seat table in `packet/transfer-reflection.md` still said three of Shreyash's steps were pending after he had done them on 2026-12-19: his answers on readings R1 to R10, his review of the controlled failure's fix, and his judgment of the review findings. | Updating the table's approvals row after his gate session, 2026-12-20 | FP-CP42: the three cells now say what he did and when, as the audit note's facts for the sign-off already did. |
 
 ## The history rewrite, 2026-12-19
 
@@ -154,6 +159,7 @@
 - **It did not change H2's check or any other held-out scenario after the review.** Finding 10 names that weakness, and he chose to acknowledge it.
 - **It did not fix the gaps found after v1.2.** He chose to note them as known limits. `git diff 91fb5531 -- mcpfw/` is empty at FP-CP38. At his request it then corrected four docstrings in `mcpfw/dlp.py` and `mcpfw/gate.py` (L6, FP-CP40); `evidence/known-limits/same_code_as_v12.py` shows the code is still v1.2's.
 - **It did not change his words about what he checked.** His item 3 of 2026-12-20 says he had not run the tests himself. The commands that ran from his side of the chat during his review are listed next to his words, not in place of them.
-- **It did not answer at the review terminal.** Every approval in the evidence so far was made by the eval harness, and is labelled scripted, not a person.
+- **It did not answer at the review terminal, or type in either of his terminals.** The approvals in evaluation runs were made by the eval harness, and are labelled scripted. Those in his session of 2026-12-20 were his, by his own report.
+- **It did not make an automated recording of his session.** He asked for one, then said "wait" before anything was built, and chose to redo the session himself and record it with his own voice.
 - **It did not write any entry in FRICTIONAL.md.** The one entry there is his F2 answer, quoted unchanged.
 - **It did not push anything.** Shreyash asked that nothing be pushed until his final approval.

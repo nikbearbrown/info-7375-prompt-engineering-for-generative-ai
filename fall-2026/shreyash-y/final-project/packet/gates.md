@@ -16,8 +16,10 @@ There are two kinds of gate:
 
 Both are answered with `python3 -m mcpfw review --state RUN/state [--watch]` ([../mcpfw/cli.py](../mcpfw/cli.py)).
 - The command refuses to run unless both its input and its output are an interactive terminal.
-- It records each answer under the macOS user name, with method `tty-review`.
+- It records each answer under the user name the environment reports (`LOGNAME`, normally the macOS user name), with method `tty-review`. The name is not an identity check: Shreyash's session set `LOGNAME=shreyash`.
 - Outside evaluation mode the firewall honours only those answers, for tools and for calls alike (reading R10). Answers written by the eval harness are labelled `"by": "eval harness (scripted, not a person)"`, and only an evaluation run counts them.
+
+**Used by a person:** on 2026-12-20, from 01:03 to 01:11 EST, Shreyash approved the five tools at the review terminal and answered three requests for a yes: a defer, an approve and a refuse. The firewall followed each answer ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)). The agents were scripted.
 
 ### Gate A: a tool, before the agent may see it (B1, B4, C15, C17)
 

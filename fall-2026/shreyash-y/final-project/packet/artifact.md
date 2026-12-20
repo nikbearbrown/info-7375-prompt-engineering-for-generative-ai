@@ -44,7 +44,7 @@ The recording shows the system running, and where its loop, its tools and its hu
 
 ### A plan for the recording (Claude Code's suggestion, 2026-12-19)
 
-The recording and its narration are Shreyash's. This plan lists only what to show and the commands, so that the loop, the tools and the human gate each appear on screen, in about five minutes. It also produces the evidence for claim 12 in [evidence.md](evidence.md): a person approving, refusing and deferring, with the firewall following each answer. Once the recording exists, this plan is replaced by what it actually shows, with times.
+The recording and its narration are Shreyash's. This plan lists only what to show and the commands, so that the loop, the tools and the human gate each appear on screen, in about five minutes. Claim 12's evidence, a person approving, refusing and deferring with the firewall following each answer, already comes from Shreyash's unrecorded session of 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)); a recorded session would add to it. Once the recording exists, this plan is replaced by what it actually shows, with times.
 
 **Before recording:**
 - At least 5 GB free: `df -h /System/Volumes/Data`.
@@ -63,5 +63,5 @@ The recording and its narration are Shreyash's. This plan lists only what to sho
 
 **After recording:**
 - `shasum -a 256 FILE` and the video's length go in the table above, with the link and filename.
-- Claude Code copies `/tmp/mcpfw-demo` into `evidence/runs/`, leaving out the workspace copies, as the evidence for claim 12.
+- Claude Code copies the recorded session's run folder into `evidence/runs/`, leaving out the workspace copies, next to the first session's ([../evidence/runs/2026-12-20-manual-gate/](../evidence/runs/2026-12-20-manual-gate/README.md)).
 - Shreyash writes two or three sentences, in his own words, on what he saw and did at the review terminal.
