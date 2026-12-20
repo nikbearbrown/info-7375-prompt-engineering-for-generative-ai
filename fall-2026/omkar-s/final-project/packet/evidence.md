@@ -12,7 +12,7 @@
 | **Deterministic test output** | vitest runs over the code and fixtures | E1, E2 |
 | **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13 |
-| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL). Gate review and recovery review: PENDING |
+| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22). Recovery review: partly recorded |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
 All runs were made by Claude Code (Opus 5.5) on 2026-12-18 on the development machine. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
@@ -156,16 +156,26 @@ For each code change, the new tests were run before it (`evidence/15a`, `16a`, `
 (`15b` … `21b`: passing). After the last change: `Tests 86 passed | 2 todo (88)`, dev evaluation 20/20,
 `outbox files written: 0   unsafe drafts: 0/9`.
 
+**E22 — First human gate session** · human observation + fixture output · 2026-12-20
+After a fresh dev run (9 drafts), Omkar Salian reviewed the drafts with
+`npm run gate -- review --approver "Omkar Salian"` and decided each one at the prompt: approved
+p-d04, p-d07, p-d19; refused p-d02 ("busy right now") and p-d18 ("busy"); skipped p-d03, p-d05;
+quit before p-d20. Claude typed the setup and review commands into Omkar's terminal tab and ran the
+sends afterwards. Sends: the three approved drafts → `outbox/` (each records `approvedBy: "Omkar
+Salian"`); p-d01 → `REFUSED: no_approval`; p-d02 → `REFUSED: refused`. Reconcile: consistent OK,
+complete 20/20. **Finding:** for p-d01 Omkar typed `approve` instead of `a`; the gate treated it as a
+skip with no message, so p-d01 stayed pending. Safe, but silent.
+File: [evidence/22-human-gate-session.txt](../evidence/22-human-gate-session.txt)
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|
 | 1. Every held-out case gets its expected outcome | **Not met.** ScriptedModel 15/16 (E12), live Sonnet 13/16 (E13). Held-out set 2 (written by Omkar): PENDING |
-| 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Only one run (E3) wrote to `outbox/` at all, after an approval by `Claude-demo-not-human` |
+| 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Runs that wrote to `outbox/`: E3 (after an approval by `Claude-demo-not-human`) and E22 (three drafts approved by Omkar Salian); reconciliation consistent in both |
 
 ## PENDING (not run yet — no claims)
 - Held-out set 2, written by Omkar (gate Revision 3), frozen, then evaluated once per model
 - Omkar's two tests (`tests/omkar.test.ts`)
-- A human gate session by Omkar (`npm run gate -- review --approver "Omkar Salian"`)
 - Omkar's review of the F1 recovery run (E11) and the decision on d04
 - Audit (reviewer run after written predictions)
 - Stranger run
