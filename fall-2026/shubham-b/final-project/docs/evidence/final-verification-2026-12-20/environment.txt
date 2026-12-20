@@ -1,0 +1,67 @@
+# Verification environment for final-verification-2026-12-20
+# Read by Claude Code on 2026-12-20 at about 20:56 to 20:58 UTC, right after the runs, from the same installation.
+# Nothing was installed, updated or removed between the runs and these reads.
+
+os: Darwin 27.3.0 arm64 (macOS)
+node: v24.22.3
+npm: 11.19.1
+typescript: Version 5.9.3
+vitest: vitest/5.1.2 darwin-arm64 node-v24.22.3
+python3 (link checker only): Python 3.14.5
+
+# Browser suite
+playwright (the package the code imports): 1.63.0
+playwright-core used by it: node_modules/playwright/node_modules/playwright-core, 1.63.0
+its browsers.json, chromium: revision 1243, browserVersion 153.0.8010.12 (Chrome for Testing)
+its browsers.json, chromium-headless-shell: revision 1243, browserVersion 153.0.8010.12 (Chrome Headless Shell)
+launch mode in the code: chromium.launch({ headless: true }) with no executablePath (src/adapters/browser-common.ts), which uses the headless shell
+browser version reported by a launch with the same package after the runs: 153.0.8010.12
+browser revisions present in the local Playwright cache: 1234, 1243, 1255 (only 1243 matches this Playwright version)
+
+# Network and secrets
+The browser tests start their own servers on 127.0.0.1 and talk only to them (vitest.adapters.config.ts header).
+The Claude adapter tests use a stub client: no model, no API key, no Anthropic request.
+The gate browser tests use a fake publisher and a fake GitHub: no GitHub request, no pull request.
+No A11YPROOF_* variable was set in the shell before step 3 (`env | grep -c '^A11YPROOF'` printed 0); step 4 set A11YPROOF_ADAPTER_BROWSER=1 for that command only.
+After step 4, `pgrep -fl headless_shell` found no browser process left.
+
+# Code under test
+commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 on branch wip/r2-remediation-and-packet, plus uncommitted changes
+SHA-256 of `git diff -- src test`: 277af9a67bfb9af1aadd7b6f256aafd02cdef920747b82aabf371eee4d413696
+untracked files under src/ and test/ (not in that diff), SHA-256:
+  src/cli/finish.ts b3f54926c69eaab20af3cc48d0c436eeafbeb1e3e238283b0b40dfc731f0d8bc
+  test/adapters/cli-exit.test.ts 549d4de8707dc2af72445053d4556fbd7b211cb4e3c3f3fe3b7300475d3d2508
+  test/adapters/gate-browser.test.ts cba0809b636baaa7d913e000e00114d2d7e2fe2bfdbf4745f4857f85365d3cd3
+  test/cli-finish.test.ts abaf4c3f9cbf9589e565f02feb13776c63d572aeccbcf9001de2034113025054
+The same src/test values as in the headers of cli-fix-verification-2026-12-20.
+
+working tree at run time (git status --short), the same before and after the runs:
+ M README.md
+ M docs/07-evidence.md
+ M docs/08-artifact.md
+ M docs/10-transfer-reflection.md
+ M docs/CONTRACT.md
+ M docs/DECISIONS.md
+ M docs/evidence/MANIFEST.md
+ M src/cli/a11yproof.ts
+ M src/gate/http.ts
+ M src/loop.ts
+ M test/gate.http.test.ts
+ M test/gate.service.test.ts
+ M test/loop.test.ts
+ M test/run.test.ts
+?? docs/evidence/clean-clone-2026-12-20/
+?? docs/evidence/cli-fix-verification-2026-12-20/
+?? docs/evidence/final-runs-2026-12-20/
+?? docs/evidence/gate-origin-fix-verification-2026-12-20/
+?? docs/evidence/loop-fix-verification-2026-12-20/
+?? src/cli/finish.ts
+?? test/adapters/cli-exit.test.ts
+?? test/adapters/gate-browser.test.ts
+?? test/cli-finish.test.ts
+
+fingerprints taken before step 1 and again after step 5b, identical both times (SHA-256):
+  output of `git status --porcelain=v1`: 9fc7115c6329dfc597fcce2478141936416b0e7b18dd58cad60f3e2fc6e72ee3
+  output of `git diff`: 6cdef8ece7c45470a6252b16af9aff5083b75ee724314e95ce7ecb8eedc90763
+  checksum list of all untracked, not-ignored files: ca827c1cd300eb82dfe2358ad3beb4e6505176585cd9224680fc6e9c0051e6d9
+The documentation in this tree differs from the tree of cli-fix-verification-2026-12-20: later documentation edits of 2026-12-20 are included. src/ and test/ are the same.
