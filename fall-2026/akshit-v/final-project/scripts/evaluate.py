@@ -85,7 +85,9 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
         "apply_verdicts": len(applies), "right": k,
         "proportion": round(k / len(applies), 3) if applies else None, "wilson95": wilson(k, len(applies)),
         "result": ("cannot judge" if len(applies) < MIN_APPLY else ("pass" if k / len(applies) >= PASS else "fail")),
-        "definition": "right = at least one posting the code qualified is labeled 'qualifies' by me",
+        "definition": ("right = at least one posting the code qualified is labeled 'yes' in my pass 2, which covers "
+                       "CONTRACT §9's title, seniority, years, location and exclusion conditions; §9's 'real' and "
+                       "'on the company's own board' rest on my G1 approval of the board, not on a posting label"),
         "per_company": right}
 
     # company-level confusion: rows = my label, columns = SponsorScout
@@ -95,7 +97,10 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
         theirs = rows.get(n, {}).get("verdict") or "not reached"
         conf.setdefault(mine, Counter())[theirs] += 1
     agree = sum(conf[v][v] for v in VERDICTS)
+    # baseline: what always answering the most common label would score
+    common, common_n = Counter(lab_c.get(n, {}).get("verdict", "(unlabeled)") for n in held).most_common(1)[0] if held else (None, 0)
     rep["company_agreement"] = {"agree": agree, "of": len(held), "wilson95": wilson(agree, len(held)),
+                                "constant_baseline": {"verdict": common, "agree": common_n},
                                 "confusion_label_by_code": {a: dict(c) for a, c in conf.items() if c}}
 
     # posting-level agreement over every labeled held-out posting
@@ -173,7 +178,7 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
     checks["no APPLY from a board I didn't approve"] = not unapproved
     excluded = util.read_json(run.path("persona.json")).get("exclude_posting_location_patterns") or []
     bad_loc = [p["title"] for c in ap for p in c["postings"] if p["qualifies"] and not rules.location_rule(p["location"], excluded)["ok"]]
-    checks["no APPLY posting in an excluded location"] = not bad_loc
+    checks["no APPLY posting in a listed excluded location"] = not bad_loc
     leaks = mask.scan_paths([p for p in scan_paths if Path(p).exists()])
     checks["no contact detail in SponsorScout's own outputs"] = not leaks
     if replay_report is not None:
@@ -197,6 +202,8 @@ def markdown(rep) -> str:
          f"- Definition: {pl['definition']}", "",
          "## Company-level agreement (held-out)", "",
          f"Agree on **{ca['agree']} of {ca['of']}** (95% Wilson {ca['wilson95']}). Rows: my label; columns: SponsorScout.", "",
+         f"Baseline: always answering {ca['constant_baseline']['verdict']} would agree on "
+         f"**{ca['constant_baseline']['agree']} of {ca['of']}**.", "",
          "| my label \\ SponsorScout | " + " | ".join(VERDICTS + ["not reached"]) + " |",
          "|---|" + "---|" * (len(VERDICTS) + 1)]
     for lab, row in ca["confusion_label_by_code"].items():

@@ -8,7 +8,7 @@
   "proportion": null,
   "wilson95": null,
   "result": "cannot judge",
-  "definition": "right = at least one posting the code qualified is labeled 'qualifies' by me",
+  "definition": "right = at least one posting the code qualified is labeled 'yes' in my pass 2, which covers CONTRACT §9's title, seniority, years, location and exclusion conditions; §9's 'real' and 'on the company's own board' rest on my G1 approval of the board, not on a posting label",
   "per_company": []
  },
  "company_agreement": {
@@ -18,6 +18,10 @@
    0.833,
    0.994
   ],
+  "constant_baseline": {
+   "verdict": "NETWORK",
+   "agree": 27
+  },
   "confusion_label_by_code": {
    "APPLY-TAILOR": {
     "NETWORK": 1
@@ -167,7 +171,7 @@
   "checks": {
    "every APPLY traces to a filing or H entry, a board URL and a SHA-256": true,
    "no APPLY from a board I didn't approve": true,
-   "no APPLY posting in an excluded location": true,
+   "no APPLY posting in a listed excluded location": true,
    "no contact detail in SponsorScout's own outputs": true,
    "replay of the run gives done": true,
    "APPLY precision not below 9 in 10": null
