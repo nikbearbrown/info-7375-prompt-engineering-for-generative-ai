@@ -312,3 +312,20 @@ in them.
 
 **Not done:** no tuning change, and the held-out set wasn't loaded. Any change
 is Siddi's decision.
+
+## 10 · 21:07–21:14 ET · history cleanup (D12)
+
+Siddi approved the proposal in D12. Claude made a private bundle backup
+(verified), then rewrote the branch with `git filter-branch --index-filter`.
+The 8 saved test-output files that contained this computer's account name
+now read `<USER>` instead. 210 replacements.
+
+**Checks:** 25 commits in the same order, with identical messages, authors,
+committers and dates. Only those 8 files differ, each exactly the old
+version with the name replaced. 0 occurrences left. `eval/FROZEN.json`
+hashes all match. Full suite: 121 tests, OK
+(`10-after-history-cleanup.txt`).
+
+The record, with the old → new hash table, is `evidence/HISTORY-SANITIZED.md`.
+Hashes quoted above this entry are old hashes. They are left as written;
+the table translates them. From this entry on, hashes are new ones.

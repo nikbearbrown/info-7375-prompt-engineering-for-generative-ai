@@ -192,3 +192,25 @@ ask again about assistant help.*
 > 3. Privacy
 >
 > Yes, I want all personal Windows paths and account names removed before publication. Since nothing has been pushed, I prefer sanitizing the local branch history while preserving a private backup. Show me the proposed changes before rewriting history, and ensure the evidence and chronological order of commits remain intact.
+
+## D12 · 2026-12-19, 21:07 ET · D07 before the held-out run; history cleanup approved
+
+*Provenance: Siddi pasted the first part and typed the second, in one message at 21:07:12 ET on 2026-12-19. It
+answers Claude's display of the development-set results (commit `136b8c5e`, now `94fa3070`), Claude's question "Do
+you want any change before the held-out run, judging from these results?" and the history-cleanup proposal.*
+
+Pasted:
+
+> I want to address D07 before proceeding with the held-out evaluation. Boston is one of Jordan's preferred locations, so I want to understand why G4_location rejected it. Investigate whether the additional hybrid-work description affected the location matching.
+>
+> Please identify the root cause, add a regression test before fixing it, and ensure the solution works for similar location formats without hardcoding this posting.
+>
+> For D05 and D10, I want to retain the existing gate behavior. Both cases demonstrate why having two independent verdicts and deferring disagreements is useful. Document these limitations rather than tuning the agent around individual examples.
+>
+> After fixing the location issue, rerun the development evaluation and show me a before-and-after comparison. Wait for my approval before running the held-out evaluation.
+
+Typed:
+
+> Yes, I approve the history cleanup as proposed. Preserve the private backup, commit chronology, original evidence apart from the necessary redactions, and the mapping between old and new commit hashes.
+>
+> Verify that the personal information has been removed from the sanitized branch history, the frozen evaluation hashes remain unchanged, and the complete test suite still passes.
