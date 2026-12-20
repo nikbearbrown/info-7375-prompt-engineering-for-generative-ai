@@ -136,12 +136,21 @@ G1: neither of us thought about messy typing at the prompt. Read-only review jus
 **Memo A (Claude):** [memo-a-claude.md](memo-a-claude.md) — Claude's comparison on six criteria,
 with a sensitivity analysis. Not the decision.
 
-**Memo B (mine) — ✍️ YOU**
-<!-- Your own comparison: which criteria matter most to you, where you agree or disagree with Memo A,
-and why. -->
+**Memo B (mine)** · written by me on 2026-12-20
 
-**Decision — ✍️ YOU**
-<!-- One of: ship / narrow / defer / stop, and one or two sentences on why. -->
+C1 (unapproved actions) and C5 (harm if wrong) matter most to me. With email, one bad send or cross wired draft does way more damage than a missed label, so keeping the human gate solid matters way more than chasing a higher accuracy score.
+
+Where I agree and push back on Memo A:
+
+* 13/16 live on held-out is fine for a narrow claim, only because none of those misses turned into unapproved sends. I wouldn't claim general reliability off it.
+* G1 (typing `approve` instead of `a` and having it silently skip) bugs me more than a small UI glitch. It showed how easy it is to think something went through when it didn't. Even fixed (evidence/23a, 23b), it's another reason to keep the scope tight.
+* The missing stranger run matters more to me than Memo A makes it sound. Until someone else runs this from scratch and gets the same output, C6 isn't really proven.
+
+What would change my mind: if the stranger run fails, if someone finds another way around the gate or message-ID check like F1, or if a live run ever writes to `outbox/` without approval, I'd drop from narrow to defer. I wouldn't move up to ship until held-out set 2 and the stranger run both come back clean.
+
+**Decision (mine): narrow.**
+
+It's fine as a tightly scoped, human gated drafting tool where I'm checking every action not for broad or unattended runs. We still have unverified live cost caps, simple phishing/ID rules, no stranger run yet, and held-out numbers from before the F1–F17 fixes.
 
 ## Sign-off — ✍️ YOU
 - **Checked:**
