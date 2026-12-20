@@ -316,3 +316,56 @@ Context: Claude Code asked for 3-5 things he expects a code reviewer to find. No
 ## D13. Push decision (recorded 2026-12-20T08:19:52Z)
 Context: Claude Code said a push would also send fd5be8ff, the JS5 post-submission fixes he had never decided to push, because the final-project commits sit on top of it.
 > "push both, JS5 is already graded so it's fine"
+
+## D14. Verdicts on the 14 review findings, and the Gap Account (recorded 2026-12-20T09:10:47Z, before any fix)
+Context: Claude Code listed the reviewer's 14 findings (review/claude-review.md) with what to think about, and asked for a verdict on each plus the Gap Account. He set the dollar cap to $10 per run in #12.
+
+> Verdicts on the 14 findings
+>
+> All 14 are real. None are false positives. Some need unusual conditions, and that changes what I do with them tonight, not whether they're real.
+>
+> My rule for tonight: anything where a wrong promise can reach a customer gets fixed, and anything that crashes or blocks the run gets fixed. Each fix starts with a test written from the finding, then the code. The held-out set doesn't get re-run. The 10/10 and 6/6 stay recorded as the result for the code at 113b737f, and EVIDENCE says the fixes came after. None of these fixes come from held-out results, so it isn't tuning on held-out, but a second run would make the "run once" claim false.
+>
+> #1 (high): ticket id writes into the outbox. Real, and the worst one. A held draft goes to the customer with no check and no approval. It needs a crafted id, but ids come in with the inbox items, so I can't assume they're clean. Breaks D5.5 rule 1. I half predicted it in D12 ("writing straight into the outbox"), but I was thinking about someone editing files, not the input itself. Fix tonight: only allow ids made of letters, digits and hyphens, and refuse any path that resolves outside the run folder.
+>
+> #2 (high): step 3 compares too little. Real. "24 days" passing as 24 hours is exactly the dropped word problem with a unit instead of "after". Breaks D8.5 step 3 and D3.3, since I said anchors get compared and they don't. I missed it because I predicted thin keyword lists, and I assumed the comparison was built the way I wrote it. Fix tonight: compare unit, anchor and topic. Every number and unit in a quote has to map to a field. A quote with more promise words or numbers than one claim can hold is a HOLD. Every change goes in the HOLD direction.
+>
+> #3 (high): old approvals come back to life. Real. A reviewer who deferred, or a policy that changed, should end that approval for good. Breaks D5.2 and D5.4. Partly predicted in D12 (expiry on policy change). Fix tonight: any defer, policy change or refused release voids the approval permanently, and release only accepts the latest decision event for that ticket.
+>
+> #4 (medium): two actions at the same moment. Real, but it needs two actions on one ticket in the same split second. With one reviewer on a command line, that's very unlikely. Breaks D5.3 and D5.2 in principle. Not predicted. Known limit: the README says the gate assumes one operator at a time. This is the same concurrency limit I named in D7, and it's the reason a real deployment would move to a database with locks.
+>
+> #5 (medium): curly apostrophes and "un-" words. Real, and more likely than it looks, because a lot of bot output uses curly quotes by default. A negated promise passes. Breaks D8.5 step 3, D9 and D10. Not predicted, since I only tested straight apostrophes. Fix tonight: turn curly apostrophes into straight ones before scanning, and add a short list of negation words (unavailable, unable, ineligible). "Unfortunately" may cause some false HOLDs, which is the safe direction.
+>
+> #6 (medium): hidden \r hides part of the draft. Real. The reviewer approves text they never saw, which breaks D5.2's "exact text they saw". The hash already covers the full text, so this is a display bug. Fix tonight: any draft with control characters other than a newline gets a HOLD reason, and the screen shows them escaped so nothing is hidden.
+>
+> #7 (medium): forged decision files. Real, but it needs write access to the machine, and someone with that could just edit the code. It does break D5.5 rule 4 (no decision without a log entry). Fix tonight: release refuses any decision without a matching log event, and the one hour is counted from the log time, not the file. Known limit: someone who can edit both the log and the state files can still forge one. Stopping that needs permissions or signing outside this project.
+>
+> #8 (medium): bad input crashes the run. Real. Nothing wrong reaches the customer, because a crash sends nothing, but it breaks D5.6, and a draftless item blocks the inbox on every later run, which would also break the stranger run. I didn't predict it because I thought "broken output" meant broken JSON, not valid JSON with the wrong types. Fix tonight: check types on Claude's reply and the ticket record. A bad item gets HOLD with a reason and the run moves on. A policy with no date freezes the run under the D8.3 policy-file rule.
+>
+> #9 (medium-low): "2026-9-01" hides a version. Real. An outdated promise passes. Breaks D2 and D3.2. Not predicted, because I trusted the policy files since we write them, but a typo is a typo. Fix tonight: strict date parsing when policies load, and any bad date refuses to start.
+>
+> #10 (medium-low): edit escapes the 24-hour limit. Real. No wrong promise goes out, but the customer waits past what D5.4 promises. Fix tonight: the edited draft keeps its original hold time, and the sweep checks the inbox too.
+>
+> #11 (low): promises with no keyword pass. Real, and I predicted it in D12 #1. It's the unsafe direction I accepted in D8.5. The real cause is the extraction prompt only asking for time-limit promises. Adding "free" and "bag" would just be chasing the reviewer's example. Known limit, at the top of the Gap Account: changing the prompt changes every extraction, so it needs a new dev run and a fresh held-out set. That's the first thing after submission.
+>
+> #12 (low): caps don't match D8.1. Real. Hitting a cap is a normal end, not a fault, so it shouldn't need an operator restart, and an unset dollar cap means no cap at all. Fix tonight: a cap ends the run without a STOPPED marker. I'll set the dollar cap at $10 per run from the measured cost of about $0.18 a call, and log it as my decision.
+>
+> #13 (low): string allowlist lets in single letters. Real. It needs a badly written config, but the result is that anyone can approve. Breaks D5.3. Fix tonight: a one line check that reviewers is a list, and refuse to start otherwise.
+>
+> #14 (low): three tests don't test what they claim. Real. Nothing goes wrong for a customer, but the Control part of the rubric is about tests written from the contract, and a test that passes for the wrong reason is the same mistake as my F6 note. Fix tonight: make each test reach the check it's named for, and confirm it fails on code that breaks that rule.
+>
+> Why I missed most of these in D12: I predicted problems with the words, like scanner lists, conditions and paraphrases. The reviewer went after everything around the words: ids, file paths, types, hidden characters, timing and config. I trusted that what I wrote in D5 and D8 was built as written, and I only checked it through the cases I wrote myself.
+>
+> Gap Account
+>
+> The reviewer checked whether the code follows my rules. It couldn't check whether the rules are right, or whether the system works for real people.
+>
+> The today's-version rule is probably wrong for refunds. H4 is a correct answer that HOLDs, and so would every refund answer for a booking made before 2026-01-15. In a real airline that could be a big share of tickets, which leads straight to the HOLD fatigue I named in October. The rule makes sense for travel-tied topics like bereavement, not for purchase-tied ones. I kept it because changing a rule to make a case pass is worse, but the code can't tell you a rule is a bad idea.
+> The fallback line is a promise nobody checks. "A member of our team will follow up with you" goes out on every reject, and nothing in the code makes sure someone actually follows up. The reviewer couldn't flag it because the promise lives outside the code.
+> My numbers were picked, not tested with people. The one hour approval window, the 24 hour max wait, the 25 item queue stop and the 50% HOLD rate are all reasonable guesses. None were tested with a real support team.
+> Would a supervisor actually read the screen? In the demo the reviewer was me, and I wrote the rules, so I knew exactly where to look on DV2. A supervisor with 40 held items at the end of a shift might click through. Nothing measures whether reviewers decide correctly, and the code can't know that.
+> Real drafts won't look like my 24. Mine are one to three clean sentences, written by someone who knew what the scanner looks for. Real bot answers are longer, have several promises, links and formatting, use hedges like "you may be eligible" or "typically", come in other languages, and mention topics I never thought of. That's why the measured miss rate is only a floor.
+> Speed and cost. A run takes about 15 minutes at roughly $0.18 per Claude call. That works for email support. It doesn't work for live chat, where customers expect an answer in seconds. This is a batch design, and the README should say so.
+> The policy is assumed to be right. Everything rests on the structured policy records being correct and complete. In a real airline, policy lives in PDFs, regions differ, and regulator rules can override the airline's own policy. Turning that into records is manual work, and #9 shows how easily a person gets it wrong.
+> Why the system leans toward HOLD. The code doesn't know about Air Canada: a bot made up a bereavement refund rule, and the tribunal made the airline honour it. The code also doesn't know the October checker picked versions by check date. Without that history, a reviewer could read the HOLD bias as a bug instead of the point. That reasoning only lives in my brief and decisions.
+> Shared blind spots. Claude helped write the cases, built the code and wrote many of the tests, and the reviewer may be a model too. The coverage check is independent of the extraction, but the people and models checking the system aren't fully independent of the ones who built it. The stranger run is the only check here that comes from someone outside.
