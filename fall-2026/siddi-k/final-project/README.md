@@ -58,7 +58,7 @@ been tried.
 - **Or from GitHub**, once it is pushed: a sparse clone fetches only this folder.
 
 ```bash
-git clone --filter=blob:none --sparse --branch siddi-k/final-project https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git info7375
+git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git info7375
 cd info7375
 git sparse-checkout set fall-2026/siddi-k/final-project
 cd fall-2026/siddi-k/final-project
