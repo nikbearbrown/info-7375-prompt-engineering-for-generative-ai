@@ -597,3 +597,38 @@ approves a test-first fix of finding 10b.*
 > Now that you've reproduced this behavior, I consider it a genuine finding.
 > I want each approval to require deliberate interaction from me. Please implement a test-first fix that prevents signing through an already-loaded SSH-agent key without requiring me to enter my passphrase. Use temporary keys for testing and leave my personal key and SSH-agent configuration untouched.
 > Preserve the original reproduction and subsequent regression results.
+
+## D25 · 2026-12-20, 08:10 ET · the register confirmed for the final project (§2–§5), and three requests
+
+*Provenance: one message from Siddi at 08:10:12 ET on 2026-12-20. The register text was pasted; the three numbered
+requests after it were typed. It answers Claude's side-by-side of JS5's REGISTER.md §2–§5 and Siddi's recorded
+decisions (D24 item 2). It is Siddi's confirmation of §2–§5 for the final project, replacing JS5's wording for this
+project; JS5's text stays as it was in `inherited/REGISTER.md`. On assistant help, Siddi's standing statement
+(2026-12-17, 20:18:42 ET) applies.*
+
+Pasted:
+
+> §2 — Ownership and accountability
+> I remain the owner and final decision-maker for this system. I am responsible for defining Jordan's requirements, reviewing proposals, approving or refusing releases and deciding which risks are acceptable. I retain exclusive control of my private signing key.
+> §3 — What the agent must never do
+> I confirm the original restrictions from JS5. The agent must never submit applications, contact recruiters, access unauthorized websites or personal credentials, modify historical evidence, expand its own permissions or bypass my approval.
+>
+> It must also never reuse an approval for a different proposal or release a posting whose current content cannot be verified against what I approved.
+> §4 — People affected
+> Jordan remains a fictional persona. The system uses public job postings and synthetic evaluation data. I acknowledge that public postings may contain information about recruiters or other individuals, and that posting information is sent to Anthropic for evaluation.
+>
+> I remain responsible for protecting personal information, reviewing incorrect classifications and providing a way to report and correct inaccurate results.
+> §5 — Final deferral policy
+> I want a posting deferred whenever its liveness is unknown, the two judges disagree or the available evidence is insufficient.
+>
+> A deferred posting should be reconsidered during a fresh run when meaningful new evidence becomes available. I want to see the original reason for deferral, what changed and the updated verdicts before making a decision.
+>
+> A new timestamp alone doesn't qualify as new evidence. Missing historical information should be identified as unavailable. Postings deferred solely because the review budget was exhausted can return during the next run.
+>
+> If uncertainty remains, the posting stays deferred. If it is confirmed gone, it is refused. If it becomes eligible for the shortlist, it requires fresh approval.
+
+Typed:
+
+> 1. The complete facts digest for FRICTIONAL.md, including failures, corrections, decisions, test results and commit references.
+> 2. The exact stranger-run instructions and clean-clone testing procedure.
+> 3. A suggested five-minute demo structure with the commands I should demonstrate.
