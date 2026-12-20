@@ -94,6 +94,36 @@ class G1(unittest.TestCase):
         env.decide(default="q")                                # the board is back at G1
         self.assertTrue(any(l.startswith("Proposed board:") for l in env.last_io.printed))
 
+    def test_approvals_command_shows_the_voided_approval(self):
+        """Premortem, controlled failure: `approvals --run` names the board whose evidence changed, read-only."""
+        import io
+        from contextlib import redirect_stdout
+        from sponsorscout import __main__ as cli
+        env = env_with_board(self)
+        env.decide()
+        with mock.patch.object(cli, "OUT", env.out), redirect_stdout(io.StringIO()) as s:
+            self.assertEqual(cli.main(["approvals", "--run", "t1"]), 0)
+        self.assertIn("1 valid, 0 invalid, 0 pending", s.getvalue())
+        p = env.run.path("raw/greenhouse/alder/jobs.body")
+        p.write_bytes(p.read_bytes().replace(b"Data Analyst", b"Data Analyzt"))
+        before = sorted(f for f in env.out.rglob("*") if f.is_file())
+        with mock.patch.object(cli, "OUT", env.out), redirect_stdout(io.StringIO()) as s:
+            cli.main(["approvals", "--run", "t1"])
+        out = s.getvalue()
+        self.assertIn("INVALID approve", out)
+        self.assertIn("the evidence changed after the decision: SHA-256 now", out)
+        self.assertIn("0 valid, 1 invalid, 0 pending", out)
+        self.assertEqual(sorted(f for f in env.out.rglob("*") if f.is_file()), before)   # wrote nothing
+
+    def test_missing_evidence_file_voids_the_approval(self):
+        env = env_with_board(self)
+        env.decide()
+        env.run.path("raw/greenhouse/alder/jobs.body").unlink()
+        props = env.run.read_json("proposals.json")["proposals"]
+        d = gates.valid_decisions(env.run, props)[gates.board_key(props[0])]
+        self.assertFalse(d["valid"])
+        self.assertIn("missing", d["why"])
+
     def test_TC40_edited_persona_stops_stage_3(self):
         env = env_with_board(self)
         env.decide()

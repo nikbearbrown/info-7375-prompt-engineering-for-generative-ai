@@ -60,6 +60,10 @@ MUTATIONS = [
     ("years rule removed", [mock.patch.object(rules, "YEARS", NEVER)], ["test_rules.Years"]),
     ("years: any number before 'year' counts", [mock.patch.object(rules, "years_rule", naive_years)],
      ["test_rules.Years.test_TC24"]),
+    ("years: TC-63 wordings not read", [mock.patch.object(rules, "YEARS", re.compile(
+        r"(?<![\w.-])" + rules._N + r"(?:\s*(?:-|to)\s*" + rules._N + r")?\s*(\+|\s+or\s+more)?\s+(?:years?|yrs?)\b", re.I)),
+        mock.patch.object(rules, "A_YEAR", NEVER), mock.patch.object(rules, "DECADE", NEVER)],
+     ["test_rules.YearsTC63.test_TC63_new_wordings"]),
     ("location rule removed", [mock.patch.object(rules, "LOC_SPLIT", re.compile(r"$^"))], ["test_rules.Location.test_TC25"]),
     ("location: substring match", [mock.patch.object(rules, "location_rule", lambda loc, ex: {
         "ok": not any(e.lower() in (loc or "").lower() for e in ex), "location": loc, "hit": None, "why": "m"})],

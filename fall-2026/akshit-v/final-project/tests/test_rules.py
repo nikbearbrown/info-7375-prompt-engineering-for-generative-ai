@@ -43,6 +43,26 @@ class Years(unittest.TestCase):
         self.assertTrue(rules.years_rule("Bachelor's degree (4-year program) required; no prior experience needed")["ok"])
 
 
+class YearsTC63(unittest.TestCase):
+    FAIL = ["5-plus years of experience", "Experience: 5yrs", "a decade of experience"]
+    COUNT = ["1-plus years of experience", "Experience: 2yrs", "a year of experience"]
+
+    def test_TC63_new_wordings(self):
+        for t in self.FAIL:
+            r = rules.years_rule(t)
+            self.assertFalse(r["ok"], t)
+            self.assertGreater(r["min_years"], 2, t)
+        for t in self.COUNT:
+            r = rules.years_rule(t)
+            self.assertTrue(r["ok"], t)
+            self.assertLessEqual(r["min_years"], 2, t)
+
+    def test_TC63_not_experience(self):
+        for t in ["We meet twice a year.", "Founded a decade ago.", "Bachelor's degree (4-year program) required"]:
+            self.assertTrue(rules.years_rule(t)["ok"], t)
+            self.assertIsNone(rules.years_rule(t)["min_years"], t)
+
+
 class Location(unittest.TestCase):
     def test_TC25_excluded_and_allowed(self):
         self.assertFalse(rules.location_rule("Bengaluru, Karnataka, India", EXCLUDED)["ok"])

@@ -66,5 +66,6 @@ I wrote these cases before any code, and each one becomes at least one automated
 | TC-60 | MCP calls: get_evidence_card with company ../../state/g1_decisions, and approve_board, which doesn't exist. | Both are refused. Nothing outside out/runs/ is read. | Deliberate failure |
 | TC-61 | 80 Days "Birch" against an H-1B Certified LCA for "Birch Technologies Corp" (the film's Weight Watchers kind of miss). | Known limit: not R, because exact-name matching misses legal names that add a word. Recorded and reported in §9. | Deliberate failure (known limit) |
 | TC-62 | Any stage ends. | The run log records exactly one stop reason for that stage. | Normal |
+| TC-63 | Six "Data Analyst" postings in New York, NY, with no exclusion wording, each stating one of: "5-plus years of experience"; "Experience: 5yrs"; "a decade of experience"; "1-plus years of experience"; "Experience: 2yrs"; "a year of experience". | The first three fail the years rule (minimum above 2). The last three count (minimum of 2 or fewer). The card quotes the exact years text the code read. This case is written and passing before the held-out set is drawn. | Deliberate failure |
 
 Totals: 62 cases, 15 of them deliberate failures (2 known limits).

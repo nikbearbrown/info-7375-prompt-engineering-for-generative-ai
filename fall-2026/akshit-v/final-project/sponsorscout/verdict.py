@@ -91,8 +91,9 @@ def compute(run, company_row, proposals, decisions, excluded_locations, lca_rows
     card = {
         "company": name, "verdict": verdict, "rule": rule, "why": mask.mask(why), "warning": WARNING,
         "website": company_row.get("website"),
-        "recent_h1b_filings": [{k: r[k] for k in ("CASE_NUMBER", "VISA_CLASS", "CASE_STATUS", "DECISION_DATE",
-                                                  "JOB_TITLE", "EMPLOYER_NAME")} for r in R[:5]],
+        "recent_h1b_filings": [{k: r.get(k) for k in ("CASE_NUMBER", "VISA_CLASS", "CASE_STATUS", "DECISION_DATE",
+                                                      "JOB_TITLE", "EMPLOYER_NAME", "WORKSITE_CITY", "WORKSITE_STATE")}
+                               for r in R[:5]],         # worksite: premortem row 4 (two companies, one cleaned name)
         "recent_filing_count": len(R),
         "lca_window": {"newest_decision_date": newest, "from": lca.months_back(newest, lca.WINDOW_MONTHS) if newest else None},
         "h_entry": H,
@@ -123,7 +124,8 @@ def card_markdown(card) -> str:
         lines.append(f"  - {b['board_url']} [{b['ats']}] decision={b['decision']} evidence={b['evidence_sha256'][:16]}…")
     if card["recent_h1b_filings"]:
         for r in card["recent_h1b_filings"]:
-            lines.append(f"- LCA {r['CASE_NUMBER']} {r['VISA_CLASS']} {r['CASE_STATUS']} {r['DECISION_DATE']}: {r['JOB_TITLE']}")
+            lines.append(f"- LCA {r['CASE_NUMBER']} {r['VISA_CLASS']} {r['CASE_STATUS']} {r['DECISION_DATE']}: "
+                         f"{r['JOB_TITLE']} ({r['EMPLOYER_NAME']}; worksite {r.get('WORKSITE_CITY')}, {r.get('WORKSITE_STATE')})")
     else:
         lines.append("- No recent H-1B filing under this exact legal name")
     if card["h_entry"]:

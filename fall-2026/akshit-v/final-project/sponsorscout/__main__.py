@@ -6,6 +6,7 @@
   python -m sponsorscout decide  --run RUN
   python -m sponsorscout verdict --run RUN [--heldout]
   python -m sponsorscout replay  --run RUN
+  python -m sponsorscout approvals --run RUN      (read-only: every board's G1 status)
   python -m sponsorscout scan    [--run RUN]
 """
 import argparse
@@ -90,6 +91,20 @@ def cmd_replay(a):
     return EXIT[rep["reason"]]
 
 
+def cmd_approvals(a):
+    run = _run(a.run)
+    if not run.exists("proposals.json"):
+        print(f"run {run.run_id}: no proposals yet (stage 1 has not run)")
+        return 2
+    rows = gates.approvals_report(run)
+    for r in rows:
+        what = f"{r['status']:7} {r['decision'] or '-':7}"
+        print(f"{what} {r['company']} | {r['board_url']}" + (f" | {r['why']}" if r["status"] == "INVALID" else ""))
+    counts = {s: sum(r["status"] == s for r in rows) for s in ("valid", "INVALID", "pending")}
+    print(f"{len(rows)} board(s): {counts['valid']} valid, {counts['INVALID']} invalid, {counts['pending']} pending")
+    return 0
+
+
 def cmd_scan(a):
     targets = [OUT / "state", OUT / "extract"]
     targets += [OUT / "runs" / a.run] if a.run else [p for p in (OUT / "runs").glob("*") if p.is_dir()]
@@ -114,6 +129,7 @@ def main(argv=None):
     p = sub.add_parser("verdict"); p.add_argument("--run", required=True); p.add_argument("--heldout", action="store_true")
     p.set_defaults(f=cmd_verdict)
     p = sub.add_parser("replay"); p.add_argument("--run", required=True); p.set_defaults(f=cmd_replay)
+    p = sub.add_parser("approvals"); p.add_argument("--run", required=True); p.set_defaults(f=cmd_approvals)
     p = sub.add_parser("scan"); p.add_argument("--run"); p.set_defaults(f=cmd_scan)
     a = ap.parse_args(argv)
     return a.f(a)

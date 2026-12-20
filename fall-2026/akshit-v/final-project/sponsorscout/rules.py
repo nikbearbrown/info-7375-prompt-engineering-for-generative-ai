@@ -48,27 +48,47 @@ def h_entry(value):
 WORDNUM = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
            "nine": 9, "ten": 10}
 _N = r"(\d{1,2}|" + "|".join(WORDNUM) + r")"
-# A number (or range) then WHITESPACE then year(s): "4-year program" has a hyphen, so it is never read (TC-24).
-YEARS = re.compile(r"(?<![\w.-])" + _N + r"(?:\s*(?:-|–|—|to)\s*" + _N + r")?\s*(\+|\s+or\s+more)?\s+(?:years?|yrs?)\b",
+# A number (or range), an optional "+" / "-plus" / "or more", then year(s) or yrs, with or without a space
+# ("5 years", "5yrs", "5-plus years": TC-63). "4-year program" is never read: after "4" comes "-year", which is
+# neither a range, a "plus" nor a year word (TC-24).
+_PLUS = r"(\+|\s*-?\s*plus\b|\s+or\s+more)?"
+YEARS = re.compile(r"(?<![\w.-])" + _N + r"(?:\s*(?:-|–|—|to)\s*" + _N + r")?" + _PLUS + r"\s*(?:years?|yrs?)\b",
                    re.I)
+# "a year of experience" (TC-63): only with "of" after it, so "twice a year" is never read.
+A_YEAR = re.compile(r"(?<![\w.-])(an?)\s+(?:years?|yrs?)(?=\s+of\b)", re.I)
+# "a decade of experience" (TC-63): ten years per decade.
+DECADE = re.compile(r"(?<![\w.-])(an?|one|two|three|\d)\s+decades?\b", re.I)
 NOT_EXPERIENCE = re.compile(r"\b(vest\w*|within|every|after|past|last|founded|since|ago|old|warranty|tenure|"
                             r"history|anniversary|program|degree)\b", re.I)
 
 
 def _num(s):
     s = s.lower()
+    if s in ("a", "an"):
+        return 1
     return WORDNUM[s] if s in WORDNUM else int(s)
+
+
+def _year_mentions(text):
+    """(years, exact words, start, end) for every way a number of years is written."""
+    for m in YEARS.finditer(text):
+        yield _num(m.group(1)), m.group(0), m.start(), m.end()
+    for m in A_YEAR.finditer(text):
+        yield 1, m.group(0), m.start(), m.end()
+    for m in DECADE.finditer(text):
+        yield 10 * _num(m.group(1)), m.group(0), m.start(), m.end()
 
 
 def years_rule(text: str) -> dict:
     """ok if no years are stated, or every stated minimum is 2 or fewer (TC-23: any minimum above 2 fails)."""
+    text = text or ""
     found = []
-    for m in YEARS.finditer(text or ""):
-        before = (text[max(0, m.start() - 25):m.start()])
-        after = text[m.end():m.end() + 15]
+    for n, words, start, end in _year_mentions(text):
+        before = text[max(0, start - 25):start]
+        after = text[end:end + 15]
         if NOT_EXPERIENCE.search(before) or re.match(r"\s*(old|ago|program|degree)\b", after, re.I):
             continue
-        found.append((_num(m.group(1)), m.group(0)))
+        found.append((n, words.strip()))
     if not found:
         return {"ok": True, "min_years": None, "quote": None, "why": "no years stated"}
     worst = max(found, key=lambda x: x[0])

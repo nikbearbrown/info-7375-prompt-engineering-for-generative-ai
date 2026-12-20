@@ -128,11 +128,18 @@ def valid_decisions(run, proposals) -> dict:
             out[k] = {"decision": "pending", "valid": False, "why": "not decided", "record": None}
             continue
         why = None
-        now = evidence_now(run, p)
-        if not (r.get("tty", {}).get("stdin") and r.get("tty", {}).get("stdout")):
+        try:
+            now = evidence_now(run, p)
+        except FileNotFoundError as e:
+            now = None
+            why = f"a saved evidence file is missing: {Path(e.filename).name if e.filename else e}"
+        if why is not None:
+            pass                                    # missing evidence: nothing else to check
+        elif not (r.get("tty", {}).get("stdin") and r.get("tty", {}).get("stdout")):
             why = "not made in an interactive terminal"
         elif r.get("evidence_sha256") != now:
-            why = "the evidence changed after the decision"
+            why = (f"the evidence changed after the decision: SHA-256 now {now[:16]}…, "
+                   f"decided on {r.get('evidence_sha256', '')[:16]}…")
         elif not typed_matches(r.get("typed"), now):
             why = "the SHA-256 typed with the decision does not match the evidence"
         elif r.get("decision") not in ("approve", "refuse", "defer"):
@@ -140,6 +147,21 @@ def valid_decisions(run, proposals) -> dict:
         out[k] = {"decision": r["decision"] if why is None else "pending", "valid": why is None,
                   "why": why or "", "record": r}
     return out
+
+
+def approvals_report(run) -> list:
+    """Every proposed board in the run with its G1 status: valid (approve/refuse/defer), INVALID (a decision exists
+    but no longer counts, with the reason) or pending (never decided). Read-only."""
+    proposals = run.read_json("proposals.json")["proposals"]
+    decisions = valid_decisions(run, proposals)
+    rows = []
+    for p in proposals:
+        d = decisions[board_key(p)]
+        status = "valid" if d["valid"] else ("INVALID" if d["record"] else "pending")
+        rows.append({"company": p["company"], "board_url": p["board_url"], "status": status,
+                     "decision": d["record"]["decision"] if d["record"] else None, "why": d["why"],
+                     "decided_at": d["record"]["at"] if d["record"] else None})
+    return rows
 
 
 def show_board(io, p, company_row):

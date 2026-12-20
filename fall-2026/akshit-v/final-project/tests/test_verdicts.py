@@ -92,6 +92,22 @@ class VerdictRules(unittest.TestCase):
         env, v, card = self.run_one([{"title": "Data Analyst", "location": "London, UK", "text": "We do not sponsor."}])
         self.assertEqual((v["verdict"], v["rule"]), ("NETWORK", 4))
 
+    def test_TC63_card_quotes_the_years_text(self):
+        wordings = ["5-plus years of experience", "Experience: 5yrs", "a decade of experience",
+                    "1-plus years of experience", "Experience: 2yrs", "a year of experience"]
+        quotes = ["5-plus years", "5yrs", "a decade", "1-plus years", "2yrs", "a year"]
+        env, v, card = self.run_one([{"title": "Data Analyst", "text": w} for w in wordings])
+        got = [(p["years_rule"]["ok"], p["years_rule"]["quote"]) for p in card["postings"]]
+        self.assertEqual(got, [(False, q) for q in quotes[:3]] + [(True, q) for q in quotes[3:]])
+        self.assertEqual((v["verdict"], v["rule"]), ("APPLY-TAILOR", 2))
+
+    def test_card_shows_the_worksite_of_each_filing(self):
+        """Premortem row 4: two companies with one cleaned name are told apart by the worksite."""
+        env, v, card = self.run_one([{"title": "Data Analyst"}])
+        r = card["recent_h1b_filings"][0]
+        self.assertEqual((r["WORKSITE_CITY"], r["WORKSITE_STATE"]), ("New York", "NY"))
+        self.assertIn("worksite New York, NY", env.run.read_bytes("cards.md").decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
