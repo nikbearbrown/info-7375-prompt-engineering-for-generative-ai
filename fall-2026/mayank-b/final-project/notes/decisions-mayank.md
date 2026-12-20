@@ -85,3 +85,51 @@ Note: in answer 2 he wrote a parenthetical aside addressed to Claude Code, sayin
 ## D6. Stranger run and Docker (recorded 2026-12-20T06:21:48Z)
 > "Who is your stranger, and when can they do the run? - Vipul Patil, he's MSIS grad from Northeastern, lives nearby, he'll run as soon the project is finished"
 > "Can I start Docker Desktop for Prof's tool? - check the ram usage on the mac, clear unnecessary files for some storage if its near to full as it already started lagging, then start the docker for the tool, tell me if you need naything from my side"
+
+## D7. Dropping n8n and Slack (recorded 2026-12-20T06:43:22Z)
+Context: Claude Code proposed on 2026-12-18 to drop n8n/Slack for a local queue and CLI gate, and asked him on 2026-12-20 whether he agrees and why.
+> "Yes, I agree with dropping n8n and Slack. A local queue and a command-line gate keep everything in plain Python, so the release rules, the approval hash and the log all live in code I can test."
+
+## D8. Loop rules and the coverage check (recorded 2026-12-20T06:43:22Z)
+Context: Claude Code asked five open questions: budget; the HOLD-rate rule before 20 answers; what a stopped run may still send; who may restart; what the coverage check looks for. He sent the answers below as one pasted block, together with "yes add the line to FRICTIONAL-RESPONSES.md" (about Frictional's network-not-off stop on Docker Desktop).
+
+> 1. Budget
+> At most 50 answers per run and 100 Claude calls. Each answer gets 1 extraction plus at most 1 retry, so 100 calls covers 50 answers even in the worst case. On top of that, a dollar cap and a 15 minute wall clock cap, whichever hits first.
+> I'll measure the real cost per call on dev runs and set the dollar cap from that, instead of guessing now. The drafts are short, so a normal run should be cheap. The cap is there for the runaway case, like a retry loop that never ends. With a hard limit of 100 calls, the worst a broken run can cost is known before it starts.
+> When a cap hits, the loop stops between answers. Anything left in the inbox stays there untouched. It doesn't become a HOLD, it just waits for the next run.
+> 2. The HOLD rate rule before 20 answers
+> Two rules, depending on how far in the run is:
+> * First 9 answers: a streak rule. If the first 6 answers in a row all HOLD, stop. That's not proof, but 6 out of 6 usually means a broken prompt or a bad policy file, and stopping only costs a pause to look.
+> * From 10 answers on: the rate rule. Use all answers so far until there are 20, then the last 20. Stop if more than half are HOLDs.
+> One catch: my eval sets are seeded with failure cases on purpose, so their HOLD rate will be high. The thresholds go in a config file that's written and logged before each run, and set from the expected HOLD rate of that set. I never change them mid-run, and I never change them after seeing held-out results.
+> 3. Stopped run vs the queue
+> Only new processing stops: no new extractions, no new checks, and no new PASS answers going to the outbox.
+> The queue keeps working. Approved answers and fallback lines still go out, because they already went through the human gate. The stop is about the automated loop, not the people. It's also the only way out of the "25+ items open" stop, since reviewers draining the queue is what fixes it. Every approval still needs a matching hash and a log entry before it sends.
+> The exception is when the stop reason touches the release path itself, like the log can't be written or a policy file is unreadable or changed. Then everything freezes, approvals included, because I can't trust a send I can't record or check.
+> So "nothing is sent" should really say: "no new answers are processed or auto-sent until a person restarts the run." Each answer is also handled as one unit (decide, log, move), and the stop rules are only checked between answers, so nothing is left half done.
+> 4. Restart
+> Only a person on the operator allowlist can restart, which is the supervisor role (me in the demo). Never the bot, never Claude, never automatic.
+> Before restarting they have to write down:
+> * which stop rule fired
+> * what they looked at
+> * the cause they found, or "unknown"
+> * what they changed (prompt, policy file, config, or nothing)
+> * why it's safe to continue now
+> The code refuses a restart without that note, and the note goes in the log with their id and the time. If the cause is "unknown", the restart runs with a smaller budget, 10 answers, so a bad run can't do much before it stops again.
+> 5. The coverage check
+> What it looks for. Plain Python, case insensitive, scanning the raw draft for:
+> * Numbers: digits, written numbers ("seven", "a full day"), percentages
+> * Money: $, CAD, dollars, fee, credit, voucher, amount
+> * Time: hours, days, weeks, business days, "24-hour"
+> * Condition and timing words: before, after, within, until, by, prior to, no later than, at least, up to, if, only if, unless, as long as, provided, except
+> * Negation: not, no, never, non-
+> * Anchor words: of booking, of travel, departure, cancellation, purchase
+> * Promise words: refund, reimburse, compensate, waive, credit, rebook, upgrade, cover, guarantee, eligible, entitled
+> * Commitment phrases: we will, you will, you can, you're eligible
+> How it spots a missing claim. It runs in three steps:
+> 1. It checks that every claim's source_quote is an exact substring of the draft and records where it sits.
+> 2. Every flagged word has to fall inside some claim's quote. Any sentence with a promise word but no claim covering it is HOLD, with "uncovered promise in sentence N".
+> 3. The words in the quote have to show up in the claim's fields. A number in the quote must equal the number in the field. "after" in the quote with timing: before is a mismatch. Negation in the quote means the claim must be marked negated.
+> Step 3 is what catches the controlled failure. Claude can write before, but the quote it had to copy still says "after".
+> When it's wrong in the safe direction - Too many HOLDs is the price, and I'd accept it. I measure the false HOLD rate on dev and only narrow a pattern when a dev case proves it's flagging a non-promise. Every narrowing gets a test showing a real promise nearby still gets flagged. I don't tune anything on held-out.
+> When it's wrong in the unsafe direction - A missed promise that passes can't be caught at runtime, by definition, because nothing flagged it. The only way to find these is the eval set, with paraphrases ("once you're back home"), written numbers, and promises with no keyword at all. I count those misses, report the miss rate honestly, and put them in the Gap Account. When I find one, I add the pattern and a regression test. The rule for tuning: a change that cuts HOLDs is only allowed if it doesn't add a single miss on dev.
