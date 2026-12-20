@@ -49,7 +49,10 @@ The reviewer could read this file, so it could see the predictions (disclosed th
 **F2 (medium): Ctrl-C "human_stop" did not work from the CLI** · decided 2026-12-18
 - **Decision: revise**, with the stop-file option Claude offered. My instruction: "Go with the stop
   file revise for F2".
-- **Genuine or false positive:** ✍️ YOU: one sentence.
+- **Genuine or false positive:** Genuine. Yeah, the reviewer caught me on this one. My README and
+  artifact.md both claimed Ctrl-C stops a run with human_stop, and it just didn't work from the real
+  CLI until it was fixed (evidence/16a failed, 16b passes). It matters because I need to prove the
+  run stops when *I* kill it, not just when the model decides it's done.
 - **What changed:** `touch state/STOP` (from another terminal) now ends a run with `human_stop` before
   the next step, in scripted and live mode ([`src/cli-stop.ts`](../src/cli-stop.ts),
   [`src/cli.ts`](../src/cli.ts)). The Ctrl-C handler was removed, so Ctrl-C now kills the process at
@@ -62,7 +65,10 @@ The reviewer could read this file, so it could see the predictions (disclosed th
 **F3 (medium): reconciliation said OK on a half-processed inbox** · decided 2026-12-18
 - **Decision: revise**, with the consistent/complete option Claude offered. My instruction: "Go with
   the consistent and complete revise for F3".
-- **Genuine or false positive:** ✍️ YOU: one sentence.
+- **Genuine or false positive:** Genuine. Saying "OK" when 11 emails were never even looked at is
+  just misleading, and my own pre-mortem (row 7) says every message has to be accounted for
+  (evidence/17a failed, 17b passes). If someone only looked at "OK", they'd think the whole inbox
+  got handled when the run actually hit the budget and quit halfway through.
 - **What changed:** the report now has `consistent` (every claimed outcome has evidence and every
   outbox file has an approval; `ok` keeps this meaning) and `complete` with `neverProcessed` (every
   inbox message accounted for, as pre-mortem row 7 says). The CLI prints both, e.g.
