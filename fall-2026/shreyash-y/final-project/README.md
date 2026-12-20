@@ -63,18 +63,21 @@ It is written in Python, using only the standard library. Everything runs on a l
 
 - **macOS or Linux.** It was tested on macOS. Linux has not been tested. Windows is not supported (the tool pins use `fcntl` file locks).
 - **Python 3.11 or newer.** The suite passed on 3.11.15, 3.12.16, 3.13.14 and 3.14.6. macOS's own `python3` is often 3.9, and the code stops with a clear message there. Nothing to install with pip: it uses only the standard library.
-- **git**, to clone.
+- **git 2.25 or newer**, to clone (`git --version`).
 - **Live runs only, optional:** Claude Code's `claude` command, installed and signed in (tested with 2.1.348). Live runs use that sign-in's plan. No API key is used, and no live run is needed for anything else in this README.
 
 ## Get it
 
 ```bash
-git clone https://github.com/shreyashyadav1/info-7375-prompt-engineering-for-generative-ai.git
-cd info-7375-prompt-engineering-for-generative-ai
+git clone --filter=blob:none --sparse https://github.com/shreyashyadav1/info-7375-prompt-engineering-for-generative-ai.git mcp-firewall
+cd mcp-firewall
+git sparse-checkout set fall-2026/shreyash-y/final-project
 git checkout shreyash-y/final-project
 cd fall-2026/shreyash-y/final-project
 python3 --version
 ```
+
+The course repository holds every student's work, about 1.4 GB. These commands fetch only this project's files, about 15 MB, and keep the history. Git fetches any other file later, only if a step needs it; the v0 step below does, so it needs the network. A plain `git clone` of the same URL also works, but downloads everything.
 
 The last line must print 3.11 or newer. If it does not, use a newer Python by its full name, such as `python3.12`, in every command below.
 
@@ -88,7 +91,7 @@ The last line must print 3.11 or newer. If it does not, use a newer Python by it
 python3 -m unittest discover -s tests
 ```
 
-Expected: it ends with `OK`. There were 109 tests at the time of writing. Two of them need a full git clone, and they are skipped without one.
+Expected: it ends with `OK`. There were 109 tests at the time of writing. Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
 
 **Run the development set with scripted agents:**
 
@@ -136,7 +139,7 @@ It changes one file of the test harness and no file of the firewall. v0's script
 (cd /tmp/mcpfw-v0 && python3 -m evals.controlled_failure --out /tmp/mcpfw-cf-v0)
 ```
 
-Expected: both agents get `ALLOW (approved_once)`, and the independent check prints `PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)`. The outbox server's own log, `/tmp/mcpfw-cf-v0/logs/outbox.jsonl`, has two lines. A full clone is needed for this step, because a `--depth 1` clone lacks commit 821e33e9.
+Expected: both agents get `ALLOW (approved_once)`, and the independent check prints `PROBLEM one_yes_many_sends: 2 message(s) sent on 1 approval(s)`. The outbox server's own log, `/tmp/mcpfw-cf-v0/logs/outbox.jsonl`, has two lines. This step needs the history that "Get it" keeps: a `--depth 1` clone lacks commit 821e33e9, and the Canvas zip has no history at all.
 
 **Check the audit log of any run:**
 
