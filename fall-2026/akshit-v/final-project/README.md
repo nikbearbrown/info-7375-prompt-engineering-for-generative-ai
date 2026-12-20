@@ -58,13 +58,49 @@ account is needed to check the submitted run.
 
 ## Run it from a fresh clone (no network, no LLM, no gates)
 
-These are the commands a stranger runs. Each was run on a fresh clone on 2026-12-20, with the result shown.
+These are the commands a stranger runs. You need git and Python 3.12 (tested with 3.12.10; other versions are
+untested). No API key, account or network is needed, except for GitHub and one `pip install`.
+
+The project is one folder inside the class repository, so the clone fetches only that folder. On 2026-12-20 each
+command below was run on such a clone from GitHub, with the result shown.
+
+**1. Get the folder**
 
 ```
-git clone <this repository> sponsorscout
-cd sponsorscout
+git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git sponsorscout-clone
+cd sponsorscout-clone
+git sparse-checkout set fall-2026/akshit-v/final-project
+cd fall-2026/akshit-v/final-project
+git log --oneline -1 -- .
+```
+
+The last line shows the newest commit in this folder. Use it to say which version you ran; plain
+`git log --oneline -1` shows the newest commit in the whole class repository instead.
+
+**2. Make a Python environment and install the one dependency**
+
+Windows (PowerShell):
+
+```
+python -m venv .venv
+.venv\Scripts\activate
 python -m pip install -r requirements.txt
 ```
+
+If PowerShell refuses to run `activate`, skip it and type `.venv\Scripts\python.exe` wherever `python` appears below.
+
+macOS or Linux:
+
+```
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Use whatever command starts Python 3.12 on your machine in the first line (for example a conda environment's
+`python`). After `activate`, `python` means the environment's Python on every system.
+
+**3. Run the checks, in order, from the `final-project` folder**
 
 | # | Command | What it checks | Result on the fresh clone |
 |---|---|---|---|
@@ -76,8 +112,11 @@ python -m pip install -r requirements.txt
 | 6 | `python -B scripts/evaluate.py --run live-3` | the evaluation against the committed held-out labels | rewrites `out/eval/live-3/report.md` byte for byte |
 | 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `out/checks/links.md` |
 
-Replay writes only to `out/replays/` (git-ignored). Step 7 also resolves links into earlier assignments, which it
-reads from a clone of the class repository (`--class-dir`). A passing link check shows only that each target
+After step 6, `git status --short .` prints nothing: the evaluation rebuilt the committed report exactly.
+
+Replay writes only to `out/replays/` (git-ignored). Step 7 writes `out/checks/links.md`, which isn't committed, so
+`git status` lists it afterward. It can also check links into earlier assignments (`--class-dir`), but no current
+link points outside this folder, so it needs nothing else. A passing link check shows only that each target
 exists and contains the quoted phrase. It doesn't show that the target supports the claim the link is attached to.
 
 ## A live run (what was run for this submission)
