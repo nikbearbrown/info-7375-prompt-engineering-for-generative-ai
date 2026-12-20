@@ -863,3 +863,37 @@ OK.
 shortlisted Canva posting is always blocked at release ("could not be
 compared"). That follows D22's rule; fetching its detail at release is not
 built.
+
+## 28 · 04:13–04:20 ET · review finding 2 fixed: URL and displayed decision fields are signed
+
+D22: "Include the posting URL and other decision-relevant displayed fields in
+the fingerprint. Update both the gate and independent checker. Preserve
+historical approvals as evidence and document why their fingerprints differ
+under the updated implementation."
+
+**Test first:** `tests/test_review_f2_signed_fields.py`. 19 failures before
+the fix (`21-f2-signed-fields-test-before-fix.txt`, `3b46da32`): 9 displayed
+fields outside the fingerprint, in both the gate and the checker, and the
+reviewer's scenario, where a changed URL kept the approval valid.
+
+**Fix:**
+- `gate.FINGERPRINT_FIELDS` and the checker's own `FIELDS` add `url`,
+  `rules_score`, `claude_source`, `escalation_text`, `liveness_reason`,
+  `role`, `gate_status`, `gate_reason` and `reconsidered`: 8 → 17 fields.
+- `reconsider.EVIDENCE_FIELDS` is now named explicitly as the same six
+  fields as before, so what counts as new evidence for a deferred posting is
+  unchanged.
+
+**After** (`22-f2-signed-fields-after-fix.txt`): 4 of 4; full suite 139
+tests OK.
+
+**History:**
+- Every stored fingerprint still equals its computation with the old 8
+  fields.
+- Under 17 fields, every proposal with a shortlist recomputes differently,
+  so the seeded R1 and R3b approvals no longer count. Siddi's real refusal
+  names `7174258a…`, which the current code recomputes as `f8764b62…`.
+- Nothing historical was edited. The table is in evidence 22.
+
+**Observed, not changed:** the gate's message says the file's "evidence
+changed after it was built". For these records only the field list changed.

@@ -18,7 +18,9 @@ from js4 import http, liveness
 from . import gate, recheck
 
 # What counts as evidence changing: the fingerprinted fields, except the time liveness was checked (reading 6).
-EVIDENCE_FIELDS = tuple(f for f in gate.FINGERPRINT_FIELDS[1:] if f != "liveness_checked_at")
+# Named explicitly since D22: the fingerprint now also covers displayed fields (URL, scores, reasons, statuses), but
+# what counts as NEW EVIDENCE for a deferred posting is unchanged: the six fields below, as before.
+EVIDENCE_FIELDS = ("title", "location", "rules_verdict", "claude_verdict", "liveness", "content_sha256")
 BUDGET_PREFIX = "over the attention budget"
 
 

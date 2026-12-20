@@ -16,8 +16,11 @@ from datetime import datetime, timedelta, timezone
 STATUSES = ("propose", "refuse", "defer", "escalate")
 # content_sha256 (the posting text's hash) added for the final project, reading 3: requirements can change while the
 # title and verdicts stay the same (Siddi, D7: "job requirements can change even when the posting ID stays the same").
+# Review finding 2 (Siddi, D22): "Include the posting URL and other decision-relevant displayed fields in the
+# fingerprint." The first eight are the fields signed before 2026-12-20; the rest were displayed but unsigned.
 FINGERPRINT_FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at",
-                      "content_sha256")
+                      "content_sha256", "url", "rules_score", "claude_source",
+                      "escalation_text", "liveness_reason", "role", "gate_status", "gate_reason", "reconsidered")
 EXPIRY = timedelta(hours=24)                                     # §1 expiry
 AGENT_IDENTITIES = frozenset({"agent", "claude", "js4", "js5"})  # §2: the agent never approves itself
 

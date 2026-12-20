@@ -33,8 +33,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Independent copies of the agent's lists (js5/gate.py FINGERPRINT_FIELDS, js5/signing.py SIGNED_FIELDS, NAMESPACE).
 # If the agent's copies drift, this check stops agreeing with the gate: tests/test_fingerprint_check.py catches that.
+# Review finding 2 (Siddi, D22): the URL and the other decision-relevant displayed fields are signed too.
 FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at",
-          "content_sha256")
+          "content_sha256", "url", "rules_score", "claude_source", "escalation_text", "liveness_reason", "role",
+          "gate_status", "gate_reason", "reconsidered")
 SIGNED_FIELDS = ("decision", "run_id", "fingerprint", "proposal_created_at", "seeded", "signed_at", "expires_at",
                  "approver", "note")
 NAMESPACE = "info7375-js5-approval"
