@@ -32,7 +32,7 @@ These predictions were recorded before the R2 critique, following the earlier Fr
 | Review | Reviewer                                                      | Revision                                                                 | Status                                                                                |
 | ------ | ------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | R1     | Frictional 0.2.0 (`ad1df6f`), student mode, run by Claude     | `34f22724` (2026-12-18), with rechecks at `9ccbfbb2` and `5635241a`      | done; findings and responses in [FRICTIONAL-RESPONSES.md](../FRICTIONAL-RESPONSES.md) |
-| R2     | A fresh-context, read-only Claude Code critique of the packet | the submission candidate                                                 | **not run yet**: it runs after 9.1 is committed                                       |
+| R2 | A fresh-context, read-only Claude Code critique of the packet | `128beca9` (2026-12-20; the 9.1 predictions committed in it first) | **done** 2026-12-20, 21:22–21:30Z, by a fresh-context Claude Opus 5.5 subagent: 14 findings, preserved unedited in [R2-CRITIQUE.md](../runs/review/R2-20261220/R2-CRITIQUE.md). No correction made yet |
 | R3     | Frictional final self-audit                                   | the submission candidate, after the recording, stranger run and sign-off | **scheduled** (Aditya, 2026-12-19)                                                    |
 
 R1 ran before any predictions were recorded, so it cannot serve as the predicted critique. Its
@@ -43,7 +43,7 @@ findings are listed for completeness.
 | T-01 CONTRIBUTIONS has a blank field ("what I can explain") | R1     | open: the field is Aditya's                                                                | _Aditya:_                          |
 | T-02 PREDICTIONS had no after-run notes                     | R1     | addressed: P-01 and P-03 are recorded and marked by Aditya; P-02 is recorded, mark pending | _Aditya:_                          |
 | T-03 README had no recognisable Install or Usage sections   | R1     | fixed (README rewrite)                                                                     | _Aditya:_                          |
-| R2 findings                                                 | R2     | —                                                                                          | _Aditya, after R2:_                |
+| R2-01 … R2-14 (see [R2-CRITIQUE.md](../runs/review/R2-20261220/R2-CRITIQUE.md)) | R2 | recorded 2026-12-20; no correction made yet | _Aditya, after R2:_ |
 
 ## 9.3 Failed cases (recorded)
 
