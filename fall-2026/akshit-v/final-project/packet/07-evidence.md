@@ -40,6 +40,12 @@ which `python -B scripts/evaluate.py --run live-3` rebuilds byte for byte from a
 postings he labeled as qualifying, "Applied Data Researcher" and "Security Scientist", both fail the signed title
 rule, so the code rejected them. No posting the code qualified was labeled "doesn't qualify".
 
+> **Why I labeled them "yes"** (Akshit's words, added 2026-12-20 after the run; the labels file asked for a reason
+> only on "no" rows, so the committed labels and the report's "my reason" column leave these blank):
+>
+> - **Applied Data Researcher:** no years stated, US hubs or remote, no sponsorship restriction. It hires at several levels, though it asks for "extensive experience" with data workflows.
+> - **Security Scientist:** a data role (SQL, Python, statistics, detections) with no years stated.
+
 ## The "does not work" checks
 
 Every APPLY traces to a filing or H entry, a board URL and a SHA-256; no APPLY comes from an unapproved board or a
