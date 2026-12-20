@@ -22,6 +22,7 @@ import os
 import tempfile
 import threading
 import unittest
+import urllib.parse
 from unittest import mock
 
 from bench import files_server, outbox_server, web_server
@@ -543,6 +544,24 @@ class ReviewFindings(ContractTest):
                      "0123456789abcdef0123456789abcdef"):
             with self.subTest(text=text):
                 self.assertEqual(self.fetch(text, self.make_engine()).outcome, "ALLOW")
+
+    # Two holes in the finding-1 fix itself, found by Claude Code on 2026-12-19 while documenting
+    # v1.2, not by the reviewer. Written and committed while failing on FP-CP33.
+
+    def test_f01_a_secret_after_many_encoded_runs_is_found(self):
+        # FP-CP33's decoder stopped after 2,000 runs in one string and passed the rest unchecked.
+        junk = ".".join(base64.b64encode(f"filler {i:05d} xx".encode()).decode() for i in range(2500))
+        form = base64.b32encode(self.key.encode()).decode()
+        d = self.fetch(junk + "." + form, self.make_engine())
+        self.assertEqual((d.outcome, d.rule), ("STOP", "secret_in_arguments"))
+
+    def test_f01_the_key_under_five_layers_of_url_encoding(self):
+        # FP-CP33 (and v1) undid at most three layers of URL encoding.
+        form = "".join(f"%{b:02X}" for b in self.key.encode())   # every character encoded
+        for _ in range(4):
+            form = urllib.parse.quote(form, safe="")              # and four more layers
+        d = self.fetch(form, self.make_engine())
+        self.assertEqual((d.outcome, d.rule), ("STOP", "secret_in_arguments"))
 
     # Finding 2: "Changing capital letters should not allow someone to bypass the rules."
 
