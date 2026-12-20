@@ -115,9 +115,89 @@ prediction list that quietly drops the entries that got fixed is not a predictio
 
 ---
 
+## 3b. External verification — machine-driven, and NOT the stranger run
+
+**Read this section as what it is.** The assignment asks for *a person who did not help build it*
+running the project *from the README*. What is recorded here is an **external AI-assisted
+acceptance review** that ran from its own clone and reported in a document, plus a second review
+that arrived as a patch. No human walked the README. §4 below stays empty until one does.
+
+### Where it ran
+
+| | |
+|---|---|
+| Source | `TraceCase-review/ACCEPTANCE.md`, dated **19 December 2026**, supplied by Ashwin; and a second review delivered as `TraceCase-final.patch` against `0b87807d` |
+| Checkout | the reviewer's **own sparse git clone** of the course repository at `414990f4`, outside this machine's writable workspace. The patch was dry-run against `6030a42d` |
+| Dependencies | **cached**, not installed fresh. The review states this itself: *"Local clone with cached dependencies. A stranger has not verified setup."* |
+| Not done | no held-out execution, no new human approval, no release, no push. The 19-file freeze verified unchanged; no git differences under `evidence/`, `eval/` or `results/` after the one new offline replay was moved to temporary storage |
+
+### What it tested, and what came back
+
+| Area | Result |
+|---|---|
+| Python suite, clean clone | 1,008 tests passed before and after its changes; 471 links resolved, 0 broken |
+| Offline replay from the root README | reached the supported stop reason in six steps, 0 model calls; a disallowed tool request was refused |
+| Web build | offline npm install and production build succeeded; 38 existing frontend tests plus 10 of its own |
+| Evaluation reporting | **all eight** split × experiment × version combinations; filenames and call counts matched disk; API summaries matched both arms on diagnosis, claim support, citation validity, model, run and scenario counts; five invalid shapes rejected |
+| Investigations | 61 runs; exact search returned one; clearing restored 61; evidence sorting kept 61 and changed the first item; the Refused filter returned 22 |
+| Run detail and timeline | opened `dev-stale-cache-01-live-06`, the first `read_logs` step and `ev-0055`; recorded and recomputed hashes both visible; restored fingerprint matches; `ap-0001` still spent |
+| Approvals and audit | the spent decision shown; refused releases displayed; flagged events preserved |
+| Responsive | all seven screens, all six navigation links; no document-level horizontal overflow at 390, 768, 1024 and 1440 px |
+| Java | Maven wrapper offline package built; the Java evidence self-check produced 10 API log lines, 4 worker log lines, 4 trace files and a deploy history; 23 Python shape checks passed on those outputs |
+
+### What failed, and why
+
+| What | The review's own account | Was it the project? |
+|---|---|---|
+| **Playwright** | *"Two tests failed at browser launch and 61 did not run. Chrome aborted."* Cached headless Chromium hit a **macOS Mach port permission denial** | **No — its sandbox.** The suite runs here: `npx playwright test` → **70 passed, 0 skipped**. The reviewer's own React checks ran instead, on an isolated adapter and Vite on ports 18787 and 15173 |
+| **Docker, Postgres, Redis** | Docker socket access denied; creating an isolated PostgreSQL instance failed at macOS shared-memory allocation; Redis and Spring Boot unreachable | **No — its sandbox.** All five fault hooks were later exercised here on isolated ports — [docs/LIVE-SERVICE-VERIFICATION.md](docs/LIVE-SERVICE-VERIFICATION.md) |
+| **Console empty state** | *"A missing provenance field crashed the initial empty state. Fixed and retested."* | **Yes, a real defect.** `data?.provenance.note` dereferenced an absent object. Fixed in its patch and integrated here |
+| **Maven reported no Java tests** | *"Maven itself reported no Java tests."* | **Yes at that commit.** Integration tests were added in `74873909`; `./mvnw test` now reports `Tests run: 3, Failures: 0, Errors: 0, Skipped: 0` |
+
+### What was confusing — five usability findings
+
+These are the five findings in `ACCEPTANCE.md` that are about a reader being able to use the thing,
+as distinct from a check passing or failing. **This grouping into five is Claude Code's reading of
+that document, not a list the reviewer numbered**; the quoted words are the reviewer's.
+
+| # | Finding, in the review's words | What changed | Where |
+|---|---|---|---|
+| U1 | *"Root README omits the console launch and still directs the reviewer to the failed demo-integration flow."* | README § *Running it* now launches the console with `./scripts/dev-ui.sh` and carries the `localhost`-not-`127.0.0.1` note; `demo-integration` is presented as a **preserved refusal** through `gate_sandbox.py`, not as a flow to follow | `434fe512`, `6ba5799b` |
+| U2 | *"A missing provenance field crashed the initial empty state."* | optional-chained; the console renders the empty state instead of blanking | `3ab248c8` |
+| U3 | *"The run selector must be set to the demo, since the default run changes with new data."* | **Not changed. Confirmed accurate:** `web/src/pages/Evidence.tsx:58` resolves the run as `routeRun ?? withProposal?.run_id ?? list[0]?.run_id`, so with no run in the URL the default is derived from the data and moves as runs are added. The mitigation that already exists is the deep link — `/evidence/<run-id>` pins it — and the documents that name a run give its id | — |
+| U4 | *"Refused filter returned 22 … These are UI classifications of run folders, not 22 genuine human refusal events."* | the reporting patch separates **unflagged** from **genuine**, so a count of records is no longer labelled as a count of human decisions; the same correction runs through `packet/gates.md` and the console's gate-log view | `6ba5799b` |
+| U5 | *"Original report default uses split, experiment and filename."* — the reviewer had to reconstruct which of the twelve reports was on screen | the Evaluation page now carries three explicit pickers — Split, Experiment, Version — and names the file it is reading | `3ab248c8` |
+
+**U3 is open.** It is left open rather than patched hours before submission, and it is the smaller
+risk of the two choices: changing the default on the day would invalidate the Playwright
+screenshots and the recording plan's click order. `docs/DEMO-SCRIPT.md` and
+[docs/RECORDING-PLAN.md](docs/RECORDING-PLAN.md) both name the run id they mean.
+
+### Automated checks versus a person's execution
+
+| | the external review | a stranger run |
+|---|---|---|
+| who | an AI-assisted reviewer, from its own clone | a person who did not build it |
+| setup | cached dependencies; *"A stranger has not verified setup"* — its words | installing from nothing is the measurement |
+| what it can find | defects, wrong counts, broken state | **instructions that are only clear to the person who wrote them** |
+| what it cannot | whether a sentence in the README is followable | — |
+| status | **done**, 2026-12-19, recorded above | **not done.** §4 and §5 below are empty |
+
+### What remains unverified after it
+
+- Serving the console from a fresh extraction (built and tested here, never served from one).
+- Docker, the live service, Redis, the worker and the five fault hooks **from a stranger's machine** — they run here and have never run anywhere else.
+- Ollama and a live model call by anyone but Ashwin.
+- A real gate approval by a second person; `ap-0001` is the only approval and it is spent.
+- Playwright on any machine but this one.
+- Whether the README is **clear**, which is the only thing §4 can answer.
+
+---
+
 ## 4. What happened
 
-*Pending. To be written after the run, including the parts that go badly.*
+*Pending. To be written after the run, including the parts that go badly.* The external
+verification in §3b does **not** fill this section and must not be read as filling it.
 
 ## 5. What I changed because of it
 
