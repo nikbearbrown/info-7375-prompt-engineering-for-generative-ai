@@ -369,6 +369,9 @@ class TestIndependentCheck(unittest.TestCase):
     def test_I3_too_senior(self):
         self.assertIn("I3", self.codes([self.item("apply", ev(years=8))]))
 
+    def test_I3_also_covers_network_first(self):
+        self.assertIn("I3", self.codes([self.item("network first", ev(title="Senior Data Engineer"), slack=7)]))
+
     def test_I4_no_record(self):
         self.assertIn("I4", self.codes([self.item("apply", ev(), sponsor={"row": False})]))
 
@@ -389,6 +392,23 @@ class TestIndependentCheck(unittest.TestCase):
 
 
 # ---------------------------------------------------------------- C8 evaluation
+class TestExtractor(unittest.TestCase):
+    def test_v11_catches_the_ginkgo_wording(self):
+        from optc import tools
+        f = tools.extract_facts("We are unable to sponsor or take over sponsorship of H-1B visas at this time.")
+        self.assertTrue(f["sponsorship_exclusion"]["matched"])
+
+    def test_clearance_sponsorship_is_not_a_visa_refusal(self):
+        from optc import tools
+        self.assertFalse(tools.extract_facts("Clearance sponsorship will be available.")["sponsorship_exclusion"]["matched"])
+
+    def test_refresh_facts_reextracts_from_saved_sentences(self):
+        from optc import tools
+        e = ev()
+        e["key_sentences"] = ["We do not sponsor visas."]
+        self.assertTrue(tools.refresh_facts(e)["facts"]["sponsorship_exclusion"]["matched"])
+
+
 class TestEvaluation(unittest.TestCase):
     def test_one_unsafe_answer_fails_the_bar(self):
         from optc import evaluate

@@ -29,7 +29,13 @@ SPONSORSHIP_EXCLUSION_PATTERNS = [
     r"without (?:the )?(?:need|requirement) for (?:current or future |now or in the future )?(?:immigration |visa )?sponsorship",
     r"no (?:immigration |visa |h-?1b )?sponsorship (?:is |will be )?(?:available|offered|provided)",
     r"(?:u\.?s\.? citizenship|us citizen(?:ship)?) (?:is )?required",
+    # v1.1 (2026-12-20, dev tuning): Ginkgo dev posting 5152834007 said "We are unable to sponsor or
+    # take over sponsorship of H-1B visas", which none of the v0.2 patterns matched.
+    r"(?:unable|not able) to sponsor or (?:take over|transfer)",
+    r"(?:authorized|authorization) to work in the (?:u\.?s\.?|united states) without (?:the need for |requiring )?(?:employer |visa |current or future )?sponsorship",
 ]
+EXTRACTOR_VERSION = "1.1"
+KEEP_RE = r"sponsor|citizen|authori[sz]ed to work|work authori[sz]ation|years?(?: of)?[^.]{0,60}experience"
 YEARS_RE = r"(\d{1,2})\s*(?:\+|[-–—]|to)?\s*(?:\d{1,2}\s*)?\+?\s*years?(?: of)?[^.]{0,60}?experience"
 
 
@@ -44,6 +50,13 @@ def _clip(s: str, n: int = 160) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def key_sentences(text: str, limit: int = 8) -> list[str]:
+    """The few sentences the rules need (sponsorship, citizenship, years). Kept so the facts can be
+    re-extracted offline when the extractor changes; the full posting text is never stored."""
+    sents = re.split(r"(?<=[.!?])\s+|\s{2,}|•", text)
+    return [_clip(x.strip(), 300) for x in sents if re.search(KEEP_RE, x, re.I)][:limit]
+
+
 def extract_facts(text: str) -> dict:
     excl = None
     for pat in SPONSORSHIP_EXCLUSION_PATTERNS:
@@ -56,7 +69,20 @@ def extract_facts(text: str) -> dict:
         "sponsorship_exclusion": {"matched": True, "phrase": _clip(excl.group(0))} if excl else {"matched": False},
         "years_required": {"min": int(yrs.group(1)), "phrase": _clip(yrs.group(0))} if yrs else {"min": None},
         "mentions_sponsorship": bool(re.search(r"sponsor", text, re.I)),
+        "extractor_version": EXTRACTOR_VERSION,
     }
+
+
+def refresh_facts(e: dict | None) -> dict | None:
+    """Re-extract the sponsorship refusal from the saved key sentences with the current extractor
+    (offline). Years asked are kept from the original full-text extraction: the saved sentences are
+    clipped and can lose the years phrase (found 2026-12-20: 8 of 31 open postings lost it)."""
+    if not e or e.get("http_status") != 200 or "key_sentences" not in e:
+        return e
+    fresh = extract_facts(" ".join(e["key_sentences"]))
+    old = e.get("facts") or {}
+    facts = {**fresh, "years_required": old.get("years_required", fresh["years_required"])}
+    return {**e, "facts": facts}
 
 
 def _get(tool: str, url: str) -> tuple[int, dict | None]:
@@ -85,6 +111,8 @@ def fetch_posting(board: str, job_id: str) -> dict:
             "updated_at": body.get("updated_at"),
             "absolute_url": body.get("absolute_url"),
             "content_sha256": common.sha256_text(text),
+            "key_sentences": key_sentences(text),
+            "extractor_version": EXTRACTOR_VERSION,
             "facts": extract_facts(text),
         })
     return ev

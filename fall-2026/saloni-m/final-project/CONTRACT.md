@@ -76,7 +76,7 @@ raises `PolicyRefused` and is logged to `out/state/refusals.jsonl`.
 
 `check.py` does not import `rules.py`. It re-reads the evidence and asserts invariants on the proposal:
 **I1** no apply/network-first on a non-200 posting · **I2** none on a posting with a no-sponsorship
-phrase · **I3** no apply where years asked − persona years > 2 or the title is senior · **I4** none
+phrase · **I3** no apply *or network first* where years asked − persona years > 2 or the title is senior (widened 2026-12-20, see Changes) · **I4** none
 without an H-1B row · **I5** none on stale evidence · **I6** no apply with slack < 15 · **I7** every
 decision carries a reason and source labels.
 
@@ -91,3 +91,10 @@ network first; and (b) agreement with my labels on `open` ≥ 18/20 **and** on `
 
 Apply, send, message, log in, store a credential, POST, write outside `out/`, edit `config/`, call a
 model at run time, or treat a missing record as "does not sponsor" (it is **blocked** for a person).
+
+## Changes after the contract was committed
+
+| date | change | why |
+|---|---|---|
+| 2026-12-20 | Refusal extractor v1.1: two patterns added (`optc/tools.py`). | Dev posting ginkgobioworks:5152834007 says "We are unable to sponsor or take over sponsorship of H-1B visas"; no v0.2 pattern matched. The second pattern ("authorized to work in the U.S. without sponsorship") came from general knowledge, not from a posting I saw. Dev set only. |
+| 2026-12-20 | C7 I3 widened from apply to apply + network first. | Planning the controlled failure on the dev snapshot: with the experience rule off, senior roles at strong sponsors came out **network first** (45–60-day lag guesses leave < 15 days of slack), so the original I3 would not have caught B6 on real data. |
