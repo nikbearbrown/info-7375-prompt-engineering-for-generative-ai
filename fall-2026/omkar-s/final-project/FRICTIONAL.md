@@ -297,6 +297,15 @@ three audit predictions before any review; run the held-out evaluation once.
 - While testing, one of Claude's new tests went live through the very bug it was testing and made
   20 real calls to Claude Sonnet on the synthetic fixtures (about $0.40, estimated). Claude stopped
   it from happening again and disclosed it in `packet/audit-note.md`.
+- I asked Claude to check the whole project against the brief. A separate read-only Claude agent
+  opened every link in the docs and compared each sentence with its target; Claude fixed the
+  mismatches in its own text and left the ones in mine to me. Claude added a "Driver's seat" section
+  and a recording placeholder to the README, and a labelled pointer to my decision at the end of my
+  transfer reflection. It also replaced my Mac username in `evidence/22` before anything was pushed.
+- On my "do end to end testing", Claude ran everything again on a fresh clone and tried cases no
+  earlier pass had tried. It found four more small bugs (U1–U4; the worst: reconcile did not notice
+  a sent draft's missing outbox file) and fixed them test first (`evidence/29a`–`29c`): 149 tests pass.
+- I corrected two lines in `packet/brief.md` that were no longer true once live mode existed.
 
 **Claude contributed / I accepted, changed, rejected:**
 - ✍️ YOU
