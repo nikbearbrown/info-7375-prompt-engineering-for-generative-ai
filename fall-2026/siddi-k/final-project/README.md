@@ -98,14 +98,15 @@ All times ET. Commits are on branch `siddi-k/final-project`. The details are in
 | 12-19 23:11–23:45 | controlled failure: seeded R1, run B, seeded R3, the trigger caught, recovery released only into `evidence/controlled-failure/` | `77887b27` … `c62ff99a` |
 | 12-20 00:52 | independent review by a separate Claude session: 14 findings | `673d3534` |
 | 12-20 04:10–04:25 | Priority 1 fixes (findings 1, 2, 4, 6, 10a), each test-first; 154 tests pass | `63fa6d6e` … `49546a47` |
+| 12-20 06:26–06:53 | Priority 2 fixes (findings 5, 3, 7, 8, 11, and a follow-up to 2), each test-first; 191 tests pass with both ssh-keygen builds | `92919772` … `e8eaf222` |
 
 ## What did not run
 
 - No stranger has run this README yet (STRANGER-RUN.md is not written).
 - A live `python -m js4 run` has not been run from a fresh clone; only the offline commands were.
 - The held-out set has not been run again, by Siddi's decision (D14).
-- Review findings 3, 7, 8, 11 (Priority 2) and 9, 12, 13 (Priority 3) were not fixed when this README was written;
-  see [packet/audit-note.md](packet/audit-note.md "expects: How each finding is addressed (D22)").
+- Review findings 9, 12 and 13 (Priority 3) were not addressed when this README was last updated; Priority 1 and 2
+  are fixed. See [packet/audit-note.md](packet/audit-note.md "expects: How each finding is addressed (D22)").
 
 ## Data
 

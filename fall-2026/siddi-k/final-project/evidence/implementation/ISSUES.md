@@ -1109,3 +1109,80 @@ in an export 06:41:11.
 project, so the real `evidence/refusals.jsonl` has no line Claude made:
 - run A's real proposal: `release` is refused and logged;
 - a `sign` with a key file that doesn't exist: refused and logged.
+
+## 37 · 06:43–06:46 ET (git log) · review finding 8: "not recorded" is not a change (D22, D23, Priority 2 #4)
+
+Times: tests 06:43:29 (`eaf72e9b`); fix 06:46:26 (`1eb5b076`).
+
+**Mistake in my test draft, kept:** the first draft gave `build_proposal` a
+config without Siddi's `disagreement` rule, so 2 tests raised GateConfigError
+(evidence 38a). With the test's own config corrected, all 7 fail against the
+old code (evidence 38).
+
+**What the false change did in run A:**
+- 7 of its 9 reconsidered postings had only `content_sha256: None -> <hash>`
+  as their "change". JS5's proposal of 2026-12-13 had no `content_sha256` key.
+- All 7 stayed deferred, so no status was affected.
+- Their stored reason says "the uncertainty remains" instead of "no new
+  evidence since".
+
+**Fix:**
+- `reconsider.carry_forward`: a field the earlier proposal lacks goes to
+  `not_recorded`, never to `changes`.
+- `show` reads the earlier run's proposal, so a stored change from a field
+  that run never recorded reads "not recorded … (not a change)". It adds a note
+  that the stored reason counted it.
+- Gate and checker, each with its own copy: an approval or stored fingerprint
+  made with the 8 fields signed before 2026-12-20 is named as such, with "the
+  evidence it covered is unchanged", instead of "evidence changed". A field an
+  approved snapshot lacks is "not recorded".
+
+**After:** 7 of 7; 182 tests OK (evidence 39). Run A's `show` output no longer
+contains "None…".
+
+## 38 · 06:46–06:48 ET (git log) · follow-up to finding 2: an 8-field revoke stays permanent
+
+Found while fixing finding 8. The gate matched a revoke only by the current
+(17-field) fingerprint. A signed revoke or an unsigned hold made under the
+8-field fingerprint was therefore ignored after finding 2's fix, and a later
+approval counted.
+- **Before:** 2 of 4 fail; the checker already refused, since it also matches
+  by creation time (evidence 40, test `3d8f2a7c` 06:47:06).
+- **Fix:** the gate matches a revoke by the current or the 8-field fingerprint
+  (`26ce3468`, 06:47:56).
+- **After:** 4 of 4; 186 tests OK (evidence 41).
+
+No revoke exists in either register, so no real or seeded decision was affected.
+
+## 39 · 06:48–06:50 ET (git log) · review finding 11: times without a timezone (D22, D23, Priority 2 #5)
+
+Times: tests 06:48:53 (`5988ddfc`); fix 06:49:54 (`e8eaf222`).
+
+**Before:** 5 tests; 3 errors with the reviewer's `TypeError: can't compare
+offset-naive and offset-aware datetimes`, 1 fail. The checker test passes
+already (evidence 42).
+
+**Fix:** `gate._when` returns None for a time with no timezone.
+- An approval with one does not count: "its signing time … has no timezone,
+  so it cannot be compared".
+- An unsigned hold with one holds with no end, on the safe side, with that
+  reason. A fresh proposal is needed.
+- A proposal created without one gets the same kind of reason.
+
+**After:** 5 of 5; 191 tests OK (evidence 43).
+
+## 40 · 06:50–06:53 ET (clock) · regression after Priority 2; the historical records under the new code
+
+- 191 tests OK with Git's ssh-keygen and 191 OK with Windows' (finished
+  06:52:31). Summary with every before/after run: evidence 45.
+- The three records signed under the 8-field fingerprint, under the code at
+  `e8eaf222` (scratch export, 06:50:30; evidence 44):
+  - Siddi's real refusal (run A, 03:59:31Z);
+  - the seeded R1 approval (04:33:12Z);
+  - the seeded R3b approval (04:44:10Z).
+- For both seeded approvals, the gate and the checker each say "signed under
+  the 8-field fingerprint … the evidence it covered is unchanged", and neither
+  counts it.
+- The real refusal still refuses: `check` reports no approval for run A.
+- In every case the stored 8-field fingerprint equals the 8-field fingerprint
+  of the snapshot kept beside the record.

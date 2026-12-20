@@ -130,12 +130,13 @@ Totals: 12 genuine, 1 partially genuine, 1 false positive.
 >
 > I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.
 
-## 4. How each finding is addressed (D22): status at 2026-12-20 04:26 ET
+## 4. How each finding is addressed (D22): status at 2026-12-20 06:53 ET
 
 Everything in §2 and the evaluation, controlled-failure and review evidence was produced **before** these fixes and is
 kept unchanged. The fixes are verified **after**, by regression tests written first (each failing run is kept) and,
-for finding 1, by re-running the controlled-failure release. Summary:
-[evidence/implementation/29-regression-after-priority-1.txt](../evidence/implementation/29-regression-after-priority-1.txt).
+for finding 1, by re-running the controlled-failure release. Summaries:
+[Priority 1](../evidence/implementation/29-regression-after-priority-1.txt "expects: What was verified AFTER the fixes"),
+[Priority 2](../evidence/implementation/45-regression-after-priority-2.txt "expects: What was verified AFTER the fixes").
 
 | # | Siddi's decision (D22) | Status |
 |---|---|---|
@@ -144,18 +145,73 @@ for finding 1, by re-running the controlled-failure release. Summary:
 | 4 | Fix | **Fixed** (`db849603`). An expired proposal can't be signed, counted or released |
 | 6 | Fix | **Fixed** (`231f54e7`). The checker enforces signed revokes and unsigned holds itself |
 | 10a | Fix | **Fixed** (`678a8a2b`). Only ssh-keygen's "incorrect passphrase" answer proves protection |
-| 3 | Fix | Not started |
-| 5 | Fix | Not started |
-| 7 | Fix | Not started |
-| 8 | Fix | Not started |
-| 11 | Fix | Not started |
+| 5 | Fix | **Fixed** (`c52751e7`). JS3's collection copied in with provenance; links and claims fail when nothing is checked; README. A fresh export of the folder alone passes 162 tests and reproduces the dev replay |
+| 3 | Fix | **Fixed** (`14369280`). `show` and `sign` list earlier signed decisions on a returning posting and what changed; no status changes. Run B now shows Siddi's refusal of `stripe:8379544` |
+| 7 | Fix | **Fixed** (`4923eb23`). Refused `release` and `sign` attempts are logged with time and reason; key file name only |
+| 8 | Fix | **Fixed** (`1eb5b076`). A field an earlier record lacks is "not recorded"; 8-field fingerprints are named as such |
+| 2 follow-up | (found while fixing 8) | **Fixed** (`26ce3468`). A revoke made under the 8-field fingerprint stays permanent in the gate |
+| 11 | Fix | **Fixed** (`e8eaf222`). A time without a timezone never counts, with a reason; no crash |
 | 9 | Update | Not started |
 | 10b | Document | Recorded as unverified. Its first step, a `.pub` path, now fails the key check (ISSUES 31) |
 | 12 | Fix if time permits | Not started |
 | 13 | Update | Not started |
 | 14 | Document | Recorded in §3; the backups stay outside the submission |
 
-Full suite after Priority 1: 154 tests OK with Git's ssh-keygen and with Windows' (130 before).
+Full suite after Priority 1: 154 tests OK with Git's ssh-keygen and with Windows' (130 before). After Priority 2:
+191 OK with both.
+
+### Historical fingerprints: what changed for the records made before 2026-12-20
+
+Finding 2's fix widened the signed fingerprint from 8 fields to 17 (adding the URL, the rules score, Claude's source,
+the work-authorization wording, the liveness reason, the role, the gate status and reason, and the reconsideration
+record). Every record signed before that keeps its 8-field fingerprint, unchanged
+([evidence 44](../evidence/implementation/44-historical-fingerprints-now.txt "expects: signed under the 8-field fingerprint")):
+
+| Record | Signed (UTC) | Under the 17-field code |
+|---|---|---|
+| Siddi's real refusal of run A (`7174258a…`) | 2026-12-20 03:59:31 | still a refusal; `check` finds no approval for run A |
+| Seeded R1 approval (`be2f44fe…`) | 2026-12-20 04:33:12 | no longer counts |
+| Seeded R3b approval (`91c49247…`) | 2026-12-20 04:44:10 | no longer counts |
+
+- For each one, the stored fingerprint equals the 8-field fingerprint of the snapshot kept beside it, so the evidence
+  it covered has not changed. What changed is the list of signed fields.
+- The gate and the checker now say exactly that: "signed under the 8-field fingerprint used before 2026-12-20 … the
+  evidence it covered is unchanged, but it did not cover the URL or the other displayed fields". Before finding 8's
+  fix, the gate said "its evidence changed after it was built", which was wrong.
+- A fresh signed approval would be needed for either seeded proposal to count again; none was made.
+- Run A's and run B's stored `fingerprint` fields are 8-field fingerprints too. `show` prints them as stored.
+- A revoke made under the 8-field fingerprint still counts in the gate (the follow-up above). No revoke exists in
+  either register.
+
+### Where the gate and the independent checker differ
+
+The checker (`check/fingerprint_check.py`) is meant to be independent, so it keeps its own copy of the rules and
+imports nothing from the agent. These differences were each checked by running both on the same synthetic records
+(06:53 ET, 2026-12-20):
+
+| Rule | Gate (`js5/gate.py`, used by `check` and `release`) | Checker |
+|---|---|---|
+| Time rules: proposal expiry (24 h), approval age (24 h), signed in the future, a time without a timezone | enforced: the approval does not count | **not enforced**: "this check reports what was approved, not how long ago". An approval failing any of these passes the checker |
+| Which revoke applies to a proposal | one naming this run with the current or the 8-field fingerprint | one naming this run with the current fingerprint **or the proposal's creation time**. A signed revoke with another fingerprint stops the checker, not the gate: the checker is stricter |
+| Boards in scope | compared with `config/sources.json` | not read |
+| Allowed approver | the `approvers` list in `config/gate.json`, never an agent name, and a verifying signature | a verifying signature for the record's approver in `config/allowed_signers` (the same single principal today) |
+| The boards just before release (liveness and text hash) | rechecked by `release` | not fetched: the checker compares hashes already in the files |
+| Earlier runs | `show` and `sign` list earlier signed decisions, which count for nothing | lists earlier approvals from other runs as a reuse risk and names the changed fields |
+
+Neither one alone is complete. The gate decides; the checker is a second reading of what was signed, and it can pass
+an approval the gate refuses on time grounds. Siddi, D23: "I also want the historical fingerprint incompatibility and
+the differences between the gate and checker documented clearly." 
+
+### Limitations accepted or still open after Priority 2
+
+- **Canva (SmartRecruiters) postings are always blocked at release.** Their board list carries no posting text, so
+  fix 1 cannot compare it with the approved text, and the release is refused. Siddi, D23: "I accept blocking Canva
+  releases when the posting text cannot be verified."
+- **Still open:** the "not found in the fresh run" wording is wrong for postings that are still listed (ISSUES 15); a
+  released seeded file has no top-level seeded label; the gate's refusal does not name an earlier approval (the
+  checker and, since fix 3, `show` do).
+- **Not addressed in code:** findings 9, 12 and 13 (Priority 3) and 10b (documented as unverified); finding 14 needs
+  only documentation.
 
 ## Failed cases and limitations from the evaluation
 

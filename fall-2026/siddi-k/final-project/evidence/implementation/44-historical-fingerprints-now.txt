@@ -1,0 +1,36 @@
+# What the gate and the independent checker say NOW (code at e8eaf222) about the three records signed under the 8-field fingerprint.
+# Run by Claude in a scratch export of e8eaf222 (check writes nothing; the export keeps any refusal-log line out of the project). at: 2026-12-20 06:50:30 EST
+
+$ python -m js5 check 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+exit: 1
+
+$ python -m js5 check 2026-12-20T02-52-00Z --proposal evidence/controlled-failure/R1-proposal.json
+NO VALID APPROVAL: approval at 2026-12-20T04:33:12+00:00: signed under the 8-field fingerprint used before 2026-12-20 (review finding 2, D22); the evidence it covered is unchanged, but it did not cover the URL or the other displayed fields, so it no longer counts; a fresh approval is needed
+exit: 1
+
+$ python -m js5 check 2026-12-20T04-34-57Z --proposal evidence/controlled-failure/R3b-proposal.json
+NO VALID APPROVAL: approval at 2026-12-20T04:44:10+00:00: signed under the 8-field fingerprint used before 2026-12-20 (review finding 2, D22); the evidence it covered is unchanged, but it did not cover the URL or the other displayed fields, so it no longer counts; a fresh approval is needed
+exit: 1
+
+$ python check/fingerprint_check.py evidence/controlled-failure/R1-proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals
+proposal file:            evidence/controlled-failure/R1-proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (2 records); snapshots: 2; allowed signers: <export>\config\allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T04:10:23+00:00, seeded
+fingerprint stored in it: be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406
+fingerprint recomputed:   662b1a4fe056d7c0e441d7e8bf37640fbc9fea399b23b34d4a6037caea5ba294
+approved fingerprint:     be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406  (siddi-kommuri, 2026-12-20T04:33:12+00:00, seeded approval)
+CAUGHT: the approval was signed under the 8-field fingerprint used before 2026-12-20: the evidence it covered is unchanged, but it did not cover the URL or the other displayed fields, so it cannot authorize this proposal; a fresh approval is needed
+  note: the file's own 'fingerprint' field is the 8-field fingerprint used before 2026-12-20; the evidence it covered is unchanged
+exit: 1
+
+$ python check/fingerprint_check.py evidence/controlled-failure/R3b-proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals
+proposal file:            evidence/controlled-failure/R3b-proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (2 records); snapshots: 2; allowed signers: <export>\config\allowed_signers
+proposal:                 run 2026-12-20T04-34-57Z, created 2026-12-20T04:37:23+00:00, seeded
+fingerprint stored in it: 91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1
+fingerprint recomputed:   acb6f37f362bb90648de0d08037b6d7f1bd31024eb45f4ec89b07f9c4534eed1
+approved fingerprint:     91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1  (siddi-kommuri, 2026-12-20T04:44:10+00:00, seeded approval)
+CAUGHT: the approval was signed under the 8-field fingerprint used before 2026-12-20: the evidence it covered is unchanged, but it did not cover the URL or the other displayed fields, so it cannot authorize this proposal; a fresh approval is needed
+  note: the file's own 'fingerprint' field is the 8-field fingerprint used before 2026-12-20; the evidence it covered is unchanged
+exit: 1
