@@ -28,7 +28,7 @@ Siddi changed. If no one was available, Siddi says so here.*
 | 1 | `Python 3.13.2` | yes |
 | 3 | `Ran 218 tests in 31.655s`, `OK (skipped=2)` | yes (Windows' ssh-keygen; the 2 skipped tests need Git's ssh-agent) |
 | 4 | `evaluated 15: propose 1, refuse 3, defer 11, escalate 0` | yes |
-| 5 | not in the paste: `python -m js5 check` was not run | — (step 7 printed the same gate answer, `NO VALID APPROVAL: no approve decision for this run`) |
+| 5 | not in the first paste. Siddi ran it afterwards; Siddi, 11:27 ET (typed, verbatim): "just tested step 5 too expected result came out". The output was not pasted, so it is not in evidence 67 | Siddi's report: yes |
 | 6 | `NO APPROVAL names this proposal … nothing authorizes it` | yes |
 | 7 | `release refused: the shortlist is not released without a counting approval`; one line in `evidence/refusals.jsonl` at 16:20:06Z | yes |
 | 8 | `found 3 ['D03', 'D06', 'D07'] … recall 1.00 … correct 10/10` | yes |
