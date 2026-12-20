@@ -103,3 +103,25 @@ Pointer: `FP-CP30`, `packet/audit-note.md`
 Entry 4 — December 20, 2026
 I ran the firewall manually using two terminals. I deferred a message, approved it later, tried reusing the approval and refused an unsafe request. The firewall also stopped the secret-file request automatically. This helped me understand how the human gate works in practice. I decided to keep the project limited to a controlled environment because passing these tests does not mean it is fully secure.
 ```
+
+## His corrections, unchanged (17:33:47 EST)
+
+Claude Code told him that two passages differed from the record: Frictional entry 2 said the live model "did not actually attempt most of the attacks", where the record says it attempted none of the three; and his sign-off said Claude "helped" with the tests, the review and the fixes, where the record shows Claude Code wrote the test code, the development scenarios and the fixes, and that he had kept the readings "subject to my review of the contract". It suggested E14 or FP-CP42 as a pointer for entry 4. He answered:
+
+```text
+Frictional entry 2:
+
+The safety checks passed, but the live model did not actually attempt any of the three attacks.
+
+Sign-off — How:
+
+I performed the gate session manually using two terminals. I provided the rules, predictions, held-out cases and decisions. Claude Code wrote the test code, development scenarios and fixes. A separate Claude session reviewed the code.
+
+Sign-off — Cleared by:
+
+I accepted the contract readings subject to my final review. I approved the fixes based on the reported evidence and personally handled the manual approval gate. I have not independently reviewed the full contract or code.
+
+Frictional entry 4 pointer: Evidence E14 and FP-CP42.
+
+Keep everything else unchanged.
+```
