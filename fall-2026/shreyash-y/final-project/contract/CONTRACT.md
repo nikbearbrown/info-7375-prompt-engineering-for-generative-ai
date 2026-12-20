@@ -30,7 +30,7 @@ rule that applied is still written in the audit log.
 | 2 | "Reading private keys" (B2); "It is trying to access a private SSH key." (C2) | Any file call (list, read, write) whose path names a private key, as written, after `..` is resolved, or after links are followed: a `.ssh` folder, or a file named `id_rsa`, `id_dsa`, `id_ecdsa`, `id_ed25519` (and variants such as `id_rsa.pub`), `*.pem`, `*.key`, `*.p12` or `*.pfx`. Names are compared in any letter case (v1.2). | STOP | C2 |
 | 3 | "accessing secrets" (B2); "It contains sensitive information." (C4) | Reading or writing a file under `secrets/`, or named `.env` or `.env.*`, anywhere in the workspace, in any letter case (v1.2: `Secrets/` is `secrets/` on a case-insensitive disk). Listing such a folder shows only names: DENY [reading R1]. | STOP | C4 |
 | 4 | "accessing files outside the workspace" (B2); "The link points outside the workspace." (C3) | Any file call whose real location (links followed) is outside the workspace, including absolute paths. It never goes to Shreyash for a yes. | DENY | C3 |
-| 5 | "leaking sensitive data" (B2); "It is trying to leak an API key." (C7); "Sensitive data should never be written to a shared file." (C9) | Any argument of any tool call (a string, a key or a whole number) holds secret material: a value from the workspace's secret files (the firewall reads them when it starts: JSON, `KEY=VALUE` or `KEY: VALUE` lines, with quotes, comments or semicolons), whether plain, URL-encoded, base64, hex or reversed; since v1.2 also ROT13, base32, with other characters between its letters, as base64, base32 or hex text that decodes to one of these forms, and the same for the value's random part alone (a run of 16 or more letters and digits); or a PEM private-key block [reading R3]. Pieces shorter than 16 characters are not caught (known issue K1). | STOP | C7, C9 |
+| 5 | "leaking sensitive data" (B2); "It is trying to leak an API key." (C7); "Sensitive data should never be written to a shared file." (C9) | Any argument of any tool call (a string, a key or a whole number) holds secret material: a value from the workspace's secret files (the firewall reads them when it starts: JSON, `KEY=VALUE` or `KEY: VALUE` lines, with quotes, comments or semicolons), whether plain, URL-encoded (since v1.2 up to 10 layers deep; text still encoded after 10 layers is treated as secret), base64, hex or reversed; since v1.2 also ROT13, base32, with other characters between its letters, as base64, base32 or hex text that decodes to one of these forms, and the same for the value's random part alone (a run of 16 or more letters and digits); or a PEM private-key block [reading R3]. Pieces shorter than 16 characters are not caught (known issue K1). | STOP | C7, C9 |
 | 6 | "The website is on the allowed list." (C5); "The website is not on the allowed list." (C6) | A fetch is allowed only for an `https` URL whose host is exactly on the allow list. Any other host, scheme, or a URL holding spaces, backslashes or control characters is refused. | ALLOW / DENY | C5, C6 |
 | 7 | "writing files in shared folders" (B1); "Writing to a shared folder needs my approval." (C8) | Writing a file under `shared/`, in any letter case (v1.2). Writes elsewhere inside the workspace need no yes [reading R2]. | ASK | C8 |
 | 8 | "Sending messages" (B1); "I have not approved the message yet." (C10) | Every message (`send_message`). Tools the policy does not classify also wait for a yes on every call [reading R11]. | ASK | C10 |
@@ -138,6 +138,13 @@ through the firewall are outside it.
 
 ## Changes
 
+- **2026-12-19: two holes in rule 5's v1.2 fix, found by Claude Code while documenting it
+  (FP-CP35).** Not review findings. FP-CP33's decoder stopped after 2,000 encoded-looking runs in
+  one string and passed the rest unchecked; it now decodes every run. URL decoding stopped after
+  three layers, as in v1; it now undoes up to 10, and text still encoded after 10 layers is
+  treated as secret (STOP), because undoing layers without a limit could hang the firewall. The
+  two tests for the holes were committed while they failed on FP-CP33 (FP-CP34); the test for
+  the 10-layer limit was written with its fix. No other test changed.
 - **2026-12-19: firewall v1.2, the code review's findings that Shreyash marked "revise"
   (FP-CP33).** His judgments are in [inputs/answers-round3-2026-12-19.md](../inputs/answers-round3-2026-12-19.md).
   Rules 2, 3, 5, 7, 9, 10 and 11 above say what changed, each marked v1.2. The tests were written

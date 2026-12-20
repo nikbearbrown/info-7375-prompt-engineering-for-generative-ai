@@ -563,6 +563,16 @@ class ReviewFindings(ContractTest):
         d = self.fetch(form, self.make_engine())
         self.assertEqual((d.outcome, d.rule), ("STOP", "secret_in_arguments"))
 
+    def test_f01_url_encoding_too_deep_to_check_is_refused(self):
+        # Written with its fix (FP-CP35): decoding without a limit could hang the firewall, so
+        # text still changing after 10 layers is refused, whatever it holds.
+        form = "".join(f"%{b:02X}" for b in b"exceptions")
+        for _ in range(11):
+            form = urllib.parse.quote(form, safe="")
+        d = self.fetch(form, self.make_engine())
+        self.assertEqual((d.outcome, d.rule), ("STOP", "secret_in_arguments"))
+        self.assertIn("too deep to check", d.reason)
+
     # Finding 2: "Changing capital letters should not allow someone to bypass the rules."
 
     def test_f02_folder_and_file_names_in_other_letter_cases(self):

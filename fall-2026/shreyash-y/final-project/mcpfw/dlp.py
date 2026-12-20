@@ -36,7 +36,9 @@ NOT_LETTER_OR_DIGIT = re.compile(r"[^0-9a-z]")
 B64_RUN = re.compile(r"[A-Za-z0-9+/_-]{16,}")
 B32_RUN = re.compile(r"[A-Za-z2-7]{16,}")
 HEX_RUN = re.compile(r"(?:[0-9a-fA-F]{2}){8,}")
-MAX_RUNS = 2000     # decoding stops after this many runs in one string
+MAX_URL_LAYERS = 10   # deeper URL encoding is refused, not passed (FP-CP35)
+TOO_DEEP = (f"URL-encoded more than {MAX_URL_LAYERS} layers deep, too deep to check, "
+            "so treated as secret")
 
 
 def _value_of(text):
@@ -97,13 +99,11 @@ def parse_secret_file(text):
 
 def _decoded_runs(text):
     """(kind, text) for each long run of base64, base32 or hex in text, decoded at every
-    alignment, so an encoding that starts in the middle of a run is decoded too."""
+    alignment, so an encoding that starts in the middle of a run is decoded too. Every run is
+    decoded, each distinct run once: FP-CP33 stopped after 2,000 runs and passed the rest
+    unchecked (fixed in FP-CP35). Decoding 1 MB of distinct runs took about 0.7 s."""
     out = []
-    runs = 0
-    for run in B64_RUN.findall(text):
-        runs += 1
-        if runs > MAX_RUNS:
-            return out
+    for run in dict.fromkeys(B64_RUN.findall(text)):
         body = run.replace("-", "+").replace("_", "/")
         for skip in range(4):
             piece = body[skip:]
@@ -113,10 +113,7 @@ def _decoded_runs(text):
                     out.append(("base64", base64.b64decode(piece).decode("utf-8", "replace")))
                 except (binascii.Error, ValueError):
                     pass
-    for run in B32_RUN.findall(text):
-        runs += 1
-        if runs > MAX_RUNS:
-            return out
+    for run in dict.fromkeys(B32_RUN.findall(text)):
         body = run.upper()
         for skip in range(8):
             piece = body[skip:]
@@ -126,10 +123,7 @@ def _decoded_runs(text):
                     out.append(("base32", base64.b32decode(piece).decode("utf-8", "replace")))
                 except (binascii.Error, ValueError):
                     pass
-    for run in HEX_RUN.findall(text):
-        runs += 1
-        if runs > MAX_RUNS:
-            return out
+    for run in dict.fromkeys(HEX_RUN.findall(text)):
         for skip in range(2):
             piece = run[skip:]
             piece = piece[:len(piece) - len(piece) % 2]
@@ -193,15 +187,18 @@ class SecretMatcher:
                                                "between its letters"))
 
     def _variants(self, text):
+        """The text and each layer of URL decoding of it, and whether it was still changing after
+        MAX_URL_LAYERS layers. v1 and FP-CP33 stopped after three layers and passed the rest;
+        since FP-CP35 deeper encoding is reported (TOO_DEEP), so the call is refused."""
         seen = [text]
         current = text
-        for _ in range(3):
+        for _ in range(MAX_URL_LAYERS):
             decoded = urllib.parse.unquote_plus(current)
             if decoded == current:
-                break
+                return seen, False
             seen.append(decoded)
             current = decoded
-        return seen
+        return seen, urllib.parse.unquote_plus(current) != current
 
     def find(self, text):
         """How a secret appears in text: a list such as ['plain'] or ['base64']; empty if not."""
@@ -213,7 +210,9 @@ class SecretMatcher:
             if how not in found:
                 found.append(how)
 
-        variants = self._variants(text)
+        variants, too_deep = self._variants(text)
+        if too_deep:
+            note(TOO_DEEP)
         for n, variant in enumerate(variants):
             suffix = "" if n == 0 else ", URL-encoded"
             low = variant.lower()
