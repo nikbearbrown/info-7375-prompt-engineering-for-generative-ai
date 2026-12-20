@@ -2,7 +2,7 @@
 
 **Lavanya R · INFO 7375 Final Project · Fall 2026**
 
-> Sections marked **[Lavanya R writes]** are the author's own words. Everything under "What ran" is
+> The first paragraph of "What it is" and the "How it changed" section are the author's own words. Everything under "What ran" is
 > limited to runs that exist in `out/` or `evidence/` with that date.
 
 **Results in one line:** on 10 held-out fixtures, run once, the checker caught 5 of 5 planted problems with
@@ -11,7 +11,7 @@ matters (an outage, `sudo`, missing promised output): 4 of 4 vs 1 of 4. Details:
 
 ## What it is
 
-**[Lavanya R writes]** One paragraph: the need, who it is for, and what it is not for.
+When setup instructions are incomplete or wrong, new developers can get stuck before they can run a project. The README Checker helps README authors and developers find those problems. Claude lists the setup steps, and the checker shows the commands for a person to approve before running them in a throwaway Docker container. The report links verdicts to README lines and receipts so readers can see what happened. The checker does not fix the README or decide whether to deploy the project. This evaluation uses synthetic Python fixtures.
 
 Short version of what the code does: the README Checker reads a project's README, has Claude list
 the setup steps (the code checks each one against the README line it cites), shows a person a gate
@@ -22,21 +22,35 @@ receipt before a "fail" counts. It reports. It never fixes the README.
 
 ## How it changed since the October pitch
 
-**[Lavanya R writes]** At least: one container per README run instead of one per step
-(`notes/2026-12-15-container-decision.md`), the narrowed scope, the batch gate
-(`notes/2026-12-15-fixture-plan-v1.md`, section 2).
+I chose one throwaway container per README run instead of one per step so files and installed dependencies carry forward. I narrowed the evaluation to Python fixtures using a local package index. I also changed the gate to allow one approval for a reviewed batch, with a separate container and budget for each fixture.
+
+Decisions: [container](notes/2026-12-15-container-decision.md), [fixture plan and batch gate](notes/2026-12-15-fixture-plan-v1.md) (section 2).
 
 ## Language and toolchain
 
 | Tool | Version used | Needed for |
 |---|---|---|
-| Python | 3.11.5 (standard library only, no `pip install` needed) | everything |
+| Python 3 | 3.11.5 (standard library only, no `pip install` needed); the non-Docker tests also passed on 3.9 on 2026-12-20, the full suite only on 3.11 | everything |
 | Docker Desktop | 29.1.2 | the sandbox and the local package index |
 | Docker image `python:3.11-slim` | pip 24.0 inside | every sandbox and the index |
 | Claude Code CLI (`claude -p`) | 2.1.312, model `claude-opus-5-5`, signed in | step listing and judging failed steps |
 | macOS on Apple silicon (arm64) | Darwin 25.5.0 | where it was built; other systems not tried |
 
 ## Commands, from a fresh clone
+
+Before you start: install git, Python 3 and Docker Desktop, and **start Docker Desktop**. The three
+`plan` / `decide` / `run` commands also need the Claude Code CLI installed and signed in (`claude --version`
+should print a version). Everything else (tests, replay, seal check, baseline, scoring) works without Claude.
+
+Get only this project folder from the course repository (a sparse clone, so the rest of the course is not downloaded):
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+```
+
+```bash
+cd info-7375-prompt-engineering-for-generative-ai && git sparse-checkout set fall-2026/lavanya-r/final-project
+```
 
 ```bash
 cd fall-2026/lavanya-r/final-project
