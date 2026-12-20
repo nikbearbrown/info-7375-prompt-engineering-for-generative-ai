@@ -295,3 +295,11 @@ Context: before PREDICTIONS, Claude Code told him four facts about the built sys
 > My F6 note was wrong, since other_conditions doesn't exist. I still expect a HOLD there, though for a different reason. The "7" and "at least" either sit outside the claim's quote (uncovered) or inside it without a matching field (mismatch). I won't add the field before the run. It goes in the Gap Account as a contract gap.
 >
 > For F2, "hundred" isn't on the list, so the scanner alone won't catch it. But if Claude reads 100, the checker sees 100 vs 90 and HOLDs anyway. The miss only happens if Claude writes 90.
+
+## D11. Controlled-failure recovery review (recorded 2026-12-20T08:06:42Z)
+Context: Claude Code triggered the §6 failure (run 2026-12-20T07-42-29Z, SIMULATED flip on a REAL reply) and gave him the show/decide/outbox commands. He ran them himself as sup-mayank. Claude Code then checked the run log, which has the decision D-20261220T080123Z-DV2-04aa40b0 (reject, reviewer sup-mayank, 08:01:23Z, fingerprint 04aa40b0…f15) and the fallback send at 08:01:23Z. It is saved as evidence/2026-12-20T07-42-29Z-controlled-failure-recovery-log.jsonl.
+
+> - Yes, this confirms my §6 prediction. Claude flipped "after" to "before", the policy checker on its own would have passed it, and the coverage check caught it because the quote still said "after". Nothing was sent.
+> - The screen showed me the exact draft, the hold reason, the claim Claude pulled out (before 0 days / travel), the policy line from BRV-2026-03 with its effective date, the booking and travel dates, and the confirm code. That was enough to see the bot was wrong without opening anything else.
+> - I chose reject over edit, because an edit would be a new draft that has to go through extract and check again, and the point here was to show the wrong promise never reaches the customer.
+> - The customer got the fallback line, "A member of our team will follow up with you.", at 2026-12-20T08:01:23Z. My decision is logged as D-20261220T080123Z-DV2-04aa40b0 and tied to the fingerprint of what I saw.
