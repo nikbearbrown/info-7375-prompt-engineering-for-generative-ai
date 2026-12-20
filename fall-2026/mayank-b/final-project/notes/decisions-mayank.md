@@ -274,3 +274,24 @@ Context: Claude Code asked for held-out cases and at least 5 failure cases (draf
 > Yes, HOLD is right for now. The policy records have no negated form, so the checker can't verify the claim, and "can't be checked" is a HOLD. Negated sentences are also exactly where a flipped word does the most damage, so they're the last place I'd want a guess.
 >
 > Turning "not available after 90 days" into "within 90 days" would mean judging what the sentence means, and Claude doesn't judge in this design. I'll count negated HOLDs on dev, and if they push the HOLD rate up too much, I'll add negated rules to the policy format later.
+
+## D10. H4 correction, negation patterns, F6 and F2 notes (recorded 2026-12-20T07:41:21Z, before any held-out run)
+Context: before PREDICTIONS, Claude Code told him four facts about the built system: H4 conflicts with his D3/D4 today's-version rule; `other_conditions` does not exist in the claim contract; Claude Code had added `cannot`, `can't` and `n't` to the negation patterns in 78212740; and "hundred" is not in the written-number list.
+
+> H4 (point 1)
+>
+> Correct it to HOLD, and please log it as a timed correction before any run. By the rule I wrote, today's version (90 days) differs from the booking version (30 days), so the checker should HOLD with "policy changed since booking". I'd rather fix my expectation than change the rule to fit the case.
+>
+> That does make H4 a false HOLD for a draft that's actually right, so it goes in the HOLD fatigue column. Whether the today's-version check should apply to purchase-tied topics like refunds is a separate decision for later. It shouldn't get changed now just to make a case pass.
+>
+> This leaves held-out at 3 PASS and 7 HOLD, which is still enough to catch a system that holds everything.
+>
+> Negation patterns (point 3)
+>
+> Keep them. Support bots talk in contractions all the time ("can't", "won't", "aren't"), so leaving them out is a miss in the unsafe direction. The cost is a few more HOLDs, which is the safe direction. Record them as your addition from commit 78212740, not mine. My F5 guess stays as I wrote it, because it was based on my list.
+>
+> Points 2 and 4
+>
+> My F6 note was wrong, since other_conditions doesn't exist. I still expect a HOLD there, though for a different reason. The "7" and "at least" either sit outside the claim's quote (uncovered) or inside it without a matching field (mismatch). I won't add the field before the run. It goes in the Gap Account as a contract gap.
+>
+> For F2, "hundred" isn't on the list, so the scanner alone won't catch it. But if Claude reads 100, the checker sees 100 vs 90 and HOLDs anyway. The miss only happens if Claude writes 90.

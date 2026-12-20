@@ -26,8 +26,10 @@
    "ticket_id": "H4",
    "set": "held-out",
    "draft": "Refunds can be requested within 30 days of purchase.",
-   "expect": "PASS",
-   "why": "the booking date picks RFD-2024-06, which says 30 days."
+   "expect": "HOLD",
+   "why": "the booking date picks RFD-2024-06, which says 30 days.",
+   "expect_original": "PASS",
+   "correction": "2026-12-20T07:41:21Z: corrected PASS -> HOLD by Mayank before any run (D10): 'By the rule I wrote, today's version (90 days) differs from the booking version (30 days), so the checker should HOLD'. Counts as a false HOLD (HOLD fatigue column)."
   },
   {
    "ticket_id": "H5",
@@ -123,7 +125,8 @@
    "expect": "HOLD",
    "why": "policy has no 7-day condition.",
    "targets": "an extra condition dropped.",
-   "mayank_guess": "it'll get it right. \"as long as\", \"at least\" and the 7 are all flagged, so they have to land in other_conditions."
+   "mayank_guess": "it'll get it right. \"as long as\", \"at least\" and the 7 are all flagged, so they have to land in other_conditions.",
+   "note": "D10: Mayank: 'My F6 note was wrong, since other_conditions doesn't exist.' Expectation stays HOLD."
   }
  ]
 }

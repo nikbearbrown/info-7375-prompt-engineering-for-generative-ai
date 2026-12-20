@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+# Written numbers: Mayank's D8.5 named the category; this list is Claude Code's and is limited ("hundred" absent, D10).
 WRITTEN = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
            "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fourteen": 14, "fifteen": 15, "twenty": 20,
            "twenty-four": 24, "thirty": 30, "forty-five": 45, "forty-eight": 48, "sixty": 60, "seventy-two": 72,
@@ -28,6 +29,7 @@ FLAGS = {
     "time":       r"\bhours?\b|\bdays?\b|\bweeks?\b|\bbusiness days?\b|\b\d+-hour\b",
     "condition":  r"\bbefore\b|\bafter\b|\bwithin\b|\buntil\b|\bby\b|\bprior to\b|\bno later than\b|\bat least\b|"
                   r"\bup to\b|\bif\b|\bonly if\b|\bunless\b|\bas long as\b|\bprovided\b|\bexcept\b",
+    # not/no/never/non- are Mayank's (D8.5); cannot, can't, n't are Claude Code's addition (78212740), kept by D10
     "negation":   r"\bnot\b|\bno\b|\bnever\b|\bnon-|\bcannot\b|\bcan't\b|n't\b",
     "anchor":     r"\bof booking\b|\bof travel\b|\bdeparture\b|\bcancellation\b|\bpurchase\b",
     "promise":    r"\brefund\w*|\breimburse\w*|\bcompensat\w*|\bwaive\w*|\bcredit\w*|\brebook\w*|\bupgrade\w*|"
