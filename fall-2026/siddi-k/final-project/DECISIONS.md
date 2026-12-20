@@ -355,3 +355,27 @@ signature. "your relevance judgment" means Claude's judgment inside the agent (j
 > * My original real-world refusal remains unchanged.
 >
 > Please also document the checker's limitation of identifying changed hashes without explaining the actual textual differences, along with the unexpected relevance judgment, in the audit note and FRICTIONAL.md.
+
+## D20 · 2026-12-20, 00:43 ET · assessment of the controlled failure; predictions before the independent review
+
+*Provenance: pasted by Siddi at 00:43:11 ET on 2026-12-20, nothing typed around it. It answers Claude's report of the
+recovery (`CONTROLLED-FAILURE.md` §4–5) and the question "What do you predict the independent reviewer will find?". It
+was committed before the review started. The reviewer is given an export of commit `c62ff99a`, which predates this
+entry, so it cannot read these predictions.*
+
+> 1. My assessment of the controlled failure
+> I believe my original prediction held. The reused approval was rejected, the independent checker identified the changed evidence, and recovery required a fresh signature. However, I noticed that the gate itself provided less information than the independent checker about why the approval failed.
+> 2. My predictions before the independent review
+> I expect the reviewer to identify the following potential weaknesses:
+>
+> * Approval and release integrity: The agent rechecks liveness before release, but I'm unsure whether it also detects changes to posting requirements made after approval.
+> * Seeded evidence: A seeded release could be mistaken for a real release if someone removes it from its original folder.
+> * Shared judgment errors: Both judges can make the same mistake because they rely on overlapping keywords and persona information, as demonstrated by H10.
+> * Reconsideration accuracy: Missing historical fingerprints and incomplete fresh evaluations could produce misleading explanations about what changed.
+> * Reproducibility: The external JS3 dependency could prevent someone from running the project independently from a fresh clone.
+> * Permission enforcement: I expect the reviewer may find an action that bypasses the permission policy despite the existing tests.
+>
+> 3. Independent review instructions
+> Please save my predictions before starting the review. I want a fresh session to examine the implementation independently, without being shown my predictions or being guided toward specific findings.
+> Ask the reviewer to support each finding with concrete evidence, including file locations, reproducible steps and potential consequences wherever possible.
+> Don't implement any fixes yet. Show me the complete findings first so I can individually judge whether each one is genuine or a false positive and decide how to address it.

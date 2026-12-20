@@ -1,10 +1,37 @@
 # Audit note
 
-Status, 2026-12-19 21:55 ET: only the failed-cases section is written. Still to come, in this order:
-1. Siddi's predictions, written before any reviewer looks.
-2. The independent review.
-3. Siddi's judgment of each finding: genuine or false positive.
-4. The Gap Account.
+Status, 2026-12-20 00:45 ET:
+- Siddi's predictions are written (§1).
+- The independent review is running (§2).
+- Siddi's judgment of each finding (§3) and the Gap Account follow.
+- The failed-cases section below was written earlier.
+
+## 1. Siddi's predictions, written before the reviewer looked (2026-12-20 00:43 ET, D20, verbatim)
+
+> 2. My predictions before the independent review
+> I expect the reviewer to identify the following potential weaknesses:
+>
+> * Approval and release integrity: The agent rechecks liveness before release, but I'm unsure whether it also detects changes to posting requirements made after approval.
+> * Seeded evidence: A seeded release could be mistaken for a real release if someone removes it from its original folder.
+> * Shared judgment errors: Both judges can make the same mistake because they rely on overlapping keywords and persona information, as demonstrated by H10.
+> * Reconsideration accuracy: Missing historical fingerprints and incomplete fresh evaluations could produce misleading explanations about what changed.
+> * Reproducibility: The external JS3 dependency could prevent someone from running the project independently from a fresh clone.
+> * Permission enforcement: I expect the reviewer may find an action that bypasses the permission policy despite the existing tests.
+
+Siddi's instructions for the review (same message, verbatim):
+
+> 3. Independent review instructions
+> Please save my predictions before starting the review. I want a fresh session to examine the implementation independently, without being shown my predictions or being guided toward specific findings.
+> Ask the reviewer to support each finding with concrete evidence, including file locations, reproducible steps and potential consequences wherever possible.
+> Don't implement any fixes yet. Show me the complete findings first so I can individually judge whether each one is genuine or a false positive and decide how to address it.
+
+## 2. The review
+
+*Not yet run.*
+
+## 3. Siddi's judgment of each finding
+
+*Waiting for the findings.*
 
 ## Failed cases and limitations from the evaluation
 

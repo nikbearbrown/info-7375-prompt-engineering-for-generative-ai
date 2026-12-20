@@ -143,3 +143,8 @@ Facts only. Whether the prediction held is Siddi's call, for the audit note and 
 | Trigger: gate and checker reject the reused approval; the checker identifies the changed content; the relabelled approval fails its signature | Gate refused (exit 1). Checker "CAUGHT: reuse risk", naming `content_sha256` (the hash, not the words). Relabelled approval: "signature does not verify" |
 | Recovery: a fresh signature authorizes the updated seeded proposal, if other gate conditions hold | It counted for R3b only. The checker passed. The release rechecked liveness (live) and wrote only into `evidence/controlled-failure/` |
 | *(not predicted)* | With real judges, the changed posting was still judged not relevant (Chicago, the role), so R3 needed the seeded verdict (R3b) to have a shortlist |
+
+## 6. Siddi's assessment (2026-12-20 00:43 ET, D20, verbatim)
+
+> 1. My assessment of the controlled failure
+> I believe my original prediction held. The reused approval was rejected, the independent checker identified the changed evidence, and recovery required a fresh signature. However, I noticed that the gate itself provided less information than the independent checker about why the approval failed.
