@@ -51,6 +51,10 @@ Where each required part lives:
 | Memory and state | `state/`: inbox, queue, outbox, human_replies, decisions, consumed, `log.jsonl` | The log is written before every action (D5.5 rule 4) |
 | Human gate bound to what the approver saw | [source_check/gate.py](source_check/gate.py) | `tests/test_gate_contract.py`, `tests/test_review_fixes.py`. Release trusts the log, not the decision file; only the latest decision on a ticket can be released; a defer, a refused release or an observed policy change voids an approval for good (D14 #3, #7) |
 
+## Packet
+
+The ten Chapter 15 documents are in [packet/](packet/README.md): brief, data boundary, action-surface map, plan, gates, premortem, evidence, artifact, audit note, and transfer reflection. The brief and the transfer reflection (the driver's seat and the decision: **narrow**) are in my own words.
+
 ## Install
 
 Needs Python 3.10 or newer. There are no packages to install.
