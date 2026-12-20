@@ -1,0 +1,334 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [],
+    "classification": "ambiguous",
+    "errors": [],
+    "execution_mode": "replay",
+    "prompt_sha256": "fe39d3b49d9ca2727c1d5a42c1a0df9acf93c2a17638179b47f396ac8c61b3b4",
+    "provenance": "FIXTURE — not Claude output",
+    "reasoning": "Twelve similarly named entities; identity cannot be resolved.",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Lumenfield",
+    "input_id": "009",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Data Engineer"
+  },
+  "model_classification": "ambiguous",
+  "pre_gate_classification": "ambiguous",
+  "pre_gate_reason": null,
+  "referred": true,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-01-05",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2025-12-29",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD",
+        "filing_counts": {
+          "Certified": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0301",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-13",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 03 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-06",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 03 LLC",
+        "filing_counts": {
+          "Certified": 1,
+          "Denied": 1,
+          "Withdrawn": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0701",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-17",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 07 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-10",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 07 LLC",
+        "filing_counts": {
+          "Certified": 1,
+          "Withdrawn": 2
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-1201",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-22",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 12 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-15",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 12 LLC",
+        "filing_counts": {
+          "Certified": 1,
+          "Denied": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0101",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-11",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 01 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-04",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 01 LLC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0201",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-12",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 02 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-05",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 02 LLC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0401",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-14",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 04 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-07",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 04 LLC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0501",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-15",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 05 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-08",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 05 LLC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0601",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-16",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 06 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-09",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 06 LLC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      },
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-LMF-0801",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-18",
+            "EMPLOYER_CITY": "Brightwell",
+            "EMPLOYER_NAME": "LUMENFIELD DATA 08 LLC",
+            "EMPLOYER_STATE": "TX",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Data Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-11",
+            "SOC_CODE": "15-1243",
+            "SOC_TITLE": "Database Architects",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Brightwell",
+            "WORKSITE_STATE": "TX"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "LUMENFIELD DATA 08 LLC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      }
+    ],
+    "candidates_total": 13,
+    "candidates_truncated": true,
+    "search_terms": [
+      "lumenfield"
+    ],
+    "tool_calls": 1
+  },
+  "sealed_at": "2026-12-17T23:28:13.089167+00:00"
+}

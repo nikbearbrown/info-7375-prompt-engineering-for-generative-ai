@@ -1,0 +1,73 @@
+{
+  "check": {
+    "errors": [],
+    "not_run": "no valid model response to check",
+    "passed": false
+  },
+  "decide": {
+    "attempts": 2,
+    "case_numbers": [],
+    "classification": null,
+    "errors": [
+      "attempt 1: response is not JSON",
+      "attempt 2: classification 'maybe' is not one of ('match', 'no match', 'ambiguous')"
+    ],
+    "execution_mode": "replay",
+    "prompt_sha256": "fc1a2a16f8a7c3c1d4333c5c15e45d981f699c9c5924f1f8ea6f13f34382d81c",
+    "provenance": "FIXTURE — not Claude output",
+    "reasoning": null,
+    "retry_count": 1,
+    "valid": false
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Marrowind Systems",
+    "input_id": "011",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "QA Engineer"
+  },
+  "model_classification": null,
+  "pre_gate_classification": "ambiguous",
+  "pre_gate_reason": "invalid_model_response",
+  "referred": true,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-MWS-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-05-25",
+            "EMPLOYER_CITY": "Eastgate",
+            "EMPLOYER_NAME": "MARROWIND SYSTEMS INC",
+            "EMPLOYER_STATE": "WA",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "QA Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-05-18",
+            "SOC_CODE": "15-1253",
+            "SOC_TITLE": "Software Quality Assurance Analysts and Testers",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Eastgate",
+            "WORKSITE_STATE": "WA"
+          }
+        ],
+        "certified_total": 1,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "MARROWIND SYSTEMS INC",
+        "filing_counts": {
+          "Certified": 1
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "marrowind systems"
+    ],
+    "tool_calls": 1
+  },
+  "sealed_at": "2026-12-17T23:28:13.091633+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "candidate_entities": [],
+  "case_numbers": [
+    "SYN-VLL-0001"
+  ],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Velloran Labs",
+  "evidence_sha256": "93bf059b927cab059abf62798424563d6f3a30af72c7208eb2333db09d47e6e6",
+  "explanation": "Deliberately borrows a similar company's filing (failure case 5).",
+  "filing_counts": {},
+  "filings": [
+    {
+      "case_number": "SYN-VLL-0001",
+      "employer_name": "VELLORA LABS INC",
+      "job_title": "Data Scientist",
+      "soc_code": "15-2051",
+      "soc_title": "Data Scientists",
+      "status": "Certified"
+    }
+  ],
+  "input_id": "007",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "match",
+  "posting_title": "Data Scientist",
+  "proposal_id": "FAILCASES-1-007",
+  "referral_reasons": [
+    "check_failed: NOT_RETRIEVED"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "Independent check failed; the model's 'match' is not supported.",
+  "validation": {
+    "passed": false,
+    "results": [
+      "NOT_RETRIEVED SYN-VLL-0001: cited case (employer VELLORA LABS INC) was not among the filings sent"
+    ]
+  }
+}

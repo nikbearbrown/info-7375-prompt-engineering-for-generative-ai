@@ -1,0 +1,47 @@
+{
+  "candidate_entities": [
+    "CEDARLINE HEALTH INC"
+  ],
+  "case_numbers": [
+    "SYN-CDL-0001"
+  ],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Cedarline Health",
+  "evidence_sha256": "63b95b188db7851da331bb59a96f83bf22ffef6f74cd917a65b4666e6af43728",
+  "explanation": "Deliberately cites a Certified - Withdrawn filing (failure case 2).",
+  "filing_counts": {
+    "CEDARLINE HEALTH INC": {
+      "Certified - Withdrawn": 1,
+      "Withdrawn": 1
+    }
+  },
+  "filings": [
+    {
+      "case_number": "SYN-CDL-0001",
+      "employer_name": "CEDARLINE HEALTH INC",
+      "job_title": "Clinical Data Engineer",
+      "soc_code": "15-1243",
+      "soc_title": "Database Architects",
+      "status": "Certified - Withdrawn"
+    }
+  ],
+  "input_id": "004",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "match",
+  "posting_title": "Clinical Data Engineer",
+  "proposal_id": "FAILCASES-1-004",
+  "referral_reasons": [
+    "check_failed: NOT_RETRIEVED",
+    "check_failed: NOT_CERTIFIED"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "Independent check failed; the model's 'match' is not supported.",
+  "validation": {
+    "passed": false,
+    "results": [
+      "NOT_RETRIEVED SYN-CDL-0001: cited case (employer CEDARLINE HEALTH INC) was not among the filings sent",
+      "NOT_CERTIFIED SYN-CDL-0001: dataset status is 'Certified - Withdrawn', not 'Certified'"
+    ]
+  }
+}

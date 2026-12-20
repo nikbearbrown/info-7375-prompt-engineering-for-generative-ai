@@ -1,0 +1,91 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [
+      "SYN-QFS-0001"
+    ],
+    "classification": "match",
+    "errors": [],
+    "execution_mode": "replay",
+    "prompt_sha256": "485a72b1dbe7dee713d5b9c9d608462cf48dfd2a04bc84a36a0d2407b7439796",
+    "provenance": "FIXTURE — not Claude output",
+    "reasoning": "DBA name matches; Certified software filings.",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Quillfeather",
+    "input_id": "008",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Software Engineer"
+  },
+  "model_classification": "match",
+  "pre_gate_classification": "match",
+  "pre_gate_reason": null,
+  "referred": false,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-QFS-0002",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-04-08",
+            "EMPLOYER_CITY": "Ashford",
+            "EMPLOYER_NAME": "QF SOFTWARE HOLDINGS LLC",
+            "EMPLOYER_STATE": "CT",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Software Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-04-01",
+            "SOC_CODE": "15-1252",
+            "SOC_TITLE": "Software Developers",
+            "TRADE_NAME_DBA": "QUILLFEATHER",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Ashford",
+            "WORKSITE_STATE": "CT"
+          },
+          {
+            "CASE_NUMBER": "SYN-QFS-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-03-08",
+            "EMPLOYER_CITY": "Ashford",
+            "EMPLOYER_NAME": "QF SOFTWARE HOLDINGS LLC",
+            "EMPLOYER_STATE": "CT",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Software Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-03-01",
+            "SOC_CODE": "15-1252",
+            "SOC_TITLE": "Software Developers",
+            "TRADE_NAME_DBA": "QUILLFEATHER",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Ashford",
+            "WORKSITE_STATE": "CT"
+          }
+        ],
+        "certified_total": 2,
+        "certified_truncated": false,
+        "dba_names": [
+          "QUILLFEATHER"
+        ],
+        "employer_name": "QF SOFTWARE HOLDINGS LLC",
+        "filing_counts": {
+          "Certified": 2
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "quillfeather"
+    ],
+    "tool_calls": 1
+  },
+  "sealed_at": "2026-12-17T23:28:13.088224+00:00"
+}

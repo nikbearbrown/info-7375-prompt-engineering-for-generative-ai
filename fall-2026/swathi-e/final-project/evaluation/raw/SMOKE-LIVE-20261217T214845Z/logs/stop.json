@@ -1,0 +1,35 @@
+{
+  "blocked": [],
+  "conflicts": [],
+  "error": "employer budget exhausted (5 processed)",
+  "outstanding_reviews": [],
+  "processed_count": 5,
+  "run_id": "SMOKE-LIVE-20261217T214845Z",
+  "status": "stopped",
+  "stop_reason": "budget_exhausted",
+  "stopped_at": "2026-12-17T21:49:01.485146+00:00",
+  "usage": {
+    "elapsed_seconds": 16.14801350000016,
+    "employers": 5,
+    "model_calls": {
+      "by_employer": {
+        "001": 1,
+        "002": 1,
+        "003": 1,
+        "004": 1,
+        "005": 1
+      },
+      "total": 5
+    },
+    "tool_calls": {
+      "by_employer": {
+        "001": 2,
+        "002": 2,
+        "003": 2,
+        "004": 1,
+        "005": 2
+      },
+      "total": 9
+    }
+  }
+}

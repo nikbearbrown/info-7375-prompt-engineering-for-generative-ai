@@ -1,0 +1,36 @@
+{
+  "candidate_entities": [
+    "BRIGHTWATER ROBOTICS INC"
+  ],
+  "case_numbers": [],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Brightwater Robotics, Inc.",
+  "evidence_sha256": "05c99a79b49a105e22223fe10c703b593b0239763c33a1255f612bb5b8624919",
+  "explanation": "No payroll filings among the Certified filings shown.",
+  "filing_counts": {
+    "BRIGHTWATER ROBOTICS INC": {
+      "Certified": 35,
+      "Certified - Withdrawn": 1,
+      "Denied": 1,
+      "Withdrawn": 2
+    }
+  },
+  "filings": [],
+  "input_id": "012",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "no match",
+  "posting_title": "Payroll Clerk",
+  "proposal_id": "FAILCASES-1-012",
+  "referral_reasons": [
+    "check_failed: TRUNCATED_NO_MATCH"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "Independent check failed; the model's 'no match' is not supported. Candidate evidence sent to the model was truncated.",
+  "validation": {
+    "passed": false,
+    "results": [
+      "TRUNCATED_NO_MATCH: no match based on truncated candidate evidence (PLAN.md 9.7)"
+    ]
+  }
+}

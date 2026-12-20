@@ -1,0 +1,35 @@
+{
+  "candidate_entities": [
+    "QUARRYSTONE MOBILITY LLC"
+  ],
+  "case_numbers": [
+    "SYN-9999"
+  ],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Quarrystone Mobility LLC",
+  "evidence_sha256": "9062e5d1c632e9a17de800f53bfc287e3c05b47c26cb88c1b44791ea26d430d8",
+  "explanation": "Deliberately cites an invented case number (failure case 3).",
+  "filing_counts": {
+    "QUARRYSTONE MOBILITY LLC": {
+      "Certified": 2
+    }
+  },
+  "filings": [],
+  "input_id": "005",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "match",
+  "posting_title": "Backend Engineer",
+  "proposal_id": "FAILCASES-1-005",
+  "referral_reasons": [
+    "check_failed: CASE_NOT_FOUND"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "Independent check failed; the model's 'match' is not supported.",
+  "validation": {
+    "passed": false,
+    "results": [
+      "CASE_NOT_FOUND SYN-9999: cited case is not in the dataset"
+    ]
+  }
+}

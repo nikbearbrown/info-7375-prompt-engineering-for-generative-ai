@@ -1,0 +1,91 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [
+      "SYN-QSM-0002",
+      "SYN-QSM-0001"
+    ],
+    "classification": "match",
+    "errors": [],
+    "execution_mode": "live",
+    "prompt_sha256": "5a7dd1f7c1cb8c6b83c5f98d0f9b2636c05d6dc0ea146fd7154d7e2817ab43fe",
+    "provenance": "actual model response (claude-opus-5-5, 2026-12-17T21:49:01.482432+00:00)",
+    "reasoning": "The posting employer 'Quarrystone Mobility LLC' matches the single candidate legal employer 'QUARRYSTONE MOBILITY LLC' exactly (case difference only, same entity suffix). The candidate has 2 Certified FY2026 LCA filings (list not truncated), both for the job title 'Backend Engineer' under SOC 15-1252 (Software Developers), which is directly relevant to the posting title 'Backend Engineer'. These historical filings do not by themselves establish current sponsorship or visa eligibility.",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Quarrystone Mobility LLC",
+    "input_id": "005",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Backend Engineer"
+  },
+  "model_classification": "match",
+  "pre_gate_classification": "match",
+  "pre_gate_reason": null,
+  "referred": false,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [
+          {
+            "CASE_NUMBER": "SYN-QSM-0002",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-02-15",
+            "EMPLOYER_CITY": "Granite Falls",
+            "EMPLOYER_NAME": "QUARRYSTONE MOBILITY LLC",
+            "EMPLOYER_STATE": "NC",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Backend Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-02-08",
+            "SOC_CODE": "15-1252",
+            "SOC_TITLE": "Software Developers",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Granite Falls",
+            "WORKSITE_STATE": "NC"
+          },
+          {
+            "CASE_NUMBER": "SYN-QSM-0001",
+            "CASE_STATUS": "Certified",
+            "DECISION_DATE": "2026-01-15",
+            "EMPLOYER_CITY": "Granite Falls",
+            "EMPLOYER_NAME": "QUARRYSTONE MOBILITY LLC",
+            "EMPLOYER_STATE": "NC",
+            "FULL_TIME_POSITION": "Y",
+            "JOB_TITLE": "Backend Engineer",
+            "NAICS_CODE": "541511",
+            "RECEIVED_DATE": "2026-01-08",
+            "SOC_CODE": "15-1252",
+            "SOC_TITLE": "Software Developers",
+            "TRADE_NAME_DBA": "",
+            "VISA_CLASS": "H-1B",
+            "WORKSITE_CITY": "Granite Falls",
+            "WORKSITE_STATE": "NC"
+          }
+        ],
+        "certified_total": 2,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "QUARRYSTONE MOBILITY LLC",
+        "filing_counts": {
+          "Certified": 2
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "quarrystone mobility llc",
+      "quarrystone mobility"
+    ],
+    "tool_calls": 2
+  },
+  "sealed_at": "2026-12-17T21:49:01.482515+00:00"
+}

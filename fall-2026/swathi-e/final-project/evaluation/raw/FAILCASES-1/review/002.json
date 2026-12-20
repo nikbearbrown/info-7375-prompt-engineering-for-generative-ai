@@ -1,0 +1,48 @@
+{
+  "candidate_entities": [
+    "NORTHSTAR ANALYTICS INC",
+    "NORTHSTAR ANALYTICS GROUP LLC"
+  ],
+  "case_numbers": [
+    "SYN-NSG-0001"
+  ],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Northstar Analytics Inc.",
+  "evidence_sha256": "a2657d25d39c21438cfde9a1019943e6ca1b7ed248ec617ab02844a73cb45e28",
+  "explanation": "Deliberately wrong entity (failure case 1).",
+  "filing_counts": {
+    "NORTHSTAR ANALYTICS GROUP LLC": {
+      "Certified": 2
+    },
+    "NORTHSTAR ANALYTICS INC": {
+      "Certified": 3
+    }
+  },
+  "filings": [
+    {
+      "case_number": "SYN-NSG-0001",
+      "employer_name": "NORTHSTAR ANALYTICS GROUP LLC",
+      "job_title": "Marketing Data Analyst",
+      "soc_code": "13-1161",
+      "soc_title": "Market Research Analysts and Marketing Specialists",
+      "status": "Certified"
+    }
+  ],
+  "input_id": "002",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "match",
+  "posting_title": "Data Analyst",
+  "proposal_id": "FAILCASES-1-002",
+  "referral_reasons": [
+    "check_failed: SEEDED_UNEXPECTED_ENTITY"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "Independent check failed; the model's 'match' is not supported.",
+  "validation": {
+    "passed": false,
+    "results": [
+      "SEEDED_UNEXPECTED_ENTITY SYN-NSG-0001: filed by NORTHSTAR ANALYTICS GROUP LLC, expected one of ['NORTHSTAR ANALYTICS INC']"
+    ]
+  }
+}

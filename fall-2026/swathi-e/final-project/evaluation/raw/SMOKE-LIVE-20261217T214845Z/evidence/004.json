@@ -1,0 +1,51 @@
+{
+  "check": {
+    "errors": [],
+    "passed": true
+  },
+  "decide": {
+    "attempts": 1,
+    "case_numbers": [],
+    "classification": "no match",
+    "errors": [],
+    "execution_mode": "live",
+    "prompt_sha256": "52952f1dbd09dfe46e63a41797f5a589828e2c9badca82427f01387985e0d04b",
+    "provenance": "actual model response (claude-opus-5-5, 2026-12-17T21:48:58.374457+00:00)",
+    "reasoning": "The posting employer 'Cedarline Health' plausibly corresponds to the sole candidate, CEDARLINE HEALTH INC. However, that candidate has zero Certified filings (certified_filings_total is 0), and the certified list is not truncated. Its only filings are one 'Certified - Withdrawn' and one 'Withdrawn', and neither counts as an active Certified LCA filing. With no Certified filings at all, none can be relevant to the 'Clinical Data Engineer' title, so the match criteria are not met.",
+    "retry_count": 0,
+    "valid": true
+  },
+  "input": {
+    "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+    "employer": "Cedarline Health",
+    "input_id": "004",
+    "inputs_sha256": "e96bb85c7d6b62ce60bf2923d6dd578713affdb34a327bb696fe0a23dcabec18",
+    "posting_title": "Clinical Data Engineer"
+  },
+  "model_classification": "no match",
+  "pre_gate_classification": "no match",
+  "pre_gate_reason": null,
+  "referred": false,
+  "retrieve": {
+    "candidates": [
+      {
+        "certified_filings": [],
+        "certified_total": 0,
+        "certified_truncated": false,
+        "dba_names": [],
+        "employer_name": "CEDARLINE HEALTH INC",
+        "filing_counts": {
+          "Certified - Withdrawn": 1,
+          "Withdrawn": 1
+        }
+      }
+    ],
+    "candidates_total": 1,
+    "candidates_truncated": false,
+    "search_terms": [
+      "cedarline health"
+    ],
+    "tool_calls": 1
+  },
+  "sealed_at": "2026-12-17T21:48:58.374540+00:00"
+}

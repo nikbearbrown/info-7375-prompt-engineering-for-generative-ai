@@ -1,0 +1,73 @@
+{
+  "candidate_entities": [
+    "LUMENFIELD",
+    "LUMENFIELD DATA 03 LLC",
+    "LUMENFIELD DATA 07 LLC",
+    "LUMENFIELD DATA 12 LLC",
+    "LUMENFIELD DATA 01 LLC",
+    "LUMENFIELD DATA 02 LLC",
+    "LUMENFIELD DATA 04 LLC",
+    "LUMENFIELD DATA 05 LLC",
+    "LUMENFIELD DATA 06 LLC",
+    "LUMENFIELD DATA 08 LLC"
+  ],
+  "case_numbers": [],
+  "classification": "ambiguous",
+  "dataset_sha256": "1067d34d42ee2e54a4b400903ac00e00436703c3540d247963d67ff2528f0857",
+  "employer": "Lumenfield",
+  "evidence_sha256": "bb719f1f451be22228e72d2657515623571a6e8e15e911ae0afa5c286133456f",
+  "explanation": "Twelve similarly named entities; identity cannot be resolved.",
+  "filing_counts": {
+    "LUMENFIELD": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 01 LLC": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 02 LLC": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 03 LLC": {
+      "Certified": 1,
+      "Denied": 1,
+      "Withdrawn": 1
+    },
+    "LUMENFIELD DATA 04 LLC": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 05 LLC": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 06 LLC": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 07 LLC": {
+      "Certified": 1,
+      "Withdrawn": 2
+    },
+    "LUMENFIELD DATA 08 LLC": {
+      "Certified": 1
+    },
+    "LUMENFIELD DATA 12 LLC": {
+      "Certified": 1,
+      "Denied": 1
+    }
+  },
+  "filings": [],
+  "input_id": "009",
+  "intended_action": "Accept the reviewed evidence for local use only.",
+  "model_classification": "ambiguous",
+  "posting_title": "Data Engineer",
+  "proposal_id": "FAILCASES-1-009",
+  "referral_reasons": [
+    "ambiguous_classification"
+  ],
+  "run_id": "FAILCASES-1",
+  "uncertainty": "The model could not resolve the legal employer or the occupational relevance. Candidate evidence sent to the model was truncated.",
+  "validation": {
+    "passed": true,
+    "results": [
+      "all independent checks passed"
+    ]
+  }
+}
