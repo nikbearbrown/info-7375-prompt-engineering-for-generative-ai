@@ -7,6 +7,11 @@ the chapter's criteria. **It recommends nothing.** Memo B, the reflection sectio
 are Aditya's and are left blank. Links: [brief](brief.md) · [evidence](evidence.md) ·
 [audit note](audit-note.md) · [artifact](artifact.md) · [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).
 
+**Controlled recovery cited (added 2026-12-20, R2-04).** The controlled failure and its reviewed
+recovery are recorded as a casebook entry in [audit note 9.3a](audit-note.md). It draws on Aditya's
+demonstration ([EVIDENCE.md](../runs/demo/controlled-failure-20261218/EVIDENCE.md)) and on its repeat
+in the stranger run ([STRANGER-RUN.md](../STRANGER-RUN.md)). Memo A's "Benefit" row (C7) refers to it.
+
 ## 10.1 What I will hand to an agent more readily (Aditya)
 
 *Aditya:* (Chapter 15: point each item to project evidence: a transcript line, a diff or a commit.)

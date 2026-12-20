@@ -3,7 +3,7 @@
 Status: pre-build skeleton, 2026-12-16. **The dated predictions are Aditya's** and must be committed
 before the build. Claude (Opus 5.5) listed candidate failure modes as prompts. They are not
 predictions. Links: [brief](brief.md) · [plan](plan.md) · [gates](gates.md) · predictions:
-[PREDICTIONS.md](../PREDICTIONS.md) at the project root (created 2026-12-16 in commit `6de72f37`, before any experiment). Outcome of PM-1: [audit note](audit-note.md) and [demo evidence](../runs/demo/controlled-failure-20261218/EVIDENCE.md).
+[PREDICTIONS.md](../PREDICTIONS.md) at the project root (created 2026-12-16 in commit `6de72f37`, before any experiment). Outcomes: PM-1 in [audit note 9.3a](audit-note.md), PM-1 to PM-10 in audit note 9.3b (added 2026-12-20, R2-04 and R2-05), and [demo evidence](../runs/demo/controlled-failure-20261218/EVIDENCE.md).
 
 ## PM-1 — Lead entry: the forced summary omission (Aditya)
 
