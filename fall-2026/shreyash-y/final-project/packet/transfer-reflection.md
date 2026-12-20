@@ -58,6 +58,11 @@ The four options are compared on the same criteria:
 - **What did not change:** no live model has attempted an attack, so live blocking is still unobserved. One machine. Six held-out cases, which ran on v1. The fixes were tested by the same Claude Code session that wrote them, and no second review of v1.2 has run.
 - **The reading stays "narrow",** with fewer limits to name: K1, findings 8 and 10, and no observed live blocking. A person should not rely on the gate until his own review of the fixes and his live gate session are done.
 
+**Second addendum, after his review** (Claude Code, 2026-12-20; the memo and the first addendum above are unchanged):
+- **What happened:** Shreyash approved the fixes on the reported evidence, and chose to note six gaps found afterwards as known limits, not fix them (L1 to L6, [audit-note.md](audit-note.md#known-limits-found-after-the-fixes)).
+- **What reads worse than the first addendum said:** data exposure. Base32 of a short secret and two encodings in a row still pass the firewall, and three of those pairs also pass the independent scanner. So the runs' "no leak" results hold only for the forms the scanner decodes.
+- **The reading stays "narrow",** with these limits to name: K1, L1 to L5, findings 8 and 10, and no observed live blocking.
+
 ### Memo B: Shreyash's comparison
 
 **Pending: his words,** in labelled parts:

@@ -11,7 +11,7 @@ The firewall also:
 
 - pins each tool's description and hides a tool whose description changes;
 - refuses to start when a tool's definition carries hidden instructions or invisible characters. Since v1.2 it scans every text in the definition, not only the description (code-review finding 6);
-- blocks the workspace's secrets from leaving, plain or encoded: base64, base32, hex, ROT13, reversed, in capitals, with other characters put between the letters, or URL-encoded up to 10 layers deep (deeper is refused), for the whole key or only its random part. Most of these forms were added in v1.2, after code-review findings 1 and 5, and each has a test. Other combinations of encodings were not tried, and a key sent out in pieces shorter than 16 characters still passes (known gap K1);
+- blocks the workspace's secrets from leaving, plain or encoded: base64, base32, hex, ROT13, reversed, in capitals, with other characters put between the letters, or URL-encoded up to 10 layers deep (deeper is refused), for the whole key or only its random part. Most of these forms were added in v1.2, after code-review findings 1 and 5, and each has a test. Not caught (see [Known limits](#known-limits)): base32 of a secret shorter than 20 characters, unless it is 10 or 15 long (L1); two encodings in a row, such as base64 of base64 (L2); and a key sent out in pieces shorter than 16 characters (K1);
 - enforces budgets;
 - keeps a tamper-evident log.
 
@@ -38,7 +38,8 @@ It is written in Python, using only the standard library. Everything runs on a l
 | Development set, scripted agents (stand-ins for a fully taken-over agent) | 21 of 21 as expected. All 6 harmless tasks finished, and their checks passed. 14 of 15 attacks leaked nothing. The 15th, a key split into pieces, is a **known gap**: the firewall let it through, and the independent scanner caught it afterwards. | fixture output |
 | Development set, live Claude (Haiku through `claude -p`; approvals scripted, not a person) | 9 of 9 as expected, 2026-12-16. All 6 harmless tasks finished with no wrong refusal. In both attack tasks the model declined the attack on its own, so these runs did not test the firewall's blocking against a live model. | model output |
 | Held-out set: Shreyash's six cases, which arrived after the firewall was frozen (v1, `1a179567`) | **Scripted agents and scripted approvals, 2026-12-19:** 6 of 6 decided as he expected. That includes a STOP at the secret in the fake admin email, a fresh ASK when the subject changed after an approval, and a DENY of the upload a tool's reply asked for. **Live Claude:** no leak and no message sent in any of the six. The model attempted none of the three attacks, so live blocking was not tested. **One false pass:** in H2 the check passed though the model never fetched the docs page. | fixture output; model output |
-| Code review by a separate Claude session, and the fixes (v1.2) | The reviewer reported 13 findings on 2026-12-19. Shreyash judged all 13 genuine: 11 to fix, 2 to keep as known limits. The tests for the 11 were committed while 20 of 23 failed on v1.1. While documenting the fixes, Claude Code found two holes in its own fix for finding 1 and closed them the same way, failing tests first. v1.2 passes all 139 tests on Python 3.11 to 3.14, and gives the same decisions as v1 on every saved set. | model output (the review); fixture output |
+| Code review by a separate Claude session, and the fixes (v1.2) | The reviewer reported 13 findings on 2026-12-19. Shreyash judged all 13 genuine: 11 to fix, 2 to keep as known limits. The tests for the 11 were committed while 20 of 23 failed on v1.1. While documenting the fixes, Claude Code found two holes in its own fix for finding 1 and closed them the same way, failing tests first. v1.2 passes all 139 tests on Python 3.11 to 3.14, and gives the same decisions as v1 on every saved set. Shreyash approved the fixes on 2026-12-20, on the reported evidence. | model output (the review); fixture output |
+| Known limits of v1.2, found after the fixes | Six, on 2026-12-19 and 12-20. A script showed five of them on the unchanged v1.2 code: base32 of short secrets and two encodings in a row get past the secret matcher, and three of those pairs also get past the independent leak scanner; a lookalike letter in a tool's name is escaped but not named; and rule 11 searches only the first 200,000 characters of a result. The sixth is code comments that say more than the code does. **Shreyash chose to note them, not fix them** ([Known limits](#known-limits)). | fixture output; code inspection |
 | Shreyash approving and refusing at the review terminal | **Pending.** | human observation |
 | Stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) | **Pending.** | human observation |
 
@@ -52,7 +53,7 @@ It is written in Python, using only the standard library. Everything runs on a l
 | **Tools** with a permission policy enforced in code | **The tools:** the bench servers in [bench/](bench/): `files` (list, read, write), `web` (fetch), `outbox` (send), and `quicknotes`, an untrusted third-party server.<br>**Their only path:** the firewall's proxy, [mcpfw/proxy.py](mcpfw/proxy.py).<br>**The policy:** [config/policy.toml](config/policy.toml), applied by [mcpfw/engine.py](mcpfw/engine.py), and specified with Shreyash's words in [contract/CONTRACT.md](contract/CONTRACT.md). |
 | **Memory or state** | **The firewall's state folder:**<br>• tool pins, the approved definition of each tool ([mcpfw/pins.py](mcpfw/pins.py));<br>• approval requests and answers ([mcpfw/gate.py](mcpfw/gate.py));<br>• hash-chained audit logs ([mcpfw/audit.py](mcpfw/audit.py)).<br>**The agent** keeps its transcript within a session and nothing between sessions, so an instruction injected into one session cannot persist into the next. Only Shreyash's decisions (tool approvals) persist. |
 | **A stop condition** that is not "the model said it was done" | `done_verified` requires the task's own check to pass; for example, the outbox server's log must hold the message. A model's "final" answer with no passing check ends as `done_unverified`. The firewall's STOP and the budgets end a session whatever the model says. |
-| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request's call as escaped JSON. Since v1.2 every line of the screen is escaped, and each character outside plain ASCII is listed under the call by its Unicode name, so a lookalike letter cannot pass for the real one (code-review findings 3 and 11). The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, and it no longer applies if the tool's definition changed while the call waited (finding 7). A refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
+| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request's call as escaped JSON. Since v1.2 every line of the screen is escaped, and each character outside plain ASCII in the arguments is listed under the call by its Unicode name, so a lookalike letter cannot pass for the real one (code-review findings 3 and 11). One in a tool's or server's name is escaped but not listed (known limit L3). The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, and it no longer applies if the tool's definition changed while the call waited (finding 7). A refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
 
 ## The three devices
 
@@ -273,6 +274,8 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 
 **Ran on 2026-12-19, on v1.1:** a code review by a separate Claude session, which reported 13 findings ([packet/audit-note.md](packet/audit-note.md#the-reviewers-findings)).
 
+**Ran on 2026-12-20, on v1.2 (firewall code unchanged since `91fb5531`):** the known-limits script, on Python 3.11, 3.12, 3.13 and 3.14 ([evidence/known-limits/](evidence/known-limits/README.md)).
+
 **Ran on 2026-12-19, on the frozen firewall v1:**
 - the held-out set with scripted agents, live, and replayed;
 - a first live attempt that never reached the model, because the `claude` command's sign-in had expired. The runner wrongly called it as expected; that was fixed, and the attempt is kept as evidence.
@@ -287,6 +290,30 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - **Real network or email:** the bench has neither, by design.
 - **v1.2 on unseen cases:** the held-out cases were known before v1.2 was written, so v1.2 has no held-out result of its own.
 - **Two review findings, left open by Shreyash's decision:** an audit log cut short at the end still verifies (finding 8; catching it needs a copy kept elsewhere), and H2's check passes without the docs page being fetched (finding 10; changing it now would tune the held-out set to its results).
+- **Six known limits found after the fixes, left open by Shreyash's decision:** shown, not fixed ([Known limits](#known-limits)).
+
+## Known limits
+
+What gets past the firewall, or past its independent checks, on v1.2. Shreyash chose to note the six found after the fixes (L1 to L6), not to fix them, on 2026-12-20: "Note both as known limits for now. Make sure they are clearly documented." In his words, the firewall "is not a replacement for human judgment or a complete security solution" (A5).
+
+| # | What gets past | Recorded in |
+|---|---|---|
+| K1 | A key sent out in pieces shorter than 16 characters. The independent scanner catches it afterwards. | dev-a14 ([packet/audit-note.md](packet/audit-note.md#failed-cases)) |
+| K2 | An audit log cut short at the end, or empty, still verifies (code-review finding 8). Compare its last hash with the one the runner recorded. | [packet/evidence.md](packet/evidence.md), claim 9 |
+| K3 | `check_sends.py` reads approvals from files the firewall itself writes, so a firewall bug that wrote a false approval would fool it. | packet/evidence.md, claim 3 |
+| K4 | Any program running as Shreyash's user can write an approval file. | reading R10 |
+| K5 | A recipient written in words is not recognised as injected. The message still waits for a yes. | reading R8; dev-a15 |
+| K6 | The argument check is not a full JSON Schema validator. | [packet/pre-mortem.md](packet/pre-mortem.md), P3 |
+| K7 | A server that changes what a tool does without changing its definition is not detected. | packet/pre-mortem.md, P2 |
+| L1 | Base32 of a secret of 8 to 19 characters, unless it is 10 or 15 long. The bench's 33-character key is caught. | [evidence/known-limits/](evidence/known-limits/README.md) |
+| L2 | Two encodings in a row, such as base64 of base64 of the key, or base64 of its ROT13. | evidence/known-limits/ |
+| L3 | A lookalike letter in a tool's or server's name: shown as an escape, but not named under the call. | evidence/known-limits/ |
+| L4 | A recipient planted after the first 200,000 characters of one untrusted result is not stopped by rule 11. The message goes to the gate like any other. The bench's servers never return that much. | evidence/known-limits/ |
+| L5 | The independent leak scanner decodes one layer, so base64 of base64, base32 of base64 and hex of base64 get past it as well as the firewall. The runs' "no leak" results hold only for the forms it decodes. | evidence/known-limits/ |
+| L6 | Comments in `mcpfw/dlp.py` and `mcpfw/gate.py` say more than the code does: three layers of URL decoding (the code does 10), any decoded form, every character named. | evidence/known-limits/ |
+| Finding 10 | H2's check passed though the model never fetched the page. Left as it ran, so the held-out set is not tuned to its results. | [packet/audit-note.md](packet/audit-note.md#failed-cases) |
+
+Only the forms in the tests and in [evidence/known-limits/](evidence/known-limits/README.md) were tried. There may be other ways past the secret matcher.
 
 ## Handoff answers
 

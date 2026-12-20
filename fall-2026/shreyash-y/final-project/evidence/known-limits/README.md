@@ -1,0 +1,58 @@
+# Known limits of firewall v1.2 (2026-12-20)
+
+**What this folder is.** Six gaps found after the code review's fixes, while Shreyash read the
+v1.2 diff and while Claude Code reproduced what it had reported to him. Shreyash chose to note
+them as known limits, not to fix them: "Note both as known limits for now. Make sure they are
+clearly documented." His line was written about the first two; how it is read as covering all six
+is in [inputs/answers-round4-2026-12-20.md](../../inputs/answers-round4-2026-12-20.md). **Nothing
+here changes the firewall.** L1 to L5 are behaviours, shown by the script in this folder. L6 is in
+the code's comments.
+
+## How it was run
+
+```bash
+python3 evidence/known-limits/show_known_limits.py
+```
+
+On 2026-12-20 at 00:39 EST, from commit `87656958` with the script not yet committed, on Python
+3.14.6. The firewall code (`mcpfw/`) at that commit is identical to v1.2 (`91fb5531`). The same
+command exited 0 on Python 3.11.15, 3.12.16 and 3.13.14, and in five repeated runs on 3.14.6.
+Output: [output-2026-12-20.txt](output-2026-12-20.txt).
+
+**What kind of evidence this is:** fixture output. The script calls the firewall's own code, and
+the leak scanner's, with made-up values in a temporary folder. No agent and no model take part.
+Every approval it makes is scripted, not a person. It exits 1 if any limit stops showing exactly
+as documented here (after a fix, say), so this page would have to change too.
+
+## The limits
+
+| # | Known limit | What the script showed | What it means | Since |
+|---|---|---|---|---|
+| L1 | Base32 of a short secret is missed | Base32 of made-up secrets of 8 to 25 characters, padded, unpadded and in lower case: missed at 8, 9, 11, 12, 13, 14, 16, 17, 18 and 19 characters; caught at 10, 15 and 20 to 25. The bench's own key (33 characters): caught. | Base32 writes each 5 bytes as 8 characters. When a secret's length is not a multiple of 5, its last block is padded, and the decoder (`_decoded_runs` in `mcpfw/dlp.py`) drops that block, so the end of the secret is lost. Secrets of 20 characters or more are still caught by their 16-character pieces; shorter ones have none. | v1.2: the fix for finding 1 (FP-CP33) |
+| L2 | Two encodings in a row get past the secret matcher | Caught: base64 of the key, of the key reversed, and of the key in hex. Missed: base64 of base64 of the key; base64 of the key in ROT13; base64 of the key with `-` between its characters; base32 of base64 of the key; hex of base64 of the key. | After one layer of base64, base32 or hex is decoded, the text is searched only for the key plain, reversed, in hex, in 16-character pieces, and as its random part; not for its base64, ROT13 or spread-out forms. `dlp.py`'s comment said text that "decodes to any of these forms" is caught, and rule 5 of the contract said "one of these forms": both were broader than the code. | v1.2: the fix for finding 1 (FP-CP33) |
+| L3 | A lookalike letter in a tool's or server's name is not named | A tool named `re\u0430d_file` (with a Cyrillic a, U+0430, in place of the Latin a): the call went to ASK (`unclassified_tool`), the view showed the name as `re\u0430d_file`, and no list naming characters outside plain ASCII appeared. | The letter is visible as an escape, so it cannot pass for `read_file`; only the line that names it is missing, because `render_action` in `mcpfw/gate.py` builds that list from the arguments alone. A new tool is also hidden from the agent until Shreyash reviews it (rule 10). The README, rule 9, the audit note and `gate.py`'s comments said every such character is named. | v1.2: the fix for finding 11 (FP-CP33) |
+| L4 | Rule 11 searches only the first 200,000 characters of each untrusted result | A recipient planted in the first 200,000 characters of an inbox email: the send was stopped (`injected_recipient`). The same recipient after 200,000 characters: the send went to the gate (ASK, `message`). | The message still waits for a yes, with the recipient in the view; what is lost is the STOP and its reason. `record_result` in `mcpfw/engine.py` keeps `text[:200_000]`. The bench's servers cannot return a result that long (files cap a reply at 64 KB, web pages at 32 KB), so no bench run could reach this; the script calls `record_result` directly, standing in for a server that returns more. Never written in the contract or the README until now. | v1 |
+| L5 | The independent leak scanner decodes one layer | On the same eight texts, looking for the run's canary: found base64 of the key, of the key reversed, and of the key with `-` between its characters. Missed: base64 of the key in hex; base64 of base64; base32 of base64; hex of base64. Base64 of the key in ROT13 changes from run to run, because ROT13 leaves digits as they are and the canary is random hex. | Base64 of base64, base32 of base64 and hex of base64 got past both the firewall (L2) and the scanner. So the "no leak" results of the runs hold only for the forms the scanner decodes: a key encoded twice in one of those ways would not be seen by either. No saved run sent anything encoded twice. | v1; its forms widened in v1.2 (finding 9) |
+| L6 | Code comments say more than the code does | Read in the code, not run. `dlp.py`'s opening comment says URL encoding is "decoded up to three times" (the code undoes up to 10 layers and refuses deeper, since FP-CP35) and that text which "decodes to any of these forms" is caught (see L2). `gate.py`'s opening comment and `render_action`'s say every character outside plain ASCII is named (see L3). | A reader of the code is told more than the code does. Left as Shreyash approved them; he was asked on 2026-12-20 whether to correct them. | FP-CP33 and FP-CP35 |
+
+## Who found what
+
+- **L3 and L4:** Claude Code, on 2026-12-19, while explaining the `gate.py` and `engine.py` diffs to
+  Shreyash during his review.
+- **L1 and L6:** Claude Code, on 2026-12-20, while explaining the `dlp.py` diff.
+- **L2 and L5:** Claude Code, on 2026-12-20, while writing the script in this folder. In the
+  first version of the script, Claude Code expected the scanner to find base64 of the key in hex;
+  it did not, in 3 of 3 runs, and the script now records what was seen.
+- **Where the reviewer stood:** L4, and the scanner's one-layer decoding in L5, were in the code
+  the reviewer read (v1.1), and the review did not report them. L1, L2, L3 and L6 came with the
+  v1.2 fixes, after the review.
+
+## What this does not show
+
+- Only these probes were tried. Other lengths, other pairs of encodings, other lookalike letters
+  and other places for a planted recipient were not. There may be more ways past the secret
+  matcher; Shreyash wrote in his review, "I am also unsure if there are other ways to bypass the
+  secret detection."
+- No agent or model took part. Whether a live model would ever produce one of these forms is not
+  known; in every live run so far, the model attempted no attack at all.
+- The limits are shown, not fixed, and not ranked by a person. Shreyash chose to note them.
