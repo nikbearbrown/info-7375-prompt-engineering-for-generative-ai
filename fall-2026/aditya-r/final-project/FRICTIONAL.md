@@ -1,5 +1,11 @@
 # FRICTIONAL — DayThread final project
 
+**Authorship (added 2026-12-20, R2-07).** Every entry below, up to 2026-12-20, was written by Claude
+(Opus 5.5) in the development session. In those entries the template's first-person prompts ("I tried",
+"What I did (my response)", "What I understand now") mean **Claude**, not Aditya. Aditya's decisions
+appear in them only as dated quotations. The field labels are kept so the Frictional tool can read the
+log. Aditya's own entries, when he adds them, are headed "(Aditya's account)" and are written by him.
+
 Dated log, kept as the work happens. Entries use the course template prompts
 ([prerequisites/frictional.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/prerequisites/frictional.md)). Each entry says whose account
 it is. **Claude's observations** are what Claude (Opus 5.5, in Claude Code) did and saw. **Aditya's

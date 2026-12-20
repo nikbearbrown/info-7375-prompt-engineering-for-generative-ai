@@ -1,7 +1,7 @@
 # 5. Gates
 
 Status: pre-build skeleton, 2026-12-16 (updated 2026-12-16 with Aditya's expiry, display, pass-mark and metric decisions, quoted; updated 2026-12-17 with his practice-set exclusion, leakage-check and AI-DEMO-034 decisions, quoted; updated 2026-12-17 with his isolated held-out decision, his D1/D2 rules transcribed from his worksheet, and his P-01 test decision). **The contract and the acceptance tests are Aditya's.** His contract answers were transcribed
-verbatim from his worksheet on 2026-12-17, before any implementation; his tests are written (commit pending). Claude (Opus 5.5) supplied only the structure below and the
+verbatim from his worksheet on 2026-12-17, before any implementation; his tests are written (committed as `c70c8019`, 2026-12-17). Claude (Opus 5.5) supplied only the structure below and the
 technical facts marked *design fact*. Links: [brief](brief.md) · [plan](plan.md) ·
 [action-surface-map](action-surface-map.md) · [pre-mortem](pre-mortem.md) · tests:
 [`../tests/acceptance/`](../tests/acceptance/README.md).

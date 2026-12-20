@@ -52,7 +52,7 @@ export default function OverviewView() {
             {ft?.overall && <> Development set (used for selection): recall {rate(ft.overall.recall)}, FPR {rate(ft.overall.fpr)}, F2 {rate(ft.overall.f2)} (keyword F2 {rate(kw?.overall?.f2)}). <a href="#/evaluation">Full comparison</a>.</>}</AlertDescription></Alert>
       ) : (
         <Alert variant="destructive" className="mb-4"><AlertTitle>No checker loaded: checks will be incomplete</AlertTitle>
-          <AlertDescription>{data.checker.note}. Every client sentence is kept as <b>needs review</b> and no action can be proposed until Aditya's training run produces the model.
+          <AlertDescription>{data.checker.note}. Every client sentence is kept as <b>needs review</b> and no action can be proposed until the checker is installed: install the model archive (README, “The trained model”, option A), then press Reload checker.
             <div className="mt-2"><Button size="sm" variant="outline" onClick={reloadChecker}><RefreshCw aria-hidden />Reload checker</Button></div></AlertDescription></Alert>
       )}
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">

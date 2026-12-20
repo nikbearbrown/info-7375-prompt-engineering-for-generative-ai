@@ -3,7 +3,8 @@
 **Status: one stranger run, 2026-12-19, on a second Mac.** Compiled by Claude (Opus 5.5, in
 Aditya's development session) from the evidence Aditya supplied. Every claim below cites a file in
 [runs/stranger-run/2026-12-19/](runs/stranger-run/2026-12-19/INDEX.md). Where the evidence is
-silent, the gap is marked **Aditya to state**. "Aditya's note" at the end is his to write.
+silent, Aditya stated the facts on 2026-12-20, and they are sourced to him. "Aditya's note" at the end is
+his (narrowed on 2026-12-20 at his instruction, R2-10).
 
 The brief asks for "someone who did not help build it (a classmate, a friend, or a TA)" to run the
 project "from your README on a clean machine", and for a record of "who it was, what they did,
@@ -39,9 +40,9 @@ where they got stuck, and what you changed".
 | Operating system                          | macOS 26.6.2 (build 25G83)                                                                                                                                                    | report; terminal                                                                                                                                                                |
 | Python                                    | Project `.venv`: CPython 3.12.13 (uv-managed). Also on the machine: 3.14.3 (`python3`), 3.13.12, 3.11.15, 3.10.11, 3.9.6. **No `python3.12` on PATH.** uv 0.10.11; Git 2.50.1 | report                                                                                                                                                                          |
 | What he was given                         | `DayThread-d5ebf11c.bundle` (a Git bundle), `daythread-checker-20261218T193357Z.tar` and its `.sha256` file, all in `~/Downloads`                                             | report, "Materials given"                                                                                                                                                       |
-| How the files reached him                 | Aditya shared the files to Kshitij by uploading them on Google drive and then inviting Kshitij to access them                                                                 | —                                                                                                                                                                               |
-| Was Aditya present? Did he help?          | Aditya was not present when Kshitij did the testing. Kshitij shared the evidence with Aditya after independently testing it on his system                                     | —                                                                                                                                                                               |
-| Who wrote the prompt given to Claude Code | Kshitij wrote the prompt for Claude Code                                                                                                                                      | [01](runs/stranger-run/2026-12-19/01-installation-tests.png)                                                                                                                    |
+| How the files reached him                 | Aditya shared the files to Kshitij by uploading them on Google drive and then inviting Kshitij to access them                                                                 | Aditya, 2026-12-20 |
+| Was Aditya present? Did he help?          | Aditya was not present when Kshitij did the testing. Kshitij shared the evidence with Aditya after independently testing it on his system                                     | Aditya, 2026-12-20 |
+| Who wrote the prompt given to Claude Code | Kshitij wrote the prompt for Claude Code                                                                                                                                      | Aditya, 2026-12-20. Screenshot [01](runs/stranger-run/2026-12-19/01-installation-tests.png) shows that the prompt existed, not who wrote it |
 
 ## Which revision he ran: `d5ebf11c` and `abcb45e1`
 
@@ -234,4 +235,8 @@ It reused this machine's caches. Nobody has rerun the corrected README on a clea
 
 ## Aditya's note
 
-Stranger run by Kshitij established that the application can be easily setup on a new system and is working as expected.
+_Narrowed on 2026-12-20 at Aditya's instruction after R2-10. His original wording is in commit `128beca9`._
+
+On a second Mac with a warm package cache, an agent (Claude Code) completed the installation and the
+122 tests, and Kshitij completed the controlled failure and the reviewed recovery by hand. The
+application worked as expected in that run. A by-hand installation on a clean machine remains untested.

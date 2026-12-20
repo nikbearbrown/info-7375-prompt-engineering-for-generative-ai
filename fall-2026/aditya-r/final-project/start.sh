@@ -20,8 +20,9 @@ else
     exit 1
   fi
 fi
-if [ ! -f models/daythread-checker/model.safetensors ]; then
-  echo "DayThread: no checker in models/daythread-checker/. Checks will stay incomplete until you install"
+CHECKER_DIR="${DAYTHREAD_CHECKER:-models/daythread-checker}"
+if [ ! -f "$CHECKER_DIR/model.safetensors" ]; then
+  echo "DayThread: no checker in $CHECKER_DIR. Checks will stay incomplete until you install"
   echo "  the model archive (README, 'The trained model', option A), then press Reload checker on the Overview page."
 fi
 echo "DayThread: http://127.0.0.1:${DAYTHREAD_PORT:-8765}  (Ctrl-C to stop)"
