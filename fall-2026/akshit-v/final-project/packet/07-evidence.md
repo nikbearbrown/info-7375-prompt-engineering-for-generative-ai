@@ -56,7 +56,9 @@ The controlled failure was caught by its independent checks
 
 ## Coverage (observed, not correctness)
 
-Of the 123 development companies, 64 had a proposed board and 54 an approved board (the film reached 50). Verdicts:
+54 of 123 with an approved board; an estimated 11 to 42 more boards missed among the other 69 (95% Wilson, 14
+companies checked, 6 unknown; see the unresolved audit below). 64 of the 123 had a proposed board; the film reached
+50 approved. Coverage isn't correctness, and it's reported apart from APPLY precision. Verdicts:
 3 APPLY-TAILOR, 63 NETWORK, 57 MANUAL-CHECK. Held-out: 15 of 30 with an approved board; 28 NETWORK, 2 SKIP.
 
 ## A wrong verdict on real data
