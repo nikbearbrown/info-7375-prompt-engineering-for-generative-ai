@@ -67,6 +67,7 @@ There are **two model calls**: reading the bill, and the wording. Everything els
 | Practice fixes (Dec 19) | after the first practice run (137/150): fix (A) dates OCR split with a space and (B) a blank utility, then rerun practice | Hemanth, Dec 19 ("yes fix the dates and blank utility, then rerun practice") | not given |
 | Practice fix C (Dec 19) | **not taken**: a value split across a line break (P071, P126) still goes to Gate 2; the quote check stays strict | Hemanth, Dec 19 ("for C I do not recommend it") | not given |
 | Practice fix D (Dec 19) | a garbled Massachusetts utility name (P140) stops with "can't read the utility, please check it", not "out of scope" | Hemanth, Dec 19 ("for D fair rate say cant read the utility, please check it") | not given |
+| Switch-back step 4 (Dec 20) | fix the timing to match mass.gov: through the supplier, the next meter reading (if asked 2+ business days before it); through the utility, within 2 business days | Hemanth, Dec 20 ("yes change step 4 to that wording") | the old sentence was true only for the supplier route (SOURCES.md 2) |
 
 ## Decisions: Hemanth decides, one at a time, in your words
 

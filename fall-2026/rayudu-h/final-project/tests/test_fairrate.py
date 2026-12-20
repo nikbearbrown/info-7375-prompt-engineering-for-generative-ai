@@ -382,3 +382,12 @@ def test_gate2_marks_only_the_unconfirmed_kwh(bill, tmp_path):
     f = fields_for(kwh={"value": "600", "quote": "Generation Charge §J00 kWh x $0.21000"})   # like CF1
     run, res, _ = run_with(bill, [f, f], tmp=tmp_path)
     assert res.outcome == "cant_verify" and res.flagged == ["kwh"]
+
+
+# ---------- switch-back timing matches mass.gov (SOURCES.md; Hemanth: "yes change step 4 to that wording") ----------
+
+def test_switch_back_timing_names_both_routes():
+    step = explain.switch_back("national_grid", "Example Energy", "1-800-555-0100")[3]
+    assert step == ("If you cancel through your supplier, you go back to basic service at your next meter reading, "
+                    "as long as you ask at least 2 business days before it. If you ask your utility instead, "
+                    "the switch happens within 2 business days.")
