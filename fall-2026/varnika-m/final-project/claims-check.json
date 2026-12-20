@@ -228,6 +228,26 @@
     "pass": true
   },
   {
+    "id": "C15",
+    "claim": "today's shortlist (batch and queue) is 45 postings, all from lever/palantir; 31 carry an escalation flag",
+    "recomputed_from": "runs/2026-12-20T200432Z/proposal.json and queue.json",
+    "stated": {
+      "shortlist": 45,
+      "boards": [
+        "lever/palantir"
+      ],
+      "escalated": 31
+    },
+    "found": {
+      "shortlist": 45,
+      "boards": [
+        "lever/palantir"
+      ],
+      "escalated": 31
+    },
+    "pass": true
+  },
+  {
     "id": "C14",
     "claim": "every relative link inside this folder points to a file that exists; 3 links leave the folder (to ../final-project-film/, on GitHub only)",
     "recomputed_from": "the links in every .md (read now)",
@@ -236,15 +256,10 @@
       "outside": 3
     },
     "found": {
-      "inside_broken": 13,
-      "outside": 3,
-      "first": [
-        "README.md -> STRANGER-RUN.md",
-        "README.md -> STRANGER-RUN.md",
-        "README.md -> packet/09-audit-note.md"
-      ]
+      "inside_broken": 0,
+      "outside": 3
     },
-    "pass": false,
+    "pass": true,
     "note": "outside links that resolve here: 3 of 3 (0 is expected inside the Canvas zip)"
   }
 ]

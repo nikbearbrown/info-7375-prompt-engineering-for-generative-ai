@@ -154,6 +154,13 @@ def claims():
           "COPIED.json (hashes recomputed now)",
           {"files": len(copied), "changed": state}, {"files": len(copied), "changed": bad})
 
+    shortlist = proposal["items"] + read("runs/%s/queue.json" % RUN)["items"]
+    claim("C15", "today's shortlist (batch and queue) is 45 postings, all from lever/palantir; 31 carry an escalation flag",
+          "runs/%s/proposal.json and queue.json" % RUN,
+          {"shortlist": 45, "boards": ["lever/palantir"], "escalated": 31},
+          {"shortlist": len(shortlist), "boards": sorted({i["board"] for i in shortlist}),
+           "escalated": sum(1 for i in shortlist if i.get("escalate"))})
+
     inside_broken, outside, outside_missing = links_now()
     claim("C14", "every relative link inside this folder points to a file that exists; %d links leave the folder "
           "(to ../final-project-film/, on GitHub only)" % STATED["links_outside"], "the links in every .md (read now)",

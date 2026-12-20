@@ -21,7 +21,7 @@ cd info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/final-proj
 python3 -m unittest discover -s tests -t .       # expect: Ran 158 tests ... OK
 python3 -m final.controlled_failure              # expect the last line: outcome: {"1_js5_wrote": true, "2_trail_failed": ["T3"], ...}
 python3 -m final.evaluate 2026-12-20T200432Z     # expect the pass-line table of eval/RESULTS.md
-python3 -m final.claims                          # expect: 14 of 14 claims recomputed and equal to what the packet states
+python3 -m final.claims                          # expect: 15 of 15 claims recomputed and equal to what the packet states
 python3 check_run.py jobs/runs/2026-12-20T200432Z.json   # expect: Verdict: the run's claim is SUPPORTED.
 python3 -m final.gate show 2026-12-20T200432Z    # the review sheet a person reads before deciding
 python3 -m final.gate status 2026-12-20T200432Z  # fingerprint now vs stored; any decision bound to it

@@ -39,7 +39,7 @@ cd info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/final-proj
 python3 -m unittest discover -s tests -t .        # Ran 158 tests ... OK
 python3 -m final.controlled_failure               # the controlled failure, SEEDED, offline
 python3 -m final.evaluate 2026-12-20T200432Z      # the evaluation (writes eval/RESULTS.md)
-python3 -m final.claims                           # 14 claims recomputed from the records
+python3 -m final.claims                           # 15 claims recomputed from the records
 python3 check_run.py jobs/runs/2026-12-20T200432Z.json
 python3 -m final.gate show 2026-12-20T200432Z     # the review sheet the approver reads
 ```

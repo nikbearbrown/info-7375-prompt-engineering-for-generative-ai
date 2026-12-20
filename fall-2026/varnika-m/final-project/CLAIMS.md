@@ -20,6 +20,7 @@ Every number below is recomputed from the saved records by `python3 -m final.cla
 | C12 | no real apply-later list exists in this folder | — | `approved/` listed now | Varnika | — (it is a fact about now; it changes if she applies) |
 | C13 | every file copied from JS2–JS5 is unchanged, except `jobs/state/` (the agent's memory, updated by today's fetch) and `agent/tools.py` (the Python 3.12 fix, [FINDINGS F9](FINDINGS.md)) | `COPIED.json` | hashes recomputed now | — | the copy's sources are checked only inside the repository |
 | C14 | every relative link inside this folder points to a file that exists; 3 links leave the folder (to `../final-project-film/`, which exists on GitHub, not in the Canvas zip) | the links in every `.md`, read the way `js5.links` reads them | run now | — | a link that exists can still say the wrong thing (09-audit-note says who read which targets) |
+| C15 | today's shortlist (batch and queue) is 45 postings, all from `lever/palantir`; 31 carry an escalation flag | `runs/2026-12-20T200432Z/proposal.json`, `queue.json` | counted now | — | a count of flags, not of postings that truly need a clearance |
 
 **Orphans and circularity.** C5 and C6 share one evidence route (one judge, one prompt): a defect in the prompt would move
 both. C7 rests on JS5's selection rule, which F1 showed was wrong for 4 items. Nothing in this graph shows that a person
