@@ -7,7 +7,7 @@ import re
 
 # ── title rule (G3, G4; TC-19..21) ──────────────────────────────────────────
 SENIORITY = re.compile(r"\b(senior|sr\.?|staff|lead|principal|manager|director)\b", re.I)   # "Sr." = Senior
-DATA_WORD = re.compile(r"\bdata\b", re.I)       # TC-21: "Data" as a whole word. CONTRACT §3.1 says "contains": open question for me (2026-12-19)
+DATA_WORD = re.compile(r"data", re.I)           # §3.1 and TC-21: the title contains "data" ("Database Analyst" passes)
 ROLE_WORD = re.compile(r"engineer|analyst|scientist", re.I)
 BI_TITLE = re.compile(r"\bbusiness\s+intelligence\s+engineer|\bbusiness\s+analyst", re.I)
 

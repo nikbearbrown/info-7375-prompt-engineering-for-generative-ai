@@ -4,7 +4,7 @@
 
 > I wrote this contract. On 2026-12-19 I asked Claude Code to review my draft; it flagged issues and recommended options, and I decided on each one and made the changes myself.
 
-**Status:** NOT SIGNED.
+**Status:** SIGNED by Akshit Verma on 2026-12-19 (see Signature).
 
 ---
 

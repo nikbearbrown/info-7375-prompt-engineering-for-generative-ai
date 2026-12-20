@@ -55,7 +55,7 @@ def substring_endings(name):
 
 MUTATIONS = [
     ("title: seniority words ignored", [mock.patch.object(rules, "SENIORITY", NEVER)], ["test_rules.Titles.test_TC20"]),
-    ("title: 'data' as a substring", [mock.patch.object(rules, "DATA_WORD", re.compile("data", re.I))],
+    ("title: 'data' only as a whole word", [mock.patch.object(rules, "DATA_WORD", re.compile(r"\bdata\b", re.I))],
      ["test_rules.Titles.test_TC21"]),
     ("years rule removed", [mock.patch.object(rules, "YEARS", NEVER)], ["test_rules.Years"]),
     ("years: any number before 'year' counts", [mock.patch.object(rules, "years_rule", naive_years)],

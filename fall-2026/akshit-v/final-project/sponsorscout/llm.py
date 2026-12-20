@@ -121,7 +121,7 @@ def parse_aliases(rec: dict, batch: list) -> dict:
 # ── job 2: second opinion on postings (stage 3) ─────────────────────────────
 SECOND_SYSTEM = """You give a second opinion on job postings for one fictional job seeker: an F-1 student who needs
 H-1B visa sponsorship and wants an entry-level data job. A posting QUALIFIES only if ALL of these hold:
-1. the title contains the word "data" plus engineer, analyst or scientist, or is a Business Intelligence Engineer
+1. the title contains "data" (also inside a word, as in "Database") plus engineer, analyst or scientist, or is a Business Intelligence Engineer
    or Business Analyst title, and has no Senior, Sr., Staff, Lead, Principal, Manager or Director;
 2. it states no years of experience, or every stated minimum is 2 years or fewer;
 3. its location is not one of these excluded locations: {locations};
