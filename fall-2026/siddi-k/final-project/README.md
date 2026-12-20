@@ -14,8 +14,9 @@ more interested in how an agent makes decisions, handles uncertainty, and earns 
 exist ([packet/audit-note.md](packet/audit-note.md "expects: written before the reviewer looked") and the nine
 others). Siddi's decision is NARROW, and Siddi withholds the final submission sign-off until the remaining tasks are
 done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Siddi's own
-clean-clone verification is recorded in STRANGER-RUN.md §2, and the demo is recorded (below). Still to come: the
-stranger run ([STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run")) and FRICTIONAL.md.
+clean-clone verification is recorded in STRANGER-RUN.md §2, the demo is recorded (below), and a stranger's run is
+recorded in [STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run") §1, where Siddi's own account of it is
+still to come. Still to come as well: FRICTIONAL.md.
 
 ## The demo recording
 
@@ -49,7 +50,8 @@ discussed the duration with my instructor, so I'm keeping the current recording.
 
 ## Language and toolchain
 
-- **Python 3** (tested with Python 3.13.2), standard library only. No packages to install.
+- **Python 3** (tested with Python 3.13.2; a stranger's run also passed with 3.12.10), standard library only. No
+  packages to install.
 - **OpenSSH `ssh-keygen`** for signed decisions and for the tests that sign with throwaway keys. Tested with
   OpenSSH_9.8p1 (Git for Windows' Git Bash) and OpenSSH_for_Windows_9.5p2 (Windows' built-in, used by PowerShell).
 - **Claude Code CLI**, logged in, only for live runs (`python -m js4 run`, `python -m js5 propose`, a live
@@ -62,14 +64,19 @@ discussed the duration with my instructor, so I'm keeping the current recording.
 
 ## First run on a clean machine
 
-For someone who did not build this (the brief's stranger run). Tested on Windows 11 only; macOS and Linux have not
-been tried.
+For someone who did not build this (the brief's stranger run). Run on Windows only: by Claude and Siddi on Windows 11,
+and by a stranger on his own Windows computer. An attempt on macOS stopped (STRANGER-RUN.md §1); Linux has not been
+tried.
 
 **1. Install, or check you have:**
 - **Python 3.13:** `python --version` should print `Python 3.13.x`. On Windows, if it says "Python was not found", that
-  is the Microsoft Store stub: install Python from python.org and tick "Add python.exe to PATH". Older versions were
-  not tested. On macOS or Linux, type `python3` wherever this README says `python`.
-- **OpenSSH `ssh-keygen`:** `ssh-keygen -?` should print its usage. Windows 10/11 include it; so does Git for Windows.
+  is the Microsoft Store stub: install Python from python.org and tick "Add python.exe to PATH". A stranger's run
+  passed every step with Python 3.12.10; versions before 3.12 were not tested. On macOS or Linux, type `python3`
+  wherever this README says `python`.
+- **OpenSSH `ssh-keygen`:** `ssh-keygen -?` should print its usage (it may begin with `unknown option -- ?`). Windows
+  10/11 include it; so does Git for Windows. On macOS, type `ssh-keygen '-?'` with the quotes: without them the Mac's
+  shell (zsh) answers `no matches found`, as it did in a stranger's attempt. The quoted form has not been tried on a
+  Mac.
 - **Nothing else** for steps 3–9. Claude Code is needed only for the optional live run in step 10.
 
 **2. Get the folder:**
@@ -134,7 +141,7 @@ python -m js5 check 2026-12-20T02-52-00Z          # does an approval count right
 python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json    # the independent check
 python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z   # dev set, saved judgments
 python -m js5 links                               # opens every local link in the packet and the records
-python -m js5 claims                              # checks evidence/claims.json (not written yet, so it says so)
+python -m js5 claims                              # checks every claim in evidence/claims.json
 ```
 
 The tests must be run with discovery (`-s tests`): the contract tests import `tests/contract_helpers.py` as a plain
@@ -188,10 +195,17 @@ All times ET. Commits are on branch `siddi-k/final-project`. The details are in
 | 12-20 06:54–07:10 | Priority 3 (findings 9, 13, 12; 10b reproduced; 14 documented) and two privacy follow-ups, each test-first | `8a14ac39` … `505ee22d` |
 | 12-20 07:13–07:20 | the ten packet documents, the claim file, and the records the code cites copied into `inherited/` | `0a587a3c`, `16620ba6` |
 | 12-20 07:24–07:28 | Siddi's D24; 10b fixed (signing reaches no ssh-agent) and finding 12 corrected to D24's wording, each test-first | `25a4c385` … `4fd9d7af` |
+| 12-20 08:11–08:19 | Siddi's D25; README's first-run steps, checked by Claude in a clean extraction of a pre-release zip (evidence 63) | `067d194b` … `b125ec63` |
+| 12-20 08:53–08:59 | Siddi's D26; a missing title or location deferred, test-first; 218 tests pass with both ssh-keygen builds; a second clean extraction (evidence 66) | `1c06048e` … `50c946b4` |
+| 12-20 09:09–09:11 | README: what `check` prints after the proposals expire; the clone uses the default branch | `8be86473`, `a6286ac0` |
+| 12-20 11:18–11:28 | Siddi's own clean-clone verification (STRANGER-RUN.md §2, evidence 67) | `d78f5e66`, `6ec9117e` |
+| 12-20 15:58–16:02 | the demo recording named by file, SHA-256 and link (D27) | `2705ca3f` |
+| 12-20 17:29–17:32 | a stranger's run of steps 1–9 on Windows with Python 3.12.10, from a zip of `2705ca3f` (times from his output; STRANGER-RUN.md §1, evidence 68) | recorded after the README change it led to |
 
 ## What did not run
 
-- No stranger has run this README yet (STRANGER-RUN.md is not written).
+- No stranger ran step 10, the live run. A stranger ran steps 1–9 on Windows; an attempt on macOS stopped, and the
+  quoted `ssh-keygen '-?'` has not been tried on a Mac (STRANGER-RUN.md §1).
 - A live `python -m js4 run` has not been run from a fresh clone; only the offline commands were.
 - The held-out set has not been run again, by Siddi's decision (D14).
 - Every review finding is fixed or documented (10b was fixed after Siddi's D24); see
