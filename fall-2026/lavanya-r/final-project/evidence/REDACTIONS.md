@@ -22,3 +22,5 @@ committed again. Nothing else in these files was changed. Occurrences replaced p
 - `evidence/test-runs/2026-12-19-file-listing-tests-before-code.txt`: username → USER (14)
 - `evidence/test-runs/2026-12-19-tests-after-recovery-and-d04-fix.txt`: username → USER (6)
 - `evidence/test-runs/2026-12-19-signal-additions-tests-before-code.txt`: username → USER (7)
+
+- 2026-12-20: Mac username replaced with `USER` in `evidence/test-runs/2026-12-20-seal-windows-test-before-fix.txt` and `evidence/test-runs/2026-12-20-tests-after-seal-windows-fix.txt` (Python traceback paths), by decision 6c.

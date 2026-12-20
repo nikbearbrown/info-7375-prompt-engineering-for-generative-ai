@@ -12,12 +12,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEAL = os.path.join(ROOT, "eval", "SEAL-heldout.txt")
 
 
+def to_key(rel):
+    """Seal keys always use forward slashes, so Windows paths match the seal file."""
+    return rel.replace("\\", "/")
+
+
 def files():
     found = [p for p in glob.glob(os.path.join(ROOT, "fixtures", "heldout", "**", "*"), recursive=True)
              if os.path.isfile(p) and "__pycache__" not in p]
     found.append(os.path.join(ROOT, "eval", "answer-key.json"))
     found.append(os.path.join(ROOT, "eval", "batches", "heldout.json"))
-    return sorted(os.path.relpath(p, ROOT) for p in found)
+    return sorted(to_key(os.path.relpath(p, ROOT)) for p in found)
 
 
 def digest(rel):

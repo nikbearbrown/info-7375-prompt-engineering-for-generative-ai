@@ -16,7 +16,8 @@ D05 = os.path.join(HERE, "out", "dev-2026-12-19-b", "d05-formatter", "receipts",
 
 
 def _output(path):
-    r = json.load(open(path))["receipt"]
+    with open(path) as f:
+        r = json.load(f)["receipt"]
     return r["stdout"] + "\n" + r["stderr"]
 
 
