@@ -1,6 +1,7 @@
 # Frictional
 
-Arundhati K · INFO 7375 · Final Project. Every entry in my own words, written on the day, with a commit hash.
+Arundhati K · INFO 7375 · Final Project. The experiences, decisions, and reflections in each entry are mine. I used ChatGPT for wording suggestions and help organizing some entries; I reviewed and finalized the text.
+*(Header sentence: my text, pasted verbatim by Claude Code 2026-12-19, replacing "Every entry in my own words, written on the day, with a commit hash.")*
 (Format: the course Frictional tool's `Label: value` lines.)
 
 ## Dated entry

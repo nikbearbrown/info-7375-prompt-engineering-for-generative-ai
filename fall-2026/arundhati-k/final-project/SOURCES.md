@@ -20,8 +20,9 @@
 * ChatGPT (OpenAI), December 2026:
    * `data-boundary.md`: used it to find the relevant Northeastern data-classification guidance and clarify the policy wording. I reviewed the source and made the data-classification decisions.
    * `action-surface-map.md`: used it to help organize my understanding of the tools, permissions, tests, and code locations into a table.
-   * `PREDICTIONS.md` and evaluation documents: discussed possible wording and structure. I selected the holdout companies, checked the SEC EDGAR references, recorded my predictions, and made the final evaluation decisions.
-   * `critique-2026-12-19.md` and sign-off documents: used it to discuss reviewer feedback and improve how I explained the findings. I checked the evidence and decided which findings I could verify and what I was comfortable signing off on.
+   * `PREDICTIONS.md` and evaluation documents other than `HOLDOUT.md`: used ChatGPT to discuss wording and structure. I recorded my own predictions, selected and labelled the holdout examples, and checked the SEC EDGAR references. ChatGPT did not help write `HOLDOUT.md` or `reference-sheet.csv`.
+   * `packet/audit-note.md` and sign-off documents: used ChatGPT to discuss reviewer findings, improve explanations, and review wording. I checked the evidence and made the final decisions.
+   * `FRICTIONAL.md`: used ChatGPT for wording suggestions and to organize reflections. I reviewed and finalized the entries.
    * Final reflections and packet documents: used it for wording suggestions and grammar improvements. I reviewed and finalized the content.
 * No other AI tools were used for my SEC EDGAR source checks, final holdout decisions, or final sign-off decisions.
 
