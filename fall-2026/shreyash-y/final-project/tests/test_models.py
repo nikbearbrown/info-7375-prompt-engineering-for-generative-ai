@@ -69,7 +69,11 @@ class LiveAndReplay(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = pathlib.Path(self.tmp.name)
         self.fake = base / "claude"
-        self.fake.write_text(FAKE_CLAUDE.format(python=sys.executable))
+        # The fake is a shell script that runs this Python on a separate file, so that a path
+        # with a space in it works (a "#!" line cannot hold one; fixed 2026-12-19)
+        script = base / "fake_claude.py"
+        script.write_text(FAKE_CLAUDE.format(python=sys.executable))
+        self.fake.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{script}" "$@"\n')
         self.fake.chmod(self.fake.stat().st_mode | stat.S_IEXEC)
         self.records = base / "model"
 

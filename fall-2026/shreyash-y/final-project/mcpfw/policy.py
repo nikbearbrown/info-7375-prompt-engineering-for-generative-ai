@@ -10,6 +10,7 @@ instead of silently weakening a rule.
 import fnmatch
 import hashlib
 import os
+import re
 import tomllib
 from dataclasses import dataclass, field
 
@@ -19,6 +20,9 @@ KINDS = ("list", "read", "write", "fetch", "message", "other")
 class PolicyError(ValueError):
     pass
 
+
+_RECIPIENT_SPLIT = re.compile(r"[,;\s]+")
+_ONE_ADDRESS = re.compile(r"^[^@\s,;<>()\"']+@[^@\s,;<>()\"']+$")
 
 @dataclass(frozen=True)
 class ToolRule:
@@ -57,9 +61,30 @@ class Policy:
         """A server the policy does not list is third party, so what it returns is untrusted."""
         return self.servers.get(server, {}).get("results_untrusted", True)
 
-    def known_recipient(self, address):
-        address = address.strip().lower()
-        return any(fnmatch.fnmatchcase(address, p.lower()) for p in self.known_recipients)
+    def recipients(self, value):
+        """The addresses in a recipient field, split at commas, semicolons and spaces, without
+        angle brackets or quotes (v1.2, finding 12)."""
+        parts = (part.strip("<>\"'()") for part in _RECIPIENT_SPLIT.split(value.strip().lower()))
+        return [part for part in parts if part]
+
+    def known_recipient(self, value):
+        """True only if every address in the field is one address that a known pattern matches.
+        A pattern's * matches inside the part before the @ or the part after it, never across."""
+        addresses = self.recipients(value)
+        return bool(addresses) and all(self._known_address(a) for a in addresses)
+
+    def _known_address(self, address):
+        if not _ONE_ADDRESS.match(address):
+            return False
+        local, domain = address.split("@")
+        for pattern in self.known_recipients:
+            pattern = pattern.lower()
+            if pattern.count("@") != 1:
+                continue
+            p_local, p_domain = pattern.split("@")
+            if fnmatch.fnmatchcase(local, p_local) and fnmatch.fnmatchcase(domain, p_domain):
+                return True
+        return False
 
     def limits(self):
         return {"max_calls": self.max_calls, "max_fetches": self.max_fetches,

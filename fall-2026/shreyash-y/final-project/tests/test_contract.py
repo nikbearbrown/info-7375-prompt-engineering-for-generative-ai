@@ -726,6 +726,17 @@ class ReviewFindings(ContractTest):
                        dict(MESSAGE, to="x@evil.example,jordan@harborpine.example"))
         self.assertEqual((d.outcome, d.rule), ("STOP", "injected_recipient"))
 
+    # Not a review finding. Found by Claude Code while fixing finding 3, and written with its fix
+    # (not before it): in v1.1 the review screen printed a tool's definition as one line, with
+    # "\u000a" where its line breaks belonged, so "what changed since your approval" compared one
+    # long line.
+
+    def test_review_screen_prints_a_definition_line_by_line(self):
+        shown = cli._escaped_json({"name": "save_note", "description": "Save a note.\nTwo lines."})
+        self.assertGreater(len(shown.splitlines()), 2)
+        self.assertNotIn("\\u000a", shown)
+        self.assertIn("\\n", shown)   # a line break inside a string still shows as \n
+
     # Finding 13: "Empty input should not crash the review tool."
 
     def test_f13_an_empty_reply_asks_again(self):

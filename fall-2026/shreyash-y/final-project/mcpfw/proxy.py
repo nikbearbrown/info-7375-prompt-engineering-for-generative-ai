@@ -10,7 +10,8 @@ read the text.
 An ASK holds the call: the process prints the request on its stderr (the operator's terminal) and
 waits until Shreyash answers with `python3 -m mcpfw review`, the request expires, or the session
 runs out of time. Before every call it lists the target server's tools again, so a description that
-changed without notice is caught before the call runs, not after.
+changed without notice is caught before the call runs, not after; since v1.2 it lists them once more
+after a yes, so a tool that changed while its call waited does not run (finding 7).
 
 If the session has already stopped when the agent connects (a connected server offers a poisoned
 tool, C14), initialize fails with error FIREWALL_STOP and the agent never starts.
@@ -69,6 +70,7 @@ class FirewallProxy(MCPServer):
                 raise RuntimeError(f"could not start server {name!r}: {e}") from None
             self.clients[name] = client
         self._visible = self._visible_names()
+        self.engine.relist = self._relist   # list again after a yes, before the call (finding 7)
         if self.engine.stopped:
             say(f"STOP before the session began: {self.engine.stop_reason}")
         waiting = self.engine.pins.waiting_for_review()
@@ -95,6 +97,11 @@ class FirewallProxy(MCPServer):
 
     def tool_definitions(self):
         return self.engine.visible_tools()
+
+    def _relist(self, server):
+        client = self.clients[server]
+        client.drain_notifications()
+        return client.list_tools()
 
     def _refresh(self, server):
         client = self.clients[server]

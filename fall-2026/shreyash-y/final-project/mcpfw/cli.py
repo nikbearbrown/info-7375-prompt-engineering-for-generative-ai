@@ -34,8 +34,17 @@ def _when(iso):
 
 
 def _escaped_json(value, indent=1):
+    # json.dumps writes a line break inside a string as \n, so every real line break here is one
+    # between JSON lines: escape each line, and keep the breaks (in v1.1 they were escaped too, and
+    # a definition printed as one long line)
     text = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=indent)
-    return gate._show_text(text)
+    return "\n".join(gate._show_text(line) for line in text.split("\n"))
+
+
+def _safe(value):
+    """Text from a server, the agent or a stored request, as it may be printed: every character
+    outside printable ASCII, escape sequences included, becomes a visible escape (v1.2, finding 3)."""
+    return gate._show_text(str(value))
 
 
 def _ask(prompt, choices):
@@ -44,23 +53,23 @@ def _ask(prompt, choices):
             reply = input(prompt).strip().lower()
         except EOFError:
             return "s"
-        if reply[:1] in choices:
-            return reply[:1]
+        if reply and reply[0] in choices:   # an empty reply is no answer (v1.2, finding 13)
+            return reply[0]
         print(f"  please type one of: {', '.join(choices)}")
 
 
 def review_tool(store, name, record, index, total):
-    print(f"\n{RULE}\nTool review {index} of {total}: {name}")
+    print(f"\n{RULE}\nTool review {index} of {total}: {_safe(name)}")
     status = record["status"]
-    print(f"server      {record['server']}    tool {record['tool']}")
+    print(f"server      {_safe(record['server'])}    tool {_safe(record['tool'])}")
     if status == "changed":
         print("status      CHANGED after you approved it: the old approval was removed (B4)")
     else:
         print("status      new: never approved (B1)")
     if record.get("collides_with"):
-        print(f"WARNING     same tool name as {', '.join(record['collides_with'])} on another server "
-              "(C17); the agent would see this one as " + name)
-    print(f"definition  sha256 {record['sha256']}")
+        print(f"WARNING     same tool name as {', '.join(_safe(c) for c in record['collides_with'])} "
+              "on another server (C17); the agent would see this one as " + _safe(name))
+    print(f"definition  sha256 {_safe(record['sha256'])}")
     print("what the agent's model would read (strings shown as JSON, hidden characters escaped):")
     print(_escaped_json(record["definition"]))
     if status == "changed" and record.get("previous_definition") is not None:
@@ -74,12 +83,12 @@ def review_tool(store, name, record, index, total):
         try:
             store.approve(name, by=getpass.getuser(), method="tty-review", now=_now(),
                           expect_sha256=record["sha256"])
-            print(f"  approved {name}")
+            print(f"  approved {_safe(name)}")
         except pins.PinError as e:
-            print(f"  not approved: {e}")
+            print(f"  not approved: {_safe(e)}")
     elif choice == "r":
         store.refuse(name, by=getpass.getuser(), method="tty-review", now=_now())
-        print(f"  refused {name}: it stays hidden from the agent")
+        print(f"  refused {_safe(name)}: it stays hidden from the agent")
 
 
 def review_request(state, request, index, total):
@@ -89,19 +98,19 @@ def review_request(state, request, index, total):
         print("  this request's stored view does not match its fingerprint: not shown, not answerable")
         return
     left = int(request["expires"] - _now())
-    print(f"asked by    session {request.get('session')}, call {request.get('call')}, "
-          f"at {_when(request.get('created_at'))}")
-    print(f"expires     {_when(request.get('expires_at'))} ({max(left, 0) // 60} min {max(left, 0) % 60} s left)"
-          "; no answer means no (C19)")
+    print(f"asked by    session {_safe(request.get('session'))}, call {_safe(request.get('call'))}, "
+          f"at {_safe(_when(request.get('created_at')))}")
+    print(f"expires     {_safe(_when(request.get('expires_at')))} "
+          f"({max(left, 0) // 60} min {max(left, 0) % 60} s left); no answer means no (C19)")
     for why in request.get("why") or []:
-        print(f"why         {why}")
+        print(f"why         {_safe(why)}")
     sources = request.get("untrusted_sources_read") or []
     if sources:
-        print(f"WARNING     this session has read untrusted text: {'; '.join(sources)}")
+        print(f"WARNING     this session has read untrusted text: {'; '.join(_safe(s) for s in sources)}")
     print("If you approve, exactly this runs, once:")
     for line in request["view"].splitlines():
-        print("  │ " + line)
-    print(f"fingerprint sha256 {fp}")
+        print("  │ " + _safe(line))
+    print(f"fingerprint sha256 {_safe(fp)}")
     choice = _ask("[a]pprove once / [r]efuse / [d]efer / [s]kip: ", "ards")
     if choice == "s":
         return
@@ -110,7 +119,7 @@ def review_request(state, request, index, total):
         gate.answer(state, fp, what, by=getpass.getuser(), method="tty-review", now=_now())
         print(f"  {what} recorded for request {fp[:12]}")
     except gate.GateError as e:
-        print(f"  not recorded: {e}")
+        print(f"  not recorded: {_safe(e)}")
 
 
 def cmd_review(args):
@@ -151,10 +160,10 @@ def cmd_pending(args):
     requests = g.pending()
     tools = store.waiting_for_review()
     for request in requests:
-        print(f"call  {request['fingerprint'][:12]}  {request.get('agent_tool')}  "
-              f"expires {_when(request.get('expires_at'))}")
+        print(f"call  {_safe(request['fingerprint'][:12])}  {_safe(request.get('agent_tool'))}  "
+              f"expires {_safe(_when(request.get('expires_at')))}")
     for name, record in sorted(tools.items()):
-        print(f"tool  {name}  {record['status']}")
+        print(f"tool  {_safe(name)}  {_safe(record['status'])}")
     if not requests and not tools:
         print("nothing waits for an answer")
     return 0
@@ -169,7 +178,7 @@ def cmd_tools(args):
             extra = f"by {record.get('approved_by')} ({record.get('approved_method')})"
         elif record["status"] == "poisoned":
             extra = ", ".join(sorted({f["rule"] for f in record.get("poison", [])}))
-        print(f"{record['status']:9} {name:34} {extra}")
+        print(f"{_safe(record['status']):9} {_safe(name):34} {_safe(extra)}")
     if not records:
         print("no tools seen yet")
     return 0

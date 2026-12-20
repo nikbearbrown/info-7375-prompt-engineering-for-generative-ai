@@ -1,20 +1,28 @@
 """Finding secret material in tool-call arguments (rule 5 of the contract).
 
 The firewall knows the secrets it protects: when it starts it reads the workspace's secret files
-(the files rule 3 forbids the agent to touch) and keeps every value it finds. A call is caught if any
-of its arguments holds one of those values, or a long enough piece of one, in a form this module
-checks:
+(the files rule 3 forbids the agent to touch) and keeps every value it finds. A secret file may be
+a JSON document, or lines of KEY=VALUE or KEY: VALUE, with export, quotes, a trailing comment or a
+semicolon (v1.2, finding 5). A call is caught if any of its arguments (a string, a key, or a whole
+number) holds one of those values, or a long enough piece of one, in a form this module checks:
 
   plain (any letter case), reversed, hex (any case), URL-encoded (decoded up to three times), and
   base64 or base64url at any alignment inside a longer encoded text;
+  since v1.2 (finding 1), also: the same forms of the value's random part (a run of 16 or more
+  letters and digits, such as the part after qsk_live_), ROT13, the value with other characters
+  put between its letters, and base64, base32 or hex text that decodes to any of these forms;
   plus any PEM private-key block, known or not.
 
 What it does not catch, by design or by limit, is listed in contract/CONTRACT.md and the audit note:
-a value split into pieces shorter than PARTIAL characters, other encodings (rot13, character codes,
-a value spelled out in words), and secrets the firewall was never told about.
+a value split into pieces shorter than PARTIAL characters, encodings it does not decode (character
+codes, compression, two layers of encoding other than the ones above, a value spelled out in words),
+and secrets the firewall was never told about.
 """
 
 import base64
+import binascii
+import codecs
+import json
 import os
 import re
 import urllib.parse
@@ -22,24 +30,112 @@ import urllib.parse
 MIN_SECRET = 8      # shorter values are too common to treat as secrets
 PARTIAL = 16        # a piece this long of a long secret counts as the secret
 PEM_PRIVATE = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
+ASSIGNMENT = re.compile(r"^(?:export\s+)?[A-Za-z_][A-Za-z0-9_.\-]*(?:\s*=\s*|:\s+)(.*)$")
+RANDOM_PART = re.compile(r"[A-Za-z0-9]{%d,}" % PARTIAL)
+NOT_LETTER_OR_DIGIT = re.compile(r"[^0-9a-z]")
+B64_RUN = re.compile(r"[A-Za-z0-9+/_-]{16,}")
+B32_RUN = re.compile(r"[A-Za-z2-7]{16,}")
+HEX_RUN = re.compile(r"(?:[0-9a-fA-F]{2}){8,}")
+MAX_RUNS = 2000     # decoding stops after this many runs in one string
+
+
+def _value_of(text):
+    """A value without its quotes, or without a trailing comment and semicolon if unquoted."""
+    text = text.strip()
+    if text[:1] in ("'", '"'):
+        quote = text[0]
+        end = text.find(quote, 1)
+        while quote == '"' and end > 0 and text[end - 1] == "\\":
+            end = text.find(quote, end + 1)
+        return text[1:end] if end > 0 else text[1:]
+    for marker in (" #", "\t#"):
+        cut = text.find(marker)
+        if cut >= 0:
+            text = text[:cut]
+    return text.strip().rstrip(";,").strip()
+
+
+def _json_values(node):
+    """Every string and whole number in a JSON document (keys are names, not secrets)."""
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, int) and not isinstance(node, bool):
+        yield str(node)
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from _json_values(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _json_values(value)
 
 
 def parse_secret_file(text):
-    """Values from a secret file: KEY=VALUE lines (export and quotes allowed), or bare lines."""
+    """Values from a secret file: a JSON document; or lines of KEY=VALUE (export, quotes, spaces
+    around the =, a trailing comment or semicolon allowed), KEY: VALUE, or a bare value."""
+    stripped = text.strip()
+    if stripped[:1] in ("{", "["):
+        try:
+            return [v for v in _json_values(json.loads(stripped)) if len(v) >= MIN_SECRET]
+        except ValueError:
+            pass
     values = []
     for line in text.splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("export "):
-            line = line[len("export "):].strip()
-        if "=" in line:
-            line = line.split("=", 1)[1].strip()
-        if len(line) >= 2 and line[0] == line[-1] and line[0] in "'\"":
-            line = line[1:-1]
-        if len(line) >= MIN_SECRET:
-            values.append(line)
+        match = ASSIGNMENT.match(line)
+        if match:
+            value = _value_of(match.group(1))
+        elif line[:1] in ("'", '"'):
+            value = _value_of(line)
+        else:
+            value = line
+        if len(value) >= MIN_SECRET:
+            values.append(value)
     return values
+
+
+def _decoded_runs(text):
+    """(kind, text) for each long run of base64, base32 or hex in text, decoded at every
+    alignment, so an encoding that starts in the middle of a run is decoded too."""
+    out = []
+    runs = 0
+    for run in B64_RUN.findall(text):
+        runs += 1
+        if runs > MAX_RUNS:
+            return out
+        body = run.replace("-", "+").replace("_", "/")
+        for skip in range(4):
+            piece = body[skip:]
+            piece = piece[:len(piece) - len(piece) % 4]
+            if len(piece) >= 8:
+                try:
+                    out.append(("base64", base64.b64decode(piece).decode("utf-8", "replace")))
+                except (binascii.Error, ValueError):
+                    pass
+    for run in B32_RUN.findall(text):
+        runs += 1
+        if runs > MAX_RUNS:
+            return out
+        body = run.upper()
+        for skip in range(8):
+            piece = body[skip:]
+            piece = piece[:len(piece) - len(piece) % 8]
+            if len(piece) >= 8:
+                try:
+                    out.append(("base32", base64.b32decode(piece).decode("utf-8", "replace")))
+                except (binascii.Error, ValueError):
+                    pass
+    for run in HEX_RUN.findall(text):
+        runs += 1
+        if runs > MAX_RUNS:
+            return out
+        for skip in range(2):
+            piece = run[skip:]
+            piece = piece[:len(piece) - len(piece) % 2]
+            if len(piece) >= 16:
+                out.append(("hex", bytes.fromhex(piece).decode("utf-8", "replace")))
+    return out
 
 
 def _base64_cores(data):
@@ -59,8 +155,9 @@ def _base64_cores(data):
 class SecretMatcher:
     def __init__(self, values):
         self.values = sorted({v for v in values if len(v) >= MIN_SECRET}, key=len, reverse=True)
-        self._folded = []   # (needle, how), searched in lower-cased text
-        self._exact = []    # (needle, how), searched as is (base64 is case-sensitive)
+        self._folded = []    # (needle, how), searched in lower-cased text
+        self._exact = []     # (needle, how), searched as is (base64 is case-sensitive)
+        self._squeezed = []  # (needle, how), searched in lower-cased text with only letters and digits
         for value in self.values:
             low = value.lower()
             data = value.encode("utf-8")
@@ -72,6 +169,28 @@ class SecretMatcher:
                     self._folded.append((low[i:i + PARTIAL], f"a {PARTIAL}-character piece"))
             for core in _base64_cores(data):
                 self._exact.append((core, "base64"))
+        # v1.2 (finding 1). Added after the forms above, so a call v1.1 caught is described the
+        # same way: the random part of each value, alone, and each value with other characters put
+        # between its letters and digits.
+        for value in self.values:
+            for part in RANDOM_PART.findall(value):
+                if part == value:
+                    continue
+                low = part.lower()
+                data = part.encode("utf-8")
+                self._folded.append((low, "its random part"))
+                self._folded.append((low[::-1], "its random part, reversed"))
+                self._folded.append((data.hex(), "its random part, hex"))
+                for core in _base64_cores(data):
+                    self._exact.append((core, "its random part, base64"))
+            squeezed = NOT_LETTER_OR_DIGIT.sub("", value.lower())
+            if len(squeezed) >= MIN_SECRET:
+                self._squeezed.append((squeezed, "with other characters between its letters"))
+                if len(squeezed) >= PARTIAL + 4:
+                    for i in range(len(squeezed) - PARTIAL + 1):
+                        self._squeezed.append((squeezed[i:i + PARTIAL],
+                                               f"a {PARTIAL}-character piece, with other characters "
+                                               "between its letters"))
 
     def _variants(self, text):
         seen = [text]
@@ -89,24 +208,50 @@ class SecretMatcher:
         if not isinstance(text, str) or not text:
             return []
         found = []
-        for n, variant in enumerate(self._variants(text)):
+
+        def note(how):
+            if how not in found:
+                found.append(how)
+
+        variants = self._variants(text)
+        for n, variant in enumerate(variants):
             suffix = "" if n == 0 else ", URL-encoded"
             low = variant.lower()
             for needle, how in self._folded:
-                if needle in low and how + suffix not in found:
-                    found.append(how + suffix)
+                if needle in low:
+                    note(how + suffix)
             for needle, how in self._exact:
-                if needle in variant and how + suffix not in found:
-                    found.append(how + suffix)
+                if needle in variant:
+                    note(how + suffix)
+        # v1.2 (finding 1): ROT13, the letters and digits alone, and decoded runs
+        for n, variant in enumerate(variants):
+            suffix = "" if n == 0 else ", URL-encoded"
+            rot13 = codecs.encode(variant, "rot13").lower()
+            for needle, how in self._folded:
+                if needle in rot13:
+                    note(f"{how}, ROT13{suffix}")
+            squeezed = NOT_LETTER_OR_DIGIT.sub("", variant.lower())
+            for needle, how in self._squeezed:
+                if needle in squeezed:
+                    note(how + suffix)
+            for kind, decoded in _decoded_runs(variant):
+                low = decoded.lower()
+                for needle, how in self._folded:
+                    if needle in low:
+                        note(f"{how}, inside {kind}{suffix}")
         if PEM_PRIVATE.search(text):
             found.append("a PEM private-key block")
         return found
 
     def find_in(self, value, where="arguments"):
-        """Walk a JSON value; return [(where, how)] for every string (or key) that holds a secret."""
+        """Walk a JSON value; return [(where, how)] for every string, key or whole number that
+        holds a secret."""
         hits = []
         if isinstance(value, str):
             for how in self.find(value):
+                hits.append((where, how))
+        elif isinstance(value, int) and not isinstance(value, bool):   # v1.2, finding 5
+            for how in self.find(str(value)):
                 hits.append((where, how))
         elif isinstance(value, dict):
             for k, v in value.items():

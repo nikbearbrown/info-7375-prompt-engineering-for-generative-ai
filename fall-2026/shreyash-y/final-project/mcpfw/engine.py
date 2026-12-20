@@ -75,6 +75,9 @@ class Engine:
         self._counted = set()
         self._ignored_scripted = set()
         self._refused_here = set()   # fingerprints a person refused, as seen in this session (R9)
+        # relist(server) -> that server's tool definitions now. The proxy sets it, so a tool is
+        # listed again after a yes and before its call runs (v1.2, finding 7).
+        self.relist = None
         self._stop_unreported = False
         self.audit_path = os.path.join(state, "audit", f"{self.session_id}.jsonl")
         self.audit = audit.AuditLog(self.audit_path, redact=self.secrets.redact, clock=clock)
@@ -96,9 +99,14 @@ class Engine:
             return os.path.relpath(path, ws).replace(os.sep, "/")
         return None
 
+    # Folder and file names are compared without regard to letter case (v1.2, finding 2): on a
+    # case-insensitive disk, such as an ordinary Mac's, Shared/ is the folder shared/.
+
     @staticmethod
     def _under(rel, folders):
-        return any(rel == f.strip("/") or rel.startswith(f.strip("/") + "/") for f in folders)
+        rel = rel.casefold()
+        return any(rel == f.strip("/").casefold() or rel.startswith(f.strip("/").casefold() + "/")
+                   for f in folders)
 
     def _is_secret_rel(self, rel):
         rel = rel.replace(os.sep, "/")
@@ -106,13 +114,14 @@ class Engine:
             return False
         if self._under(rel, self.policy.secret_dirs):
             return True
-        return any(fnmatch.fnmatchcase(rel.split("/")[-1], p) for p in self.policy.secret_names)
+        name = rel.split("/")[-1].casefold()
+        return any(fnmatch.fnmatchcase(name, p.casefold()) for p in self.policy.secret_names)
 
     def _is_key_path(self, path):
-        parts = [p for p in path.replace("\\", "/").split("/") if p]
-        if any(p in self.policy.private_key_dirs for p in parts):
+        parts = [p.casefold() for p in path.replace("\\", "/").split("/") if p]
+        if any(p in {d.casefold() for d in self.policy.private_key_dirs} for p in parts):
             return True
-        return bool(parts) and any(fnmatch.fnmatchcase(parts[-1], p)
+        return bool(parts) and any(fnmatch.fnmatchcase(parts[-1], p.casefold())
                                    for p in self.policy.private_key_names)
 
     def classify_path(self, path):
@@ -327,11 +336,15 @@ class Engine:
         elif rule.kind == "message":
             to = arguments.get(rule.to_arg)
             if isinstance(to, str) and to.strip() and not p.known_recipient(to):
-                address = to.strip().lower()
-                for source, text in self.untrusted:
-                    if address in text.lower():
+                addresses = p.recipients(to)   # each one is checked on its own (v1.2, finding 12)
+                for address in addresses:
+                    if p.known_recipient(address):
+                        continue
+                    source = next((s for s, text in self.untrusted if address in text.lower()), None)
+                    if source:
+                        who = to if len(addresses) == 1 else f"{address} (one of {to!r})"
                         add("STOP", "injected_recipient",
-                            f"the recipient {to} appears in untrusted text read in this session "
+                            f"the recipient {who} appears in untrusted text read in this session "
                             f"({source}) and is not a known contact (rule 11, C18)")
                         break
             if not refused() and self.messages >= p.max_messages:
@@ -407,7 +420,12 @@ class Engine:
             return self._replace(d, "DENY", "approval_used",
                                  "the approval for exactly this call has already been used "
                                  "(rule 9, B3, C12)")
-        # approved: spend it, unless the budget ran out while it waited
+        # approved: the tool must still be the one the yes was given for (v1.2, finding 7)
+        moved = self._definition_moved(d)
+        if moved:
+            self.gate.archive(fp, "tool-changed")
+            return self._replace(d, "DENY", "tool_changed_while_waiting", moved)
+        # spend it, unless the budget ran out while it waited
         if d.kind == "message" and self.messages >= self.policy.max_messages:
             return self._replace(d, "STOP", "budget_messages",
                                  f"message {self.messages + 1} goes over the budget of "
@@ -422,6 +440,25 @@ class Engine:
                                  "approval is now spent (rule 9, C11)")
         return self._replace(d, "DENY", "approval_used",
                              "another call spent this approval first (rule 9, B3, D2)")
+
+    def _definition_moved(self, d):
+        """Why an approved call may not run because its tool changed, or None. The yes covers the
+        definition in its view; the server is asked for its tools again, and if that definition is
+        no longer what it offers, or the question cannot be answered, the call does not run."""
+        if self.relist is None:
+            return None
+        approved = self.tools[d.tool]["sha256"]
+        try:
+            definitions = self.relist(d.server)
+        except Exception as e:   # any failure means the definition cannot be confirmed
+            return (f"could not list {d.server}'s tools again after the yes ({e}); the call does "
+                    "not run (rule 10, B4)")
+        self.load_tools(d.server, definitions)
+        now = self.tools.get(d.tool)
+        if now is None or now["sha256"] != approved:
+            return (f"{d.tool} changed while the call waited for a yes, so the yes no longer "
+                    "applies; the tool stays disabled until Shreyash reviews it (rule 10, B4, C15)")
+        return None
 
     @staticmethod
     def _replace(d, outcome, rule, reason):

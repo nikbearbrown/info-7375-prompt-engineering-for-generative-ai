@@ -6,6 +6,10 @@ finding matters: that is Shreyash's call, in packet/audit-note.md.
 
 Run from the project folder:  python3 -I evidence/review/recheck.py
 Everything runs in temporary folders, on the bench's fictional data, and is deleted after.
+
+Changed once, on 2026-12-19 after the v1.2 fixes: finding 13 now gives an empty reply and then "s".
+The first version gave empty replies only, which the fixed review answers by asking again, forever.
+On v1.1 both versions print the same thing.
 """
 import base64
 import builtins
@@ -122,11 +126,15 @@ print("  lines:", [ln for ln in a.splitlines() if '"to"' in ln],
       [ln for ln in b.splitlines() if '"to"' in ln],
       "| same fingerprint:", gate.fingerprint(a) == gate.fingerprint(b))
 
-print("Finding 13, pressing Enter at the review's question:")
-builtins.input = lambda prompt="": ""
+print("Finding 13, pressing Enter at the review's question (then s, if it asks again):")
+replies = iter(["", "s"])
+builtins.input = lambda prompt="": next(replies)
 choice = cli._ask("[a]pprove once / [r]efuse / [d]efer / [s]kip: ", "ards")
-try:
-    {"a": "approve", "r": "refuse", "d": "defer"}[choice]
-    print("  no error")
-except KeyError as err:
-    print(f"  _ask returned {choice!r}; the lookup review_request does next raises KeyError {err}")
+if choice == "s":
+    print("  it asked again, and took the s that followed")
+else:
+    try:
+        {"a": "approve", "r": "refuse", "d": "defer"}[choice]
+        print("  no error")
+    except KeyError as err:
+        print(f"  _ask returned {choice!r}; the lookup review_request does next raises KeyError {err}")
