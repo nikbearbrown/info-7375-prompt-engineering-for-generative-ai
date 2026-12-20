@@ -24,6 +24,25 @@ Evidence, commit, and next step: The work from this date was later included in c
 
 ## Dated entry
 
+*My entry, sent in chat 2026-12-19 ~17:45 EST and pasted verbatim by Claude Code (format-only sample for an invented
+library agent; Claude listed facts from our 12-18 conversation).*
+
+Date (mark retrospective entries): 2026-12-18 (retrospective, written 2026-12-19)
+
+What I tried and expected: I restarted working on my final project and reviewed the remaining requirements. I wanted to make sure I addressed the earlier feedback before submitting. I also checked whether the stranger run was compulsory and learned that I needed someone outside my own development work to test the project.
+
+What happened / what I found difficult or checked: A classmate from INFO 7375 agreed to do the independent run. I needed to understand exactly what they were expected to do, so I asked for the commands and steps they would follow. Since everyone was using a Mac, I also wanted to make sure the project would work with the older Python version available on macOS. I clarified that the independent run should happen only after I had pushed the complete project, rather than using my local folder.
+
+What I did next: I reviewed the remaining steps, prepared the stranger-run instructions, and checked compatibility with Python 3.9.6. I kept the actual independent run for after the complete project was pushed.
+
+What Claude or another person contributed: Claude helped prepare the stranger-run command summary and check compatibility with Python 3.9.6. My classmate agreed to perform the independent run. The decision to wait until the complete project was pushed before asking them to run it was mine.
+
+What I understand now / still do not understand: I understand that an independent run should test the pushed project rather than my local working copy. I was still working out how to make the instructions simple enough for someone who had not worked on the project.
+
+Evidence, commit, and next step: No commit was made on December 18. `STRANGER-RUN.md` was included later in commit `f7e979c2` on December 19. Next: push the complete project and arrange the independent run.
+
+## Dated entry
+
 *My entry, sent in chat 2026-12-19 ~17:10 EST and pasted verbatim by Claude Code (Claude gave a format-only sample for an
 invented library agent; no wording from it).*
 
