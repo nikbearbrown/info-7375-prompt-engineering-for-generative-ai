@@ -57,7 +57,7 @@ The ten Chapter 15 documents are in [packet/](packet/README.md): brief, data bou
 
 ## Demo
 
-A demo of 5 minutes or less, narrated by me, is submitted on Canvas: `SourceCheck.mp4` (4:59.8), SHA-256 `a9db07648d2d1cd1054825e53ab0aadda69c6522a3f57a601681f72ca78c11d3`. It is not on GitHub. How it was made is in [packet/artifact.md](packet/artifact.md).
+A demo of 5 minutes or less, narrated by me, is submitted on Canvas and shared on [Google Drive](https://drive.google.com/drive/folders/149OaaSblI59XMhU6g0gRNxlvA2C7jyj0?usp=sharing): `SourceCheck.mp4` (4:59.8), SHA-256 `a9db07648d2d1cd1054825e53ab0aadda69c6522a3f57a601681f72ca78c11d3`. It is not on GitHub. How it was made is in [packet/artifact.md](packet/artifact.md).
 
 ## Install
 
