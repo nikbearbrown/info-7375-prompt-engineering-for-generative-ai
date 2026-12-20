@@ -9,7 +9,7 @@ Varnika and not by a stranger.*
 myself": nobody who did not help build it was available before the deadline. The brief allows this case: "If you cannot
 find anyone, say so and describe how you tested from a clean clone yourself."
 
-What follows is the clean-clone test. **Claude Code ran it, not Varnika.** Claude Code wrote the README, so this test
+What follows is the clean-clone test: seven runs. **Claude Code ran them, not Varnika.** Claude Code wrote the README, so this test
 shows that the commands work. It cannot show whether a person who has never seen the project can follow the README.
 That is the part a stranger would have tested. Varnika's own run is the last section, and it is still empty.
 
@@ -26,6 +26,8 @@ CLI on the PATH. The commands were the README's, copied as written, run from `fi
 | 3 | 15:25 | **the folder alone**, as the Canvas zip will hold it (`git archive` of `final-project/` only, no sibling assignments), Python 3.9.6 | everything ran; the claims check also found the 3 links that leave the folder missing | [3-folder-alone-ac93bc87-py3.9.txt](evidence/stranger-run/3-folder-alone-ac93bc87-py3.9.txt) |
 | 4 | 15:26–15:27 | the clone of run 2, **Python 3.12.14** (Homebrew) | **2 of 156 tests errored** (a different two): `OSError: [Errno 9] Bad file descriptor` in `agent/tools.py` | [4-clone-ac93bc87-py3.12.txt](evidence/stranger-run/4-clone-ac93bc87-py3.12.txt) |
 | 5 | 15:30–15:31 | a new clone of commit `4d36b209` (after the changes below), Python 3.9.6 and then 3.12.14 | on both: 158 tests OK; the same controlled-failure outcome; the same evaluation; claims 13 of 14 (C14 as in run 2); `check_run` SUPPORTED; **`git status` empty after each** | [5-clone-4d36b209-py3.9-and-3.12.txt](evidence/stranger-run/5-clone-4d36b209-py3.9-and-3.12.txt) |
+| 6 | 15:32 | the three proxy cases, in the clone of run 5 | see change 2 below | [6-proxy-cases-4d36b209-py3.9.txt](evidence/stranger-run/6-proxy-cases-4d36b209-py3.9.txt) |
+| 7 | 15:56–15:57 | **the final code** (later commits change only Markdown files): a new clone of commit `58974e6f` (after the review fixes), Python 3.9.6 and 3.12.14; then the folder alone (`git archive`), Python 3.9.6 | on all three: **166 tests OK**; the controlled failure's outcome as its README states (step 2 now fails T3 and T6); the evaluation; **claims 16 of 16**; `check_run` SUPPORTED; `gate status`; `trail`: nothing to audit. **`git status` empty** after each clone run. Alone, the 3 outside links do not resolve, as expected | [7-clone-58974e6f-py3.9-and-3.12-and-folder-alone.txt](evidence/stranger-run/7-clone-58974e6f-py3.9-and-3.12-and-folder-alone.txt) |
 
 ## Where it got stuck, and what changed
 
@@ -52,12 +54,12 @@ CLI on the PATH. The commands were the README's, copied as written, run from `fi
 
 ## What this does not show
 
-- **A person following the README.** All five runs were made by the agent that wrote it.
+- **A person following the README.** Every run was made by the agent that wrote it.
 - **Another machine.** One Mac, one user account. Not tested: Linux, Windows, an Intel Mac, any Python other than
   3.9.6 and 3.12.14.
 - **The clone URL in the README.** The runs cloned the local repository. The GitHub clone can only be tried after
   Varnika pushes.
-- **The live commands.** Runs 1–5 made no fetch, no `decide` and no `apply`. The live fetch of the day was the
+- **The live commands.** Runs 1–7 made no fetch, no `decide` and no `apply`. The live fetch of the day was the
   one at 15:04, run by Claude Code; Varnika did not watch it ([packet/07-evidence.md](packet/07-evidence.md), C).
 
 ## Varnika's own clean-clone run

@@ -65,7 +65,8 @@ otherwise two of JS2's tests, which talk to a small local server, fail ([STRANGE
 | 15:09 | evaluation | see below | [eval/RESULTS.md](eval/RESULTS.md) |
 | 15:15 | `decide` and `apply`, the plain commands, from Claude Code's shell | both refused (A1; A1b, A1a, A2); nothing written. This shows the commands refuse a shell with no terminal, not that the agent cannot get past the gate (review finding 2) | [evidence/](evidence/claude-shell-cli-decide-apply-refused.txt) |
 | 15:22–15:32 | clean-clone runs in place of a stranger (Python 3.9.6 and 3.12.14; the folder alone) | found a Python 3.12 bug in the fetch tool, fixed test first; 158 tests OK on both; `git status` clean | [STRANGER-RUN.md](STRANGER-RUN.md), `b0d43d04`, `4d36b209`; [FINDINGS F9](FINDINGS.md) |
-| 15:35 | predictions committed, then one read-only Claude review of that commit | see the audit note | `3345fb40`, [review/](review/), [packet/09-audit-note.md](packet/09-audit-note.md) |
+| 15:35–15:44 | predictions committed, then one read-only Claude review of that commit | 10 findings, saved unedited | `3345fb40`, `46dc78b4`, [review/](review/HOW.md) |
+| 15:45–15:57 | the findings judged (all 10 genuine, by Claude Code); 4 fixed in code, tests first; the claims of the rest corrected; a last clean-clone run | 166 tests on 3.9.6 and 3.12.14; claims 16 of 16; `git status` clean | [review/JUDGMENTS.md](review/JUDGMENTS.md), `2cd2610d`, `ba59064d`, `8cdf58f3`; [STRANGER-RUN.md](STRANGER-RUN.md) run 7 |
 
 **Evaluation (pass lines fixed before tuning, [eval/PLAN.md](eval/PLAN.md)):** H1 on the held-out set **not tested**
 (no item of those kinds was drawn) · H2 held-out passes but **cannot fail** (1 FIT, kept; it is in the queue, not today's batch) · **9 of the 11 held-out postings were already in an earlier fetch** ([eval/PLAN.md](eval/PLAN.md), Amendment 3; claim C16) · supplementary (not held out) H1 pass, H2 pass

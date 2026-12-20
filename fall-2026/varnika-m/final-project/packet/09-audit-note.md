@@ -126,7 +126,7 @@ hers. Until she fills them in, this sign-off is **not signed**.*
 Sign-off — Final project (job-search agent), 2026-12-20
 
 Checked by Claude Code (not by Varnika), and how:
-  - The tests: 166 pass on Python 3.9.6 and 3.12.14, from a fresh clone (STRANGER-RUN.md, runs 5).
+  - The tests: 166 pass on Python 3.9.6 and 3.12.14, from a fresh clone of 58974e6f (STRANGER-RUN.md, run 7).
   - Every main number in the packet: python3 -m final.claims recomputes 16 claims from the saved records; 16 of 16.
   - Today's fetch: check_run.py recounts it from the raw bodies; SUPPORTED, 8 of 8 checks.
   - The gate refuses a forged decision file (A1a), an edited one (A1a), a shell without a terminal (A1b), another
