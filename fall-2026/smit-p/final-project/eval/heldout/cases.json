@@ -1,0 +1,74 @@
+{
+ "set": "heldout",
+ "written": "2026-12-10 by Claude in Smit's session, before any eval run; none of these cities was used while building",
+ "rule": "Run once per system after the dev set. Do not change code because of a held-out result without logging it and re-sealing.",
+ "cases": [
+  {
+   "id": "nyc-chicago",
+   "trip": {
+    "origin": "New York, NY",
+    "destination": "Chicago, IL",
+    "start_date": "2027-03-19",
+    "end_date": "2027-03-22",
+    "travelers": 2,
+    "budget": 2000,
+    "pace": "moderate",
+    "interests": [
+     "museums",
+     "views",
+     "food"
+    ]
+   }
+  },
+  {
+   "id": "den-sf",
+   "trip": {
+    "origin": "Denver, CO",
+    "destination": "San Francisco, CA",
+    "start_date": "2027-04-16",
+    "end_date": "2027-04-19",
+    "travelers": 3,
+    "budget": 3000,
+    "pace": "moderate",
+    "interests": [
+     "outdoors",
+     "views",
+     "food"
+    ]
+   }
+  },
+  {
+   "id": "bos-lisbon",
+   "trip": {
+    "origin": "Boston, MA",
+    "destination": "Lisbon, Portugal",
+    "start_date": "2027-05-20",
+    "end_date": "2027-05-24",
+    "travelers": 2,
+    "budget": 3500,
+    "pace": "relaxed",
+    "interests": [
+     "history",
+     "food",
+     "views"
+    ]
+   }
+  },
+  {
+   "id": "lon-edinburgh",
+   "trip": {
+    "origin": "London, United Kingdom",
+    "destination": "Edinburgh, United Kingdom",
+    "start_date": "2027-06-04",
+    "end_date": "2027-06-06",
+    "travelers": 1,
+    "budget": 800,
+    "pace": "moderate",
+    "interests": [
+     "history",
+     "views"
+    ]
+   }
+  }
+ ]
+}

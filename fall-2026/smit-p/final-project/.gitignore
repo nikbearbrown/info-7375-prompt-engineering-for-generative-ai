@@ -1,0 +1,30 @@
+# media stays out of GitHub (assignment: keep MP4s out); checksum goes in DEMO.md
+youtube/
+*.mp4
+*.mp3
+*.zip
+# caches, credentials, private data
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+private/
+.DS_Store
+# web app
+node_modules/
+.next/
+out/
+frontend/.env*
+# infra
+.terraform/
+*.tfstate*
+cdk.out/
+var/
+backend/.env
+# templates with empty values are meant to be shared
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+# eval inputs gathered from live APIs (third-party data; regenerate with eval/run_eval.py --fresh)
+eval/*/snapshots/

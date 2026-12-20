@@ -1,0 +1,7 @@
+## Risks
+| Risk | Fallback |
+|---|---|
+| Flight API test data unrealistic | label fares as estimates; fixtures for eval |
+| Rate limits / cost | Postgres cache; demo on cached data, labeled |
+| MCP or AWS eats the schedule | plain function calling first; cut line above |
+| Stranger can't run it (keys, Postgres) | offline fixture mode + docker-compose |

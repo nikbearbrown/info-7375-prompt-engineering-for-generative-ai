@@ -1,0 +1,31 @@
+# One-command local run:  docker-compose up --build   (or: docker compose up --build)
+#   web app: http://localhost:3000    API: http://localhost:8000/api/health
+#
+# Keys are optional. If backend/.env exists (copy backend/.env.example), its keys are passed to the
+# backend at runtime; without it the backend runs on keyless sources and the rules planner.
+# Mapbox day maps: NEXT_PUBLIC_MAPBOX_TOKEN=pk.... docker-compose up --build
+# (Next inlines it at build time, so changing it needs --build.)
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - backend-var:/app/var
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+        NEXT_PUBLIC_MAPBOX_TOKEN: ${NEXT_PUBLIC_MAPBOX_TOKEN:-}
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  backend-var:

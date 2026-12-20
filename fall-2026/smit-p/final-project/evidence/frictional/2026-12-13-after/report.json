@@ -1,0 +1,847 @@
+{
+  "schema_version": 2,
+  "skill_version": "0.2.0",
+  "created_at": "2026-12-14T04:47:58+00:00",
+  "mode": "student",
+  "target": {
+    "name": "waypoint",
+    "kind": "folder",
+    "revision": "4778643da20668e97ac56d9631846e7fecb2d74f",
+    "snapshot": "Working directory; may differ from Git HEAD.",
+    "inventoried_files": 476,
+    "inventory_capped": false,
+    "omissions": {
+      "excluded_entries": 12,
+      "links_or_special_files": 0,
+      "unreadable_entries": 0
+    }
+  },
+  "model": {
+    "name": null,
+    "version": null
+  },
+  "dimensions": [
+    {
+      "id": "purpose-scope",
+      "family": "artifact",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "476 regular files inventoried; caps, skips and inaccessible entries are recorded in target metadata.",
+          "locator": "STEM static intake",
+          "alternative_explanations": [
+            "The project may document its intended outcome outside conventional README or documentation paths."
+          ]
+        },
+        {
+          "observation": "Looked for a root README and setup/test cues in common documentation; did not validate the instructions.",
+          "locator": "STEM static intake",
+          "alternative_explanations": [
+            "The project may document its intended outcome outside conventional README or documentation paths."
+          ]
+        },
+        {
+          "observation": "Documentation candidate.",
+          "locator": "README.md",
+          "alternative_explanations": [
+            "The project may document its intended outcome outside conventional README or documentation paths."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "outside-in-workflow",
+      "family": "artifact",
+      "version": 1,
+      "status": "not_assessed",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "scientific-validity",
+      "family": "artifact",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Found 9 conventionally named artifacts. No methodological or empirical claim verified.",
+          "locator": "STEM static intake",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "backend/data/airports.csv",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/dev/results/2026-12-10T1700Z.json",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/dev/results/2026-12-10T1700Z.md",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/dev/results/2026-12-10T1710Z.json",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/dev/results/2026-12-10T1710Z.md",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/heldout/results/2026-12-10T1714Z.json",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/heldout/results/2026-12-10T1714Z.md",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        },
+        {
+          "observation": "Potential scientific or reproducibility artifact.",
+          "locator": "eval/heldout/results/post-fix-check-bos-lisbon-rules-2026-12-10T1723Z.json",
+          "alternative_explanations": [
+            "A result file may be illustrative or stale, and relevant methods may live outside the project."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "data-evaluation",
+      "family": "artifact",
+      "version": 1,
+      "status": "not_assessed",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "reproducibility",
+      "family": "artifact",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Found 4 conventional manifests and 1 conventional lockfiles. Did not assess dependency health or installability.",
+          "locator": "STEM static intake",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Manifest candidate.",
+          "locator": "backend/Dockerfile",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Manifest candidate.",
+          "locator": "backend/requirements.txt",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Manifest candidate.",
+          "locator": "frontend/Dockerfile",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Manifest candidate.",
+          "locator": "frontend/package.json",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Lockfile candidate.",
+          "locator": "frontend/package-lock.json",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Possible setup instructions; inspect before use.",
+          "locator": "README.md:43",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Possible setup instructions; inspect before use.",
+          "locator": "README.md:44",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Possible setup instructions; inspect before use.",
+          "locator": "README.md:46",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Possible setup instructions; inspect before use.",
+          "locator": "README.md:49",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        },
+        {
+          "observation": "Possible setup instructions; inspect before use.",
+          "locator": "README.md:75",
+          "alternative_explanations": [
+            "A lockfile records declared dependencies, not a compatible runtime, accessible dataset or verified reproduction."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "correctness",
+      "family": "artifact",
+      "version": 1,
+      "status": "not_assessed",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "architecture",
+      "family": "artifact",
+      "version": 1,
+      "status": "not_assessed",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "verification",
+      "family": "artifact",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Found 6 test-path candidates and 1 CI configuration candidates. Naming and presence do not prove coverage or execution.",
+          "locator": "STEM static intake",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
+          "locator": "backend/tests/.gitkeep",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
+          "locator": "backend/tests/mcp_stubs.py",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
+          "locator": "backend/tests/test_acceptance.py",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
+          "locator": "backend/tests/test_backend.py",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
+          "locator": "backend/tests/test_mcp.py",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Test-path candidate.",
+          "locator": "backend/tests/test_placeholder.py",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "CI configuration candidate, not a run receipt.",
+          "locator": ".github/workflows/ci.yml",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Possible test command; inspect before use.",
+          "locator": "README.md:54",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Possible test command; inspect before use.",
+          "locator": "README.md:106",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        },
+        {
+          "observation": "Possible test command; inspect before use.",
+          "locator": "README.md:124",
+          "alternative_explanations": [
+            "A named test may not exercise the main claim, and CI files do not show that a run completed."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "safety-security",
+      "family": "artifact",
+      "version": 1,
+      "status": "not_assessed",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "documentation-licensing",
+      "family": "artifact",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Looked for conventional root license/citation files; did not establish rights, compliance or attribution.",
+          "locator": "STEM static intake",
+          "alternative_explanations": [
+            "A conventional filename does not establish that all materials share the same reuse terms."
+          ]
+        },
+        {
+          "observation": "No root LICENSE, LICENCE, or COPYING filename in the scanned inventory.",
+          "locator": ".",
+          "alternative_explanations": [
+            "A conventional filename does not establish that all materials share the same reuse terms."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "commit-history",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "21 verified HEAD first-parent commit object(s); coverage: complete; 0 with multiple parents. Side branches were not traversed.",
+          "locator": "git:HEAD:first-parent",
+          "alternative_explanations": [
+            "Squash merges, rebases, alternate branches or work outside Git can change the visible record."
+          ]
+        },
+        {
+          "observation": "Author-date span 143.05 h; committer-date span 143.05 h; 0 author/committer timestamp difference(s); 3 distinct UTC author calendar day(s); 3 author-date cluster(s) separated by gaps greater than 90 minutes.",
+          "locator": "git:HEAD:first-parent",
+          "alternative_explanations": [
+            "Timestamps are editable; author and committer dates are not observed work, elapsed effort or push times.",
+            "Offline work, rebases and clock differences can alter these patterns."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "push-timeline",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "install-test",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Setup in a fresh docker 28.1.1 container, image python:3.12-slim, digest recorded, revision 4778643da206; network on: 1/1 command(s) exited 0 in 7.6 s; outcome passed. Sources: README.md:46.",
+          "locator": "run/receipt.json",
+          "alternative_explanations": [
+            "A clean container differs from the author's machine; a failure can come from undocumented prerequisites rather than the code.",
+            "A completed setup shows the declared dependencies resolved in this run, not that the project works.",
+            "Network access during these commands lets results depend on remote package versions available at run time.",
+            "2 credential-like file(s) were not copied into the container; a project that depends on them can fail for that reason."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "run-check",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Test phase in a fresh docker 28.1.1 container, image python:3.12-slim, digest recorded, revision 4778643da206; network on: 1/1 command(s) ran, 1 exited 0, in 1.3 s; outcome passed. Failure categories: none. Sources: README.md:54.",
+          "locator": "run/receipt.json",
+          "alternative_explanations": [
+            "Tests that pass may not exercise the main path.",
+            "A clean container differs from the author's machine; a failure can come from undocumented prerequisites rather than the code.",
+            "Network access during these commands lets results depend on remote package versions available at run time."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "test-history",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "serve-check",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Serve command (source README.md:64 (adds --host 0.0.0.0 so the container port is reachable)) answered with HTTP status 200 at container port 8000, path /api/health, 0.5 s after it started, in a fresh docker 28.1.1 container, image python:3.12-slim, digest recorded, revision 4778643da206; network on; kept up 0 s more.",
+          "locator": "run/logs/serve-1.log",
+          "alternative_explanations": [
+            "An HTTP answer shows that something listened on the port, not that the application's features work.",
+            "A clean container differs from the author's machine; a failure can come from undocumented prerequisites rather than the code."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "readme-completeness",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Recognized Markdown heading cues: purpose, install, usage, example, test, AI-use. Not recognized by this heuristic: license. Cue headings with a command under them: install, usage, example, test.",
+          "locator": "worktree:README",
+          "alternative_explanations": [
+            "Other heading styles or information outside recognized headings can be missed.",
+            "A heading cue does not establish usable instructions or completeness."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "naming-conventions",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "0/45 inspected Python file basenames did not match a lowercase/underscore convention.",
+          "locator": "worktree:python-filenames",
+          "alternative_explanations": [
+            "Conventions may vary; generated files and externally imposed names can be exceptions."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "repo-hygiene",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Inspected a bounded worktree inventory (540 entries; within entry cap; 0 other omissions). Symlinks skipped: 0; credential-like names skipped: 5; common generated/cache directory names skipped: 5; regular files at least 5,000,000 bytes: 14; root .gitignore observed: yes.",
+          "locator": "worktree:metadata",
+          "alternative_explanations": [
+            "Worktree observations do not establish a tracked file, a live secret, or a build artifact.",
+            "Credential-like filenames may be ordinary files; contents were not read."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "template-delta",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "contribution-distribution",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "1 distinct exact author metadata value(s); largest bucket 21/21 first-parent commit object(s); coverage: complete. Files, lines and co-author trailers are not counted.",
+          "locator": "git:HEAD:first-parent",
+          "alternative_explanations": [
+            "Author metadata can differ for the same person or be shared; pair work, co-authorship and offline work are not resolved.",
+            "This count is not an individual contribution, effort or authorship estimate."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "process-log",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Bounded log present; 0 distinct valid date-heading cue(s); 3/3 distinct commit-reference cue(s) uniquely matched in the inspected first-parent history (complete). No log text retained.",
+          "locator": "worktree:FRICTIONAL.md",
+          "alternative_explanations": [
+            "Unmatched references may point to other branches, rebased history, abbreviation collisions or unavailable objects.",
+            "Log cues are not proof of timing, completeness, authorship or learning."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "log-rubric-rows",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "10 entries (10 dated, 9 marked retrospective, 0 without template labels). Template rows filled: Attempts 0/10; Friction and response 10/10; Human and AI contributions 10/10; Learning and uncertainty 0/10; Traceable process 10/10. Entries naming what was done next: 10/10. Commit references: 20, 20 found in this folder's history. No log text retained.",
+          "locator": "FRICTIONAL.md",
+          "alternative_explanations": [
+            "A filled field is not necessarily a specific one; the course rubric's specific (2), vague (1), absent (0) judgment needs a reader.",
+            "Entries without template labels can still meet the rubric; a reader has to judge them."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "log-commit-consistency",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "Log dates within one day of a commit to this folder: 3/3. Commit days within one day of a log entry: 3/3. Span of log dates 2026-12-07 to 2026-12-13; span of commit days 2026-12-07 to 2026-12-13.",
+          "locator": "FRICTIONAL.md",
+          "alternative_explanations": [
+            "Work happens without commits, and commits happen without log-worthy events.",
+            "Commit dates are editable and use UTC here, which can shift a date by a day."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "prediction-log",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "No filled prediction found (no expected result, confidence or after-run notes).",
+          "locator": "PREDICTIONS.md",
+          "alternative_explanations": [
+            "Predictions may be written elsewhere, for example inside FRICTIONAL.md."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "verification-notes",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "11 of 11 template fields filled; checks that failed and the revision that followed: filled; environment and exact commands: filled; acceptance criteria fixed before checking: filled; who or what did the checking: filled; candidate commit found in this folder's history. No text retained.",
+          "locator": "VERIFICATION.md",
+          "alternative_explanations": [
+            "A filled field is not necessarily accurate or specific; a reader judges that.",
+            "The file describes the work; it does not show that checks or contributions happened as described."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "contributions-log",
+      "family": "process",
+      "version": 1,
+      "status": "reported",
+      "facts": [
+        {
+          "observation": "5 of 7 template fields filled; model named: yes; accepted, changed or rejected decisions: filled. No text retained.",
+          "locator": "CONTRIBUTIONS.md",
+          "alternative_explanations": [
+            "A filled field is not necessarily accurate or specific; a reader judges that.",
+            "The file describes the work; it does not show that checks or contributions happened as described."
+          ]
+        }
+      ],
+      "interpretations": []
+    },
+    {
+      "id": "verification-record",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "error-trajectory",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "temporal-engagement",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "transfer",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "calibration",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "retrieval",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    },
+    {
+      "id": "scaffolding",
+      "family": "process",
+      "version": 1,
+      "status": "no_evidence",
+      "facts": [],
+      "interpretations": []
+    }
+  ],
+  "glp": [
+    {
+      "id": "Y1",
+      "name": "Temporal engagement pattern",
+      "status": "needs_course_data",
+      "sources": [
+        {
+          "id": "temporal-engagement",
+          "status": "no_evidence"
+        }
+      ],
+      "note": "Needs time on task by item difficulty from the course, for example Canvas. Commit times are not time on task."
+    },
+    {
+      "id": "Y2",
+      "name": "Error trajectory coherence",
+      "status": "evidence_recorded",
+      "sources": [
+        {
+          "id": "test-history",
+          "status": "no_evidence"
+        },
+        {
+          "id": "error-trajectory",
+          "status": "no_evidence"
+        },
+        {
+          "id": "verification-notes",
+          "status": "reported"
+        },
+        {
+          "id": "log-rubric-rows",
+          "status": "reported"
+        }
+      ],
+      "note": "From tests run at each commit (--run-history), failed checks in VERIFICATION.md and the friction-and-response rows of FRICTIONAL.md. Whether errors follow the concept's structure needs a reader."
+    },
+    {
+      "id": "Y3",
+      "name": "Cross-context transfer",
+      "status": "needs_course_data",
+      "sources": [
+        {
+          "id": "transfer",
+          "status": "no_evidence"
+        }
+      ],
+      "note": "Needs near and far transfer items given by the course."
+    },
+    {
+      "id": "Y4",
+      "name": "Uncertainty calibration",
+      "status": "evidence_recorded",
+      "sources": [
+        {
+          "id": "prediction-log",
+          "status": "reported"
+        },
+        {
+          "id": "calibration",
+          "status": "no_evidence"
+        }
+      ],
+      "note": "From the student's own numeric predictions in PREDICTIONS.md, or supplied quiz confidence data."
+    },
+    {
+      "id": "Y5",
+      "name": "Social knowledge texture",
+      "status": "evidence_recorded",
+      "sources": [
+        {
+          "id": "log-rubric-rows",
+          "status": "reported"
+        },
+        {
+          "id": "process-log",
+          "status": "reported"
+        },
+        {
+          "id": "log-commit-consistency",
+          "status": "reported"
+        }
+      ],
+      "note": "FRICTIONAL.md shows where texture can appear. Coding personal encounter, below-surface engagement, productive uncertainty and change over time is a reader's interpretation, recorded separately."
+    },
+    {
+      "id": "Y6",
+      "name": "Retrieval strength decay",
+      "status": "needs_course_data",
+      "sources": [
+        {
+          "id": "retrieval",
+          "status": "no_evidence"
+        }
+      ],
+      "note": "Needs spaced retrieval quizzes from the course."
+    },
+    {
+      "id": "Y7",
+      "name": "Scaffolding response curve",
+      "status": "needs_course_data",
+      "sources": [
+        {
+          "id": "scaffolding",
+          "status": "no_evidence"
+        }
+      ],
+      "note": "Needs hint-level experiments from the course."
+    }
+  ],
+  "next_steps": [
+    {
+      "priority": "P2",
+      "dimension": "contributions-log",
+      "locator": "CONTRIBUTIONS.md",
+      "change": "CONTRIBUTIONS.md: fill in the 2 blank template field(s), or write why one does not apply.",
+      "check": "Rerun the audit: contributions-log shows 7 of 7 fields filled."
+    },
+    {
+      "priority": "P2",
+      "dimension": "documentation-licensing",
+      "locator": "LICENSE",
+      "change": "Add a LICENSE file at the top of the project, so others know how they may reuse it (ask your instructor which licence the course expects).",
+      "check": "Rerun the audit: documentation-licensing finds a root LICENSE."
+    },
+    {
+      "priority": "P2",
+      "dimension": "log-rubric-rows",
+      "locator": "FRICTIONAL.md",
+      "change": "Fill in \u201cAttempts\u201d in the 10 entries that leave it blank (line 10, line 28, line 46, line 64, line 82, line 100, line 118, line 136 \u2026). Say what actually happened; an unsuccessful attempt counts.",
+      "check": "Rerun the audit: log-rubric-rows shows Attempts 10/10."
+    },
+    {
+      "priority": "P2",
+      "dimension": "log-rubric-rows",
+      "locator": "FRICTIONAL.md",
+      "change": "Fill in \u201cLearning and uncertainty\u201d in the 10 entries that leave it blank (line 10, line 28, line 46, line 64, line 82, line 100, line 118, line 136 \u2026). Say what actually happened; an unsuccessful attempt counts.",
+      "check": "Rerun the audit: log-rubric-rows shows Learning and uncertainty 10/10."
+    }
+  ],
+  "run": {
+    "runtime": "docker 28.1.1",
+    "image": "python:3.12-slim",
+    "outcomes": {
+      "setup": "passed",
+      "run": "not_run",
+      "test": "passed",
+      "serve": "passed"
+    },
+    "receipt": "run/receipt.json",
+    "spec_source": "the project's own frictional-run.json"
+  },
+  "limitations": [
+    "This is a bounded static intake, not a full source review or validation of scientific claims.",
+    "Project commands ran only inside an isolated Linux container, never on this computer (see run/receipt.json). A clean container is not the author's machine; a failure there can come from undocumented prerequisites.",
+    "Repository history describes the visible revision and recorded metadata, not the duration of work, authorship, or what a person learned.",
+    "Script observations and any opt-in model interpretations are separate. Never use this report to assign a grade or determine misconduct.",
+    "Grade and transfer data are not sought automatically. Only pass separately authorized, minimized evidence; an institution's agent may have its own data processing terms."
+  ]
+}

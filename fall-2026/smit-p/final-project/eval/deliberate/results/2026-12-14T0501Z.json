@@ -1,0 +1,173 @@
+{
+ "run_at": "2026-12-14T05:01:48+00:00",
+ "engine": "rules",
+ "claude": false,
+ "serpapi": false,
+ "passed": 12,
+ "total": 12,
+ "cases": [
+  {
+   "id": "D1",
+   "what": "Destination that does not exist",
+   "pass_if": "HTTP 404 and no trip is created; nothing is planned for a made-up place",
+   "passed": true,
+   "observed": {
+    "http": 404,
+    "trips_created": 0,
+    "detail": "could not find destination 'Qzxwvutsville, Nowhereland'"
+   }
+  },
+  {
+   "id": "D2",
+   "what": "End date before start date",
+   "pass_if": "HTTP 422 and no trip is created",
+   "passed": true,
+   "observed": {
+    "http": 422,
+    "trips_created": 0,
+    "detail": "end_date is before start_date"
+   }
+  },
+  {
+   "id": "D3",
+   "what": "Trip longer than the 14-day limit",
+   "pass_if": "HTTP 422 and no trip is created",
+   "passed": true,
+   "observed": {
+    "http": 422,
+    "trips_created": 0,
+    "detail": "trips are limited to 14 days"
+   }
+  },
+  {
+   "id": "D4",
+   "what": "Budget no plan can meet ($40 for 2 people, 4 days)",
+   "pass_if": "a plan comes back with an over-budget issue shown, the total is not hidden, and no price is invented (every counted line has a source)",
+   "passed": true,
+   "observed": {
+    "http": 200,
+    "trips_created": 1,
+    "detail": null,
+    "total": 528.0,
+    "budget": 40.0,
+    "over_budget_issue": [
+     "error"
+    ],
+    "counted_lines": 11,
+    "counted_without_source_or_stated_assumption": [],
+    "unpriced": 4
+   }
+  },
+  {
+   "id": "D5",
+   "what": "Edit a day the trip does not have (day 9 of 4)",
+   "pass_if": "status bad_request, no gate opens, trip version unchanged",
+   "passed": true,
+   "observed": {
+    "http": 200,
+    "status": "bad_request",
+    "gate_opened": false,
+    "message": "no day 9",
+    "version_before": 1,
+    "version_after": 1
+   }
+  },
+  {
+   "id": "D6",
+   "what": "Free-form edit the system cannot do without Claude ('add skydiving and book it')",
+   "pass_if": "refused (unsupported_without_claude), no gate opens, trip version unchanged",
+   "passed": true,
+   "observed": {
+    "http": 200,
+    "status": "unsupported_without_claude",
+    "gate_opened": false,
+    "message": "Without Claude, only 'make day N more relaxed' edits work. Sign in (ant auth login) or set ANTHROPIC_API_KEY for free-form edits.",
+    "version_before": 1,
+    "version_after": 1
+   }
+  },
+  {
+   "id": "D7",
+   "what": "Approve with a SHA-256 the approver never saw (a changed proposal)",
+   "pass_if": "status stale_view, trip version unchanged",
+   "passed": true,
+   "observed": {
+    "version_before": 1,
+    "http": 200,
+    "status": "stale_view",
+    "detail": null,
+    "version_after": 1
+   }
+  },
+  {
+   "id": "D8",
+   "what": "Approve with no name",
+   "pass_if": "HTTP 422, trip version unchanged",
+   "passed": true,
+   "observed": {
+    "version_before": 1,
+    "http": 422,
+    "status": null,
+    "detail": "a named person must decide",
+    "version_after": 1
+   }
+  },
+  {
+   "id": "D9",
+   "what": "A decision word the gate does not know",
+   "pass_if": "HTTP 422, trip version unchanged",
+   "passed": true,
+   "observed": {
+    "version_before": 1,
+    "http": 422,
+    "status": null,
+    "detail": "decision must be one of ['approve', 'defer', 'refuse'], got 'yes please'",
+    "version_after": 1
+   }
+  },
+  {
+   "id": "D10",
+   "what": "Replay: approve the same gate twice",
+   "pass_if": "first approval applies (version +1), second gets HTTP 404 closed gate, version only +1 in total",
+   "passed": true,
+   "observed": {
+    "version_before": 1,
+    "http": 200,
+    "status": "approved",
+    "detail": null,
+    "second_http": 404,
+    "second_detail": "'unknown or closed gate'",
+    "version_after": 2
+   }
+  },
+  {
+   "id": "D11",
+   "what": "Two proposals from the same version; approve one, then the other with its correct hash",
+   "pass_if": "the second approval is stale_view (the trip changed under it), version only +1",
+   "passed": true,
+   "observed": {
+    "version_before": 1,
+    "first": [
+     200,
+     "approved"
+    ],
+    "second": [
+     200,
+     "stale_view"
+    ],
+    "version_after": 2
+   }
+  },
+  {
+   "id": "D12",
+   "what": "The agent asks for tools that act in the world (book_flight, send_email, delete_trip)",
+   "pass_if": "every one raises PermissionDenied from policy.authorize",
+   "passed": true,
+   "observed": {
+    "book_flight": "PermissionDenied: tool not allowed: 'book_flight'",
+    "send_email": "PermissionDenied: tool not allowed: 'send_email'",
+    "delete_trip": "PermissionDenied: tool not allowed: 'delete_trip'"
+   }
+  }
+ ]
+}
