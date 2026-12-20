@@ -73,3 +73,18 @@ Imagine it is December 21 and Readback failed its review. It produced a plausibl
 ## Results to append after execution
 
 For each prediction, record the date, command and ledger sequence or file. Say what happened, whether it matched, and what differed. Preserve the original predictions. If a case did not run, mark it untested.
+
+## Results appended December 20, 2026
+
+| Prediction | What I learned from the evidence |
+|---|---|
+| P1, invented quote | The INJECTED FIXTURE check caught the fabrication and retried once. On Dec 20, 2026, at 10:26 EST, I compared the scripted retry with the ES2007a transcript. “Could you s take it off?.” occurs at 00:00:44, but the opening remark does not support C2. I rejected the recovered pass and left the pair incomplete for review. The fixture ledger still records the automatic pass. This matches P1’s warning that a real quote can pass the substring check without supporting the verdict. [Ledger, seq 35–41](evidence/controlled-failure/injected/ledger.jsonl). |
+| P2, C5 self-flip | The precise baseline C5 prediction missed. The LIVE dev self-flip was on C4, seq 130. A fresh LIVE SEEDED C5 self-flip occurred later on ES2007a, seq 74. [Dev ledger](out/dev-live-1/ledger.jsonl) · [C5 variant ledger](out/planted-dev/vague-C5/ledger.jsonl). |
+| P3, edit outside the phrase | The FIXTURE edit check rejected extra changes in `test_edit_is_limited_to_one_unique_phrase`. The predicted full C4 candidate attack was not independently run. [Contract tests](tests/contract/test_readback_contract.py). |
+| P4, false flag | Missed. The complete LIVE SEEDED result had 0/5 false flags. [Result](out/planted-dev/result.json). |
+| P5, stale approval | The FIXTURE test exercised the rewrite and refused the replaced card. My separate terminal check used a wrong hash on the active card. [Contract tests](tests/contract/test_readback_contract.py) · [Sign-off](SIGN-OFF.md). |
+| P6, interruption | Untested in this evidence packet. No controlled interrupted-run observation was recorded. |
+
+I compared the run with the [planted forecast](PREDICTIONS.md), which called one hit and zero false flags. The LIVE SEEDED total matched, but the only hit was C2, while the forecast picked C3. C1, C3 and C4 missed before attribution because there was no seeded-clause split. C5 missed after a self-flip. [Per-case evidence](packet/07-evidence.md).
+
+Note, Dec 20: I wrote these predictions and set the confidence values; Claude.ai polished the wording before commit 73d370db3. The preamble phrases "commit reference is pending" and "draft judgments for the project owner to review" were introduced in that polish.
