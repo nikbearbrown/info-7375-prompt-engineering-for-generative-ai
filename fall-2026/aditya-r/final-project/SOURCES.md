@@ -14,7 +14,7 @@ Quoted from the record; a summary of his account, not a substitute for it.
 - **The contract:** the H1–H5 conditions, the gate rules, expiry, loop budgets, the labelling
   rules, the case types, the metrics, the D4 and D6 pass marks and the split protocol
   ([packet/gates.md](packet/gates.md)). Transcribed verbatim from his worksheet.
-- **The predictions** P-01 to P-03, their marks for P-01 and P-03
+- **The predictions** P-01 to P-03, and his marks for all three
   ([PREDICTIONS.md](PREDICTIONS.md)), and the pre-mortem PM-1 ([packet/pre-mortem.md](packet/pre-mortem.md)).
 - **Reviews:** the brief and data-boundary judgments, review round 1 of the training sample, the
   label review of the held-out set, and the decisions D-01 and D-02.
@@ -73,6 +73,10 @@ one report from the run on 2026-12-19, copied unchanged from the files Aditya su
 ## Third-party software and models
 
 Licenses as recorded in the installed package metadata (2026-12-18) or the source's licence file.
+Third-party code and assets **copied into this folder** (the packages bundled in `web/dist/`, the
+shadcn/ui components, the Geist font and the base model inside the Drive archive) are listed with
+their full license texts in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (generated 2026-12-20,
+R2-14).
 
 | Component | Version | License | Use |
 |---|---|---|---|

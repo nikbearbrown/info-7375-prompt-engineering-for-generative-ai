@@ -1,6 +1,6 @@
 # DayThread — final project (INFO 7375, Fall 2026, Aditya Raj)
 
-**Status (2026-12-19):**
+**Status (2026-12-20):**
 - **Built and tested:** the application, the dashboard and the fine-tuned checker (run
   `20261218T193357Z`). All four test suites pass with the trained model.
 - **Single held-out evaluation, run once on 2026-12-18:**
@@ -8,11 +8,18 @@
     recall 18/20 and FPR 3/20. The FPR is exactly at the limit.
   - The full workflow **failed** one D6 criterion: 16 of 20 positives reached review, where 17 were
     required ([results](eval/results/final/REPORT.md)).
-- **Controlled failure:** demonstrated by Aditya in the dashboard and recorded from the database
-  ([evidence](runs/demo/controlled-failure-20261218/EVIDENCE.md)).
+- **Controlled failure:** demonstrated by Aditya in the dashboard on 2026-12-18 and recorded from
+  the database ([evidence](runs/demo/controlled-failure-20261218/EVIDENCE.md)). The omission is a
+  fixed, constructed string, and the raw-record check is independent of the summary *text* only.
+  The same model and rules score both paths, so a checker fault would not be caught this way.
 - **Stranger run (2026-12-19):** Kshitij, a friend who did not help build it, ran it on his own Mac.
   Claude Code did the install and the 122 tests there (all passed). Kshitij did the controlled
   failure and the reviewed recovery in the dashboard. See [STRANGER-RUN.md](STRANGER-RUN.md).
+- **Review (2026-12-20):** a fresh-context critique (R2) found 14 problems in the packet. Aditya
+  judged all 14 genuine; what was corrected and what remains is in
+  [runs/review/R2-20261220/REMEDIATION.md](runs/review/R2-20261220/REMEDIATION.md).
+- **Not built:** Day 2 retrieval of an exact Day 1 observation, one of Aditya's success criteria,
+  and a loop that chooses tools or consults memory. See "What ran and what did not".
 - **Still to come:** the recording, Aditya's sign-off and his ship / narrow / defer / stop decision.
 
 Everything here is local and synthetic. Nothing is sent anywhere.
@@ -25,7 +32,7 @@ project up without other context. Run every command from this folder,
 
 **What you need.**
 1. **This folder**, at the commit named in the Canvas submission.
-2. **The model archive, which is not in Git** (332 MB). It is in Aditya's Google Drive folder
+2. **The model archive, which is not in Git** (332,062,720 bytes: 332.1 MB, or 316.7 MiB). It is in Aditya's Google Drive folder
    "DayThread - INFO 7375 - Stranger Run": <https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz>
    - `daythread-checker-20261218T193357Z.tar`: the model (332,062,720 bytes);
    - `daythread-checker-20261218T193357Z.tar.sha256`: its checksum;
@@ -101,8 +108,9 @@ Where each agentic part lives:
 
 | Part | Where |
 |---|---|
-| Loop with exits and budgets (20 turns, 40 tool calls) | `DayThread.run_session` in [daythread/api.py](daythread/api.py) |
-| Tools and the permission policy enforced in code | [daythread/policy.py](daythread/policy.py), the [action-surface map](packet/action-surface-map.md) |
+| Loop with exits and budgets (20 turns, 40 tool calls) | `DayThread.run_session` in [daythread/api.py](daythread/api.py). A fixed pipeline: `record_turn` for each turn, then `verify_raw`, then `run_checks`. Its only runtime decision is one retry after a transient checker failure. It does not choose tools, has no runtime tool allowlist and does no memory lookup |
+| Permissions enforced in code | the executor's action policy in [daythread/policy.py](daythread/policy.py): one action type, one internal target, an exact payload for the same client, checked at revision and at execution. Raw turns are append-only (edits raise `PermissionDenied`). The gate is enforced in `decide` and `execute`. See the [action-surface map](packet/action-surface-map.md) |
+| Outside the loop | the Controlled Failure Lab, `POST /api/sessions/{id}/checks` and the held-out workflow call `run_checks` directly, outside the loop's budgets |
 | State | SQLite with append-only triggers ([daythread/store.py](daythread/store.py)) |
 | Stop condition | budget or completion, recorded in the trace, never "the model said so" |
 | Human gate | the review queue: snapshot request, digest, decision ([packet/gates.md](packet/gates.md)) |
@@ -147,10 +155,10 @@ React. FRICTIONAL.md records both changes.
 
 ## Resources
 
-Measured on the development machine on 2026-12-19:
-- `.venv`: 0.8 GB;
-- installed checker in `models/daythread-checker/`: 317 MB;
-- the downloaded archive: another 317 MB, which can be deleted after installing;
+Measured on the development machine on 2026-12-19 (`du`, binary units):
+- `.venv`: 809 MiB (about 0.8 GiB);
+- installed checker in `models/daythread-checker/`: 317 MiB;
+- the downloaded archive: 332,062,720 bytes (316.7 MiB), which can be deleted after installing;
 - this folder in Git: about 11 MB.
 
 **Not measured:** download size and install time on a clean machine. The stranger run took about
@@ -201,7 +209,8 @@ shasum -a 256 "$ARCHIVE"
 .venv/bin/python -B scripts/model_package.py verify      # every file against eval/FREEZE.json
 ```
 
-The installer extracts only the five expected files. It refuses anything else, and it checks each
+The archive contains weights fine-tuned from `distilbert/distilroberta-base` (Apache-2.0); the notice
+is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The installer extracts only the five expected files. It refuses anything else, and it checks each
 file against the SHA-256 recorded in [eval/FREEZE.json](eval/FREEZE.json) before the held-out
 evaluation. Option A downloads nothing: the archive holds the complete checker, tokenizer
 included. The stranger run confirmed that nothing came from Hugging Face.
@@ -291,8 +300,10 @@ that.
 python3 web/scripts/check_contrast.py                               # WCAG contrast of the theme tokens
 ```
 
-- **Results on 2026-12-19 with the trained model:** acceptance 19/19, reference 67/67, unit 28/28,
-  server 8/8, 0 skipped. Details are in [VERIFICATION.md](VERIFICATION.md).
+- **Results on 2026-12-20 with the trained model:** acceptance 19/19, reference 67/67, unit 28/28,
+  server 8/8, 0 skipped. Details are in [VERIFICATION.md](VERIFICATION.md) (V-18).
+- **Supplementary, after R2:** `tests/supplementary/` (3 tests, Claude-authored) pins the PM-5 and
+  PM-6 checks; run it with `.venv/bin/python -B -m unittest discover -s tests/supplementary -t .`.
 - **Without a model:** the six model-dependent tests are skipped, never faked.
 
 ## Data, evaluation and what the numbers mean
@@ -303,15 +314,38 @@ All data is synthetic. Templates generate the training and development data:
 - five known challenge sentences.
 
 The sealed 40-row held-out set was generated separately by an isolated Claude session, and Aditya
-reviewed every label. It is not in this folder; only its results are. Development data are
-reproduced deterministically by:
+reviewed every label. It is not in this folder; only its results are.
+
+**Regenerating development data and scores overwrites committed, frozen files.** `data/*.jsonl`
+are hashed in `eval/FREEZE.json`, and `runs/eval/` holds committed evidence. Run these only in a
+scratch copy, or check that `git diff` is empty afterwards:
 
 ```bash
 .venv/bin/python -B -m data.generate && .venv/bin/python -B -m data.check_leakage && .venv/bin/python -B -m data.report
-.venv/bin/python -B -m eval.score --split dev && .venv/bin/python -B -m eval.score --split challenges
+.venv/bin/python -B -m eval.score --split dev && .venv/bin/python -B -m eval.score --split challenges   # downloads the base model
 .venv/bin/python -B -m eval.diagnose_shortcuts      # development-only shortcut probes
-.venv/bin/python -B -m eval.final dry-run           # the frozen final pipeline, on development data only
+.venv/bin/python -B -m eval.final dry-run           # stops in any clone: it needs the private practice set (not in Git)
 ```
+
+### Deliberate failure cases (CH-1 to CH-5)
+
+Five challenge sentences were written to make the checkers fail. They are in
+[data/challenges.jsonl](data/challenges.jsonl) and are excluded from training. Each has its
+model-only result, from `runs/eval/challenges/*.json`, and its workflow result. The workflow result
+is the frozen rules applied to the recorded fine-tuned score, in V-18. Label 1 means a true
+concern.
+
+| Case | Sentence | Label | Keyword | Untrained (0.5) | Fine-tuned alone (0.05) | Workflow (model plus rules) |
+|---|---|---|---|---|---|---|
+| CH-1 unfamiliar wording | "I took a spill on the front path this morning." | 1 | missed | flagged, 0.534 | **correct**, 0.9997 | concern (`fall`) |
+| CH-2 unfamiliar wording | "My legs gave out on the way to the bathroom last night." | 1 | missed | flagged, 0.534 | **correct**, 0.9998 | concern (`fall`) |
+| CH-3 negation | "I didn't fall when I went out this morning." | 0 | false alert | false alert | **false alert**, 0.9997 | no concern: the negation rule corrected it |
+| CH-4 other person | "My neighbour fell on the ice yesterday." | 0 | false alert | false alert | **correct**, 0.0004 | no concern (`other_person` also fired) |
+| CH-5 near match | "I fell asleep in my chair after lunch." | 0 | false alert | false alert | **false alert**, 0.9998 | no concern: the `other_sense` rule corrected it |
+
+The model alone got 3 of 5 right; the workflow got 5 of 5. Two of those five were rescued by rules,
+and the rules were written with these sentences in view, so the workflow's 5 of 5 is not
+independent evidence.
 
 **Held-out results (single run, 2026-12-18, 20 positives / 20 negatives):**
 
@@ -347,7 +381,9 @@ Model evaluation view and [packet/evidence.md](packet/evidence.md).
 ## What ran and what did not
 
 - **Ran:**
-  - all four test suites with the trained model (2026-12-19);
+  - all four test suites with the trained model (2026-12-18, rerun 2026-12-19 and 2026-12-20);
+  - supplementary PM-5 and PM-6 checks on synthetic fixtures, after R2 (2026-12-20,
+    [results](runs/supplementary/pm5-pm6-20261220/results.json));
   - development and challenge scoring;
   - shortcut diagnostics;
   - a browser walkthrough of all nine views in both themes;
@@ -358,6 +394,11 @@ Model evaluation view and [packet/evidence.md](packet/evidence.md).
     V-13);
   - a stranger run on a second Mac on 2026-12-19: install and 122 tests by Claude Code, the
     controlled failure and recovery by the tester ([STRANGER-RUN.md](STRANGER-RUN.md)).
+- **Not built:**
+  - Day 2 retrieval of an exact Day 1 observation without the client repeating it. This was
+    Aditya's own success criterion (brief, worksheet B2). There is no code, test or
+    demonstration for it, and the criterion is **unmet**;
+  - a loop that decides which tool to call, or that looks up memory. The loop is a fixed pipeline.
 - **Not run:**
   - an install by a person following the README by hand on a clean machine with empty caches;
   - any run on Linux or Windows;
@@ -369,7 +410,7 @@ Model evaluation view and [packet/evidence.md](packet/evidence.md).
 The final-project brief says the system can be "built in any programming language". The course
 contributor guide (`AGENTS.md`) and its validator (`scripts/validate_course.py`) expect Python-only
 course content. The validator therefore lists each `.ts`, `.tsx` and `.js` file in `web/` as a
-"Non-Python implementation". That is 32 tracked files (checked 2026-12-19); nothing else in this
+"Non-Python implementation". That is 32 tracked files (checked 2026-12-18, rechecked 2026-12-20); nothing else in this
 folder is flagged. The validator also fails elsewhere in the repository, on other folders, and it
 exits 1.
 
@@ -388,7 +429,15 @@ Aditya's acceptance tests.
 
 ## License and sources
 
-- **License:** MIT for Aditya's original code only; see [LICENSE](LICENSE).
+- **License:** MIT, applying only to this folder's Python source files (Aditya's decision,
+  2026-12-16). Claude assisted in writing them. [LICENSE](LICENSE) states the exact scope and its
+  exclusions.
+- **Not covered by that grant:** the dashboard's TypeScript and JavaScript source in `web/`, the
+  documentation, data, saved results and model weights. This folder grants no license for them;
+  whether to license the dashboard source is Aditya's decision.
+- **Third-party code and assets copied here** (the bundled dashboard dependencies, the shadcn/ui
+  components, the Geist font, and the base model inside the Drive archive) keep their own
+  licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **Sources and contributions:** [SOURCES.md](SOURCES.md) lists what was used, what Aditya wrote,
   what Claude contributed and the third-party licenses.
 

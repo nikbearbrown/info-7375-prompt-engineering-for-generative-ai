@@ -47,7 +47,11 @@ one of them is fictional.
    are counted separately by case type. Nothing is presented as clinical validation.
 2. Aditya's acceptance tests for H1–H5 ([gates](gates.md)) pass against the implementation.
 3. The controlled failure ([pre-mortem](pre-mortem.md)) is triggered, caught by a check
-   independent of the summary, and recovered through a new reviewed decision.
+   independent of the summary, and recovered through a new reviewed decision. *(Clarified
+   2026-12-20, R2-08: independent of the summary's text. The same model and rules score both paths,
+   and the omission is a fixed, constructed string. See [evidence](evidence.md) C7.)*
+3a. *(Added 2026-12-20, R2-03.)* Aditya's B2 criterion below, "Day 2 must retrieve an exact Day 1
+   observation", was **not built and is unmet** ([evidence](evidence.md) C14).
 4. The held-out evaluation is reported against the pass mark Aditya fixed before tuning, including
    a loss to the keyword baseline if that happens.
 - **Aditya (worksheet B2, written 2026-12-16; transcribed verbatim 2026-12-17):** "I want someone to open the first screen and see why only the client’s own fall warrants an attributed fall concern. The coordinator must be able to inspect the two suppressed cases too. Day 2 must retrieve an exact Day 1 observation without the client repeating it. I would reject a demo that silently uses saved scores as live inference, hides a model miss behind a rule, shows the wrong client’s words, treats a failed check as a clean result or lets an old approval authorize changed evidence."

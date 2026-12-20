@@ -70,7 +70,7 @@ trained-checker loader. The table below is the original plan.
 | Endpoint | Calls | Dashboard view |
 |---|---|---|
 | `GET /overview` | counts from SQLite: sessions, sentences by final status, review items by status, receipts | 1 Overview |
-| `GET /scenarios` | fixture list: Peg Day 1 and Day 2, the three-case check-in, the forced omission | 2 Simulator |
+| `GET /scenarios` | fixture list as built: `three-cases`, `raw-tumble`, `quiet`, `overflow` ([server/scenarios.py](server/scenarios.py)). The planned Peg Day 1 / Day 2 fixtures were not built (R2-03) | 2 Simulator |
 | `POST /sessions` | `run_session(client, session, day, turns, budgets)` | 2 Simulator, 4 Agent trace |
 | `GET /sessions/{id}` | `get_turns`, `inspect_session`, stored trace | 3 Sentence analysis, 4 Agent trace |
 | `GET /review` | `list_proposals` | 5 Review queue |

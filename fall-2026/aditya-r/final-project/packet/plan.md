@@ -37,6 +37,12 @@ Links: [brief](brief.md) · [gates](gates.md) · [pre-mortem](pre-mortem.md) ·
 
 Observe the next raw turn or state, decide with a small explicit policy plus the checker's signal,
 act through one allowlisted tool, record the trace, then stop or continue.
+
+**As built (recorded 2026-12-20 after R2-02).** The loop is a fixed pipeline: `record_turn` for each
+turn, then `verify_raw`, then `run_checks`. Its only runtime decision is one retry after a transient
+checker failure, charged to the budget. It does not choose among tools, has no runtime allowlist and
+does no memory lookup. The budgets, exits and trace below are implemented as planned. The plan's
+decision step and its allowlisted tool remain an unimplemented gap.
 - Exits: **completed** (explicit end of input), **halted** (an invalid handoff or a permanent
   checker failure), **incomplete** (budget exhausted, or no checker). Model text can never end the
   run.

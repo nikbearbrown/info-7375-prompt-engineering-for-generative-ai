@@ -20,10 +20,12 @@ V-13). Links: [brief](brief.md) · [evidence](evidence.md) · [gates](gates.md) 
 
 - macOS or Linux with Python 3.12 (how to get it: README, "Prerequisites"). Tested only on macOS on
   Apple Silicon: the development M3 Pro and the stranger run's M4 Pro.
-- About 1.5 GB of disk: the virtual environment (0.8 GB), the installed checker (317 MB) and the
-  downloaded archive (317 MB, deletable after install). Measured on the development machine.
+- About 1.5 GB of disk: the virtual environment (809 MiB), the installed checker (317 MiB) and the
+  downloaded archive (332,062,720 bytes = 316.7 MiB, deletable after install). Measured on the
+  development machine.
 - Network access once, to install the packages. The base model (about 320 MB) is downloaded only
-  for retraining, `eval.score` or `eval.final`. The packaged checker and the tests do not need it.
+  for retraining, `eval.score` or `eval.final dry-run` (which also stops without the private practice
+  set). The packaged checker and the tests do not need it.
 - Optional: `uv`. Node is not needed.
 
 ## Run it
@@ -49,6 +51,11 @@ revision `…daythread-ft-20261218T193357Z` and threshold 0.05. Without a model 
 instead, and every check stays incomplete. That is the intended failure behaviour.
 
 ## The controlled failure and the reviewed recovery
+
+What this demonstrates, and what it does not (added 2026-12-20, R2-08): the damaged summary is a
+fixed, constructed string. The raw-record check is independent of that summary's text, but both
+paths use the same fine-tuned model and the same rules, so a checker fault would not be caught by
+this design. The audit note records the outcome against PM-1 ([audit-note](audit-note.md) 9.3a).
 
 What you should see at each click, from the same steps that produced Aditya's recorded run
 ([EVIDENCE.md](../runs/demo/controlled-failure-20261218/EVIDENCE.md)). The stranger-run tester
