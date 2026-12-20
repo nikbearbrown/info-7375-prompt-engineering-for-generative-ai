@@ -632,3 +632,27 @@ Typed:
 > 1. The complete facts digest for FRICTIONAL.md, including failures, corrections, decisions, test results and commit references.
 > 2. The exact stranger-run instructions and clean-clone testing procedure.
 > 3. A suggested five-minute demo structure with the commands I should demonstrate.
+
+## D26 · 2026-12-20, 08:52 ET · the deferral policy clarified (four decisions); the digest, the guide and a final checklist requested
+
+*Provenance: one message from Siddi at 08:52:13 ET on 2026-12-20, all pasted text with no typed words around it. It
+answers Claude's list of four differences between D25 §5 and the gate's code. It is recorded separately, as Siddi asked;
+D25 stays as it was. On assistant help, Siddi's standing statement (2026-12-17, 20:18:42 ET) applies.*
+
+> 1. Clarification of my deferral policy
+> After reviewing the four differences you identified, I want to clarify my original policy.
+>
+> * Missing title or location: I prefer deferral because incomplete information doesn't necessarily make a posting unsuitable. It should be reconsidered when the missing information becomes available.
+> * Unknown liveness with both judges rejecting: I agree with refusing the posting because both judges have independently determined that it doesn't match Jordan's profile. Confirming liveness wouldn't resolve the relevance issue.
+> * Work authorization or legal wording: I want to retain the existing escalation policy. These decisions require human judgment and fall outside the agent's authority.
+> * Missing history: I'm comfortable with the wording "not recorded." It accurately communicates that historical evidence is missing.
+>
+> Please implement the first change test-first and update the documentation to reflect all four decisions. Preserve my original D25 response and record these clarifications separately. Do not rerun the held-out evaluation.
+> 2. FRICTIONAL
+> Please paste the complete contents of `FRICTIONAL-facts-digest.md` here, including the decision timeline, implementation mistakes, corrections, unresolved limitations, test results and updated commit references.
+> I want to review the entire development journey before finalizing my first-person reflection.
+> 3. Stranger run and demo
+> Please also paste the complete contents of `STRANGER-RUN-AND-DEMO-GUIDE.md`, including the exact PowerShell commands and expected outputs.
+> I want to complete the clean-clone verification and prepare my own narration for the recording. Keep your pre-release verification documented separately from my verification and any independent stranger run.
+> 4. Submission
+> Once these remaining tasks are complete, I want a final checklist against every assignment requirement and grading criterion.
