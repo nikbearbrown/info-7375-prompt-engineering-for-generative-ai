@@ -11,9 +11,9 @@ Back to the [project README](../README.md).
 
 ## Status, and how to re-check it
 
-The **Present** column below was true when this index was last edited, on **2026-12-19**. It is a
-snapshot typed by a person, so it can go stale the moment somebody adds a file. Do not trust it —
-re-derive it:
+The **Present** column below was true when this index was last edited, on **2026-12-20**. It is a
+snapshot typed by a person, so it can go stale the moment somebody adds a file — and it did, which
+is recorded below rather than quietly fixed. Do not trust it — re-derive it:
 
 ```bash
 python3 scripts/claimcheck.py      # from the project root
@@ -52,20 +52,29 @@ up in a tool's output rather than being hidden by an omission. **All ten now exi
 anyone updating it — an index that understates its own packet is the same class of error as one
 that overstates it, and it was found in a documentation audit on 2026-12-19, not by a tool.
 
-What is still outstanding is narrower and is Ashwin's, not Claude's:
+**Nothing in the packet is outstanding as of 2026-12-19.** All four judgements that were Ashwin's
+to make were made that day, each in a section of its own carrying his words:
 
-| # | Document | Outstanding — one place each | Tracked as |
-|---|---|---|---|
-| 1 | `brief.md` | §1 *The need* (framing) and §6 *What would make it inappropriate* (judgement), drafted by Claude from `MY-WORDS.md` and the November film brief | R1 |
-| 6 | `premortem.md` | the draft banner, §2 *Why I expected this particular failure*, §5 *Predictions I got wrong* — all reconstructions. §1's traceability evidence is now git-checkable and is not waiting on him | R2 |
-| 9 | `audit-note.md` | **§4 Gap Account only.** F1–F6 are ruled in his own words, dated 2026-12-19 | R3 |
-| ~~10~~ | `transfer-reflection.md` | §3 **ship / narrow / defer / stop**, plus §4 and §5 | ~~R4~~ — decided 2026-12-19: **NARROW** |
+| # | Document | What was his to decide | Where his words are | Was |
+|---|---|---|---|---|
+| 1 | `brief.md` | §1 *The need* (framing) and §6 *What would make it inappropriate* (judgement) | §6.1, *Ashwin's confirmation, 2026-12-19* | R1 — **done** |
+| 6 | `premortem.md` | §2 *Why I expected this particular failure* and §5 *Predictions I got wrong*, both reconstructions until he confirmed them | §6, *Ashwin's confirmation, 2026-12-19* | R2 — **done** |
+| 9 | `audit-note.md` | §4, the Gap Account | §5, *Ashwin's sign-off on the Gap Account* — he accepted all six gaps and **added a seventh**, G7, on human identity and approval provenance | R3 — **done** |
+| 10 | `transfer-reflection.md` | §3 **ship / narrow / defer / stop**, plus §4 and §5 | §3, §4, §5 — decided **NARROW** | R4 — **done** |
 
-The other six documents need nothing from him. Outside the packet, four more are his:
-`FRICTIONAL.md`'s two pending sections (R5), `SIGNOFF.md` awaiting a personal decision (R6),
-`docs/RECORDING.md`'s six values (R7), and the recording, the stranger run and the push
-themselves (R8–R10). The full list with its current state is in
-[docs/SUBMISSION-CHECKLIST.md](../docs/SUBMISSION-CHECKLIST.md) under *Still open*.
+The other six documents needed nothing from him.
+
+**Updated 2026-12-20.** This block previously listed rows 1, 6 and 9 as outstanding and struck
+only row 10. It was written on 2026-12-19 between his R3 and R4 confirmations and was not revised
+as R1, R2, R3, R5 and R6 landed over the following hours. The entries were accurate when typed and
+stale within the day; they were found by a documentation audit, not by a tool, which is the
+recurring defect this packet keeps recording about itself.
+
+Outside the packet, what was his and is now done: `FRICTIONAL.md`'s two reflection sections
+(R5, written 2026-12-19) and `SIGNOFF.md` (R6, **SIGNED — NARROW**, 2026-12-19). What is still
+open is `docs/RECORDING.md`'s six values (R7), the recording itself (R8), §4 and §5 of
+`STRANGER-RUN.md` (R9) and the push with the Canvas upload (R10). The full list with its current
+state is in [docs/SUBMISSION-CHECKLIST.md](../docs/SUBMISSION-CHECKLIST.md) under *Still open*.
 
 No document that exists should be read as standing in for a judgement that has not been made.
 

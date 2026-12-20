@@ -8,8 +8,11 @@ traces and deploy history, and proposes exactly one fix. It releases nothing: a 
 that specific proposal, and if any byte underneath the approval changes before release, the release
 is refused and a fresh approval is required.
 
-The packet is in **[packet/](packet/README.md)** — **all ten documents written**; four still
-carry a judgement that is Ashwin's to make, listed in the index.
+The packet is in **[packet/](packet/README.md)** — **all ten documents written and complete.**
+The four judgements that were Ashwin's to make were made on 2026-12-19: the brief's framing, the
+premortem's reasoning, the Gap Account sign-off and the transfer decision (**NARROW**). What is
+still open is the recording's six values, the stranger run's findings and the push —
+[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks them as R7, R9 and R10.
 
 ---
 
@@ -192,8 +195,10 @@ on asserting it.
 
 `claimcheck` reported six broken links when this section was first written: the two packet documents
 that had no owner and a `STRANGER-RUN.md` that did not exist. All three were written on 2026-12-16
-and the run that day reported **427 links checked, 0 broken**; the current run reports **643**. They were left broken rather than
-unlinked while the gap was real, so a tool's output showed it instead of an omission hiding it.
+and the run that day reported **427 links checked, 0 broken**; the total has risen with every
+document added since and the current run still reports **0 broken**. They were left broken rather
+than unlinked while the gap was real, so a tool's output showed it instead of an omission hiding
+it.
 
 **The gate is driven by a person, not by this page.** `approve` refuses when stdin is not a terminal,
 on purpose — a script piping the word APPROVE is exactly the failure the gate exists to prevent, so
@@ -351,10 +356,32 @@ directory.
 - The contract writes the entry point as `python3 -m tracecase`; this build's package is `agent/`,
   because CONTRACT.md §1 names that directory. The discrepancy is flagged in `agent/__main__.py`
   rather than resolved by renaming something the contract fixed.
-- Two documents in `packet/` (`premortem.md`, `audit-note.md`) are marked as drafts needing Ashwin's
-  own rulings before submission. They say so at the top of themselves.
-- Two of the ten packet documents do not exist: the brief and the transfer reflection.
-  [packet/README.md](packet/README.md) says which, and links to them anyway so that `claimcheck`
-  reports the gap instead of hiding it.
-- `claimcheck` exits `1` on this repository today, and that is the correct answer. A checker that
-  was made to pass by deleting the links it could not resolve would be worth nothing.
+- **All ten packet documents exist and all of them are complete**, including the four that needed
+  a judgement from Ashwin: `brief.md` §1 and §6, `premortem.md` §2 and §5, `audit-note.md` §4 (the
+  Gap Account, which he extended with a seventh gap) and `transfer-reflection.md` §3, which he
+  decided **NARROW**. All four carry his words, dated 2026-12-19, in a section of their own, kept
+  apart from anything Claude Code drafted.
+- `claimcheck` **exits `0`** on this repository: **0 broken links**, 13 expected files, 0 missing.
+  The link total is not quoted here on purpose — it moves with every document edited, and a number
+  in prose is the thing `claimcheck` exists to distrust. It did not reach `0` by deleting links:
+  the two packet documents it used to report as broken were written.
+- What is still open is listed in [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md):
+  the recording's six values in [docs/RECORDING.md](docs/RECORDING.md) (R7), the recording itself
+  (R8), §4 and §5 of [STRANGER-RUN.md](STRANGER-RUN.md) (R9) and the push and Canvas upload (R10).
+
+> **Preserved, because an honesty section that quietly rewrites itself is worth less than one that
+> does not.** Until 2026-12-19 the three bullets above read:
+>
+> > - Two documents in `packet/` (`premortem.md`, `audit-note.md`) are marked as drafts needing
+> >   Ashwin's own rulings before submission. They say so at the top of themselves.
+> > - Two of the ten packet documents do not exist: the brief and the transfer reflection.
+> >   `packet/README.md` says which, and links to them anyway so that `claimcheck` reports the gap
+> >   instead of hiding it.
+> > - `claimcheck` exits `1` on this repository today, and that is the correct answer. A checker
+> >   that was made to pass by deleting the links it could not resolve would be worth nothing.
+>
+> Every sentence there was true when written and all three became false without anyone editing
+> them. They were found by a documentation audit on 2026-12-20, not by a tool — `claimcheck`
+> resolves links and cannot read a sentence about itself. That is the same class of defect as
+> [packet/README.md](packet/README.md)'s index understating its own packet, and it is the reason
+> the Gap Account in [packet/audit-note.md](packet/audit-note.md) §4 exists.
