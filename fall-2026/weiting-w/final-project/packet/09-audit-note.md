@@ -3,8 +3,11 @@
 ## Predictions before the critique
 Written before the review was run.
 
-> **[Weiting: 3 to 5 lines: what you expect a reviewer to find. For example: "the
-> scanner misses `const string` names", "the G2 prefix proves less than it looks".]**
+- I expect the reviewer to find that the scanner misses names stored in constants or passed through variables.
+- The reviewer may notice an inconsistency between the contract and the implementation when handling variable arguments.
+- G2 verifies the fingerprint but cannot prove that the user actually reviewed every finding.
+- Claude's autonomy is limited: it picks the next step only from a list of moves the Python code builds, and it cannot stop the run early or change the Unity project.
+- The evaluation cases may be biased toward patterns that the scanner already supports.
 
 ## The review
 - **Reviewer:** > **[who or what: a classmate, or a separate Claude session given only
