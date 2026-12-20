@@ -1007,3 +1007,49 @@ times, from `git log`:
 All the Priority 1 work ran 04:08–04:26 ET. The entries are left as written,
 since the log is append-only. The audit note §4 heading was corrected to
 04:26 ET.
+
+## 34 · 06:26–06:34 ET (clock and git log) · review finding 5: the folder runs on its own (D22, Priority 2 #1)
+
+Times: tests committed 06:26:46 (`92919772`); corrected test 06:28:51
+(`b586e791`); fix 06:32:56 (`c52751e7`); fresh export run 06:33:13.
+
+**Before:** 8 tests; 7 fail and 1 errors at `e9e8ecb8` (evidence 30).
+
+**Mistake in my test, kept:** the copy check hashed the raw `.gz` bytes.
+JS3 recorded each raw file's hash after decompressing it (`js3/collect.py`;
+all 30 match that way, 0 the other way, in both JS3's folder and the copy).
+So that test's first failure was for the wrong reason. I corrected the test and
+re-ran it against the code before the fix, with the fix stashed: 6 fail,
+1 errors, and the copy check passes on JS3's original (evidence 30b).
+
+**Fix:**
+- `data/js3-day1/2026-11-26T02-59-56Z/`: JS3's 33 committed files, written
+  from their blobs. Their git blob ids are identical to JS3's (33 of 33).
+  `PROVENANCE.md` records the source commit `40f9ea3e` and each file's SHA-256.
+- Nothing outside the folder is read (`READ_ALSO` is empty).
+- `js4 run` reads the day-1 collection before any board request.
+- `links` scans the packet, README, STRANGER-RUN and the records. A link
+  outside the folder fails, and finding no documents fails.
+- `claims` says "not OK" with a reason when the file is missing or empty.
+- README.md written.
+
+**After:** 8 of 8; 162 tests OK (evidence 31).
+
+**Fresh export** of `c52751e7` (the folder alone, outside the repository,
+with no sibling JS3 folder; evidence 32):
+- 162 tests OK.
+- `show` and `check` work; `check` exits 1, since there is no approval.
+- The independent check exits 1, "NO APPROVAL names this proposal".
+- The dev replay reproduces 10/10, recall 1.00.
+- `links` exits 1: 13 links in `packet/audit-note.md` give no "expects:"
+  text, and one gives text its target doesn't contain ("the reviewer's final
+  answer, verbatim, with 14 numbered findings"). These are fixed with the packet.
+- `claims` exits 1: `evidence/claims.json` is not written yet.
+
+Not run from the export: live `js4 run` and `propose` (network and Claude calls).
+
+**Unexpected:**
+- The independent check prints absolute paths, which include the account name.
+  Redacted to `<USER>` in evidence 32.
+- `show` still lists `content_sha256: None -> …` for carried-over postings
+  (finding 8, next).
