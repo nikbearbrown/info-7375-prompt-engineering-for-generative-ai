@@ -77,7 +77,8 @@ python -m pip install -r requirements.txt
 | 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `out/checks/links.md` |
 
 Replay writes only to `out/replays/` (git-ignored). Step 7 also resolves links into earlier assignments, which it
-reads from a clone of the class repository (`--class-dir`).
+reads from a clone of the class repository (`--class-dir`). A passing link check shows only that each target
+exists and contains the quoted phrase. It doesn't show that the target supports the claim the link is attached to.
 
 ## A live run (what was run for this submission)
 
@@ -114,7 +115,8 @@ python -B scripts/evaluate.py  --run live-3
 **Ran (committed in `out/runs/live-3/`):**
 - G0 approved at 04:33 UTC on 2026-12-20. Stage 1: 153 companies, 84 proposed boards (13 from LLM aliases).
 - G1: 84 boards decided by Akshit in his terminal, 69 approved and 15 refused; all 84 still valid.
-- Stage 3: `done`. 17 LLM second opinions, 0 disagreements; 163 SEC requests.
+- Stage 3: `done`. 17 LLM second opinions, 0 disagreements; 163 SEC requests. With no disagreement, the path that
+  sends a company to MANUAL-CHECK when the LLM disagrees (rule 1) was exercised only by the tests, not on live data.
 - Budget used: 1,478 of 1,500 requests, 26 of 120 LLM calls, about 15 minutes of machine time.
 - The controlled failure, before the final stage 3:
   [experiments/CONTROLLED_FAILURE.md](experiments/CONTROLLED_FAILURE.md) <!-- says: "## 4. What happened" -->.
@@ -128,7 +130,9 @@ On the development set, one APPLY-TAILOR points to a posting in Tel Aviv, Israel
 excluded-location list: the known limit TC-27 predicts.
 
 **Did not run, or did not finish:**
-- **live-1** stopped at 04:09 UTC on 2026-12-20 during stage 1 with no stop reason recorded: the process ended.
+- **live-1** stopped at 04:09 UTC on 2026-12-20 during stage 1 with no stop reason and no error in its log: the
+  process ended. Its last lines are ordinary requests, and the cause was not found. Crash logging was added before
+  live-3, so a crash now leaves a `crash` line in the run log.
 - **live-2** crashed in stage 1 with `PermissionError [WinError 5]` when replacing `manifest.json` on Windows.
   The fix (a bounded retry around file replacement, plus a `crash` line in the run log) is commit `7a4dc59`.
 - Both folders are kept on Akshit's machine as records and are not committed (17 MB and 4.6 MB of raw responses).
@@ -157,11 +161,16 @@ claude mcp add sponsorscout -- python -m sponsorscout.mcp_server
 
 ## Privacy
 
-- Only the fictional persona is used. No real résumé, contact or transcript is in this repository.
+- Only the fictional persona is used. No résumé, contact list or conversation transcript of Akshit's is in this
+  repository.
 - The LCA extract keeps 11 columns and drops every person's name, email, phone number and address
   ([CONTRACT.md §6](CONTRACT.md#personal-data) <!-- says: "### Personal data" -->). The DOL files themselves are git-ignored.
 - Raw board and SEC responses are saved exactly as published, because G1 approvals and replay are bound to their
-  SHA-256. SponsorScout's own outputs replace any email or phone number with [email removed] or [phone removed].
+  SHA-256 and CONTRACT §10 rules out editing them. They are public postings and filings, and **some carry contact
+  details the companies published**: 27 of the 1,477 committed files in `out/runs/live-3/raw/` contain an
+  email-like pattern, mostly company inboxes (careers, accommodations, people teams) and a few named employees'
+  addresses. The contact-detail scan covers SponsorScout's own outputs, not these raw files.
+- SponsorScout's own outputs replace any email or phone number with [email removed] or [phone removed].
 - The only secret, the SEC contact, lives in the environment variable and appears nowhere in the repository.
 - Akshit Verma's name appears as the person who made each gate decision.
 

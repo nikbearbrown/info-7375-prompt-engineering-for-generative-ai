@@ -25,6 +25,8 @@ Every source and its terms: [SOURCES.md](../SOURCES.md) <!-- says: "## Data" -->
   `python -m sponsorscout scan` fails the build if a pattern gets through; on live-3 it reports `scan: clean`.
 - **Not removed, on purpose:** raw board and SEC responses are kept byte for byte, because G1 approvals and replay
   are bound to their SHA-256 ([CONTRACT.md §6](../CONTRACT.md#personal-data) <!-- says: "They're public postings and public filings." -->).
+  Some carry contact details the companies published: 27 of the 1,477 committed raw files contain an email-like
+  pattern. The scan does not cover these files.
 
 ## What leaves SponsorScout
 

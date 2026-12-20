@@ -30,6 +30,9 @@ never decide a gate, fetch, call the LLM or write outside `out/`.
 ## How the limits were tested
 
 The test cases that try each limit are in [tests/CASES.md](../tests/CASES.md) <!-- says: "Deliberate failure" -->.
-In the live run: 1,478 of 1,500 requests and 26 of 120 LLM calls were used; the only stops were G0 `done`, stage 1
-`done`, stage 2 `done`, the controlled failure's `evidence-mismatch`, and stage 3 `done`
-([out/runs/live-3/run_log.jsonl](../out/runs/live-3/run_log.jsonl) <!-- says: "raw/greenhouse/extend/jobs.body: SHA-256 changed" -->).
+In the live run, 1,478 of 1,500 requests and 26 of 120 LLM calls were used. The run log records these stops, in
+order: G0 `done` (the code's record of an approval; CONTRACT §8 names only `g0-stopped` for G0, so `done` there is
+not one of the contract's stop reasons), stage 1 `done`, stage 2 `done` twice (05:48:42 UTC, then 05:50:13 UTC after
+one board was decided again), the controlled failure's stage 3 `evidence-mismatch`
+([run_log.jsonl](../out/runs/live-3/run_log.jsonl) <!-- says: "raw/greenhouse/extend/jobs.body: SHA-256 changed" -->), and
+stage 3 `done` ([run_log.jsonl](../out/runs/live-3/run_log.jsonl) <!-- says: "2026-12-20T14:18:39+00:00" -->).

@@ -26,7 +26,7 @@ which `python -B scripts/evaluate.py --run live-3` rebuilds byte for byte from a
 | Company verdicts agree with Akshit's labels | **29 of 30** ([report](../out/eval/live-3/report.md) <!-- says: "Agree on **29 of 30**" -->) | [0.833, 0.994] |
 | Posting decisions agree, the 32 postings checked in full | **30 of 32** ([report](../out/eval/live-3/report.md) <!-- says: "agree on **30 of 32**" -->) | [0.799, 0.983] |
 | Posting decisions agree, all 679 | 677 of 679; flattered by titles that are plainly not data jobs | [0.989, 0.999] |
-| LLM second opinion | 17 companies sent, 0 disagreements ([report](../out/eval/live-3/report.md) <!-- says: "Second opinion: 17 companies sent, 0 disagreements" -->) | |
+| LLM second opinion | 17 companies sent, 0 disagreements ([report](../out/eval/live-3/report.md) <!-- says: "Second opinion: 17 companies sent, 0 disagreements" -->); so the disagreement path to MANUAL-CHECK was never exercised on live data, only in the tests | |
 
 **The one company disagreement is FIGMA INC:** Akshit labeled it APPLY-TAILOR; SponsorScout gave NETWORK. The two
 postings he labeled as qualifying, "Applied Data Researcher" and "Security Scientist", both fail the signed title
@@ -63,6 +63,9 @@ checking. Akshit checked 14 by hand; 6 websites didn't load and are marked unkno
 | Boards he found that SponsorScout doesn't have | 5 of 14 | [0.163, 0.612] | about 11 to 42 |
 | of which never proposed in this run | 3 of 14 (ClickUp, EvolutionIQ, Stackline) | [0.076, 0.476] | about 5 to 33 |
 | of which proposed and refused at G1 | 2 (Watershed, 41 postings; Coursera, 0 postings at fetch) | | |
+
+The scaling assumes the 6 companies that couldn't be checked resemble the 14 that were. Their websites didn't
+load, so some may be defunct and have no board at all, which would make the estimate too high.
 
 The three never proposed are all filed under a legal name unlike the brand (MANGO TECHNOLOGIES for ClickUp,
 DEEPFRAUD TECHNOLOGIES for EvolutionIQ, FUELCOMM for Stackline)

@@ -33,7 +33,7 @@ Steps 4 and 5 are in that order so that the labels provably come first
 | 05:50 UTC | stage 2 (`done`): 84 boards decided | [run_log.jsonl](../out/runs/live-3/run_log.jsonl) <!-- says: "every proposed board was decided" --> |
 | 09:06 | held-out labels committed, before stage 3 | [eval/heldout_labels.sha256](../eval/heldout_labels.sha256) <!-- says: "21bdc5f56cd311defe85357b86d4c84b0204624fdff95757143fa91bbcba2f03" --> |
 | 09:12 | the controlled failure, caught and recovered | [CONTROLLED_FAILURE.md](../experiments/CONTROLLED_FAILURE.md) <!-- says: "## 6. How I recovered" --> |
-| 09:18 | stage 3 (`done`); replay `done` | [README.md](../README.md) <!-- says: "Stage 3: `done`. 17 LLM second opinions, 0 disagreements; 163 SEC requests." --> |
+| 09:18 | stage 3 (`done`); replay `done` | [run_log.jsonl](../out/runs/live-3/run_log.jsonl) <!-- says: "2026-12-20T14:18:39+00:00" --> |
 | after stage 3 | unresolved audit drawn (committed before checking), checked by Akshit; evaluation | [eval/audit_companies.sha256](../eval/audit_companies.sha256) <!-- says: "0e691e6cd6065134389da6c021752f203767e7ec4aa56179cb5c644da7a1ecfe" --> |
 
 ## Where the plan changed

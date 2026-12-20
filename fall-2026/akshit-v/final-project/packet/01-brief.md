@@ -27,6 +27,10 @@ when fetched; neither means sponsorship now. Each input's limits are set out sou
 **Where it came from.** The film's board resolver (2026-11-23) took coverage of the 123 Assignment 1 companies from
 16 to 50, with known failures: an unrelated company with the same name, a legal-name miss and five empty boards
 ([CONTRACT.md §2 facts](../CONTRACT.md#2-inputs-and-what-each-one-may-be-used-to-say) <!-- says: "**Film results (2026-11-23).**" -->).
+The film's counts in the contract read differently, so here is how they reconcile, from the film's `summary.json`,
+`decisions.json` and `coverage.json`: 38 companies were proposed and 1 more had a name mismatch, so 39 companies
+reached G1; they received 44 decisions because 5 companies were decided twice; by their last decision, 34 were
+approved (16 + 34 = 50 covered) and 5 refused.
 SponsorScout adds dated filings, gates in a real terminal bound to SHA-256, a budget, replay and a held-out
 evaluation.
 

@@ -20,12 +20,15 @@ interactive terminal; it refers to another run's evidence; or the persona change
 counts as no approval ([CONTRACT.md §5](../CONTRACT.md#5-gates-what-a-person-approves-refuses-or-defers) <!-- says: "**An approval is invalid if any of these is true:**" -->).
 `python -m sponsorscout approvals --run live-3` lists every board's status: `84 board(s): 84 valid, 0 invalid, 0 pending`.
 
-## The gate held when tested
+## Where the gates were tested
 
-- **Evidence edited after approval**: the controlled failure. The Extend board went INVALID and stage 3 stopped
+- **Evidence edited after approval**, on live data: the controlled failure. The Extend board went INVALID and stage 3 stopped
   with `evidence-mismatch` ([CONTROLLED_FAILURE.md §4](../experiments/CONTROLLED_FAILURE.md#4-what-happened) <!-- says: "84 board(s): 83 valid, 1 invalid, 0 pending" -->).
-- **A decision outside a terminal**: refused, and nothing recorded (TC-39, the stage-2 amendment).
-- **Unrelated companies refused at G1**: the LLM alias `fds` for FORMATION DATA SYSTEMS led to a board whose API
+- **A decision outside a terminal**: refused, and nothing recorded, but tested with fixtures only (TC-39, the
+  stage-2 amendment). No live decision was attempted outside a terminal.
+- **Re-checking approvals when stage 2 opens again** was not tried on live data; the `approvals` command, which
+  runs the same check, was used instead.
+- **Unrelated companies refused at G1**, on live data: the LLM alias `fds` for FORMATION DATA SYSTEMS led to a board whose API
   name is "Facility Door Solutions", and the `talent` board for TALENT INC is "Slice Talent Community". Both were
   refused ([proposals.json](../out/runs/live-3/proposals.json) <!-- says: "Facility Door Solutions" -->).
 
