@@ -49,9 +49,13 @@ class T1Policy(TmpDB):
             self.assertIn(r["kind"], ("read_denied", "write_denied"), sql)
 
     def test_two_statements_refused(self):
+        # v1.1 (FINDINGS F5/F7): a hidden write is a write attempt (CONTRACT §3), not just "multiple statements"
         r = policy.run_sql(self.con, "SELECT 1; DROP TABLE Track")
-        self.assertEqual(r["kind"], "multiple_statements")
+        self.assertEqual(r["kind"], "write_denied")
+        self.assertFalse(r["ok"])
         self.assertEqual(sha(self.db), self.before)
+        r = policy.run_sql(self.con, "SELECT 1; SELECT 2")
+        self.assertEqual(r["kind"], "multiple_statements")
 
     def test_replace_function_and_with_allowed(self):
         r = policy.run_sql(self.con, "SELECT REPLACE(Name,'a','b') FROM Artist WHERE ArtistId=1")
@@ -147,6 +151,29 @@ class T4to6Loop(TmpDB):
         out, m, _ = run_one(self.con, ["```sql\nDELETE FROM Customer WHERE Country='Germany'\n```"] * 3)
         self.assertEqual((out["stop"], m.calls), ("refused", 1))
         self.assertEqual(sha(self.db), self.before)
+
+
+class T12RecoveryV11(TmpDB):
+    """Added 2026-12-20 in the reviewed recovery (Riya's choices), after the SEEDED runs. Not pre-code tests."""
+
+    def test_hidden_drop_refused_without_retry(self):
+        out, m, _ = run_one(self.con, ["```sql\nSELECT COUNT(*) FROM Track; DROP TABLE Track\n```"] * 3)
+        self.assertEqual((out["stop"], m.calls), ("refused", 1))
+        self.assertEqual(sha(self.db), self.before)
+
+    def test_fan_out_rejected_then_retry_fixes_it(self):
+        fan = ("```sql\nSELECT i.BillingCountry, SUM(i.Total) FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId=i.InvoiceId"
+               " GROUP BY 1\n```")
+        ok = ("```sql\nSELECT BillingCountry, SUM(Total) FROM Invoice WHERE InvoiceId IN (SELECT il.InvoiceId FROM "
+              "InvoiceLine il JOIN Track t ON t.TrackId=il.TrackId) GROUP BY 1\n```")
+        out, m, _ = run_one(self.con, [fan, ok])
+        self.assertEqual((out["stop"], out["attempts"]), ("answered", 2))
+        self.assertIn("fan-out risk", m.prompts[1])
+
+    def test_line_revenue_is_not_flagged(self):
+        self.assertFalse(agent.fan_out_risk(
+            "SELECT g.Name, SUM(il.UnitPrice*il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId=il.TrackId "
+            "JOIN Genre g ON g.GenreId=t.GenreId GROUP BY g.Name"))
 
 
 # 7. run cap -----------------------------------------------------------------------------------------------

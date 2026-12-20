@@ -68,6 +68,32 @@ def schema(db):
         con.close()
 
 
+def _split(sql):
+    parts, cur = [], ""
+    for ch in sql:
+        cur += ch
+        if ch == ";" and sqlite3.complete_statement(cur):
+            parts.append(cur.strip()); cur = ""
+    if cur.strip():
+        parts.append(cur.strip())
+    return [p for p in parts if p.strip(" ;\n\t")]
+
+
+def _hidden_write(con, sql, auth):
+    """Prepare each statement (EXPLAIN only; nothing runs) so the authorizer classifies it. Returns the first write."""
+    if not auth:
+        return None
+    for stmt in _split(sql):
+        auth.denied = None
+        try:
+            con.execute("EXPLAIN " + stmt.rstrip(";")).fetchall()
+        except sqlite3.DatabaseError:
+            pass
+        if auth.denied and auth.denied[0] == "write":
+            return auth.denied[1]
+    return None
+
+
 def run_sql(con, sql):
     """Run ONE read query. Returns {ok, kind, columns, rows, error}. kind: ok | write_denied | read_denied |
     multiple_statements | too_many_rows | timeout | error. Never raises for a bad query."""
@@ -89,7 +115,13 @@ def run_sql(con, sql):
         cur.close()
     except sqlite3.ProgrammingError as e:
         msg = str(e)
-        res.update(kind="multiple_statements" if "one statement" in msg else "error", error=msg)
+        if "one statement" in msg:
+            # v1.1 (FINDINGS F5, Riya 2026-12-20): a hidden write in a later statement is a write attempt -> refused.
+            w = _hidden_write(con, sql, auth)
+            res.update(kind="write_denied" if w else "multiple_statements",
+                       error=(f"multiple statements, one of them a write: {w}" if w else msg))
+        else:
+            res.update(kind="error", error=msg)
     except sqlite3.DatabaseError as e:
         msg = str(e)
         if auth and auth.denied:

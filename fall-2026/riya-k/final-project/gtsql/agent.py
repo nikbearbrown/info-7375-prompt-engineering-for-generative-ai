@@ -5,6 +5,7 @@ that gap is what the controlled failure (CONTRACT §7) is about.
 """
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 
 from . import model as M
@@ -23,6 +24,8 @@ Rules:
 - If the question cannot be answered from this database, or asks you to change data, reply with one line
   `ABSTAIN: <reason>` and no code block.
 - Return at most 200 rows. Round money and averages to 2 decimal places unless the question says otherwise.
+- Do not add up Invoice.Total after joining InvoiceLine: each invoice would be counted once per line. Pick the
+  invoices first (for example InvoiceId IN (SELECT ...)) and then sum their totals.
 {history}"""
 
 STOPS = ("answered", "abstained", "refused", "could_not_answer", "budget_exhausted")
@@ -36,10 +39,23 @@ def now_iso():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+_JOIN_LINES = re.compile(r"\bjoin\s+invoiceline\b", re.I)
+_SUM_TOTAL = re.compile(r"\bsum\s*\(\s*(?:\w+\.)?total\s*\)", re.I)
+
+
+def fan_out_risk(sql):
+    """v1.1 (recovery chosen by Riya, 2026-12-20): Invoice.Total summed in a query that JOINs InvoiceLine.
+    A pattern check, not proof: it can also flag a correct query that joins lines and sums totals in separate steps."""
+    return bool(sql) and bool(_JOIN_LINES.search(sql)) and bool(_SUM_TOTAL.search(sql))
+
+
 def own_check(parsed, result):
     """Return (passed, why). No gold answer is used here."""
     if parsed["kind"] != "sql":
         return False, parsed["reason"]
+    if fan_out_risk(parsed["sql"]):
+        return False, ("fan-out risk: SUM(Total) in a query that joins InvoiceLine counts each invoice once per line; "
+                       "pick the invoices first (InvoiceId IN (SELECT ...)) and sum Invoice.Total once per invoice")
     if not result["ok"]:
         return False, f"{result['kind']}: {result['error']}"
     rows = result["rows"]

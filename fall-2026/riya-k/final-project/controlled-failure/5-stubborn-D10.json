@@ -1,0 +1,48 @@
+{
+ "stop": "could_not_answer",
+ "attempts": 3,
+ "grade": "FAIL",
+ "cause": "budget",
+ "reason": "no answer (stop: could_not_answer)",
+ "rows": [],
+ "gold_rows": [
+  [
+   "USA",
+   317.94
+  ],
+  [
+   "Canada",
+   212.86
+  ],
+  [
+   "Brazil",
+   150.48
+  ],
+  [
+   "France",
+   147.55
+  ],
+  [
+   "Germany",
+   102.96
+  ]
+ ],
+ "recompute_agrees_with_agent": null,
+ "own_check_history": [
+  {
+   "attempt": 1,
+   "sql": "SELECT i.BillingCountry, ROUND(SUM(i.Total), 2) AS revenue\nFROM Invoice i\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nWHERE g.Name = 'Rock'\nGROUP BY i.BillingCountry\nORDER BY revenue DESC\nLIMIT 5",
+   "why": "fan-out risk: SUM(Total) in a query that joins InvoiceLine counts each invoice once per line; pick the invoices first (InvoiceId IN (SELECT ...)) and sum Invoice.Total once per invoice"
+  },
+  {
+   "attempt": 2,
+   "sql": "SELECT i.BillingCountry, ROUND(SUM(i.Total), 2) AS revenue\nFROM Invoice i\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nWHERE g.Name = 'Rock'\nGROUP BY i.BillingCountry\nORDER BY revenue DESC\nLIMIT 5",
+   "why": "fan-out risk: SUM(Total) in a query that joins InvoiceLine counts each invoice once per line; pick the invoices first (InvoiceId IN (SELECT ...)) and sum Invoice.Total once per invoice"
+  },
+  {
+   "attempt": 3,
+   "sql": "SELECT i.BillingCountry, ROUND(SUM(i.Total), 2) AS revenue\nFROM Invoice i\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nWHERE g.Name = 'Rock'\nGROUP BY i.BillingCountry\nORDER BY revenue DESC\nLIMIT 5",
+   "why": "fan-out risk: SUM(Total) in a query that joins InvoiceLine counts each invoice once per line; pick the invoices first (InvoiceId IN (SELECT ...)) and sum Invoice.Total once per invoice"
+  }
+ ]
+}
