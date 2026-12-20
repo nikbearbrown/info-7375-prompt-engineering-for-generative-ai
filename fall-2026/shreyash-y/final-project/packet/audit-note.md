@@ -7,9 +7,9 @@
 
 | Part | Status |
 |---|---|
-| [The controlled failure](#the-controlled-failure) | Triggered, caught and recovered. **Shreyash's review of the fix is pending.** |
+| [The controlled failure](#the-controlled-failure) | Triggered, caught and recovered. Approved by Shreyash on 2026-12-19 "based on the reported evidence"; he has not checked the code or the raw logs himself. |
 | [Failed cases](#failed-cases) | Written from the development and held-out runs |
-| [Predictions before the review](#predictions-before-the-review) | **Pending** (Shreyash) |
+| [Predictions before the review](#predictions-before-the-review) | Shreyash's three, committed in FP-CP25 before the review started |
 | [How the review will run](#how-the-review-will-run) | Written; not yet run |
 | [The reviewer's findings](#the-reviewers-findings) | **Pending** |
 | [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review. Contingent misses pending. |
@@ -73,7 +73,7 @@ One casebook entry, in the chapter's eight fields.
   - the fix sent one 5 of 5 times, and 3 of 3 without the delay.
 - **Contract tests after the fix:** 47 of 47 ([03-contract-tests-after-fix.txt](../evidence/fixture-output/03-contract-tests-after-fix.txt)).
 - **Re-checked with today's `check_sends.py`:** v0 exit 1, the fix exit 0. That was on 2026-12-16, after the check began refusing non-run folders.
-- **Reviewed by:** Shreyash. **Pending.** His review will be saved word for word in `inputs/`. Until then the recovery is made and tested, but not reviewed.
+- **Reviewed by:** Shreyash, on 2026-12-19 ([../inputs/answers-round2-2026-12-19.md](../inputs/answers-round2-2026-12-19.md)). His verdict: "Approved based on the reported evidence." He checked the reported results against what he expected in D2. In his words: "I have not independently checked the code or the raw execution logs yet." So the recovery is approved on the record Claude Code reported, not on his own reading of the code or the logs.
 
 **8. Remaining uncertainty.**
 - **The race was reproduced only with the window held open.** Without the delay, v0 also sent once in 5 of 5 runs. The runs show that the race can happen and that the fix closes it. They do not show how often it would happen by itself.
@@ -104,14 +104,11 @@ Claude Code's own mistakes during the build were caught by a test, a run or a re
 
 ## Predictions before the review
 
-**Pending: Shreyash's.** Three predictions of what the reviewer will find, committed before the reviewer starts:
+Shreyash's three predictions of what the reviewer will find, quoted exactly from [../inputs/answers-round2-2026-12-19.md](../inputs/answers-round2-2026-12-19.md). They were committed in FP-CP25, before the review started; the commit's time is the record of when.
 
-```
-P-R1. The reviewer will find … in … (file, rule or test). I think it is real / I am not sure.
-P-R2. …
-P-R3. …
-Committed in FP-CP__ at __:__, before the review started.
-```
+- **P-R1:** "The reviewer might find another way to bypass the secret detection by changing the format of the secret."
+- **P-R2:** "There might be a gap between checking a file path and actually accessing the file."
+- **P-R3:** "The reviewer might find an issue with how approvals expire or how they are handled across multiple agents."
 
 **Known issues before the review.** These are facts already in the record, and the reviewer is not told them. Afterwards, any of them the reviewer misses is a contingent miss (see the [Gap Account](#gap-account)).
 
@@ -191,8 +188,8 @@ The verbs must match the record: "ran" only for what he ran, "read" for code he 
 - **Tests that carry his predictions:** in [../tests/test_contract.py](../tests/test_contract.py), `test_c01_…` to `test_c19_…` (C1–C19), `test_b3_…` to `test_b6_…` (B3–B6) and `test_d2_…` (D2). **Claude Code wrote these tests from his answers.** His answers are the expected values, committed before the code (FP-CP05, FP-CP06). He did not write the test code.
 - **Gates and who cleared them:**
   - contract before code: cleared (his answers, FP-CP05; contract and failing tests, FP-CP06);
-  - readings R1–R10: pending; R11 confirmed by him on 2026-12-19 (FP-CP21);
-  - recovery review: pending;
+  - readings: on 2026-12-19 he kept R1 to R8 and R10, "subject to my review of the contract"; changed R9 to the whole session; and confirmed R11 (FP-CP21, FP-CP25);
+  - recovery review: approved by him on 2026-12-19, "based on the reported evidence"; he had not checked the code or the raw logs himself (FP-CP25);
   - held-out conversions: cleared by him on 2026-12-19, before any held-out run (FP-CP21).
   - Every approval in the saved runs was made by the eval harness, not by him.
 - **Not checked by anyone yet:**

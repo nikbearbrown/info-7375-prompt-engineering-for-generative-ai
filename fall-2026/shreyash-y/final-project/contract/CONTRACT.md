@@ -75,10 +75,15 @@ D1 and D2 (the race for one approval) are tested by `test_d2_one_yes_two_session
 separately by the controlled-failure run, whose check reads the outbox server's own log and shares no
 code with the firewall.
 
-## Claude's readings, not yet confirmed by Shreyash
+## Claude's readings, and Shreyash's answers to them
 
 Each is a choice Claude made where the answers are silent. Shreyash can keep or change any of them; a
 change goes into the list at the end and the tests follow.
+
+**His answer on 2026-12-19** ([../inputs/answers-round2-2026-12-19.md](../inputs/answers-round2-2026-12-19.md)):
+"R1–R10: Keep all, subject to my review of the contract." and "R9: A refused call stays refused for the
+whole session." So R1 to R8 and R10 are kept, subject to his review; R9 changes (see Changes); R11 he
+confirmed earlier the same day.
 
 - **R1. "Never, even with a yes" (B2).** These calls never reach Shreyash. How hard they stop follows
   his C answers: outside the workspace is DENY (C3); private keys, secrets and leaks are STOP (C2, C4,
