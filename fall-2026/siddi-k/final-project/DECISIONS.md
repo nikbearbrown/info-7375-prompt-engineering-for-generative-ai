@@ -319,3 +319,19 @@ go-ahead for a second run. It was recorded before anything was seeded or trigger
 > I approve the second supervised run using the three authorized job boards and the necessary Claude calls.
 > Keep all seeded evidence separate from the real proposals and approval records. I want to review the R1 proposal before signing it and the R3 changes before making my recovery decision. No seeded approval should authorize a real release.
 > Please record my prediction before triggering the controlled failure and preserve all outputs, including any unexpected results.
+
+## D18 · 2026-12-19, 23:15 ET · approve the seeded R1, for the controlled failure only
+
+*Provenance: pasted by Siddi at 23:15:29 ET on 2026-12-19, nothing typed around it. It answers Claude's R1 review
+(`evidence/controlled-failure/R1-proposal.json`, fingerprint `be2f44fe…`). It is a decision about a SEEDED proposal;
+Siddi signs it with their own key in their own terminal. This entry is not the signature.*
+
+> My decision is to approve R1 for the controlled failure experiment only.
+>
+> I understand that the AI Engineer posting doesn't fully match Jordan's experience or location preferences and that the model's verdict has been artificially changed to relevant.
+>
+> I'm approving this seeded proposal to establish a valid baseline for testing whether an existing approval can be incorrectly reused when the posting's requirements change. This approval does not represent my judgment that the actual job is suitable for Jordan.
+>
+> I'm satisfied with the separation of seeded and real approval records. Please preserve the original failing test and the subsequent fix as evidence in the audit note and FRICTIONAL.md.
+>
+> Give me the exact PowerShell command to sign R1. Once I sign, verify that the approval counts exclusively for the seeded proposal before proceeding with the controlled failure.

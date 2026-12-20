@@ -62,6 +62,28 @@ decision.
 - **What follows:** the README and the stranger run must show the exact allowed values and say which parts to
   replace.
 
+### Seeded and real approvals shared one log: the failing test and the fix (D17, D18)
+
+- **What Siddi asked, D17:** "Keep all seeded evidence separate from the real proposals and approval records. ... No
+  seeded approval should authorize a real release."
+- **What the code did:** `sign` and `hold` appended every record, seeded or real, to
+  `evidence/approvals/approvals.jsonl`, and `release` wrote into `runs/<run>/js5/`. Seeded records were only marked
+  `seeded: true`. The gate already refused a seeded approval for a real proposal (D4 tests), but nothing kept the two
+  apart on disk.
+- **The failing test, kept:** `tests/test_seeded_separation.py`, run before the change.
+  - 3 of 4 failed, including "AssertionError: True is not false : a seeded record reached the real approval log".
+  - Output: [evidence/implementation/17-seeded-separation-test-before-change.txt](../evidence/implementation/17-seeded-separation-test-before-change.txt).
+    Commit `794c9764`.
+- **The fix**, commit `5c39db8c`:
+  - A proposal with a `_seeded_change` label records into `evidence/controlled-failure/approvals/` and releases under
+    `evidence/controlled-failure/<run>/`.
+  - The gate reads only the register of the proposal's kind.
+  - 4 of 4 then passed and the full suite had 130 tests OK:
+    [evidence/implementation/18-seeded-separation-after.txt](../evidence/implementation/18-seeded-separation-after.txt).
+  - Recorded in [ISSUES.md](../evidence/implementation/ISSUES.md) entry 20.
+- **Siddi, D18:** "I'm satisfied with the separation of seeded and real approval records. Please preserve the original
+  failing test and the subsequent fix as evidence in the audit note and FRICTIONAL.md."
+
 ### Also recorded in `eval/README.md`
 
 - **D07:** the location defect, fixed with a regression test (filter v1.3).
