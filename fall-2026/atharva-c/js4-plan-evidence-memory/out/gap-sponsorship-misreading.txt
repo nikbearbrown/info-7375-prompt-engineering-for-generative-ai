@@ -1,0 +1,6 @@
+GAP DEMO (constructed claim, not one the agent made) - 2026-11-30
+posting: affirm:8161169003 | Accounting Manager
+quote:   'Please note that visa sponsorship is not available for this position.'
+agent's reading: says it will not sponsor
+flipped claim with the SAME real quote -> {'id': 'demo', 'kind': 'sponsorship', 'value': 'mentions sponsorship', 'rederived': 'quote found in source', 'result': 'pass', 'why': 'reading of the quote is NOT checked here'}
+=> the substring check passes a misreading: it checks the quote exists, not what it means.

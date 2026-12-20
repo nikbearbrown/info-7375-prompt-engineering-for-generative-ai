@@ -1,0 +1,37 @@
+{
+  "run_id": "seeded-20261130-044216Z-of-run-20261123-185425Z",
+  "mode": "replay",
+  "seeded": true,
+  "captured_at": "2026-11-23T18:54:25Z",
+  "exit": "finished",
+  "reason": "every board returned at least one job; nothing flagged or failed",
+  "budget": {
+    "limits": {
+      "max_boards": 5,
+      "max_requests": 15,
+      "max_seconds": 60
+    },
+    "used": {
+      "boards": 3,
+      "requests": 3,
+      "seconds": 0.0
+    }
+  },
+  "boards": [
+    {
+      "board": "robinhood",
+      "status": "ok",
+      "jobs": 162
+    },
+    {
+      "board": "affirm",
+      "status": "ok",
+      "jobs": 218
+    },
+    {
+      "board": "wealthfront",
+      "status": "ok",
+      "jobs": 20
+    }
+  ]
+}
