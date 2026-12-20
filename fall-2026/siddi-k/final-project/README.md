@@ -100,14 +100,15 @@ All times ET. Commits are on branch `siddi-k/final-project`. The details are in
 | 12-20 04:10–04:25 | Priority 1 fixes (findings 1, 2, 4, 6, 10a), each test-first; 154 tests pass | `63fa6d6e` … `49546a47` |
 | 12-20 06:26–06:53 | Priority 2 fixes (findings 5, 3, 7, 8, 11, and a follow-up to 2), each test-first; 191 tests pass with both ssh-keygen builds | `92919772` … `e8eaf222` |
 | 12-20 06:54–07:10 | Priority 3 (findings 9, 13, 12; 10b reproduced; 14 documented) and two privacy follow-ups, each test-first | `8a14ac39` … `505ee22d` |
+| 12-20 07:13–07:20 | the ten packet documents, the claim file, and the records the code cites copied into `inherited/` | `0a587a3c`, `16620ba6` |
+| 12-20 07:24–07:28 | Siddi's D24; 10b fixed (signing reaches no ssh-agent) and finding 12 corrected to D24's wording, each test-first | `25a4c385` … `4fd9d7af` |
 
 ## What did not run
 
 - No stranger has run this README yet (STRANGER-RUN.md is not written).
 - A live `python -m js4 run` has not been run from a fresh clone; only the offline commands were.
 - The held-out set has not been run again, by Siddi's decision (D14).
-- Review finding 10b is reproduced but not fixed: while ssh-agent holds a passphrase-protected key, `sign` signs with
-  no passphrase typed. Every other finding is fixed or documented; see
+- Every review finding is fixed or documented (10b was fixed after Siddi's D24); see
   [packet/audit-note.md](packet/audit-note.md "expects: How each finding is addressed (D22)").
 
 ## Data

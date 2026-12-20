@@ -20,8 +20,8 @@ logged." ([D5](../DECISIONS.md "expects: ### D5 · Permissions"))*
 | **Contact anyone, apply, log in, POST** | Never: no code path sends anything but GET to the three hosts | none can grant it | [js4/policy.py](../js4/policy.py "expects: is never allowed: the agent only reads public boards") |
 | **Refusals** | Every refused read, fetch, write, delete, release or signing attempt is a line in the refusal log, with time and reason | none | [js4/policy.py](../js4/policy.py "expects: def log_refusal"), [js5/__main__.py](../js5/__main__.py "expects: def _refused") |
 
-**A known gap in the signing row (review finding 10b, reproduced):** while an ssh-agent holds the key, `ssh-keygen`
-signs with no passphrase typed, so the passphrase protects the key file, not each signature
-([audit-note.md §4](audit-note.md "expects: Reproduced, no longer unverified")).
+**The signing row and ssh-agent (review finding 10b):** until 2026-12-20, an ssh-agent holding the key let
+`ssh-keygen` sign with no passphrase typed. Since D24 the signing call reaches no agent, so each signature needs the
+passphrase ([audit-note.md §4](audit-note.md "expects: Fixed after D24")).
 
 Next: [plan.md](plan.md "expects: # plan").

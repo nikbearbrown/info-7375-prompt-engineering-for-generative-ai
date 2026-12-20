@@ -33,11 +33,14 @@ and cannot show: [evidence.md](evidence.md "expects: # evidence") and [eval/READ
 ([D5](../DECISIONS.md "expects: ### D5 · Permissions")); and
 [REGISTER.md §3](../inherited/REGISTER.md "expects: ## 3. Never").
 
-**What would make it inappropriate.** *Not written yet.* REGISTER.md §5 says when the agent must stop and ask a person
-([§5](../inherited/REGISTER.md "expects: ## 5. Deferral")), but Siddi has not said, for the final project, what would
-make the system inappropriate to use. That is Siddi's to write.
+**What would make it inappropriate.** Siddi, 2026-12-20 07:23 ET ([DECISIONS.md D24](../DECISIONS.md "expects: ## D24 · 2026-12-20, 07:23 ET"), item 1, pasted, verbatim):
 
-*Open for Siddi:* REGISTER.md is JS5's (2026-12-13). Whether §2–§5 still hold for the final project is Siddi's to
-confirm.
+> I would consider this system inappropriate if it started submitting applications, contacting recruiters, accessing private information or making final career decisions without my approval.
+> I also wouldn't use it to determine someone's employability, visa eligibility or qualifications. My evaluation showed that suitable opportunities can be overlooked and irrelevant postings can pass both judges. I would only use it as a supervised job-search assistant.
+
+*Open for Siddi:* REGISTER.md is JS5's (2026-12-13). Siddi, D24 item 2: "I want to retain the original principles
+regarding ownership, prohibited actions, affected people and human accountability. However, the deferral policy
+should reflect the new reconsideration mechanism." Siddi asked to see §2–§5 beside the current policies before
+recording a final confirmation, so it is not confirmed yet.
 
 Next: [data-boundary.md](data-boundary.md "expects: # data-boundary").

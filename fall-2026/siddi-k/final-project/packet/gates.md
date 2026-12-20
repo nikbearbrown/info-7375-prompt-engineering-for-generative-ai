@@ -22,7 +22,8 @@ invalidate it." ([D4](../DECISIONS.md "expects: ### D4 · Approval check"))
 **Where it falls short**
 - Before 2026-12-20, 8 fields were signed. The URL and 8 other displayed fields were not (review finding 2, fixed)
   ([audit-note.md](audit-note.md "expects: Historical fingerprints: what changed")).
-- While an ssh-agent holds the key, no passphrase is typed at signing (review finding 10b, reproduced, not fixed).
+- Until 2026-12-20, an ssh-agent holding the key let a signature be made with no passphrase typed (review finding
+  10b). Fixed after D24: signing reaches no agent.
 
 ## The decisions Siddi made at the gate
 

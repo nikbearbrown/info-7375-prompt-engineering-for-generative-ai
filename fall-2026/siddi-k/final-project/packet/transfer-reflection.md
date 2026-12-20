@@ -1,21 +1,44 @@
 # transfer-reflection
 
-*Not written yet. Everything on this page is Siddi's to write, in Siddi's own words; Claude records it verbatim with
-its time and adds nothing of its own.*
+*Siddi's words, recorded verbatim by Claude from one pasted message at 2026-12-20 07:23:18 ET ([DECISIONS.md D24](../DECISIONS.md "expects: ## D24 · 2026-12-20, 07:23 ET")). Claude added
+only these headings and links.*
 
-The brief asks for:
-- what Siddi will hand to an agent more readily;
-- what Siddi will keep practicing;
-- Siddi's ship, narrow, defer or stop decision, with reasons.
+## What Siddi will hand to an agent, what Siddi will keep practicing, and the decision (item 6)
 
-The brief's other two devices are Siddi's too, and are not written yet:
-- **The sign-off:** what Siddi checked, how, what was not checked ("Not checked" entries), what is not claimed, and
-  whether Siddi signs or withholds.
-- **The driver's seat:** what Claude did, what Siddi did, and why that part stays Siddi's. The facts of who did what
-  are in [SOURCES.md](../SOURCES.md "expects: Who helped draft Siddi's decisions") and
-  [README.md](../README.md "expects: ## Who wrote what"); why it stays Siddi's is Siddi's to say.
+> I'm more comfortable delegating repetitive tasks such as generating regression tests, comparing outputs, organizing evidence and identifying inconsistencies.
+> I want to keep practicing requirement definition, debugging, interpreting evaluation metrics, questioning assumptions and independently reviewing generated code.
+> My final decision is NARROW.
+> The project has improved considerably since JS5, particularly in approval verification, reconsideration, permission enforcement and release integrity. However, inconsistent model judgments, shared classification errors, limited evaluation samples and unresolved board-specific limitations prevent me from supporting autonomous use.
+> I would continue using it as a supervised decision-support tool with human approval required before release.
 
-The evidence for that decision: [evidence.md](evidence.md "expects: # evidence") and
+## The sign-off (item 4)
+
+> What I checked
+> I reviewed the contract tests, development and held-out results, supervised proposals, controlled-failure outcomes and independent review findings. I personally signed the real refusal and the two seeded approvals. I also reviewed the regression results you reported after the fixes.
+> What I did not check
+>
+> * I didn't independently execute all 207 tests.
+> * I didn't manually inspect every line of generated code.
+> * I didn't verify long-term reliability across different job-board conditions.
+> * I haven't completed the stranger run or verified the final submission package.
+> * The course validator hasn't been run.
+>
+> What I'm not claiming
+> I'm not claiming perfect classification, complete security, production readiness or that the held-out results establish general reliability.
+> My decision
+> I sign off on the documented supervised experiment within its demonstrated limitations. I'm withholding final submission sign-off until the remaining verification and submission tasks are complete.
+
+## The driver's seat (item 5)
+
+> I delegated implementation, test generation, evidence collection and repetitive verification to you. I retained responsibility for defining the requirements, reviewing evaluation labels, approving or refusing proposals, judging audit findings and deciding which risks were acceptable.
+> My refusal of the Technical Operations Engineer posting is the clearest example. Both judges accepted it, and I had previously approved it in JS5. After examining the responsibilities more closely, I changed my decision.
+> These decisions stay mine because I'm responsible for the consequences of acting on the agent's recommendations.
+
+The facts of who did what are in [SOURCES.md](../SOURCES.md "expects: Who helped draft Siddi's decisions") and
+[README.md](../README.md "expects: ## Who wrote what"). The refusal Siddi names is recorded in
+[gates.md](gates.md "expects: The decisions Siddi made at the gate").
+
+The evidence for the decision: [evidence.md](evidence.md "expects: # evidence") and
 [audit-note.md](audit-note.md "expects: How each finding is addressed (D22)").
 
 The audit it follows: [audit-note.md](audit-note.md "expects: # Audit note").

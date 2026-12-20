@@ -35,6 +35,7 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/audit-note.md | Priority 1 | `../evidence/implementation/29-regression-after-priority-1.txt` | OK | target contains the expected text |
 | packet/audit-note.md | Priority 2 | `../evidence/implementation/45-regression-after-priority-2.txt` | OK | target contains the expected text |
 | packet/audit-note.md | evidence 44 | `../evidence/implementation/44-historical-fingerprints-now.txt` | OK | target contains the expected text |
+| packet/audit-note.md | DECISIONS.md D24 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/audit-note.md | evidence/implementation/ISSUES.md | `../evidence/implementation/ISSUES.md` | OK | target contains the expected text |
 | packet/audit-note.md | evidence/supervised-run/stripe-8379544-detail.md | `../evidence/supervised-run/stripe-8379544-detail.md` | OK | target contains the expected text |
 | packet/audit-note.md | evidence/implementation/17-seeded-separation-test-before-change.txt | `../evidence/implementation/17-seeded-separation-test-before-change.txt` | OK | target contains the expected text |
@@ -57,7 +58,7 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/brief.md | eval/README.md | `../eval/README.md` | OK | target contains the expected text |
 | packet/brief.md | D5 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | REGISTER.md §3 | `../inherited/REGISTER.md` | OK | target contains the expected text |
-| packet/brief.md | §5 | `../inherited/REGISTER.md` | OK | target contains the expected text |
+| packet/brief.md | DECISIONS.md D24 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | data-boundary.md | `data-boundary.md` | OK | target contains the expected text |
 | packet/data-boundary.md | REGISTER.md §1 and its corrections | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/data-boundary.md | PROVENANCE | `../data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
@@ -106,8 +107,10 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/premortem.md | §6 | `../CONTROLLED-FAILURE.md` | OK | target contains the expected text |
 | packet/premortem.md | evidence 20 | `../evidence/implementation/20-f1-release-text-after-fix.txt` | OK | target contains the expected text |
 | packet/premortem.md | evidence.md | `evidence.md` | OK | target contains the expected text |
+| packet/transfer-reflection.md | DECISIONS.md D24 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | SOURCES.md | `../SOURCES.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | README.md | `../README.md` | OK | target contains the expected text |
+| packet/transfer-reflection.md | gates.md | `gates.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | evidence.md | `evidence.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | audit-note.md | `audit-note.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | audit-note.md | `audit-note.md` | OK | target contains the expected text |
@@ -137,4 +140,4 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 12, OK 118
+Totals: EXISTS 12, OK 121
