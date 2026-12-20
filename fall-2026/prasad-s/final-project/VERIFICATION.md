@@ -168,8 +168,34 @@ in [transfer-reflection.md](packet/transfer-reflection.md).
 
 ## 8. Final submission verification
 
-The final verification will be repeated after
-the submission files and demo details are complete.
+On 2026-12-19, I ran the full verifier against
+FINAL-CP77 (e8de74b5), using Python 3.13.17.
 
-The published GitHub commit and submitted archive
-will be checked against the final verified version.
+- Verification checks: 12 passed, 0 failed, 0 skipped.
+- Automated tests: 760, OK.
+- Approval records: 8, each with 9 columns.
+- Handoff receipts: 6, each with 9 columns.
+- Approved copies: 3, all verified.
+- Outbox copies: 3, all verified.
+- Project tree: 460 entries, unchanged.
+- Exit code: 0.
+
+The evaluation reports were rebuilt identically,
+including the corpus-based rebuild.
+
+A subsequent evidence-capture run failed check 12
+because VERIFICATION.md changed during execution.
+All other checks passed. The change coincided with
+my documentation edits.
+
+The rerun, with no further edits during execution,
+passed all 12 checks and all 760 tests, with
+461 project entries unchanged and exit code 0.
+
+Both outputs are preserved:
+
+- [Interrupted verification](review/final_verification_interrupted_2026-12-19.txt)
+- [Successful rerun](review/final_verification_2026-12-19.txt)
+
+The rerun was performed with FINAL-CP77 as HEAD
+and the pending documentation changes present.

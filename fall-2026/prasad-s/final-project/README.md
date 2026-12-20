@@ -181,9 +181,11 @@ Each row below points to its record. My predictions were written before these ru
   against FINAL-CP76. See the
   [final audit report](review/frictional_run3_2026-12-19.md)
   and [my responses](FRICTIONAL-RESPONSES.md).
-- **Remaining submission step:** repeat verification
-  and check the published submission against the
-  final commit.
+- **Final local verification (2026-12-19):** FINAL-CP77
+  passed all 12 verification checks and all 760 tests,
+  with exit code 0. See the
+  [saved output](review/final_verification_2026-12-19.txt).
+  Final verification will be repeated after the upstream merge.
 
 ## Final project packet
 
