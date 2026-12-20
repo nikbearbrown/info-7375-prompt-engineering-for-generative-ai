@@ -122,6 +122,8 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 | 6 | P, but neither R nor H | APPLY-TAILOR | OPEN-1, answered 2026-12-19: "APPLY-TAILOR" |
 | 7 | R, but no approved board at all (none found or all refused) | NETWORK | OPEN-2, answered 2026-12-19: "That's waht I want, it should be added in the network" |
 
+Rules 1–7 above stand as written. (2026-12-19: "keep rules 1–7". My earlier draft of this column described a different rule set, so it was not used.)
+
 | Verdict | What it means for Jack (in my words) |
 |---|---|
 | APPLY-TAILOR | |
