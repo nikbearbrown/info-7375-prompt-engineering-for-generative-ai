@@ -21,12 +21,12 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 ## Where the agentic parts live
 | Requirement | Location |
 |---|---|
-| Loop: observe → decide → act → record → stop | [`src/loop.ts:22`](src/loop.ts) (stop checks :47, observe :70, decide :81, act :91 (incl. message binding, audit F1), record :105) |
-| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:134`](src/contract.ts) |
-| Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:81`; tool code [`src/tools.ts`](src/tools.ts) |
-| Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:33`, stale-state refusal `:41`) |
+| Loop: observe → decide → act → record → stop | [`src/loop.ts:22`](src/loop.ts) (stop checks :47, observe :70, token check before the model call :81, decide :108, act :118 (incl. message binding, audit F1), record :132) |
+| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:137`](src/contract.ts) |
+| Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:83`; tool code [`src/tools.ts`](src/tools.ts) |
+| Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:33`, stale-state refusal `:56`); one command at a time: [`src/lock.ts`](src/lock.ts) |
 | Stop condition not "the model said done" | [`src/loop.ts:47`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (`touch state/STOP`, checked before every step: [`src/cli-stop.ts`](src/cli-stop.ts); audit F2). The model has no "done" tool. |
-| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:33` rejects a hash that differs from the draft; `sendReply` `:81` re-hashes and re-runs the recipient and ID checks before writing, and never overwrites (audit F5); CLI review [`src/cli.ts:219`](src/cli.ts) |
+| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:36` rejects a hash that differs from the draft; `sendReply` `:85` re-hashes and re-runs the recipient and ID checks before writing, and never overwrites (audit F5); CLI review [`src/cli.ts:266`](src/cli.ts) |
 | Independent check of the run's own claim | [`src/reconcile.ts:53`](src/reconcile.ts): consistent (opens every outbox file, audit F4) and complete (audit F3) |
 
 The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/gate-short-version.md`](gate/gate-short-version.md).
