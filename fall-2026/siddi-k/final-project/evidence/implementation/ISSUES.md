@@ -922,3 +922,27 @@ expired proposal should require a fresh review."
   nothing was signed".
 
 **After** (`24-f4-expiry-after-fix.txt`): 5 of 5; full suite 144 tests OK.
+
+## 30 · 04:29–04:34 ET · review finding 6 fixed: the checker enforces revokes and holds
+
+D22: "The checker should independently enforce signed revocations and unsigned
+holds while remaining separate from the agent's implementation."
+
+**Test first:** `tests/test_review_f6_checker_revokes.py`. 3 of 5 failed
+before the fix (`25-…-before-fix.txt`, `91b9408c`). After a signed revoke,
+even with a newer approval, and under an unsigned hold, the gate refused but
+the checker passed.
+
+**Fix**, written in `check/fingerprint_check.py`'s own code with no import
+from the agent:
+- `revocations()`: a revoke names this proposal by the recomputed
+  fingerprint or the proposal's creation time. That is slightly stricter
+  than the gate, which uses the fingerprint only.
+- A validly signed revoke means "CAUGHT: permanently revoked".
+- An unsigned or invalid revoke is a hold: an approval counts only if it
+  was validly signed after the latest hold. A hold whose time can't be read
+  holds with no end.
+
+**After** (`26-…-after-fix.txt`): 5 of 5; full suite 149 tests OK, including
+the D5 tests that keep the checker separate (it imports nothing from
+js4/js5 and starts only `ssh-keygen -Y verify`).

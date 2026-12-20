@@ -1,0 +1,20 @@
+# Review finding 6, AFTER the fix (D22)
+
+## 1. python -m unittest discover -s tests -p test_review_f6_checker_revokes.py -v
+
+
+test_a_plain_approval_passes_both (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_plain_approval_passes_both) ... ok
+test_a_signed_approval_made_after_the_hold_releases_it_in_both (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_approval_made_after_the_hold_releases_it_in_both) ... ok
+test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate) ... ok
+test_a_signed_revoke_is_permanent_even_after_a_newer_approval (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_is_permanent_even_after_a_newer_approval) ... ok
+test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.594s
+
+OK
+
+## 2. Full suite (includes the D5 tests: the checker imports nothing from js4/js5 and starts only ssh-keygen -Y verify)
+
+Ran 149 tests in 33.320s
+OK

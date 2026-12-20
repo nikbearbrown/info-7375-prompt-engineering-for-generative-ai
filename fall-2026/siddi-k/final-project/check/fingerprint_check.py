@@ -97,6 +97,38 @@ def _when(r: dict) -> str:
     return r.get("signed_at") or r.get("at") or ""
 
 
+def _time(s: str):
+    """A record's time as a timezone-aware datetime, or None if it has none or no timezone."""
+    from datetime import datetime
+    try:
+        t = datetime.fromisoformat(s)
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo is not None else None
+
+
+def revocations(prop: dict, actual: str, records: list[dict], signature_ok) -> tuple[str | None, object, str | None]:
+    """Review finding 6 (Siddi, D22), this check's own rule: (why a SIGNED revoke ended this proposal or None, the
+    time of the latest UNSIGNED hold or None, why it holds or None). A revoke names this proposal by the recomputed
+    fingerprint or by its creation time. A signed revoke is permanent; a hold blocks until a validly signed approval
+    made after it. A hold whose time cannot be read holds with no end."""
+    mine = [r for r in records if r.get("run_id") == prop["run_id"] and r.get("decision") == "revoke"
+            and (r.get("fingerprint") == actual or r.get("proposal_created_at") == prop.get("created_at"))]
+    signed = [r for r in mine if signature_ok(r)[0]]
+    if signed:
+        first = min(signed, key=_when)
+        return (f"permanently revoked: a signed revoke by {first.get('approver')} at {_when(first)} ended this "
+                "proposal; no approval of it counts again"), None, None
+    holds = [r for r in mine if r not in signed]
+    if not holds:
+        return None, None, None
+    times = [_time(_when(r)) for r in holds]
+    latest = None if any(x is None for x in times) else max(times)
+    when = latest.isoformat() if latest else "a time that cannot be read"
+    return None, latest, (f"held: an unsigned revoke at {when} holds this proposal; only a validly signed approval "
+                          "made after it releases it")
+
+
 def _changes(old_prop: dict, new_prop: dict, keys) -> list[str]:
     old = {x["key"]: x for x in old_prop["items"]}
     new = {x["key"]: x for x in new_prop["items"]}
@@ -142,6 +174,10 @@ def verify(prop: dict, records: list[dict], snapshot_of, signature_ok) -> tuple[
             if created == prop.get("created_at"):
                 for_this.append((r, kind, snap))
     history = earlier_approvals(prop, records, snapshot_of, signature_ok)
+    revoked, hold_at, hold_why = revocations(prop, actual, records, signature_ok)
+    if revoked:
+        out.append(f"CAUGHT: {revoked}")
+        return False, out
     if not for_this:
         out.append(f"NO APPROVAL names this proposal (run {prop['run_id']}, created {prop.get('created_at')}): "
                    "nothing authorizes it")
@@ -162,6 +198,10 @@ def verify(prop: dict, records: list[dict], snapshot_of, signature_ok) -> tuple[
         if actual != r.get("fingerprint"):
             problems.append("the approved fingerprint does not match the evidence in this file; the approval cannot "
                             "authorize it")
+        if hold_why:
+            signed_at = _time(_when(r))
+            if hold_at is None or signed_at is None or signed_at <= hold_at:
+                problems.append(hold_why)
         checked.append((r, kind, snap, problems))
         if not problems:
             out.append(f"approved fingerprint:     {r['fingerprint']}  ({r['approver']}, {_when(r)}, {kind} approval, "
