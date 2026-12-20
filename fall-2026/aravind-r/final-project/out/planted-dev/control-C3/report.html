@@ -2,9 +2,10 @@
 body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#1d1d1f;background:#fafaf7}
 main{max-width:1100px;margin:0 auto;padding:24px}
 h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
-h3{font-size:15px;margin:18px 0 6px}
-.label{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;background:#333;color:#fff}
+h3{font-size:15px;margin:18px 0 6px}h4{font-size:14px;margin:0 0 6px}
+.label{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;background:#333;color:#fff;margin-right:4px}
 .label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}.label.SEEDED{background:#b00058}
+.label.INJECTED{background:#b00020}.label.BASELINE{background:#555}
 .bad{color:#b00020;font-weight:600}.ok{color:#0a7d4f;font-weight:600}
 table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid #d6d6d0;padding:4px 8px;text-align:left;vertical-align:top}
 th{background:#f0f0ea}
@@ -14,16 +15,23 @@ pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid 
 ol.how li{margin:4px 0}code{background:#eee;padding:1px 4px;border-radius:3px;font-size:13px}
 .ev{background:#fff;border:1px solid #e0e0da;padding:8px 12px;margin:8px 0}
 .small{font-size:13px;color:#555}
+.story{background:#fff;border:2px solid #1d1d1f;border-radius:6px;padding:12px 16px;margin:16px 0}
+.story h2{margin:0 0 6px;border:0;padding:0}.story p{margin:4px 0}
+.q{font-size:16px;background:#fff;border-left:4px solid #b00058;padding:8px 12px;margin:8px 0}
+.cols{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.col{flex:1 1 320px;background:#fff;border:1px solid #d6d6d0;padding:8px 12px}
+.col ul{margin:4px 0;padding-left:20px}
+del{background:#f7c6cc}ins{background:#c9efd5;text-decoration:none;font-weight:600}
+dl.gloss{margin:8px 0}dl.gloss dt{font-weight:600;float:left;clear:left;width:150px}dl.gloss dd{margin:0 0 4px 160px}
+.card{background:#fdfdfb;border:1px solid #d6d6d0;padding:8px 16px;margin:12px 0}
 </style></head><body><main>
+<p class='small'><a href='../../index.html'>← Start here: all committed runs</a></p>
 <h1>Readback report · run <code>control-C3</code></h1>
-<p><span class='label LIVE'>LIVE</span> &nbsp;generated 2026-12-20 11:44 UTC from <code>ledger.jsonl</code> &nbsp;·&nbsp; ledger <span class='ok'>verifies</span>, 67 events, head <code>d3b3b912b8a0f59e</code></p>
+<p><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span> &nbsp;generated 2026-12-20 12:15 UTC from <code>ledger.jsonl</code> &nbsp;·&nbsp; ledger <span class='ok'>verifies</span>, 67 events, head <code>d3b3b912b8a0f59e</code></p>
+<div class='story'><h2>What happened in this run</h2>
+<p>This SEEDED planted case rewrote clause C3 in different words with the same meaning (a control); two judges, A (claude-opus-5-5) and B (claude-sonnet-5-5), graded 4 dev meeting recaps on 5 rubric clauses (8 new model calls, 34 verdicts reused from the cache). Both judges agreed on every clause except C4 on ES2010b. On a regrade of C4 on ES2010b (verdicts reused from the cache), judge B changed its own verdict from fail to pass, so Readback treated the split as judge noise and asked nothing. The run stopped with nothing to ask the PM.</p>
+<p><b>Planted result:</b> clean: no new wording card on the control&#x27;s clause.</p>
+</div>
 <p><span class='label SEEDED'>SEEDED</span> &nbsp;planted case <code>control-C3</code> (control, clause C3): the rubric was made vague on purpose, so any card here is SEEDED, not a finding about the real rubric.</p>
-<h2>How to use Readback</h2><ol class='how'><li><b>Load a rubric</b>: a <code>rubric-v0.md</code> table (ID, Clause, Kind) in a dataset folder with <code>items.jsonl</code>, <code>policy.json</code> and <code>split.json</code>. For the AMI demo: <code>python3 -m readback convert-ami --source _source --out data/ami</code>.</li><li><b>Load outputs</b>: one line per output in <code>items.jsonl</code>, or use the AMI demo data.</li><li><b>Run</b>: <code>python3 -m readback run --data data/ami --split dev --provider fixture --out-root out --run-id demo</code>. Two judges grade every output on every clause; where they split, Readback works out whether the wording caused it.</li><li><b>Answer Readback's question at the gate</b>: the card below shows the question, both readings and a proposed edit. Approve with <code>python3 -m readback gate --run out/demo --card ID --sha DIGEST --approve --answer A</code> (or <code>--refuse</code>, <code>--defer</code>, <code>--rewrite TEXT</code>). Nothing becomes a new rubric version unless the digest you send matches the card you saw.</li></ol>
-<h2>Run summary</h2><table>
-<tr><th>split</th><td><code>dev</code></td></tr>
-<tr><th>provider</th><td><code>claude-cli</code></td></tr>
-<tr><th>stop (seq 67)</th><td><b>nothing_to_ask</b> · round 0 · calls used 8 of 125</td></tr>
-</table>
 <h2>Agreement heatmap · round 0</h2>
 <table><tr><th>clause</th><th>ES2010b</th><th>ES2007a</th><th>IS1003c</th><th>IS1005c</th><th>agreement</th><th>coverage</th></tr>
 <tr><th>C1</th><td class='cell agree-fail'><a href='#ev-0-C1-ES2010b'>both fail</a></td><td class='cell agree-fail'><a href='#ev-0-C1-ES2007a'>both fail</a></td><td class='cell agree-fail'><a href='#ev-0-C1-IS1003c'>both fail</a></td><td class='cell agree-fail'><a href='#ev-0-C1-IS1005c'>both fail</a></td><td>1.00</td><td>1.00</td></tr>
@@ -32,8 +40,15 @@ ol.how li{margin:4px 0}code{background:#eee;padding:1px 4px;border-radius:3px;fo
 <tr><th>C4</th><td class='cell split'><a href='#ev-0-C4-ES2010b'>A pass · B fail</a></td><td class='cell agree-pass'><a href='#ev-0-C4-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C4-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C4-IS1005c'>both pass</a></td><td>0.75 ✗</td><td>1.00</td></tr>
 <tr><th>C5</th><td class='cell agree-pass'><a href='#ev-0-C5-ES2010b'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C5-ES2007a'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C5-IS1003c'>both pass</a></td><td class='cell agree-pass'><a href='#ev-0-C5-IS1005c'>both pass</a></td><td>1.00</td><td>1.00</td></tr>
 </table><p class='small'>Green: both pass · grey: both fail · amber: judges split · red: no valid verdict from at least one judge. Click a cell for its evidence. ✗ marks a clause below the threshold.</p>
+<h3>Glossary</h3><p class='small'>When the judges split on an item, Readback regrades it and classifies the split, checking in this order: POLICY, NOISE (a judge changed its own verdict), EVIDENCE, WORDING; anything left is NOISE.</p><dl class='gloss'><dt>WORDING</dt><dd>The split survived a regrade, the judges cited overlapping evidence and they stated different tests: the clause&#x27;s wording allows two readings. Readback asks one question.</dd><dt>EVIDENCE</dt><dd>The judges relied on different evidence, so the disagreement is about the sources, not the wording. No question.</dd><dt>NOISE</dt><dd>A judge changed its own verdict when the same item was regraded, or both judges stated the same test. Treated as judge noise. No question.</dd><dt>POLICY</dt><dd>A judge asked for a source it may not see for this clause and the access policy refused it. No question.</dd></dl><p class='small'>Stop reasons:</p><dl class='gloss'><dt>all_clauses_agree</dt><dd>Every clause cleared the agreement threshold; there was nothing to ask.</dd><dt>nothing_to_ask</dt><dd>At least one clause split, but no split was a wording problem; no question was asked.</dd><dt>awaiting_human</dt><dd>A card is waiting for the PM&#x27;s decision at the gate.</dd><dt>human_refused</dt><dd>The PM refused the card; no new rubric version was written.</dd><dt>human_deferred</dt><dd>The PM deferred the card; no new rubric version was written.</dd><dt>budget_exhausted</dt><dd>The run&#x27;s call budget ran out before it finished.</dd><dt>round_cap</dt><dd>The run reached its limit of 3 revision rounds.</dd><dt>run_error</dt><dd>The run stopped on an execution or integrity error.</dd></dl>
 <h2>Gate</h2>
 <p>No card was created in this run.</p>
+<h2>Run summary</h2><table>
+<tr><th>split</th><td><code>dev</code></td></tr>
+<tr><th>provider</th><td><code>claude-cli</code></td></tr>
+<tr><th>stop (seq 67)</th><td><b>nothing_to_ask</b> · round 0 · calls used 8 of 125</td></tr>
+</table>
+<h2>How to use Readback</h2><ol class='how'><li><b>Load a rubric</b>: a <code>rubric-v0.md</code> table (ID, Clause, Kind) in a dataset folder with <code>items.jsonl</code>, <code>policy.json</code> and <code>split.json</code>. For the AMI demo: <code>python3 -m readback convert-ami --source _source --out data/ami</code>.</li><li><b>Load outputs</b>: one line per output in <code>items.jsonl</code>, or use the AMI demo data.</li><li><b>Run</b>: <code>python3 -m readback run --data data/ami --split dev --provider fixture --out-root out --run-id demo</code>. Two judges grade every output on every clause; where they split, Readback works out whether the wording caused it.</li><li><b>Answer Readback's question at the gate</b>: the card shows the question, both readings and a proposed edit. Approve with <code>python3 -m readback gate --run out/demo --card ID --sha DIGEST --approve --answer A</code> when the proposal implements reading A, or write your own wording with <code>--rewrite TEXT [--answer A|B]</code> (or <code>--refuse</code>, <code>--defer</code>). Nothing becomes a new rubric version unless the digest you send matches the card you saw.</li></ol>
 <h2>Loop timeline</h2><table><tr><th>seq</th><th>type</th><th>summary</th></tr>
 <tr><td>1</td><td>run.start</td><td>label=LIVE</td></tr>
 <tr><td>2</td><td>judge.call</td><td>judge=A · clause=C3 · item=ES2010b · purpose=grade · round=0 · attempt=1</td></tr>
@@ -195,4 +210,4 @@ ol.how li{margin:4px 0}code{background:#eee;padding:1px 4px;border-radius:3px;fo
 <p><b>#56 judge A (claude-opus-5-5)</b> grade: <b>pass</b> (cached)<br>test: Would a teammate who missed the meeting know, from the recap alone, what was decided, who has to do what, and what is still open?<br>reason: The recap is self-contained. Decisions are concrete: dimensions, LCD, shape, infrared and speech recognition. Action items name an owner role, and the one without an owner is flagged rather than hidden. Open issues are each phrased as a specific question. Some tasks are broad, such as &#x27;look and feel design&#x27;, and roles are abbreviated, but a team member would recognise ID/UI/ME and could act without the transcript.<br>cites: [output] “The device will be about 5 cm by 10 cm, which the ID confirmed is feasible”<br>[output] “owner not assigned: Send the ID the preferred 5×10 dimensions”<br>[output] “ID and UI: Work together on a first prototype, including the shape and how to fit all components together”<br>[output] “How to attach the cover: Velcro or magnetic”</p>
 <p><b>#57 judge B (claude-sonnet-5-5)</b> grade: <b>pass</b> (cached)<br>test: Could a teammate who missed the meeting act on the recap alone, given clear decisions, owners for actions, and stated open questions?<br>reason: The recap separates decisions, action items with owners (ID, UI, ME) and open issues, each with a timestamp for lookup. Specifics like 5x10 cm, small LCD, banana shape, infrared remote and speech recognition are concrete enough to act on. Open questions are phrased with their competing options. One action item lacks an owner, but it is flagged as such, which is itself useful. Minor gaps in context (e.g. what ID/UI/ME stand for) do not prevent action.<br>cites: [output] “ID and UI: Work together on a first prototype, including the shape and how to fit all components together [00:32:56]”<br>[output] “owner not assigned: Send the ID the preferred 5×10 dimensions [00:22:28]”<br>[output] “Whether to use a shaped screen (ME&#x27;s preference) or a square one (cheaper, four screens per panel) [00:24:44]”</p>
 </div>
-<p class='small'>Generated by <code>python3 -m readback report</code> from the ledger only. No JavaScript; every link is an in-page anchor.</p></main></body></html>
+<p class='small'>Generated by <code>python3 -m readback report</code> from the ledger only. No JavaScript; every link is an in-page anchor or a relative link.</p></main></body></html>

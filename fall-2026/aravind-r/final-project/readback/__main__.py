@@ -64,8 +64,11 @@ def build():
     p.add_argument("--out-root", required=True)
     p.add_argument("--budget", type=int, default=150)
 
-    p = sub.add_parser("report", help="write a static HTML report (no JavaScript) from a run's ledger")
-    p.add_argument("--run", required=True)
+    p = sub.add_parser("report", help="write a static HTML report (no JavaScript) from a run's ledger, "
+                                      "or the start-here index of committed runs")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--run")
+    g.add_argument("--index", metavar="OUT_ROOT", help="write OUT_ROOT/index.html listing the committed runs")
     p.add_argument("--out")
     return ap
 
@@ -97,7 +100,9 @@ def main(argv=None):
         return run_planted(args.data, args.cases, args.split, args.provider, args.out_root,
                            budget=args.budget, approve_sha=args.approve_sha)
     if args.cmd == "report":
-        from .report import write_report
+        from .report import write_index, write_report
+        if args.index:
+            return write_index(args.index, args.out)
         return write_report(args.run, args.out)
     return 2
 

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Readback · start here</title><style>
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#1d1d1f;background:#fafaf7}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
+h3{font-size:15px;margin:18px 0 6px}h4{font-size:14px;margin:0 0 6px}
+.label{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;background:#333;color:#fff;margin-right:4px}
+.label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}.label.SEEDED{background:#b00058}
+.label.INJECTED{background:#b00020}.label.BASELINE{background:#555}
+.bad{color:#b00020;font-weight:600}.ok{color:#0a7d4f;font-weight:600}
+table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid #d6d6d0;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f0f0ea}
+td.cell{text-align:center;min-width:92px}td.cell a{color:inherit;text-decoration:none;display:block}
+.agree-pass{background:#d8f0e0}.agree-fail{background:#e4e4e4}.split{background:#ffd98a;font-weight:600}.incomplete{background:#f7c6cc}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #ccc;padding:10px;font-size:13px}
+ol.how li{margin:4px 0}code{background:#eee;padding:1px 4px;border-radius:3px;font-size:13px}
+.ev{background:#fff;border:1px solid #e0e0da;padding:8px 12px;margin:8px 0}
+.small{font-size:13px;color:#555}
+.story{background:#fff;border:2px solid #1d1d1f;border-radius:6px;padding:12px 16px;margin:16px 0}
+.story h2{margin:0 0 6px;border:0;padding:0}.story p{margin:4px 0}
+.q{font-size:16px;background:#fff;border-left:4px solid #b00058;padding:8px 12px;margin:8px 0}
+.cols{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.col{flex:1 1 320px;background:#fff;border:1px solid #d6d6d0;padding:8px 12px}
+.col ul{margin:4px 0;padding-left:20px}
+del{background:#f7c6cc}ins{background:#c9efd5;text-decoration:none;font-weight:600}
+dl.gloss{margin:8px 0}dl.gloss dt{font-weight:600;float:left;clear:left;width:150px}dl.gloss dd{margin:0 0 4px 160px}
+.card{background:#fdfdfb;border:1px solid #d6d6d0;padding:8px 16px;margin:12px 0}
+</style></head><body><main>
+<h1>Readback · start here</h1>
+<p>Readback stress-tests a pass/fail rubric before anyone trusts an LLM judge with it. Two judges grade every output on every clause; where they split, Readback works out whether the clause's wording caused it, asks one question with a proposed edit, and writes a new rubric version only after the PM approves the exact card they saw. The evidence covers AMI meeting recaps only.</p>
+<p class='small'>Labels: <b>LIVE</b> real model calls · <b>FIXTURE</b> deterministic offline stand-in · <b>SEEDED</b> a planted case whose clause was rewritten on purpose · <b>BASELINE</b> the planted evaluation's unchanged rubric · <b>INJECTED</b> a deliberately fabricated quote. Generated 2026-12-20 12:15 UTC from the ledgers.</p>
+<div class='story'><h2>Planted evaluation on dev <span class='label LIVE'>LIVE</span></h2><p><b>hits 1/5 · false flags 0/5 · pass bar: 5/5 hits and 0/5 false flags · complete set: yes · FAILED</b></p><p class='small'>Cases file sha256 <code>09a1a60f25bf5fb71b7c2296e1944cf69153544319fd2376a8b22053fcdd5c51</code> (FROZEN). 89 calls used of 188. Every card on a variant is SEEDED; nothing here was gated.</p></div>
+<h2>Runs of the loop</h2>
+<table><tr><th>run</th><th>labels</th><th>stop</th><th>result</th><th>new calls</th></tr>
+<tr><td><a href='dev-live-1/report.html'>dev-live-1</a></td><td><span class='label LIVE'>LIVE</span></td><td><code>nothing_to_ask</code></td><td>no card · C4 split on ES2010b → NOISE (judge B flipped fail → pass on regrade)</td><td>40</td></tr>
+</table>
+<h2>Planted evaluation cases</h2>
+<table><tr><th>run</th><th>labels</th><th>stop</th><th>result</th><th>new calls</th></tr>
+<tr><td><a href='planted-dev/v0/report.html'>planted-dev/v0</a></td><td><span class='label LIVE'>LIVE</span><span class='label BASELINE'>BASELINE</span></td><td><code>nothing_to_ask</code></td><td>no card · C4 split on ES2010b → NOISE (judge B flipped fail → pass on regrade)</td><td>0</td></tr>
+<tr><td><a href='planted-dev/vague-C1/report.html'>planted-dev/vague-C1</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>miss · no split on C1</td><td>8</td></tr>
+<tr><td><a href='planted-dev/vague-C2/report.html'>planted-dev/vague-C2</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>awaiting_human</code></td><td>hit · C2 split on ES2010b → WORDING, card r0-C2-1; C2 split on IS1005c → EVIDENCE</td><td>13</td></tr>
+<tr><td><a href='planted-dev/vague-C3/report.html'>planted-dev/vague-C3</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>miss · no split on C3</td><td>8</td></tr>
+<tr><td><a href='planted-dev/vague-C4/report.html'>planted-dev/vague-C4</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>all_clauses_agree</code></td><td>miss · no split on C4</td><td>8</td></tr>
+<tr><td><a href='planted-dev/vague-C5/report.html'>planted-dev/vague-C5</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>miss · C5 split on ES2007a → NOISE (judge B flipped pass → fail on regrade)</td><td>10</td></tr>
+<tr><td><a href='planted-dev/control-C1/report.html'>planted-dev/control-C1</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>clean · no split on C1</td><td>8</td></tr>
+<tr><td><a href='planted-dev/control-C2/report.html'>planted-dev/control-C2</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>clean · no split on C2</td><td>8</td></tr>
+<tr><td><a href='planted-dev/control-C3/report.html'>planted-dev/control-C3</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>clean · no split on C3</td><td>8</td></tr>
+<tr><td><a href='planted-dev/control-C4/report.html'>planted-dev/control-C4</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>clean · C4 split on IS1003c → NOISE (judge B flipped fail → pass on regrade)</td><td>10</td></tr>
+<tr><td><a href='planted-dev/control-C5/report.html'>planted-dev/control-C5</a></td><td><span class='label LIVE'>LIVE</span><span class='label SEEDED'>SEEDED</span></td><td><code>nothing_to_ask</code></td><td>clean · no split on C5</td><td>8</td></tr>
+</table>
+<h2>Held-out evaluation</h2>
+<p class='small'>Not run yet.</p>
+<h3>Glossary</h3><dl class='gloss'><dt>WORDING</dt><dd>The split survived a regrade, the judges cited overlapping evidence and they stated different tests: the clause&#x27;s wording allows two readings. Readback asks one question.</dd><dt>EVIDENCE</dt><dd>The judges relied on different evidence, so the disagreement is about the sources, not the wording. No question.</dd><dt>NOISE</dt><dd>A judge changed its own verdict when the same item was regraded, or both judges stated the same test. Treated as judge noise. No question.</dd><dt>POLICY</dt><dd>A judge asked for a source it may not see for this clause and the access policy refused it. No question.</dd></dl><p class='small'>Stop reasons:</p><dl class='gloss'><dt>all_clauses_agree</dt><dd>Every clause cleared the agreement threshold; there was nothing to ask.</dd><dt>nothing_to_ask</dt><dd>At least one clause split, but no split was a wording problem; no question was asked.</dd><dt>awaiting_human</dt><dd>A card is waiting for the PM&#x27;s decision at the gate.</dd><dt>human_refused</dt><dd>The PM refused the card; no new rubric version was written.</dd><dt>human_deferred</dt><dd>The PM deferred the card; no new rubric version was written.</dd><dt>budget_exhausted</dt><dd>The run&#x27;s call budget ran out before it finished.</dd><dt>round_cap</dt><dd>The run reached its limit of 3 revision rounds.</dd><dt>run_error</dt><dd>The run stopped on an execution or integrity error.</dd></dl>
+<p class='small'>Not listed: 1 run folder on disk that is not committed.</p>
+<p class='small'>Generated by <code>python3 -m readback report --index</code>. No JavaScript.</p></main></body></html>
