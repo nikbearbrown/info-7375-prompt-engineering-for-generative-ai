@@ -123,7 +123,7 @@ scored after an approval of a green run.
 | The loop | [datasentry/run.py](datasentry/run.py), `live()` | Observes (schema, profiles, docs), the planner decides a plan, the plan check runs, code plants, the writer acts (writes checks), the harness scores and records, clean-copy results only go back, and it stops |
 | Budget | `run.py`: 4 model calls per run (1 planner, 3 writer rounds), 900 s per call, a 60-minute wall clock. [datasentry/tools.py](datasentry/tools.py) `LIMITS`: 25 planner and 40 writer tool calls, plus per-tool caps. | A refused call still counts |
 | Tools | [datasentry/tools.py](datasentry/tools.py), served over MCP by [datasentry/server.py](datasentry/server.py) | Planner: read_schema, profile_column, search_docs, submit_plan. Writer: profile_column, search_docs, write_checks, run_dev_scorer, read_dev_report, submit_for_review. |
-| Permission policy, in code | `Tools.call()`, [loop.py](loop.py) `check_policy()`, [datasentry/limits.py](datasentry/limits.py), and how Claude Code is started | Each agent gets only its own tools and budgets. No argument may name a held-out, planted, answer-key, exam or outside path. `check_policy()` runs before any checks do. Version 2's headroom, date and comment rules are enforced in `write_checks`. Claude Code starts with no built-in tools (`--tools ""`, `--strict-mcp-config`, an allow-list, `dontAsk`), in an empty folder. Every call, allowed or refused, goes to `trace.jsonl`. |
+| Permission policy, in code | `Tools.call()`, [loop.py](loop.py) `check_policy()`, the file-access guard ([datasentry/feedback.py](datasentry/feedback.py) `io_guard()`), [datasentry/limits.py](datasentry/limits.py), and how Claude Code is started | Each agent gets only its own tools and budgets. No argument may name a held-out, planted, answer-key, exam or outside path. `check_policy()` and then the file-access guard run before any checks do; the guard (added after the review) is an allow-list that refuses file, network and process access. Version 2's headroom, date and comment rules are enforced in `write_checks`. Claude Code starts with no built-in tools (`--tools ""`, `--strict-mcp-config`, an allow-list, `dontAsk`), in an empty folder. Every call, allowed or refused, goes to `trace.jsonl`. |
 | State | Each run's `state.json`, `trace.jsonl`, `usage-*.json` and round folders | The writer's session is resumed between rounds. These are the records the replays and the gate read. |
 | Stop conditions | `run.decide()` and `live()` | The pass line is met; the writer rounds are used up; the clean copy passes, so the feedback has nothing left to report; the plan is refused or missing; no checks were written, or the code policy refused them; a tool error; a protected file changed; a time limit; Ethan created `STOP`. **Never "the model said it was done".** |
 | Human gate | [datasentry/gate.py](datasentry/gate.py) | Opens only in a terminal, and refuses inside a Claude Code session. That guard is an environment variable and a terminal check: it prevents accidents, it doesn't prove a person decided. Shows the scorecard, checks, sources, plan, agreement report and rule changes. Approving needs the checks' sha typed back. The decision is bound to the checks, plan, data, scorer commit, contract, models, run id and the exact view shown. |
@@ -220,10 +220,14 @@ writing checks over two rounds, scored against five fixed defect types. That fir
   and the scorer changed.
 
 **Found by the independent review** (2026-12-20; findings and Ethan's rulings in the audit note):
-- **The code policy is a deny-list.** The writer's checks could call numpy and pandas functions it doesn't block (for
-  example `np.fromfile` or `pd.io.common`), so in principle they could read a file such as a held-out answer key and
-  return its contents through `read_dev_report`. The reviewer reproduced this in a scratch copy. None of the 21 recorded
-  `checks.py` files uses such a call. `PROTECTED` also leaves out `gate.py`, `final.py` and `approved/`.
+- **The code policy was a deny-list (fixed after the review, commit `818b6e86`; every run used the earlier code).** The
+  writer's checks could call numpy and pandas functions it didn't block (for example `np.fromfile` or `pd.io.common`),
+  so in principle they could read a file such as a held-out answer key and return its contents through
+  `read_dev_report`. The reviewer reproduced this in a scratch copy. None of the 21 recorded `checks.py` files uses such
+  a call. The fix is a second guard after `check_policy()`, an allow-list, in `write_checks` and the clean-copy
+  feedback; `PROTECTED` now also covers `gate.py`, `final.py` and `approved/`. `loop.py` is unchanged, so the approval
+  still counts, and replays of the recorded runs give the same checks. The scorer (`score.py`) still applies only
+  `check_policy()`; checks reach it only through `write_checks`.
 - **The headroom and date rule reads only plain numbers, top-level constants and `Timestamp` strings.** A limit written
   as an expression (`46.0 * 1`, `np.float64(46.0)`, `pd.to_datetime(...)`) gets no refusal and no gate warning.
 - **The test for "never report a number not in a recorded file" is weak.** It checks only that each number appears

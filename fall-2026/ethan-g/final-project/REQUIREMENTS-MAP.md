@@ -54,7 +54,7 @@ One row per requirement of the final project. The last column names the exact fi
 | Item | Where it is met |
 |---|---|
 | README.md (what it is, language, toolchain, exact commands, what ran, what did not, what changed since October) | README.md |
-| The code and tests | `datasentry/`, the top-level scripts, `tests/` (346 tests, `./run_tests.sh`) |
+| The code and tests | `datasentry/`, the top-level scripts, `tests/` (353 tests, `./run_tests.sh`) |
 | Saved evidence and raw outputs | `runs/` (every run, interrupted ones too), `approved/`, `eval/`, `results/` (including results/run-report.md) |
 | The recording: its link, filename and SHA-256 (the MP4 kept out of GitHub) | Pending: the README's "Demo" section; `*.mp4` is in `.gitignore` |
 | SOURCES.md (what I used, what I wrote, what Claude contributed, third-party licenses) | SOURCES.md |

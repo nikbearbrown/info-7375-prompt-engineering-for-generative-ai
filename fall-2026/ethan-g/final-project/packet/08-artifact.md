@@ -37,7 +37,7 @@ terminal:
 |---|---|
 | The run (loop, budget, stop point, records) | `datasentry/run.py` |
 | The agents' tools and their permission policy | `datasentry/tools.py`, `datasentry/server.py` |
-| The code policy for checks | `loop.py` (`check_policy`) |
+| The code policy for checks | `loop.py` (`check_policy`), then the file-access guard added after the review (`datasentry/feedback.py`, `io_guard`) |
 | Version 2's headroom, date and comment rules | `datasentry/limits.py` |
 | The plan check and the planters | `datasentry/exam.py`, `plant_five.py` |
 | The scorer | `datasentry/score.py`, `score_checks.py` |
