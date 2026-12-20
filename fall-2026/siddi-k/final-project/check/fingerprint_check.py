@@ -246,6 +246,16 @@ def load_snapshots(folder) -> dict:
     return out
 
 
+def _shown(p) -> str:
+    """A path for the screen and saved evidence: relative to the project folder when inside it, otherwise its file
+    name only, so no home-folder path (with the account name) is printed."""
+    real = Path(p).resolve()
+    try:
+        return real.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return f".../{real.name}"
+
+
 def main(argv=None) -> int:
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(encoding="utf-8")
@@ -261,9 +271,9 @@ def main(argv=None) -> int:
     recs = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()] if log.exists() else []
     snaps = load_snapshots(a.snapshots)
     ok, lines = verify(prop, recs, snaps.get, signature_checker(a.allowed_signers))
-    print(f"proposal file:            {a.proposal}")
-    print(f"approvals:                {a.approvals} ({len(recs)} records); snapshots: {len(snaps)}; "
-          f"allowed signers: {a.allowed_signers}")
+    print(f"proposal file:            {_shown(path)}")
+    print(f"approvals:                {_shown(log)} ({len(recs)} records); snapshots: {len(snaps)}; "
+          f"allowed signers: {_shown(a.allowed_signers)}")
     print("\n".join(lines))
     return 0 if ok else 1
 

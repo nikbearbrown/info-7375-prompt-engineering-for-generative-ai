@@ -373,6 +373,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 
 | File | Tests now | JS5 baseline (`ad56ef0f`) | Contract, before implementation (`45f59457`) | Added later |
 |---|---|---|---|---|
+| `tests/test_checker_prints_no_home_path.py` | 1 | 0 | 0 | 1 |
 | `tests/test_contract_d3_deferred.py` | 11 | 0 | 11 | 0 |
 | `tests/test_contract_d4_signed_approval.py` | 24 | 0 | 24 | 0 |
 | `tests/test_contract_d5_permissions.py` | 20 | 0 | 19 | 1 |
@@ -399,12 +400,13 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
 | `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
 | `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
-| **Total** | **206** | **37** | **83** | **86** |
+| **Total** | **207** | **37** | **83** | **87** |
 
 Tests added after implementation began, with the commit that first added each (date, ET):
 
 | File | Test | First commit |
 |---|---|---|
+| `test_checker_prints_no_home_path.py` | `TheCheckerPrintsNoHomeFolder.test_default_paths_are_printed_relative_to_the_project` | `9c8164a9 12-20 07:08` |
 | `test_contract_d5_permissions.py` | `TestD5NoWayToSendOrContact.test_the_independent_check_starts_only_ssh_keygen_verify` | `c18e3138 12-19 19:18` |
 | `test_contract_inventory.py` | `TheContractInventoryMatchesTheTestFiles.test_every_test_file_and_every_added_test_is_in_the_inventory` | `a5e7fe1f 12-20 06:56` |
 | `test_contract_inventory.py` | `TheContractInventoryMatchesTheTestFiles.test_the_83_contract_tests_from_before_implementation_are_counted_apart` | `a5e7fe1f 12-20 06:56` |
