@@ -45,7 +45,7 @@ class ReviewerView(Base):
         the hold reasons in simple languge.'"""
         v = self.hold()
         screen = gate.render(v)
-        for must in (WRONG, "claim the bereavement fare after your trip", "BRV-2026-03", "2026-03-01",
+        for must in (WRONG, "You can claim the bereavement fare after your trip", "BRV-2026-03", "2026-03-01",
                      "Bereavement fares must be requested before travel", "2026-11-02", "2027-01-08", "Economy Flex"):
             self.assertIn(must, screen, must)
         self.assertTrue(v["hold_reasons"])

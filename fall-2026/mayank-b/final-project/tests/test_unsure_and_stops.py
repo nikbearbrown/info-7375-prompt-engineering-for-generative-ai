@@ -11,7 +11,8 @@ from __future__ import annotations
 import json
 import unittest
 
-from tests.helpers import NOW, RIGHT, RIGHT_CLAIMS, TICKETS, WRONG, WRONG_CLAIMS, FakeExtract, as_text, claim, make_root
+from tests.helpers import (NOW, RIGHT, RIGHT_CLAIMS, TICKETS, WRONG, WRONG_CLAIMS, FakeExtract, as_text, claim,
+                           make_root, restart_note, tag)
 
 from source_check import loop
 from source_check.store import Store
@@ -88,7 +89,7 @@ class Stops(unittest.TestCase):
         self.ex = FakeExtract({})
 
     def add(self, i, kind):
-        draft = f"{RIGHT if kind == 'pass' else WRONG} Ref {i}."
+        draft = f"{RIGHT if kind == 'pass' else WRONG} {tag(i)}"
         claims = RIGHT_CLAIMS if kind == "pass" else WRONG_CLAIMS
         self.ex.script[draft] = [TimeoutError("simulated")] if kind == "fail" else [as_text(claims)]
         self.store.add_inbox(item(i, draft))
@@ -107,12 +108,13 @@ class Stops(unittest.TestCase):
         self.assertEqual(loop.run(self.store, self.ex, NOW, budget=50)["stopped_by"], "inbox empty")
 
     def test_more_than_half_of_last_20_hold_stops(self):
-        """D5.6: 'More than half of the last 20 answers HOLD'. 11 of 20 stops."""
+        """D5.6: 'More than half of the last 20 answers HOLD'. CHANGED by D8.2 ('Use all answers so far until there are
+        20, then the last 20'): with 9 PASS then HOLDs, 10 of 19 is already more than half, so it stops at 19, not 20."""
         for i, k in enumerate(["pass"] * 9 + ["hold"] * 11 + ["pass"]):
             self.add(i, k)
         r = loop.run(self.store, self.ex, NOW, budget=50)
-        self.assertEqual(r["stopped_by"], "more than half of the last 20 answers HOLD")
-        self.assertEqual(r["processed"], 20)
+        self.assertEqual(r["stopped_by"], "more than half of the answers so far HOLD")
+        self.assertEqual(r["processed"], 19)
 
     def test_exactly_half_does_not_stop(self):
         """'More than half': 10 of 20 is not more than half."""
@@ -146,7 +148,7 @@ class Stops(unittest.TestCase):
         again = loop.run(self.store, self.ex, NOW, budget=50)
         self.assertEqual(again["processed"], 0)
         self.assertEqual(list(self.store.outbox.glob("*.json")), [])
-        loop.restart(self.store, "sup-ana", "API key fixed", NOW)
+        loop.restart(self.store, "sup-ana", restart_note("3 system failures in a row"), NOW)   # note: D8.4
         self.assertEqual(loop.run(self.store, self.ex, NOW, budget=50)["processed"], 1)
 
     def test_budget_caps_a_run(self):
