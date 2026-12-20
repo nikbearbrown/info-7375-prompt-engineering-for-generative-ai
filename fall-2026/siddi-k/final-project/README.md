@@ -15,8 +15,8 @@ exist ([packet/audit-note.md](packet/audit-note.md "expects: written before the 
 others). Siddi's decision is NARROW, and Siddi withholds the final submission sign-off until the remaining tasks are
 done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Siddi's own
 clean-clone verification is recorded in STRANGER-RUN.md §2, the demo is recorded (below), and a stranger's run is
-recorded in [STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run") §1 with Siddi's account of it. Still
-to come: FRICTIONAL.md.
+recorded in [STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run") §1 with Siddi's account of it. Siddi's
+[FRICTIONAL.md](FRICTIONAL.md "expects: Why I changed my mind about the same job") is saved as Siddi wrote it.
 
 ## The demo recording
 
@@ -225,3 +225,5 @@ All times ET. Commits are on branch `siddi-k/final-project`. The details are in
 Every judgment is Siddi's, saved verbatim with its time in [DECISIONS.md](DECISIONS.md "expects: D22"). Claude
 (Claude Code, `claude-opus-5-5`) wrote the code, the tests and this README under those decisions. Which decisions an
 assistant helped draft, in Siddi's words, is in [SOURCES.md](SOURCES.md "expects: Who helped draft Siddi's decisions").
+FRICTIONAL.md is Siddi's own, saved unchanged from Siddi's message of 2026-12-20 18:44 ET; its closing paragraph says
+how Siddi used ChatGPT and Claude.
