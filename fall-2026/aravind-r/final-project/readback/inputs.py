@@ -87,6 +87,17 @@ class Rubric(object):
     def ids(self):
         return [c.id for c in self.clauses]
 
+    def with_clause_text(self, cid, new_text):
+        """Bytes of this rubric with one clause cell replaced; every other line is unchanged."""
+        if not isinstance(new_text, str) or not new_text.strip():
+            raise InputError("new clause text is empty")
+        if "|" in new_text or "\n" in new_text or "\r" in new_text:
+            raise InputError("new clause text may not contain '|' or a line break")
+        c = self.clause(cid)
+        lines = list(self.lines)
+        lines[c.line_no] = "| %s | %s | %s |" % (c.id, new_text.strip(), c.kind)
+        return "\n".join(lines).encode("utf-8")
+
 
 def load_rubric(path):
     path = Path(path)
