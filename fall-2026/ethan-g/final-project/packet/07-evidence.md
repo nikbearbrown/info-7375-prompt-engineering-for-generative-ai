@@ -27,7 +27,7 @@ lists every run.
 
 | Command | Observed (2026-12-18, on Ethan's machine) | Record |
 |---|---|---|
-| `./run_tests.sh` | `Ran 343 tests … OK` | tests/ |
+| `./run_tests.sh` | `Ran 343 tests … OK` (346 since the fresh-clone fix on 2026-12-19) | tests/ |
 | `.venv/bin/python setup_data.py` | "11 of 11 match their recorded hashes" | heldout/MANIFEST.json, heldout/MANIFEST-v2.json, results/*/data.json |
 | The fresh-clone check (2026-12-19, Claude, on Ethan's Mac; not the stranger run): a clone of the local repository into an empty folder, then the README's Setup and "Running it" steps | Install: the pinned versions. `setup_data.py`: every file matched. `./run_tests.sh`: 343 tests, OK, 1 skipped (it needs `data/planted/`). `./run_demo.sh` failed at step 2, "the approval no longer counts": the approval is bound to the run's planted copies, which git ignores. The fix is a seventh step in `setup_data.py` that plants them again from the run's committed plan; the replay's copies matched the approval 19/19 per seed. After the fix: "15 of 15 match", 346 tests, and every demo step worked. The regenerated run report was identical to the committed one. | setup_data.py, tests/test_setup_data.py |
 | `./run_demo.sh` | The replay of yellow-v2-2 reproduced the same checks (sha256 `01d00034…`): 18/18 on both seeds, yellow October 5/5 with 0 good rows flagged. The output also said "the approval still counts" and printed June 2026's recorded result. | runs/2026-12-18_043719_yellow-v2-2/ |
@@ -44,7 +44,7 @@ Each was run by Ethan in his own terminal, with `.venv/bin/python -m datasentry.
 
 | Run | Observed | Record |
 |---|---|---|
-| controlled-failure (`--dev-clean data/controlled-failure/clean.parquet`) | 14/18 on both seeds: the writer wrote no fare rule. The clean copy passed, so the run stopped with the pass line not met. | runs/2026-12-17_194130_controlled-failure/ |
+| controlled-failure (`--dev-clean data/controlled-failure/clean.parquet`) | 14/18 on both seeds: the writer's fare rule allowed negative fares, and it wrote no uniqueness rule and no upper limits on distance or fare. The clean copy passed, so the run stopped with the pass line not met. | runs/2026-12-17_194130_controlled-failure/ |
 | controlled-failure-rerun | 18/18 on both seeds, 0 good rows flagged; yellow October 5/5, 0 flagged | runs/2026-12-17_202751_controlled-failure-rerun/ |
 | final-2 | 18/18 on both seeds; yellow October 5/5 but 10,000 good rows flagged (a September date window) | runs/2026-12-17_214710_final-2/ |
 | final-3, ablation (search off), injection-live | each 18/18 on both seeds; yellow October 5/5, 0 flagged | runs/2026-12-17_214842_final-3/, runs/2026-12-17_215007_ablation_ablation/, runs/2026-12-17_215136_injection-live/ |

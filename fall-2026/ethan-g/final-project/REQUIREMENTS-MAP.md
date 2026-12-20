@@ -22,14 +22,14 @@ One row per requirement of the final project. The last column names the exact fi
 | Document | Where it is met |
 |---|---|
 | brief | Pending: `packet/01-brief.md` (Ethan) |
-| data-boundary | Pending: `packet/02-data-boundary.md` (Claude's draft, then Ethan's check) |
-| action-surface map | Pending: `packet/03-action-surface-map.md` (Claude's draft, then Ethan's check) |
+| data-boundary | `packet/02-data-boundary.md` (Claude's draft, checked by Ethan on 2026-12-19) |
+| action-surface map | `packet/03-action-surface-map.md` (Claude's draft, checked by Ethan on 2026-12-19) |
 | plan | Pending: `packet/04-plan.md` (Ethan) |
 | gates | Pending: `packet/05-gates.md` (Ethan); the decisions themselves are in `approved/gate-log.jsonl` |
 | premortem (written before building) | `packet/06-premortem.md` (Ethan's, committed before the build) |
-| evidence (each result labeled: code inspection, fixture output, model output, human observation) | Pending: `packet/07-evidence.md` (Claude's draft, then Ethan's check); the numbers come from results/run-report.md |
-| artifact | Pending: `packet/08-artifact.md` (Claude's draft, then Ethan's check); the system itself is this folder |
-| audit-note (predictions first, findings judged, failed cases, Gap Account) | Pending: `packet/09-audit-note.md` (Ethan), after a fresh Claude Code review of the repository; his predictions committed first |
+| evidence (each result labeled: code inspection, fixture output, model output, human observation) | `packet/07-evidence.md` (Claude's draft, checked by Ethan on 2026-12-19); the numbers come from results/run-report.md |
+| artifact | `packet/08-artifact.md` (Claude's draft, checked by Ethan on 2026-12-19); the system itself is this folder |
+| audit-note (predictions first, findings judged, failed cases, Gap Account) | `packet/09-audit-note.md` (Ethan's): his predictions committed first (`b31b84aa`), then a fresh Claude Code review on 2026-12-20 (section 2). Pending: his rulings and the comparison |
 | transfer-reflection (ship, narrow, defer or stop) | Pending: `packet/10-transfer-reflection.md` (Ethan) |
 | Every link opened and confirmed | Pending: the final check, after every document exists |
 

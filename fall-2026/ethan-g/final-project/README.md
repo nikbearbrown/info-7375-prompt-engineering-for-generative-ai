@@ -28,19 +28,29 @@ names the file each number is read from.
 | no-categories (experiment) | 17/18, duplicate rows missed | 4/5, 2 good rows flagged (scored after the run) | not gated | – |
 | green-v2 | 18/18, 0 flagged | (green: nothing held out before its gate) | refuse | green October never scored |
 
-Ethan made all five decisions in his own terminal, under criteria he wrote before the runs
+Ethan made all four version 2 gate decisions in his own terminal (the experiment wasn't gated), under criteria he wrote before the runs
 ([packet/predictions-v2.md](packet/predictions-v2.md)). The two deferrals and the refusal turned on whether each upper
 limit's size was reasoned or just fitted to the rule.
 
+Every run scored on a held-out month caught 5/5 planted defect types, except the experiment (4/5), so the planted
+defects barely separate runs; the runs differ in how many good rows they flag. June's 0 flagged was also likely: in
+September, 29 of the 2,671,501 trips left after version 1's rules were over 100 miles, about 0.1 per 10,000-row
+sample ([counts.json](results/2026-12-18-v2-cleaning-evidence/counts.json)).
+
 **Version 1** (2026-12-17; git tag `final-project-v1`):
-- The controlled failure was caught: 14/18, because the writer had no fare rule.
+- The controlled failure was caught in development, at 14/18: the writer's fare rule allowed negative fares, and it
+  wrote no uniqueness rule and no upper limits on distance or fare. It didn't fail the way the premortem predicted (see
+  "How it is evaluated").
 - Its rerun passed and Ethan approved it.
 - February 2025, scored once after that approval, caught 5/5 but flagged one good row: a 1,702-mile trip that version
   1's cleaning rules let through.
 - final-2 met the pass line, but its September date window flagged all 10,000 good October rows. Ethan refused it.
 - Green missed its pass line. A real duplicate in its clean copy pushed the writer to drop its uniqueness rule.
 
-Version 2 was built to fix that root cause: stricter rules for which rows count as good.
+Version 1's failures (February's 1,702-mile trip and green's real duplicate) showed that its cleaning rules let bad
+rows count as good, which is why version 2 has stricter ones. The thresholds themselves were set from September's
+counts and Ethan's judgment, not tuned to make version 1's checks pass. June, version 2's unseen month, was never
+opened before it was scored.
 
 **What did not run, or doesn't show:**
 - **Green October was never scored** in either version, because no green checks were approved.
@@ -56,7 +66,8 @@ Version 2 was built to fix that root cause: stricter rules for which rows count 
 - The packages pinned in [requirements.txt](requirements.txt): pandas 2.3.3, numpy 2.4.6, pyarrow 26.0.0, pandera
   0.29.0, mcp 2.3.0, rank_bm25 0.2.2, snowballstemmer 3.0.1 and pypdf 7.4.1. duckdb, dbt-core, dbt-duckdb and
   great_expectations are there only for the October comparison.
-- **For live runs only:** [Claude Code](https://docs.claude.com/en/docs/claude-code) (the runs used version 2.1.351),
+- **For live runs only:** [Claude Code](https://docs.claude.com/en/docs/claude-code) (the runs from the controlled-failure rerun onwards used version 2.1.351; the wiring check and the first two
+  controlled-failure runs used 2.1.346),
   logged in, with access to claude-sonnet-5-5 and claude-opus-5-5. Nothing else needs an account or a key.
 
 ```bash
@@ -115,7 +126,7 @@ scored after an approval of a green run.
 | Permission policy, in code | `Tools.call()`, [loop.py](loop.py) `check_policy()`, [datasentry/limits.py](datasentry/limits.py), and how Claude Code is started | Each agent gets only its own tools and budgets. No argument may name a held-out, planted, answer-key, exam or outside path. `check_policy()` runs before any checks do. Version 2's headroom, date and comment rules are enforced in `write_checks`. Claude Code starts with no built-in tools (`--tools ""`, `--strict-mcp-config`, an allow-list, `dontAsk`), in an empty folder. Every call, allowed or refused, goes to `trace.jsonl`. |
 | State | Each run's `state.json`, `trace.jsonl`, `usage-*.json` and round folders | The writer's session is resumed between rounds. These are the records the replays and the gate read. |
 | Stop conditions | `run.decide()` and `live()` | The pass line is met; the writer rounds are used up; the clean copy passes, so the feedback has nothing left to report; the plan is refused or missing; no checks were written, or the code policy refused them; a tool error; a protected file changed; a time limit; Ethan created `STOP`. **Never "the model said it was done".** |
-| Human gate | [datasentry/gate.py](datasentry/gate.py) | Opens only in a terminal, and refuses inside a Claude Code session. Shows the scorecard, checks, sources, plan, agreement report and rule changes. Approving needs the checks' sha typed back. The decision is bound to the checks, plan, data, scorer commit, contract, models, run id and the exact view shown. |
+| Human gate | [datasentry/gate.py](datasentry/gate.py) | Opens only in a terminal, and refuses inside a Claude Code session. That guard is an environment variable and a terminal check: it prevents accidents, it doesn't prove a person decided. Shows the scorecard, checks, sources, plan, agreement report and rule changes. Approving needs the checks' sha typed back. The decision is bound to the checks, plan, data, scorer commit, contract, models, run id and the exact view shown. |
 | Scored once, after approval | [datasentry/final.py](datasentry/final.py) and [datasentry/score.py](datasentry/score.py) | The scorer refuses after-approval sets any other way |
 
 ## How it is evaluated
@@ -134,9 +145,12 @@ scored after an approval of a green run.
   - an approval whose checks changed afterwards.
 
   There's also a live injection run.
-- **A controlled failure:** predicted in [packet/06-premortem.md](packet/06-premortem.md), triggered on purpose
-  (`runs/2026-12-17_194130_controlled-failure`), caught by the scorer, and recovered with a reviewed rerun that Ethan
-  approved at the gate.
+- **A controlled failure:** predicted in [packet/06-premortem.md](packet/06-premortem.md) and triggered on purpose
+  (`runs/2026-12-17_194130_controlled-failure`), but it didn't fail as predicted. The premortem expected the planner to
+  mark negative fares "not applicable" and frozen October to catch the miss. Instead the planner planted negative fares,
+  the writer allowed them, and the development harness caught it (14/18). The reviewed rerun that Ethan approved changed
+  three things at once (the original clean copy, the defect categories added to the writer's prompt, and the contract),
+  so it can't show which change fixed it.
 - **Honest limits:** [CONTRACT.md](CONTRACT.md) section 16, the known limits below, and the audit note.
 
 ## The packet
@@ -194,13 +208,30 @@ writing checks over two rounds, scored against five fixed defect types. That fir
   two good October trips.
 - **Version 2's experiment isn't hint-free.** The version 2 rules in every writer prompt mention upper limits.
 - **The constants gap,** found in yellow-v2-2 and fixed before yellow-v2-3. Limits written as top-level constants weren't
-  read by the rule or the citation check, so yellow-v2-2's gate view said "no date bound" although its two date limits
-  exist. Both comply with the rule.
+  read by the rule or the citation check, so yellow-v2-2's gate view listed 3 untraced thresholds and said "no date
+  bound". Under the fixed code the same checks show 7 untraced thresholds (its four date limits added) and 4 date-window
+  notices, none of them a fitted window; the deferred runs' views showed such items. Ethan approved yellow-v2-2 on the
+  incomplete view. The approval still counts because `limits.py` and `cite.py` aren't among the files an approval is
+  tied to, and June can't be scored again. Its limits do comply with the rule.
 - **The citation check can't judge reasoning,** only whether a number appears in a cited passage or a profile.
 - **Both agents are Claude,** and the feedback can only report false alarms, never a missed defect.
 - **Version 1's documented scorer gap is fixed in version 2's scorer.** An after-approval clean copy could be scored
   with another planted folder before approval. Version 1's approval no longer counts, as expected, because the contract
   and the scorer changed.
+
+**Found by the independent review** (2026-12-20; findings and Ethan's rulings in the audit note):
+- **The code policy is a deny-list.** The writer's checks could call numpy and pandas functions it doesn't block (for
+  example `np.fromfile` or `pd.io.common`), so in principle they could read a file such as a held-out answer key and
+  return its contents through `read_dev_report`. The reviewer reproduced this in a scratch copy. None of the 21 recorded
+  `checks.py` files uses such a call. `PROTECTED` also leaves out `gate.py`, `final.py` and `approved/`.
+- **The headroom and date rule reads only plain numbers, top-level constants and `Timestamp` strings.** A limit written
+  as an expression (`46.0 * 1`, `np.float64(46.0)`, `pd.to_datetime(...)`) gets no refusal and no gate warning.
+- **The test for "never report a number not in a recorded file" is weak.** It checks only that each number appears
+  somewhere in the source files, so it would miss a wrong cell. The run report is generated from the records by code.
+- **Budget stops are partly unenforced.** A planner timeout doesn't stop the run, and the 60-minute wall clock is
+  checked only before writer rounds. Neither path has a test.
+- **The gate and "scored once" protect against accidents, not against someone at the keyboard.** `--verify` doesn't
+  check the saved view file, deleting a result file would allow scoring again, and `--diagnose` needs no approval.
 
 ## Demo
 

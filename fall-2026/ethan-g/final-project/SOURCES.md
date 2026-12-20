@@ -36,7 +36,7 @@ by hand.
 The licences are as declared in each installed package's metadata.
 
 **Claude** (Anthropic), used under Anthropic's terms:
-- **Inside the system:** Claude Code 2.1.351 runs each agent as a headless session. The planner is claude-sonnet-5-5, and the writer is claude-opus-5-5 at high effort.
+- **Inside the system:** Claude Code runs each agent (2.1.351 from the controlled-failure rerun onwards; 2.1.346 for the wiring check and the first two controlled-failure runs) as a headless session. The planner is claude-sonnet-5-5, and the writer is claude-opus-5-5 at high effort.
 - **Building the system:** Claude Code with Claude Opus 5.5 (claude-opus-5-5) as Ethan's coding assistant. In October, the Claude desktop app with Opus 5.5 wrote the checks in `claude-checks/`.
 
 ## What Ethan wrote
@@ -62,7 +62,7 @@ Ethan also ran every live run, every gate, and every scoring after approval.
 - **The prompts inside the system:** the planner's and writer's prompts in `datasentry/run.py` and `datasentry/extras.py`, written from the contract.
 - **The records' layout and the run report:** [results/run-report.md](results/run-report.md), generated from the records by `datasentry/report.py`.
 - **Documents:**
-  - this file, [README.md](README.md), [REQUIREMENTS-MAP.md](REQUIREMENTS-MAP.md) and [STRANGER-RUN.md](STRANGER-RUN.md) (from Ethan's account of the run);
+  - this file, [README.md](README.md), [REQUIREMENTS-MAP.md](REQUIREMENTS-MAP.md) and [STRANGER-RUN.md](STRANGER-RUN.md) (to be written from Ethan's account of the run; pending);
   - drafts of the data boundary, action-surface map, evidence and artifact for Ethan to check;
   - examples and fact checks for Ethan's decisions and predictions, which Ethan then wrote himself.
 - **Model output inside the records:** the planners' plans and the writers' checks in `runs/` are model output from claude-sonnet-5-5 and claude-opus-5-5, recorded verbatim. They are the subject of the evaluation, not code anyone wrote.
