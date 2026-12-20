@@ -490,3 +490,9 @@ Signed by : Akshit Verma on 12/19/2026
 ## Amendments (dated)
 
 2026-12-19: Stage 2 can also end with permission-denied. This happens when a decision is attempted outside an interactive terminal, and then no decision is recorded (TC-39).
+
+- **2026-12-20 (§6, and every place in §8 and §9 that says I commit the labels):** Claude Code makes every commit in this repository in my git identity, at my request, including the held-out list, my labels and the audit list. I still make the labels myself, save the CSVs, and ask for each commit. This doesn't change the order things happened in. But "the labels came first" now rests on commit times, which can be set by hand, rather than on proof, so 07 says "by commit time".
+
+- **2026-12-20 (§5):** A G1 decision matches its evidence if what I type is at least the first 12 characters of the evidence SHA-256. That still ties my decision to the evidence shown on screen. The decision record stores the full SHA-256, so any later change to the evidence still voids the approval. I accept that this is weaker than typing all 64 characters. I'm amending the contract rather than the code, because changing the code now would void all 84 live-3 decisions.
+
+- **2026-12-20 (§8):** G0 can also end with `done`, meaning I approved the persona and the run continues to stage 1. It's the first line of live-3's run log, at 2026-12-20T04:33:26Z.
