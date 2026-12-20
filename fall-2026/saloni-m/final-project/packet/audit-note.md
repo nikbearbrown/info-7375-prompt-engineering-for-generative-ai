@@ -9,7 +9,11 @@ not run anything. The script refuses to run until §1 below is committed.
 ## 1. My predictions before the critique
 
 <!-- PREDICTIONS START -->
-SALONI-WRITES: three or more predictions, in your own words, of what a careful reviewer will find wrong with this packet (which file, what problem). Commit this section before running `python3 scripts/review_packet.py`.
+Saloni, 2026-12-20, dictated and pasted word for word, committed before the review:
+
+1. `README.md` and the evaluation report — held-out evaluation integrity: A reviewer may criticize the held-out evaluation because the labels for all 40 postings were visible to Claude, including the held-out labels. Although the held-out evaluation was run only once after the rules were frozen, it was not fully blind. The FAIL result (16/20 open and 17/20 refusal agreement) must remain prominent, and the report should not imply independent blind validation.
+2. `CONTROLLED-FAILURE.md` and the gate implementation — independence of the checker: A reviewer may question the phrase "independent checker." The checker is separately implemented and caught the I3 violation, but that does not establish complete independence from shared assumptions, input data, or the overall system design. The documentation should explain exactly what is independent and avoid implying a fully independent external audit.
+3. `LABELING-RULE.md`, `SOURCES.md`, and `eval/labels.csv` — label provenance: A reviewer may question whether the labels were genuinely produced independently by hand. The initial CSV was AI-assisted, then reviewed and corrected by me. The documentation should disclose that process accurately, distinguish my verification from the initial drafting, and avoid claiming that every label was independently hand-labeled.
 <!-- PREDICTIONS END -->
 
 ## 2. The reviewer's findings and my verdicts
