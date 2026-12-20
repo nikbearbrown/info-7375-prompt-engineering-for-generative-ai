@@ -35,6 +35,7 @@ Budgets for each bill (Hemanth's D6): 4 model calls, 2 redrafts, 60 seconds not 
 | `refused` | you refused at a gate |
 | `over_budget` | a call, time, step or $15 spending limit was reached |
 | `policy_violation` | a file or network action outside what's allowed |
+| `stopped` | you closed the window or pressed Ctrl-C before the answer; the copy of the bill is deleted |
 
 ## Results (Claude Haiku 5.5, all on made-up bills)
 
@@ -59,12 +60,22 @@ Budgets for each bill (Hemanth's D6): 4 model calls, 2 redrafts, 60 seconds not 
 
 ## Set up
 
+Get the code. The course repo is about 1.4 GB, so this fetches only Fair Rate's folder:
+
 ```bash
-cd final-project
+git clone --filter=blob:none --no-checkout --depth 1 https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai
+git sparse-checkout set fall-2026/rayudu-h/final-project && git checkout
+cd fall-2026/rayudu-h/final-project
+```
+
+If you already have the whole course repo, just `cd fall-2026/rayudu-h/final-project`. Then:
+
+```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q          # 43 tests, no key needed
+python -m pytest -q          # 47 tests, no key needed
 ```
 
 ## Run it without a key (replay mode)
@@ -116,6 +127,7 @@ python -m fairrate check path/to/your-bill.pdf --live --show-image
 - **Prices:** residential *fixed* basic service prices from Feb 1, 2026 to Jan 31, 2027. All 8 prices were checked against official sources on Dec 19, 2026; see [`data/RATE-SOURCES.md`](data/RATE-SOURCES.md), with the PDFs in `data/sources/`.
 - **Fixed, not variable:** utilities also offer a monthly variable basic service price. Fair Rate doesn't use it; for example, Unitil's $0.31010 for January 2027 isn't in the table. A bill on dates outside the table ends `cant_verify`.
 - **Photos:** a value split across two lines by the OCR stops at Gate 2 (see Results). A blank utility name ends "missing field(s): utility". A garbled Massachusetts utility name ends "can't read the utility, please check it". A real out-of-state utility ends `out_of_scope`.
+- **The bill copy:** each run works on a copy of the bill in `runs/<id>/` and deletes it at the end, including when you close the window or press Ctrl-C. A forced kill (`kill -9`), a crash, or a power cut can still leave that copy behind; `runs/` is never pushed.
 - **All 200 test bills and the controlled-failure bill are made up** (`fairrate/generator.py`, seed 20261219). No real bill is in this repo.
 
 ### Cut on Dec 19 to finish on time

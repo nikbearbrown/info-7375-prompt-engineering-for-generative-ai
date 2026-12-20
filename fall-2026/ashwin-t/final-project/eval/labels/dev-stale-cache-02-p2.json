@@ -1,0 +1,116 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-stale-cache-02-p2",
+  "scenario_id": "stale-cache-02",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "Repeated 'Connection refused' errors in the logs indicate issues with the redis-replica-3 service.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0012",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 12
+          },
+          "content": "{\"ts\": \"2026-11-05T13:00:55Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 1, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0017",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 17
+          },
+          "content": "{\"ts\": \"2026-11-05T13:01:15Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 2, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0021",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 21
+          },
+          "content": "{\"ts\": \"2026-11-05T13:01:34Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 3, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0027",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 27
+          },
+          "content": "{\"ts\": \"2026-11-05T13:01:54Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 4, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0032",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 32
+          },
+          "content": "{\"ts\": \"2026-11-05T13:02:15Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 5, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0037",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 37
+          },
+          "content": "{\"ts\": \"2026-11-05T13:02:36Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 6, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0040",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 40
+          },
+          "content": "{\"ts\": \"2026-11-05T13:02:54Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 7, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0046",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 46
+          },
+          "content": "{\"ts\": \"2026-11-05T13:03:16Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 8, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        },
+        {
+          "evidence_id": "ev-0050",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 50
+          },
+          "content": "{\"ts\": \"2026-11-05T13:03:34Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 9, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "The API service is experiencing connection issues with the redis-replica-3 internal service.",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

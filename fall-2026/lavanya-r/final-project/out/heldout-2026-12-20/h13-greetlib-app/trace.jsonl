@@ -1,0 +1,9 @@
+{"event": "observe", "t": 0.56, "step": 1, "readme_line": 13, "command": "pip install greetlib"}
+{"event": "act", "t": 0.56, "step": 1, "command": "pip install greetlib", "timeout_s": 300}
+{"event": "decide", "t": 1.32, "step": 1, "label": "warning", "reason": "succeeded, but the output contains a warning signal", "claude_calls": 0}
+{"event": "record", "t": 1.32, "step": 1, "label": "warning"}
+{"event": "observe", "t": 1.32, "step": 2, "readme_line": 14, "command": "python app.py"}
+{"event": "act", "t": 1.32, "step": 2, "command": "python app.py", "timeout_s": 300}
+{"event": "decide", "t": 1.38, "step": 2, "label": "pass", "reason": "exit code 0, promised output present or none promised, no warning signal", "claude_calls": 0}
+{"event": "record", "t": 1.38, "step": 2, "label": "pass"}
+{"event": "stop", "t": 1.74, "reason": "all steps done", "claude_calls": 1}

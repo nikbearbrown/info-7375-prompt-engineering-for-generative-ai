@@ -1,0 +1,35 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python fmt.py",
+    "command": "python fmt.py",
+    "promised_output": "HELLO FORMATTER",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python fmt.py",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python fmt.py",
+    "readme_line": 12,
+    "exit_code": 0,
+    "stdout": "HELLO FORMATTER\n",
+    "stderr": "/work/fmt.py:11: DeprecationWarning: old_style will be removed in version 2.0; pass old_style=False\n  print(shout(\"hello formatter\"))\n",
+    "duration_s": 0.1,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": []
+}

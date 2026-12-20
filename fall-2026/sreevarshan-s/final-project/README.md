@@ -8,11 +8,11 @@ The October pitch described the concept. This implementation adds a production-g
 
 ## Demo recording
 
-- File name: Demo.mov
-- Link: https://drive.google.com/file/d/14Owkeav_I4Pd6HbyS-OPtH1fx_beMiQX/view?usp=sharing
-- SHA-256: c03d9668d3088e5d64ef7bd6f28eb5af5bbe5950356fd720974b2final_projectd45e3ab37e7
+- File name: Final_Project_Demo_Edited.mp4
+- Link: https://drive.google.com/file/d/1uaE5qyRkOAwJTOxVnC1m7P20X30KBp4q/view?usp=sharing
+- SHA-256: f4195910f12c27c7ac4af2f372deb615e7f76fd33dfe3610ab8aab70674e3244
 
-The recording is kept out of GitHub. The script is [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
+This is an edit of my original narrated screen recording: pauses removed, terminal output zoomed and outlined, explanatory slides added, captions added. The narration is my own voice, unchanged in wording and order. The recording is kept out of GitHub. The script is [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 
 ## Stranger run
 
@@ -27,6 +27,34 @@ If pytest is not found, run: python3 -m pip install pytest certifi
 
 ```bash
 python3 -m pip install pytest certifi
+```
+
+### Setup in a virtual environment (works on Homebrew Python)
+
+On Homebrew Python, `python3 -m pip install` is refused (PEP 668, "externally managed environment"). These steps worked in the second stranger run (2026-12-20, Python 3.15.3, fresh unzip: 191 passed, loop finished). The ZIP unzips to `Sathiyamurthy_Sreevarshan_INFO7375_FinalProject/`.
+
+```bash
+cd Sathiyamurthy_Sreevarshan_INFO7375_FinalProject
+```
+
+```bash
+python3 -m venv ~/sr-test-venv
+```
+
+```bash
+source ~/sr-test-venv/bin/activate
+```
+
+```bash
+python -m pip install pytest certifi
+```
+
+```bash
+pytest
+```
+
+```bash
+python3 -m agent.loop
 ```
 
 ## Commands
@@ -120,4 +148,4 @@ For a python.org install, you can instead run its bundled `Install Certificates.
 - A refusal after changing the proposal post-signing, using the real key (shown only with the fake signer, and in test mode).
 - An approval of a proposal built from real, fresh evidence. None exists: the live gate proposed nothing.
 
-The packet (`packet/`) has the full account. `packet/audit-note.md` (reviewer findings) and `packet/transfer-reflection.md` are pending the author.
+The packet (`packet/`) has the full account. The author's audit judgments are in `packet/audit-note.md`, the author's transfer reflection is in `packet/transfer-reflection.md`, and the signed decision (NARROW) is in `SIGN_OFF.md`.

@@ -1,0 +1,55 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python calculate.py 2 3",
+    "command": "python calculate.py 2 3",
+    "promised_output": "5",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python calculate.py 2 3",
+      "exit_code": 2,
+      "timed_out": false,
+      "claude_quote": "python: can't open file '/work/calculate.py': [Errno 2] No such file or directory",
+      "claude_reason": "README line 12 tells the user to run calculate.py, but the project ships calculator.py, so the documented filename contradicts the project contents and the command cannot find the script.",
+      "citation_verified": true,
+      "claude_paths": [
+        "calculator.py"
+      ],
+      "paths_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python calculate.py 2 3",
+    "readme_line": 12,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "python: can't open file '/work/calculate.py': [Errno 2] No such file or directory\n",
+    "duration_s": 0.07,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 12, \"quote\": \"python: can't open file '/work/calculate.py': [Errno 2] No such file or directory\", \"reason\": \"README line 12 tells the user to run calculate.py, but the project ships calculator.py, so the documented filename contradicts the project contents and the command cannot find the script.\", \"paths\": [\"calculator.py\"]}",
+      "error": null
+    }
+  ],
+  "files_when_failed": {
+    "cwd": "/work",
+    "paths": [
+      "README.md",
+      "calculator.py"
+    ],
+    "truncated": false
+  }
+}

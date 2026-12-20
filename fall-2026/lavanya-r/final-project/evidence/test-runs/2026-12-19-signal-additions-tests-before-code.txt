@@ -1,0 +1,44 @@
+../Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/out/dev-2026-12-19-b/d05-formatter/receipts/step-01.json' mode='r' encoding='utf-8'>
+  r = json.load(open(path))["receipt"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json' mode='r' encoding='utf-8'>
+  r = json.load(open(path))["receipt"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FF.
+======================================================================
+FAIL: test_real_d05_output_now_has_a_warning_signal (tests.test_signal_additions.ApprovedAdditions.test_real_d05_output_now_has_a_warning_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py", line 40, in test_real_d05_output_now_has_a_warning_signal
+    self.assertEqual(find_warning_signal(_output(D05)), "DeprecationWarning")
+AssertionError: None != 'DeprecationWarning'
+
+======================================================================
+FAIL: test_real_f16_outage_receipt_now_has_a_network_signal (tests.test_signal_additions.ApprovedAdditions.test_real_f16_outage_receipt_now_has_a_network_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py", line 37, in test_real_f16_outage_receipt_now_has_a_network_signal
+    self.assertIsNotNone(find_network_signal(_output(F16)))
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_the_three_approved_phrases_are_recorded (tests.test_signal_additions.ApprovedAdditions.test_the_three_approved_phrases_are_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py", line 25, in test_the_three_approved_phrases_are_recorded
+    self.assertEqual(sorted(a[0] for a in ADDITIONS), sorted([
+AssertionError: Lists differ: [] != ['DeprecationWarning', 'Failed to establis[55 chars]ion']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'DeprecationWarning'
+
+- []
++ ['DeprecationWarning',
++  'Failed to establish a new connection',
++  'Temporary failure in name resolution']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+FAILED (failures=3)

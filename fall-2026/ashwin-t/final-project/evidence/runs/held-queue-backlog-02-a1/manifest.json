@@ -1,0 +1,24 @@
+{
+  "run_id": "held-queue-backlog-02-a1",
+  "scenario_id": "queue-backlog-02",
+  "started_at": "2026-12-18T20:43:44Z",
+  "ended_at": "2026-12-18T21:00:46Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 1,
+  "steps_used": 2,
+  "step_budget": 8,
+  "stop_reason": "time_budget",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "worker"
+      },
+      "allowed": true,
+      "at": "2026-12-18T20:43:54Z"
+    }
+  ],
+  "evidence_count": 50,
+  "proposal_id": null,
+  "exit_code": 1
+}

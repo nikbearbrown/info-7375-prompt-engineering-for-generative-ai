@@ -1,0 +1,1286 @@
+[
+  {
+    "evidence_id": "ev-0001",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:00:05Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"tomcat request thread returned to pool\", \"fields\": {\"threads.busy\": 26}}",
+    "sha256": "bed13d5f0ee5f22ca8fca0ae18f60f07f1bc3fa5fecb2ddc64c9b898b42989ad"
+  },
+  {
+    "evidence_id": "ev-0002",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0003",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:00:13Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}",
+    "sha256": "265b84b92ea78ab2e270f2b75d0d33a46ce2280523e3c68146acc03b35184668"
+  },
+  {
+    "evidence_id": "ev-0004",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 8 lines omitted by MS-1 ...",
+    "sha256": "180291c9df36ec0736aab577c86beadfd7006eb8094973cc73de5132c114b3fa"
+  },
+  {
+    "evidence_id": "ev-0005",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:00:59Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/98980 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 200, \"duration_ms\": 15, \"trace_id\": \"70506f766847905b\"}}",
+    "sha256": "03d0d3ec1adbc221ff3544195614eaa65e23a6fae7a56b52e7bb2838270f64cb"
+  },
+  {
+    "evidence_id": "ev-0006",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0007",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:01:50Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 6, \"idle\": 4, \"waiting\": 0}}",
+    "sha256": "d83e52407047d3e6bb1c30edb7bd08084de7b6811c9288ac5ab1401e305059b8"
+  },
+  {
+    "evidence_id": "ev-0008",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0009",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:02:00Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}",
+    "sha256": "ca27bb3a7783ea5aa2fb2d2622f19c4d26c840a5a3898e54494483684b115342"
+  },
+  {
+    "evidence_id": "ev-0010",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 8 lines omitted by MS-1 ...",
+    "sha256": "180291c9df36ec0736aab577c86beadfd7006eb8094973cc73de5132c114b3fa"
+  },
+  {
+    "evidence_id": "ev-0011",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:02:45Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 4, \"idle\": 6, \"waiting\": 0}}",
+    "sha256": "d2334bc84c79128c36c035425321de898c8df68e50a7f187855dedb320c0b77d"
+  },
+  {
+    "evidence_id": "ev-0012",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0013",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:02:54Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}",
+    "sha256": "28c6891ec64a04385fe83a126852852c64e8d6bd76fe54f46d2ffc13b8badb2a"
+  },
+  {
+    "evidence_id": "ev-0014",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0015",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:03:04Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}",
+    "sha256": "60948f897c2550e5ddc0302d26f7ed2e5821a1bb18a5d0fe77a6e9c1b3386b59"
+  },
+  {
+    "evidence_id": "ev-0016",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 6 lines omitted by MS-1 ...",
+    "sha256": "cbfa27d8547f87cbba7fe50df398fad0e3fe28fecc8adfba48cf854b5b161c9e"
+  },
+  {
+    "evidence_id": "ev-0017",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:03:41Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/reports/export 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/reports/export\", \"http.status\": 200, \"duration_ms\": 13, \"trace_id\": \"13dbfd73eae319ec\"}}",
+    "sha256": "8a1c2158903d3a8399aace4e23ed72b3d8309c98aaec322afd1f59ec0c0b6bd9"
+  },
+  {
+    "evidence_id": "ev-0018",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0019",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:04:30Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"rate limit bucket refilled\", \"fields\": {\"bucket\": \"anon-ip\", \"tokens\": 115}}",
+    "sha256": "afc608a608ad93abb00fbf7d6a65a382fac01a5c60af4fde1ad13cd9acf87ea8"
+  },
+  {
+    "evidence_id": "ev-0020",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:04:39Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}",
+    "sha256": "69083b49aca7e4cc2d69e9995d76de9e21b323a5aac42676750938c19ebb7853"
+  },
+  {
+    "evidence_id": "ev-0021",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0022",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:05:31Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 200, \"duration_ms\": 20, \"trace_id\": \"baa42dcd647267d8\"}}",
+    "sha256": "30779e0aeda1c8f0408b3a4169bd0ae65dd4c7c99ff6f833e86a5fa8244aa881"
+  },
+  {
+    "evidence_id": "ev-0023",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0024",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:06:16Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 1, \"idle\": 9, \"waiting\": 0}}",
+    "sha256": "02e1806a296d5941221503cb56bbc13d476ce750f43338dd1870524e6083c165"
+  },
+  {
+    "evidence_id": "ev-0025",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0026",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:07:04Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"actuator health check ok\", \"fields\": {\"status\": \"UP\", \"duration_ms\": 4}}",
+    "sha256": "c6523776f6a6ae48d6d2eeb1e2264d4c3331b45e6a6e7cc0254a25fe05d9ebe3"
+  },
+  {
+    "evidence_id": "ev-0027",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 27
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0028",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:08:01Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 401\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 401, \"duration_ms\": 132, \"trace_id\": \"149dfcf4d12e07ff\"}}",
+    "sha256": "cbf6e7b77fe6acfce44dfb510d2248607d0d9ff0401f5476bfbc06bdc6eb11c7"
+  },
+  {
+    "evidence_id": "ev-0029",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 29
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:08:02Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select count(*) from order_line where order_id = ?\", \"duration_ms\": 32}}",
+    "sha256": "e8551856c1e19d0b270eca32d6ea7435e910c4071661719f979dfd5d745a1e9d"
+  },
+  {
+    "evidence_id": "ev-0030",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 30
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0031",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 31
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:08:48Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-8265\", \"cache.age_s\": 390, \"duration_ms\": 3}}",
+    "sha256": "2a448604008cb48f26d5d1d15e301b048f98362031395e3a9b5617e9b572976b"
+  },
+  {
+    "evidence_id": "ev-0032",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 32
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0033",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 33
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:09:43Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"tomcat request thread returned to pool\", \"fields\": {\"threads.busy\": 29}}",
+    "sha256": "61c4bfebc98ecb2d8ea3c5086bca5804f4faf7f906f94e67b04d2f4fa48c39cd"
+  },
+  {
+    "evidence_id": "ev-0034",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 34
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0035",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:00Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "cca390a25fcc67f0327a1e9502a7d9db211691b940941c3df653d0ced1cacd9c"
+  },
+  {
+    "evidence_id": "ev-0036",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 36
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0037",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:22Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "16b9717b30b3f14fe47f1a466a9003ec093d9433867b28d2100f6db8747ac2eb"
+  },
+  {
+    "evidence_id": "ev-0038",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 38
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0039",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 39
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:29Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 4, \"idle\": 6, \"waiting\": 0}}",
+    "sha256": "650c86a1d8fa2423d5b88ceb4e79081b4142797cbc7f5ad2f836629939753c3d"
+  },
+  {
+    "evidence_id": "ev-0040",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:30Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1844}}",
+    "sha256": "8031e8b4075db5311de8d364833bd17ed607f8efb32a7d3ee494ece4f85f3b0f"
+  },
+  {
+    "evidence_id": "ev-0041",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 41
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0042",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:45Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "43db4d741fabc7d6a47560931817704121b5db33e0f73a1f78b287e825df8b0b"
+  },
+  {
+    "evidence_id": "ev-0043",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 43
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0044",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:55Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1875}}",
+    "sha256": "e1fa85147c69a64242264c9fd8b0a30e61d0146cb061a39ced20f6cb7c098650"
+  },
+  {
+    "evidence_id": "ev-0045",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 45
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0046",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:07Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 9, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "18afe11a1a8beff69f3cbe6b22aade3650b58f12071948c2d6c72fc3c25ef1f2"
+  },
+  {
+    "evidence_id": "ev-0047",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 47
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0048",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:18Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1906}}",
+    "sha256": "bee5c5719355853ca56193b36f844b42c5bb1f63c1e61eeee8aab3d92fac2714"
+  },
+  {
+    "evidence_id": "ev-0049",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 49
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0050",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 50
+    },
+    "observed_at": "2026-12-19T17:34:43Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:20Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"redis connection pool stats\", \"fields\": {\"pool\": \"lettuce\", \"active\": 4, \"idle\": 5}}",
+    "sha256": "1f510b7f86a5f3d2fc2d62400d8994afe32ba105568c77381c8f04bf6a9a15ac"
+  },
+  {
+    "evidence_id": "ev-0051",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2bf3f5d4282d04f5",
+      "span_id": "065f11b2"
+    },
+    "observed_at": "2026-12-19T17:34:48Z",
+    "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"service\":\"api\"},\"duration_ms\":1941,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"065f11b2\",\"start\":\"2026-11-13T10:35:00Z\"}",
+    "sha256": "0b131c1cd0b230b29024754041c2ab942ba8cd118f8f2b832f11e7ff14fc6eff"
+  },
+  {
+    "evidence_id": "ev-0052",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2bf3f5d4282d04f5",
+      "span_id": "9950153d"
+    },
+    "observed_at": "2026-12-19T17:34:48Z",
+    "content": "{\"attrs\":{\"cache.hit\":true,\"cache.key\":\"promo:rules\",\"service\":\"api\"},\"duration_ms\":4,\"name\":\"cache.get\",\"parent_id\":\"065f11b2\",\"span_id\":\"9950153d\",\"start\":\"2026-11-13T10:35:00Z\"}",
+    "sha256": "3bd8111202fba04318c83093bf2304b289ec14b3ffd545ab7e52174baf258721"
+  },
+  {
+    "evidence_id": "ev-0053",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2bf3f5d4282d04f5",
+      "span_id": "6aca0e07"
+    },
+    "observed_at": "2026-12-19T17:34:48Z",
+    "content": "{\"attrs\":{\"db.rows_scanned\":2904118,\"db.statement\":\"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\",\"service\":\"api\"},\"duration_ms\":1866,\"name\":\"db.query\",\"parent_id\":\"065f11b2\",\"span_id\":\"6aca0e07\",\"start\":\"2026-11-13T10:35:00Z\"}",
+    "sha256": "9e47241bb5bafd3fcbb1aa3dfd3564a388e7f1ac89c31e45b3d1c2c07bf9c39e"
+  },
+  {
+    "evidence_id": "ev-0054",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:00:13Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}",
+    "sha256": "265b84b92ea78ab2e270f2b75d0d33a46ce2280523e3c68146acc03b35184668"
+  },
+  {
+    "evidence_id": "ev-0055",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:02:00Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}",
+    "sha256": "ca27bb3a7783ea5aa2fb2d2622f19c4d26c840a5a3898e54494483684b115342"
+  },
+  {
+    "evidence_id": "ev-0056",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:02:54Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}",
+    "sha256": "28c6891ec64a04385fe83a126852852c64e8d6bd76fe54f46d2ffc13b8badb2a"
+  },
+  {
+    "evidence_id": "ev-0057",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:03:04Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}",
+    "sha256": "60948f897c2550e5ddc0302d26f7ed2e5821a1bb18a5d0fe77a6e9c1b3386b59"
+  },
+  {
+    "evidence_id": "ev-0058",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:04:39Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}",
+    "sha256": "69083b49aca7e4cc2d69e9995d76de9e21b323a5aac42676750938c19ebb7853"
+  },
+  {
+    "evidence_id": "ev-0059",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:08:01Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 401\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 401, \"duration_ms\": 132, \"trace_id\": \"149dfcf4d12e07ff\"}}",
+    "sha256": "cbf6e7b77fe6acfce44dfb510d2248607d0d9ff0401f5476bfbc06bdc6eb11c7"
+  },
+  {
+    "evidence_id": "ev-0060",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:00Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "cca390a25fcc67f0327a1e9502a7d9db211691b940941c3df653d0ced1cacd9c"
+  },
+  {
+    "evidence_id": "ev-0061",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:22Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "16b9717b30b3f14fe47f1a466a9003ec093d9433867b28d2100f6db8747ac2eb"
+  },
+  {
+    "evidence_id": "ev-0062",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:30Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1844}}",
+    "sha256": "8031e8b4075db5311de8d364833bd17ed607f8efb32a7d3ee494ece4f85f3b0f"
+  },
+  {
+    "evidence_id": "ev-0063",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:45Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "43db4d741fabc7d6a47560931817704121b5db33e0f73a1f78b287e825df8b0b"
+  },
+  {
+    "evidence_id": "ev-0064",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:10:55Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1875}}",
+    "sha256": "e1fa85147c69a64242264c9fd8b0a30e61d0146cb061a39ced20f6cb7c098650"
+  },
+  {
+    "evidence_id": "ev-0065",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:07Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 9, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "18afe11a1a8beff69f3cbe6b22aade3650b58f12071948c2d6c72fc3c25ef1f2"
+  },
+  {
+    "evidence_id": "ev-0066",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:18Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1906}}",
+    "sha256": "bee5c5719355853ca56193b36f844b42c5bb1f63c1e61eeee8aab3d92fac2714"
+  },
+  {
+    "evidence_id": "ev-0067",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 52
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:28Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "f38c8af8caed344b5f3830ccef574c05d7409e5a95eeaa974323da157766ab2c"
+  },
+  {
+    "evidence_id": "ev-0068",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 54
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:44Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1937}}",
+    "sha256": "77ddd5e013ade758202b213d52f559fe949aa0dc3181f18fefb2dc541823c8ac"
+  },
+  {
+    "evidence_id": "ev-0069",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 56
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:11:50Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "89daadfaf94acf3a0b9cc45011413ad4ec066c42f7b5bc62b956bb63a1b9daf4"
+  },
+  {
+    "evidence_id": "ev-0070",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 58
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:06Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1968}}",
+    "sha256": "04f8ccc2e392c8c3839b2d5a74b5035f8ede89bde4a0fca95d4670afb2f154d1"
+  },
+  {
+    "evidence_id": "ev-0071",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 60
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:13Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "a34f771b3f5cab9cd827b89800f92a6c2db01b33dcc35fbe34b949bccda16b91"
+  },
+  {
+    "evidence_id": "ev-0072",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 63
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:30Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1999}}",
+    "sha256": "f303adf0362d955227881e0e0c52a87003dabcf6b3e69cab6f4d11ed2dfbace3"
+  },
+  {
+    "evidence_id": "ev-0073",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 64
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:34Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}",
+    "sha256": "c62ac89dde33be3654cfa0a75c925ff0eb9190957083c7e33d76f83a8916c8bc"
+  },
+  {
+    "evidence_id": "ev-0074",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 65
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:34Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 9, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "d980f471070a2dff10ccd9dbac891aeb11ed1f1fe0bdcacb351ad426372abe39"
+  },
+  {
+    "evidence_id": "ev-0075",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 67
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:54Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 2030}}",
+    "sha256": "b519ef187a447d17c506c4493ea7cfc660282f9930194a9fd9559bab20f40061"
+  },
+  {
+    "evidence_id": "ev-0076",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 69
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:12:58Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "e5bd0041471c18b659302bcee987b5ea188eef067311b8e36bd2c3d33f018f07"
+  },
+  {
+    "evidence_id": "ev-0077",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 73
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:13:19Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "8541404fbfa1b28f199268816e00a41c330fdc367ac58bf050ed040e60bcdc1b"
+  },
+  {
+    "evidence_id": "ev-0078",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 74
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:13:19Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 2061}}",
+    "sha256": "d1ac9804667e651126279e888d89ff711f2ed9b11d28a55b5208dc16f4db2a10"
+  },
+  {
+    "evidence_id": "ev-0079",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 76
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:13:41Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "b7b09636ef6d9e141c6668a2d8a6d2fc16826e503f4d8a95bc68903e2ba4315d"
+  },
+  {
+    "evidence_id": "ev-0080",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 77
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:13:42Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 2092}}",
+    "sha256": "c583593be6f2e7a2a86859e1c18b3100bb0eacaff9986bba5495fd0ea09d95a6"
+  },
+  {
+    "evidence_id": "ev-0081",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 81
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:14:04Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 9, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "c7a48666db11127ff4e961e5b616b28bb2f92534ee68b2c35b68306140271ca3"
+  },
+  {
+    "evidence_id": "ev-0082",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 82
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:14:06Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1844}}",
+    "sha256": "9552f3a33b611e7f9a3964065c98bd91daf6c91e0ad7518a680226e2189b15af"
+  },
+  {
+    "evidence_id": "ev-0083",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 84
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:14:25Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "e84bd049a2384c1d448d661d464e961c169c10bcd9caae99e5fd8bbdfd688ecd"
+  },
+  {
+    "evidence_id": "ev-0084",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 86
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:14:30Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1875}}",
+    "sha256": "e11f3b8e4ae0e4dd48d38e63102b2925168bb99ed395a7b9f29c565ab19db260"
+  },
+  {
+    "evidence_id": "ev-0085",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 88
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:14:47Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "38f70ec3aa2214c2b9ffc1748fd844db7fc535ede4e92df38722f18deb54bf5c"
+  },
+  {
+    "evidence_id": "ev-0086",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 91
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:14:54Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1906}}",
+    "sha256": "941625fe35bd54858fb9ce0b44516d452c84c96c2e6b55495cc79803628bd3fd"
+  },
+  {
+    "evidence_id": "ev-0087",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 93
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:15:08Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "d1f55292d6d2a1f32de11173687db1e3644b533bcb5f0360c52b62132cc990cd"
+  },
+  {
+    "evidence_id": "ev-0088",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 95
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:15:18Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1937}}",
+    "sha256": "49a4084dd53c49bfa92c19769d412281ec290f42eac7038dc49e3e31bbc4ad9c"
+  },
+  {
+    "evidence_id": "ev-0089",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 97
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:15:30Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 9, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "090f83f77b70ed7b8e88c4ad376120d7688de1d3317327f6b51586decef97543"
+  },
+  {
+    "evidence_id": "ev-0090",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 101
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:15:44Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1968}}",
+    "sha256": "70246d686ce26ef1173aee4c7674ccef7696ee484f6b2815c81b38a8e3f4145f"
+  },
+  {
+    "evidence_id": "ev-0091",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 103
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:15:54Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "eba7aea9c221adad922c4c7d26b69437829b84e280de479d1ce6e1c199c26c4b"
+  },
+  {
+    "evidence_id": "ev-0092",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 105
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:16:08Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1999}}",
+    "sha256": "5e6400bc3886722dd5c2cc91e2ee345b9db36ac268904c2f40fd2bc613d26bc6"
+  },
+  {
+    "evidence_id": "ev-0093",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 107
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:16:15Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "10747506f305898f0102b30a71c6393a68a74d59feb23115a33cc458a457a44a"
+  },
+  {
+    "evidence_id": "ev-0094",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 111
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:16:32Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 2030}}",
+    "sha256": "bd8a83617cc8e36e51a6ed9b88ab9e32d26f99122c85b566417832f9d9017611"
+  },
+  {
+    "evidence_id": "ev-0095",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 112
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:16:37Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "73f386ffaf2472355054ce2d4bd382487572f6eadc20bf3b819dd33cdbcfab1c"
+  },
+  {
+    "evidence_id": "ev-0096",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 114
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:16:55Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 2061}}",
+    "sha256": "0c1b8aa94233434c154929f5cd3b4fec9354bfa5417e583d6222b70ebb3c7555"
+  },
+  {
+    "evidence_id": "ev-0097",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 116
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:17:00Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 9, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "ca1692ae89dc93ede33a205845fe2ae530f564935f973dc22e11dff02f9f5fbb"
+  },
+  {
+    "evidence_id": "ev-0098",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 120
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:17:20Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 2092}}",
+    "sha256": "6118ba2a908eae26ef7327e4c1551ae99fd43e6d793b5524a7183e20a06a6d85"
+  },
+  {
+    "evidence_id": "ev-0099",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 121
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:17:22Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 6, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "5bea37215842c486a86483924ebedec2661709d5ed0ee4d8682ef3d2d37cf2df"
+  },
+  {
+    "evidence_id": "ev-0100",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 123
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:17:42Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 7, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "269541bdb281cfbe9deca79c79727bb80d8af398e7b5078714007cbb29850a8d"
+  },
+  {
+    "evidence_id": "ev-0101",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 124
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:17:42Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1844}}",
+    "sha256": "8ac9da1e3cdea61677d12cecf782033ed06a4edd435858cec612c6812b81c985"
+  },
+  {
+    "evidence_id": "ev-0102",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 126
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:18:06Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"redis GET exceeded latency threshold\", \"fields\": {\"cache.key\": \"promo:rules\", \"duration_ms\": 8, \"threshold_ms\": 3, \"alert\": \"redis-latency-v1\"}}",
+    "sha256": "1c1e76a64b148ae9b7b33d01489678b7e6fb81cd70ed8c6f33ad3153635e5b64"
+  },
+  {
+    "evidence_id": "ev-0103",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 127
+    },
+    "observed_at": "2026-12-19T17:35:10Z",
+    "content": "{\"ts\": \"2026-11-13T10:18:08Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"slow query\", \"fields\": {\"db.statement\": \"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\", \"duration_ms\": 1875}}",
+    "sha256": "91b1ab4d02666a5a8044cd270e400bd0f7b158575a3a47c2d522576035b951f5"
+  },
+  {
+    "evidence_id": "ev-0104",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "cdc8909c8761e008",
+      "span_id": "486c9a96"
+    },
+    "observed_at": "2026-12-19T17:36:33Z",
+    "content": "{\"attrs\":{\"http.route\":\"/api/v1/checkout\",\"service\":\"api\"},\"duration_ms\":1987,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"486c9a96\",\"start\":\"2026-11-13T10:31:30Z\"}",
+    "sha256": "1d51bb17698f70b11aabc40967f12ef93f0344d8708246c48b771c385dfbb3a5"
+  },
+  {
+    "evidence_id": "ev-0105",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "cdc8909c8761e008",
+      "span_id": "9def6b3a"
+    },
+    "observed_at": "2026-12-19T17:36:33Z",
+    "content": "{\"attrs\":{\"cache.hit\":true,\"cache.key\":\"promo:rules\",\"redis.node\":\"redis-primary.internal:6379\",\"service\":\"api\"},\"duration_ms\":3,\"name\":\"cache.get\",\"parent_id\":\"486c9a96\",\"span_id\":\"9def6b3a\",\"start\":\"2026-11-13T10:31:30Z\"}",
+    "sha256": "b7b6b54e8e9fdc8147464503e0f4425dd7f195ed2fe62c97e77a9864f54a0880"
+  },
+  {
+    "evidence_id": "ev-0106",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "cdc8909c8761e008",
+      "span_id": "4487e495"
+    },
+    "observed_at": "2026-12-19T17:36:33Z",
+    "content": "{\"attrs\":{\"db.plan\":\"Nested Loop  (no index on pricing_rule_scope.sku)\",\"db.rows_scanned\":2904118,\"db.statement\":\"select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?\",\"service\":\"api\"},\"duration_ms\":1902,\"name\":\"db.query\",\"parent_id\":\"486c9a96\",\"span_id\":\"4487e495\",\"start\":\"2026-11-13T10:31:30Z\"}",
+    "sha256": "d105362554f899863feb221407278c77ac52584e603436bf7def82fb5f34e4df"
+  },
+  {
+    "evidence_id": "ev-0107",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "cdc8909c8761e008",
+      "span_id": "f38c042b"
+    },
+    "observed_at": "2026-12-19T17:36:33Z",
+    "content": "{\"attrs\":{\"service\":\"api\"},\"duration_ms\":44,\"name\":\"order.persist\",\"parent_id\":\"486c9a96\",\"span_id\":\"f38c042b\",\"start\":\"2026-11-13T10:31:31Z\"}",
+    "sha256": "7fe00c52c34bb4496e11a78f9adb0862c96739f1c85b698c1a5837c68170234e"
+  }
+]

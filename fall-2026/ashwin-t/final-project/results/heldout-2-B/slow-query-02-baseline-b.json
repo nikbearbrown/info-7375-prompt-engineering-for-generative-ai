@@ -1,0 +1,526 @@
+{
+  "baseline_record_version": "2",
+  "run_id": "slow-query-02-baseline-b",
+  "scenario_id": "slow-query-02",
+  "arm": "baseline",
+  "bundle_dir": "faults/scenarios/slow-query-02",
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "ddf8437eb6ffb985b71a8ddcce45f28a07335f0590f65bdd5ab09a01c765c8a8",
+  "prompt_chars": 52644,
+  "prompt_truncated": false,
+  "prompt_characters_dropped": 0,
+  "experiment": "B",
+  "experiment_note": "B: matched evidence. Both arms receive the same subset, chosen by rule MS-1 (eval/SELECTION-RULE.md) without consulting the catalogue or the true cause. Never merged with experiment A.",
+  "selection_rule": "MS-1",
+  "subset_manifest": {
+    "selection_rule": "MS-1",
+    "budget_chars": 44970,
+    "deploys_included": true,
+    "traces_included": [
+      "traces/2bf3f5d4282d04f5.json",
+      "traces/cdc8909c8761e008.json"
+    ],
+    "traces_skipped": [],
+    "logs": {
+      "logs/api.log": {
+        "lines_total": 716,
+        "lines_kept": 194,
+        "line_numbers_kept": [
+          1,
+          3,
+          12,
+          22,
+          24,
+          33,
+          36,
+          38,
+          45,
+          55,
+          56,
+          66,
+          76,
+          86,
+          96,
+          97,
+          107,
+          117,
+          121,
+          126,
+          129,
+          130,
+          134,
+          136,
+          140,
+          142,
+          144,
+          146,
+          149,
+          151,
+          156,
+          158,
+          159,
+          163,
+          164,
+          165,
+          169,
+          172,
+          174,
+          176,
+          177,
+          183,
+          184,
+          188,
+          191,
+          192,
+          196,
+          199,
+          202,
+          203,
+          205,
+          209,
+          212,
+          215,
+          217,
+          219,
+          223,
+          226,
+          229,
+          231,
+          233,
+          234,
+          239,
+          241,
+          245,
+          247,
+          248,
+          253,
+          254,
+          259,
+          260,
+          261,
+          266,
+          267,
+          272,
+          274,
+          275,
+          279,
+          281,
+          283,
+          286,
+          287,
+          290,
+          291,
+          294,
+          297,
+          302,
+          304,
+          305,
+          309,
+          311,
+          316,
+          317,
+          319,
+          322,
+          323,
+          328,
+          329,
+          333,
+          334,
+          336,
+          342,
+          343,
+          347,
+          348,
+          350,
+          352,
+          354,
+          357,
+          361,
+          363,
+          364,
+          365,
+          366,
+          367,
+          369,
+          371,
+          374,
+          378,
+          379,
+          382,
+          384,
+          386,
+          387,
+          390,
+          393,
+          397,
+          398,
+          400,
+          405,
+          406,
+          411,
+          412,
+          413,
+          417,
+          419,
+          423,
+          426,
+          427,
+          430,
+          432,
+          433,
+          437,
+          439,
+          442,
+          443,
+          444,
+          446,
+          450,
+          453,
+          455,
+          458,
+          459,
+          462,
+          467,
+          468,
+          472,
+          473,
+          474,
+          480,
+          481,
+          486,
+          487,
+          488,
+          492,
+          494,
+          496,
+          501,
+          502,
+          512,
+          522,
+          532,
+          541,
+          543,
+          553,
+          557,
+          564,
+          574,
+          584,
+          594,
+          598,
+          605,
+          615,
+          625,
+          635,
+          645,
+          655,
+          665,
+          675,
+          685,
+          695,
+          705,
+          709,
+          716
+        ]
+      }
+    },
+    "budget_exceeded": false,
+    "tier_counts": {
+      "tier1_error_total": 0,
+      "tier2_warn_total": 135,
+      "tier3_other_total": 581,
+      "tier1_error_kept": 0,
+      "tier2_warn_kept": 135,
+      "tier3_other_kept": 59
+    },
+    "has_error_level_logs": false,
+    "log_chars_original": 151257,
+    "log_chars_kept": 41938,
+    "fraction_of_log_lines_kept": 0.271
+  },
+  "inventory": {
+    "inventory_format": "inv-1",
+    "services": [
+      "api"
+    ],
+    "log_files": [
+      {
+        "file": "logs/api.log",
+        "lines_present": 194
+      }
+    ],
+    "traces": [
+      {
+        "trace_id": "2bf3f5d4282d04f5",
+        "file": "traces/2bf3f5d4282d04f5.json",
+        "span_count": 3
+      },
+      {
+        "trace_id": "cdc8909c8761e008",
+        "file": "traces/cdc8909c8761e008.json",
+        "span_count": 4
+      }
+    ],
+    "deploy_count": 2,
+    "deploy_ids": [
+      "dp-0001",
+      "dp-0002"
+    ],
+    "derived_from": "the evidence in this prompt only",
+    "note": "This inventory lists ONLY what is present in the evidence below. It is not a catalogue of the service, and anything absent here is absent from the evidence you have."
+  },
+  "inventory_basis": "the matched subset \u2014 identical to the agent arm's",
+  "evidence_bundle": {
+    "log_files": 1,
+    "log_lines": 339,
+    "trace_files": 2,
+    "trace_spans": 7,
+    "deploy_events": 2
+  },
+  "leakage_check": {
+    "terms_checked": [
+      "slow-query-02",
+      "slow-query",
+      "Checkout p99 of 1987ms is caused by the unindexed pricing_rules join, which the trace measures at 1902ms; the equally loud Redis latency warnings come from an alert threshold lowered to 3ms in deploy 4.0.3 and the Redis call itself contributes 3ms."
+    ],
+    "leaked": [],
+    "note": "the prompt was searched for these strings before the call; none occurred"
+  },
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "feba6180c6052cb469bab5fc11f8083f68949375add5372d85ad370de6ec4124"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "571d1b5fa877ae2e16b88038746713a0838d95eb31fef83257e45bd3bc700e0b"
+      },
+      {
+        "path": "eval/RUN-POLICY.md",
+        "sha256": "19f85eadab7e5ff55f8bc3979a049e96279bc62c73dca417099b16087dd78dd8"
+      },
+      {
+        "path": "eval/SELECTION-RULE.md",
+        "sha256": "7aaea43a114a33008dc1e07b6a25178c721fdd9aafea48383c4dad79dc1441ca"
+      },
+      {
+        "path": "agent/loop.py",
+        "sha256": "8377eacf9adea3bd5911afbbbefbc0fd550d873c0c18a37e8e254c6a94c6165d"
+      },
+      {
+        "path": "agent/model.py",
+        "sha256": "2a3765cbc01f08c79bbb97d656d85b21e8f492c814a59d768f361ecf9c9b9af2"
+      },
+      {
+        "path": "agent/context.py",
+        "sha256": "7f264075c6fa0db493dde671655dc4e72e9f7f618222d6736f7b6c15648e8000"
+      },
+      {
+        "path": "agent/checker.py",
+        "sha256": "59a930a238857850a15f95bc1fdc161ea103aa4aa795a44b389e06fdb951f755"
+      },
+      {
+        "path": "agent/gate.py",
+        "sha256": "add564e26ac81080483ddc4cc8199343e52a514aec9bda2aff544bb06e2c07ce"
+      },
+      {
+        "path": "agent/fingerprint.py",
+        "sha256": "06e3651ee4ee33c03dbe1ef8714df7d16078093e832508e55d60ce11729d5467"
+      },
+      {
+        "path": "agent/canon.py",
+        "sha256": "c0c74cb4ab69c4b6278a108a077fcbaf41c9bf2749a3b67b1df39d6dff9bc5f8"
+      },
+      {
+        "path": "agent/policy.py",
+        "sha256": "62977d7769abf8d59f69444955c670448d671b5232f2cdbe51e3df5bd1094597"
+      },
+      {
+        "path": "agent/__main__.py",
+        "sha256": "12930201c69f1f415045f3cd0208820cdce688e8d3c850c93c1c334ce6c24ea0"
+      },
+      {
+        "path": "agent/tools/__init__.py",
+        "sha256": "63f4d2d74818f350077a37d1e45208fb6c390c97b2ac2a22fb06797a0afdc81e"
+      },
+      {
+        "path": "agent/tools/read_logs.py",
+        "sha256": "73478ba9633999499a8de6853e4f4b850da3ee98184054e72e55272d3e85666a"
+      },
+      {
+        "path": "agent/tools/query_traces.py",
+        "sha256": "2ff2d39c156fdc2e276de26281bedcc258a306f87c6a627cd7834e9f48308b8a"
+      },
+      {
+        "path": "agent/tools/read_deploys.py",
+        "sha256": "3058646e2281b14b4b24ab3f215afb8ada1b7cc9219a83f157d39273735cc68e"
+      },
+      {
+        "path": "contracts/CONTRACT.md",
+        "sha256": "cc3488e297d2f64c60e60cf34a5fa4ee7c79c39c26c0c2fa9354ac87cec6fecf"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "run_config": {
+    "adapter_requested": "ollama",
+    "adapter_resolved": "ollama",
+    "strict": true,
+    "model_requested": null,
+    "model_reported": "qwen2.5:7b",
+    "num_ctx": 32768,
+    "num_predict": 1024,
+    "temperature": 0.0,
+    "seed": 0,
+    "input_token_ceiling": 31744,
+    "prompt_char_budget": 53964,
+    "chars_per_token_assumed": 2.0,
+    "chars_per_token_measured": 2.26,
+    "step_budget": 1,
+    "time_budget_s": null,
+    "per_call_timeout_s": null,
+    "min_evidence": null,
+    "max_tool_errors": null,
+    "any_step_truncated": false,
+    "budget_source": "agent.model.input_token_ceiling() and agent.model.prompt_char_budget(); eval/ holds no second copy",
+    "budget_enforced_on_prompt": true,
+    "prompt_cap_applied_chars": 53964,
+    "selection_budget_chars": 44970,
+    "budget_unavailable_reason": null
+  },
+  "adapter_requested": "ollama",
+  "model_adapter": "ollama",
+  "model_name": "qwen2.5:7b",
+  "model_version": "qwen2.5:7b",
+  "strict": true,
+  "runtime_model_calls": 1,
+  "model_calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-19T17:20:13Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "ddf8437eb6ffb985b71a8ddcce45f28a07335f0590f65bdd5ab09a01c765c8a8",
+      "prompt_chars": 52644,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 32768
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 32768
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 139.295,
+      "context": {
+        "prompt_chars_measured": 52644,
+        "input_tokens_measured": 21162,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 32768,
+        "context_ceiling_tokens": 31744,
+        "prompt_tokens_derived": 23293,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.909,
+        "truncation_suspected": false
+      },
+      "timing": {
+        "wall_seconds": 139.300427,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 1.638788,
+        "provider_total_seconds": 139.175187,
+        "load_and_prompt_eval_seconds": 137.536399,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\"diagnosis\": \"redis latency issues and slow database queries\", \"evidence\": [\"redis GET exceeded latency threshold\", \"slow query\"]}",
+      "runtime_seconds": 139.300427,
+      "tool_calls": [],
+      "tokens": {
+        "input": 21162,
+        "output": 29,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 52644,
+        "prompt_char_budget": 53964,
+        "prompt_tokens": 21162,
+        "input_token_ceiling": 31744,
+        "truncated": false,
+        "completion_tokens": 29,
+        "latency_s": 139.300427,
+        "load_duration_s": 0.00727,
+        "prompt_eval_duration_s": 137.146785,
+        "eval_duration_s": 1.638788,
+        "total_duration_s": 139.175187,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 342,
+        "evidence_included_full": 342,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-19T17:22:32Z",
+      "tokens_raw": {
+        "prompt_tokens": 21162,
+        "completion_tokens": 29,
+        "load_duration_ns": 7269750,
+        "prompt_eval_duration_ns": 137146785000,
+        "eval_duration_ns": 1638788000,
+        "total_duration_ns": 139175186875
+      }
+    }
+  ],
+  "loop": false,
+  "tools_used": [],
+  "citations_checked": false,
+  "steps_used": 1,
+  "step_budget": 1,
+  "stop_reason": "single_prompt",
+  "exit_code": 0,
+  "raw_response": "{\"diagnosis\": \"redis latency issues and slow database queries\", \"evidence\": [\"redis GET exceeded latency threshold\", \"slow query\"]}",
+  "diagnosis": "redis latency issues and slow database queries",
+  "parse_failure": null,
+  "abstained": false,
+  "abstention_reason": "no abstention marker in diagnosis",
+  "claims": [],
+  "built_at": null,
+  "problems": [],
+  "note": "Single-prompt baseline: no loop, no tools, no checker. Citation validity is UNCHECKED for this arm, which is not the same as valid. This compares the whole agent workflow against a single-prompt read of the same evidence; it does not isolate the loop alone.",
+  "subset_dir": "evidence/subsets/heldout-2-B/slow-query-02",
+  "subset_sha256": "d92eeae0118b479ec50d0fc2237bdde40c2e71e2f066862ab4cf958bbf2b3892"
+}

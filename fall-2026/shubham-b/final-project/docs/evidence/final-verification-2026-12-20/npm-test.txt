@@ -1,0 +1,54 @@
+# Saved output: `npm test -- --reporter=default --reporter=json --outputFile.json=<scratch>/2-test.json > <scratch>/2-test.txt 2>&1; echo EXIT=$?`
+# Working folder: <repo> (the A11yProof checkout); <scratch> is a temporary folder outside the repository
+# Started: 2026-12-20 20:54:12.083 UTC (startTime in npm-test.json)
+# Finished: 20:54:12 UTC (time the output file was last written)
+# Exit status: 0 (printed by `echo EXIT=$?` in the same shell right after the command, in the session that ran it; not part of the raw output)
+# Result: 28 test files passed; 1107 tests passed, 0 failed, 0 skipped
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 plus uncommitted changes; working tree and environment in README.md and environment.txt of this folder
+# Raw output SHA-256: adfce47245bcf02f9830d15373b6d988c65fc14acab35e32f4518c89828f3165 (the raw file is kept locally, outside this repository, and not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>, and the absolute path of the temporary output folder by <scratch>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+> a11yproof@0.0.0 test
+> vitest run --reporter=default --reporter=json --outputFile.json=<scratch>/2-test.json
+
+
+ RUN  v5.1.2 <repo>
+
+ ✓ test/release.test.ts (9 tests) 13ms
+ ✓ test/network-policy.test.ts (123 tests) 26ms
+ ✓ test/ledger.test.ts (86 tests) 37ms
+ ✓ test/controlled-failure.test.ts (18 tests) 40ms
+ ✓ test/github.opener.test.ts (41 tests) 39ms
+ ✓ test/gate.service.test.ts (25 tests) 48ms
+ ✓ test/github.app.test.ts (10 tests) 60ms
+ ✓ test/loop.test.ts (78 tests) 111ms
+ ✓ test/run.test.ts (21 tests) 86ms
+ ✓ test/policy.scan.test.ts (71 tests) 15ms
+ ✓ test/guard.test.ts (33 tests) 36ms
+ ✓ test/gate.http.test.ts (13 tests) 23ms
+ ✓ test/policy.edit.test.ts (94 tests) 29ms
+ ✓ test/policy.pr.test.ts (57 tests) 32ms
+ ✓ test/gate.remote.test.ts (5 tests) 35ms
+ ✓ test/config.test.ts (47 tests) 10ms
+ ✓ test/eval.test.ts (42 tests) 18ms
+ ✓ test/approval.test.ts (72 tests) 24ms
+ ✓ test/docs.test.ts (84 tests) 10ms
+ ✓ test/verify.test.ts (21 tests) 6ms
+ ✓ test/cli-finish.test.ts (7 tests) 3ms
+ ✓ test/static-server.test.ts (18 tests) 9ms
+ ✓ test/stop.test.ts (24 tests) 4ms
+ ✓ test/gate.keys.test.ts (7 tests) 17ms
+ ✓ test/prompt.test.ts (24 tests) 4ms
+ ✓ test/budget.test.ts (41 tests) 5ms
+ ✓ test/page-content.test.ts (29 tests) 3ms
+ ✓ test/pr-text.test.ts (7 tests) 3ms
+
+ Test Files  28 passed (28)
+      Tests  1107 passed (1107)
+   Start at  15:54:12
+   Duration  658ms (import 59%, tests 29%, transform 9%, worker 3%)
+
+JSON report written to <scratch>/2-test.json
+==== END OUTPUT ====

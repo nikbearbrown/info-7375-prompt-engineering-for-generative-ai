@@ -1,0 +1,8 @@
+# Evidence and fixtures are bound to SHA-256s: git must never convert their line endings,
+# or a fresh clone on Windows would fail G0 and replay.
+out/** -text
+fixtures/** -text
+eval/** -text
+data/** -text
+*.pdf binary
+stranger-run/** -text

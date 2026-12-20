@@ -1,0 +1,218 @@
+{
+ "round": 2,
+ "checks_sha256": "ece39330728fd52eca6540407050384182b6deb4a39489d3343a2c2b70891b8b",
+ "docs_index": "docs_index/green/chunks.json",
+ "profiles_received": [
+  "lpep_pickup_datetime",
+  "lpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "green-dd-trip_distance",
+  "pandera-less_than_or_equal_to",
+  "pandera-less_than",
+  "green-dd-fare_amount",
+  "pandera-str_length",
+  "pandera-in_range",
+  "green-dd-tolls_amount",
+  "green-dd-total_amount",
+  "green-dd-tip_amount",
+  "green-dd-passenger_count",
+  "guide-05",
+  "guide-06",
+  "green-dd-trip_type",
+  "green-dd-lpep_pickup_datetime",
+  "green-dd-lpep_dropoff_datetime",
+  "guide-07"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 11,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-01-01\"), pd.Timestamp(\"2027-01-01\"))",
+   "columns": [
+    "lpep_pickup_datetime"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2026-01-01",
+     "traced_by": null
+    },
+    {
+     "value": "2027-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 19,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-01-01\"), pd.Timestamp(\"2027-01-02\"))",
+   "columns": [
+    "lpep_dropoff_datetime"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2026-01-01",
+     "traced_by": null
+    },
+    {
+     "value": "2027-01-02",
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 26,
+   "rule": "pa.Check.in_range(0, 9)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    },
+    {
+     "value": 9,
+     "traced_by": "profile passenger_count max"
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 32,
+   "rule": "pa.Check.in_range(0.0, 200.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    },
+    {
+     "value": 200.0,
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 38,
+   "rule": "pa.Check.in_range(0.0, 2500.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    },
+    {
+     "value": 2500.0,
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 43,
+   "rule": "pa.Check(\n            lambda df: df[\"lpep_dropoff_datetime\"] >= df[\"lpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "lpep_dropoff_datetime",
+    "lpep_pickup_datetime"
+   ],
+   "comment": "Dropoff recorded before pickup (meter disengaged before engaged, docs green-dd-lpep_dropoff_datetime / green-dd-lpep_pickup_datetime).",
+   "cited": [
+    "green-dd-lpep_dropoff_datetime",
+    "green-dd-lpep_pickup_datetime"
+   ],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 11,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-01-01\"), pd.Timestamp(\"2027-01-01\"))",
+   "column": "lpep_pickup_datetime",
+   "value": "2026-01-01"
+  },
+  {
+   "line": 11,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-01-01\"), pd.Timestamp(\"2027-01-01\"))",
+   "column": "lpep_pickup_datetime",
+   "value": "2027-01-01"
+  },
+  {
+   "line": 19,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-01-01\"), pd.Timestamp(\"2027-01-02\"))",
+   "column": "lpep_dropoff_datetime",
+   "value": "2026-01-01"
+  },
+  {
+   "line": 19,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-01-01\"), pd.Timestamp(\"2027-01-02\"))",
+   "column": "lpep_dropoff_datetime",
+   "value": "2027-01-02"
+  },
+  {
+   "line": 32,
+   "rule": "pa.Check.in_range(0.0, 200.0)",
+   "column": "trip_distance",
+   "value": 200.0
+  },
+  {
+   "line": 38,
+   "rule": "pa.Check.in_range(0.0, 2500.0)",
+   "column": "fare_amount",
+   "value": 2500.0
+  }
+ ],
+ "problems": [
+  {
+   "line": 11,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 19,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 26,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 32,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 38,
+   "problem": "no comment saying what it protects against"
+  }
+ ]
+}

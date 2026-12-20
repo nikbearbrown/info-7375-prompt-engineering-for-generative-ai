@@ -1,0 +1,57 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python app.py",
+    "command": "python app.py",
+    "promised_output": "Hello, Robin!",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python app.py",
+      "exit_code": 1,
+      "timed_out": false,
+      "claude_quote": "FileNotFoundError: [Errno 2] No such file or directory: 'config.json'",
+      "claude_reason": "The README says to run `python app.py` directly, but app.py requires config.json, which only exists as config.example.json, and the README never says to create it, so the instruction is incomplete.",
+      "citation_verified": true,
+      "claude_paths": [
+        "app.py",
+        "config.example.json"
+      ],
+      "paths_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python app.py",
+    "readme_line": 12,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 3, in <module>\n    with open(\"config.json\") as f:\n         ^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config.json'\n",
+    "duration_s": 0.11,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 12, \"quote\": \"FileNotFoundError: [Errno 2] No such file or directory: 'config.json'\", \"reason\": \"The README says to run `python app.py` directly, but app.py requires config.json, which only exists as config.example.json, and the README never says to create it, so the instruction is incomplete.\", \"paths\": [\"app.py\", \"config.example.json\"]}",
+      "error": null
+    }
+  ],
+  "files_when_failed": {
+    "cwd": "/work",
+    "paths": [
+      "README.md",
+      "app.py",
+      "config.example.json"
+    ],
+    "truncated": false
+  }
+}

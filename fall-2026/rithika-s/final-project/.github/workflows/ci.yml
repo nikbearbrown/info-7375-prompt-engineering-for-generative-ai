@@ -1,0 +1,46 @@
+# ARL Scout CI: offline tests, lint, format, types and the packet link check.
+# Needs no data, no API key and no network beyond installing packages. Tests that need the
+# MS MARCO mini tier (data/mini/, gitignored) skip themselves when it is absent.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the link checker looks up the commits the packet cites
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install (locked)
+        run: uv sync --locked
+
+      - name: Tests (offline)
+        run: uv run pytest -q
+
+      - name: Ruff check
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: mypy (src/arl/scout)
+        run: uv run mypy
+
+      - name: Packet link check
+        run: uv run python tools/check_links.py

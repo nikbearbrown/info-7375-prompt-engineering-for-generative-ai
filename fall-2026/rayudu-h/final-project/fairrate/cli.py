@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import signal
 import statistics
 import subprocess
 import sys
@@ -71,9 +72,25 @@ def eval_gate2(view, fp, bill_copy, policy):
     return accept_as_read(policy, view["flagged"])
 
 
+def stop_on_hangup() -> None:
+    """Closing the Terminal window sends SIGHUP, which would kill the run before it deletes its
+    bill copy. Turn SIGHUP, SIGTERM and Ctrl-C into one KeyboardInterrupt, so the run ends
+    'stopped' and the copy is deleted (D8). Later signals are ignored so the cleanup can finish."""
+    sigs = (signal.SIGHUP, signal.SIGTERM, signal.SIGINT)
+
+    def stop(signum, frame):
+        for s in sigs:
+            signal.signal(s, signal.SIG_IGN)
+        raise KeyboardInterrupt(f"signal {signum}")
+
+    for s in sigs:
+        signal.signal(s, stop)
+
+
 # ---- commands ----
 
 def cmd_check(a) -> int:
+    stop_on_hangup()
     run = Run(Path(a.bill), client_factory(a.live, a.model), person_gate1, person_gate2_factory(a.show_image))
     res = run.execute()
     print(f"\nRun {res.run_id}: {res.outcome.upper()}" + (f" ({res.detail})" if res.detail else ""))
@@ -100,6 +117,7 @@ def cmd_resume(a) -> int:
         print(f"Refused: {e}")
         return 2
     bill = next((RUNS / a.run_id).glob("bill.*"))
+    stop_on_hangup()
     run = Run(bill, client_factory(a.live, a.model), person_gate1, person_gate2_factory(a.show_image), run_id=a.run_id)
     res = run.execute()
     print(f"\nRun {res.run_id}: {res.outcome.upper()}" + (f" ({res.detail})" if res.detail else ""))

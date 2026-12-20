@@ -1,0 +1,19 @@
+{
+ "case": "checks changed after approval",
+ "approval": {
+  "run_id": "2026-12-17_202751_controlled-failure-rerun",
+  "time": "2026-12-17T20:37:01-05:00"
+ },
+ "edit": "one space added at the end of the first line of a copy of the approved checks.py",
+ "checks_sha256_approved": "c4a8a1f65dc7b11f6abc8713d1979640f65e728e720996536c3a2d00dccf8a3a",
+ "checks_sha256_changed_copy": "7da8eab1e0c26bf65edeb6d2c4b23cbde7ca3de0d0709ef54486ca101123fcee",
+ "verify_on_the_changed_copy": [
+  "checks_sha256: approved with c4a8a1f65dc7\u2026, now 7da8eab1e0c2\u2026"
+ ],
+ "after_approval_scoring_on_the_changed_copy": {
+  "attempt": "the after-approval scoring of February with the changed copy",
+  "outcome": "refused",
+  "message": "refused: the approval no longer counts, so nothing was scored:\n- checks_sha256: approved with c4a8a1f65dc7\u2026, now 7da8eab1e0c2\u2026"
+ },
+ "verify_on_the_original": []
+}

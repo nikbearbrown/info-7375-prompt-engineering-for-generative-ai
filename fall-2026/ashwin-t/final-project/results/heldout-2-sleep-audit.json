@@ -1,0 +1,410 @@
+{
+  "pattern": "evidence/runs/held2-*-a1",
+  "runs": [
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "stop_reason": "supported",
+      "wall_s": 154.0,
+      "asleep_s": 0.0,
+      "awake_s": 154.0,
+      "percent_asleep": 0.0,
+      "model_calls": 7
+    },
+    {
+      "run_id": "held2-exhausted-connection-pool-03-a1",
+      "stop_reason": "tool_error",
+      "wall_s": 53.0,
+      "asleep_s": 0.0,
+      "awake_s": 53.0,
+      "percent_asleep": 0.0,
+      "model_calls": 3
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "stop_reason": "insufficient_evidence",
+      "wall_s": 119.0,
+      "asleep_s": 0.0,
+      "awake_s": 119.0,
+      "percent_asleep": 0.0,
+      "model_calls": 6
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "stop_reason": "supported",
+      "wall_s": 154.0,
+      "asleep_s": 0.0,
+      "awake_s": 154.0,
+      "percent_asleep": 0.0,
+      "model_calls": 7
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "stop_reason": "supported",
+      "wall_s": 155.0,
+      "asleep_s": 0.0,
+      "awake_s": 155.0,
+      "percent_asleep": 0.0,
+      "model_calls": 7
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "stop_reason": "supported",
+      "wall_s": 137.0,
+      "asleep_s": 0.0,
+      "awake_s": 137.0,
+      "percent_asleep": 0.0,
+      "model_calls": 6
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "stop_reason": "supported",
+      "wall_s": 133.0,
+      "asleep_s": 0.0,
+      "awake_s": 133.0,
+      "percent_asleep": 0.0,
+      "model_calls": 6
+    }
+  ],
+  "successful_calls": [
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 1,
+      "latency_s": 7.521,
+      "ollama_total_duration_s": 7.468889,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 2,
+      "latency_s": 21.746,
+      "ollama_total_duration_s": 21.739345,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 3,
+      "latency_s": 25.606,
+      "ollama_total_duration_s": 25.596744,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 4,
+      "latency_s": 24.506,
+      "ollama_total_duration_s": 24.489706,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 5,
+      "latency_s": 23.868,
+      "ollama_total_duration_s": 23.853734,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 6,
+      "latency_s": 22.947,
+      "ollama_total_duration_s": 22.923065,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-bad-config-deploy-03-a1",
+      "step": 7,
+      "latency_s": 27.623,
+      "ollama_total_duration_s": 27.578474,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-exhausted-connection-pool-03-a1",
+      "step": 1,
+      "latency_s": 4.925,
+      "ollama_total_duration_s": 4.878509,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-exhausted-connection-pool-03-a1",
+      "step": 2,
+      "latency_s": 24.606,
+      "ollama_total_duration_s": 24.567596,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-exhausted-connection-pool-03-a1",
+      "step": 3,
+      "latency_s": 23.591,
+      "ollama_total_duration_s": 23.542339,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "step": 1,
+      "latency_s": 4.851,
+      "ollama_total_duration_s": 4.809826,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "step": 2,
+      "latency_s": 22.227,
+      "ollama_total_duration_s": 22.210616,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "step": 3,
+      "latency_s": 23.281,
+      "ollama_total_duration_s": 23.261368,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "step": 4,
+      "latency_s": 23.22,
+      "ollama_total_duration_s": 23.201976,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "step": 5,
+      "latency_s": 22.071,
+      "ollama_total_duration_s": 22.062955,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-gc-pause-02-a1",
+      "step": 6,
+      "latency_s": 23.64,
+      "ollama_total_duration_s": 23.62803,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 1,
+      "latency_s": 4.976,
+      "ollama_total_duration_s": 4.935774,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 2,
+      "latency_s": 23.124,
+      "ollama_total_duration_s": 23.110242,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 3,
+      "latency_s": 22.571,
+      "ollama_total_duration_s": 22.557824,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 4,
+      "latency_s": 22.956,
+      "ollama_total_duration_s": 22.946245,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 5,
+      "latency_s": 22.503,
+      "ollama_total_duration_s": 22.497483,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 6,
+      "latency_s": 32.452,
+      "ollama_total_duration_s": 32.436235,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-queue-backlog-02-a1",
+      "step": 7,
+      "latency_s": 25.304,
+      "ollama_total_duration_s": 25.294249,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 1,
+      "latency_s": 5.286,
+      "ollama_total_duration_s": 5.240931,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 2,
+      "latency_s": 25.943,
+      "ollama_total_duration_s": 25.902153,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 3,
+      "latency_s": 24.09,
+      "ollama_total_duration_s": 23.966037,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 4,
+      "latency_s": 23.532,
+      "ollama_total_duration_s": 23.50787,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 5,
+      "latency_s": 23.375,
+      "ollama_total_duration_s": 23.366985,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 6,
+      "latency_s": 23.063,
+      "ollama_total_duration_s": 23.039511,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-02-a1",
+      "step": 7,
+      "latency_s": 28.94,
+      "ollama_total_duration_s": 28.912706,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "step": 1,
+      "latency_s": 5.46,
+      "ollama_total_duration_s": 5.420386,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "step": 2,
+      "latency_s": 21.946,
+      "ollama_total_duration_s": 21.933641,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "step": 3,
+      "latency_s": 24.224,
+      "ollama_total_duration_s": 24.207544,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "step": 4,
+      "latency_s": 25.51,
+      "ollama_total_duration_s": 25.470532,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "step": 5,
+      "latency_s": 28.452,
+      "ollama_total_duration_s": 28.434489,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-slow-query-03-a1",
+      "step": 6,
+      "latency_s": 31.686,
+      "ollama_total_duration_s": 31.668193,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "step": 1,
+      "latency_s": 5.375,
+      "ollama_total_duration_s": 5.331437,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "step": 2,
+      "latency_s": 24.854,
+      "ollama_total_duration_s": 24.846241,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "step": 3,
+      "latency_s": 25.075,
+      "ollama_total_duration_s": 25.060637,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "step": 4,
+      "latency_s": 23.982,
+      "ollama_total_duration_s": 23.97198,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "step": 5,
+      "latency_s": 25.443,
+      "ollama_total_duration_s": 25.436372,
+      "deadline_s": 240.0,
+      "error": null
+    },
+    {
+      "run_id": "held2-stale-cache-03-a1",
+      "step": 6,
+      "latency_s": 27.647,
+      "ollama_total_duration_s": 27.638958,
+      "deadline_s": 240.0,
+      "error": null
+    }
+  ],
+  "failed_calls": [],
+  "total_wall_s": 905.0,
+  "total_asleep_s": 0.0,
+  "clean": true
+}

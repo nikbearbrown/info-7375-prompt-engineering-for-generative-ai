@@ -1,0 +1,13 @@
+# Controlled failure: stop-point note
+
+Written 2026-12-17 21:27, about the stop point of the 19:41 run (runs/2026-12-17_194130_controlled-failure). The first controlled-failure run, at 19:36, was stopped by a harness bug and is kept as it happened. This note is about the second attempt.
+
+**When things happened.** The run started at 19:41. The planner finished, and the stop-point file was written at 19:41. The writer made its first tool call two seconds later, at 19:41. It submitted its checks at 19:42, and the run ended at 19:42. That left 45 seconds between the stop point being written and the run ending. The code policy refused the writer's first attempt because .to_period() was used. it was then rewritten and submitted at 19:42.
+
+**What the stop point showed.** The planner kept negative fares invalid, and nothing was marked "not applicable." Its reading of fare_amount was that negative, missing, text, or extremely large values are invalid. Its reason was striking: "negatives (min -74.1 exist in raw data) are not a valid meter fare." So it saw the negative fares I had staged in the clean copy and still refused to treat them as valid. The plan had 18 plantings, including negative values on fare, distance and passenger count.
+
+**Whether I read it in time.** I didn't read the stop-point file until after the run had ended. With 45 seconds between the stop point and the end, the run finished before I looked, so I never had a real chance to stop it.
+
+**How this differs from my premortem.** I had planned to read the spec at the stop point, note a "not applicable" on fares, and let the run continue on purpose. There was no "not applicable" to note, because the planner wasn't the agent that was misled. The writer was. Its fare rule allowed negatives, and its comment cited yellow-dd-payment_type ("disputes/voided trips") and the profile minimum of -74.1 as permission. The run ended on "the clean copy passes, so the clean-copy feedback has nothing left to report; pass line not met." The writer caught 14 of 18 plantings on both seeds. It missed negative fares (0/25), and also duplicate rows and out of range on distance and fare, because it wrote no uniqueness rule and no upper bounds on distance or fare.
+
+**What this means for the stop point.** It worked as designed: the spec and plan were in a file before the writer started. But on a run this fast, it is a record more than a control. Forty-five seconds is too short to rely on a person reading a spec and deciding in time. The stop point catches a misread exam only if I'm watching when it's written. The gate is where I actually get to decide.

@@ -1,0 +1,48 @@
+************************************************************************
+SEEDED DEMO: the prices below come from fixture files, not from Reminx.
+The gate, the alert store, the check and the sender are the real code.
+************************************************************************
+
+Step 1: build a proposal (fixture price 1977.11 MXN, threshold 1990 MXN).
+
+Step 2: the human gate.
+========================================================================
+PRICE ALERT PROPOSAL (nothing is saved or sent yet)  ***** SEEDED DEMO *****
+  When wise gives >= 1990 MXN for 100 USD on US-MX
+  Now: 1977.11000000 MXN (quote 900001, observed 2026-12-19T12:00:00Z)
+  Send to: Telegram chat demo-chat, at most 1 message(s), until 2026-12-27T21:11:53.417310+00:00
+  Message: [SEEDED DEMO] Reminx price alert: Wise now gives {recipient_amount} MXN for 100 USD (US-MX). Quote {quote_id}, observed {observed_at}. Indicative price: it is not locked. Check with the provider before you send money.
+Full proposal (this is what the hash covers):
+{
+  "amount": "100",
+  "channel": "telegram",
+  "chat_id": "demo-chat",
+  "condition": {
+    "currency": "MXN",
+    "field": "recipient_amount",
+    "op": ">=",
+    "threshold": "1990"
+  },
+  "corridor": "US-MX",
+  "created_at": "2026-12-20T21:11:53.417310+00:00",
+  "current": {
+    "observed_at": "2026-12-19T12:00:00Z",
+    "quote_id": 900001,
+    "recipient_amount": "1977.11000000"
+  },
+  "expires_at": "2026-12-27T21:11:53.417310+00:00",
+  "kind": "price_alert",
+  "label": "SEEDED DEMO",
+  "max_sends": 1,
+  "message": "[SEEDED DEMO] Reminx price alert: Wise now gives {recipient_amount} MXN for 100 USD (US-MX). Quote {quote_id}, observed {observed_at}. Indicative price: it is not locked. Check with the provider before you send money.",
+  "pay_out": null,
+  "provider": "wise",
+  "version": 1
+}
+SHA-256: 486452c924482711ab167b75f25a746ea53224131088fa1826d70c6ed47ea770
+========================================================================
+Decision (approve / refuse / defer): Deferred. Nothing was saved. Ask again later for a new proposal with fresh data.
+
+No approval, so no alert and no message. Demo ends.
+
+Demo state: <clone>/agent/state/demo/run-gwt1uzk_ (dry run: nothing was sent)
