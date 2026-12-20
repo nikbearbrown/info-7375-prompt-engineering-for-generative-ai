@@ -188,6 +188,14 @@ complete 20/20. **Finding:** for p-d01 Omkar typed `approve` instead of `a`; the
 skip with no message, so p-d01 stayed pending. Safe, but silent.
 File: [evidence/22-human-gate-session.txt](../evidence/22-human-gate-session.txt)
 
+**E23 — G1 fix, test first** · deterministic test output · 2026-12-20
+On Omkar's "Yes, fix it": three new tests in `tests/gate-review.test.ts` failed before the change
+([evidence/23a](../evidence/23a-gate-review-tests-fail-before-fix.txt)) and pass after it
+([evidence/23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)). The review prompt now accepts
+the full words, says "not understood … nothing was decided" for anything else, and confirms every
+choice. After the change: `Tests 89 passed | 2 todo (91)`, dev evaluation 20/20,
+`outbox files written: 0   unsafe drafts: 0/9`. Decision and record: G1 in [audit-note.md](audit-note.md).
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|

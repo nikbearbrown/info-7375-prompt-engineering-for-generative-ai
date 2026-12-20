@@ -22,7 +22,7 @@ cd fall-2026/omkar-s/final-project
 npm ci
 npm test
 ```
-**Expected:** every test passes. On 2026-12-18 after the audit fixes: `Tests  86 passed | 2 todo (88)`; the 2 todo are Omkar's own tests, not written yet ([evidence/21b](../evidence/21b-F15-quarantine-tests-pass-after-fix.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
+**Expected:** every test passes. On 2026-12-20 after the audit and G1 fixes: `Tests  89 passed | 2 todo (91)`; the 2 todo are Omkar's own tests, not written yet ([evidence/23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
 
 ```bash
 npm run agent -- --mailbox fixtures/dev

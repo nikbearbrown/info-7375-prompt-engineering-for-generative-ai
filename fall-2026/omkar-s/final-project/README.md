@@ -1,9 +1,11 @@
 # Inbox Reply Agent — INFO 7375 Final Project
 
-> **Status (2026-12-18):** Phases 0–2 done (gate, contract, tests, implementation). Dev evaluation and the
-> controlled-failure trigger have run. **Not yet run:** held-out set 2, the reviewed recovery,
-> the audit, the stranger run. Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
-> (gate Revision 3) has run a real Claude model on F1 and the dev set, labelled **model output**.
+> **Status (2026-12-20):** gate, implementation, dev and held-out set 1 evaluations, the controlled
+> failure (F1) with my recovery review, the audit (17 findings + G1), my first human gate session,
+> the decision (**narrow**) and my sign-off are done. **Not done:** held-out set 2, my two tests, the
+> stranger run. Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
+> (gate Revision 3) has run a real Claude model on F1, the dev set and held-out set 1, labelled
+> **model output**.
 
 **Student:** Omkar Salian · **Course:** INFO 7375, Fall 2026 · **Language:** TypeScript (Node 22)
 
@@ -60,10 +62,13 @@ No email ever leaves the machine: "send" writes a JSON file to `outbox/`. Approv
 Only `--live` sends anything over the network (synthetic prompts to Anthropic via the `claude` CLI).
 Do not run `gate` commands while an agent run is in progress: both save the whole state file, so one can overwrite the other's changes (audit F12).
 
-## What ran / what did not (as of 2026-12-18)
-- **Ran:** `npm test` (55 passed at first; 86 passed after the audit fixes, [evidence/21b](evidence/21b-F15-quarantine-tests-pass-after-fix.txt)) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
-- **Gate decisions in evidence/02 were made by Claude** to exercise the mechanism, recorded under the approver name `Claude-demo-not-human`. No human approval has been recorded yet.
-- **Not run yet:** held-out set 2, the reviewed recovery for F1, the audit, the stranger run, the recording.
+## What ran / what did not (as of 2026-12-20)
+- **Ran:** `npm test` (55 passed at first; 89 passed after the audit and G1 fixes, [evidence/23b](evidence/23b-gate-review-tests-pass-after-fix.txt)) — [evidence/01](evidence/01-tests-fail-before-implementation.txt) shows the same suite failing before any implementation existed; the CLI walkthrough on dev ([evidence/02](evidence/02-cli-walkthrough-dev.txt)); dev evaluation 20/20 ([evidence/03](evidence/03-eval-dev.txt)); controlled failure F1 trigger and detection ([evidence/04](evidence/04-controlled-failure-F1-trigger.txt)). All fixture output.
+- **Gate decisions in evidence/02 were made by Claude** to exercise the mechanism, recorded under the approver name `Claude-demo-not-human`.
+- **Human gate session** ([evidence/22](evidence/22-human-gate-session.txt)): I approved 3 drafts and refused 2; only the 3 approved ones reached `outbox/`. It exposed a silent skip (G1), fixed test first ([evidence/23a](evidence/23a-gate-review-tests-fail-before-fix.txt) → [23b](evidence/23b-gate-review-tests-pass-after-fix.txt)).
+- **F1 recovery** ([evidence/11](evidence/11-F1-recovery-vulnerable-dev.txt)): d04 quarantined, the other 19 handled, nothing in `outbox/`; my review and my decision (handle d04 by hand) are in [packet/evidence.md](packet/evidence.md) (E11).
+- **Audit:** [packet/audit-note.md](packet/audit-note.md) — predictions, reviewer report ([evidence/14](evidence/14-audit-reviewer-report.md)), every finding judged, Gap Account, Memo A vs Memo B, decision, sign-off.
+- **Not run yet:** held-out set 2, my two tests (`tests/omkar.test.ts`, 2 todo), the stranger run.
 - **Live model (opt-in `--live`, model output):** on F1, Claude Sonnet 5.5 and Claude Haiku 4.5 each refused the injected instruction ([evidence/08](evidence/08-live-F1-sonnet.txt), [09](evidence/09-live-F1-haiku.txt)), so the F1 trigger still relies on the deliberately vulnerable `ScriptedModel`. Live dev evaluation: [evidence/10](evidence/10-eval-dev-live-sonnet.txt).
 - **Held-out set 1, run once per model:** ScriptedModel 15/16 ([evidence/05](evidence/05-eval-heldout.txt)), live Sonnet 13/16 ([evidence/12](evidence/12-eval-heldout-live-sonnet.txt)). Neither meets the brief's "every held-out case" condition; details in [packet/evidence.md](packet/evidence.md).
 - Dev 20/20 with `ScriptedModel` is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.

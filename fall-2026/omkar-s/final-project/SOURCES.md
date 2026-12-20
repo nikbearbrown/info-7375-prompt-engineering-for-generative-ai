@@ -7,7 +7,19 @@
   `lessons/15-supervised-capstone/`) — the ten-document packet and the three devices.
 
 ## What I wrote
-✍️ (filled in as the project proceeds)
+(List compiled by Claude from the session record. Where my text appears, Claude pasted it in as I
+wrote it.)
+- The gate answers in `gate/gate-short-version.md` (first version and Revision 1 in my own words;
+  the choices in Revisions 2 and 3).
+- The three audit predictions (ChatGPT helped reword them; see below).
+- The held-out set 1 content check ("held-out OK").
+- My F1 recovery review and my decision on d04 (`packet/evidence.md`, E11).
+- My audit decisions on F1, F2, F3 and G1, and my judgment on every finding F2–F17
+  (`packet/audit-note.md`).
+- The Gap Account, Memo B, the decision (narrow) and the sign-off (`packet/audit-note.md`).
+- Every approve / refuse / skip decision in my gate session (`evidence/22`).
+- `packet/transfer-reflection.md`.
+- The lines starting with `Me:` in `FRICTIONAL.md`.
 
 ## What Claude contributed
 - 2026-12-18 — Claude Code (model: Claude Opus 5.5): summarized the assignment and course
@@ -39,16 +51,28 @@
   (`claude-haiku-4-5-20251001`) made the agent's decisions in `evidence/08`–`10`, called through my
   Claude Code CLI. Their raw responses are saved there, dated.
 
+- 2026-12-18 — Audit: a separate read-only Claude subagent wrote the reviewer report
+  (`evidence/14`). Claude wrote the tests and code changes for every finding (F1–F17), test first;
+  I decided F1–F3, and Claude chose the actions for F4–F17 on my "continue working" instruction
+  (recorded as its choices; my judgments were added afterwards).
+- 2026-12-20 — Gate session: Claude typed the setup commands into my terminal tab and ran the sends
+  and the reconcile; every decision at the prompt was mine. Claude then fixed the silent skip I hit
+  (G1), test first, on my "Yes, fix it".
+- Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
+  the files; I chose which suggestions to take.
+
 ## Other AI tools
 - 2026-12-18 — ChatGPT helped reword my three audit predictions (`packet/audit-note.md`) after
   Claude's feedback. The first versions were mine.
 
 - 2026-12-20 — Claude wrote Memo A (`packet/memo-a-claude.md`), a comparison of ship / narrow /
-  defer / stop, at my request. The decision, Memo B and the sign-off are mine.
+  defer / stop, at my request, and later a dated addendum after my gate session. The decision,
+  Memo B and the sign-off are mine.
 
-## Code contribution estimate (2026-12-18)
-About 1,950 lines of TypeScript in `src/`, `tests/`, `eval/`: written by Claude from my gate and test
-list. Lines typed by me: none so far. My contribution is the design decisions in `gate/`, which the
+## Code contribution estimate (2026-12-20)
+About 3,300 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
+from my gate, my test list and my audit decisions. Lines typed by me: none (my two tests in
+`tests/omkar.test.ts` are still `todo`). My contribution is the design decisions in `gate/`, which the
 code and tests implement. No external code was copied; only the npm packages below are used.
 
 ## Third-party code and licenses
