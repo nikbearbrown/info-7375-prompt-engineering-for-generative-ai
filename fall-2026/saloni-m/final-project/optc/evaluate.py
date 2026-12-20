@@ -61,7 +61,7 @@ def score(decisions: dict, labels: dict, baseline: dict | None = None) -> dict:
 
 def load_labels(split: str) -> dict:
     out = {}
-    with (common.EVAL / "labels.csv").open(encoding="utf-8") as f:
+    with (common.EVAL / "labels.csv").open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             if r["split"] != split:
                 continue
