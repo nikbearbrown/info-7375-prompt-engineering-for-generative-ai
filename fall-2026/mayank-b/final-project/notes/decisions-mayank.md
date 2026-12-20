@@ -312,3 +312,7 @@ Context: Claude Code asked for 3-5 things he expects a code reviewer to find. No
 > - No field for extra conditions. The contract has no other_conditions, so F6 only held because Claude happened to split it into two claims. If Claude puts both conditions in one claim with one amount, the second condition could vanish. Whether the coverage check would still catch it depends on the quote.
 > - The gate rules from D5 may not all be in code. I've only seen reject run. I expect a reviewer to find that some of the rules I wrote aren't actually enforced: approval expiring after an hour or on a policy change, single-use approvals, the restart note, the queue cap, writing the log before the action. They might also find a way around the gate, like writing straight into the outbox or editing files in the runs folder.
 > - The eval numbers are too small to mean much. 10 held-out and 6 failure cases can't support a miss rate. H4 is a known false HOLD from the today's-version rule on refunds. The cost also needs explaining: 16 calls at $2.79 is about $0.17 a call, which is more than I'd expect for short drafts, so the budget cap should be checked against that.
+
+## D13. Push decision (recorded 2026-12-20T08:19:52Z)
+Context: Claude Code said a push would also send fd5be8ff, the JS5 post-submission fixes he had never decided to push, because the final-project commits sit on top of it.
+> "push both, JS5 is already graded so it's fine"
