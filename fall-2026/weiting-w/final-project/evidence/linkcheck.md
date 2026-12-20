@@ -3,7 +3,7 @@
 Produced by `python3 -m packet.linkcheck`.
 
 - documents: 16
-- links and citations checked: 109, failed: 0
+- links and citations checked: 110, failed: 0
 
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` exists
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` contains `report only, by choice rather than for lack of time`
@@ -36,6 +36,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/07-evidence.md` -> `../eval/results/hard-claude-raw.txt` exists
 - ok   `packet/07-evidence.md` -> `../eval/results/g1-hard/gate-g1.json` exists
 - ok   `packet/07-evidence.md` -> `../eval/results/real-project.json` exists
+- ok   `packet/07-evidence.md` -> `../STRANGER-RUN.md` exists
 - ok   `packet/07-evidence.md` -> `../FRICTIONAL.md` exists
 - ok   `packet/07-evidence.md` -> `09-audit-note.md` exists
 - ok   `packet/07-evidence.md` -> `../eval/cases/audit.json` exists
@@ -86,8 +87,8 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `README.md` -> `stringwatch/driver.py` exists
 - ok   `README.md` -> `stringwatch/policy.py` exists
 - ok   `README.md` -> `stringwatch/gate.py` exists
-- ok   `README.md` -> `packet/07-evidence.md` exists
 - ok   `README.md` -> `STRANGER-RUN.md` exists
+- ok   `README.md` -> `packet/07-evidence.md` exists
 - ok   `README.md` -> `packet/09-audit-note.md` exists
 - ok   `README.md` -> `LICENSE` exists
 - ok   `README.md` -> `SOURCES.md` exists

@@ -36,11 +36,18 @@ Needs Python 3.10 or newer and git. The tool itself uses only the standard libra
 `pytest` is needed for the tests. An Anthropic API key is needed only for
 `--driver claude` / `--suggester claude`.
 
+Download only this folder of the course repository (faster, and avoids a Windows error
+from very long file names in other students' folders):
+
 ```bash
-git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
-cd info-7375-prompt-engineering-for-generative-ai/fall-2026/weiting-w/final-project
+git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git sw
+cd sw
+git sparse-checkout set fall-2026/weiting-w/final-project
+cd fall-2026/weiting-w/final-project
 python3 -m pip install -r requirements-dev.txt
 ```
+
+On Windows, use Git Bash. A stranger ran it there; see [`STRANGER-RUN.md`](STRANGER-RUN.md).
 
 ## Run it: tests, demo, evaluation
 
@@ -125,7 +132,7 @@ built into Unity (not indexed); names in prefabs, scenes or Addressables; consta
 other files and calls on an object whose type cannot be read from the same file (both
 listed in the report under "Calls not checked", not guessed); names are pooled across the
 project, so a name valid in another controller passes; with `--driver claude` at most 30
-scripts are read. Windows: one stranger run found a path problem, now fixed but not yet re-run there ([`STRANGER-RUN.md`](STRANGER-RUN.md)). The full list is in [`packet/09-audit-note.md`](packet/09-audit-note.md).
+scripts are read. The full list is in [`packet/09-audit-note.md`](packet/09-audit-note.md).
 
 ## License and AI use
 

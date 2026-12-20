@@ -97,6 +97,10 @@ runs the rule version on them. Results:
 | Chop Chop (Apache-2.0) | 311 | 37 | 0 | 0 | 15 | 35/35 | 35/35 |
 | Boss Room (Unity Companion License) | 204 | 29 | 0 | 22 | 31 | 21/21 | 2/21 |
 
+On Windows with Git for Windows, which includes Git LFS, Boss Room's real `TagManager.asset`
+is downloaded: there the run gave 0 findings and 21/21 planted typos with the right fix
+([`STRANGER-RUN.md`](../STRANGER-RUN.md), run 2).
+
 Numbers after Amendment A3. Before it, "calls not checked" was 2 and 1, because variable
 arguments were dropped silently; now they are listed (13 and 22 of them are variables or
 hash ids). Boss Room reads 5 more references, through same-file constants and

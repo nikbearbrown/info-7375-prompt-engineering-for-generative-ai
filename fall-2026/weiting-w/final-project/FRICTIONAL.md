@@ -129,8 +129,8 @@ What I tried and expected: A friend who is not a programmer followed the README 
 What happened / what I found difficult or checked: The demo, G2, controlled failure and link check worked. But 2 tests failed, every evaluation set matched 0 expected findings, and the real-project run crashed with a PermissionError.
 What I did next: Sent the results to Claude. The cause was one line of thinking repeated in several places: file paths were written with the system's separator, so on Windows `Assets\Scripts\X.cs` never matched `Assets/Scripts/X.cs`. Paths are now always written with `/`; the harness now deletes git's read-only files.
 What Claude or another person contributed: My friend ran everything and reported exact numbers; Claude found the cause and made the fix; I found the person and wrote down what happened.
-What I understand now / still do not understand: "Works on my machine" includes the operating system. I do not know yet whether anything else differs on Windows until it is run again there.
-Evidence, commit, and next step: `STRANGER-RUN.md`; next, ask my friend to run the evaluation again on Windows.
+What I understand now / still do not understand: "Works on my machine" includes the operating system. A stranger also tests the instructions around the code: their `git pull` failing silently cost more time than the bug.
+Evidence, commit, and next step: `STRANGER-RUN.md`, fix in `1f401fef`. Run 2 on the same Windows computer: 78/78 tests and every evaluation as on my Mac. Getting the fix there was its own lesson: `git pull` had failed silently twice, so they had been testing old code; a fresh copy of only my folder solved it, and that is now the README's Install step.
 
 ## Unresolved
 Still open:
@@ -141,7 +141,6 @@ Still open:
   someone who can write to the output folder.
 - Recall on real (not planted) mistakes is unmeasured: the two real projects had none.
 - Claude's 15/15 on the hard cases is one run; a re-run may answer differently.
-- The Windows fix has not yet been re-run on Windows.
 - Held-out (rule) was run again after the `input-01` correction, so it is no longer an
   untouched first run.
 

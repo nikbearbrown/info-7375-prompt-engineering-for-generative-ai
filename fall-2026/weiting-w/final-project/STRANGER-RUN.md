@@ -42,6 +42,27 @@
   - Cause of the PermissionError: git marks its own files read-only, and Windows refuses
     to delete read-only files. The real-project harness now clears that flag before
     deleting, and no longer copies `.git` into each planted copy.
-  - Linux: 78 tests passed and every evaluation gave the same numbers as before. Not yet
-    re-run on Windows.
-  - Commit: "Fix Windows paths found in the stranger run" (the same commit as this record).
+  - Commit: `1f401fef` "Fix Windows paths found in the stranger run".
+
+## Run 2 (2026-12-20, same person, same Windows computer, after the fix)
+
+- **Getting the fix:** `git pull` in their first copy had failed both times without them
+  noticing ("Your local changes ... would be overwritten"), so they had kept running the
+  old code. `git stash` then failed too, on a file name too long for Windows in another
+  student's folder. They made a fresh copy of only my folder (sparse checkout) and
+  confirmed it was at `1f401fef`. That method is now the README's Install step.
+- **Results:**
+
+| step | expected | on Windows, run 2 |
+|---|---|---|
+| unit tests | 78/78 | 78/78 |
+| dev / held-out / my held-out / hard / audit | 22, 15, 8, 6, 7 | 22, 15, 8, 6, 7 |
+| real projects | finishes | finishes; Chop Chop 35/35 planted with the right fix |
+
+- **One difference from my machine, and why:** on Windows, Boss Room gave 0 findings and
+  21/21 planted typos with the right fix; on macOS and Linux it gives 22 `unverifiable`
+  names and 2/21. Git for Windows ships with Git LFS, so their checkout downloaded the
+  real `TagManager.asset` instead of the LFS pointer. With the project's real tags and
+  layers, the checker found every planted typo and fixed it, and found no false errors.
+- **What I changed afterwards:** the README's Install step now downloads only this folder,
+  and says to use Git Bash on Windows.
