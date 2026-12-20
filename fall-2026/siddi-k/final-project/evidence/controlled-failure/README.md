@@ -22,3 +22,5 @@ The procedure and Siddi's prediction are in [CONTROLLED-FAILURE.md](../../CONTRO
 | `R3b-seed-input.json`, `R3b-proposal.json` | **R3b: a SEEDED SCENARIO only** (D19). As R3a, with Claude's verdict seeded relevant as in R1: proposed. Approved by Siddi "strictly to demonstrate recovery through a fresh signature" |
 | `3-relabelled-R1-approval.jsonl` | R1's approval with R3b's run ID, fingerprint and created_at: a forged trigger, given only to the checker |
 | `4-run-B-R3-trigger-console.txt` | Run B, its proposal, the R3 build, the rebuilds and the trigger |
+| `2026-12-20T04-34-57Z/` | The release of the seeded R3b after Siddi's fresh approval: the liveness recheck and the released file |
+| `5-recovery-console.txt` | The recovery: gate and checker on every proposal involved, the release, and where it wrote |

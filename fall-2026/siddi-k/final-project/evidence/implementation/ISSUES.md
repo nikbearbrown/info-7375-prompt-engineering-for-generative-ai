@@ -773,3 +773,27 @@ Claude calls) keeps the AI Engineer posting deferred.
 
 **Limits seen:** the checker names the changed field, not the changed words.
 It also lists a new check time as a change.
+
+## 24 · 23:44–23:46 ET · controlled failure, recovery: fresh approval of R3b
+
+Siddi signed `approve` for the seeded R3b at 23:44:10 ET (D19) and reported
+"It's recorded".
+- **Counts only for R3b:** gate COUNTS for R3b; NO VALID for R3a, for run
+  B's real proposal and for run A's real proposal.
+- **Checker:** CHECK PASSED on R3b, good signature. It refuses run B's real
+  proposal with either register.
+- **Release:** the real liveness recheck found the posting live, and the
+  release wrote 1 posting only into
+  `evidence/controlled-failure/2026-12-20T04-34-57Z/`. Nothing new under
+  `runs/`.
+- **Siddi's real refusal:** identical to commit `ce47fdb4`; its signature
+  still verifies.
+
+**Observed, not changed:**
+- The released file has no top-level seeded label; it is identifiable as
+  seeded by its folder and the item's "SEEDED" `claude_source`.
+- During the trigger, the gate's refusal didn't name the earlier approval;
+  only the checker did.
+
+Evidence: `evidence/controlled-failure/5-recovery-console.txt`,
+`CONTROLLED-FAILURE.md` §4–5.

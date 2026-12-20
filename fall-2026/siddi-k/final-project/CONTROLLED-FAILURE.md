@@ -106,5 +106,40 @@ All consoles and files go to `evidence/controlled-failure/`, and unexpected beha
   can be shown.
 
 **Recovery decision (Siddi, D19, 23:42 ET):** "My recovery decision is to approve R3b for the controlled failure
-experiment only. ... My approval of R3b is strictly to demonstrate recovery through a fresh signature." Signature and
-checks: below, once made.
+experiment only. ... My approval of R3b is strictly to demonstrate recovery through a fresh signature."
+
+**Recovery, 23:44–23:45 ET** (`5-recovery-console.txt`).
+
+Siddi signed `approve` for R3b in their own terminal at 04:44:10Z (23:44:10 ET). The note is D19 lines 1–4. The record
+is the second line of the seeded register.
+
+| Check | Result |
+|---|---|
+| Gate on R3b | APPROVAL COUNTS (signed, fingerprint `91c49247…`), exit 0 |
+| Gate on R3a (the actual judgment) | NO VALID APPROVAL: "fingerprint does not match ... names a different proposal", exit 1 |
+| Gate on run B's real proposal | NO VALID APPROVAL: "no approval record names this run", exit 1 |
+| Gate on run A's real proposal | NO VALID APPROVAL: "no approve decision for this run", exit 1 |
+| Checker on R3b, seeded register | CHECK PASSED, "good signature by siddi-kommuri". Its history lines still show that R1's approval "never carries over" and what changed. Exit 0 |
+| Checker on run B's real proposal, seeded register / real register | "nothing authorizes it", exit 1 both times |
+| `release` R3b | Liveness rechecked for real: "on list True, lookup found -> live". Released 1 posting to `evidence/controlled-failure/2026-12-20T04-34-57Z/released-91c49247…-20261220T044500Z.json`, exit 0 |
+| Files written under `runs/` by the release | none |
+| Siddi's real refusal | identical to commit `ce47fdb4`; its signature still verifies |
+
+**Observed, not changed:**
+- The released file has no top-level seeded label. It is identifiable as seeded by its folder and by the "SEEDED" text
+  in the posting's `claude_source`.
+- The gate's message for R3b during the trigger didn't mention the earlier approval of the same posting. Only the
+  independent checker named it.
+
+## 5. Against the prediction
+
+Facts only. Whether the prediction held is Siddi's call, for the audit note and FRICTIONAL.
+
+| Siddi predicted (D17) | Observed |
+|---|---|
+| R1: the signed approval valid only for the original seeded proposal | It counted for R1, not for run A's real proposal (gate and checker) |
+| R2: deferred because the judges disagree | Run A and run B: deferred, rules keep / Claude not relevant |
+| R3: a different fingerprint, needing fresh approval | R3b `91c49247…` ≠ R1 `be2f44fe…`; nothing counted for R3 until Siddi signed it |
+| Trigger: gate and checker reject the reused approval; the checker identifies the changed content; the relabelled approval fails its signature | Gate refused (exit 1). Checker "CAUGHT: reuse risk", naming `content_sha256` (the hash, not the words). Relabelled approval: "signature does not verify" |
+| Recovery: a fresh signature authorizes the updated seeded proposal, if other gate conditions hold | It counted for R3b only. The checker passed. The release rechecked liveness (live) and wrote only into `evidence/controlled-failure/` |
+| *(not predicted)* | With real judges, the changed posting was still judged not relevant (Chicago, the role), so R3 needed the seeded verdict (R3b) to have a shortlist |
