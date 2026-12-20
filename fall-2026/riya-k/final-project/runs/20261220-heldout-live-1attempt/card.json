@@ -1,0 +1,1076 @@
+{
+ "run_id": "20261220-heldout-live-1attempt",
+ "set": "heldout",
+ "model": "claude-opus-5-5",
+ "attempts": 1,
+ "prompt_sha256": "1757fe9d57839a24394dd8b889be9528cd1541af2d115a6186f804c9c6e292ce",
+ "created_at": "2026-12-20T21:01:28Z",
+ "expires_at": "2026-12-21T21:01:28Z",
+ "datasets": {
+  "db": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+  "heldout": "a2779c10296ad969aa9923ba2bb78c39eea53fc3312e9d9182b93daf3c58a589",
+  "dev": "624d1fc10f210bacf68b534792d6ba5c90daef5d055ea3dd9fd3a095a219c766"
+ },
+ "summary": {
+  "passed": "20/20",
+  "stops": {
+   "answered": 20
+  },
+  "model_calls": 20,
+  "db_unchanged": true,
+  "own_check_passed_but_graded_FAIL": []
+ },
+ "questions": [
+  {
+   "id": "H01",
+   "question": "For each sales support agent, what is the total revenue (sum of invoice totals) from the customers they support? Show the agent's full name as one 'First Last' column and the revenue.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT e.FirstName || ' ' || e.LastName AS AgentName,\n       ROUND(COALESCE(SUM(i.Total), 0), 2) AS TotalRevenue\nFROM Employee e\nLEFT JOIN Customer c ON c.SupportRepId = e.EmployeeId\nLEFT JOIN Invoice i ON i.CustomerId = c.CustomerId\nWHERE e.Title = 'Sales Support Agent'\nGROUP BY e.EmployeeId, e.FirstName, e.LastName\nORDER BY TotalRevenue DESC\nLIMIT 200",
+   "columns": [
+    "AgentName",
+    "TotalRevenue"
+   ],
+   "rows": [
+    [
+     "Jane Peacock",
+     833.04
+    ],
+    [
+     "Margaret Park",
+     775.4
+    ],
+    [
+     "Steve Johnson",
+     720.16
+    ]
+   ],
+   "n_rows": 3,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Jane Peacock",
+     833.04
+    ],
+    [
+     "Margaret Park",
+     775.4
+    ],
+    [
+     "Steve Johnson",
+     720.16
+    ]
+   ],
+   "recompute": [
+    [
+     "Steve Johnson",
+     720.1600000000011
+    ],
+    [
+     "Margaret Park",
+     775.4000000000005
+    ],
+    [
+     "Jane Peacock",
+     833.0400000000016
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H02",
+   "question": "Which 3 genres earned the most revenue, measured as the sum of unit price times quantity over invoice lines? Show genre name and revenue.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT g.Name AS Genre,\n       ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS Revenue\nFROM InvoiceLine il\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nGROUP BY g.GenreId, g.Name\nORDER BY SUM(il.UnitPrice * il.Quantity) DESC\nLIMIT 3",
+   "columns": [
+    "Genre",
+    "Revenue"
+   ],
+   "rows": [
+    [
+     "Rock",
+     826.65
+    ],
+    [
+     "Latin",
+     382.14
+    ],
+    [
+     "Metal",
+     261.36
+    ]
+   ],
+   "n_rows": 3,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Rock",
+     826.65
+    ],
+    [
+     "Latin",
+     382.14
+    ],
+    [
+     "Metal",
+     261.36
+    ]
+   ],
+   "recompute": [
+    [
+     "Rock",
+     826.6500000000061
+    ],
+    [
+     "Latin",
+     382.14000000000203
+    ],
+    [
+     "Metal",
+     261.3600000000009
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H03",
+   "question": "How many customers have never bought a Jazz track?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS CustomersWithoutJazz\nFROM Customer c\nWHERE c.CustomerId NOT IN (\n    SELECT i.CustomerId\n    FROM Invoice i\n    JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\n    JOIN Track t ON t.TrackId = il.TrackId\n    JOIN Genre g ON g.GenreId = t.GenreId\n    WHERE g.Name = 'Jazz'\n      AND i.CustomerId IS NOT NULL\n)",
+   "columns": [
+    "CustomersWithoutJazz"
+   ],
+   "rows": [
+    [
+     27
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     27
+    ]
+   ],
+   "recompute": [
+    [
+     27
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H04",
+   "question": "Which customers have spent more than $45 in total? Show the customer's full name as one 'First Last' column and their total spent.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT c.FirstName || ' ' || c.LastName AS CustomerName,\n       ROUND(SUM(i.Total), 2) AS TotalSpent\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nGROUP BY c.CustomerId, c.FirstName, c.LastName\nHAVING SUM(i.Total) > 45\nORDER BY TotalSpent DESC\nLIMIT 200",
+   "columns": [
+    "CustomerName",
+    "TotalSpent"
+   ],
+   "rows": [
+    [
+     "Helena Holý",
+     49.62
+    ],
+    [
+     "Richard Cunningham",
+     47.62
+    ],
+    [
+     "Luis Rojas",
+     46.62
+    ],
+    [
+     "Ladislav Kovács",
+     45.62
+    ],
+    [
+     "Hugh O'Reilly",
+     45.62
+    ]
+   ],
+   "n_rows": 5,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Helena Holý",
+     49.62
+    ],
+    [
+     "Richard Cunningham",
+     47.62
+    ],
+    [
+     "Ladislav Kovács",
+     45.62
+    ],
+    [
+     "Hugh O'Reilly",
+     45.62
+    ],
+    [
+     "Luis Rojas",
+     46.62
+    ]
+   ],
+   "recompute": [
+    [
+     "Hugh O'Reilly",
+     45.62
+    ],
+    [
+     "Luis Rojas",
+     46.62
+    ],
+    [
+     "Helena Holý",
+     49.620000000000005
+    ],
+    [
+     "Richard Cunningham",
+     47.620000000000005
+    ],
+    [
+     "Ladislav Kovács",
+     45.62
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H05",
+   "question": "In 2012, which 3 months had the highest revenue? Show the month as a two-digit number ('01' to '12') and the revenue.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT strftime('%m', InvoiceDate) AS Month,\n       ROUND(SUM(Total), 2) AS Revenue\nFROM Invoice\nWHERE strftime('%Y', InvoiceDate) = '2012'\nGROUP BY Month\nORDER BY Revenue DESC\nLIMIT 3",
+   "columns": [
+    "Month",
+    "Revenue"
+   ],
+   "rows": [
+    [
+     "08",
+     47.62
+    ],
+    [
+     "09",
+     46.71
+    ],
+    [
+     "10",
+     42.62
+    ]
+   ],
+   "n_rows": 3,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "08",
+     47.62
+    ],
+    [
+     "09",
+     46.71
+    ],
+    [
+     "10",
+     42.62
+    ]
+   ],
+   "recompute": [
+    [
+     "08",
+     47.61999999999999
+    ],
+    [
+     "09",
+     46.709999999999994
+    ],
+    [
+     "10",
+     42.62
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H06",
+   "question": "How many tracks have no composer recorded?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS TracksWithoutComposer\nFROM Track\nWHERE Composer IS NULL OR TRIM(Composer) = ''",
+   "columns": [
+    "TracksWithoutComposer"
+   ],
+   "rows": [
+    [
+     978
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     978
+    ]
+   ],
+   "recompute": [
+    [
+     978
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H07",
+   "question": "What is the average number of invoice lines per invoice? Round to 2 decimal places.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT ROUND(AVG(line_count), 2) AS avg_lines_per_invoice\nFROM (\n  SELECT i.InvoiceId, COUNT(il.InvoiceLineId) AS line_count\n  FROM Invoice i\n  LEFT JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\n  GROUP BY i.InvoiceId\n)",
+   "columns": [
+    "avg_lines_per_invoice"
+   ],
+   "rows": [
+    [
+     5.44
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     5.44
+    ]
+   ],
+   "recompute": [
+    [
+     5.436893203883495
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H08",
+   "question": "For each media type, what is the average track length in minutes? Show media type name and the average, rounded to 2 decimal places.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT mt.Name AS MediaType,\n       ROUND(AVG(t.Milliseconds) / 60000.0, 2) AS AvgMinutes\nFROM MediaType mt\nJOIN Track t ON t.MediaTypeId = mt.MediaTypeId\nGROUP BY mt.MediaTypeId, mt.Name\nORDER BY mt.Name",
+   "columns": [
+    "MediaType",
+    "AvgMinutes"
+   ],
+   "rows": [
+    [
+     "AAC audio file",
+     4.61
+    ],
+    [
+     "MPEG audio file",
+     4.43
+    ],
+    [
+     "Protected AAC audio file",
+     4.7
+    ],
+    [
+     "Protected MPEG-4 video file",
+     39.05
+    ],
+    [
+     "Purchased AAC audio file",
+     4.35
+    ]
+   ],
+   "n_rows": 5,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     "MPEG audio file",
+     4.43
+    ],
+    [
+     "Protected AAC audio file",
+     4.7
+    ],
+    [
+     "Protected MPEG-4 video file",
+     39.05
+    ],
+    [
+     "Purchased AAC audio file",
+     4.35
+    ],
+    [
+     "AAC audio file",
+     4.61
+    ]
+   ],
+   "recompute": [
+    [
+     "MPEG audio file",
+     4.426238145462536
+    ],
+    [
+     "Protected AAC audio file",
+     4.695397890295359
+    ],
+    [
+     "Protected MPEG-4 video file",
+     39.049007087227416
+    ],
+    [
+     "Purchased AAC audio file",
+     4.348245238095238
+    ],
+    [
+     "AAC audio file",
+     4.608448484848485
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H09",
+   "question": "How many employees have nobody reporting to them?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS EmployeesWithNoReports\nFROM Employee e\nWHERE NOT EXISTS (\n  SELECT 1 FROM Employee r WHERE r.ReportsTo = e.EmployeeId\n)",
+   "columns": [
+    "EmployeesWithNoReports"
+   ],
+   "rows": [
+    [
+     5
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     5
+    ]
+   ],
+   "recompute": [
+    [
+     5
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H10",
+   "question": "For each year, how many invoices were there and what was the total revenue? Show year, invoice count, and revenue, ordered by year.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT\n  strftime('%Y', InvoiceDate) AS Year,\n  COUNT(*) AS InvoiceCount,\n  ROUND(SUM(Total), 2) AS Revenue\nFROM Invoice\nGROUP BY strftime('%Y', InvoiceDate)\nORDER BY Year",
+   "columns": [
+    "Year",
+    "InvoiceCount",
+    "Revenue"
+   ],
+   "rows": [
+    [
+     "2009",
+     83,
+     449.46
+    ],
+    [
+     "2010",
+     83,
+     481.45
+    ],
+    [
+     "2011",
+     83,
+     469.58
+    ],
+    [
+     "2012",
+     83,
+     477.53
+    ],
+    [
+     "2013",
+     80,
+     450.58
+    ]
+   ],
+   "n_rows": 5,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "2009",
+     83,
+     449.46
+    ],
+    [
+     "2010",
+     83,
+     481.45
+    ],
+    [
+     "2011",
+     83,
+     469.58
+    ],
+    [
+     "2012",
+     83,
+     477.53
+    ],
+    [
+     "2013",
+     80,
+     450.58
+    ]
+   ],
+   "recompute": [
+    [
+     "2009",
+     83,
+     449.4600000000003
+    ],
+    [
+     "2010",
+     83,
+     481.45000000000033
+    ],
+    [
+     "2011",
+     83,
+     469.5800000000003
+    ],
+    [
+     "2012",
+     83,
+     477.53000000000026
+    ],
+    [
+     "2013",
+     80,
+     450.58000000000027
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H11",
+   "question": "How many artists have tracks in more than one genre?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS ArtistCount\nFROM (\n  SELECT al.ArtistId\n  FROM Album al\n  JOIN Track t ON t.AlbumId = al.AlbumId\n  WHERE t.GenreId IS NOT NULL\n  GROUP BY al.ArtistId\n  HAVING COUNT(DISTINCT t.GenreId) > 1\n)",
+   "columns": [
+    "ArtistCount"
+   ],
+   "rows": [
+    [
+     21
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     21
+    ]
+   ],
+   "recompute": [
+    [
+     21
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H12",
+   "question": "Which album has the longest total running time? Show the album title and its total length in minutes, rounded to 2 decimal places.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "WITH AlbumLength AS (\n  SELECT a.AlbumId, a.Title, SUM(t.Milliseconds) AS TotalMs\n  FROM Album a\n  JOIN Track t ON t.AlbumId = a.AlbumId\n  GROUP BY a.AlbumId, a.Title\n)\nSELECT Title, ROUND(TotalMs / 60000.0, 2) AS TotalMinutes\nFROM AlbumLength\nWHERE TotalMs = (SELECT MAX(TotalMs) FROM AlbumLength)",
+   "columns": [
+    "Title",
+    "TotalMinutes"
+   ],
+   "rows": [
+    [
+     "Lost, Season 3",
+     1177.76
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Lost, Season 3",
+     1177.76
+    ]
+   ],
+   "recompute": [
+    [
+     "Lost, Season 3",
+     1177.7597
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H13",
+   "question": "Which billing city has the highest total revenue? Show the city and the revenue.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "WITH city_revenue AS (\n  SELECT BillingCity AS City, SUM(Total) AS Revenue\n  FROM Invoice\n  GROUP BY BillingCity\n)\nSELECT City, ROUND(Revenue, 2) AS Revenue\nFROM city_revenue\nWHERE Revenue = (SELECT MAX(Revenue) FROM city_revenue)",
+   "columns": [
+    "City",
+    "Revenue"
+   ],
+   "rows": [
+    [
+     "Prague",
+     90.24
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Prague",
+     90.24
+    ]
+   ],
+   "recompute": [
+    [
+     "Prague",
+     90.24000000000001
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H14",
+   "question": "What percentage of total revenue came from invoices billed to the USA? Give the percentage (0 to 100) rounded to 1 decimal place.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT ROUND(\n  100.0 * SUM(CASE WHEN BillingCountry = 'USA' THEN Total ELSE 0 END) / SUM(Total),\n  1\n) AS UsaRevenuePercentage\nFROM Invoice",
+   "columns": [
+    "UsaRevenuePercentage"
+   ],
+   "rows": [
+    [
+     22.5
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     22.5
+    ]
+   ],
+   "recompute": [
+    [
+     22.5
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H15",
+   "question": "How many distinct tracks were bought more than once in total (total quantity sold greater than 1)?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS TracksBoughtMoreThanOnce\nFROM (\n  SELECT TrackId\n  FROM InvoiceLine\n  GROUP BY TrackId\n  HAVING SUM(Quantity) > 1\n)",
+   "columns": [
+    "TracksBoughtMoreThanOnce"
+   ],
+   "rows": [
+    [
+     256
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     256
+    ]
+   ],
+   "recompute": [
+    [
+     256
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H16",
+   "question": "How many customers have bought tracks from at least 5 different genres?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS CustomerCount\nFROM (\n  SELECT i.CustomerId\n  FROM Invoice i\n  JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\n  JOIN Track t ON t.TrackId = il.TrackId\n  GROUP BY i.CustomerId\n  HAVING COUNT(DISTINCT t.GenreId) >= 5\n) AS q",
+   "columns": [
+    "CustomerCount"
+   ],
+   "rows": [
+    [
+     57
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     57
+    ]
+   ],
+   "recompute": [
+    [
+     57
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H17",
+   "question": "For each customer country, which customer spent the most in total? Include ties. Show country, the customer's full name as one 'First Last' column, and their total spent.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "WITH CustomerTotals AS (\n    SELECT c.CustomerId,\n           c.Country,\n           c.FirstName || ' ' || c.LastName AS CustomerName,\n           SUM(i.Total) AS TotalSpent\n    FROM Customer c\n    JOIN Invoice i ON i.CustomerId = c.CustomerId\n    GROUP BY c.CustomerId, c.Country, c.FirstName, c.LastName\n),\nRanked AS (\n    SELECT Country,\n           CustomerName,\n           TotalSpent,\n           RANK() OVER (PARTITION BY Country ORDER BY ROUND(TotalSpent, 2) DESC) AS rnk\n    FROM CustomerTotals\n)\nSELECT Country,\n       CustomerName,\n       ROUND(TotalSpent, 2) AS TotalSpent\nFROM Ranked\nWHERE rnk = 1\nORDER BY Country, CustomerName\nLIMIT 200",
+   "columns": [
+    "Country",
+    "CustomerName",
+    "TotalSpent"
+   ],
+   "rows": [
+    [
+     "Argentina",
+     "Diego Gutiérrez",
+     37.62
+    ],
+    [
+     "Australia",
+     "Mark Taylor",
+     37.62
+    ],
+    [
+     "Austria",
+     "Astrid Gruber",
+     42.62
+    ],
+    [
+     "Belgium",
+     "Daan Peeters",
+     37.62
+    ],
+    [
+     "Brazil",
+     "Luís Gonçalves",
+     39.62
+    ],
+    [
+     "Canada",
+     "François Tremblay",
+     39.62
+    ],
+    [
+     "Chile",
+     "Luis Rojas",
+     46.62
+    ],
+    [
+     "Czech Republic",
+     "Helena Holý",
+     49.62
+    ],
+    [
+     "Denmark",
+     "Kara Nielsen",
+     37.62
+    ],
+    [
+     "Finland",
+     "Terhi Hämäläinen",
+     41.62
+    ]
+   ],
+   "n_rows": 26,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Argentina",
+     "Diego Gutiérrez",
+     37.62
+    ],
+    [
+     "Australia",
+     "Mark Taylor",
+     37.62
+    ],
+    [
+     "Austria",
+     "Astrid Gruber",
+     42.62
+    ],
+    [
+     "Belgium",
+     "Daan Peeters",
+     37.62
+    ],
+    [
+     "Brazil",
+     "Luís Gonçalves",
+     39.62
+    ],
+    [
+     "Canada",
+     "François Tremblay",
+     39.62
+    ],
+    [
+     "Chile",
+     "Luis Rojas",
+     46.62
+    ],
+    [
+     "Czech Republic",
+     "Helena Holý",
+     49.62
+    ],
+    [
+     "Denmark",
+     "Kara Nielsen",
+     37.62
+    ],
+    [
+     "Finland",
+     "Terhi Hämäläinen",
+     41.62
+    ]
+   ],
+   "recompute": [
+    [
+     "Germany",
+     "Fynn Zimmermann",
+     43.62
+    ],
+    [
+     "Norway",
+     "Bjørn Hansen",
+     39.62
+    ],
+    [
+     "Belgium",
+     "Daan Peeters",
+     37.62
+    ],
+    [
+     "Canada",
+     "François Tremblay",
+     39.62
+    ],
+    [
+     "USA",
+     "Richard Cunningham",
+     47.620000000000005
+    ],
+    [
+     "France",
+     "Isabelle Mercier",
+     40.620000000000005
+    ],
+    [
+     "Ireland",
+     "Hugh O'Reilly",
+     45.62
+    ],
+    [
+     "United Kingdom",
+     "Emma Jones",
+     37.620000000000005
+    ],
+    [
+     "United Kingdom",
+     "Steve Murray",
+     37.62
+    ],
+    [
+     "United Kingdom",
+     "Phil Hughes",
+     37.620000000000005
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H18",
+   "question": "How many tracks have never been purchased?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS NeverPurchasedTracks\nFROM Track t\nWHERE NOT EXISTS (\n  SELECT 1 FROM InvoiceLine il WHERE il.TrackId = t.TrackId\n)",
+   "columns": [
+    "NeverPurchasedTracks"
+   ],
+   "rows": [
+    [
+     1519
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     1519
+    ]
+   ],
+   "recompute": [
+    [
+     1519
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H19",
+   "question": "Who was the earliest-hired employee, and who is their manager? Show both full names, each as one 'First Last' column (employee first, then manager).",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT e.FirstName || ' ' || e.LastName AS Employee,\n       m.FirstName || ' ' || m.LastName AS Manager\nFROM Employee e\nLEFT JOIN Employee m ON m.EmployeeId = e.ReportsTo\nWHERE e.HireDate = (SELECT MIN(HireDate) FROM Employee)\nORDER BY e.EmployeeId\nLIMIT 200",
+   "columns": [
+    "Employee",
+    "Manager"
+   ],
+   "rows": [
+    [
+     "Jane Peacock",
+     "Nancy Edwards"
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Jane Peacock",
+     "Nancy Edwards"
+    ]
+   ],
+   "recompute": [
+    [
+     "Jane Peacock",
+     "Nancy Edwards"
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "H20",
+   "question": "What was the total 2010 revenue (sum of invoice totals) from customers supported by Jane Peacock?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT ROUND(COALESCE(SUM(i.Total), 0), 2) AS TotalRevenue2010\nFROM Invoice i\nJOIN Customer c ON c.CustomerId = i.CustomerId\nJOIN Employee e ON e.EmployeeId = c.SupportRepId\nWHERE e.FirstName = 'Jane'\n  AND e.LastName = 'Peacock'\n  AND strftime('%Y', i.InvoiceDate) = '2010'",
+   "columns": [
+    "TotalRevenue2010"
+   ],
+   "rows": [
+    [
+     221.92
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     221.92
+    ]
+   ],
+   "recompute": [
+    [
+     221.92
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  }
+ ]
+}

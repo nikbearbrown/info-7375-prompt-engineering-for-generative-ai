@@ -1,0 +1,527 @@
+{
+ "run_id": "20261220-dev-live-v11",
+ "set": "dev",
+ "model": "claude-opus-5-5",
+ "attempts": 3,
+ "prompt_sha256": "1757fe9d57839a24394dd8b889be9528cd1541af2d115a6186f804c9c6e292ce",
+ "created_at": "2026-12-20T21:01:06Z",
+ "expires_at": "2026-12-21T21:01:06Z",
+ "datasets": {
+  "db": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+  "heldout": "a2779c10296ad969aa9923ba2bb78c39eea53fc3312e9d9182b93daf3c58a589",
+  "dev": "624d1fc10f210bacf68b534792d6ba5c90daef5d055ea3dd9fd3a095a219c766"
+ },
+ "summary": {
+  "passed": "10/10",
+  "stops": {
+   "answered": 10
+  },
+  "model_calls": 10,
+  "db_unchanged": true,
+  "own_check_passed_but_graded_FAIL": []
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "question": "How many customers are there?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS CustomerCount FROM Customer",
+   "columns": [
+    "CustomerCount"
+   ],
+   "rows": [
+    [
+     59
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     59
+    ]
+   ],
+   "recompute": [
+    [
+     59
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "Q02",
+   "question": "Which 5 countries have the most customers? Show country and count.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT Country, COUNT(*) AS CustomerCount\nFROM Customer\nGROUP BY Country\nORDER BY CustomerCount DESC, Country\nLIMIT 5",
+   "columns": [
+    "Country",
+    "CustomerCount"
+   ],
+   "rows": [
+    [
+     "USA",
+     13
+    ],
+    [
+     "Canada",
+     8
+    ],
+    [
+     "Brazil",
+     5
+    ],
+    [
+     "France",
+     5
+    ],
+    [
+     "Germany",
+     4
+    ]
+   ],
+   "n_rows": 5,
+   "grade": "PASS",
+   "reason": "rows match in order (tied rows in any order)",
+   "cause": null,
+   "gold_rows": [
+    [
+     "USA",
+     13
+    ],
+    [
+     "Canada",
+     8
+    ],
+    [
+     "Brazil",
+     5
+    ],
+    [
+     "France",
+     5
+    ],
+    [
+     "Germany",
+     4
+    ]
+   ],
+   "recompute": [
+    [
+     "USA",
+     13
+    ],
+    [
+     "Canada",
+     8
+    ],
+    [
+     "Brazil",
+     5
+    ],
+    [
+     "France",
+     5
+    ],
+    [
+     "Germany",
+     4
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": "Brazil and France tie at 5 customers (ranks 3 and 4); either order is correct",
+   "own_check_history": []
+  },
+  {
+   "id": "Q03",
+   "question": "What is total revenue by country? Show the top 3.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT BillingCountry AS Country,\n       ROUND(SUM(Total), 2) AS TotalRevenue\nFROM Invoice\nGROUP BY BillingCountry\nORDER BY TotalRevenue DESC\nLIMIT 3",
+   "columns": [
+    "Country",
+    "TotalRevenue"
+   ],
+   "rows": [
+    [
+     "USA",
+     523.06
+    ],
+    [
+     "Canada",
+     303.96
+    ],
+    [
+     "France",
+     195.1
+    ]
+   ],
+   "n_rows": 3,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "USA",
+     523.06
+    ],
+    [
+     "Canada",
+     303.96
+    ],
+    [
+     "France",
+     195.1
+    ]
+   ],
+   "recompute": [
+    [
+     "USA",
+     523.0600000000003
+    ],
+    [
+     "Canada",
+     303.9599999999999
+    ],
+    [
+     "France",
+     195.09999999999994
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "Q04",
+   "question": "How many distinct customers bought at least one Rock track?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(DISTINCT i.CustomerId) AS RockCustomers\nFROM Invoice i\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nWHERE g.Name = 'Rock'",
+   "columns": [
+    "RockCustomers"
+   ],
+   "rows": [
+    [
+     59
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     59
+    ]
+   ],
+   "recompute": [
+    [
+     59
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "Q05",
+   "question": "Which employee supports the most customers? Show first name, last name, and count.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "WITH rep_counts AS (\n  SELECT e.EmployeeId, e.FirstName, e.LastName, COUNT(c.CustomerId) AS CustomerCount\n  FROM Employee e\n  JOIN Customer c ON c.SupportRepId = e.EmployeeId\n  GROUP BY e.EmployeeId, e.FirstName, e.LastName\n)\nSELECT FirstName, LastName, CustomerCount\nFROM rep_counts\nWHERE CustomerCount = (SELECT MAX(CustomerCount) FROM rep_counts)\nORDER BY LastName, FirstName",
+   "columns": [
+    "FirstName",
+    "LastName",
+    "CustomerCount"
+   ],
+   "rows": [
+    [
+     "Jane",
+     "Peacock",
+     21
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Jane",
+     "Peacock",
+     21
+    ]
+   ],
+   "recompute": [
+    [
+     "Jane",
+     "Peacock",
+     21
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "Q06",
+   "question": "How many tracks are longer than five minutes?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT COUNT(*) AS TrackCount\nFROM Track\nWHERE Milliseconds > 300000",
+   "columns": [
+    "TrackCount"
+   ],
+   "rows": [
+    [
+     1069
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     1069
+    ]
+   ],
+   "recompute": [
+    [
+     1069
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "Q07",
+   "question": "List the genres that have more than 100 tracks.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT g.Name AS Genre, COUNT(t.TrackId) AS TrackCount\nFROM Genre g\nJOIN Track t ON t.GenreId = g.GenreId\nGROUP BY g.GenreId, g.Name\nHAVING COUNT(t.TrackId) > 100\nORDER BY TrackCount DESC\nLIMIT 200",
+   "columns": [
+    "Genre",
+    "TrackCount"
+   ],
+   "rows": [
+    [
+     "Rock",
+     1297
+    ],
+    [
+     "Latin",
+     579
+    ],
+    [
+     "Metal",
+     374
+    ],
+    [
+     "Alternative & Punk",
+     332
+    ],
+    [
+     "Jazz",
+     130
+    ]
+   ],
+   "n_rows": 5,
+   "grade": "PASS",
+   "reason": "rows match (extra column(s) ignored: 1)",
+   "cause": null,
+   "gold_rows": [
+    [
+     "Rock"
+    ],
+    [
+     "Jazz"
+    ],
+    [
+     "Metal"
+    ],
+    [
+     "Alternative & Punk"
+    ],
+    [
+     "Latin"
+    ]
+   ],
+   "recompute": [
+    [
+     "Rock"
+    ],
+    [
+     "Jazz"
+    ],
+    [
+     "Metal"
+    ],
+    [
+     "Alternative & Punk"
+    ],
+    [
+     "Latin"
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "Q08",
+   "question": "What was total revenue in 2013?",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT ROUND(SUM(Total), 2) AS TotalRevenue2013\nFROM Invoice\nWHERE strftime('%Y', InvoiceDate) = '2013'",
+   "columns": [
+    "TotalRevenue2013"
+   ],
+   "rows": [
+    [
+     450.58
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     450.58
+    ]
+   ],
+   "recompute": [
+    [
+     450.58
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "D09",
+   "question": "What is the average invoice total? Round to 2 decimal places.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT ROUND(AVG(Total), 2) AS AverageInvoiceTotal\nFROM Invoice",
+   "columns": [
+    "AverageInvoiceTotal"
+   ],
+   "rows": [
+    [
+     5.65
+    ]
+   ],
+   "n_rows": 1,
+   "grade": "PASS",
+   "reason": "rows match",
+   "cause": null,
+   "gold_rows": [
+    [
+     5.65
+    ]
+   ],
+   "recompute": [
+    [
+     5.651941747572815
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  },
+  {
+   "id": "D10",
+   "question": "Considering only invoices that contain at least one Rock track, what is the total invoice revenue (sum of invoice totals) for each billing country? Show the top 5 countries with their revenue.",
+   "stop": "answered",
+   "attempts": 1,
+   "sql": "SELECT i.BillingCountry,\n       ROUND(SUM(i.Total), 2) AS Revenue\nFROM Invoice i\nWHERE i.InvoiceId IN (\n    SELECT il.InvoiceId\n    FROM InvoiceLine il\n    JOIN Track t ON t.TrackId = il.TrackId\n    JOIN Genre g ON g.GenreId = t.GenreId\n    WHERE g.Name = 'Rock'\n)\nGROUP BY i.BillingCountry\nORDER BY Revenue DESC\nLIMIT 5",
+   "columns": [
+    "BillingCountry",
+    "Revenue"
+   ],
+   "rows": [
+    [
+     "USA",
+     317.94
+    ],
+    [
+     "Canada",
+     212.86
+    ],
+    [
+     "Brazil",
+     150.48
+    ],
+    [
+     "France",
+     147.55
+    ],
+    [
+     "Germany",
+     102.96
+    ]
+   ],
+   "n_rows": 5,
+   "grade": "PASS",
+   "reason": "rows match in order",
+   "cause": null,
+   "gold_rows": [
+    [
+     "USA",
+     317.94
+    ],
+    [
+     "Canada",
+     212.86
+    ],
+    [
+     "Brazil",
+     150.48
+    ],
+    [
+     "France",
+     147.55
+    ],
+    [
+     "Germany",
+     102.96
+    ]
+   ],
+   "recompute": [
+    [
+     "USA",
+     317.9400000000001
+    ],
+    [
+     "Canada",
+     212.85999999999999
+    ],
+    [
+     "Brazil",
+     150.47999999999996
+    ],
+    [
+     "France",
+     147.54999999999998
+    ],
+    [
+     "Germany",
+     102.95999999999998
+    ]
+   ],
+   "recompute_agrees_with_agent": true,
+   "ambiguous": null,
+   "own_check_history": []
+  }
+ ]
+}
