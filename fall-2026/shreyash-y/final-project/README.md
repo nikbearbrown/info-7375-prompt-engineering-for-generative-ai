@@ -91,7 +91,7 @@ The last line must print 3.11 or newer. If it does not, use a newer Python by it
 python3 -m unittest discover -s tests
 ```
 
-Expected: it ends with `OK`. There were 109 tests at the time of writing. Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
+Expected: it ends with `OK`. There were 110 tests at the time of writing. Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
 
 **Run the development set with scripted agents:**
 

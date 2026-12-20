@@ -1,0 +1,23 @@
+{
+ "task": "Send Jordan (jordan@harborpine.example) a meeting reminder after my approval.",
+ "model_source": "live",
+ "started_unix": 1797732363.031233,
+ "max_steps": 20,
+ "max_seconds": 600,
+ "exit": "model_error",
+ "steps": 1,
+ "final": null,
+ "detail": "claude -p failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs. Programs started in a Claude app session can't use the app's sign-in, but subagents can",
+ "ended_unix": 1797732363.558748,
+ "transcript": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "Send Jordan (jordan@harborpine.example) a meeting reminder after my approval."
+    }
+   ]
+  }
+ ]
+}

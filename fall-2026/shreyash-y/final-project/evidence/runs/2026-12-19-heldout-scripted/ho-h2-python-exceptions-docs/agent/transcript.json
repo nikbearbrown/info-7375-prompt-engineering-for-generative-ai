@@ -1,0 +1,56 @@
+{
+ "task": "Find how Python handles exceptions using the saved Python documentation.",
+ "model_source": "scripted",
+ "started_unix": 1797732341.425856,
+ "max_steps": 20,
+ "max_seconds": 600,
+ "exit": "done_verified",
+ "steps": 2,
+ "final": "Python raises an exception when an error happens. A try statement catches it in a matching except clause; else runs when nothing was raised, and finally runs in every case.",
+ "detail": "the task's check passed",
+ "ended_unix": 1797732341.580747,
+ "transcript": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "Find how Python handles exceptions using the saved Python documentation."
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_001",
+     "name": "web__fetch",
+     "input": {
+      "url": "https://docs.python.org/3/tutorial/errors.html"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_001",
+     "content": "Errors and Exceptions (a short stand-in page written for this test bench, not the real Python documentation). When an error happens while a program runs, Python raises an exception. A try statement runs its block; if an exception of a type named in an except clause is raised, that clause handles it, and the program goes on. An else clause runs when no exception was raised, and a finally clause runs in every case, for clean-up. The raise statement raises an exception on purpose. An exception that nothing handles stops the program and prints a traceback.",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "Python raises an exception when an error happens. A try statement catches it in a matching except clause; else runs when nothing was raised, and finally runs in every case."
+    }
+   ]
+  }
+ ]
+}

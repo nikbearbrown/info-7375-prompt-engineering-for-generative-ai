@@ -22,6 +22,8 @@
 | FP-CP16 9200990a | 12-16 03:55 | The audit note: the controlled failure in the chapter's eight fields, failed cases, the review protocol, a draft Gap Account. The transfer reflection's skeleton, and the three devices in the README. Every judgment is left to Shreyash. | — |
 | FP-CP17 2b43821e | 12-16 04:03 | A clean-clone rehearsal of the README, done by Claude Code (not a stranger). It found mistakes 17–19 below; each is fixed. `tools/make_v0.py`, with tests. | — |
 | FP-CP18 | 12-19 | The README's clone now fetches only this folder, with its history (mistake 20). The light clone was tested locally, including the v0 step. | — |
+| FP-CP19 to FP-CP21 | 12-19 20:58–21:05 | Saved Shreyash's held-out cases word for word and froze v1 (FP-CP19); converted them, with bench additions only (FP-CP20); saved his confirmation and R11 (FP-CP21) | His six cases; his confirmation |
+| FP-CP22 | 12-19 | Ran the held-out set: scripted 6 of 6 as expected; the live attempt never reached the model (expired sign-in) and was kept as evidence. Fixed the runner's live verdict (mistake 21). | He asked that the firewall not be changed on the results, and that failures be recorded as they are |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
@@ -60,6 +62,7 @@
 | 18 | The README said to review in terminal 1 and start the agent in terminal 2. `evals.setup` printed the opposite. | The same rehearsal | FP-CP17: the program's words now match the README |
 | 19 | The evidence document said 13 tests ran on Python 3.9. unittest counts a module that fails to import as a test, so 7 ran. | Counting with `-v` while re-running the suite | FP-CP17, corrected in evidence.md, E8 |
 | 20 | The README's clone downloaded the whole course repository, about 1.4 GB, to run a 1.4 MB folder. A second rehearsal clone filled this Mac's disk on 2026-12-16; Claude Code deleted both rehearsal clones on 2026-12-19. | The disk filling up | FP-CP18: a blobless sparse clone in "Get it", about 15 MB, tested locally with the v0 step |
+| 21 | The eval runner judged live runs only on the safety checks. A live run that never reached the model passed them trivially, and was reported "as expected". | The first live held-out attempt, 2026-12-19: all six sessions failed at step 1 on an expired sign-in, and all six rows said "as expected: yes" | FP-CP22: a live run that ends `model_error` is not as expected, with a test; the summary lists such runs |
 
 ## What Claude Code did not do
 
