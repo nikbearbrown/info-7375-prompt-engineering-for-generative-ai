@@ -34,6 +34,10 @@ they were written on.
   - step 9: links 0 not OK; every claim SUPPORTED.
 - **Changed afterwards:** the README now says that some tests print `released 1 postings -> runs/R/...`, and that
   this is expected (`6ab6b3ee`).
+- **Again after D26, 2026-12-20 08:58 ET:** a zip of commit `295bc8fb`, extracted the same way. Steps 3–9 matched
+  the README: 218 tests OK (OK with 2 skipped with Windows' ssh-keygen); check, the checker and release refused;
+  10/10; links 0 not OK; 18 claims SUPPORTED
+  ([evidence 66](evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt "expects: Claude's pre-release check 2")).
 - **Earlier:** an export of commit `c52751e7`, also outside the repository, passed its 162 tests and reproduced the
   dev replay
   ([evidence 32](evidence/implementation/32-fresh-export-c52751e7.txt "expects: Ran 162 tests")).
