@@ -53,7 +53,8 @@ def build(spec, dest_parent, now=None, store=None):
         os.utime(path, (mtime, mtime), follow_symlinks=False)
     os.utime(ws / MARKER, (now, now))
     if store is not None:
-        store.register_workspace(wid, str(ws), spec["name"], marker["spec_sha256"], now)
+        store.register_workspace(wid, str(ws), spec["name"], marker["spec_sha256"], now,
+                                 protected=marker["protected"])
     return ws
 
 

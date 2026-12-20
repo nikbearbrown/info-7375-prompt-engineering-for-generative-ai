@@ -1,6 +1,7 @@
 """The oracle that turns a case contract into a file list from the fixture spec, without touching the filesystem.
 Written 2026-12-17 before the implementation."""
 import unittest
+from pathlib import Path
 
 
 class Oracle(unittest.TestCase):
@@ -22,7 +23,7 @@ class Oracle(unittest.TestCase):
 
     def test_oracle_does_not_import_snapshot(self):
         import dryrun.oracle as o
-        self.assertNotIn("snapshot", open(o.__file__).read())
+        self.assertNotIn("snapshot", Path(o.__file__).read_text())
 
 
 if __name__ == "__main__":

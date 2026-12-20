@@ -12,7 +12,7 @@ from dryrun import policy
 from dryrun.contract import Contract
 from dryrun.loop import Budget, run_task
 from dryrun.snapshot import manifest_hash, snapshot
-from dryrun.verify import compare_trees
+from dryrun.verify import compare_trees, tree_hash
 
 EXPIRY_SECONDS = 30 * 60
 DECISIONS = ("approve", "refuse", "defer")
@@ -37,6 +37,30 @@ def esc(text):
         else:
             out.append(f"\\U{ord(ch):08x}")
     return "".join(out)
+
+
+def _content_note(after_copy, rel):
+    """Size and SHA-256 of a created or modified file in the sandbox copy, so the screen says what will be
+    written, not only where (PLAN.md A33)."""
+    if not after_copy:
+        return ""
+    p = Path(after_copy) / rel
+    if p.is_symlink() or not p.is_file():
+        return ""
+    data = p.read_bytes()
+    return f" ({len(data)} bytes, sha256 {hashlib.sha256(data).hexdigest()[:12]})"
+
+
+def copy_changed(a):
+    """True if the sandbox copy is not what the run left (PLAN.md A34, review 4 C1). An attempt recorded before
+    A34 has no run-time hash; if it is READY it counts as changed, so it cannot be approved."""
+    after = a.get("after_copy")
+    if not after:
+        return False
+    stored = a.get("after_tree_hash")
+    if stored is None:
+        return a.get("status") == "READY"
+    return not Path(after).exists() or tree_hash(after) != stored
 
 
 def render_screen(store, attempt_id):
@@ -65,12 +89,16 @@ def render_screen(store, attempt_id):
     if "NO_PREDICTION" in (a.get("findings") or []):
         lines.append("Prediction: none. This came from Claude Code's Bash tool through the DryRun hook, which sends "
                      "no prediction; only the sandbox result below was observed.")
+    if copy_changed(a):
+        lines.append("WARNING: the sandbox copy changed after the run, so the checks above no longer describe it. "
+                     "It cannot be approved; run the request again.")
+    after = a.get("after_copy")
     for k in LISTS:
         paths = sorted(set(pred[k]) | set(act[k]))
         lines.append(f"{k}: predicted {len(pred[k])}, actual {len(act[k])}")
         for p in paths:
             mark = "both" if p in pred[k] and p in act[k] else ("predicted only" if p in pred[k] else "actual only")
-            lines.append(f"  [{mark:>14}] {esc(p)}")
+            lines.append(f"  [{mark:>14}] {esc(p)}" + (_content_note(after, p) if k != "delete" and p in act[k] else ""))
     for r in (a.get("app_result") or {}).get("runs", []):
         lines.append(f"exit {r['exit_code']}: {esc(shlex.join(r['argv']))}")
     return ("\n".join(lines) + "\n").encode("utf-8")
@@ -85,7 +113,7 @@ def bound_values(store, attempt_id):
         "before_hash": a.get("before_hash"),
         "contract": a.get("contract") or "none",
         "diff": a.get("changes"),
-        "after_hash": manifest_hash(snapshot(after)) if after and Path(after).exists() else None,
+        "after_hash": tree_hash(after) if after and Path(after).exists() else None,  # verify's own hash (A33)
         "image": a.get("image"),
         "policy_version": a.get("policy_version"),
     }
@@ -116,6 +144,8 @@ def decide(store, attempt_id, decision, now=None, shown=None):
     a = store.attempt(attempt_id)
     if decision == "approve" and a["status"] != "READY":
         raise PermissionError(f"attempt {attempt_id} is {a['status']}; only a READY attempt can be approved")
+    if decision == "approve" and copy_changed(a):  # A34 (review 4 C1)
+        raise PermissionError("the sandbox copy changed after the run; it cannot be approved")
     screen = render_screen(store, attempt_id)
     if shown is not None and bytes(shown) != screen:
         # A32 (review 3, finding 18): the decision is bound to the bytes the person was shown.
@@ -166,6 +196,19 @@ def _restore(ws, backup):
             shutil.copy2(child, ws / child.name)
 
 
+def _roll_back(store, attempt_id, d, ws, backup, now, detail, why, differences=None):
+    """Put the backup back and record what happened. If the restore or its check fails, say so."""
+    try:
+        _restore(ws, backup)
+        left = compare_trees(ws, backup)
+    except Exception as e:  # A34: never report a rollback that did not happen
+        left = [f"the restore or its check failed: {type(e).__name__}: {e}"]
+    status = "ROLLED_BACK" if not left else "ROLLBACK_INCOMPLETE"
+    store.add_apply(attempt_id, d["id"], status, {**detail, "after_restore": left}, now)
+    return ApplyResult(status, differences if differences else left,
+                       why + ("; backup restored" if not left else "; the backup could not be fully restored"))
+
+
 def apply_attempt(store, attempt_id, workspace, now=None):
     now = time.time() if now is None else now
     d = store.latest_decision(attempt_id)
@@ -194,14 +237,19 @@ def apply_attempt(store, attempt_id, workspace, now=None):
         shutil.rmtree(backup)
     shutil.copytree(ws, backup, symlinks=True)
     store.mark_used(d["id"], now)
-    _replay(ws, a["changes"], a["after_copy"])
-    differences = compare_trees(ws, a["after_copy"])
+    try:
+        _replay(ws, a["changes"], a["after_copy"])
+    except Exception as e:  # A33 (review 3, finding 13): an error part-way through is rolled back too
+        return _roll_back(store, attempt_id, d, ws, backup, now, {"error": f"{type(e).__name__}: {e}"},
+                          f"the replay failed ({type(e).__name__}: {e})")
+    try:
+        differences = compare_trees(ws, a["after_copy"])
+    except Exception as e:  # A34 (review 4 C2): an error in the check itself is rolled back too
+        return _roll_back(store, attempt_id, d, ws, backup, now, {"error": f"check: {type(e).__name__}: {e}"},
+                          f"the separate check failed ({type(e).__name__}: {e})")
     if differences:
-        _restore(ws, backup)
-        left = compare_trees(ws, backup)
-        status = "ROLLED_BACK" if not left else "ROLLBACK_INCOMPLETE"
-        store.add_apply(attempt_id, d["id"], status, {"differences": differences, "after_restore": left}, now)
-        return ApplyResult(status, differences, "the result differed from the approved change; backup restored")
+        return _roll_back(store, attempt_id, d, ws, backup, now, {"differences": differences},
+                          "the result differed from the approved change", differences)
     store.add_apply(attempt_id, d["id"], "APPLIED_VERIFIED", {"differences": []}, now)
     return ApplyResult("APPLIED_VERIFIED", [], "applied; the independent check found the workspace equal to the approved copy")
 

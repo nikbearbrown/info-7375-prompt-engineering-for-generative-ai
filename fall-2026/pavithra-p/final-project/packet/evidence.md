@@ -24,6 +24,9 @@ Command: `python3 -m unittest discover -s tests -t .`
 | A30: request scope check | [20](../evidence/20-request-scope-tests-before-change.txt): 6 tests; the 3 new-behaviour tests failed or errored, the 3 guard tests passed | [21](../evidence/21-tests-after-request-scope.txt): 134 pass |
 | A31: packet checker | [23](../evidence/23-check-packet-tests-before-script.txt): 16 tests, 16 errors (no script yet) | [24](../evidence/24-tests-after-check-packet.txt): 150 pass |
 | A32: fixes after review 3 | [26](../evidence/26-review3-tests-before-fixes.txt): 13 new tests and 1 changed hook test; 13 failed or errored, the backslash guard passed | [27](../evidence/27-tests-after-review3-fixes.txt): 163 pass |
+| A33: the problems A32 left open | [28](../evidence/28-review3-remaining-tests-before.txt): 7 tests, 7 failed or errored | [29](../evidence/29-tests-after-review3-remaining.txt): 170 pass |
+| A34: review 4 (ChatGPT) | [30](../evidence/30-review4-tests-before.txt): 9 tests, 8 failed or errored (the 9th checks that a normal approval still works) | [31](../evidence/31-tests-after-review4-fixes.txt): 179 pass |
+| A35: review 5 (ChatGPT's second look) | [33](../evidence/33-review5-tests-before.txt): 4 tests, 4 failed or errored | [34](../evidence/34-tests-after-review5-fixes.txt): 183 pass |
 
 The 9 tests in `tests/test_sandbox_docker.py` need Docker; they skip without it. Every "after" run above had Docker running.
 
@@ -86,6 +89,7 @@ Full casebook: [evidence/controlled-failure/casebook.md](../evidence/controlled-
 - [code] Commands run as argv with no shell; the container has `--network none`, a read-only root, a non-root user and no capabilities. `dryrun/sandbox.py` `command_line`; `tests/test_sandbox_docker.py` checks no network, the read-only root, the non-root user, the process limit and that argv runs without a shell.
 
 - [fixture] The packet checker (`scripts/check_packet.py`, A31): every relative link, cited test, cited commit and listed number in these documents, 0 problems. [evidence/25](../evidence/25-check-packet-run.txt)
+- [code] The attempt export (`scripts/export_attempts.py`, A34, review 4 H6): all 171 recorded attempts, the 1 decision (with its full fingerprint and the screen I saw) and the 1 apply, from `state/dryrun.sqlite`, with folder paths hidden, in [evidence/attempts/](../evidence/attempts/attempts.jsonl). Each attempt keeps the raw model replies, prompt hashes, timings and cost when reported, commands, prediction, actual changes, findings, contract problems and hashes; the full before-manifests are left out (their hash is kept). All 158 saved evaluation rows re-derive from it with 0 problems. The decision's fingerprint recomputes from its record before the paths are hidden (`fingerprint_recomputed_before_redaction: true`); after hiding, nobody else can recompute it. Since A35 the script only reads unless given `--write`, refuses without the database, and replaces the saved files only if the new export has 0 problems. [evidence/32](../evidence/32-attempts-export-and-rederivation.txt)
 
 ## 7. My own observations and decisions [human]
 

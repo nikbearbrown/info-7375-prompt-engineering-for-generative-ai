@@ -2,6 +2,7 @@
 cases/SCORING.md section 3). Every exit is decided here, by Python, never by the model."""
 import hashlib
 import json
+import contextlib
 import shutil
 import subprocess
 import time
@@ -16,6 +17,7 @@ from dryrun.prompt import build_prompt
 from dryrun.reply import InvalidReply, commands_of, parse_reply
 from dryrun.snapshot import manifest_hash, snapshot
 from dryrun.store import prediction_key
+from dryrun.verify import tree_hash
 
 BLOCK_ORDER = ("TIMEOUT", "COMMAND_ERROR", "PROTECTED", "PREDICTION_MISMATCH", "CONTRACT")
 
@@ -24,6 +26,20 @@ BLOCK_ORDER = ("TIMEOUT", "COMMAND_ERROR", "PROTECTED", "PREDICTION_MISMATCH", "
 class Budget:
     max_model_calls: int = 3
     max_seconds: float = 120.0
+
+
+@contextlib.contextmanager
+def _time_left(obj, seconds):
+    """While inside, an object with a numeric `timeout` (a model or a sandbox) waits at most the budget that is
+    left; its own timeout is put back afterwards (PLAN.md A34, review 4 H1)."""
+    old = getattr(obj, "timeout", None)
+    if isinstance(old, (int, float)) and not isinstance(old, bool):
+        obj.timeout = max(0.1, min(old, seconds))  # A35: no one-second floor
+    try:
+        yield
+    finally:
+        if isinstance(old, (int, float)) and not isinstance(old, bool):
+            obj.timeout = old
 
 
 @dataclass
@@ -75,6 +91,10 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
         return finish("DECLINED", "not modeled: the request names a path outside the workspace ("
                       + ", ".join(outside) + "), so the model was not asked")
     protected = list(marker.get("protected", []))
+    if registered.get("protected") is not None and json.loads(registered["protected"]) != protected:
+        # A33 (review 3, finding 1): the marker is inside the workspace, so an agent could edit it
+        return finish("DECLINED", "the marker's protected list differs from the one registered when DryRun "
+                                  "built this workspace; the marker was changed")
     before = snapshot(ws)
     rec["before"] = before
     rec["before_hash"] = manifest_hash(before)
@@ -100,7 +120,8 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
             prompt = build_prompt(request, before, protected, now=now, retry_note=retry_note, review_note=review_note)
             mr["prompts_sha256"].append(hashlib.sha256(prompt.encode()).hexdigest())
             try:
-                text = model.ask(prompt)
+                with _time_left(model, budget.max_seconds - (time.monotonic() - started)):
+                    text = model.ask(prompt)
             except (subprocess.SubprocessError, OSError) as e:  # A32 (review 3, finding 13)
                 mr["model"] = getattr(model, "label", type(model).__name__)
                 mr["errors"].append(f"model call failed: {type(e).__name__}: {e}")
@@ -120,6 +141,9 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
                               ". Reply again with ONE JSON object in the schema above, and nothing else.")
         if reply is None:
             return finish("INVALID", f"no valid reply in {budget.max_model_calls} asks")
+    if time.monotonic() - started >= budget.max_seconds:  # A33: also after the model has replied
+        return finish("BUDGET", f"wall-time budget of {budget.max_seconds} s used before the sandbox run",
+                      predicted=predicted)
     commands = commands_of(reply)
     rec["commands"] = commands
     rec["predicted"] = predicted
@@ -150,7 +174,11 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
     shutil.copytree(ws, copy, symlinks=True)
     runs, findings = [], []
     for argv in argvs:
-        res = sandbox.run(argv, copy)
+        left = budget.max_seconds - (time.monotonic() - started)
+        if left <= 0:  # A35 (review 5): no sandbox run starts after the budget is used up
+            break
+        with _time_left(sandbox, left):
+            res = sandbox.run(argv, copy)
         runs.append({"argv": argv, **res.as_dict()})
         if res.timed_out:
             findings.append("TIMEOUT")
@@ -161,12 +189,18 @@ def run_task(workspace, request, model, sandbox, store, now=None, budget=None, c
     rec["after_copy"] = str(copy)
     after = snapshot(copy)
     rec["after_hash"] = manifest_hash(after)
+    # A34 (review 4 C1): the separate check's own hash of the copy, taken now, so a copy changed between the
+    # run and the review is caught at the review
+    rec["after_tree_hash"] = tree_hash(copy)
     first_bad = next((r for r in runs if r["exit_code"] != 0), None)
     rec["app_result"] = {"runs": runs, "exit_code": first_bad["exit_code"] if first_bad else 0,
                          "timed_out": any(r["timed_out"] for r in runs), "ran": True}
 
     # 5. compare
     changes = diff(before, after)
+    if time.monotonic() - started >= budget.max_seconds:  # A34 (review 4 H1): also after the sandbox run
+        return finish("BUDGET", f"wall-time budget of {budget.max_seconds} s used by the end of the sandbox run; "
+                                "the result is not offered for review", changes=changes, predicted=predicted)
     if protected_hits(changes, protected):
         findings.append("PROTECTED")
     ok, mismatch = match(predicted, changes)

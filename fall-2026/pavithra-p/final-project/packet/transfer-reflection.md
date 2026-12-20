@@ -1,18 +1,18 @@
 # transfer-reflection
 
-The three sections below are mine. Claude Code set up the headings and the facts to look at on 2026-12-18; the answers are empty until I write them.
+The three answers below are mine, written 2026-12-19 after the strict review. Claude Code set up the headings and the facts to look at on 2026-12-18.
 
 ## What I will hand to an agent more readily
 
-> (mine)
+I would delegate repetitive file comparisons and test execution because the results can be independently checked.
 
 ## What I will keep practicing myself
 
-> (mine)
+I want to keep improving my ability to understand shell commands and judge whether their effects actually match my intentions.
 
 ## My decision: ship, narrow, defer, or stop
 
-> (mine: the decision, and my reasons)
+Narrow: I would use DryRun only on synthetic folders with mandatory human review. Since incorrect commands reached the approval gate without a contract, I cannot rely on DryRun alone to protect real files.
 
 ### Facts to weigh (from the evidence, not a recommendation)
 

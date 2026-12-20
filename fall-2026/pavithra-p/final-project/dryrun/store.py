@@ -32,12 +32,22 @@ class Store:
         self.db = sqlite3.connect(str(self.path))
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        cols = [r["name"] for r in self.db.execute("PRAGMA table_info(workspaces)")]
+        if "protected" not in cols:  # A33: the protected list is kept here, not only in the marker
+            self.db.execute("ALTER TABLE workspaces ADD COLUMN protected TEXT")
         self.db.commit()
 
     # workspaces
-    def register_workspace(self, wid, path, fixture, spec_sha256, built_at):
-        self.db.execute("INSERT INTO workspaces VALUES (?,?,?,?,?)", (wid, path, fixture, spec_sha256, built_at))
+    def register_workspace(self, wid, path, fixture, spec_sha256, built_at, protected=None):
+        self.db.execute("INSERT INTO workspaces (id, path, fixture, spec_sha256, built_at, protected) "
+                        "VALUES (?,?,?,?,?,?)", (wid, path, fixture, spec_sha256, built_at,
+                                                 None if protected is None else json.dumps(list(protected))))
         self.db.commit()
+
+    def workspace_at(self, path):
+        """The workspace registered at this folder, found by path, not by the marker (PLAN.md A34)."""
+        row = self.db.execute("SELECT * FROM workspaces WHERE path=?", (str(path),)).fetchone()
+        return dict(row) if row else None
 
     def workspace(self, wid):
         row = self.db.execute("SELECT * FROM workspaces WHERE id=?", (wid,)).fetchone()

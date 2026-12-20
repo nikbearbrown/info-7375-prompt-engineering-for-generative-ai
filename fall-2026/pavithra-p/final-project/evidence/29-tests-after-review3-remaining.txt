@@ -1,0 +1,386 @@
+# Full test run after the A33 fixes. 2026-12-19 18:00 EST, on top of commit 417a31d6, Docker running.
+# Command: python3 -m unittest discover -s tests -t .
+
+<project>/tests/test_policy.py:78: SyntaxWarning: invalid escape sequence '\;'
+  "find logs -name '*.log' -exec sh -c 'rm \"$0\"' {} \;": "flag",
+.............................<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497f10>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064963e0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496c50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495300>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497880>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064964d0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495b70>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496f20>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497010>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497790>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496980>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064954e0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064972e0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+model-call cap for this run: 30
+............../Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497010>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496f20>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495b70>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064954e0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495300>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496c50>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c130>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c310>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c5e0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c6d0>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657cf40>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d030>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d120>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................../Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496c50>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495300>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064954e0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495b70>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496f20>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497010>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657cf40>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d120>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d030>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c5e0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c6d0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c310>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c130>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d990>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657df30>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657da80>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657ec50>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657ed40>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657ee30>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657ef20>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106646f20>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..........................<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657ef20>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657ed40>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d990>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c130>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c6d0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c310>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c5e0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d030>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d120>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657cf40>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497010>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496f20>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064954e0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10632db70>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495b70>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495300>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496c50>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106646f20>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066471f0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066472e0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066474c0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066476a0>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1069d8040>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1069d8130>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/prompt.py:32: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10632dd50>
+  row["age_hours"] = round((now - e["mtime"]) / 3600, 1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................<project>/tests/test_oracle.py:25: ResourceWarning: unclosed file <_io.TextIOWrapper name='<project>/dryrun/oracle.py' mode='r' encoding='utf-8'>
+  self.assertNotIn("snapshot", open(o.__file__).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........................<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066476a0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066474c0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066472e0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1066471f0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106646f20>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10632dd50>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10632db70>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496c50>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495300>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106495b70>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1064954e0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496f20>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106497010>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657cf40>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d120>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d030>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c5e0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c310>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c6d0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c130>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d990>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a40220>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a40310>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a40400>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a404f0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a405e0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a406d0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<project>/dryrun/snapshot.py:12: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a407c0>
+  for block in iter(lambda: f.read(65536), b""):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1061e9990>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d6c0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106647010>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10632df30>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a408b0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657d990>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c130>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c6d0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10657c5e0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106496c50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10632db70>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................../Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a40310>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a41210>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a41c60>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a425c0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107038400>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1070384f0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107039c60>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107039f30>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a020>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a200>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a2f0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a3e0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a4d0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a5c0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a6b0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a7a0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703a980>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703ab60>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703aa70>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10703ad40>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........<project>/tests/test_verify.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='<project>/dryrun/verify.py' mode='r' encoding='utf-8'>
+  src = open(v.__file__).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 170 tests in 11.225s
+
+OK

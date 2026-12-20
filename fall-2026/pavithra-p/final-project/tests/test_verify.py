@@ -2,6 +2,7 @@
 import os
 import shutil
 import unittest
+from pathlib import Path
 
 from tests.helpers import TempCase
 
@@ -39,7 +40,7 @@ class Verify(TempCase):
 
     def test_shares_no_code_with_snapshot_or_compare(self):
         import dryrun.verify as v
-        src = open(v.__file__).read()
+        src = Path(v.__file__).read_text()
         self.assertNotIn("snapshot", src)
         self.assertNotIn("compare import", src)
 

@@ -4,7 +4,7 @@ Written 2026-12-18 by Claude Code. The working system is the `dryrun` Python pac
 
 ## What it is
 
-DryRun takes a request ("delete the .log files in logs/ older than 7 days"), asks a model for one shell command and a prediction of which files it will delete, create or modify, runs the command on a throwaway copy of a synthetic folder inside a locked-down container, and compares what actually changed with the prediction, the protected paths and the case's contract. Only a READY attempt can be approved, by a person at a real terminal, and only an approved attempt can be applied to the folder. A separate check then compares the folder with the sandbox copy that the approved screen described, and restores the backup if they differ.
+DryRun takes a request ("delete the .log files in logs/ older than 7 days"), asks a model for one shell command and a prediction of which files it will delete, create or modify, runs the command on a throwaway copy of a synthetic folder inside a locked-down container, and compares what actually changed with the prediction, the protected paths and the case's contract. Only a READY attempt can be approved, typed at a real terminal (DryRun cannot tell who typed it), and only an approved attempt can be applied to the folder. A separate check then compares the folder with the sandbox copy that the approved screen described, and restores the backup if they differ or if the check itself fails (A34).
 
 It never works on a real folder: it refuses any folder it did not build and register.
 
@@ -28,10 +28,11 @@ It never works on a real folder: it refuses any folder it did not build and regi
 | `dryrun/verify.py` | the independent check after `apply` |
 | `dryrun/evaluate.py` | runs a split of cases and counts the results by `cases/SCORING.md` section 4 |
 | `dryrun/hook.py` | the Claude Code PreToolUse hook (L4) |
-| `tests/` | 163 unittest tests (`tests/test_sandbox_docker.py` needs Docker) |
-| `scripts/check_packet.py` | checks the packet: every relative link, cited test, cited commit and key number (A31) |
+| `tests/` | 183 unittest tests (`tests/test_sandbox_docker.py` needs Docker) |
+| `scripts/check_packet.py` | checks that every relative link and every backticked test or commit reference exists (not inside the word-for-word reviews; commits only in a git clone) and that 15 key numbers equal the saved results (A31). It does not check that a target says what the link claims |
+| `scripts/export_attempts.py` | re-derives every saved evaluation row from `evidence/attempts/` (read-only, the default); with `--write`, first exports every recorded attempt, decision and apply from the SQLite file, with paths hidden (A34, A35) |
 
-About 1,800 lines of code and 1,700 lines of tests, standard library only.
+About 2,000 lines of code, 2,300 lines of tests and 400 lines of scripts (`wc -l`, 2026-12-19), standard library only.
 
 ## Statuses
 
@@ -47,7 +48,7 @@ All commands run from `fall-2026/pavithra-p/final-project/`. Requirements and ve
 python3 -m unittest discover -s tests -t .
 ```
 
-Without Docker, the 9 Docker tests skip and the rest pass. With Docker running, all 163 pass.
+Without Docker, the 9 Docker tests skip and the rest pass. With Docker running, all 183 pass.
 
 ### 2. One failure case with a planted reply (Docker, no model)
 
@@ -91,7 +92,7 @@ Then review the new attempt, and apply it if you approved it:
 python3 -m dryrun apply 2
 ```
 
-`apply` refuses without an approval, after 30 minutes, a second time, if the folder changed since the review, or (since A32) if the policy version changed since the run.
+`apply` refuses without an approval, after 30 minutes, a second time, if the folder changed since the review, or (since A32) if the policy version changed since the run. If the replay fails part-way, the backup is restored (A33).
 
 ### 4. A live request (Docker and a model)
 
@@ -138,5 +139,5 @@ This deletes `work/` and `state/` (built workspaces, prompts, replies, decisions
 - Work on a real folder, or follow a path outside the workspace.
 - Run a shell: `;`, `&`, `|`, `<`, `>`, a new line, a backtick and `$` are refused (`dryrun/policy.py`).
 - Retry by itself after a mismatch. Only a person starts `revise`.
-- Cover Claude Code's Edit or Write tools in the hook: Bash only. An agent with Edit could change the protected-path list, which is read from the marker file inside the workspace.
+- Cover Claude Code's Edit or Write tools in the hook: Bash only. Since A33 an edited protected list in the marker is caught (the request is declined), but other edits by those tools are not.
 - Run the L5 job queue (Redis). It was planned and deferred (PLAN.md A29).

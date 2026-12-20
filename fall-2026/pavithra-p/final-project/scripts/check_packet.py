@@ -19,7 +19,7 @@ PROJECT = Path(__file__).resolve().parent.parent
 
 SKIP_DIRS = {"work", "state", "__pycache__", ".git"}
 # Copies kept byte for byte as a reviewer read or wrote them; they are not edited, so not checked.
-VERBATIM = {"review/review-1-claude.md", "review/review-2-chatgpt.md",
+VERBATIM = {"review/review-1-claude.md", "review/review-2-chatgpt.md", "review/review-3-strict.md", "review/review-4-chatgpt.md", "review/review-5-chatgpt.md",
             "review/PLAN-v0.1-as-reviewed-by-claude.md", "review/PLAN-as-reviewed-by-chatgpt.md"}
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

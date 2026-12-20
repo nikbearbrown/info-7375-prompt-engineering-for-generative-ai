@@ -251,3 +251,42 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
   - The baseline is still read from the same run (finding 8); the documents now say so.
   - Not fixed from finding 13: a crash after the held-out run folder is made still uses up the one-time lock, and an error inside the replay after the approval is marked used is not rolled back.
   - The protected-path list is still read from the marker file inside the workspace, which an agent with Edit could change (finding 1, smaller point).
+
+**A33 (2026-12-19, the review 3 code problems A32 left open).**
+- **Why.** After A32 I asked for every remaining code fix from review 3 to be made before the sign-off. Seven were still open in findings 1, 7, 13 and 18.
+- **Tests first.** `tests/test_review3_remaining.py`, 7 tests, written before the changes. All 7 failed or errored for the reason each names (`evidence/28-review3-remaining-tests-before.txt`).
+- **Changes.**
+  - Finding 1 (smaller point), `dryrun/store.py`, `dryrun/fixture.py`, `dryrun/loop.py`: the protected list is kept in the store when DryRun builds a workspace. If the marker's list differs, the request is DECLINED before the model is asked. Workspaces registered before A33 have no stored list and still use the marker.
+  - Finding 7, `dryrun/verify.py` `tree_hash` and `dryrun/gate.py`: the approval binds the sandbox after-copy with the verifier's own hash, not `snapshot.manifest_hash`. A planted bug in the snapshot hash no longer hides a changed after-copy.
+  - Finding 13, `dryrun/gate.py`: an error part-way through the replay restores the backup (ROLLED_BACK) instead of leaving a half-applied folder.
+  - Finding 13, `dryrun/loop.py`: the wall-time budget is also checked after the model replies, before the sandbox run.
+  - Finding 13, `dryrun/evaluate.py`: the per-run cap on model calls promised in section 3 is built and printed before the run (default 3 per attempt); the run stops when it is reached and says so in `results.json`. A crash saves the rows so far and the error, so a held-out run's one try is not lost without a record.
+  - Finding 18, `dryrun/gate.py`: the review screen shows the size and SHA-256 of each created or modified file, not only its path.
+- **After.** All 170 tests pass (`evidence/29-tests-after-review3-remaining.txt`). The existing test `test_verify.py::Verify::test_shares_no_code_with_snapshot_or_compare` failed once on a docstring of the new function that named the snapshot module; the wording was changed.
+- **Also.** `evidence/00`, `03` and `06` still had my full home path in them, saved before I started redacting. The paths are now `<project>` and `<home>`, with a dated first line saying so; nothing else in those files changed.
+- **Not changed.** File times are still ignored by the verifier. The baseline is still read from the same run. A person's decision still has no approver field. No evaluation was re-run.
+
+**A34 (2026-12-19, review 4 by ChatGPT).**
+- **Why.** I gave ChatGPT a zip of the folder after A33 and a strict-TA prompt (review/review-4-chatgpt.md, saved as pasted). It ran the tests and probed the code with fakes, and found six code problems that the tests had not covered. Claude Code checked each one against the code before changing anything; all six were real.
+- **Tests first.** `tests/test_review4_fixes.py`, 9 tests, written before the changes. 8 failed or errored for the reason each names; the 9th checks that a normal approval still works (`evidence/30-review4-tests-before.txt`).
+- **Changes.**
+  - C1, `dryrun/loop.py` and `dryrun/gate.py`: the separate check's hash of the sandbox copy is taken when the run ends. If the copy differs at the review, the screen says so and approve is refused. Before this, a copy changed between the run and the review kept its "contract matched" line and could be approved and applied. A READY attempt recorded before A34 has no such hash and cannot be approved.
+  - C2, `dryrun/gate.py`: an error raised by the separate check itself, after the replay, restores the backup (ROLLED_BACK). A failed restore is reported as ROLLBACK_INCOMPLETE, never as a rollback.
+  - H1, `dryrun/loop.py`: the wall-time budget is also checked after the sandbox run (BUDGET instead of READY), and a model call or a sandbox run waits at most the time left in the budget; its own timeout is put back afterwards. Before this, the Ollama call could wait 180 s against a 120 s budget.
+  - H2, `dryrun/evaluate.py`: each attempt in an evaluation gets at most the model calls the cap has left, so the cap holds call by call, not only between attempts.
+  - H3, `dryrun/evaluate.py`: a CONTRACT finding makes the effect "differs from contract", because the contract check also compares content. No saved row had a CONTRACT finding with "equals contract", so no saved count changes.
+  - H5, `dryrun/store.py` and `dryrun/hook.py`: the hook also finds a registered folder by its path, so removing the marker blocks the command instead of letting it through.
+  - H6, `scripts/export_attempts.py`: exports every recorded attempt, decision and apply to `evidence/attempts/` with folder paths hidden, and re-derives every saved evaluation row from it: 158 rows, 0 problems (`evidence/32-attempts-export-and-rederivation.txt`).
+  - Tests only: an invalid escape in `tests/test_policy.py` (a SyntaxWarning in Python 3.12) and two unclosed files in `tests/test_oracle.py` and `tests/test_verify.py`.
+- **Docs.** The stale or overstated claims review 4 listed were corrected with dated notes, not edited away: the README and artifact (who approves, rollback, synthetic-only, run dates, test and line counts, what the checker checks), brief (out-of-scope and synthetic-only), gates, action-surface map, SCORING.md (the code-error count was never reported; the content scoring), review/responses.md (GATE.md's hash), audit-note (H10 used `-mtime +7`), SOURCES (tests first for most changes, not all; A1 to A34), packet/plan.md, and the Refs line of my Dec 18 Frictional entry (what 21/21 counts).
+- **After.** All 179 tests pass, with no SyntaxWarning (`evidence/31-tests-after-review4-fixes.txt`).
+- **Not changed.** H4, the held-out set's independence: it cannot be fixed after the run, and it stays disclosed. The policy version is still a string I change by hand. The hook still does not cover Claude Code's Edit and Write tools. No evaluation was re-run.
+
+**A35 (2026-12-19, review 5, ChatGPT's second look after A34).**
+- **Why.** I gave ChatGPT a new zip after A34 (review/review-5-chatgpt.md, saved as pasted). It re-ran its probes: C1, C2, H2, H3 and H5 fixed, H6 substantially fixed, H1 partly fixed. It found two more problems. Claude Code checked both against the code; both were real.
+- **Tests first.** `tests/test_review5_fixes.py`, 4 tests, written before the changes; all 4 failed or errored (`evidence/33-review5-tests-before.txt`).
+- **Changes.**
+  - `dryrun/loop.py`: the budget left is checked before every sandbox run, and none starts once it is used up. Before this, a second command still ran after the deadline (the attempt did end BUDGET). The shortest timeout passed to a model or sandbox is now 0.1 s, not 1 s.
+  - `scripts/export_attempts.py`: the default only reads; it re-derives the saved rows from `evidence/attempts/` and changes nothing. `--write` refuses when `state/dryrun.sqlite` is missing (in a fresh clone it used to empty the saved export and then fail), writes to new files first, and replaces the saved ones only if the new export re-derives with 0 problems. It also records whether each decision's fingerprint recomputes from its record before the paths are hidden; after hiding, nobody else can recompute it.
+- **After.** All 183 tests pass (`evidence/34-tests-after-review5-fixes.txt`). The export was made again with `--write` (171 attempts, 1 decision whose fingerprint recomputes, 1 apply), and the read-only check re-derives all 158 saved rows with 0 problems (`evidence/32-attempts-export-and-rederivation.txt`).
+- **Not changed.** The held-out set's independence (H4). The hook still covers Bash only. The policy version is still a string I change by hand. No evaluation was re-run.

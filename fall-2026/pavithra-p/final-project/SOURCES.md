@@ -8,7 +8,7 @@ What I used, what I wrote, what Claude contributed, and third-party licenses. Dr
 |---|---|---|
 | Claude Code CLI 2.1.337, model `claude-opus-5-5` | wrote the code and tests, drafted documents, ran commands; the model behind every live Claude run (`claude -p`, tools off) | my Northeastern account |
 | A fresh Claude Code subagent | review 1 of the plan, before any code ([review/review-1-claude.md](review/review-1-claude.md)) | the same |
-| ChatGPT | review 2 of the plan, before any code ([review/review-2-chatgpt.md](review/review-2-chatgpt.md)); earlier, suggested answers to the gate questions (see below) | my own account |
+| ChatGPT | review 2 of the plan, before any code ([review/review-2-chatgpt.md](review/review-2-chatgpt.md)); reviews 4 and 5 of the whole project on 2026-12-19 ([review/review-4-chatgpt.md](review/review-4-chatgpt.md), [review/review-5-chatgpt.md](review/review-5-chatgpt.md)); earlier, suggested answers to the gate questions (see below) | my own account |
 | Ollama 0.40.13, `qwen2.5:3b` | the local model in the dev and held-out runs | local, no account |
 
 ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it suggested earlier, in the same wording. I had changed my answers before pasting them into `GATE.md`; [review/responses.md](review/responses.md) records the point as disputed. The six answers in `GATE.md` are the ones I chose.
@@ -25,12 +25,14 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 - My Frictional notes in [FRICTIONAL.md](FRICTIONAL.md).
 - Pasting ChatGPT's review into Claude Code.
 
-Still mine to write: the prediction and judgments in [packet/audit-note.md](packet/audit-note.md), its Gap Account, [packet/transfer-reflection.md](packet/transfer-reflection.md) with my decision, the sign-off, the driver's seat, and the recording's narration.
+- My prediction before the strict review, my verdict on each of its 20 findings, and my Gap Account ([packet/audit-note.md](packet/audit-note.md)).
+- My three answers and my decision in [packet/transfer-reflection.md](packet/transfer-reflection.md).
+- In [SIGNOFF.md](SIGNOFF.md): the signature and my line in the driver's seat. Claude Code drafted the rest of that file from what ran.
 
 ## What Claude Code contributed
 
-- All code in `dryrun/` and all tests in `tests/`. The tests for each change were written and run before the code, and saved failing and passing in `evidence/`.
-- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A32.
+- All code in `dryrun/` and `scripts/`, and all tests in `tests/`. The tests for most changes were written and run before the code, and saved failing and passing in `evidence/`; the exceptions are listed in [packet/evidence.md](packet/evidence.md) section 1.
+- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A35.
 - Drafts of the ten packet documents, apart from the lines marked as mine.
 - The fixtures, the cases and their first labels, and [cases/SCORING.md](cases/SCORING.md). I reviewed every label.
 - Pre-mortem entries P2 to P12.

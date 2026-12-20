@@ -12,7 +12,7 @@ Refs: GATE.md section 2 (76a494d), dryrun/gate.py, test Gate3WrongVersion, label
 
 I was very surprised that the correct file changes could still cause five false stops. The rerun getting 21/21 showed how much a small prompt change can matter and be impactful. I also learned that my predictions are not always reliable and need actual testing.
 
-Refs: evidence/10 F1 (b18b29b6), fix A27 (da363b89), re-run evidence/14 (ac441976)
+Refs: evidence/10 F1 (b18b29b6), fix A27 (da363b89), re-run evidence/14 (ac441976); 21/21 is D01 to D07, 3 runs each (21 of 24 with D08)
 
 ## 2026-12-19
 

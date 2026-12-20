@@ -75,7 +75,7 @@ class Refused(TempCase):
         "sh -c 'rm build/app.o'": "program",
         "python3 -c 'print(1)'": "program",
         "find logs -name '*.log' -exec rm {} ;": "control",
-        "find logs -name '*.log' -exec sh -c 'rm \"$0\"' {} \;": "flag",
+        "find logs -name '*.log' -exec sh -c 'rm \"$0\"' {} \\;": "flag",
         "find logs -execdir rm {} +": "flag",
         "find -L logs -name '*.log' -delete": "flag",
         "find logs -fprint out.txt": "flag",

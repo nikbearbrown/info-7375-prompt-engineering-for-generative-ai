@@ -15,6 +15,7 @@ Written 2026-12-17, before any DryRun code. Drafted by Claude Code from the plan
 | Backups before apply | synthetic | copied from the real workspace | rollback | no | `state/backups/` | `clean` |
 | Review screens and decisions | internal (my decisions about synthetic files) | `dryrun review` at my terminal | the gate, the audit | no | `state/dryrun.sqlite`; chosen ones copied to `evidence/` | `clean` (state); evidence stays in git |
 | `evidence/` (commands and outputs I chose to keep) | synthetic + internal | runs | reviewers | in the repo | in git | not deleted |
+| `evidence/attempts/` (export of every attempt, decision and apply, A34) | synthetic + internal | `scripts/export_attempts.py` from `state/dryrun.sqlite`, with `<project>` and `<home>` in place of folder paths | reviewers | in the repo | in git | not deleted |
 | `evidence/background/` (October Claude reply, mtime test) | internal | my pitch folder | reviewers | in the repo (already posted with the pitch) | in git | not deleted |
 | `GATE.md`, `PLAN.md`, `packet/`, `review/` | internal | me, Claude Code, two reviewers | reviewers | in the repo | in git | not deleted |
 | My name in documents | personal | me | reviewers | in the repo (required for the course) | in git | — |

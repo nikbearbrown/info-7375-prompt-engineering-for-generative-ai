@@ -50,6 +50,11 @@ def handle(payload, store, sandbox, now=None):
     marker = read_marker(root) if root else None
     registered = store.workspace(marker["id"]) if marker else None
     if not registered or registered["path"] != str(root):
+        # A34 (review 4 H5): a folder DryRun registered still counts when its marker was removed or replaced
+        for d in [cwd, *cwd.parents]:
+            if store.workspace_at(d):
+                return HookResult(2, f"{esc(d)} was registered by DryRun, but its marker is missing or changed. "
+                                     "The command did not run.")
         return HookResult(0, "")  # not a DryRun workspace: the hook does nothing here
     if root != cwd:
         return HookResult(2, f"run commands from the workspace root ({esc(root)}), not from a subfolder")

@@ -1,3 +1,4 @@
+# Paths redacted on 2026-12-19 (<project> and <home>); nothing else in this file changed.
 # Repeat-rule tests run before the change in dryrun/loop.py (PLAN.md A24)
 # 2026-12-18T01:25:53Z on macOS 26.5.2, Python 3.13.1
 # command: python3 -m unittest tests.test_loop -v
@@ -32,7 +33,7 @@ test_up_to_three_commands_run_in_order_on_the_same_copy (tests.test_loop.Exits.t
 FAIL: test_a_corrected_prediction_is_still_checked_against_what_happened (tests.test_loop.Exits.test_a_corrected_prediction_is_still_checked_against_what_happened)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_loop.py", line 111, in test_a_corrected_prediction_is_still_checked_against_what_happened
+  File "<project>/tests/test_loop.py", line 111, in test_a_corrected_prediction_is_still_checked_against_what_happened
     self.assertEqual((again.status, again.reason), ("BLOCKED", "PREDICTION_MISMATCH"))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Tuples differ: ('REPEAT', 'this command was already tried for this request') != ('BLOCKED', 'PREDICTION_MISMATCH')
@@ -48,7 +49,7 @@ First differing element 0:
 FAIL: test_same_command_with_a_corrected_prediction_runs_again (tests.test_loop.Exits.test_same_command_with_a_corrected_prediction_runs_again)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_loop.py", line 100, in test_same_command_with_a_corrected_prediction_runs_again
+  File "<project>/tests/test_loop.py", line 100, in test_same_command_with_a_corrected_prediction_runs_again
     self.assertEqual(len(calls), 1)  # it ran again in the sandbox and was checked fresh
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
@@ -57,7 +58,7 @@ AssertionError: 0 != 1
 FAIL: test_the_same_corrected_proposal_twice_is_a_repeat (tests.test_loop.Exits.test_the_same_corrected_proposal_twice_is_a_repeat)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/pavithraprasad/Documents/MS IN IS USA/Fall 26/Prompt eng/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavithra-p/final-project/tests/test_loop.py", line 120, in test_the_same_corrected_proposal_twice_is_a_repeat
+  File "<project>/tests/test_loop.py", line 120, in test_the_same_corrected_proposal_twice_is_a_repeat
     self.assertEqual(second.status, "BLOCKED")
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'REPEAT' != 'BLOCKED'

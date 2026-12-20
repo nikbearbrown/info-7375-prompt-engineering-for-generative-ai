@@ -39,6 +39,15 @@ def _tree(top):
     return found
 
 
+def tree_hash(top):
+    """One BLAKE2b hash over this module's own walk of a folder (PLAN.md A33). The gate binds the sandbox
+    after-copy with it, so the binding does not depend on the manifest code either."""
+    h = hashlib.blake2b(digest_size=32)
+    for rel, entry in sorted(_tree(str(top)).items()):
+        h.update(repr((rel, entry)).encode("utf-8"))
+    return h.hexdigest()
+
+
 def compare_trees(a, b):
     """Return the differences between two folders; an empty list means they are the same."""
     ta, tb = _tree(str(a)), _tree(str(b))
