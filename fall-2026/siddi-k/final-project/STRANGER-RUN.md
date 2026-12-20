@@ -9,8 +9,54 @@ verification, and Claude's pre-release check.
 
 ## 1. The stranger run
 
-*Not written yet. Siddi's to write, in Siddi's own words: who it was, what they did, where they got stuck, and what
-Siddi changed. If no one was available, Siddi says so here.*
+*Siddi's own account is still to come, in Siddi's own words: who each person was (named as they agree to be), what
+they did, where they got stuck, and what Siddi changed. Until then, this section holds only Siddi's messages, quoted
+exactly, the stranger's saved output, and Claude's labelled comparison.*
+
+### The run on Windows
+
+**Siddi, 2026-12-20 17:35 ET (typed, verbatim):** "Ok he has done it all without stuttering, he even sent me his
+terminal script as proof"
+
+- **The stranger's terminal output, as he sent it to Siddi** (his account name redacted):
+  [evidence 68](evidence/implementation/68-stranger-run-terminal.txt "expects: The stranger run: the stranger's terminal output").
+- **The copy:** `final-project-stranger-2705ca3f.zip`, a `git archive` of commit `2705ca3f` that Claude built at
+  16:12 ET (SHA-256 `1e4e821a2d8f9246ee9779e342e99f779e43e84dbbc60bcebf6bdf5f0ececcb4`). He ran it in Windows
+  PowerShell on his own computer, with Python 3.12.10.
+
+*Compared by Claude, step by step, with the expected lines in README.md's "First run on a clean machine":*
+
+| Step | What his terminal printed | As expected? |
+|---|---|---|
+| 1 | `Python 3.12.10`; `ssh-keygen -?` printed `unknown option -- ?` and its usage | yes for ssh-keygen. README asks for Python 3.13 and says older versions were not tested; 3.12.10 ran every step |
+| 2 | `Expand-Archive` and `cd` into `final-project`, with no message | yes |
+| 3 | `Ran 218 tests in 55.662s`, `OK (skipped=2)` | yes |
+| 4 | `evaluated 15: propose 1, refuse 3, defer 11, escalate 0`, then RECONSIDERED (9) | yes |
+| 5 | `NO VALID APPROVAL: no approve decision for this run` (the exit code was not printed) | yes |
+| 6 | `NO APPROVAL names this proposal … nothing authorizes it` | yes |
+| 7 | `release refused: the shortlist is not released without a counting approval`; one line in `evidence/refusals.jsonl` at 22:31:57Z | yes |
+| 8 | `found 3 ['D03', 'D06', 'D07'] … recall 1.00 … correct 10/10` | yes |
+| 9 | `18 documents, 150 links, 0 not OK`; 18 claims `SUPPORTED` | yes |
+| 10 | not run (optional) | — |
+
+*Seen by Claude in the output, not raised by the stranger:* the independent check prints two different fingerprints
+(stored `7174258a…`, recomputed `f8764b62…`) with no explanation on screen. Siddi's run printed the same (evidence 67).
+The reason is that this proposal was built under the 8-field fingerprint used before 2026-12-20
+([audit-note.md](packet/audit-note.md "expects: Historical fingerprints: what changed")).
+
+### An earlier attempt, on a Mac
+
+Another friend started first, on macOS. Siddi's messages, quoted exactly (typed):
+- 16:53 ET: "no matches found - ? for ssh-keygen". This was README step 1. In zsh, the Mac's default shell, an
+  unquoted `?` is a filename wildcard, so the command never reached ssh-keygen.
+- 17:26 ET: "ok his mac has an issue so i asked another friend with a windows im doing it again from step 1".
+
+What the Mac's issue was, and how far that attempt got, is not recorded.
+
+### Changed after the stranger runs
+
+Claude changed README.md's step 1 after these runs. It now gives macOS users the quoted form `ssh-keygen '-?'`, and it
+says that a stranger's run passed with Python 3.12.10 (`df79371a`, 17:39 ET). The quoted form was not tried on a Mac.
 
 ## 2. Siddi's own clean-clone verification
 

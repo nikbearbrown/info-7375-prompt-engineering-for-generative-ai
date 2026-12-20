@@ -1359,3 +1359,25 @@ would show.
 - **Siddi's own words** are in STRANGER-RUN.md §2. That section is apart from
   §1 (the stranger run, not yet written) and §3 (Claude's pre-release
   checks).
+
+## 51 · 17:35 ET (clock, prompt log) · the stranger run
+
+- **First attempt (macOS):** a friend of Siddi's started on a Mac. README step
+  1's `ssh-keygen -?` printed "no matches found" (Siddi, 16:53 ET): zsh
+  treats an unquoted `?` as a filename wildcard. Siddi reported at 17:26 ET
+  that "his mac has an issue"; what it was is not recorded. That attempt
+  stopped.
+- **Second attempt (Windows):** another friend, on his own computer, with
+  Python 3.12.10. He ran steps 1–9 from `final-project-stranger-2705ca3f.zip`
+  (a `git archive` of `2705ca3f`). Every step printed its expected line.
+  - Tests: 218, OK (skipped=2).
+  - Dev replay: 10/10.
+  - Links: 150, 0 not OK; claims: 18 SUPPORTED.
+  - The release refusal was logged in his copy at 22:31:57Z.
+- **Saved:** his output reached Siddi, who pasted it at 17:35:39 ET. It is saved
+  as evidence 68, identical line for line apart from his redacted account
+  name (checked by script).
+- **Changed:** README step 1 now gives macOS users `ssh-keygen '-?'` (not
+  tried on a Mac). It also says that 3.12.10 passed (`df79371a`).
+- **Siddi's own account** of both attempts is still to come in STRANGER-RUN.md
+  §1.
