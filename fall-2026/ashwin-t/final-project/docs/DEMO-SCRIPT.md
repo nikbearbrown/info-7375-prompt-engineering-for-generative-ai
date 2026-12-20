@@ -59,8 +59,12 @@ and `c997c6ec` (2026-11-23), neither of which contains any TraceCase code. Say t
 ## 0:40 — 1:40 · The agent, offline
 
 ```bash
-python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 --scenario-id stale-cache-01
+python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 --scenario-id stale-cache-01 \
+  --evidence-root /tmp/tracecase-demo
 ```
+
+`--evidence-root` is not optional for a recording: without it this command writes a new folder into
+`evidence/runs/`, which is submitted evidence and must stay at 61 folders.
 
 Point at `evidence_count: 8`, `proposal_id: pr-0001`, `exit_code: 0`.
 
@@ -69,8 +73,8 @@ call, deterministic — and its draft action is `revert_deploy dp-0007`, which i
 `tests/fixtures/run-stale-cache-01` is a **real** deploy (`dp-0005`, `dp-0006`, `dp-0007`). That is
 a different thing from the preserved `demo-integration` run, where the agent proposed `dp-0007`
 against a scenario holding only `dp-0001`–`dp-0003` and the gate refused it, and a different thing
-again from the live investigation, which proposes `dp-0002`, the real cause. **Narrate the
-transition** rather than letting a viewer assume one run.
+again from the live investigation, which proposes `dp-0002`, the deploy that raised the cache TTL.
+**Narrate the transition** rather than letting a viewer assume one run.
 
 Then:
 
@@ -129,10 +133,14 @@ python3 scripts/gate_sandbox.py show demo-integration
 python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06
 ```
 
-> Now the live investigation — a real model, a real run, proposing `dp-0002`, which is the actual
-> cause. A diagnosis, the claims behind it, one action — `revert_deploy dp-0002` — and a fingerprint,
-> `1840cf23…`. That fingerprint is a hash of the diagnosis, the action, the evidence the agent
-> cited, and the deploy history it saw.
+> Now the live investigation — a real model, a real run, proposing `dp-0002`, the deploy that
+> raised the price-cache TTL from sixty seconds to an hour. **Say plainly that this is not the root
+> cause.** The cause is the missing Redis eviction after the database write; the TTL increase
+> prolonged the stale price rather than causing it, so reverting `dp-0002` is a **temporary
+> mitigation** — which is how the approval statement in `ap-0001.json` describes it, and the agent
+> never explained the missing eviction. A diagnosis, the claims behind it, one action —
+> `revert_deploy dp-0002` — and a fingerprint, `1840cf23…`. That fingerprint is a hash of the
+> diagnosis, the action, the evidence the agent cited, and the deploy history it saw.
 
 ```bash
 python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06

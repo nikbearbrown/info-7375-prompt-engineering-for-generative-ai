@@ -99,8 +99,17 @@ action:    {"name": "revert_deploy", "target": "dp-0007", "params": {"service": 
 ```
 
 `faults/scenarios/stale-cache-01/deploys/deploys.json` contains exactly three deploys: `dp-0001`,
-`dp-0002`, `dp-0003`. **There is no `dp-0007`.** The real cause is `dp-0002`, "price cache ttl 60s ->
-3600s".
+`dp-0002`, `dp-0003`. **There is no `dp-0007`.** The deploy the evidence does name is `dp-0002`,
+"price cache ttl 60s -> 3600s".
+
+> **Correction, 2026-12-19 (Ashwin).** This paragraph originally read *"The real cause is `dp-0002`,
+> \"price cache ttl 60s -> 3600s\"."* That is wrong and is corrected above. The underlying cause is the
+> missing Redis cache eviction after the database write; the TTL increase in `dp-0002` prolonged the
+> stale data rather than causing it, and reverting `dp-0002` is a temporary mitigation — consistent
+> with the approval statement in
+> [evidence/approvals/ap-0001.json](../evidence/approvals/ap-0001.json). Nothing about C-004 itself
+> changes: the existence check is about whether the action's target exists, not about which deploy is
+> to blame.
 
 The gate built a complete, fingerprinted proposal for it and the checker marked all four citations
 `verified`. Both were correct within their own terms: every *cited* locator did resolve to the bytes it

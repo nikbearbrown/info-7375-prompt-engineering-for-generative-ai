@@ -183,8 +183,12 @@ Run `show demo-integration`.
 Run `show dev-stale-cache-01-live-06`.
 
 > This is the live investigation — a real model, a real run. It proposes reverting **dp-0002**,
-> which is the actual cause, and the fingerprint is `1840cf23…`: a hash of the diagnosis, the
-> action, the evidence cited, and the deploy history the agent saw.
+> the deploy that raised the price-cache TTL from sixty seconds to an hour. Be precise here:
+> **dp-0002 is not the root cause.** The cause is that the cache is never evicted after the
+> database is written; the TTL increase only made the stale price last an hour instead of a
+> minute. So reverting dp-0002 is a **temporary mitigation**, which is exactly what I approved it
+> as — and the agent never explained the missing eviction. The fingerprint is `1840cf23…`: a hash
+> of the diagnosis, the action, the evidence cited, and the deploy history the agent saw.
 
 Run `release`.
 
@@ -375,7 +379,7 @@ Expect **no output**, `418af61901de9c55ff9cf39f2761b1140b07e6fb9a9bab9e1e23b9864
 
 | # | what the first version did | corrected |
 |---|---|---|
-| 1 | Treated the offline replay and the live investigation as one story. They propose **different** targets for **different** reasons — the replay proposes `dp-0007`, which is real in `tests/fixtures/run-stale-cache-01` (deploys `dp-0005`, `dp-0006`, `dp-0007`); the preserved `demo-integration` run proposes `dp-0007` against a scenario holding `dp-0001`–`dp-0003`, and the gate refuses it; the live run proposes `dp-0002`, the real cause | beats 2 and 3 say which is which, and the transition is narrated |
+| 1 | Treated the offline replay and the live investigation as one story. They propose **different** targets for **different** reasons — the replay proposes `dp-0007`, which is real in `tests/fixtures/run-stale-cache-01` (deploys `dp-0005`, `dp-0006`, `dp-0007`); the preserved `demo-integration` run proposes `dp-0007` against a scenario holding `dp-0001`–`dp-0003`, and the gate refuses it; the live run proposes `dp-0002`, the TTL deploy | beats 2 and 3 say which is which, and the transition is narrated |
 | 2 | Version order Corrected → Scored → **back to Frozen**, one experiment | **Frozen → Corrected → Scored, ending on Scored**, then **both held-out experiments**, A then B |
 | 3 | *"Five were real answers I marked wrong, four wrong by rule, two produced nothing, two correct abstentions"* — a mix of two different breakdowns | the scored JSON: **0 correct, 7 incorrect, 5 abstentions (2 correct, 3 incorrect), 2 no answer** = 14 |
 | 4 | `/audit-history` | **`/audit`**, which is what `web/src/App.tsx:22` routes |
@@ -386,6 +390,24 @@ whole arc from the append-only log — entry 21 approve, entry 22 `fingerprint_c
 `approval_spent` — and then `--status` to show that the fingerprints match *today* and the approval
 is dead anyway, which is what makes entry 23 the interesting one. The arc is shown as **recorded
 history**, not re-staged, because it happened on 2026-12-17 and 2026-12-18.
+
+### The sixth error Ashwin found, 2026-12-19
+
+| # | what the second version did | corrected |
+|---|---|---|
+| 6 | Described `dp-0002` as *"the actual cause"* and *"the real cause"* in beat 3, the transition sentence and the correction table | **`dp-0002` is not the root cause.** The underlying cause is the **missing Redis cache eviction after the database update**; the TTL increase in `dp-0002` **prolonged** the stale data. Reverting `dp-0002` is a **temporary mitigation**, consistent with the approval statement in [evidence/approvals/ap-0001.json](../evidence/approvals/ap-0001.json) and with Ashwin's own gate review, which already said *"That bounds the damage; it does not stop it."* The narration now says this on camera |
+
+The same contradiction was corrected in [DEMO-SCRIPT.md](DEMO-SCRIPT.md) (two places),
+[FRICTIONAL.md](../FRICTIONAL.md) (three places) and [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md)
+C-004 (preserving the original wording as a quoted correction). Two further occurrences were
+**left alone deliberately**: `agent/gate.py` is inside `freeze-1-2026-12-18`, and its line is a
+docstring about type-matching that says the *human* decides "whether reverting dp-0002 is the
+*right* call" — not a cause claim; and `evidence/runs/demo-integration/FAILED-RUN.md:40` is
+preserved evidence.
+
+**Also corrected:** `docs/DEMO-SCRIPT.md` gave the `agent run` command without
+`--evidence-root /tmp/tracecase-demo`, which would have written a 62nd folder into
+`evidence/runs/` during the recording. The plan already had the flag; the script now does too.
 
 ---
 
@@ -402,6 +424,8 @@ PRE: verify_freeze -> UNCHANGED | unittest -> 1047 OK | git status -> silent
 1:15  SAY THE SANDBOX LINE FIRST
       gate_sandbox show demo-integration              -> no dp-0007 here, refused
       gate_sandbox show dev-stale-cache-01-live-06    -> dp-0002, fp 1840cf23
+             "dp-0002 = TTL, NOT the cause. cause = no cache evict on write.
+              revert = temporary mitigation, which is what I approved"
       gate_sandbox release  ...                       -> approval_spent
       gate_sandbox approve ... < /dev/null            -> not a tty; not an identity
 2:30  TAB 1  Overview -> Not measured. 35/35 claims, 30/30 verdicts
