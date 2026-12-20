@@ -14,14 +14,22 @@ and `*.mov`. GitHub carries this record. The Canvas ZIP also includes the actual
 final. The sixth, the link, is the only one still outstanding and is the last thing that has to be
 filled in before `scripts/package_canvas.py` will build the Canvas ZIP.
 
+**The table below is parsed by `scripts/package_canvas.py`, not just read.** Its regex is
+`^\| ([^|]+?) \| ([^|]+?) \|$` and it compares each cell to the file byte for byte -- so no
+backticks, no units, no parenthetical notes inside a cell. The 5:00 ceiling is firm; the duration
+cell holds only `M:SS`.
+
 | | |
 |---|---|
-| Filename | `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4` |
+| Filename | Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4 |
 | Size in bytes | 11406493 |
-| SHA-256 | `cdbb54c054d63485393d323809daaaf36d5bfcab71e9bd1be2ca4f1381054ad8` |
-| Duration | 3:21 (the ceiling is **5:00** and it is firm) |
-| Link | *pending -- Ashwin*, must begin `https://` |
-| Recorded against commit | `20cddd43a47f3765d53d8487be4ad8d0a3f37c59` |
+| SHA-256 | cdbb54c054d63485393d323809daaaf36d5bfcab71e9bd1be2ca4f1381054ad8 |
+| Duration | 3:21 |
+| Link | PENDING |
+| Recorded against commit | 20cddd43a47f3765d53d8487be4ad8d0a3f37c59 |
+
+Replace `PENDING` with the sharing URL. It must match `https://[^\s]+` and nothing else may share
+the cell.
 
 ### How this file got its shape
 
