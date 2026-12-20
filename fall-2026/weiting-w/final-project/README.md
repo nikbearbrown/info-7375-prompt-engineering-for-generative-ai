@@ -98,7 +98,7 @@ Details and raw outputs: [`packet/07-evidence.md`](packet/07-evidence.md).
 
 | | result |
 |---|---|
-| tests | 78 passed on Linux / Python 3.13; 57 passed on macOS / Python 3.14 before the amendments |
+| tests | 78 passed on Linux / Python 3.13 and on macOS / Python 3.14 |
 | dev cases (rule) | 22 / 22 |
 | held-out cases (rule), run once | 15 / 15 |
 | my own held-out cases (rule), run once | 8 / 8 |
