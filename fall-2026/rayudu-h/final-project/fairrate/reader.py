@@ -39,7 +39,20 @@ def extract_text(path: Path) -> tuple[str, str]:
 
 
 def _ocr(image: Path) -> str:
-    return subprocess.run(["tesseract", str(image), "-", "--psm", "4"], capture_output=True, text=True, check=True).stdout
+    """Even out the lighting first (phone photos are darker on one side), then Tesseract.
+    On the 75 practice photos this raised exact kWh-and-charge reads from 56 to 71 and masking
+    leaks fell from 3 to 0 (tuned on practice bills only; the test set stays sealed)."""
+    from PIL import Image, ImageChops, ImageFilter, ImageOps
+    img = Image.open(image).convert("L")
+    background = img.filter(ImageFilter.GaussianBlur(30))
+    flat = Image.eval(ImageChops.subtract(background, img), lambda v: 255 - v)
+    flat = ImageOps.autocontrast(flat, cutoff=1)
+    flat = flat.resize((int(flat.width * 1.5), int(flat.height * 1.5)), Image.LANCZOS)
+    with tempfile.TemporaryDirectory() as tmp:
+        png = Path(tmp) / "page.png"
+        flat.save(png)
+        return subprocess.run(["tesseract", str(png), "-", "--psm", "4"], capture_output=True, text=True,
+                              check=True).stdout
 
 
 NOISE = re.compile(r"^[\s|!:;'\"`~.,_\-]*(?:[il|!]\s+)?")  # OCR debris before a line, e.g. "| " or "i "
