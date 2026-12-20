@@ -29,7 +29,7 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Ran the read-only review, judged its 10 findings (all genuine), fixed 4 in code with tests first and corrected the claims of the rest | [review/JUDGMENTS.md](review/JUDGMENTS.md); `2cd2610d`, `ba59064d`; [FINDINGS F10](FINDINGS.md). Varnika judged the findings herself after reading them (see below) |
 | Read the boards' API docs and terms (through a web-fetch subagent) | [packet/02-data-boundary.md](packet/02-data-boundary.md); Varnika has not read them |
 | Wrote every document in this folder, the review predictions, the judgments of the review's findings, the Gap Account draft, the option comparison and its recommendation | labeled in each file |
-| Built the demo film (17:00–17:25): drafted its script, captured real outputs, drew the scenes, made the Kokoro audio, ran Brutalist's gates, and made two wording changes after her approval | `../final-project-demo/` on GitHub (README, SOURCES, FACTCHECK, gate-reports); [DEMO.md](DEMO.md) |
+| Built the demo film (17:00–18:00): drafted its script, captured real outputs, drew the scenes, made the Kokoro audio, ran Brutalist's gates, and made two wording changes after her approval | `../final-project-demo/` on GitHub (README, SOURCES, FACTCHECK, gate-reports); [DEMO.md](DEMO.md) |
 | Made local commits only | it never pushed; Varnika pushes |
 
 **The live fetch ran without Varnika's per-fetch yes** that APPROVAL.md v1.2 asks for; it ran on her general instruction.

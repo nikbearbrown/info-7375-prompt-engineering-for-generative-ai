@@ -12,9 +12,9 @@ gate reports are in `fall-2026/varnika-m/final-project-demo/` on GitHub, next to
 |---|---|
 | Filename | `Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4` |
 | Length | 3:10 (189.8 s) |
-| SHA-256 | `7269bb876dcaf35204f04fe5cb1f6a6049dcf585859fe196bb1c411016827e48` |
+| SHA-256 | `9e7f21bb3e15f1c61ff69c833b7ef150fe2c8962a84a6d2c372a3e555e3b6436` |
 | Link (OneDrive, YouTube unlisted, or another host) | *(Varnika adds it after she uploads)* |
-| Made on | 2026-12-20, built at 17:25 Eastern with brutalist.art `b21f625` |
+| Made on | 2026-12-20, built at 18:00 Eastern with brutalist.art `b21f625` (re-built from 17:25 so the "drawing" labels appear with their pictures, at Varnika's request) |
 | Narration | computer voice (Kokoro `am_onyx`), script approved by Varnika on 2026-12-20; two later wording changes listed in `../final-project-demo/README.md` |
 
 The MP4 stays **out of GitHub** (`.gitignore` has `*.mp4`). Check that a copy is the same file with:
