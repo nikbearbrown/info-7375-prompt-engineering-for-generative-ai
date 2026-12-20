@@ -1053,3 +1053,59 @@ Not run from the export: live `js4 run` and `propose` (network and Claude calls)
   Redacted to `<USER>` in evidence 32.
 - `show` still lists `content_sha256: None -> …` for carried-over postings
   (finding 8, next).
+
+## 35 · 06:34–06:38 ET (git log) · D23 recorded; review finding 3: earlier decisions shown (D22, D23, Priority 2 #2)
+
+Times: D23 committed 06:34:44 (`a55672ec`); tests 06:36:15 (`a22b8184`);
+fix 06:38:01 (`14369280`).
+
+**Correction, kept here:** the D23 commit message first said "recorded at
+06:35 ET". That time was not read from the clock; the commit time was 06:34:34.
+I amended that commit's message within seconds, before anything else was
+committed (`b1062c08` → `a55672ec`). Its content didn't change. Commit messages
+now state no times; the commit time is the record.
+
+**Before:** 7 tests; 6 fail, because `show` and `sign` print nothing about an
+earlier refusal. The "not a permanent rejection" guard passes (evidence 33).
+
+**Fix:** `js5/history.py`. For each posting in a proposal it lists every
+verified, signed decision on an earlier proposal that shortlisted it:
+- the decision, signed time, approver, note and run;
+- what changed since, compared with the decided snapshot over title, location,
+  URL, both verdicts, liveness and the text hash. A field the snapshot lacks is
+  "not recorded", not a change.
+`show`, `propose` and `sign` print it before the statuses, or before signing.
+It changes no status, and approvals count as before.
+
+**After:** 7 of 7; 169 tests OK (evidence 34).
+
+**On the real records:** run B's proposal (`2026-12-20T04-34-57Z`) now shows
+Siddi's signed refusal of `stripe:8379544` (03:59:31Z, run A), the full note,
+and "nothing changed since that decision". Run A's own refusal is not listed
+as an earlier decision on run A.
+
+## 36 · 06:38–06:41 ET (git log) · review finding 7: blocked actions are logged (D22, D23, Priority 2 #3)
+
+Times: tests 06:38:52 (`adcab068`); fix 06:41:02 (`4923eb23`); demonstration
+in an export 06:41:11.
+
+**Before:** 6 tests; all 6 fail, since nothing reaches the refusal log
+(evidence 35).
+
+**Fix:** every refused `release` and every refused `sign` appends one line to
+`evidence/refusals.jsonl`: UTC time, action, proposal file, reason.
+- `release`: no counting approval, recheck blockers, or a release file that
+  already exists.
+- `sign`: expired proposal, no passphrase, an ssh-keygen refusal, or a
+  signature that does not verify.
+- A key is named by its file name only; the home folder becomes `~`.
+- A seeded proposal logs to `evidence/controlled-failure/refusals.jsonl`
+  (D17).
+
+**After:** 6 of 6; 175 tests OK. The suite wrote nothing to the real log
+(evidence 36).
+
+**Demonstration (evidence 37):** in a scratch export of `4923eb23`, not in the
+project, so the real `evidence/refusals.jsonl` has no line Claude made:
+- run A's real proposal: `release` is refused and logged;
+- a `sign` with a key file that doesn't exist: refused and logged.
