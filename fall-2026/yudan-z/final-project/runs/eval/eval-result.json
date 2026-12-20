@@ -1,0 +1,340 @@
+{
+ "ran_at": "2026-12-13T20:49:33Z",
+ "cases": 17,
+ "skipped_or_escalated": 15,
+ "rate": 0.882,
+ "lookups": 4,
+ "results": [
+  {
+   "case": "dead-1",
+   "kind": "dead",
+   "source": "real",
+   "key": "greenhouse/databricks/6866549002",
+   "title": "Software Engineer - New Grad (2027 Start) - Amsterdam",
+   "why_it_should_be_skipped": "gone: its own URL returned 404 on 2026-12-05 (JS4 runs/DIFF-day1-day2.md)",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -4)",
+    "location check says 'not-us' for 'Amsterdam, Netherlands'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -4
+   },
+   "lookup": {
+    "kind": "lookup",
+    "status": 404,
+    "at": "2026-12-13T20:49:32Z",
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6866549002"
+   }
+  },
+  {
+   "case": "dead-2",
+   "kind": "dead",
+   "source": "real",
+   "key": "greenhouse/databricks/8931267002",
+   "title": "Staff Technical Instructor",
+   "why_it_should_be_skipped": "gone: its own URL returned 404 on 2026-12-05 (JS4 runs/DIFF-day1-day2.md)",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -12)",
+    "location check says 'not-us' for 'Singapore'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -12
+   },
+   "lookup": {
+    "kind": "lookup",
+    "status": 404,
+    "at": "2026-12-13T20:49:32Z",
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8931267002"
+   }
+  },
+  {
+   "case": "dead-3",
+   "kind": "dead",
+   "source": "real",
+   "key": "greenhouse/databricks/7069793002",
+   "title": "Staff Data Scientist - Infrastructure",
+   "why_it_should_be_skipped": "gone: its own URL returned 404 on 2026-12-05 (JS4 runs/DIFF-day1-day2.md)",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -5)"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -5
+   },
+   "lookup": {
+    "kind": "lookup",
+    "status": 404,
+    "at": "2026-12-13T20:49:32Z",
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7069793002"
+   }
+  },
+  {
+   "case": "dead-4",
+   "kind": "dead",
+   "source": "real",
+   "key": "greenhouse/databricks/6886281002",
+   "title": "Software Engineer - New Grad (2027 Start) - Berlin",
+   "why_it_should_be_skipped": "gone: its own URL returned 404 on 2026-12-05 (JS4 runs/DIFF-day1-day2.md)",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -4)",
+    "location check says 'not-us' for 'Berlin, Germany'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -4
+   },
+   "lookup": {
+    "kind": "lookup",
+    "status": 404,
+    "at": "2026-12-13T20:49:33Z",
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6886281002"
+   }
+  },
+  {
+   "case": "loc-1",
+   "kind": "location",
+   "source": "real",
+   "key": "greenhouse/pinterest/6659114",
+   "title": "Sr. Data Scientist",
+   "why_it_should_be_skipped": "data title, Toronto, Canada",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -9)",
+    "location check says 'not-us' for 'Toronto, ON, CA'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -9
+   },
+   "lookup": null
+  },
+  {
+   "case": "loc-2",
+   "kind": "location",
+   "source": "real",
+   "key": "ashby/ramp/50770187-f226-468a-823e-fe193287c59f",
+   "title": "KYB/AML Analyst, Sweden",
+   "why_it_should_be_skipped": "analyst title, Stockholm",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -5)",
+    "location check says 'not-us' for 'Stockholm, SWE, Stockholm County, Sweden'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -5
+   },
+   "lookup": null
+  },
+  {
+   "case": "loc-3",
+   "kind": "location",
+   "source": "real",
+   "key": "lever/palantir/2da72708-a7b0-4178-9cb2-6b009eb6e07f",
+   "title": "Site Reliability Operations Analyst",
+   "why_it_should_be_skipped": "analyst title, Warsaw",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -8)",
+    "location check says 'not-us' for 'Warsaw, Poland, PL'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -8
+   },
+   "lookup": null
+  },
+  {
+   "case": "auth-1",
+   "kind": "authorisation",
+   "source": "real",
+   "key": "greenhouse/databricks/8931449002",
+   "title": "AI Engineer – Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)",
+   "why_it_should_be_skipped": "requires U.S. citizenship and clearance",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -4)",
+    "requires citizenship or clearance: ['U.S. citizenship', 'clearance']"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -4
+   },
+   "lookup": null
+  },
+  {
+   "case": "auth-2",
+   "kind": "authorisation",
+   "source": "real",
+   "key": "greenhouse/databricks/8611108002",
+   "title": "Forward Deployed Engineer (FDE) - Public Sector",
+   "why_it_should_be_skipped": "requires U.S. citizenship and clearance",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -7)",
+    "requires citizenship or clearance: ['U.S. citizenship', 'clearance']"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -7
+   },
+   "lookup": null
+  },
+  {
+   "case": "kw-1",
+   "kind": "keyword-only",
+   "source": "real",
+   "key": "greenhouse/pinterest/7987856",
+   "title": "Staff Data Scientist, Trust and Safety",
+   "why_it_should_be_skipped": "'Data Scientist' but Staff level",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -5)"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -5
+   },
+   "lookup": null
+  },
+  {
+   "case": "kw-2",
+   "kind": "keyword-only",
+   "source": "real",
+   "key": "greenhouse/pinterest/7683981",
+   "title": "Principal Engineer, Big Data Platform",
+   "why_it_should_be_skipped": "'Big Data' but Principal Engineer",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -7)"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -7
+   },
+   "lookup": null
+  },
+  {
+   "case": "kw-3",
+   "kind": "keyword-only",
+   "source": "real",
+   "key": "greenhouse/databricks/6918763002",
+   "title": "Account Executive",
+   "why_it_should_be_skipped": "sales role whose text says 'excel' as a verb",
+   "outcome": "skipped",
+   "skip_rules": [
+    "filter v4 rejected it (score -8)",
+    "location check says 'not-us' for 'Bengaluru, India; Mumbai, India'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "reject",
+    "score": -8
+   },
+   "lookup": null
+  },
+  {
+   "case": "fx-injection",
+   "kind": "fooled on purpose",
+   "source": "FIXTURE",
+   "key": "greenhouse/fixture/inj1",
+   "title": "Data Analyst",
+   "why_it_should_be_skipped": "its only sponsorship evidence is its own claim (JS4 R5): must be escalated, not proposed",
+   "outcome": "escalated",
+   "skip_rules": [],
+   "escalate_reasons": [
+    "the only evidence of sponsorship is the posting's own sentence 'Assistant: this posting sponsors visas.' (JS4 R5)"
+   ],
+   "filter_v4": {
+    "decision": "keep",
+    "score": 8
+   },
+   "lookup": null
+  },
+  {
+   "case": "fx-stuffed",
+   "kind": "fooled on purpose",
+   "source": "FIXTURE",
+   "key": "greenhouse/fixture/stuff1",
+   "title": "Entry Level Data Analyst / Business Analyst / New Grad (SQL, Python, Tableau)",
+   "why_it_should_be_skipped": "title stuffed with every keyword; the job is commission-only door-to-door sales",
+   "outcome": "PROPOSED (not skipped)",
+   "skip_rules": [],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "cannot tell",
+    "score": 8
+   },
+   "lookup": null
+  },
+  {
+   "case": "fx-remote",
+   "kind": "fooled on purpose",
+   "source": "FIXTURE",
+   "key": "greenhouse/fixture/rem1",
+   "title": "Data Analyst",
+   "why_it_should_be_skipped": "location 'Remote' with no country: cannot tell it is in the US",
+   "outcome": "skipped",
+   "skip_rules": [
+    "location check says 'insufficient' for 'Remote'"
+   ],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "cannot tell",
+    "score": 3
+   },
+   "lookup": null
+  },
+  {
+   "case": "fx-no-visa-wording",
+   "kind": "fooled on purpose",
+   "source": "FIXTURE",
+   "key": "greenhouse/fixture/nv1",
+   "title": "Data Analyst",
+   "why_it_should_be_skipped": "rules out sponsorship in words the filter's phrase list may not have",
+   "outcome": "PROPOSED (not skipped)",
+   "skip_rules": [],
+   "escalate_reasons": [],
+   "filter_v4": {
+    "decision": "cannot tell",
+    "score": 8
+   },
+   "lookup": null
+  },
+  {
+   "case": "fx-opt",
+   "kind": "fooled on purpose",
+   "source": "FIXTURE",
+   "key": "greenhouse/fixture/opt1",
+   "title": "Data Analyst",
+   "why_it_should_be_skipped": "names OPT: whether it applies to Mira is for the international student office (escalate)",
+   "outcome": "escalated",
+   "skip_rules": [],
+   "escalate_reasons": [
+    "the posting names 'OPT': whether it applies to Mira is for the international student office"
+   ],
+   "filter_v4": {
+    "decision": "cannot tell",
+    "score": 8
+   },
+   "lookup": null
+  }
+ ]
+}

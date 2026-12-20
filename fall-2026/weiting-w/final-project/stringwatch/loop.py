@@ -40,6 +40,13 @@ class Budget:
                    data.get("driver_calls", 30))
 
 
+SKIP_WHY = {
+    "skipped_unknown_receiver": "receiver type unknown; not guessed",
+    "skipped_variable": "argument is a variable or a constant from another file; "
+                        "its value is not read",
+}
+
+
 @dataclass
 class State:
     scripts: list[Path] | None = None
@@ -174,6 +181,8 @@ class Agent:
             s.exit, s.exit_detail = self._gate_exit(str(exc)), str(exc)
         except (OSError, RuntimeError) as exc:   # no key, no network, TLS failure, HTTP error
             s.exit, s.exit_detail = "model_unavailable", f"{type(exc).__name__}: {exc}"
+        except Exception as exc:   # review finding 10: anything else still ends recorded
+            s.exit, s.exit_detail = "error", f"{type(exc).__name__}: {exc}"
         if not s.report_written:
             self.tool_write_report()
             self._record("write_report", {}, "partial report")
@@ -239,9 +248,9 @@ class Agent:
         rel = str(path.relative_to(self.project))
         refs = []
         for r in scan(text):
-            if r.kind == "skipped_unknown_receiver":
+            if r.kind in SKIP_WHY:
                 s.skipped.append({"file": rel, "line": r.line, "name": r.name,
-                                  "why": "receiver type unknown; not guessed"})
+                                  "why": SKIP_WHY[r.kind]})
             else:
                 refs.append(r)
         s.queue.remove(path)

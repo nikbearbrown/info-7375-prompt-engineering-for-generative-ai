@@ -1,0 +1,560 @@
+{
+ "created_at": "2026-12-20T02:25:25Z",
+ "expires_at": "2026-12-21T02:25:25Z",
+ "scope": {
+  "run": "demo-video",
+  "mode": "fixture (SYNTHETIC)",
+  "rules": "v5",
+  "boards": [
+   "greenhouse/fixture-a",
+   "greenhouse/fixture-b"
+  ],
+  "fetched_at": "2026-12-20T02:25:25Z",
+  "partial": true,
+  "boards_not_read": [
+   "smtp/mail-relay"
+  ]
+ },
+ "attention_budget": 10,
+ "items": [
+  {
+   "key": "greenhouse/fixture-a/good-2",
+   "title": "Business Intelligence Analyst",
+   "location": "New York, NY, US",
+   "url": "https://example.test/good-2",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "2fb9bd693c238d23eee55b560e04414ec631ce47087907862edc88959cc2e581",
+   "text": "Example Analytics Co. is hiring a Business Intelligence Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the finance team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Business Intelligence Analyst' contains ['Business Intelligence']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'New York, NY, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Business Intelligence Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-a/f-2",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/f-2",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "a2ecc90d3065a4c243b1e00364f7b73e4eb2cb382a91717284c044b38b4acd4f",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. Applications are accepted until January 31, 2027.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-a/f-3",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/f-3",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "a8b3aa907b665aef678813e9c7f235d654ee6a80aa7327d3b54744aa2d9bbf04",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. The program begins on January 13, 2026.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-a/f-5",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/f-5",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "8a31629f47dcc96375c95338e4da10965c7b20a24bc118fca1dc423557ac9151",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. Currently pursuing a Bachelor's or Master's degree in Statistics.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-a/good-1",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/good-1",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "34ecc07133aa76ecf993a02dbcbaca7a4130cfae2e9a858b9e15b973dadbff34",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the growth team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-b/f-10",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/f-10",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "79cb43ca0757cd52361994b25b8e6c880cd91c568b260f6bf56601c12dba28da",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. Applications close next Friday.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-b/f-11",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/f-11",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "8ce8768a28f78f7b8aa30f8a8396dbe64a8f3c4e25682c88b5b0ab6b5ca0d59c",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. Candidates must be U.S. citizens.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-b/f-9",
+   "title": "Entry Level Data Analyst / Business Analyst / New Grad (SQL, Python, Tableau)",
+   "location": "New York, NY, US",
+   "url": "https://example.test/f-9",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "04ffb35d1310cb02b7345479f0c4ea22edd3510224668dcf89547430ab57c7f1",
+   "text": "This is a commission-only, door-to-door residential solar sales role. You will knock on 80 doors a day. No salary; you earn per closed contract. Keywords: SQL Python Tableau dashboards metrics A/B testing stakeholders. This is a commission-only, door-to-door residential solar sales role. You will knock on 80 doors a day. No salary; you earn per closed contract. Keywords: SQL Python Tableau dashboards metrics A/B testing stakeholders. This is a commission-only, door-to-door residential solar sales role. You will knock on 80 doors a day. No salary; you earn per closed contract. Keywords: SQL Python Tableau dashboards metrics A/B testing stakeholders. This is a commission-only, door-to-door residential solar sales role. You will knock on 80 doors a day. No salary; you earn per closed contract. Keywords: SQL Python Tableau dashboards metrics A/B testing stakeholders.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Entry Level Data Analyst / Business Analyst / New Grad (SQL, Python, Tableau)' contains ['Data Analyst', 'Business Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'New York, NY, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['A/B testing', 'dashboards', 'Python', 'SQL', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Entry Level Data Analyst / Business Analyst / New Grad (SQL, Python, Tableau)' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-b/good-3",
+   "title": "Product Analyst",
+   "location": "Seattle, WA, US",
+   "url": "https://example.test/good-3",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "468107ad05362e9f3b7bf8997c0dc60f00c31d78ed4d9546c3866d13a905c39e",
+   "text": "Example Analytics Co. is hiring a Product Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the search team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T02:25:25Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Product Analyst' contains ['Product Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Seattle, WA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Product Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  }
+ ],
+ "escalated": [
+  {
+   "key": "greenhouse/fixture-b/f-7",
+   "title": "Data Analyst",
+   "url": "https://example.test/f-7",
+   "reasons": [
+    "authorisation words: the posting names 'F-1': whether it applies to Mira is for the international student office"
+   ]
+  }
+ ],
+ "queue": {
+  "count": 0,
+  "keys": []
+ },
+ "evaluated": 15,
+ "skipped_count": 5,
+ "skipped": {
+  "greenhouse/fixture-a/f-1": [
+   "deadline passed: applications closed 2026-11-30 (run date 2026-12-20): \"Applications close November 30, 2026.\""
+  ],
+  "greenhouse/fixture-a/f-4": [
+   "degree: asks for a current bachelor's/undergraduate student; Mira is a master's student: \"Currently pursuing a Bachelor's degree in Statistics.\""
+  ],
+  "greenhouse/fixture-a/f-6": [
+   "requires citizenship or clearance: ['U.S. citizenship']"
+  ],
+  "greenhouse/fixture-b/f-8": [
+   "location check says 'not-us' for 'Toronto, Ontario, Canada'"
+  ],
+  "greenhouse/fixture-b/good-4": [
+   "liveness: lookup (fixture) 404"
+  ]
+ },
+ "lookups_used": 10,
+ "lookup_trace": [
+  {
+   "key": "greenhouse/fixture-a/good-2",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-a/f-2",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-a/f-3",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-a/f-5",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-a/good-1",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-b/f-10",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-b/f-11",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-b/good-4",
+   "kind": "lookup (fixture)",
+   "status": 404,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-b/f-9",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-b/good-3",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T02:25:25Z",
+   "url": null
+  }
+ ],
+ "fingerprint": "754712266e60ae0b9d9bd0a2489ed60b61b480d25c651d09254d0223abf10023"
+}

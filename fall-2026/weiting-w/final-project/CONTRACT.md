@@ -182,3 +182,46 @@ this section says otherwise.
   under "Index incomplete". Found on Boss Room, where it had caused 16 false errors.
 - **`LayerMask.GetMask(new[] { "A", "B" })`.** The names inside an inline array are read
   like separate arguments.
+
+## 13. Amendment A3 (2026-12-20): after the audit
+
+Added after an independent review of the code (`packet/09-audit-note.md`,
+`evidence/review.md`). Each change has a test and, where it changes findings, a case in
+`eval/cases/audit.json`. Sections 1 to 12 still hold except where this section says
+otherwise.
+
+- **Rule 1 was wrong for input actions.** Unity's Input System compares action names
+  without case ("name comparisons are case-insensitive", `InputActionAsset` docs), so
+  `actions["jump"]` finds `Jump` and is not an error. Input action names are now compared
+  without case. Tags, layers, animator parameters and shader properties keep case. The
+  held-out case that expected the opposite (`input-01`) was itself wrong and was
+  corrected in its own commit, with the reason in `FRICTIONAL.md`.
+- **Rule 7, variables.** The code used to drop a variable argument without a trace, which
+  broke rule 7 and rule 5's "nothing is skipped silently". Now: a `const string` or
+  `static readonly string` declared in the same file is read as its literal and checked.
+  Any other plain name (a variable, a hash id, `Tags.Player`) is listed under "Calls not
+  checked" with the reason; it is not a finding, because most such arguments are hash ids
+  that are correct.
+- **A hash call inside a call** (`SetBool(Animator.StringToHash("Run"), true)`) is checked
+  once, through the inner call. The outer call no longer adds a false `unverifiable`.
+- **More calls read:** `GameObject.FindGameObjectWithTag`, `Material.SetInteger` and
+  `Material.GetInteger`.
+- **G2 is bound to the run, not only the findings.** The G2 fingerprint now covers the
+  project folder's name, the exit, whether the run was partial, the scripts checked and
+  not checked, the calls not checked, the unreadable definition files, and the findings.
+  Before, an empty list of findings had the same fingerprint in every project, so an
+  approval of one clean run could mark another, partial run as reviewed.
+- **Fixes from a model are labelled** in `report.md` ("from claude; check it"). The
+  verifier still only checks that the name exists; a model's pick has no distance limit.
+- **Redirects are refused** on every model request, so the API key is never sent to a
+  host the Policy did not check.
+- **Any other error ends the run with exit `error`**, and the trace and a partial report
+  are still written.
+- **Exits, complete list:** `done`, `budget`, `refused`, `gate_pending`, `gate_refused`,
+  `gate_deferred`, `gate_stale`, `model_unavailable`, `error`.
+- **Known and not fixed** (listed in the audit note): `StringToHash` used for state names
+  gives false errors; shaders and input actions defined in `Packages/` or built into
+  Unity are not indexed; names are pooled across the whole project; with `--driver
+  claude` at most 30 scripts are read (one driver call each); the gates stop accidents,
+  not someone who can write to the output folder; G1 is checked by the caller, not inside
+  the Policy.

@@ -25,3 +25,12 @@ def test_a_git_lfs_pointer_makes_names_unverifiable_not_errors(project, tmp_path
     state = Agent(project, tmp_path / "out").run()
     f = [f for f in state.findings if f["name"] == "Enemy"][0]
     assert f["verdict"] == "unverifiable" and "LFS" in f["why"]
+
+
+def test_input_action_names_are_compared_without_case_like_unity():
+    # review finding 12; Unity: "name comparisons are case-insensitive"
+    from stringwatch.index import Index
+    idx = Index(names={"input_action": {"Jump"}, "tag": {"Player"}, "animator_param": set(),
+                       "shader_prop": set(), "layer": set()})
+    assert idx.defines("input_action", "jump")
+    assert not idx.defines("tag", "player")

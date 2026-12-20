@@ -104,8 +104,10 @@ CASES = [
          [err("layer", "Projectiles", None)]),
 
     # ---- Input actions ----
-    case("input-01", "input_action", "wrong case", 'var a = input.actions["jump"];',
-         [err("input_action", "jump", "Jump")]),
+    # Corrected after the audit: the Input System compares action names without case
+    # (InputActionAsset docs), so "jump" finds "Jump" and is not an error.
+    case("input-01", "input_action", "different case, which the Input System accepts",
+         'var a = input.actions["jump"];', []),
     case("input-02", "input_action", "typo", 'var a = input.actions["Interract"];',
          [err("input_action", "Interract", "Interact")]),
     case("input-03", "input_action", "correct, clean", 'var a = input.actions["Fire"];', []),

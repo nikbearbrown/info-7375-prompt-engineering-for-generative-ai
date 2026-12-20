@@ -51,7 +51,7 @@ def _invents_when_unsure(kind, name, idx):
     return _REAL_RULE(kind, name, idx) or name.rstrip("s") + "ing"
 
 
-def _first_string_is_the_name(kind, arg, line, snippet):
+def _first_string_is_the_name(kind, arg, line, snippet, consts=None):
     """W5: a concatenation is read as if its first string were the whole name."""
     m = re.search(r'"((?:[^"\\]|\\.)*)"', arg)
     return scan.Reference(kind, m.group(1), True, line, snippet) if m else None

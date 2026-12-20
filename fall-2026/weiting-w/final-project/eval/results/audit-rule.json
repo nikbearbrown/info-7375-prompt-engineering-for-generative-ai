@@ -1,0 +1,132 @@
+{
+  "summary": {
+    "split": "audit",
+    "suggester": "rule",
+    "cases": 7,
+    "passed": 7,
+    "failure_cases_passed": "0/0",
+    "expected_findings": 4,
+    "expected_findings_matched": 4,
+    "unexpected_findings": 0,
+    "clean_cases_with_a_false_positive": 0,
+    "clean_cases": 3,
+    "failed_ids": [],
+    "fixes_given_and_right": 4,
+    "fixes_given_and_wrong": 0,
+    "suggestions_rejected_by_verifier": 0
+  },
+  "results": [
+    {
+      "id": "audit-04a",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "audit-04b",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_RimPowr",
+          "error",
+          "_RimPower"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "audit-05a",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Jmup",
+          "error",
+          "Jump"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "audit-05b",
+      "category": "tag",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "audit-12",
+      "category": "input_action",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "audit-15a",
+      "category": "tag",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "tag",
+          "Plyer",
+          "error",
+          "Player"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "audit-15b",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_RimPowr",
+          "error",
+          "_RimPower"
+        ]
+      ],
+      "rejected_suggestions": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 08 — Artifact
 
-Drafted by Claude Code, reviewed by Tushar
+Drafted by Claude Code and reviewed by Tushar.
 Date: Dec 9, 2026; updated Dec 11, Dec 12 (T7.1: demo.sh, D39) Dec 13, 2026 (T7.2: fresh clone) and Dec 17, 2026 (T7.6 link check)
 
 This doc says what the working system is and how to run it, command by command. Each result carries one of four labels:

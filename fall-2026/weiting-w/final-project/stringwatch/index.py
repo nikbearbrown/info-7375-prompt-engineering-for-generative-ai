@@ -33,10 +33,18 @@ class Index:
     unreadable: dict[str, list[str]] = field(default_factory=dict)
 
     def defines(self, kind: str, name: str) -> bool:
+        if kind in CASE_INSENSITIVE:
+            return name.casefold() in {n.casefold() for n in self.names[kind]}
         return name in self.names[kind]
 
     def as_json(self) -> dict:
         return {k: sorted(v) for k, v in self.names.items()}
+
+
+#: Unity's Input System compares action and map names without case
+#: ("name comparisons are case-insensitive", InputActionAsset docs). Tags, layers,
+#: animator parameters and shader properties are compared with case.
+CASE_INSENSITIVE = {"input_action"}
 
 
 def parse_controller(text: str) -> set[str]:

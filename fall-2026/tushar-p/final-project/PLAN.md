@@ -15,8 +15,9 @@ Build plan for Tushar Patel's INFO7375 final project. Every chat in this Project
 ## Current status
 
 - **Phase:** 8 — Submit
-- **Next task:** T8.2
+- **Next task:** a new tag and a course re-sync, then T8.4
 - **Last updated:** Dec 19, 2026
+- **Review:** Tushar read the drafted packet files before approving them; the checks he did not repeat himself are under "Not checked" in [docs/sign-off.md](docs/sign-off.md#not-checked) (Dec 19, 2026).
 
 ---
 
@@ -392,7 +393,7 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
    - **Image ID:** it changed (`5d65b2950779…` to `2d6eb070ea78…`) because the image was deleted and rebuilt; the index digest includes a new provenance attestation. The platform manifest and config (`7edc485a6f1c…`) are the same as the Dec 11 build, and the contents were checked (docs/08, step 2).
    - **README:** the T7.1 README failed a first-time reader, so it was rewritten for outsiders, with the course material in a last section, "For graders and reviewers".
 3. **T7.3 Stranger run** ✅ Done Dec 18: someone who did not help runs it. Write `STRANGER-RUN.md`.
-   - **Run (Dec 18, 2026):** Harshit, a Northeastern student who did not help build the project, cloned `5e7d3ba` from GitHub and followed only the README on his own Mac (macOS 26.3.3, arm64; Go 1.27.5, Docker 29.1.3, kind 0.33.0, kubectl 1.38.0), with Tushar beside him. It was a first run on his Mac: demo.sh built `apg` and the image and created cluster "apg". Result: `001  PASS  steps=4  reason=check_passed  gate=approved  trace=traces/20261219T041451Z-c860c163.json`; he answered `approve`, then ran `apg show`.
+   - **Run (Dec 18, 2026):** Harshit, a Northeastern student who did not help build the project, cloned `5e7d3ba` from GitHub and followed the README on his own Mac, with Tushar's help at the API key step (macOS 26.3.3, arm64; Go 1.27.5, Docker 29.1.3, kind 0.33.0, kubectl 1.38.0), with Tushar beside him. It was a first run on his Mac: demo.sh built `apg` and the image and created cluster "apg". Result: `001  PASS  steps=4  reason=check_passed  gate=approved  trace=traces/20261219T041451Z-c860c163.json`; he answered `approve`, then ran `apg show`.
    - **Stuck:** setting the API key. He copied the Console's example command with the key; Tushar helped him find it and retype the export. README Setup step 2 now says to copy only the key and how to check it.
    - **Not recorded:** start and end times (so the first run is still untimed), and what he looked at before approving. His point about running your own agent is deferred (docs/10, section 3).
    - **Evidence:** [STRANGER-RUN.md](STRANGER-RUN.md); evidence/stranger-run/ (demo and show transcripts); trace and approved patch copied to evidence/traces/ and evidence/patches/ (patch SHA-256 equals the trace's `gate.diff_sha256`).
@@ -415,10 +416,16 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 
 1. **T8.1** ✅ Done Dec 18: Finish `SOURCES.md` and `docs/10-transfer-reflection.md` (ship / narrow / defer / stop, with reasons). Finish `FRICTIONAL.md` in your own words.
    - **Commits:** SOURCES.md `db62598`; FRICTIONAL.md `b0e549d`; docs/10 `548fdcf` (draft) and `fb83f22` (stranger-run line). docs/10 is final; the README's "draft" marks for it were removed.
-2. **T8.2** Tag `v1.0` in the public repo.
-3. **T8.3** Final sync: run the Course repo sync steps from the `v1.0` tag. Add your repo link, tag, and commit hash to the course folder's README. Commit and push.
+2. **T8.2** ✅ Done Dec 19: Tag `v1.0` in the public repo.
+   - **Tag:** `v1.0` (annotated) on `8d0cbdd` (T7.4: demo recording), pushed to GitHub.
+3. **T8.3** ✅ Done Dec 19: Final sync: run the Course repo sync steps from the `v1.0` tag. Add your repo link, tag, and commit hash to the course folder's README. Commit and push.
+   - **Sync:** `git archive v1.0` copied into `fall-2026/tushar-p/final-project/` (tracked files only, so no `.git`, caches, binaries, `.env`, `traces/` or `out/`); the folder matched the archive exactly before the README note was added. Course repo commit `f639c2fe`, "Final sync from agent-proving-ground@v1.0 (8d0cbdd)", pushed. This PLAN.md update came after v1.0, so the course copy's PLAN.md does not show it.
 4. **T8.4** Build `Patel_Tushar_INFO7375_FinalProject.zip` from that course folder.
 5. **T8.5** Submit on Canvas with the course repo folder link, the commit hash, your repo link and tag, and the run instructions.
+6. **T8.6** ✅ Done Dec 19: Mock grading review corrections (follow-up, added Dec 19): the fixes from a mock grading review of `v1.0`. They cover task authorship, the dated trace counts, the demo run's trace and patch in `evidence/`, Tushar's judgment and evidence on each audit finding (docs/09), the decision and stranger-run text in docs/10, how Tushar reviewed the drafted files, and the stranger run (his permission to be named, his feedback paraphrased, the terminal identifiers removed from the transcripts). Commit as `T8.6: address mock grading review`.
+   - **Commits:** `67ef02e` (the corrections; it also took in Tushar's re-signature, although its message says the signature was unchanged) and the commit that records the re-signing.
+   - **Re-signed:** Tushar re-signed docs/sign-off.md on Dec 19, 2026 (first signed Dec 16).
+   - **Before T8.4 and T8.5:** a new tag; a re-sync to the course folder, filling in the tag and commit in the course README's `final-project/` row.
 
 **Milestone M8:** submitted.
 
@@ -509,3 +516,5 @@ None.
 | M4 | Nov 17 | Isolation tests pass, results saved (T4.1: every pod limit held from inside a real kind pod, with the pids limit D28 and the disk caps D29; evidence/isolation/20261117-isolation.txt and 20261117-isolation-d29.txt); synced to the course folder | course repo commit 1fe748fa (from agent-proving-ground@e95e947) |
 | M5 | Nov 18 | Comparison results saved, limits written (T5.2: docs/07 "Honest limits (T5.2)" and Tushar's review of the 40 held-out PASS diffs; T5.3: `apg compare` on the T5.1 data, evidence/compare/20261118-t51-a-vs-b.txt); synced to the course folder | course repo commit e6ea0bd1 (from agent-proving-ground@ade1992) |
 | M6 | Dec 12 | Controlled failure done, 9 of 10 packet docs drafted (T6.1: premortem P2 triggered and caught, evidence/controlled-failure/20261210T043841Z-p2.txt; T6.2: docs 03, 04, 05, 08, 09, the review at fec8f39, findings #1–#13 fixed in D33–D38, runs after the fixes in docs/07); synced to the course folder | course repo commit ba995672 (from agent-proving-ground@9ff89e9) |
+| M7 | Dec 19 | Ship-ready (T7.1–T7.6): README and demo.sh; fresh clone (T7.2); a stranger ran it from the README (T7.3, STRANGER-RUN.md); demo recorded (T7.4, DEMO.md); sign-off (T7.5); link check (T7.6). Synced in the final sync | course repo commit f639c2fe (from agent-proving-ground@8d0cbdd, tag v1.0) |
+| M8 | Dec 19 | Final sync from tag v1.0 (T8.1–T8.3). Not yet "submitted": the zip (T8.4) and the Canvas submission (T8.5) are still to do | course repo commit f639c2fe (from agent-proving-ground@8d0cbdd, tag v1.0) |

@@ -305,16 +305,9 @@
   {
     "id": "input-01",
     "category": "input_action",
-    "description": "wrong case",
+    "description": "different case, which the Input System accepts",
     "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions[\"jump\"];\n    }\n}\n",
-    "expected": [
-      {
-        "kind": "input_action",
-        "name": "jump",
-        "verdict": "error",
-        "fix": "Jump"
-      }
-    ],
+    "expected": [],
     "failure_case": false
   },
   {

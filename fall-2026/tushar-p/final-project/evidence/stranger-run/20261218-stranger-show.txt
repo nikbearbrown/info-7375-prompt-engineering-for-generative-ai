@@ -1,7 +1,8 @@
 # T7.3 stranger run: ./bin/apg show on the stranger's Mac, Dec 18, 2026 (run ID 20261219T041451Z-c860c163, UTC).
 # Fixture output of apg show on the model run above. Copied from the stranger's terminal by Tushar and pasted through the claude.ai chat, so whitespace may differ from the terminal.
+# The shell prompt (user name and machine name) was removed on Dec 19, 2026; the commands and their output are unchanged.
 
-harshit@Harshits-MacBook-Pro agent-proving-ground % ./bin/apg show 20261219T041451Z-c860c163
+% ./bin/apg show 20261219T041451Z-c860c163
 run 20261219T041451Z-c860c163
 trace    traces/20261219T041451Z-c860c163.json
 task     001-fix-function   pod apg-c860c163
@@ -152,4 +153,4 @@ gate
   recheck   sha256 cbdbe61d2d21… (matches the diff shown)
   shown     diff, check_result, check_exit_code, exit_reason, diff_sha256_prefix
   exported  out/20261219T041451Z-c860c163/approved.patch
-harshit@Harshits-MacBook-Pro agent-proving-ground %
+%

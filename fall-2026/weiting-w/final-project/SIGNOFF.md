@@ -19,7 +19,9 @@
 - Real Unity projects beyond two well-kept ones from Unity Technologies (Chop Chop, Boss
   Room). On those, 61 references were read and no real error was found, so the tool's
   recall on real (not planted) mistakes is unmeasured.
-- Prefabs, scenes, `const string` fields, Addressables: not parsed at all.
+- Prefabs, scenes, constants from other files, Addressables: not parsed at all.
+- `Animator.StringToHash` used for state names, and shaders or input actions defined in
+  `Packages/` or built into Unity: known to give false errors (audit #2, #3), not fixed.
 - Windows. Only macOS and Linux.
 - Whether the Claude driver's choice of order helps on a project bigger than three scripts.
 - Whether Claude would invent a name on cases harder than my 15 hard cases; it did not on

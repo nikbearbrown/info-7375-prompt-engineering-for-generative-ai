@@ -95,3 +95,16 @@ def test_g1_approval_does_not_cover_different_snippets(project, tmp_path, monkey
     script.write_text(script.read_text().replace("Jmup", "Jmup_secret"))
     _, state, _ = checked(project, tmp_path, suggester="claude")
     assert state.exit == "gate_stale" and sent == []
+
+
+def test_a_clean_approval_does_not_carry_over_to_a_partial_run(project, tmp_path):
+    # review finding 1: an empty findings list used to have one fingerprint everywhere
+    from stringwatch.loop import Budget
+    out, _, policy = checked(project, tmp_path)
+    gate.decide(policy, out, "G2", "approve", "W", "clean", prefix(out, "G2"))
+    assert review(project, out) == "approved"
+    for i in range(3):
+        add_script(project, "int x = 1;", name=f"More{i}.cs")
+    Agent(project, out, budget=Budget(tool_calls=200, scripts=1, model_calls=0,
+                                      seconds=60)).run()
+    assert review(project, out) == "stale"

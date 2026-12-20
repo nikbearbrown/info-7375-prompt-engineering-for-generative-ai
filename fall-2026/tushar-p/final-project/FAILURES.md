@@ -1,6 +1,6 @@
 # Failures
 
-Drafted by Claude Code from Tushar's review of the 40 held-out PASS diffs (docs/07-evidence.md, "Review of the 40 held-out PASS diffs (T5.2)")
+Drafted by Claude Code from Tushar's review of the 40 held-out PASS diffs (docs/07-evidence.md, "Review of the 40 held-out PASS diffs (T5.2)"), and reviewed by Tushar.
 Date: Nov 18, 2026; updated Dec 9, 2026 (F4) and Dec 11, 2026 (F5–F9, drafted by Claude Code, reviewed by Tushar)
 Status: started in T5.2 with three entries; F4 added in T6.1; F5–F9 added in T6.2.
 

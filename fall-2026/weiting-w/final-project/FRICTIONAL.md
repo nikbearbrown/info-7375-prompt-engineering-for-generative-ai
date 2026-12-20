@@ -55,5 +55,22 @@ scanner (rightly) does not read. Fixed to change the name on the line the scanne
 - `LayerMask.GetMask(new[] { "A", "B" })` was not read. Fixed.
 None of these showed up on my fixtures, which I wrote to match what the scanner reads.
 
+## 2026-12-20 — the audit found a wrong held-out case
+The reviewer pointed out that Unity's Input System compares action names without case. I
+checked the Unity documentation for `InputActionAsset`: "name comparisons are
+case-insensitive". Held-out case `input-01` expected `actions["jump"]` to be an error
+with the fix `Jump`. The case was wrong, not the checker's new behaviour: the case and the
+code were written with the same belief, so they agreed, and 15/15 hid it. Corrected in its
+own commit (expected: no findings), as the contract requires. Held-out (rule) was then run again,
+so it is no longer an untouched first run; the first result stays in git history
+(`b64f797c`). The held-out run with Claude was scored against the old case and was not
+repeated.
+
+## 2026-12-20 — what the audit found, and what I changed
+21 findings, none false. The worst: a G2 approval of one clean run could mark a different,
+partial run as reviewed, because the fingerprint covered only the (empty) list of findings.
+I fixed 9 (Amendment A3, `CONTRACT.md` §13) and documented the rest in
+`packet/09-audit-note.md`.
+
 ## Unresolved
 > **[Weiting: add anything still open, and what you changed in the contract or cases.]**
