@@ -35,7 +35,7 @@ failures. 20 held-out questions on one database support no general accuracy clai
 
 ## Run it (fresh clone)
 
-**Toolchain:** Python 3.13 (3.12+ should work), standard library only, macOS or Linux. Live runs also need **Claude
+**Toolchain:** Python 3.9 or newer (tested on 3.13.7 and on macOS's built-in 3.9.6), standard library only, macOS or Linux. Live runs also need **Claude
 Code** (`claude` CLI 2.1.x, logged in; NEU students get access through the university). Nothing else to install.
 
 ```bash
@@ -50,8 +50,9 @@ python3 -m gtsql.cli run --set dev --offline-gold --run-id my-offline-test   # w
 python3 -m gtsql.cli review --run my-offline-test  # writes runs/my-offline-test/review.html; open it in a browser
 
 # the controlled failure, offline (SEEDED)
-python3 tools/stage_failure.py my-fanout                       # D10: own check passes, graded FAIL fan-out
+python3 tools/stage_failure.py my-fanout --as-v10              # original agent (v1.0): own check passes, graded FAIL fan-out
 python3 tools/independent_check.py my-fanout                   # DISAGREES 4.62x (exit code 1 is expected)
+python3 tools/stage_failure.py my-stubborn                     # current agent (v1.1): fan-out rejected 3x -> could_not_answer
 python3 tools/stage_failure.py my-recovery --then-correct      # v1.1: rejected, retried, PASS
 python3 tools/independent_check.py my-recovery                 # 0 disagreements
 

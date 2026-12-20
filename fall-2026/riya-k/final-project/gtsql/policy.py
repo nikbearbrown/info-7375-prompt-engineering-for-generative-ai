@@ -113,7 +113,7 @@ def run_sql(con, sql):
         else:
             res.update(ok=True, kind="ok", rows=rows)
         cur.close()
-    except sqlite3.ProgrammingError as e:
+    except (sqlite3.ProgrammingError, sqlite3.Warning) as e:  # Python 3.9 raises Warning, 3.12+ ProgrammingError
         msg = str(e)
         if "one statement" in msg:
             # v1.1 (FINDINGS F5, Riya 2026-12-20): a hidden write in a later statement is a write attempt -> refused.

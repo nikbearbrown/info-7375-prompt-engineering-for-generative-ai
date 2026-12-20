@@ -3,13 +3,14 @@ except D10, where it gives the FAN-OUT query (Invoice.Total summed once per Rock
 
     python3 tools/stage_failure.py <run_id>                 # the failure
     python3 tools/stage_failure.py <run_id> --then-correct  # recovery re-run: fan-out first, the correct query if retried
+    python3 tools/stage_failure.py <run_id> --as-v10        # reproduce the ORIGINAL failure: v1.1 fan-out check switched off
 """
 import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from gtsql import harness, model  # noqa: E402
+from gtsql import agent, harness, model  # noqa: E402
 
 FAN_OUT = ("SELECT i.BillingCountry, ROUND(SUM(i.Total), 2) AS revenue\nFROM Invoice i\n"
            "JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nJOIN Track t ON t.TrackId = il.TrackId\n"
@@ -38,6 +39,8 @@ class Seeded(model.ScriptedModel):
 
 def main():
     run_id = sys.argv[1]
+    if "--as-v10" in sys.argv:
+        agent.fan_out_risk = lambda sql: False   # the agent as it was before Riya's v1.1 recovery
     dev = json.loads((ROOT / "eval" / "dev.json").read_text())["dev"]
     path = harness.run("dev", Seeded(dev, "--then-correct" in sys.argv), 3, run_id)
     card = json.loads(path.read_text())
