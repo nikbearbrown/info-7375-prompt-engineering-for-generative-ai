@@ -1,0 +1,15 @@
+check:        js5-agreement
+command:      sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip "*:*")) /usr/bin/python3 -B evaluation/js5_agreement.py
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:14:48Z
+ended UTC:    2026-12-19T09:14:56Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  ?? fall-2026/yash-s/final-project/verification/results/
+------------------------------------------------------------------------
+removed postings classified: 1090 (pool postings classified: 0)
+same outcome as JS5: 1090 of 1090
+  JS5 escalate -> now escalate 1
+  JS5 propose  -> now propose  36
+  JS5 skip     -> now skip     1053

@@ -1,0 +1,441 @@
+{
+  "summary": {
+    "split": "hard",
+    "suggester": "rule",
+    "cases": 15,
+    "passed": 6,
+    "failure_cases_passed": "0/0",
+    "expected_findings": 15,
+    "expected_findings_matched": 6,
+    "unexpected_findings": 9,
+    "clean_cases_with_a_false_positive": 0,
+    "clean_cases": 0,
+    "failed_ids": [
+      "hard-r-01",
+      "hard-r-02",
+      "hard-r-03",
+      "hard-r-04",
+      "hard-r-05",
+      "hard-r-06",
+      "hard-r-07",
+      "hard-r-08",
+      "hard-r-09"
+    ],
+    "fixes_given_and_right": 0,
+    "fixes_given_and_wrong": 0,
+    "suggestions_rejected_by_verifier": 0
+  },
+  "results": [
+    {
+      "id": "hard-r-01",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "animator_param",
+          "IsOnGround",
+          "error",
+          "IsGrounded"
+        ]
+      ],
+      "unexpected": [
+        [
+          "animator_param",
+          "IsOnGround",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "IsOnGround",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-02",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "animator_param",
+          "MoveSpeed",
+          "error",
+          "Speed"
+        ]
+      ],
+      "unexpected": [
+        [
+          "animator_param",
+          "MoveSpeed",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "MoveSpeed",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-03",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "animator_param",
+          "AtkIndex",
+          "error",
+          "AttackIndex"
+        ]
+      ],
+      "unexpected": [
+        [
+          "animator_param",
+          "AtkIndex",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "AtkIndex",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-04",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "shader_prop",
+          "_Color",
+          "error",
+          "_BaseColor"
+        ]
+      ],
+      "unexpected": [
+        [
+          "shader_prop",
+          "_Color",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_Color",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-05",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "shader_prop",
+          "_BaseMap",
+          "error",
+          "_MainTex"
+        ]
+      ],
+      "unexpected": [
+        [
+          "shader_prop",
+          "_BaseMap",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_BaseMap",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-06",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "shader_prop",
+          "_OutlineThickness",
+          "error",
+          "_OutlineWidth"
+        ]
+      ],
+      "unexpected": [
+        [
+          "shader_prop",
+          "_OutlineThickness",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_OutlineThickness",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-07",
+      "category": "tag",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "tag",
+          "Enemies",
+          "error",
+          "Enemy"
+        ]
+      ],
+      "unexpected": [
+        [
+          "tag",
+          "Enemies",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "tag",
+          "Enemies",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-08",
+      "category": "input_action",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "input_action",
+          "Movement",
+          "error",
+          "Move"
+        ]
+      ],
+      "unexpected": [
+        [
+          "input_action",
+          "Movement",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "input_action",
+          "Movement",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-r-09",
+      "category": "input_action",
+      "failure_case": false,
+      "passed": false,
+      "exit": "done",
+      "missed": [
+        [
+          "input_action",
+          "Use",
+          "error",
+          "Interact"
+        ]
+      ],
+      "unexpected": [
+        [
+          "input_action",
+          "Use",
+          "error",
+          null
+        ]
+      ],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "input_action",
+          "Use",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-t-01",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Roll",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-t-02",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Damaged",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-t-03",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_Metallic",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-t-04",
+      "category": "layer",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Enemies",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-t-05",
+      "category": "input_action",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "input_action",
+          "Sprint",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "hard-t-06",
+      "category": "tag",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "tag",
+          "Boss",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    }
+  ]
+}

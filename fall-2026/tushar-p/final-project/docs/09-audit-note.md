@@ -176,7 +176,7 @@ None on record (*code inspection*, Dec 11, 2026):
 
 ## Gap Account
 
-*Written by Tushar, Dec 11, 2026, for him to edit and confirm.*
+*Written by Tushar, Dec 11, 2026 (his account); typed into the doc by Claude Code.*
 
 ### What the reviewer could check, and what it could not
 

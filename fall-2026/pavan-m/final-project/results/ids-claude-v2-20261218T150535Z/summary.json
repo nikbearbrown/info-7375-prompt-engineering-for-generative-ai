@@ -1,0 +1,38 @@
+{
+  "stop_reason": "completed",
+  "calls": 1,
+  "prompt_version": "v2",
+  "prompt_sha256": "058ae70ac25d2b67bd50a26cd0af55d78328a31feaed8343bd77e593b19f68d4",
+  "incidents": {
+    "dev-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            21,
+            27
+          ],
+          "reason": "From line 13 on, the api's GET /orders requests fail after about 2000 ms with 'db query canceled: canceling statement due to statement timeout'; the gateway's 503 retries and 502 errors only come after these database timeouts."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true,
+          "seen": true
+        }
+      }
+    ]
+  },
+  "review": {
+    "dev-02": []
+  }
+}
