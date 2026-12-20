@@ -14,7 +14,7 @@ Every design rule in this system traces to a dated decision in that file (D1–D
 
 ## What changed since October
 
-Facts compiled by Claude Code from the commits; my own account of the change is in `FRICTIONAL.md`.
+Facts compiled by Claude Code from the commits; my own account of the change is in [FRICTIONAL.md](FRICTIONAL.md).
 
 | October (slice/, 2026-10-25) | Now |
 |---|---|
