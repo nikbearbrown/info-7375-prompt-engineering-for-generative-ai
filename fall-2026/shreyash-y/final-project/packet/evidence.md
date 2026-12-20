@@ -3,6 +3,8 @@
 > **What this is.** Every central claim of the project, broken into parts small enough to check. Each part has the evidence that bears on it, the exact command that produced that evidence, who owns the decision, and what the evidence does not cover. Claude Code wrote it on 2026-12-16 from the saved runs, and added the held-out runs on 2026-12-19.
 >
 > **Rows marked pending have no evidence yet.** Their claims are not made.
+>
+> **Commit hashes were renamed on 2026-12-19,** when the branch's history was rebuilt without Shreyash's home-folder path. Every hash here is the new one. The map from old to new is in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md#the-history-rewrite-2026-12-19).
 
 ## Kinds of evidence
 

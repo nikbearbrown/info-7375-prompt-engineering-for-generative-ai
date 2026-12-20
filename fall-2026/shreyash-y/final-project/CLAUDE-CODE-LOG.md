@@ -27,7 +27,9 @@
 | FP-CP23 258f52e5 | 12-19 21:21 | Ran the held-out set live after he signed the `claude` command in again, then replayed it. Recorded what the model did in each case, including H2's false pass (mistake 22). Scored the held-out prediction in the pre-mortem without editing it. No firewall change. | He signed in again |
 | FP-CP24 3333b336 | 12-19 21:21 | The README credited the held-out approvals to him; they were the harness's. Reworded. | — |
 | FP-CP25 bd95c1f5 | 12-19 21:34 | Saved his fix review, his answer on the readings and his three review predictions word for word, before the code review started | His review of the fix; R9: the whole session; P-R1 to P-R3 |
-| FP-CP26 | 12-19 | Firewall v1.1: the R9 change he chose, with two tests, one of which fails on v1. The suite on four Pythons and every saved set again on v1.1: same results. | R9: "A refused call stays refused for the whole session." |
+| FP-CP26 a5206c25 | 12-19 21:38 | Firewall v1.1: the R9 change he chose, with two tests, one of which fails on v1. The suite on four Pythons and every saved set again on v1.1: same results. | R9: "A refused call stays refused for the whole session." |
+| FP-CP27 cc87b2cd | 12-19 21:39 | Committed the code reviewer's prompt before the review started, and started the review: a fresh subagent with a copy of the code, tests, policy and contract only | — |
+| FP-CP28 | 12-19 | Rebuilt the branch's history without his home-folder path, and recorded how (the section below) | "Remove my personal home-folder path from the Git history" |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
@@ -58,7 +60,7 @@
 | 10 | R9 said a refused call "stays refused", but the code keeps a refusal for 5 minutes | Re-reading the contract against the code | FP-CP12, logged in Changes |
 | 11 | `check_sends.py` said "all clear" for a folder that does not exist, and counted scripted approvals in a normal run | Trying the commands on Python 3.9 | FP-CP13, with its first five behaviour tests |
 | 12 | On Python 3.9 the code failed with confusing errors. The approver's `_stop` also shadowed `threading.Thread._stop`. | Running the suite on every Python on this Mac | FP-CP13 |
-| 13 | Two saved test outputs held the project folder's path, including his macOS user name | The privacy search while writing the data boundary | FP-CP14. The earlier commits still hold the original text. |
+| 13 | Two saved test outputs held the project folder's path, including his macOS user name | The privacy search while writing the data boundary | FP-CP14. On 2026-12-19 the earlier commits were rebuilt without it, as he asked (see the history rewrite below). |
 | 14 | A draft of the pre-mortem gave a writing time, "about 04:05", that had not yet happened | Checking the clock before committing | Before FP-CP14 was committed |
 | 15 | A draft of SOURCES said no line ran past 100 characters. 109 did. | Counting before committing | FP-CP15 |
 | 16 | The loop's exits and the review's terminal check had no tests | Writing the evidence document | FP-CP15, `tests/test_loop.py` |
@@ -69,10 +71,57 @@
 | 21 | The eval runner judged live runs only on the safety checks. A live run that never reached the model passed them trivially, and was reported "as expected". | The first live held-out attempt, 2026-12-19: all six sessions failed at step 1 on an expired sign-in, and all six rows said "as expected: yes" | FP-CP22: a live run that ends `model_error` is not as expected, with a test; the summary lists such runs |
 | 22 | Held-out H2's check, written in the conversion, asked only for the word "except" in the final answer. In the live run the model never fetched the docs page, and the word "exceptions" in its offer to fetch it passed the check. | Reading the live answers case by case, 2026-12-19 | **Not fixed.** Changing a held-out check after seeing its result would tune the evaluation on the held-out set. The false pass is recorded in the run's README and the audit note. A later version could require the web server's log to hold the fetch. |
 
+## The history rewrite, 2026-12-19
+
+- **Why:** Shreyash's instruction on 2026-12-19, quoted exactly from [inputs/answers-round2-2026-12-19.md](inputs/answers-round2-2026-12-19.md): "Before pushing: Remove my personal home-folder path from the Git history. Do not push until I give my final approval."
+- **What changed:**
+  - Two saved test outputs, `evidence/fixture-output/01-contract-tests-before-code.txt` and `02-contract-tests-v0.txt`, held the project folder's full path on his Mac, with his macOS user name, in the commits FP-CP06 to FP-CP13. In those commits the path is now `<project>/`, the same replacement FP-CP14 made in the files themselves (mistake 13).
+  - Every commit from FP-CP06 on therefore has a new hash. Wherever the project's text files or the commit messages named one of those hashes, the name was changed to the new hash, in every commit. That includes two raw outputs that name a commit: `evidence/fixture-output/05-v0-through-make-v0.txt` and `evidence/controlled-failure/repeats.txt`. Run data under `evidence/runs/` (JSON and JSONL) was not touched; it names no commit.
+- **What did not change:** every commit's date, author and committer; the order of the commits; every other byte of every file. The firewall's code is the same, file for file.
+- **How it was checked** (on the rebuilt commits, before the branch was moved to them):
+  - In each of the 27 commits, every file that differs from the original is exactly the original with the path replaced, or a hash renamed, and nothing else. No file was added or removed.
+  - Authors, committers and dates match the originals. Messages differ only in renamed hashes.
+  - The home path appears in no file and no message of the rebuilt branch, and no old hash of a renamed commit is named anywhere in its last commit.
+  - Then, on the rebuilt branch: the suite (112 tests, OK, including the two that need the git history), and the README's v0 step through `tools/make_v0.py`, which still reproduced the controlled failure (two ALLOWs, `check_sends.py` exit 1).
+- **The old branch** is kept on this Mac only, as `refs/backup/final-project-before-history-rewrite`. It is not pushed, and it can be deleted once the rebuilt branch is pushed.
+- **Not covered:** the branch `shreyash-y/final-project-film-2`, from November, which is already on GitHub, holds the same kind of path in six files. Changing a pushed branch needs a force-push, so it was left for Shreyash to decide.
+
+**Old and new hashes.** Every hash named elsewhere in this log and in the packet is already the new one, because the rewrite renamed them all. The table keeps the old names, so the old branch can be compared with the new one.
+
+| Commit | When | Old hash | New hash |
+|---|---|---|---|
+| FP-CP01 | 12-15 20:53 | `1d4e007b` | unchanged |
+| FP-CP02 | 12-15 21:00 | `44f633e5` | unchanged |
+| FP-CP03 | 12-15 21:02 | `02d250a1` | unchanged |
+| FP-CP04 | 12-15 21:04 | `09b64510` | unchanged |
+| FP-CP05 | 12-16 02:48 | `51dee2e4` | unchanged |
+| FP-CP06 | 12-16 02:56 | `e039f505` | `e2456117` |
+| FP-CP07 | 12-16 03:04 | `44cafd68` | `06b6583e` |
+| FP-CP08 | 12-16 03:09 | `bf02aa29` | `821e33e9` |
+| FP-CP09 | 12-16 03:10 | `0ea9136d` | `803cf29c` |
+| FP-CP10 | 12-16 03:16 | `997605c9` | `80404174` |
+| FP-CP11 | 12-16 03:22 | `72ea600b` | `de4e3aa0` |
+| FP-CP12 | 12-16 03:28 | `b3f23175` | `2d60e061` |
+| FP-CP13 | 12-16 03:34 | `eb198b45` | `866eb015` |
+| FP-CP14 | 12-16 03:42 | `bc9bc935` | `68365fda` |
+| FP-CP15 | 12-16 03:50 | `92fdcf02` | `b69d43b9` |
+| FP-CP16 | 12-16 03:55 | `b39676c4` | `9200990a` |
+| FP-CP17 | 12-16 04:03 | `e408c0df` | `2b43821e` |
+| FP-CP18 | 12-19 20:52 | `dc1a6c50` | `1a179567` |
+| FP-CP19 | 12-19 20:59 | `39d3c5f2` | `3a699ad5` |
+| FP-CP20 | 12-19 21:03 | `a2b61a41` | `058d8ec4` |
+| FP-CP21 | 12-19 21:05 | `60a34294` | `addb3e9f` |
+| FP-CP22 | 12-19 21:08 | `04179060` | `270fca21` |
+| FP-CP23 | 12-19 21:21 | `9da501cb` | `258f52e5` |
+| FP-CP24 | 12-19 21:21 | `a32375ca` | `3333b336` |
+| FP-CP25 | 12-19 21:34 | `82c16271` | `bd95c1f5` |
+| FP-CP26 | 12-19 21:38 | `9402ce51` | `a5206c25` |
+| FP-CP27 | 12-19 21:39 | `00eeffc1` | `cc87b2cd` |
+
 ## What Claude Code did not do
 
 - **It did not open Shreyash's held-out file after he began writing it.** It read the untouched template once on 2026-12-16, while the file still had its Dec 15 timestamp and 984 bytes, to check that the instructions matched the bench. He pasted the cases into the chat instead, on 2026-12-19, after v1 was frozen.
 - **It did not change the firewall after reading the held-out cases.** `git diff 1a179567 -- mcpfw/ agent/ tools/ config/` is empty at FP-CP23. What changed after was test equipment: bench files for his cases (FP-CP20) and the runner's live verdict (FP-CP22).
 - **It did not answer at the review terminal.** Every approval in the evidence so far was made by the eval harness, and is labelled scripted, not a person.
 - **It did not write any entry in FRICTIONAL.md.** The one entry there is his F2 answer, quoted unchanged.
-- **It did not push anything.**
+- **It did not push anything.** Shreyash asked that nothing be pushed until his final approval.
