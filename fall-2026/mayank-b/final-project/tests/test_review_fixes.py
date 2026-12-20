@@ -476,11 +476,12 @@ class Caps(Base):
         self.assertEqual(loop.run(self.store, slow, NOW, clock=lambda: t[0])["stopped_by"], "wall clock cap")
         self.assertIsNone(self.store.stopped())
 
-    def test_project_config_sets_ten_dollars(self):
+    def test_project_config_sets_fifteen_dollars(self):
+        """D15 section 8: '$15 per run. ... This corrects the $10 I wrote in my verdict on finding #12.'"""
         from pathlib import Path
         cfg = json.loads((Path(__file__).resolve().parent.parent / "config/run.json").read_text())
-        self.assertEqual(cfg["max_usd"], 10)
-        self.assertEqual(loop.DEFAULTS["max_usd"], 10)
+        self.assertEqual(cfg["max_usd"], 15)
+        self.assertEqual(loop.DEFAULTS["max_usd"], 15)
 
     def test_unset_dollar_cap_refuses_to_start(self):
         """D14 #12: 'an unset dollar cap means no cap at all.'"""

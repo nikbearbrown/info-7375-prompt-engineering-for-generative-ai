@@ -20,7 +20,7 @@ CLAIM_FIELDS = checker.CLAIM_FIELDS | {"source_quote", "negated"}
 DEFAULTS = {                       # D8 and D5.6; overridden by config/run.json, read once per run
     "max_answers": 50,             # D8.1
     "max_claude_calls": 100,       # D8.1
-    "max_usd": 10,                 # D8.1; Mayank D14 #12: '$10 per run from the measured cost of about $0.18 a call'
+    "max_usd": 15,                 # D8.1; Mayank D15 section 8: '$15 per run' (corrects $10 in D14 #12)
     "max_minutes": 15,             # D8.1
     "streak_first_n": 6,           # D8.2 'If the first 6 answers in a row all HOLD, stop'
     "rate_from": 10,               # D8.2 'From 10 answers on'
