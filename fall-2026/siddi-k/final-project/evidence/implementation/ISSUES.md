@@ -536,3 +536,40 @@ all 9 reconsidered postings stayed deferred for their real reasons):
    reads is `fall-2026/siddi-k/js3-filter-tool-score/data/collections/2026-11-26T02-59-56Z`
    (`js4/memory.py` `DAY1_DIR`). A fresh clone of the repository has it; a
    copy of the final-project folder alone would not.
+
+## 16 · 22:23–22:32 ET · usability: a placeholder run as written; review of the proposed posting (D15)
+
+**Usability issue** (Siddi, D15: "The command I ran with the DECISION
+placeholder should also be recorded as a usability issue. The refusal worked
+correctly, but the instructions could be clearer for someone running the
+project for the first time."):
+- Claude gave the sign command with `DECISION` and `"YOUR REASON"` in a
+  runnable code block.
+- Siddi ran it as written (Terminal, about 22:2x ET). argparse refused it:
+  exit 2, "argument decision: invalid choice: 'DECISION' (choose from
+  approve, refuse, defer, escalate, revoke)".
+- Checked at 22:23:42 ET: nothing was recorded (no `evidence/approvals/`;
+  working tree clean).
+- **To change in the docs, not the code:** the README and STRANGER-RUN must
+  show the allowed values and mark what to replace. Siddi gets the exact
+  filled-in command once they decide (D15).
+
+**Review of `stripe:8379544`**, the one proposed posting, written up in
+`evidence/supervised-run/stripe-8379544-detail.md`:
+- Rules score 4, exactly the keep line, with 0 for the title.
+- Of the 8 minimum requirements, the profile shows 1 fully (Scala/Python
+  and SQL) and part of 1 (2 years with SQL, role type not stated). It doesn't
+  state the other 6.
+- None of the responsibilities involves ML or data science.
+- **Claude's justification says "Remote-friendly"; the posting says neither
+  remote nor hybrid.** Its location field is "US" with `remote` empty. The
+  2026-12-13 answer said the same.
+- JS5 proposed and released the same posting on 2026-12-13. Its text is
+  unchanged since then.
+
+**Recorded in `packet/audit-note.md`:** the three supervised-run findings
+(entry 15), the remote claim and this usability issue.
+
+**Not modified:** the proposal. `runs/2026-12-20T02-52-00Z/js5/proposal.json`
+SHA-256 `fd8be6a0a9ce908fe586b64b6f10e4a8df9bf7cdf1dd70ff888457ea59f4ddb7`,
+as at the start of this entry.
