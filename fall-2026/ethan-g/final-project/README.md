@@ -254,8 +254,8 @@ Details: [packet/02-data-boundary.md](packet/02-data-boundary.md).
 
 ## Who did what
 
-- **Ethan:** wrote the contract, every decision and prediction, and his packet documents; ran every live run; made every
-  gate decision.
+- **Ethan:** wrote the contract, every decision and prediction, and his packet documents; ran every live run except the wiring check (a connection check Claude ran at his request);
+  made every gate decision.
 - **Claude Code (Claude Opus 5.5):** wrote the code and the tests from the contract, tests first. It also drafted the
   data boundary, action-surface map, evidence and artifact documents for Ethan to check.
 

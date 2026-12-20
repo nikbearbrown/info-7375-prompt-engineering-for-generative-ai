@@ -51,7 +51,7 @@ The licences are as declared in each installed package's metadata.
 - **His packet documents:** brief, plan, gates, audit note, transfer reflection, the sign-off, the driver's seat and FRICTIONAL.
 - **The October pitch** (the brief, the film and its build files), which is kept outside this folder.
 
-Ethan also ran every live run, every gate, and every scoring after approval.
+Ethan also ran every live run except the wiring check, which Claude ran at his request, and every gate and every scoring after approval.
 
 ## What Claude contributed
 
