@@ -266,3 +266,23 @@ PowerShell 5.1 wraps when it captures a program's stderr; they aren't errors.
 Also checked: an `allowed_signers` file with Windows (CRLF) line endings
 still verifies with Git's ssh-keygen (exit 0), so a CRLF checkout of
 `config/allowed_signers` doesn't break verification.
+
+## 08 · 19:18 ET · Siddi confirms the D5 change (D11), limited to signature verification
+
+Siddi (D11, 2026-12-19 19:16 ET): "Yes, I approve allowing the independent
+checker to run ssh-keygen directly, strictly for signature verification. I
+want the original failure and the reason for this change preserved in the
+evidence."
+
+**Kept as they were:**
+- the failure: `04-independent-check.txt`, with "check/fingerprint_check.py
+  imports subprocess"
+- the wrong claim in entry 04, and the correction and reason in entry 04a
+- the commit with the failure (`c558fa1f`) and the commit with the change
+  (`b7ee49d3`)
+
+**Added, to hold the check to "strictly for signature verification":** a new
+D5 test, `test_the_independent_check_starts_only_ssh_keygen_verify`. It
+requires exactly one program call in the check, whose command is
+`ssh-keygen -Y verify`, never `sign`. Contract tests: 83 → 84. D5: 20 of
+20 pass.

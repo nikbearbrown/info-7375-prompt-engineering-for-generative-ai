@@ -173,3 +173,22 @@ Typed:
 > Yes, I give my final approval to implement against the 83 contract tests once both evaluation sets are labelled, frozen and committed.
 >
 > I want the held-out set to remain untouched during development and tuning. Please preserve evidence of failed tests, implementation changes and any unexpected issues encountered along the way.
+
+## D11 · 2026-12-19, 19:16 ET · the D5 test change, the dev evaluation, privacy
+
+*Provenance: pasted by Siddi at 19:16:46 ET on 2026-12-19, nothing typed around it. It answers
+Claude's three open questions: confirming the D5 test change (`evidence/implementation/ISSUES.md` entry 04a),
+running the development-set evaluation, and removing the machine's account name before publication. Claude didn't
+ask again about assistant help.*
+
+> 1. D5 test change
+>
+> Yes, I approve allowing the independent checker to run ssh-keygen directly, strictly for signature verification. I want the original failure and the reason for this change preserved in the evidence.
+>
+> 2. Development-set evaluation
+>
+> Yes, proceed with all 10 live Claude calls. Show me the expected labels, actual verdicts, gate decisions, recall, false rejection rate and any misclassifications before making any tuning changes. Keep the held-out set untouched.
+>
+> 3. Privacy
+>
+> Yes, I want all personal Windows paths and account names removed before publication. Since nothing has been pushed, I prefer sanitizing the local branch history while preserving a private backup. Show me the proposed changes before rewriting history, and ensure the evidence and chronological order of commits remain intact.

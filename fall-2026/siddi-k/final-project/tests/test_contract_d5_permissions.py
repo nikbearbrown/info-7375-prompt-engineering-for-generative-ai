@@ -252,6 +252,24 @@ class TestD5NoWayToSendOrContact(unittest.TestCase):
                     if mod == name or mod.startswith(name + "."):
                         self.assertIn(rel, allowed, f"{rel} imports {mod}")
 
+    # D11 (Siddi, 2026-12-19): "I approve allowing the independent checker to run ssh-keygen directly, strictly for
+    # signature verification."
+    def test_the_independent_check_starts_only_ssh_keygen_verify(self):
+        tree = ast.parse((PROJECT / "check" / "fingerprint_check.py").read_text(encoding="utf-8"))
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                 and isinstance(n.func.value, ast.Name) and n.func.value.id in ("subprocess", "os")
+                 and n.func.attr in ("run", "Popen", "call", "check_call", "check_output", "system", "popen",
+                                     "spawnl", "spawnv", "execv", "execl")]
+        self.assertEqual(len(calls), 1, "the check may start exactly one program call")
+        argv = calls[0].args[0]
+        self.assertIsInstance(argv, ast.List)
+        consts = [e.value for e in argv.elts if isinstance(e, ast.Constant)]
+        self.assertEqual(argv.elts[0].id if isinstance(argv.elts[0], ast.Name) else None, "keygen")
+        self.assertEqual(consts[:2], ["-Y", "verify"])
+        self.assertNotIn("sign", consts)
+        src = (PROJECT / "check" / "fingerprint_check.py").read_text(encoding="utf-8")
+        self.assertIn('keygen = shutil.which("ssh-keygen")', src)
+
     def test_claude_runs_with_its_tools_switched_off(self):
         argv = claude_cli.BASE_ARGV
         self.assertEqual(argv[argv.index("--tools") + 1], "", "Claude must not browse, edit or run anything")
