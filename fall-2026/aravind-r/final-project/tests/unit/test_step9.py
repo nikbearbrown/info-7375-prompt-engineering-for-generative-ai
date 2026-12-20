@@ -16,6 +16,26 @@ CASES = PROJECT / "eval" / "planted-cases.draft.json"
 COMMITTED_C2 = PROJECT / "out" / "planted-dev" / "vague-C2"
 
 
+def copy_pre_gate_c2(dest):
+    """Copy the committed vague-C2 run as it stood before any gate decision: the ledger prefix up
+    to the first gate.decision (a prefix of a hash chain still verifies), only card r0-C2-1, and
+    no rubric-v1.md. The committed run was later gated (r0-C2-4 approved), so tests that need the
+    ungated r0-C2-1 must not copy the folder whole."""
+    shutil.copytree(str(COMMITTED_C2), str(dest))
+    lines = (dest / "ledger.jsonl").read_bytes().split(b"\n")[:-1]
+    keep = []
+    for line in lines:
+        if json.loads(line.decode("utf-8"))["type"] == "gate.decision":
+            break
+        keep.append(line)
+    (dest / "ledger.jsonl").write_bytes(b"\n".join(keep) + b"\n")
+    for f in (dest / "cards").glob("*.json"):
+        if f.name != "r0-C2-1.json":
+            f.unlink()
+    for f in dest.glob("rubric-v[0-9]*.md"):  # version files only, never rubric-variant.md
+        f.unlink()
+
+
 class Step9(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -73,7 +93,7 @@ class Step9(unittest.TestCase):
 
     def test_card_without_recorded_reading_offers_rewrite_not_approve(self):
         run = self.tmp / "planted-dev" / "vague-C2"
-        shutil.copytree(str(COMMITTED_C2), str(run))
+        copy_pre_gate_c2(run)
         before = sha256_hex((run / "ledger.jsonl").read_bytes())
         page = self.report(run)
         self.assertEqual(sha256_hex((run / "ledger.jsonl").read_bytes()), before)  # reports never write ledgers

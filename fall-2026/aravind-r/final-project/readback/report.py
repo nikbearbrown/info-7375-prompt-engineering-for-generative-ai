@@ -37,7 +37,7 @@ main{max-width:1100px;margin:0 auto;padding:24px}
 h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
 h3{font-size:15px;margin:18px 0 6px}h4{font-size:14px;margin:0 0 6px}
 .label{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;background:#333;color:#fff;margin-right:4px}
-.label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}.label.SEEDED{background:#b00058}
+.label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}.label.SEEDED{background:#b00058}.label.SEEDED-base{background:#7a2a55}
 .label.INJECTED{background:#b00020}.label.BASELINE{background:#555}
 .bad{color:#b00020;font-weight:600}.ok{color:#0a7d4f;font-weight:600}
 table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid #d6d6d0;padding:4px 8px;text-align:left;vertical-align:top}
@@ -143,6 +143,8 @@ def labels(entries):
         out.append("SEEDED")
     elif "planted_case" in start:
         out.append("BASELINE")
+    if start.get("split") == "heldout" and start.get("rubric_v0"):
+        out.append("SEEDED-base")  # v0 is a planted variant, not the dataset's rubric-v0.md
     if start.get("inject") or any(x["payload"].get("label") == "INJECTED" for x in _of(entries, "verdict.quarantine")):
         out.append("INJECTED")
     return out
@@ -807,7 +809,7 @@ def build_index(out_root):
       "saw. The evidence covers AMI meeting recaps only.</p>")
     w("<p class='small'>Labels: <b>LIVE</b> real model calls · <b>FIXTURE</b> deterministic offline stand-in · "
       "<b>SEEDED</b> a planted case whose clause was rewritten on purpose · <b>BASELINE</b> the planted evaluation's "
-      "unchanged rubric · <b>INJECTED</b> a deliberately fabricated quote. Generated %s UTC from the ledgers.</p>"
+      "unchanged rubric · <b>SEEDED-base</b> a held-out comparison whose v0 is a planted (SEEDED) variant, not the original rubric · <b>INJECTED</b> a deliberately fabricated quote. Generated %s UTC from the ledgers.</p>"
       % e(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")))
 
     for res_path in sorted(root.glob("planted-*/result.json")):
@@ -847,8 +849,12 @@ def build_index(out_root):
                     else "%s <span class='small'>(no report yet)</span>" % e(r["dir"]))
             if not r["ok"]:
                 name += " <span class='bad'>ledger fails verification</span>"
-            w("<tr><td>%s</td><td>%s</td><td><code>%s</code></td><td>%s</td><td>%s</td></tr>" % (
-                name, _badges(r["labels"]), e(r["stop"]), e(r["line"]), e(r["calls"])))
+            stop = "<code>%s</code>" % e(r["stop"])
+            if kind == "heldout" and r["stop"] == "all_clauses_agree":
+                stop += (" <span class='small'>(held-out records this whenever scoring completes; it is not a "
+                         "threshold result, see the agreement figures)</span>")
+            w("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                name, _badges(r["labels"]), stop, e(r["line"]), e(r["calls"])))
         w("</table>")
     w("<h3>Glossary</h3>%s" % _glossary())
     if tracked is None:

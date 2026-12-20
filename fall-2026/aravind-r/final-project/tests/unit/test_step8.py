@@ -20,6 +20,26 @@ DATA = PROJECT / "data" / "ami"
 COMMITTED_C2 = PROJECT / "out" / "planted-dev" / "vague-C2"  # the live SEEDED run holding r0-C2-1
 
 
+def copy_pre_gate_c2(dest):
+    """Copy the committed vague-C2 run as it stood before any gate decision: the ledger prefix up
+    to the first gate.decision (a prefix of a hash chain still verifies), only card r0-C2-1, and
+    no rubric-v1.md. The committed run was later gated (r0-C2-4 approved), so tests that need the
+    ungated r0-C2-1 must not copy the folder whole."""
+    shutil.copytree(str(COMMITTED_C2), str(dest))
+    lines = (dest / "ledger.jsonl").read_bytes().split(b"\n")[:-1]
+    keep = []
+    for line in lines:
+        if json.loads(line.decode("utf-8"))["type"] == "gate.decision":
+            break
+        keep.append(line)
+    (dest / "ledger.jsonl").write_bytes(b"\n".join(keep) + b"\n")
+    for f in (dest / "cards").glob("*.json"):
+        if f.name != "r0-C2-1.json":
+            f.unlink()
+    for f in dest.glob("rubric-v[0-9]*.md"):  # version files only, never rubric-variant.md
+        f.unlink()
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -118,8 +138,10 @@ class AnalystCards(Base):
 
     def test_card_without_a_recorded_reading_is_refused(self):
         # A copy of the committed live run holding r0-C2-1, which was drafted before readings were logged.
+        committed_before = sha256_hex((COMMITTED_C2 / "ledger.jsonl").read_bytes())
         run = self.tmp / "planted-dev" / "vague-C2"
-        shutil.copytree(str(COMMITTED_C2), str(run))
+        copy_pre_gate_c2(run)
+        pre_gate = len(Ledger.read(run / "ledger.jsonl"))
         card = json.loads((run / "cards" / "r0-C2-1.json").read_text())
         for answer in ("A", "B"):
             p = self.gate(card, "--approve", "--answer", answer, expected=2, run=run)
@@ -127,9 +149,9 @@ class AnalystCards(Base):
             self.assertIn("--rewrite", p.stdout)
             self.assertEqual(self.last_decision(run)["result"], "refused_reading_unrecorded")
         self.assertFalse((run / "rubric-v1.md").exists())
-        # The committed run itself is untouched.
-        self.assertEqual(len(Ledger.read(COMMITTED_C2 / "ledger.jsonl")),
-                         len(Ledger.read(run / "ledger.jsonl")) - 2)
+        # Two refusals were appended to the copy; the committed run itself is untouched.
+        self.assertEqual(len(Ledger.read(run / "ledger.jsonl")), pre_gate + 2)
+        self.assertEqual(sha256_hex((COMMITTED_C2 / "ledger.jsonl").read_bytes()), committed_before)
 
     def test_card_file_swapped_with_a_self_consistent_hash_is_refused(self):
         from readback.canon import canonical
