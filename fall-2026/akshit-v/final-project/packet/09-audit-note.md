@@ -93,24 +93,6 @@ What would surprise me:
 > - Finding 10: the run log records G0's end as reason `done`, detail "G0 approved"; CONTRACT §8 lists only
 >   `g0-stopped` for G0.
 
-### My judgment of each finding
-
-*For each one: did you predict it (hit, half-hit, or not predicted)? Is it genuine or a false positive, and why?
-What will you do about it: fix it before submitting, report it, or leave it, with your reason?*
-
-| # | Finding (the reviewer's title) | Predicted? | Genuine or false positive, and why | What I'll do |
-|---|---|---|---|---|
-| 1 | The held-out evaluation never tested a single positive decision, but 07 says it "could say no" | | | |
-| 2 | One of the only three APPLY-TAILOR verdicts sends Jack to Israel, while the location check reports PASS | | | |
-| 3 | The Privacy section says no real contacts are in the repo, but the committed raw responses can contain recruiters' emails and phone numbers | | | |
-| 4 | The stranger run and the demo, both required by Akshit's own decisions, are missing | | | |
-| 5 | "The labels provably come first" rests only on commit times written by Claude Code in Akshit's identity | | | |
-| 6 | G1 was done in one sitting of 84 decisions, against the premortem's own mitigation, and the audit found wrong refusals | | | |
-| 7 | Several things the premortem promised to report are absent from 07 | | | |
-| 8 | Key rules and plans are presented as Akshit's but were proposed by Claude Code | | | |
-| 9 | Safety nets are cited as working, but they were never exercised on real data, and live-1 broke a core invariant without explanation | | | |
-| 10 | Some counts don't reconcile, and several citations can't support the claims they are attached to | | | |
-
 ### How my prediction held
 
 *Count your hits, half-hits and misses using the rule you set above. Which of your predictions did it not raise?
