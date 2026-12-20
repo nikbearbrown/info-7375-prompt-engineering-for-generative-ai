@@ -1,0 +1,51 @@
+{
+ "run_id": "2026-11-28T235430.917309Z-W2",
+ "worker": "W2",
+ "source": "live",
+ "plan_version": "1.1",
+ "exit": {
+  "status": "incomplete",
+  "code": 1,
+  "reasons": [
+   "greenhouse-no-such-board-js2-test unverified: the board answered HTTP 404, not 200"
+  ]
+ },
+ "exit_code": 1,
+ "boards": [
+  {
+   "board": "greenhouse-verkada",
+   "status": "read",
+   "reason": "",
+   "memory_version_read": 1
+  },
+  {
+   "board": "lever-palantir",
+   "status": "read",
+   "reason": "",
+   "memory_version_read": 1
+  },
+  {
+   "board": "greenhouse-no-such-board-js2-test",
+   "status": "unverified",
+   "reason": "the board answered HTTP 404, not 200",
+   "memory_version_read": 0
+  }
+ ],
+ "answers": {
+  "greenhouse-verkada": "3cfaad1cb3ca059c9bd523866310027fe49d02889029ceb46fed929290e1eca3",
+  "lever-palantir": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+ },
+ "code_sha256": "e3c3f99558b0dff0fcb855a692a629b52bcc25334cacdbb5ecccf95b1dd84c36",
+ "written": {
+  "notes": 4,
+  "memory": {
+   "greenhouse-verkada": 2,
+   "lever-palantir": 2
+  }
+ },
+ "leftover_temporary_files": [],
+ "evidence": {
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+ }
+}

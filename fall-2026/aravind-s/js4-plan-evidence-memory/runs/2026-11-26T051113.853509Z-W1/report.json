@@ -1,0 +1,29 @@
+{
+ "run_id": "2026-11-26T051113.853509Z-W1",
+ "worker": "W1",
+ "source": "live",
+ "plan_version": "1.0",
+ "exit": {
+  "status": "incomplete",
+  "code": 1,
+  "reasons": [
+   "ashby-openai unverified: no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)"
+  ]
+ },
+ "exit_code": 1,
+ "boards": [
+  {
+   "board": "ashby-openai",
+   "status": "unverified",
+   "reason": "no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)",
+   "memory_version_read": 0
+  }
+ ],
+ "answers": {},
+ "code_sha256": "77e4a51f8c3a22768579e3860958acd1b562c93418aea3b29a84c6a5fb7b8898",
+ "written": {},
+ "evidence": {
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+ }
+}
