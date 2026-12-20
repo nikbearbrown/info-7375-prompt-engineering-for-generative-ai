@@ -1,8 +1,20 @@
 # 09 · Audit note
 
-I have not run an independent review for this packet. My pre-review forecast is that a reviewer will flag the low SEEDED hit rate, ask how the old C2 card can be approved, and notice the path in the dev ledger. I will record the reviewer's dated findings, my judgment of each and any change with evidence.
+I have not run an independent review for this packet. I will record the reviewer's dated findings, my judgment of each and any change with evidence.
 
 I would ask the reviewer to start with the four LIVE SEEDED misses. C1, C3 and C4 never split; C5 flipped on regrade. The C4 variant increased agreement from 3/4 to 4/4, counter to the plant's aim. [Live dev ledger](../out/dev-live-1/ledger.jsonl) · [Planted results](../out/planted-dev/result.json).
+
+## My predictions before the independent review
+
+Written Dec 20, 2026, 10:36 EST, before running the review.
+
+1. **The results support a narrow use case, but they do not show that Readback reliably detects ambiguity or that the approved rewrite improves agreement.** I expect the reviewer to cite the 1/5 planted hits and 0/5 false flags in `out/planted-dev/result.json`, and the drop from 6/6 to 4/6 agreement in `out/heldout-eval/result.json`. Five clean controls are too few to establish a reliable false-flag rate. **Severity: high. Likelihood: 95%.** I’ll count this as a hit if the reviewer questions the scope of a claim or recommends narrowing it based on these results. Repeating the numbers alone won’t count.
+
+2. **The gate verifies the card and its digest, but it cannot establish that I read and understood the wording.** I expect the reviewer to note that `r0-C2-2` and `r0-C2-3` accepted unfilled template text as rewrites, although neither was approved. The final approval used a digest extracted from the card file. The gate can check the bytes and the edit boundary, but it cannot judge whether the replacement is meaningful or whether I read it. **Severity: medium. Likelihood: 90%.** I’ll count this as a hit if the reviewer flags either the accepted template text or the gap between hash matching and human review.
+
+3. **The held-out stop label contradicts the saved scores.** I expect the reviewer to flag `all_clauses_agree` at seq 76 of `out/heldout-eval/ledger.jsonl`. v1 had 4/6 agreement, below the 0.80 threshold, with splits on ES2011b and ES2013d. The report explains that the label means scoring completed, but the ledger and CLI wording can still mislead. **Severity: medium. Likelihood: 95%.** I’ll count this as a hit if the reviewer identifies the contradiction or recommends a distinct completion label. A comment about falling agreement alone won’t count.
+
+4. **I predict the reviewer will flag the small sample but miss that I designed the plants using the same four dev meetings I scored them on.** That design is appropriate for a development test, but the planted score does not independently estimate detection on unseen outputs or rubrics. I documented this in `CONTRACT-NOTES.md` and `EVAL-PLAN.md`. **Severity if overlooked: medium. Likelihood the reviewer misses it: 50%.** I’ll count this prediction as wrong if the reviewer explicitly connects the dev-informed plant design to the limited interpretation of the score. A comment about sample size alone won’t count.
 
 ## Gap Account
 
