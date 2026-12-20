@@ -81,3 +81,7 @@ Note: in answer 2 he wrote a parenthetical aside addressed to Claude Code, sayin
 > - More than half of the last 20 answers HOLD: something systemic changed, like a new policy or a broken prompt.
 > - 25 or more items are open in the queue: past that, reviewers stop reading carefully, which is exactly the second October risk.
 > When it stops, the log says which rule fired, and nothing is sent until a person restarts it.
+
+## D6. Stranger run and Docker (recorded 2026-12-20T06:21:48Z)
+> "Who is your stranger, and when can they do the run? - Vipul Patil, he's MSIS grad from Northeastern, lives nearby, he'll run as soon the project is finished"
+> "Can I start Docker Desktop for Prof's tool? - check the ram usage on the mac, clear unnecessary files for some storage if its near to full as it already started lagging, then start the docker for the tool, tell me if you need naything from my side"
