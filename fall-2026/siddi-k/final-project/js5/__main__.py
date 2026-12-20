@@ -33,6 +33,27 @@ APPROVALS = "evidence/approvals/approvals.jsonl"
 SEEDED_REGISTER = "evidence/controlled-failure/approvals"
 
 
+def _safe(text: str, key: str | None = None) -> str:
+    """Text for the refusal log without private paths: a key by its file name, the home folder as ~ (D22 finding 7:
+    "without exposing sensitive information")."""
+    text = str(text)
+    if key:
+        for spelling in (str(Path(key)), Path(key).as_posix(), key):
+            text = text.replace(spelling, Path(key).name)
+    home = Path.home()
+    for spelling in (str(home), home.as_posix()):
+        text = text.replace(spelling, "~")
+    return text
+
+
+def _refused(prop: dict, action: str, target: str, reason: str, key: str | None = None) -> int:
+    """Log a blocked release or a refused signing (review finding 7, D22), then return the exit code 1. A seeded
+    proposal's refusals are kept with the other seeded evidence, never in the real refusal log (D17)."""
+    log = Path(SEEDED_REGISTER).parent / "refusals.jsonl" if gate.is_seeded(prop) else None
+    policy.log_refusal(action, _safe(target, key), _safe(reason, key), log=log)
+    return 1
+
+
 def _register(prop: dict) -> Path:
     """The folder holding approval records and decided snapshots for this kind of proposal."""
     return Path(SEEDED_REGISTER) if gate.is_seeded(prop) else Path(APPROVALS).parent
@@ -236,14 +257,16 @@ def main(argv=None) -> int:
     if a.cmd == "sign":
         # The approved evidence is kept beside the record, so an independent check can say WHAT changed later; it is
         # named by the fingerprint recomputed from the evidence, not the file's stored field (JS5 controlled failure).
+        target = f"{pfile} ({a.decision}, key {Path(a.key).name})"
         expired = gate.expired_reason(prop, gate._now())      # review finding 4 (D22): before the key is touched
         if expired:
             print(f"refused: {expired}; nothing was signed")
-            return 1
+            return _refused(prop, "sign", target, f"{expired}; nothing was signed")
         try:
             if not signing.key_is_encrypted(a.key):
-                print(f"refused: {a.key} has no passphrase; approvals must be signed with a passphrase-protected key")
-                return 1
+                why = f"{Path(a.key).name} has no passphrase; approvals must be signed with a passphrase-protected key"
+                print(f"refused: {why}")
+                return _refused(prop, "sign", target, why, key=a.key)
             for line in history.lines(_earlier(prop, cfg)):     # review finding 3 (D22): seen before signing
                 print(line)
             rec = signing.unsigned_record(a.decision, prop, cfg["approvers"][0], a.note)
@@ -252,11 +275,12 @@ def main(argv=None) -> int:
             rec["signature"] = signing.sign(signing.payload(rec), a.key)
         except signing.SigningRefused as e:
             print(f"refused: {e}")
-            return 1
+            return _refused(prop, "sign", target, str(e), key=a.key)
         ok, msg = signing.verify(rec, _gate_cfg(cfg)["allowed_signers"])
         if not ok:
-            print(f"not recorded: the signature does not verify against config/allowed_signers ({msg})")
-            return 1
+            why = f"not recorded: the signature does not verify against config/allowed_signers ({msg})"
+            print(why)
+            return _refused(prop, "sign", target, why, key=a.key)
         _record(rec, prop, pfile)
         if rec["fingerprint"] != prop["fingerprint"]:
             print("warning: this file's stored fingerprint is stale; the record names the evidence as it is now")
@@ -287,7 +311,8 @@ def main(argv=None) -> int:
         return 0 if counts else 1
     if not counts:                                        # release
         print("release refused: the shortlist is not released without a counting approval")
-        return 1
+        return _refused(prop, "release", pfile, "the shortlist is not released without a counting approval: "
+                        + " | ".join(why))
     fp = gate.current_fingerprint(prop)                  # what was actually checked, not the stored field
     now = gate._now()
     # Reviewer finding 1 (Siddi, ~21:35 ET): look at the boards again immediately before releasing.
@@ -303,7 +328,7 @@ def main(argv=None) -> int:
     if blockers:
         print("release refused: " + " | ".join(blockers))
         print("a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: " + rdir.as_posix())
-        return 1
+        return _refused(prop, "release", pfile, " | ".join(blockers) + "; recheck evidence: " + rdir.as_posix())
     out = {"released_at": gate._iso(now), "run_id": prop["run_id"], "fingerprint": fp,
            "approved": why[0], "liveness_rechecked": rdir.as_posix() + "/recheck.json",
            "shortlist": [x for x in prop["items"] if x["key"] in prop["shortlist"]]}
@@ -312,7 +337,8 @@ def main(argv=None) -> int:
     real = policy.check_write(rel)
     if not write_new(real, (json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8")):
         print(f"release refused: {rel.as_posix()} already exists, and an earlier release is never overwritten")
-        return 1
+        return _refused(prop, "release", pfile, f"{rel.as_posix()} already exists, and an earlier release is never "
+                        "overwritten")
     print(f"released {len(out['shortlist'])} postings -> {rel.as_posix()}")
     return 0
 

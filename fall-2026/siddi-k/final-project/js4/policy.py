@@ -37,9 +37,10 @@ class Refused(Exception):
     """Never allowed."""
 
 
-def log_refusal(action: str, target, reason: str) -> None:
-    """One JSON line in the refusal log: time, action, target, reason."""
-    log = Path(REFUSALS)
+def log_refusal(action: str, target, reason: str, log=None) -> None:
+    """One JSON line in the refusal log: time, action, target, reason. `log` names another refusal log inside the write
+    roots (the seeded evidence keeps its own, D17); by default it is REFUSALS."""
+    log = check_write(log) if log is not None else Path(REFUSALS)
     log.parent.mkdir(parents=True, exist_ok=True)
     with open(log, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "action": action,
