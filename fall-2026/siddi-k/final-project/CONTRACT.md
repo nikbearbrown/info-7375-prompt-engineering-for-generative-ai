@@ -385,6 +385,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_release_recheck.py` | 4 | 4 | 0 | 0 |
 | `tests/test_review_f10a_key_check.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f11_naive_times.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f12_store_recovery.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f13_code_hashes.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f1_release_text.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f2_legacy_revoke.py` | 4 | 0 | 0 | 4 |
@@ -398,7 +399,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
 | `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
 | `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
-| **Total** | **201** | **37** | **83** | **81** |
+| **Total** | **206** | **37** | **83** | **86** |
 
 Tests added after implementation began, with the commit that first added each (date, ET):
 
@@ -422,6 +423,11 @@ Tests added after implementation began, with the commit that first added each (d
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so` | `5988ddfc 12-20 06:48` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_check_refuses_instead_of_crashing` | `5988ddfc 12-20 06:48` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_the_checker_does_not_crash_either` | `5988ddfc 12-20 06:48` |
+| `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_crash_left_the_stuck_state` | `2111a556 12-20 07:06` |
+| `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot` | `2111a556 12-20 07:06` |
+| `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged` | `2111a556 12-20 07:06` |
+| `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason` | `2111a556 12-20 07:06` |
+| `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_an_ordinary_write_is_unchanged` | `2111a556 12-20 07:06` |
 | `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_a_final_run_records_every_python_source_file_of_the_agent` | `cafc85cf 12-20 07:01` |
 | `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_a_run_after_a_code_change_is_flagged_and_names_the_file` | `cafc85cf 12-20 07:01` |
 | `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean` | `cafc85cf 12-20 07:01` |
