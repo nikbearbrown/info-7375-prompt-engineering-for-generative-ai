@@ -38,6 +38,19 @@ python3 run.py act out/proposals/<fp8>.json          # G9 signed approval, G8 sp
 python3 run.py collect --date YYYY-MM-DD
 ```
 
+**Reading the sponsor evaluation (step 2)** *(added by Claude Code 2026-12-19 after the stranger run's feedback; definitions from
+`eval/run_sponsor_eval.py` lines 10–11)*
+
+- The report is saved in `evidence/eval/` as `sponsor-eval-<date>-<tag>.md` (readable) and `.json`. `<date>` is the
+  **UTC** date, so a run in the evening EST is named with the next day's date. The command prints the path when it finishes.
+- **Entity precision** = automatic `record found` results whose legal entity equals the label in `eval/HOLDOUT.md` ÷ all automatic results.
+  It answers "when the agent decides by itself, is it right?" Expected: **1/1**.
+- **Dataset coverage** = rows that got an automatic `record found` ÷ all held-out rows. It answers "how often can it
+  decide by itself at all?" Expected: **1/5**. The other rows go to a person (1) or are `unknown` (3). `unknown` means
+  "not found in this dataset", not "does not sponsor".
+- **Wrong automatic matches** should be **0**. The D1–D5 table (synthetic cases) should show **pass** on every row.
+- Precision and coverage are reported separately on purpose: a cautious matcher can have high precision and low coverage.
+
 `decide` refuses unless stdin is a terminal and the approver is `arundhati-k`, and signs the approval with a key kept
 outside the repo (`~/.config/info7375-final/approval.key`, mode 600, created on first use); `act` ignores any approval
 line that is not signed with it (G9), so editing `approvals/approvals.jsonl` cannot create or extend an approval. A stranger can run 1–3 and `show`; 4–5
