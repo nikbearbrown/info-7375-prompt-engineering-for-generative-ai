@@ -704,3 +704,25 @@ real log: "no approve decision for this run", exit 1.
 in `heldout-implementation-record-20261219T214004.json`. The held-out run
 happened before this change and used `evalset.py`, not this file's gate
 commands.
+
+## 21 · 23:10 ET · controlled failure, R1 built (seeded)
+
+**Correction to entry 20:** its heading time is wrong. The change was
+committed at 23:10:02 ET (`5c39db8c`), so the heading should read
+23:05–23:10.
+
+**R1:** `evidence/controlled-failure/R1-proposal.json`, the gate's rebuild of
+a labelled copy of the real proposal.
+- Reduced to `stripe:8144196` (AI Engineer, Chicago), Siddi's choice in D17.
+- Claude's verdict is seeded `relevant`; the real verdict was `not_relevant`.
+  Every other field is the real run's evidence.
+- The gate proposed the posting. Fingerprint `be2f44fe…`, created
+  04:10:23Z, seeded (`_seeded_change` kept by rebuild).
+- `check --proposal` on it: "NO VALID APPROVAL: no approval record names
+  this run", exit 1. It read the empty seeded register, not Siddi's real
+  refusal.
+- The real approval log still has 1 line.
+
+**Inherited display issue:** the item still carries its `reconsidered` record
+from the real run, so the rebuild repeats the false `content_sha256: None ->`
+change (entry 15, finding 1).
