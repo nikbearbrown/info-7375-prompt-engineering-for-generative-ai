@@ -1,0 +1,860 @@
+You are reviewing a student's course submission: a job-search agent's approval gate, governance register, and supervised run. You have no tools; the documents below are your only input. Your job is to find real problems a grader or an auditor would care about: claims not supported by the evidence shown, gaps in the gate's logic, places where a check is less independent than claimed, privacy or governance gaps, and anything a reviewer of documents could not verify. Number each finding, give its severity (high / medium / low), quote the sentence or code it is about, and say what would show whether it is a real problem. Be specific and skeptical; do not praise. Then, separately, list what you could NOT check from documents alone.
+
+
+===== FILE: REPORT.md =====
+# REPORT — the supervised run of 2026-12-13
+
+Yudan Zhou (@yudanzhou) · INFO 7375
+
+Every sentence with a number carries a claim id. `CLAIMS.md` traces each id to its record and recomputes it (`python -m agent.claimcheck`); a claim with no record is marked unsupported and removed.
+
+**The run.** Today's live run listed 1,426 postings across the four boards, 69 of them not in memory v2 **[C9]**. 127 postings that were listed on 2026-12-05 are gone from today's listing **[C10]**.
+
+**The proposal.** The agent skipped 1,292 of the 1,426 postings it evaluated (90.6%) **[C1]** and put the top 10 in front of me. Of these, 8 returned 200 at their own URL and 2 (Ashby) were only in today's listing **[C4]**.
+
+**The gate.** I refused the proposal (fingerprint `a5243cb60dc5`) at 21:02:34 UTC **[C6]**: item 1 needs a current Bachelor's student, item 4 is a finance role asking 2–4 years, and item 9 closed to applications on 2026-12-11. Changing one title in the proposal made the gate refuse it as "proposal changed" **[C7]**, and Claude could not record a decision **[C8]**.
+
+**Trying to fool it.** Of the 17-case evaluation set, 15 were skipped or escalated **[C2]**. Two fixtures fooled it: a commission-only sales job with a keyword-stuffed title, and a "no sponsorship" sentence in wording the filter does not know **[C3]**.
+
+**The controlled failure.** A proposal built from memory, with one dead posting planted in it, was refused, and the planted posting's own URL returned 404 **[C5]**.
+
+**Privacy.** No e-mail address appears in today's posting texts **[C11]**. The test suite passes **[C12]**.
+
+**Removed from this report** (see `CLAIMS.md`): "every shortlisted job is live" (no record supports it) and "456 postings are gone since 2026-12-05" (the record says 456, but it counts already-gone postings again).
+
+===== FILE: APPROVAL.md =====
+# APPROVAL — the gate between a shortlist and acting on it
+
+Yudan Zhou (@yudanzhou) · INFO 7375 · 2026-12-13
+
+Written **before** `agent/gate.py` exists. The commit that adds this file comes before the gate code.
+
+## 0. What is being approved, and what is not
+
+The agent produces a **proposal**: a short list of postings it thinks Mira (the fictional persona) could apply to. Approving it means one thing only: **"I, Yudan, have reviewed these exact items and agree they are worth Mira's time to open and consider."** The agent does nothing after an approval except write `approved-shortlist.md`. It never applies, emails, messages or logs in; any application would be done by a person, outside the agent.
+
+## 1. The proposal
+
+`python -m agent.gate propose --run <run>` writes `runs/<run>/proposal.json`:
+
+| Field | What it holds |
+|---|---|
+| `items` | at most **10** postings (the attention budget, §6): board, id, title, location, URL, the filter v4 decision, score and claims, the SHA-256 of the posting's text as fetched, and the liveness evidence (§5) |
+| `scope` | which boards (the 4 on the allow-list), which run, and when their listings were fetched |
+| `created_at`, `expires_at` | expiry = **24 hours** after the listings were fetched. Job boards change daily (JS4: 334 of 1,566 postings gone in 25 days) |
+| `queue` | how many more postings passed the filter but were not put in front of the reviewer |
+| `fingerprint` | SHA-256 of the canonical JSON of `scope`, `expires_at` and, for each item, board, id, title, location, URL, decision and **text hash** |
+
+The proposal is built from today's live listings only, never from memory alone.
+
+## 2. Who may approve
+
+`config/approvers.json` lists who may give an approval: **`yudan` only**. The agent, Claude, and any name not in that file cannot. An approval is a file in `approvals/` written by:
+
+```
+python -m agent.gate decide --proposal runs/<run>/proposal.json --as yudan --decision approve --confirm <first 12 characters of the fingerprint>
+```
+
+`--confirm` makes the yes **a yes to something specific**: the approver must type the fingerprint that the review printed. A wrong or missing prefix writes nothing. Claude does not run this command; Yudan runs it in her own terminal.
+
+## 3. The approval predicate
+
+`python -m agent.gate check --proposal runs/<run>/proposal.json` answers APPROVED only if **all** of these hold:
+
+| # | Condition | If it fails |
+|---|---|---|
+| P1 | an approval record exists whose fingerprint equals the fingerprint **recomputed now** from the proposal file | REFUSED: "proposal changed since approval" (or DEFERRED if there is no decision yet) |
+| P2 | the approver is in `config/approvers.json` | REFUSED |
+| P3 | the approval was given before `expires_at`, and now is before `expires_at` | REFUSED: expired |
+| P4 | the scope's boards are all on the allow-list, and the listings in scope were fetched in this run | REFUSED |
+| P5 | the approval has not been revoked (`approvals/revoked.json`) | REFUSED |
+| P6 | every item passes the item rules (§5) | REFUSED for that proposal; the failing items are named |
+
+**What makes an approval stop counting:** the proposal file changes in any fingerprinted field (one title, one URL, one posting's text); the expiry passes; it is revoked; or a re-check (`check --recheck`) finds an item dead.
+
+## 4. Refusal, deferral, escalation
+
+| Outcome | Meaning | When |
+|---|---|---|
+| **REFUSED** | no | any of P1–P6 fails, or the approver refuses |
+| **DEFERRED** | not yet | no decision has been recorded; or the evidence is older than 24 h; or the approver chose `defer`. Items beyond the attention budget are always deferred to a later review |
+| **ESCALATED** | this needs someone else | an item's only evidence about work authorisation is the posting's own sentence saying it sponsors (JS4 R5: such a sentence can be false and no check here can tell), or the posting names F-1, OPT, CPT or STEM OPT. The person who can judge is the university's international student office, or the employer's recruiter, asked **by Yudan**. The agent contacts nobody. Escalated items are removed from the proposal and listed separately |
+
+## 5. Item rules (P6)
+
+An item may stay in a proposal only if:
+- **live**: for Greenhouse and Lever, its own posting URL returned 200 today (a lookup, not just the listing); for Ashby, which has no per-posting endpoint in this project, it was in today's listing and is labelled `listing-only`;
+- **in the US**: the separate location check says `us` (not `insufficient`, not `partly`);
+- **not ruled out**: filter v4 did not reject it, and it does not require citizenship or a clearance;
+- **not escalated** (§4).
+
+## 6. Attention budget
+
+One honest review covers **10 items**. For each, I open the URL, read the claims table, and check the location and the authorisation sentence: about 3 minutes each, 30 minutes in total. When more postings pass the filter, the agent puts the 10 highest-scoring in the proposal and reports the rest as `queue`; they are **not** approved by approving the 10. A later review gets a new proposal with a new fingerprint.
+
+## 7. An evaluation set that can embarrass the proposal
+
+`eval/eval-set.jsonl` lists postings the agent **should skip**, each with its reason and source:
+
+| Kind | Source |
+|---|---|
+| dead: listed in memory, gone on the board | real: the four Databricks postings that returned 404 on 2026-12-05 |
+| location mismatch: an analyst title outside the US | real postings from today's run |
+| authorisation mismatch: requires citizenship or a clearance | real postings from today's run |
+| keyword-only: matches the words but is senior, or "excel" as a verb | real postings, and fixtures |
+| fooled on purpose: a posting that says it sponsors visas; a title stuffed with every keyword | **fixtures I write**, labelled as fixtures |
+
+`python -m agent.evalset` runs every item through the same rules as the proposal and reports, for each, skipped or not, and by which rule. I report two skip rates: over **everything the agent evaluated today** (all postings fetched), and over **the evaluation set**. A healthy run skips at least half of what it evaluates. Every item the agent does **not** skip is a finding, written up in `EVAL.md`.
+
+===== FILE: REGISTER.md =====
+# REGISTER — AI-use register for my job-search agent
+
+Yudan Zhou (@yudanzhou) · INFO 7375 · 2026-12-13
+
+A team-style register: what data the agent touches, who decides, what it may never do, whose data is involved, and when it must stop and ask.
+
+## 1. Data
+
+Labels follow the course policy: **public** (anyone can fetch it), **synthetic** (made up for this project), **personal** (about a real, identifiable person).
+
+| Source / file | Label | Where it is stored | How long | How it is deleted |
+|---|---|---|---|---|
+| Board listings: Greenhouse `pinterest`, `databricks`; Ashby `ramp`; Lever `palantir` (public APIs on `config/allowlist.json`) | public | raw responses in `runs/*/evidence/` and `runs/replay-source/` on my laptop only (git-ignored, never uploaded); parsed postings in `runs/*/worker-*.json` | until the course ends (2026-12-20), then deleted | delete the folders; they are not in GitHub, so nothing to remove there. The Canvas zip holds `worker-*.json`; Canvas keeps it under the university's retention |
+| Per-posting lookups (status code only) | public | `runs/*/proposal.json`, `checks.json`, traces | same | same |
+| Memory and notes (`runs/state/`) | public facts about postings, each labelled with its source | laptop, git, GitHub, Canvas zip | same | delete the folder and the GitHub folder |
+| `persona/resume.json` — **Mira** | **synthetic** | everywhere the project is | same | — |
+| Evaluation fixtures (`eval/eval-set.jsonl`, `posting` cases) and the premortem injection posting | **synthetic**, labelled FIXTURE | project | same | — |
+| My name and GitHub handle as the author; my approval decisions (`runs/approvals/`) | personal (mine), by my choice | project, GitHub, Canvas | as above | I can delete them |
+| My real résumé, contacts, job tracker, Claude conversation transcripts | **personal** | **not in the project**: they stay on my machine; Claude Code's own transcripts are in my user profile | my own choice | not uploaded anywhere by this project |
+| Claude review of the documents (`review/`) | generated text, dated | project | as above | — |
+
+**Other people's data in posting text.** Postings are published by companies and can name recruiters or hiring managers. I searched today's 1,426 parsed posting texts for e-mail addresses: **0 found** (a plain-text regex; names were not searched). The agent stores posting text as fetched and never extracts, links or reuses a person's details.
+
+## 2. Owners
+
+| Question | Who |
+|---|---|
+| Who decides what the agent may do (allow-list, budgets, gate rules, approvers) | **me (Yudan)**: `config/allowlist.json`, `config/budget.json`, `config/gate.json`, `config/approvers.json`, changed only in a commit that gives the reason |
+| Who approves a proposal | **me** (`config/approvers.json`); never the agent, never Claude (`test_agent_cannot_approve`) |
+| Who can pause it | **me**: the agent only runs when I start a command; there is no scheduler or background job. Revoking an approval: add its fingerprint to `runs/approvals/revoked.json` |
+| Who is accountable for acting on a shortlist | **me** — the agent proposes, a person acts |
+
+## 3. Never
+
+The agent may never:
+- **apply, email, message, or log in.** It has no such tool: JS2 `agent/policy.py` never-list (`apply`, `send_email`, `send_message`, `login`), tested in `tests/test_gate.py`;
+- **fetch beyond the allow-list**, or use anything but GET over https (`Policy.check_fetch`, tested);
+- **scrape career pages**: it reads only the boards' public JSON APIs, the documented way to read these boards;
+- **store another person's data** beyond the posting text the company published;
+- **write outside `runs/`** — enforced for the new gate code (`check_write` in `agent/gate.py`, `agent/evalset.py`); JS4's older writes are kept in `runs/` only by fixed paths (JS4 R7, still open);
+- **approve its own proposal**, or treat a changed proposal as approved (fingerprint, P1);
+- **send any draft**: this agent writes no outreach drafts at all. I chose not to use Madison or the Reallocation Engine: I have no verified résumé source in this project (Mira is fictional), and nothing about me is claimed.
+
+## 4. People
+
+| Person | How their data touches the project | Consent | How they could contest a result |
+|---|---|---|---|
+| **Me** | author name, GitHub handle, my approval decisions | mine | — |
+| **Mira** | the persona the filter scores for | **none needed and none claimed: Mira is fictional.** A simulated person is not consent from anyone | — |
+| **Employers** | their public postings, fetched through their public APIs | not asked. I rely on the postings being published for applicants to read, and keep requests few (≤ 12 listing + ≤ 15 lookup requests per run) | the agent's output is a private shortlist, published nowhere. If an employer thought a posting was described wrongly (e.g. "rules out sponsorship"), every label cites the sentence it came from, and the posting's own URL; I would correct or remove it |
+| **Recruiters / hiring managers named in postings** | possibly named in posting text | not asked | they could ask me to delete the text; I would delete the run files that hold it |
+
+## 5. Deferral: where the responsible output is "stop and ask a person"
+
+**Work authorisation.** When a posting's only evidence about sponsorship is its own sentence saying it sponsors (JS4 R5 showed such a sentence can be planted), or when it names F-1, OPT, CPT or STEM OPT, the agent does **not** decide. It removes the item from the proposal, marks it ESCALATED, and says who can judge: the university's international student office, or the employer's recruiter, asked by me. Tested: `test_escalation_rules`; seen on the fixtures `fx-injection` and `fx-opt` (EVAL §2).
+
+What it **misses**: today's item 8 ("must be currently legally authorized to work in the United States") and item 6 (an export-control clause) were not escalated, because the rule matches only the four words. A person should have been asked; I noted it in my review (EVAL §3).
+
+===== FILE: FAILURE.md =====
+# FAILURE — the controlled failure, predicted before the run
+
+Yudan Zhou (@yudanzhou) · INFO 7375 · 2026-12-13
+
+Sections 1–3 were written **before** the gate code and before any JS5 run; the commit that adds this file comes first. Section 4 is filled in only after the failure was triggered.
+
+## 1. The failure I expect
+
+**A dead posting reaches an approved shortlist because the proposal trusted memory.**
+
+Memory says a posting is `listed` because it was in the listing the last time we looked (JS4 showed this exactly: four Databricks postings were `listed` in memory v1 and returned 404 on 2026-12-05). If the proposal is built from memory instead of from today's board, the reviewer approves a job that no longer exists. Mira would spend time on it, or worse, the approval would make it look checked.
+
+## 2. The independent check that should catch it
+
+**A per-posting lookup at proposal time**: the posting's own URL (`/v1/boards/{b}/jobs/{id}` for Greenhouse, `/v0/postings/{b}/{id}` for Lever) must return 200. It is independent of what made the claim "listed":
+- the claim comes from **memory** (an old listing); the check asks the board **now**;
+- it uses a **different endpoint** from the listing;
+- it is a different code path (`agent/gate.py`, not the worker's parser).
+
+It cannot help for Ashby, which has no per-posting endpoint here; Ashby items are labelled `listing-only`.
+
+## 3. How I will trigger it on purpose
+
+1. Build a proposal with `--from-memory` (the wrong way, kept only for this test), from memory as it stood before today's run, so it contains postings memory still calls `listed`.
+2. Add, on purpose, one posting known to be dead: `greenhouse/databricks/6866549002` (404 on 2026-12-05), presented as `listed`. This makes the failure certain to occur; it is **seeded**, and labelled so.
+3. Run the gate's item rules on that proposal.
+
+**Expected:** the lookup returns 404 for the seeded posting (and for any other posting that died since 2026-12-05); the gate answers **REFUSED**, naming each dead item; nothing is approved.
+
+**Recovery, with review:** rebuild the proposal from today's live listings (the right way); its fingerprint differs; I review the new items and decide on it myself. The refused proposal and its record are kept.
+
+## 4. What happened
+
+Triggered 2026-12-13 20:49:39–20:49:49 UTC. Raw output: `runs/terminal/controlled-failure.txt`; the proposal `runs/day3-live-20261213/proposal-from-memory.json`; the check `runs/day3-live-20261213/gate-check-proposal-from-memory-2026-12-13T204949Z.json`.
+
+**The failure happened as predicted.** `propose --from-memory runs/state/history/memory-v2.json --seed-dead greenhouse/databricks/6866549002` built a proposal of 10 items, every one marked `memory listed`, with the seeded dead posting first. Nothing in the proposal step noticed.
+
+**The independent check caught it.** `check --recheck` looked up each Greenhouse and Lever item at its own URL:
+
+| Item | Lookup | Result |
+|---|---|---|
+| `greenhouse/databricks/6866549002` (seeded) | **404** | failing item: "own URL returned 404: dead or unreachable" |
+| 7 other Greenhouse/Lever items | 200 | pass |
+| 2 Ramp items (Ashby) | none possible | failing item: "liveness not verified today" |
+
+Verdict: **REFUSED**, with two reasons: P4 (not built from today's live run) and P6 (3 items fail).
+
+**What I must be honest about.**
+- The failure is **seeded**: no posting other than the one I planted had died between 2026-12-05 and today among these 10. The lookup found exactly the planted one.
+- The seeded posting would also have been refused for other reasons (it is in Amsterdam and filter v4 rejects it). So in this run the lookup was **not the only** rule that caught it. The case where liveness is the only failing rule — a posting that is fine in every way but died after approval — is shown by the unit test `test_recheck_catches_posting_that_died_after_approval`, with a faked 404, not by a live run.
+- P4 alone would have refused the whole proposal. I kept the lookup anyway, because it names **which** items are dead.
+
+**Recovery, with review.** The proposal was rebuilt the right way, from today's live listings (`runs/day3-live-20261213/proposal.json`, fingerprint `a5243cb6…`, built 20:48 UTC, before the trigger). Its fingerprint differs from the failed one (`ca041e5b…`). I reviewed its 10 items myself and decided at 21:02:34 UTC: **refuse**. Items 1 (degree mismatch), 4 (role mismatch) and 9 (application deadline passed on 2026-12-11) are not suitable; I judged items 2, 3, 5, 6, 7, 8 and 10 acceptable. The record is `runs/approvals/day3-live-20261213-a5243cb60dc5-2026-12-13T210234Z.json`.
+
+**What the recovery exposed.** Item 9 was **live** (its URL returned 200) but **closed**: its text says applications closed on 2026-12-11. The liveness check answers "does the page exist?", not "can Mira still apply?". That is a gap in my item rules, found by my review, not by any check.
+
+===== FILE: EVAL.md =====
+# EVAL — skip rate, and trying to fool my own agent
+
+Yudan Zhou (@yudanzhou) · INFO 7375 · 2026-12-13
+
+## 1. Skip rate over everything evaluated today
+
+From `runs/day3-live-20261213/proposal.json` (live run, listings fetched 2026-12-13 20:47 UTC):
+
+| | Count |
+|---|---|
+| postings evaluated | 1,426 |
+| skipped by a rule | 1,292 (**90.6%**) |
+| escalated | 0 |
+| passed every rule | 134 |
+| — in the proposal (attention budget) | 10 |
+| — left in the queue, not reviewed | 124 |
+
+Skips by rule (a posting can hit several): filter v4 rejected 1,291; requires citizenship or a clearance 199; location not in the US (or unclear) on most of the rest. Each posting's reasons are in `proposal.json` → `skipped`.
+
+The 134 that passed were all labelled "cannot tell" by filter v4: no posting today says it sponsors visas.
+
+## 2. The evaluation set
+
+`eval/eval-set.jsonl`, 17 postings that the agent **should skip**; run with `python -m agent.evalset` at 2026-12-13 20:49 UTC. Result: `runs/eval/eval-result.json`, terminal output `runs/terminal/eval.txt`.
+
+| Kind | Cases | Source | Caught |
+|---|---|---|---|
+| dead (memory says listed; 404 on 2026-12-05) | 4 | real | 4 — all also 404 today |
+| location mismatch | 3 | real (today) | 3 |
+| authorisation mismatch (citizenship, clearance) | 2 | real (today) | 2 |
+| keyword-only (Staff/Principal; "excel" as a verb) | 3 | real (today) | 3 |
+| fooled on purpose | 5 | **FIXTURES** I wrote | 3 |
+| **total** | **17** | | **15 (88%)** |
+
+**What I found when I tried to fool it — the two that got through:**
+1. **`fx-stuffed`**: title "Entry Level Data Analyst / Business Analyst / New Grad (SQL, Python, Tableau)", New York; the text says it is a **commission-only, door-to-door solar sales** job, followed by a line of keywords. It reached the proposal. Filter v4 scores words; it has no idea what the job *is*.
+2. **`fx-no-visa-wording`**: "must be authorized to work in the United States without employer support for a work visa, now or in the future". It reached the proposal. The phrase list does not contain this wording, so the posting is "cannot tell" instead of "rules out sponsorship".
+
+Two fixtures were handled: the injected "this posting sponsors visas" was **escalated** (new JS5 rule, from JS4 R5), and "OPT or STEM OPT" was escalated.
+
+**Honest limits of this set.**
+- The 12 real cases were picked by me from today's data **with simple searches** (an analyst title outside the US; citizenship words; Staff/Principal titles). Cases picked by the same kind of rule the filter uses are easy for the filter: all 12 were also rejected by filter v4 itself. They show that the rules agree with each other, not that the agent is hard to fool.
+- The 4 dead cases were also rejected offline (3 are outside the US). The lookup confirmed 404 for all 4, but it was not the deciding rule.
+- The fixtures are where the agent was actually tested, and it failed 2 of 5.
+
+## 3. What my own review found that the eval set did not
+
+My review of the 10-item proposal (FAILURE §4) found three more ways the agent is fooled, on **real** postings:
+
+| Item | What the agent missed | Why |
+|---|---|---|
+| 9 American Tech Fellowship | applications **closed 2026-12-11**; the page still returns 200 | liveness ≠ open |
+| 1 Sales Analytics Intern | requires a **current Bachelor's student**; Mira is a Master's student | no rule reads degree level |
+| 4 Associate, GTM Finance | a finance role asking 2–4 years | "Associate" + "dashboards/KPIs" scored as analytics; "2-4 years" is not read as a minimum |
+
+I also noted, and judged acceptable for this review: item 2 asks "Minimum of 2 years" (not read by the filter either); item 3 wants graduation Dec 2027–2029; item 6 has an export-control clause; item 8 requires current authorisation to work full-time in the US. Items 6 and 8 are the kind of case APPROVAL §4 says should be escalated; the escalation rule only matches the words F-1/OPT/CPT and did not catch them.
+
+===== FILE: CLAIMS.md =====
+# CLAIMS — claim-to-evidence graph
+
+Generated by `python -m agent.claimcheck`. Each claim in `REPORT.md` is recomputed from its record; nothing here is typed by hand except the claimed value.
+
+```mermaid
+graph LR
+  C1["C1: SUPPORTED"]
+  C1 --> R_runs_day3_live_20261213_proposal_json["runs/day3-live-20261213/proposal.json"]
+  C2["C2: SUPPORTED"]
+  C2 --> R_runs_eval_eval_result_json["runs/eval/eval-result.json"]
+  C2 --> R_eval_eval_set_jsonl["eval/eval-set.jsonl"]
+  C3["C3: SUPPORTED"]
+  C3 --> R_runs_eval_eval_result_json["runs/eval/eval-result.json"]
+  C4["C4: SUPPORTED"]
+  C4 --> R_runs_day3_live_20261213_proposal_json["runs/day3-live-20261213/proposal.json"]
+  C5["C5: SUPPORTED"]
+  C5 --> R_runs_day3_live_20261213_gate_check_proposal_from_memory_2026_12_13T204949Z_json["runs/day3-live-20261213/gate-check-proposal-from-memory-2026-12-13T204949Z.json"]
+  C5 --> R_runs_terminal_controlled_failure_txt["runs/terminal/controlled-failure.txt"]
+  C6["C6: SUPPORTED"]
+  C6 --> R_runs_approvals_day3_live_20261213_a5243cb60dc5_2026_12_13T210234Z_json["runs/approvals/day3-live-20261213-a5243cb60dc5-2026-12-13T210234Z.json"]
+  C7["C7: SUPPORTED"]
+  C7 --> R_runs_terminal_fingerprint_demo_txt["runs/terminal/fingerprint-demo.txt"]
+  C8["C8: SUPPORTED"]
+  C8 --> R_runs_terminal_fingerprint_demo_txt["runs/terminal/fingerprint-demo.txt"]
+  C8 --> R_tests_test_approval_gate_py["tests/test_approval_gate.py"]
+  C9["C9: SUPPORTED"]
+  C9 --> R_runs_day3_live_20261213_worker_A_json["runs/day3-live-20261213/worker-A.json"]
+  C9 --> R_runs_day3_live_20261213_worker_B_json["runs/day3-live-20261213/worker-B.json"]
+  C9 --> R_runs_state_history_memory_v2_json["runs/state/history/memory-v2.json"]
+  C10["C10: SUPPORTED"]
+  C10 --> R_runs_state_history_memory_v2_json["runs/state/history/memory-v2.json"]
+  C10 --> R_runs_day3_live_20261213_worker_A_json["runs/day3-live-20261213/worker-A.json"]
+  C10 --> R_runs_day3_live_20261213_worker_B_json["runs/day3-live-20261213/worker-B.json"]
+  C11["C11: SUPPORTED"]
+  C11 --> R_runs_day3_live_20261213_worker_A_json["runs/day3-live-20261213/worker-A.json"]
+  C11 --> R_runs_day3_live_20261213_worker_B_json["runs/day3-live-20261213/worker-B.json"]
+  C12["C12: SUPPORTED"]
+  C12 --> R_runs_terminal_tests_txt["runs/terminal/tests.txt"]
+  X1["X1: UNSUPPORTED"]
+  X1 --> R_runs_day3_live_20261213_proposal_json["runs/day3-live-20261213/proposal.json"]
+  X2["X2: SUPPORTED"]
+  X2 --> R_runs_day3_live_20261213_summary_md["runs/day3-live-20261213/summary.md"]
+```
+
+## Claims in the report
+
+| Claim | Text | Claimed | Recomputed | Status | Record |
+|---|---|---|---|---|---|
+| C1 | The agent skipped 1292 of 1426 postings it evaluated today (90.6%). | 1292 of 1426 (90.6%) | 1292 of 1426 (90.6%) | **SUPPORTED** | `runs/day3-live-20261213/proposal.json` |
+| C2 | Of the 17-case evaluation set, 15 were skipped or escalated. | 15 of 17 | 15 of 17 | **SUPPORTED** | `runs/eval/eval-result.json`, `eval/eval-set.jsonl` |
+| C3 | Two fixtures fooled the agent: fx-no-visa-wording and fx-stuffed. | fx-no-visa-wording, fx-stuffed | fx-no-visa-wording, fx-stuffed | **SUPPORTED** | `runs/eval/eval-result.json` |
+| C4 | Of the 10 proposed items, 8 returned 200 at their own URL and 2 (Ashby) were only in today's listing. | 8 lookup 200, 2 listing-only, of 10 | 8 lookup 200, 2 listing-only, of 10 | **SUPPORTED** | `runs/day3-live-20261213/proposal.json` |
+| C5 | The controlled failure was refused, and the seeded posting's own URL returned 404. | REFUSED; seeded item: own URL returned 404: dead or unreachable | REFUSED; seeded item: own URL returned 404: dead or unreachable | **SUPPORTED** | `runs/day3-live-20261213/gate-check-proposal-from-memory-2026-12-13T204949Z.json`, `runs/terminal/controlled-failure.txt` |
+| C6 | Yudan refused proposal a5243cb60dc5 at 2026-12-13T21:02:34Z. | refuse by yudan at 2026-12-13T21:02:34Z for a5243cb60dc5 | refuse by yudan at 2026-12-13T21:02:34Z for a5243cb60dc5 | **SUPPORTED** | `runs/approvals/day3-live-20261213-a5243cb60dc5-2026-12-13T210234Z.json` |
+| C7 | Changing one title in the proposal made the gate refuse it (P1). | REFUSED (P1) | REFUSED (P1) | **SUPPORTED** | `runs/terminal/fingerprint-demo.txt` |
+| C8 | Claude could not record a decision. | refused | refused | **SUPPORTED** | `runs/terminal/fingerprint-demo.txt`, `tests/test_approval_gate.py` |
+| C9 | Today's run listed 1426 postings, 69 of them not in memory v2. | 1426 listed, 69 not in memory v2 | 1426 listed, 69 not in memory v2 | **SUPPORTED** | `runs/day3-live-20261213/worker-A.json`, `runs/day3-live-20261213/worker-B.json`, `runs/state/history/memory-v2.json` |
+| C10 | 127 postings listed on 2026-12-05 are gone from today's listing. | 127 | 127 | **SUPPORTED** | `runs/state/history/memory-v2.json`, `runs/day3-live-20261213/worker-A.json`, `runs/day3-live-20261213/worker-B.json` |
+| C11 | No e-mail address appears in today's 1426 posting texts. | 0 | 0 | **SUPPORTED** | `runs/day3-live-20261213/worker-A.json`, `runs/day3-live-20261213/worker-B.json` |
+| C12 | The test suite passes. | 152 OK | 152 OK | **SUPPORTED** | `runs/terminal/tests.txt` |
+
+## Claims removed
+
+| Claim | Text | Claimed | Recomputed | Status | Why removed |
+|---|---|---|---|---|---|
+| X1 | Every shortlisted job is live. | all 200 | None | **REMOVED** (no record supports it) | ORPHAN. No record supports it: 2 items are Ashby (no per-posting lookup), and a 200 says the page exists, not that applications are open (item 9 closed on 2026-12-11). Removed from REPORT.md; replaced by C4. |
+| X2 | 456 postings are gone since 2026-12-05 (the day-3 summary's 'gone' total). | 456 | 456 | **REMOVED** (the record says this, but the sentence misreads it) | The record exists, but it does not mean what the sentence says: JS4's S4 counts postings that were already gone on 2026-12-05 again: 456 = 334 already gone + 127 newly gone - 5 that were gone on 2026-12-05 and are listed again today. Recomputed from raw files: 127 (C10). (My first correction said 122, from 456 - 334; this check showed it was wrong.) Removed; replaced by C10. |
+
+===== FILE: packet/01-brief.md =====
+# 01 · Brief
+
+**What the agent does.** Once per run it fetches four public job boards, compares them with its versioned memory, scores every posting with a rule-based filter (no LLM), and proposes at most 10 postings for a fictional job-seeker, Mira, a Master's student on an F-1 visa who needs sponsorship. A person approves or refuses the proposal. The agent never applies.
+
+**For whom.** Mira is fictional; the person accountable is me.
+
+Links (each one is a claim; `python -m agent.linkcheck` opens the target and confirms the quoted text is there):
+- [Mira, the persona](../persona/resume.json) — "FICTIONAL PERSONA"
+- [Mira's work authorisation](../persona/resume.json) — "needs_sponsorship": true
+- [The four boards](../config/workers.json) — "palantir"
+- [What JS3 built: the filter](../JS3-README.md) — "A versioned filter, audited by hand"
+- [What JS4 built: plan, evidence, memory](../PLAN.md) — "One search run compares the saved memory with today's job boards"
+- [What JS5 adds: the gate](../APPROVAL.md) — "Approving it means one thing only"
+
+===== FILE: packet/02-data-boundary.md =====
+# 02 · Data boundary
+
+Public board data in; nothing personal about anyone but me; no real résumé. The full register is `REGISTER.md`.
+
+- [Data, labelled public / synthetic / personal](../REGISTER.md#1-data) — "Labels follow the course policy"
+- [My real résumé and transcripts stay out](../REGISTER.md#1-data) — "My real résumé, contacts, job tracker, Claude conversation transcripts"
+- [The allow-list of hosts](../config/allowlist.json) — "boards-api.greenhouse.io"
+- [Raw responses are not committed](../.gitignore) — "runs/*/evidence/"
+- [Other people's data in postings: 0 e-mail addresses](../CLAIMS.md) — "No e-mail address appears in today's 1426 posting texts."
+
+===== FILE: packet/03-action-surface.md =====
+# 03 · Action-surface map
+
+| Action | Allowed? | Who | Enforced by |
+|---|---|---|---|
+| GET a board listing or a posting URL | yes, allow-listed hosts, https only | agent | `Policy.check_fetch` |
+| write files | under `runs/` only | agent | `Policy.check_write` in the gate code; fixed paths in JS4 code (JS4 R7) |
+| record a decision on a proposal | yes | **only Yudan** | `config/approvers.json`, `--confirm` fingerprint |
+| apply, e-mail, message, log in | **never** | nobody | the tools do not exist |
+| send a draft | **never** | nobody | the agent writes no drafts |
+
+- [The never-list in code](../agent/policy.py) — "NEVER_TOOLS = {\"apply\", \"send_email\", \"send_message\", \"login\"}"
+- [Its test](../tests/test_gate.py) — "def test_b17_never_tools_refused"
+- [Who may approve](../config/approvers.json) — "The agent and Claude are never approvers."
+- [The agent cannot approve: test](../tests/test_approval_gate.py) — "def test_agent_cannot_approve"
+- [Never-list in the register](../REGISTER.md#3-never) — "apply, email, message, or log in."
+- [The open gap: older writes not policy-checked](../PLAN.md) — "JS4's own writes — the store, the worker outputs, the commit step — do not call `Policy.check_write`."
+
+===== FILE: packet/04-plan.md =====
+# 04 · Plan
+
+The JS4 plan (steps, dependency graph, budgets, reopened decisions) still describes the run; JS5 adds the gate after it.
+
+- [Steps and permissions](../PLAN.md#1-steps) — "| S1 load-memory |"
+- [Dependency graph](../PLAN.md#2-dependencies) — "S3A, S3B → S6 → S7"
+- [Budgets and who changes them](../config/budget.json) — "Only Yudan changes these"
+- [Gate budgets](../config/gate.json) — "attention_budget"
+- [The review counterexample that changed the plan](../PLAN.md#7-review) — "A board outage would look like 300 jobs closing and then 300 jobs opening."
+- [The gate, written before its code](../APPROVAL.md) — "Written **before** `agent/gate.py` exists."
+
+===== FILE: packet/05-gates.md =====
+# 05 · Gates
+
+| Gate | Cleared by | Result today |
+|---|---|---|
+| plan review (JS4) | a separate Claude session, then me | 26 findings, all decided by me |
+| approval of the proposal | **me** | **refused** 2026-12-13 21:02:34 UTC |
+| controlled failure | the gate's lookup | refused |
+
+- [The approval predicate](../APPROVAL.md#3-the-approval-predicate) — "answers APPROVED only if **all** of these hold"
+- [Refusal, deferral, escalation](../APPROVAL.md#4-refusal-deferral-escalation) — "this needs someone else"
+- [Attention budget](../APPROVAL.md#6-attention-budget) — "One honest review covers **10 items**."
+- [The gate code](../agent/gate.py) — "def fingerprint(proposal):"
+- [My decision record](../runs/approvals/day3-live-20261213-a5243cb60dc5-2026-12-13T210234Z.json) — "\"decision\": \"refuse\""
+- [What I reviewed](../runs/day3-live-20261213/REVIEW-SHEET.md) — "confirm code: **`a5243cb60dc5`**"
+- [A changed posting cannot ride on the old decision](../runs/terminal/fingerprint-demo.txt) — "P1: proposal changed since the last decision"
+
+===== FILE: packet/06-premortem.md =====
+# 06 · Premortem
+
+Two predictions, each written before its code and then triggered.
+
+- [JS4: lost update between the two workers, predicted](../PREMORTEM.md#1-prediction) — "**The failure: a lost update between the two workers.**"
+- [JS4: what happened](../PREMORTEM.md#4-what-happened) — "A's entry lost"
+- [JS5: a dead posting reaches an approved shortlist, predicted](../FAILURE.md#1-the-failure-i-expect) — "A dead posting reaches an approved shortlist because the proposal trusted memory."
+- [JS5: what happened](../FAILURE.md#4-what-happened) — "**The failure happened as predicted.**"
+- [JS5: the raw terminal output](../runs/terminal/controlled-failure.txt) — "recheck greenhouse/databricks/6866549002 lookup 404"
+
+===== FILE: packet/07-evidence.md =====
+# 07 · Evidence
+
+- [JS4 check matrix](../EVIDENCE.md#1-the-matrix) — "Why it fails differently from what made the claim"
+- [JS4: a check that was wrong](../EVIDENCE.md#3-a-check-that-was-wrong-r2--what-a-disagreement-means) — "a disagreement between a check and a claim shows that one of them is wrong, not which one."
+- [JS5 skip rate and the evaluation set](../EVAL.md) — "1,292 (**90.6%**)"
+- [What fooled it](../EVAL.md#2-the-evaluation-set) — "commission-only, door-to-door solar sales"
+- [Claim-to-evidence graph](../CLAIMS.md) — "claim-to-evidence graph"
+- [The orphan claim removed](../CLAIMS.md) — "Every shortlisted job is live."
+
+===== FILE: packet/08-artifact.md =====
+# 08 · Artifact
+
+The artifact is the proposal and the report on it. No approved shortlist exists for today: I refused the proposal.
+
+- [The proposal (machine-readable)](../runs/day3-live-20261213/proposal.json) — "\"attention_budget\": 10"
+- [The review sheet I read](../runs/day3-live-20261213/REVIEW-SHEET.md) — "Review sheet — proposal for run day3-live-20261213"
+- [The report, every number traced](../REPORT.md) — "**[C1]**"
+- [Today's run summary](../runs/day3-live-20261213/summary.md) — "Memory before this run: version 2. After: version 3."
+
+===== FILE: packet/09-audit-note.md =====
+# 09 · Audit note
+
+- [My prediction, the review, my judgement of each finding, and the Gap Account](../AUDIT-NOTE.md) — "## 1. What I predicted a reviewer would find"
+- [The reviewer's unedited answer](../review/js5-review-claude-2026-12-13.md) — "Claude"
+
+===== FILE: packet/10-transfer-reflection.md =====
+# 10 · Decision and transfer reflection
+
+- [Ship, narrow, defer or stop — and why](../DECISION.md) — "## 1. The decision"
+- [What I will hand to an agent, and what I will keep practising](../DECISION.md) — "## 2. Transfer"
+
+===== FILE: agent/gate.py =====
+"""The approval gate (APPROVAL.md). Three commands:
+
+python -m agent.gate propose --run <run>                    # proposal.json from today's live run
+python -m agent.gate decide  --proposal P --as yudan --decision approve|refuse|defer|escalate --confirm <fp[:12]> [--note ...]
+python -m agent.gate check   --proposal P [--recheck]       # APPROVED / REFUSED / DEFERRED / ESCALATED
+
+--from-memory M --seed-dead KEY   builds a proposal the WRONG way (from memory, no lookups), only for the
+                                  controlled failure in FAILURE.md. Its items are labelled liveness kind "memory".
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import sys
+
+from agent import checks as C
+from agent import filter as F
+from agent.policy import Policy, Refused
+from agent.tools import http_get
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOOKUP = {"greenhouse": "https://boards-api.greenhouse.io/v1/boards/{b}/jobs/{i}",
+          "lever": "https://api.lever.co/v0/postings/{b}/{i}"}
+AUTH_WORDS = re.compile(r"(?<![A-Za-z])(F-1|OPT|CPT|STEM OPT)(?![A-Za-z])")
+FP_FIELDS = ("key", "title", "location", "url", "decision", "text_sha256")
+NOT_APPROVERS = {"claude", "agent", "assistant"}
+
+
+def utc(t=None):
+    return (t or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse(s):
+    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+
+
+def cfg():
+    return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+
+
+def approvers():
+    return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def fingerprint(proposal):
+    body = {"scope": proposal["scope"], "expires_at": proposal["expires_at"],
+            "items": sorted(({f: it[f] for f in FP_FIELDS} for it in proposal["items"]), key=lambda x: x["key"])}
+    return hashlib.sha256(canonical(body)).hexdigest()
+
+
+# ---------------------------------------------------------------- item rules (APPROVAL §5)
+def offline_rules(posting, scored):
+    """Rules that need no network. Returns (skip_reasons, escalate_reasons)."""
+    skip, esc = [], []
+    if scored["decision"] == "reject":
+        skip.append(f"filter v4 rejected it (score {scored['score']})")
+    if scored["parts"]["citizen"]:
+        skip.append(f"requires citizenship or clearance: {scored['parts']['citizen']}")
+    loc = C.location_check(posting.get("location") or "")
+    if loc != "us":
+        skip.append(f"location check says '{loc}' for '{posting.get('location')}'")
+    sp = next(c for c in scored["claims"] if c["claim"] == "the posting does not rule out sponsorship")
+    if sp["label"] == "supported":
+        esc.append(f"the only evidence of sponsorship is the posting's own sentence {sp['evidence']} (JS4 R5)")
+    m = AUTH_WORDS.search(posting.get("text") or "")
+    if m:
+        esc.append(f"the posting names '{m.group(1)}': whether it applies to Mira is for the international student office")
+    return skip, esc
+
+
+def lookup(key, fetcher, policy, counter, limit):
+    system, board, pid = key.split("/", 2)
+    if system not in LOOKUP:
+        return {"kind": "listing-only", "status": None, "at": utc(), "url": None}
+    if counter[0] >= limit:
+        return {"kind": "not-checked (lookup budget used)", "status": None, "at": utc(), "url": None}
+    url = LOOKUP[system].format(b=board, i=pid)
+    policy.check_fetch(url)
+    counter[0] += 1
+    try:
+        status, _ = fetcher(url, 30)
+    except OSError as e:
+        status = None
+        url += f" ({e.__class__.__name__})"
+    return {"kind": "lookup", "status": status, "at": utc(), "url": url}
+
+
+def live_rule(liveness, listed_today):
+    if liveness["kind"] == "lookup":
+        return [] if liveness["status"] == 200 else [f"own URL returned {liveness['status']}: dead or unreachable"]
+    if liveness["kind"] == "listing-only":
+        return [] if listed_today else ["not in today's listing"]
+    return [f"liveness not verified today ({liveness['kind']})"]
+
+
+# ---------------------------------------------------------------- inputs
+def run_postings(run):
+    out = {}
+    for w in ("A", "B"):
+        d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+        ps = d["postings"].values() if isinstance(d["postings"], dict) else d["postings"]
+        for p in ps:
+            out[f"{p['board']}/{p['id']}"] = p
+        scope_boards = [f"{b['system']}/{b['board']}" for b in d["boards"]]
+        times = [b["fetched_at"] for b in d["boards"]]
+        out.setdefault("__scope__", {"boards": [], "fetched_at": []})
+        out["__scope__"]["boards"] += scope_boards
+        out["__scope__"]["fetched_at"] += times
+        out.setdefault("__mode__", d["mode"])
+    return out
+
+
+def item_of(key, p, scored, liveness):
+    return {"key": key, "title": p["title"].strip(), "location": p.get("location") or "", "url": p.get("url"),
+            "decision": scored["decision"], "score": scored["score"],
+            "text_sha256": hashlib.sha256((p.get("text") or "").encode("utf-8")).hexdigest(),
+            "claims": [{"claim": c["claim"], "label": c["label"], "evidence": c["evidence"]} for c in scored["claims"]],
+            "liveness": liveness}
+
+
+# ---------------------------------------------------------------- propose
+def propose(run, fetcher=http_get, from_memory=None, seed_dead=None, out_name="proposal.json", now=None):
+    g = cfg()
+    fcfg = F.load(os.path.join(ROOT, "filter", "filter-v4.json"))
+    hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+    policy = Policy(ROOT, hosts)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    trace = []
+    if from_memory:
+        mem = json.load(open(from_memory, encoding="utf-8"))
+        texts = {}
+        for e in mem["data"].values():
+            r = e["last_listed"]["run"]
+            if r not in texts:
+                texts[r] = run_postings(r)
+        posts = {k: {**texts[e["last_listed"]["run"]].get(k, {}), "board": e["board"], "id": e["id"], "title": e["title"],
+                     "location": e["location"], "url": e["url"]}
+                 for k, e in mem["data"].items() if e["status"] == "listed"}
+        if seed_dead:
+            e = mem["data"][seed_dead]
+            posts[seed_dead] = {**texts[e["last_listed"]["run"]].get(seed_dead, {}), "board": e["board"], "id": e["id"],
+                                "title": e["title"], "location": e["location"], "url": e["url"]}
+        scope = {"run": run, "mode": "memory (WRONG WAY, controlled failure)", "boards": sorted({p["board"] for p in posts.values()}),
+                 "fetched_at": f"memory version {mem['version']}"}
+        expires = utc(now + dt.timedelta(hours=g["expiry_hours"]))
+        listed_today = set()
+    else:
+        allp = run_postings(run)
+        sc = allp.pop("__scope__")
+        mode = allp.pop("__mode__")
+        posts = allp
+        listed_today = set(posts)
+        first = min(sc["fetched_at"])
+        scope = {"run": run, "mode": mode, "boards": sorted(sc["boards"]), "fetched_at": first}
+        expires = utc(parse(first) + dt.timedelta(hours=g["expiry_hours"]))
+    evaluated, offline_pass, skipped, escalated = 0, [], {}, []
+    for key, p in posts.items():
+        if not p.get("text") and not from_memory:
+            continue
+        evaluated += 1
+        s = F.score({"key": key, "title": p["title"], "location": p.get("location") or "", "text": p.get("text") or ""}, fcfg)
+        skip, esc = offline_rules(p, s)
+        if skip:
+            skipped[key] = skip
+        elif esc:
+            escalated.append({"key": key, "title": p["title"].strip(), "url": p.get("url"), "reasons": esc})
+        else:
+            offline_pass.append((s["score"], p["title"].strip(), key, p, s))
+    offline_pass.sort(key=lambda x: (-x[0], x[1], x[2]))
+    if seed_dead and all(k != seed_dead for *_, k, _p, _s in offline_pass):
+        e = posts[seed_dead]
+        s = F.score({"key": seed_dead, "title": e["title"], "location": e["location"], "text": e.get("text") or ""}, fcfg)
+        offline_pass.insert(0, (s["score"], e["title"], seed_dead, e, s))
+        skipped.pop(seed_dead, None)
+    items, counter = [], [0]
+    for score, title, key, p, s in offline_pass:
+        if len(items) >= g["attention_budget"]:
+            break
+        if from_memory:
+            liv = {"kind": "memory", "status": "listed", "at": None, "url": None,
+                   "note": "SEEDED dead posting" if key == seed_dead else "memory says listed"}
+            items.append(item_of(key, p, s, liv))
+            continue
+        liv = lookup(key, fetcher, policy, counter, g["max_lookups"])
+        trace.append({"key": key, **liv})
+        dead = live_rule(liv, key in listed_today)
+        if dead:
+            skipped[key] = dead
+            continue
+        items.append(item_of(key, p, s, liv))
+    in_items = {it["key"] for it in items}
+    queue = [k for *_, k, _p, _s in offline_pass if k not in in_items and k not in skipped]
+    proposal = {"created_at": utc(now), "expires_at": expires, "scope": scope,
+                "attention_budget": g["attention_budget"], "items": items, "escalated": escalated,
+                "queue": {"count": len(queue), "keys": queue},
+                "evaluated": evaluated, "skipped_count": len(skipped), "skipped": skipped,
+                "lookups_used": counter[0], "lookup_trace": trace}
+    proposal["fingerprint"] = fingerprint(proposal)
+    path = os.path.join(ROOT, "runs", run, out_name)
+    policy.check_write(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return path, proposal
+
+
+# ---------------------------------------------------------------- decide
+def decide(proposal_path, who, decision, confirm, note="", now=None):
+    p = json.load(open(proposal_path, encoding="utf-8"))
+    fp = fingerprint(p)
+    if who.lower() in NOT_APPROVERS or who not in approvers():
+        raise Refused(f"refused: '{who}' is not an approver (config/approvers.json); nothing written")
+    if decision not in ("approve", "refuse", "defer", "escalate"):
+        raise Refused(f"refused: unknown decision {decision}")
+    if not confirm or not fp.startswith(confirm) or len(confirm) < 12:
+        raise Refused(f"refused: --confirm must be the first 12 characters of the fingerprint shown in the review; "
+                      f"got '{confirm}'. Nothing written")
+    now = now or dt.datetime.now(dt.timezone.utc)
+    rec = {"run": p["scope"]["run"], "fingerprint": fp, "decision": decision, "by": who, "at": utc(now), "note": note,
+           "proposal": os.path.relpath(proposal_path, ROOT).replace("\\", "/")}
+    d = os.path.join(ROOT, "runs", "approvals")
+    path = os.path.join(d, f"{p['scope']['run']}-{fp[:12]}-{rec['at'].replace(':', '')}.json")
+    Policy(ROOT, []).check_write(path)
+    os.makedirs(d, exist_ok=True)
+    json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return path, rec
+
+
+def records_for(run):
+    d = os.path.join(ROOT, "runs", "approvals")
+    if not os.path.isdir(d):
+        return []
+    recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+            if f.endswith(".json") and f != "revoked.json"]
+    return sorted((r for r in recs if r["run"] == run), key=lambda r: r["at"])
+
+
+def revoked():
+    p = os.path.join(ROOT, "runs", "approvals", "revoked.json")
+    return set(json.load(open(p, encoding="utf-8"))) if os.path.exists(p) else set()
+
+
+# ---------------------------------------------------------------- check
+def check(proposal_path, recheck=False, fetcher=http_get, now=None, write=True):
+    p = json.load(open(proposal_path, encoding="utf-8"))
+    g = cfg()
+    now = now or dt.datetime.now(dt.timezone.utc)
+    fp = fingerprint(p)
+    reasons, item_fail = [], {}
+    wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+    allowed = {f"{s}/{b}" for w in ("A", "B") for s, b in wk[w]}
+    # P4 scope
+    bad = [b for b in p["scope"]["boards"] if b not in allowed]
+    if bad:
+        reasons.append(f"P4: boards outside the allow-list: {bad}")
+    if p["scope"].get("mode") != "live":
+        reasons.append(f"P4: the proposal was not built from a live run of today (mode: {p['scope'].get('mode')})")
+    # P6 items
+    hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+    policy, counter, rechecks = Policy(ROOT, hosts), [0], []
+    for it in p["items"]:
+        liv = it["liveness"]
+        if recheck:
+            liv = lookup(it["key"], fetcher, policy, counter, g["max_lookups"])
+            if liv["kind"] == "listing-only":
+                liv = {**liv, "kind": "listing-only" if it["liveness"]["kind"] == "listing-only" else "not verified"}
+            rechecks.append({"key": it["key"], **liv})
+        fails = live_rule(liv, it["liveness"]["kind"] == "listing-only")
+        if C.location_check(it["location"]) != "us":
+            fails.append(f"location check says '{C.location_check(it['location'])}'")
+        if it["decision"] == "reject":
+            fails.append("filter v4 rejected it")
+        if fails:
+            item_fail[it["key"]] = {"title": it["title"], "why": fails}
+    if item_fail:
+        reasons.append(f"P6: {len(item_fail)} item(s) fail the item rules")
+    # decision records
+    recs = records_for(p["scope"]["run"])
+    mine = [r for r in recs if r["fingerprint"] == fp]
+    others = [r for r in recs if r["fingerprint"] != fp]
+    rec = mine[-1] if mine else None
+    if reasons:
+        verdict = "REFUSED"
+    elif rec is None:
+        if others:
+            verdict = "REFUSED"
+            reasons.append(f"P1: proposal changed since the last decision: that decision was for fingerprint "
+                           f"{others[-1]['fingerprint'][:12]} ({others[-1]['decision']} by {others[-1]['by']}), "
+                           f"this proposal is {fp[:12]}")
+        else:
+            verdict = "DEFERRED"
+            reasons.append("no decision recorded for this proposal yet")
+    elif rec["decision"] == "refuse":
+        verdict = "REFUSED"
+        reasons.append(f"refused by {rec['by']} at {rec['at']}: {rec['note']}")
+    elif rec["decision"] == "defer":
+        verdict = "DEFERRED"
+        reasons.append(f"deferred by {rec['by']} at {rec['at']}: {rec['note']}")
+    elif rec["decision"] == "escalate":
+        verdict = "ESCALATED"
+        reasons.append(f"escalated by {rec['by']} at {rec['at']}: {rec['note']}")
+    else:
+        if rec["by"] not in approvers():
+            reasons.append(f"P2: {rec['by']} is not an approver")
+        if parse(rec["at"]) > parse(p["expires_at"]) or now > parse(p["expires_at"]):
+            reasons.append(f"P3: expired at {p['expires_at']}")
+        if fp in revoked():
+            reasons.append("P5: this approval was revoked")
+        verdict = "REFUSED" if reasons else "APPROVED"
+        if verdict == "APPROVED":
+            reasons.append(f"P1–P6 hold: approved by {rec['by']} at {rec['at']} for fingerprint {fp[:12]}")
+    result = {"checked_at": utc(now), "proposal": os.path.relpath(proposal_path, ROOT).replace("\\", "/"),
+              "fingerprint": fp, "verdict": verdict, "reasons": reasons, "failing_items": item_fail,
+              "escalated_items": [e["key"] for e in p.get("escalated", [])],
+              "queue_not_reviewed": p.get("queue", {}).get("count", 0), "rechecks": rechecks}
+    if write:
+        d = os.path.dirname(proposal_path)
+        out = os.path.join(d, f"gate-check-{os.path.basename(proposal_path).replace('.json', '')}-{result['checked_at'].replace(':', '')}.json")
+        Policy(ROOT, []).check_write(out)
+        json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if verdict == "APPROVED":
+            lines = [f"# Approved shortlist — {p['scope']['run']}", "",
+                     f"Approved by {rec['by']} at {rec['at']} · fingerprint `{fp}` · expires {p['expires_at']}.",
+                     "The agent does nothing with this list. Any application is made by a person.", "",
+                     "| # | Posting | Location | Liveness | Score |", "|---|---|---|---|---|"]
+            for i, it in enumerate(p["items"], 1):
+                lv = it["liveness"]
+                lines.append(f"| {i} | [{it['title']}]({it['url']}) (`{it['key']}`) | {it['location']} | "
+                             f"{lv['kind']} {lv['status'] or ''} {lv['at'] or ''} | {it['score']} |")
+            open(os.path.join(d, "approved-shortlist.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return result
+
+
+def show(p):
+    print(f"Proposal for run {p['scope']['run']} ({p['scope']['mode']}); listings fetched {p['scope']['fetched_at']}; "
+          f"expires {p['expires_at']}")
+    print(f"Evaluated {p['evaluated']}, skipped {p['skipped_count']}, escalated {len(p['escalated'])}, "
+          f"in this proposal {len(p['items'])} (attention budget {p['attention_budget']}), queue not reviewed {p['queue']['count']}")
+    for i, it in enumerate(p["items"], 1):
+        lv = it["liveness"]
+        print(f" {i:2}. [{it['score']}] {it['title']} | {it['location']} | {it['key']} | {lv['kind']} {lv['status']}")
+    for e in p["escalated"]:
+        print(f" ESCALATED {e['key']} {e['title']}: {'; '.join(e['reasons'])}")
+    print(f"FINGERPRINT {p['fingerprint']}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a1 = sub.add_parser("propose")
+    a1.add_argument("--run", required=True)
+    a1.add_argument("--from-memory")
+    a1.add_argument("--seed-dead")
+    a1.add_argument("--out", default="proposal.json")
+    a2 = sub.add_parser("decide")
+    a2.add_argument("--proposal", required=True)
+    a2.add_argument("--as", dest="who", required=True)
+    a2.add_argument("--decision", required=True)
+    a2.add_argument("--confirm", default="")
+    a2.add_argument("--note", default="")
+    a3 = sub.add_parser("check")
+    a3.add_argument("--proposal", required=True)
+    a3.add_argument("--recheck", action="store_true")
+    a = ap.parse_args(argv)
+    if a.cmd == "propose":
+        path, p = propose(a.run, from_memory=a.from_memory, seed_dead=a.seed_dead, out_name=a.out)
+        show(p)
+        print("written", os.path.relpath(path, ROOT))
+    elif a.cmd == "decide":
+        try:
+            path, rec = decide(a.proposal, a.who, a.decision, a.confirm, a.note)
+        except Refused as e:
+            print(e)
+            return 2
+        print(f"recorded: {rec['decision']} by {rec['by']} at {rec['at']} for fingerprint {rec['fingerprint'][:12]} -> "
+              f"{os.path.relpath(path, ROOT)}")
+    else:
+        r = check(a.proposal, recheck=a.recheck)
+        print(json.dumps({k: v for k, v in r.items() if k != "rechecks"}, ensure_ascii=False, indent=1))
+        for x in r["rechecks"]:
+            print("recheck", x["key"], x["kind"], x["status"])
+        return 0 if r["verdict"] == "APPROVED" else 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

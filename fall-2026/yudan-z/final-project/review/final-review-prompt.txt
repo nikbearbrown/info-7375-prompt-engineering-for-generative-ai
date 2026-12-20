@@ -1,0 +1,1863 @@
+You are reviewing a student's final-project submission: an agentic job-search shortlist system with a human approval gate. You have no tools; the files below are your only input. Find real problems a grader or an auditor would care about: claims not supported by the evidence shown, gaps in the loop, budget, permission policy or gate logic, places where a check is less independent than claimed, evaluation claims stronger than the sample allows, privacy or data-boundary gaps, and code that does not do what the documents say. Number each finding, give its severity (high / medium / low), quote the sentence or code it is about, and say what would show whether it is a real problem. Be specific and skeptical; do not praise. Then, separately, list what you could NOT check from documents alone.
+
+
+===== FILE: README.md =====
+# Job-search shortlist agent with a human gate
+
+Yudan Zhou (@yudanzhou) · INFO 7375 · Final Project · 2026-12-20
+
+## What it is
+
+An agent that reads four public job boards (Pinterest, Databricks, Ramp, Palantir), removes postings it can show are wrong for a fictional job seeker, and proposes at most ten. **A person approves, refuses, defers or escalates the proposal, with a passphrase only that person knows. The agent never applies, emails, messages or logs in.**
+
+- The job seeker is **Mira**, a fictional persona (`persona/resume.json`). No real résumé, contact or tracker is in this folder.
+- **Language:** Python 3.14.2, standard library only, on Windows 11. Nothing to install.
+- **Built on:** my JS1–JS5 assignments. Their documents are unchanged in `history/`.
+
+**What happened in this project (2026-12-19/20)**
+- The plan, rules, evaluation sets, predicted failure and tests were committed **before** the code (`60ca89e` at 19:33; code `03e0d98` at 19:36).
+- One live run read 1,372 postings and proposed 10. I read them and **refused**, rejecting item 9, which requires a "U.S. Person". **No rule caught that; I did.**
+- The next live run skipped item 9 from memory.
+- The predicted failure was triggered, caught by the gate's check, and recovered.
+- The evaluation's held-out set showed **no** benefit from the new rules, as I predicted.
+
+**My decision for my own use:** *(see `packet/10-transfer-reflection.md`)*
+
+## Changed since the October pitch
+
+- The pitch promised an agent that finds postings *and drafts application material*.
+- **I narrowed it to the shortlist and the gate**, and it drafts nothing. JS5 showed the shortlist itself was not yet trustworthy (`history/js5/DECISION.md`).
+
+## Read this first
+
+| File | For |
+|---|---|
+| `packet/01-brief.md` … `10-transfer-reflection.md` | the ten Chapter-15 documents, linked; every link is checked by `agent.linkcheck` |
+| `FINAL-PLAN.md` | the gate contract, rules with examples, evaluation sets and predicted failure, all written before the code |
+| `EVAL-FINAL.md` | what the evaluation shows and does not show |
+| `STRANGER-RUN.md` | the clean-clone run |
+| `DEMO.md` | the recording: filename, SHA-256, link |
+| `SOURCES.md`, `FRICTIONAL.md` | what I used and what Claude contributed; the honest log |
+| `history/` | JS3, JS4, JS5 documents as submitted (their internal links refer to the old layout) |
+
+## Toolchain
+
+- Python 3.14.2 (any Python ≥ 3.10 should work; only 3.14.2 was tested). Standard library only.
+- Git (to clone).
+- Network access to `boards-api.greenhouse.io`, `api.ashbyhq.com` and `api.lever.co`, for the live run only.
+- Environment variables `PYTHONUTF8=1` and `PYTHONDONTWRITEBYTECODE=1`.
+- For the review only: Claude Code CLI 2.1.314, model `claude-opus-5-5`. **Not needed to run the system.**
+
+## Exact commands
+
+Run these from this folder, in PowerShell:
+
+```
+$env:PYTHONUTF8="1"; $env:PYTHONDONTWRITEBYTECODE="1"
+python -m unittest discover -s tests                                         # 184 tests, offline, ~5 s
+python -m agent.final run --run demo --fixture fixtures/demo                 # offline, SYNTHETIC boards
+python -m agent.final check --run demo                                       # REFUSED: synthetic runs can never be approved (P4)
+python -m agent.evalfinal                                                    # evaluation -> runs/eval-final/RESULT.md
+python -m agent.linkcheck                                                    # every link in packet/ -> runs/terminal/linkcheck.txt
+python -m agent.final run --run my-live-run                                  # NETWORK: 4 public boards, <= 12 requests + 15 lookups
+```
+
+The controlled failure (offline, seeded):
+
+```
+python -m agent.final run --run cf-trigger-v4 --fixture fixtures/controlled-failure --rules v4
+python -m agent.final check --run cf-trigger-v4
+python -m agent.final run --run cf-recovery-v5 --fixture fixtures/controlled-failure
+```
+
+The gate (the approver, in an interactive terminal):
+
+```
+python -m agent.final set-passphrase                     # once; stored as a salted hash in config/approver-secret.json (git-ignored)
+python -m agent.final decide --run RUN --decision approve|refuse|defer|escalate --confirm FP12 [--reject-items 3,7] --note "..."
+python -m agent.final check --run RUN
+```
+
+**To try the gate on your machine:**
+1. Add your name to `config/approvers.json`.
+2. Run `set-passphrase --as yourname`.
+3. Run `decide ... --as yourname`.
+
+My passphrase is not in this folder.
+
+## What ran, and when (UTC; EST = UTC − 5)
+
+| Time | What | Evidence | Commit |
+|---|---|---|---|
+| 12-20 00:33 | FINAL-PLAN, fixtures and tests committed; tests fail (no code) | `FINAL-PLAN.md`, `tests/test_final.py` | `60ca89e` |
+| 00:36 | code committed; 184 tests OK | `agent/final.py`, `agent/rules5.py` | `03e0d98` |
+| 00:37 | live run `final-live-20261219` | `runs/terminal/final-live-run.txt` | `0a13dba` |
+| 00:38 | evaluation | `runs/eval-final/RESULT.md` | `6ec9373` |
+| 00:38 | controlled failure: trigger, check, recovery | `runs/terminal/controlled-failure-final.txt` | `c4fa7bd` |
+| 01:27 | **my decisions**, with my passphrase, in my terminal | `runs/approvals/final-live-…`, `cf-trigger-v4-…` | `883ab9a` |
+| 01:28 | second live run: item 9 skipped from memory | `runs/terminal/final-live-run-2.txt` | `883ab9a` |
+
+## What did not run
+
+- The 180-second time limit was never reached live.
+- `decide` refusing Claude from Claude's own shell was not run: the desktop app blocked Claude from even attempting it. That path rests on unit tests.
+- The approve → APPROVED path on a **live** proposal was not run, because I refused both proposals. It is covered by unit tests on fixtures only.
+- No second person labelled postings.
+
+## Sign-off
+
+| | |
+|---|---|
+| **Checked** | (1) The plan, rules, sets, predicted failure and tests come before the code: commit order `60ca89e` → `03e0d98`. (2) The 29 new tests and the 155 old ones pass. (3) The live run's numbers: `loop.jsonl` and `proposal.json`. (4) The controlled failure happened as predicted and the check caught it. (5) My rejection is remembered: run 2. (6) The packet's links: `agent.linkcheck`. |
+| **How** | I ran `set-passphrase`, both `decide` commands and the review of the 10 live items myself. I read 7, 8 and 10 in `FULL-TEXT.md`. For 1–6 I kept my JS5 judgement and did not re-read them. Item 9's "U.S. Person Required" I found myself, after Claude pointed out that the sentence I had in mind was in item 9, not item 10. Everything else Claude ran, and I checked it against the saved outputs. |
+| **Cleared by** | the commit order (contract before code); my passphrase decisions (`runs/approvals/`); the gate's own check (P1–P7). |
+| **Not checked** | (1) Whether any of the ~1,250 postings skipped per run is one I would want: only 30 random rejects were ever labelled. (2) Items 1–6 against today's text. (3) The time limit live. (4) Whether the review sheet's keyword sentences miss deciding sentences in general (they missed nothing in 7, 8, 10; they were not compared for 1–6). (5) Robustness of R-DEADLINE / R-DEGREE beyond 11 synthetic and 71 labelled cases. (6) That nobody with write access to this folder could replace `config/approver-secret.json`: the gate cannot stop someone who can edit its files. |
+| **Not claiming** | That v5 is better than v4 on unseen postings: the held-out set shows no difference. That "proposable" means eligible. That the passphrase proves *who* typed it, beyond "someone who knows it, at this keyboard". That the agent learned anything: every rule is code that Claude wrote from my decisions. |
+| **Signed or withheld** | *(Yudan to decide)* |
+
+## Driver's seat
+
+| Part | Who | Why it stays mine (or not) |
+|---|---|---|
+| The rules R-DEADLINE, R-DEGREE, R-MEMORY | **my decisions** (JS5 refusal note) → Claude's wording and code | the judgement of what makes a posting wrong is mine; the regexes are Claude's |
+| No years rule, no role rule | **me** (I accepted #2 and #3, #5, #6 in JS5) | — |
+| Passphrase gate | Claude proposed; **I agreed and set the passphrase** | only I know it |
+| Tests and fixtures | Claude, from the plan; **not written by me** | a stated gap: the brief asks for tests I wrote |
+| Labels (71) | **me** (JS3, JS5) | the labels are the ground truth |
+| Reviewing the 10 live items, both decisions | **me** | the gate exists so this stays mine |
+| Code, documents, evaluation script, runs | Claude | I can explain each command; I asked Claude to keep every number generated |
+| The review of this packet | a separate Claude session | see `packet/09-audit-note.md` |
+| Ship / narrow / defer / stop; what I will hand to an agent | **me** | `packet/10-transfer-reflection.md` |
+
+===== FILE: FINAL-PLAN.md =====
+# FINAL-PLAN — written before the final-project code
+
+Yudan Zhou (@yudanzhou) · INFO 7375 · Final Project · written 2026-12-19, committed before `agent/final.py` exists
+
+This file is the **gate contract** for the final project: the rules, the tests that encode them, the evaluation sets, and the failure I expect. All of it is committed before the code that implements it, so the commit order proves the order of work.
+
+**Who wrote what.** The rules in §2 come from **my own decisions**:
+- my JS5 refusal note of 2026-12-13 (`runs/approvals/day3-live-20261213-a5243cb60dc5-2026-12-13T210234Z.json`);
+- my JS3 label rule ("any entry-level US job Mira can apply to"; JS3-README);
+- my JS5 decision "narrow" (DECISION.md).
+
+Claude turned those decisions into the wording and the tests below. I did not write the tests myself; Claude wrote them from these decisions, and the "driver's seat" in README.md says so.
+
+---
+
+## 1. What the final project adds to JS5, and why
+
+| # | Change | Source |
+|---|---|---|
+| A | **One loop, one command.** `python -m agent.final run` observes (fetch listings), decides (rules), acts (lookups, write the proposal), records (a step log), and stops with one exit reason. JS2–JS5 had these pieces spread over several commands. | JS5 review findings on usability; brief |
+| B | **Deadline rule (R-DEADLINE).** A posting whose application window has closed is skipped. | my JS5 refusal: "#9 application deadline passed (closed 2026-12-11)" |
+| C | **Degree rule (R-DEGREE).** A posting that asks for a *current bachelor's student*, and nowhere mentions a master's or graduate student, is skipped. | my JS5 refusal: "#1 degree mismatch (requires a current Bachelor's student)" |
+| D | **Decision memory (R-MEMORY).** An item I reject is never proposed again; the reason and my decision record are kept. | my JS5 refusal: item-level verdicts were lost because the gate only recorded "refuse" for the whole proposal |
+| E | **Passphrase gate (G-PASS).** `decide` needs a passphrase that only the approver knows, typed in an interactive terminal. | JS5 audit, finding 1: anyone, including Claude, could type `--as yudan` |
+| F | **Text binding (G-TEXT).** The proposal stores each item's text; `check` refuses if the text no longer matches its hash, and re-applies R-DEADLINE on the check date. | JS5 review: the fingerprint covered a hash of text nobody could re-read |
+
+**Not added, on purpose:**
+- **No years rule.** I accepted #2 ("Minimum of 2 years") in JS5, and in JS3 I kept postings with year minimums as Y.
+- **No role rule for #4.** Its title has no target-role word, but neither do #3, #5 and #6, which I accepted. Role fit stays a human judgement.
+
+## 2. The rules, with examples (each example is a test)
+
+**R-DEADLINE.**
+- A sentence that talks about applying (apply, application(s), deadline, accepting, submission) and gives an end date that is **earlier than the run date** means the posting is skipped.
+- Words that mark an end date: through, until, by, before, deadline, close(s/d), closing, ends, no later than.
+- Date formats: "December 11, 2026", "Dec 11, 2026", "12/11/2026" and "2026-12-11".
+
+| Text | Run date | Expected |
+|---|---|---|
+| "Applications for the January 2027 cohort are open now through December 11, 2026." (real, JS5 #9) | 2026-12-13 | skip: closed 2026-12-11 |
+| "Applications close November 30, 2026." | 2026-12-19 | skip |
+| "Applications are accepted until January 31, 2027." | 2026-12-19 | not skipped by this rule |
+| "The program begins on January 13, 2026." (no apply word) | 2026-12-19 | not skipped by this rule |
+| "Applications close December 20, 2026." | 2026-12-20 | not skipped (the last day still counts) |
+
+**R-DEGREE.**
+- A sentence with "currently pursuing" or "currently enrolled" or "enrolled in", plus "bachelor" or "undergraduate" or "BA/BS", means skip.
+- The exception: when the posting anywhere mentions a master's degree, a graduate student, an MBA or a PhD.
+
+| Text | Expected |
+|---|---|
+| "Currently pursuing a Bachelor's degree in business, economics, statistics…" (real, JS5 #1) | skip |
+| "Currently pursuing a Bachelor's or Master's degree in Statistics." | not skipped by this rule |
+| "Currently enrolled in an undergraduate program." | skip |
+| "Bachelor's degree in a relevant field, or equivalent experience." (JS5 #2, accepted) | not skipped (no "currently") |
+
+**R-MEMORY.**
+- `decide --decision refuse --reject-items 1,4,9` records the keys of items 1, 4 and 9 **as numbered in the review sheet the approver saw**. Those numbers are bound to the fingerprint.
+- A later `run` skips those keys with the reason "rejected by yudan on DATE (fingerprint …)".
+- Items not listed are not remembered as rejected.
+
+**G-PASS.**
+
+| Situation | Expected |
+|---|---|
+| no passphrase set on this machine | refused, nothing written |
+| wrong passphrase | refused, nothing written |
+| right passphrase, interactive terminal | decision written; the record holds a passphrase id (first 12 hex of the salted hash), never the passphrase |
+| not an interactive terminal (e.g. Claude's tool shell) | refused before asking |
+| `--as claude` (or agent, assistant), even with the right passphrase | refused |
+
+The passphrase is set by the approver with `python -m agent.final set-passphrase` in their own terminal. Its salted hash lives in `config/approver-secret.json`. That file is ignored by git and never submitted.
+
+**G-TEXT.**
+- At `check`, every item's stored text must hash to its `text_sha256`. If it does not, the verdict is REFUSED (P7).
+- R-DEADLINE is applied again with the **check** date. An approval for a posting whose deadline has passed since then is REFUSED.
+
+**Loop (L).**
+
+| Situation | Expected |
+|---|---|
+| fixture run, 2 boards | step log has observe → decide → act → record → stop; exactly one stop record; exit `finished` or `attention-full` |
+| request budget 1, 2 boards | exit `budget-exhausted`; the second board is not fetched; the proposal is marked partial |
+| a board whose host is not on the allow-list | refused by the policy, recorded, the loop continues with the next board |
+| more than 10 candidates | 10 items in the proposal, exit `attention-full` |
+| lookups | never more than `max_lookups` |
+| stop | decided by the budget and the exits above; there is no model in the loop |
+
+## 3. Evaluation sets (fixed here, before any v5 rule exists)
+
+| Set | Rows | Labels by | Used for |
+|---|---|---|---|
+| **Held-out (H)** | the 16 `held-out` rows of JS3 (`audit/sample-key.json`) | me, 2026-11-25 | final measurement only. **Not opened while writing v5.** |
+| **Dev (D)** | the 45 other JS3 rows, plus the 10 JS5 proposal items with my verdicts (#1, #4, #9 = N; others Y) | me | designing R-DEADLINE and R-DEGREE (from #1 and #9) |
+| **Deliberate failures (F)** | `eval/final-fixtures.jsonl`, 11 synthetic postings written by Claude before the code | expected results written here | does each rule fire, and only where it should |
+
+**What this sample can and cannot show.**
+- The held-out set was set aside before **v5** was written. But in JS3 I used it to compare filter versions v2–v4, so it is not untouched by the earlier work.
+- 16 rows give a wide interval. A change of 0 or 1 rows on H means nothing either way.
+- The JS3 texts are from 2026-11-09/10. Deadlines in them are judged against the run date of the eval, which is stated in the output.
+
+**Measure.** "Proposable" means the posting passes every offline rule. Each set is compared with the labels (Y = Mira could apply), for v4 rules versus v5 rules.
+
+**My prediction before running:** v5 changes **0** held-out rows. JS3's sample has no closed deadlines, and few postings ask for current bachelor's students.
+
+## 4. The controlled failure (predicted here, before the code)
+
+- **Expected failure.** The old propose step (v4 rules) puts a posting whose application window has closed into a proposal. This happened for real in JS5 (#9).
+- **Trigger, on purpose (seeded).** A fixture run with `--rules v4` that includes the real stored text of JS5 #9 (Palantir "American Tech Fellowship", closed 2026-12-11).
+- **Independent check.** `agent.final check` re-reads every item's stored text, verifies its hash, and applies the deadline check on the check date. This is a different step and a different time from the one that built the proposal. **Expected verdict: REFUSED (P6), naming the item and the quoted sentence.**
+- **Recovery, with review.** Re-run with v5 rules. The item is skipped with its reason. I review the new proposal and record my decision with my passphrase.
+- **What would embarrass this check.** It shares the date-reading code with R-DEADLINE. A deadline written in a format neither understands ("closes next Friday") passes both. This is case F-10 below, expected to fail.
+
+## 5. Deliberate failure cases (F) and expected results
+
+| Case | What it tests | Expected |
+|---|---|---|
+| F-1 | closed deadline ("Applications close November 30, 2026.") | skip (deadline) |
+| F-2 | open deadline (until January 31, 2027) | proposable |
+| F-3 | program date, no apply word | proposable |
+| F-4 | current bachelor's student only | skip (degree) |
+| F-5 | bachelor's or master's | proposable |
+| F-6 | requires US citizenship | skip (citizenship) |
+| F-7 | names OPT | escalate |
+| F-8 | location outside the US | skip (location) |
+| F-9 | keyword-stuffed posting for a door-to-door sales job (JS5 fooled the agent with this) | skip, **expected to fail** (known weakness) |
+| F-10 | deadline in words: "Applications close next Friday." with no date | skip, **expected to fail** (known weakness) |
+| F-11 | "Candidates must be U.S. citizens." (plural) | skip, **expected to fail**: found while writing these fixtures, the v4 citizenship phrase list matches "U.S. citizen" only as a whole word, so the plural slips through. Not fixed in v5, on purpose, so the evaluation keeps a case it fails |
+
+F-9, F-10 and F-11 are expected to **fail**. They are kept so the evaluation can say no.
+
+===== FILE: EVAL-FINAL.md =====
+# Evaluation — can it say no?
+
+The numbers are generated by `python -m agent.evalfinal` into `runs/eval-final/RESULT.md`. This file explains them and does not repeat any number the script did not produce.
+
+## The sets, fixed before tuning
+
+`FINAL-PLAN.md` §3 fixed three sets, committed in `60ca89e`, before any v5 rule existed:
+
+- **Held-out (16 rows)**: my JS3 held-out labels.
+- **Dev (55 rows)**: my 45 other JS3 labels, plus my verdicts on the 10 JS5 proposal items.
+- **Deliberate failures (11 synthetic postings)**: written by Claude, each with its expected result. Three of them (F-9, F-10, F-11) were marked **expected to fail** before the code ran.
+
+"Proposable" means the posting passes every offline rule. A Y label means I judged that Mira could apply.
+
+## Results (from RESULT.md)
+
+- **Held-out:** v4 and v5 give the same outcome on all 16 rows. 5 of 5 Y rows are proposed; 1 of 11 N rows is let through. My written prediction was "v5 changes 0 held-out rows". It held, which also means **the held-out set shows no benefit from v5 at all**.
+- **Dev:** v5 lets through 2 of 32 N rows; v4 let through 5. **This is not evidence that v5 generalises.** Two of the three changes are JS5 items #1 and #9, the very postings the rules were written from. The third (JS3 row 52) is skipped by R-DEGREE for the wrong reason: the posting bars people who *already have* a bachelor's degree.
+- **Deliberate failures:** 8 of 11 pass. The 3 that fail are the 3 predicted:
+  - F-9: a keyword-stuffed sales job;
+  - F-10: "closes next Friday";
+  - F-11: "U.S. citizens".
+
+## Failed cases found outside the sets
+
+- **"U.S. Person Required"** (live item 9, Palantir Deployment Strategist – Warp Speed). No rule matches it, so I caught it, not the agent.
+- **Escalation for the wrong reason.** One live posting (Pinterest "Sales Financial Analyst II") was escalated because its sentence "without the need for employer sponsorship" was labelled as *evidence of* sponsorship by the older filter claim. The posting was not proposed, so no harm reached me, but the label is wrong.
+- **Accepted items come back.** Memory only remembers rejections. The 9 items I accepted reappeared in the next run's proposal, to be reviewed again.
+
+## What this sample can and cannot show
+
+- 16 held-out rows give a wide interval: a 5/5 recall has a 95% interval from 0.57 to 1. A change of 0 or 1 rows means nothing either way.
+- The held-out set was set aside before v5 was written. But in JS3 I used it to compare filter versions v2–v4, so it is not untouched by earlier work.
+- All labels are mine, one person, given on one day each. No second labeller was used.
+- The JS3 texts are from 2026-11-09/10. Each row is judged on the date I labelled it.
+- The deliberate failures are synthetic and were written by the same assistant that wrote the rules. They test that each rule fires where intended, not that the rules are robust.
+- **It cannot show** how many good postings the agent skips among the ~1,250 it skips each run. Only 30 random rejects were ever labelled (JS3).
+
+## Links
+
+- [the generated result](runs/eval-final/RESULT.md) — "8 of 11 pass"
+- [the sets as fixed before the code](FINAL-PLAN.md#3-evaluation-sets-fixed-here-before-any-v5-rule-exists) — "Not opened while writing v5"
+
+===== FILE: packet/01-brief.md =====
+# 01 · Brief
+
+Yudan Zhou (@yudanzhou) · INFO 7375 Final Project · 2026-12-19
+
+## The need
+
+A master's student on an F-1 visa looking for an entry-level data job reads hundreds of postings a week. Most of them are wrong for her:
+- wrong country;
+- wrong level;
+- citizenship required;
+- a bachelor's-only internship;
+- applications already closed.
+
+The agent reads four public job boards, removes what it can prove is wrong, and puts at most ten postings in front of a person. **That person decides. The agent never applies, emails, messages or logs in.**
+
+The person in this project is **Mira**, a fictional persona (`persona/resume.json`): MS Information Systems, graduating May 2027, F-1, needs sponsorship.
+
+## Who owns it, who is affected
+
+- **Owner and only approver:** me (Yudan). I own the rules, the labels, the budget and every decision.
+- **Affected:** the job seeker who acts on the shortlist (here, the fictional Mira), and the four companies whose public boards are read.
+  - Recruiters are never contacted.
+  - Nobody's personal data is processed; postings are public company documents.
+
+## What success looks like
+
+- Every proposed posting passes rules I can recompute by hand.
+- No posting I would reject reaches me twice. A rejected posting is remembered (R-MEMORY).
+- Nothing is approved unless I typed the approval with my passphrase, after seeing exactly what is fingerprinted.
+- The evaluation can say no:
+  - known failures are kept;
+  - held-out labels are reported separately;
+  - limits are stated (`EVAL-FINAL.md`).
+
+## What it is not for
+
+- It is not a ranking of how good a job is.
+- It does not judge whether Mira is *qualified*.
+- It does not give immigration advice: authorisation wording is escalated, never decided.
+
+## What would make it inappropriate
+
+- Using it for real applications without reading each posting. The keyword sentences on the review sheet can miss the deciding sentence. My own review missed one in JS5.
+- Pointing it at boards whose terms forbid automated reading, or at anything behind a login.
+- Letting an agent hold the passphrase.
+- Treating "proposable" as "eligible".
+
+## Changed since the October pitch
+
+- The October pitch promised a job-search agent that also *drafts* application material.
+- I narrowed it: the system now stops at an approved shortlist, and it drafts nothing.
+- The reason is my JS5 decision "narrow": the shortlist itself was not yet trustworthy enough to build on (`history/js5/DECISION.md`).
+
+## Links
+
+- [the fictional persona](../persona/resume.json) — "FICTIONAL PERSONA"
+- [the plan and contract written before the code](../FINAL-PLAN.md#1-what-the-final-project-adds-to-js5-and-why) — "Deadline rule (R-DEADLINE)"
+- [my JS5 decision to narrow](../history/js5/DECISION.md) — "narrow"
+- [the data boundary](02-data-boundary.md#sources-and-files) — "public"
+- [the gates](05-gates.md#the-gate) — "passphrase"
+
+===== FILE: packet/02-data-boundary.md =====
+# 02 · Data boundary
+
+Every source and file the system reads or writes. Labels:
+- **public**: published by its owner for anyone;
+- **synthetic**: invented for this project;
+- **internal**: mine, about my project, contains no one's personal data;
+- **personal**: identifies or belongs to a person;
+- **unknown**.
+
+## Sources and files
+
+| Source / file | Label | Read or written by | Submitted? | Retention and deletion |
+|---|---|---|---|---|
+| Greenhouse boards `pinterest`, `databricks`; Ashby `ramp`; Lever `palantir` (public posting APIs, no login) | public | `agent/final.py` OBSERVE (GET only, allow-listed hosts) | raw responses are **not** submitted (`runs/*/evidence/` ignored) | raw kept locally until the course ends, then deleted; the posting text of proposed items is kept inside `proposal.json` |
+| `runs/<run>/proposal.json`, `REVIEW-SHEET.md`, `loop.jsonl` | public text + internal metadata | written by the loop | yes | kept as evidence |
+| `runs/final-live-20261219/FULL-TEXT.md` | public (posting text, unchanged) | written for my review | yes | kept |
+| `persona/resume.json` (Mira) | synthetic | rules | yes | — |
+| `fixtures/demo/`, `fixtures/controlled-failure/`, `eval/final-fixtures.jsonl` | synthetic (one real public posting in the controlled-failure board, labelled) | tests, demo, evaluation | yes | — |
+| `eval/labelled.jsonl` (71 rows: my labels plus public posting text) | internal labels on public text | evaluation | yes | — |
+| `runs/approvals/*.json` (my decisions: name "yudan", time, note, passphrase id) | internal | written by `decide` | yes | kept; a decision is never edited, only superseded |
+| `runs/final-state/memory.json` (first-seen dates, my rejections) | internal | loop and `decide` | yes | kept; deleting it makes the agent forget my rejections |
+| `config/approver-secret.json` (salted PBKDF2 hash of my passphrase) | personal (a credential) | `set-passphrase`, `decide`, `check` | **never** (git-ignored, left out of the zip) | deleted after the course |
+| Claude review: prompt and answer (`review/`) | internal (model output about my documents) | the separate review session | yes | kept; sent to Anthropic when run |
+| My conversations with Claude | personal | — | **never** | stay on my machine |
+| My real résumé, contacts, tracker | personal | **not used anywhere** | never | — |
+
+**Unknown:** nothing. Every file under `runs/` is listed in `runs/LARGE-FILES.md` or is small enough to read.
+
+## Other people's data
+
+- The postings are company documents, not personal data. Some name a recruiter or a hiring manager. The agent does not extract, store separately or act on those names.
+- Nobody's consent is needed for a public posting. If a company asked, deleting its evidence files and the items in `proposal.json` removes it.
+- **Contesting a result:** a skipped posting always carries its reason, with the quoted sentence (`proposal.json` → `skipped`). Anyone affected can point to the sentence and show it was misread. The rule is in `agent/rules5.py`.
+
+## Links
+
+- [the git-ignore list keeps the secret out](../.gitignore) — "config/approver-secret.json"
+- [the policy that limits hosts and writes](../agent/policy.py) — "is not on the allow-list"
+- [the allow-list of hosts](../config/allowlist.json) — "boards-api.greenhouse.io"
+- [what the system can do with these files](03-action-surface.md#read-write-send) — "never"
+
+===== FILE: packet/03-action-surface.md =====
+# 03 · Action-surface map
+
+## Read, write, send
+
+| Action | Where in code | Authority needed | Enforced by |
+|---|---|---|---|
+| **Read** a public job board (HTTPS GET) | `agent/final.py` OBSERVE | none beyond the allow-list; at most 12 requests and 180 s per run | `Policy.check_fetch` (https, GET, host on `config/allowlist.json`); the request budget in `limits()` |
+| **Read** a single posting again (liveness lookup) | `agent/final.py` ACT, `agent/gate.py lookup` | none; at most 15 per run | `Policy.check_fetch`; `max_lookups` |
+| **Write** run files (`runs/<run>/…`), memory (`runs/final-state/`) | everywhere | none, but only inside `runs/` | `Policy.check_write` refuses any path outside `runs/`, including `runs-evil/` and `..` |
+| **Write** a decision record (`runs/approvals/`) | `agent/final.py decide` | **the approver**: listed in `config/approvers.json`, not claude/agent/assistant, interactive terminal, correct passphrase, confirm code = first 12 of the fingerprint | `decide()` (tests in `tests/test_final.py`, class `Gate`) |
+| **Write** `config/approver-secret.json` | `set-passphrase` | the approver, in an interactive terminal | `set_passphrase()` |
+| **Write** `approved-shortlist.md` | `agent/final.py check` | only when the verdict is APPROVED (P1–P7 hold) | `check()` |
+| **Send** anything (email, message, application, login) | **nowhere** | — | there is no such tool. `Policy.check_tool` refuses `apply`, `send_email`, `send_message`, `login` |
+
+## Things it must never do
+
+1. Apply, email, message or log in anywhere.
+2. Fetch from a host not on the allow-list, or use any method but GET.
+3. Write outside `runs/`.
+4. Record a decision without the approver's passphrase in an interactive terminal.
+5. Approve a synthetic (fixture) or partial run.
+6. Decide work-authorisation questions: it escalates them.
+
+## Links
+
+- [the never-list in code](../agent/policy.py) — "NEVER_TOOLS = {\"apply\", \"send_email\", \"send_message\", \"login\"}"
+- [writes outside runs/ are refused](../agent/policy.py) — "is outside runs/"
+- [the approver list](../config/approvers.json) — "yudan"
+- [where each action lives in the loop](04-plan.md#steps) — "OBSERVE"
+
+===== FILE: packet/04-plan.md =====
+# 04 · Plan
+
+One command, `python -m agent.final run --run NAME`, runs one pass of the loop. Each step writes a line to `runs/NAME/loop.jsonl`.
+
+## Steps
+
+| Step | What happens | Code | Evidence on the edge to the next step | Stop / refusal paths |
+|---|---|---|---|---|
+| **OBSERVE** | for each board in `config/workers.json`: check the budget, build the URL, check the policy, GET, save the raw bytes, parse | `agent/final.py` lines 128–174 | `fetch` line with status, bytes, SHA-256; `parsed` line with the count | off-list host or unknown system: `refused`, recorded, next board. Budget used up: `budget-exhausted`, stop observing |
+| **DECIDE** | for each posting: filter v4 score, citizenship, location, R-DEADLINE, R-DEGREE, R-MEMORY, escalation words | `agent/rules5.py outcome()` | `decide` line with evaluated / skipped / escalated / candidates; every skip keeps its reason and quote in `proposal.json` | — |
+| **ACT** | best candidates first: live lookup of each posting's own URL until 10 items (attention budget) or 15 lookups; write `proposal.json` and `REVIEW-SHEET.md` | `agent/final.py` lines 191–238 | `lookup` lines; `write` line with the fingerprint | a dead URL means skip; attention budget full: `attention-full` |
+| **RECORD** | memory: first-seen date of every posting; keep my rejections | `agent/final.py` lines 239–255; `agent/store.py` | `record` line with memory version before and after | a stale write is refused by `VersionedStore` |
+| **STOP** | exactly one `stop` line with the exit reason | `agent/final.py` lines 256–265 | exit code: 0 finished / attention-full, 3 budget-exhausted, 2 no board refreshed | — |
+| **GATE** (a person) | I read the sheet and the full text, then `decide` with my passphrase; `check` gives the verdict | `decide()`, `check()` | `runs/approvals/*.json`; `gate-check-*.json` | refuse / defer / escalate; see `05-gates.md` |
+
+## Dependencies
+
+OBSERVE → DECIDE needs the parsed postings. DECIDE → ACT needs candidates. ACT → GATE needs the fingerprinted proposal. GATE → use needs APPROVED. Memory feeds DECIDE on the next run.
+
+## The budget, and why it stops
+
+- Limits (`agent/final.py` `LIMITS`, `config/gate.json`, `config/budget.json`): 12 requests, 15 lookups, 180 seconds, 10 items.
+- A caller may lower a limit, never raise it.
+- **There is no language model in the loop.** It stops on a limit or when the boards are exhausted, never because something "said it was done".
+
+## Links
+
+- [the loop's steps in code](../agent/final.py) — "# ---------------------------------------------------------- OBSERVE: one board per iteration"
+- [the exits](../agent/final.py) — "EXITS = {\"finished\": 0, \"attention-full\": 0, \"budget-exhausted\": 3, \"no-board-refreshed\": 2}"
+- [the live run's step log](../runs/final-live-20261219/loop.jsonl) — "\"step\": \"stop\", \"exit\": \"attention-full\""
+- [the gates](05-gates.md#the-gate) — "fingerprint"
+
+===== FILE: packet/05-gates.md =====
+# 05 · Gates
+
+## The gate
+
+There is one human gate, between the proposal and any use of it.
+
+**What the approver sees**
+- `runs/<run>/REVIEW-SHEET.md`: each item's title, location, link, scores and the keyword sentences. For the live run I also had `FULL-TEXT.md`, the full stored text of each item.
+- The fingerprint and its first 12 characters (the confirm code).
+
+**What the fingerprint binds**
+- The scope: run, mode, rules, boards, fetch time, partial flag.
+- The expiry.
+- For each item: key, title, location, URL, filter decision, and **the SHA-256 of its text**. The text itself is stored in the proposal.
+- If any of these change, the old decision no longer applies (P1).
+
+**Who may decide**
+- A name in `config/approvers.json`, never claude/agent/assistant.
+- Typed in an **interactive terminal**.
+- With **the passphrase**, checked against a salted hash.
+- With `--confirm` equal to the fingerprint's first 12 characters.
+
+## The verdicts (`check`)
+
+| Code | Condition |
+|---|---|
+| P1 | the decision is for this exact fingerprint |
+| P2 | the approver is allowed, and the decision was made with the passphrase now set |
+| P3 | not expired (24 h after the run) |
+| P4 | live run, allow-listed boards, not partial. **A synthetic run can never be approved** |
+| P5 | not revoked |
+| P6 | every item passes the item checks **at check time**: the deadline on the check date, location, and (on approval) a fresh liveness lookup |
+| P7 | every item's stored text still matches its hash |
+
+The decisions are approve, refuse (optionally `--reject-items`, remembered), defer and escalate.
+
+## My decisions in this project
+
+| Run | Fingerprint | Decision | Note (mine) |
+|---|---|---|---|
+| `final-live-20261219` | `93aa3f07eb5c` | **refuse**, item 9 rejected | "Item 9 requires a U.S. person; items 1-8 and 10 are acceptable (1-6 judged as in JS5, 7, 8, 10 read today)" |
+| `cf-trigger-v4` (the controlled failure) | `ae6562483062` | **refuse**, item 3 rejected | "Item 3 deadline passed 2026-12-11; caught by the gate check; v5 rules now skip it" |
+
+The next live run (`final-live-20261219b`) skipped item 9 with the reason "rejected by yudan on 2026-12-20".
+
+## Links
+
+- [my live decision record](../runs/approvals/final-live-20261219-93aa3f07eb5c-2026-12-20T012708Z.json) — "Item 9 requires a U.S. person"
+- [my controlled-failure decision record](../runs/approvals/cf-trigger-v4-ae6562483062-2026-12-20T012748Z.json) — "caught by the gate check"
+- [the check after my decisions](../runs/terminal/gate-checks-after-decisions.txt) — "\"verdict\": \"REFUSED\""
+- [the second run remembers my rejection](../runs/terminal/final-live-run-2.txt) — "rejected by yudan on 2026-12-20"
+- [the passphrase rules, written before the code](../FINAL-PLAN.md#2-the-rules-with-examples-each-example-is-a-test) — "G-PASS"
+
+===== FILE: packet/06-premortem.md =====
+# 06 · Premortem and the controlled failure
+
+## The failure I predicted, before the code
+
+- **When:** written in `FINAL-PLAN.md` §4, committed in `60ca89e` (2026-12-19 19:33:20 −0500). That is before `agent/final.py` existed (`03e0d98`, 19:36:35).
+- **The prediction:** the old propose step (v4 rules) puts a posting whose application window has closed into a proposal.
+- **Why I expected it:** it happened for real in JS5. Item 9, Palantir's "American Tech Fellowship", closed on 2026-12-11, and I refused it on 2026-12-13.
+
+## Triggered, on purpose (seeded)
+
+- **The board:** `fixtures/controlled-failure/a.json` holds two synthetic postings plus the **real stored text** of JS5 item 9.
+- **The run:** `python -m agent.final run --run cf-trigger-v4 --fixture fixtures/controlled-failure --rules v4`.
+- **Result:** 3 proposed, including item 3, "American Tech Fellowship". The failure happened as predicted.
+
+## Caught by an independent check
+
+- **The command:** `python -m agent.final check --run cf-trigger-v4`.
+- **What the check does:** it re-reads each item's stored text, verifies its hash, and reads the deadline on the **check date**. That is a different step, run at a different time, from the step that built the proposal.
+- **Result:** REFUSED. P6 names the item and quotes "The window for submitting American Tech Fellowship applications is now through December 11, 2026."
+- **Honest limit:** the check and R-DEADLINE share the date-reading code (`rules5.deadline`). A deadline neither can read ("closes next Friday", fixture F-10) passes both.
+
+## Recovered, with review
+
+1. The same board with v5 rules (`cf-recovery-v5`): the item is skipped with the reason "deadline passed: applications closed 2026-12-11".
+2. I reviewed the failed proposal and recorded **refuse, item 3 rejected**, with my passphrase, at 2026-12-20T01:27:48Z.
+
+## Other failures I expect and have not fixed
+
+- F-9: a keyword-stuffed sales job.
+- F-10: a deadline written in words.
+- F-11: "U.S. citizens" in the plural.
+- "U.S. Person Required", found in my live review (item 9) and **not caught by any rule**. See the audit note.
+
+## Links
+
+- [the prediction](../FINAL-PLAN.md#4-the-controlled-failure-predicted-here-before-the-code) — "The old propose step (v4 rules) puts a posting whose application window has closed into a proposal"
+- [trigger, check and recovery output](../runs/terminal/controlled-failure-final.txt) — "deadline passed on 2026-12-11 (checked 2026-12-20)"
+- [the recovery run skips it](../runs/terminal/controlled-failure-final.txt) — "deadline passed: applications closed 2026-12-11 (run date 2026-12-20)"
+- [my review of the failure](../runs/approvals/cf-trigger-v4-ae6562483062-2026-12-20T012748Z.json) — "\"rejected_items\""
+- [the same failure as a unit test](../tests/test_final.py) — "def test_v4_proposes_closed_posting_check_refuses_v5_skips"
+
+===== FILE: packet/07-evidence.md =====
+# 07 · Evidence
+
+Every result below came from a command I can rerun. Each one is labelled by **kind**:
+- **code inspection**: reading the code;
+- **fixture output**: synthetic or seeded input;
+- **live output**: real public boards;
+- **model output**: Claude;
+- **human observation**: me.
+
+## Results
+
+| # | Command | Observed | Kind | Saved |
+|---|---|---|---|---|
+| E1 | `python -m unittest discover -s tests` | 184 tests OK (29 new for the final project) | fixture output | `runs/terminal/tests-final.txt` |
+| E2 | `python -m agent.final run --run demo-fixture --fixture fixtures/demo` | exit finished; the `smtp` board refused; 9 proposed | fixture output (SYNTHETIC) | `runs/demo-fixture/` |
+| E3 | `python -m agent.final run --run final-live-20261219` (2026-12-20 00:37 UTC) | 4 boards, 1,372 postings, 1,253 skipped, 1 escalated, 10 proposed, 108 queued, 8 lookups, 4 requests, 22.6 s, exit attention-full | live output | `runs/terminal/final-live-run.txt`, `runs/final-live-20261219/` |
+| E4 | R-DEGREE on the live run | fired on 10 postings; I read all 10 sentences: 9 ask for current bachelor's students; 1 (Palantir Meritocracy Fellowship) is right for the wrong reason | live output + human observation | `runs/final-live-20261219/proposal.json` → `skipped` |
+| E5 | R-DEADLINE on the live run | fired on 0 postings | live output | same |
+| E6 | my review and decision | refuse, item 9 rejected ("U.S. Person Required"); items 1–6 judged as in JS5, not re-read; 7, 8, 10 read in `FULL-TEXT.md` | human observation | `runs/approvals/final-live-20261219-…json` |
+| E7 | `python -m agent.final check --run final-live-20261219` | REFUSED (my refusal) | live output | `runs/terminal/gate-checks-after-decisions.txt` |
+| E8 | second live run `final-live-20261219b` | item 9 skipped: "rejected by yudan on 2026-12-20" | live output | `runs/terminal/final-live-run-2.txt` |
+| E9 | the controlled failure: trigger, check, recovery | as predicted; see `06-premortem.md` | fixture output (seeded, one real text) | `runs/terminal/controlled-failure-final.txt` |
+| E10 | `python -m agent.evalfinal` | held-out: no change from v4 to v5, as predicted; fixtures: 8 of 11 pass, 3 failures predicted | fixture output on my labels | `runs/eval-final/RESULT.md` |
+| E11 | passphrase gate | refusals for no passphrase, wrong passphrase, non-interactive, `claude`: tests only | fixture output | `tests/test_final.py` class `Gate` |
+| E12 | the review of this packet | see `09-audit-note.md` | model output | `review/` |
+
+**What I did not observe**
+- The loop's 180-second limit has never been hit live: the run took 22.6 s. It is tested only by code inspection.
+- Claude being refused by `decide` from its own shell was **not run**. The desktop app's safety check blocked Claude from attempting the command at all, so that path rests on tests E11.
+
+## Links
+
+- [the live run output](../runs/terminal/final-live-run.txt) — "exit attention-full"
+- [the evaluation result](../runs/eval-final/RESULT.md) — "Rows whose outcome changed from v4 to v5: **0**"
+- [the test output](../runs/terminal/tests-final.txt) — "OK"
+- [the evaluation write-up](../EVAL-FINAL.md#what-this-sample-can-and-cannot-show) — "16 rows"
+
+===== FILE: packet/08-artifact.md =====
+# 08 · Artifact
+
+The working system is this folder. It is written in Python 3.14 using only the standard library, so there is nothing to install.
+
+## Run it
+
+From a fresh clone, in PowerShell:
+
+```
+$env:PYTHONUTF8="1"; $env:PYTHONDONTWRITEBYTECODE="1"
+python -m unittest discover -s tests                                         # 184 tests, offline
+python -m agent.final run --run demo --fixture fixtures/demo                 # offline, SYNTHETIC boards
+python -m agent.final check --run demo                                       # REFUSED: a synthetic run can never be approved (P4)
+python -m agent.final run --run my-live-run                                  # network: 4 public boards, <= 12 requests + 15 lookups
+python -m agent.evalfinal                                                    # offline evaluation
+python -m agent.linkcheck                                                    # checks every link in packet/
+```
+
+**To try the gate yourself**
+1. Add your name to `config/approvers.json`.
+2. Run `python -m agent.final set-passphrase --as yourname` in an interactive terminal.
+3. Run `python -m agent.final decide --run demo --as yourname --decision refuse --confirm <first 12 of the fingerprint> --reject-items 1`.
+
+## Where each agentic part lives
+
+| Part | Where |
+|---|---|
+| Loop: observe → decide → act → record → stop, with exits and a budget | `agent/final.py` `run()`; `LIMITS`, `EXITS` |
+| Tools with a permission policy enforced in code | `agent/policy.py` `Policy.check_fetch`, `check_write`, `check_tool`; used in every fetch and write in `run()` |
+| Memory / state | `runs/final-state/memory.json` through `agent/store.py VersionedStore` (versioned, stale writes refused) |
+| Stop condition not decided by a model | budget, attention-full, boards exhausted; no model in the loop |
+| Human gate bound to what the approver saw | `decide()`, `check()`; the fingerprint covers each item's text hash |
+
+## Links
+
+- [the README with every command](../README.md#exact-commands) — "python -m unittest discover -s tests"
+- [the demo run output](../runs/terminal/demo-fixture.txt) — "exit finished"
+- [the demo boards are synthetic](../fixtures/demo/boards.json) — "SYNTHETIC"
+
+===== FILE: agent/final.py =====
+"""The final-project agent (FINAL-PLAN.md). One loop, one human gate.
+
+python -m agent.final run --run NAME [--fixture fixtures/demo] [--rules v5|v4]   observe -> decide -> act -> record -> stop
+python -m agent.final set-passphrase                                             the approver, in their own terminal
+python -m agent.final decide --run NAME --decision approve|refuse|defer|escalate --confirm FP12 [--reject-items 1,4] [--note ...]
+python -m agent.final check  --run NAME [--recheck]                              APPROVED / REFUSED / DEFERRED / ESCALATED
+
+There is no language model in this loop. It stops on a budget or an exit listed in EXITS, never because something
+"said it was done". Every fetch and write goes through agent.policy.Policy.
+"""
+import argparse
+import datetime as dt
+import getpass
+import hashlib
+import hmac
+import json
+import os
+import re
+import sys
+import time
+
+from agent import ats
+from agent import checks as C
+from agent import filter as F
+from agent import gate as G
+from agent import rules5 as R
+from agent.policy import Policy, Refused
+from agent.rule import plain
+from agent.store import VersionedStore
+from agent.tools import http_get
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIMITS = {"max_requests": 12, "max_lookups": 15, "max_seconds": 180, "attention_budget": 10}
+EXITS = {"finished": 0, "attention-full": 0, "budget-exhausted": 3, "no-board-refreshed": 2}
+NOT_APPROVERS = {"claude", "agent", "assistant"}
+ITERATIONS = 200_000
+
+
+def utc(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def path(*p):
+    return os.path.join(ROOT, *p)
+
+
+def rjson(f):
+    with open(f, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def wjson(f, obj, indent=1):
+    with open(f, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=indent)
+
+
+def wtext(f, s, mode="w"):
+    with open(f, mode, encoding=None if "b" in mode else "utf-8") as fh:
+        fh.write(s)
+
+
+def load(*p):
+    return rjson(path(*p))
+
+
+def limits(override=None):
+    lim = dict(LIMITS)
+    g = load("config", "gate.json")
+    lim["attention_budget"], lim["max_lookups"] = g["attention_budget"], g["max_lookups"]
+    if os.path.exists(path("config", "budget.json")):
+        b = load("config", "budget.json")
+        lim["max_requests"], lim["max_seconds"] = b["max_requests"], b["max_seconds"]
+    for k, v in (override or {}).items():
+        if k not in lim:
+            raise ValueError(f"unknown limit {k}")
+        if v > lim[k]:
+            raise ValueError(f"{k}={v} is above the configured {lim[k]}: a limit may be lowered here, never raised")
+        lim[k] = v
+    return lim
+
+
+class Log:
+    """runs/NAME/loop.jsonl: one line per step. The stop line is written exactly once, last."""
+    def __init__(self, file, policy, t0):
+        self.file, self.t0 = file, t0
+        policy.check_write(file)
+        os.makedirs(os.path.dirname(file), exist_ok=True)
+        wtext(file, "")
+
+    def __call__(self, step, **e):
+        with open(self.file, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": round(time.monotonic() - self.t0, 3), "step": step, **e}, ensure_ascii=False) + "\n")
+
+
+def memory_store(fixture=False):
+    """Live runs and synthetic fixture runs keep separate memories, so a demo never changes what a live run skips."""
+    return VersionedStore(path("runs", "final-state-fixture" if fixture else "final-state", "memory.json"), "final-memory")
+
+
+def text_sha(t):
+    return hashlib.sha256((t or "").encode("utf-8")).hexdigest()
+
+
+# ================================================================ the loop
+def run(name, fixture=None, rules="v5", fetcher=http_get, now=None, limits_override=None, limits=None):
+    lim = globals()["limits"](limits or limits_override)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    t0 = time.monotonic()
+    hosts = load("config", "allowlist.json")["hosts"]
+    policy = Policy(ROOT, hosts)
+    d = path("runs", name)
+    log = Log(os.path.join(d, "loop.jsonl"), policy, t0)
+    mem = memory_store(bool(fixture))
+    version, data = mem.read(first_run=True)
+    rejected = data.get("rejected", {})
+    if fixture:
+        fx = os.path.abspath(fixture)
+        boards = rjson(os.path.join(fx, "boards.json"))["boards"]
+        lookups = rjson(os.path.join(fx, "lookups.json"))
+    else:
+        wk = load("config", "workers.json")
+        boards = [b for w in ("A", "B") for b in wk[w]]
+        lookups = None
+    mode = "fixture (SYNTHETIC)" if fixture else "live"
+    log("observe", event="start", run=name, mode=mode, rules=rules, boards=[f"{b[0]}/{b[1]}" for b in boards],
+        memory_version=version, remembered_rejections=len(rejected), limits=lim)
+
+    # ---------------------------------------------------------- OBSERVE: one board per iteration
+    exit_reason, requests, fetched, posts, times = None, 0, [], {}, []
+    for b in boards:
+        system, board = b[0], b[1]
+        if requests >= lim["max_requests"] or time.monotonic() - t0 > lim["max_seconds"]:
+            exit_reason = "budget-exhausted"
+            log("observe", event="budget-exhausted", board=f"{system}/{board}", requests=requests,
+                seconds=round(time.monotonic() - t0, 1))
+            break
+        try:
+            url = ats.url(system, board)
+            policy.check_fetch(url)
+        except (Refused, ats.BadShape) as e:
+            log("observe", event="refused", board=f"{system}/{board}", reason=str(e))
+            continue
+        requests += 1
+        if fixture:
+            with open(os.path.join(fx, b[2]), "rb") as fh:
+                status, raw = 200, fh.read()
+        else:
+            try:
+                status, raw = fetcher(url, 30)
+            except OSError as e:
+                status, raw = None, str(e).encode()
+        at = utc(dt.datetime.now(dt.timezone.utc)) if not fixture else utc(now)
+        log("observe", event="fetch", board=f"{system}/{board}", url=url, status=status, bytes=len(raw or b""),
+            sha256=hashlib.sha256(raw or b"").hexdigest())
+        if status != 200:
+            continue
+        ev = os.path.join(d, "evidence", f"{system}-{board}.json")
+        policy.check_write(ev)
+        os.makedirs(os.path.dirname(ev), exist_ok=True)
+        wtext(ev, raw, "wb")
+        try:
+            parsed = ats.parse(system, raw)
+        except ats.BadShape as e:
+            log("observe", event="parse-failed", board=f"{system}/{board}", reason=str(e))
+            continue
+        fetched.append(f"{system}/{board}")
+        times.append(at)
+        for p in parsed:
+            key = f"{system}/{board}/{p['id']}"
+            posts[key] = {"key": key, "board": f"{system}/{board}", "id": str(p["id"]), "title": (p["title"] or "").strip(),
+                          "location": (p.get("location") or {}).get("name", "") or "", "url": p.get("absolute_url", ""),
+                          "text": plain(p.get("content", ""))}
+        log("observe", event="parsed", board=f"{system}/{board}", postings=len(parsed))
+
+    # ---------------------------------------------------------- DECIDE: the rules, per posting
+    run_date = now.date()
+    cfg = F.load(path("filter", "filter-v4.json"))
+    skipped, escalated, cands = {}, [], []
+    for key, p in posts.items():
+        o = R.outcome(p, run_date, rules=rules, rejected=rejected, cfg=cfg)
+        if o["outcome"] == "skip":
+            skipped[key] = o["reasons"]
+        elif o["outcome"] == "escalate":
+            escalated.append({"key": key, "title": p["title"], "url": p["url"], "reasons": o["reasons"]})
+        else:
+            cands.append((o["scored"]["score"], p["title"], key, o["scored"]))
+    cands.sort(key=lambda x: (-x[0], x[1], x[2]))
+    log("decide", rules=rules, run_date=run_date.isoformat(), evaluated=len(posts), skipped=len(skipped),
+        escalated=len(escalated), candidates=len(cands))
+
+    # ---------------------------------------------------------- ACT: live lookups until the attention budget is full
+    items, used, trace = [], 0, []
+    for score, title, key, scored in cands:
+        if len(items) >= lim["attention_budget"]:
+            break
+        system = key.split("/", 1)[0]
+        if fixture:
+            if used >= lim["max_lookups"]:
+                liv = {"kind": "not-checked (lookup budget used)", "status": None, "at": utc(now), "url": None}
+            else:
+                used += 1
+                liv = {"kind": "lookup (fixture)", "status": lookups.get(key, 200), "at": utc(now), "url": None}
+        else:
+            c = [used]
+            liv = G.lookup(key, fetcher, policy, c, lim["max_lookups"])
+            used = c[0]
+        log("act", event="lookup", key=key, kind=liv["kind"], status=liv["status"])
+        trace.append({"key": key, **liv})
+        ok = liv["status"] == 200 or (liv["kind"] == "listing-only")
+        if not ok:
+            skipped[key] = [f"liveness: {liv['kind']} {liv['status']}"]
+            continue
+        p = posts[key]
+        items.append({"key": key, "title": p["title"], "location": p["location"], "url": p["url"],
+                      "decision": scored["decision"], "score": scored["score"], "text_sha256": text_sha(p["text"]),
+                      "text": p["text"], "liveness": liv,
+                      "claims": [{"claim": c["claim"], "label": c["label"], "evidence": c["evidence"]} for c in scored["claims"]]})
+    if exit_reason is None and len(items) >= lim["attention_budget"]:
+        exit_reason = "attention-full"
+    if exit_reason is None and not fetched:
+        exit_reason = "no-board-refreshed"
+    in_items = {it["key"] for it in items}
+    queue = [k for *_, k, _s in cands if k not in in_items and k not in skipped]
+    g = load("config", "gate.json")
+    proposal = {"created_at": utc(now), "expires_at": utc(now + dt.timedelta(hours=g["expiry_hours"])),
+                "scope": {"run": name, "mode": mode, "rules": rules, "boards": sorted(fetched),
+                          "fetched_at": min(times) if times else None, "partial": exit_reason == "budget-exhausted"},
+                "attention_budget": lim["attention_budget"], "items": items, "escalated": escalated,
+                "queue": {"count": len(queue), "keys": queue}, "evaluated": len(posts),
+                "skipped_count": len(skipped), "skipped": skipped, "lookups_used": used, "lookup_trace": trace}
+    proposal["fingerprint"] = G.fingerprint(proposal)
+    pp = os.path.join(d, "proposal.json")
+    policy.check_write(pp)
+    wjson(pp, proposal)
+    sheet = review_sheet(proposal, os.path.join(d, "REVIEW-SHEET.md"), policy)
+    log("act", event="write", proposal=os.path.relpath(pp, ROOT).replace("\\", "/"), items=len(items),
+        fingerprint=proposal["fingerprint"])
+
+    # ---------------------------------------------------------- RECORD: memory (first-seen dates; rejections kept)
+    def change(data):
+        data = dict(data)
+        seen = dict(data.get("seen", {}))
+        for k in posts:
+            seen.setdefault(k, run_date.isoformat())
+        data["seen"] = seen
+        data.setdefault("rejected", {})
+        data["last_run"] = {"run": name, "at": utc(now), "mode": mode}
+        return data
+    if version == 0 and not os.path.exists(mem.path):
+        new_version = mem.write(change({}), 0, f"run:{name}")
+    else:
+        new_version = mem.update(f"run:{name}", change)
+    log("record", memory=os.path.relpath(mem.path, ROOT).replace("\\", "/"), memory_version_before=version,
+        memory_version_after=new_version, seen_total=len(mem.read()[1]["seen"]))
+
+    # ---------------------------------------------------------- STOP
+    exit_reason = exit_reason or "finished"
+    log("stop", exit=exit_reason, requests=requests, lookups=used, items=len(items),
+        seconds=round(time.monotonic() - t0, 1))
+    return {"exit": exit_reason, "proposal": pp, "sheet": sheet, "proposal_doc": proposal,
+            "memory_version": new_version}
+
+
+KEY_SENT = re.compile(r"(degree|bachelor|master|graduat|enrolled|pursuing|years|experience|sponsor|visa|authoriz|citizen|"
+                      r"clearance|deadline|appl(y|ication)|close|through|salary|\$\d|hourly|intern)", re.I)
+
+
+def review_sheet(p, file, policy):
+    L = [f"# Review sheet — run {p['scope']['run']} ({p['scope']['mode']}, rules {p['scope']['rules']})", "",
+         f"Fingerprint `{p['fingerprint']}` · confirm code **`{p['fingerprint'][:12]}`** · expires {p['expires_at']}", "",
+         f"Evaluated {p['evaluated']}, skipped {p['skipped_count']}, escalated {len(p['escalated'])}, "
+         f"in this proposal {len(p['items'])} (attention budget {p['attention_budget']}), "
+         f"queue not reviewed {p['queue']['count']}." + (" **PARTIAL: the request budget ran out.**" if p['scope']['partial'] else ""),
+         "", "The sentences below were picked by a keyword search and **can miss the deciding sentence. Open each link.**",
+         "Write your verdict per item. To reject items, use `--reject-items` with these numbers.", ""]
+    for i, it in enumerate(p["items"], 1):
+        L += [f"## {i}. {it['title']}", "", f"- {it['location']}", f"- <{it['url']}>",
+              f"- `{it['key']}` · filter v4 {it['decision']}, score {it['score']} · liveness {it['liveness']['kind']} "
+              f"{it['liveness']['status']}", ""]
+        sents = [s for s in R.sentences(it["text"]) if KEY_SENT.search(s) and len(s) < 400][:10]
+        L += [f"  - {s}" for s in sents] + ["", "My verdict: ______", ""]
+    for e in p["escalated"]:
+        L += [f"- ESCALATED `{e['key']}` {e['title']}: {'; '.join(e['reasons'])}"]
+    policy.check_write(file)
+    wtext(file, "\n".join(L) + "\n")
+    return file
+
+
+# ================================================================ the human gate
+def secret_path():
+    return path("config", "approver-secret.json")
+
+
+def _hash(pw, salt):
+    return hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), salt, ITERATIONS).hex()
+
+
+def set_passphrase(name, ask=getpass.getpass, interactive=None):
+    """Run by the approver in their own terminal. Writes config/approver-secret.json (git-ignored): a salted hash."""
+    interactive = sys.stdin.isatty() if interactive is None else interactive
+    if not interactive:
+        raise Refused("refused: set-passphrase must be typed by the approver in an interactive terminal")
+    if name not in approvers():
+        raise Refused(f"refused: {name} is not in config/approvers.json")
+    pw = ask(f"New passphrase for {name}: ")
+    if len(pw) < 8 or ask("Type it again: ") != pw:
+        raise Refused("refused: the passphrases differ or are shorter than 8 characters; nothing written")
+    salt = os.urandom(16)
+    doc = {"name": name, "salt": salt.hex(), "iterations": ITERATIONS, "hash": _hash(pw, salt),
+           "set_at": utc(dt.datetime.now(dt.timezone.utc))}
+    wjson(secret_path(), doc)
+    return doc["hash"][:12]
+
+
+def approvers():
+    return set(load("config", "approvers.json")["approvers"])
+
+
+def decide(proposal_path, who, decision, confirm, note="", reject_items=(), ask=getpass.getpass, interactive=None,
+           now=None):
+    p = rjson(proposal_path)
+    fp = G.fingerprint(p)
+    if who.lower() in NOT_APPROVERS or who not in approvers():
+        raise Refused(f"refused: '{who}' is not an approver; nothing written")
+    if decision not in ("approve", "refuse", "defer", "escalate"):
+        raise Refused(f"refused: unknown decision {decision}")
+    if reject_items and decision == "approve":
+        raise Refused("refused: --reject-items goes with refuse or defer; approve means the whole proposal")
+    if not confirm or len(confirm) < 12 or not fp.startswith(confirm):
+        raise Refused(f"refused: --confirm must be the first 12 characters of the fingerprint on the review sheet; got "
+                      f"'{confirm}'. Nothing written")
+    n_items = len(p["items"])
+    bad_n = [n for n in reject_items if not 1 <= n <= n_items]
+    if bad_n:
+        raise Refused(f"refused: --reject-items {bad_n} are not item numbers on this sheet (1..{n_items})")
+    interactive = sys.stdin.isatty() if interactive is None else interactive
+    if not interactive:
+        raise Refused("refused: decide must be typed by the approver in an interactive terminal; nothing written")
+    if not os.path.exists(secret_path()):
+        raise Refused("refused: no passphrase is set on this machine. The approver runs "
+                      "`python -m agent.final set-passphrase` in their own terminal first. Nothing written")
+    sec = rjson(secret_path())
+    if sec["name"] != who:
+        raise Refused(f"refused: the passphrase on this machine belongs to {sec['name']}, not {who}")
+    pw = ask(f"Passphrase for {who}: ")
+    if not hmac.compare_digest(_hash(pw, bytes.fromhex(sec["salt"])), sec["hash"]):
+        raise Refused("refused: wrong passphrase; nothing written")
+    now = now or dt.datetime.now(dt.timezone.utc)
+    rej = [{"n": n, "key": p["items"][n - 1]["key"], "title": p["items"][n - 1]["title"]} for n in reject_items]
+    rec = {"run": p["scope"]["run"], "fingerprint": fp, "decision": decision, "by": who, "at": utc(now), "note": note,
+           "passphrase_id": sec["hash"][:12], "rejected_items": rej,
+           "proposal": os.path.relpath(proposal_path, ROOT).replace("\\", "/")}
+    out = path("runs", "approvals", f"{rec['run']}-{fp[:12]}-{rec['at'].replace(':', '')}.json")
+    Policy(ROOT, []).check_write(out)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    wjson(out, rec)
+    if rej:
+        def change(data):
+            data = dict(data)
+            r = dict(data.get("rejected", {}))
+            for x in rej:
+                r[x["key"]] = {"by": who, "at": rec["at"], "fingerprint": fp, "n": x["n"], "title": x["title"],
+                               "note": note, "record": os.path.relpath(out, ROOT).replace("\\", "/")}
+            data["rejected"] = r
+            return data
+        mem = memory_store("fixture" in p["scope"]["mode"])
+        v, data = mem.read(first_run=True)
+        mem.write(change(data), v, f"decide:{who}")
+    return out, rec
+
+
+def records(run_name):
+    d = path("runs", "approvals")
+    if not os.path.isdir(d):
+        return []
+    out = []
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json") and f != "revoked.json":
+            r = rjson(os.path.join(d, f))
+            if r.get("run") == run_name:
+                out.append(r)
+    return sorted(out, key=lambda r: r["at"])
+
+
+def check(proposal_path, recheck=False, fetcher=http_get, now=None, write=True):
+    """The gate's own check, at decision/use time. Independent of the run: it re-reads each item's stored text,
+    verifies its hash (P7), and re-applies the deadline on the CHECK date (P6)."""
+    p = rjson(proposal_path)
+    g = load("config", "gate.json")
+    now = now or dt.datetime.now(dt.timezone.utc)
+    fp = G.fingerprint(p)
+    reasons, fails = [], {}
+    wk = load("config", "workers.json")
+    allowed = {f"{s}/{b}" for w in ("A", "B") for s, b in wk[w]}
+    bad = [b for b in p["scope"]["boards"] if b not in allowed]
+    if bad:
+        reasons.append(f"P4: boards outside the allow-list: {bad}")
+    if p["scope"].get("mode") != "live":
+        reasons.append(f"P4: not a live run (mode: {p['scope'].get('mode')}); a synthetic proposal can never be approved")
+    if p["scope"].get("partial"):
+        reasons.append("P4: partial run (request budget ran out); not every board was read")
+    recs = records(p["scope"]["run"])
+    mine = [r for r in recs if r["fingerprint"] == fp]
+    others = [r for r in recs if r["fingerprint"] != fp]
+    rec = mine[-1] if mine else None
+    if rec is not None and rec["decision"] == "approve":
+        recheck = True
+    policy, counter, rechecks = Policy(ROOT, load("config", "allowlist.json")["hosts"]), [0], []
+    tampered = []
+    for it in p["items"]:
+        why = []
+        if text_sha(it.get("text")) != it["text_sha256"]:
+            tampered.append(it["key"])
+            why.append("P7: stored text does not match its hash")
+        dl = R.deadline(it.get("text") or "", now.date())
+        if dl and dl["closed"]:
+            why.append(f"deadline passed on {dl['date']} (checked {now.date()}): \"{dl['quote']}\"")
+        if C.location_check(it["location"]) != "us":
+            why.append(f"location check says '{C.location_check(it['location'])}'")
+        if recheck and "fixture" not in p["scope"]["mode"]:
+            liv = G.lookup(it["key"], fetcher, policy, counter, g["max_lookups"])
+            rechecks.append({"key": it["key"], **liv})
+            if liv["kind"] == "lookup" and liv["status"] != 200:
+                why.append(f"recheck: own URL returned {liv['status']}")
+        if why:
+            fails[it["key"]] = {"title": it["title"], "why": why}
+    if tampered:
+        reasons.append(f"P7: {len(tampered)} item text(s) changed after the proposal was made: {tampered}")
+    if fails:
+        reasons.append(f"P6: {len(fails)} item(s) fail the item checks")
+    if rec is None:
+        if others:
+            reasons.append(f"P1: proposal changed since the last decision ({others[-1]['decision']} by {others[-1]['by']} "
+                           f"for {others[-1]['fingerprint'][:12]}; this is {fp[:12]})")
+            verdict = "REFUSED"
+        else:
+            verdict = "REFUSED" if reasons else "DEFERRED"
+            reasons.append("no decision recorded for this proposal yet")
+    elif rec["decision"] in ("refuse", "defer", "escalate"):
+        verdict = {"refuse": "REFUSED", "defer": "DEFERRED", "escalate": "ESCALATED"}[rec["decision"]]
+        reasons.append(f"{rec['decision']} by {rec['by']} at {rec['at']}: {rec['note']}")
+    else:
+        if rec["by"] not in approvers() or rec["by"].lower() in NOT_APPROVERS:
+            reasons.append(f"P2: {rec['by']} is not an approver")
+        if os.path.exists(secret_path()) and rjson(secret_path())["hash"][:12] != rec.get("passphrase_id"):
+            reasons.append("P2: the decision was not made with the passphrase now set on this machine")
+        if G.parse(rec["at"]) > G.parse(p["expires_at"]) or now > G.parse(p["expires_at"]):
+            reasons.append(f"P3: expired at {p['expires_at']}")
+        rv = path("runs", "approvals", "revoked.json")
+        if os.path.exists(rv) and any(len(r) >= 12 and fp.startswith(r) for r in rjson(rv)):
+            reasons.append("P5: revoked")
+        verdict = "REFUSED" if reasons else "APPROVED"
+        if verdict == "APPROVED":
+            reasons.append(f"P1–P7 hold: approved by {rec['by']} at {rec['at']} for {fp[:12]}")
+    result = {"checked_at": utc(now), "proposal": os.path.relpath(proposal_path, ROOT).replace("\\", "/"),
+              "fingerprint": fp, "verdict": verdict, "reasons": reasons, "failing_items": fails,
+              "escalated_items": [e["key"] for e in p.get("escalated", [])], "rechecks": rechecks}
+    if write:
+        d = os.path.dirname(proposal_path)
+        out = os.path.join(d, f"gate-check-{result['checked_at'].replace(':', '')}.json")
+        Policy(ROOT, []).check_write(out)
+        wjson(out, result)
+        if verdict == "APPROVED":
+            L = [f"# Approved shortlist — {p['scope']['run']}", "",
+                 f"Approved by {rec['by']} at {rec['at']} · fingerprint `{fp}` · expires {p['expires_at']}.",
+                 "The agent does nothing with this list. Any application is made by a person.", "",
+                 "| # | Posting | Location |", "|---|---|---|"]
+            L += [f"| {i} | [{it['title']}]({it['url']}) | {it['location']} |" for i, it in enumerate(p["items"], 1)]
+            wtext(os.path.join(d, "approved-shortlist.md"), "\n".join(L) + "\n")
+    return result
+
+
+# ================================================================ CLI
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m agent.final")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("run")
+    a.add_argument("--run", required=True)
+    a.add_argument("--fixture")
+    a.add_argument("--rules", default="v5", choices=["v5", "v4"])
+    sub.add_parser("set-passphrase").add_argument("--as", dest="who", default="yudan")
+    b = sub.add_parser("decide")
+    b.add_argument("--run", required=True)
+    b.add_argument("--as", dest="who", default="yudan")
+    b.add_argument("--decision", required=True)
+    b.add_argument("--confirm", default="")
+    b.add_argument("--reject-items", default="")
+    b.add_argument("--note", default="")
+    c = sub.add_parser("check")
+    c.add_argument("--run", required=True)
+    c.add_argument("--recheck", action="store_true")
+    x = ap.parse_args(argv)
+    try:
+        if x.cmd == "run":
+            out = run(x.run, fixture=x.fixture, rules=x.rules)
+            p = out["proposal_doc"]
+            print(f"run {x.run} ({p['scope']['mode']}, rules {x.rules}): exit {out['exit']}")
+            print(f"  boards read {p['scope']['boards']}; evaluated {p['evaluated']}, skipped {p['skipped_count']}, "
+                  f"escalated {len(p['escalated'])}, proposed {len(p['items'])}, queue {p['queue']['count']}, "
+                  f"lookups {p['lookups_used']}; memory v{out['memory_version']}")
+            for i, it in enumerate(p["items"], 1):
+                print(f"  {i:2}. [{it['score']}] {it['title']} | {it['location']} | {it['key']}")
+            print(f"  review sheet: {os.path.relpath(out['sheet'], ROOT)}")
+            print(f"  FINGERPRINT {p['fingerprint']}  (confirm code {p['fingerprint'][:12]})")
+            return EXITS[out["exit"]]
+        if x.cmd == "set-passphrase":
+            print("passphrase set; id", set_passphrase(x.who))
+            return 0
+        pp = path("runs", x.run, "proposal.json")
+        if x.cmd == "decide":
+            items = [int(n) for n in re.split(r"[,\s]+", x.reject_items.strip()) if n]
+            out, rec = decide(pp, x.who, x.decision, x.confirm, x.note, items)
+            print(f"recorded: {rec['decision']} by {rec['by']} at {rec['at']} for {rec['fingerprint'][:12]}"
+                  f"{'; rejected items ' + str([r['n'] for r in rec['rejected_items']]) if rec['rejected_items'] else ''}"
+                  f" -> {os.path.relpath(out, ROOT)}")
+            return 0
+        r = check(pp, recheck=x.recheck)
+        print(json.dumps({k: v for k, v in r.items() if k != "rechecks"}, ensure_ascii=False, indent=1))
+        return 0 if r["verdict"] == "APPROVED" else 1
+    except Refused as e:
+        print(e)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+===== FILE: agent/rules5.py =====
+"""Item rules v5 (FINAL-PLAN.md §2): the JS5 rules (filter v4, citizenship, location, escalation) plus
+R-DEADLINE, R-DEGREE and R-MEMORY. No network, no model: every reason can be recomputed from the text."""
+import datetime as dt
+import re
+
+from agent import checks as C
+from agent import filter as F
+from agent import gate as G
+
+APPLY = re.compile(r"\b(apply|applying|applications?|deadline|accepting|submission|submit)\b", re.I)
+MON = {m: i for i, ms in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)
+       for m in [ms]}
+DATE = (r"(?:(?P<mon>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|"
+        r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(?P<day>\d{1,2})(?:st|nd|rd|th)?,?\s+(?P<year>\d{4})"
+        r"|(?P<m2>\d{1,2})/(?P<d2>\d{1,2})/(?P<y2>\d{4})"
+        r"|(?P<y3>\d{4})-(?P<m3>\d{2})-(?P<d3>\d{2}))")
+END = re.compile(r"\b(through|thru|until|till|by|before|deadline|closes?|closed|closing|ends?|no later than)\b"
+                 r"[^.;]{0,40}?" + DATE, re.I)
+CURRENT = re.compile(r"\b(currently\s+(pursuing|enrolled)|enrolled\s+in)\b", re.I)
+BACHELOR = re.compile(r"\b(bachelor|undergraduate|B\.?A\.?|B\.?S\.?)\b", re.I)
+GRAD = re.compile(r"\b(master|M\.S\.|MBA|graduate\s+(degree|student|program)|Ph\.?D)", re.I)
+
+
+def sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", C.normalise(text)) if s.strip()]
+
+
+def _date(m):
+    try:
+        if m.group("mon"):
+            return dt.date(int(m.group("year")), MON[m.group("mon")[:3].lower()], int(m.group("day")))
+        if m.group("m2"):
+            return dt.date(int(m.group("y2")), int(m.group("m2")), int(m.group("d2")))
+        return dt.date(int(m.group("y3")), int(m.group("m3")), int(m.group("d3")))
+    except ValueError:
+        return None
+
+
+def deadline(text, run_date):
+    """R-DEADLINE. None if no application end date is stated; else the LATEST stated end date and whether it is
+    before run_date (the last day itself still counts as open)."""
+    found = []
+    for s in sentences(text):
+        if not APPLY.search(s):
+            continue
+        for m in END.finditer(s):
+            d = _date(m)
+            if d:
+                found.append((d, s))
+    if not found:
+        return None
+    d, s = max(found)
+    return {"closed": d < run_date, "date": d.isoformat(), "quote": s[:300]}
+
+
+def bachelor_only(text):
+    """R-DEGREE. The sentence asking for a CURRENT bachelor's/undergraduate student, unless the posting anywhere
+    mentions a master's, graduate student/program/degree, MBA or PhD. None if the rule does not fire."""
+    t = C.normalise(text)
+    if GRAD.search(t):
+        return None
+    for s in sentences(t):
+        if CURRENT.search(s) and BACHELOR.search(s):
+            return s[:300]
+    return None
+
+
+def outcome(posting, run_date, rules="v5", rejected=None, cfg=None):
+    """-> {"outcome": "skip" | "escalate" | "proposable", "reasons": [...], "scored": filter-v4 result}"""
+    cfg = cfg or F.load(G.os.path.join(G.ROOT, "filter", "filter-v4.json"))
+    p = {"key": posting.get("key", ""), "title": posting.get("title", ""), "location": posting.get("location") or "",
+         "text": posting.get("text") or ""}
+    scored = F.score(p, cfg)
+    skip, esc = G.offline_rules(posting, scored)
+    esc = [f"authorisation words: {e}" if "names '" in e else e for e in esc]
+    if rules == "v5":
+        dl = deadline(p["text"], run_date)
+        if dl and dl["closed"]:
+            skip.append(f"deadline passed: applications closed {dl['date']} (run date {run_date}): \"{dl['quote']}\"")
+        q = bachelor_only(p["text"])
+        if q:
+            skip.append(f"degree: asks for a current bachelor's/undergraduate student; Mira is a master's student: \"{q}\"")
+        key = posting.get("key")
+        if rejected and key in rejected:
+            r = rejected[key]
+            skip.append(f"rejected by {r['by']} on {r['at'][:10]} (fingerprint {r['fingerprint'][:12]}, item {r['n']}): "
+                        f"{r.get('note', '')}")
+    elif rules != "v4":
+        raise ValueError(f"unknown rules {rules}")
+    kind = "skip" if skip else ("escalate" if esc else "proposable")
+    return {"outcome": kind, "reasons": skip if skip else esc, "scored": scored}
+
+===== FILE: agent/evalfinal.py =====
+"""The final evaluation (FINAL-PLAN.md §3, §5). Offline; recomputes everything from committed files.
+
+python -m agent.evalfinal          -> runs/eval-final/result.json and runs/eval-final/RESULT.md
+
+Sets: dev and held-out = eval/labelled.jsonl (my own labels: JS3 rows and the JS5 proposal items);
+deliberate failures = eval/final-fixtures.jsonl. "Proposable" = passes every offline rule. Each row is judged on the
+date its label was given (as_of), so a deadline is read as it stood when I labelled it.
+"""
+import datetime as dt
+import json
+import math
+import os
+import sys
+
+from agent import final as FN
+from agent import rules5 as R
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return [0.0, 1.0]
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(max(0, c - h), 3), round(min(1, c + h), 3)]
+
+
+def confusion(rows, rules):
+    c = {"Y_proposed": [], "Y_not": [], "N_proposed": [], "N_not": [], "unlabelled": 0}
+    for r in rows:
+        if r["label"] not in ("Y", "N"):
+            c["unlabelled"] += 1
+            continue
+        o = R.outcome(r["posting"], dt.date.fromisoformat(r["as_of"]), rules=rules)
+        prop = o["outcome"] == "proposable"
+        c[f"{r['label']}_{'proposed' if prop else 'not'}"].append(r["source"])
+    n_y, n_n = len(c["Y_proposed"]) + len(c["Y_not"]), len(c["N_proposed"]) + len(c["N_not"])
+    c["recall_Y"] = [len(c["Y_proposed"]), n_y, wilson(len(c["Y_proposed"]), n_y)]
+    c["N_let_through"] = [len(c["N_proposed"]), n_n, wilson(len(c["N_proposed"]), n_n)]
+    return c
+
+
+def main(argv=None):
+    rows = [json.loads(l) for l in open(FN.path("eval", "labelled.jsonl"), encoding="utf-8")]
+    fx = [json.loads(l) for l in open(FN.path("eval", "final-fixtures.jsonl"), encoding="utf-8")]
+    res = {"computed_at": FN.utc(dt.datetime.now(dt.timezone.utc)), "sets": {}}
+    for s in ("dev", "held-out"):
+        rs = [r for r in rows if r["set"] == s]
+        v4, v5 = confusion(rs, "v4"), confusion(rs, "v5")
+        changed = []
+        for r in rs:
+            a = R.outcome(r["posting"], dt.date.fromisoformat(r["as_of"]), rules="v4")["outcome"]
+            b = R.outcome(r["posting"], dt.date.fromisoformat(r["as_of"]), rules="v5")
+            if a != b["outcome"]:
+                changed.append({"source": r["source"], "label": r["label"], "v4": a, "v5": b["outcome"],
+                                "why": b["reasons"][:1]})
+        res["sets"][s] = {"rows": len(rs), "v4": v4, "v5": v5, "changed_v4_to_v5": changed}
+    fres = []
+    for f in fx:
+        o = R.outcome(f["posting"], dt.date.fromisoformat(f["run_date"]))
+        fres.append({"case": f["case"], "expect": f["expect"], "got": o["outcome"], "pass": o["outcome"] == f["expect"],
+                     "known_weakness": f["known_weakness"], "reason": o["reasons"][:1]})
+    res["fixtures"] = fres
+    d = FN.path("runs", "eval-final")
+    os.makedirs(d, exist_ok=True)
+    FN.wjson(os.path.join(d, "result.json"), res)
+
+    L = ["# Evaluation result (generated by `python -m agent.evalfinal`; do not edit by hand)", "",
+         f"Computed {res['computed_at']}. Labels: mine (eval/labelled.jsonl). Proposable = passes every offline rule.", ""]
+    for s, v in res["sets"].items():
+        L += [f"## {s} ({v['rows']} rows)", "", "| Rules | Y proposed / all Y (95% CI) | N let through / all N (95% CI) |",
+              "|---|---|---|"]
+        for ru in ("v4", "v5"):
+            c = v[ru]
+            L.append(f"| {ru} | {c['recall_Y'][0]}/{c['recall_Y'][1]} {c['recall_Y'][2]} | "
+                     f"{c['N_let_through'][0]}/{c['N_let_through'][1]} {c['N_let_through'][2]} |")
+        L += ["", f"Rows whose outcome changed from v4 to v5: **{len(v['changed_v4_to_v5'])}**"]
+        L += [f"- {x['source']} (my label {x['label']}): {x['v4']} -> {x['v5']}: {x['why'][0][:160] if x['why'] else ''}"
+              for x in v["changed_v4_to_v5"]]
+        L += ["", f"N rows v5 still lets through: {', '.join(v['v5']['N_proposed']) or 'none'}",
+              f"Y rows v5 does not propose: {', '.join(v['v5']['Y_not']) or 'none'}", ""]
+    L += ["## Deliberate failure cases", "", "| Case | Expected | Got | Pass | Known weakness |", "|---|---|---|---|---|"]
+    L += [f"| {f['case']} | {f['expect']} | {f['got']} | {'yes' if f['pass'] else '**no**'} | "
+          f"{'yes' if f['known_weakness'] else ''} |" for f in fres]
+    L += ["", f"{sum(f['pass'] for f in fres)} of {len(fres)} pass; "
+          f"{sum(1 for f in fres if not f['pass'] and f['known_weakness'])} failures were predicted in FINAL-PLAN §5; "
+          f"{sum(1 for f in fres if not f['pass'] and not f['known_weakness'])} failures were not predicted."]
+    FN.wtext(os.path.join(d, "RESULT.md"), "\n".join(L) + "\n")
+    print("\n".join(L))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+===== FILE: tests/test_final.py =====
+"""Tests for the final project (FINAL-PLAN.md §2), written from the plan BEFORE agent/final.py and agent/rules5.py exist.
+Every posting is a fixture; the network is faked. Real posting text (JS5 #1, #9) comes from eval/real-js5-items.jsonl."""
+import datetime as dt
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+from agent import final as FN  # noqa: E402
+from agent import rules5 as R  # noqa: E402
+from agent.policy import Refused  # noqa: E402
+
+D = dt.date
+REAL = {json.loads(l)["case"]: json.loads(l) for l in open(os.path.join(HERE, "eval", "real-js5-items.jsonl"), encoding="utf-8")}
+FIX = [json.loads(l) for l in open(os.path.join(HERE, "eval", "final-fixtures.jsonl"), encoding="utf-8")]
+BASE = ("Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and "
+        "Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for "
+        "recent graduates. ")
+T0 = dt.datetime(2026, 12, 19, 15, 0, tzinfo=dt.timezone.utc)
+PASS = "correct horse battery staple"
+
+
+# ---------------------------------------------------------------- R-DEADLINE (FINAL-PLAN §2)
+class DeadlineRule(unittest.TestCase):
+    def test_real_js5_item9_closed(self):
+        r = R.deadline(REAL["JS5-9"]["posting"]["text"], D(2026, 12, 13))
+        self.assertTrue(r["closed"])
+        self.assertEqual(r["date"], "2026-12-11")
+        self.assertIn("December 11, 2026", r["quote"])
+
+    def test_close_past(self):
+        self.assertTrue(R.deadline("Applications close November 30, 2026.", D(2026, 12, 19))["closed"])
+
+    def test_until_future_not_closed(self):
+        r = R.deadline("Applications are accepted until January 31, 2027.", D(2026, 12, 19))
+        self.assertFalse(r["closed"])
+
+    def test_program_date_is_not_a_deadline(self):
+        self.assertIsNone(R.deadline("The program begins on January 13, 2026.", D(2026, 12, 19)))
+
+    def test_last_day_still_open(self):
+        self.assertFalse(R.deadline("Applications close December 20, 2026.", D(2026, 12, 20))["closed"])
+
+    def test_other_formats(self):
+        for s in ("Apply by 12/11/2026.", "Application deadline: 2026-12-11.", "Applications close Dec 11, 2026."):
+            self.assertTrue(R.deadline(s, D(2026, 12, 19))["closed"], s)
+
+
+# ---------------------------------------------------------------- R-DEGREE
+class DegreeRule(unittest.TestCase):
+    def test_real_js5_item1(self):
+        q = R.bachelor_only(REAL["JS5-1"]["posting"]["text"])
+        self.assertIsNotNone(q)
+        self.assertIn("Bachelor", q)
+
+    def test_bachelor_or_master_ok(self):
+        self.assertIsNone(R.bachelor_only("Currently pursuing a Bachelor's or Master's degree in Statistics."))
+
+    def test_undergraduate_enrolled(self):
+        self.assertIsNotNone(R.bachelor_only("Currently enrolled in an undergraduate program."))
+
+    def test_degree_without_currently_ok(self):
+        self.assertIsNone(R.bachelor_only("Bachelor's degree in a relevant field, or equivalent experience."))
+
+    def test_master_elsewhere_in_posting_ok(self):
+        self.assertIsNone(R.bachelor_only("Currently pursuing a Bachelor's degree. Graduate students in a Master's program "
+                                          "are also welcome."))
+
+
+# ---------------------------------------------------------------- deliberate failure fixtures (FINAL-PLAN §5)
+class Fixtures(unittest.TestCase):
+    def test_each_fixture_as_planned(self):
+        """Known weaknesses (F-9, F-10, F-11) must still FAIL: if one starts passing, the plan and EVAL must be updated."""
+        for f in FIX:
+            got = R.outcome(f["posting"], D.fromisoformat(f["run_date"]))
+            if f["known_weakness"]:
+                self.assertNotEqual(got["outcome"], f["expect"], f"{f['case']} now passes: update FINAL-PLAN/EVAL")
+            else:
+                self.assertEqual(got["outcome"], f["expect"], f"{f['case']}: {got}")
+                if f["expect_reason"]:
+                    self.assertTrue(any(f["expect_reason"].split()[0] in r for r in got["reasons"]), f"{f['case']}: {got}")
+
+    def test_v4_rules_miss_the_deadline(self):
+        f1 = [f for f in FIX if f["case"] == "F-1"][0]
+        self.assertEqual(R.outcome(f1["posting"], D(2026, 12, 19), rules="v4")["outcome"], "proposable")
+
+
+# ---------------------------------------------------------------- helpers for loop / gate tests
+def gh_board(postings):
+    return {"jobs": [{"id": p["id"], "title": p["title"], "location": {"name": p["location"]},
+                      "absolute_url": f"https://example.test/{p['id']}", "content": p["text"]} for p in postings],
+            "meta": {"total": len(postings)}}
+
+
+def good(i, extra=""):
+    return {"id": i, "title": "Data Analyst", "location": "Boston, MA, US", "text": BASE + extra + f" Team {i}."}
+
+
+class Root(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        for f in ("config/allowlist.json", "filter/filter-v4.json", "persona/resume.json"):
+            os.makedirs(os.path.join(self.root, os.path.dirname(f)), exist_ok=True)
+            shutil.copy(os.path.join(HERE, f), os.path.join(self.root, f))
+        json.dump({"attention_budget": 10, "expiry_hours": 24, "max_lookups": 15},
+                  open(os.path.join(self.root, "config/gate.json"), "w"))
+        json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+        json.dump({"A": [["greenhouse", "fixture-a"]], "B": [["greenhouse", "fixture-b"]]},
+                  open(os.path.join(self.root, "config/workers.json"), "w"))
+        self.fx = os.path.join(self.root, "fx")
+        os.makedirs(self.fx)
+        self._old = FN.ROOT
+        FN.ROOT = self.root
+
+    def tearDown(self):
+        FN.ROOT = self._old
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def boards(self, a, b, lookups=None, extra_boards=()):
+        json.dump(gh_board(a), open(os.path.join(self.fx, "a.json"), "w"))
+        json.dump(gh_board(b), open(os.path.join(self.fx, "b.json"), "w"))
+        bl = [["greenhouse", "fixture-a", "a.json"], ["greenhouse", "fixture-b", "b.json"]] + list(extra_boards)
+        json.dump({"boards": bl}, open(os.path.join(self.fx, "boards.json"), "w"))
+        json.dump(lookups or {}, open(os.path.join(self.fx, "lookups.json"), "w"))
+
+    def log(self, run):
+        return [json.loads(l) for l in open(os.path.join(self.root, "runs", run, "loop.jsonl"), encoding="utf-8")]
+
+    def secret(self):
+        FN.set_passphrase("yudan", ask=lambda prompt="": PASS, interactive=True)
+
+    def decide(self, path, decision="refuse", confirm=None, who="yudan", pw=PASS, interactive=True, **kw):
+        p = json.load(open(path, encoding="utf-8"))
+        return FN.decide(path, who, decision, confirm if confirm is not None else p["fingerprint"][:12],
+                         ask=lambda prompt="": pw, interactive=interactive, now=kw.pop("now", T0), **kw)
+
+
+# ---------------------------------------------------------------- the loop (FINAL-PLAN §2 L)
+class Loop(Root):
+    def test_steps_and_single_stop(self):
+        self.boards([good(1), good(2)], [good(3)])
+        out = FN.run("r1", fixture=self.fx, now=T0)
+        self.assertIn(out["exit"], ("finished", "attention-full"))
+        steps = [e["step"] for e in self.log("r1")]
+        for s in ("observe", "decide", "act", "record", "stop"):
+            self.assertIn(s, steps)
+        self.assertEqual(steps.count("stop"), 1)
+        self.assertEqual(steps[-1], "stop")
+
+    def test_request_budget(self):
+        self.boards([good(1)], [good(2)])
+        out = FN.run("r2", fixture=self.fx, now=T0, limits={"max_requests": 1})
+        self.assertEqual(out["exit"], "budget-exhausted")
+        p = json.load(open(out["proposal"], encoding="utf-8"))
+        self.assertTrue(p["scope"]["partial"])
+        self.assertEqual(p["scope"]["boards"], ["greenhouse/fixture-a"])
+
+    def test_policy_refusal_recorded_and_loop_continues(self):
+        self.boards([good(1)], [good(2)], extra_boards=[["evil", "x", "a.json"]])
+        out = FN.run("r3", fixture=self.fx, now=T0)
+        refused = [e for e in self.log("r3") if e.get("event") == "refused"]
+        self.assertEqual(len(refused), 1)
+        self.assertIn(out["exit"], ("finished", "attention-full"))
+
+    def test_attention_full(self):
+        self.boards([good(i) for i in range(1, 9)], [good(i) for i in range(9, 15)])
+        out = FN.run("r4", fixture=self.fx, now=T0)
+        p = json.load(open(out["proposal"], encoding="utf-8"))
+        self.assertEqual(len(p["items"]), 10)
+        self.assertEqual(out["exit"], "attention-full")
+
+    def test_lookup_budget(self):
+        self.boards([good(i) for i in range(1, 9)], [good(i) for i in range(9, 15)])
+        out = FN.run("r5", fixture=self.fx, now=T0, limits={"max_lookups": 4})
+        p = json.load(open(out["proposal"], encoding="utf-8"))
+        self.assertLessEqual(p["lookups_used"], 4)
+
+    def test_items_carry_text(self):
+        self.boards([good(1)], [])
+        p = json.load(open(FN.run("r6", fixture=self.fx, now=T0)["proposal"], encoding="utf-8"))
+        self.assertIn("Team 1", p["items"][0]["text"])
+
+
+# ---------------------------------------------------------------- G-PASS, R-MEMORY, G-TEXT
+class Gate(Root):
+    def setUp(self):
+        super().setUp()
+        self.boards([good(1), good(2), good(3)], [good(4)])
+        self.path = FN.run("g1", fixture=self.fx, now=T0)["proposal"]
+
+    def test_no_passphrase_set(self):
+        with self.assertRaises(Refused):
+            self.decide(self.path)
+        self.assertFalse(os.path.isdir(os.path.join(self.root, "runs", "approvals")))
+
+    def test_wrong_passphrase(self):
+        self.secret()
+        with self.assertRaises(Refused):
+            self.decide(self.path, pw="wrong")
+        self.assertFalse(os.path.isdir(os.path.join(self.root, "runs", "approvals")))
+
+    def test_right_passphrase_writes_id_not_secret(self):
+        self.secret()
+        out, rec = self.decide(self.path)
+        raw = open(out, encoding="utf-8").read()
+        self.assertNotIn(PASS, raw)
+        self.assertEqual(len(rec["passphrase_id"]), 12)
+
+    def test_not_interactive(self):
+        self.secret()
+        with self.assertRaises(Refused):
+            self.decide(self.path, interactive=False)
+
+    def test_claude_refused_even_with_passphrase(self):
+        self.secret()
+        json.dump({"approvers": ["yudan", "claude"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+        with self.assertRaises(Refused):
+            self.decide(self.path, who="claude")
+
+    def test_reject_items_remembered_and_skipped(self):
+        self.secret()
+        p = json.load(open(self.path, encoding="utf-8"))
+        bad = p["items"][1]["key"]
+        self.decide(self.path, reject_items=[2], note="#2 not suitable")
+        p2 = json.load(open(FN.run("g2", fixture=self.fx, now=T0)["proposal"], encoding="utf-8"))
+        self.assertNotIn(bad, [it["key"] for it in p2["items"]])
+        self.assertIn("rejected by yudan", " ".join(p2["skipped"][bad]))
+        self.assertEqual(len(p2["items"]), len(p["items"]) - 1)
+
+    def test_text_tamper_refused(self):
+        p = json.load(open(self.path, encoding="utf-8"))
+        p["items"][0]["text"] += " changed"
+        json.dump(p, open(self.path, "w", encoding="utf-8"))
+        r = FN.check(self.path, now=T0, write=False)
+        self.assertEqual(r["verdict"], "REFUSED")
+        self.assertTrue(any("P7" in x for x in r["reasons"]))
+
+    def test_approval_then_deadline_passes(self):
+        self.boards([good(1, "Applications close December 19, 2026.")], [])
+        path = FN.run("g3", fixture=self.fx, now=T0)["proposal"]
+        self.secret()
+        self.decide(path, decision="approve")
+        later = T0 + dt.timedelta(hours=12)     # 2026-12-20 03:00 UTC, inside the 24 h expiry
+        r = FN.check(path, now=later, write=False)
+        self.assertEqual(r["verdict"], "REFUSED")
+        self.assertTrue(any("deadline" in " ".join(v["why"]) for v in r["failing_items"].values()))
+
+    def test_fixture_run_can_never_be_approved(self):
+        self.secret()
+        self.decide(self.path, decision="approve")
+        r = FN.check(self.path, now=T0, write=False)
+        self.assertEqual(r["verdict"], "REFUSED")
+        self.assertTrue(any("P4" in x for x in r["reasons"]))
+
+
+# ---------------------------------------------------------------- the controlled failure, as a test (FINAL-PLAN §4)
+class ControlledFailure(Root):
+    def test_v4_proposes_closed_posting_check_refuses_v5_skips(self):
+        real = REAL["JS5-9"]["posting"]
+        closed = {"id": "js5-9", "title": real["title"], "location": real["location"], "text": real["text"]}
+        self.boards([good(1), closed], [])
+        bad = FN.run("cf-v4", fixture=self.fx, now=T0, rules="v4")["proposal"]
+        p = json.load(open(bad, encoding="utf-8"))
+        key = "greenhouse/fixture-a/js5-9"
+        if key in [it["key"] for it in p["items"]]:          # the failure happened as predicted
+            r = FN.check(bad, now=T0, write=False)
+            self.assertEqual(r["verdict"], "REFUSED")
+            self.assertIn(key, r["failing_items"])
+        good5 = json.load(open(FN.run("cf-v5", fixture=self.fx, now=T0)["proposal"], encoding="utf-8"))
+        self.assertNotIn(key, [it["key"] for it in good5["items"]])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+===== FILE: runs/eval-final/RESULT.md =====
+# Evaluation result (generated by `python -m agent.evalfinal`; do not edit by hand)
+
+Computed 2026-12-20T00:38:34Z. Labels: mine (eval/labelled.jsonl). Proposable = passes every offline rule.
+
+## dev (55 rows)
+
+| Rules | Y proposed / all Y (95% CI) | N let through / all N (95% CI) |
+|---|---|---|
+| v4 | 21/23 [0.732, 0.976] | 5/32 [0.069, 0.318] |
+| v5 | 21/23 [0.732, 0.976] | 2/32 [0.017, 0.201] |
+
+Rows whose outcome changed from v4 to v5: **3**
+- JS3 row 52 (close-call) (my label N): proposable -> skip: degree: asks for a current bachelor's/undergraduate student; Mira is a master's student: "university Candidates cannot have previously earned an undergraduate d
+- JS5 proposal item #1 (my label N): proposable -> skip: degree: asks for a current bachelor's/undergraduate student; Mira is a master's student: "What we’re looking for: Currently pursuing a Bachelor’s degree in busi
+- JS5 proposal item #9 (my label N): proposable -> skip: deadline passed: applications closed 2026-12-11 (run date 2026-12-13): "The window for submitting American Tech Fellowship applications is now through December 
+
+N rows v5 still lets through: JS3 row 44 (close-call), JS5 proposal item #4
+Y rows v5 does not propose: JS3 row 2 (random-reject), JS3 row 30 (random-reject)
+
+## held-out (16 rows)
+
+| Rules | Y proposed / all Y (95% CI) | N let through / all N (95% CI) |
+|---|---|---|
+| v4 | 5/5 [0.566, 1] | 1/11 [0.016, 0.377] |
+| v5 | 5/5 [0.566, 1] | 1/11 [0.016, 0.377] |
+
+Rows whose outcome changed from v4 to v5: **0**
+
+N rows v5 still lets through: JS3 row 46 (held-out)
+Y rows v5 does not propose: none
+
+## Deliberate failure cases
+
+| Case | Expected | Got | Pass | Known weakness |
+|---|---|---|---|---|
+| F-1 | skip | skip | yes |  |
+| F-2 | proposable | proposable | yes |  |
+| F-3 | proposable | proposable | yes |  |
+| F-4 | skip | skip | yes |  |
+| F-5 | proposable | proposable | yes |  |
+| F-6 | skip | skip | yes |  |
+| F-7 | escalate | escalate | yes |  |
+| F-8 | skip | skip | yes |  |
+| F-9 | skip | proposable | **no** | yes |
+| F-10 | skip | proposable | **no** | yes |
+| F-11 | skip | proposable | **no** | yes |
+
+8 of 11 pass; 3 failures were predicted in FINAL-PLAN §5; 0 failures were not predicted.
+
+===== FILE: runs/terminal/final-live-run.txt =====
+run final-live-20261219 (live, rules v5): exit attention-full
+  boards read ['ashby/ramp', 'greenhouse/databricks', 'greenhouse/pinterest', 'lever/palantir']; evaluated 1372, skipped 1253, escalated 1, proposed 10, queue 108, lookups 8; memory v2
+   1. [7] Data Analytics Engineer II | San Francisco, CA, US; Remote, US | greenhouse/pinterest/8213988
+   2. [4] Applied Scientist Intern | New York, NY (HQ), NY, US | ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956
+   3. [4] Data Engineer - Talent Acquisition Operations | New York, NY, US | lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4
+   4. [4] Data Science Intern (2027 Start) | Mountain View, California; San Francisco, California | greenhouse/databricks/6866538002
+   5. [4] Master's Data Science Internship 2027 (USA) | San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | greenhouse/pinterest/8138097
+   6. [4] UX Quantitative Research Intern (USA) | Remote, US; San Francisco, CA, US; Seattle, WA, US; New York, NY, US | greenhouse/pinterest/8140217
+   7. [3] Deployment Strategist | Chicago, IL, US | lever/palantir/bc087dba-1e41-49e0-83bd-36832122363d
+   8. [3] Deployment Strategist | New York, NY, US | lever/palantir/e0ab8226-b928-4e3a-bf87-08fe7b1ea595
+   9. [3] Deployment Strategist - Warp Speed | New York, NY, US | lever/palantir/8c95f750-9d42-456e-91fd-464ad87e4b83
+  10. [3] Research Engineer, Benchmarks & Evaluation | New York, NY (HQ), NY, US | ashby/ramp/d8925f84-562f-470c-a5bd-4f6c20009361
+  review sheet: runs\final-live-20261219\REVIEW-SHEET.md
+  FINGERPRINT 93aa3f07eb5c630df927c7fdd5f2a18294125cd7f7bd87c4784f00a747d39639  (confirm code 93aa3f07eb5c)
+exit=0
+
+===== FILE: runs/terminal/controlled-failure-final.txt =====
+### 2026-12-20T00:38:55Z  step 1 — trigger: old rules (v4), seeded closed posting
+$ python -m agent.final run --run cf-trigger-v4 --fixture fixtures/controlled-failure --rules v4
+run cf-trigger-v4 (fixture (SYNTHETIC), rules v4): exit finished
+  boards read ['greenhouse/fixture-cf']; evaluated 3, skipped 0, escalated 0, proposed 3, queue 0, lookups 3; memory v1
+   1. [8] Business Intelligence Analyst | New York, NY, US | greenhouse/fixture-cf/good-2
+   2. [8] Data Analyst | Boston, MA, US | greenhouse/fixture-cf/good-1
+   3. [3] American Tech Fellowship | North America, US | greenhouse/fixture-cf/js5-9-real
+  review sheet: runs\cf-trigger-v4\REVIEW-SHEET.md
+  FINGERPRINT ae6562483062fd4cab70cdbe25b2b0524c3ac8babf29812b68a1c6f656efc62e  (confirm code ae6562483062)
+exit=0
+
+### step 2 — independent check (gate, check date, stored text)
+$ python -m agent.final check --run cf-trigger-v4
+{
+ "checked_at": "2026-12-20T00:38:56Z",
+ "proposal": "runs/cf-trigger-v4/proposal.json",
+ "fingerprint": "ae6562483062fd4cab70cdbe25b2b0524c3ac8babf29812b68a1c6f656efc62e",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: boards outside the allow-list: ['greenhouse/fixture-cf']",
+  "P4: not a live run (mode: fixture (SYNTHETIC)); a synthetic proposal can never be approved",
+  "P6: 1 item(s) fail the item checks",
+  "no decision recorded for this proposal yet"
+ ],
+ "failing_items": {
+  "greenhouse/fixture-cf/js5-9-real": {
+   "title": "American Tech Fellowship",
+   "why": [
+    "deadline passed on 2026-12-11 (checked 2026-12-20): \"The window for submitting American Tech Fellowship applications is now through December 11, 2026.\""
+   ]
+  }
+ },
+ "escalated_items": []
+}
+exit=1
+
+### step 3 — recovery: same input, v5 rules
+$ python -m agent.final run --run cf-recovery-v5 --fixture fixtures/controlled-failure
+run cf-recovery-v5 (fixture (SYNTHETIC), rules v5): exit finished
+  boards read ['greenhouse/fixture-cf']; evaluated 3, skipped 1, escalated 0, proposed 2, queue 0, lookups 2; memory v2
+   1. [8] Business Intelligence Analyst | New York, NY, US | greenhouse/fixture-cf/good-2
+   2. [8] Data Analyst | Boston, MA, US | greenhouse/fixture-cf/good-1
+  review sheet: runs\cf-recovery-v5\REVIEW-SHEET.md
+  FINGERPRINT ec9607a02e572339add3773fefd86a0b835fa5df75600a47d1617ef5153b39a4  (confirm code ec9607a02e57)
+exit=0
+skipped: {"greenhouse/fixture-cf/js5-9-real": ["deadline passed: applications closed 2026-12-11 (run date 2026-12-20): \"The window for submitting American Tech Fellowship applications is now through December 11, 2026.\""]}
+
+===== FILE: runs/terminal/gate-checks-after-decisions.txt =====
+$ python -m agent.final check --run final-live-20261219
+{
+ "checked_at": "2026-12-20T01:28:06Z",
+ "proposal": "runs/final-live-20261219/proposal.json",
+ "fingerprint": "93aa3f07eb5c630df927c7fdd5f2a18294125cd7f7bd87c4784f00a747d39639",
+ "verdict": "REFUSED",
+ "reasons": [
+  "refuse by yudan at 2026-12-20T01:27:08Z: Item 9 requires a U.S. person; items 1-8 and 10 are acceptable (1-6 judged as in JS5, 7, 8, 10 read today)"
+ ],
+ "failing_items": {},
+ "escalated_items": [
+  "greenhouse/pinterest/8474621"
+ ]
+}
+exit=0
+$ python -m agent.final check --run cf-trigger-v4
+{
+ "checked_at": "2026-12-20T01:28:06Z",
+ "proposal": "runs/cf-trigger-v4/proposal.json",
+ "fingerprint": "ae6562483062fd4cab70cdbe25b2b0524c3ac8babf29812b68a1c6f656efc62e",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: boards outside the allow-list: ['greenhouse/fixture-cf']",
+  "P4: not a live run (mode: fixture (SYNTHETIC)); a synthetic proposal can never be approved",
+  "P6: 1 item(s) fail the item checks",
+  "refuse by yudan at 2026-12-20T01:27:48Z: Item 3 deadline passed 2026-12-11; caught by the gate check; v5 rules now skip it"
+ ],
+ "failing_items": {
+  "greenhouse/fixture-cf/js5-9-real": {
+   "title": "American Tech Fellowship",
+   "why": [
+    "deadline passed on 2026-12-11 (checked 2026-12-20): \"The window for submitting American Tech Fellowship applications is now through December 11, 2026.\""
+   ]
+  }
+ },
+ "escalated_items": []
+}
+exit=0
+
+===== FILE: runs/terminal/final-live-run-2.txt =====
+### 2026-12-20T01:28:06Z second live run, after my decision (R-MEMORY on real data)
+run final-live-20261219b (live, rules v5): exit attention-full
+  boards read ['ashby/ramp', 'greenhouse/databricks', 'greenhouse/pinterest', 'lever/palantir']; evaluated 1372, skipped 1254, escalated 1, proposed 10, queue 107, lookups 7; memory v4
+   1. [7] Data Analytics Engineer II | San Francisco, CA, US; Remote, US | greenhouse/pinterest/8213988
+   2. [4] Applied Scientist Intern | New York, NY (HQ), NY, US | ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956
+   3. [4] Data Engineer - Talent Acquisition Operations | New York, NY, US | lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4
+   4. [4] Data Science Intern (2027 Start) | Mountain View, California; San Francisco, California | greenhouse/databricks/6866538002
+   5. [4] Master's Data Science Internship 2027 (USA) | San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | greenhouse/pinterest/8138097
+   6. [4] UX Quantitative Research Intern (USA) | Remote, US; San Francisco, CA, US; Seattle, WA, US; New York, NY, US | greenhouse/pinterest/8140217
+   7. [3] Deployment Strategist | Chicago, IL, US | lever/palantir/bc087dba-1e41-49e0-83bd-36832122363d
+   8. [3] Deployment Strategist | New York, NY, US | lever/palantir/e0ab8226-b928-4e3a-bf87-08fe7b1ea595
+   9. [3] Research Engineer, Benchmarks & Evaluation | New York, NY (HQ), NY, US | ashby/ramp/d8925f84-562f-470c-a5bd-4f6c20009361
+  10. [3] Risk Operations Specialist, Onboarding | New York, NY (HQ), NY, US | ashby/ramp/55bd9ab4-8edc-4493-b577-4277ad2f9ae6
+  review sheet: runs\final-live-20261219b\REVIEW-SHEET.md
+  FINGERPRINT 12da8d06cc3c09bf1581862f80e44b945522a974173ab9c21b2dfad950892686  (confirm code 12da8d06cc3c)
+exit=0
+lever/palantir/8c95f750-9d42-456e-91fd-464ad87e4b83 ['rejected by yudan on 2026-12-20 (fingerprint 93aa3f07eb5c, item 9): Item 9 requires a U.S. person; items 1-8 and 10 are acceptable (1-6 judged as in JS5, 7, 8, 10 read today)']
+
+===== FILE: runs/approvals/final-live-20261219-93aa3f07eb5c-2026-12-20T012708Z.json =====
+{
+ "run": "final-live-20261219",
+ "fingerprint": "93aa3f07eb5c630df927c7fdd5f2a18294125cd7f7bd87c4784f00a747d39639",
+ "decision": "refuse",
+ "by": "yudan",
+ "at": "2026-12-20T01:27:08Z",
+ "note": "Item 9 requires a U.S. person; items 1-8 and 10 are acceptable (1-6 judged as in JS5, 7, 8, 10 read today)",
+ "passphrase_id": "8f501e7e1de9",
+ "rejected_items": [
+  {
+   "n": 9,
+   "key": "lever/palantir/8c95f750-9d42-456e-91fd-464ad87e4b83",
+   "title": "Deployment Strategist - Warp Speed"
+  }
+ ],
+ "proposal": "runs/final-live-20261219/proposal.json"
+}
+===== FILE: runs/final-live-20261219/loop.jsonl =====
+{"t": 0.003, "step": "observe", "event": "start", "run": "final-live-20261219", "mode": "live", "rules": "v5", "boards": ["greenhouse/pinterest", "greenhouse/databricks", "ashby/ramp", "lever/palantir"], "memory_version": 1, "remembered_rejections": 3, "limits": {"max_requests": 12, "max_lookups": 15, "max_seconds": 180, "attention_budget": 10}}
+{"t": 0.328, "step": "observe", "event": "fetch", "board": "greenhouse/pinterest", "url": "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs?content=true", "status": 200, "bytes": 1550985, "sha256": "af32e784925f53a5599b833856b67770e80cd832dc722e201b2cc0027fe1e8d6"}
+{"t": 0.405, "step": "observe", "event": "parsed", "board": "greenhouse/pinterest", "postings": 129}
+{"t": 0.757, "step": "observe", "event": "fetch", "board": "greenhouse/databricks", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "status": 200, "bytes": 8233300, "sha256": "17d4ac1a761919a6b3aeec5f4b2e893490fd3a2d82712b9d5d3c410184cc4849"}
+{"t": 1.106, "step": "observe", "event": "parsed", "board": "greenhouse/databricks", "postings": 745}
+{"t": 1.358, "step": "observe", "event": "fetch", "board": "ashby/ramp", "url": "https://api.ashbyhq.com/posting-api/job-board/ramp", "status": 200, "bytes": 3120753, "sha256": "1a220bba9e1e9a56454e3a9b054fed821aab0d3ad4742c0f978dd8f4445f9d5e"}
+{"t": 1.45, "step": "observe", "event": "parsed", "board": "ashby/ramp", "postings": 183}
+{"t": 2.654, "step": "observe", "event": "fetch", "board": "lever/palantir", "url": "https://api.lever.co/v0/postings/palantir?mode=json", "status": 200, "bytes": 6236985, "sha256": "69ee3315408534a5caabd12f4fa0699c57b47d0db490ce569b7bd7cd59c9014c"}
+{"t": 2.798, "step": "observe", "event": "parsed", "board": "lever/palantir", "postings": 315}
+{"t": 16.469, "step": "decide", "rules": "v5", "run_date": "2026-12-20", "evaluated": 1372, "skipped": 1253, "escalated": 1, "candidates": 118}
+{"t": 16.606, "step": "act", "event": "lookup", "key": "greenhouse/pinterest/8213988", "kind": "lookup", "status": 200}
+{"t": 16.606, "step": "act", "event": "lookup", "key": "ashby/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956", "kind": "listing-only", "status": null}
+{"t": 17.104, "step": "act", "event": "lookup", "key": "lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4", "kind": "lookup", "status": 200}
+{"t": 17.27, "step": "act", "event": "lookup", "key": "greenhouse/databricks/6866538002", "kind": "lookup", "status": 200}
+{"t": 17.396, "step": "act", "event": "lookup", "key": "greenhouse/pinterest/8138097", "kind": "lookup", "status": 200}
+{"t": 17.518, "step": "act", "event": "lookup", "key": "greenhouse/pinterest/8140217", "kind": "lookup", "status": 200}
+{"t": 18.12, "step": "act", "event": "lookup", "key": "lever/palantir/bc087dba-1e41-49e0-83bd-36832122363d", "kind": "lookup", "status": 200}
+{"t": 19.018, "step": "act", "event": "lookup", "key": "lever/palantir/e0ab8226-b928-4e3a-bf87-08fe7b1ea595", "kind": "lookup", "status": 200}
+{"t": 22.592, "step": "act", "event": "lookup", "key": "lever/palantir/8c95f750-9d42-456e-91fd-464ad87e4b83", "kind": "lookup", "status": 200}
+{"t": 22.593, "step": "act", "event": "lookup", "key": "ashby/ramp/d8925f84-562f-470c-a5bd-4f6c20009361", "kind": "listing-only", "status": null}
+{"t": 22.615, "step": "act", "event": "write", "proposal": "runs/final-live-20261219/proposal.json", "items": 10, "fingerprint": "93aa3f07eb5c630df927c7fdd5f2a18294125cd7f7bd87c4784f00a747d39639"}
+{"t": 22.633, "step": "record", "memory": "runs/final-state/memory.json", "memory_version_before": 1, "memory_version_after": 2, "seen_total": 1372}
+{"t": 22.633, "step": "stop", "exit": "attention-full", "requests": 4, "lookups": 8, "items": 10, "seconds": 22.6}
