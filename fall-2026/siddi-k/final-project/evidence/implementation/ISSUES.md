@@ -946,3 +946,35 @@ from the agent:
 **After** (`26-…-after-fix.txt`): 5 of 5; full suite 149 tests OK, including
 the D5 tests that keep the checker separate (it imports nothing from
 js4/js5 and starts only `ssh-keygen -Y verify`).
+
+## 31 · 04:35–04:42 ET · review finding 10a fixed: an unknown key state refuses signing
+
+D22: "If the agent cannot establish whether a key is passphrase-protected, I
+want it to refuse signing with a clear explanation."
+
+**Observed first**, with throwaway keys on both ssh-keygen builds:
+- Only a protected key answers "incorrect passphrase supplied to decrypt
+  private key".
+- A missing file, a non-key file and a `.pub` file all fail with other
+  messages, and the old code counted every failure as "protected".
+
+**Test first:** `tests/test_review_f10a_key_check.py`. 3 of 5 failed before
+the fix (`27-…-before-fix.txt`, `ab21f956`): a junk file and a `.pub` file
+counted as protected, and "sign() was called with a key whose protection
+could not be established".
+
+**Fix** (`js5/signing.py` `key_is_encrypted`):
+- Exit 0 means not protected.
+- Only the "incorrect passphrase" answer means protected.
+- Anything else raises SigningRefused: "cannot tell whether KEY is a
+  passphrase-protected private key, so nothing is signed (ssh-keygen said:
+  …)". The message gives only the file name, not the home-folder path.
+
+**After** (`28-…-after-fix.txt`): 5 of 5 with Git's ssh-keygen and with
+Windows' (the one PowerShell uses); D4 contract tests 24 of 24 with Windows'
+ssh-keygen; full suite 154 tests OK.
+
+**Effect on 10b, still unverified:** the reviewer's suspected route started
+with passing a `.pub` path to `sign`. That path now fails the key check
+before anything is signed. The ssh-agent behaviour itself was not
+reproduced, so 10b stays recorded as unverified.

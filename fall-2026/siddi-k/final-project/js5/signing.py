@@ -56,13 +56,27 @@ def payload(rec: dict) -> bytes:
                       separators=(",", ":")).encode("utf-8")
 
 
+PASSPHRASE_REFUSED = "incorrect passphrase"     # what ssh-keygen says when a protected key is read with an empty one
+
+
 def key_is_encrypted(key_path) -> bool:
-    """True if the private key has a passphrase: ssh-keygen cannot read it with an empty one."""
+    """True if the private key has a passphrase, False if it has none. Review finding 10a (Siddi, D22): "If the agent
+    cannot establish whether a key is passphrase-protected, I want it to refuse signing with a clear explanation." Only
+    ssh-keygen's own "incorrect passphrase" answer proves protection; any other failure (not a key, a .pub file, a
+    permissions error) raises SigningRefused instead of being read as "protected"."""
     key = Path(key_path)
     if not key.is_file():
-        raise SigningRefused(f"{key}: no such key file")
+        raise SigningRefused(f"{key.name}: no such key file")
     r = subprocess.run([_keygen(), "-y", "-P", "", "-f", str(key)], capture_output=True, text=True)
-    return r.returncode != 0
+    if r.returncode == 0:
+        return False
+    said = (r.stderr or r.stdout or "").strip()
+    if PASSPHRASE_REFUSED in said.lower():
+        return True
+    first = said.splitlines()[0] if said else f"exit code {r.returncode}, no message"
+    first = first.replace(str(key), key.name).replace(key.as_posix(), key.name)     # no home-folder path in the message
+    raise SigningRefused(f"cannot tell whether {key.name} is a passphrase-protected private key, so nothing is signed "
+                         f"(ssh-keygen said: {first})")
 
 
 def sign(data: bytes, key_path) -> str:
