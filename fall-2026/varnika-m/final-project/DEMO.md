@@ -1,6 +1,6 @@
 # DEMO — the recording (5 minutes or less)
 
-**Status: film built on 2026-12-20; not uploaded yet.** Varnika chose Brutalist on her TA's and classmates' advice. The
+**Status: film built on 2026-12-20; Varnika watched it ("looks good", 18:06); not uploaded yet.** Varnika chose Brutalist on her TA's and classmates' advice. The
 film is 3:10 long, drawn in Manim from code. The narration is a **computer voice** (Kokoro `am_onyx`) reading a
 first-person script in Varnika's name. Claude Code drafted the script from this folder's records, and Varnika approved
 it. The film says it is a computer voice at the start and at the end. The sources, script, real outputs, fact check and
