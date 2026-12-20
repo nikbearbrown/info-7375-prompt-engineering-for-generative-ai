@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .attribution import check_edit
 from .canon import canonical, sha256_hex
-from .inputs import load_dataset, resolve_recorded
+from .inputs import load_dataset, project_relative, resolve_recorded
 from .ledger import Ledger, LedgerError
 from .loop import DISPLAY_KEYS, latest_rubric, run_base_rubric, write_card
 from .policy import GuardedWriter
@@ -62,7 +62,7 @@ class Gate(object):
         self.run_dir = Path(run_dir).resolve()
         self.ledger_path = self.run_dir / "ledger.jsonl"
         if not Ledger.verify(self.ledger_path):
-            raise LedgerError("%s is missing or fails verification" % self.ledger_path)
+            raise LedgerError("%s is missing or fails verification" % project_relative(self.ledger_path))
         entries = Ledger.read(self.ledger_path)
         self.run_id = entries[0]["run_id"]
         start = next(e["payload"] for e in entries if e["type"] == "run.start")

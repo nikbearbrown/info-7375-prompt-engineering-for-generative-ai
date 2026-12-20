@@ -22,7 +22,7 @@ from pathlib import Path
 from .attribution import WORDING, agreement, check_edit, classify, clears, probe_order
 from .canon import canonical, sha256_hex
 from .grounding import check_cites, shared_evidence
-from .inputs import InputError, Rubric, load_dataset, load_rubric, project_relative
+from .inputs import PROJECT_ROOT, InputError, Rubric, load_dataset, load_rubric, project_relative
 from .ledger import Ledger, LedgerError
 from .policy import GuardedReader, GuardedWriter, PolicyDenied
 from .prompts import ANALYST_SYSTEM, JUDGE_SYSTEM, analyst_prompt, judge_prompt, parse_analyst, parse_judge
@@ -82,7 +82,7 @@ class LiveCap(object):
 
 
 def default_live_cap():
-    return LiveCap(Path(os.environ.get("READBACK_STATE_DIR", "out/state")) / "live-attempts.json")
+    return LiveCap(Path(os.environ.get("READBACK_STATE_DIR") or PROJECT_ROOT / "out" / "state") / "live-attempts.json")
 
 
 def parse_inject(spec):
@@ -454,9 +454,9 @@ def run(data, split, provider, out_root, run_id, fixture_scenario="default", inj
         run_dir = writer.path(run_id)
         ledger_path = run_dir / "ledger.jsonl"
         if ledger_path.exists() and not resume:
-            raise Refused("%s already exists; pass --resume to continue it" % ledger_path)
+            raise Refused("%s already exists; pass --resume to continue it" % project_relative(ledger_path))
         if resume and not ledger_path.exists():
-            raise Refused("nothing to resume at %s" % ledger_path)
+            raise Refused("nothing to resume at %s" % project_relative(ledger_path))
     except (Refused, InputError, ValueError, PolicyDenied) as e:
         out.write("refused: %s\n" % e)
         return 2

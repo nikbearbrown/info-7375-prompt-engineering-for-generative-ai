@@ -54,7 +54,7 @@ def reserve_lock(writer, body):
     try:
         fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
     except FileExistsError:
-        raise HeldoutAlreadyStarted("%s exists: the held-out set has already been started" % path)
+        raise HeldoutAlreadyStarted("%s exists: the held-out set has already been started" % project_relative(path))
     with os.fdopen(fd, "wb") as f:
         f.write(canonical(body) + b"\n")
         f.flush()
