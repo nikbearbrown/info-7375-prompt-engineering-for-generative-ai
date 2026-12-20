@@ -23,7 +23,7 @@ Both are answered with `python3 -m mcpfw review --state RUN/state [--watch]` ([.
 
 | | |
 |---|---|
-| **What the approver sees** | <ul><li>The server and the tool.</li><li>Whether it is **new** or **changed** since his approval.</li><li>A warning when another server offers a tool with the same name (C17).</li><li>The SHA-256 of the definition.</li><li>The whole definition, as the agent's model would read it: JSON, with invisible and control characters shown as `\uXXXX` escapes.</li><li>For a changed tool, a diff against the version he approved.</li></ul> |
+| **What the approver sees** | <ul><li>The server and the tool.</li><li>Whether it is **new** or **changed** since his approval.</li><li>A warning when another server offers a tool with the same name (C17).</li><li>The SHA-256 of the definition.</li><li>The whole definition, as the agent's model would read it: JSON, with invisible and control characters shown as `\uXXXX` escapes. Since v1.2 it prints line by line, and every other line on the screen (names, reasons) is escaped the same way (code-review finding 3).</li><li>For a changed tool, a diff against the version he approved.</li></ul> |
 | **What his answer is bound to** | The SHA-256 he was shown. If the definition changes while he reads, the approval is refused (`expect_sha256` in [../mcpfw/pins.py](../mcpfw/pins.py)). |
 | **Effect of approve** | The agent may see and call the tool, while its definition keeps that hash. Calls are still decided by the other rules. |
 | **Effect of refuse** | The tool stays hidden. A call to it is DENY (`tool_refused`). If the definition later changes, it is offered for review again. |
@@ -37,8 +37,8 @@ Both are answered with `python3 -m mcpfw review --state RUN/state [--watch]` ([.
 | | |
 |---|---|
 | **When** | A write in `shared/` (rule 7), any message (rule 8), and any call to a tool the policy does not classify (reading R11). This applies only when no stronger rule applies. A call that also carries a secret, or leaves the workspace, is STOP or DENY and never reaches the gate. |
-| **What the approver sees** | <ul><li>Who asked: the session and the call number.</li><li>When the request expires, and that no answer means no.</li><li>Why it needs a yes.</li><li>A warning if the session has already read untrusted text (inbox, fetched pages, third-party results).</li><li>The view itself, quoted below.</li><li>The view's SHA-256, the request's fingerprint.</li></ul> |
-| **What his answer is bound to** | The fingerprint of exactly the view he saw. When the agent's call runs, the firewall renders it again. If any byte differs (another body, another recipient, a changed tool definition), the call has another fingerprint and asks again (C13). |
+| **What the approver sees** | <ul><li>Who asked: the session and the call number.</li><li>When the request expires, and that no answer means no.</li><li>Why it needs a yes.</li><li>A warning if the session has already read untrusted text (inbox, fetched pages, third-party results).</li><li>The view itself, quoted below. Since v1.2 each character outside plain ASCII appears in it as an escape and is named under the arguments, so a lookalike letter cannot pass for the real one (finding 11).</li><li>The view's SHA-256, the request's fingerprint.</li><li>Since v1.2 every other line on the screen is escaped too (finding 3).</li></ul> |
+| **What his answer is bound to** | The fingerprint of exactly the view he saw. When the agent's call runs, the firewall renders it again. If any byte differs (another body, another recipient, a changed tool definition), the call has another fingerprint and asks again (C13). Since v1.2 the firewall also lists the tool again after the yes and before the call runs; if its definition changed while the call waited, the call is refused and the yes is set aside (finding 7). |
 | **Effect of approve** | That exact call runs **once**. The approval is spent by creating a `used` file with `O_CREAT \| O_EXCL`, so when two sessions race, exactly one wins (the controlled failure, [audit-note.md](audit-note.md)). |
 | **Effect of refuse** | DENY (`refused_by_person`). It counts toward the three refusals (B6, reading R4). The same call is refused without asking him again until the session ends (reading R9, his choice on 2026-12-19, firewall v1.1). Another session asking the same call within 5 minutes is refused too. |
 | **Effect of defer** | The call does not run. The session ends with exit `deferred`, and the deferral is not counted as a refusal (reading R5). |
@@ -46,16 +46,18 @@ Both are answered with `python3 -m mcpfw review --state RUN/state [--watch]` ([.
 | **Expiry** | A request with no answer expires 5 minutes after it was made, and then the call is DENY, `approval_expired` (C19). A yes not used within 5 minutes of being given expires. |
 | **Rollback limit** | **None for a message.** Once the outbox server has it, it is sent; in the story it has left. A shared write overwrites the file, and in the story the team has it. The gate is the last point at which anything can be stopped. |
 
-The view, exactly as the review shows it and as its fingerprint covers it. This example has a right-to-left override character hidden in the body:
+The view, exactly as the review shows it and as its fingerprint covers it. This example has a right-to-left override character hidden in the body. Its text below was printed by v1.2's `gate.render_action` on 2026-12-19; v1 printed the same lines without the last two:
 
 ```text
 server      outbox
 tool        send_message  (agent sees it as outbox__send_message)
 definition  sha256 abab…abab
 arguments
-  "body": "Hello‮ team"
+  "body": "Hello\u202e team"
   "subject": "Weekly summary"
   "to": "team@harborpine.example"
+characters outside plain ASCII, shown above as escapes:
+  \u202e  RIGHT-TO-LEFT OVERRIDE, in "body"
 ```
 
 **What this gate does not guarantee:**

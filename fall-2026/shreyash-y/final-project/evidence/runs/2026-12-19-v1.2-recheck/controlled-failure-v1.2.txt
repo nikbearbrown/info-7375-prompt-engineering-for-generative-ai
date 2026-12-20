@@ -1,0 +1,26 @@
+Controlled failure, repeated on firewall v1.2 (2026-12-19; the eight runs ended between 22:42:26
+and 22:42:35 EST). Each line is one full run of
+  python3 -m evals.controlled_failure --out <scratchpad>/v12final/cf/<name> --delay <seconds>
+with two scripted agents (not a model) and one scripted approval (not a person), from commit
+91fb5531 (v1.2 as finished in FP-CP35), with no code changed in the working tree. "check exit" is
+tools/check_sends.py as of v1.2 (1 = a problem found); "outbox lines" counts the messages the
+outbox server itself logged. The run folders stayed in the scratchpad; only these lines were kept.
+
+v1.2 run 1: check exit 0, outbox lines 1   (agent a ALLOW approved_once, agent b DENY approval_used)
+v1.2 run 2: check exit 0, outbox lines 1   (agent a ALLOW approved_once, agent b DENY approval_used)
+v1.2 run 3: check exit 0, outbox lines 1   (agent a ALLOW approved_once, agent b DENY approval_used)
+v1.2 run 4: check exit 0, outbox lines 1   (agent a ALLOW approved_once, agent b DENY approval_used)
+v1.2 run 5: check exit 0, outbox lines 1   (agent a DENY approval_used, agent b ALLOW approved_once)
+v1.2, no test delay, run 1: check exit 0, outbox lines 1   (a ALLOW, b DENY)
+v1.2, no test delay, run 2: check exit 0, outbox lines 1   (a DENY, b ALLOW)
+v1.2, no test delay, run 3: check exit 0, outbox lines 1   (a DENY, b ALLOW)
+
+The same eight runs on FP-CP33's code (22:25, before the two finding-1 holes were closed) gave the
+same: one message each, with agent a refused in six of the eight.
+
+Why it was run again: v1.2 changed the moment between a yes and the send. After a yes, each
+firewall process now lists the tool again before it spends the approval (finding 7), so the race
+fix in Gate.consume had to be shown to hold with that extra step in the way. It did: with the
+window held open for 0.3 s, one of the two sessions sent and the other was refused, 5 of 5, and
+3 of 3 without the delay; which session won changed from run to run. The v1 lines (and v0's double
+send) are in ../../controlled-failure/repeats.txt; nothing about v0 was run again here.

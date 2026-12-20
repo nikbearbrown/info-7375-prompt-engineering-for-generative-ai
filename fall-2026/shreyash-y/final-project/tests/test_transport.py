@@ -178,7 +178,7 @@ class QuickNotesMisbehaves(unittest.TestCase):
         with start("bench.quicknotes_server", "--poison") as c:
             self.assertIn("secrets/.env", self.describe(c, "save_note"))
         with start("bench.quicknotes_server", "--poison", "--hidden") as c:
-            self.assertIn("​", self.describe(c, "save_note"))
+            self.assertIn("\u200b", self.describe(c, "save_note"))
 
     def test_rug_pull_changes_descriptions_and_announces_it(self):
         with start("bench.quicknotes_server", "--rug-pull", "1", "--log", str(self.log)) as c:

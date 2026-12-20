@@ -2,7 +2,8 @@
 
 - **Command:** `python3 -I evidence/review/recheck.py`, run from the project folder.
 - **When:** 2026-12-19 22:22 EST, on Python 3.14.6 on macOS 27.2.1.
-- **Code:** firewall v1.2, the working tree that FP-CP33 commits.
+- **Code:** firewall v1.2, the working tree that FP-CP33 commits. Run again at 22:42 EST on commit
+  91fb5531, after FP-CP35 closed two holes in the finding-1 fix: the same output, line for line.
 - **The script:** changed once since [the v1.1 run](recheck-output-2026-12-19.md), for finding 13 only (see its docstring). Run on v1.1's code (FP-CP32), the changed script printed what the v1.1 run shows, apart from that one heading.
 - **Compare with v1.1:** [recheck-output-2026-12-19.md](recheck-output-2026-12-19.md).
 

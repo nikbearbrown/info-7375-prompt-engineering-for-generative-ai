@@ -50,6 +50,14 @@ The four options are compared on the same criteria:
 - **"Stop" is not supported.** Each failure found so far has a local fix and a clear test.
 - **"Defer" fits any use beyond the bounded one,** such as real data, other people, or other servers.
 
+**Addendum after v1.2** (Claude Code, 2026-12-19, after the fixes and before Shreyash reviewed them; the memo above is unchanged):
+- **What changed:** the 11 findings he marked revise are fixed in v1.2, each with a test that failed first (claim 15). Three rows above read differently now:
+  - **data exposure:** the encoded forms of finding 1 and the secret-file formats of finding 5 are blocked in tests; pieces shorter than 16 characters (K1) and untried combinations still pass;
+  - **action consequence:** a write to `Shared/` now asks, and the review screen escapes every line it prints (findings 2 and 3);
+  - **unresolved harm:** findings 1 to 4 are fixed in code; 8 and 10 stay open, as he chose.
+- **What did not change:** no live model has attempted an attack, so live blocking is still unobserved. One machine. Six held-out cases, which ran on v1. The fixes were tested by the same Claude Code session that wrote them, and no second review of v1.2 has run.
+- **The reading stays "narrow",** with fewer limits to name: K1, findings 8 and 10, and no observed live blocking. A person should not rely on the gate until his own review of the fixes and his live gate session are done.
+
 ### Memo B: Shreyash's comparison
 
 **Pending: his words,** in labelled parts:

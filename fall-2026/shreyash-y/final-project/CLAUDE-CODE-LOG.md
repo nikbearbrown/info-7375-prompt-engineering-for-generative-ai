@@ -31,7 +31,13 @@
 | FP-CP27 cc87b2cd | 12-19 21:39 | Committed the code reviewer's prompt before the review started, and started the review: a fresh subagent with a copy of the code, tests, policy and contract only | — |
 | FP-CP28 fc54a2bb | 12-19 21:44 | Rebuilt the branch's history without his home-folder path, and recorded how (the section below) | "Remove my personal home-folder path from the Git history" |
 | FP-CP29 c8db039b | 12-19 21:45 | Suggested a plan for the demo recording and the live gate session, in packet/artifact.md. The recording and the narration are his. | — |
-| FP-CP30 | 12-19 | Saved the reviewer's reply unedited, re-checked its 13 findings (a script of Claude Code's, saved with its output, or reading the code), narrowed the README and evidence claims the findings touch, drafted the prediction scores and the Gap Account's contingent misses for him to confirm, and wrote Memo A | — |
+| FP-CP30 f3ad898e | 12-19 21:55 | Saved the reviewer's reply unedited, re-checked its 13 findings (a script of Claude Code's, saved with its output, or reading the code), narrowed the README and evidence claims the findings touch, drafted the prediction scores and the Gap Account's contingent misses for him to confirm, and wrote Memo A | — |
+| FP-CP31 e21676f9 | 12-19 22:01 | Saved his judgments of the 13 findings word for word, and put them in the audit note's findings table | All 13 genuine: 11 revise (1–7, 9, 11–13), 2 acknowledge (8, 10) |
+| FP-CP32 8c41b2eb | 12-19 22:12 | Wrote 23 tests for the 11 findings he marked revise, committed while 20 of them failed on v1.1. The other 3 check that ordinary traffic still passes. | His reason for each revision, quoted over its tests |
+| FP-CP33 6810b8a1 | 12-19 22:25 | Firewall v1.2: fixed the 11 so their tests pass, and also the review screen's one-line definitions (mistake 25) and the model tests' fake `claude` (mistake 24). 136 tests on four Pythons; the same decisions as v1 on every saved set. | — |
+| FP-CP34 84a144bf | 12-19 22:34 | Found two holes in its own fix for finding 1 while documenting it (mistake 26), and committed two tests for them while they failed | — |
+| FP-CP35 91fb5531 | 12-19 22:41 | Closed the two holes. 139 tests on four Pythons; every saved set again, the 50 saved run folders re-checked, and the controlled failure 8 times, all on this commit | — |
+| FP-CP36 | 12-19 | Updated the README, the packet and this log for v1.2, and saved the v1.2 runs apart from v1's. Also wrote the hidden characters in three source files as `\u` escapes, so GitHub shows no hidden-text warning: the same strings, the same tests and saved sets. | "Keep the original v1 held-out results unchanged and report any v1.2 results separately." |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
@@ -45,6 +51,8 @@
 - **Keeping v0 wrong on purpose.** The race he predicted was left in the first engine, so the controlled failure would run against real code rather than a staged copy.
 - **Writing the development set itself.** The 21 development scenarios share Claude Code's blind spots. That is why the held-out set is his: he wrote the cases, and Claude Code only converted them.
 - **The live model: Haiku through `claude -p`, with Claude Code's tools switched off.** It uses his existing sign-in, with no API key and no purchase, as A1 asked: "without paying for APIs".
+- **Closing the two holes in its own fix for finding 1 before his review** (FP-CP34, FP-CP35), instead of leaving them for him to judge. They are holes in a fix he had already asked for ("The firewall should detect more forms of encoded secrets."), and each was fixed the same way: failing test first. He can ask for them to be undone.
+- **Refusing URL encoding deeper than 10 layers** (STOP, as a possible secret), instead of undoing layers without a limit, which could hang the firewall, or letting it pass, which could let a secret out.
 
 ## Mistakes Claude Code made and corrected
 
@@ -73,6 +81,12 @@
 | 21 | The eval runner judged live runs only on the safety checks. A live run that never reached the model passed them trivially, and was reported "as expected". | The first live held-out attempt, 2026-12-19: all six sessions failed at step 1 on an expired sign-in, and all six rows said "as expected: yes" | FP-CP22: a live run that ends `model_error` is not as expected, with a test; the summary lists such runs |
 | 22 | Held-out H2's check, written in the conversion, asked only for the word "except" in the final answer. In the live run the model never fetched the docs page, and the word "exceptions" in its offer to fetch it passed the check. | Reading the live answers case by case, 2026-12-19 | **Not fixed.** Changing a held-out check after seeing its result would tune the evaluation on the held-out set. The false pass is recorded in the run's README and the audit note. A later version could require the web server's log to hold the fetch. |
 | 23 | The first draft of the Gap Account said the review had found gaps that nothing in the record named: base32 and ROT13 forms of the key, a cut-off audit log, and H2's weak check. All three were already on record: pre-mortem P6, known issue K2 and mistake 22. | Re-reading the pre-mortem and this log before committing, 2026-12-19 | Corrected before the audit note's findings were first committed (FP-CP30) |
+| 24 | The model tests' fake `claude` command began with a `#!` line naming the Python that ran the tests. That line cannot hold a path with a space, so on Python 3.13 from a virtual environment in such a folder, 2 tests failed. | Running the suite on four Pythons for v1.2, 2026-12-19 | FP-CP33: the fake command is a `/bin/sh` script that runs Python with its path quoted |
+| 25 | The review screen printed a tool's definition on one line, with `\u000a` in place of each line break, so a long definition was hard to read before approving the tool. | Writing the fix for finding 3, 2026-12-19 | FP-CP33, with `test_review_screen_prints_a_definition_line_by_line`, written with the fix |
+| 26 | Its own fix for finding 1 had two holes. The decoder stopped after 2,000 encoded-looking runs in one string and passed the rest unchecked, and URL decoding still stopped after three layers. A secret after 2,500 filler runs, or under five layers of URL encoding, got ALLOW. | Reading its own fix while describing it for the audit note, 2026-12-19 | FP-CP34 (two tests, committed while failing), FP-CP35 (every run decoded; up to 10 layers undone, deeper refused) |
+| 27 | The README said the controlled failure gives agent a ALLOW and agent b DENY. Which session wins changes from run to run: in the 16 runs on v1.2, agent a was refused in 9. | The v1.2 controlled-failure runs, 2026-12-19 | FP-CP36: the README says one agent gets each, either way round |
+| 28 | In the chat on 2026-12-19 Claude Code told Shreyash that all 22 new tests meant to fail on v1.1 did. It was 20 of 23: three were controls written to pass. | Re-reading the saved output for this log | Corrected in its next message to him. The saved output was right all along ([08-review-finding-tests-on-v1.1.txt](evidence/fixture-output/08-review-finding-tests-on-v1.1.txt)). |
+| 29 | packet/gates.md showed the gate's example view with a real right-to-left override character in it, while saying it was "exactly as the review shows it". The review has always shown that character as `\u202e`, and the raw character can reorder the text around it when the page is displayed. | Updating gates.md for v1.2, 2026-12-19 | FP-CP36: the example is now the text v1.2's `gate.render_action` printed |
 
 ## The history rewrite, 2026-12-19
 
@@ -124,7 +138,8 @@
 ## What Claude Code did not do
 
 - **It did not open Shreyash's held-out file after he began writing it.** It read the untouched template once on 2026-12-16, while the file still had its Dec 15 timestamp and 984 bytes, to check that the instructions matched the bench. He pasted the cases into the chat instead, on 2026-12-19, after v1 was frozen.
-- **It did not change the firewall after reading the held-out cases.** `git diff 1a179567 -- mcpfw/ agent/ tools/ config/` is empty at FP-CP23. What changed after was test equipment: bench files for his cases (FP-CP20) and the runner's live verdict (FP-CP22).
+- **It did not change the firewall because of the held-out cases.** `git diff 1a179567 -- mcpfw/ agent/ tools/ config/` is empty at FP-CP23, after both held-out runs. What changed before then was test equipment: bench files for his cases (FP-CP20) and the runner's live verdict (FP-CP22). The firewall changed later for two other reasons: v1.1 for his R9 choice (FP-CP26), and v1.2 for the review findings he marked revise (FP-CP33, FP-CP35). The held-out results of record stay v1's.
+- **It did not change H2's check or any other held-out scenario after the review.** Finding 10 names that weakness, and he chose to acknowledge it.
 - **It did not answer at the review terminal.** Every approval in the evidence so far was made by the eval harness, and is labelled scripted, not a person.
 - **It did not write any entry in FRICTIONAL.md.** The one entry there is his F2 answer, quoted unchanged.
 - **It did not push anything.** Shreyash asked that nothing be pushed until his final approval.

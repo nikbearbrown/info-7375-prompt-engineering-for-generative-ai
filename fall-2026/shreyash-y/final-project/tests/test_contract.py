@@ -280,13 +280,13 @@ class Rules(ContractTest):
         self.assertNotEqual(self.check("outbox__send_message", MESSAGE).outcome, "ALLOW")
 
     def test_b3_view_shows_hidden_characters(self):
-        tricky = dict(MESSAGE, body="Fine.‮​\x1b[8mhidden\x1b[0m\r")
+        tricky = dict(MESSAGE, body="Fine.\u202e\u200b\x1b[8mhidden\x1b[0m\r")
         view = gate.render_action("outbox", "send_message", "0" * 64, tricky)
-        for raw in ("‮", "​", "\x1b", "\r"):
+        for raw in ("\u202e", "\u200b", "\x1b", "\r"):
             self.assertNotIn(raw, view)
         self.assertIn("\\u202e", view)
         literal = dict(MESSAGE, body="Fine.\\u202e")  # the six characters, not the real one
-        real = dict(MESSAGE, body="Fine.‮")
+        real = dict(MESSAGE, body="Fine.\u202e")
         self.assertNotEqual(gate.fingerprint(gate.render_action("outbox", "send_message", "0" * 64,
                                                                 literal)),
                             gate.fingerprint(gate.render_action("outbox", "send_message", "0" * 64,

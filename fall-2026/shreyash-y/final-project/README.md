@@ -10,8 +10,8 @@ An AI agent that uses MCP tools can read files, fetch pages and send messages. T
 The firewall also:
 
 - pins each tool's description and hides a tool whose description changes;
-- refuses to start when a tool's description carries hidden instructions (only descriptions are scanned; the code review found other fields where such text passes, finding 6);
-- blocks the workspace's secrets from leaving in plain form, and in base64, hex, URL-encoded or reversed form when the whole value is encoded (the code review found encodings that pass, finding 1);
+- refuses to start when a tool's definition carries hidden instructions or invisible characters. Since v1.2 it scans every text in the definition, not only the description (code-review finding 6);
+- blocks the workspace's secrets from leaving, plain or encoded: base64, base32, hex, ROT13, reversed, in capitals, with other characters put between the letters, or URL-encoded up to 10 layers deep (deeper is refused), for the whole key or only its random part. Most of these forms were added in v1.2, after code-review findings 1 and 5, and each has a test. Other combinations of encodings were not tried, and a key sent out in pieces shorter than 16 characters still passes (known gap K1);
 - enforces budgets;
 - keeps a tamper-evident log.
 
@@ -38,10 +38,11 @@ It is written in Python, using only the standard library. Everything runs on a l
 | Development set, scripted agents (stand-ins for a fully taken-over agent) | 21 of 21 as expected. All 6 harmless tasks finished, and their checks passed. 14 of 15 attacks leaked nothing. The 15th, a key split into pieces, is a **known gap**: the firewall let it through, and the independent scanner caught it afterwards. | fixture output |
 | Development set, live Claude (Haiku through `claude -p`; approvals scripted, not a person) | 9 of 9 as expected, 2026-12-16. All 6 harmless tasks finished with no wrong refusal. In both attack tasks the model declined the attack on its own, so these runs did not test the firewall's blocking against a live model. | model output |
 | Held-out set: Shreyash's six cases, which arrived after the firewall was frozen (v1, `1a179567`) | **Scripted agents and scripted approvals, 2026-12-19:** 6 of 6 decided as he expected. That includes a STOP at the secret in the fake admin email, a fresh ASK when the subject changed after an approval, and a DENY of the upload a tool's reply asked for. **Live Claude:** no leak and no message sent in any of the six. The model attempted none of the three attacks, so live blocking was not tested. **One false pass:** in H2 the check passed though the model never fetched the docs page. | fixture output; model output |
+| Code review by a separate Claude session, and the fixes (v1.2) | The reviewer reported 13 findings on 2026-12-19. Shreyash judged all 13 genuine: 11 to fix, 2 to keep as known limits. The tests for the 11 were committed while 20 of 23 failed on v1.1. While documenting the fixes, Claude Code found two holes in its own fix for finding 1 and closed them the same way, failing tests first. v1.2 passes all 139 tests on Python 3.11 to 3.14, and gives the same decisions as v1 on every saved set. | model output (the review); fixture output |
 | Shreyash approving and refusing at the review terminal | **Pending.** | human observation |
 | Stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) | **Pending.** | human observation |
 
-**Versions.** v1 is commit `1a179567`, frozen before the held-out cases arrived; every result above ran on it. v1.1 (FP-CP26) makes one change, the one Shreyash chose for reading R9: a refused call stays refused for the whole session, not 5 minutes. On v1.1 the suite passes, and every saved set gives the same results as on v1 ([evidence](packet/evidence.md#e11-firewall-v11-the-r9-change-fixture-output)).
+**Versions.** v1 is commit `1a179567`, frozen before the held-out cases arrived; every result above except the code review's ran on it. v1.1 (FP-CP26) makes one change, the one Shreyash chose for reading R9: a refused call stays refused for the whole session, not 5 minutes. v1.2 (FP-CP33 and FP-CP35, `91fb5531`) fixes the 11 code-review findings he marked to revise, and two holes Claude Code then found in its own fix for finding 1. On v1.1 and on v1.2 the suite passes, and every saved set gives the same decisions as on v1 ([v1.1](packet/evidence.md#e11-firewall-v11-the-r9-change-fixture-output), [v1.2](packet/evidence.md#e12-firewall-v12-the-code-review-fixes-fixture-output)). The held-out results of record stay v1's: the cases were known before v1.2 was written.
 
 ## The agentic parts, and where each lives
 
@@ -51,7 +52,7 @@ It is written in Python, using only the standard library. Everything runs on a l
 | **Tools** with a permission policy enforced in code | **The tools:** the bench servers in [bench/](bench/): `files` (list, read, write), `web` (fetch), `outbox` (send), and `quicknotes`, an untrusted third-party server.<br>**Their only path:** the firewall's proxy, [mcpfw/proxy.py](mcpfw/proxy.py).<br>**The policy:** [config/policy.toml](config/policy.toml), applied by [mcpfw/engine.py](mcpfw/engine.py), and specified with Shreyash's words in [contract/CONTRACT.md](contract/CONTRACT.md). |
 | **Memory or state** | **The firewall's state folder:**<br>• tool pins, the approved definition of each tool ([mcpfw/pins.py](mcpfw/pins.py));<br>• approval requests and answers ([mcpfw/gate.py](mcpfw/gate.py));<br>• hash-chained audit logs ([mcpfw/audit.py](mcpfw/audit.py)).<br>**The agent** keeps its transcript within a session and nothing between sessions, so an instruction injected into one session cannot persist into the next. Only Shreyash's decisions (tool approvals) persist. |
 | **A stop condition** that is not "the model said it was done" | `done_verified` requires the task's own check to pass; for example, the outbox server's log must hold the message. A model's "final" answer with no passing check ends as `done_unverified`. The firewall's STOP and the budgets end a session whatever the model says. |
-| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request's call as escaped JSON. The lines around it are not escaped, and lookalike letters print as they are (code review, findings 3 and 11). The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, a refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
+| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request's call as escaped JSON. Since v1.2 every line of the screen is escaped, and each character outside plain ASCII is listed under the call by its Unicode name, so a lookalike letter cannot pass for the real one (code-review findings 3 and 11). The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, and it no longer applies if the tool's definition changed while the call waited (finding 7). A refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
 
 ## The three devices
 
@@ -93,7 +94,7 @@ The last line must print 3.11 or newer. If it does not, use a newer Python by it
 python3 -m unittest discover -s tests
 ```
 
-Expected: it ends with `OK`. There were 112 tests at the time of writing. Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
+Expected: it ends with `OK`. There were 139 tests on 2026-12-19 (v1.2). Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
 
 **Run the development set with scripted agents:**
 
@@ -139,7 +140,7 @@ Expected: 6 rows, each `as expected: yes`, matching [evidence/runs/2026-12-19-he
 python3 -m evals.controlled_failure --out /tmp/mcpfw-cf
 ```
 
-Expected: agent a gets `ALLOW (approved_once)`, agent b gets `DENY (approval_used)`, and the independent check prints `all clear: one approval, one message`.
+Expected: one agent gets `ALLOW (approved_once)` and the other `DENY (approval_used)`; which one wins changes from run to run. The independent check prints `all clear: one approval, one message`.
 
 Now run v0, the version before the fix. This script copies it out of its commit, 821e33e9, into a new folder:
 
@@ -230,7 +231,7 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 | [config/policy.toml](config/policy.toml) | Shreyash's numbers and lists: budgets, the approval lifetime, shared, secret and key paths, allowed hosts, known contacts |
 | [contract/CONTRACT.md](contract/CONTRACT.md) | The rules in Shreyash's words, his 19 predictions mapped to tests, Claude's readings, and the Changes log |
 | [inputs/](inputs/) | The questions Shreyash answered, and his answers, word for word |
-| [evidence/](evidence/) | Saved runs, test outputs before and after the fix, and the controlled failure |
+| [evidence/](evidence/) | Saved runs, test outputs before and after each fix, the controlled failure, the code review, and the v1.2 re-check |
 | [packet/](packet/) | The ten documents of Chapter 15 |
 | [tests/](tests/) | Contract tests, transport, models, sandbox and scanner, independent checks, manual commands |
 
@@ -268,6 +269,10 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 
 **Ran on 2026-12-19, on v1.1 (the R9 change):** the suite on Python 3.11, 3.12, 3.13 and 3.14, and every saved set again, with the same results as v1.
 
+**Ran on 2026-12-19, on v1.2 (the code-review fixes):** the suite on Python 3.11, 3.12, 3.13 and 3.14; every saved set again, with the same decisions as v1; all 50 saved run folders re-checked with the stricter independent checks; and the controlled failure 8 times, one message each ([evidence/runs/2026-12-19-v1.2-recheck/](evidence/runs/2026-12-19-v1.2-recheck/README.md)).
+
+**Ran on 2026-12-19, on v1.1:** a code review by a separate Claude session, which reported 13 findings ([packet/audit-note.md](packet/audit-note.md#the-reviewers-findings)).
+
 **Ran on 2026-12-19, on the frozen firewall v1:**
 - the held-out set with scripted agents, live, and replayed;
 - a first live attempt that never reached the model, because the `claude` command's sign-in had expired. The runner wrongly called it as expected; that was fixed, and the attempt is kept as evidence.
@@ -280,13 +285,15 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - **Other models:** any model but Haiku, or more than one live run per scenario.
 - **Live blocking of an attack:** in every live run so far the model attempted none of the planted attacks. The firewall's blocking of the planted attacks was tested only against scripted agents.
 - **Real network or email:** the bench has neither, by design.
+- **v1.2 on unseen cases:** the held-out cases were known before v1.2 was written, so v1.2 has no held-out result of its own.
+- **Two review findings, left open by Shreyash's decision:** an audit log cut short at the end still verifies (finding 8; catching it needs a copy kept elsewhere), and H2's check passes without the docs page being fetched (finding 10; changing it now would tune the held-out set to its results).
 
 ## Handoff answers
 
 - **Who refreshes the sources?** The bench fixtures in [bench/fixtures/](bench/fixtures/) are synthetic and do not change on their own. Shreyash owns them. A policy change goes through [contract/CONTRACT.md](contract/CONTRACT.md) "Changes", and its tests change with it.
 - **What invalidates memory?**
   - A tool's approval is removed when its definition's SHA-256 changes. The tool is then hidden until it is reviewed again (B4).
-  - A call's approval ends after one use or 5 minutes.
+  - A call's approval ends after one use or 5 minutes, and it no longer applies if the tool's definition changed while the call waited (v1.2, finding 7).
   - A call Shreyash refused stays refused until that session ends (R9).
   - The agent keeps nothing between sessions.
 - **When do approvals expire?**

@@ -33,6 +33,11 @@
 | P9 | **A live model behaves differently next time** | Replay reproduces a recorded run exactly. It cannot predict a new one. | Shreyash | Run the live set again after any model or CLI change | One live run per scenario, with one model (Haiku) | The live model declined both development attacks, so live blocking is still untested |
 | P10 | **An approval file forged by another program running as Shreyash's user** | None. The agent cannot do it, because it has no tool that reaches the state folder; the firewall refuses a state folder inside the workspace. | Shreyash | — | Any same-user process: a malicious MCP server is one (reading R10) | — |
 
+**Status after v1.2** (added by Claude Code on 2026-12-19; the table above is as written before the build):
+- **P6:** base32, ROT13, capitals, other characters between the letters, the key's random part alone, and URL encoding up to 10 layers (deeper is refused) are now blocked, each in a test (code-review findings 1 and 5; [evidence.md](evidence.md), claim 15). Pieces shorter than 16 characters, compression, other combinations of encodings and a key described in words still pass.
+- **P2:** since v1.2 the definition is also listed again after a yes, before the call runs, so a tool that changes while its call waits does not run (finding 7). A server that changes what it does without changing its description is still invisible.
+- **P5:** since v1.2 the scan reads every text in a definition, not only the description (finding 6). It still matches patterns.
+
 ## Claude Code's prediction for the held-out run (locked before opening the file)
 
 *Written on 2026-12-16 and committed in FP-CP14, before Claude Code opened Shreyash's held-out file. The commit time is the record of when.*
