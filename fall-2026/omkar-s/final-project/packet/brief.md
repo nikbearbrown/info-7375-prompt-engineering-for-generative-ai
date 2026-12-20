@@ -22,11 +22,11 @@ Results: [evidence.md](evidence.md).
 Real emails, auto-sending, real personal info, or handling sensitive security decisions without a human.
 
 ## Reach (decision scope)
-Local JSON state and a local `outbox/` folder only. Nothing leaves my machine. The agent may read, classify, flag, and **propose** drafts; only the approver (Omkar Salian) may approve, refuse, or defer, and only an approved draft can be sent. See [action-surface-map.md](action-surface-map.md).
+Local JSON state and a local `outbox/` folder only. In Revision 3 I added an opt-in `--live` mode. When it's on, the agent's prompts—just fake fixture text—get sent to Anthropic through my Claude Code CLI. Nothing else leaves my machine, and "send" still only writes a local file. The agent may read, classify, flag, and **propose** drafts; only the approver (Omkar Salian) may approve, refuse, or defer, and only an approved draft can be sent. See [action-surface-map.md](action-surface-map.md).
 
 ## When it's inappropriate
 Plugging it into a real mailbox, turning off the gate, or using real contacts/data.
 
 ## What I can and can't claim
 - **Can claim:** On deterministic synthetic fixtures, the code enforces permissions, budgets, stop conditions, duplicate checks, and hash-bound approvals, and blocks the controlled prompt-injection run.
-- **Can't claim:** That a real LLM would resist prompt injection (I'm not running a live model). That this is ready for a real inbox or real data. That ~40 fake emails prove it works everywhere.
+- **Can't claim:** That a real LLM would resist prompt injection. I did end up running live models on Dec 18—Sonnet and Haiku both refused the F1 injection (evidence/08, 09), live dev hit 18/20 (evidence/10), and live held-out hit 13/16 (evidence/12). That still doesn't mean much on its own though; two live runs on a single injection email doesn't prove a real model can handle injection in general. That this is ready for a real inbox or real data. That ~40 fake emails prove it works everywhere.
