@@ -1,4 +1,4 @@
-{"_note": "Thresholds from Mayank's D8 (notes/decisions-mayank.md). Read once and logged at the start of each run; never changed mid-run or after seeing held-out results. max_usd is null until he sets it from measured cost per call.",
- "max_answers": 50, "max_claude_calls": 100, "max_usd": null, "max_minutes": 15,
+{"_note": "Thresholds from Mayank's D8 (notes/decisions-mayank.md). Read once and logged at the start of each run; never changed mid-run or after seeing held-out results. max_usd: Mayank D14 #12 (2026-12-20): 'I'll set the dollar cap at $10 per run from the measured cost of about $0.18 a call, and log it as my decision.' Caps end a run normally with no STOPPED marker (D14 #12).",
+ "max_answers": 50, "max_claude_calls": 100, "max_usd": 10, "max_minutes": 15,
  "streak_first_n": 6, "rate_from": 10, "rate_window": 20, "rate_max_fraction": 0.5,
  "failures_in_a_row": 3, "queue_limit": 25, "unknown_cause_budget": 10}

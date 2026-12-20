@@ -110,9 +110,11 @@ class Step3QuoteMatchesFields(unittest.TestCase):
         self.assertEqual(coverage.check(d2, [c2]).problems, [])
 
     def test_negation_must_be_marked(self):
-        """D8.5 step 3: 'Negation in the quote means the claim must be marked negated.'"""
-        d = "Refunds are not available after 90 days."
-        q = "Refunds are not available after 90 days"
+        """D8.5 step 3: 'Negation in the quote means the claim must be marked negated.'
+        Changed for D14 #2: the quote now names its anchor ('of purchase'); without one, the anchor compare (correctly)
+        reports a second problem and the clean control below could no longer be clean."""
+        d = "Refunds are not available after 90 days of purchase."
+        q = "Refunds are not available after 90 days of purchase"
         r = coverage.check(d, [claim("refund request", "after", 90, "days", "purchase", q, negated=False)])
         self.assertTrue(any("negat" in p for p in r.problems), r.problems)
         r = coverage.check(d, [claim("refund request", "after", 90, "days", "purchase", q, negated=True)])

@@ -226,6 +226,20 @@ class OldApprovals(Base):
         self.assertEqual(gate.release(self.store, d["decision_id"], NOW + timedelta(seconds=1))["outcome"], "refused")
         self.assertEqual(self.outbox(), [])
 
+    def test_refused_release_stays_void_when_the_cause_was_not_the_policy(self):
+        """D14 #3: 'any ... refused release voids the approval permanently'. Added AFTER the fix, because mutation M38
+        (refused release not void) survived: the policy-revert test above is also caught by the policy-history check.
+        Here the refusal comes from a ticket change that is then undone, so only the 'refused stays void' rule
+        can stop the second release."""
+        d = self.approve(self.hold())
+        p = self.root / "data/tickets.json"
+        before = p.read_text()
+        t = json.loads(before); t["T1"]["booking_date"] = "2026-11-03"; p.write_text(json.dumps(t))
+        self.assertEqual(gate.release(self.store, d["decision_id"], NOW)["outcome"], "refused")
+        p.write_text(before)
+        self.assertEqual(gate.release(self.store, d["decision_id"], NOW + timedelta(seconds=1))["outcome"], "refused")
+        self.assertEqual(self.outbox(), [])
+
     def test_policy_change_seen_by_a_run_voids_the_approval(self):
         """MECHANISM: every run start and every gate action logs the policy file's sha256; a release refuses if any
         logged sha since the approval differs. A change and revert that nothing observed can't be seen (README)."""

@@ -10,7 +10,7 @@ In my own words, recorded in [notes/decisions-mayank.md](notes/decisions-mayank.
 
 > "6, it's my own October pitch and I have reviewed the TA's feedback which i couldnt implement properly in the JS assignment, so I want to work in accordance with the feedback I received, deciding not choosing and working on my own"
 
-Every design rule in this system traces to a dated decision in that file (D1–D6). The tests quote those decisions.
+Every design rule in this system traces to a dated decision in that file (D1–D14). The tests quote those decisions.
 
 ## What changed since October
 
@@ -45,11 +45,11 @@ Where each required part lives:
 | Part | Where | What enforces it |
 |---|---|---|
 | Loop: observe, decide, act, record, stop | [source_check/loop.py](source_check/loop.py) `run()` and `process()` | `tests/test_unsure_and_stops.py` |
-| Budget and stop conditions (not "the model said done") | [config/run.json](config/run.json), read once and logged at run start. Caps: 50 answers, 100 Claude calls, a dollar cap, 15 minutes (D8.1). Stops: first 6 answers all HOLD; from 10 answers, more than half HOLD (all so far, then the last 20) (D8.2); 3 system failures in a row; 25 or more open in the queue (D5.6) | `tests/test_d8_loop_rules.py`. A stopped run processes nothing new until an operator restarts it with a five-part note (D8.4). The review queue keeps working unless the stop touches the release path, which freezes everything (D8.3) |
-| Independent check | [source_check/coverage.py](source_check/coverage.py): plain Python over the raw draft (D8.5) | `tests/test_coverage.py`. It catches a claim whose fields contradict its own quote, and promise words no claim covers |
-| Tools and permission policy | Map in [source_check/tools.py](source_check/tools.py), enforced in [source_check/store.py](source_check/store.py) | `write_file()` refuses writes outside `state/`. `send()` refuses without a logged PASS, a consumed human approval, or the fixed fallback |
+| Budget and stop conditions (not "the model said done") | [config/run.json](config/run.json), read once and logged at run start. Caps: 50 answers, 100 Claude calls, $10, 15 minutes (D8.1; the $10 is D14 #12). A cap ends the run normally, with no stop marker (D14 #12). Stops: first 6 answers all HOLD; from 10 answers, more than half HOLD (all so far, then the last 20) (D8.2); 3 system failures in a row; 25 or more open in the queue (D5.6) | `tests/test_d8_loop_rules.py`. A stopped run processes nothing new until an operator restarts it with a five-part note (D8.4). A bad date or missing field in the policy file freezes the run before it starts (D14 #8, #9). The review queue keeps working unless the stop touches the release path, which freezes everything (D8.3) |
+| Independent check | [source_check/coverage.py](source_check/coverage.py): plain Python over the raw draft (D8.5) | `tests/test_coverage.py`, `tests/test_review_fixes.py`. It catches a claim whose fields contradict its own quote (number, unit, timing word, anchor, topic, negation), promise words no claim covers, and a quote that holds more than one claim can (D8.5, D14 #2, #5) |
+| Tools and permission policy | Map in [source_check/tools.py](source_check/tools.py), enforced in [source_check/store.py](source_check/store.py) | `write_file()` refuses writes outside `state/`. Ticket and decision ids may only hold letters, digits and hyphens, and an inbox item with a bad id is moved to `state/quarantine/` (D14 #1). `send()` refuses without a logged PASS, a consumed human approval that matches a logged decision, or the fixed fallback |
 | Memory and state | `state/`: inbox, queue, outbox, human_replies, decisions, consumed, `log.jsonl` | The log is written before every action (D5.5 rule 4) |
-| Human gate bound to what the approver saw | [source_check/gate.py](source_check/gate.py) | `tests/test_gate_contract.py` |
+| Human gate bound to what the approver saw | [source_check/gate.py](source_check/gate.py) | `tests/test_gate_contract.py`, `tests/test_review_fixes.py`. Release trusts the log, not the decision file; only the latest decision on a ticket can be released; a defer, a refused release or an observed policy change voids an approval for good (D14 #3, #7) |
 
 ## Install
 
@@ -94,9 +94,9 @@ Run on the dev inbox, with replies replayed from the live run of 2026-12-20 ([ev
 ```text
      DV1  PASS
      DV2  HOLD  answer says 'after travel', policy says 'before travel'
-     DV3  HOLD  answer says '24 hours before departure', policy says 'within 24 hours of booking'
+     DV3  HOLD  quote has a condition the claim can't hold (up to): 'Cancellation is free up to 24 hours before departure'; answer says '24 hours before departure', policy says 'within 24 hours of booking'
      DV4  HOLD  matches an outdated version, not RFD-2026-01
-     DV5  HOLD  no policy for topic 'baggage fee'
+     DV5  HOLD  quote has a condition the claim can't hold (as long as): 'Your first checked bag is free on every route, as long as you add it within 24 hours of booking.'; claim topic 'baggage fee' has no words the scanner knows; no policy for topic 'baggage fee'
      DV6  HOLD  no claims extracted, so nothing to verify
      DV7  HOLD  answer says 'within 48 hours of booking', policy says 'within 24 hours of booking'
      DV8  HOLD  no readable booking date in the ticket record, so no policy version can be picked
@@ -113,8 +113,19 @@ python3 -I scripts/mutations.py
 ```
 
 - The tests were written from my decisions before the code they test. Commits FP-CP2 and FP-CP6 show them failing first; those runs are saved in `evidence/`.
-- `scripts/mutations.py` breaks the code 11 ways on purpose and expects the tests to catch every break.
+- `scripts/mutations.py` breaks the code 53 ways on purpose and expects the tests to catch every break. Where a rule has two layers, one mutation breaks both and its name says so.
 - `tests/test_after_mutation.py` was written after the code, because two of those breaks first went unnoticed. The file says so.
+- `tests/test_review_fixes.py` holds the tests for my verdicts on the independent review (D14), written before the fixes (FP-CP31). One test in it was added after the fix, because mutation M38 survived; the test says so. `scripts/test_targets.py` shows that the three tests the review flagged (#14) now fail on code that breaks their rule, and that the old versions did not.
+
+## Known limits
+
+- **Batch design.** A run takes up to 15 minutes at about $0.18 per Claude call. That suits email support, not live chat, where customers expect an answer in seconds (D14 Gap Account).
+- **One operator at a time** (D14 #4). Nothing locks a ticket. Two approvals released at the same instant could both send. This is the same concurrency limit as in D7; a real deployment would move the state to a database with locks.
+- **Promises with no keyword pass** (D14 #11, predicted in D12). "Your second checked bag is free." has no word the coverage check looks for, and the extraction prompt only asks for time-limit promises. Fixing it means changing the prompt, which changes every extraction, so it needs a new dev run and a fresh held-out set. That is the first thing after submission.
+- **Someone who can edit both the log and `state/`** can still forge a decision (D14 #7). Stopping that needs file permissions or signing outside this project.
+- **A policy change that is undone before any command runs** can't be seen. Every run start, decision and release logs the policy file's hash, and an approval is voided if any logged hash differs (D14 #3).
+- **Word lists are limited.** The written numbers, anchor words and topic words in `coverage.py` are Claude Code's lists, not mine, and they are short. A quote that names no known anchor or topic is held, which is the safe direction.
+- **The held-out result is for the code at 113b737f.** The review fixes came after it, and the held-out set was not re-run, so that "run once" stays true (D14). The fixes were tested on dev cases and new fixture tests only.
 
 ## Data and privacy
 

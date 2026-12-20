@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from source_check import extract_claude, gate, loop  # noqa: E402
-from source_check.store import Store  # noqa: E402
+from source_check.store import Store, valid_ticket_id  # noqa: E402
 
 
 def now():
@@ -57,6 +57,13 @@ def main(argv=None):
 
     if a.cmd == "load":
         items = json.loads(Path(a.file).read_text())
+        if not isinstance(items, list):
+            raise ValueError("load refused: the file must hold a list of {ticket_id, draft} items")
+        bad = [it.get("ticket_id") if isinstance(it, dict) else it for it in items if not isinstance(it, dict)
+               or not valid_ticket_id(it.get("ticket_id")) or not isinstance(it.get("draft"), str)]
+        if bad:                       # D14 #1: refused, and nothing half-loaded
+            raise ValueError(f"load refused, nothing loaded: items with a bad ticket id or no draft: {bad!r} "
+                             f"(ids may only contain letters, digits and hyphens)")
         for it in items:
             store.add_inbox({"ticket_id": it["ticket_id"], "draft": it["draft"]})
         print(f"loaded {len(items)} drafts into the inbox")
