@@ -29,4 +29,4 @@ is saved unedited, and I judged each finding ([audit note](packet/audit-note.md)
 
 ## What I did (Saloni)
 
-SALONI-WRITES: list what you did yourself. Facts to check against: chose Python over Node; hand-labelled the 40 postings from the live pages (`eval/labels.csv`); wrote the controlled-failure prediction and review; made the gate decisions; wrote the audit predictions and verdicts, the decision, FRICTIONAL, the sign-off; ran the clean-clone check; recorded and narrated the demo. Say which of Claude's drafts you changed and which you accepted as they were.
+I used ChatGPT to help draft the initial eval/labels.csv file. I then reviewed the labels, checked posting information, and corrected entries where I found errors or disagreements. Claude also assisted with the project implementation, evaluation workflow, and documentation. The labels should therefore be understood as AI-assisted and human-reviewed, not as an independently produced or independently validated ground-truth dataset. I made the final human gate decisions and reviewed the proposals before recording them.

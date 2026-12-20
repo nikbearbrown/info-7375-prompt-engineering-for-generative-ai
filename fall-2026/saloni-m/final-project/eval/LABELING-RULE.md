@@ -3,6 +3,11 @@
 Written 2026-12-20, before `optc/rules.py` existed. Labeller: Saloni M, by hand, from the **live
 posting page** in a browser, not from the agent's output. The agent never sees these labels.
 
+> **How the labels were actually made (added 2026-12-20, after the fact; Claude's wording):** the rule above
+> said "by hand". The file used for scoring (`eval/labels.csv`, commit `cfeb8531`) was drafted with ChatGPT's
+> help and then reviewed and corrected by Saloni, as she states in [SOURCES.md](../SOURCES.md#what-i-did-saloni).
+> Treat it as AI-assisted and human-reviewed, not as independent ground truth.
+
 ## The set
 
 - 40 real public Greenhouse postings at Massachusetts employers, chosen mechanically by

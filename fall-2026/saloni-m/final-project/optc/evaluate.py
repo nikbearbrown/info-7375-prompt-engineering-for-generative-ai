@@ -5,7 +5,8 @@
     python3 -m optc.evaluate --set failures            # the deliberate failure cases (synthetic)
 
 Agent and labels never meet until here: the agent runs offline on the frozen snapshot, then each
-decision is compared with Saloni's hand label from the live page (eval/labels.csv).
+decision is compared with Saloni's reviewed label (eval/labels.csv: drafted with ChatGPT's help,
+then reviewed and corrected by Saloni; see SOURCES.md).
 """
 from __future__ import annotations
 

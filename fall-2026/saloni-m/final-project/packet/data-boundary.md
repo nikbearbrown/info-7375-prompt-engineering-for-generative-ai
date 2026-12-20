@@ -13,7 +13,7 @@ Labels follow the course policy: **public**, **synthetic**, **internal** (mine, 
 | `data/sponsors-ma.csv` | public | Massachusetts rows of the 80 Days to Stay H-1B file (MIT licence): company, city, state, approvals, denials, rate, top titles | repo | I removed the executive names, board names and phone numbers in the source (personal data), plus funding columns the rules don't use |
 | `config/persona.json` | synthetic | Ananya Rao, fictional; OPT dates and experience are invented | repo | — |
 | `config/employers.json` hiring-lag days | internal | **my guesses** by company size; not measured | repo | labelled `your-input` in every report |
-| `eval/labels.csv` | internal | my hand labels of 40 postings | repo | — |
+| `eval/labels.csv` | internal | my labels of 40 postings: AI-assisted draft (ChatGPT), reviewed and corrected by me ([SOURCES](../SOURCES.md#what-i-did-saloni)) | repo | — |
 | `eval/failure_cases.json` | synthetic | 15 invented postings and calls | repo | — |
 | `out/runs`, `out/proposals`, `out/approvals`, `out/decisions.jsonl` | internal | agent records and my gate decisions | local; copies of the ones cited are under `evidence/` | `rm -rf out/` |
 | `review/claude-review-*.json` | internal (model output) | one Claude critique of the packet, unedited, dated | repo | — |

@@ -76,4 +76,4 @@ could never reach, and so did not check:
 7. **What happens over time**: stale H-1B data, boards that move off Greenhouse, wording that changes. It
    saw one day.
 
-SALONI-WRITES: one sentence on which of these gaps worries you most and why.
+The gap that worries me most is the lack of genuinely independent held-out validation: Claude had access to the held-out labels, and the labels themselves were initially AI-assisted and later reviewed by me. This limits how confidently the evaluation can establish generalization, so the held-out FAIL must be treated as a warning rather than explained away.

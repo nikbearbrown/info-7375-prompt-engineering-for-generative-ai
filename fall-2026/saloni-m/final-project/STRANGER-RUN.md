@@ -27,7 +27,7 @@ macOS (Darwin 25.5.0), Python 3.13.5, git 2.41.0.
 | `python3 -m optc.evaluate --set failures` | 13/15 caught; 2 known gaps (F13, F14) as documented |
 | `python3 -m optc.loop --snapshot … --set dev` | `stop_reason=done`, 20/20 decided, rules 1.2 |
 | `python3 scripts/worked_example.py …` | ran, exit 0 |
-| `python3 -m optc.packet_check` | 113 links resolve; exit 1 only because 14 SALONI-WRITES places were still open at that commit |
+| `python3 -m optc.packet_check` | 113 links resolve; exit 1 only because 14 places for my own writing were still open at that commit |
 
 **Found by this run:** a fresh clone has an empty `out/`, so the held-out ledger is not there, and
 `python3 -m optc.evaluate --set heldout` would run again in a clone. The once-only guard holds only in the
