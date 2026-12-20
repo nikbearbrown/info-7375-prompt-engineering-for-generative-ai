@@ -6,7 +6,7 @@
 | SHA-256 | `ddff1d6af724b857b967845fb6024d1fc9cf17c00a4eb50c0cf12c8b5817f9ec` |
 | Duration | 3 min 23 s, 1920 × 1080, 30 fps |
 | Narration | Synthetic voice, Kokoro am_onyx. [Timed script](narration.txt) |
-| Access | The recording is in the Canvas ZIP. No hosted URL has been verified. |
+| Access | [Watch the Microsoft-hosted recording](<https://northeastern-my.sharepoint.com/:v:/g/personal/chonnad_r_northeastern_edu/IQD_vhxGTfjJR7y9JmoOrqXKAZZ3H-qLzt_I0uyhwnYhHZQ>). Also included in the Canvas ZIP. |
 
 ## Where to look
 
