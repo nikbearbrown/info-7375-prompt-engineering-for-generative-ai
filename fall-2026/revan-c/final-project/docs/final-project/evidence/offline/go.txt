@@ -1,0 +1,296 @@
+?   	github.com/revan1010/reminx/backend/cmd/api	[no test files]
+=== RUN   TestLoadDefaults
+--- PASS: TestLoadDefaults (0.00s)
+=== RUN   TestLoadNeedsDatabaseURL
+--- PASS: TestLoadNeedsDatabaseURL (0.00s)
+=== RUN   TestLoadPort
+--- PASS: TestLoadPort (0.00s)
+=== RUN   TestLoadProtections
+--- PASS: TestLoadProtections (0.00s)
+=== RUN   TestLoadAgent
+--- PASS: TestLoadAgent (0.00s)
+PASS
+ok  	github.com/revan1010/reminx/backend/internal/config	0.320s
+=== RUN   TestBanksRankMexico1000
+--- PASS: TestBanksRankMexico1000 (0.00s)
+=== RUN   TestBanksChaseTiers
+--- PASS: TestBanksChaseTiers (0.00s)
+=== RUN   TestBanksSwiftFee
+--- PASS: TestBanksSwiftFee (0.00s)
+=== RUN   TestBanksLimitsAndExclusions
+--- PASS: TestBanksLimitsAndExclusions (0.00s)
+=== RUN   TestBanksNoBankReasons
+--- PASS: TestBanksNoBankReasons (0.00s)
+=== RUN   TestBanksBadRowIsExcluded
+--- PASS: TestBanksBadRowIsExcluded (0.00s)
+=== RUN   TestPlaceBanksAmongDirect
+--- PASS: TestPlaceBanksAmongDirect (0.00s)
+=== RUN   TestGoldenCases
+=== RUN   TestGoldenCases/no_fee,_market_rate
+=== RUN   TestGoldenCases/fixed_fee_on_top_(100_+_2.99)
+=== RUN   TestGoldenCases/fee_inside_the_total_(1.50_of_100)
+=== RUN   TestGoldenCases/FX_spread_only_(88.2_vs_90)
+=== RUN   TestGoldenCases/negative_cost_is_kept
+=== RUN   TestGoldenCases/outlier_is_flagged,_not_clamped
+--- PASS: TestGoldenCases (0.00s)
+    --- PASS: TestGoldenCases/no_fee,_market_rate (0.00s)
+    --- PASS: TestGoldenCases/fixed_fee_on_top_(100_+_2.99) (0.00s)
+    --- PASS: TestGoldenCases/fee_inside_the_total_(1.50_of_100) (0.00s)
+    --- PASS: TestGoldenCases/FX_spread_only_(88.2_vs_90) (0.00s)
+    --- PASS: TestGoldenCases/negative_cost_is_kept (0.00s)
+    --- PASS: TestGoldenCases/outlier_is_flagged,_not_clamped (0.00s)
+=== RUN   TestDesignExample
+--- PASS: TestDesignExample (0.00s)
+=== RUN   TestExclusions
+--- PASS: TestExclusions (0.00s)
+=== RUN   TestIncludeStale
+--- PASS: TestIncludeStale (0.00s)
+=== RUN   TestReferenceProblems
+=== RUN   TestReferenceProblems/no_reference
+=== RUN   TestReferenceProblems/reference_outside_the_window
+=== RUN   TestReferenceProblems/invalid_reference_rate
+=== RUN   TestReferenceProblems/fallback_reference_is_labelled
+--- PASS: TestReferenceProblems (0.00s)
+    --- PASS: TestReferenceProblems/no_reference (0.00s)
+    --- PASS: TestReferenceProblems/reference_outside_the_window (0.00s)
+    --- PASS: TestReferenceProblems/invalid_reference_rate (0.00s)
+    --- PASS: TestReferenceProblems/fallback_reference_is_labelled (0.00s)
+=== RUN   TestRanking
+--- PASS: TestRanking (0.00s)
+=== RUN   TestCompareIsDeterministic
+--- PASS: TestCompareIsDeterministic (0.00s)
+=== RUN   TestParseDecimal
+--- PASS: TestParseDecimal (0.00s)
+=== RUN   TestHourlyRoutesReplaysExactChainAndSkipsMissingBids
+--- PASS: TestHourlyRoutesReplaysExactChainAndSkipsMissingBids (0.00s)
+=== RUN   TestRouteFreeChainWinsAndGasAlternative
+--- PASS: TestRouteFreeChainWinsAndGasAlternative (0.00s)
+=== RUN   TestRouteCardFlatFeeTwoWithdrawals
+--- PASS: TestRouteCardFlatFeeTwoWithdrawals (0.00s)
+=== RUN   TestRouteGasMarkupParallelMarket
+--- PASS: TestRouteGasMarkupParallelMarket (0.00s)
+=== RUN   TestRouteTwoTradesStampDutyNoDepth
+--- PASS: TestRouteTwoTradesStampDutyNoDepth (0.00s)
+=== RUN   TestRouteExclusions
+--- PASS: TestRouteExclusions (0.00s)
+=== RUN   TestRouteIncludeStaleFlags
+--- PASS: TestRouteIncludeStaleFlags (0.00s)
+=== RUN   TestRouteBelowMinimumAndUnknownFees
+--- PASS: TestRouteBelowMinimumAndUnknownFees (0.00s)
+=== RUN   TestRouteNoOfframpNoReferenceBadAmount
+--- PASS: TestRouteNoOfframpNoReferenceBadAmount (0.00s)
+=== RUN   TestRouteRankingAndDirectRank
+--- PASS: TestRouteRankingAndDirectRank (0.00s)
+PASS
+ok  	github.com/revan1010/reminx/backend/internal/engine	0.177s
+=== RUN   TestAgentChatOff
+--- PASS: TestAgentChatOff (0.00s)
+=== RUN   TestAgentChatBadRequests
+=== RUN   TestAgentChatBadRequests/not_json
+=== RUN   TestAgentChatBadRequests/two_objects
+=== RUN   TestAgentChatBadRequests/unknown_field
+=== RUN   TestAgentChatBadRequests/unknown_message_field
+=== RUN   TestAgentChatBadRequests/empty_list
+=== RUN   TestAgentChatBadRequests/no_messages
+=== RUN   TestAgentChatBadRequests/starts_with_assistant
+=== RUN   TestAgentChatBadRequests/system_role
+=== RUN   TestAgentChatBadRequests/two_users
+=== RUN   TestAgentChatBadRequests/ends_with_assistant
+=== RUN   TestAgentChatBadRequests/blank_content
+=== RUN   TestAgentChatBadRequests/number_content
+=== RUN   TestAgentChatBadRequests/long_user_message
+=== RUN   TestAgentChatBadRequests/21_user_messages
+=== RUN   TestAgentChatBadRequests/too_large
+=== RUN   TestAgentChatBadRequests/wrong_type
+--- PASS: TestAgentChatBadRequests (0.00s)
+    --- PASS: TestAgentChatBadRequests/not_json (0.00s)
+    --- PASS: TestAgentChatBadRequests/two_objects (0.00s)
+    --- PASS: TestAgentChatBadRequests/unknown_field (0.00s)
+    --- PASS: TestAgentChatBadRequests/unknown_message_field (0.00s)
+    --- PASS: TestAgentChatBadRequests/empty_list (0.00s)
+    --- PASS: TestAgentChatBadRequests/no_messages (0.00s)
+    --- PASS: TestAgentChatBadRequests/starts_with_assistant (0.00s)
+    --- PASS: TestAgentChatBadRequests/system_role (0.00s)
+    --- PASS: TestAgentChatBadRequests/two_users (0.00s)
+    --- PASS: TestAgentChatBadRequests/ends_with_assistant (0.00s)
+    --- PASS: TestAgentChatBadRequests/blank_content (0.00s)
+    --- PASS: TestAgentChatBadRequests/number_content (0.00s)
+    --- PASS: TestAgentChatBadRequests/long_user_message (0.00s)
+    --- PASS: TestAgentChatBadRequests/21_user_messages (0.00s)
+    --- PASS: TestAgentChatBadRequests/too_large (0.00s)
+    --- PASS: TestAgentChatBadRequests/wrong_type (0.00s)
+=== RUN   TestAgentChatStreams
+--- PASS: TestAgentChatStreams (0.60s)
+=== RUN   TestAgentChatAgentErrors
+--- PASS: TestAgentChatAgentErrors (0.00s)
+=== RUN   TestAgentChatStreamBreaks
+--- PASS: TestAgentChatStreamBreaks (0.00s)
+=== RUN   TestAgentChatRateLimit
+--- PASS: TestAgentChatRateLimit (0.00s)
+=== RUN   TestAgentTokenSkipsIPLimit
+--- PASS: TestAgentTokenSkipsIPLimit (0.00s)
+=== RUN   TestCompareBanks
+=== RUN   TestCompareBanks/default_has_no_banks
+=== RUN   TestCompareBanks/banks_ranked_with_breakdown_and_direct_rank
+=== RUN   TestCompareBanks/routes_and_banks_together
+=== RUN   TestCompareBanks/amount_limits_are_excluded
+=== RUN   TestCompareBanks/no_reference_rate_for_the_corridor
+=== RUN   TestCompareBanks/bad_include_banks_type
+--- PASS: TestCompareBanks (0.14s)
+    --- PASS: TestCompareBanks/default_has_no_banks (0.00s)
+    --- PASS: TestCompareBanks/banks_ranked_with_breakdown_and_direct_rank (0.00s)
+    --- PASS: TestCompareBanks/routes_and_banks_together (0.00s)
+    --- PASS: TestCompareBanks/amount_limits_are_excluded (0.00s)
+    --- PASS: TestCompareBanks/no_reference_rate_for_the_corridor (0.00s)
+    --- PASS: TestCompareBanks/bad_include_banks_type (0.00s)
+=== RUN   TestOpenAPIBankFields
+--- PASS: TestOpenAPIBankFields (0.00s)
+=== RUN   TestProvidersAndCorridors
+--- PASS: TestProvidersAndCorridors (0.08s)
+=== RUN   TestDataStatus
+--- PASS: TestDataStatus (0.07s)
+=== RUN   TestDataStatusIssuesUnreadable
+--- PASS: TestDataStatusIssuesUnreadable (0.06s)
+=== RUN   TestDataStatusEmpty
+--- PASS: TestDataStatusEmpty (0.07s)
+=== RUN   TestQueryErrors
+--- PASS: TestQueryErrors (0.00s)
+=== RUN   TestCompare
+=== RUN   TestCompare/no_reference_rate_yet
+=== RUN   TestCompare/ranked_results
+=== RUN   TestCompare/filters_and_include_stale
+=== RUN   TestCompare/no_matching_quotes
+=== RUN   TestCompare/unknown_corridor
+--- PASS: TestCompare (0.07s)
+    --- PASS: TestCompare/no_reference_rate_yet (0.00s)
+    --- PASS: TestCompare/ranked_results (0.00s)
+    --- PASS: TestCompare/filters_and_include_stale (0.00s)
+    --- PASS: TestCompare/no_matching_quotes (0.00s)
+    --- PASS: TestCompare/unknown_corridor (0.00s)
+=== RUN   TestCompareValidation
+=== RUN   TestCompareValidation/no_content_type
+=== RUN   TestCompareValidation/text_content_type
+=== RUN   TestCompareValidation/query_parameters
+=== RUN   TestCompareValidation/not_JSON
+=== RUN   TestCompareValidation/empty_body
+=== RUN   TestCompareValidation/unknown_field
+=== RUN   TestCompareValidation/two_objects
+=== RUN   TestCompareValidation/amount_as_a_number
+=== RUN   TestCompareValidation/missing_corridor
+=== RUN   TestCompareValidation/bad_corridor
+=== RUN   TestCompareValidation/missing_amount
+=== RUN   TestCompareValidation/zero_amount
+=== RUN   TestCompareValidation/negative_amount
+=== RUN   TestCompareValidation/exponent_amount
+=== RUN   TestCompareValidation/bad_provider
+=== RUN   TestCompareValidation/bad_category
+=== RUN   TestCompareValidation/too_many_categories
+=== RUN   TestCompareValidation/body_too_large
+=== RUN   TestCompareValidation/GET_is_405_with_Allow:_POST
+--- PASS: TestCompareValidation (0.00s)
+    --- PASS: TestCompareValidation/no_content_type (0.00s)
+    --- PASS: TestCompareValidation/text_content_type (0.00s)
+    --- PASS: TestCompareValidation/query_parameters (0.00s)
+    --- PASS: TestCompareValidation/not_JSON (0.00s)
+    --- PASS: TestCompareValidation/empty_body (0.00s)
+    --- PASS: TestCompareValidation/unknown_field (0.00s)
+    --- PASS: TestCompareValidation/two_objects (0.00s)
+    --- PASS: TestCompareValidation/amount_as_a_number (0.00s)
+    --- PASS: TestCompareValidation/missing_corridor (0.00s)
+    --- PASS: TestCompareValidation/bad_corridor (0.00s)
+    --- PASS: TestCompareValidation/missing_amount (0.00s)
+    --- PASS: TestCompareValidation/zero_amount (0.00s)
+    --- PASS: TestCompareValidation/negative_amount (0.00s)
+    --- PASS: TestCompareValidation/exponent_amount (0.00s)
+    --- PASS: TestCompareValidation/bad_provider (0.00s)
+    --- PASS: TestCompareValidation/bad_category (0.00s)
+    --- PASS: TestCompareValidation/too_many_categories (0.00s)
+    --- PASS: TestCompareValidation/body_too_large (0.00s)
+    --- PASS: TestCompareValidation/GET_is_405_with_Allow:_POST (0.00s)
+=== RUN   TestCompareDatabaseErrors
+--- PASS: TestCompareDatabaseErrors (0.00s)
+=== RUN   TestQuoteHistory
+--- PASS: TestQuoteHistory (0.07s)
+=== RUN   TestQuoteHistoryValidation
+--- PASS: TestQuoteHistoryValidation (0.07s)
+=== RUN   TestOpenAPIHasEveryRoute
+--- PASS: TestOpenAPIHasEveryRoute (0.00s)
+=== RUN   TestOpenAPIQuoteFields
+--- PASS: TestOpenAPIQuoteFields (0.00s)
+=== RUN   TestRateLimit
+--- PASS: TestRateLimit (0.00s)
+=== RUN   TestRateLimitOff
+--- PASS: TestRateLimitOff (0.00s)
+=== RUN   TestCORS
+--- PASS: TestCORS (0.00s)
+=== RUN   TestStatementTimeoutIs504
+--- PASS: TestStatementTimeoutIs504 (0.00s)
+=== RUN   TestLatestQuotes
+--- PASS: TestLatestQuotes (0.07s)
+=== RUN   TestLatestQuotesPagination
+--- PASS: TestLatestQuotesPagination (0.07s)
+=== RUN   TestLatestQuotesValidation
+--- PASS: TestLatestQuotesValidation (0.07s)
+=== RUN   TestReviewGate
+--- PASS: TestReviewGate (0.00s)
+=== RUN   TestRouteHistory
+--- PASS: TestRouteHistory (0.08s)
+=== RUN   TestRouteHistoryValidation
+--- PASS: TestRouteHistoryValidation (0.10s)
+=== RUN   TestCompareRoutes
+=== RUN   TestCompareRoutes/default_has_no_routes
+=== RUN   TestCompareRoutes/routes_with_legs_and_direct_rank
+=== RUN   TestCompareRoutes/no_off-ramp_and_no_quotes
+=== RUN   TestCompareRoutes/bad_include_routes_type
+=== RUN   TestCompareRoutes/unknown_corridor
+--- PASS: TestCompareRoutes (0.07s)
+    --- PASS: TestCompareRoutes/default_has_no_routes (0.00s)
+    --- PASS: TestCompareRoutes/routes_with_legs_and_direct_rank (0.00s)
+    --- PASS: TestCompareRoutes/no_off-ramp_and_no_quotes (0.00s)
+    --- PASS: TestCompareRoutes/bad_include_routes_type (0.00s)
+    --- PASS: TestCompareRoutes/unknown_corridor (0.00s)
+=== RUN   TestOpenAPIRouteFields
+--- PASS: TestOpenAPIRouteFields (0.00s)
+=== RUN   TestHealthz
+--- PASS: TestHealthz (0.00s)
+=== RUN   TestReadyz
+--- PASS: TestReadyz (0.00s)
+=== RUN   TestNotFoundAndMethodNotAllowed
+--- PASS: TestNotFoundAndMethodNotAllowed (0.00s)
+=== RUN   TestRequestID
+--- PASS: TestRequestID (0.00s)
+=== RUN   TestPanicIsInternalError
+--- PASS: TestPanicIsInternalError (0.00s)
+=== RUN   TestReadyzRealDatabase
+--- PASS: TestReadyzRealDatabase (0.06s)
+=== RUN   TestTiming
+--- PASS: TestTiming (0.00s)
+PASS
+ok  	github.com/revan1010/reminx/backend/internal/httpapi	2.093s
+=== RUN   TestBankData
+--- PASS: TestBankData (0.25s)
+=== RUN   TestCompareQuotes
+=== RUN   TestCompareQuotes/latest_per_provider_and_variant
+=== RUN   TestCompareQuotes/filters
+=== RUN   TestCompareQuotes/limit
+=== RUN   TestCompareQuotes/no_match_and_unknown_corridor
+--- PASS: TestCompareQuotes (0.07s)
+    --- PASS: TestCompareQuotes/latest_per_provider_and_variant (0.00s)
+    --- PASS: TestCompareQuotes/filters (0.00s)
+    --- PASS: TestCompareQuotes/limit (0.00s)
+    --- PASS: TestCompareQuotes/no_match_and_unknown_corridor (0.00s)
+=== RUN   TestLatestReference
+=== RUN   TestLatestReference/none
+=== RUN   TestLatestReference/only_an_old_primary:_newest_fallback_is_used
+=== RUN   TestLatestReference/a_primary_in_the_window_is_preferred_to_a_newer_fallback
+--- PASS: TestLatestReference (0.11s)
+    --- PASS: TestLatestReference/none (0.00s)
+    --- PASS: TestLatestReference/only_an_old_primary:_newest_fallback_is_used (0.00s)
+    --- PASS: TestLatestReference/a_primary_in_the_window_is_preferred_to_a_newer_fallback (0.00s)
+=== RUN   TestRouteData
+--- PASS: TestRouteData (0.13s)
+=== RUN   TestConfigurePoolIsReadOnly
+--- PASS: TestConfigurePoolIsReadOnly (0.09s)
+PASS
+ok  	github.com/revan1010/reminx/backend/internal/store	1.150s
+?   	github.com/revan1010/reminx/backend/internal/testdb	[no test files]

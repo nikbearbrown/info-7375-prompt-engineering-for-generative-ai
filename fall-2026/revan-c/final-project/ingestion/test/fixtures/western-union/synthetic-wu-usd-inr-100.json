@@ -1,0 +1,18 @@
+{
+  "_fixture": { "kind": "synthetic", "note": "Hand-made from the Money Map WU catalog shape. NOT real Western Union data. gross_amount = send_amount + gross_fee; receive_amount = send_amount x fx_rate." },
+  "response_status": { "status": 0, "code": "0000", "message": "SUCCESS" },
+  "services_groups": [
+    { "service": "500", "service_name": "Direct to Bank", "fund_out": "D", "fund_out_mnem": "DB", "speed_days": 4,
+      "pay_groups": [
+        { "fund_in": "CC", "fx_rate": 83.9, "send_amount": 100, "receive_amount": 8390.00, "gross_amount": 112.99, "gross_fee": 12.99, "speed_indicator": "0" },
+        { "fund_in": "DC", "fx_rate": 83.9, "send_amount": 100, "receive_amount": 8390.00, "gross_amount": 102.99, "gross_fee": 2.99, "speed_indicator": "0" },
+        { "fund_in": "AC", "fx_rate": 83.9, "send_amount": 100, "receive_amount": 8390.00, "gross_amount": 100.00, "gross_fee": 0, "fund_in_speed": "4", "fund_out_speed": "0" },
+        { "fund_in": "AR", "fx_rate": 83.9, "send_amount": 100, "receive_amount": 8390.00, "gross_amount": 101.99, "gross_fee": 1.99, "speed_indicator": "0-4" },
+        { "fund_in": "AP", "fx_rate": 83.9, "send_amount": 100, "receive_amount": 8390.00, "gross_amount": 102.99, "gross_fee": 2.99, "speed_indicator": "0" }
+      ] },
+    { "service": "800", "service_name": "Money In Minutes", "fund_out": "M", "fund_out_mnem": "MM", "speed_days": 0,
+      "pay_groups": [
+        { "fund_in": "DC", "fx_rate": 83.5, "send_amount": 100, "receive_amount": 8350.00, "gross_amount": 104.99, "gross_fee": 4.99, "speed_indicator": "0" }
+      ] }
+  ]
+}
