@@ -6,6 +6,7 @@ Pool:   every company in the 80 Days CSV, minus the 123 development companies (a
         name equals a development company's, so the same employer can't be in both sets).
 Filter: top_job_titles_sponsored passes the §3.1 title rule; website isn't empty; the company has at least one H-1B
         filing, Certified or Certified - Withdrawn, in the FY2026 Q4 file (decided 2026-07-01 to 2026-09-30).
+Dedupe: one row per employer (rows whose cleaned legal names are equal), keeping the first by company_name.
 Draw:   30 companies, random.Random(7375).sample over the filtered pool sorted by company_name.
 
 Writes out/inputs/heldout_companies.json (the list, with the counts at each step and the SHA-256 of every source)
@@ -56,6 +57,15 @@ def main(argv=None) -> int:
     counts["website_not_empty"] = len(pool)
     pool = sorted((r for r in pool if q4_filing(r["company_name"])), key=lambda r: r["company_name"])
     counts["fy2026_q4_h1b_filing"] = len(pool)
+    # One employer, one entry: rows whose cleaned legal names are equal match the same filings and the same boards
+    # (first draw, 2026-12-19: PELOTON INTERACTIVE INC and PELOTON INTERACTIVE LLC). Keep the first by name.
+    seen, unique, dropped = set(), [], []
+    for r in pool:
+        k = names.norm_name(r["company_name"])
+        (dropped if k in seen else unique).append(r)
+        seen.add(k)
+    pool = unique
+    counts["one_row_per_employer"] = len(pool)
     if len(pool) < SIZE:
         print(f"only {len(pool)} companies pass the filter; need {SIZE}")
         return 1
@@ -63,6 +73,7 @@ def main(argv=None) -> int:
 
     doc = {"about": "CONTRACT §9 held-out set, drawn before the live run and before any rule is tuned.",
            "seed": SEED, "size": SIZE, "counts": counts,
+           "dropped_as_same_employer": [r["company_name"] for r in dropped],
            "sources": [source(a.csv), {"file": "lca_extract.csv", "sha256": util.sha256_file(extract)},
                        {"file": "dev_companies.json", "sha256": util.sha256_file(dev_path)}],
            "companies": drawn}
