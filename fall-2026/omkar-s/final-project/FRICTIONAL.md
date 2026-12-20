@@ -182,7 +182,7 @@ Retrospective entry written by Claude from the session record; I was not present
   Saved in `evidence/04-controlled-failure-F1-trigger.txt`. The recovery and its review are mine.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU (after reading the code and evidence)
+- Me: I'm fine with the overnight build and the first scripted evals because they kept things moving, though I wish I'd watched those first runs happen and checked the core logic myself instead of just looking at the outputs after.
 
 **Still owed by me:** review the held-out set and test assertions; review the F1 recovery; write
 three audit predictions before any review; run the held-out evaluation once.
