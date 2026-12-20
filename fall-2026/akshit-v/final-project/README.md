@@ -126,8 +126,8 @@ python -B scripts/evaluate.py  --run live-3
 (at least 9 in 10 APPLY right) is **cannot judge**. Company verdicts agreed with Akshit's labels on 29 of 30 and
 posting decisions on 30 of the 32 postings he checked in full. Both postings he labeled as qualifying were rejected
 by the title rule. The unresolved audit found 5 missed boards in 14 companies checked, 3 of them never proposed.
-On the development set, one APPLY-TAILOR points to a posting in Tel Aviv, Israel, a place not on Jack's
-excluded-location list: the known limit TC-27 predicts.
+On the development set, one of the three APPLY-TAILOR verdicts is wrong: HUMAN INC's points to a posting in Tel
+Aviv, Israel, a place not on Jack's excluded-location list, so the code let it through (the limit TC-27 records).
 
 **Did not run, or did not finish:**
 - **live-1** stopped at 04:09 UTC on 2026-12-20 during stage 1 with no stop reason and no error in its log: the

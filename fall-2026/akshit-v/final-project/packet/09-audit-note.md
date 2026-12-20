@@ -146,5 +146,5 @@ change or report differently because of it?*
 - **Other findings:** held-out APPLY-TAILOR 0 (pass line cannot judge); company agreement 29 of 30 (FIGMA INC:
   labeled APPLY-TAILOR, verdict NETWORK); the two postings labeled as qualifying, "Applied Data Researcher" and
   "Security Scientist", both fail the title rule; development APPLY-TAILOR HUMAN INC rests on a posting in Tel Aviv,
-  Israel (TC-27's known limit) ([07 · Evidence](07-evidence.md) <!-- says: "## A known limit that occurred" -->).
+  Israel, a wrong verdict through TC-27's known limit ([07 · Evidence](07-evidence.md) <!-- says: "## A wrong verdict on real data" -->).
 - **Review so far:** no review by anyone outside the build is recorded in this repository yet.

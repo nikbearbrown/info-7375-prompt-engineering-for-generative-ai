@@ -20,7 +20,8 @@ the contract was signed on 2026-12-19, and the code is written from it
 5. **Stage 3, verdict**: rules, second opinion, Form D, verdicts and cards.
 6. **Replay**: every verdict rebuilt from the committed run.
 
-Steps 4 and 5 are in that order so that the labels provably come first
+Steps 4 and 5 are in that order so that the labels come first, by commit time (see [07](07-evidence.md) <!-- says: "The labels came first, by commit time." --> for
+what that rests on)
 ([CONTRACT.md §8](../CONTRACT.md#run-stages) <!-- says: "My labels and SponsorScout's verdicts judge exactly the same postings, and the labels provably come first." -->).
 
 ## What happened, in order
