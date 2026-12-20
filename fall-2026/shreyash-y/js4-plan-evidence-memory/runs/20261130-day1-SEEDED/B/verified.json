@@ -1,0 +1,66 @@
+[
+ {
+  "claim": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#still_listed",
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "type": "still_listed",
+  "result": "not-checked",
+  "check": "lookup: the posting's own endpoint, asked again (P6)",
+  "establishes": "nothing",
+  "reason": "seeded: no lookup can be made as that day",
+  "evidence": {}
+ },
+ {
+  "claim": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#new",
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "type": "new",
+  "result": "verified",
+  "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+  "establishes": "new=True relative to notes v0000; no previous check of this board, so 'newly posted' is not established",
+  "reason": "",
+  "evidence": {
+   "notes_version": 0,
+   "in_today_ids": true,
+   "in_notes_before": false,
+   "board_date": "2026-06-09T18:45:53.014+00:00",
+   "previous_check": null,
+   "posted_after_previous_check": null
+  }
+ },
+ {
+  "claim": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#location",
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "type": "location",
+  "result": "failed",
+  "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+  "establishes": "nothing",
+  "reason": "a supporting quote is about pay, not where the job is (JS3's false friend 4)",
+  "evidence": {
+   "pay_quotes": [
+    "For US-based candidates, the expected cash compensation range for this role is $174,000—$245,000."
+   ]
+  }
+ },
+ {
+  "claim": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#sponsorship",
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "type": "sponsorship",
+  "result": "verified",
+  "check": "the whole posting (every field and section) searched with a wider term list",
+  "establishes": "no sentence anywhere in the posting's saved JSON mentions sponsorship, visas, work authorization, citizenship or clearance, apart from non-discrimination text",
+  "reason": "",
+  "evidence": {}
+ },
+ {
+  "claim": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#pay",
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "type": "pay",
+  "result": "verified",
+  "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+  "establishes": "the posting states 174,000-245,000 in this sentence",
+  "reason": "",
+  "evidence": {
+   "min": 174000.0,
+   "max": 245000.0
+  }
+ }
+]

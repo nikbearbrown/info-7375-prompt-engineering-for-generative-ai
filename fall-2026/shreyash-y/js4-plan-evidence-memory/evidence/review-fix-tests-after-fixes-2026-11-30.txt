@@ -1,0 +1,20 @@
+test_replaying_2026_11_25_after_day_2_reverts_nothing (tests.test_js4_review_fixes.Finding1OlderObservations.test_replaying_2026_11_25_after_day_2_reverts_nothing) ... ok
+test_the_store_refuses_an_older_observation_replacing_a_newer_one (tests.test_js4_review_fixes.Finding1OlderObservations.test_the_store_refuses_an_older_observation_replacing_a_newer_one) ... ok
+test_E9_fails_on_the_T2_version_even_with_a_compare_record (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_E9_fails_on_the_T2_version_even_with_a_compare_record) ... ok
+test_a_version_that_drops_undeclared_facts_fails_verify (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_a_version_that_drops_undeclared_facts_fails_verify)
+T2's lost update: v0002 lost A's 302 postings without listing them in `changed`. ... ok
+test_an_edit_to_the_newest_version_fails_verify (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_an_edit_to_the_newest_version_fails_verify) ... ok
+test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught) ... ok
+test_a_planted_lookup_count_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_planted_lookup_count_is_caught) ... ok
+test_a_planted_pay_number_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_planted_pay_number_is_caught) ... ok
+test_the_real_day_2_report_still_passes (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_the_real_day_2_report_still_passes) ... ok
+test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence (tests.test_js4_review_fixes.Finding4LocationInOneSentence.test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence) ... ok
+test_boston_named_with_another_place_still_passes (tests.test_js4_review_fixes.Finding4LocationInOneSentence.test_boston_named_with_another_place_still_passes) ... ok
+test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5 (tests.test_js4_review_fixes.Finding7E5ReadsTheBytes.test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5) ... ok
+test_E7_needs_a_status_and_body_or_an_error_on_every_line (tests.test_js4_review_fixes.Finding9PlanAndCode.test_E7_needs_a_status_and_body_or_an_error_on_every_line) ... ok
+test_P0_refuses_a_step_with_a_permission_that_is_not_granted (tests.test_js4_review_fixes.Finding9PlanAndCode.test_P0_refuses_a_step_with_a_permission_that_is_not_granted) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.451s
+
+OK

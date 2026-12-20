@@ -1,0 +1,402 @@
+[
+ {
+  "type": "still_listed",
+  "statement": "The job is still listed on its board.",
+  "value": true,
+  "route": "list response today (P2), as read by jsagent/providers.py",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "7696724003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:7696724003",
+  "id": "greenhouse:klaviyo:7696724003#still_listed"
+ },
+ {
+  "type": "new",
+  "statement": "The job is new since the notes were written.",
+  "value": false,
+  "route": "today's ids minus the notes' ids for this board (P3)",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "7696724003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:7696724003",
+  "id": "greenhouse:klaviyo:7696724003#new"
+ },
+ {
+  "type": "location",
+  "statement": "Alex can do this job from Boston without moving.",
+  "value": {
+   "label": "supported",
+   "conflict": false
+  },
+  "route": "filter v1.1 rule 3 (js3/filtering.py) via js3/claims.py",
+  "quotes": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "supporting": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "contradicting": [],
+  "posting": "greenhouse:klaviyo:7696724003",
+  "id": "greenhouse:klaviyo:7696724003#location"
+ },
+ {
+  "type": "sponsorship",
+  "statement": "The posting says nothing about work authorization or sponsorship.",
+  "value": {
+   "stated": false
+  },
+  "route": "sponsorship-term sentence search over the parsed ad, outside the benefits text",
+  "quotes": [],
+  "searched_terms": [
+   "sponsor",
+   "sponsorship",
+   "visa",
+   "H-1B",
+   "H1B",
+   "work authorization",
+   "authorized to work",
+   "employment authorization"
+  ],
+  "posting": "greenhouse:klaviyo:7696724003",
+  "id": "greenhouse:klaviyo:7696724003#sponsorship"
+ },
+ {
+  "type": "pay",
+  "statement": "The posting states a pay range.",
+  "value": {
+   "min": 148000.0,
+   "max": 222000.0,
+   "currency": "USD",
+   "period": null
+  },
+  "route": "JS3's pay sentence (js3/claims.PAY_RE) and this module's number reading",
+  "quotes": [
+   {
+    "field": "content",
+    "quote": "Base Pay Range For US Locations: $148,000 — $222,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, client or partner work if applicable, team meetings, and industry events."
+   }
+  ],
+  "posting": "greenhouse:klaviyo:7696724003",
+  "id": "greenhouse:klaviyo:7696724003#pay"
+ },
+ {
+  "type": "still_listed",
+  "statement": "The job is still listed on its board.",
+  "value": true,
+  "route": "list response today (P2), as read by jsagent/providers.py",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "8041054003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:8041054003",
+  "id": "greenhouse:klaviyo:8041054003#still_listed"
+ },
+ {
+  "type": "new",
+  "statement": "The job is new since the notes were written.",
+  "value": false,
+  "route": "today's ids minus the notes' ids for this board (P3)",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "8041054003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:8041054003",
+  "id": "greenhouse:klaviyo:8041054003#new"
+ },
+ {
+  "type": "location",
+  "statement": "Alex can do this job from Boston without moving.",
+  "value": {
+   "label": "supported",
+   "conflict": false
+  },
+  "route": "filter v1.1 rule 3 (js3/filtering.py) via js3/claims.py",
+  "quotes": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "supporting": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "contradicting": [],
+  "posting": "greenhouse:klaviyo:8041054003",
+  "id": "greenhouse:klaviyo:8041054003#location"
+ },
+ {
+  "type": "sponsorship",
+  "statement": "The posting says nothing about work authorization or sponsorship.",
+  "value": {
+   "stated": false
+  },
+  "route": "sponsorship-term sentence search over the parsed ad, outside the benefits text",
+  "quotes": [],
+  "searched_terms": [
+   "sponsor",
+   "sponsorship",
+   "visa",
+   "H-1B",
+   "H1B",
+   "work authorization",
+   "authorized to work",
+   "employment authorization"
+  ],
+  "posting": "greenhouse:klaviyo:8041054003",
+  "id": "greenhouse:klaviyo:8041054003#sponsorship"
+ },
+ {
+  "type": "pay",
+  "statement": "The posting states a pay range.",
+  "value": {
+   "min": 116000.0,
+   "max": 174000.0,
+   "currency": "USD",
+   "period": null
+  },
+  "route": "JS3's pay sentence (js3/claims.PAY_RE) and this module's number reading",
+  "quotes": [
+   {
+    "field": "content",
+    "quote": "Base Pay Range For US Locations: $116,000 — $174,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, client or partner work if applicable, team meetings, and industry events."
+   }
+  ],
+  "posting": "greenhouse:klaviyo:8041054003",
+  "id": "greenhouse:klaviyo:8041054003#pay"
+ },
+ {
+  "type": "still_listed",
+  "statement": "The job is still listed on its board.",
+  "value": true,
+  "route": "list response today (P2), as read by jsagent/providers.py",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "8199437003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:8199437003",
+  "id": "greenhouse:klaviyo:8199437003#still_listed"
+ },
+ {
+  "type": "new",
+  "statement": "The job is new since the notes were written.",
+  "value": false,
+  "route": "today's ids minus the notes' ids for this board (P3)",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "8199437003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:8199437003",
+  "id": "greenhouse:klaviyo:8199437003#new"
+ },
+ {
+  "type": "location",
+  "statement": "Alex can do this job from Boston without moving.",
+  "value": {
+   "label": "supported",
+   "conflict": false
+  },
+  "route": "filter v1.1 rule 3 (js3/filtering.py) via js3/claims.py",
+  "quotes": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "supporting": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "contradicting": [],
+  "posting": "greenhouse:klaviyo:8199437003",
+  "id": "greenhouse:klaviyo:8199437003#location"
+ },
+ {
+  "type": "sponsorship",
+  "statement": "The posting says nothing about work authorization or sponsorship.",
+  "value": {
+   "stated": false
+  },
+  "route": "sponsorship-term sentence search over the parsed ad, outside the benefits text",
+  "quotes": [],
+  "searched_terms": [
+   "sponsor",
+   "sponsorship",
+   "visa",
+   "H-1B",
+   "H1B",
+   "work authorization",
+   "authorized to work",
+   "employment authorization"
+  ],
+  "posting": "greenhouse:klaviyo:8199437003",
+  "id": "greenhouse:klaviyo:8199437003#sponsorship"
+ },
+ {
+  "type": "pay",
+  "statement": "The posting states a pay range.",
+  "value": {
+   "min": 116000.0,
+   "max": 174000.0,
+   "currency": "USD",
+   "period": null
+  },
+  "route": "JS3's pay sentence (js3/claims.PAY_RE) and this module's number reading",
+  "quotes": [
+   {
+    "field": "content",
+    "quote": "Base Pay Range For US Locations: $116,000 — $174,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, client or partner work if applicable, team meetings, and industry events."
+   }
+  ],
+  "posting": "greenhouse:klaviyo:8199437003",
+  "id": "greenhouse:klaviyo:8199437003#pay"
+ },
+ {
+  "type": "still_listed",
+  "statement": "The job is still listed on its board.",
+  "value": true,
+  "route": "list response today (P2), as read by jsagent/providers.py",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "7792539003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:7792539003",
+  "id": "greenhouse:klaviyo:7792539003#still_listed"
+ },
+ {
+  "type": "new",
+  "statement": "The job is new since the notes were written.",
+  "value": false,
+  "route": "today's ids minus the notes' ids for this board (P3)",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "7792539003"
+   }
+  ],
+  "posting": "greenhouse:klaviyo:7792539003",
+  "id": "greenhouse:klaviyo:7792539003#new"
+ },
+ {
+  "type": "location",
+  "statement": "Alex can do this job from Boston without moving.",
+  "value": {
+   "label": "supported",
+   "conflict": false
+  },
+  "route": "filter v1.1 rule 3 (js3/filtering.py) via js3/claims.py",
+  "quotes": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "supporting": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston"
+   }
+  ],
+  "contradicting": [],
+  "posting": "greenhouse:klaviyo:7792539003",
+  "id": "greenhouse:klaviyo:7792539003#location"
+ },
+ {
+  "type": "sponsorship",
+  "statement": "The posting says nothing about work authorization or sponsorship.",
+  "value": {
+   "stated": false
+  },
+  "route": "sponsorship-term sentence search over the parsed ad, outside the benefits text",
+  "quotes": [],
+  "searched_terms": [
+   "sponsor",
+   "sponsorship",
+   "visa",
+   "H-1B",
+   "H1B",
+   "work authorization",
+   "authorized to work",
+   "employment authorization"
+  ],
+  "posting": "greenhouse:klaviyo:7792539003",
+  "id": "greenhouse:klaviyo:7792539003#sponsorship"
+ },
+ {
+  "type": "pay",
+  "statement": "The posting states a pay range.",
+  "value": {
+   "min": 116000.0,
+   "max": 174000.0,
+   "currency": "USD",
+   "period": null
+  },
+  "route": "JS3's pay sentence (js3/claims.PAY_RE) and this module's number reading",
+  "quotes": [
+   {
+    "field": "content",
+    "quote": "Base Pay Range For US Locations: $116,000 — $174,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, client or partner work if applicable, team meetings, and industry events."
+   }
+  ],
+  "posting": "greenhouse:klaviyo:7792539003",
+  "id": "greenhouse:klaviyo:7792539003#pay"
+ }
+]
