@@ -71,7 +71,7 @@ kept to show the evaluation can say no.
   The judge and the system's builder are the same model family; they share no context, but may share blind spots.
 - One fetch on one day, three boards, one fictional candidate.
 
-## Amendment 1 — 2026-12-20, about 15:07 Eastern, after the draw and before any label (Claude Code)
+## Amendment 1 — 2026-12-20, about 15:05 Eastern, after the draw and before any label (Claude Code)
 
 The draw (`a6e3bb2d`) gave **10** items, not 16: stratum S1 was **empty** (shortfall 6). Every title on today's
 shortlist is the title of a development item, mostly the 44 JS5 shortlist postings read while tuning flag v2/v3. So the
@@ -81,3 +81,18 @@ held-out set cannot say anything about what the system actually puts in front of
 **Added, not held out:** a **supplementary** set of 6 postings drawn from today's shortlist (batch and queue), seed
 20261220, labeled by the same Claude judge in the same way, and reported **separately** under the heading "seen titles,
 not held out". H2 (at most 1 FIT lost) is reported on both sets. Nothing in sections 1–5 above is changed.
+
+## Amendment 2 — 2026-12-20, about 15:13 Eastern, after the other labels and before this item's label (Claude Code)
+
+**Amendment 1 gave the wrong reason.** S1 was empty because of a bug in `final/heldout.py`, not because every shortlist
+title had been seen. A shortlist item's `ids` already hold full keys (`lever/palantir/<id>`); the code put the board in
+front a second time, so no posting matched (FINDINGS.md F3). Found by Claude Code while checking why `final.evaluate`
+called two shortlisted postings "not shortlisted". Amendment 1's claim was not checked before it was written. Checked
+now: **44 of today's 45 shortlist groups** have a development title; **1 does not**.
+
+**Fixed and drawn again (S1 only):** `python3 -m final.heldout amend-s1 RUN` uses the fixed keys and a fresh
+`Random(20261220)`. S1 is the first stratum the original draw takes, so this is exactly the S1 a bug-free draw would
+have given: **1 item** (shortfall 5), written to `eval/heldout/items-s1-amendment2.json` and committed before its label.
+S2 and S3 stay as drawn: they did not use the buggy keys, but a bug-free draw would have reached them with a different
+random state, so they are not the S2 and S3 a bug-free draw would have picked. The held-out set is now **11 items**.
+The supplementary set (amendment 1) stays, and stays labeled "not held out".

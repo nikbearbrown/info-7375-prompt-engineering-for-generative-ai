@@ -245,3 +245,16 @@ class HeldOutTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShortlistKeyTests(unittest.TestCase):
+    def test_shortlist_keys_are_the_posting_keys_themselves(self):  # FINDINGS.md F3 (the S1 bug)
+        import tempfile
+        from final import heldout
+        from js5.common import write_json
+        root = Path(tempfile.mkdtemp())
+        item = {"board": "lever/palantir", "id": "abc", "ids": ["lever/palantir/abc", "lever/palantir/def"]}
+        write_json(root / "runs" / "R" / "proposal.json", {"items": [item]})
+        write_json(root / "runs" / "R" / "queue.json", {"items": []})
+        self.assertEqual(heldout.shortlist_keys(root, "R"),
+                         {"lever/palantir/abc": "batch", "lever/palantir/def": "batch"})

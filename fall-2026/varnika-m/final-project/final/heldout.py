@@ -4,6 +4,8 @@
     python3 -m final.heldout supplement RUN # amendment 1: 6 from today's shortlist, NOT held out
     python3 -m final.heldout judge RUN      # one `claude -p` per item, no tools, empty folder; never re-asks
     python3 -m final.heldout judge-supplement RUN
+    python3 -m final.heldout amend-s1 RUN   # amendment 2: S1 again, with the key bug fixed (FINDINGS.md F3)
+    python3 -m final.heldout judge-s1 RUN
 
 The draw never looks at the judge, and the judge never sees the system's verdict.
 """
@@ -78,6 +80,33 @@ def draw(postings, shown_keys, kept_keys, dev, seed=SEED, sizes=SIZES):
     return {"seed": seed, "sizes": dict(sizes), "shortfall": shortfall, "pool": len(candidates), "items": chosen}
 
 
+def shortlist_keys(root, run_id):
+    """{posting key: "batch" or "queue"} for today's shortlist. An item's `ids` already hold full keys
+    ("lever/palantir/<id>"). FINDINGS.md F3: the first version added the board in front a second time, so S1 was empty."""
+    from js5.common import read_json
+    where = {}
+    for name, label in (("proposal.json", "batch"), ("queue.json", "queue")):
+        for item in read_json(Path(root) / "runs" / run_id / name)["items"]:
+            for key in item["ids"]:
+                where[key] = label
+    return where
+
+
+def amend_s1(run_id, root=ROOT, seed=SEED):
+    """eval/PLAN.md amendment 2: S1 drawn with the fixed keys. S1 is drawn first from a fresh Random(seed), so this is
+    the S1 a bug-free draw would have given. Items already drawn are not drawn again."""
+    from agent.resume import check_resume
+    root = Path(root)
+    postings = _today(run_id, root)
+    shown = shortlist_keys(root, run_id)
+    held = {i["key"] for i in json.loads((OUT / "items.json").read_text())["items"]}
+    result = draw(postings, set(shown), set(), dev_titles(root), seed=seed, sizes=(("S1", 6),))
+    result["items"] = [i for i in result["items"] if i["key"] not in held]
+    result.update(run_id=run_id, about="eval/PLAN.md amendment 2: stratum S1 drawn again with the key bug fixed "
+                  "(FINDINGS.md F3). Held out: its titles were not seen while tuning. Committed before its label.")
+    return result
+
+
 def _today(run_id, root=ROOT):
     from js4.days import load_day2
     usable, _, _ = load_day2(run_id, root=root)
@@ -92,10 +121,7 @@ def select(run_id, root=ROOT):
     postings = _today(run_id, root)
     resume = check_resume((root / PERSONA).read_text(encoding="utf-8"))
     kept = {p["key"] for p in postings if evaluate(p, resume)["outcome"] == "keep"}
-    shown = set()
-    for name in ("proposal.json", "queue.json"):
-        for item in read_json(root / "runs" / run_id / name)["items"]:
-            shown |= {"%s/%s" % (item["board"], i) for i in item["ids"]}
+    shown = set(shortlist_keys(root, run_id))
     result = draw(postings, shown, kept, dev_titles(root))
     result.update(run_id=run_id, about="Held-out items (eval/PLAN.md section 2). Drawn by final/heldout.py with "
                   "seed %d from live run %s, after flag v4 was committed. Committed before any label." % (SEED, run_id))
@@ -155,7 +181,8 @@ def judge(run_id, root=ROOT, ask=None, workers=4, which="items"):
     by_key = {p["key"]: p for p in _today(run_id, root)}
     resume = check_resume((root / PERSONA).read_text(encoding="utf-8"))
     ask = ask or claude_judge.ask_claude_cli
-    labels = OUT / ("labels" if which == "items" else "labels-%s" % which)
+    labels = OUT / {"items": "labels", "supplement": "labels-supplement",
+                    "items-s1-amendment2": "labels-s1-amendment2"}[which]
     labels.mkdir(parents=True, exist_ok=True)
 
     def one(numbered):
@@ -186,7 +213,8 @@ def judge(run_id, root=ROOT, ask=None, workers=4, which="items"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("select", "supplement", "judge", "judge-supplement"))
+    parser.add_argument("command", choices=("select", "supplement", "amend-s1", "judge", "judge-supplement",
+                                            "judge-s1"))
     parser.add_argument("run_id")
     args = parser.parse_args(argv)
     if args.command == "select":
@@ -207,7 +235,17 @@ def main(argv=None):
         (OUT / "supplement.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("supplement (NOT held out): %d items" % len(result["items"]))
         return 0
-    judge(args.run_id, which="items" if args.command == "judge" else "supplement")
+    if args.command == "amend-s1":
+        target = OUT / "items-s1-amendment2.json"
+        if target.exists():
+            print("refused: %s exists; the draw is never redone" % target.name, file=sys.stderr)
+            return 2
+        result = amend_s1(args.run_id)
+        target.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("S1 (amendment 2): %d items; shortfall %s" % (len(result["items"]), result["shortfall"] or "none"))
+        return 0
+    judge(args.run_id, which={"judge": "items", "judge-supplement": "supplement",
+                              "judge-s1": "items-s1-amendment2"}[args.command])
     return 0
 
 
